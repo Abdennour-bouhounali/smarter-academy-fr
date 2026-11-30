@@ -131,6 +131,10 @@ class CurriculumImporter
 
                 foreach ($chapterData['lessons'] as $lessonData) {
                     $lessonSource = [
+                        // Le chapitre fait partie de ce qu'on compare : une leçon que le
+                        // catalogue range dans un autre chapitre de sa classe y est
+                        // DÉPLACÉE (voir la recherche ci-dessous), jamais dupliquée.
+                        'chapter_id' => $chapter->id,
                         'unit_id' => isset($lessonData['unitCode']) && $lessonData['unitCode'] !== null ? ($unitIdByCode[$lessonData['unitCode']] ?? null) : null,
                         'kind' => $lessonData['kind'] ?? 'lesson',
                         'title_source' => $lessonData['titleSource'] ?? 'official_topic',
@@ -144,7 +148,19 @@ class CurriculumImporter
                         // ci-dessous. Le palier appartient à l'administrateur.
                         'order' => $lessonData['order'],
                     ];
-                    $existingLesson = Lesson::where('chapter_id', $chapter->id)->where('code', $lessonData['code'])->first();
+                    // Un code de leçon est unique dans tout le catalogue, et l'API
+                    // trouve une leçon par son seul code (`Lesson::where('code')`).
+                    // Une ligne de ce code rangée dans un AUTRE chapitre de la même
+                    // classe (la base de l'ancien site : ses chapitres ne sont pas
+                    // ceux du réseau ; une leçon héritée, LEGACY_LESSONS.md) est donc
+                    // la même leçon : elle est reprise et déplacée — même id, donc
+                    // la progression, les preuves et les tentatives de ses élèves
+                    // la suivent — au lieu d'une seconde ligne du même code.
+                    $existingLesson = Lesson::where('chapter_id', $chapter->id)->where('code', $lessonData['code'])->first()
+                        ?? Lesson::where('code', $lessonData['code'])
+                            ->whereIn('chapter_id', Chapter::where('grade_id', $grade->id)->select('id'))
+                            ->orderBy('id')
+                            ->first();
                     $this->recordDiff(
                         $summary['lessons'],
                         "{$gradeData['code']}/{$lessonData['code']}",

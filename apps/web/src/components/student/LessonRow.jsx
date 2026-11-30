@@ -50,6 +50,15 @@ const LessonRow = forwardRef(function LessonRow({ lesson, onClick, eyebrow = nul
             <MathLabel>{lesson.title}</MathLabel>
           </h4>
           {state === 'open' && <PublicationBadge status={publication} />}
+          {/* an old chapter run as it was (docs/architecture/LEGACY_LESSONS.md) */}
+          {lesson.kind === 'legacy' && (
+            <span
+              className="whitespace-nowrap rounded-full border border-nav-line bg-nav-page px-2 py-0.5 font-inter text-[11px] font-bold text-nav-muted"
+              data-legacy-tag
+            >
+              {t('legacyLessonTag')}
+            </span>
+          )}
         </div>
       </div>
       {isPremiumLesson && state !== 'hidden' && (

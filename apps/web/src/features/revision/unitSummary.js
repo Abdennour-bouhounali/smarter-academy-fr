@@ -8,7 +8,9 @@ import { hasPackPart, loadPackPart } from '../../lessons/lessonPack';
 import { lessonPackFlags } from '../../lessons/registry';
 
 export const summaryLessons = (unit) => {
-  const lessons = unit?.lessons ?? [];
+  // A legacy lesson (an old chapter, docs/architecture/LEGACY_LESSONS.md) has no knowledge sheets of the v2 kind: it is not
+  // a lesson of the summary, and it does not stop the unit from having one.
+  const lessons = (unit?.lessons ?? []).filter((l) => l.kind !== 'legacy');
   const complete = (l) => Boolean(lessonPackFlags(l.id).world) && hasPackPart(l.id, 'knowledge');
   return lessons.length && lessons.every(complete) ? lessons : [];
 };

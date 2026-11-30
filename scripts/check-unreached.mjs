@@ -36,6 +36,13 @@ const KEPT = {
   'lessons/common/components/statementFigure.js': 'imported by scripts/validate-exercises.mjs',
 };
 
+/**
+ * FROZEN ROOTS, not checked: the LEGACY lessons (owner, 2026-11-30: « keep the old code of the lesson, when i create a new
+ * version of the lesson as game v2 we replace it » — docs/architecture/LEGACY_LESSONS.md). Their old shared code is
+ * copied whole for the old lessons still to be ported; it is frozen and goes with the last legacy lesson.
+ */
+const FROZEN = ['lessons/legacy/'];
+
 const isCode = (file) => /\.(jsx?|mjs)$/.test(file);
 const isTest = (file) => /\.test\.|__tests__|\/test\/|setupTests/.test(file);
 
@@ -96,7 +103,10 @@ while (queue.length) {
 }
 
 const relative = (file) => path.relative(SRC, file);
-const unreached = all.filter((file) => isCode(file) && !isTest(file) && !reached.has(file)).map(relative);
+const unreached = all
+  .filter((file) => isCode(file) && !isTest(file) && !reached.has(file))
+  .map(relative)
+  .filter((file) => !FROZEN.some((root) => file.startsWith(root)));
 const dead = unreached.filter((file) => !(file in KEPT));
 const staleKept = Object.keys(KEPT).filter((file) => !unreached.includes(file));
 

@@ -33,6 +33,10 @@ export default [
       'apps/web/public/**',
       'docs/**',
       'shots/**',
+      // The LEGACY lessons: old code copied verbatim and frozen until v2 lessons replace it (owner, 2026-11-30 —
+      // docs/architecture/LEGACY_LESSONS.md). Their seams and route builder are this tree's code and stay linted.
+      'apps/web/src/lessons/legacy/college/**',
+      'apps/web/src/lessons/legacy/common/**',
     ],
   },
   js.configs.recommended,

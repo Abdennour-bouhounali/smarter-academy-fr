@@ -21,15 +21,20 @@ import { readdirSync, statSync, readFileSync, writeFileSync, existsSync } from '
 import { join, relative, dirname, basename } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { ACTIVE_GRADE_IDS } from '../packages/core/curriculum/activeGrades.js';
+import { LEGACY_CATALOGUE, PORTED_LEGACY_CODES, legacyLessonPath } from '../packages/core/curriculum/legacyLessons.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LESSONS = join(ROOT, 'apps/web/src/lessons');
 const OUT = join(LESSONS, 'lessonIndex.generated.json');
 const check = process.argv.includes('--check');
 
+const LEGACY = join(LESSONS, 'legacy');
 const walk = (dir, out = []) => {
+  if (!existsSync(dir)) return out;
   for (const e of readdirSync(dir).sort()) {
     const p = join(dir, e);
+    // The legacy root (old lessons, docs/architecture/LEGACY_LESSONS.md) is indexed apart, below.
+    if (p === LEGACY) continue;
     if (statSync(p).isDirectory()) walk(p, out);
     else if (e === 'lesson.config.js') out.push(p);
   }
@@ -58,6 +63,42 @@ for (const file of walk(LESSONS)) {
   });
   const pack = await packFlags(dirname(file), c.id, rel);
   lessons.push({ id: c.id, level: c.level, grade: c.grade, chapter: c.chapter, modules, ...(pack ? { pack } : {}) });
+}
+
+// ── LEGACY lessons (docs/architecture/LEGACY_LESSONS.md) ──────────────────────
+// An old chapter of the old site, copied verbatim under lessons/legacy/college/<grade>/<old theme>/<code>/ by
+// scripts/legacy/port-lesson.mjs. Its line carries `"legacy": true` and is checked against the legacy catalogue
+// (packages/core/curriculum/fr/legacy_lessons_2026_2027.json, whose live `lessons` are all ported): same id, grade, old
+// theme, base path and module count, and every live entry has its folder. A legacy lesson has no pack.
+const legacyByCode = new Map(LEGACY_CATALOGUE.lessons.map((l) => [l.code, l]));
+const legacySeen = new Set();
+for (const file of walk(join(LEGACY, 'college'))) {
+  const rel = relative(LESSONS, file); // legacy/college/<classe>/<thème>/<code>/lesson.config.js
+  const [, level, grade, theme] = rel.split('/');
+  if (!ACTIVE_GRADE_IDS.includes(grade)) continue;
+  const { LESSON_CONFIG: c, LESSON_BASE_PATH: base } = await import(pathToFileURL(file).href);
+  const dir = basename(dirname(file));
+  if (!c?.id) { problems.push(`${rel} : pas de LESSON_CONFIG.id`); continue; }
+  const entry = legacyByCode.get(c.id);
+  if (!entry) { problems.push(`${rel} : « ${c.id} » n'est pas dans le catalogue des leçons legacy (fr/legacy_lessons_2026_2027.json)`); continue; }
+  legacySeen.add(c.id);
+  if (dir !== c.id) problems.push(`${rel} : le dossier « ${dir} » ne porte pas l'id « ${c.id} »`);
+  if (!existsSync(join(dirname(file), 'routes.jsx'))) problems.push(`${rel} : pas de routes.jsx à côté`);
+  if (level !== 'college' || c.level !== 'college' || c.grade !== grade || entry.grade !== grade) problems.push(`${rel} : level/grade (${c.level}/${c.grade}, catalogue ${entry.grade}) ≠ dossier (${level}/${grade})`);
+  if (c.chapter !== theme || entry.theme !== theme) problems.push(`${rel} : thème (${c.chapter}, catalogue ${entry.theme}) ≠ dossier (${theme})`);
+  const path = legacyLessonPath(entry);
+  if (base !== path) problems.push(`${rel} : LESSON_BASE_PATH « ${base} » ≠ « ${path} »`);
+  if ((c.modules ?? []).length !== entry.moduleCount) problems.push(`${rel} : ${(c.modules ?? []).length} modules, le catalogue legacy en dit ${entry.moduleCount}`);
+  const modules = (c.modules ?? []).map((m) => {
+    if (m.path !== `${path}/${m.slug}`) problems.push(`${rel} : module ${m.number} — path « ${m.path} » ≠ « ${path}/${m.slug} »`);
+    return [Number(m.number), m.slug];
+  });
+  if (existsSync(join(dirname(file), 'lesson.pack.js'))) problems.push(`${rel} : une leçon legacy n'a pas de lesson.pack.js`);
+  lessons.push({ id: c.id, level: c.level, grade: c.grade, chapter: c.chapter, modules, legacy: true });
+}
+for (const code of PORTED_LEGACY_CODES) {
+  const entry = legacyByCode.get(code);
+  if (ACTIVE_GRADE_IDS.includes(entry.grade) && !legacySeen.has(code)) problems.push(`fr/legacy_lessons_2026_2027.json : « ${code} » est vivant mais n'a pas de dossier sous lessons/legacy/college/${entry.grade}/${entry.theme}/${code}/ — node scripts/legacy/port-lesson.mjs ${code}, ou retire-lesson.mjs`);
 }
 
 /**

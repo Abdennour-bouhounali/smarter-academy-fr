@@ -6,6 +6,7 @@ rebuild: read `docs/FRANCE_REBUILD_PLAN.md` FIRST — it is the programme, the d
 | Where | What |
 |---|---|
 | `apps/web` | the React app (Vite, JSX — no TypeScript). The lesson engine: `src/lessons/common/`. A lesson will live in `src/lessons/college/<grade>/<theme>/<unit>/<lesson>/` — **SEVEN lessons exist** (3e; `vers-le-brevet-multiples-et-diviseurs` is unit 1's LAST lesson — a rapid revision in 2D, no world, LESSON_V2.md §2bis; `triangles-semblables`, 2026-11-27, world `nile-pyramids`): `decomposer-en-facteurs-premiers`, `trouver-le-pgcd`, `fraction-irreductible` and `multiples-et-diviseurs-communs` (`nombres_calculs/multiples-et-diviseurs/`, world `divisor-isles`; the unit's four lessons are complete, so its summary page exists), `thales-configuration-papillon` and `triangles-semblables` (`espace_geometrie/thales-et-triangles-semblables/`, world `nile-pyramids` — its code was one with Algeria; since 2026-11-27 France adds pieces of its own, the owner's decision) |
+| `apps/web/src/lessons/legacy/` | the 81 LEGACY lessons (≈ 300,000 lines): old chapters of the old site copied verbatim (`college/`, `common/`), their `seams/` and route builder — never edit their old code; port with `scripts/legacy/port-lesson.mjs`, retire with `retire-lesson.mjs` (it prints the server steps), smoke-walk with `apps/web/e2e/legacy-smoke.mjs` (`docs/architecture/LEGACY_LESSONS.md`) |
 | `packages/core` | pure logic: the curriculum (`curriculum/fr/`: catalogue, programme, learning net, school calendar), number formats, progress, the practice evaluator |
 | `apps/api` | the Laravel API. Tests: `cd apps/api && php8.4 artisan test` (in-memory SQLite) |
 | `content/` | exercise banks, class tests, thinking-lab challenges — all EMPTY today |
@@ -19,7 +20,10 @@ rebuild: read `docs/FRANCE_REBUILD_PLAN.md` FIRST — it is the programme, the d
   started turning it into the French product. Commit `049380e` holds that import whole: `git show 049380e:<path>`
   reads any Algerian file that was since deleted.
 - **Done**: every Algerian lesson, exercise bank, class test, textbook source and the three legacy lesson systems are
-  deleted; the tree is the lesson ENGINE and the SHELL around it; the official French texts are filed; **the net of
+  deleted; the tree is the lesson ENGINE and the SHELL around it — EXCEPT the old French site's collège chapters, which
+  come back VERBATIM and frozen as LEGACY lessons, playable inside their unit until v2 lessons replace them (owner,
+  2026-11-30; ALL 81 ported — 6e 24, 5e 16, 4e 19, 3e 22 — so every grade has published lessons; the 82nd old chapter,
+  3e `multiples-diviseurs`, was retired unported — `docs/architecture/LEGACY_LESSONS.md`); the official French texts are filed; **the net of
   the four grades is live** (`packages/core/curriculum/fr/`; none validated by the owner; one review sheet per grade,
   `docs/curriculum/net-<grade>/REVIEW.md`): 3e 13 units, 60 lessons — SEVEN built and `available` —, 170 learning
   points, 55 items; 4e (2026-11-30) 13 units, 71 lessons, 208 points, 79 items; 5e (2026-11-30) 13 units, 77 lessons,

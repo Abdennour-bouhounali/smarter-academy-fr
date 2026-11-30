@@ -145,6 +145,18 @@ for (const lessonDir of findLessonDirs(lessonsRoot)) {
     errors.push(`${rel}: lesson '${indexKey}' not found in coursesData.js`);
     continue;
   }
+  // A LEGACY lesson (an old chapter of the old site, run as it was until v2 lessons replace it —
+  // docs/architecture/LEGACY_LESSONS.md) lives under lessons/legacy/ and is `kind: 'legacy'` in the catalogue (the legacy
+  // catalogue, never the net). Its code is frozen: the rules that judge how a lesson is AUTHORED today and that its old
+  // config cannot meet are skipped by kind — the progressive knowledge map (KNOWLEDGE_MAP.md A.9/A.13: it runs its old
+  // map), the `kind` / `unit` fields of the config (the legacy catalogue owns them) — and a boss question with several
+  // role-less points is a warning (the item registry refuses it: its evidence is not recorded). Every other rule
+  // applies: catalogue membership, modules, stages, learning-point wiring, the boss's « Revoir le module N », the
+  // assessment metadata, the answer keys and the coverage of its points.
+  const legacyLesson = rel.startsWith('apps/web/src/lessons/legacy/');
+  if (legacyLesson !== (catalogEntry.kind === 'legacy')) {
+    errors.push(`${rel}: ${legacyLesson ? 'under lessons/legacy/ but' : 'outside lessons/legacy/ but'} the catalogue says kind '${catalogEntry.kind}'`);
+  }
 
   // ── Knowledge-dependency metadata ─────────────────────────────────────────
   // `priorKnowledge` lists the concept ids a lesson assumes (and its Module 0
@@ -167,7 +179,9 @@ for (const lessonDir of findLessonDirs(lessonsRoot)) {
   // connaissances »). It needs no root knowledge.jsx / knowledgeGraph.js — they were the module lessons' map.
   const v2Lesson = isV2Lesson(lessonDir);
   const packKnowledge = v2Lesson ? packKnowledgePath(lessonDir) : null;
-  if (knowledgeMap && v2Lesson) {
+  if (legacyLesson) {
+    // its old, non-progressive knowledge map runs as it was (see above)
+  } else if (knowledgeMap && v2Lesson) {
     if (knowledgeMapMode !== 'progressive') {
       errors.push(`${configPath}: knowledgeMap: true requires knowledgeMapMode: 'progressive' (got ${JSON.stringify(knowledgeMapMode)}) — docs/architecture/KNOWLEDGE_MAP.md A.13`);
     }
@@ -191,13 +205,13 @@ for (const lessonDir of findLessonDirs(lessonsRoot)) {
   }
 
   // ── Nature de la leçon et rattachement à l'unité (phase 8) ─────────────────
-  if (!LESSON_KINDS.includes(kind)) {
+  if (!legacyLesson && !LESSON_KINDS.includes(kind)) {
     errors.push(`${configPath}: kind must be one of ${LESSON_KINDS.join('/')} (got ${JSON.stringify(kind)})`);
   }
-  if (catalogEntry.kind !== kind) {
+  if (!legacyLesson && catalogEntry.kind !== kind) {
     errors.push(`${configPath}: kind '${kind}' but the catalogue declares '${catalogEntry.kind}' for '${code}'`);
   }
-  if ((catalogEntry.unitId ?? null) !== (unit ?? null)) {
+  if (!legacyLesson && (catalogEntry.unitId ?? null) !== (unit ?? null)) {
     errors.push(`${configPath}: unit ${JSON.stringify(unit ?? null)} but the catalogue places '${code}' in unit ${JSON.stringify(catalogEntry.unitId ?? null)}`);
   }
 
@@ -540,7 +554,8 @@ for (const lessonDir of findLessonDirs(lessonsRoot)) {
         // vivante ; avertissement pour l'arbre dormant, jamais importé.
         if (q.learningPointIds.length > 1) {
           const dormant = /^apps\/web\/src\/lessons\/(college|lycee)\//.test(relative(repoRoot, q.file));
-          (dormant ? warnings : errors).push(`${where}: several learningPointIds without roles — use assessment.learningPoints: [{code, role: 'primary'}, {code, role: 'secondary'}] (exactly one primary)`);
+          if (legacyLesson) warnings.push(`${where}: several learningPointIds without roles — frozen legacy code: the item registry refuses this question, its boss-final evidence is not recorded`);
+          else (dormant ? warnings : errors).push(`${where}: several learningPointIds without roles — use assessment.learningPoints: [{code, role: 'primary'}, {code, role: 'secondary'}] (exactly one primary)`);
         }
       }
 
@@ -570,7 +585,10 @@ for (const lessonDir of findLessonDirs(lessonsRoot)) {
         // leçon vivante ; un avertissement pour l'arbre dormant (college/,
         // lycee/), qui n'est ni monté ni importé.
         const dormant = /^apps\/web\/src\/lessons\/(college|lycee)\//.test(relative(repoRoot, q.file));
-        (dormant ? warnings : errors).push(`${where}: 'correct' must be a numeric literal — the assessment-item registry exports it as the answer key (computed ⇒ evaluation: client)`);
+        // Une leçon HÉRITÉE (legacy) est du code ancien gelé : sa clé calculée ne se corrige pas ; l'item part
+        // `evaluation: client` (docs/architecture/LEGACY_LESSONS.md §7) — un avertissement, par genre.
+        if (legacyLesson) warnings.push(`${where}: 'correct' is computed — frozen legacy code: the item is exported evaluation: client, and its old boss-final payload is refused (422)`);
+        else (dormant ? warnings : errors).push(`${where}: 'correct' must be a numeric literal — the assessment-item registry exports it as the answer key (computed ⇒ evaluation: client)`);
       }
     } else if ((q.learningPointIds !== undefined || q.learningPoints !== undefined) && q.type !== 'assessment') {
       errors.push(`${where}: discovery/practice questions must not carry learning points`);

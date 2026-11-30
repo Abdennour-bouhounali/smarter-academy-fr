@@ -101,7 +101,8 @@ Nothing below a line is fetched until the level above needs it.
 3. **`import.meta.glob` never sweeps `./**`** over lesson content, and is never
    `eager` over lesson content in eager code. Globs are literals: scope them to
    what is active, and guard the literal with a test (`registry.test.js`
-   « build-time glob scope »).
+   « build-time glob scope »). The legacy lessons (old chapters, `LEGACY_LESSONS.md`) have the same
+   literals under their own root, `./legacy/college/<grade>/**/…`, guarded by the same test.
 4. **A lesson's shared wrapper code lives in the lesson runtime**, not in the
    route factory. Route factories are loaded with each lesson but shared by all.
    **No lesson file is imported by eager code**: `App.jsx` reaches lessons only

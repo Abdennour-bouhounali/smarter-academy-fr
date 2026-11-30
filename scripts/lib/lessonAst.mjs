@@ -51,9 +51,13 @@ export function propOf(objectExpression, name) {
   )?.value;
 }
 
-/** The grade directory of a lesson: apps/web/src/lessons/<level>/<grade>/... */
+/**
+ * The grade directory of a lesson: apps/web/src/lessons/<level>/<grade>/... — or, for a LEGACY lesson (an old chapter,
+ * docs/architecture/LEGACY_LESSONS.md), apps/web/src/lessons/legacy/<level>/<grade>/...
+ */
 export function gradeOf(lessonDir) {
-  return relative(lessonsRoot, lessonDir).split('/')[1] ?? null;
+  const parts = relative(lessonsRoot, lessonDir).split('/');
+  return (parts[0] === 'legacy' ? parts[2] : parts[1]) ?? null;
 }
 
 /** Finds every directory under apps/web/src/lessons containing a lesson.config.js. */

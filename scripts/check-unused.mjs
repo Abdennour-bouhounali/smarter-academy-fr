@@ -143,7 +143,12 @@ const consumerFiles = [
 ];
 const allFiles = [...new Set([...analysedFiles, ...consumerFiles])];
 const known = new Set(allFiles);
-const inAnalysed = (file) => ANALYSED.some((dir) => file.startsWith(abs(dir) + path.sep));
+// FROZEN: the LEGACY lessons (owner, 2026-11-30: « keep the old code of the lesson, when i create a new version of the
+// lesson as game v2 we replace it » — docs/architecture/LEGACY_LESSONS.md). Their files are read as CONSUMERS (what they
+// import from the tree counts as used) but their own exports are not judged: old code copied whole, and its seams
+// mirror the old modules' surface; the root goes with the last legacy lesson.
+const FROZEN = abs('apps/web/src/lessons/legacy') + path.sep;
+const inAnalysed = (file) => ANALYSED.some((dir) => file.startsWith(abs(dir) + path.sep)) && !file.startsWith(FROZEN);
 
 // ───────────────────────────── resolving an import ─────────────────────────────
 

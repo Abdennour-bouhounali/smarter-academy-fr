@@ -16,6 +16,11 @@ export const CONFIG_LOADERS = import.meta.glob(
     './college/5e/**/lesson.config.js',
     './college/4e/**/lesson.config.js',
     './college/3e/**/lesson.config.js',
+    // LEGACY lessons (old chapters, docs/architecture/LEGACY_LESSONS.md): the same literals under their own root.
+    './legacy/college/6e/**/lesson.config.js',
+    './legacy/college/5e/**/lesson.config.js',
+    './legacy/college/4e/**/lesson.config.js',
+    './legacy/college/3e/**/lesson.config.js',
   ],
   { import: 'LESSON_CONFIG' },
 );
@@ -26,6 +31,11 @@ export const ROUTES_LOADERS = import.meta.glob(
     './college/5e/**/routes.jsx',
     './college/4e/**/routes.jsx',
     './college/3e/**/routes.jsx',
+    // LEGACY lessons (old chapters, docs/architecture/LEGACY_LESSONS.md): the same literals under their own root.
+    './legacy/college/6e/**/routes.jsx',
+    './legacy/college/5e/**/routes.jsx',
+    './legacy/college/4e/**/routes.jsx',
+    './legacy/college/3e/**/routes.jsx',
   ],
   { import: 'default' },
 );
