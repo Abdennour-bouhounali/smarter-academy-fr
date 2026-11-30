@@ -17,7 +17,9 @@ import { buildProgressionTree } from '../features/progression/buildProgressionTr
 import { applyProgressionView, DEFAULT_VIEW } from '../features/progression/progressionView';
 
 // The 3e catalogue: 13 units; the lessons its file marks `available` are PUBLISHED (the first, 2026-11-23:
-// `decomposer-en-facteurs-premiers`), every other one ANNOUNCED (`coming_soon`) and not built. 6e–4e: no lesson at all.
+// `decomposer-en-facteurs-premiers`), every other one ANNOUNCED (`coming_soon`) and not built. 4e, 5e and 6e (since
+// 2026-11-30): their whole year announced, nothing published yet. No grade is left without lessons: the « no lesson yet »
+// notice is checked on its own component below.
 // PUBLISHED is read from the catalogue's own file, so the screens below are checked against it as lessons are published.
 const PUBLISHED = lessons3e.lessons.filter((l) => l.status === 'available').map((l) => l.code);
 const FIRST = 'decomposer-en-facteurs-premiers';
@@ -50,7 +52,7 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
       expect(l.status, l.id).toBe(published ? 'available' : 'coming_soon');
       expect(getLessonPath(l.id), l.id).toBe(published ? l.path : null);
     }
-    for (const id of ['6e', '5e', '4e']) expect(grades.find((g) => g.id === id).chapters).toEqual([]);
+    for (const id of ['6e', '5e', '4e']) expect(grades.find((g) => g.id === id).chapters.length, id).toBeGreaterThan(0);
   });
 
   it.each([
@@ -89,9 +91,13 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
     for (const l of lessons) expect(html).not.toContain(`href="${l.path}"`);
   });
 
-  it.each(['6e', '5e', '4e'])('lessons page of a %s student: « no lesson yet »', (grade) => {
+  it.each(['6e', '5e', '4e'])('lessons page of a %s student: the units of the announced year, not « no lesson yet », no lesson link', (grade) => {
+    const g = grades.find((x) => x.id === grade);
     const html = render(<MesCours />, '/espace/cours', { role: 'student', grade });
-    expect(html).toContain('data-no-lesson-yet');
+    expect(html).not.toContain('data-no-lesson-yet');
+    expect(g.chapters.flatMap((c) => c.units).length).toBeGreaterThan(0);
+    for (const unit of g.chapters.flatMap((c) => c.units)) expect(html, unit.id).toContain(`data-unit-group="${unit.id}"`);
+    for (const l of g.chapters.flatMap((c) => c.lessons)) expect(html).not.toContain(`href="${l.path}"`);
   });
 
   it('the announced notice leads to the lessons page; the empty one says « no lesson yet »', () => {
@@ -111,7 +117,7 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
     for (const g of groups) expect(g.comingSoon, g.id).toBe(g.lessonCount + (g.hasSynthesis ? 1 : 0));
   });
 
-  it('class session cards: a stub prerequisite is the competence itself, with no lesson and no link; a published one links', () => {
+  it('class session cards: an announced earlier lesson has its code and no link; a published one links', () => {
     for (const l of lessons) {
       for (const card of earlierLessons(l.id)) {
         expect(card.title, l.id).toBeTruthy();
@@ -120,25 +126,32 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
     }
     // the PGCD lesson's first card is the published decomposition lesson, with its link
     expect(earlierLessons('trouver-le-pgcd').find((c) => c.code === FIRST)?.path).toBe(getLessonPath(FIRST));
-    const cards = earlierLessons('racine-carree-en-probleme');
-    expect(cards.length).toBeGreaterThan(0);
-    expect(cards.every((c) => c.code === null)).toBe(true);
+    // `histogramme` reached 5e stubs until 2026-11-30 (no code, no link); it now reaches the 5e lesson that teaches them
+    // and a 4e lesson, both announced but not built (a code, no link). No card is lessonless any more.
+    const cards = earlierLessons('histogramme');
+    expect(cards.filter((c) => c.code === null)).toEqual([]);
+    expect(cards.find((c) => c.code === 'lire-et-representer-des-donnees')).toMatchObject({ path: null });
+    expect(cards.find((c) => c.code === 'mediane-d-une-serie')).toMatchObject({ path: null });
   });
 
-  it('progress page of a 3e student: neither « lessons announced » nor « no lesson yet » (one is published); of a 6e student: « no lesson yet »', () => {
+  it('progress page of a 3e student: neither « lessons announced » nor « no lesson yet » (one is published); of a 6e student: « lessons announced »', () => {
     const html3 = render(<Progression />, '/espace/progression', { role: 'student', grade: '3e' });
     expect(html3).not.toContain('data-lessons-announced');
     expect(html3).not.toContain('data-no-lesson-yet');
     const html6 = render(<Progression />, '/espace/progression', { role: 'student', grade: '6e' });
-    expect(html6).toContain('data-no-lesson-yet');
-    expect(html6).not.toContain('data-lessons-announced');
+    expect(html6).toContain('data-lessons-announced');
+    expect(html6).not.toContain('data-no-lesson-yet');
   });
 
-  it('home of a 3e student: no « lessons announced » notice any more (one is published); of a 4e student: « no lesson yet »', () => {
+  it('home of a 3e student: no « lessons announced » notice any more (one is published); of a 4e, 5e or 6e student: « lessons announced »', () => {
     const html3 = render(<StudentHome />, '/espace', { role: 'student', grade: '3e' });
     expect(html3).not.toContain('data-lessons-announced');
     expect(html3).not.toContain('data-no-lesson-yet');
-    expect(render(<StudentHome />, '/espace', { role: 'student', grade: '4e' })).toContain('data-no-lesson-yet');
+    for (const grade of ['4e', '5e', '6e']) {
+      const html = render(<StudentHome />, '/espace', { role: 'student', grade });
+      expect(html, grade).toContain('data-lessons-announced');
+      expect(html, grade).not.toContain('data-no-lesson-yet');
+    }
   });
 
   it('a teacher’s catalogue opens on 3e (the grade whose lessons are announced) and shows its units', () => {
@@ -147,11 +160,14 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
     for (const l of lessons) expect(html).not.toContain(`href="${l.path}"`);
   });
 
-  it('the /courses page of 3e shows its units; of 5e, « no lesson yet »', () => {
+  it('the /courses page of 3e shows its units; of 5e, its announced units (not « no lesson yet »)', () => {
     const html3 = render(<Courses />, '/courses?level=college&grade=3e', { role: 'student', grade: '3e' });
     expect(html3).not.toContain('data-no-lesson-yet');
     for (const unit of units) expect(html3, unit.id).toContain(`data-unit-group="${unit.id}"`);
     for (const l of lessons) expect(html3).not.toContain(`href="${l.path}"`);
-    expect(render(<Courses />, '/courses?level=college&grade=5e', { role: 'student', grade: '5e' })).toContain('data-no-lesson-yet');
+    const html5 = render(<Courses />, '/courses?level=college&grade=5e', { role: 'student', grade: '5e' });
+    expect(html5).not.toContain('data-no-lesson-yet');
+    const g5 = grades.find((g) => g.id === '5e');
+    for (const unit of g5.chapters.flatMap((c) => c.units)) expect(html5, unit.id).toContain(`data-unit-group="${unit.id}"`);
   });
 });

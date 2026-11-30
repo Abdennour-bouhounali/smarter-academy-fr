@@ -23,12 +23,14 @@ import { createLearningNet, WEIGHTS, weightOf } from './learningNet.js';
  *  - la règle anti-doublon est lisible : un item qui prolonge ou répète un
  *    item antérieur le DIT, avec sa valeur ajoutée.
  *
- * The delivered net is the 3e net (55 items taught in 3e, 53 stubs of 4e / 5e / 6e, the lessons the catalogue publishes `available`): every
- * invariant runs on it AND on the small neutral net below, so that each rule is seen to hold — and to bite.
+ * The delivered net is the net of the four grades (since 2026-11-30: 107 items taught in 6e, 99 in 5e, 79 in 4e, 55 in
+ * 3e, no stub, the lessons the catalogue publishes `available`): every invariant runs on it AND on the small neutral net
+ * below, so that each rule is seen to hold — and to bite.
  *
  * STUBS: an item `stub: true` is a real prerequisite whose grade has no lesson yet. It has no home lesson; its grade
- * has no lesson at all (the day 4e gets lessons, its stubs must become full items — the test fails until then); a
- * link may start from a stub, never end on one.
+ * has no lesson at all (the day a grade gets lessons, its stubs must become full items — 4e's did on 2026-11-30, then
+ * the 5e and 6e ones); a link may start from a stub, never end on one. The delivered net has none left: the stub
+ * behaviour is tested on the fixture.
  */
 
 // ── A neutral fixture: three grades (the first one, CM2, made of stubs only), nine items ────
@@ -260,11 +262,22 @@ describe.each([
     });
 
     it('n’envoie jamais une leçon vers elle-même, et groupe du plus ancien au plus récent', () => {
+      // « Oldest » = the order of the curriculum: grade, then the home lesson's place in its year (a stub group heads its
+      // grade); inside a group, the programme order. (Until 2026-11-30 the item ranks, read across the groups, were
+      // asserted sorted; once 6e and 5e went live a home lesson can hold items whose ranks surround another one's.)
+      const pos = new Map(N.LESSONS.map((x, k) => [x.code, k]));
+      const gradeIndex = (g) => GRADES.indexOf(g.lesson?.grade ?? g.noLessonInGrade ?? N.getItem(g.items[0].id).grade);
       for (const l of N.LESSONS) {
         const groups = N.reviewLinksForLesson(l.code);
         for (const g of groups) expect(g.lesson?.code).not.toBe(l.code);
-        const ranks = groups.flatMap((g) => g.items.map((i) => N.itemRank(i.id)));
-        expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+        const places = groups.map((g) => [gradeIndex(g), g.lesson ? pos.get(g.lesson.code) : -1]);
+        const sorted = [...places].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        expect(places, l.code).toEqual(sorted);
+        expect(new Set(places.map((p) => p.join(':'))).size, l.code).toBe(places.length);
+        for (const g of groups) {
+          const ranks = g.items.map((i) => N.itemRank(i.id));
+          expect(ranks, l.code).toEqual([...ranks].sort((a, b) => a - b));
+        }
       }
     });
 
@@ -347,76 +360,69 @@ describe.each([
   });
 });
 
-describe('the delivered net (3e)', () => {
-  it('holds the 3e net: 55 items taught in 3e, 53 stubs of the earlier grades, 60 lessons in 13 units (those of the catalogue published)', () => {
+describe('the delivered net (6e, 5e, 4e, 3e)', () => {
+  it('holds the four grades: 107 + 99 + 79 + 55 items, no stub, 82 + 77 + 71 + 60 lessons in 16 + 13 + 13 + 13 units (those of the catalogue published)', () => {
     expect(net).toMatchObject({ version: 1 });
     expect(typeof net.builtOn).toBe('string');
     expect(Object.keys(net.linkTypes)).toEqual(['requires', 'extends', 'consolidates']);
     expect(programme).toMatchObject({ level: 'college', verified: false });
     expect(delivered.GRADES.map((g) => g.id)).toEqual(['6e', '5e', '4e', '3e']);
     const count = (f) => delivered.ITEMS.filter(f).length;
-    expect(count((i) => i.grade === '3e' && !i.stub)).toBe(55);
-    expect(count((i) => i.stub)).toBe(53);
-    expect(delivered.ITEMS).toHaveLength(108);
-    expect(delivered.THREADS).toHaveLength(17);
-    expect(delivered.LINKS).toHaveLength(113);
-    expect(delivered.UNITS).toHaveLength(13);
-    expect(delivered.LESSONS).toHaveLength(60);
-    expect(delivered.LESSONS.every((l) => l.grade === '3e')).toBe(true);
+    expect(count((i) => i.grade === '6e')).toBe(107);
+    expect(count((i) => i.grade === '5e')).toBe(99);
+    expect(count((i) => i.grade === '4e')).toBe(79);
+    expect(count((i) => i.grade === '3e')).toBe(55);
+    expect(count((i) => i.stub)).toBe(0);
+    expect(delivered.ITEMS).toHaveLength(340);
+    expect(delivered.THREADS).toHaveLength(23);
+    expect(delivered.LINKS).toHaveLength(598);
+    expect(delivered.UNITS).toHaveLength(55);
+    expect(['6e', '5e', '4e', '3e'].map((g) => delivered.UNITS.filter((u) => u.grade === g).length)).toEqual([16, 13, 13, 13]);
+    expect(delivered.LESSONS).toHaveLength(290);
+    expect(['6e', '5e', '4e', '3e'].map((g) => delivered.LESSONS.filter((l) => l.grade === g).length)).toEqual([82, 77, 71, 60]);
     // the net publishes exactly the lessons the catalogue marks `available` (the first, 2026-11-23:
     // `decomposer-en-facteurs-premiers`); every other one is planned
-    const published = lessons3e.lessons.filter((l) => l.status === 'available').map((l) => l.code);
+    const published = [...lessons6e.lessons, ...lessons5e.lessons, ...lessons4e.lessons, ...lessons3e.lessons]
+      .filter((l) => l.status === 'available')
+      .map((l) => l.code);
     expect(published).toContain('decomposer-en-facteurs-premiers');
     expect(delivered.LESSONS.filter((l) => l.status === 'available').map((l) => l.code).sort()).toEqual(
       [...published].sort(),
     );
-    expect(delivered.LESSONS.filter((l) => l.status === 'planned')).toHaveLength(60 - published.length);
+    expect(delivered.LESSONS.filter((l) => l.status === 'planned')).toHaveLength(290 - published.length);
     expect(delivered.WEIGHTED_GRADES).toEqual(['3e']);
   });
 
-  it('never loads a horizon-2028 item', () => {
+  it('never loads a horizon item (2027 or 2028)', () => {
     expect(delivered.ITEMS.filter((i) => i.horizon || /\.x\d+$/.test(i.id)).map((i) => i.id)).toEqual([]);
   });
 
   it('answers an unknown id with an empty result, never a crash', () => {
-    expect(delivered.getItem('6e.m1.r01')).toBeNull();
+    expect(delivered.getItem('6e.m9.r99')).toBeNull();
     expect(delivered.getLesson('nimporte')).toBeNull();
-    expect(delivered.homeLessonOf('6e.m1.r01')).toBeNull();
+    expect(delivered.homeLessonOf('6e.m9.r99')).toBeNull();
     expect(delivered.reviewLinksForLesson('nimporte')).toEqual([]);
     expect(delivered.toolsForLesson('nimporte')).toEqual([]);
     expect(delivered.forwardLinksForLesson('nimporte')).toEqual([]);
     expect(delivered.noRebuildForLesson('nimporte')).toEqual([]);
     expect(delivered.earlierYearReviewFor({ learningPointCode: '6e_nimporte_P1' })).toEqual([]);
-    expect(delivered.itemRank('6e.m1.r01')).toBe(Infinity);
+    expect(delivered.itemRank('6e.m9.r99')).toBe(Infinity);
   });
 
-  it('answers a stub with the item itself and « no lesson yet in its grade », in every function', () => {
-    const stub = '4e.m1.r01';
-    expect(delivered.isStub(stub)).toBe(true);
-    expect(delivered.homeLessonOf(stub)).toBeNull();
-    expect(delivered.lessonsOf(stub)).toEqual([]);
-    // 3e.m1.r01 (calculer-avec-des-fractions) consolidates 4e.m1.r01.
-    const groups = delivered.reviewLinksForLesson('calculer-avec-des-fractions');
-    const stubGroup = groups.find((g) => g.items.some((i) => i.id === stub));
-    expect(stubGroup).toMatchObject({ lesson: null, noLessonInGrade: '4e' });
-    expect(stubGroup.items.find((i) => i.id === stub)).toMatchObject({ grade: '4e', stub: true, via: 'consolidates' });
-    const tool = delivered.toolsForLesson('calculer-avec-des-fractions', { max: 99 }).find((t) => t.id === stub);
-    expect(tool).toMatchObject({ lesson: null, noLessonInGrade: '4e', stub: true });
-    expect(tool.text.length).toBeGreaterThan(5);
-    const noRebuild = delivered.noRebuildForLesson('calculer-avec-des-fractions').find((r) => r.base.id === stub);
-    expect(noRebuild).toMatchObject({ baseLesson: null, baseNoLessonInGrade: '4e', type: 'consolidates' });
-    const earlier = delivered.earlierYearReviewFor({ learningPointCode: '3e_calculer-avec-des-fractions_P1' });
-    expect(earlier.some((g) => g.noLessonInGrade === '4e' && g.lesson === null)).toBe(true);
-    // A stub is never the end of a link, so no forward link ever names it.
-    for (const l of delivered.LESSONS) {
-      for (const g of delivered.forwardLinksForLesson(l.code)) for (const i of g.items) expect(i.stub, `${l.code} → ${i.id}`).toBe(false);
+  it('has no stub left since 2026-11-30: every former stub is a full item with a home lesson in its own grade', () => {
+    // The stub behaviour is tested on the fixture (« stubs — what the resolver gives »); here, its absence.
+    const former = ['6e.m3.r01', '5e.m1.r01', '5e.m2.r01', '5e.m2.r02', '5e.m2.r03', '5e.m2.r04', '5e.m3.r01', '5e.m4.r01', '5e.m4.r02', '5e.m4.r03'];
+    for (const id of former) {
+      expect(delivered.isStub(id), id).toBe(false);
+      expect(delivered.homeLessonOf(id)?.grade, id).toBe(id.slice(0, 2));
     }
-  });
-
-  it('groups the stubs of one grade together, never one group per item', () => {
+    // 3e.m2.r02 (histogramme) extends 5e.m2.r03, which now sends the student to its 5e lesson.
+    const group = delivered.reviewLinksForLesson('histogramme').find((g) => g.items.some((i) => i.id === '5e.m2.r03'));
+    expect(group).toMatchObject({ lesson: { code: 'lire-et-representer-des-donnees', grade: '5e', status: 'planned' } });
+    expect(group.noLessonInGrade).toBeUndefined();
     for (const l of delivered.LESSONS) {
-      const grades = delivered.reviewLinksForLesson(l.code).filter((g) => g.noLessonInGrade).map((g) => g.noLessonInGrade);
-      expect(new Set(grades).size, l.code).toBe(grades.length);
+      expect(delivered.reviewLinksForLesson(l.code).filter((g) => g.noLessonInGrade).map((g) => g.noLessonInGrade), l.code).toEqual([]);
+      expect(delivered.toolsForLesson(l.code, { max: 99 }).filter((t) => t.stub || t.noLessonInGrade).map((t) => t.id), l.code).toEqual([]);
     }
   });
 
@@ -428,16 +434,51 @@ describe('the delivered net (3e)', () => {
       .map(([k, a, b]) => `${k.from} (${a.code}) → ${k.to} (${b.code})`);
     expect(forward).toEqual([]);
   });
+
+  it.each(['6e', '5e', '4e'])('keeps every %s lesson in the year order: no prerequisite whose home lesson comes later in its grade', (grade) => {
+    // The 4e catalogue was cut so too (2026-11-30), and the 6e and 5e ones: the rule above, read for one grade alone,
+    // and seen to apply to its lessons.
+    const pos = new Map(delivered.LESSONS.map((l, k) => [l.code, k]));
+    const within = delivered.LINKS.map((k) => [k, delivered.homeLessonOf(k.from), delivered.homeLessonOf(k.to)])
+      .filter(([, a, b]) => a && b && a.grade === grade && b.grade === grade);
+    expect(within.length).toBeGreaterThan(50);
+    expect(within.filter(([, a, b]) => pos.get(a.code) > pos.get(b.code)).map(([k, a, b]) => `${k.from} (${a.code}) → ${k.to} (${b.code})`)).toEqual([]);
+  });
+
+  it.each(['6e', '5e', '4e'])('weighs every link into a %s item (core / support), although the grade is not a weighted grade yet', (grade) => {
+    // 6e cannot be weighted (no earlier grade gives its items a core prerequisite). 4e and 5e stay out of WEIGHTED_GRADES
+    // while some of their items have no core prerequisite (2026-11-30: 4e.m3.r06, 4e.m4.r07, 4e.m4.r09, 4e.m4.r10,
+    // 4e.m5.r01; 5e.m1.r04, 5e.m2.r16, 5e.m4.r18) — none is invented to get there.
+    const into = delivered.LINKS.filter((k) => delivered.getItem(k.to).grade === grade);
+    expect(into.length).toBeGreaterThan(0);
+    for (const k of into) expect(WEIGHTS, `${k.from} → ${k.to}`).toContain(weightOf(k));
+    expect(delivered.WEIGHTED_GRADES).not.toContain(grade);
+  });
 });
 
 describe('the official items — sources (delivered)', () => {
-  const ORIGINS = ['programme-2020', 'reperes-2019', 'attendus-2019', 'reperes-c3-2019', 'programme-2026'];
+  const ORIGINS = ['programme-2020', 'reperes-2019', 'attendus-2019', 'reperes-c3-2019', 'programme-2026', 'programme-c3-2025'];
   it('names the document and the PDF page of every item, still unverified', () => {
     for (const i of delivered.ITEMS) {
       expect(ORIGINS, i.id).toContain(i.origin);
       expect(Object.keys(programme.sources), i.id).toContain(i.origin);
       expect(Number.isInteger(i.page), i.id).toBe(true);
       expect(i.verified, i.id).toBe(false);
+    }
+  });
+  it('registers every source with its title, reference, PDF and extracted text', () => {
+    for (const key of ['programme-2020', 'reperes-2019', 'reperes-c3-2019', 'programme-2026', 'programme-c3-2025']) {
+      const s = programme.sources[key];
+      expect(s.title?.length, key).toBeGreaterThan(10);
+      expect(s.reference?.length, key).toBeGreaterThan(5);
+      expect(s.path, key).toMatch(/^docs\/curriculum\/officiel\/.+\.pdf$/);
+      expect(s.text, key).toMatch(/^docs\/curriculum\/officiel\/_txt\/.+\.txt$/);
+    }
+  });
+  it('keeps no stub field on any item (no stub is left)', () => {
+    for (const i of delivered.ITEMS) {
+      expect(i.stub, i.id).toBeUndefined();
+      expect(i.cohortNote, i.id).toBeUndefined();
     }
   });
   it('says, for each 3e item, how the 2026 programme treats it', () => {
@@ -448,6 +489,35 @@ describe('the official items — sources (delivered)', () => {
   });
   it('has the five 3e segments, one per thème', () => {
     for (let m = 1; m <= 5; m += 1) expect(delivered.getSegment(`3e.m${m}`), `3e.m${m}`).not.toBeNull();
+  });
+  it('says, for each 4e item, how the 2026 programme (in force in 4e from 2027-2028) treats it', () => {
+    const items4e = delivered.ITEMS.filter((x) => x.grade === '4e');
+    expect(items4e).toHaveLength(79);
+    for (const i of items4e) {
+      expect(['kept', 'changed', 'moved', 'absent'], i.id).toContain(i.in2026);
+      expect(i.in2026Note?.length, i.id).toBeGreaterThan(10);
+      expect(i.stub, i.id).toBeUndefined();
+      expect(i.cohortNote, i.id).toBeUndefined();
+    }
+  });
+  it.each([
+    ['6e', 'programme-c3-2025', 107],
+    ['5e', 'programme-2026', 99],
+  ])('quotes every %s item from its text in force (%s), with the heading it is printed under and its kind', (grade, origin, n) => {
+    const items = delivered.ITEMS.filter((x) => x.grade === grade);
+    expect(items).toHaveLength(n);
+    for (const i of items) {
+      expect(i.origin, i.id).toBe(origin);
+      expect(i.heading?.length, i.id).toBeGreaterThan(5);
+      expect(['objectif', 'automatisme', 'cadrage'], i.id).toContain(i.kind);
+      for (const f of ['cm2Base', 'replacesStub', 'stubNote']) expect(f in i, `${i.id}: ${f}`).toBe(false);
+    }
+  });
+  it.each(['6e', '5e', '4e'])('has the five %s segments, one per thème, each sourced for a full grade', (grade) => {
+    for (let m = 1; m <= 5; m += 1) {
+      expect(delivered.getSegment(`${grade}.m${m}`), `${grade}.m${m}`).not.toBeNull();
+      expect(delivered.getSegment(`${grade}.m${m}`).source, `${grade}.m${m}`).not.toMatch(/stub/i);
+    }
   });
 });
 
@@ -576,5 +646,26 @@ describe('stubs — what the resolver gives (fixture)', () => {
   it('never names a stub as a later use', () => {
     expect(fixture.forwardLinksForLesson('c5')).toEqual([]);
     expect(fixture.coreDependentsOf('cm2.m1.r01')).toEqual(['5e.m1.r03']);
+  });
+
+  it('groups the stubs of one grade together, never one group per item', () => {
+    // (Run on the delivered net until 2026-11-30, when its last stubs became full items.) A second CM2 stub under c5.
+    const twoStubs = createLearningNet({
+      ...fixtureData,
+      programme: { ...FIXTURE_PROGRAMME, items: [...FIXTURE_PROGRAMME.items, item('cm2.m1.r02', { stub: true })] },
+      net: {
+        ...FIXTURE_NET,
+        threads: FIXTURE_NET.threads.map((t) => (t.id === 'fil-c' ? { ...t, items: ['cm2.m1.r01', 'cm2.m1.r02', '5e.m1.r03'] } : t)),
+        links: [...FIXTURE_NET.links, { from: 'cm2.m1.r02', to: '5e.m1.r03', type: 'requires', weight: 'support', weightNote: SUPPORT_NOTE }],
+      },
+    });
+    expect(stubViolations(twoStubs)).toEqual([]);
+    expect(twoStubs.reviewLinksForLesson('c5').map((g) => [g.lesson, g.noLessonInGrade, g.items.map((i) => i.id)])).toEqual([
+      [null, 'cm2', ['cm2.m1.r01', 'cm2.m1.r02']],
+    ]);
+    for (const l of twoStubs.LESSONS) {
+      const grades = twoStubs.reviewLinksForLesson(l.code).filter((g) => g.noLessonInGrade).map((g) => g.noLessonInGrade);
+      expect(new Set(grades).size, l.code).toBe(grades.length);
+    }
   });
 });

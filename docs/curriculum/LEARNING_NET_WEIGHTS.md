@@ -9,7 +9,7 @@ order a launch would measure it: at most four are measured, the others are liste
 - **core** — a student cannot pass the exercises of the lesson while failing this one. It can be NAMED as the cause of a difficulty, and a success on the lesson lets us deduce it « looks solid ».
 - **support** — it helps, explains or serves a proof, but the lesson can be passed without it. The reason is written. Nothing is deduced through it.
 
-Classified links: **113** (74 core, 39 support). Classified grades: 3e.
+Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 
 ## Multiples et diviseurs
 
@@ -17,21 +17,21 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il décompose un nombre entier en produit de facteurs premiers. (`4e.m1.r06`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il décompose un nombre entier en produit de facteurs premiers. (`4e.m1.r06`) | Casser un entier en facteurs premiers — Quatrième _(not published)_ |  |
 
 ### Trouver le PGCD de deux nombres — `trouver-le-pgcd`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Il décompose un nombre entier en produit de facteurs premiers (à la main, à l’aide d’un tableur ou d’un logiciel de programmation). (`3e.m1.r05`) | Décomposer un nombre en facteurs premiers — Troisième |  |
-| 2 | **core** | Il modélise et résout des problèmes simples mettant en jeu les notions de divisibilité et de nombre premier. (`4e.m1.r08`) | _no lesson yet in 4e_ |  |
+| 2 | **core** | Il modélise et résout des problèmes simples mettant en jeu les notions de divisibilité et de nombre premier. (`4e.m1.r08`) | Partager en paquets identiques — Quatrième _(not published)_ |  |
 
 ### Rendre une fraction irréductible — `fraction-irreductible`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Il décompose un nombre entier en produit de facteurs premiers (à la main, à l’aide d’un tableur ou d’un logiciel de programmation). (`3e.m1.r05`) | Décomposer un nombre en facteurs premiers — Troisième |  |
-| 2 | **core** | Il utilise les nombres premiers inférieurs à 100 pour : reconnaître et produire des fractions égales ; simplifier des fractions. (`4e.m1.r07`) | _no lesson yet in 4e_ |  |
+| 2 | **core** | Il utilise les nombres premiers inférieurs à 100 pour : reconnaître et produire des fractions égales ; simplifier des fractions. (`4e.m1.r07`) | Fractions égales et simplification — Quatrième _(not published)_ |  |
 | 3 | support | Il modélise et résout des problèmes mettant en jeu la divisibilité (engrenages, conjonction de phénomènes…). (`3e.m1.r07`) | Trouver le PGCD de deux nombres — Troisième | Dividing once by the PGCD (taught with 3e.m1.r07 by the owner’s decision) is one of the two methods; simplifying the common prime factors makes a fraction irreducible without it. |
 
 ### Engrenages et rendez-vous : quand deux rythmes se retrouvent — `multiples-et-diviseurs-communs`
@@ -39,7 +39,7 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Il décompose un nombre entier en produit de facteurs premiers (à la main, à l’aide d’un tableur ou d’un logiciel de programmation). (`3e.m1.r05`) | Décomposer un nombre en facteurs premiers — Troisième |  |
-| 2 | **core** | Il modélise et résout des problèmes simples mettant en jeu les notions de divisibilité et de nombre premier. (`4e.m1.r08`) | _no lesson yet in 4e_ |  |
+| 2 | **core** | Il modélise et résout des problèmes simples mettant en jeu les notions de divisibilité et de nombre premier. (`4e.m1.r08`) | Partager en paquets identiques — Quatrième _(not published)_ |  |
 
 ## Développer et factoriser
 
@@ -47,15 +47,15 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il utilise la propriété de distributivité simple pour développer un produit, factoriser une somme ou réduire une expression littérale. (`4e.m1.r10`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il utilise la propriété de distributivité simple pour développer un produit, factoriser une somme ou réduire une expression littérale. (`4e.m1.r10`) | Somme ou produit ? La structure d’une expression — Quatrième _(not published)_ |  |
 
 ### Développer un produit de deux sommes — `double-distributivite`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il utilise la propriété de distributivité simple pour développer un produit, factoriser une somme ou réduire une expression littérale. (`4e.m1.r10`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il utilise la propriété de distributivité simple pour développer un produit, factoriser une somme ou réduire une expression littérale. (`4e.m1.r10`) | Somme ou produit ? La structure d’une expression — Quatrième _(not published)_ |  |
 | 2 | support | Il détermine l’opposé d’une expression littérale. (`3e.m1.r09`) | L’opposé d’une expression et les parenthèses — Troisième _(not published)_ | Many expansions carry a minus before a bracket, but simple expansions and factorings succeed without it. |
-| 3 | support | Il identifie la structure d’une expression littérale (somme, produit). (`4e.m1.r09`) | _no lesson yet in 4e_ | Seeing whether an expression is a sum or a product guides the choice to factor, but each expansion can be done without naming it. |
+| 3 | support | Il identifie la structure d’une expression littérale (somme, produit). (`4e.m1.r09`) | Somme ou produit ? La structure d’une expression — Quatrième _(not published)_ | Seeing whether an expression is a sum or a product guides the choice to factor, but each expansion can be done without naming it. |
 
 ### Factoriser une différence de deux carrés — `difference-de-deux-carres`
 
@@ -67,7 +67,7 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il démontre l’équivalence de deux programmes de calcul. (`4e.m1.r11`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il démontre l’équivalence de deux programmes de calcul. (`4e.m1.r11`) | Prouver que deux programmes de calcul sont équivalents — Quatrième _(not published)_ |  |
 | 2 | support | La double distributivité est abordée. Le lien est fait avec la simple distributivité. (`3e.m1.r10`) | Développer un produit de deux sommes — Troisième _(not published)_ | Some 3e proofs need a double expansion, many need only the simple one. |
 
 ## Thalès et triangles semblables
@@ -76,25 +76,25 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il calcule une quatrième proportionnelle par la procédure de son choix. (`4e.m2.r07`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Il résout des problèmes en utilisant la proportionnalité dans le cadre de la géométrie. (`4e.m2.r09`) | _no lesson yet in 4e_ |  |
-| 3 | support | Les cas d’égalité des triangles sont présentés et utilisés pour résoudre des problèmes. (`4e.m4.r03`) | _no lesson yet in 4e_ | The equality cases serve the proof of the angular characterisation, which the student may use without proving it. |
-| 4 | support | La caractérisation angulaire du parallélisme (angles alternes-internes et angles correspondants) est énoncée. (`5e.m4.r02`) | _no lesson yet in 5e_ | Angles and parallels serve the same proof; recognising similar triangles by their sides needs neither. |
+| 1 | **core** | Il calcule une quatrième proportionnelle par la procédure de son choix. (`4e.m2.r07`) | Calculer une quatrième proportionnelle — Quatrième _(not published)_ |  |
+| 2 | **core** | Il résout des problèmes en utilisant la proportionnalité dans le cadre de la géométrie. (`4e.m2.r09`) | Agrandir ou réduire une figure — Quatrième _(not published)_ |  |
+| 3 | support | Les cas d’égalité des triangles sont présentés et utilisés pour résoudre des problèmes. (`4e.m4.r03`) | Reconnaître des triangles égaux — Quatrième _(not published)_ | The equality cases serve the proof of the angular characterisation, which the student may use without proving it. |
+| 4 | support | Caractériser le parallélisme par les angles : angles alternes internes, angles correspondants. (`5e.m4.r02`) | Deux parallèles et une sécante — Cinquième _(not published)_ | Angles and parallels serve the same proof; recognising similar triangles by their sides needs neither. |
 
 ### Thalès dans le papillon — `thales-configuration-papillon`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il résout des problèmes en utilisant la proportionnalité dans le cadre de la géométrie. (`4e.m2.r09`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Le théorème de Thalès et sa réciproque dans la configuration des triangles emboîtés sont énoncés et utilisés (`4e.m4.r04`) | _no lesson yet in 4e_ |  |
-| 3 | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par symétrie centrale. (`5e.m4.r03`) | _no lesson yet in 5e_ | Point symmetry carries the proof of the butterfly case, but the theorem is used without proving it. |
+| 1 | **core** | Il résout des problèmes en utilisant la proportionnalité dans le cadre de la géométrie. (`4e.m2.r09`) | Agrandir ou réduire une figure — Quatrième _(not published)_ |  |
+| 2 | **core** | Le théorème de Thalès et sa réciproque dans la configuration des triangles emboîtés sont énoncés et utilisés (`4e.m4.r04`) | Le théorème de Thalès dans des triangles emboîtés — Quatrième _(not published)_ |  |
+| 3 | support | Définir le demi-tour, ou symétrie centrale. (`5e.m4.r03`) | Du pliage au demi-tour — Cinquième _(not published)_ | Point symmetry carries the proof of the butterfly case, but the theorem is used without proving it. |
 
 ### Prouver que deux droites sont parallèles — `reciproque-de-thales`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Le théorème de Thalès et sa réciproque dans la configuration des triangles emboîtés sont énoncés et utilisés (`4e.m4.r04`) | _no lesson yet in 4e_ |  |
-| 2 | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par symétrie centrale. (`5e.m4.r03`) | _no lesson yet in 5e_ | Point symmetry carries the proof of the butterfly case, but the theorem is used without proving it. |
+| 1 | **core** | Le théorème de Thalès et sa réciproque dans la configuration des triangles emboîtés sont énoncés et utilisés (`4e.m4.r04`) | Le théorème de Thalès dans des triangles emboîtés — Quatrième _(not published)_ |  |
+| 2 | support | Définir le demi-tour, ou symétrie centrale. (`5e.m4.r03`) | Du pliage au demi-tour — Cinquième _(not published)_ | Point symmetry carries the proof of the butterfly case, but the theorem is used without proving it. |
 
 ## Résoudre des équations
 
@@ -102,15 +102,15 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il calcule avec les nombres rationnels : addition, soustraction, multiplication, division. (`4e.m1.r01`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il calcule avec les nombres rationnels : addition, soustraction, multiplication, division. (`4e.m1.r01`) | Comparer et additionner des fractions : le même dénominateur — Quatrième _(not published)_ |  |
 | 2 | support | Il simplifie une fraction pour la rendre irréductible. (`3e.m1.r06`) | Rendre une fraction irréductible — Troisième | The result is expected in irreducible form, but the computation itself can be right without simplifying. |
 
 ### Mettre un problème en équation — `mettre-un-probleme-en-equation`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il introduit une lettre pour désigner une valeur inconnue et met un problème en équation. (`4e.m1.r12`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Il résout algébriquement une équation du premier degré. (`4e.m1.r13`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il introduit une lettre pour désigner une valeur inconnue et met un problème en équation. (`4e.m1.r12`) | Choisir une inconnue et écrire l’équation — Quatrième _(not published)_ |  |
+| 2 | **core** | Il résout algébriquement une équation du premier degré. (`4e.m1.r13`) | Résoudre une équation du premier degré — Quatrième _(not published)_ |  |
 | 3 | support | Il développe (par simple et double distributivités), factorise, réduit des expressions algébriques simples. (`3e.m1.r11`) | Développer un produit de deux sommes — Troisième _(not published)_ | Equations with brackets need an expansion first, but many first-degree equations have none. |
 
 ### Résoudre une équation produit nul — `equation-produit-nul`
@@ -125,7 +125,7 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il connaît la définition de la racine carrée d’un nombre positif. (`4e.m1.r05`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il connaît la définition de la racine carrée d’un nombre positif. (`4e.m1.r05`) | La racine carrée d’un nombre — Quatrième _(not published)_ |  |
 | 2 | support | Annulation d’un produit (démonstration possible par disjonction de cas). (`3e.m1.r14`) | Résoudre une équation produit nul — Troisième _(not published)_ | x² = a can be solved through (x − √a)(x + √a) = 0, but the definition of the square root alone gives both solutions. |
 
 ## La notion de fonction
@@ -134,18 +134,18 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il produit une formule littérale représentant la dépendance de deux grandeurs. (`4e.m2.r10`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Les élèves substituent une valeur numérique à une lettre pour calculer la valeur d’une expression littérale. (`5e.m1.r01`) | _no lesson yet in 5e_ |  |
+| 1 | **core** | Il produit une formule littérale représentant la dépendance de deux grandeurs. (`4e.m2.r10`) | Exprimer une grandeur par une formule — Quatrième _(not published)_ |  |
+| 2 | **core** | Calculer la valeur d’une expression littérale par substitution. (`5e.m1.r01`) | Remplacer la lettre : la valeur d’une expression — Cinquième _(not published)_ |  |
 
 ### Lire une fonction dans un tableau ou sur une courbe — `lire-une-fonction`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Il utilise les notations et le vocabulaire fonctionnels. (`3e.m2.r10`) | Qu’est-ce qu’une fonction ? Image et antécédent — Troisième _(not published)_ |  |
-| 2 | **core** | Il représente la dépendance de deux grandeurs par un graphique. (`4e.m2.r11`) | _no lesson yet in 4e_ |  |
-| 3 | **core** | Il utilise un graphique représentant la dépendance de deux grandeurs pour lire et interpréter différentes valeurs sur l’axe des abscisses ou l’axe des ordonnées. (`4e.m2.r12`) | _no lesson yet in 4e_ |  |
-| 4 | **core** | Les élèves substituent une valeur numérique à une lettre pour calculer la valeur d’une expression littérale. (`5e.m1.r01`) | _no lesson yet in 5e_ |  |
-| 5 _(after the cut)_ | support | Le repérage se fait sur une droite graduée ou dans le plan muni d’un repère orthogonal. (`5e.m4.r01`) | _no lesson yet in 5e_ | Placing points is needed to draw a graph, but a table and an expression can be matched without drawing. |
+| 2 | **core** | Il représente la dépendance de deux grandeurs par un graphique. (`4e.m2.r11`) | Tracer le graphique d’une dépendance — Quatrième _(not published)_ |  |
+| 3 | **core** | Il utilise un graphique représentant la dépendance de deux grandeurs pour lire et interpréter différentes valeurs sur l’axe des abscisses ou l’axe des ordonnées. (`4e.m2.r12`) | Lire un graphique dans les deux sens — Quatrième _(not published)_ |  |
+| 4 | **core** | Calculer la valeur d’une expression littérale par substitution. (`5e.m1.r01`) | Remplacer la lettre : la valeur d’une expression — Cinquième _(not published)_ |  |
+| 5 _(after the cut)_ | support | Sur une droite graduée : […] Dans le plan muni d’un repère orthogonal : […] (`5e.m4.r01`) | Se repérer dans le plan et placer des points — Cinquième _(not published)_ | Placing points is needed to draw a graph, but a table and an expression can be matched without drawing. |
 
 ### Trouver un antécédent par le calcul — `antecedent-par-le-calcul`
 
@@ -161,22 +161,22 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il utilise les puissances d’exposants strictement positifs d’un nombre pour simplifier l’écriture des produits. (`4e.m1.r04`) | _no lesson yet in 4e_ |  |
-| 2 | support | Il utilise les puissances de 10 d’exposants positifs ou négatifs. (`4e.m1.r02`) | _no lesson yet in 4e_ | Negative powers of ten are the familiar model of a negative exponent, but a⁻ⁿ can be built from the quotient itself without them. |
+| 1 | **core** | Il utilise les puissances d’exposants strictement positifs d’un nombre pour simplifier l’écriture des produits. (`4e.m1.r04`) | Écrire un produit répété avec une puissance — Quatrième _(not published)_ |  |
+| 2 | support | Il utilise les puissances de 10 d’exposants positifs ou négatifs. (`4e.m1.r02`) | Puissances de 10 et préfixes — Quatrième _(not published)_ | Negative powers of ten are the familiar model of a negative exponent, but a⁻ⁿ can be built from the quotient itself without them. |
 
 ### Très grand, très petit : la notation scientifique — `notation-scientifique-en-probleme`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il associe, dans le cas des nombres décimaux, écriture décimale, écriture fractionnaire et notation scientifique. (`4e.m1.r03`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il associe, dans le cas des nombres décimaux, écriture décimale, écriture fractionnaire et notation scientifique. (`4e.m1.r03`) | Écrire et comparer en notation scientifique — Quatrième _(not published)_ |  |
 | 2 | support | Les puissances de base quelconque d’exposants négatifs sont introduites et utilisées pour simplifier des quotients. (`3e.m1.r02`) | Les puissances d’exposant négatif — Troisième _(not published)_ | Problems in scientific notation use powers of ten, known since 4e; negative exponents of any other base are rarely needed there. |
 
 ### Utiliser la racine carrée pour calculer une longueur — `racine-carree-en-probleme`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il connaît la définition de la racine carrée d’un nombre positif. (`4e.m1.r05`) | _no lesson yet in 4e_ |  |
-| 2 | support | le théorème de Pythagore (plusieurs démonstrations possibles) et sa réciproque. (`4e.m4.r05`) | _no lesson yet in 4e_ | Pythagoras is the usual situation that calls for a root, but the side of a square of given area needs no theorem. |
+| 1 | **core** | Il connaît la définition de la racine carrée d’un nombre positif. (`4e.m1.r05`) | La racine carrée d’un nombre — Quatrième _(not published)_ |  |
+| 2 | support | le théorème de Pythagore (plusieurs démonstrations possibles) et sa réciproque. (`4e.m4.r05`) | Le théorème de Pythagore : calculer une longueur — Quatrième _(not published)_ | Pythagoras is the usual situation that calls for a root, but the side of a square of given area needs no theorem. |
 
 ## Trigonométrie
 
@@ -184,22 +184,22 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | La définition du cosinus d’un angle d’un triangle rectangle découle, grâce au théorème de Thalès, de l’indépendance du rapport des longueurs le définissant. (`4e.m4.r06`) | _no lesson yet in 4e_ |  |
-| 2 | support | le théorème de Pythagore (plusieurs démonstrations possibles) et sa réciproque. (`4e.m4.r05`) | _no lesson yet in 4e_ | Pythagoras is combined with trigonometry in many problems, but each ratio is used alone without it. |
+| 1 | **core** | La définition du cosinus d’un angle d’un triangle rectangle découle, grâce au théorème de Thalès, de l’indépendance du rapport des longueurs le définissant. (`4e.m4.r06`) | Le cosinus d’un angle aigu — Quatrième _(not published)_ |  |
+| 2 | support | le théorème de Pythagore (plusieurs démonstrations possibles) et sa réciproque. (`4e.m4.r05`) | Le théorème de Pythagore : calculer une longueur — Quatrième _(not published)_ | Pythagoras is combined with trigonometry in many problems, but each ratio is used alone without it. |
 
 ### Calculer un angle dans un triangle rectangle — `calculer-un-angle`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | La définition du cosinus d’un angle d’un triangle rectangle découle, grâce au théorème de Thalès, de l’indépendance du rapport des longueurs le définissant. (`4e.m4.r06`) | _no lesson yet in 4e_ |  |
-| 2 | support | le théorème de Pythagore (plusieurs démonstrations possibles) et sa réciproque. (`4e.m4.r05`) | _no lesson yet in 4e_ | Pythagoras is combined with trigonometry in many problems, but each ratio is used alone without it. |
+| 1 | **core** | La définition du cosinus d’un angle d’un triangle rectangle découle, grâce au théorème de Thalès, de l’indépendance du rapport des longueurs le définissant. (`4e.m4.r06`) | Le cosinus d’un angle aigu — Quatrième _(not published)_ |  |
+| 2 | support | le théorème de Pythagore (plusieurs démonstrations possibles) et sa réciproque. (`4e.m4.r05`) | Le théorème de Pythagore : calculer une longueur — Quatrième _(not published)_ | Pythagoras is combined with trigonometry in many problems, but each ratio is used alone without it. |
 
 ### Résoudre un triangle rectangle — `resoudre-un-triangle-rectangle`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | La définition du cosinus d’un angle d’un triangle rectangle découle, grâce au théorème de Thalès, de l’indépendance du rapport des longueurs le définissant. (`4e.m4.r06`) | _no lesson yet in 4e_ |  |
-| 2 | support | le théorème de Pythagore (plusieurs démonstrations possibles) et sa réciproque. (`4e.m4.r05`) | _no lesson yet in 4e_ | Pythagoras is combined with trigonometry in many problems, but each ratio is used alone without it. |
+| 1 | **core** | La définition du cosinus d’un angle d’un triangle rectangle découle, grâce au théorème de Thalès, de l’indépendance du rapport des longueurs le définissant. (`4e.m4.r06`) | Le cosinus d’un angle aigu — Quatrième _(not published)_ |  |
+| 2 | support | le théorème de Pythagore (plusieurs démonstrations possibles) et sa réciproque. (`4e.m4.r05`) | Le théorème de Pythagore : calculer une longueur — Quatrième _(not published)_ | Pythagoras is combined with trigonometry in many problems, but each ratio is used alone without it. |
 
 ## Fonctions linéaires et affines
 
@@ -208,9 +208,9 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Il utilise les notations et le vocabulaire fonctionnels. (`3e.m2.r10`) | Qu’est-ce qu’une fonction ? Image et antécédent — Troisième _(not published)_ |  |
-| 2 | **core** | Il utilise une formule liant deux grandeurs dans une situation de proportionnalité. (`4e.m2.r08`) | _no lesson yet in 4e_ |  |
-| 3 | **core** | Le repérage se fait sur une droite graduée ou dans le plan muni d’un repère orthogonal. (`5e.m4.r01`) | _no lesson yet in 5e_ |  |
-| 4 | support | Il reconnaît sur un graphique une situation de proportionnalité ou de non proportionnalité. (`4e.m2.r06`) | _no lesson yet in 4e_ | Seeing proportionality as points aligned with the origin prepares the line of a linear function, but the line can be drawn from two points alone. |
+| 2 | **core** | Il utilise une formule liant deux grandeurs dans une situation de proportionnalité. (`4e.m2.r08`) | Utiliser une formule de proportionnalité — Quatrième _(not published)_ |  |
+| 3 | **core** | Sur une droite graduée : […] Dans le plan muni d’un repère orthogonal : […] (`5e.m4.r01`) | Se repérer dans le plan et placer des points — Cinquième _(not published)_ |  |
+| 4 | support | Il reconnaît sur un graphique une situation de proportionnalité ou de non proportionnalité. (`4e.m2.r06`) | Reconnaître la proportionnalité sur un graphique — Quatrième _(not published)_ | Seeing proportionality as points aligned with the origin prepares the line of a linear function, but the line can be drawn from two points alone. |
 
 ### Fonction affine et sa droite — `fonction-affine`
 
@@ -222,8 +222,8 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il résout des problèmes de proportionnalité dans diverses situations pouvant faire intervenir des pourcentages ou des échelles. (`5e.m2.r04`) | _no lesson yet in 5e_ |  |
-| 2 | support | Il calcule une quatrième proportionnelle par la procédure de son choix. (`4e.m2.r07`) | _no lesson yet in 4e_ | A fourth proportional explains the percentage, but the multiplier 1 ± t/100 is applied without one. |
+| 1 | **core** | Utiliser des proportions, des pourcentages. (`5e.m2.r04`) | Proportions et pourcentages — Cinquième _(not published)_ |  |
+| 2 | support | Il calcule une quatrième proportionnelle par la procédure de son choix. (`4e.m2.r07`) | Calculer une quatrième proportionnelle — Quatrième _(not published)_ | A fourth proportional explains the percentage, but the multiplier 1 ± t/100 is applied without one. |
 
 ### Choisir une fonction pour résoudre un problème — `modeliser-avec-une-fonction`
 
@@ -234,7 +234,7 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 | 3 | **core** | Il détermine un antécédent à partir d’une représentation graphique ou d’un tableau de valeurs d’une fonction. (`3e.m2.r13`) | Lire une fonction dans un tableau ou sur une courbe — Troisième _(not published)_ |  |
 | 4 | support | Il détermine de manière algébrique l’antécédent par une fonction, dans des cas se ramenant à la résolution d’une équation du premier degré. (`3e.m2.r14`) | Trouver un antécédent par le calcul — Troisième _(not published)_ | An antecedent can also be read graphically, so the algebraic route is one way among others. |
 | 5 _(after the cut)_ | support | Il représente graphiquement […] une fonction affine. (`3e.m2.r16`) | Fonction affine et sa droite — Troisième _(not published)_ | Many problems are modelled by affine functions, but some use other functions given by a graph or a table. |
-| 6 _(after the cut)_ | support | Il produit une formule littérale représentant la dépendance de deux grandeurs. (`4e.m2.r10`) | _no lesson yet in 4e_ | Writing a formula for a dependence is the 4e step, but in 3e the model may come from a table or a graph. |
+| 6 _(after the cut)_ | support | Il produit une formule littérale représentant la dépendance de deux grandeurs. (`4e.m2.r10`) | Exprimer une grandeur par une formule — Quatrième _(not published)_ | Writing a formula for a dependence is the 4e step, but in 3e the model may come from a table or a graph. |
 
 ## Statistiques et probabilités
 
@@ -242,32 +242,34 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il calcule et interprète la médiane d’une série de données de petit effectif total. (`4e.m2.r02`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Le traitement de données statistiques se prête à des calculs d’effectifs, de fréquences et de moyennes. (`5e.m2.r01`) | _no lesson yet in 5e_ |  |
-| 3 | **core** | Il lit et interprète des données brutes ou présentées sous forme de tableaux, de diagrammes et de graphiques. (`5e.m2.r02`) | _no lesson yet in 5e_ |  |
-| 4 | support | Il lit, interprète et représente des données sous forme de diagrammes circulaires. (`4e.m2.r01`) | _no lesson yet in 4e_ | The range may be read from a pie chart, but most series come raw, in a table or in a bar chart. |
+| 1 | **core** | Il calcule et interprète la médiane d’une série de données de petit effectif total. (`4e.m2.r02`) | La médiane d’une série — Quatrième _(not published)_ |  |
+| 2 | **core** | Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). (`5e.m2.r01`) | Enquêter et compter : effectifs et fréquences — Cinquième _(not published)_ |  |
+| 3 | **core** | Lire et interpréter des informations présentées sous forme de tableaux, de diagrammes et de graphiques. (`5e.m2.r02`) | Lire, critiquer et construire un diagramme — Cinquième _(not published)_ |  |
+| 4 | **core** | Calculer et interpréter la moyenne simple d’une série de données. (`5e.m2.r06`) | La moyenne d’une série — Cinquième _(not published)_ |  |
+| 5 _(after the cut)_ | support | Il lit, interprète et représente des données sous forme de diagrammes circulaires. (`4e.m2.r01`) | Lire et construire un diagramme circulaire — Quatrième _(not published)_ | The range may be read from a pie chart, but most series come raw, in a table or in a bar chart. |
 
 ### Lire et tracer un histogramme — `histogramme`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il calcule et interprète la médiane d’une série de données de petit effectif total. (`4e.m2.r02`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Le traitement de données statistiques se prête à des calculs d’effectifs, de fréquences et de moyennes. (`5e.m2.r01`) | _no lesson yet in 5e_ |  |
-| 3 | **core** | Selon les situations, la représentation de données statistiques sous forme de tableaux, de diagrammes ou de graphiques est réalisée à la main ou à l’aide d’un tableur-grapheur. (`5e.m2.r03`) | _no lesson yet in 5e_ |  |
+| 1 | **core** | Il calcule et interprète la médiane d’une série de données de petit effectif total. (`4e.m2.r02`) | La médiane d’une série — Quatrième _(not published)_ |  |
+| 2 | **core** | Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage). (`5e.m2.r01`) | Enquêter et compter : effectifs et fréquences — Cinquième _(not published)_ |  |
+| 3 | **core** | Représenter, sur papier ou à l’aide d’un tableur-grapheur, des données sous la forme d’un tableau, d’un diagramme (diagramme en barres, diagramme circulaire) ou d’un graphique cartésien. (`5e.m2.r03`) | Lire, critiquer et construire un diagramme — Cinquième _(not published)_ |  |
+| 4 | **core** | Calculer et interpréter la moyenne simple d’une série de données. (`5e.m2.r06`) | La moyenne d’une série — Cinquième _(not published)_ |  |
 
 ### Calculer une probabilité en comptant les issues — `probabilite-une-epreuve`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il utilise le vocabulaire des probabilités : expérience aléatoire, issues, événement, probabilité, événement certain, événement impossible, événement contraire. (`4e.m2.r03`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Il calcule des probabilités. (`4e.m2.r05`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il utilise le vocabulaire des probabilités : expérience aléatoire, issues, événement, probabilité, événement certain, événement impossible, événement contraire. (`4e.m2.r03`) | Expérience aléatoire, issues, événements — Quatrième _(not published)_ |  |
+| 2 | **core** | Il calcule des probabilités. (`4e.m2.r05`) | Calculer une probabilité — Quatrième _(not published)_ |  |
 
 ### Deux tirages : le tableau à double entrée — `probabilite-deux-epreuves`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | À partir de dénombrements, il calcule des probabilités pour des expériences aléatoires simples à une ou deux épreuves. (`3e.m2.r04`) | Calculer une probabilité en comptant les issues — Troisième _(not published)_ |  |
-| 2 | support | Il reconnaît des événements contraires et s’en sert pour calculer des probabilités. (`4e.m2.r04`) | _no lesson yet in 4e_ | The complementary event shortens « at least one » questions, but every two-stage question can be counted directly in the table. |
+| 2 | support | Il reconnaît des événements contraires et s’en sert pour calculer des probabilités. (`4e.m2.r04`) | L’événement contraire — Quatrième _(not published)_ | The complementary event shortens « at least one » questions, but every two-stage question can be counted directly in the table. |
 
 ### Simuler le hasard : fréquences et probabilité — `frequence-et-probabilite`
 
@@ -282,21 +284,21 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il écrit une séquence d’instructions (condition « si … alors » et boucle « répéter … fois »). (`4e.m5.r02`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il écrit une séquence d’instructions (condition « si … alors » et boucle « répéter … fois »). (`4e.m5.r02`) | Si … alors : un script qui décide — Quatrième _(not published)_ |  |
 
 ### Boucles « jusqu’à » et conditions — `boucles-et-conditions`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il écrit une séquence d’instructions (condition « si … alors » et boucle « répéter … fois »). (`4e.m5.r02`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Il intègre une variable dans un programme de déplacement, de construction géométrique ou de calcul. (`4e.m5.r03`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il écrit une séquence d’instructions (condition « si … alors » et boucle « répéter … fois »). (`4e.m5.r02`) | Si … alors : un script qui décide — Quatrième _(not published)_ |  |
+| 2 | **core** | Il intègre une variable dans un programme de déplacement, de construction géométrique ou de calcul. (`4e.m5.r03`) | Une variable dans un programme — Quatrième _(not published)_ |  |
 | 3 | support | Il fait le lien entre stabilisation des fréquences et probabilités. (`3e.m2.r06`) | Simuler le hasard : fréquences et probabilité — Troisième _(not published)_ | Simulating a random experiment is one use of the loops, not a condition for writing them. |
 
 ### Faire interagir des lutins — `scripts-en-parallele`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il gère le déclenchement d’un script en réponse à un événement. (`4e.m5.r01`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il gère le déclenchement d’un script en réponse à un événement. (`4e.m5.r01`) | Déclencher un script par un événement — Quatrième _(not published)_ |  |
 
 ## Rotations et homothéties
 
@@ -304,40 +306,40 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il comprend l’effet d’une translation : conservation du parallélisme, des longueurs, des aires et des angles. (`4e.m3.r06`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Il transforme une figure par translation. (`4e.m4.r07`) | _no lesson yet in 4e_ |  |
-| 3 | **core** | Les élèves apprennent à utiliser un rapporteur pour mesurer un angle en degrés ou construire un angle de mesure donnée en degrés. (`6e.m3.r01`) | _no lesson yet in 6e_ |  |
+| 1 | **core** | Il comprend l’effet d’une translation : conservation du parallélisme, des longueurs, des aires et des angles. (`4e.m3.r06`) | Ce qu’une translation conserve — Quatrième _(not published)_ |  |
+| 2 | **core** | Il transforme une figure par translation. (`4e.m4.r07`) | Faire glisser une figure : la translation — Quatrième _(not published)_ |  |
+| 3 | **core** | Mesurer un angle (`6e.m3.r01`) | Mesurer et construire un angle au rapporteur — Sixième _(not published)_ |  |
 
 ### Agrandir depuis un point : l’homothétie — `homothetie`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il utilise un rapport d’agrandissement ou de réduction pour calculer, des longueurs, des aires, des volumes. (`4e.m3.r05`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il utilise un rapport d’agrandissement ou de réduction pour calculer, des longueurs, des aires, des volumes. (`4e.m3.r05`) | Aires et volumes d’un agrandissement — Quatrième _(not published)_ |  |
 | 2 | support | Le théorème de Thalès et sa réciproque dans la configuration du papillon sont énoncés et utilisés (démonstration possible, utilisant une symétrie centrale pour se ramener à la configuration étudiée en quatrième). (`3e.m4.r05`) | Thalès dans le papillon — Troisième | The link with Thales explains why lengths are multiplied by k, but an image can be built without the theorem. |
-| 3 | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par symétrie centrale. (`5e.m4.r03`) | _no lesson yet in 5e_ | A negative ratio puts the image on the other side of the centre, like a half-turn, but positive ratios need no symmetry. |
+| 3 | support | Définir le demi-tour, ou symétrie centrale. (`5e.m4.r03`) | Du pliage au demi-tour — Cinquième _(not published)_ | A negative ratio puts the image on the other side of the centre, like a half-turn, but positive ratios need no symmetry. |
 
 ### Longueurs, aires et volumes après une homothétie — `effet-d-une-homothetie`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il utilise un rapport d’agrandissement ou de réduction pour calculer, des longueurs, des aires, des volumes. (`4e.m3.r05`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il utilise un rapport d’agrandissement ou de réduction pour calculer, des longueurs, des aires, des volumes. (`4e.m3.r05`) | Aires et volumes d’un agrandissement — Quatrième _(not published)_ |  |
 | 2 | support | Il résout des problèmes en utilisant la proportionnalité dans le cadre de la géométrie. (`3e.m2.r09`) | Reconnaître des triangles semblables — Troisième | Computing lengths by proportionality in geometry helps, but areas and volumes are scaled by k² and k³ without it. |
 | 3 | support | Le théorème de Thalès et sa réciproque dans la configuration du papillon sont énoncés et utilisés (démonstration possible, utilisant une symétrie centrale pour se ramener à la configuration étudiée en quatrième). (`3e.m4.r05`) | Thalès dans le papillon — Troisième | The link with Thales explains why lengths are multiplied by k, but an image can be built without the theorem. |
-| 4 | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par symétrie centrale. (`5e.m4.r03`) | _no lesson yet in 5e_ | A negative ratio puts the image on the other side of the centre, like a half-turn, but positive ratios need no symmetry. |
+| 4 | support | Définir le demi-tour, ou symétrie centrale. (`5e.m4.r03`) | Du pliage au demi-tour — Cinquième _(not published)_ | A negative ratio puts the image on the other side of the centre, like a half-turn, but positive ratios need no symmetry. |
 
 ### Frises, pavages et rosaces — `frises-pavages-rosaces`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par rotation […]. Le lien est fait entre angle et rotation (`3e.m4.r07`) | Faire tourner une figure : la rotation — Troisième _(not published)_ |  |
-| 2 | **core** | Il identifie des translations dans des frises et des pavages. (`4e.m4.r08`) | _no lesson yet in 4e_ |  |
+| 2 | **core** | Il identifie des translations dans des frises et des pavages. (`4e.m4.r08`) | Translations dans les frises et les pavages — Quatrième _(not published)_ |  |
 | 3 | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par […] homothétie (de rapport positif ou négatif). Le lien est fait […] entre le théorème de Thalès et les homothéties. (`3e.m4.r08`) | Agrandir depuis un point : l’homothétie — Troisième _(not published)_ | Rosaces and most friezes use rotations and symmetries; homotheties appear in few of them. |
 
 ### Rédiger une démonstration en géométrie — `demontrer-en-geometrie`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il mène des raisonnements en utilisant des propriétés des figures, des configurations et de la translation. (`4e.m4.r09`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il mène des raisonnements en utilisant des propriétés des figures, des configurations et de la translation. (`4e.m4.r09`) | Reconnaître des triangles égaux — Quatrième _(not published)_ |  |
 | 2 | support | Les triangles semblables : une définition et une propriété caractéristique. (`3e.m4.r04`) | Reconnaître des triangles semblables — Troisième | Similar triangles are one configuration among those a 3e proof may use; a proof can rest on others. |
 | 3 | support | Le théorème de Thalès et sa réciproque dans la configuration du papillon sont énoncés et utilisés (démonstration possible, utilisant une symétrie centrale pour se ramener à la configuration étudiée en quatrième). (`3e.m4.r05`) | Thalès dans le papillon — Troisième | Thales is one configuration among those a 3e proof may use; a proof can rest on others. |
 | 4 | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par rotation […]. Le lien est fait entre angle et rotation (`3e.m4.r07`) | Faire tourner une figure : la rotation — Troisième _(not published)_ | Rotation is one transformation among those a 3e proof may use; a proof can rest on others. |
@@ -349,24 +351,25 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il calcule le volume d’une pyramide, d’un cône. (`4e.m3.r01`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | La connaissance des formules donnant les aires du rectangle, du triangle et du disque, ainsi que le volume du pavé droit est entretenue à travers la résolution de problèmes. Elle est enrichie par celles de l’aire du parallélogramme, du volume du prisme et du cylindre. (`5e.m3.r01`) | _no lesson yet in 5e_ |  |
-| 3 | support | Il utilise les puissances d’exposants strictement positifs d’un nombre pour simplifier l’écriture des produits. (`4e.m1.r04`) | _no lesson yet in 4e_ | r³ is a power, but it can be computed as r × r × r without the notation. |
+| 1 | **core** | Il calcule le volume d’une pyramide, d’un cône. (`4e.m3.r01`) | Volume d’une pyramide et d’un cône — Quatrième _(not published)_ |  |
+| 2 | **core** | Calculer le volume du cube, du pavé droit, du prisme droit. (`5e.m3.r01`) | Volume du cube, du pavé et du prisme droit — Cinquième _(not published)_ |  |
+| 3 | **core** | Calculer l’aire du disque, le volume du cylindre de révolution. (`5e.m3.r02`) | Aire du disque et volume du cylindre — Cinquième _(not published)_ |  |
+| 4 | support | Il utilise les puissances d’exposants strictement positifs d’un nombre pour simplifier l’écriture des produits. (`4e.m1.r04`) | Écrire un produit répété avec une puissance — Quatrième _(not published)_ | r³ is a power, but it can be computed as r × r × r without the notation. |
 
 ### Vitesse, débit, masse volumique — `grandeurs-composees`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Des grandeurs produits (par exemple trafic, énergie) et des grandeurs quotients (par exemple vitesse, débit, concentration, masse volumique) sont introduites à travers la résolution de problèmes. (`4e.m3.r02`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Les élèves sont sensibilisés au contrôle de la cohérence des résultats du point de vue des unités des grandeurs composées. (`4e.m3.r04`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Des grandeurs produits (par exemple trafic, énergie) et des grandeurs quotients (par exemple vitesse, débit, concentration, masse volumique) sont introduites à travers la résolution de problèmes. (`4e.m3.r02`) | Vitesse, débit, énergie : des grandeurs composées — Quatrième _(not published)_ |  |
+| 2 | **core** | Les élèves sont sensibilisés au contrôle de la cohérence des résultats du point de vue des unités des grandeurs composées. (`4e.m3.r04`) | Vitesse, débit, énergie : des grandeurs composées — Quatrième _(not published)_ |  |
 
 ### Convertir des vitesses, des débits et des volumes — `conversions-grandeurs-composees`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il effectue des conversions d’unités sur des grandeurs composées. (`4e.m3.r03`) | _no lesson yet in 4e_ |  |
-| 2 | **core** | Les élèves sont sensibilisés au contrôle de la cohérence des résultats du point de vue des unités des grandeurs composées. (`4e.m3.r04`) | _no lesson yet in 4e_ |  |
-| 3 | support | Il utilise les puissances de 10 d’exposants positifs ou négatifs. (`4e.m1.r02`) | _no lesson yet in 4e_ | Powers of ten shorten conversions of areas and volumes, but every conversion can be done with ordinary multiplications. |
+| 1 | **core** | Il effectue des conversions d’unités sur des grandeurs composées. (`4e.m3.r03`) | Changer d’unité : km/h, m/s, L/min — Quatrième _(not published)_ |  |
+| 2 | **core** | Les élèves sont sensibilisés au contrôle de la cohérence des résultats du point de vue des unités des grandeurs composées. (`4e.m3.r04`) | Vitesse, débit, énergie : des grandeurs composées — Quatrième _(not published)_ |  |
+| 3 | support | Il utilise les puissances de 10 d’exposants positifs ou négatifs. (`4e.m1.r02`) | Puissances de 10 et préfixes — Quatrième _(not published)_ | Powers of ten shorten conversions of areas and volumes, but every conversion can be done with ordinary multiplications. |
 
 ## Représenter l’espace
 
@@ -374,17 +377,17 @@ Classified links: **113** (74 core, 39 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il se repère dans un pavé droit. (`4e.m4.r01`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il se repère dans un pavé droit. (`4e.m4.r01`) | Se repérer dans un pavé droit — Quatrième _(not published)_ |  |
 
 ### Patrons, perspective et vues d’un solide — `representations-des-solides`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il construit et met en relation une représentation en perspective cavalière et un patron d’une pyramide, d’un cône de révolution. (`4e.m4.r02`) | _no lesson yet in 4e_ |  |
+| 1 | **core** | Il construit et met en relation une représentation en perspective cavalière et un patron d’une pyramide, d’un cône de révolution. (`4e.m4.r02`) | Pyramides et cônes : perspective et patron — Quatrième _(not published)_ |  |
 
 ### Couper un solide : les sections planes — `sections-planes`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Il construit et met en relation différentes représentations des solides étudiés au cours du cycle (représentations en perspective cavalière, vues de face, de dessus, en coupe, patrons) et leurs sections planes. (`3e.m4.r02`) | Patrons, perspective et vues d’un solide — Troisième _(not published)_ |  |
-| 2 | support | Il utilise un rapport d’agrandissement ou de réduction pour calculer, des longueurs, des aires, des volumes. (`4e.m3.r05`) | _no lesson yet in 4e_ | A section parallel to the base of a pyramid or a cone is a reduction, but naming the shape of a section needs no ratio. |
+| 2 | support | Il utilise un rapport d’agrandissement ou de réduction pour calculer, des longueurs, des aires, des volumes. (`4e.m3.r05`) | Aires et volumes d’un agrandissement — Quatrième _(not published)_ | A section parallel to the base of a pyramid or a cone is a reduction, but naming the shape of a section needs no ratio. |

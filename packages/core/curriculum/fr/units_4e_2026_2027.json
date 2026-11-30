@@ -1,10 +1,358 @@
 {
   "_comment": [
-    "Les unités de 4e : aucune pour l’instant."
+    "The teaching units (séquences) of 4e. The ORDER of the units is the platform’s: the official texts fix no order within the year. Number, geometry and data units alternate; what the first 3e units need (prime numbers, distributivity, equations, proportionality) comes before the spring.",
+    "Each unit ends with its synthesis lesson « Bilan » (synthesisLessonCode): a rapid revision of the unit, not « Vers le brevet ». `lessonCodes` is a review aid (the catalogue reads `unitId` on the lessons)."
   ],
   "grade": "4e",
   "schoolYear": "2026/2027",
-  "units": [],
+  "units": [
+    {
+      "code": "relatifs-et-fractions",
+      "chapterId": "nombres_calculs",
+      "order": 0,
+      "number": 1,
+      "title": "Relatifs et fractions : multiplier et diviser",
+      "subtitle": "La règle des signes, l’inverse, et les nombres rationnels",
+      "objectives": [
+        "Multiplier et diviser des nombres relatifs en prévoyant d’abord le signe du résultat.",
+        "Comparer, additionner et soustraire des fractions en les écrivant avec un même dénominateur.",
+        "Multiplier des fractions et diviser par une fraction à l’aide de son inverse.",
+        "Résoudre des problèmes où l’on prend une fraction d’une fraction ou d’un reste."
+      ],
+      "sourceTopicIds": [
+        "4e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-relatifs-et-fractions",
+      "lessonCodes": [
+        "produit-de-relatifs",
+        "quotient-de-relatifs",
+        "comparer-et-additionner-des-fractions",
+        "multiplier-des-fractions",
+        "inverse-et-division",
+        "fractions-en-probleme"
+      ]
+    },
+    {
+      "code": "racine-carree-et-pythagore",
+      "chapterId": "espace_geometrie",
+      "order": 1,
+      "number": 2,
+      "title": "Racine carrée et théorème de Pythagore",
+      "subtitle": "Du carré d’aire donnée à la longueur d’un côté de triangle rectangle",
+      "objectives": [
+        "Connaître les carrés parfaits de 1 à 144 et la définition de la racine carrée.",
+        "Encadrer une racine carrée entre deux entiers et en donner une valeur approchée.",
+        "Calculer une longueur dans un triangle rectangle avec le théorème de Pythagore.",
+        "Démontrer qu’un triangle est rectangle avec la réciproque du théorème de Pythagore."
+      ],
+      "sourceTopicIds": [
+        "4e.m1",
+        "4e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-racine-carree-et-pythagore",
+      "lessonCodes": [
+        "carres-parfaits-et-racine-carree",
+        "encadrer-une-racine-carree",
+        "pythagore-calculer-une-longueur",
+        "reciproque-de-pythagore"
+      ]
+    },
+    {
+      "code": "calcul-litteral-et-equations",
+      "chapterId": "nombres_calculs",
+      "order": 2,
+      "number": 3,
+      "title": "Calcul littéral et équations",
+      "subtitle": "Transformer une expression, prouver avec des lettres, puis résoudre",
+      "objectives": [
+        "Reconnaître si une expression littérale est une somme ou un produit.",
+        "Développer, factoriser et réduire avec la distributivité simple.",
+        "Démontrer que deux programmes de calcul sont équivalents.",
+        "Mettre un problème en équation et résoudre une équation du premier degré."
+      ],
+      "sourceTopicIds": [
+        "4e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-calcul-litteral-et-equations",
+      "lessonCodes": [
+        "structure-d-une-expression",
+        "developper-avec-la-distributivite",
+        "factoriser-avec-la-distributivite",
+        "programmes-de-calcul-equivalents",
+        "resoudre-une-equation",
+        "choisir-une-inconnue"
+      ]
+    },
+    {
+      "code": "diagrammes-mediane-et-probabilites",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "order": 3,
+      "number": 4,
+      "title": "Diagrammes, médiane et probabilités",
+      "subtitle": "Résumer une série, puis mesurer les chances",
+      "objectives": [
+        "Lire, interpréter et construire un diagramme circulaire.",
+        "Déterminer et interpréter la médiane d’une série de petit effectif.",
+        "Utiliser le vocabulaire des probabilités et calculer des probabilités simples.",
+        "Calculer la probabilité d’un événement contraire."
+      ],
+      "sourceTopicIds": [
+        "4e.m2"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-diagrammes-mediane-et-probabilites",
+      "lessonCodes": [
+        "diagramme-circulaire",
+        "mediane-d-une-serie",
+        "vocabulaire-des-probabilites",
+        "calculer-une-probabilite",
+        "evenement-contraire"
+      ]
+    },
+    {
+      "code": "triangles-egaux-et-constructions",
+      "chapterId": "espace_geometrie",
+      "order": 4,
+      "number": 5,
+      "title": "Triangles égaux et constructions",
+      "subtitle": "Trois mesures suffisent : construire, comparer, démontrer",
+      "objectives": [
+        "Construire un triangle à partir de trois mesures données.",
+        "Reconnaître deux triangles égaux par les cas d’égalité.",
+        "Écrire et suivre un protocole de construction, en justifiant ses étapes."
+      ],
+      "sourceTopicIds": [
+        "4e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-triangles-egaux-et-constructions",
+      "lessonCodes": [
+        "construire-un-triangle",
+        "cas-d-egalite-des-triangles",
+        "protocole-de-construction"
+      ]
+    },
+    {
+      "code": "nombres-premiers-et-divisibilite",
+      "chapterId": "nombres_calculs",
+      "order": 5,
+      "number": 6,
+      "title": "Nombres premiers et divisibilité",
+      "subtitle": "Les briques de tous les entiers, pour simplifier et partager",
+      "objectives": [
+        "Déterminer la liste des nombres premiers inférieurs à 100.",
+        "Décomposer un entier en produit de facteurs premiers.",
+        "Simplifier des fractions et reconnaître des fractions égales à l’aide des nombres premiers.",
+        "Résoudre des problèmes simples de divisibilité."
+      ],
+      "sourceTopicIds": [
+        "4e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-nombres-premiers-et-divisibilite",
+      "lessonCodes": [
+        "liste-des-nombres-premiers",
+        "casser-un-entier-en-facteurs-premiers",
+        "simplifier-avec-les-nombres-premiers",
+        "partager-en-paquets-identiques"
+      ]
+    },
+    {
+      "code": "proportionnalite-et-grandeurs-composees",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "order": 6,
+      "number": 7,
+      "title": "Proportionnalité et grandeurs composées",
+      "subtitle": "Quatrième proportionnelle, formules, vitesses et débits",
+      "objectives": [
+        "Reconnaître une situation de proportionnalité sur un graphique.",
+        "Calculer une quatrième proportionnelle par la procédure de son choix.",
+        "Utiliser une formule de proportionnalité entre deux grandeurs.",
+        "Calculer et convertir des vitesses, des débits et d’autres grandeurs composées."
+      ],
+      "sourceTopicIds": [
+        "4e.m2",
+        "4e.m3"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-proportionnalite-et-grandeurs-composees",
+      "lessonCodes": [
+        "proportionnalite-sur-un-graphique",
+        "quatrieme-proportionnelle",
+        "formule-de-proportionnalite",
+        "vitesses-et-debits",
+        "changer-d-unite-de-vitesse-ou-de-debit"
+      ]
+    },
+    {
+      "code": "pyramides-cones-et-reperage",
+      "chapterId": "grandeurs_mesures",
+      "order": 7,
+      "number": 8,
+      "title": "Pyramides, cônes et repérage dans l’espace",
+      "subtitle": "Déplier, remplir et repérer des solides",
+      "objectives": [
+        "Représenter une pyramide ou un cône en perspective cavalière et en construire le patron.",
+        "Calculer le volume d’une pyramide et d’un cône.",
+        "Se repérer dans un pavé droit avec l’abscisse, l’ordonnée et l’altitude."
+      ],
+      "sourceTopicIds": [
+        "4e.m3",
+        "4e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-pyramides-cones-et-reperage",
+      "lessonCodes": [
+        "volume-pyramide-et-cone",
+        "patrons-de-pyramides-et-de-cones",
+        "se-reperer-dans-un-pave"
+      ]
+    },
+    {
+      "code": "programmer-des-lutins",
+      "chapterId": "algorithmique_programmation",
+      "order": 8,
+      "number": 9,
+      "title": "Programmer : boucles, conditions et variables",
+      "subtitle": "Des scripts qui répètent, qui décident et qui réagissent",
+      "objectives": [
+        "Ordonner des blocs et écrire un script de construction avec la boucle « répéter … fois ».",
+        "Écrire des instructions conditionnelles et intégrer une variable dans un programme.",
+        "Déclencher un script en réponse à un événement.",
+        "Aller plus loin : blocs personnalisés, boucle « répéter jusqu’à … », scripts en parallèle."
+      ],
+      "sourceTopicIds": [
+        "4e.m5"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-programmer-des-lutins",
+      "lessonCodes": [
+        "ordonner-des-blocs",
+        "conditions-si-alors",
+        "variables-dans-un-script",
+        "lutins-et-evenements",
+        "blocs-personnalises-et-boucles"
+      ]
+    },
+    {
+      "code": "puissances-et-ordres-de-grandeur",
+      "chapterId": "nombres_calculs",
+      "order": 9,
+      "number": 10,
+      "title": "Puissances et ordres de grandeur",
+      "subtitle": "Écrire et comparer les très grands et les très petits nombres",
+      "objectives": [
+        "Écrire un produit de facteurs identiques avec une puissance, et calculer en revenant à la définition.",
+        "Utiliser les puissances de 10 d’exposant positif ou négatif et les préfixes de nano à giga.",
+        "Passer de l’écriture décimale à la notation scientifique, et comparer des nombres.",
+        "Associer des ordres de grandeur à des objets et vérifier un résultat par un ordre de grandeur."
+      ],
+      "sourceTopicIds": [
+        "4e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-puissances-et-ordres-de-grandeur",
+      "lessonCodes": [
+        "puissances-d-un-nombre",
+        "puissances-de-dix",
+        "notation-scientifique",
+        "ordres-de-grandeur"
+      ]
+    },
+    {
+      "code": "agrandissements-thales-et-cosinus",
+      "chapterId": "espace_geometrie",
+      "order": 10,
+      "number": 11,
+      "title": "Agrandissements, Thalès et cosinus",
+      "subtitle": "Des figures de même forme pour calculer longueurs, aires, volumes et angles",
+      "objectives": [
+        "Construire un agrandissement ou une réduction et en calculer les longueurs, les aires et les volumes.",
+        "Calculer une longueur avec le théorème de Thalès dans des triangles emboîtés.",
+        "Démontrer que deux droites sont parallèles avec la réciproque du théorème de Thalès.",
+        "Utiliser le cosinus pour calculer une longueur ou un angle dans un triangle rectangle."
+      ],
+      "sourceTopicIds": [
+        "4e.m3",
+        "4e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-agrandissements-thales-et-cosinus",
+      "lessonCodes": [
+        "agrandir-reduire-une-figure",
+        "effet-d-un-agrandissement",
+        "thales-triangles-emboites",
+        "parallelisme-par-thales",
+        "cosinus-d-un-angle",
+        "angle-avec-le-cosinus"
+      ]
+    },
+    {
+      "code": "une-grandeur-en-fonction-d-une-autre",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "order": 11,
+      "number": 12,
+      "title": "Une grandeur en fonction d’une autre",
+      "subtitle": "Tableau, formule, graphique : trois façons de dire une dépendance",
+      "objectives": [
+        "Produire une formule littérale qui traduit la dépendance de deux grandeurs.",
+        "Représenter la dépendance de deux grandeurs par un tableau de valeurs et par un graphique.",
+        "Lire et interpréter un graphique dans les deux sens."
+      ],
+      "sourceTopicIds": [
+        "4e.m2"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-une-grandeur-en-fonction-d-une-autre",
+      "lessonCodes": [
+        "formule-d-une-dependance",
+        "representer-une-dependance",
+        "lire-un-graphique"
+      ]
+    },
+    {
+      "code": "translations-et-frises",
+      "chapterId": "espace_geometrie",
+      "order": 12,
+      "number": 13,
+      "title": "Translations",
+      "subtitle": "Faire glisser une figure : ce qui ne change pas, et les frises qu’on obtient",
+      "objectives": [
+        "Construire l’image d’une figure par une translation.",
+        "Utiliser ce qu’une translation conserve pour calculer et pour démontrer.",
+        "Relier translation et parallélogramme.",
+        "Identifier des translations dans des frises et des pavages."
+      ],
+      "sourceTopicIds": [
+        "4e.m4",
+        "4e.m3"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-translations-et-frises",
+      "lessonCodes": [
+        "translater-une-figure",
+        "ce-que-conserve-une-translation",
+        "translation-et-parallelogramme",
+        "frises-et-pavages"
+      ]
+    }
+  ],
   "ownerChapters": [],
   "chapterIcons": {},
   "chapterOrder": {

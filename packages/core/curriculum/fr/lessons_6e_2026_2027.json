@@ -1,10 +1,3268 @@
 {
   "_comment": [
-    "Le découpage en leçons de 6e : aucune leçon tant que le programme n’est pas écrit."
+    "The lessons of 6e (the 2025 cycle 3 programme, « Sixième ») — every one `coming_soon` until it is built. Review sheet: docs/curriculum/net-6e/REVIEW.md.",
+    "A lesson = one sitting of about 45 minutes on a game world; 2 to 5 learning points (`pointsToLearn`), ids `6e_<code>_P<n>` in that order — APPEND-ONLY, guarded by learning_points.lock.json.",
+    "A synthesis (`kind: \"synthesis\"`, code `bilan-<unit>`) declares no programme item and one integrating point that adds no capability beyond its unit.",
+    "`prerequisiteLessonCodes`: 6e lessons only — the home lessons of the net links into the lesson’s items that come earlier, plus the lessons named by its point prerequisites.",
+    "`beyondProgramme`: the points that go beyond the official 6e text, by the owner’s decision of 2026-11-30 (points some teachers still teach in 6e), sourced in docs/curriculum/recherche/R2_non_officiel_6e_5e.md (and R1 for the national tests); always the LAST points of their lesson, which still declares the official item it serves."
   ],
   "grade": "6e",
   "schoolYear": "2026/2027",
-  "source": null,
+  "source": "packages/core/curriculum/fr/net/official_programme_college.json",
   "verified": false,
-  "lessons": []
+  "lessons": [
+    {
+      "code": "lire-et-ecrire-les-grands-nombres",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-entiers-et-decimaux",
+      "order": 0,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Les grands nombres, jusqu’aux milliards",
+      "description": "L’élève compose et décompose des nombres de plusieurs milliards en classes de trois chiffres, et dit ce que vaut chaque chiffre selon sa place.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Lire et écrire en chiffres et en lettres un nombre entier jusqu’aux centaines de milliards, en le découpant en classes : unités, milliers, millions, milliards",
+        "Donner la valeur d’un chiffre selon son rang dans un nombre entier, et distinguer le chiffre des milliers du nombre de milliers, par exemple dans 4 527 300",
+        "Décomposer un grand nombre entier avec les unités de numération, par exemple 3 milliards 40 millions = 3 040 000 000"
+      ],
+      "pointPrerequisites": {
+        "P3": [
+          "6e_lire-et-ecrire-les-grands-nombres_P1",
+          "6e_lire-et-ecrire-les-grands-nombres_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r05",
+        "6e.m1.r04"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "fractions-decimales-et-ecriture-a-virgule",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-entiers-et-decimaux",
+      "order": 1,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Dixièmes, centièmes, millièmes : la virgule",
+      "description": "L’élève découpe l’unité en dix, cent puis mille parts et passe sans hésiter d’une fraction décimale à l’écriture à virgule.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "lire-et-ecrire-les-grands-nombres"
+      ],
+      "pointsToLearn": [
+        "Restituer les égalités entre l’unité, les dixièmes, les centièmes et les millièmes, par exemple 1/10 = 10/100 = 100/1 000 et 1 = 100 × 1/100",
+        "Écrire sous forme décimale une fraction décimale ou une somme de fractions décimales, par exemple 3 + 4/10 + 7/1 000 = 3,407, et inversement",
+        "Donner le chiffre des centièmes d’un nombre décimal et le distinguer du nombre de centièmes qu’il contient, par exemple dans 1,27",
+        "Reconnaître un nombre décimal : un nombre qui peut s’écrire comme une fraction de dénominateur 1, 10, 100, 1 000…, un entier en étant un"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_fractions-decimales-et-ecriture-a-virgule_P1"
+        ],
+        "P3": [
+          "6e_fractions-decimales-et-ecriture-a-virgule_P2",
+          "6e_lire-et-ecrire-les-grands-nombres_P2"
+        ],
+        "P4": [
+          "6e_fractions-decimales-et-ecriture-a-virgule_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r01",
+        "6e.m1.r02",
+        "6e.m1.r06",
+        "6e.m1.r04"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "placer-et-comparer-des-decimaux",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-entiers-et-decimaux",
+      "order": 2,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Placer et comparer des nombres décimaux",
+      "description": "L’élève place des nombres décimaux sur des demi-droites graduées au dixième ou au centième, puis compare des nombres comme 2,7 et 2,65.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "lire-et-ecrire-les-grands-nombres",
+        "fractions-decimales-et-ecriture-a-virgule"
+      ],
+      "pointsToLearn": [
+        "Placer sur une demi-droite graduée au dixième ou au centième le point dont l’abscisse est un nombre décimal donné, et lire l’abscisse d’un point placé",
+        "Comparer deux nombres décimaux en comparant leurs chiffres rang par rang, et noter le résultat avec <, >, ⩽ ou ⩾, par exemple 2,7 > 2,65",
+        "Ranger une liste de nombres décimaux dans l’ordre croissant ou décroissant, et justifier le rangement par leur place sur une demi-droite graduée"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_fractions-decimales-et-ecriture-a-virgule_P2"
+        ],
+        "P2": [
+          "6e_fractions-decimales-et-ecriture-a-virgule_P3"
+        ],
+        "P3": [
+          "6e_placer-et-comparer-des-decimaux_P1",
+          "6e_placer-et-comparer-des-decimaux_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r09",
+        "6e.m1.r10"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "encadrer-et-arrondir-un-decimal",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-entiers-et-decimaux",
+      "order": 3,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Encadrer et arrondir un nombre décimal",
+      "description": "L’élève coince un nombre entre deux voisins de plus en plus proches, en glisse un autre entre deux nombres donnés, puis choisit le plus proche pour arrondir.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "placer-et-comparer-des-decimaux"
+      ],
+      "pointsToLearn": [
+        "Encadrer un nombre décimal par deux entiers consécutifs, puis par deux nombres au dixième ou au centième, par exemple 6,52 < 6,527 < 6,53",
+        "Intercaler un nombre décimal entre deux nombres décimaux donnés, par exemple entre 6,522 et 6,523",
+        "Donner la valeur arrondie à l’unité, au dixième ou au centième d’un nombre décimal en choisissant, dans son encadrement, la borne la plus proche"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_placer-et-comparer-des-decimaux_P2"
+        ],
+        "P2": [
+          "6e_encadrer-et-arrondir-un-decimal_P1"
+        ],
+        "P3": [
+          "6e_encadrer-et-arrondir-un-decimal_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r13",
+        "6e.m1.r11"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-nombres-entiers-et-decimaux",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-entiers-et-decimaux",
+      "order": 4,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Nombres entiers et nombres décimaux",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "lire-et-ecrire-les-grands-nombres",
+        "fractions-decimales-et-ecriture-a-virgule",
+        "placer-et-comparer-des-decimaux",
+        "encadrer-et-arrondir-un-decimal"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Nombres entiers et nombres décimaux »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_lire-et-ecrire-les-grands-nombres_P3",
+          "6e_fractions-decimales-et-ecriture-a-virgule_P4",
+          "6e_placer-et-comparer-des-decimaux_P3",
+          "6e_encadrer-et-arrondir-un-decimal_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "tracer-des-perpendiculaires-et-des-paralleles",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "droites-distances-et-cercles",
+      "order": 5,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Angles droits, perpendiculaires et parallèles",
+      "description": "L’élève code les angles droits et les longueurs égales d’une figure, puis trace à l’équerre des perpendiculaires et des parallèles passant par un point.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Coder sur une figure un angle droit, des longueurs égales et des angles égaux, et lire les codages d’une figure pour en dire les propriétés",
+        "Tracer à l’équerre la droite perpendiculaire à une droite donnée passant par un point donné, sur la droite ou hors d’elle",
+        "Tracer à la règle et à l’équerre la droite parallèle à une droite donnée passant par un point donné",
+        "Déduire que deux droites perpendiculaires à une même troisième droite sont parallèles, et qu’une droite perpendiculaire à l’une de deux parallèles est perpendiculaire à l’autre"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_tracer-des-perpendiculaires-et-des-paralleles_P1"
+        ],
+        "P3": [
+          "6e_tracer-des-perpendiculaires-et-des-paralleles_P2"
+        ],
+        "P4": [
+          "6e_tracer-des-perpendiculaires-et-des-paralleles_P2",
+          "6e_tracer-des-perpendiculaires-et-des-paralleles_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r01"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "Tracing perpendiculars and parallels with the set square (P2–P3) and reasoning with the properties of perpendicular and parallel lines (P4) go beyond the 2025 6e text: it places perpendicularity in CM1–CM2 (« Reconnaître et utiliser la notion de perpendicularité », programme_maths_c3_2025.txt l. 1336, 1404) and has no 6e line on parallels; the 2026 cycle 4 text only characterises parallelism by angles in 5e. R2 (6e table): tracing rated « very common » (iParcours 6e 2025 ch. G2, Maths et tiques 6e « Parallèles et perpendiculaires (Rappels) », académie de Bordeaux 6e progression 2025); the reasoning rated « common » (Bordeaux’s transition page asks 6e teachers to keep « deux droites perpendiculaires à une même troisième droite sont parallèles »). P1 serves 6e.m4.r01."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "distance-et-milieu-d-un-segment",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "droites-distances-et-cercles",
+      "order": 6,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Distance entre deux points et milieu d’un segment",
+      "description": "L’élève reporte des longueurs au compas, découvre que la ligne droite est le plus court chemin, puis place le milieu d’un segment de plusieurs façons.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Noter AB la distance entre deux points A et B, la mesurer à la règle graduée, et la reporter ou la comparer à une autre au compas",
+        "Vérifier que, pour tout point C, AC + CB ⩾ AB, l’égalité n’ayant lieu que si C est sur le segment [AB]",
+        "Construire le milieu d’un segment par pliage, à la règle graduée ou au compas et à la règle, en s’appuyant sur sa définition : le point du segment à égale distance de ses extrémités"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_distance-et-milieu-d-un-segment_P1"
+        ],
+        "P3": [
+          "6e_distance-et-milieu-d-un-segment_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r04",
+        "6e.m4.r05",
+        "6e.m3.r04"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "cercle-et-disque",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "droites-distances-et-cercles",
+      "order": 7,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le cercle et le disque, des points à la même distance",
+      "description": "L’élève cherche tous les points situés à une distance donnée d’un point, découvre le cercle et le disque, puis délimite la zone où peut brouter une chèvre attachée à un piquet.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "distance-et-milieu-d-un-segment"
+      ],
+      "pointsToLearn": [
+        "Utiliser le vocabulaire du cercle : centre, rayon, diamètre, corde, le diamètre valant le double du rayon et aucune corde n’étant plus longue que lui",
+        "Décider si un point appartient à un cercle ou à un disque de centre et de rayon donnés en comparant sa distance au centre avec le rayon",
+        "Distinguer le cercle, ensemble des points situés à une distance donnée du centre, du disque, ensemble des points situés à une distance inférieure ou égale",
+        "Résoudre un problème de distance à un point, par exemple hachurer la zone que peut atteindre une chèvre attachée par une corde de 8 m, sur un plan où 1 cm représente 1 m"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_distance-et-milieu-d-un-segment_P1"
+        ],
+        "P2": [
+          "6e_cercle-et-disque_P1"
+        ],
+        "P3": [
+          "6e_cercle-et-disque_P2"
+        ],
+        "P4": [
+          "6e_cercle-et-disque_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r06",
+        "6e.m4.r07",
+        "6e.m4.r08"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-droites-distances-et-cercles",
+      "sourceTopicId": null,
+      "chapterId": "espace_geometrie",
+      "unitId": "droites-distances-et-cercles",
+      "order": 8,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Droites, distances et cercles",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "tracer-des-perpendiculaires-et-des-paralleles",
+        "distance-et-milieu-d-un-segment",
+        "cercle-et-disque"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Droites, distances et cercles »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_tracer-des-perpendiculaires-et-des-paralleles_P4",
+          "6e_distance-et-milieu-d-un-segment_P3",
+          "6e_cercle-et-disque_P4"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "additionner-et-soustraire-des-decimaux",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "additionner-et-multiplier-des-decimaux",
+      "order": 9,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Additionner et soustraire des décimaux",
+      "description": "L’élève prévoit l’ordre de grandeur d’une somme ou d’une différence, la calcule en alignant les rangs, puis vérifie qu’elle est vraisemblable.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "lire-et-ecrire-les-grands-nombres",
+        "fractions-decimales-et-ecriture-a-virgule",
+        "encadrer-et-arrondir-un-decimal"
+      ],
+      "pointsToLearn": [
+        "Additionner et soustraire deux nombres décimaux en posant l’opération, chiffres de même rang alignés, ou mentalement quand les nombres s’y prêtent, par exemple 2,8 + 1,8",
+        "Estimer avant le calcul l’ordre de grandeur d’une somme ou d’une différence de décimaux, puis contrôler le résultat avec lui",
+        "Résoudre un problème additif à une ou deux étapes avec des décimaux en le représentant par un schéma en barres"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_fractions-decimales-et-ecriture-a-virgule_P3"
+        ],
+        "P2": [
+          "6e_additionner-et-soustraire-des-decimaux_P1",
+          "6e_encadrer-et-arrondir-un-decimal_P3"
+        ],
+        "P3": [
+          "6e_additionner-et-soustraire-des-decimaux_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r14"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "multiplier-par-10-ou-par-0-1",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "additionner-et-multiplier-des-decimaux",
+      "order": 10,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Multiplier par 10, 100, 1 000 et par 0,1, 0,01, 0,001",
+      "description": "L’élève voit les chiffres changer de rang quand il multiplie par 10 ou par 0,1, et découvre qu’une multiplication peut rendre plus petit.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "lire-et-ecrire-les-grands-nombres",
+        "fractions-decimales-et-ecriture-a-virgule"
+      ],
+      "pointsToLearn": [
+        "Multiplier un nombre décimal par 10, 100 ou 1 000 en faisant monter chaque chiffre d’un, deux ou trois rangs, par exemple 3,6 × 100 = 360",
+        "Multiplier un nombre entier ou décimal par 0,1, 0,01 ou 0,001 en en prenant le dixième, le centième ou le millième, par exemple 780 × 0,1 = 78",
+        "Restituer que multiplier par 0,1, 0,01 ou 0,001 revient à diviser par 10, 100 ou 1 000, et que 10 × 0,1 = 100 × 0,01 = 1 000 × 0,001 = 1"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_fractions-decimales-et-ecriture-a-virgule_P3"
+        ],
+        "P2": [
+          "6e_multiplier-par-10-ou-par-0-1_P1",
+          "6e_fractions-decimales-et-ecriture-a-virgule_P1"
+        ],
+        "P3": [
+          "6e_multiplier-par-10-ou-par-0-1_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r03",
+        "6e.m1.r15"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "multiplier-deux-decimaux",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "additionner-et-multiplier-des-decimaux",
+      "order": 11,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Multiplier deux nombres décimaux",
+      "description": "L’élève calcule l’aire d’un rectangle de 3,7 dm sur 2,9 dm en passant aux centimètres, et découvre ainsi où placer la virgule d’un produit.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "encadrer-et-arrondir-un-decimal",
+        "multiplier-par-10-ou-par-0-1"
+      ],
+      "pointsToLearn": [
+        "Interpréter le produit de deux décimaux comme l’aire d’un rectangle, par exemple 3,7 × 2,9 comme l’aire en dm² d’un rectangle de 3,7 dm sur 2,9 dm, calculée en passant aux centimètres",
+        "Calculer le produit de deux décimaux en décomposant chacun avec 0,1 ou 0,01, par exemple 0,4 × 0,3 = 0,1 × 0,1 × 4 × 3 = 0,12, puis en posant la multiplication",
+        "Prévoir l’ordre de grandeur d’un produit de décimaux, par exemple 3,7 × 2,9 est proche de 4 × 3 = 12, et contrôler le résultat avec lui"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_multiplier-par-10-ou-par-0-1_P1"
+        ],
+        "P2": [
+          "6e_multiplier-deux-decimaux_P1",
+          "6e_multiplier-par-10-ou-par-0-1_P2"
+        ],
+        "P3": [
+          "6e_multiplier-deux-decimaux_P2",
+          "6e_encadrer-et-arrondir-un-decimal_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r16",
+        "6e.m1.r17"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "problemes-de-multiplication-et-priorites",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "additionner-et-multiplier-des-decimaux",
+      "order": 12,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Problèmes de multiplication et calculs enchaînés",
+      "description": "L’élève reconnaît quand un problème se résout par une multiplication de décimaux, puis écrit et calcule en une ligne des calculs qui s’enchaînent.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "additionner-et-soustraire-des-decimaux",
+        "multiplier-deux-decimaux"
+      ],
+      "pointsToLearn": [
+        "Reconnaître qu’un problème se résout par une multiplication de décimaux, par exemple le prix de 2,5 kg à 3,40 € le kilo, et le résoudre en contrôlant l’ordre de grandeur",
+        "Résoudre un problème à plusieurs étapes mêlant additions, soustractions et multiplications de décimaux, en écrivant chaque étape",
+        "Calculer une expression sans parenthèses en effectuant les multiplications avant les additions et les soustractions, par exemple 6 + 4 × 2 = 14",
+        "Utiliser la distributivité simple pour calculer mentalement, par exemple 23 × 12 = 23 × 10 + 23 × 2 et 9,8 × 5 = 10 × 5 − 0,2 × 5"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_multiplier-deux-decimaux_P3"
+        ],
+        "P2": [
+          "6e_problemes-de-multiplication-et-priorites_P1",
+          "6e_additionner-et-soustraire-des-decimaux_P3"
+        ],
+        "P3": [
+          "6e_problemes-de-multiplication-et-priorites_P2"
+        ],
+        "P4": [
+          "6e_multiplier-deux-decimaux_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r18"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P3",
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P3 (operator priority without brackets) and P4 (simple distributivity for mental calculation) go beyond the 2025 6e text: CM1–CM2 only compute with brackets (programme_maths_c3_2025.txt l. 462, 708) and both points are official in 5e 2026 (« Connaitre et utiliser les priorités opératoires », « Connaitre et utiliser la distributivité simple sur des exemples numériques », programme_maths_c4_2026.txt l. 442–443). R2 rates both « common »: the académies of Bordeaux and Besançon list priority as removed from 6e, yet Maths et tiques 6e (« conforme au programme 2025 ») still teaches « Effectuer des calculs avec des priorités » and « Appliquer la distributivité pour le calcul mental »; the 5e national test of September 2026 asks « 6 + 4 × 2 = … ». P1–P2 serve 6e.m1.r18."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-additionner-et-multiplier-des-decimaux",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "additionner-et-multiplier-des-decimaux",
+      "order": 13,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Additionner et multiplier des décimaux",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "additionner-et-soustraire-des-decimaux",
+        "multiplier-par-10-ou-par-0-1",
+        "multiplier-deux-decimaux",
+        "problemes-de-multiplication-et-priorites"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Additionner et multiplier des décimaux »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_additionner-et-soustraire-des-decimaux_P3",
+          "6e_multiplier-par-10-ou-par-0-1_P3",
+          "6e_multiplier-deux-decimaux_P3",
+          "6e_problemes-de-multiplication-et-priorites_P4"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "mesurer-et-construire-un-angle",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "espace_geometrie",
+      "unitId": "les-angles-et-la-bissectrice",
+      "order": 14,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Mesurer et construire un angle au rapporteur",
+      "description": "L’élève partage l’angle plat en parts égales jusqu’au degré, puis mesure et construit des angles au rapporteur.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Associer les mesures en degrés de l’angle droit (90°), de l’angle plat (180°) et de l’angle plein (360°) au quart de tour, au demi-tour et au tour complet",
+        "Mesurer un angle en degrés au rapporteur, en plaçant son centre sur le sommet et son zéro sur un côté",
+        "Construire au rapporteur un angle de mesure donnée en degrés à partir d’une demi-droite"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_mesurer-et-construire-un-angle_P1"
+        ],
+        "P3": [
+          "6e_mesurer-et-construire-un-angle_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r01"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "nommer-et-classer-les-angles",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "les-angles-et-la-bissectrice",
+      "order": 15,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Nommer et classer les angles",
+      "description": "L’élève nomme un angle par son sommet et ses côtés, le compare à d’autres au gabarit, puis le classe selon son ouverture, de l’angle nul à l’angle plein.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "tracer-des-perpendiculaires-et-des-paralleles",
+        "mesurer-et-construire-un-angle"
+      ],
+      "pointsToLearn": [
+        "Nommer un angle par son sommet et ses côtés avec la notation adaptée, par exemple l’angle ABC de sommet B noté avec un chapeau, ou l’angle xOy",
+        "Classer un angle en angle nul, aigu, droit, obtus, plat ou plein, en le comparant à l’angle droit et à l’angle plat, au gabarit ou par sa mesure",
+        "Comparer deux angles par superposition, au calque ou au gabarit, et reproduire un angle avec un gabarit"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_nommer-et-classer-les-angles_P1",
+          "6e_mesurer-et-construire-un-angle_P1"
+        ],
+        "P3": [
+          "6e_nommer-et-classer-les-angles_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r12"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "angles-opposes-adjacents-supplementaires",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "les-angles-et-la-bissectrice",
+      "order": 16,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Angles adjacents, opposés par le sommet, supplémentaires",
+      "description": "L’élève fait se croiser deux droites, mesure les quatre angles qui apparaissent, et découvre les paires d’angles égaux et celles qui forment un angle plat.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "tracer-des-perpendiculaires-et-des-paralleles",
+        "mesurer-et-construire-un-angle",
+        "nommer-et-classer-les-angles"
+      ],
+      "pointsToLearn": [
+        "Reconnaître deux angles adjacents : même sommet, un côté commun, situés de part et d’autre de ce côté",
+        "Reconnaître deux angles opposés par le sommet formés par deux droites sécantes, et utiliser qu’ils ont la même mesure",
+        "Reconnaître deux angles supplémentaires, dont les mesures ont pour somme 180°, et calculer la mesure de l’un connaissant celle de l’autre",
+        "Déduire que deux droites sécantes qui forment quatre angles égaux sont perpendiculaires"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_nommer-et-classer-les-angles_P1"
+        ],
+        "P2": [
+          "6e_angles-opposes-adjacents-supplementaires_P1",
+          "6e_mesurer-et-construire-un-angle_P2"
+        ],
+        "P3": [
+          "6e_angles-opposes-adjacents-supplementaires_P1",
+          "6e_mesurer-et-construire-un-angle_P1"
+        ],
+        "P4": [
+          "6e_angles-opposes-adjacents-supplementaires_P2",
+          "6e_angles-opposes-adjacents-supplementaires_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r12"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bissectrice-d-un-angle",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "les-angles-et-la-bissectrice",
+      "order": 17,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "La bissectrice d’un angle",
+      "description": "L’élève plie un angle pour en superposer les côtés, découvre la droite qui le partage en deux angles égaux, puis la construit au rapporteur.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "mesurer-et-construire-un-angle",
+        "nommer-et-classer-les-angles",
+        "angles-opposes-adjacents-supplementaires"
+      ],
+      "pointsToLearn": [
+        "Reconnaître la bissectrice d’un angle saillant : la droite qui le partage en deux angles adjacents de même mesure, et qui est son axe de symétrie",
+        "Construire la bissectrice d’un angle par pliage, puis au rapporteur en prenant la moitié de sa mesure",
+        "Utiliser la bissectrice pour construire une figure ou calculer un angle, par exemple écrire le programme de construction d’une figure qui en contient une"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_angles-opposes-adjacents-supplementaires_P1"
+        ],
+        "P2": [
+          "6e_bissectrice-d-un-angle_P1",
+          "6e_mesurer-et-construire-un-angle_P3"
+        ],
+        "P3": [
+          "6e_bissectrice-d-un-angle_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r13",
+        "6e.m4.r14"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-les-angles-et-la-bissectrice",
+      "sourceTopicId": null,
+      "chapterId": "espace_geometrie",
+      "unitId": "les-angles-et-la-bissectrice",
+      "order": 18,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Les angles",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "mesurer-et-construire-un-angle",
+        "nommer-et-classer-les-angles",
+        "angles-opposes-adjacents-supplementaires",
+        "bissectrice-d-un-angle"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Les angles »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_mesurer-et-construire-un-angle_P3",
+          "6e_nommer-et-classer-les-angles_P3",
+          "6e_angles-opposes-adjacents-supplementaires_P4",
+          "6e_bissectrice-d-un-angle_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "poser-une-division-euclidienne",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "division-euclidienne-et-division-decimale",
+      "order": 19,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "La division euclidienne",
+      "description": "L’élève cherche combien de fois un nombre en contient un autre, pose la division par un diviseur à deux chiffres et vérifie l’égalité qui la résume.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Effectuer en la posant la division euclidienne d’un entier par un entier inférieur à 100, et nommer le dividende, le diviseur, le quotient et le reste",
+        "Écrire et vérifier l’égalité de la division euclidienne, par exemple 295 = 16 × 18 + 7 avec 7 < 18",
+        "Reconnaître qu’un nombre est un multiple ou un diviseur d’un autre quand le reste de leur division est nul, et utiliser les critères de divisibilité par 2, 5 et 10",
+        "Lister les diviseurs d’un nombre inférieur à 100 à l’aide des tables de multiplication",
+        "Reconnaître qu’un entier est divisible par 3 ou par 9 quand la somme de ses chiffres l’est, par exemple 4 293 car 4 + 2 + 9 + 3 = 18"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_poser-une-division-euclidienne_P1"
+        ],
+        "P3": [
+          "6e_poser-une-division-euclidienne_P1"
+        ],
+        "P4": [
+          "6e_poser-une-division-euclidienne_P3"
+        ],
+        "P5": [
+          "6e_poser-une-division-euclidienne_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r21",
+        "6e.m1.r26"
+      ],
+      "status": "coming_soon",
+      "beyondProgramme": {
+        "points": [
+          "P5"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P5 (the divisibility tests by 3 and by 9) goes beyond the 2025 6e text, which says twice « Seuls les critères de divisibilité par 2, 5 et 10 figurent au programme » (programme_maths_c3_2025.txt l. 304, 559; here P3); they are an official 5e objective of the 2026 cycle 4 text (« Connaitre les critères de divisibilité par 3 et par 9 », programme_maths_c4_2026.txt l. 445; 5e lesson criteres-par-3-et-9-et-diviseurs P1), and the national test taken at the START of 5e in September 2026 still lists « Connaitre les critères de divisibilité par 2, 3, 5, 9 et 10 » among the competences it assesses (R1 §2; officiel/30_evaluation_nationale_5e_2026_maths, _txt/eva5e_2026_maths.txt l. 388). R2 (6e table): « occasional » — in the 2008 6e text, listed by the académies of Bordeaux and Besançon among what leaves 6e, iParcours 6e 2025 N1 « Connaitre les critères de divisibilité ». Decided by the owner (main session) on 2026-11-30 for the national test."
+      }
+    },
+    {
+      "code": "problemes-de-division-euclidienne",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "division-euclidienne-et-division-decimale",
+      "order": 20,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Problèmes de partage et de paquets",
+      "description": "L’élève fait des bouquets, remplit des bus et des verres, et décide chaque fois s’il faut garder le quotient, l’augmenter de un ou regarder le reste.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "poser-une-division-euclidienne"
+      ],
+      "pointsToLearn": [
+        "Reconnaître un problème de division euclidienne, nombre de parts ou valeur d’une part, par exemple le nombre de bouquets de 18 roses que l’on fait avec 295 roses",
+        "Interpréter le quotient et le reste dans le contexte, par exemple prévoir 12 bus de 45 places pour 536 passagers",
+        "Convertir une durée en minutes en heures et minutes, ou une durée en heures en jours et heures, par une division euclidienne"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_poser-une-division-euclidienne_P2"
+        ],
+        "P2": [
+          "6e_problemes-de-division-euclidienne_P1"
+        ],
+        "P3": [
+          "6e_problemes-de-division-euclidienne_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r22"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "poser-une-division-decimale",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "division-euclidienne-et-division-decimale",
+      "order": 21,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Diviser un décimal par un entier",
+      "description": "L’élève poursuit une division après la virgule, découvre des divisions qui s’arrêtent et d’autres qui ne s’arrêtent jamais, puis partage des longueurs et des volumes.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "encadrer-et-arrondir-un-decimal",
+        "poser-une-division-euclidienne",
+        "problemes-de-division-euclidienne"
+      ],
+      "pointsToLearn": [
+        "Diviser un nombre décimal par un entier inférieur à 10 en posant la division et en la poursuivant après la virgule, par exemple 986,3 ÷ 5",
+        "Reconnaître qu’une division posée peut ne jamais s’arrêter, par exemple 10 ÷ 3, et en donner une valeur arrondie au dixième ou au centième",
+        "Résoudre un problème de division décimale en choisissant entre le calcul d’une part et celui du nombre de parts, par exemple 1,5 L partagés en 8 verres ou le nombre de verres de 20 cL dans 1,5 L",
+        "Diviser un nombre décimal par un entier à deux chiffres en posant la division, sans calculatrice, par exemple 57,40 ÷ 35"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_poser-une-division-euclidienne_P1"
+        ],
+        "P2": [
+          "6e_poser-une-division-decimale_P1",
+          "6e_encadrer-et-arrondir-un-decimal_P3"
+        ],
+        "P3": [
+          "6e_poser-une-division-decimale_P1",
+          "6e_problemes-de-division-euclidienne_P1"
+        ],
+        "P4": [
+          "6e_poser-une-division-decimale_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r19",
+        "6e.m1.r20"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P4 goes beyond: the 2025 6e text limits the decimal division to « un nombre entier non nul inférieur à 10 » (6e.m1.r19), and its companion examples let the pupil use a calculator for a two-digit divisor (exemples_6e_2025.txt p. 3, « Léa a payé 57,40 € pour 35 L d’essence »); the 2026 cycle 4 text goes on to division by a decimal in 5e. R2: « common » — Bordeaux lists « Diviser un nombre décimal par un nombre non nul à deux chiffres sans calculatrice » among what disappears from 6e, while Maths et tiques 6e still teaches « Poser une division décimale (1)…(4) ». P1–P3 serve 6e.m1.r19 and 6e.m1.r20."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-division-euclidienne-et-division-decimale",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "division-euclidienne-et-division-decimale",
+      "order": 22,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Diviser des entiers et des décimaux",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "poser-une-division-euclidienne",
+        "problemes-de-division-euclidienne",
+        "poser-une-division-decimale"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Diviser des entiers et des décimaux »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_poser-une-division-euclidienne_P5",
+          "6e_problemes-de-division-euclidienne_P3",
+          "6e_poser-une-division-decimale_P4"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "reconnaitre-une-situation-de-proportionnalite",
+      "sourceTopicId": "6e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "proportionnalite-et-echelles",
+      "order": 23,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Reconnaître une situation de proportionnalité",
+      "description": "L’élève compare des prix, des recettes et des hauteurs d’escalier, et décide si l’on peut prévoir une grandeur à partir de l’autre.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Traduire « 4 fois plus », « 4 fois plus petit » ou « 5 fois moins » par une multiplication ou une division, et repérer entre deux nombres une relation de double, de quadruple, de moitié, de tiers ou de quart",
+        "Reconnaître que deux grandeurs sont proportionnelles quand on obtient les mesures de l’une en multipliant celles de l’autre par un même nombre non nul",
+        "Traduire une expression comme « prix au kilo » ou « pages par minute » en faisant réapparaître l’unité cachée : prix pour 1 kilo, pages en 1 minute",
+        "Décider si une situation relève du modèle de la proportionnalité, par exemple le prix d’un lot en promotion, le passage à un péage ou la hauteur de 5 marches"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_reconnaitre-une-situation-de-proportionnalite_P1"
+        ],
+        "P3": [
+          "6e_reconnaitre-une-situation-de-proportionnalite_P2"
+        ],
+        "P4": [
+          "6e_reconnaitre-une-situation-de-proportionnalite_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m2.r09",
+        "6e.m2.r10",
+        "6e.m2.r11",
+        "6e.m2.r12"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "resoudre-un-probleme-de-proportionnalite",
+      "sourceTopicId": "6e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "proportionnalite-et-echelles",
+      "order": 24,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Résoudre un problème de proportionnalité",
+      "description": "L’élève trouve le prix de sacs de pommes de terre de toutes les masses à partir d’un seul prix, par la méthode qui convient le mieux aux nombres.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "problemes-de-multiplication-et-priorites",
+        "poser-une-division-decimale",
+        "reconnaitre-une-situation-de-proportionnalite"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème de proportionnalité par la linéarité pour la multiplication, par exemple de 2,5 kg à 5 kg le prix double",
+        "Résoudre un problème de proportionnalité par la linéarité pour l’addition, par exemple le prix de 12,5 kg comme celui de 10 kg plus celui de 2,5 kg",
+        "Résoudre un problème de proportionnalité par le retour à l’unité, par exemple le prix de 3,5 kg quand 5 kg coûtent 10,50 €",
+        "Choisir la procédure la mieux adaptée aux nombres en jeu, et garder les unités des grandeurs dans les calculs"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_reconnaitre-une-situation-de-proportionnalite_P1",
+          "6e_reconnaitre-une-situation-de-proportionnalite_P2"
+        ],
+        "P2": [
+          "6e_reconnaitre-une-situation-de-proportionnalite_P2"
+        ],
+        "P3": [
+          "6e_reconnaitre-une-situation-de-proportionnalite_P3",
+          "6e_poser-une-division-decimale_P3"
+        ],
+        "P4": [
+          "6e_resoudre-un-probleme-de-proportionnalite_P1",
+          "6e_resoudre-un-probleme-de-proportionnalite_P2",
+          "6e_resoudre-un-probleme-de-proportionnalite_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m2.r13"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "tableau-de-proportionnalite",
+      "sourceTopicId": "6e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "proportionnalite-et-echelles",
+      "order": 25,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le tableau de proportionnalité",
+      "description": "L’élève range les données d’un problème dans un tableau titré, avec ses unités, ou par des flèches, et le complète en disant ce que signifie chaque case.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "resoudre-un-probleme-de-proportionnalite"
+      ],
+      "pointsToLearn": [
+        "Représenter une situation de proportionnalité par un tableau dont chaque ligne porte le nom de la grandeur et son unité",
+        "Représenter une situation de proportionnalité par des flèches, par exemple 2,5 kg → 5 €, et verbaliser chaque correspondance : « le prix de 2,5 kg est 5 € »",
+        "Compléter un tableau de proportionnalité en disant les relations entre ses colonnes (2 fois plus, 3 fois moins, somme de deux colonnes) ou en passant par la valeur pour une unité"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_resoudre-un-probleme-de-proportionnalite_P1"
+        ],
+        "P2": [
+          "6e_tableau-de-proportionnalite_P1"
+        ],
+        "P3": [
+          "6e_tableau-de-proportionnalite_P1",
+          "6e_resoudre-un-probleme-de-proportionnalite_P4"
+        ]
+      },
+      "programmeItems": [
+        "6e.m2.r14"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "utiliser-une-echelle-graphique",
+      "sourceTopicId": "6e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "proportionnalite-et-echelles",
+      "order": 26,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Lire un plan avec une échelle graphique",
+      "description": "L’élève mesure des segments sur un plan et sur une carte, et trouve les distances réelles grâce à l’échelle graphique.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "reconnaitre-une-situation-de-proportionnalite",
+        "resoudre-un-probleme-de-proportionnalite"
+      ],
+      "pointsToLearn": [
+        "Verbaliser une échelle graphique, par exemple « 1 cm sur le plan correspond à 10 m dans la réalité »",
+        "Calculer une longueur réelle à partir d’une mesure prise sur une carte ou un plan et de son échelle graphique",
+        "Calculer la longueur à tracer sur un plan pour représenter une longueur réelle donnée, à l’aide de l’échelle graphique"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_reconnaitre-une-situation-de-proportionnalite_P3"
+        ],
+        "P2": [
+          "6e_utiliser-une-echelle-graphique_P1",
+          "6e_resoudre-un-probleme-de-proportionnalite_P1"
+        ],
+        "P3": [
+          "6e_utiliser-une-echelle-graphique_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m2.r15"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-proportionnalite-et-echelles",
+      "sourceTopicId": null,
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "proportionnalite-et-echelles",
+      "order": 27,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — La proportionnalité",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "reconnaitre-une-situation-de-proportionnalite",
+        "resoudre-un-probleme-de-proportionnalite",
+        "tableau-de-proportionnalite",
+        "utiliser-une-echelle-graphique"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « La proportionnalité »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_reconnaitre-une-situation-de-proportionnalite_P4",
+          "6e_resoudre-un-probleme-de-proportionnalite_P4",
+          "6e_tableau-de-proportionnalite_P3",
+          "6e_utiliser-une-echelle-graphique_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "convertir-des-longueurs",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "grandeurs_mesures",
+      "unitId": "perimetres-et-aires",
+      "order": 28,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Les unités de longueur",
+      "description": "L’élève relie kilo-, hecto-, déca-, déci-, centi- et milli- aux unités de numération, et convertit des longueurs en mètres.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "multiplier-par-10-ou-par-0-1"
+      ],
+      "pointsToLearn": [
+        "Associer chaque préfixe de kilo- à milli- à sa valeur, par exemple 1 km = 1 000 m et 1 mm = 0,001 m, en lien avec les unités de numération",
+        "Convertir en mètres une longueur exprimée en km, hm, dam, dm, cm ou mm, par exemple 3,7 km = 3 700 m et 45 cm = 0,45 m",
+        "Convertir des longueurs dans une même unité pour les comparer ou les additionner dans un problème"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_multiplier-par-10-ou-par-0-1_P1"
+        ],
+        "P2": [
+          "6e_convertir-des-longueurs_P1",
+          "6e_multiplier-par-10-ou-par-0-1_P2"
+        ],
+        "P3": [
+          "6e_convertir-des-longueurs_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r02",
+        "6e.m3.r03"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "perimetre-du-disque",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "grandeurs_mesures",
+      "unitId": "perimetres-et-aires",
+      "order": 29,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le périmètre d’un disque et le nombre π",
+      "description": "L’élève fait rouler des disques, mesure leur tour et leur diamètre, et découvre que le rapport des deux est toujours le même nombre.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "encadrer-et-arrondir-un-decimal",
+        "multiplier-deux-decimaux",
+        "reconnaitre-une-situation-de-proportionnalite"
+      ],
+      "pointsToLearn": [
+        "Calculer le périmètre d’un polygone comme la longueur de son contour, en ajoutant les longueurs de ses côtés",
+        "Constater sur des mesures que le périmètre d’un disque est proportionnel à son diamètre, le rapport étant un nombre noté π dont 3,14 est l’arrondi au centième",
+        "Calculer le périmètre d’un disque avec la formule P = π × D ou P = 2 × π × R, en remplaçant la lettre par une longueur"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_perimetre-du-disque_P1",
+          "6e_reconnaitre-une-situation-de-proportionnalite_P2"
+        ],
+        "P3": [
+          "6e_perimetre-du-disque_P2",
+          "6e_multiplier-deux-decimaux_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r05",
+        "6e.m3.r06",
+        "6e.m3.r07"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "perimetre-de-figures-composees",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "grandeurs_mesures",
+      "unitId": "perimetres-et-aires",
+      "order": 30,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Périmètres de figures composées",
+      "description": "L’élève calcule le tour de pistes, de fenêtres et de jardins faits de segments et d’arcs de cercle, et vérifie si une piste d’athlétisme peut être homologuée.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "convertir-des-longueurs",
+        "perimetre-du-disque"
+      ],
+      "pointsToLearn": [
+        "Calculer le périmètre d’une figure composée de segments, de demi-cercles et de quarts de cercle, sans oublier aucune partie de son contour",
+        "Résoudre un problème de longueurs en plusieurs étapes avec des conversions, par exemple dire si un tour de piste mesure entre 400 m et 402,3 m"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_perimetre-du-disque_P1",
+          "6e_perimetre-du-disque_P3"
+        ],
+        "P2": [
+          "6e_perimetre-de-figures-composees_P1",
+          "6e_convertir-des-longueurs_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r08",
+        "6e.m3.r09"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "comparer-et-mesurer-des-aires",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "grandeurs_mesures",
+      "unitId": "perimetres-et-aires",
+      "order": 31,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Comparer et mesurer des aires",
+      "description": "L’élève découpe et recolle des surfaces pour les comparer, puis les pave de carreaux de 1 cm de côté pour mesurer leur aire.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "perimetre-du-disque"
+      ],
+      "pointsToLearn": [
+        "Comparer les aires de deux surfaces sans les mesurer, par superposition ou par découpage et recollement",
+        "Restituer que 1 cm², 1 dm² et 1 m² sont les aires de carrés de 1 cm, 1 dm et 1 m de côté",
+        "Déterminer l’aire d’une surface en comptant les carreaux de 1 cm de côté d’un quadrillage, demi-carreaux compris",
+        "Distinguer l’aire et le périmètre d’une figure, par exemple trouver deux figures de même aire et de périmètres différents"
+      ],
+      "pointPrerequisites": {
+        "P3": [
+          "6e_comparer-et-mesurer-des-aires_P2"
+        ],
+        "P4": [
+          "6e_comparer-et-mesurer-des-aires_P1",
+          "6e_perimetre-du-disque_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r10",
+        "6e.m3.r11",
+        "6e.m3.r12"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "aire-du-rectangle-et-du-carre",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "grandeurs_mesures",
+      "unitId": "perimetres-et-aires",
+      "order": 32,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "L’aire du rectangle et du carré",
+      "description": "L’élève compte les carreaux d’un rectangle rangée par rangée, découvre qu’il suffit de multiplier, puis écrit la formule avec des lettres.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "multiplier-deux-decimaux",
+        "comparer-et-mesurer-des-aires"
+      ],
+      "pointsToLearn": [
+        "Calculer l’aire d’un rectangle en multipliant sa longueur par sa largeur exprimées dans la même unité, et écrire la formule A = L × l",
+        "Calculer l’aire d’un carré avec la formule A = c × c",
+        "Calculer une longueur manquante ou comparer des aires de rectangles dans un problème, en remplaçant les lettres des formules par des valeurs"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_comparer-et-mesurer-des-aires_P3",
+          "6e_multiplier-deux-decimaux_P1"
+        ],
+        "P2": [
+          "6e_aire-du-rectangle-et-du-carre_P1"
+        ],
+        "P3": [
+          "6e_aire-du-rectangle-et-du-carre_P1",
+          "6e_aire-du-rectangle-et-du-carre_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r15"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "convertir-des-aires",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "grandeurs_mesures",
+      "unitId": "perimetres-et-aires",
+      "order": 33,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Convertir des aires",
+      "description": "L’élève découpe un mètre carré en carrés de 1 dm de côté, en compte cent, et en déduit comment passer des m² aux dm² et aux cm².",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "multiplier-par-10-ou-par-0-1",
+        "convertir-des-longueurs",
+        "comparer-et-mesurer-des-aires",
+        "aire-du-rectangle-et-du-carre"
+      ],
+      "pointsToLearn": [
+        "Justifier que 1 m² = 10 dm × 10 dm = 100 dm² et que 1 dm² = 100 cm² à partir de l’aire d’un carré",
+        "Convertir une aire de m² en dm² ou de dm² en cm², et inversement, sans tableau de conversion, par exemple 3,7 m² = 370 dm² et 370 cm² = 3,7 dm²",
+        "Résoudre un problème d’aire qui demande d’exprimer toutes les mesures dans la même unité"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_aire-du-rectangle-et-du-carre_P2",
+          "6e_convertir-des-longueurs_P2"
+        ],
+        "P2": [
+          "6e_convertir-des-aires_P1",
+          "6e_multiplier-par-10-ou-par-0-1_P1"
+        ],
+        "P3": [
+          "6e_convertir-des-aires_P2",
+          "6e_aire-du-rectangle-et-du-carre_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r13",
+        "6e.m3.r14"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-perimetres-et-aires",
+      "sourceTopicId": null,
+      "chapterId": "grandeurs_mesures",
+      "unitId": "perimetres-et-aires",
+      "order": 34,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Périmètres et aires",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "convertir-des-longueurs",
+        "perimetre-du-disque",
+        "perimetre-de-figures-composees",
+        "comparer-et-mesurer-des-aires",
+        "aire-du-rectangle-et-du-carre",
+        "convertir-des-aires"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Périmètres et aires »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_convertir-des-longueurs_P3",
+          "6e_perimetre-du-disque_P3",
+          "6e_perimetre-de-figures-composees_P2",
+          "6e_comparer-et-mesurer-des-aires_P4",
+          "6e_aire-du-rectangle-et-du-carre_P3",
+          "6e_convertir-des-aires_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "fraction-et-division",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-quotients",
+      "order": 35,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Une fraction, c’est une division",
+      "description": "L’élève partage 3 galettes entre 4 enfants, découvre que chacun reçoit les 3/4 d’une galette, puis le vérifie en posant 3 ÷ 4 = 0,75.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "fractions-decimales-et-ecriture-a-virgule",
+        "poser-une-division-decimale"
+      ],
+      "pointsToLearn": [
+        "Reconnaître et nommer une fraction sur des représentations variées : surfaces partagées, bandes, demi-droites graduées, collections",
+        "Relier une fraction a/b au résultat exact de la division de a par b, par exemple 3/4 = 3 ÷ 4 = 0,75, et interpréter 3/4 comme le quart de 3",
+        "Passer sans calcul de 1/4, 1/2, 3/4, 3/2, 4/2 et 5/2 à leurs écritures décimales 0,25 ; 0,5 ; 0,75 ; 1,5 ; 2 ; 2,5, et inversement"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_fraction-et-division_P1",
+          "6e_poser-une-division-decimale_P1"
+        ],
+        "P3": [
+          "6e_fraction-et-division_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r23",
+        "6e.m1.r28",
+        "6e.m1.r25"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "completer-une-multiplication-a-trou",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-quotients",
+      "order": 36,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le nombre qui manque : b × … = a",
+      "description": "L’élève cherche le nombre qui, multiplié par 3, donne 7, découvre qu’aucun décimal ne convient et que la fraction 7/3 est la seule réponse exacte.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "encadrer-et-arrondir-un-decimal",
+        "poser-une-division-decimale",
+        "fraction-et-division"
+      ],
+      "pointsToLearn": [
+        "Compléter une égalité à trou du type b × … = a ou … × b = a par la fraction a/b, par exemple 3 × 7/3 = 7",
+        "Reconnaître si une fraction a/b représente un entier, un décimal non entier ou un nombre non décimal, selon que la division de a par b tombe juste, s’arrête après la virgule ou ne s’arrête jamais",
+        "Donner la valeur arrondie au dixième ou au centième d’un nombre non décimal, par exemple 1/3 ≈ 0,33 et π ≈ 3,14"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_fraction-et-division_P2"
+        ],
+        "P2": [
+          "6e_fraction-et-division_P2",
+          "6e_poser-une-division-decimale_P2"
+        ],
+        "P3": [
+          "6e_completer-une-multiplication-a-trou_P2",
+          "6e_encadrer-et-arrondir-un-decimal_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r29",
+        "6e.m1.r32",
+        "6e.m1.r12"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "placer-des-fractions-sur-une-demi-droite",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-quotients",
+      "order": 37,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Graduer et placer des fractions",
+      "description": "L’élève plie des bandes en 2, 4 ou 8 et utilise un guide-âne pour graduer un segment, puis place des fractions et trouve l’abscisse d’un point.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "placer-et-comparer-des-decimaux",
+        "fraction-et-division"
+      ],
+      "pointsToLearn": [
+        "Graduer un segment de longueur donnée en parts égales, par pliage ou avec un guide-âne, et écrire chaque graduation sous forme de fraction",
+        "Placer une fraction sur une demi-droite graduée adaptée, par exemple 7/3 sur une demi-droite graduée en tiers",
+        "Lire sous forme de fraction l’abscisse d’un point d’une demi-droite dont les graduations sont régulièrement espacées"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_fraction-et-division_P1"
+        ],
+        "P2": [
+          "6e_placer-des-fractions-sur-une-demi-droite_P1",
+          "6e_placer-et-comparer-des-decimaux_P1"
+        ],
+        "P3": [
+          "6e_placer-des-fractions-sur-une-demi-droite_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r30",
+        "6e.m1.r31"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-fractions-et-quotients",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-quotients",
+      "order": 38,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Fractions et quotients",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "fraction-et-division",
+        "completer-une-multiplication-a-trou",
+        "placer-des-fractions-sur-une-demi-droite"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Fractions et quotients »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_fraction-et-division_P3",
+          "6e_completer-une-multiplication-a-trou_P3",
+          "6e_placer-des-fractions-sur-une-demi-droite_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "mediatrice-d-un-segment",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "mediatrice-et-triangles",
+      "order": 39,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "La médiatrice d’un segment",
+      "description": "L’élève plie un segment pour en superposer les extrémités, découvre la médiatrice, puis trouve tous les points à égale distance de deux villages.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "tracer-des-perpendiculaires-et-des-paralleles",
+        "distance-et-milieu-d-un-segment"
+      ],
+      "pointsToLearn": [
+        "Construire la médiatrice d’un segment, droite perpendiculaire au segment en son milieu, par pliage ou à la règle graduée et à l’équerre",
+        "Utiliser qu’un point de la médiatrice d’un segment est à égale distance de ses extrémités, et qu’un point à égale distance des extrémités est sur la médiatrice",
+        "Construire la médiatrice d’un segment au compas et à la règle non graduée, en justifiant la construction par sa propriété caractéristique"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_distance-et-milieu-d-un-segment_P3",
+          "6e_tracer-des-perpendiculaires-et-des-paralleles_P1"
+        ],
+        "P2": [
+          "6e_mediatrice-d-un-segment_P1",
+          "6e_distance-et-milieu-d-un-segment_P1"
+        ],
+        "P3": [
+          "6e_mediatrice-d-un-segment_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r09",
+        "6e.m4.r10"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "problemes-de-mediatrice",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "mediatrice-et-triangles",
+      "order": 40,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Trouver un point à égale distance",
+      "description": "L’élève retrouve le centre perdu d’un cercle et le milieu d’une corde, en justifiant chaque construction par la médiatrice.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "cercle-et-disque",
+        "mediatrice-d-un-segment"
+      ],
+      "pointsToLearn": [
+        "Retrouver le centre d’un cercle à partir de deux de ses cordes, en justifiant qu’il est sur leurs médiatrices",
+        "Placer à l’équerre le milieu d’une corde d’un cercle de centre connu, en justifiant le raisonnement",
+        "Résoudre un problème où l’on cherche les points à égale distance de deux points donnés, par exemple l’emplacement d’une fontaine à égale distance de deux maisons"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_mediatrice-d-un-segment_P2",
+          "6e_cercle-et-disque_P1"
+        ],
+        "P2": [
+          "6e_mediatrice-d-un-segment_P2",
+          "6e_cercle-et-disque_P1"
+        ],
+        "P3": [
+          "6e_mediatrice-d-un-segment_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r11"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "construire-un-triangle-de-mesures-donnees",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "mediatrice-et-triangles",
+      "order": 41,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Construire un triangle",
+      "description": "L’élève construit des triangles à partir de trois longueurs, de deux côtés et d’un angle, ou d’un côté et de deux angles, et tombe sur des triangles impossibles.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "tracer-des-perpendiculaires-et-des-paralleles",
+        "distance-et-milieu-d-un-segment",
+        "mesurer-et-construire-un-angle"
+      ],
+      "pointsToLearn": [
+        "Tracer à main levée un triangle en y codant les données de l’énoncé, avant de le construire",
+        "Construire un triangle connaissant les longueurs de ses trois côtés, à la règle et au compas",
+        "Construire un triangle connaissant deux côtés et l’angle compris entre eux, ou un côté et les deux angles qui lui sont adjacents",
+        "Constater au compas que trois longueurs ne permettent pas toujours de construire un triangle",
+        "Prévoir sans tracer si trois longueurs permettent de construire un triangle, en comparant la plus grande à la somme des deux autres, le triangle étant aplati en cas d’égalité"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_tracer-des-perpendiculaires-et-des-paralleles_P1"
+        ],
+        "P2": [
+          "6e_construire-un-triangle-de-mesures-donnees_P1",
+          "6e_distance-et-milieu-d-un-segment_P1"
+        ],
+        "P3": [
+          "6e_construire-un-triangle-de-mesures-donnees_P1",
+          "6e_mesurer-et-construire-un-angle_P3"
+        ],
+        "P4": [
+          "6e_construire-un-triangle-de-mesures-donnees_P2"
+        ],
+        "P5": [
+          "6e_construire-un-triangle-de-mesures-donnees_P4",
+          "6e_distance-et-milieu-d-un-segment_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r15"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P5"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P5 (the triangle inequality used as a test, before drawing) goes beyond: the 2025 text only has the pupil notice with the compass that three lengths do not always give a triangle (programme_maths_c3_2025.txt l. 1518–1520; here P4), and states AC + CB ⩾ AB under Distances (exemples_6e_2025.txt p. 11; lesson distance-et-milieu-d-un-segment P2); the 2026 cycle 4 text has it nowhere. R2: « common » — the académie de Bordeaux 6e progression 2025 keeps « Connaître et utiliser l’inégalité triangulaire, l’égalité étant réalisée seulement en cas d’alignement ». P1–P4 serve 6e.m4.r15."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "angles-d-un-triangle-et-angle-plat",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "mediatrice-et-triangles",
+      "order": 42,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "La somme des angles d’un triangle",
+      "description": "L’élève accole trois triangles identiques, voit leurs angles former un angle plat, puis calcule l’angle qui manque.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "mesurer-et-construire-un-angle",
+        "nommer-et-classer-les-angles",
+        "angles-opposes-adjacents-supplementaires"
+      ],
+      "pointsToLearn": [
+        "Constater, en accolant des triangles identiques ou en mesurant, que la somme des mesures des angles d’un triangle est 180°",
+        "Calculer la mesure du troisième angle d’un triangle connaissant les deux autres",
+        "Utiliser la somme des angles pour construire un triangle ou résoudre un problème, par exemple justifier que trois points sont alignés ou non"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_angles-opposes-adjacents-supplementaires_P3"
+        ],
+        "P2": [
+          "6e_angles-d-un-triangle-et-angle-plat_P1"
+        ],
+        "P3": [
+          "6e_angles-d-un-triangle-et-angle-plat_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r17"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "angles-des-triangles-particuliers",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "mediatrice-et-triangles",
+      "order": 43,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Les angles des triangles particuliers",
+      "description": "L’élève découvre par pliage les deux angles égaux du triangle isocèle, démontre que chaque angle d’un triangle équilatéral mesure 60°, puis calcule tous les angles d’un triangle isocèle à partir d’un seul.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "tracer-des-perpendiculaires-et-des-paralleles",
+        "angles-d-un-triangle-et-angle-plat"
+      ],
+      "pointsToLearn": [
+        "Reconnaître un triangle rectangle, isocèle ou équilatéral à partir de ses côtés ou de ses angles, en lisant ou en écrivant ses codages",
+        "Utiliser qu’un triangle isocèle a deux angles de même mesure, et qu’un triangle qui a deux angles égaux est isocèle",
+        "Démontrer que chaque angle d’un triangle équilatéral mesure 60°",
+        "Calculer les trois angles d’un triangle isocèle à partir de l’un d’eux, ou les angles aigus d’un triangle rectangle à partir de l’un d’eux, et construire un tel triangle"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_tracer-des-perpendiculaires-et-des-paralleles_P1"
+        ],
+        "P2": [
+          "6e_angles-des-triangles-particuliers_P1"
+        ],
+        "P3": [
+          "6e_angles-des-triangles-particuliers_P2",
+          "6e_angles-d-un-triangle-et-angle-plat_P2"
+        ],
+        "P4": [
+          "6e_angles-des-triangles-particuliers_P2",
+          "6e_angles-d-un-triangle-et-angle-plat_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r16"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "mediatrices-concourantes-d-un-triangle",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "mediatrice-et-triangles",
+      "order": 44,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le cercle qui passe par les trois sommets",
+      "description": "L’élève trace les trois médiatrices d’un triangle, voit qu’elles se coupent en un même point, explique pourquoi, puis trace le cercle qui passe par les trois sommets.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "cercle-et-disque",
+        "mediatrice-d-un-segment",
+        "construire-un-triangle-de-mesures-donnees"
+      ],
+      "pointsToLearn": [
+        "Expliquer pourquoi les trois médiatrices d’un triangle sont concourantes : leur point commun est à égale distance des trois sommets",
+        "Construire le cercle circonscrit à un triangle, de centre le point de concours de ses médiatrices",
+        "Construire un triangle, ses médiatrices et son cercle circonscrit avec un logiciel de géométrie dynamique, et vérifier que la figure reste juste quand on déplace un sommet"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_mediatrice-d-un-segment_P2"
+        ],
+        "P2": [
+          "6e_mediatrices-concourantes-d-un-triangle_P1",
+          "6e_cercle-et-disque_P2"
+        ],
+        "P3": [
+          "6e_mediatrices-concourantes-d-un-triangle_P2",
+          "6e_construire-un-triangle-de-mesures-donnees_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r18"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P3"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P3 goes beyond: the pupil’s own use of a dynamic geometry software is no longer required by the 2025 6e text (no « géométrie dynamique » in programme_maths_c3_2025.txt; it was in 2008 and 2016). R2: « common » — Bordeaux notes that it « n’est plus exigée », yet iParcours 6e 2025 keeps « G3 Effectuer des constructions en géométrie dynamique » and Transmath 6e 2025 ships GeoGebra exercise files. P1–P2 serve 6e.m4.r18 (the circumcircle is in its companion examples, exemples_6e_2025.txt p. 15)."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-mediatrice-et-triangles",
+      "sourceTopicId": null,
+      "chapterId": "espace_geometrie",
+      "unitId": "mediatrice-et-triangles",
+      "order": 45,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Médiatrice et triangles",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "mediatrice-d-un-segment",
+        "problemes-de-mediatrice",
+        "construire-un-triangle-de-mesures-donnees",
+        "angles-d-un-triangle-et-angle-plat",
+        "angles-des-triangles-particuliers",
+        "mediatrices-concourantes-d-un-triangle"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Médiatrice et triangles »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_mediatrice-d-un-segment_P3",
+          "6e_problemes-de-mediatrice_P3",
+          "6e_construire-un-triangle-de-mesures-donnees_P5",
+          "6e_angles-d-un-triangle-et-angle-plat_P3",
+          "6e_angles-des-triangles-particuliers_P4",
+          "6e_mediatrices-concourantes-d-un-triangle_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "prendre-une-fraction-d-un-nombre",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-pourcentages",
+      "order": 46,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Prendre une fraction d’un nombre",
+      "description": "L’élève prend les 2/3 d’une boîte de 12 œufs et les 3/4 de 10 m, puis découvre que prendre une fraction d’un nombre, c’est multiplier.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "fraction-et-division",
+        "completer-une-multiplication-a-trou"
+      ],
+      "pointsToLearn": [
+        "Calculer mentalement une fraction simple d’une quantité, par exemple les 2/3 de 12 œufs ou les 3/4 de 10 m",
+        "Verbaliser le calcul d’une fraction d’un nombre : les 2/5 de 60, c’est 2 fois un cinquième de 60, soit 2 × 60/5 = 24",
+        "Calculer une fraction d’un nombre entier par une multiplication, par exemple 2/5 × 60, en simplifiant d’abord quand la division tombe juste"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_fraction-et-division_P2"
+        ],
+        "P2": [
+          "6e_prendre-une-fraction-d-un-nombre_P1"
+        ],
+        "P3": [
+          "6e_prendre-une-fraction-d-un-nombre_P2",
+          "6e_completer-une-multiplication-a-trou_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r27",
+        "6e.m1.r33"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "ecrire-des-fractions-egales",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-pourcentages",
+      "order": 47,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Des fractions égales",
+      "description": "L’élève compare des bandes partagées en tiers et en sixièmes, découvre quand deux fractions désignent le même nombre, puis complète des égalités.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "poser-une-division-euclidienne",
+        "placer-des-fractions-sur-une-demi-droite"
+      ],
+      "pointsToLearn": [
+        "Justifier que deux fractions sont égales par une représentation ou par leurs places sur deux demi-droites graduées, par exemple 7/3 = 14/6",
+        "Écrire une fraction égale à une fraction donnée en multipliant ou en divisant son numérateur et son dénominateur par un même nombre non nul, et compléter des égalités comme 2/3 = …/9",
+        "Simplifier une fraction en divisant son numérateur et son dénominateur par un diviseur commun trouvé grâce aux tables de multiplication et aux critères de divisibilité"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_placer-des-fractions-sur-une-demi-droite_P2"
+        ],
+        "P2": [
+          "6e_ecrire-des-fractions-egales_P1"
+        ],
+        "P3": [
+          "6e_ecrire-des-fractions-egales_P2",
+          "6e_poser-une-division-euclidienne_P4"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r34",
+        "6e.m1.r26"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "ranger-des-fractions-et-des-nombres-mixtes",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-pourcentages",
+      "order": 48,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Comparer et ranger des fractions",
+      "description": "L’élève compare des fractions de même dénominateur ou de même numérateur, les situe par rapport à 1 et à 1/2, puis range des nombres écrits de plusieurs façons.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "fractions-decimales-et-ecriture-a-virgule",
+        "placer-et-comparer-des-decimaux",
+        "poser-une-division-euclidienne",
+        "fraction-et-division",
+        "placer-des-fractions-sur-une-demi-droite",
+        "ecrire-des-fractions-egales"
+      ],
+      "pointsToLearn": [
+        "Comparer deux fractions de même dénominateur ou de même numérateur, et comparer une fraction à 1 ou à 1/2, par exemple 7/8 < 1 < 10/9",
+        "Écrire une fraction supérieure à 1 sous forme de nombre mixte, somme d’un entier et d’une fraction inférieure à 1, par exemple 7/3 = 2 + 1/3, à l’aide d’une division euclidienne",
+        "Encadrer une fraction par deux entiers consécutifs à l’aide de son écriture en nombre mixte",
+        "Ordonner une liste de nombres écrits sous forme de fractions, de nombres mixtes ou de décimaux, par exemple 1 ; 5/3 ; 7/6 ; 99/100 ; 1 + 1/3"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_ecrire-des-fractions-egales_P2"
+        ],
+        "P2": [
+          "6e_poser-une-division-euclidienne_P2",
+          "6e_fraction-et-division_P2"
+        ],
+        "P3": [
+          "6e_ranger-des-fractions-et-des-nombres-mixtes_P2"
+        ],
+        "P4": [
+          "6e_ranger-des-fractions-et-des-nombres-mixtes_P1",
+          "6e_ranger-des-fractions-et-des-nombres-mixtes_P3",
+          "6e_placer-et-comparer-des-decimaux_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r35",
+        "6e.m1.r08"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "additionner-et-soustraire-des-fractions-simples",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-pourcentages",
+      "order": 49,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Additionner et soustraire des fractions",
+      "description": "L’élève rassemble des parts de gâteau de tailles différentes, découvre qu’il faut des parts de même taille pour les compter, puis calcule des sommes et des différences de fractions.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "poser-une-division-euclidienne",
+        "ecrire-des-fractions-egales"
+      ],
+      "pointsToLearn": [
+        "Compléter de manière automatique des égalités entre 1/4, 1/2, 3/4 et 1, par exemple 1/2 + 1/4 = … et 1 − 1/4 = …",
+        "Additionner et soustraire des fractions de même dénominateur, ou dont un dénominateur est un multiple de l’autre, par exemple 5/6 − 1/3",
+        "Additionner et soustraire des fractions de dénominateurs quelconques dans des cas simples, en les écrivant d’abord avec un même dénominateur, par exemple 5/4 + 2/3",
+        "Simplifier le résultat d’une somme ou d’une différence de fractions quand c’est possible"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_ecrire-des-fractions-egales_P2"
+        ],
+        "P2": [
+          "6e_additionner-et-soustraire-des-fractions-simples_P1",
+          "6e_ecrire-des-fractions-egales_P2"
+        ],
+        "P3": [
+          "6e_additionner-et-soustraire-des-fractions-simples_P2"
+        ],
+        "P4": [
+          "6e_additionner-et-soustraire-des-fractions-simples_P3",
+          "6e_ecrire-des-fractions-egales_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r36",
+        "6e.m1.r24"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "multiplier-une-fraction-par-un-entier",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-pourcentages",
+      "order": 50,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Fraction fois entier, et problèmes de fractions",
+      "description": "L’élève calcule 7 × 1/4 et le quart de 7, voit que c’est le même nombre, puis résout et invente des problèmes de partage de gâteau.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "prendre-une-fraction-d-un-nombre",
+        "additionner-et-soustraire-des-fractions-simples"
+      ],
+      "pointsToLearn": [
+        "Multiplier une fraction par un entier, par exemple 7 × 1/4 = 7/4, et utiliser que 7 × 1/4 = 1/4 × 7, qui est aussi le quart de 7",
+        "Résoudre un problème qui mêle fractions d’une quantité, sommes et différences, par exemple la fraction d’un gâteau qui reste après une part d’un quart et une part d’un sixième",
+        "Inventer un problème dont la résolution demande un calcul de fractions donné, par exemple 2/5 + 3/10 suivi d’une soustraction"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_prendre-une-fraction-d-un-nombre_P3"
+        ],
+        "P2": [
+          "6e_multiplier-une-fraction-par-un-entier_P1",
+          "6e_additionner-et-soustraire-des-fractions-simples_P3"
+        ],
+        "P3": [
+          "6e_multiplier-une-fraction-par-un-entier_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r37",
+        "6e.m1.r38"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "lire-et-appliquer-un-pourcentage",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-pourcentages",
+      "order": 51,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Les pourcentages",
+      "description": "L’élève lit « 42 % de glucides » comme « 42 g pour 100 g », exprime des proportions en pourcentage, puis calcule 20 % de 60 €.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "fractions-decimales-et-ecriture-a-virgule",
+        "poser-une-division-euclidienne",
+        "fraction-et-division",
+        "prendre-une-fraction-d-un-nombre",
+        "ecrire-des-fractions-egales"
+      ],
+      "pointsToLearn": [
+        "Écrire un pourcentage comme une fraction de dénominateur 100 et comme un décimal, par exemple 35 % = 35/100 = 0,35 = 7/20",
+        "Interpréter un pourcentage comme une quantité pour 100, par exemple 42 % de glucides, c’est 42 g pour 100 g, et en déduire la quantité pour 200 g ou pour 50 g",
+        "Calculer une proportion, rapport entre une partie et le tout, et l’exprimer en pourcentage quand le tout est un diviseur ou un multiple de 100, par exemple 120 demi-pensionnaires sur 400 élèves",
+        "Appliquer un pourcentage à un nombre ou à une grandeur en multipliant par la fraction a/100, par exemple 20 % de 60 € = 20/100 × 60 €"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_fractions-decimales-et-ecriture-a-virgule_P2",
+          "6e_ecrire-des-fractions-egales_P2"
+        ],
+        "P2": [
+          "6e_lire-et-appliquer-un-pourcentage_P1"
+        ],
+        "P3": [
+          "6e_lire-et-appliquer-un-pourcentage_P1",
+          "6e_ecrire-des-fractions-egales_P2"
+        ],
+        "P4": [
+          "6e_lire-et-appliquer-un-pourcentage_P1",
+          "6e_prendre-une-fraction-d-un-nombre_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r07",
+        "6e.m1.r39",
+        "6e.m1.r40",
+        "6e.m1.r41",
+        "6e.m1.r08"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-fractions-et-pourcentages",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-et-pourcentages",
+      "order": 52,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Calculer avec des fractions et des pourcentages",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "prendre-une-fraction-d-un-nombre",
+        "ecrire-des-fractions-egales",
+        "ranger-des-fractions-et-des-nombres-mixtes",
+        "additionner-et-soustraire-des-fractions-simples",
+        "multiplier-une-fraction-par-un-entier",
+        "lire-et-appliquer-un-pourcentage"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Calculer avec des fractions et des pourcentages »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_prendre-une-fraction-d-un-nombre_P3",
+          "6e_ecrire-des-fractions-egales_P3",
+          "6e_ranger-des-fractions-et-des-nombres-mixtes_P4",
+          "6e_additionner-et-soustraire-des-fractions-simples_P4",
+          "6e_multiplier-une-fraction-par-un-entier_P3",
+          "6e_lire-et-appliquer-un-pourcentage_P4"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "trouver-les-axes-de-symetrie",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "symetrie-par-rapport-a-une-droite",
+      "order": 53,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Les axes de symétrie d’une figure",
+      "description": "L’élève plie des figures et des logos pour trouver toutes les droites qui les partagent en deux moitiés superposables.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "bissectrice-d-un-angle",
+        "mediatrice-d-un-segment"
+      ],
+      "pointsToLearn": [
+        "Reconnaître si une figure possède un axe de symétrie, par pliage ou à vue, et tracer cet axe",
+        "Trouver tous les axes de symétrie d’une figure usuelle : segment, angle, triangle isocèle ou équilatéral, rectangle, carré, cercle",
+        "Compléter une figure sur papier quadrillé pour qu’elle admette une droite donnée comme axe de symétrie"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_trouver-les-axes-de-symetrie_P1",
+          "6e_mediatrice-d-un-segment_P1",
+          "6e_bissectrice-d-un-angle_P1"
+        ],
+        "P3": [
+          "6e_trouver-les-axes-de-symetrie_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r03"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "symetrique-d-un-point",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "symetrie-par-rapport-a-une-droite",
+      "order": 54,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le symétrique d’un point",
+      "description": "L’élève cherche où se cache le reflet d’un point de l’autre côté d’une droite, et découvre que la droite est la médiatrice du segment qui les joint.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "mediatrice-d-un-segment"
+      ],
+      "pointsToLearn": [
+        "Construire le symétrique M′ d’un point M par rapport à une droite, point tel que la droite soit la médiatrice de [MM′], à l’équerre et à la règle graduée ou au compas",
+        "Utiliser qu’un point de l’axe est son propre symétrique et que, si M′ est le symétrique de M, alors M est le symétrique de M′"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_mediatrice-d-un-segment_P1",
+          "6e_mediatrice-d-un-segment_P3"
+        ],
+        "P2": [
+          "6e_symetrique-d-un-point_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r19"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "construire-le-symetrique-d-une-figure",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "symetrie-par-rapport-a-une-droite",
+      "order": 55,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Construire le symétrique d’une figure",
+      "description": "L’élève construit l’image de segments, de polygones et de cercles, sur papier quadrillé puis uni, et découvre ce que la symétrie conserve.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "cercle-et-disque",
+        "trouver-les-axes-de-symetrie",
+        "symetrique-d-un-point"
+      ],
+      "pointsToLearn": [
+        "Utiliser que la symétrie axiale conserve les longueurs, les mesures d’angles et l’alignement : le symétrique d’un segment est un segment de même longueur",
+        "Construire le symétrique d’un polygone en plaçant les symétriques de ses sommets, sur papier quadrillé ou uni, avec les instruments imposés",
+        "Construire le symétrique d’un cercle en plaçant le symétrique de son centre et en gardant son rayon"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_symetrique-d-un-point_P1"
+        ],
+        "P2": [
+          "6e_construire-le-symetrique-d-une-figure_P1",
+          "6e_symetrique-d-un-point_P1"
+        ],
+        "P3": [
+          "6e_construire-le-symetrique-d-une-figure_P1",
+          "6e_cercle-et-disque_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r20"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "quadrilateres-particuliers",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "symetrie-par-rapport-a-une-droite",
+      "order": 56,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Rectangle, carré, losange",
+      "description": "L’élève trie des quadrilatères selon leurs côtés, leurs angles et leurs axes, puis construit rectangles, carrés et losanges avec ses instruments.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "tracer-des-perpendiculaires-et-des-paralleles",
+        "distance-et-milieu-d-un-segment",
+        "bissectrice-d-un-angle",
+        "mediatrice-d-un-segment",
+        "trouver-les-axes-de-symetrie"
+      ],
+      "pointsToLearn": [
+        "Reconnaître un carré, un rectangle ou un triangle parmi des figures, par leurs côtés et leurs angles droits codés",
+        "Trouver les axes de symétrie d’un rectangle, d’un losange et d’un carré",
+        "Utiliser les propriétés des côtés, des angles et des diagonales du rectangle, du losange et du carré, par exemple les diagonales d’un rectangle ont la même longueur et se coupent en leur milieu",
+        "Construire un rectangle ou un carré de dimensions données à la règle et à l’équerre, et un losange de côté donné au compas"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_tracer-des-perpendiculaires-et-des-paralleles_P1"
+        ],
+        "P2": [
+          "6e_quadrilateres-particuliers_P1",
+          "6e_trouver-les-axes-de-symetrie_P2"
+        ],
+        "P3": [
+          "6e_quadrilateres-particuliers_P2",
+          "6e_distance-et-milieu-d-un-segment_P3"
+        ],
+        "P4": [
+          "6e_quadrilateres-particuliers_P3",
+          "6e_tracer-des-perpendiculaires-et-des-paralleles_P2",
+          "6e_distance-et-milieu-d-un-segment_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r02",
+        "6e.m4.r03"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P3",
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P3–P4 (properties of the sides, angles and diagonals of the rectangle, rhombus and square, and their constructions) go beyond: the 2025 6e text keeps only the automatism « Il reconnaît un carré, un rectangle, un triangle » (6e.m4.r02, here P1); naming quadrilaterals is CM work (programme_maths_c3_2025.txt l. 1339, 1408) and particular parallelograms are defined in 5e 2026 (programme_maths_c4_2026.txt l. 823). R2: « common » — Bordeaux writes that particular quadrilaterals « ne feront plus l’objet d’un travail spécifique », yet Maths et tiques 6e keeps « Quadrilatères (Rappels) » with « Construire un losange » and « Construire un rectangle ». P1–P2 serve 6e.m4.r02 and 6e.m4.r03."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-symetrie-par-rapport-a-une-droite",
+      "sourceTopicId": null,
+      "chapterId": "espace_geometrie",
+      "unitId": "symetrie-par-rapport-a-une-droite",
+      "order": 57,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — La symétrie axiale",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "trouver-les-axes-de-symetrie",
+        "symetrique-d-un-point",
+        "construire-le-symetrique-d-une-figure",
+        "quadrilateres-particuliers"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « La symétrie axiale »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_trouver-les-axes-de-symetrie_P3",
+          "6e_symetrique-d-un-point_P2",
+          "6e_construire-le-symetrique-d-une-figure_P3",
+          "6e_quadrilateres-particuliers_P4"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "lire-et-construire-des-diagrammes",
+      "sourceTopicId": "6e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-tableaux-et-hasard",
+      "order": 58,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Lire un tableau, un diagramme, une courbe",
+      "description": "L’élève prélève d’un coup d’œil une information dans un tableau, un diagramme en barres, un diagramme circulaire ou une courbe, puis construit lui-même des diagrammes.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "placer-et-comparer-des-decimaux",
+        "fraction-et-division"
+      ],
+      "pointsToLearn": [
+        "Lire immédiatement une information dans un tableau, un diagramme en barres, un diagramme circulaire ou une courbe, par exemple la plus grande valeur ou l’évolution entre deux dates",
+        "Construire un diagramme en barres à partir d’un tableau d’effectifs, en choisissant une graduation adaptée de l’axe vertical",
+        "Construire un diagramme circulaire dans des cas simples où chaque part est la moitié, le quart, le tiers ou le sixième du disque"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_lire-et-construire-des-diagrammes_P1",
+          "6e_placer-et-comparer-des-decimaux_P1"
+        ],
+        "P3": [
+          "6e_lire-et-construire-des-diagrammes_P1",
+          "6e_fraction-et-division_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m2.r01"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P2",
+          "P3"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P2–P3 (building bar and pie charts) go beyond: the 2025 6e text asks the pupil to read these charts (6e.m2.r01, here P1) and to build only a table (6e.m2.r04); building them is official in 5e 2026 (programme_maths_c4_2026.txt l. 996). R2: « very common » — Besançon notes « il n’y a plus de constructions de diagrammes », yet the académie de Bordeaux 6e progression keeps « Construire un diagramme en bâtons à partir d’un sondage de classe », iParcours 6e 2025 D1 « Produire et interpréter un diagramme », Maths et tiques 6e « Construire un graphique », Myriade 6e 2025 « TP 1 – Diagrammes circulaires ». The pie chart is kept to halves, quarters, thirds and sixths, so that no protractor or proportional angle is needed."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "recueillir-des-donnees-dans-un-tableau",
+      "sourceTopicId": "6e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-tableaux-et-hasard",
+      "order": 59,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Enquêter et ranger des données dans un tableau",
+      "description": "L’élève prépare une petite enquête dans sa classe, relève des mesures au fil d’une journée, et range le tout dans des tableaux aux colonnes titrées.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "placer-et-comparer-des-decimaux",
+        "lire-et-construire-des-diagrammes"
+      ],
+      "pointsToLearn": [
+        "Planifier une enquête : choisir la population étudiée et la question posée, puis recueillir les réponses",
+        "Construire un tableau simple aux colonnes titrées pour présenter des données données par un texte, par exemple des températures et des taux d’humidité relevés à différentes heures",
+        "Réaliser des mesures, par exemple d’une température au fil d’une journée, les consigner dans un tableau et les représenter par des points dans un repère dont on choisit la graduation"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_recueillir-des-donnees-dans-un-tableau_P1",
+          "6e_lire-et-construire-des-diagrammes_P1"
+        ],
+        "P3": [
+          "6e_recueillir-des-donnees-dans-un-tableau_P2",
+          "6e_placer-et-comparer-des-decimaux_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m2.r02",
+        "6e.m2.r03",
+        "6e.m2.r04"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "filtrer-les-donnees-d-un-tableau",
+      "sourceTopicId": "6e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-tableaux-et-hasard",
+      "order": 60,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Choisir en filtrant un tableau",
+      "description": "L’élève compare des offres de covoiturage selon le prix, la durée ou l’heure de départ, et choisit la meilleure selon le critère retenu.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "placer-et-comparer-des-decimaux",
+        "lire-et-construire-des-diagrammes"
+      ],
+      "pointsToLearn": [
+        "Filtrer les lignes d’un tableau selon un critère, par exemple ne garder que les trajets qui partent après 8 h",
+        "Faire un choix argumenté en classant les données filtrées selon un second critère, par exemple le trajet le moins cher parmi ceux qui arrivent avant midi"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_lire-et-construire-des-diagrammes_P1"
+        ],
+        "P2": [
+          "6e_filtrer-les-donnees-d-un-tableau_P1",
+          "6e_placer-et-comparer-des-decimaux_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m2.r05"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "echelle-des-probabilites",
+      "sourceTopicId": "6e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-tableaux-et-hasard",
+      "order": 61,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Du certain à l’impossible : l’échelle des probabilités",
+      "description": "L’élève place des évènements sur une échelle de 0 à 1, de l’impossible au certain, en passant par « une chance sur deux ».",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "fraction-et-division",
+        "placer-des-fractions-sur-une-demi-droite"
+      ],
+      "pointsToLearn": [
+        "Placer un évènement sur une échelle de probabilité graduée de 0 à 1, par exemple obtenir 7 avec un dé à six faces ou obtenir pile avec une pièce équilibrée",
+        "Associer la probabilité 0 à un évènement impossible et 1 à un évènement certain, et justifier qu’une probabilité est toujours comprise entre 0 et 1",
+        "Relier l’expression « une chance sur quatre » à la probabilité 1/4"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_placer-des-fractions-sur-une-demi-droite_P2"
+        ],
+        "P2": [
+          "6e_echelle-des-probabilites_P1"
+        ],
+        "P3": [
+          "6e_echelle-des-probabilites_P1",
+          "6e_fraction-et-division_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m2.r06"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "calculer-une-probabilite-simple",
+      "sourceTopicId": "6e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-tableaux-et-hasard",
+      "order": 62,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Calculer une probabilité",
+      "description": "L’élève tire au hasard une boule dans une urne, compte les issues favorables et exprime la probabilité par une fraction, un décimal ou un pourcentage.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "ecrire-des-fractions-egales",
+        "lire-et-appliquer-un-pourcentage",
+        "echelle-des-probabilites"
+      ],
+      "pointsToLearn": [
+        "Calculer la probabilité d’un évènement dans une situation d’équiprobabilité en divisant le nombre d’issues favorables par le nombre d’issues, par exemple tirer une boule noire dans une urne de 3 boules noires et 7 blanches",
+        "Exprimer une probabilité sous forme de fraction, de nombre décimal ou de pourcentage, par exemple 1/4 = 0,25 = 25 %",
+        "Composer une urne pour qu’un évènement ait une probabilité donnée, par exemple colorier les billes d’un sac pour tirer une bille bleue avec la probabilité 1/4"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_echelle-des-probabilites_P3",
+          "6e_lire-et-appliquer-un-pourcentage_P3"
+        ],
+        "P2": [
+          "6e_calculer-une-probabilite-simple_P1",
+          "6e_lire-et-appliquer-un-pourcentage_P1"
+        ],
+        "P3": [
+          "6e_calculer-une-probabilite-simple_P1",
+          "6e_ecrire-des-fractions-egales_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m2.r07"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "comparer-frequence-et-probabilite",
+      "sourceTopicId": "6e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-tableaux-et-hasard",
+      "order": 63,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le hasard à l’épreuve : répéter une expérience",
+      "description": "L’élève lance des pièces et des dés des dizaines de fois, met en commun les résultats de la classe et compare la proportion obtenue à la probabilité calculée.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "lire-et-appliquer-un-pourcentage",
+        "calculer-une-probabilite-simple"
+      ],
+      "pointsToLearn": [
+        "Répéter une expérience aléatoire dans les mêmes conditions et calculer la proportion des fois où un évènement se produit",
+        "Comparer la proportion observée à la probabilité calculée, et constater qu’elles se rapprochent quand on met en commun un grand nombre d’essais"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_lire-et-appliquer-un-pourcentage_P3"
+        ],
+        "P2": [
+          "6e_comparer-frequence-et-probabilite_P1",
+          "6e_calculer-une-probabilite-simple_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m2.r08"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-donnees-tableaux-et-hasard",
+      "sourceTopicId": null,
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-tableaux-et-hasard",
+      "order": 64,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Données et probabilités",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "lire-et-construire-des-diagrammes",
+        "recueillir-des-donnees-dans-un-tableau",
+        "filtrer-les-donnees-d-un-tableau",
+        "echelle-des-probabilites",
+        "calculer-une-probabilite-simple",
+        "comparer-frequence-et-probabilite"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Données et probabilités »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_lire-et-construire-des-diagrammes_P3",
+          "6e_recueillir-des-donnees-dans-un-tableau_P3",
+          "6e_filtrer-les-donnees-d-un-tableau_P2",
+          "6e_echelle-des-probabilites_P3",
+          "6e_calculer-une-probabilite-simple_P3",
+          "6e_comparer-frequence-et-probabilite_P2"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "calculer-un-horaire-ou-une-duree",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "grandeurs_mesures",
+      "unitId": "horaires-et-durees",
+      "order": 65,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Calculer un horaire ou une durée",
+      "description": "L’élève lit l’heure sur des cadrans et des écrans, puis calcule l’heure de fin d’une séance de cinéma ou la durée de ses cours de la semaine.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Lire l’heure en heures, minutes et secondes sur un cadran à aiguilles et sur un affichage digital",
+        "Utiliser les relations entre jour, heure, minute et seconde : 1 j = 24 h, 1 h = 60 min, 1 min = 60 s",
+        "Calculer un horaire de fin, un horaire de début ou une durée, par exemple la fin d’un film qui commence à 17 h 40 et dure 110 min"
+      ],
+      "pointPrerequisites": {
+        "P3": [
+          "6e_calculer-un-horaire-ou-une-duree_P1",
+          "6e_calculer-un-horaire-ou-une-duree_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r19",
+        "6e.m3.r20",
+        "6e.m3.r21"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "convertir-des-durees",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "grandeurs_mesures",
+      "unitId": "horaires-et-durees",
+      "order": 66,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Convertir des durées",
+      "description": "L’élève transforme 609 h en semaines, jours et heures, découvre que 0,25 h ne fait pas 25 min, puis résout des problèmes d’horaires de bus.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "problemes-de-division-euclidienne",
+        "fraction-et-division",
+        "calculer-un-horaire-ou-une-duree"
+      ],
+      "pointsToLearn": [
+        "Convertir une durée en unités emboîtées par divisions euclidiennes successives, par exemple 34 990 s en heures, minutes et secondes",
+        "Passer de l’écriture décimale d’une durée à son écriture en heures et minutes, et inversement, par exemple 0,25 h = 1/4 h = 15 min et 0,1 h = 6 min",
+        "Résoudre un problème d’horaires et de durées à partir d’un horaire de bus ou d’un emploi du temps, en comparant des durées exprimées dans des unités différentes"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_calculer-un-horaire-ou-une-duree_P2",
+          "6e_problemes-de-division-euclidienne_P3"
+        ],
+        "P2": [
+          "6e_convertir-des-durees_P1",
+          "6e_fraction-et-division_P3"
+        ],
+        "P3": [
+          "6e_convertir-des-durees_P2",
+          "6e_calculer-un-horaire-ou-une-duree_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r23",
+        "6e.m3.r22"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "trajets-a-vitesse-constante",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "grandeurs_mesures",
+      "unitId": "horaires-et-durees",
+      "order": 67,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Voyager à vitesse constante",
+      "description": "L’élève suit un cycliste qui parcourt toujours la même distance chaque heure, prévoit la distance parcourue ou l’heure d’arrivée, puis compare des vitesses.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "problemes-de-multiplication-et-priorites",
+        "poser-une-division-decimale",
+        "reconnaitre-une-situation-de-proportionnalite",
+        "resoudre-un-probleme-de-proportionnalite",
+        "calculer-un-horaire-ou-une-duree",
+        "convertir-des-durees"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème de trajet où l’on cherche l’heure d’arrivée à partir de l’heure de départ et de la durée du trajet",
+        "Traduire une vitesse constante comme « 15 km/h » par la distance parcourue en 1 heure, et calculer la distance parcourue pendant une durée donnée par linéarité ou par retour à l’unité",
+        "Calculer la durée d’un trajet à vitesse constante connaissant la distance, et l’exprimer en heures et minutes, par exemple 25 km à 15 km/h en 1 h 40 min",
+        "Comparer deux vitesses en calculant la distance parcourue par chacun des mobiles en une heure"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_calculer-un-horaire-ou-une-duree_P3"
+        ],
+        "P2": [
+          "6e_resoudre-un-probleme-de-proportionnalite_P3",
+          "6e_reconnaitre-une-situation-de-proportionnalite_P3"
+        ],
+        "P3": [
+          "6e_trajets-a-vitesse-constante_P2",
+          "6e_convertir-des-durees_P2"
+        ],
+        "P4": [
+          "6e_trajets-a-vitesse-constante_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r22",
+        "6e.m2.r13"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P2–P4 (constant-speed problems: distance, duration, comparing speeds) go beyond: the 2025 cycle 3 text has no « vitesse »; average speed is official in 5e 2026 (« coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.) », programme_maths_c4_2026.txt l. 1129). R2: « common » — Besançon’s transition document notes that 6e teachers currently do « proportionnalité, vitesse, échelle, % » and will « continue encore 2 ans et après ». Solved here only by linearity and the unit return (6e.m2.r13, km/h read as « km en 1 h », like « prix au kilo »), never with a coefficient or the produit en croix. P1 serves 6e.m3.r22; the lesson also declares 6e.m2.r13, the official procedures that P2–P4 reinvest."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-horaires-et-durees",
+      "sourceTopicId": null,
+      "chapterId": "grandeurs_mesures",
+      "unitId": "horaires-et-durees",
+      "order": 68,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Horaires et durées",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "calculer-un-horaire-ou-une-duree",
+        "convertir-des-durees",
+        "trajets-a-vitesse-constante"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Horaires et durées »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_calculer-un-horaire-ou-une-duree_P3",
+          "6e_convertir-des-durees_P3",
+          "6e_trajets-a-vitesse-constante_P4"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "schematiser-un-probleme-en-barres",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "schemas-en-barres-et-motifs",
+      "order": 69,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Représenter un problème par des barres",
+      "description": "L’élève dessine des barres pour des parts et des totaux, et trouve le nombre inconnu en lisant son schéma.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "additionner-et-soustraire-des-decimaux",
+        "poser-une-division-decimale"
+      ],
+      "pointsToLearn": [
+        "Représenter un problème par un schéma en barres qui montre le tout et ses parties, ou deux quantités et leur écart",
+        "Trouver une quantité inconnue en lisant le schéma en barres, puis écrire les calculs qui la donnent",
+        "Représenter une quantité « 3 fois plus grande » qu’une autre par trois barres identiques, et trouver la valeur d’une barre"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_additionner-et-soustraire-des-decimaux_P3"
+        ],
+        "P2": [
+          "6e_schematiser-un-probleme-en-barres_P1"
+        ],
+        "P3": [
+          "6e_schematiser-un-probleme-en-barres_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r42"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "trouver-des-nombres-inconnus",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "schemas-en-barres-et-motifs",
+      "order": 70,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Plusieurs nombres inconnus",
+      "description": "L’élève partage une prime de 320 € entre trois coureurs liés par « 70 € de plus » et « 80 € de moins », et trouve le prix d’une pastèque et d’un ananas à partir de paniers.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "additionner-et-soustraire-des-decimaux",
+        "poser-une-division-decimale",
+        "fraction-et-division",
+        "completer-une-multiplication-a-trou",
+        "schematiser-un-probleme-en-barres"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème à plusieurs nombres inconnus liés par des écarts, par exemple trois primes dont la somme est 320 €, en alignant leurs barres sur une même barre de référence",
+        "Résoudre un problème de paniers, par exemple déduire le prix d’une pastèque et celui d’un ananas des prix de paniers qui en contiennent, en comparant les barres",
+        "Compléter une égalité à trou issue d’un schéma en barres, par exemple 3 × … = 7,5 ou … + 2,5 = 10"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_schematiser-un-probleme-en-barres_P2"
+        ],
+        "P2": [
+          "6e_trouver-des-nombres-inconnus_P1"
+        ],
+        "P3": [
+          "6e_schematiser-un-probleme-en-barres_P2",
+          "6e_completer-une-multiplication-a-trou_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r42",
+        "6e.m1.r29"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "motifs-qui-grandissent",
+      "sourceTopicId": "6e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "schemas-en-barres-et-motifs",
+      "order": 71,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Des motifs qui grandissent",
+      "description": "L’élève construit des maisons d’allumettes étape par étape, repère ce qui s’ajoute à chaque étape et prévoit combien il en faut pour 25 maisons.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "problemes-de-multiplication-et-priorites"
+      ],
+      "pointsToLearn": [
+        "Repérer la régularité d’un motif évolutif, ce qui s’ajoute ou se répète d’une étape à la suivante, et dessiner l’étape suivante",
+        "Organiser les étapes d’un motif dans un tableau et identifier sa structure, par exemple 6 + 2 × 5 allumettes pour 3 maisons",
+        "Prévoir le nombre d’éléments d’une étape lointaine, par exemple 6 + 24 × 5 = 126 allumettes pour 25 maisons, et retrouver l’étape qui en utilise un nombre donné"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_motifs-qui-grandissent_P1"
+        ],
+        "P3": [
+          "6e_motifs-qui-grandissent_P2",
+          "6e_problemes-de-multiplication-et-priorites_P3"
+        ]
+      },
+      "programmeItems": [
+        "6e.m1.r43"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-schemas-en-barres-et-motifs",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "schemas-en-barres-et-motifs",
+      "order": 72,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Problèmes à nombres inconnus",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "schematiser-un-probleme-en-barres",
+        "trouver-des-nombres-inconnus",
+        "motifs-qui-grandissent"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Problèmes à nombres inconnus »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_schematiser-un-probleme-en-barres_P3",
+          "6e_trouver-des-nombres-inconnus_P3",
+          "6e_motifs-qui-grandissent_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "reconnaitre-les-solides",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-cubes-et-volumes",
+      "order": 73,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Reconnaître les solides",
+      "description": "L’élève trie une collection de solides selon leurs faces, leurs arêtes et leurs sommets, et nomme chacun.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Identifier dans un ensemble de solides les pyramides, les boules, les cubes, les cylindres, les pavés droits, les cônes et les prismes droits",
+        "Décrire un solide à faces planes par ses faces, ses arêtes et ses sommets, et les compter, par exemple 6 faces, 12 arêtes et 8 sommets pour un pavé droit"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_reconnaitre-les-solides_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r21"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "volume-en-centimetres-cubes",
+      "sourceTopicId": "6e.m3",
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-cubes-et-volumes",
+      "order": 74,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le volume en centimètres cubes",
+      "description": "L’élève construit des assemblages de cubes de 1 cm d’arête, les compare et compte leur volume en cm³, cubes cachés compris.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "comparer-et-mesurer-des-aires"
+      ],
+      "pointsToLearn": [
+        "Utiliser l’unité centimètre cube : 1 cm³ est le volume d’un cube de 1 cm d’arête",
+        "Déterminer le volume d’un assemblage de cubes de 1 cm d’arête en comptant ses cubes couche par couche, y compris ceux qu’on ne voit pas",
+        "Comparer les volumes de deux assemblages de cubes identiques"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_comparer-et-mesurer-des-aires_P2"
+        ],
+        "P2": [
+          "6e_volume-en-centimetres-cubes_P1"
+        ],
+        "P3": [
+          "6e_volume-en-centimetres-cubes_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m3.r16",
+        "6e.m3.r17",
+        "6e.m3.r18"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "vues-d-un-assemblage-de-cubes",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-cubes-et-volumes",
+      "order": 75,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Un assemblage de cubes vu de face, de dessus, de côté",
+      "description": "L’élève tourne autour d’un assemblage de cubes, dessine ses vues de dessus, de face et de côté, puis retrouve un assemblage à partir de ses quatre vues.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "reconnaitre-les-solides",
+        "volume-en-centimetres-cubes"
+      ],
+      "pointsToLearn": [
+        "Dessiner sur papier quadrillé la vue de dessus, la vue de face, la vue de gauche et la vue de droite d’un assemblage de cubes",
+        "Retrouver parmi plusieurs assemblages celui qui correspond à quatre vues données",
+        "Associer un assemblage de cubes à sa représentation en perspective cavalière, et dénombrer ses cubes à partir d’elle"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_vues-d-un-assemblage-de-cubes_P1"
+        ],
+        "P3": [
+          "6e_vues-d-un-assemblage-de-cubes_P1",
+          "6e_volume-en-centimetres-cubes_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r22"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "patron-et-perspective-du-pave",
+      "sourceTopicId": "6e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-cubes-et-volumes",
+      "order": 76,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Patron et perspective d’un pavé droit",
+      "description": "L’élève déplie une boîte en forme de pavé, construit le patron d’une autre, puis dessine un pavé en perspective cavalière.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "reconnaitre-les-solides",
+        "volume-en-centimetres-cubes",
+        "vues-d-un-assemblage-de-cubes"
+      ],
+      "pointsToLearn": [
+        "Dessiner un pavé droit en perspective cavalière : face avant en vraie grandeur, arêtes parallèles tracées parallèles, arêtes cachées en pointillés",
+        "Construire un patron d’un pavé droit de dimensions données, et reconnaître si un dessin est un patron de pavé",
+        "Repérer sur un patron de pavé les faces qui seront opposées et les arêtes qui se superposeront"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_vues-d-un-assemblage-de-cubes_P3"
+        ],
+        "P2": [
+          "6e_reconnaitre-les-solides_P2"
+        ],
+        "P3": [
+          "6e_patron-et-perspective-du-pave_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m4.r22",
+        "6e.m4.r21"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "All three points go beyond: the 2025 6e text keeps only « Voir dans l’espace des assemblages de cubes » (6e.m4.r22, whose companion examples interpret a cube assembly drawn in cavalier perspective or as a net) and the automatism of identifying solids (6e.m4.r21); nets and cavalier perspective of the cuboid were moved to CM1–CM2, except the cube’s net (Bordeaux), and are official again in 5e 2026 (programme_maths_c4_2026.txt l. 749–751). R2: « very common » — Maths et tiques 6e « Dessiner en perspective » and « Fabriquer un patron d’un pavé droit », iParcours 6e 2025 G7 « Caractériser des solides et des patrons », Myriade 6e 2025 « Représenter des solides dans l’espace ». The lesson declares the two official items it extends; it carries no official point of its own."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-solides-cubes-et-volumes",
+      "sourceTopicId": null,
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-cubes-et-volumes",
+      "order": 77,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Solides et volumes",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "reconnaitre-les-solides",
+        "volume-en-centimetres-cubes",
+        "vues-d-un-assemblage-de-cubes",
+        "patron-et-perspective-du-pave"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Solides et volumes »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_reconnaitre-les-solides_P2",
+          "6e_volume-en-centimetres-cubes_P3",
+          "6e_vues-d-un-assemblage-de-cubes_P3",
+          "6e_patron-et-perspective-du-pave_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "instructions-et-sequences",
+      "sourceTopicId": "6e.m5",
+      "chapterId": "algorithmique_programmation",
+      "unitId": "instructions-sequences-et-chemins",
+      "order": 78,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Instructions et séquences",
+      "description": "L’élève ordonne des cartes « ajouter 1 », « multiplier par 2 », « aller », « tourner » pour faire un calcul ou guider un bus, puis exécute la séquence.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Identifier une instruction et une séquence d’instructions dans un contexte donné : déplacements élémentaires ou opérations de calcul",
+        "Choisir parmi plusieurs séquences d’instructions celle qui accomplit une tâche donnée, par exemple dessiner un carré",
+        "Produire et exécuter une séquence d’instructions, par exemple le programme de calcul « multiplier par 2, ajouter 1, multiplier par 3 » appliqué à un nombre donné"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "6e_instructions-et-sequences_P1"
+        ],
+        "P3": [
+          "6e_instructions-et-sequences_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m5.r01",
+        "6e.m5.r02"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "repeter-une-sequence",
+      "sourceTopicId": "6e.m5",
+      "chapterId": "algorithmique_programmation",
+      "unitId": "instructions-sequences-et-chemins",
+      "order": 79,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Répéter une séquence d’instructions",
+      "description": "L’élève repère dans un tracé ou une suite de nombres ce qui se répète, et l’écrit comme une séquence à répéter un nombre de fois choisi.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "motifs-qui-grandissent",
+        "instructions-et-sequences"
+      ],
+      "pointsToLearn": [
+        "Repérer dans une tâche une séquence d’instructions qui se répète, par exemple « avancer de 5, tourner d’un quart de tour » pour tracer un carré",
+        "Répéter à la main une séquence un nombre de fois donné et prévoir le résultat, par exemple répéter 10 fois « multiplier par 2 » à partir de 1 pour obtenir le onzième terme de 1 ; 2 ; 4 ; 8…"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_instructions-et-sequences_P2"
+        ],
+        "P2": [
+          "6e_repeter-une-sequence_P1",
+          "6e_motifs-qui-grandissent_P1"
+        ]
+      },
+      "programmeItems": [
+        "6e.m5.r03"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "programmer-un-chemin",
+      "sourceTopicId": "6e.m5",
+      "chapterId": "algorithmique_programmation",
+      "unitId": "instructions-sequences-et-chemins",
+      "order": 80,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Programmer un chemin",
+      "description": "L’élève écrit un programme qui fait suivre à un robot ou à un bus un chemin donné sur une grille, l’exécute à la main, puis le corrige.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "mesurer-et-construire-un-angle",
+        "instructions-et-sequences",
+        "repeter-une-sequence"
+      ],
+      "pointsToLearn": [
+        "Écrire un programme qui fait suivre un chemin donné sur une grille, avec des instructions d’avance et de rotation",
+        "Exécuter à la main un programme de déplacement, prévoir le chemin tracé et corriger une instruction fausse",
+        "Raccourcir un programme de chemin en remplaçant une séquence qui revient par une répétition"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_instructions-et-sequences_P3"
+        ],
+        "P2": [
+          "6e_programmer-un-chemin_P1"
+        ],
+        "P3": [
+          "6e_programmer-un-chemin_P1",
+          "6e_repeter-une-sequence_P2"
+        ]
+      },
+      "programmeItems": [
+        "6e.m5.r04"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-instructions-sequences-et-chemins",
+      "sourceTopicId": null,
+      "chapterId": "algorithmique_programmation",
+      "unitId": "instructions-sequences-et-chemins",
+      "order": 81,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Premiers pas en programmation",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "instructions-et-sequences",
+        "repeter-une-sequence",
+        "programmer-un-chemin"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Premiers pas en programmation »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "6e_instructions-et-sequences_P3",
+          "6e_repeter-une-sequence_P2",
+          "6e_programmer-un-chemin_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    }
+  ]
 }

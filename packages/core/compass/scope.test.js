@@ -75,12 +75,32 @@ describe('buildScope', () => {
     const s = buildScope({ progression: progressions['6e'], pointer: null });
     expect(s.targets).toEqual([]);
   });
-  it('on the delivered 3e net, rule B reaches stub prerequisites, and each one answers itemInfo without a lesson', () => {
-    const s = buildScope({ progression: { weeks: [{ week: 'w01', lessons: ['calculer-avec-des-fractions'] }] }, pointer: null });
+  it('on the delivered net, rule B reaches earlier-grade prerequisites, each with its planned home lesson (no stub left)', () => {
+    // Until 2026-11-30 `histogramme` reached 5e stubs; 5e has its lessons since then.
+    const s = buildScope({ progression: { weeks: [{ week: 'w01', lessons: ['histogramme'] }] }, pointer: null });
     expect(s.ruleB.length).toBeGreaterThan(0);
-    const stubs = s.ruleB.filter((id) => itemInfo(id).noLessonInGrade);
-    expect(stubs.length).toBeGreaterThan(0);
-    for (const id of stubs) expect(itemInfo(id).homeLesson).toBeNull();
+    expect(s.ruleB).toContain('5e.m2.r03');
+    for (const id of s.ruleB) {
+      expect(itemInfo(id).noLessonInGrade, id).toBeNull();
+      expect(itemInfo(id).homeLesson?.grade, id).toBe(itemInfo(id).grade);
+    }
+  });
+  it('rule B on a net with a stub: the stub is a target, and itemInfo says « no lesson yet in its grade »', () => {
+    const withStub = createLearningNet({
+      programme: {
+        grades: [{ id: '6e' }, { id: '5e' }],
+        segments: [{ id: '6e.m1', grade: '6e', number: 1 }, { id: '5e.m1', grade: '5e', number: 1 }],
+        items: [{ ...item('6e.m1.r01', '6e.m1'), stub: true }, item('5e.m1.r01', '5e.m1')],
+      },
+      net: { threads: [], links: [{ from: '6e.m1.r01', to: '5e.m1.r01', type: 'requires' }] },
+      lessonFiles: [{ grade: '5e', lessons: [{ code: 'l1', order: 0, kind: 'lesson', title: 'Leçon l1', programmeItems: ['5e.m1.r01'] }] }],
+      unitFiles: [],
+    });
+    const s = buildScope({ progression: { weeks: [{ week: 'w01', lessons: ['l1'] }] }, pointer: null, net: withStub });
+    expect(s.ruleB).toEqual(['6e.m1.r01']);
+    expect(itemInfo('6e.m1.r01', withStub)).toEqual({
+      id: '6e.m1.r01', text: 'Compétence 6e.m1.r01', grade: '6e', homeLesson: null, noLessonInGrade: '6e',
+    });
   });
 });
 
@@ -92,9 +112,18 @@ describe('itemInfo', () => {
       noLessonInGrade: null,
     });
   });
-  it('a stub of the delivered net: its text and grade, no lesson, « no lesson yet in its grade »', () => {
-    expect(itemInfo('4e.m1.r01')).toMatchObject({ id: '4e.m1.r01', grade: '4e', homeLesson: null, noLessonInGrade: '4e' });
-    expect(itemInfo('4e.m1.r01').text.length).toBeGreaterThan(5);
+  it('a former stub of the delivered net (a full 5e item since 2026-11-30): its text and its planned 5e home lesson', () => {
+    expect(itemInfo('5e.m2.r03')).toMatchObject({
+      id: '5e.m2.r03', grade: '5e', noLessonInGrade: null,
+      homeLesson: { code: 'lire-et-representer-des-donnees', grade: '5e', status: 'planned' },
+    });
+    expect(itemInfo('5e.m2.r03').text.length).toBeGreaterThan(5);
+  });
+  it('a 4e item of the delivered net (no longer a stub since 2026-11-30): its planned home lesson', () => {
+    expect(itemInfo('4e.m1.r01')).toMatchObject({
+      id: '4e.m1.r01', grade: '4e', noLessonInGrade: null,
+      homeLesson: { code: 'comparer-et-additionner-des-fractions', grade: '4e', status: 'planned' },
+    });
   });
   it('null pour un item inconnu', () => {
     expect(itemInfo('nope', net)).toBeNull();

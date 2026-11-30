@@ -37,6 +37,10 @@ must be read first).
 
 ## The documents
 
+Folders `25_`–`33_` and their `_txt/` extractions were added on 2026-11-30 by the research of
+`docs/curriculum/recherche/R1_officiel_et_examens.md` (§4: URL, size, HTTP 200 for each); R1 also extracted the two
+`23_` / `24_` PDFs (`_txt/exemples_6e_2025.txt`, `_txt/livret_6e_2026.txt`).
+
 | Folder | What | Use |
 |---|---|---|
 | `01_programme_cycle4_2020/` | Programme du cycle 4, « en vigueur à la rentrée 2020 » (BOEN n° 31 du 30 juillet 2020), 139 p. | 3e (until 2027-28), 4e (2026-27) |
@@ -55,6 +59,11 @@ must be read first).
 | `22_liste_automatismes_475708/` | « DNB 2026 : liste indicative d'automatismes » (October 2025) | part 1 of the test; no 2027 edition was found |
 | `04_dnb_calendrier_2027/` | Dates of the written tests, session 2027 | maths: Monday 28 June 2027, 10 h – 12 h |
 | `18_calendrier_scolaire_opendata/` | Ministry open data, school calendar 2026-2027 (218 records) | Stage 2D |
+| `25_guide_resolution_problemes_college/` | DGESCO, « La résolution de problèmes mathématiques au collège » (2022), 213 p. | pedagogy, all grades |
+| `26_…`, `27_…`, `28_…` (`exemples_c3_2025_fractions`, `_calcul_mental`, `_resolution_problemes`) | Eduscol, examples for the 2025 cycle 3 programme (fractions, mental calculation, problem solving) | what a pupil did BEFORE 6e: they cover CP / CE1 → CM2, not 6e |
+| `29_evaluation_nationale_6e_2026_maths/`, `30_…_5e_…`, `31_…_4e_…` | DEPP, the national evaluations at the start of 6e, 5e, 4e (September 2026): exercises and competences assessed | what each grade is tested on at its start (5e: automatisms only) |
+| `32_evaluations_nationales_college_2026_presentation/` | DEPP / Eduscol, « Évaluations nationales en collège — rentrée scolaire 2026 » (45 slides) | dates and format of the three tests |
+| `33_automatismes_au_college/` | Eduscol, « Les automatismes au collège – mathématiques » (2022), 44 p. | methods and examples, not a binding list |
 | `OUTLINE_3e.md` | Working outline of 3e, 1,334 lines: part A = the 2020 text item by item with the repères and the attendus; A.7 = 25 learning points the official documents place in 3e; part B = the 2026 text for 3e; part C = the automatisms | the starting point of the 3e net — its `[→ 3e]` tags are the outline author's reading, said so in the file |
 
 ## The brevet's mathematics test from the 2027 session
@@ -67,8 +76,13 @@ the mastery of language. The test examines « le programme de mathématiques de 
 vigueur ou, à défaut, des programmes de cycle 4 » — read here as: sessions 2027 and 2028 on the 2020 text (an
 inference, not a quote). Both reference papers: part 1 = 9 questions; part 2 = 3 exercises of 4 points.
 
-Not established: which list of automatisms binds the 2027 session (the note points to the « objectifs d'apprentissage »
-of the NEW programme, which does not apply to 3e yet). Past papers: Eduscol, « Préparer le DNB avec les sujets des
+**No list of automatisms binds the 2027 session** (settled by `docs/curriculum/recherche/R1_officiel_et_examens.md` §1.2,
+2026-11-30): the October-2026 Eduscol DNB page no longer links any list and defines part 1 as « des automatismes du cycle 4
+ou une application directe d'une propriété, d'une formule ou d'un théorème du cycle 4 détaillés dans les objectifs
+d'apprentissage » [read]; the académie de Bordeaux (11 October 2026) writes « Il n'y aura plus de liste d'automatismes.
+Cette partie portera sur l'ensemble du programme de cycle 4 » [read — an academy page, evidence rather than the rule].
+`22_liste_automatismes_475708` (October 2025, for the 2026 session) is therefore superseded for 2027. Still open (R1 §5):
+whether part 1 of 2027 reads the 2020 programme or the « objectifs d'apprentissage » of the 2026 text. Past papers: Eduscol, « Préparer le DNB avec les sujets des
 annales » (snippet; the page could not be opened).
 
 ## The school calendar 2026-2027 (metropolitan France)
@@ -94,5 +108,9 @@ Toulouse, Versailles.
 
 - The NOR numbers of the 2015, 2018 and 2020 arrêtés behind the 2020 consolidation come from search-result titles.
 - The BO reference of the 2019 repères and attendus (probably note de service n° 2019-072, BO n° 22 du 29-5-2019).
-- Whether the two-part format of the maths test began at the 2026 session.
+- ~~Whether the two-part format of the maths test began at the 2026 session.~~ **Settled** (R1 §1.2, 2026-11-30): yes —
+  note de service du 26-3-2026, NOR MENE2607843N, BO n° 13 du 27 mars 2026: « Les épreuves de mathématiques du DNB […]
+  comportent désormais une première partie consacrée aux automatismes », from the 2026 session [read].
+- ~~Which list of automatisms binds the 2027 session.~~ **Settled** (R1 §1.2): none — see « The brevet's mathematics test
+  from the 2027 session » above.
 - The série professionnelle of the brevet was not looked at.

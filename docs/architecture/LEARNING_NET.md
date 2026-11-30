@@ -4,26 +4,41 @@
 > and what reads it. Imported from the Algerian platform (DZ dev 7f4cef1c) on 2026-11-22 and corrected. True here: the
 > MODEL, the resolver, its tests and the generators.
 >
-> **The 3e net is LIVE since 2026-11-22** (`packages/core/curriculum/fr/`), written from `docs/curriculum/officiel/`
-> and NOT yet validated by the owner (`verified: false`; the sheet to validate is `docs/curriculum/net-3e/REVIEW.md`):
-> 108 programme items — 55 taught in 3e and 53 **stubs** of 4e / 5e / 6e — 113 links (74 core, 39 support), 17 threads,
-> 13 units, 60 lessons (47 + 13 « Vers le brevet » syntheses), 166 learning points, every lesson `coming_soon`
-> (unit 1 « Multiples et diviseurs » reshaped by the owner on 2026-11-23).
-> 6e, 5e and 4e are still empty skeletons. What the sections below do not say yet:
+> **The four grades are LIVE** (`packages/core/curriculum/fr/`), written from `docs/curriculum/officiel/` and NOT yet
+> validated by the owner (`verified: false`; one review sheet per grade, `docs/curriculum/net-<grade>/REVIEW.md`):
+> - **3e** since 2026-11-22: 55 items (2020 text), 13 units, 60 lessons (47 + 13 « Vers le brevet » syntheses), 170
+>   learning points (unit 1 « Multiples et diviseurs » reshaped by the owner on 2026-11-23);
+> - **4e** since 2026-11-30: 79 items (2020 text, each with `in2026`), 13 units, 71 lessons (58 + 13 « Bilan »), 208 points;
+> - **5e** since 2026-11-30: 99 items (2026 cycle 4 text, in force in 5e), 13 units, 77 lessons (64 + 13 « Bilan »), 226 points;
+> - **6e** since 2026-11-30: 107 items (2025 cycle 3 text), 16 units, 82 lessons (66 + 16 « Bilan »), 227 points.
+> Totals: 340 items, 598 links (every one weighted core / support), 23 threads, 55 units, 290 lessons (7 built and
+> `available`, the rest `coming_soon`), 831 learning points. A 5e / 6e item keeps the official `heading` it is printed
+> under and its `kind` (objectif / automatisme / cadrage), and `parts`, `automatismes`, `formulas`, `officialDomain` where
+> the text has them. What the sections below do not say yet:
 > - a **stub** (`stub: true`) is a real prerequisite whose own grade has no lesson: it has NO home lesson
 >   (`homeLessonOf` → `null`, `isStub(id)`), and every resolver result names it with `lesson: null` and
 >   `noLessonInGrade: '<grade>'`. Invariants: every non-stub item has a home lesson; a stub's grade has no lesson at
->   all; no link ends on a stub. The day 4e gets lessons, its stubs become full items;
+>   all; no link ends on a stub. **No stub is left since 2026-11-30** (4e's 43, then the 9 of 5e and the one of 6e became
+>   full items); the behaviour stays in the resolver and is tested on the fixture;
 > - what the 2026 programme ADDS to 3e from 2028-2029 is kept apart in `fr/net/horizon_2028.json` (19 items with
->   their `attachesTo`), which the resolver does not load;
-> - `WEIGHTED_GRADES` is `['3e']`;
+>   their `attachesTo`), and what it adds to 4e from 2027-2028 in `fr/net/horizon_2027.json` (44 items; `attachesTo`
+>   is a 4e lesson, or `null` for a new lesson its `horizonNote` names); the resolver loads neither;
+> - `WEIGHTED_GRADES` is `['3e']`: every link into a 4e, 5e or 6e item is weighted too, but 4e.m3.r06, 4e.m4.r07,
+>   4e.m4.r09, 4e.m4.r10, 4e.m5.r01 and 5e.m1.r04, 5e.m2.r16, 5e.m4.r18 have no core prerequisite (none is invented to
+>   get one); 6e cannot be weighted (no earlier grade);
+> - `reviewLinksForLesson` orders its groups by the home lesson's place in the curriculum (grade, then `order`), items in
+>   programme order inside a group (since 2026-11-30: a home lesson may hold items whose ranks surround another's);
 > - a lesson's title is the platform's own (`titleSource: "editorial"`); there is no textbook reference anywhere;
 > - **learning-point ids are locked**: `fr/learning_points.lock.json` + `learningPointsLock.test.js`. A point is
 >   appended, then `npm run generate:lp-lock`; a reorder is refused once a lesson has a folder or is `available`;
 > - the FR↔DZ table (which Algerian lesson teaches the same point) is `docs/curriculum/net-3e/fr_dz_table.json`;
 > - a lesson may carry `beyondProgramme` (`points`, `decidedBy: "owner"`, `decidedOn`, `note`): its points that go
->   beyond the strict wording of the official text by the owner's decision (today the PGCD and Euclid's algorithm,
->   `trouver-le-pgcd` P1–P3 and `fraction-irreductible` P4, attached to `3e.m1.r07`). Tested in `catalogue.test.js`;
+>   beyond the official text of its grade, always its LAST points. 3e: the PGCD and Euclid's algorithm (2026-11-23,
+>   `trouver-le-pgcd` P1–P3, `fraction-irreductible` P4, attached to `3e.m1.r07`) and, since 2026-11-30, the R3 extras
+>   rated « very common » / « common » (`difference-de-deux-carres`, `puissances-d-exposant-negatif`, `fonction-affine`,
+>   `reciproque-de-thales`, P4 each); 4e: `developper-avec-la-distributivite` P3, `puissances-d-un-nombre` P4,
+>   `reciproque-de-pythagore` P4 (R3); 5e: 7 lessons, 6e: 10 lessons (R2; 6e `poser-une-division-euclidienne` P5, the
+>   tests by 3 and 9, also R1). Sources in `docs/curriculum/recherche/`. Tested in `catalogue.test.js`;
 >   no reader shows it yet `[Planned: lesson:brief]`.
 
 **Authoritative for:** the official programme of the four grades as data, the links between its items, the lessons
@@ -50,9 +65,9 @@ The net solves four problems with one structure:
 
 | Layer | File (`packages/core/curriculum/fr/`) | Holds | Today |
 |---|---|---|---|
-| Official programme | `net/official_programme_college.json` | `grades` (6e–3e), `domains` (the five thèmes, `verified: false`), `segments`, `items`, verbatim, with their source | grades and domains only; 0 segment, 0 item |
-| The net | `net/learning_net_college.json` | `linkTypes`, `threads`, `links` between items, a link into a classified grade carrying a **weight** (§2.4) | 0 thread, 0 link |
-| The lessons | `{lessons,units,programme}_<grade>_2026_2027.json` | every lesson and unit, each lesson's `programmeItems` | empty lists; every grade `curriculumStatus: 'lessons_planned'` |
+| Official programme | `net/official_programme_college.json` | `grades` (6e–3e), `domains` (the five thèmes, `verified: false`), `segments`, `items`, verbatim, with their source | 4 grades, 5 domains, 20 segments, 340 items (2026-11-30) |
+| The net | `net/learning_net_college.json` | `linkTypes`, `threads`, `links` between items, a link into a classified grade carrying a **weight** (§2.4) | 23 threads, 598 links (2026-11-30) |
+| The lessons | `{lessons,units,programme}_<grade>_2026_2027.json` | every lesson and unit, each lesson's `programmeItems` | 55 units, 290 lessons; every grade `curriculumStatus: 'lessons_planned'` |
 
 Resolver (pure, tested): `net/learningNet.js`. `createLearningNet({ programme, net, lessonFiles, unitFiles,
 weightedGrades })` builds a net from any data (the tests use neutral fixtures); the module also exports the net built
@@ -127,7 +142,7 @@ the exact list: the French files are empty, so no entry shows it.
 
 | Function | Returns |
 |---|---|
-| `reviewLinksForLesson(code)` | one step back: the items the lesson builds on (`requires` plus its `extends`/`consolidates` bases), minus its own, grouped by home lesson, oldest first |
+| `reviewLinksForLesson(code)` | one step back: the items the lesson builds on (`requires` plus its `extends`/`consolidates` bases), minus its own, grouped by home lesson, in the order of the curriculum (grade, then the lesson's `order`) |
 | `forwardLinksForLesson(code)` | one step forward: where the lesson's items serve later |
 | `noRebuildForLesson(code)` | for each item that extends / consolidates an earlier one: the base, its home lesson, `addedValue` / `note` |
 | `earlierYearReviewFor({ learningPointCode, lessonCode })` | the review links of the point's lesson, keeping only items of an EARLIER grade |
@@ -198,7 +213,8 @@ of the lesson, or the two share an item). The pairs it does not explain are a cl
 
 | Gate | What it checks |
 |---|---|
-| `packages/core/curriculum/fr/net/learningNet.test.js` | §2 invariants and the resolver, on fixtures; the shipped net is an empty skeleton that answers without crashing |
+| `packages/core/curriculum/fr/net/learningNet.test.js` | §2 invariants and the resolver, on fixtures and on the shipped net of the four grades |
+| `packages/core/curriculum/fr/net/horizon_2027.test.js`, `horizon_2028.test.js` | the horizon items stay out of the live net, attached to a lesson that exists |
 | `packages/core/curriculum/coursesData.test.js` | the catalogue built from the four grades |
 | `apps/api/tests/Feature/ComingSoonImportTest.php` | `coming_soon` imported `draft`; publishing opens without touching the tier; admin authority; no recommendation to a draft prerequisite |
 | `npm run check:learning-net` | the generated maps and the queue are up to date |

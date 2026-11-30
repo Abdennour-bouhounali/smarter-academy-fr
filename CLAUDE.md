@@ -9,7 +9,7 @@ rebuild: read `docs/FRANCE_REBUILD_PLAN.md` FIRST — it is the programme, the d
 | `packages/core` | pure logic: the curriculum (`curriculum/fr/`: catalogue, programme, learning net, school calendar), number formats, progress, the practice evaluator |
 | `apps/api` | the Laravel API. Tests: `cd apps/api && php8.4 artisan test` (in-memory SQLite) |
 | `content/` | exercise banks, class tests, thinking-lab challenges — all EMPTY today |
-| `docs/` | `FRANCE_REBUILD_PLAN.md`, the contracts (`docs/architecture/`), the official French texts (`docs/curriculum/officiel/`), the review sheet of the 3e net and the FR↔DZ table (`docs/curriculum/net-3e/`) |
+| `docs/` | `FRANCE_REBUILD_PLAN.md`, the contracts (`docs/architecture/`), the official French texts (`docs/curriculum/officiel/`), the review sheet of each grade's net (`docs/curriculum/net-<grade>/`; the FR↔DZ table in `net-3e/`), the research behind the beyond-programme points (`docs/curriculum/recherche/`) |
 
 ## Where this repository comes from, and what is true today (2026-11-22)
 
@@ -19,10 +19,12 @@ rebuild: read `docs/FRANCE_REBUILD_PLAN.md` FIRST — it is the programme, the d
   started turning it into the French product. Commit `049380e` holds that import whole: `git show 049380e:<path>`
   reads any Algerian file that was since deleted.
 - **Done**: every Algerian lesson, exercise bank, class test, textbook source and the three legacy lesson systems are
-  deleted; the tree is the lesson ENGINE and the SHELL around it; the official French texts are filed; **the 3e net
-  is live** (`packages/core/curriculum/fr/`: 13 units, 60 lessons — FIVE built and `available`, 55 `coming_soon` —, 166 learning points with locked
-  ids, 55 programme items + 53 stubs of earlier grades — not yet validated by the owner; 6e, 5e, 4e are empty
-  skeletons); `npm run lesson:brief -- <code>` prints what a lesson must teach; the server side of the payment switch
+  deleted; the tree is the lesson ENGINE and the SHELL around it; the official French texts are filed; **the net of
+  the four grades is live** (`packages/core/curriculum/fr/`; none validated by the owner; one review sheet per grade,
+  `docs/curriculum/net-<grade>/REVIEW.md`): 3e 13 units, 60 lessons — SEVEN built and `available` —, 170 learning
+  points, 55 items; 4e (2026-11-30) 13 units, 71 lessons, 208 points, 79 items; 5e (2026-11-30) 13 units, 77 lessons,
+  226 points, 99 items; 6e (2026-11-30) 16 units, 82 lessons, 227 points, 107 items — learning-point ids locked, no
+  stub left, `beyondProgramme` points (R2 / R3) always last; `npm run lesson:brief -- <code>` prints what a lesson must teach; the server side of the payment switch
   is built (plan §4ter) — payments are CLOSED by default.
 - **Done in the API** (2026-11-22): names in Latin letters, every e-mail and message in French, `Europe/Paris` and a
   Monday–Friday week, euros, the books store off (`BOOKS_ENABLED`), registration closed by default, payments closed
@@ -75,9 +77,11 @@ rebuild: read `docs/FRANCE_REBUILD_PLAN.md` FIRST — it is the programme, the d
   the old site is preserved.
 
 **The curriculum**
-- **Lessons and learning points are defined from the official French texts and from nothing else**
-  (`docs/curriculum/officiel/`): never a textbook, a tutoring site or the old site's catalogue. What the texts do not
-  say is marked `[À VÉRIFIER DANS LE PROGRAMME OFFICIEL]`, never invented.
+- **Programme items come from the official French texts and from nothing else** (`docs/curriculum/officiel/`): never a
+  textbook, a tutoring site or the old site's catalogue. What the texts do not say is marked
+  `[À VÉRIFIER DANS LE PROGRAMME OFFICIEL]`, never invented. A learning point beyond them is allowed only as
+  `beyondProgramme` (always its lesson's last points), sourced in `docs/curriculum/recherche/` (owner, 2026-11-30: points
+  some teachers still teach in that grade, shown apart from the official ones).
 - **Every lesson is generated from scratch from the learning points of the net.** When the Algerian platform already
   has a lesson that teaches the same learning point, it is reused: brought over by a tool of THIS repository that
   reads the Algerian one and converts it (plan §8). The world, the engine and the kit are always the same.

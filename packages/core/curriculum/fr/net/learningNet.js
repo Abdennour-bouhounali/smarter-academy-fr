@@ -89,6 +89,7 @@ export function createLearningNet({ programme, net, lessonFiles, unitFiles, weig
   ).sort((a, b) => GRADE_ORDER[a.grade] - GRADE_ORDER[b.grade] || a.order - b.order);
 
   const lessonByCode = new Map(LESSONS.map((l) => [l.code, l]));
+  const lessonPosition = new Map(LESSONS.map((l, k) => [l.code, k]));
 
   /** Position d'un item dans le cursus : année, puis مقطع, puis rang. */
   function itemRank(id) {
@@ -198,7 +199,16 @@ export function createLearningNet({ programme, net, lessonFiles, unitFiles, weig
       const { home: _home, ...item } = entry;
       groups.get(key).items.push(item);
     }
-    return [...groups.values()];
+    // Oldest first = the order of the curriculum: the grade, then the place of the home lesson in its year (a stub group
+    // stands at the head of its grade, which has no lesson). Items keep their programme order inside a group. Since
+    // 2026-11-30 a home lesson may hold items whose ranks surround another lesson's, so item ranks alone cannot order
+    // the groups.
+    const place = (g) => [GRADE_ORDER[g.lesson?.grade ?? g.noLessonInGrade ?? g.items[0].grade], g.lesson ? lessonPosition.get(g.lesson.code) : -1];
+    return [...groups.values()].sort((a, b) => {
+      const [ga, pa] = place(a);
+      const [gb, pb] = place(b);
+      return ga - gb || pa - pb;
+    });
   }
 
   /**

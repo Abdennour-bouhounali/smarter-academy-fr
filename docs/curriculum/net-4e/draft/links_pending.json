@@ -1,0 +1,295 @@
+{
+  "_comment": "MERGED into packages/core/curriculum/fr/net/learning_net_college.json on 2026-11-30, when 5e and 6e went live (the 5e / 6e items are the draft items they were written against, unchanged at the merge; the live tests passed with them; no duplicate). Kept as the record. Links INTO 4e items from 5e / 6e items, same shape as learning_net_college.json.",
+  "writtenOn": "2026-11-30",
+  "links": [
+    {
+      "from": "5e.m1.r16",
+      "to": "4e.m1.r20",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m1.r15",
+      "to": "4e.m1.r17",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m1.r21",
+      "to": "4e.m1.r17",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "Comparer et ranger des rationnels de signes quelconques, et les encadrer."
+    },
+    {
+      "from": "5e.m1.r22",
+      "to": "4e.m1.r01",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "La multiplication et la division de fractions, avec l’inverse ; des fractions de signes quelconques."
+    },
+    {
+      "from": "5e.m1.r28",
+      "to": "4e.m1.r01",
+      "type": "requires",
+      "weight": "support",
+      "weightNote": "Taking a fraction of a number prepares the product of fractions, but the product rule can be built on areas alone."
+    },
+    {
+      "from": "6e.m1.r28",
+      "to": "4e.m1.r21",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "Le quotient de deux entiers RELATIFS, défini comme un nombre rationnel."
+    },
+    {
+      "from": "5e.m1.r31",
+      "to": "4e.m1.r15",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "Les carrés parfaits jusqu’à 144, reconnus dans les deux sens."
+    },
+    {
+      "from": "5e.m1.r30",
+      "to": "4e.m1.r04",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "Toute puissance d’exposant entier positif, pour simplifier l’écriture des produits."
+    },
+    {
+      "from": "5e.m1.r36",
+      "to": "4e.m1.r09",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "Distinguer une somme d’un produit est rappelé sur des expressions plus longues, avant de développer ou de factoriser."
+    },
+    {
+      "from": "5e.m1.r37",
+      "to": "4e.m1.r10",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "La distributivité simple, vue en 5e sur des exemples, est formalisée et utilisée pour développer, factoriser et réduire."
+    },
+    {
+      "from": "5e.m1.r38",
+      "to": "4e.m1.r10",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m1.r35",
+      "to": "4e.m1.r30",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "Tester une égalité est repris pour présenter la notion d’identité."
+    },
+    {
+      "from": "5e.m1.r35",
+      "to": "4e.m1.r31",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "Le nombre testé devient, ou non, une solution d’une équation."
+    },
+    {
+      "from": "5e.m1.r39",
+      "to": "4e.m1.r11",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m1.r41",
+      "to": "4e.m1.r12",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "Mettre en équation un problème complet, et non plus seulement nommer l’inconnue."
+    },
+    {
+      "from": "5e.m1.r42",
+      "to": "4e.m1.r13",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "Des équations du premier degré quelconques, jusqu’à l’inconnue dans les deux membres, résolues algébriquement."
+    },
+    {
+      "from": "5e.m1.r08",
+      "to": "4e.m1.r29",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m1.r08",
+      "to": "4e.m1.r08",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "Le nombre premier et la décomposition en facteurs premiers pour résoudre des problèmes de divisibilité."
+    },
+    {
+      "from": "5e.m1.r09",
+      "to": "4e.m1.r06",
+      "type": "requires",
+      "weight": "support",
+      "weightNote": "The divisibility tests by 3 and 9 speed up the decomposition, but each division can be tried directly."
+    },
+    {
+      "from": "5e.m1.r02",
+      "to": "4e.m1.r28",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "Contrôler la vraisemblance d’un résultat est repris avec les ordres de grandeur et les puissances de 10."
+    },
+    {
+      "from": "5e.m2.r06",
+      "to": "4e.m2.r02",
+      "type": "requires",
+      "weight": "support",
+      "weightNote": "Comparing median and mean needs the mean, but the median itself is found by ordering the values."
+    },
+    {
+      "from": "5e.m2.r08",
+      "to": "4e.m2.r03",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "Les événements certain, impossible et contraire, et le mot probabilité."
+    },
+    {
+      "from": "5e.m2.r10",
+      "to": "4e.m2.r05",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "Des situations simples qui ne relèvent pas nécessairement de l’équiprobabilité."
+    },
+    {
+      "from": "5e.m2.r09",
+      "to": "4e.m2.r14",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "Une probabilité est un nombre entre 0 et 1 : rappelé, sans être reconstruit."
+    },
+    {
+      "from": "5e.m2.r15",
+      "to": "4e.m2.r06",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "Reconnaître la proportionnalité sur un graphique, vu en 5e, est repris et justifié."
+    },
+    {
+      "from": "5e.m2.r13",
+      "to": "4e.m2.r08",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m2.r21",
+      "to": "4e.m2.r10",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "Produire la formule d’une dépendance, vu en 5e, est repris dans des situations plus variées."
+    },
+    {
+      "from": "5e.m2.r20",
+      "to": "4e.m2.r16",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "Passer d’une formule à un tableau de valeurs, vu en 5e, est repris avec le graphique."
+    },
+    {
+      "from": "5e.m2.r18",
+      "to": "4e.m2.r11",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m2.r19",
+      "to": "4e.m2.r12",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "Lire un graphique cartésien, vu en 5e, est repris dans les deux sens."
+    },
+    {
+      "from": "5e.m3.r02",
+      "to": "4e.m3.r07",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m3.r03",
+      "to": "4e.m3.r03",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m4.r05",
+      "to": "4e.m4.r02",
+      "type": "extends",
+      "weight": "core",
+      "addedValue": "La pyramide et le cône de révolution : perspective cavalière et patron."
+    },
+    {
+      "from": "5e.m4.r11",
+      "to": "4e.m4.r12",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "Construire un triangle à partir de données partielles, vu en 5e, est repris pour préparer les cas d’égalité."
+    },
+    {
+      "from": "5e.m4.r10",
+      "to": "4e.m4.r03",
+      "type": "requires",
+      "weight": "support",
+      "weightNote": "The angle sum gives the third angle in the angle-side-angle case, but the side cases need no angle sum."
+    },
+    {
+      "from": "5e.m4.r19",
+      "to": "4e.m4.r13",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m4.r08",
+      "to": "4e.m4.r09",
+      "type": "requires",
+      "weight": "support",
+      "weightNote": "Vocabulary of angles serves many proofs, but a proof by lengths needs none of it."
+    },
+    {
+      "from": "5e.m5.r02",
+      "to": "4e.m5.r05",
+      "type": "consolidates",
+      "weight": "core",
+      "note": "Séquencer des instructions simples, vu en 5e, est repris avec des blocs fournis."
+    },
+    {
+      "from": "5e.m5.r08",
+      "to": "4e.m5.r06",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "5e.m5.r07",
+      "to": "4e.m5.r03",
+      "type": "requires",
+      "weight": "support",
+      "weightNote": "Changing the parameters of a given programme prepares the variable, but a variable can be created from scratch."
+    },
+    {
+      "from": "6e.m5.r02",
+      "to": "4e.m5.r04",
+      "type": "requires",
+      "weight": "core"
+    },
+    {
+      "from": "6e.m4.r20",
+      "to": "4e.m4.r07",
+      "type": "requires",
+      "weight": "support",
+      "weightNote": "Constructing by an axial symmetry is the first transformation met, but a translation is built without it."
+    },
+    {
+      "from": "6e.m3.r07",
+      "to": "4e.m2.r08",
+      "type": "requires",
+      "weight": "support",
+      "weightNote": "The perimeter of a circle is a familiar proportional formula, but other formulas serve the same purpose."
+    }
+  ]
+}

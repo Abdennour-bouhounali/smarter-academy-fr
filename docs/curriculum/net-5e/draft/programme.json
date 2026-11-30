@@ -1,0 +1,73 @@
+{
+  "_comment": [
+    "DRAFT — le programme de mathématiques de 5e (programme 2026 du cycle 4), la source unique des intitulés du catalogue (coursesData.js). To be merged into packages/core/curriculum/fr/programme_5e_2026_2027.json.",
+    "Un sujet par domaine : les séquences 5e.m1…5e.m5 de docs/curriculum/net-5e/draft/items.json (même id, même titre). Contrat : docs/architecture/LEARNING_NET.md."
+  ],
+  "grade": "5e",
+  "gradeLabel": "Cinquième",
+  "gradeShortLabel": "5e",
+  "level": "college",
+  "levelLabel": "Collège",
+  "subject": "mathematiques",
+  "schoolYear": "2026/2027",
+  "source": "docs/curriculum/net-5e/draft/items.json",
+  "verified": false,
+  "verificationNote": "Les cinq domaines du programme 2026 du cycle 4 (en vigueur en 5e depuis la rentrée 2026) ; chaque domaine porte un sujet, la séquence du même id. Les items eux-mêmes sont dans docs/curriculum/net-5e/draft/items.json (verified: false).",
+  "domains": [
+    {
+      "id": "nombres_calculs",
+      "title": "Nombres et calculs",
+      "verified": false,
+      "topics": [
+        {
+          "id": "5e.m1",
+          "title": "Nombres et calculs — Opérations, Nombres relatifs, Nombres rationnels, Puissances, Calcul littéral et algébrique"
+        }
+      ]
+    },
+    {
+      "id": "organisation_gestion_donnees_fonctions",
+      "title": "Organisation et gestion de données, fonctions",
+      "verified": false,
+      "topics": [
+        {
+          "id": "5e.m2",
+          "title": "Organisation et gestion de données et probabilités ; Proportionnalité, fonctions"
+        }
+      ]
+    },
+    {
+      "id": "grandeurs_mesures",
+      "title": "Grandeurs et mesures",
+      "verified": false,
+      "topics": [
+        {
+          "id": "5e.m3",
+          "title": "Grandeurs et mesures — lines on lengths, areas, volumes, units and angle measures from « Espace et géométrie » (Représentation de l’espace, Triangles, Parallélogrammes, Angles)"
+        }
+      ]
+    },
+    {
+      "id": "espace_geometrie",
+      "title": "Espace et géométrie",
+      "verified": false,
+      "topics": [
+        {
+          "id": "5e.m4",
+          "title": "Espace et géométrie — Repérage, Représentation de l’espace, Transformations, Angles, Triangles, Parallélogrammes"
+        }
+      ]
+    },
+    {
+      "id": "algorithmique_programmation",
+      "title": "Algorithmique et programmation",
+      "verified": false,
+      "topics": [
+        {
+          "id": "5e.m5",
+          "title": "La pensée informatique"
+        }
+      ]
+    }
+  ]
+}

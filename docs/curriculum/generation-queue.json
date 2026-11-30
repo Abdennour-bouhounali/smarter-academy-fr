@@ -2,6 +2,799 @@
   "_comment": "Généré par scripts/learning-net-queue.mjs — ne pas éditer.",
   "queue": [
     {
+      "code": "casser-un-entier-en-facteurs-premiers",
+      "grade": "4e",
+      "unit": "nombres-premiers-et-divisibilite",
+      "title": "Casser un entier en facteurs premiers",
+      "kind": "lesson",
+      "trigger": "decomposer-en-facteurs-premiers",
+      "via": [
+        "4e.m1.r06"
+      ]
+    },
+    {
+      "code": "partager-en-paquets-identiques",
+      "grade": "4e",
+      "unit": "nombres-premiers-et-divisibilite",
+      "title": "Partager en paquets identiques",
+      "kind": "lesson",
+      "trigger": "trouver-le-pgcd",
+      "via": [
+        "4e.m1.r08"
+      ]
+    },
+    {
+      "code": "simplifier-avec-les-nombres-premiers",
+      "grade": "4e",
+      "unit": "nombres-premiers-et-divisibilite",
+      "title": "Fractions égales et simplification",
+      "kind": "lesson",
+      "trigger": "fraction-irreductible",
+      "via": [
+        "4e.m1.r07"
+      ]
+    },
+    {
+      "code": "structure-d-une-expression",
+      "grade": "4e",
+      "unit": "calcul-litteral-et-equations",
+      "title": "Somme ou produit ? La structure d’une expression",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "4e.m1.r10"
+      ]
+    },
+    {
+      "code": "programmes-de-calcul-equivalents",
+      "grade": "4e",
+      "unit": "calcul-litteral-et-equations",
+      "title": "Prouver que deux programmes de calcul sont équivalents",
+      "kind": "lesson",
+      "trigger": "prouver-avec-le-calcul-litteral",
+      "via": [
+        "4e.m1.r11"
+      ]
+    },
+    {
+      "code": "angles-alternes-internes-et-correspondants",
+      "grade": "5e",
+      "unit": "demi-tour-et-angles",
+      "title": "Deux parallèles et une sécante",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "5e.m4.r02"
+      ]
+    },
+    {
+      "code": "cas-d-egalite-des-triangles",
+      "grade": "4e",
+      "unit": "triangles-egaux-et-constructions",
+      "title": "Reconnaître des triangles égaux",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "4e.m4.r03"
+      ]
+    },
+    {
+      "code": "quatrieme-proportionnelle",
+      "grade": "4e",
+      "unit": "proportionnalite-et-grandeurs-composees",
+      "title": "Calculer une quatrième proportionnelle",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "4e.m2.r07"
+      ]
+    },
+    {
+      "code": "agrandir-reduire-une-figure",
+      "grade": "4e",
+      "unit": "agrandissements-thales-et-cosinus",
+      "title": "Agrandir ou réduire une figure",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "4e.m2.r09"
+      ]
+    },
+    {
+      "code": "du-pliage-au-demi-tour",
+      "grade": "5e",
+      "unit": "demi-tour-et-angles",
+      "title": "Du pliage au demi-tour",
+      "kind": "lesson",
+      "trigger": "thales-configuration-papillon",
+      "via": [
+        "5e.m4.r03"
+      ]
+    },
+    {
+      "code": "thales-triangles-emboites",
+      "grade": "4e",
+      "unit": "agrandissements-thales-et-cosinus",
+      "title": "Le théorème de Thalès dans des triangles emboîtés",
+      "kind": "lesson",
+      "trigger": "thales-configuration-papillon",
+      "via": [
+        "4e.m4.r04"
+      ]
+    },
+    {
+      "code": "comparer-et-additionner-des-fractions",
+      "grade": "4e",
+      "unit": "relatifs-et-fractions",
+      "title": "Comparer et additionner des fractions : le même dénominateur",
+      "kind": "lesson",
+      "trigger": "calculer-avec-des-fractions",
+      "via": [
+        "4e.m1.r01"
+      ]
+    },
+    {
+      "code": "resoudre-une-equation",
+      "grade": "4e",
+      "unit": "calcul-litteral-et-equations",
+      "title": "Résoudre une équation du premier degré",
+      "kind": "lesson",
+      "trigger": "mettre-un-probleme-en-equation",
+      "via": [
+        "4e.m1.r13"
+      ]
+    },
+    {
+      "code": "choisir-une-inconnue",
+      "grade": "4e",
+      "unit": "calcul-litteral-et-equations",
+      "title": "Choisir une inconnue et écrire l’équation",
+      "kind": "lesson",
+      "trigger": "mettre-un-probleme-en-equation",
+      "via": [
+        "4e.m1.r12"
+      ]
+    },
+    {
+      "code": "pythagore-calculer-une-longueur",
+      "grade": "4e",
+      "unit": "racine-carree-et-pythagore",
+      "title": "Le théorème de Pythagore : calculer une longueur",
+      "kind": "lesson",
+      "trigger": "equation-x-carre-egal-a",
+      "via": [
+        "4e.m1.r27"
+      ]
+    },
+    {
+      "code": "valeur-d-une-expression-avec-puissances",
+      "grade": "5e",
+      "unit": "puissances-et-calcul-litteral",
+      "title": "Remplacer la lettre : la valeur d’une expression",
+      "kind": "lesson",
+      "trigger": "notion-de-fonction",
+      "via": [
+        "5e.m1.r01",
+        "5e.m1.r01"
+      ]
+    },
+    {
+      "code": "formule-d-une-dependance",
+      "grade": "4e",
+      "unit": "une-grandeur-en-fonction-d-une-autre",
+      "title": "Exprimer une grandeur par une formule",
+      "kind": "lesson",
+      "trigger": "notion-de-fonction",
+      "via": [
+        "4e.m2.r10"
+      ]
+    },
+    {
+      "code": "se-reperer-dans-un-pave",
+      "grade": "4e",
+      "unit": "pyramides-cones-et-reperage",
+      "title": "Se repérer dans un pavé droit",
+      "kind": "lesson",
+      "trigger": "lire-une-fonction",
+      "via": [
+        "4e.m4.r01"
+      ]
+    },
+    {
+      "code": "representer-une-dependance",
+      "grade": "4e",
+      "unit": "une-grandeur-en-fonction-d-une-autre",
+      "title": "Tracer le graphique d’une dépendance",
+      "kind": "lesson",
+      "trigger": "lire-une-fonction",
+      "via": [
+        "4e.m2.r11"
+      ]
+    },
+    {
+      "code": "lire-un-graphique",
+      "grade": "4e",
+      "unit": "une-grandeur-en-fonction-d-une-autre",
+      "title": "Lire un graphique dans les deux sens",
+      "kind": "lesson",
+      "trigger": "lire-une-fonction",
+      "via": [
+        "4e.m2.r12"
+      ]
+    },
+    {
+      "code": "bilan-une-grandeur-en-fonction-d-une-autre",
+      "grade": "4e",
+      "unit": "une-grandeur-en-fonction-d-une-autre",
+      "title": "Bilan — Une grandeur en fonction d’une autre",
+      "kind": "synthesis",
+      "trigger": "unité une-grandeur-en-fonction-d-une-autre complète",
+      "via": []
+    },
+    {
+      "code": "puissances-d-un-nombre",
+      "grade": "4e",
+      "unit": "puissances-et-ordres-de-grandeur",
+      "title": "Écrire un produit répété avec une puissance",
+      "kind": "lesson",
+      "trigger": "puissances-d-exposant-negatif",
+      "via": [
+        "4e.m1.r04"
+      ]
+    },
+    {
+      "code": "puissances-de-dix",
+      "grade": "4e",
+      "unit": "puissances-et-ordres-de-grandeur",
+      "title": "Puissances de 10 et préfixes",
+      "kind": "lesson",
+      "trigger": "puissances-d-exposant-negatif",
+      "via": [
+        "4e.m1.r02"
+      ]
+    },
+    {
+      "code": "notation-scientifique",
+      "grade": "4e",
+      "unit": "puissances-et-ordres-de-grandeur",
+      "title": "Écrire et comparer en notation scientifique",
+      "kind": "lesson",
+      "trigger": "notation-scientifique-en-probleme",
+      "via": [
+        "4e.m1.r03"
+      ]
+    },
+    {
+      "code": "cosinus-d-un-angle",
+      "grade": "4e",
+      "unit": "agrandissements-thales-et-cosinus",
+      "title": "Le cosinus d’un angle aigu",
+      "kind": "lesson",
+      "trigger": "cosinus-sinus-tangente",
+      "via": [
+        "4e.m4.r06"
+      ]
+    },
+    {
+      "code": "proportionnalite-sur-un-graphique",
+      "grade": "4e",
+      "unit": "proportionnalite-et-grandeurs-composees",
+      "title": "Reconnaître la proportionnalité sur un graphique",
+      "kind": "lesson",
+      "trigger": "fonction-lineaire",
+      "via": [
+        "4e.m2.r06"
+      ]
+    },
+    {
+      "code": "formule-de-proportionnalite",
+      "grade": "4e",
+      "unit": "proportionnalite-et-grandeurs-composees",
+      "title": "Utiliser une formule de proportionnalité",
+      "kind": "lesson",
+      "trigger": "fonction-lineaire",
+      "via": [
+        "4e.m2.r08"
+      ]
+    },
+    {
+      "code": "proportions-et-pourcentages",
+      "grade": "5e",
+      "unit": "proportionnalite-et-pourcentages",
+      "title": "Proportions et pourcentages",
+      "kind": "lesson",
+      "trigger": "pourcentage-d-evolution",
+      "via": [
+        "5e.m2.r04"
+      ]
+    },
+    {
+      "code": "effectifs-et-frequences",
+      "grade": "5e",
+      "unit": "donnees-et-hasard",
+      "title": "Enquêter et compter : effectifs et fréquences",
+      "kind": "lesson",
+      "trigger": "etendue-d-une-serie",
+      "via": [
+        "5e.m2.r01"
+      ]
+    },
+    {
+      "code": "moyenne-d-une-serie",
+      "grade": "5e",
+      "unit": "donnees-et-hasard",
+      "title": "La moyenne d’une série",
+      "kind": "lesson",
+      "trigger": "etendue-d-une-serie",
+      "via": [
+        "5e.m2.r06"
+      ]
+    },
+    {
+      "code": "lire-un-graphique-cartesien",
+      "grade": "5e",
+      "unit": "grandeurs-en-fonction",
+      "title": "Lire et interpréter un graphique",
+      "kind": "lesson",
+      "trigger": "etendue-d-une-serie",
+      "via": [
+        "5e.m2.r19"
+      ]
+    },
+    {
+      "code": "diagramme-circulaire",
+      "grade": "4e",
+      "unit": "diagrammes-mediane-et-probabilites",
+      "title": "Lire et construire un diagramme circulaire",
+      "kind": "lesson",
+      "trigger": "etendue-d-une-serie",
+      "via": [
+        "4e.m2.r01"
+      ]
+    },
+    {
+      "code": "mediane-d-une-serie",
+      "grade": "4e",
+      "unit": "diagrammes-mediane-et-probabilites",
+      "title": "La médiane d’une série",
+      "kind": "lesson",
+      "trigger": "etendue-d-une-serie",
+      "via": [
+        "4e.m2.r02"
+      ]
+    },
+    {
+      "code": "lire-et-representer-des-donnees",
+      "grade": "5e",
+      "unit": "donnees-et-hasard",
+      "title": "Lire, critiquer et construire un diagramme",
+      "kind": "lesson",
+      "trigger": "histogramme",
+      "via": [
+        "5e.m2.r03"
+      ]
+    },
+    {
+      "code": "vocabulaire-des-probabilites",
+      "grade": "4e",
+      "unit": "diagrammes-mediane-et-probabilites",
+      "title": "Expérience aléatoire, issues, événements",
+      "kind": "lesson",
+      "trigger": "probabilite-une-epreuve",
+      "via": [
+        "4e.m2.r03"
+      ]
+    },
+    {
+      "code": "calculer-une-probabilite",
+      "grade": "4e",
+      "unit": "diagrammes-mediane-et-probabilites",
+      "title": "Calculer une probabilité",
+      "kind": "lesson",
+      "trigger": "probabilite-une-epreuve",
+      "via": [
+        "4e.m2.r05"
+      ]
+    },
+    {
+      "code": "evenement-contraire",
+      "grade": "4e",
+      "unit": "diagrammes-mediane-et-probabilites",
+      "title": "L’événement contraire",
+      "kind": "lesson",
+      "trigger": "probabilite-deux-epreuves",
+      "via": [
+        "4e.m2.r04"
+      ]
+    },
+    {
+      "code": "bilan-diagrammes-mediane-et-probabilites",
+      "grade": "4e",
+      "unit": "diagrammes-mediane-et-probabilites",
+      "title": "Bilan — Diagrammes, médiane et probabilités",
+      "kind": "synthesis",
+      "trigger": "unité diagrammes-mediane-et-probabilites complète",
+      "via": []
+    },
+    {
+      "code": "blocs-personnalises-et-boucles",
+      "grade": "4e",
+      "unit": "programmer-des-lutins",
+      "title": "Blocs personnalisés et boucle « répéter jusqu’à »",
+      "kind": "lesson",
+      "trigger": "programmer-des-blocs-personnalises",
+      "via": [
+        "4e.m5.r09",
+        "4e.m5.r09"
+      ]
+    },
+    {
+      "code": "variables-dans-un-script",
+      "grade": "4e",
+      "unit": "programmer-des-lutins",
+      "title": "Une variable dans un programme",
+      "kind": "lesson",
+      "trigger": "boucles-et-conditions",
+      "via": [
+        "4e.m5.r03"
+      ]
+    },
+    {
+      "code": "mesurer-et-construire-un-angle",
+      "grade": "6e",
+      "unit": "les-angles-et-la-bissectrice",
+      "title": "Mesurer et construire un angle au rapporteur",
+      "kind": "lesson",
+      "trigger": "rotation",
+      "via": [
+        "6e.m3.r01"
+      ]
+    },
+    {
+      "code": "translater-une-figure",
+      "grade": "4e",
+      "unit": "translations-et-frises",
+      "title": "Faire glisser une figure : la translation",
+      "kind": "lesson",
+      "trigger": "rotation",
+      "via": [
+        "4e.m4.r07"
+      ]
+    },
+    {
+      "code": "ce-que-conserve-une-translation",
+      "grade": "4e",
+      "unit": "translations-et-frises",
+      "title": "Ce qu’une translation conserve",
+      "kind": "lesson",
+      "trigger": "rotation",
+      "via": [
+        "4e.m3.r06"
+      ]
+    },
+    {
+      "code": "effet-d-un-agrandissement",
+      "grade": "4e",
+      "unit": "agrandissements-thales-et-cosinus",
+      "title": "Aires et volumes d’un agrandissement",
+      "kind": "lesson",
+      "trigger": "homothetie",
+      "via": [
+        "4e.m3.r05"
+      ]
+    },
+    {
+      "code": "frises-et-pavages",
+      "grade": "4e",
+      "unit": "translations-et-frises",
+      "title": "Translations dans les frises et les pavages",
+      "kind": "lesson",
+      "trigger": "frises-pavages-rosaces",
+      "via": [
+        "4e.m4.r08"
+      ]
+    },
+    {
+      "code": "volume-du-pave-et-du-prisme",
+      "grade": "5e",
+      "unit": "solides-et-volumes",
+      "title": "Volume du cube, du pavé et du prisme droit",
+      "kind": "lesson",
+      "trigger": "volume-boule-et-assemblages",
+      "via": [
+        "5e.m3.r01"
+      ]
+    },
+    {
+      "code": "disque-et-cylindre",
+      "grade": "5e",
+      "unit": "solides-et-volumes",
+      "title": "Aire du disque et volume du cylindre",
+      "kind": "lesson",
+      "trigger": "volume-boule-et-assemblages",
+      "via": [
+        "5e.m3.r02"
+      ]
+    },
+    {
+      "code": "volume-pyramide-et-cone",
+      "grade": "4e",
+      "unit": "pyramides-cones-et-reperage",
+      "title": "Volume d’une pyramide et d’un cône",
+      "kind": "lesson",
+      "trigger": "volume-boule-et-assemblages",
+      "via": [
+        "4e.m3.r01",
+        "4e.m3.r01"
+      ]
+    },
+    {
+      "code": "vitesses-et-debits",
+      "grade": "4e",
+      "unit": "proportionnalite-et-grandeurs-composees",
+      "title": "Vitesse, débit, énergie : des grandeurs composées",
+      "kind": "lesson",
+      "trigger": "grandeurs-composees",
+      "via": [
+        "4e.m3.r02",
+        "4e.m3.r04"
+      ]
+    },
+    {
+      "code": "changer-d-unite-de-vitesse-ou-de-debit",
+      "grade": "4e",
+      "unit": "proportionnalite-et-grandeurs-composees",
+      "title": "Changer d’unité : km/h, m/s, L/min",
+      "kind": "lesson",
+      "trigger": "conversions-grandeurs-composees",
+      "via": [
+        "4e.m3.r03"
+      ]
+    },
+    {
+      "code": "bilan-proportionnalite-et-grandeurs-composees",
+      "grade": "4e",
+      "unit": "proportionnalite-et-grandeurs-composees",
+      "title": "Bilan — Proportionnalité et grandeurs composées",
+      "kind": "synthesis",
+      "trigger": "unité proportionnalite-et-grandeurs-composees complète",
+      "via": []
+    },
+    {
+      "code": "patrons-de-pyramides-et-de-cones",
+      "grade": "4e",
+      "unit": "pyramides-cones-et-reperage",
+      "title": "Pyramides et cônes : perspective et patron",
+      "kind": "lesson",
+      "trigger": "representations-des-solides",
+      "via": [
+        "4e.m4.r02"
+      ]
+    },
+    {
+      "code": "bilan-pyramides-cones-et-reperage",
+      "grade": "4e",
+      "unit": "pyramides-cones-et-reperage",
+      "title": "Bilan — Pyramides, cônes et repérage dans l’espace",
+      "kind": "synthesis",
+      "trigger": "unité pyramides-cones-et-reperage complète",
+      "via": []
+    },
+    {
+      "code": "poser-une-division-euclidienne",
+      "grade": "6e",
+      "unit": "division-euclidienne-et-division-decimale",
+      "title": "La division euclidienne",
+      "kind": "lesson",
+      "trigger": "decomposer-en-facteurs-premiers",
+      "via": [
+        "6e.m1.r26",
+        "6e.m1.r21"
+      ]
+    },
+    {
+      "code": "multiples-diviseurs-division-euclidienne",
+      "grade": "5e",
+      "unit": "operations-et-divisibilite",
+      "title": "Multiple, diviseur, divisible : trois façons de dire la même chose",
+      "kind": "lesson",
+      "trigger": "decomposer-en-facteurs-premiers",
+      "via": [
+        "5e.m1.r08"
+      ]
+    },
+    {
+      "code": "criteres-par-3-et-9-et-diviseurs",
+      "grade": "5e",
+      "unit": "operations-et-divisibilite",
+      "title": "Les critères par 3 et par 9, et la liste des diviseurs",
+      "kind": "lesson",
+      "trigger": "decomposer-en-facteurs-premiers",
+      "via": [
+        "5e.m1.r09"
+      ]
+    },
+    {
+      "code": "liste-des-nombres-premiers",
+      "grade": "4e",
+      "unit": "nombres-premiers-et-divisibilite",
+      "title": "Les nombres premiers jusqu’à 100",
+      "kind": "lesson",
+      "trigger": "decomposer-en-facteurs-premiers",
+      "via": [
+        "4e.m1.r29"
+      ]
+    },
+    {
+      "code": "bilan-nombres-premiers-et-divisibilite",
+      "grade": "4e",
+      "unit": "nombres-premiers-et-divisibilite",
+      "title": "Bilan — Nombres premiers et divisibilité",
+      "kind": "synthesis",
+      "trigger": "unité nombres-premiers-et-divisibilite complète",
+      "via": []
+    },
+    {
+      "code": "fractions-decimales-et-ecriture-a-virgule",
+      "grade": "6e",
+      "unit": "nombres-entiers-et-decimaux",
+      "title": "Dixièmes, centièmes, millièmes : la virgule",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "6e.m1.r02",
+        "6e.m1.r01"
+      ]
+    },
+    {
+      "code": "multiplier-par-10-ou-par-0-1",
+      "grade": "6e",
+      "unit": "additionner-et-multiplier-des-decimaux",
+      "title": "Multiplier par 10, 100, 1 000 et par 0,1, 0,01, 0,001",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "6e.m1.r15",
+        "6e.m1.r03"
+      ]
+    },
+    {
+      "code": "lire-et-ecrire-les-grands-nombres",
+      "grade": "6e",
+      "unit": "nombres-entiers-et-decimaux",
+      "title": "Les grands nombres, jusqu’aux milliards",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "6e.m1.r04"
+      ]
+    },
+    {
+      "code": "placer-et-comparer-des-decimaux",
+      "grade": "6e",
+      "unit": "nombres-entiers-et-decimaux",
+      "title": "Placer et comparer des nombres décimaux",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "6e.m1.r10",
+        "6e.m1.r09"
+      ]
+    },
+    {
+      "code": "encadrer-et-arrondir-un-decimal",
+      "grade": "6e",
+      "unit": "nombres-entiers-et-decimaux",
+      "title": "Encadrer et arrondir un nombre décimal",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "6e.m1.r11",
+        "6e.m1.r13"
+      ]
+    },
+    {
+      "code": "bilan-nombres-entiers-et-decimaux",
+      "grade": "6e",
+      "unit": "nombres-entiers-et-decimaux",
+      "title": "Bilan — Nombres entiers et nombres décimaux",
+      "kind": "synthesis",
+      "trigger": "unité nombres-entiers-et-decimaux complète",
+      "via": []
+    },
+    {
+      "code": "multiplier-deux-decimaux",
+      "grade": "6e",
+      "unit": "additionner-et-multiplier-des-decimaux",
+      "title": "Multiplier deux nombres décimaux",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "6e.m1.r17",
+        "6e.m1.r16"
+      ]
+    },
+    {
+      "code": "comparer-et-mesurer-des-aires",
+      "grade": "6e",
+      "unit": "perimetres-et-aires",
+      "title": "Comparer et mesurer des aires",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "6e.m3.r12",
+        "6e.m3.r11"
+      ]
+    },
+    {
+      "code": "aire-du-rectangle-et-du-carre",
+      "grade": "6e",
+      "unit": "perimetres-et-aires",
+      "title": "L’aire du rectangle et du carré",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "6e.m3.r15"
+      ]
+    },
+    {
+      "code": "priorites-operatoires",
+      "grade": "5e",
+      "unit": "operations-et-divisibilite",
+      "title": "Qui calcule en premier ? Les priorités opératoires",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "5e.m1.r06",
+        "5e.m1.r04"
+      ]
+    },
+    {
+      "code": "distributivite-pour-calculer-vite",
+      "grade": "5e",
+      "unit": "operations-et-divisibilite",
+      "title": "La distributivité pour calculer vite",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "5e.m1.r07"
+      ]
+    },
+    {
+      "code": "carre-et-cube-d-un-nombre",
+      "grade": "5e",
+      "unit": "puissances-et-calcul-litteral",
+      "title": "Carré et cube d’un nombre",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "5e.m1.r30"
+      ]
+    },
+    {
+      "code": "developper-et-factoriser-avec-k",
+      "grade": "5e",
+      "unit": "puissances-et-calcul-litteral",
+      "title": "Développer et factoriser avec k(a + b)",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "5e.m1.r37",
+        "5e.m1.r36"
+      ]
+    },
+    {
+      "code": "reduire-une-expression-litterale",
+      "grade": "5e",
+      "unit": "puissances-et-calcul-litteral",
+      "title": "Réduire une expression littérale",
+      "kind": "lesson",
+      "trigger": "oppose-d-une-expression",
+      "via": [
+        "5e.m1.r38"
+      ]
+    },
+    {
       "code": "oppose-d-une-expression",
       "grade": "3e",
       "unit": "developper-et-factoriser",
@@ -29,6 +822,91 @@
       "via": []
     },
     {
+      "code": "additionner-et-soustraire-des-decimaux",
+      "grade": "6e",
+      "unit": "additionner-et-multiplier-des-decimaux",
+      "title": "Additionner et soustraire des décimaux",
+      "kind": "lesson",
+      "trigger": "prouver-avec-le-calcul-litteral",
+      "via": [
+        "6e.m1.r14"
+      ]
+    },
+    {
+      "code": "problemes-de-multiplication-et-priorites",
+      "grade": "6e",
+      "unit": "additionner-et-multiplier-des-decimaux",
+      "title": "Problèmes de multiplication et calculs enchaînés",
+      "kind": "lesson",
+      "trigger": "prouver-avec-le-calcul-litteral",
+      "via": [
+        "6e.m1.r18"
+      ]
+    },
+    {
+      "code": "bilan-additionner-et-multiplier-des-decimaux",
+      "grade": "6e",
+      "unit": "additionner-et-multiplier-des-decimaux",
+      "title": "Bilan — Additionner et multiplier des décimaux",
+      "kind": "synthesis",
+      "trigger": "unité additionner-et-multiplier-des-decimaux complète",
+      "via": []
+    },
+    {
+      "code": "motifs-qui-grandissent",
+      "grade": "6e",
+      "unit": "schemas-en-barres-et-motifs",
+      "title": "Des motifs qui grandissent",
+      "kind": "lesson",
+      "trigger": "prouver-avec-le-calcul-litteral",
+      "via": [
+        "6e.m1.r43"
+      ]
+    },
+    {
+      "code": "additionner-des-fractions",
+      "grade": "5e",
+      "unit": "fractions-ecrire-comparer-additionner",
+      "title": "Additionner et soustraire des fractions",
+      "kind": "lesson",
+      "trigger": "prouver-avec-le-calcul-litteral",
+      "via": [
+        "5e.m1.r24"
+      ]
+    },
+    {
+      "code": "motifs-et-formules",
+      "grade": "5e",
+      "unit": "puissances-et-calcul-litteral",
+      "title": "Des motifs qui grandissent : écrire une formule",
+      "kind": "lesson",
+      "trigger": "prouver-avec-le-calcul-litteral",
+      "via": [
+        "5e.m1.r34",
+        "5e.m1.r33"
+      ]
+    },
+    {
+      "code": "conjecturer-puis-demontrer",
+      "grade": "5e",
+      "unit": "puissances-et-calcul-litteral",
+      "title": "Conjecturer, puis démontrer avec des lettres",
+      "kind": "lesson",
+      "trigger": "prouver-avec-le-calcul-litteral",
+      "via": [
+        "5e.m1.r39"
+      ]
+    },
+    {
+      "code": "bilan-puissances-et-calcul-litteral",
+      "grade": "5e",
+      "unit": "puissances-et-calcul-litteral",
+      "title": "Bilan — Puissances et calcul littéral",
+      "kind": "synthesis",
+      "trigger": "unité puissances-et-calcul-litteral complète",
+      "via": []
+    },
+    {
       "code": "prouver-avec-le-calcul-litteral",
       "grade": "3e",
       "unit": "developper-et-factoriser",
@@ -45,6 +923,273 @@
       "kind": "synthesis",
       "trigger": "unité developper-et-factoriser complète",
       "via": []
+    },
+    {
+      "code": "poser-une-division-decimale",
+      "grade": "6e",
+      "unit": "division-euclidienne-et-division-decimale",
+      "title": "Diviser un décimal par un entier",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m1.r19",
+        "6e.m1.r20"
+      ]
+    },
+    {
+      "code": "problemes-de-division-euclidienne",
+      "grade": "6e",
+      "unit": "division-euclidienne-et-division-decimale",
+      "title": "Problèmes de partage et de paquets",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m1.r22"
+      ]
+    },
+    {
+      "code": "bilan-division-euclidienne-et-division-decimale",
+      "grade": "6e",
+      "unit": "division-euclidienne-et-division-decimale",
+      "title": "Bilan — Diviser des entiers et des décimaux",
+      "kind": "synthesis",
+      "trigger": "unité division-euclidienne-et-division-decimale complète",
+      "via": []
+    },
+    {
+      "code": "reconnaitre-une-situation-de-proportionnalite",
+      "grade": "6e",
+      "unit": "proportionnalite-et-echelles",
+      "title": "Reconnaître une situation de proportionnalité",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m2.r12",
+        "6e.m2.r11",
+        "6e.m2.r10",
+        "6e.m2.r09"
+      ]
+    },
+    {
+      "code": "resoudre-un-probleme-de-proportionnalite",
+      "grade": "6e",
+      "unit": "proportionnalite-et-echelles",
+      "title": "Résoudre un problème de proportionnalité",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m2.r13"
+      ]
+    },
+    {
+      "code": "distance-et-milieu-d-un-segment",
+      "grade": "6e",
+      "unit": "droites-distances-et-cercles",
+      "title": "Distance entre deux points et milieu d’un segment",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m4.r05",
+        "6e.m4.r04",
+        "6e.m3.r04"
+      ]
+    },
+    {
+      "code": "tracer-des-perpendiculaires-et-des-paralleles",
+      "grade": "6e",
+      "unit": "droites-distances-et-cercles",
+      "title": "Angles droits, perpendiculaires et parallèles",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m4.r01"
+      ]
+    },
+    {
+      "code": "mediatrice-d-un-segment",
+      "grade": "6e",
+      "unit": "mediatrice-et-triangles",
+      "title": "La médiatrice d’un segment",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m4.r09"
+      ]
+    },
+    {
+      "code": "nommer-et-classer-les-angles",
+      "grade": "6e",
+      "unit": "les-angles-et-la-bissectrice",
+      "title": "Nommer et classer les angles",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m4.r12"
+      ]
+    },
+    {
+      "code": "bissectrice-d-un-angle",
+      "grade": "6e",
+      "unit": "les-angles-et-la-bissectrice",
+      "title": "La bissectrice d’un angle",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m4.r13"
+      ]
+    },
+    {
+      "code": "construire-un-triangle-de-mesures-donnees",
+      "grade": "6e",
+      "unit": "mediatrice-et-triangles",
+      "title": "Construire un triangle",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m4.r15"
+      ]
+    },
+    {
+      "code": "angles-d-un-triangle-et-angle-plat",
+      "grade": "6e",
+      "unit": "mediatrice-et-triangles",
+      "title": "La somme des angles d’un triangle",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m4.r17"
+      ]
+    },
+    {
+      "code": "symetrique-d-un-point",
+      "grade": "6e",
+      "unit": "symetrie-par-rapport-a-une-droite",
+      "title": "Le symétrique d’un point",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "6e.m4.r19"
+      ]
+    },
+    {
+      "code": "diviser-par-un-decimal",
+      "grade": "5e",
+      "unit": "operations-et-divisibilite",
+      "title": "Diviser par un nombre décimal",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "5e.m1.r03"
+      ]
+    },
+    {
+      "code": "bilan-operations-et-divisibilite",
+      "grade": "5e",
+      "unit": "operations-et-divisibilite",
+      "title": "Bilan — Opérations, multiples et diviseurs",
+      "kind": "synthesis",
+      "trigger": "unité operations-et-divisibilite complète",
+      "via": []
+    },
+    {
+      "code": "proportionnel-ou-pas",
+      "grade": "5e",
+      "unit": "proportionnalite-et-pourcentages",
+      "title": "Proportionnel ou pas ?",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "5e.m2.r12"
+      ]
+    },
+    {
+      "code": "coefficient-de-proportionnalite",
+      "grade": "5e",
+      "unit": "proportionnalite-et-pourcentages",
+      "title": "Le coefficient : prix unitaire et échelle",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "5e.m2.r13"
+      ]
+    },
+    {
+      "code": "nommer-et-mesurer-des-angles",
+      "grade": "5e",
+      "unit": "demi-tour-et-angles",
+      "title": "Angles voisins, angles opposés : nommer les angles d’une figure",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "5e.m4.r08"
+      ]
+    },
+    {
+      "code": "somme-des-angles-d-un-triangle",
+      "grade": "5e",
+      "unit": "triangles-et-droites-remarquables",
+      "title": "Pourquoi 180° ? La somme des angles d’un triangle",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "5e.m4.r10"
+      ]
+    },
+    {
+      "code": "construire-un-triangle-avec-peu-de-donnees",
+      "grade": "5e",
+      "unit": "triangles-et-droites-remarquables",
+      "title": "Construire un triangle avec peu de données",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "5e.m4.r11"
+      ]
+    },
+    {
+      "code": "construire-un-triangle",
+      "grade": "4e",
+      "unit": "triangles-egaux-et-constructions",
+      "title": "Construire un triangle à partir de trois mesures",
+      "kind": "lesson",
+      "trigger": "triangles-semblables",
+      "via": [
+        "4e.m4.r12"
+      ]
+    },
+    {
+      "code": "decouvrir-les-nombres-relatifs",
+      "grade": "5e",
+      "unit": "nombres-relatifs-et-sommes",
+      "title": "Au-dessous de zéro : les nombres relatifs",
+      "kind": "lesson",
+      "trigger": "thales-configuration-papillon",
+      "via": [
+        "5e.m1.r12",
+        "5e.m1.r11"
+      ]
+    },
+    {
+      "code": "additionner-des-relatifs",
+      "grade": "5e",
+      "unit": "nombres-relatifs-et-sommes",
+      "title": "Additionner des nombres relatifs",
+      "kind": "lesson",
+      "trigger": "thales-configuration-papillon",
+      "via": [
+        "5e.m1.r16"
+      ]
+    },
+    {
+      "code": "produit-de-relatifs",
+      "grade": "4e",
+      "unit": "relatifs-et-fractions",
+      "title": "Multiplier des nombres relatifs",
+      "kind": "lesson",
+      "trigger": "thales-configuration-papillon",
+      "via": [
+        "4e.m1.r20"
+      ]
     },
     {
       "code": "reciproque-de-thales",
@@ -65,6 +1210,97 @@
       "via": []
     },
     {
+      "code": "ranger-des-fractions-et-des-nombres-mixtes",
+      "grade": "6e",
+      "unit": "fractions-et-pourcentages",
+      "title": "Comparer et ranger des fractions",
+      "kind": "lesson",
+      "trigger": "calculer-avec-des-fractions",
+      "via": [
+        "6e.m1.r35"
+      ]
+    },
+    {
+      "code": "fraction-et-division",
+      "grade": "6e",
+      "unit": "fractions-et-quotients",
+      "title": "Une fraction, c’est une division",
+      "kind": "lesson",
+      "trigger": "calculer-avec-des-fractions",
+      "via": [
+        "6e.m1.r28",
+        "6e.m1.r23"
+      ]
+    },
+    {
+      "code": "additionner-et-soustraire-des-fractions-simples",
+      "grade": "6e",
+      "unit": "fractions-et-pourcentages",
+      "title": "Additionner et soustraire des fractions",
+      "kind": "lesson",
+      "trigger": "calculer-avec-des-fractions",
+      "via": [
+        "6e.m1.r36",
+        "6e.m1.r24"
+      ]
+    },
+    {
+      "code": "ecrire-des-fractions-egales",
+      "grade": "6e",
+      "unit": "fractions-et-pourcentages",
+      "title": "Des fractions égales",
+      "kind": "lesson",
+      "trigger": "calculer-avec-des-fractions",
+      "via": [
+        "6e.m1.r34"
+      ]
+    },
+    {
+      "code": "prendre-une-fraction-d-un-nombre",
+      "grade": "6e",
+      "unit": "fractions-et-pourcentages",
+      "title": "Prendre une fraction d’un nombre",
+      "kind": "lesson",
+      "trigger": "calculer-avec-des-fractions",
+      "via": [
+        "6e.m1.r27"
+      ]
+    },
+    {
+      "code": "placer-des-fractions-sur-une-demi-droite",
+      "grade": "6e",
+      "unit": "fractions-et-quotients",
+      "title": "Graduer et placer des fractions",
+      "kind": "lesson",
+      "trigger": "calculer-avec-des-fractions",
+      "via": [
+        "6e.m1.r30",
+        "6e.m1.r31"
+      ]
+    },
+    {
+      "code": "comparer-des-fractions",
+      "grade": "5e",
+      "unit": "fractions-ecrire-comparer-additionner",
+      "title": "Comparer des fractions",
+      "kind": "lesson",
+      "trigger": "calculer-avec-des-fractions",
+      "via": [
+        "5e.m1.r21"
+      ]
+    },
+    {
+      "code": "problemes-de-fractions-en-barres",
+      "grade": "5e",
+      "unit": "fractions-ecrire-comparer-additionner",
+      "title": "Des problèmes de parts avec des barres",
+      "kind": "lesson",
+      "trigger": "calculer-avec-des-fractions",
+      "via": [
+        "5e.m1.r28"
+      ]
+    },
+    {
       "code": "calculer-avec-des-fractions",
       "grade": "3e",
       "unit": "resoudre-des-equations",
@@ -72,6 +1308,101 @@
       "kind": "lesson",
       "trigger": "calculer-avec-des-fractions",
       "via": []
+    },
+    {
+      "code": "completer-une-multiplication-a-trou",
+      "grade": "6e",
+      "unit": "fractions-et-quotients",
+      "title": "Le nombre qui manque : b × … = a",
+      "kind": "lesson",
+      "trigger": "mettre-un-probleme-en-equation",
+      "via": [
+        "6e.m1.r29"
+      ]
+    },
+    {
+      "code": "bilan-fractions-et-quotients",
+      "grade": "6e",
+      "unit": "fractions-et-quotients",
+      "title": "Bilan — Fractions et quotients",
+      "kind": "synthesis",
+      "trigger": "unité fractions-et-quotients complète",
+      "via": []
+    },
+    {
+      "code": "schematiser-un-probleme-en-barres",
+      "grade": "6e",
+      "unit": "schemas-en-barres-et-motifs",
+      "title": "Représenter un problème par des barres",
+      "kind": "lesson",
+      "trigger": "mettre-un-probleme-en-equation",
+      "via": [
+        "6e.m1.r42"
+      ]
+    },
+    {
+      "code": "soustraire-des-relatifs",
+      "grade": "5e",
+      "unit": "nombres-relatifs-et-sommes",
+      "title": "Soustraire un nombre relatif",
+      "kind": "lesson",
+      "trigger": "mettre-un-probleme-en-equation",
+      "via": [
+        "5e.m1.r17"
+      ]
+    },
+    {
+      "code": "ecritures-d-une-fraction",
+      "grade": "5e",
+      "unit": "fractions-ecrire-comparer-additionner",
+      "title": "Un nombre, plusieurs écritures",
+      "kind": "lesson",
+      "trigger": "mettre-un-probleme-en-equation",
+      "via": [
+        "5e.m1.r26"
+      ]
+    },
+    {
+      "code": "bilan-fractions-ecrire-comparer-additionner",
+      "grade": "5e",
+      "unit": "fractions-ecrire-comparer-additionner",
+      "title": "Bilan — Fractions : écrire, comparer, additionner",
+      "kind": "synthesis",
+      "trigger": "unité fractions-ecrire-comparer-additionner complète",
+      "via": []
+    },
+    {
+      "code": "tester-une-egalite",
+      "grade": "5e",
+      "unit": "premieres-equations",
+      "title": "Vraie ou fausse ? Tester une égalité",
+      "kind": "lesson",
+      "trigger": "mettre-un-probleme-en-equation",
+      "via": [
+        "5e.m1.r35"
+      ]
+    },
+    {
+      "code": "nombre-cache-et-lettre-inconnue",
+      "grade": "5e",
+      "unit": "premieres-equations",
+      "title": "Le nombre caché : mettre en équation",
+      "kind": "lesson",
+      "trigger": "mettre-un-probleme-en-equation",
+      "via": [
+        "5e.m1.r41"
+      ]
+    },
+    {
+      "code": "resoudre-par-operation-inverse",
+      "grade": "5e",
+      "unit": "premieres-equations",
+      "title": "Résoudre x + b = c et ax = c",
+      "kind": "lesson",
+      "trigger": "mettre-un-probleme-en-equation",
+      "via": [
+        "5e.m1.r42"
+      ]
     },
     {
       "code": "mettre-un-probleme-en-equation",
@@ -92,6 +1423,18 @@
       "via": []
     },
     {
+      "code": "carres-parfaits-et-racine-carree",
+      "grade": "4e",
+      "unit": "racine-carree-et-pythagore",
+      "title": "La racine carrée d’un nombre",
+      "kind": "lesson",
+      "trigger": "equation-x-carre-egal-a",
+      "via": [
+        "4e.m1.r05",
+        "4e.m1.r15"
+      ]
+    },
+    {
       "code": "equation-x-carre-egal-a",
       "grade": "3e",
       "unit": "resoudre-des-equations",
@@ -110,6 +1453,28 @@
       "via": []
     },
     {
+      "code": "en-fonction-de",
+      "grade": "5e",
+      "unit": "grandeurs-en-fonction",
+      "title": "Une grandeur en fonction d’une autre",
+      "kind": "lesson",
+      "trigger": "notion-de-fonction",
+      "via": [
+        "5e.m2.r16"
+      ]
+    },
+    {
+      "code": "de-la-formule-au-tableau",
+      "grade": "5e",
+      "unit": "grandeurs-en-fonction",
+      "title": "D’une formule à un tableau de valeurs",
+      "kind": "lesson",
+      "trigger": "notion-de-fonction",
+      "via": [
+        "5e.m2.r21"
+      ]
+    },
+    {
       "code": "notion-de-fonction",
       "grade": "3e",
       "unit": "la-notion-de-fonction",
@@ -117,6 +1482,52 @@
       "kind": "lesson",
       "trigger": "notion-de-fonction",
       "via": []
+    },
+    {
+      "code": "lire-et-construire-des-diagrammes",
+      "grade": "6e",
+      "unit": "donnees-tableaux-et-hasard",
+      "title": "Lire un tableau, un diagramme, une courbe",
+      "kind": "lesson",
+      "trigger": "lire-une-fonction",
+      "via": [
+        "6e.m2.r01"
+      ]
+    },
+    {
+      "code": "recueillir-des-donnees-dans-un-tableau",
+      "grade": "6e",
+      "unit": "donnees-tableaux-et-hasard",
+      "title": "Enquêter et ranger des données dans un tableau",
+      "kind": "lesson",
+      "trigger": "lire-une-fonction",
+      "via": [
+        "6e.m2.r04",
+        "6e.m2.r02"
+      ]
+    },
+    {
+      "code": "tableau-de-proportionnalite",
+      "grade": "6e",
+      "unit": "proportionnalite-et-echelles",
+      "title": "Le tableau de proportionnalité",
+      "kind": "lesson",
+      "trigger": "lire-une-fonction",
+      "via": [
+        "6e.m2.r14"
+      ]
+    },
+    {
+      "code": "reperer-et-placer-des-points",
+      "grade": "5e",
+      "unit": "grandeurs-en-fonction",
+      "title": "Se repérer dans le plan et placer des points",
+      "kind": "lesson",
+      "trigger": "lire-une-fonction",
+      "via": [
+        "5e.m4.r01",
+        "5e.m2.r18"
+      ]
     },
     {
       "code": "lire-une-fonction",
@@ -218,6 +1629,19 @@
       "via": []
     },
     {
+      "code": "perimetre-du-disque",
+      "grade": "6e",
+      "unit": "perimetres-et-aires",
+      "title": "Le périmètre d’un disque et le nombre π",
+      "kind": "lesson",
+      "trigger": "fonction-lineaire",
+      "via": [
+        "6e.m3.r07",
+        "6e.m3.r06",
+        "6e.m3.r05"
+      ]
+    },
+    {
       "code": "fonction-lineaire",
       "grade": "3e",
       "unit": "fonctions-lineaires-et-affines",
@@ -234,6 +1658,20 @@
       "kind": "lesson",
       "trigger": "fonction-affine",
       "via": []
+    },
+    {
+      "code": "lire-et-appliquer-un-pourcentage",
+      "grade": "6e",
+      "unit": "fractions-et-pourcentages",
+      "title": "Les pourcentages",
+      "kind": "lesson",
+      "trigger": "pourcentage-d-evolution",
+      "via": [
+        "6e.m1.r41",
+        "6e.m1.r40",
+        "6e.m1.r39",
+        "6e.m1.r07"
+      ]
     },
     {
       "code": "pourcentage-d-evolution",
@@ -281,6 +1719,51 @@
       "via": []
     },
     {
+      "code": "echelle-des-probabilites",
+      "grade": "6e",
+      "unit": "donnees-tableaux-et-hasard",
+      "title": "Du certain à l’impossible : l’échelle des probabilités",
+      "kind": "lesson",
+      "trigger": "probabilite-une-epreuve",
+      "via": [
+        "6e.m2.r06"
+      ]
+    },
+    {
+      "code": "calculer-une-probabilite-simple",
+      "grade": "6e",
+      "unit": "donnees-tableaux-et-hasard",
+      "title": "Calculer une probabilité",
+      "kind": "lesson",
+      "trigger": "probabilite-une-epreuve",
+      "via": [
+        "6e.m2.r07"
+      ]
+    },
+    {
+      "code": "experiences-aleatoires-et-evenements",
+      "grade": "5e",
+      "unit": "donnees-et-hasard",
+      "title": "Le hasard : expériences, issues, évènements",
+      "kind": "lesson",
+      "trigger": "probabilite-une-epreuve",
+      "via": [
+        "5e.m2.r08",
+        "5e.m2.r07"
+      ]
+    },
+    {
+      "code": "une-chance-sur-quatre",
+      "grade": "5e",
+      "unit": "donnees-et-hasard",
+      "title": "Une chance sur quatre : attribuer une probabilité",
+      "kind": "lesson",
+      "trigger": "probabilite-une-epreuve",
+      "via": [
+        "5e.m2.r10"
+      ]
+    },
+    {
       "code": "probabilite-une-epreuve",
       "grade": "3e",
       "unit": "statistiques-et-probabilites",
@@ -317,6 +1800,75 @@
       "via": []
     },
     {
+      "code": "instructions-et-sequences",
+      "grade": "6e",
+      "unit": "instructions-sequences-et-chemins",
+      "title": "Instructions et séquences",
+      "kind": "lesson",
+      "trigger": "programmer-des-blocs-personnalises",
+      "via": [
+        "6e.m5.r02",
+        "6e.m5.r01"
+      ]
+    },
+    {
+      "code": "repeter-une-sequence",
+      "grade": "6e",
+      "unit": "instructions-sequences-et-chemins",
+      "title": "Répéter une séquence d’instructions",
+      "kind": "lesson",
+      "trigger": "programmer-des-blocs-personnalises",
+      "via": [
+        "6e.m5.r03"
+      ]
+    },
+    {
+      "code": "sequencer-des-instructions",
+      "grade": "5e",
+      "unit": "programmer-sequences-et-boucles",
+      "title": "Des instructions dans le bon ordre",
+      "kind": "lesson",
+      "trigger": "programmer-des-blocs-personnalises",
+      "via": [
+        "5e.m5.r02"
+      ]
+    },
+    {
+      "code": "boucle-repeter-et-parametres",
+      "grade": "5e",
+      "unit": "programmer-sequences-et-boucles",
+      "title": "Répéter n fois : la boucle",
+      "kind": "lesson",
+      "trigger": "programmer-des-blocs-personnalises",
+      "via": [
+        "5e.m5.r08"
+      ]
+    },
+    {
+      "code": "conditions-si-alors",
+      "grade": "4e",
+      "unit": "programmer-des-lutins",
+      "title": "Si … alors : un script qui décide",
+      "kind": "lesson",
+      "trigger": "programmer-des-blocs-personnalises",
+      "via": [
+        "4e.m5.r02"
+      ]
+    },
+    {
+      "code": "ordonner-des-blocs",
+      "grade": "4e",
+      "unit": "programmer-des-lutins",
+      "title": "Ordonner des blocs pour tracer une figure",
+      "kind": "lesson",
+      "trigger": "programmer-des-blocs-personnalises",
+      "via": [
+        "4e.m5.r06",
+        "4e.m5.r05",
+        "4e.m5.r04"
+      ]
+    },
+    {
       "code": "programmer-des-blocs-personnalises",
       "grade": "3e",
       "unit": "programmer-avec-des-blocs",
@@ -332,6 +1884,26 @@
       "title": "Boucles « jusqu’à » et conditions",
       "kind": "lesson",
       "trigger": "boucles-et-conditions",
+      "via": []
+    },
+    {
+      "code": "lutins-et-evenements",
+      "grade": "4e",
+      "unit": "programmer-des-lutins",
+      "title": "Déclencher un script par un événement",
+      "kind": "lesson",
+      "trigger": "scripts-en-parallele",
+      "via": [
+        "4e.m5.r01"
+      ]
+    },
+    {
+      "code": "bilan-programmer-des-lutins",
+      "grade": "4e",
+      "unit": "programmer-des-lutins",
+      "title": "Bilan — Programmer : boucles, conditions et variables",
+      "kind": "synthesis",
+      "trigger": "unité programmer-des-lutins complète",
       "via": []
     },
     {
@@ -351,6 +1923,48 @@
       "kind": "synthesis",
       "trigger": "unité programmer-avec-des-blocs complète",
       "via": []
+    },
+    {
+      "code": "trouver-les-axes-de-symetrie",
+      "grade": "6e",
+      "unit": "symetrie-par-rapport-a-une-droite",
+      "title": "Les axes de symétrie d’une figure",
+      "kind": "lesson",
+      "trigger": "rotation",
+      "via": [
+        "6e.m4.r03"
+      ]
+    },
+    {
+      "code": "cercle-et-disque",
+      "grade": "6e",
+      "unit": "droites-distances-et-cercles",
+      "title": "Le cercle et le disque, des points à la même distance",
+      "kind": "lesson",
+      "trigger": "rotation",
+      "via": [
+        "6e.m4.r06"
+      ]
+    },
+    {
+      "code": "bilan-droites-distances-et-cercles",
+      "grade": "6e",
+      "unit": "droites-distances-et-cercles",
+      "title": "Bilan — Droites, distances et cercles",
+      "kind": "synthesis",
+      "trigger": "unité droites-distances-et-cercles complète",
+      "via": []
+    },
+    {
+      "code": "construire-le-symetrique-d-une-figure",
+      "grade": "6e",
+      "unit": "symetrie-par-rapport-a-une-droite",
+      "title": "Construire le symétrique d’une figure",
+      "kind": "lesson",
+      "trigger": "rotation",
+      "via": [
+        "6e.m4.r20"
+      ]
     },
     {
       "code": "rotation",
@@ -407,6 +2021,51 @@
       "via": []
     },
     {
+      "code": "volume-en-centimetres-cubes",
+      "grade": "6e",
+      "unit": "solides-cubes-et-volumes",
+      "title": "Le volume en centimètres cubes",
+      "kind": "lesson",
+      "trigger": "volume-boule-et-assemblages",
+      "via": [
+        "6e.m3.r16",
+        "6e.m3.r18"
+      ]
+    },
+    {
+      "code": "litres-et-centimetres-cubes",
+      "grade": "5e",
+      "unit": "solides-et-volumes",
+      "title": "Litres et centimètres cubes",
+      "kind": "lesson",
+      "trigger": "volume-boule-et-assemblages",
+      "via": [
+        "5e.m3.r03"
+      ]
+    },
+    {
+      "code": "hauteurs-et-aire-d-un-triangle",
+      "grade": "5e",
+      "unit": "triangles-et-droites-remarquables",
+      "title": "Hauteurs et aire d’un triangle",
+      "kind": "lesson",
+      "trigger": "volume-boule-et-assemblages",
+      "via": [
+        "5e.m3.r04"
+      ]
+    },
+    {
+      "code": "aire-du-parallelogramme",
+      "grade": "5e",
+      "unit": "parallelogrammes-et-aires",
+      "title": "Aire du parallélogramme et de figures complexes",
+      "kind": "lesson",
+      "trigger": "volume-boule-et-assemblages",
+      "via": [
+        "5e.m3.r05"
+      ]
+    },
+    {
       "code": "volume-boule-et-assemblages",
       "grade": "3e",
       "unit": "grandeurs-et-volumes",
@@ -452,6 +2111,50 @@
       "via": []
     },
     {
+      "code": "reconnaitre-les-solides",
+      "grade": "6e",
+      "unit": "solides-cubes-et-volumes",
+      "title": "Reconnaître les solides",
+      "kind": "lesson",
+      "trigger": "representations-des-solides",
+      "via": [
+        "6e.m4.r21"
+      ]
+    },
+    {
+      "code": "vues-d-un-assemblage-de-cubes",
+      "grade": "6e",
+      "unit": "solides-cubes-et-volumes",
+      "title": "Un assemblage de cubes vu de face, de dessus, de côté",
+      "kind": "lesson",
+      "trigger": "representations-des-solides",
+      "via": [
+        "6e.m4.r22"
+      ]
+    },
+    {
+      "code": "vues-d-empilements-de-cubes",
+      "grade": "5e",
+      "unit": "solides-et-volumes",
+      "title": "Vues d’un empilement de cubes",
+      "kind": "lesson",
+      "trigger": "representations-des-solides",
+      "via": [
+        "5e.m4.r04"
+      ]
+    },
+    {
+      "code": "perspective-cavaliere",
+      "grade": "5e",
+      "unit": "solides-et-volumes",
+      "title": "La perspective cavalière",
+      "kind": "lesson",
+      "trigger": "representations-des-solides",
+      "via": [
+        "5e.m4.r05"
+      ]
+    },
+    {
       "code": "representations-des-solides",
       "grade": "3e",
       "unit": "representer-l-espace",
@@ -476,6 +2179,715 @@
       "title": "Vers le brevet — Représenter l’espace",
       "kind": "synthesis",
       "trigger": "unité representer-l-espace complète",
+      "via": []
+    },
+    {
+      "code": "quotient-de-relatifs",
+      "grade": "4e",
+      "unit": "relatifs-et-fractions",
+      "title": "Diviser des nombres relatifs",
+      "kind": "lesson",
+      "trigger": "quotient-de-relatifs",
+      "via": []
+    },
+    {
+      "code": "comparer-des-nombres-relatifs",
+      "grade": "5e",
+      "unit": "nombres-relatifs-et-sommes",
+      "title": "Comparer et ranger des nombres relatifs",
+      "kind": "lesson",
+      "trigger": "comparer-et-additionner-des-fractions",
+      "via": [
+        "5e.m1.r15"
+      ]
+    },
+    {
+      "code": "multiplier-des-fractions",
+      "grade": "4e",
+      "unit": "relatifs-et-fractions",
+      "title": "Multiplier des fractions",
+      "kind": "lesson",
+      "trigger": "multiplier-des-fractions",
+      "via": []
+    },
+    {
+      "code": "inverse-et-division",
+      "grade": "4e",
+      "unit": "relatifs-et-fractions",
+      "title": "Diviser par une fraction : l’inverse",
+      "kind": "lesson",
+      "trigger": "inverse-et-division",
+      "via": []
+    },
+    {
+      "code": "fractions-en-probleme",
+      "grade": "4e",
+      "unit": "relatifs-et-fractions",
+      "title": "Fractions de fractions : des problèmes de partage",
+      "kind": "lesson",
+      "trigger": "fractions-en-probleme",
+      "via": []
+    },
+    {
+      "code": "bilan-relatifs-et-fractions",
+      "grade": "4e",
+      "unit": "relatifs-et-fractions",
+      "title": "Bilan — Relatifs et fractions : multiplier et diviser",
+      "kind": "synthesis",
+      "trigger": "unité relatifs-et-fractions complète",
+      "via": []
+    },
+    {
+      "code": "encadrer-une-racine-carree",
+      "grade": "4e",
+      "unit": "racine-carree-et-pythagore",
+      "title": "Encadrer et approcher une racine carrée",
+      "kind": "lesson",
+      "trigger": "encadrer-une-racine-carree",
+      "via": []
+    },
+    {
+      "code": "reciproque-de-pythagore",
+      "grade": "4e",
+      "unit": "racine-carree-et-pythagore",
+      "title": "Prouver qu’un triangle est rectangle",
+      "kind": "lesson",
+      "trigger": "reciproque-de-pythagore",
+      "via": []
+    },
+    {
+      "code": "bilan-racine-carree-et-pythagore",
+      "grade": "4e",
+      "unit": "racine-carree-et-pythagore",
+      "title": "Bilan — Racine carrée et théorème de Pythagore",
+      "kind": "synthesis",
+      "trigger": "unité racine-carree-et-pythagore complète",
+      "via": []
+    },
+    {
+      "code": "developper-avec-la-distributivite",
+      "grade": "4e",
+      "unit": "calcul-litteral-et-equations",
+      "title": "Développer avec la distributivité",
+      "kind": "lesson",
+      "trigger": "developper-avec-la-distributivite",
+      "via": []
+    },
+    {
+      "code": "factoriser-avec-la-distributivite",
+      "grade": "4e",
+      "unit": "calcul-litteral-et-equations",
+      "title": "Factoriser une somme",
+      "kind": "lesson",
+      "trigger": "factoriser-avec-la-distributivite",
+      "via": []
+    },
+    {
+      "code": "bilan-calcul-litteral-et-equations",
+      "grade": "4e",
+      "unit": "calcul-litteral-et-equations",
+      "title": "Bilan — Calcul littéral et équations",
+      "kind": "synthesis",
+      "trigger": "unité calcul-litteral-et-equations complète",
+      "via": []
+    },
+    {
+      "code": "protocole-de-construction",
+      "grade": "4e",
+      "unit": "triangles-egaux-et-constructions",
+      "title": "Écrire un programme de construction",
+      "kind": "lesson",
+      "trigger": "protocole-de-construction",
+      "via": []
+    },
+    {
+      "code": "bilan-triangles-egaux-et-constructions",
+      "grade": "4e",
+      "unit": "triangles-egaux-et-constructions",
+      "title": "Bilan — Triangles égaux et constructions",
+      "kind": "synthesis",
+      "trigger": "unité triangles-egaux-et-constructions complète",
+      "via": []
+    },
+    {
+      "code": "ordres-de-grandeur",
+      "grade": "4e",
+      "unit": "puissances-et-ordres-de-grandeur",
+      "title": "Ordres de grandeur : de l’atome à la Lune",
+      "kind": "lesson",
+      "trigger": "ordres-de-grandeur",
+      "via": []
+    },
+    {
+      "code": "bilan-puissances-et-ordres-de-grandeur",
+      "grade": "4e",
+      "unit": "puissances-et-ordres-de-grandeur",
+      "title": "Bilan — Puissances et ordres de grandeur",
+      "kind": "synthesis",
+      "trigger": "unité puissances-et-ordres-de-grandeur complète",
+      "via": []
+    },
+    {
+      "code": "parallelisme-par-thales",
+      "grade": "4e",
+      "unit": "agrandissements-thales-et-cosinus",
+      "title": "Démontrer que deux droites sont parallèles",
+      "kind": "lesson",
+      "trigger": "parallelisme-par-thales",
+      "via": []
+    },
+    {
+      "code": "angle-avec-le-cosinus",
+      "grade": "4e",
+      "unit": "agrandissements-thales-et-cosinus",
+      "title": "Calculer un angle avec le cosinus",
+      "kind": "lesson",
+      "trigger": "angle-avec-le-cosinus",
+      "via": []
+    },
+    {
+      "code": "bilan-agrandissements-thales-et-cosinus",
+      "grade": "4e",
+      "unit": "agrandissements-thales-et-cosinus",
+      "title": "Bilan — Agrandissements, Thalès et cosinus",
+      "kind": "synthesis",
+      "trigger": "unité agrandissements-thales-et-cosinus complète",
+      "via": []
+    },
+    {
+      "code": "definir-le-parallelogramme",
+      "grade": "5e",
+      "unit": "parallelogrammes-et-aires",
+      "title": "Le parallélogramme : des côtés opposés parallèles",
+      "kind": "lesson",
+      "trigger": "translation-et-parallelogramme",
+      "via": [
+        "5e.m4.r18"
+      ]
+    },
+    {
+      "code": "proprietes-du-parallelogramme",
+      "grade": "5e",
+      "unit": "parallelogrammes-et-aires",
+      "title": "Diagonales et côtés : les propriétés du parallélogramme",
+      "kind": "lesson",
+      "trigger": "translation-et-parallelogramme",
+      "via": [
+        "5e.m4.r19"
+      ]
+    },
+    {
+      "code": "translation-et-parallelogramme",
+      "grade": "4e",
+      "unit": "translations-et-frises",
+      "title": "Translation et parallélogramme",
+      "kind": "lesson",
+      "trigger": "translation-et-parallelogramme",
+      "via": []
+    },
+    {
+      "code": "bilan-translations-et-frises",
+      "grade": "4e",
+      "unit": "translations-et-frises",
+      "title": "Bilan — Translations",
+      "kind": "synthesis",
+      "trigger": "unité translations-et-frises complète",
+      "via": []
+    },
+    {
+      "code": "ce-que-conserve-le-demi-tour",
+      "grade": "5e",
+      "unit": "demi-tour-et-angles",
+      "title": "Ce que conserve le demi-tour",
+      "kind": "lesson",
+      "trigger": "ce-que-conserve-le-demi-tour",
+      "via": []
+    },
+    {
+      "code": "prouver-que-deux-droites-sont-paralleles",
+      "grade": "5e",
+      "unit": "demi-tour-et-angles",
+      "title": "Prouver que deux droites sont parallèles",
+      "kind": "lesson",
+      "trigger": "prouver-que-deux-droites-sont-paralleles",
+      "via": []
+    },
+    {
+      "code": "bilan-demi-tour-et-angles",
+      "grade": "5e",
+      "unit": "demi-tour-et-angles",
+      "title": "Bilan — Demi-tour et angles",
+      "kind": "synthesis",
+      "trigger": "unité demi-tour-et-angles complète",
+      "via": []
+    },
+    {
+      "code": "multiplier-une-fraction-par-un-entier",
+      "grade": "6e",
+      "unit": "fractions-et-pourcentages",
+      "title": "Fraction fois entier, et problèmes de fractions",
+      "kind": "lesson",
+      "trigger": "problemes-de-fractions-en-barres",
+      "via": [
+        "6e.m1.r38",
+        "6e.m1.r37"
+      ]
+    },
+    {
+      "code": "bilan-fractions-et-pourcentages",
+      "grade": "6e",
+      "unit": "fractions-et-pourcentages",
+      "title": "Bilan — Calculer avec des fractions et des pourcentages",
+      "kind": "synthesis",
+      "trigger": "unité fractions-et-pourcentages complète",
+      "via": []
+    },
+    {
+      "code": "angles-des-triangles-particuliers",
+      "grade": "6e",
+      "unit": "mediatrice-et-triangles",
+      "title": "Les angles des triangles particuliers",
+      "kind": "lesson",
+      "trigger": "somme-des-angles-d-un-triangle",
+      "via": [
+        "6e.m4.r16"
+      ]
+    },
+    {
+      "code": "mediatrices-concourantes-d-un-triangle",
+      "grade": "6e",
+      "unit": "mediatrice-et-triangles",
+      "title": "Le cercle qui passe par les trois sommets",
+      "kind": "lesson",
+      "trigger": "cercle-circonscrit-a-un-triangle",
+      "via": [
+        "6e.m4.r18"
+      ]
+    },
+    {
+      "code": "cercle-circonscrit-a-un-triangle",
+      "grade": "5e",
+      "unit": "triangles-et-droites-remarquables",
+      "title": "Le cercle qui passe par les trois sommets",
+      "kind": "lesson",
+      "trigger": "cercle-circonscrit-a-un-triangle",
+      "via": []
+    },
+    {
+      "code": "medianes-et-aires-egales",
+      "grade": "5e",
+      "unit": "triangles-et-droites-remarquables",
+      "title": "Les médianes partagent en aires égales",
+      "kind": "lesson",
+      "trigger": "medianes-et-aires-egales",
+      "via": []
+    },
+    {
+      "code": "bilan-triangles-et-droites-remarquables",
+      "grade": "5e",
+      "unit": "triangles-et-droites-remarquables",
+      "title": "Bilan — Triangles : angles, constructions, droites remarquables",
+      "kind": "synthesis",
+      "trigger": "unité triangles-et-droites-remarquables complète",
+      "via": []
+    },
+    {
+      "code": "comparer-frequence-et-probabilite",
+      "grade": "6e",
+      "unit": "donnees-tableaux-et-hasard",
+      "title": "Le hasard à l’épreuve : répéter une expérience",
+      "kind": "lesson",
+      "trigger": "repeter-une-experience-aleatoire",
+      "via": [
+        "6e.m2.r08"
+      ]
+    },
+    {
+      "code": "repeter-une-experience-aleatoire",
+      "grade": "5e",
+      "unit": "donnees-et-hasard",
+      "title": "Lancer vingt fois : fréquences et hasard",
+      "kind": "lesson",
+      "trigger": "repeter-une-experience-aleatoire",
+      "via": []
+    },
+    {
+      "code": "bilan-donnees-et-hasard",
+      "grade": "5e",
+      "unit": "donnees-et-hasard",
+      "title": "Bilan — Données et hasard",
+      "kind": "synthesis",
+      "trigger": "unité donnees-et-hasard complète",
+      "via": []
+    },
+    {
+      "code": "enchainer-additions-et-soustractions-de-relatifs",
+      "grade": "5e",
+      "unit": "nombres-relatifs-et-sommes",
+      "title": "Des suites d’additions et de soustractions",
+      "kind": "lesson",
+      "trigger": "enchainer-additions-et-soustractions-de-relatifs",
+      "via": []
+    },
+    {
+      "code": "bilan-nombres-relatifs-et-sommes",
+      "grade": "5e",
+      "unit": "nombres-relatifs-et-sommes",
+      "title": "Bilan — Nombres relatifs",
+      "kind": "synthesis",
+      "trigger": "unité nombres-relatifs-et-sommes complète",
+      "via": []
+    },
+    {
+      "code": "quadrilateres-particuliers",
+      "grade": "6e",
+      "unit": "symetrie-par-rapport-a-une-droite",
+      "title": "Rectangle, carré, losange",
+      "kind": "lesson",
+      "trigger": "rectangle-losange-carre",
+      "via": [
+        "6e.m4.r02"
+      ]
+    },
+    {
+      "code": "bilan-symetrie-par-rapport-a-une-droite",
+      "grade": "6e",
+      "unit": "symetrie-par-rapport-a-une-droite",
+      "title": "Bilan — La symétrie axiale",
+      "kind": "synthesis",
+      "trigger": "unité symetrie-par-rapport-a-une-droite complète",
+      "via": []
+    },
+    {
+      "code": "rectangle-losange-carre",
+      "grade": "5e",
+      "unit": "parallelogrammes-et-aires",
+      "title": "Rectangle, losange, carré : des parallélogrammes particuliers",
+      "kind": "lesson",
+      "trigger": "rectangle-losange-carre",
+      "via": []
+    },
+    {
+      "code": "utiliser-une-echelle-graphique",
+      "grade": "6e",
+      "unit": "proportionnalite-et-echelles",
+      "title": "Lire un plan avec une échelle graphique",
+      "kind": "lesson",
+      "trigger": "convertir-des-aires-sur-une-carte",
+      "via": [
+        "6e.m2.r15"
+      ]
+    },
+    {
+      "code": "bilan-proportionnalite-et-echelles",
+      "grade": "6e",
+      "unit": "proportionnalite-et-echelles",
+      "title": "Bilan — La proportionnalité",
+      "kind": "synthesis",
+      "trigger": "unité proportionnalite-et-echelles complète",
+      "via": []
+    },
+    {
+      "code": "convertir-des-longueurs",
+      "grade": "6e",
+      "unit": "perimetres-et-aires",
+      "title": "Les unités de longueur",
+      "kind": "lesson",
+      "trigger": "convertir-des-aires-sur-une-carte",
+      "via": [
+        "6e.m3.r03",
+        "6e.m3.r02"
+      ]
+    },
+    {
+      "code": "convertir-des-aires",
+      "grade": "6e",
+      "unit": "perimetres-et-aires",
+      "title": "Convertir des aires",
+      "kind": "lesson",
+      "trigger": "convertir-des-aires-sur-une-carte",
+      "via": [
+        "6e.m3.r14",
+        "6e.m3.r13"
+      ]
+    },
+    {
+      "code": "convertir-des-aires-sur-une-carte",
+      "grade": "5e",
+      "unit": "parallelogrammes-et-aires",
+      "title": "Unités d’aire et cartes à l’échelle",
+      "kind": "lesson",
+      "trigger": "convertir-des-aires-sur-une-carte",
+      "via": []
+    },
+    {
+      "code": "bilan-parallelogrammes-et-aires",
+      "grade": "5e",
+      "unit": "parallelogrammes-et-aires",
+      "title": "Bilan — Parallélogrammes et aires",
+      "kind": "synthesis",
+      "trigger": "unité parallelogrammes-et-aires complète",
+      "via": []
+    },
+    {
+      "code": "vitesse-moyenne-et-durees",
+      "grade": "5e",
+      "unit": "proportionnalite-et-pourcentages",
+      "title": "Vitesse moyenne et durées",
+      "kind": "lesson",
+      "trigger": "vitesse-moyenne-et-durees",
+      "via": []
+    },
+    {
+      "code": "bilan-proportionnalite-et-pourcentages",
+      "grade": "5e",
+      "unit": "proportionnalite-et-pourcentages",
+      "title": "Bilan — Proportionnalité et pourcentages",
+      "kind": "synthesis",
+      "trigger": "unité proportionnalite-et-pourcentages complète",
+      "via": []
+    },
+    {
+      "code": "problemes-et-equations-simples",
+      "grade": "5e",
+      "unit": "premieres-equations",
+      "title": "Résoudre un problème avec une équation",
+      "kind": "lesson",
+      "trigger": "problemes-et-equations-simples",
+      "via": []
+    },
+    {
+      "code": "bilan-premieres-equations",
+      "grade": "5e",
+      "unit": "premieres-equations",
+      "title": "Bilan — Premières équations",
+      "kind": "synthesis",
+      "trigger": "unité premieres-equations complète",
+      "via": []
+    },
+    {
+      "code": "reconnaitre-la-proportionnalite-sur-un-graphique",
+      "grade": "5e",
+      "unit": "grandeurs-en-fonction",
+      "title": "Proportionnalité et graphique",
+      "kind": "lesson",
+      "trigger": "reconnaitre-la-proportionnalite-sur-un-graphique",
+      "via": []
+    },
+    {
+      "code": "bilan-grandeurs-en-fonction",
+      "grade": "5e",
+      "unit": "grandeurs-en-fonction",
+      "title": "Bilan — Une grandeur en fonction d’une autre",
+      "kind": "synthesis",
+      "trigger": "unité grandeurs-en-fonction complète",
+      "via": []
+    },
+    {
+      "code": "patrons-de-solides-droits",
+      "grade": "5e",
+      "unit": "solides-et-volumes",
+      "title": "Patrons du pavé, du prisme et du cylindre",
+      "kind": "lesson",
+      "trigger": "patrons-de-solides-droits",
+      "via": []
+    },
+    {
+      "code": "bilan-solides-et-volumes",
+      "grade": "5e",
+      "unit": "solides-et-volumes",
+      "title": "Bilan — Solides et volumes",
+      "kind": "synthesis",
+      "trigger": "unité solides-et-volumes complète",
+      "via": []
+    },
+    {
+      "code": "entrees-et-sorties-d-un-programme",
+      "grade": "5e",
+      "unit": "programmer-sequences-et-boucles",
+      "title": "Entrées et sorties d’un programme",
+      "kind": "lesson",
+      "trigger": "entrees-et-sorties-d-un-programme",
+      "via": []
+    },
+    {
+      "code": "formules-en-blocs",
+      "grade": "5e",
+      "unit": "programmer-sequences-et-boucles",
+      "title": "Une formule en blocs",
+      "kind": "lesson",
+      "trigger": "formules-en-blocs",
+      "via": []
+    },
+    {
+      "code": "bilan-programmer-sequences-et-boucles",
+      "grade": "5e",
+      "unit": "programmer-sequences-et-boucles",
+      "title": "Bilan — Programmer : séquences, formules, boucles",
+      "kind": "synthesis",
+      "trigger": "unité programmer-sequences-et-boucles complète",
+      "via": []
+    },
+    {
+      "code": "angles-opposes-adjacents-supplementaires",
+      "grade": "6e",
+      "unit": "les-angles-et-la-bissectrice",
+      "title": "Angles adjacents, opposés par le sommet, supplémentaires",
+      "kind": "lesson",
+      "trigger": "angles-opposes-adjacents-supplementaires",
+      "via": []
+    },
+    {
+      "code": "bilan-les-angles-et-la-bissectrice",
+      "grade": "6e",
+      "unit": "les-angles-et-la-bissectrice",
+      "title": "Bilan — Les angles",
+      "kind": "synthesis",
+      "trigger": "unité les-angles-et-la-bissectrice complète",
+      "via": []
+    },
+    {
+      "code": "perimetre-de-figures-composees",
+      "grade": "6e",
+      "unit": "perimetres-et-aires",
+      "title": "Périmètres de figures composées",
+      "kind": "lesson",
+      "trigger": "perimetre-de-figures-composees",
+      "via": []
+    },
+    {
+      "code": "bilan-perimetres-et-aires",
+      "grade": "6e",
+      "unit": "perimetres-et-aires",
+      "title": "Bilan — Périmètres et aires",
+      "kind": "synthesis",
+      "trigger": "unité perimetres-et-aires complète",
+      "via": []
+    },
+    {
+      "code": "problemes-de-mediatrice",
+      "grade": "6e",
+      "unit": "mediatrice-et-triangles",
+      "title": "Trouver un point à égale distance",
+      "kind": "lesson",
+      "trigger": "problemes-de-mediatrice",
+      "via": []
+    },
+    {
+      "code": "bilan-mediatrice-et-triangles",
+      "grade": "6e",
+      "unit": "mediatrice-et-triangles",
+      "title": "Bilan — Médiatrice et triangles",
+      "kind": "synthesis",
+      "trigger": "unité mediatrice-et-triangles complète",
+      "via": []
+    },
+    {
+      "code": "filtrer-les-donnees-d-un-tableau",
+      "grade": "6e",
+      "unit": "donnees-tableaux-et-hasard",
+      "title": "Choisir en filtrant un tableau",
+      "kind": "lesson",
+      "trigger": "filtrer-les-donnees-d-un-tableau",
+      "via": []
+    },
+    {
+      "code": "bilan-donnees-tableaux-et-hasard",
+      "grade": "6e",
+      "unit": "donnees-tableaux-et-hasard",
+      "title": "Bilan — Données et probabilités",
+      "kind": "synthesis",
+      "trigger": "unité donnees-tableaux-et-hasard complète",
+      "via": []
+    },
+    {
+      "code": "calculer-un-horaire-ou-une-duree",
+      "grade": "6e",
+      "unit": "horaires-et-durees",
+      "title": "Calculer un horaire ou une durée",
+      "kind": "lesson",
+      "trigger": "calculer-un-horaire-ou-une-duree",
+      "via": []
+    },
+    {
+      "code": "convertir-des-durees",
+      "grade": "6e",
+      "unit": "horaires-et-durees",
+      "title": "Convertir des durées",
+      "kind": "lesson",
+      "trigger": "convertir-des-durees",
+      "via": []
+    },
+    {
+      "code": "trajets-a-vitesse-constante",
+      "grade": "6e",
+      "unit": "horaires-et-durees",
+      "title": "Voyager à vitesse constante",
+      "kind": "lesson",
+      "trigger": "trajets-a-vitesse-constante",
+      "via": []
+    },
+    {
+      "code": "bilan-horaires-et-durees",
+      "grade": "6e",
+      "unit": "horaires-et-durees",
+      "title": "Bilan — Horaires et durées",
+      "kind": "synthesis",
+      "trigger": "unité horaires-et-durees complète",
+      "via": []
+    },
+    {
+      "code": "trouver-des-nombres-inconnus",
+      "grade": "6e",
+      "unit": "schemas-en-barres-et-motifs",
+      "title": "Plusieurs nombres inconnus",
+      "kind": "lesson",
+      "trigger": "trouver-des-nombres-inconnus",
+      "via": []
+    },
+    {
+      "code": "bilan-schemas-en-barres-et-motifs",
+      "grade": "6e",
+      "unit": "schemas-en-barres-et-motifs",
+      "title": "Bilan — Problèmes à nombres inconnus",
+      "kind": "synthesis",
+      "trigger": "unité schemas-en-barres-et-motifs complète",
+      "via": []
+    },
+    {
+      "code": "patron-et-perspective-du-pave",
+      "grade": "6e",
+      "unit": "solides-cubes-et-volumes",
+      "title": "Patron et perspective d’un pavé droit",
+      "kind": "lesson",
+      "trigger": "patron-et-perspective-du-pave",
+      "via": []
+    },
+    {
+      "code": "bilan-solides-cubes-et-volumes",
+      "grade": "6e",
+      "unit": "solides-cubes-et-volumes",
+      "title": "Bilan — Solides et volumes",
+      "kind": "synthesis",
+      "trigger": "unité solides-cubes-et-volumes complète",
+      "via": []
+    },
+    {
+      "code": "programmer-un-chemin",
+      "grade": "6e",
+      "unit": "instructions-sequences-et-chemins",
+      "title": "Programmer un chemin",
+      "kind": "lesson",
+      "trigger": "programmer-un-chemin",
+      "via": []
+    },
+    {
+      "code": "bilan-instructions-sequences-et-chemins",
+      "grade": "6e",
+      "unit": "instructions-sequences-et-chemins",
+      "title": "Bilan — Premiers pas en programmation",
+      "kind": "synthesis",
+      "trigger": "unité instructions-sequences-et-chemins complète",
       "via": []
     }
   ]

@@ -1,0 +1,73 @@
+{
+  "_comment": [
+    "DRAFT (2026-11-30) — le programme de mathématiques de 6e, la source unique des intitulés du catalogue (coursesData.js), à fusionner dans packages/core/curriculum/fr/programme_6e_2026_2027.json.",
+    "Un sujet par segment : les séquences 6e.m1…6e.m5 de docs/curriculum/net-6e/draft/items.json (même id, même titre), rangées sous le domaine de leur segment. Les titres des domaines restent ceux du squelette (thèmes du cycle 4) ; la 6e relève du cycle 3, dont les segments portent les intitulés. Contrat : docs/architecture/LEARNING_NET.md."
+  ],
+  "grade": "6e",
+  "gradeLabel": "Sixième",
+  "gradeShortLabel": "6e",
+  "level": "college",
+  "levelLabel": "Collège",
+  "subject": "mathematiques",
+  "schoolYear": "2026/2027",
+  "source": "packages/core/curriculum/fr/net/official_programme_college.json",
+  "verified": false,
+  "verificationNote": "Le programme du cycle 3 de 2025 (arrêté du 10 avril 2025, BO n° 16 du 17 avril 2025), partie « Sixième » ; un sujet par segment du programme officiel, du même id. Les items eux-mêmes sont dans net/official_programme_college.json (verified: false) une fois fusionnés.",
+  "domains": [
+    {
+      "id": "nombres_calculs",
+      "title": "Nombres et calculs",
+      "verified": false,
+      "topics": [
+        {
+          "id": "6e.m1",
+          "title": "Nombres, calcul et résolution de problèmes"
+        }
+      ]
+    },
+    {
+      "id": "organisation_gestion_donnees_fonctions",
+      "title": "Organisation et gestion de données, fonctions",
+      "verified": false,
+      "topics": [
+        {
+          "id": "6e.m2",
+          "title": "Organisation et gestion de données et probabilités ; La proportionnalité"
+        }
+      ]
+    },
+    {
+      "id": "grandeurs_mesures",
+      "title": "Grandeurs et mesures",
+      "verified": false,
+      "topics": [
+        {
+          "id": "6e.m3",
+          "title": "Grandeurs et mesures"
+        }
+      ]
+    },
+    {
+      "id": "espace_geometrie",
+      "title": "Espace et géométrie",
+      "verified": false,
+      "topics": [
+        {
+          "id": "6e.m4",
+          "title": "Espace et géométrie"
+        }
+      ]
+    },
+    {
+      "id": "algorithmique_programmation",
+      "title": "Algorithmique et programmation",
+      "verified": false,
+      "topics": [
+        {
+          "id": "6e.m5",
+          "title": "Initiation à la pensée informatique"
+        }
+      ]
+    }
+  ]
+}

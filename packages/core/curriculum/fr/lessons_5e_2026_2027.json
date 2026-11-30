@@ -1,10 +1,2986 @@
 {
   "_comment": [
-    "Le découpage en leçons de 5e : aucune leçon tant que le programme n’est pas écrit."
+    "The lessons of 5e (the 2026 cycle 4 programme, « Cinquième ») — every one `coming_soon` until it is built. Review sheet: docs/curriculum/net-5e/REVIEW.md.",
+    "A lesson = one sitting of about 45 minutes on a game world; 2 to 5 learning points (`pointsToLearn`), ids `5e_<code>_P<n>` in that order — APPEND-ONLY, guarded by learning_points.lock.json.",
+    "A synthesis (`kind: \"synthesis\"`, code `bilan-<unit>`) declares no programme item and one integrating point that adds no capability beyond its unit.",
+    "`prerequisiteLessonCodes`: 5e lessons only — the home lessons of the net links into the lesson’s items that come earlier, plus the lessons named by its point prerequisites.",
+    "`beyondProgramme`: the points that go beyond the official 5e text, by the owner’s decision of 2026-11-30 (points some teachers still teach in 5e), sourced in docs/curriculum/recherche/R2_non_officiel_6e_5e.md (and R1 for the national tests); always the LAST points of their lesson, which still declares the official item it serves."
   ],
   "grade": "5e",
   "schoolYear": "2026/2027",
-  "source": null,
+  "source": "packages/core/curriculum/fr/net/official_programme_college.json",
   "verified": false,
-  "lessons": []
+  "lessons": [
+    {
+      "code": "priorites-operatoires",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "operations-et-divisibilite",
+      "order": 0,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Qui calcule en premier ? Les priorités opératoires",
+      "description": "L’élève découvre dans quel ordre effectuer une suite d’opérations, puis nomme un calcul et traduit une phrase en une seule expression.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Calculer une expression sans parenthèses en effectuant les multiplications et les divisions avant les additions et les soustractions, par exemple 7 + 3 × 5 = 22",
+        "Calculer une expression avec parenthèses en commençant par les parenthèses les plus intérieures, par exemple 2 × (9 − (3 + 1))",
+        "Nommer un calcul (somme, différence, produit, quotient) d’après la dernière opération à effectuer, et désigner les termes d’une somme et les facteurs d’un produit",
+        "Traduire une phrase, une suite d’opérations ou un programme de calcul en une seule expression, en plaçant les parenthèses indispensables"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_priorites-operatoires_P1"
+        ],
+        "P3": [
+          "5e_priorites-operatoires_P2"
+        ],
+        "P4": [
+          "5e_priorites-operatoires_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r04",
+        "5e.m1.r05",
+        "5e.m1.r06"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "distributivite-pour-calculer-vite",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "operations-et-divisibilite",
+      "order": 1,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "La distributivité pour calculer vite",
+      "description": "L’élève découpe un rectangle en deux pour voir que k × (a + b) = k × a + k × b, puis s’en sert pour calculer de tête.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "priorites-operatoires"
+      ],
+      "pointsToLearn": [
+        "Calculer k × (a + b) et k × (a − b) de deux façons, en développant ou non, et constater l’égalité sur l’aire d’un rectangle découpé en deux",
+        "Calculer mentalement un produit en le développant, par exemple 27 × 99 = 27 × 100 − 27 ou 12 × 102 = 1 200 + 24",
+        "Calculer une somme de produits en factorisant le facteur commun, par exemple 1,5 × 0,7 + 1,5 × 0,3 = 1,5 × 1"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_priorites-operatoires_P2"
+        ],
+        "P2": [
+          "5e_distributivite-pour-calculer-vite_P1"
+        ],
+        "P3": [
+          "5e_distributivite-pour-calculer-vite_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r07"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "diviser-par-un-decimal",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "operations-et-divisibilite",
+      "order": 2,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Diviser par un nombre décimal",
+      "description": "L’élève transforme une division par un nombre décimal en une division par un entier, puis choisit l’opération qui résout un problème et contrôle son résultat.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Transformer une division par un nombre décimal en une division par un entier de même quotient, en multipliant les deux nombres par 10, 100 ou 1 000 : 1,5 ÷ 0,3 = 15 ÷ 3",
+        "Calculer le quotient décimal d’une division par un nombre décimal en posant la division par un entier obtenue",
+        "Choisir l’opération (addition, soustraction, multiplication, division) qui répond à un problème, et contrôler la vraisemblance du résultat par un ordre de grandeur"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_diviser-par-un-decimal_P1"
+        ],
+        "P3": [
+          "5e_diviser-par-un-decimal_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r03",
+        "5e.m1.r02"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "multiples-diviseurs-division-euclidienne",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "operations-et-divisibilite",
+      "order": 3,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Multiple, diviseur, divisible : trois façons de dire la même chose",
+      "description": "L’élève range des objets en paquets égaux et découvre quand un nombre en divise un autre, avec la division euclidienne et les critères par 2, 5 et 10.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Passer d’une formulation à une autre : « 27 est un multiple de 9 », « 27 est divisible par 9 », « 9 est un diviseur de 27 »",
+        "Écrire la division euclidienne d’un entier sous la forme a = b × q + r avec r < b, par exemple 17 = 3 × 5 + 2, et reconnaître que b divise a quand le reste est nul",
+        "Reconnaître sans calcul un multiple de 2, de 5 ou de 10 par son chiffre des unités",
+        "Résoudre un problème de partage ou de rangement en interprétant un quotient et un reste (combien de boîtes pleines, combien d’objets restent)"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_multiples-diviseurs-division-euclidienne_P1"
+        ],
+        "P4": [
+          "5e_multiples-diviseurs-division-euclidienne_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r08"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "criteres-par-3-et-9-et-diviseurs",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "operations-et-divisibilite",
+      "order": 4,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Les critères par 3 et par 9, et la liste des diviseurs",
+      "description": "L’élève additionne les chiffres d’un nombre pour savoir s’il est divisible par 3 ou par 9, puis fait chercher par un programme tous ses diviseurs.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "multiples-diviseurs-division-euclidienne"
+      ],
+      "pointsToLearn": [
+        "Reconnaître qu’un entier est divisible par 3, ou par 9, quand la somme de ses chiffres l’est",
+        "Dresser la liste de tous les diviseurs d’un entier en les cherchant par paires, par exemple 36 = 1 × 36 = 2 × 18 = 3 × 12 = 4 × 9 = 6 × 6, à l’aide des critères de divisibilité",
+        "Utiliser un tableur ou un programme par blocs qui teste les divisions d’un entier par 1, 2, 3… pour lister et compter ses diviseurs",
+        "Reconnaître un nombre premier : un entier qui a exactement deux diviseurs, 1 et lui-même",
+        "Dresser la liste des nombres premiers inférieurs ou égaux à 30 en barrant les multiples de 2, 3 et 5 dans le tableau des nombres de 2 à 30"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_multiples-diviseurs-division-euclidienne_P1"
+        ],
+        "P2": [
+          "5e_criteres-par-3-et-9-et-diviseurs_P1",
+          "5e_multiples-diviseurs-division-euclidienne_P3"
+        ],
+        "P3": [
+          "5e_criteres-par-3-et-9-et-diviseurs_P2"
+        ],
+        "P4": [
+          "5e_criteres-par-3-et-9-et-diviseurs_P2"
+        ],
+        "P5": [
+          "5e_criteres-par-3-et-9-et-diviseurs_P4"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r09",
+        "5e.m1.r10"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P4",
+          "P5"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "Prime numbers up to 30. The 2026 programme keeps the notion of prime number in 5e only as a « Prolongement possible » (p. 7, « Notion de nombre premier et développements sur ce thème », C4:449), not as an objective; primes come back only in 3e « Multiples et diviseurs » (decomposition as a 3e automatism, C4:670). The 2016 5e attendus asked for « les nombres premiers inférieurs ou égaux à 30 ». R2 rates it common: Myriade 5e 2026 (Bordas) ch. 2 « Utiliser des multiples, diviseurs communs et nombres premiers » with a spreadsheet primality TP; Bordeaux, Reims and Magnard list it among the removals. P4–P5 reuse P2–P3 (counting divisors) and add no other notion."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-operations-et-divisibilite",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "operations-et-divisibilite",
+      "order": 5,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Opérations, multiples et diviseurs",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "priorites-operatoires",
+        "distributivite-pour-calculer-vite",
+        "diviser-par-un-decimal",
+        "multiples-diviseurs-division-euclidienne",
+        "criteres-par-3-et-9-et-diviseurs"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Opérations, multiples et diviseurs »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_priorites-operatoires_P4",
+          "5e_distributivite-pour-calculer-vite_P3",
+          "5e_diviser-par-un-decimal_P3",
+          "5e_multiples-diviseurs-division-euclidienne_P4",
+          "5e_criteres-par-3-et-9-et-diviseurs_P5"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "du-pliage-au-demi-tour",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "demi-tour-et-angles",
+      "order": 6,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Du pliage au demi-tour",
+      "description": "L’élève compare l’image d’une figure par un pliage et par un demi-tour autour d’un point, puis place des images par demi-tour.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Construire le symétrique d’une figure par rapport à un axe vertical, horizontal ou en diagonale sur quadrillage, puis le symétrique d’un point par rapport à une droite sur papier blanc",
+        "Distinguer l’image d’une figure par un demi-tour autour d’un point de son image par un pliage selon une droite",
+        "Placer sur quadrillage l’image d’un point, puis d’une figure, par le demi-tour de centre O, en utilisant que O est le milieu du segment qui joint un point à son image",
+        "Construire sur papier blanc, à la règle et au compas, l’image d’un point, d’un segment, d’une droite et d’un cercle par la symétrie de centre O"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_du-pliage-au-demi-tour_P1"
+        ],
+        "P3": [
+          "5e_du-pliage-au-demi-tour_P2"
+        ],
+        "P4": [
+          "5e_du-pliage-au-demi-tour_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r03",
+        "5e.m4.r07"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "Constructing the image of a point, segment, line or circle by central symmetry with ruler and compass on plain paper. The 2026 5e text only says « Définir le demi-tour, ou symétrie centrale. Connaitre les propriétés du demi-tour. » (p. 12, C4:768–769); its companion (exemples 2026, p. 23) has pupils transform figures by a half-turn to discover the properties (kept in P3, on a grid), but « Construire le symétrique d’un point par demi-tour » is a 4e automatism (C4:830) and the Reims IPR deck says « Le programme ne demande pas de construire des figures symétriques ». R2 rates the construction very common: maths-et-tiques 5e « Construire l’image d’un point / d’une figure par symétrie centrale », Myriade 5e 2026 ch. 8 « Reconnaître et construire une symétrie centrale »."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "ce-que-conserve-le-demi-tour",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "demi-tour-et-angles",
+      "order": 7,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Ce que conserve le demi-tour",
+      "description": "L’élève fait tourner des figures d’un demi-tour et mesure ce qui ne change pas : longueurs, angles, alignement, parallélisme.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "du-pliage-au-demi-tour"
+      ],
+      "pointsToLearn": [
+        "Constater sur des figures et leurs images par un demi-tour que les longueurs, les angles, l’alignement et les aires sont conservés",
+        "Reconnaître que l’image d’une droite par un demi-tour est une droite parallèle à la première",
+        "Utiliser les propriétés du demi-tour pour trouver une longueur ou un angle de l’image d’une figure, en citant la propriété utilisée",
+        "Déterminer si une figure (lettre, parallélogramme, hexagone régulier, rosace) a un centre de symétrie et le placer, puis tracer ses éventuels axes de symétrie"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_du-pliage-au-demi-tour_P3"
+        ],
+        "P2": [
+          "5e_ce-que-conserve-le-demi-tour_P1"
+        ],
+        "P3": [
+          "5e_ce-que-conserve-le-demi-tour_P1",
+          "5e_ce-que-conserve-le-demi-tour_P2"
+        ],
+        "P4": [
+          "5e_ce-que-conserve-le-demi-tour_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r03"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "Finding the centre of symmetry (and the axes) of a figure. « Centre de symétrie » is not an objective of the 2026 5e text (p. 12); its companion (exemples 2026, p. 23) mentions the centre and the identification of symmetries in friezes, tilings and rosettes, but the programme keeps them as a « Prolongement possible » (« Rosaces et pavages dans l’art du Moyen Âge », C4:771). The 2008 5e programme had « figures simples ayant un centre de symétrie ». R2 rates it common: maths-et-tiques 5e « Déterminer un centre ou un axe de symétrie »."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "nommer-et-mesurer-des-angles",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "demi-tour-et-angles",
+      "order": 8,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Angles voisins, angles opposés : nommer les angles d’une figure",
+      "description": "L’élève repère sur une figure des paires d’angles qui se touchent ou se font face, et calcule un angle à partir d’un angle plat.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Reconnaître et nommer un angle nul, aigu, droit, obtus, plat ou plein, en sachant qu’un angle droit mesure 90°, un angle plat 180°, et les angles de son équerre (30°, 60°, 90° ou 45°, 45°, 90°)",
+        "Reconnaître sur une figure deux angles adjacents, deux angles opposés par le sommet, deux angles supplémentaires",
+        "Calculer l’angle qui complète un angle connu pour former un angle plat ou un angle droit",
+        "Reconnaître une bissectrice : la demi-droite qui partage un angle en deux angles adjacents de même mesure"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_nommer-et-mesurer-des-angles_P1"
+        ],
+        "P3": [
+          "5e_nommer-et-mesurer-des-angles_P2"
+        ],
+        "P4": [
+          "5e_nommer-et-mesurer-des-angles_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r08",
+        "5e.m3.r07"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "angles-alternes-internes-et-correspondants",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "demi-tour-et-angles",
+      "order": 9,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Deux parallèles et une sécante",
+      "description": "L’élève fait tourner une figure d’un demi-tour pour découvrir quels angles ont la même mesure quand deux droites parallèles sont coupées par une sécante.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "du-pliage-au-demi-tour",
+        "ce-que-conserve-le-demi-tour",
+        "nommer-et-mesurer-des-angles"
+      ],
+      "pointsToLearn": [
+        "Repérer, sur deux droites coupées par une sécante, les paires d’angles alternes-internes et les paires d’angles correspondants",
+        "Justifier par un demi-tour que deux angles opposés par le sommet ont la même mesure, et que deux angles alternes-internes formés par deux droites parallèles ont la même mesure",
+        "Calculer un angle d’une figure qui contient deux droites parallèles, en justifiant par des angles alternes-internes, correspondants ou opposés par le sommet"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_nommer-et-mesurer-des-angles_P2"
+        ],
+        "P2": [
+          "5e_angles-alternes-internes-et-correspondants_P1",
+          "5e_ce-que-conserve-le-demi-tour_P2"
+        ],
+        "P3": [
+          "5e_angles-alternes-internes-et-correspondants_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r02"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "prouver-que-deux-droites-sont-paralleles",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "demi-tour-et-angles",
+      "order": 10,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Prouver que deux droites sont parallèles",
+      "description": "L’élève mesure des angles pour décider si deux droites sont parallèles, puis rédige la preuve.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "du-pliage-au-demi-tour",
+        "nommer-et-mesurer-des-angles",
+        "angles-alternes-internes-et-correspondants"
+      ],
+      "pointsToLearn": [
+        "Prouver que deux droites sont parallèles à partir de deux angles alternes-internes ou correspondants de même mesure",
+        "Prouver que deux droites ne sont pas parallèles quand deux angles alternes-internes ou correspondants ont des mesures différentes",
+        "Démontrer que deux droites perpendiculaires à une même troisième sont parallèles, comme le cas d’angles correspondants droits"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_angles-alternes-internes-et-correspondants_P2"
+        ],
+        "P2": [
+          "5e_prouver-que-deux-droites-sont-paralleles_P1"
+        ],
+        "P3": [
+          "5e_prouver-que-deux-droites-sont-paralleles_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r02"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-demi-tour-et-angles",
+      "sourceTopicId": null,
+      "chapterId": "espace_geometrie",
+      "unitId": "demi-tour-et-angles",
+      "order": 11,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Demi-tour et angles",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "du-pliage-au-demi-tour",
+        "ce-que-conserve-le-demi-tour",
+        "nommer-et-mesurer-des-angles",
+        "angles-alternes-internes-et-correspondants",
+        "prouver-que-deux-droites-sont-paralleles"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Demi-tour et angles »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_du-pliage-au-demi-tour_P4",
+          "5e_ce-que-conserve-le-demi-tour_P4",
+          "5e_nommer-et-mesurer-des-angles_P4",
+          "5e_angles-alternes-internes-et-correspondants_P3",
+          "5e_prouver-que-deux-droites-sont-paralleles_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "ecritures-d-une-fraction",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-ecrire-comparer-additionner",
+      "order": 12,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Un nombre, plusieurs écritures",
+      "description": "L’élève complète des multiplications à trou par un quotient, puis écrit un même nombre sous forme décimale, de fraction, d’entier plus fraction et de pourcentage.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Compléter une multiplication à trou comme 3 × … = 7 par le quotient 7/3, et vérifier que 3 × 7/3 = 7",
+        "Donner l’écriture décimale des fractions simples 1/2, 1/4, 3/4, 3/2, 5/2, 1/10, et inversement",
+        "Écrire une fraction supérieure à 1 comme la somme d’un entier et d’une fraction inférieure à 1, par exemple 17/5 = 3 + 2/5",
+        "Écrire un même nombre sous plusieurs formes, par exemple 1,2 = 12/10 = 6/5 = 1 + 1/5 = 120 %"
+      ],
+      "pointPrerequisites": {
+        "P3": [
+          "5e_ecritures-d-une-fraction_P1"
+        ],
+        "P4": [
+          "5e_ecritures-d-une-fraction_P2",
+          "5e_ecritures-d-une-fraction_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r26",
+        "5e.m1.r25",
+        "5e.m1.r27",
+        "5e.m1.r29"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "comparer-des-fractions",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-ecrire-comparer-additionner",
+      "order": 13,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Comparer des fractions",
+      "description": "L’élève fabrique des fractions égales pour comparer des parts, puis choisit la méthode la plus rapide : même dénominateur, comparaison à 1 ou à 1/2.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "multiples-diviseurs-division-euclidienne"
+      ],
+      "pointsToLearn": [
+        "Produire des fractions égales en multipliant le numérateur et le dénominateur par un même nombre, par exemple 2/3 = …/15",
+        "Comparer deux fractions de même dénominateur, ou de même numérateur, par exemple 8/12 et 8/21",
+        "Comparer deux fractions quelconques en les écrivant avec un même dénominateur, ou en les comparant à 1 ou à 1/2, puis ranger plusieurs fractions",
+        "Simplifier une fraction en divisant son numérateur et son dénominateur par un même diviseur commun, trouvé dans les tables ou par les critères de divisibilité, par exemple 18/24 = 3/4"
+      ],
+      "pointPrerequisites": {
+        "P3": [
+          "5e_comparer-des-fractions_P1",
+          "5e_comparer-des-fractions_P2"
+        ],
+        "P4": [
+          "5e_comparer-des-fractions_P1",
+          "5e_multiples-diviseurs-division-euclidienne_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r21"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "Simplifying a fraction. The 2026 5e text only asks to recognise equal fractions (automatism « Reconnaitre des fractions égales », p. 8, C4:474–476); « Simplifier une fraction. » is a 4e objective of the 2026 text (C4:574) and a 3e automatism (C4:671); the 2020 text puts it in 4e (4e.m1.r07). The 2016 5e attendus had « simplification ou mise au même dénominateur ». R2 rates it common: maths-et-tiques 5e « Écrire plus simplement une fraction (non exigible) »; Magnard 5e 2026 removed it."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "additionner-des-fractions",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-ecrire-comparer-additionner",
+      "order": 14,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Additionner et soustraire des fractions",
+      "description": "L’élève réunit des parts découpées différemment en cherchant un découpage commun dans les tables de multiplication.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "multiples-diviseurs-division-euclidienne",
+        "comparer-des-fractions"
+      ],
+      "pointsToLearn": [
+        "Additionner et soustraire deux fractions de même dénominateur, par exemple 3/5 + 4/5",
+        "Trouver un dénominateur commun à deux fractions en écrivant les multiples de chaque dénominateur à l’aide des tables de multiplication",
+        "Additionner et soustraire deux fractions de dénominateurs quelconques, par exemple 2/5 + 1/4 ou 4/7 − 2/21",
+        "Additionner ou soustraire un entier et une fraction, par exemple 3 + 2/5 et 1 − 2/3"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_multiples-diviseurs-division-euclidienne_P1"
+        ],
+        "P3": [
+          "5e_additionner-des-fractions_P1",
+          "5e_additionner-des-fractions_P2",
+          "5e_comparer-des-fractions_P1"
+        ],
+        "P4": [
+          "5e_additionner-des-fractions_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r22",
+        "5e.m1.r24"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "problemes-de-fractions-en-barres",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-ecrire-comparer-additionner",
+      "order": 15,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Des problèmes de parts avec des barres",
+      "description": "L’élève dessine des barres pour représenter les parts d’un tout, calcule ce qui reste et retrouve le tout à partir d’une part.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "additionner-des-fractions"
+      ],
+      "pointsToLearn": [
+        "Calculer une fraction simple d’un nombre, par exemple le 1/3 de 18 ou les 3/4 de 12",
+        "Représenter par un modèle en barre un problème où un tout est partagé en parts données par des fractions",
+        "Calculer la fraction restante d’un tout après plusieurs parts, par exemple 1 − 1/6 − 5/8",
+        "Retrouver la quantité totale à partir d’une part connue et de sa fraction, par exemple 15 pages qui font 5/24 d’un livre"
+      ],
+      "pointPrerequisites": {
+        "P3": [
+          "5e_problemes-de-fractions-en-barres_P2",
+          "5e_additionner-des-fractions_P4"
+        ],
+        "P4": [
+          "5e_problemes-de-fractions-en-barres_P1",
+          "5e_problemes-de-fractions-en-barres_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r23",
+        "5e.m1.r28"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-fractions-ecrire-comparer-additionner",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "fractions-ecrire-comparer-additionner",
+      "order": 16,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Fractions : écrire, comparer, additionner",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "ecritures-d-une-fraction",
+        "comparer-des-fractions",
+        "additionner-des-fractions",
+        "problemes-de-fractions-en-barres"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Fractions : écrire, comparer, additionner »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_ecritures-d-une-fraction_P4",
+          "5e_comparer-des-fractions_P4",
+          "5e_additionner-des-fractions_P4",
+          "5e_problemes-de-fractions-en-barres_P4"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "somme-des-angles-d-un-triangle",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "triangles-et-droites-remarquables",
+      "order": 17,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Pourquoi 180° ? La somme des angles d’un triangle",
+      "description": "L’élève trace une parallèle à un côté d’un triangle et prouve que ses trois angles forment un angle plat.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "angles-alternes-internes-et-correspondants"
+      ],
+      "pointsToLearn": [
+        "Calculer le troisième angle d’un triangle connaissant les deux autres",
+        "Démontrer que la somme des angles d’un triangle vaut 180° en traçant la parallèle à un côté qui passe par le sommet opposé et en utilisant des angles alternes-internes",
+        "Reconnaître un triangle isocèle, équilatéral ou rectangle sur un schéma codé et calculer ses angles (60° pour l’équilatéral, angles à la base égaux pour l’isocèle)"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_somme-des-angles-d-un-triangle_P1",
+          "5e_angles-alternes-internes-et-correspondants_P2"
+        ],
+        "P3": [
+          "5e_somme-des-angles-d-un-triangle_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r10",
+        "5e.m4.r09"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "construire-un-triangle-avec-peu-de-donnees",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "triangles-et-droites-remarquables",
+      "order": 18,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Construire un triangle avec peu de données",
+      "description": "L’élève reçoit des mesures incomplètes, calcule ce qui manque, puis construit le triangle en vraie grandeur.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "somme-des-angles-d-un-triangle"
+      ],
+      "pointsToLearn": [
+        "Construire un triangle connaissant un côté et les deux angles qui lui sont adjacents",
+        "Construire un triangle connaissant deux côtés et l’angle qu’ils forment",
+        "Calculer d’abord l’angle manquant, avec la somme des angles ou les propriétés d’un triangle particulier, pour pouvoir construire un triangle à partir de données partielles",
+        "Décider si un triangle de trois longueurs données est constructible : la plus grande longueur doit être inférieure à la somme des deux autres (inégalité triangulaire), et les trois sommets sont alignés en cas d’égalité"
+      ],
+      "pointPrerequisites": {
+        "P3": [
+          "5e_construire-un-triangle-avec-peu-de-donnees_P1",
+          "5e_somme-des-angles-d-un-triangle_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r11"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "The triangle inequality (is a triangle with three given lengths constructible?). It is nowhere in the 2026 cycle 4 text nor in the « Sixième » part of the 2025 cycle 3 programme (only implicit in constructing a triangle from three lengths, C3:1518–1520, item 6e.m4.r15); the 2008 and 2016 5e texts stated it. Reims IPR: « L’inégalité triangulaire n’est plus présente au programme de cycle 4 »; Bordeaux, Magnard and Montpellier list it as removed. R2 rates it common: site2wouf « Progression de 5ème — Programme 2026 », ch. 9, keeps it as its only declared extra (« Prolongement : l’inégalité triangulaire »)."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "cercle-circonscrit-a-un-triangle",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "triangles-et-droites-remarquables",
+      "order": 19,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le cercle qui passe par les trois sommets",
+      "description": "L’élève cherche le point à égale distance des trois sommets d’un triangle et observe où il tombe dans les triangles particuliers.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "somme-des-angles-d-un-triangle"
+      ],
+      "pointsToLearn": [
+        "Tracer les trois médiatrices d’un triangle et son cercle circonscrit, de centre leur point commun",
+        "Placer le centre du cercle circonscrit d’un triangle rectangle au milieu de son hypoténuse (propriété observée puis admise)",
+        "Tracer le cercle circonscrit d’un triangle isocèle ou équilatéral en s’appuyant sur son axe de symétrie"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_cercle-circonscrit-a-un-triangle_P1"
+        ],
+        "P3": [
+          "5e_cercle-circonscrit-a-un-triangle_P1",
+          "5e_somme-des-angles-d-un-triangle_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r12"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "hauteurs-et-aire-d-un-triangle",
+      "sourceTopicId": "5e.m3",
+      "chapterId": "espace_geometrie",
+      "unitId": "triangles-et-droites-remarquables",
+      "order": 20,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Hauteurs et aire d’un triangle",
+      "description": "L’élève découpe un triangle dans un rectangle pour trouver son aire, ce qui fait apparaître la hauteur.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Tracer à l’équerre la hauteur d’un triangle issue d’un sommet, y compris quand son pied est sur le prolongement du côté opposé",
+        "Calculer l’aire d’un triangle par la formule côté × hauteur associée ÷ 2, obtenue comme la moitié d’un rectangle",
+        "Constater que les trois hauteurs d’un triangle sont concourantes, en un point appelé orthocentre",
+        "Reconnaître que deux triangles dont les bases ont la même longueur et les hauteurs associées la même longueur ont la même aire"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_hauteurs-et-aire-d-un-triangle_P1"
+        ],
+        "P3": [
+          "5e_hauteurs-et-aire-d-un-triangle_P1"
+        ],
+        "P4": [
+          "5e_hauteurs-et-aire-d-un-triangle_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m3.r04",
+        "5e.m4.r13"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "medianes-et-aires-egales",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "triangles-et-droites-remarquables",
+      "order": 21,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Les médianes partagent en aires égales",
+      "description": "L’élève trace les médianes d’un triangle, puis prouve qu’une médiane coupe le triangle en deux parts de même aire.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "cercle-circonscrit-a-un-triangle",
+        "hauteurs-et-aire-d-un-triangle"
+      ],
+      "pointsToLearn": [
+        "Tracer les trois médianes d’un triangle et constater qu’elles sont concourantes, en un point appelé centre de gravité",
+        "Démontrer qu’une médiane partage un triangle en deux triangles de même aire, parce qu’ils ont des bases de même longueur et la même hauteur",
+        "Utiliser l’aire d’un triangle particulier pour calculer une longueur, par exemple la hauteur relative à l’hypoténuse d’un triangle rectangle de côtés 3 cm, 4 cm et 5 cm"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_medianes-et-aires-egales_P1",
+          "5e_hauteurs-et-aire-d-un-triangle_P4"
+        ],
+        "P3": [
+          "5e_hauteurs-et-aire-d-un-triangle_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r14",
+        "5e.m4.r15",
+        "5e.m4.r16"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-triangles-et-droites-remarquables",
+      "sourceTopicId": null,
+      "chapterId": "espace_geometrie",
+      "unitId": "triangles-et-droites-remarquables",
+      "order": 22,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Triangles : angles, constructions, droites remarquables",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "somme-des-angles-d-un-triangle",
+        "construire-un-triangle-avec-peu-de-donnees",
+        "cercle-circonscrit-a-un-triangle",
+        "hauteurs-et-aire-d-un-triangle",
+        "medianes-et-aires-egales"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Triangles : angles, constructions, droites remarquables »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_somme-des-angles-d-un-triangle_P3",
+          "5e_construire-un-triangle-avec-peu-de-donnees_P4",
+          "5e_cercle-circonscrit-a-un-triangle_P3",
+          "5e_hauteurs-et-aire-d-un-triangle_P4",
+          "5e_medianes-et-aires-egales_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "effectifs-et-frequences",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-et-hasard",
+      "order": 23,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Enquêter et compter : effectifs et fréquences",
+      "description": "L’élève mène une petite enquête, range les réponses dans un tableau et compare des groupes de tailles différentes grâce aux fréquences.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "ecritures-d-une-fraction"
+      ],
+      "pointsToLearn": [
+        "Organiser les données brutes d’une enquête dans un tableau d’effectifs, en choisissant les catégories ou les valeurs",
+        "Calculer la fréquence d’une valeur (son effectif divisé par l’effectif total) et l’écrire sous forme de fraction, de nombre décimal et de pourcentage",
+        "Calculer l’effectif ou la fréquence d’un groupe de valeurs, par exemple les personnes qui chaussent au moins du 40",
+        "Comparer deux séries d’effectifs totaux différents à l’aide de leurs fréquences"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_effectifs-et-frequences_P1",
+          "5e_ecritures-d-une-fraction_P4"
+        ],
+        "P3": [
+          "5e_effectifs-et-frequences_P2"
+        ],
+        "P4": [
+          "5e_effectifs-et-frequences_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r05",
+        "5e.m2.r01"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "lire-et-representer-des-donnees",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-et-hasard",
+      "order": 24,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Lire, critiquer et construire un diagramme",
+      "description": "L’élève lit des diagrammes, démasque un graphique trompeur, puis choisit et construit la représentation qui montre le mieux ce qu’il veut dire.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "effectifs-et-frequences"
+      ],
+      "pointsToLearn": [
+        "Lire et interpréter une information présentée dans un tableau, un diagramme en barres, un diagramme circulaire ou un graphique cartésien",
+        "Expliquer pourquoi un graphique peut tromper : axe qui ne part pas de zéro, effectifs totaux différents, points reliés à tort",
+        "Construire un diagramme en barres et un diagramme circulaire, dont les angles sont proportionnels aux effectifs, à la main ou avec un tableur-grapheur",
+        "Choisir une représentation adaptée à ce qu’on veut montrer : diagramme circulaire pour des parts d’un tout, diagramme en barres pour comparer, graphique cartésien pour une évolution"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_lire-et-representer-des-donnees_P1"
+        ],
+        "P3": [
+          "5e_effectifs-et-frequences_P2"
+        ],
+        "P4": [
+          "5e_lire-et-representer-des-donnees_P1",
+          "5e_lire-et-representer-des-donnees_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r02",
+        "5e.m2.r03"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "moyenne-d-une-serie",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-et-hasard",
+      "order": 25,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "La moyenne d’une série",
+      "description": "L’élève partage équitablement un total pour découvrir la moyenne, puis prévoit comment elle change.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Calculer la moyenne simple d’une série en divisant la somme des valeurs par leur nombre, en gardant l’unité, par exemple 329 SMS en 14 jours font 23,5 SMS par jour",
+        "Interpréter une moyenne : elle peut n’être aucune des valeurs de la série, ni un nombre entier",
+        "Prévoir l’effet sur la moyenne d’une même augmentation de toutes les valeurs, par exemple 1 m de plus pour chaque lancer"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_moyenne-d-une-serie_P1"
+        ],
+        "P3": [
+          "5e_moyenne-d-une-serie_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r06"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "experiences-aleatoires-et-evenements",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-et-hasard",
+      "order": 26,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le hasard : expériences, issues, évènements",
+      "description": "L’élève lance des pièces et des dés, tourne des roues, nomme ce qui peut arriver et range des évènements de l’impossible au certain.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Reconnaître une expérience aléatoire et lister toutes ses issues (pièce, dé, urne, roue)",
+        "Décrire un évènement par une phrase et par la liste des issues qui le réalisent",
+        "Placer des évènements sur une échelle de probabilité de 0 (impossible) à 1 (certain), par exemple obtenir pile avec une pièce équilibrée au milieu"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_experiences-aleatoires-et-evenements_P1"
+        ],
+        "P3": [
+          "5e_experiences-aleatoires-et-evenements_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r07",
+        "5e.m2.r08",
+        "5e.m2.r09"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "une-chance-sur-quatre",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-et-hasard",
+      "order": 27,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Une chance sur quatre : attribuer une probabilité",
+      "description": "L’élève décide si les issues d’une expérience ont la même chance, puis donne la probabilité d’un évènement sous plusieurs formes.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "ecritures-d-une-fraction",
+        "experiences-aleatoires-et-evenements"
+      ],
+      "pointsToLearn": [
+        "Justifier que les issues d’une expérience sont équiprobables (dé équilibré, boules identiques) ou expliquer pourquoi elles ne le sont pas (dé truqué, boules de tailles différentes)",
+        "Calculer la probabilité d’un évènement quand les issues sont équiprobables : le nombre d’issues favorables divisé par le nombre d’issues",
+        "Traduire « une chance sur quatre » par la probabilité 1/4, et écrire une probabilité sous forme de fraction, de nombre décimal et de pourcentage"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_experiences-aleatoires-et-evenements_P1"
+        ],
+        "P2": [
+          "5e_une-chance-sur-quatre_P1",
+          "5e_experiences-aleatoires-et-evenements_P2"
+        ],
+        "P3": [
+          "5e_une-chance-sur-quatre_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r10"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "repeter-une-experience-aleatoire",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-et-hasard",
+      "order": 28,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Lancer vingt fois : fréquences et hasard",
+      "description": "L’élève répète lui-même une expérience, note ses résultats et les compare à la probabilité.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "effectifs-et-frequences",
+        "une-chance-sur-quatre"
+      ],
+      "pointsToLearn": [
+        "Répéter une expérience aléatoire simple et enregistrer les résultats dans un tableau d’effectifs et de fréquences",
+        "Comparer les fréquences observées à la probabilité de chaque issue",
+        "Constater que deux séries de lancers donnent des fréquences différentes alors que la probabilité ne change pas"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_effectifs-et-frequences_P2"
+        ],
+        "P2": [
+          "5e_repeter-une-experience-aleatoire_P1",
+          "5e_une-chance-sur-quatre_P2"
+        ],
+        "P3": [
+          "5e_repeter-une-experience-aleatoire_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r11"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-donnees-et-hasard",
+      "sourceTopicId": null,
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "donnees-et-hasard",
+      "order": 29,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Données et hasard",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "effectifs-et-frequences",
+        "lire-et-representer-des-donnees",
+        "moyenne-d-une-serie",
+        "experiences-aleatoires-et-evenements",
+        "une-chance-sur-quatre",
+        "repeter-une-experience-aleatoire"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Données et hasard »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_effectifs-et-frequences_P4",
+          "5e_lire-et-representer-des-donnees_P4",
+          "5e_moyenne-d-une-serie_P3",
+          "5e_experiences-aleatoires-et-evenements_P3",
+          "5e_une-chance-sur-quatre_P3",
+          "5e_repeter-une-experience-aleatoire_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "decouvrir-les-nombres-relatifs",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-relatifs-et-sommes",
+      "order": 30,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Au-dessous de zéro : les nombres relatifs",
+      "description": "L’élève prolonge la demi-droite graduée de l’autre côté de zéro pour noter des températures, des altitudes et des dates, et découvre l’opposé d’un nombre.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Représenter par un nombre relatif une grandeur qui peut passer sous zéro : température, altitude, date, solde d’un compte",
+        "Lire l’abscisse d’un point d’une droite graduée et placer un point d’abscisse relative donnée",
+        "Dire si un nombre est positif, strictement positif, négatif ou strictement négatif, en sachant que 0 est à la fois positif et négatif",
+        "Donner l’opposé d’un nombre (le nombre qui, ajouté à lui, donne 0) et sa valeur absolue, lus sur la droite graduée, en remarquant que −a n’est pas toujours négatif"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_decouvrir-les-nombres-relatifs_P1"
+        ],
+        "P3": [
+          "5e_decouvrir-les-nombres-relatifs_P2"
+        ],
+        "P4": [
+          "5e_decouvrir-les-nombres-relatifs_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r11",
+        "5e.m1.r13",
+        "5e.m1.r14",
+        "5e.m1.r12"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "comparer-des-nombres-relatifs",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-relatifs-et-sommes",
+      "order": 31,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Comparer et ranger des nombres relatifs",
+      "description": "L’élève compare des températures et des altitudes, d’abord sur la droite graduée, puis par le signe et la valeur absolue.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "decouvrir-les-nombres-relatifs"
+      ],
+      "pointsToLearn": [
+        "Comparer deux nombres relatifs à l’aide de la droite graduée : le plus petit est le plus à gauche",
+        "Comparer deux nombres relatifs à l’aide de leur signe et de leur valeur absolue, par exemple −7 < −5",
+        "Ranger plusieurs nombres décimaux relatifs dans l’ordre croissant ou décroissant"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_decouvrir-les-nombres-relatifs_P2"
+        ],
+        "P2": [
+          "5e_comparer-des-nombres-relatifs_P1",
+          "5e_decouvrir-les-nombres-relatifs_P4"
+        ],
+        "P3": [
+          "5e_comparer-des-nombres-relatifs_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r15"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "additionner-des-relatifs",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-relatifs-et-sommes",
+      "order": 32,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Additionner des nombres relatifs",
+      "description": "L’élève fait le bilan de gains et de pertes et découvre, grâce aux opposés, comment additionner deux nombres relatifs.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "decouvrir-les-nombres-relatifs"
+      ],
+      "pointsToLearn": [
+        "Additionner deux nombres relatifs de même signe, par exemple (−6) + (−9) = −15",
+        "Additionner deux nombres relatifs de signes contraires en faisant apparaître des opposés, par exemple 6 + (−9) = 6 + (−6) + (−3) = −3",
+        "Additionner plusieurs nombres relatifs en regroupant les opposés, ou les termes positifs d’un côté et les négatifs de l’autre",
+        "Calculer le bilan de plusieurs variations, ou l’effet d’une variation sur un état, par exemple une température de −4 °C qui monte de 7 °C"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_decouvrir-les-nombres-relatifs_P4"
+        ],
+        "P2": [
+          "5e_additionner-des-relatifs_P1"
+        ],
+        "P3": [
+          "5e_additionner-des-relatifs_P2"
+        ],
+        "P4": [
+          "5e_additionner-des-relatifs_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r16"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "soustraire-des-relatifs",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-relatifs-et-sommes",
+      "order": 33,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Soustraire un nombre relatif",
+      "description": "L’élève complète des additions à trou pour découvrir que soustraire un nombre revient à ajouter son opposé.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "decouvrir-les-nombres-relatifs",
+        "additionner-des-relatifs"
+      ],
+      "pointsToLearn": [
+        "Compléter une addition à trou par une soustraction, par exemple 2 + … = 7 se complète par 7 − 2, d’abord avec des nombres positifs puis avec des nombres relatifs",
+        "Transformer une soustraction en addition de l’opposé, par exemple 3,1 − (−2) = 3,1 + 2 = 5,1",
+        "Distinguer les trois sens du signe moins (nombre négatif, soustraction, opposé) et reconnaître les parenthèses indispensables, comme dans 3 − (−2)",
+        "Calculer l’écart entre deux nombres relatifs, par exemple entre une température maximale de 5 °C et une minimale de −3 °C"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_additionner-des-relatifs_P2"
+        ],
+        "P2": [
+          "5e_soustraire-des-relatifs_P1"
+        ],
+        "P3": [
+          "5e_soustraire-des-relatifs_P2"
+        ],
+        "P4": [
+          "5e_soustraire-des-relatifs_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r17",
+        "5e.m1.r18"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "enchainer-additions-et-soustractions-de-relatifs",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-relatifs-et-sommes",
+      "order": 34,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Des suites d’additions et de soustractions",
+      "description": "L’élève simplifie l’écriture de longues sommes de nombres relatifs et les calcule en regroupant, pour résoudre des problèmes d’altitudes, de températures ou de comptes.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "decouvrir-les-nombres-relatifs",
+        "additionner-des-relatifs",
+        "soustraire-des-relatifs"
+      ],
+      "pointsToLearn": [
+        "Simplifier l’écriture d’une somme qui comporte des parenthèses, par exemple (−3) + (−4) − (+5) − (−2) = −3 − 4 − 5 + 2",
+        "Calculer une suite d’additions et de soustractions de nombres relatifs en regroupant les termes de même signe ou les opposés",
+        "Résoudre un problème qui met en jeu des additions et des soustractions de nombres relatifs (altitudes, températures, comptes)"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_soustraire-des-relatifs_P3"
+        ],
+        "P2": [
+          "5e_enchainer-additions-et-soustractions-de-relatifs_P1",
+          "5e_additionner-des-relatifs_P3"
+        ],
+        "P3": [
+          "5e_enchainer-additions-et-soustractions-de-relatifs_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r19",
+        "5e.m1.r18",
+        "5e.m1.r20"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-nombres-relatifs-et-sommes",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "nombres-relatifs-et-sommes",
+      "order": 35,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Nombres relatifs",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "decouvrir-les-nombres-relatifs",
+        "comparer-des-nombres-relatifs",
+        "additionner-des-relatifs",
+        "soustraire-des-relatifs",
+        "enchainer-additions-et-soustractions-de-relatifs"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Nombres relatifs »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_decouvrir-les-nombres-relatifs_P4",
+          "5e_comparer-des-nombres-relatifs_P3",
+          "5e_additionner-des-relatifs_P4",
+          "5e_soustraire-des-relatifs_P4",
+          "5e_enchainer-additions-et-soustractions-de-relatifs_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "definir-le-parallelogramme",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "parallelogrammes-et-aires",
+      "order": 36,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le parallélogramme : des côtés opposés parallèles",
+      "description": "L’élève trace des quadrilatères dont les côtés opposés sont parallèles et apprend à les construire à partir de trois sommets.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "angles-alternes-internes-et-correspondants"
+      ],
+      "pointsToLearn": [
+        "Reconnaître un parallélogramme à sa définition : un quadrilatère dont les côtés opposés sont parallèles deux à deux",
+        "Construire un parallélogramme à partir de trois de ses sommets, en traçant des parallèles à la règle et à l’équerre",
+        "Construire un parallélogramme connaissant deux côtés consécutifs et l’angle qu’ils forment"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_definir-le-parallelogramme_P1"
+        ],
+        "P3": [
+          "5e_definir-le-parallelogramme_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r18"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "proprietes-du-parallelogramme",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "parallelogrammes-et-aires",
+      "order": 37,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Diagonales et côtés : les propriétés du parallélogramme",
+      "description": "L’élève fait faire un demi-tour à un parallélogramme autour du milieu de ses diagonales et en déduit ses propriétés.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "du-pliage-au-demi-tour",
+        "ce-que-conserve-le-demi-tour",
+        "definir-le-parallelogramme"
+      ],
+      "pointsToLearn": [
+        "Justifier par le demi-tour de centre le point d’intersection des diagonales que les diagonales d’un parallélogramme ont le même milieu et que ses côtés opposés ont la même longueur",
+        "Construire un parallélogramme en utilisant une propriété caractéristique : des diagonales qui ont le même milieu, ou des côtés opposés de même longueur deux à deux",
+        "Démontrer qu’un quadrilatère est un parallélogramme en citant sa définition ou une propriété caractéristique"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_definir-le-parallelogramme_P1",
+          "5e_ce-que-conserve-le-demi-tour_P2"
+        ],
+        "P2": [
+          "5e_proprietes-du-parallelogramme_P1"
+        ],
+        "P3": [
+          "5e_proprietes-du-parallelogramme_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r19"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "rectangle-losange-carre",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "parallelogrammes-et-aires",
+      "order": 38,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Rectangle, losange, carré : des parallélogrammes particuliers",
+      "description": "L’élève ajoute une condition à un parallélogramme (un angle droit, deux côtés consécutifs égaux) et découvre ce que deviennent ses diagonales.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "definir-le-parallelogramme",
+        "proprietes-du-parallelogramme"
+      ],
+      "pointsToLearn": [
+        "Définir le rectangle comme un parallélogramme qui a un angle droit, le losange comme un parallélogramme qui a deux côtés consécutifs de même longueur, et le carré comme un rectangle qui est aussi un losange",
+        "Utiliser les propriétés caractéristiques des diagonales (de même longueur pour le rectangle, perpendiculaires pour le losange) pour construire ces quadrilatères ou donner leur nature",
+        "Reconnaître en justifiant, dans une figure complexe et à partir de son codage, un quadrilatère, un parallélogramme, un rectangle, un losange, un carré, un trapèze, un pentagone ou un hexagone"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_definir-le-parallelogramme_P1"
+        ],
+        "P2": [
+          "5e_rectangle-losange-carre_P1",
+          "5e_proprietes-du-parallelogramme_P1"
+        ],
+        "P3": [
+          "5e_rectangle-losange-carre_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r20",
+        "5e.m4.r17"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "aire-du-parallelogramme",
+      "sourceTopicId": "5e.m3",
+      "chapterId": "espace_geometrie",
+      "unitId": "parallelogrammes-et-aires",
+      "order": 39,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Aire du parallélogramme et de figures complexes",
+      "description": "L’élève découpe un parallélogramme et recolle les morceaux en rectangle, puis calcule l’aire de figures faites de plusieurs pièces.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "hauteurs-et-aire-d-un-triangle",
+        "definir-le-parallelogramme",
+        "rectangle-losange-carre"
+      ],
+      "pointsToLearn": [
+        "Calculer l’aire d’un parallélogramme par la formule base × hauteur, obtenue en le transformant en rectangle par découpage",
+        "Calculer l’aire d’une figure complexe en la découpant en rectangles, triangles et parallélogrammes, ou en retirant une pièce d’une figure plus grande",
+        "Démontrer que deux parties d’un parallélogramme ont la même aire, par exemple les deux triangles déterminés par une diagonale"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_definir-le-parallelogramme_P1",
+          "5e_hauteurs-et-aire-d-un-triangle_P2"
+        ],
+        "P2": [
+          "5e_aire-du-parallelogramme_P1",
+          "5e_rectangle-losange-carre_P3"
+        ],
+        "P3": [
+          "5e_aire-du-parallelogramme_P1",
+          "5e_hauteurs-et-aire-d-un-triangle_P4"
+        ]
+      },
+      "programmeItems": [
+        "5e.m3.r05",
+        "5e.m4.r17"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "convertir-des-aires-sur-une-carte",
+      "sourceTopicId": "5e.m3",
+      "chapterId": "espace_geometrie",
+      "unitId": "parallelogrammes-et-aires",
+      "order": 40,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Unités d’aire et cartes à l’échelle",
+      "description": "L’élève estime la surface réelle d’un lac ou d’un département à partir d’une carte, en passant d’une unité de longueur ou d’aire à une autre.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "aire-du-parallelogramme"
+      ],
+      "pointsToLearn": [
+        "Convertir une aire d’une unité dans une autre (km², hm², dam², m², dm², cm², mm²), en multipliant par 100 d’une unité à la suivante",
+        "Calculer une longueur réelle à partir d’une longueur mesurée sur une carte et de l’échelle, puis l’exprimer dans l’unité adaptée",
+        "Estimer l’aire réelle d’une surface à partir d’une carte à l’échelle, en la découpant en figures simples et en convertissant le résultat"
+      ],
+      "pointPrerequisites": {
+        "P3": [
+          "5e_convertir-des-aires-sur-une-carte_P1",
+          "5e_convertir-des-aires-sur-une-carte_P2",
+          "5e_aire-du-parallelogramme_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m3.r06"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-parallelogrammes-et-aires",
+      "sourceTopicId": null,
+      "chapterId": "espace_geometrie",
+      "unitId": "parallelogrammes-et-aires",
+      "order": 41,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Parallélogrammes et aires",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "definir-le-parallelogramme",
+        "proprietes-du-parallelogramme",
+        "rectangle-losange-carre",
+        "aire-du-parallelogramme",
+        "convertir-des-aires-sur-une-carte"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Parallélogrammes et aires »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_definir-le-parallelogramme_P3",
+          "5e_proprietes-du-parallelogramme_P3",
+          "5e_rectangle-losange-carre_P3",
+          "5e_aire-du-parallelogramme_P3",
+          "5e_convertir-des-aires-sur-une-carte_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "carre-et-cube-d-un-nombre",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "puissances-et-calcul-litteral",
+      "order": 42,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Carré et cube d’un nombre",
+      "description": "L’élève calcule l’aire de carrés et le volume de cubes et découvre une écriture plus courte pour a × a et a × a × a.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "additionner-des-fractions"
+      ],
+      "pointsToLearn": [
+        "Écrire le carré a² et le cube a³ d’un nombre comme des raccourcis de a × a et de a × a × a, en lien avec l’aire d’un carré en cm² et le volume d’un cube en cm³",
+        "Calculer le carré et le cube d’un nombre décimal positif, par exemple 0,3² = 0,09",
+        "Restituer les carrés des entiers de 0 à 12 et le cube de 10 (10³ = 1 000)",
+        "Écrire un nombre sous la forme d’un carré ou d’un cube quand c’est possible, par exemple 64 = 8² = 4³"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_carre-et-cube-d-un-nombre_P1"
+        ],
+        "P3": [
+          "5e_carre-et-cube-d-un-nombre_P1"
+        ],
+        "P4": [
+          "5e_carre-et-cube-d-un-nombre_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r30",
+        "5e.m1.r31"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "motifs-et-formules",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "puissances-et-calcul-litteral",
+      "order": 43,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Des motifs qui grandissent : écrire une formule",
+      "description": "L’élève observe une suite de motifs, prévoit le nombre de pièces d’une étape lointaine et l’écrit avec une lettre.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "priorites-operatoires"
+      ],
+      "pointsToLearn": [
+        "Poursuivre une suite de motifs évolutive et trouver le nombre d’éléments d’une étape donnée en repérant la régularité de sa structure",
+        "Exprimer le double, le triple, la moitié, le carré, le successeur et le prédécesseur d’un nombre n, en écrivant 2n pour 2 × n",
+        "Produire une formule qui donne le nombre d’éléments d’un motif à l’étape n, ou l’aire ou le périmètre d’une figure dont une dimension est une lettre",
+        "Contrôler une formule produite en la testant sur des étapes ou des figures dont on connaît déjà la valeur"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_priorites-operatoires_P4"
+        ],
+        "P3": [
+          "5e_motifs-et-formules_P1",
+          "5e_motifs-et-formules_P2"
+        ],
+        "P4": [
+          "5e_motifs-et-formules_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r33",
+        "5e.m1.r34"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "valeur-d-une-expression-avec-puissances",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "puissances-et-calcul-litteral",
+      "order": 44,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Remplacer la lettre : la valeur d’une expression",
+      "description": "L’élève remplace une lettre par un nombre dans des formules et des expressions, y compris avec des carrés.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "priorites-operatoires",
+        "carre-et-cube-d-un-nombre",
+        "motifs-et-formules"
+      ],
+      "pointsToLearn": [
+        "Calculer la valeur d’une expression littérale en remplaçant la lettre par un nombre donné, en rétablissant les signes × sous-entendus (2x devient 2 × 3 pour x = 3)",
+        "Calculer une expression numérique qui contient des puissances, des produits, des sommes et des différences, en calculant les puissances en premier, par exemple 3 × 5² − 7",
+        "Distinguer 3 × 5² et (3 × 5)², puis 3x² et (3x)², en calculant leurs valeurs pour une même valeur de x"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_motifs-et-formules_P2",
+          "5e_priorites-operatoires_P2"
+        ],
+        "P2": [
+          "5e_carre-et-cube-d-un-nombre_P2",
+          "5e_priorites-operatoires_P1"
+        ],
+        "P3": [
+          "5e_valeur-d-une-expression-avec-puissances_P1",
+          "5e_valeur-d-une-expression-avec-puissances_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r01",
+        "5e.m1.r32"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "developper-et-factoriser-avec-k",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "puissances-et-calcul-litteral",
+      "order": 45,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Développer et factoriser avec k(a + b)",
+      "description": "L’élève reconnaît si une expression est une somme ou un produit, puis passe de l’une à l’autre avec la distributivité, appuyé sur des aires de rectangles.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "priorites-operatoires",
+        "distributivite-pour-calculer-vite"
+      ],
+      "pointsToLearn": [
+        "Déterminer si une expression littérale est une somme ou un produit d’après la dernière opération à effectuer, par exemple 3x + 5 et 3(x + 5)",
+        "Développer une expression de la forme k(a + b) ou k(a − b), par exemple 3(x + 4) = 3x + 12",
+        "Factoriser une somme dont les termes ont un facteur commun, par exemple 7x − 14 = 7(x − 2)"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_priorites-operatoires_P3"
+        ],
+        "P2": [
+          "5e_developper-et-factoriser-avec-k_P1",
+          "5e_distributivite-pour-calculer-vite_P1"
+        ],
+        "P3": [
+          "5e_developper-et-factoriser-avec-k_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r36",
+        "5e.m1.r37"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "reduire-une-expression-litterale",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "puissances-et-calcul-litteral",
+      "order": 46,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Réduire une expression littérale",
+      "description": "L’élève regroupe les termes semblables d’une expression pour l’écrire plus simplement sous la forme ax + b.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "carre-et-cube-d-un-nombre",
+        "developper-et-factoriser-avec-k"
+      ],
+      "pointsToLearn": [
+        "Réduire une somme de termes en x en factorisant, par exemple 3x + 5x = 8x et x + 0,5x = 1,5x",
+        "Réduire une expression à la forme ax + b en regroupant les termes en x et les nombres, par exemple 2x + 3 + 5x − 1 = 7x + 2",
+        "Distinguer x + x = 2x et x × x = x², et reconnaître que 2x + 3 ne se réduit pas en 5x"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_developper-et-factoriser-avec-k_P3"
+        ],
+        "P2": [
+          "5e_reduire-une-expression-litterale_P1"
+        ],
+        "P3": [
+          "5e_reduire-une-expression-litterale_P2",
+          "5e_carre-et-cube-d-un-nombre_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r38"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "conjecturer-puis-demontrer",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "puissances-et-calcul-litteral",
+      "order": 47,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Conjecturer, puis démontrer avec des lettres",
+      "description": "L’élève fait faire des essais à un tableur ou à un programme, formule une conjecture, puis la prouve avec des lettres ou la réfute par un contre-exemple.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "criteres-par-3-et-9-et-diviseurs",
+        "carre-et-cube-d-un-nombre",
+        "motifs-et-formules",
+        "valeur-d-une-expression-avec-puissances",
+        "developper-et-factoriser-avec-k"
+      ],
+      "pointsToLearn": [
+        "Formuler une conjecture à partir d’essais faits avec un tableur ou un programme, par exemple sur la somme de deux nombres pairs",
+        "Démontrer une propriété générale avec le calcul littéral, par exemple que la somme de deux nombres pairs 2n + 2m = 2(n + m) est paire",
+        "Démontrer qu’une affirmation est fausse en donnant un contre-exemple, par exemple que la somme de deux carrés parfaits n’est pas toujours un carré parfait"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_valeur-d-une-expression-avec-puissances_P1"
+        ],
+        "P2": [
+          "5e_conjecturer-puis-demontrer_P1",
+          "5e_developper-et-factoriser-avec-k_P3"
+        ],
+        "P3": [
+          "5e_carre-et-cube-d-un-nombre_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r39",
+        "5e.m1.r40"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-puissances-et-calcul-litteral",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "puissances-et-calcul-litteral",
+      "order": 48,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Puissances et calcul littéral",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "carre-et-cube-d-un-nombre",
+        "motifs-et-formules",
+        "valeur-d-une-expression-avec-puissances",
+        "developper-et-factoriser-avec-k",
+        "reduire-une-expression-litterale",
+        "conjecturer-puis-demontrer"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Puissances et calcul littéral »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_carre-et-cube-d-un-nombre_P4",
+          "5e_motifs-et-formules_P4",
+          "5e_valeur-d-une-expression-avec-puissances_P3",
+          "5e_developper-et-factoriser-avec-k_P3",
+          "5e_reduire-une-expression-litterale_P3",
+          "5e_conjecturer-puis-demontrer_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "proportionnel-ou-pas",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "proportionnalite-et-pourcentages",
+      "order": 49,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Proportionnel ou pas ?",
+      "description": "L’élève compare des prix, des recettes et des trajets pour décider quand deux grandeurs sont proportionnelles, et le vérifie sur un tableau.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Reconnaître dans un contexte concret (prix, recette, distance sur une carte, trajet à vitesse constante) si deux grandeurs sont proportionnelles",
+        "Justifier une proportionnalité par la linéarité (deux fois plus de l’une donne deux fois plus de l’autre), ou repérer une situation qui ne l’est pas (tarif dégressif, âge et taille)",
+        "Reconnaître si un tableau à deux lignes est un tableau de proportionnalité en calculant les quotients de ses colonnes"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_proportionnel-ou-pas_P1"
+        ],
+        "P3": [
+          "5e_proportionnel-ou-pas_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r12",
+        "5e.m2.r15"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "coefficient-de-proportionnalite",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "proportionnalite-et-pourcentages",
+      "order": 50,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le coefficient : prix unitaire et échelle",
+      "description": "L’élève trouve le prix d’un kilogramme ou l’échelle d’une carte et s’en sert pour compléter un tableau de proportionnalité.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "diviser-par-un-decimal",
+        "proportionnel-ou-pas"
+      ],
+      "pointsToLearn": [
+        "Calculer un coefficient de proportionnalité comme une grandeur avec son unité, par exemple un prix unitaire en €/kg, et l’utiliser pour calculer une valeur",
+        "Représenter une situation de proportionnalité par un tableau à deux lignes, une par grandeur, et le compléter par le coefficient, la linéarité ou le retour à l’unité",
+        "Utiliser l’échelle d’une carte ou d’un plan comme coefficient pour passer d’une distance sur la carte à la distance réelle, et inversement",
+        "Calculer une quatrième proportionnelle par le produit en croix"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_proportionnel-ou-pas_P1"
+        ],
+        "P2": [
+          "5e_coefficient-de-proportionnalite_P1",
+          "5e_proportionnel-ou-pas_P3"
+        ],
+        "P3": [
+          "5e_coefficient-de-proportionnalite_P1"
+        ],
+        "P4": [
+          "5e_coefficient-de-proportionnalite_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r13",
+        "5e.m2.r14"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "The cross product (« produit en croix ») to compute a fourth proportional. The 2026 5e text asks for linearity, the unit value and the coefficient (p. 18, C4:1111–1129, and the automatism « mobiliser une procédure adaptée (propriété de linéarité …, retour à l’unité) »); « Déterminer une quatrième proportionnelle. » is a 4e objective of the 2026 text (C4:1157) and of the 2020 text (« par la procédure de son choix », 4e.m2.r07). The 2008 5e text had it. R2 rates it « common (habit; not confirmed) », inferred from maths-et-tiques 5e « Appliquer la proportionnalité (4 méthodes) » — the weakest evidence of the retained extras."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "vitesse-moyenne-et-durees",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "proportionnalite-et-pourcentages",
+      "order": 51,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Vitesse moyenne et durées",
+      "description": "L’élève calcule à quelle vitesse moyenne roule un train et combien de temps dure un trajet, en passant des heures et minutes aux heures décimales.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "diviser-par-un-decimal",
+        "proportionnel-ou-pas",
+        "coefficient-de-proportionnalite"
+      ],
+      "pointsToLearn": [
+        "Calculer une vitesse moyenne en divisant une distance par une durée, en km/h ou en m/s",
+        "Calculer une distance parcourue ou une durée de trajet à partir d’une vitesse moyenne, la distance étant proportionnelle à la durée",
+        "Calculer la durée qui sépare deux horaires, par exemple de 8 h 45 min à 11 h 20 min, et l’horaire d’arrivée connaissant le départ et la durée",
+        "Convertir une durée d’heures et minutes en heures décimales, et inversement, par exemple 1 h 30 min = 1,5 h et 0,25 h = 15 min"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_coefficient-de-proportionnalite_P1"
+        ],
+        "P2": [
+          "5e_vitesse-moyenne-et-durees_P1"
+        ],
+        "P4": [
+          "5e_vitesse-moyenne-et-durees_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r13"
+      ],
+      "beyondProgramme": {
+        "points": [
+          "P3",
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "Durations and clock times, and converting hours-and-minutes to decimal hours. They are absent from the whole 2026 cycle 4 text (no « durée », « horaire », « heure », « minute »); they are 6e objectives of the 2025 cycle 3 programme (C3:1302–1304: items 6e.m3.r21 « Effectuer des calculs sur des horaires et des durées », r22, r23 « Convertir des durées »). The 2008 and 2016 5e texts had them in 5e. R2 rates it common: maths-et-tiques 5e « Convertir les unités de temps », « Utiliser les durées », in the proportionality chapter next to speed; Bordeaux and Reims list them as moved back to cycle 3. Here they serve the official average-speed points P1–P2 (5e.m2.r13 « vitesse moyenne »)."
+      },
+      "status": "coming_soon"
+    },
+    {
+      "code": "proportions-et-pourcentages",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "proportionnalite-et-pourcentages",
+      "order": 52,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Proportions et pourcentages",
+      "description": "L’élève calcule quelle part d’un groupe représente un pourcentage, prend 10 % ou 50 % de tête, puis applique un taux à un prix.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "lire-et-representer-des-donnees",
+        "coefficient-de-proportionnalite"
+      ],
+      "pointsToLearn": [
+        "Prendre mentalement 1 %, 10 % ou 50 % d’un nombre, en lien avec la proportionnalité",
+        "Calculer une proportion et l’exprimer en pourcentage, par exemple 22 personnes sur 40 font 55 %",
+        "Appliquer un pourcentage à une quantité ou à un prix, par exemple une TVA de 20 % ou des intérêts simples de 3 %",
+        "Calculer une part d’un total à partir d’un diagramme circulaire gradué en pourcentages"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_proportions-et-pourcentages_P1"
+        ],
+        "P3": [
+          "5e_proportions-et-pourcentages_P1",
+          "5e_coefficient-de-proportionnalite_P2"
+        ],
+        "P4": [
+          "5e_proportions-et-pourcentages_P3",
+          "5e_lire-et-representer-des-donnees_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r04"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-proportionnalite-et-pourcentages",
+      "sourceTopicId": null,
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "proportionnalite-et-pourcentages",
+      "order": 53,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Proportionnalité et pourcentages",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "proportionnel-ou-pas",
+        "coefficient-de-proportionnalite",
+        "vitesse-moyenne-et-durees",
+        "proportions-et-pourcentages"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Proportionnalité et pourcentages »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_proportionnel-ou-pas_P3",
+          "5e_coefficient-de-proportionnalite_P4",
+          "5e_vitesse-moyenne-et-durees_P4",
+          "5e_proportions-et-pourcentages_P4"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "tester-une-egalite",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "premieres-equations",
+      "order": 54,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Vraie ou fausse ? Tester une égalité",
+      "description": "L’élève remplace la lettre par différents nombres pour décider si une égalité est vraie ou fausse.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "valeur-d-une-expression-avec-puissances",
+        "reduire-une-expression-litterale"
+      ],
+      "pointsToLearn": [
+        "Tester si une égalité qui contient une lettre est vraie ou fausse pour une valeur donnée, en calculant séparément ses deux membres",
+        "Trouver, parmi plusieurs valeurs proposées, celles pour lesquelles une égalité est vraie, par exemple 3x + 2 = 5x − 4",
+        "Contrôler une étape de calcul littéral en testant l’égalité obtenue pour une valeur de la lettre"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_valeur-d-une-expression-avec-puissances_P1"
+        ],
+        "P2": [
+          "5e_tester-une-egalite_P1"
+        ],
+        "P3": [
+          "5e_tester-une-egalite_P1",
+          "5e_reduire-une-expression-litterale_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r35"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "nombre-cache-et-lettre-inconnue",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "premieres-equations",
+      "order": 55,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Le nombre caché : mettre en équation",
+      "description": "L’élève cherche un nombre caché, le désigne par un mot puis par une lettre, et écrit l’égalité qu’il doit vérifier.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "tester-une-egalite"
+      ],
+      "pointsToLearn": [
+        "Désigner par une lettre le nombre cherché dans un problème d’opération à trou, comme … + 7 = 12 ou 4 × … = 26",
+        "Modéliser un problème par une équation du type x + b = c ou ax = c",
+        "Vérifier si un nombre est solution d’une équation en testant l’égalité"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_nombre-cache-et-lettre-inconnue_P1"
+        ],
+        "P3": [
+          "5e_nombre-cache-et-lettre-inconnue_P2",
+          "5e_tester-une-egalite_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r41"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "resoudre-par-operation-inverse",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "premieres-equations",
+      "order": 56,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Résoudre x + b = c et ax = c",
+      "description": "L’élève défait une opération par l’opération inverse, sur une balance ou un schéma en barres, pour trouver la solution.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "ecritures-d-une-fraction",
+        "soustraire-des-relatifs",
+        "nombre-cache-et-lettre-inconnue"
+      ],
+      "pointsToLearn": [
+        "Résoudre une équation x + b = c en soustrayant b, avec des nombres décimaux ou relatifs, par exemple x + 7 = 3 donne x = −4",
+        "Résoudre une équation ax = c en divisant c par a, la solution pouvant être une fraction, par exemple 3x = 7 donne x = 7/3",
+        "Résoudre une équation x ÷ a = c et les cas particuliers 2x = 0 et x ÷ 2 = 0, puis vérifier chaque solution"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_nombre-cache-et-lettre-inconnue_P2",
+          "5e_soustraire-des-relatifs_P2"
+        ],
+        "P2": [
+          "5e_nombre-cache-et-lettre-inconnue_P2",
+          "5e_ecritures-d-une-fraction_P1"
+        ],
+        "P3": [
+          "5e_resoudre-par-operation-inverse_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r42"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "problemes-et-equations-simples",
+      "sourceTopicId": "5e.m1",
+      "chapterId": "nombres_calculs",
+      "unitId": "premieres-equations",
+      "order": 57,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Résoudre un problème avec une équation",
+      "description": "L’élève choisit l’inconnue d’un problème, écrit l’équation, la résout et répond par une phrase.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "ecritures-d-une-fraction",
+        "soustraire-des-relatifs",
+        "tester-une-egalite",
+        "nombre-cache-et-lettre-inconnue",
+        "resoudre-par-operation-inverse"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème en choisissant l’inconnue, en écrivant une équation x + b = c ou ax = c, en la résolvant et en répondant par une phrase",
+        "Contrôler la solution trouvée en la remplaçant dans l’énoncé du problème"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_nombre-cache-et-lettre-inconnue_P2",
+          "5e_resoudre-par-operation-inverse_P2"
+        ],
+        "P2": [
+          "5e_problemes-et-equations-simples_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m1.r41",
+        "5e.m1.r42"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-premieres-equations",
+      "sourceTopicId": null,
+      "chapterId": "nombres_calculs",
+      "unitId": "premieres-equations",
+      "order": 58,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Premières équations",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "tester-une-egalite",
+        "nombre-cache-et-lettre-inconnue",
+        "resoudre-par-operation-inverse",
+        "problemes-et-equations-simples"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Premières équations »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_tester-une-egalite_P3",
+          "5e_nombre-cache-et-lettre-inconnue_P3",
+          "5e_resoudre-par-operation-inverse_P3",
+          "5e_problemes-et-equations-simples_P2"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "en-fonction-de",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "grandeurs-en-fonction",
+      "order": 59,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Une grandeur en fonction d’une autre",
+      "description": "L’élève fait varier une grandeur, regarde comment une autre change, et range les couples obtenus dans un tableau de valeurs.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "proportionnel-ou-pas"
+      ],
+      "pointsToLearn": [
+        "Exprimer avec la tournure « … en fonction de … » la dépendance entre deux grandeurs, par exemple le prix à payer en fonction de la masse achetée",
+        "Lire et interpréter un tableau de valeurs : quelle valeur de l’une correspond à quelle valeur de l’autre",
+        "Produire un tableau de valeurs à partir de mesures ou de calculs répétés"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_en-fonction-de_P1"
+        ],
+        "P3": [
+          "5e_en-fonction-de_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r16",
+        "5e.m2.r17"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "de-la-formule-au-tableau",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "grandeurs-en-fonction",
+      "order": 60,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "D’une formule à un tableau de valeurs",
+      "description": "L’élève écrit la formule qui relie deux grandeurs, par exemple l’aire d’un carré et son côté, puis remplit un tableau de valeurs avec elle.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "motifs-et-formules",
+        "valeur-d-une-expression-avec-puissances",
+        "en-fonction-de"
+      ],
+      "pointsToLearn": [
+        "Produire une formule simple qui exprime une grandeur en fonction d’une autre, par exemple A = c² pour l’aire d’un carré de côté c ou P = 2,5 × m pour un prix de 2,5 €/kg",
+        "Construire un tableau de valeurs à partir d’une formule, en calculant une grandeur pour plusieurs valeurs de l’autre",
+        "Interpréter un tableau de valeurs issu d’une formule, par exemple repérer si la grandeur double quand l’autre double"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_motifs-et-formules_P3",
+          "5e_en-fonction-de_P1"
+        ],
+        "P2": [
+          "5e_de-la-formule-au-tableau_P1",
+          "5e_valeur-d-une-expression-avec-puissances_P1"
+        ],
+        "P3": [
+          "5e_de-la-formule-au-tableau_P2",
+          "5e_en-fonction-de_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r21",
+        "5e.m2.r20"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "reperer-et-placer-des-points",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "grandeurs-en-fonction",
+      "order": 61,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Se repérer dans le plan et placer des points",
+      "description": "L’élève lit et place des points dans un repère, y compris avec des coordonnées négatives, puis dessine les points d’un tableau de valeurs.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "decouvrir-les-nombres-relatifs",
+        "en-fonction-de"
+      ],
+      "pointsToLearn": [
+        "Lire les coordonnées d’un point dans un repère orthogonal, en nommant l’origine, l’axe des abscisses et l’axe des ordonnées",
+        "Placer un point de coordonnées données, positives ou négatives, dans un repère orthogonal",
+        "Placer dans un repère orthogonal donné les points qui correspondent à un tableau de valeurs, en choisissant quelle grandeur va sur quel axe"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_decouvrir-les-nombres-relatifs_P2"
+        ],
+        "P2": [
+          "5e_reperer-et-placer-des-points_P1"
+        ],
+        "P3": [
+          "5e_reperer-et-placer-des-points_P2",
+          "5e_en-fonction-de_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r01",
+        "5e.m2.r18"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "lire-un-graphique-cartesien",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "grandeurs-en-fonction",
+      "order": 62,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Lire et interpréter un graphique",
+      "description": "L’élève raconte un trajet à partir de sa courbe distance-temps et lit des valeurs dans les deux sens.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "lire-et-representer-des-donnees",
+        "reperer-et-placer-des-points"
+      ],
+      "pointsToLearn": [
+        "Lire sur un graphique cartésien la valeur d’une grandeur qui correspond à une valeur donnée de l’autre, et inversement",
+        "Interpréter une courbe qui représente un trajet (distance en fonction du temps) : arrêts, allers, retours, parcours plus ou moins rapides",
+        "Lire et interpréter un nuage de points, sans relier des points qui représentent des données séparées"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_reperer-et-placer-des-points_P1"
+        ],
+        "P2": [
+          "5e_lire-un-graphique-cartesien_P1"
+        ],
+        "P3": [
+          "5e_lire-un-graphique-cartesien_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r19"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "reconnaitre-la-proportionnalite-sur-un-graphique",
+      "sourceTopicId": "5e.m2",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "grandeurs-en-fonction",
+      "order": 63,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Proportionnalité et graphique",
+      "description": "L’élève place les points de plusieurs tableaux et découvre que la proportionnalité se voit : des points alignés avec l’origine.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "proportionnel-ou-pas",
+        "coefficient-de-proportionnalite",
+        "reperer-et-placer-des-points",
+        "lire-un-graphique-cartesien"
+      ],
+      "pointsToLearn": [
+        "Représenter une situation de proportionnalité par un graphique à partir de son tableau",
+        "Reconnaître qu’une situation est de proportionnalité quand les points qui la représentent sont alignés avec l’origine du repère",
+        "Reconnaître si un nuage de points est ou n’est pas associé à une situation de proportionnalité entre données discrètes",
+        "Déterminer une valeur manquante d’une situation de proportionnalité à partir de son graphique"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_reperer-et-placer-des-points_P3",
+          "5e_coefficient-de-proportionnalite_P2"
+        ],
+        "P2": [
+          "5e_reconnaitre-la-proportionnalite-sur-un-graphique_P1"
+        ],
+        "P3": [
+          "5e_reconnaitre-la-proportionnalite-sur-un-graphique_P2"
+        ],
+        "P4": [
+          "5e_reconnaitre-la-proportionnalite-sur-un-graphique_P2",
+          "5e_lire-un-graphique-cartesien_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m2.r22",
+        "5e.m2.r14",
+        "5e.m2.r15"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-grandeurs-en-fonction",
+      "sourceTopicId": null,
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "unitId": "grandeurs-en-fonction",
+      "order": 64,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Une grandeur en fonction d’une autre",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "en-fonction-de",
+        "de-la-formule-au-tableau",
+        "reperer-et-placer-des-points",
+        "lire-un-graphique-cartesien",
+        "reconnaitre-la-proportionnalite-sur-un-graphique"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Une grandeur en fonction d’une autre »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_en-fonction-de_P3",
+          "5e_de-la-formule-au-tableau_P3",
+          "5e_reperer-et-placer-des-points_P3",
+          "5e_lire-un-graphique-cartesien_P3",
+          "5e_reconnaitre-la-proportionnalite-sur-un-graphique_P4"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "vues-d-empilements-de-cubes",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-et-volumes",
+      "order": 65,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Vues d’un empilement de cubes",
+      "description": "L’élève tourne autour d’un empilement de cubes, associe chaque vue à son point de vue et compte les cubes, même ceux qu’on ne voit pas.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Reconnaître la vue de dessus, de dessous, de face ou de côté d’un empilement de cubes",
+        "Dénombrer les cubes d’un empilement, y compris les cubes cachés, à partir d’une représentation ou de ses vues"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_vues-d-empilements-de-cubes_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r04"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "perspective-cavaliere",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-et-volumes",
+      "order": 66,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "La perspective cavalière",
+      "description": "L’élève reconnaît un pavé ou un cube dessiné en perspective cavalière, puis dessine un prisme droit et un cylindre.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "vues-d-empilements-de-cubes"
+      ],
+      "pointsToLearn": [
+        "Reconnaître un cube ou un pavé droit représenté en perspective cavalière, et y repérer les arêtes de même longueur, les angles droits et les faces parallèles",
+        "Représenter en perspective cavalière, à main levée ou aux instruments, un pavé droit, un cube, un prisme droit et un cylindre de révolution",
+        "Mettre en relation plusieurs représentations en perspective cavalière d’un même solide vu sous différents angles"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_perspective-cavaliere_P1"
+        ],
+        "P3": [
+          "5e_perspective-cavaliere_P1",
+          "5e_vues-d-empilements-de-cubes_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r05"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "patrons-de-solides-droits",
+      "sourceTopicId": "5e.m4",
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-et-volumes",
+      "order": 67,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Patrons du pavé, du prisme et du cylindre",
+      "description": "L’élève déplie des solides, associe chaque patron à sa perspective et reporte les longueurs sur les bonnes arêtes.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "perspective-cavaliere"
+      ],
+      "pointsToLearn": [
+        "Reconnaître un patron d’un cube parmi plusieurs assemblages de six carrés",
+        "Associer une perspective cavalière et un patron d’un pavé, d’un prisme droit ou d’un cylindre de révolution, en reportant les longueurs données sur les bonnes arêtes",
+        "Construire le patron d’un prisme droit dont la base est un triangle ou un parallélogramme de dimensions données",
+        "Calculer la longueur du rectangle d’un patron de cylindre, égale au périmètre du disque de base"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_patrons-de-solides-droits_P1",
+          "5e_perspective-cavaliere_P1"
+        ],
+        "P3": [
+          "5e_patrons-de-solides-droits_P2"
+        ],
+        "P4": [
+          "5e_patrons-de-solides-droits_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m4.r06"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "volume-du-pave-et-du-prisme",
+      "sourceTopicId": "5e.m3",
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-et-volumes",
+      "order": 68,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Volume du cube, du pavé et du prisme droit",
+      "description": "L’élève remplit des boîtes de petits cubes, en déduit la formule du volume du pavé, puis celle du prisme droit.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "hauteurs-et-aire-d-un-triangle",
+        "carre-et-cube-d-un-nombre",
+        "vues-d-empilements-de-cubes"
+      ],
+      "pointsToLearn": [
+        "Calculer en cm³ le volume d’un empilement en dénombrant ses cubes d’un centimètre d’arête",
+        "Calculer le volume d’un pavé droit (longueur × largeur × hauteur) et d’un cube (c³)",
+        "Calculer le volume d’un prisme droit en multipliant l’aire de sa base par sa hauteur, un pavé droit étant un prisme particulier"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_vues-d-empilements-de-cubes_P2"
+        ],
+        "P2": [
+          "5e_volume-du-pave-et-du-prisme_P1",
+          "5e_carre-et-cube-d-un-nombre_P1"
+        ],
+        "P3": [
+          "5e_volume-du-pave-et-du-prisme_P2",
+          "5e_hauteurs-et-aire-d-un-triangle_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m3.r01",
+        "5e.m4.r04"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "litres-et-centimetres-cubes",
+      "sourceTopicId": "5e.m3",
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-et-volumes",
+      "order": 69,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Litres et centimètres cubes",
+      "description": "L’élève verse de l’eau d’un récipient à l’autre pour relier les unités de volume et les unités de capacité.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "carre-et-cube-d-un-nombre",
+        "volume-du-pave-et-du-prisme"
+      ],
+      "pointsToLearn": [
+        "Convertir un volume d’une unité dans une autre (m³, dm³, cm³, mm³), en multipliant par 1 000 d’une unité à la suivante",
+        "Convertir une capacité d’une unité dans une autre (L, dL, cL, mL)",
+        "Passer d’un volume à une capacité avec 1 L = 1 dm³ et 1 mL = 1 cm³, par exemple pour la contenance d’une boîte en forme de pavé"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_carre-et-cube-d-un-nombre_P3"
+        ],
+        "P3": [
+          "5e_litres-et-centimetres-cubes_P1",
+          "5e_litres-et-centimetres-cubes_P2",
+          "5e_volume-du-pave-et-du-prisme_P2"
+        ]
+      },
+      "programmeItems": [
+        "5e.m3.r03"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "disque-et-cylindre",
+      "sourceTopicId": "5e.m3",
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-et-volumes",
+      "order": 70,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Aire du disque et volume du cylindre",
+      "description": "L’élève découpe un disque en parts qu’il réarrange en presque-parallélogramme pour trouver son aire, puis empile des disques pour obtenir le volume d’un cylindre.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "aire-du-parallelogramme",
+        "carre-et-cube-d-un-nombre",
+        "volume-du-pave-et-du-prisme",
+        "litres-et-centimetres-cubes"
+      ],
+      "pointsToLearn": [
+        "Calculer l’aire d’un disque de rayon r par la formule π × r², illustrée en réarrangeant ses parts en un presque-parallélogramme de base π × r et de hauteur r",
+        "Calculer le volume d’un cylindre de révolution en multipliant l’aire de son disque de base par sa hauteur, comme pour un prisme droit",
+        "Résoudre un problème de contenance d’un récipient cylindrique, en donnant une valeur exacte en fonction de π, une valeur approchée et une capacité en litres"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_carre-et-cube-d-un-nombre_P2",
+          "5e_aire-du-parallelogramme_P1"
+        ],
+        "P2": [
+          "5e_disque-et-cylindre_P1",
+          "5e_volume-du-pave-et-du-prisme_P3"
+        ],
+        "P3": [
+          "5e_disque-et-cylindre_P2",
+          "5e_litres-et-centimetres-cubes_P3"
+        ]
+      },
+      "programmeItems": [
+        "5e.m3.r02"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-solides-et-volumes",
+      "sourceTopicId": null,
+      "chapterId": "espace_geometrie",
+      "unitId": "solides-et-volumes",
+      "order": 71,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Solides et volumes",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "vues-d-empilements-de-cubes",
+        "perspective-cavaliere",
+        "patrons-de-solides-droits",
+        "volume-du-pave-et-du-prisme",
+        "litres-et-centimetres-cubes",
+        "disque-et-cylindre"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Solides et volumes »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_vues-d-empilements-de-cubes_P2",
+          "5e_perspective-cavaliere_P3",
+          "5e_patrons-de-solides-droits_P4",
+          "5e_volume-du-pave-et-du-prisme_P3",
+          "5e_litres-et-centimetres-cubes_P3",
+          "5e_disque-et-cylindre_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    },
+    {
+      "code": "sequencer-des-instructions",
+      "sourceTopicId": "5e.m5",
+      "chapterId": "algorithmique_programmation",
+      "unitId": "programmer-sequences-et-boucles",
+      "order": 72,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Des instructions dans le bon ordre",
+      "description": "L’élève agence des blocs de déplacement pour faire parcourir un chemin à un lutin et prédit où mène une séquence donnée.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [],
+      "pointsToLearn": [
+        "Agencer des instructions simples (avancer, tourner, dire) dans l’ordre qui réalise une action demandée",
+        "Prévoir le déplacement produit par une séquence d’instructions avant de l’exécuter, et distinguer deux séquences faites des mêmes blocs dans un ordre différent"
+      ],
+      "pointPrerequisites": {
+        "P2": [
+          "5e_sequencer-des-instructions_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m5.r02"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "entrees-et-sorties-d-un-programme",
+      "sourceTopicId": "5e.m5",
+      "chapterId": "algorithmique_programmation",
+      "unitId": "programmer-sequences-et-boucles",
+      "order": 73,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Entrées et sorties d’un programme",
+      "description": "L’élève repère ce qu’un programme demande et ce qu’il affiche, puis le modifie pour qu’il affiche le nombre saisi.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "sequencer-des-instructions"
+      ],
+      "pointsToLearn": [
+        "Identifier dans un programme par blocs les entrées (la donnée saisie par l’utilisateur) et les sorties (ce que le programme affiche ou dessine)",
+        "Modifier un programme pour qu’il utilise la réponse saisie, par exemple afficher le nombre saisi à la place de « Bonjour ! »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_sequencer-des-instructions_P1"
+        ],
+        "P2": [
+          "5e_entrees-et-sorties-d-un-programme_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m5.r03",
+        "5e.m5.r01"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "formules-en-blocs",
+      "sourceTopicId": "5e.m5",
+      "chapterId": "algorithmique_programmation",
+      "unitId": "programmer-sequences-et-boucles",
+      "order": 74,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Une formule en blocs",
+      "description": "L’élève emboîte des blocs d’opérations pour écrire une formule, prévoit la valeur affichée, puis la vérifie en exécutant le programme.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "priorites-operatoires",
+        "valeur-d-une-expression-avec-puissances",
+        "entrees-et-sorties-d-un-programme"
+      ],
+      "pointsToLearn": [
+        "Représenter une formule par des blocs d’opérations emboîtés, l’imbrication remplaçant les parenthèses, par exemple (réponse + 10) × 2",
+        "Calculer la valeur d’une formule avec une suite d’instructions par blocs qui lit la donnée saisie",
+        "Prévoir la valeur d’une expression informatique avant l’exécution, par exemple 28 quand 4 est saisi pour (réponse + 10) × 2"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_priorites-operatoires_P4",
+          "5e_entrees-et-sorties-d-un-programme_P1"
+        ],
+        "P2": [
+          "5e_formules-en-blocs_P1"
+        ],
+        "P3": [
+          "5e_formules-en-blocs_P1",
+          "5e_valeur-d-une-expression-avec-puissances_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m5.r04",
+        "5e.m5.r05",
+        "5e.m5.r06"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "boucle-repeter-et-parametres",
+      "sourceTopicId": "5e.m5",
+      "chapterId": "algorithmique_programmation",
+      "unitId": "programmer-sequences-et-boucles",
+      "order": 75,
+      "kind": "lesson",
+      "decompositionType": "editorial_lesson",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Répéter n fois : la boucle",
+      "description": "L’élève remplace une longue suite de blocs identiques par une boucle, puis change les paramètres d’un programme pour qu’il trace une autre figure.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "sequencer-des-instructions"
+      ],
+      "pointsToLearn": [
+        "Répéter une séquence d’instructions un nombre précis de fois en la plaçant dans une boucle « répéter n fois »",
+        "Remplacer une suite de blocs répétés par une boucle qui produit le même résultat, par exemple un motif tracé dix fois",
+        "Analyser ce que fait un programme simple donné et modifier ses paramètres pour atteindre un nouvel objectif, par exemple faire tracer un carré à un programme qui trace un rectangle"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_sequencer-des-instructions_P2"
+        ],
+        "P2": [
+          "5e_boucle-repeter-et-parametres_P1"
+        ],
+        "P3": [
+          "5e_boucle-repeter-et-parametres_P1"
+        ]
+      },
+      "programmeItems": [
+        "5e.m5.r08",
+        "5e.m5.r07"
+      ],
+      "status": "coming_soon"
+    },
+    {
+      "code": "bilan-programmer-sequences-et-boucles",
+      "sourceTopicId": null,
+      "chapterId": "algorithmique_programmation",
+      "unitId": "programmer-sequences-et-boucles",
+      "order": 76,
+      "kind": "synthesis",
+      "decompositionType": "editorial_synthesis",
+      "decisionStatus": "draft",
+      "titleSource": "editorial",
+      "title": "Bilan — Programmer : séquences, formules, boucles",
+      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
+      "prerequisites": [],
+      "prerequisiteLessonCodes": [
+        "sequencer-des-instructions",
+        "entrees-et-sorties-d-un-programme",
+        "formules-en-blocs",
+        "boucle-repeter-et-parametres"
+      ],
+      "pointsToLearn": [
+        "Résoudre un problème qui mobilise les capacités de l’unité « Programmer : séquences, formules, boucles »"
+      ],
+      "pointPrerequisites": {
+        "P1": [
+          "5e_sequencer-des-instructions_P2",
+          "5e_entrees-et-sorties-d-un-programme_P2",
+          "5e_formules-en-blocs_P3",
+          "5e_boucle-repeter-et-parametres_P3"
+        ]
+      },
+      "programmeItems": [],
+      "status": "coming_soon"
+    }
+  ]
 }

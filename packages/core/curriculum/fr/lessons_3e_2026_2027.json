@@ -301,7 +301,8 @@
       "pointsToLearn": [
         "Développer un produit (a + b)(a − b) et reconnaître le résultat a² − b²",
         "Reconnaître une expression de la forme a² − b² et identifier a et b",
-        "Factoriser une expression de la forme a² − b², par exemple x² − 64 ou 4x² − 49"
+        "Factoriser une expression de la forme a² − b², par exemple x² − 64 ou 4x² − 49",
+        "Développer et factoriser avec les égalités (a + b)² = a² + 2ab + b² et (a − b)² = a² − 2ab + b², par exemple (x + 3)² = x² + 6x + 9 et 4x² − 12x + 9 = (2x − 3)²"
       ],
       "pointPrerequisites": {
         "P1": [
@@ -310,12 +311,24 @@
         "P3": [
           "3e_difference-de-deux-carres_P1",
           "3e_difference-de-deux-carres_P2"
+        ],
+        "P4": [
+          "3e_difference-de-deux-carres_P1",
+          "3e_double-distributivite_P1"
         ]
       },
       "programmeItems": [
         "3e.m1.r12"
       ],
-      "status": "coming_soon"
+      "status": "coming_soon",
+      "beyondProgramme": {
+        "points": [
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P4 (the identities (a + b)² and (a − b)², to expand and to factorise) goes beyond the 2020 3e text, which names only a² − b² (« Il factorise une expression du type a² − b² et développe des expression du type (a + b)(a − b) », attendus_3e.txt l. 80; « Factorisation de a² − b² », programme_c4_2020.txt l. 7135, 7162). It returns in the 2026 programme, 3e from 2028-2029 (« Manipuler les trois identités remarquables pour développer et factoriser », programme_maths_c4_2026.txt l. 693–696; horizon 3e.m1.x1). R3 (3e table): « very common » in teachers’ and lycées’ documents — site2wouf 3e progression (July 2026), maths-et-tiques 3e « Factoriser en utilisant les identités remarquables », the collège → lycée liaison booklets of Houilles, Sceaux, Saint-Germain-en-Laye and Morangis; the académie de Bordeaux (2026) tells seconde teachers that incoming pupils have not seen them."
+      }
     },
     {
       "code": "prouver-avec-le-calcul-litteral",
@@ -379,7 +392,7 @@
         "P1": [
           "3e_oppose-d-une-expression_P3",
           "3e_double-distributivite_P4",
-          "3e_difference-de-deux-carres_P3",
+          "3e_difference-de-deux-carres_P4",
           "3e_prouver-avec-le-calcul-litteral_P4"
         ]
       },
@@ -473,7 +486,8 @@
       "pointsToLearn": [
         "Vérifier que les points sont alignés dans le même ordre sur les deux droites sécantes",
         "Comparer deux rapports de longueurs pour démontrer que deux droites sont parallèles",
-        "Rédiger une démonstration de parallélisme qui cite la réciproque du théorème de Thalès"
+        "Rédiger une démonstration de parallélisme qui cite la réciproque du théorème de Thalès",
+        "Démontrer que deux droites ne sont pas parallèles quand les deux rapports de longueurs sont différents, en citant la contraposée du théorème de Thalès"
       ],
       "pointPrerequisites": {
         "P2": [
@@ -482,12 +496,23 @@
         ],
         "P3": [
           "3e_reciproque-de-thales_P2"
+        ],
+        "P4": [
+          "3e_reciproque-de-thales_P2"
         ]
       },
       "programmeItems": [
         "3e.m4.r05"
       ],
-      "status": "coming_soon"
+      "status": "coming_soon",
+      "beyondProgramme": {
+        "points": [
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P4 (proving that two lines are NOT parallel: the contrapositive of Thalès) goes beyond the 2020 3e text, which names only « Le théorème de Thalès et sa réciproque » (programme_c4_2020.txt l. 7357; reperes_c4_col3e.txt l. 134–135; no « contraposée » in any 2020 file). It returns in the 2026 programme, 3e from 2028-2029 (« Connaitre et appliquer le théorème de Thalès, sa réciproque, sa contraposée », programme_maths_c4_2026.txt l. 932). R3 (3e table): « common » — maths-et-tiques 3e « Démontrer que deux droites ne sont pas parallèles (Thalès) », iParcours 3e G1 « Déterminer si des droites sont parallèles ou non »."
+      }
     },
     {
       "code": "vers-le-brevet-thales-et-triangles-semblables",
@@ -514,7 +539,7 @@
         "P1": [
           "3e_triangles-semblables_P4",
           "3e_thales-configuration-papillon_P3",
-          "3e_reciproque-de-thales_P3"
+          "3e_reciproque-de-thales_P4"
         ]
       },
       "programmeItems": [],
@@ -859,7 +884,8 @@
       "pointsToLearn": [
         "Simplifier un quotient de produits d’un même facteur en comptant les facteurs qui restent au numérateur ou au dénominateur",
         "Interpréter a⁻ⁿ comme l’inverse de aⁿ",
-        "Écrire un produit ou un quotient de puissances d’un même nombre sous la forme d’une seule puissance en revenant à la définition"
+        "Écrire un produit ou un quotient de puissances d’un même nombre sous la forme d’une seule puissance en revenant à la définition",
+        "Utiliser les règles aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ et (aᵐ)ⁿ = aᵐⁿ pour écrire un produit, un quotient ou une puissance d’une puissance d’un même nombre sous la forme d’une seule puissance, par exemple 10⁵ × 10⁻³ = 10²"
       ],
       "pointPrerequisites": {
         "P2": [
@@ -868,12 +894,23 @@
         "P3": [
           "3e_puissances-d-exposant-negatif_P1",
           "3e_puissances-d-exposant-negatif_P2"
+        ],
+        "P4": [
+          "3e_puissances-d-exposant-negatif_P3"
         ]
       },
       "programmeItems": [
         "3e.m1.r02"
       ],
-      "status": "coming_soon"
+      "status": "coming_soon",
+      "beyondProgramme": {
+        "points": [
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P4 (the rules for products, quotients and powers of powers of a same number) goes beyond the 2020 3e text, which excludes them explicitly: « La connaissance des formules générales sur les produits ou quotients de puissances n’est pas un attendu du programme : la mise en œuvre des calculs sur les puissances découle de leur définition » (reperes_c4_col3e.txt l. 12–15; programme_c4_2020.txt l. 7111–7112) — P3 stays the official way, « en revenant à la définition ». It returns in the 2026 programme, 3e from 2028-2029 (« Multiplier et diviser des puissances », programme_maths_c4_2026.txt l. 646; horizon 3e.m1.x4). R3 (3e table): « common » — the Morangis collège → lycée liaison sheet (« Écrire chaque nombre sous la forme aᵖ »), maths-et-tiques 3e « Effectuer des calculs de puissances (1), (2) »."
+      }
     },
     {
       "code": "notation-scientifique-en-probleme",
@@ -965,7 +1002,7 @@
       ],
       "pointPrerequisites": {
         "P1": [
-          "3e_puissances-d-exposant-negatif_P3",
+          "3e_puissances-d-exposant-negatif_P4",
           "3e_notation-scientifique-en-probleme_P3",
           "3e_racine-carree-en-probleme_P3"
         ]
@@ -1177,7 +1214,8 @@
       "pointsToLearn": [
         "Reconnaître une fonction affine à son expression f(x) = ax + b",
         "Représenter graphiquement une fonction affine par une droite tracée à partir de deux points",
-        "Déterminer le signe du coefficient directeur et de l’ordonnée à l’origine à partir de l’allure de la droite"
+        "Déterminer le signe du coefficient directeur et de l’ordonnée à l’origine à partir de l’allure de la droite",
+        "Déterminer par le calcul l’expression d’une fonction affine connaissant deux nombres et leurs images, par exemple f(1) = 5 et f(3) = 11 donnent f(x) = 3x + 2"
       ],
       "pointPrerequisites": {
         "P1": [
@@ -1189,13 +1227,25 @@
         ],
         "P3": [
           "3e_fonction-affine_P2"
+        ],
+        "P4": [
+          "3e_fonction-affine_P1",
+          "3e_fonction-affine_P2"
         ]
       },
       "programmeItems": [
         "3e.m2.r16",
         "3e.m2.r17"
       ],
-      "status": "coming_soon"
+      "status": "coming_soon",
+      "beyondProgramme": {
+        "points": [
+          "P4"
+        ],
+        "decidedBy": "owner",
+        "decidedOn": "2026-11-30",
+        "note": "P4 (finding f(x) = ax + b by calculation from two numbers and their images) goes beyond the 2020 3e text, which asks only to read the signs of the coefficients on the line (« il détermine le signe du coefficient directeur et de l’ordonnée à l’origine », attendus_3e.txt l. 213–214; here P3). The 2026 programme, 3e from 2028-2029, has only « Déterminer graphiquement les coefficients d’une fonction affine » (programme_maths_c4_2026.txt l. 1194): the calculation stays beyond after 2028 too; it was in the 2008 3e text (l. 2179–2180). R3 (3e table): « common » — maths-et-tiques 3e « Déterminer une fonction affine par 2 nombres et leurs images », iParcours 3e (2022) D2 « Déterminer une fonction linéaire ou affine par le calcul »."
+      }
     },
     {
       "code": "pourcentage-d-evolution",
@@ -1295,7 +1345,7 @@
       "pointPrerequisites": {
         "P1": [
           "3e_fonction-lineaire_P4",
-          "3e_fonction-affine_P3",
+          "3e_fonction-affine_P4",
           "3e_pourcentage-d-evolution_P3",
           "3e_modeliser-avec-une-fonction_P3"
         ]

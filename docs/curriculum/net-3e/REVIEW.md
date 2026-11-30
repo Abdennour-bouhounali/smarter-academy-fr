@@ -9,9 +9,9 @@ textbook, no website, no memory of a textbook's chapters.
 
 | File | What it holds |
 |---|---|
-| `packages/core/curriculum/fr/net/official_programme_college.json` | the programme items: 55 items taught in 3e in 2026-2027 and 53 « stub » items of 4e / 5e / 6e that a 3e item needs (a stub has no lesson until its grade is written) |
+| `packages/core/curriculum/fr/net/official_programme_college.json` | the programme items: 55 items taught in 3e in 2026-2027; the items of 4e, 5e and 6e that a 3e item needs were « stubs » until their grades went live (4e, then 5e and 6e, 2026-11-30) |
 | `packages/core/curriculum/fr/net/horizon_2028.json` | the 19 « horizon 2028 » items (what the 2026 programme adds to 3e), with their 21 links and their `attachesTo` — NOT loaded by the resolver |
-| `packages/core/curriculum/fr/net/learning_net_college.json` | 17 threads and 113 live links (`requires` / `extends` / `consolidates`), every one weighted `core` or `support` |
+| `packages/core/curriculum/fr/net/learning_net_college.json` | the threads and the live links (`requires` / `extends` / `consolidates`): 115 into 3e items since 2026-11-30 (113 before), every one weighted `core` or `support` |
 | `packages/core/curriculum/fr/units_3e_2026_2027.json` | 13 teaching units, in the platform's year order |
 | `packages/core/curriculum/fr/lessons_3e_2026_2027.json` | 60 lessons: 47 lessons of discovery + 13 « Vers le brevet » syntheses |
 | `packages/core/curriculum/fr/programme_3e_2026_2027.json` | one official topic per thème (the segments `3e.m1`…`3e.m5`), what each lesson's `sourceTopicId` names |
@@ -52,7 +52,7 @@ fractions » moves to unit 4. **Beyond the programme**: the 2020 3e text names n
 |---|---|---|---|---|
 | 5 | L’opposé d’une expression et les parenthèses `oppose-d-une-expression` | P1 Écrire l’opposé d’une expression littérale en changeant le signe de chacun de ses termes<br>P2 Supprimer des parenthèses précédées d’un signe moins, puis réduire l’expression obtenue<br>P3 Développer et réduire un produit k(a + b) quand le facteur k est négatif | 3e.m1.r09 (attendus 3e p. 3) | tabsit-hadhf-aqwas (3AM, partial)<br>nashr-jabri-3am (3AM, partial) |
 | 6 | Développer un produit de deux sommes `double-distributivite` | P1 Développer un produit (a + b)(c + d) en multipliant chaque terme du premier facteur par chaque terme du second<br>P2 Démontrer l’égalité (a + b)(c + d) = ac + ad + bc + bd en appliquant deux fois la distributivité simple<br>P3 Développer et réduire une expression qui mêle produits de sommes, signes moins et termes isolés<br>P4 Contrôler un développement en remplaçant la lettre par une valeur | 3e.m1.r10 (repères p. 5)<br>3e.m1.r11 (attendus 3e p. 3) | nashr-jabri-3am (3AM, same-maths-other-method)<br>nashr-tabsit (4AM, partial) |
-| 7 | Factoriser une différence de deux carrés `difference-de-deux-carres` | P1 Développer un produit (a + b)(a − b) et reconnaître le résultat a² − b²<br>P2 Reconnaître une expression de la forme a² − b² et identifier a et b<br>P3 Factoriser une expression de la forme a² − b², par exemple x² − 64 ou 4x² − 49 | 3e.m1.r12 (attendus 3e p. 3) | mutatabiqat-shahira (4AM, partial)<br>tahlil-ibara (4AM, partial) |
+| 7 | Factoriser une différence de deux carrés `difference-de-deux-carres` | P1 Développer un produit (a + b)(a − b) et reconnaître le résultat a² − b²<br>P2 Reconnaître une expression de la forme a² − b² et identifier a et b<br>P3 Factoriser une expression de la forme a² − b², par exemple x² − 64 ou 4x² − 49<br>P4 Développer et factoriser avec les égalités (a + b)² = a² + 2ab + b² et (a − b)² = a² − 2ab + b², par exemple (x + 3)² = x² + 6x + 9 et 4x² − 12x + 9 = (2x − 3)² **[beyond the programme, 2026-11-30 — section (f)]** | 3e.m1.r12 (attendus 3e p. 3) | mutatabiqat-shahira (4AM, partial)<br>tahlil-ibara (4AM, partial) |
 | 8 | Prouver avec des lettres : programmes de calcul `prouver-avec-le-calcul-litteral` | P1 Traduire un programme de calcul par une expression littérale<br>P2 Prouver que deux programmes de calcul donnent toujours le même résultat en développant et en réduisant<br>P3 Réfuter une affirmation générale par un contre-exemple numérique<br>P4 Prouver une propriété générale des nombres entiers, par exemple sur la somme d’entiers consécutifs, en les écrivant avec une lettre | 3e.m1.r08 (repères p. 5) | qawaid-niqash-mithal-mudad (3AM, partial)<br>qimat-ibara-harfiya (3AM, partial)<br>khawass-qawasim (4AM, partial, **v2 ready**) |
 | 9 | *Vers le brevet — Développer et factoriser* `vers-le-brevet-developper-et-factoriser` | P1 Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Développer et factoriser » | — | — |
 
@@ -62,7 +62,7 @@ fractions » moves to unit 4. **Beyond the programme**: the 2020 3e text names n
 |---|---|---|---|---|
 | 10 | Reconnaître des triangles semblables `triangles-semblables` | P1 Reconnaître deux triangles semblables par la proportionnalité des longueurs de leurs côtés<br>P2 Reconnaître deux triangles semblables par l’égalité de leurs angles<br>P3 Associer les sommets et les côtés homologues de deux triangles semblables<br>P4 Calculer une longueur inconnue à l’aide du rapport entre deux triangles semblables | 3e.m4.r04 (attendus 3e p. 8)<br>3e.m2.r09 (attendus 3e p. 5) | none |
 | 11 | Thalès dans le papillon `thales-configuration-papillon` | P1 Reconnaître une configuration de Thalès en papillon et écrire l’égalité des trois rapports<br>P2 Choisir l’ordre des longueurs dans les rapports selon la configuration, emboîtée ou en papillon<br>P3 Calculer une longueur dans une configuration de Thalès en papillon | 3e.m4.r05 (repères p. 11)<br>3e.m2.r09 (attendus 3e p. 5) | talis-hisab-atwal (4AM, partial) |
-| 12 | Prouver que deux droites sont parallèles `reciproque-de-thales` | P1 Vérifier que les points sont alignés dans le même ordre sur les deux droites sécantes<br>P2 Comparer deux rapports de longueurs pour démontrer que deux droites sont parallèles<br>P3 Rédiger une démonstration de parallélisme qui cite la réciproque du théorème de Thalès | 3e.m4.r05 (repères p. 11) | aksiya-talis (4AM, partial) |
+| 12 | Prouver que deux droites sont parallèles `reciproque-de-thales` | P1 Vérifier que les points sont alignés dans le même ordre sur les deux droites sécantes<br>P2 Comparer deux rapports de longueurs pour démontrer que deux droites sont parallèles<br>P3 Rédiger une démonstration de parallélisme qui cite la réciproque du théorème de Thalès<br>P4 Démontrer que deux droites ne sont pas parallèles quand les deux rapports de longueurs sont différents, en citant la contraposée du théorème de Thalès **[beyond the programme, 2026-11-30 — section (f)]** | 3e.m4.r05 (repères p. 11) | aksiya-talis (4AM, partial) |
 | 13 | *Vers le brevet — Thalès et triangles semblables* `vers-le-brevet-thales-et-triangles-semblables` | P1 Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Thalès et triangles semblables » | — | — |
 
 ### Unit 4 — Résoudre des équations (Nombres et calculs)
@@ -88,7 +88,7 @@ fractions » moves to unit 4. **Beyond the programme**: the 2020 3e text names n
 
 | # | Lesson | Learning points | Official items | Algerian platform |
 |---|---|---|---|---|
-| 23 | Les puissances d’exposant négatif `puissances-d-exposant-negatif` | P1 Simplifier un quotient de produits d’un même facteur en comptant les facteurs qui restent au numérateur ou au dénominateur<br>P2 Interpréter a⁻ⁿ comme l’inverse de aⁿ<br>P3 Écrire un produit ou un quotient de puissances d’un même nombre sous la forme d’une seule puissance en revenant à la définition | 3e.m1.r02 (repères p. 4) | quwat-adad-nisbi (3AM, partial) |
+| 23 | Les puissances d’exposant négatif `puissances-d-exposant-negatif` | P1 Simplifier un quotient de produits d’un même facteur en comptant les facteurs qui restent au numérateur ou au dénominateur<br>P2 Interpréter a⁻ⁿ comme l’inverse de aⁿ<br>P3 Écrire un produit ou un quotient de puissances d’un même nombre sous la forme d’une seule puissance en revenant à la définition<br>P4 Utiliser les règles aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ et (aᵐ)ⁿ = aᵐⁿ pour écrire un produit, un quotient ou une puissance d’une puissance d’un même nombre sous la forme d’une seule puissance, par exemple 10⁵ × 10⁻³ = 10² **[beyond the programme, 2026-11-30 — section (f)]** | 3e.m1.r02 (repères p. 4) | quwat-adad-nisbi (3AM, partial) |
 | 24 | Très grand, très petit : la notation scientifique `notation-scientifique-en-probleme` | P1 Écrire un nombre en notation scientifique à partir de son écriture décimale ou d’un résultat de calcul<br>P2 Calculer un produit ou un quotient de nombres en notation scientifique<br>P3 Résoudre un problème sur de très grandes ou de très petites quantités en donnant un ordre de grandeur du résultat | 3e.m1.r03 (attendus 3e p. 2) | kitaba-ilmiya-rutba (3AM, partial)<br>qawaid-quwa-ashara (3AM, partial) |
 | 25 | Utiliser la racine carrée pour calculer une longueur `racine-carree-en-probleme` | P1 Donner la valeur exacte √a puis une valeur approchée de la longueur du côté d’un carré d’aire a<br>P2 Calculer une longueur avec le théorème de Pythagore et la racine carrée<br>P3 Choisir entre valeur exacte et valeur approchée, et arrondir à la précision demandée | 3e.m1.r04 (attendus 3e p. 2) | khassiyat-fitaghuras (3AM, partial) |
 | 26 | *Vers le brevet — Puissances et racine carrée* `vers-le-brevet-puissances-et-racines` | P1 Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Puissances et racine carrée » | — | — |
@@ -107,7 +107,7 @@ fractions » moves to unit 4. **Beyond the programme**: the 2020 3e text names n
 | # | Lesson | Learning points | Official items | Algerian platform |
 |---|---|---|---|---|
 | 31 | Fonction linéaire et proportionnalité `fonction-lineaire` | P1 Reconnaître une fonction linéaire à son expression f(x) = ax<br>P2 Représenter graphiquement une fonction linéaire par une droite passant par l’origine du repère<br>P3 Modéliser une situation de proportionnalité par une fonction linéaire<br>P4 Déterminer le coefficient d’une fonction linéaire à partir d’un nombre et de son image | 3e.m2.r15 (attendus 3e p. 5)<br>3e.m2.r08 (attendus 3e p. 5) | dala-khattiya (4AM, partial)<br>tamthil-bayani-khatti (4AM, partial)<br>tarrid-khatti (4AM, partial) |
-| 32 | Fonction affine et sa droite `fonction-affine` | P1 Reconnaître une fonction affine à son expression f(x) = ax + b<br>P2 Représenter graphiquement une fonction affine par une droite tracée à partir de deux points<br>P3 Déterminer le signe du coefficient directeur et de l’ordonnée à l’origine à partir de l’allure de la droite | 3e.m2.r16 (attendus 3e p. 5)<br>3e.m2.r17 (attendus 3e p. 5) | mafhum-taalufiya (4AM, partial)<br>tamthil-bayani-taalufi (4AM, partial) |
+| 32 | Fonction affine et sa droite `fonction-affine` | P1 Reconnaître une fonction affine à son expression f(x) = ax + b<br>P2 Représenter graphiquement une fonction affine par une droite tracée à partir de deux points<br>P3 Déterminer le signe du coefficient directeur et de l’ordonnée à l’origine à partir de l’allure de la droite<br>P4 Déterminer par le calcul l’expression d’une fonction affine connaissant deux nombres et leurs images, par exemple f(1) = 5 et f(3) = 11 donnent f(x) = 3x + 2 **[beyond the programme, 2026-11-30 — section (f)]** | 3e.m2.r16 (attendus 3e p. 5)<br>3e.m2.r17 (attendus 3e p. 5) | mafhum-taalufiya (4AM, partial)<br>tamthil-bayani-taalufi (4AM, partial) |
 | 33 | Augmenter ou baisser d’un pourcentage `pourcentage-d-evolution` | P1 Traduire une augmentation de t % par une multiplication par 1 + t/100<br>P2 Traduire une diminution de t % par une multiplication par 1 − t/100<br>P3 Retrouver le pourcentage d’évolution à partir d’un coefficient multiplicateur | 3e.m2.r07 (attendus 3e p. 5) | nisba-miawiya-3am (3AM, partial)<br>tatbiqat-tanasub (4AM, partial) |
 | 34 | Choisir une fonction pour résoudre un problème `modeliser-avec-une-fonction` | P1 Exprimer une grandeur en fonction d’une autre par une formule, par exemple l’aire d’un rectangle de périmètre fixé<br>P2 Comparer deux situations modélisées par des fonctions affines, à l’aide d’un graphique ou d’une équation<br>P3 Résoudre un problème modélisé par une fonction en choisissant entre tableau de valeurs, graphique et calcul | 3e.m2.r18 (attendus 3e p. 5)<br>3e.m2.r19 (attendus 3e p. 5) | tarrid-taalufi (4AM, partial)<br>tarrid-khatti (4AM, partial) |
 | 35 | *Vers le brevet — Fonctions linéaires et affines* `vers-le-brevet-fonctions-lineaires-et-affines` | P1 Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Fonctions linéaires et affines » | — | — |
@@ -165,12 +165,12 @@ fractions » moves to unit 4. **Beyond the programme**: the 2020 3e text names n
 
 | | |
 |---|---|
-| Programme items | **127**: 55 taught in 3e in 2026-2027 (thème A 15, B 19, C 7, D 10, E 4) · 19 horizon 2028 · 53 stubs (4e 43, 5e 9, 6e 1) |
+| Programme items | **74**: 55 taught in 3e in 2026-2027 (thème A 15, B 19, C 7, D 10, E 4) · 19 horizon 2028. The 53 former stubs (4e 43, 5e 9, 6e 1) are full items since 2026-11-30, reviewed in `net-4e/`, `net-5e/`, `net-6e/` |
 | How the 55 fare in 2026 | 19 kept · 20 changed · 16 absent (leave 3e in 2028) |
 | Units | 13 |
 | Lessons | 60 = 47 lessons + 13 syntheses |
-| Learning points | 166 = 153 in the 47 lessons (3 or 4 each, mean 3.3) + 13 integrating points, one per synthesis |
-| Links | 134 (113 live + 21 into horizon items): 92 `requires`, 33 `extends`, 9 `consolidates` — all into 3e items, so all weighted: **95 core, 39 support** |
+| Learning points | 170 = 157 in the 47 lessons (3 or 4 each, mean 3.3) + 13 integrating points, one per synthesis (166 until the four R3 extras of 2026-11-30, section (f)) |
+| Links | 136 (115 live + 21 into horizon items): 94 `requires`, 33 `extends`, 9 `consolidates` — all into 3e items, so all weighted: **97 core, 39 support** (2026-11-30: `5e.m2.r06 → 3e.m2.r03` and `5e.m3.r02 → 3e.m3.r02` added when the 5e stubs became full items — `net-5e/REVIEW.md` (h)) |
 | Threads | 17 |
 | Lesson pairs checked against the net | 45 (none unexplained) |
 | FR ↔ DZ rows | 59, covering 37 of the 47 lessons: 4 `same`, 2 `same-maths-other-method`, 53 `partial`; 6 rows point to a DZ lesson that is v2 ready (`qasim-mushtarak-akbar`, `tayin-pgcd`, `bahth-pgcd`, `ikhtizal-kasr`, `awwaliyan-fima-baynahuma`, `khawass-qawasim`) |
@@ -262,6 +262,65 @@ two-stage probability, the multiplier coefficient and quotient quantities.
 - P(A ∪ B) + P(A ∩ B) = P(A) + P(B) (`3e.m2.x4`; needs the set vocabulary of 4e 2026).
 - The translation defined point by point, vectors, sum of vectors and Chasles (`3e.m4.x1`, `x2`, `x3`, `x5` — a new unit of about three lessons, in place of rotations and homotheties).
 - Thales in the nested configuration and the cosine, for the new cohort (no new item: they are 3e items of the 2026 text, `3e.m4.r05` / `r06` « kept » with a note).
+
+## (f) Beyond the programme: the extras of R3 (owner, 2026-11-30)
+
+The owner's rule of 2026-11-30: every 3e point that `docs/curriculum/recherche/R3_non_officiel_4e_3e.md` (§3) rates
+« very common » or « common » enters the net as `beyondProgramme` — APPENDED as the last point of the lesson R3 names
+(none of them is a built lesson; every lesson stays within 5 points, so no new lesson was needed). The note of each, in
+`lessons_3e_2026_2027.json`, says where the official texts place it and the R3 evidence. Each unit's « Vers le brevet »
+now needs the new last point (the convention: the last point of each lesson of the unit).
+
+| R3 point (rating) | Lesson → point | Where the official texts place it |
+|---|---|---|
+| (a + b)² and (a − b)², to expand and factorise (very common) | `difference-de-deux-carres` → P4 | 2020: only a² − b²; 2026: 3e from 2028-2029 (horizon `3e.m1.x1`) |
+| Rules aᵐ × aⁿ, aᵐ ÷ aⁿ, (aᵐ)ⁿ (common) | `puissances-d-exposant-negatif` → P4 | 2020: « pas un attendu » (excluded); 2026: 3e from 2028-2029 (horizon `3e.m1.x4`) |
+| An affine function from two numbers and their images, by calculation (common) | `fonction-affine` → P4 | 2020: only the signs of the coefficients; 2026: only « graphiquement » — beyond after 2028 too |
+| Two lines are NOT parallel: the contrapositive of Thalès (common) | `reciproque-de-thales` → P4 | 2020: « le théorème de Thalès et sa réciproque »; 2026: 3e from 2028-2029 |
+
+The PGCD decision of 2026-11-23 (`trouver-le-pgcd` P1–P3, `fraction-irreductible` P4) is unchanged; R3 rates the PGCD
+« occasional » with weak current evidence (R3 §6).
+
+## (g) Proposals: the « occasional » extras of R3 (not in the net)
+
+Rated « occasional » by R3 (one or two current sources): NOT added; each waits for the owner. Where it would go is R3's
+column « Lesson of REVIEW.md ».
+
+| R3 point | Would extend | Note |
+|---|---|---|
+| Solve a first-degree inequation and show its solutions on a number line | a new lesson after `mettre-un-probleme-en-equation` (horizon `3e.m1.x2`) | returns in 2026 (3e from 2028-2029); the académie de Bordeaux tells seconde teachers incoming pupils have not seen it; fell in 2 brevet papers of 96 (2017, 2018 — R4) |
+| Transform square roots: √(ab) = √a × √b, √72 = 6√2 | `racine-carree-en-probleme` | excluded by the 2020 repères; absent in 2026 |
+| Recognise two coprime integers (« premiers entre eux ») | `fraction-irreductible` P1 | the PGCD itself is already in the net (owner, 2026-11-23); evidence only from tutoring sites |
+| Area of a sphere, 4πr² | `volume-boule-et-assemblages` | absent from 2020 and 2026 (volume only) |
+| A probability tree for a two-stage experiment | `probabilite-deux-epreuves` | excluded by the 2020 repères (« la notion d'arbre ne figurant pas au programme »); no « arbre » in 2026 |
+| First and third quartiles | `etendue-d-une-serie` (or the horizon lesson `3e.m2.x2`–`x3`) | returns in 2026 with box plots (3e from 2028-2029) |
+| cos² x + sin² x = 1 and tan x = sin x / cos x | `cosinus-sinus-tangente` | absent from 2020 and 2026; only a lycée document cites it |
+
+## (h) What falls at the brevet (R4) — per unit, without changing a lesson
+
+From `docs/curriculum/recherche/R4_ce_qui_tombe_au_brevet.md` §2 (96 papers 2017–2026, a presence count of words in the
+statements: read its §2.1 before trusting a number). Classes: **almost every paper** ≥ 75 %, **regular** 25–74 %,
+**rare** 1–24 %, **never seen** 0.
+
+| Unit | What R4 counted (share of the 96 papers) | Class |
+|---|---|---|
+| 1 Multiples et diviseurs | decomposition into primes 39 %; divisors / largest number of identical bundles 25 %; « irréductible » 15 % (none in the 2023–2026 papers); the word « PGCD » never | regular |
+| 2 Développer et factoriser | a product of two binomials written 41 % (63 % in 2023–2025); « programme de calcul » 55 %; « développer / factoriser » 26 %; « pour tout nombre » 23 % | regular |
+| 3 Thalès et triangles semblables | parallel lines given (Thalès setting) 44 % — 70 % in 2023–2025, 7 of 9 in 2026; « montrer que deux droites sont parallèles » 24 % and rising; similar triangles 10 % | regular |
+| 4 Résoudre des équations | « équation / résoudre » 36 %; product equal to zero 8 %; x² = a rarely written (understated) | regular |
+| 5 La notion de fonction | function notation or curve 70 %; reading a graph 41 %; image / antecedent 36 % | regular |
+| 6 Puissances et racine carrée | « puissance » 21 %; scientific notation 14 % overall but 5 of 9 in 2026 (part 1); the square root never written (it hides in every Pythagoras length) | rare |
+| 7 Trigonométrie | cos / sin / tan 41 %; a right-angled setting 45 % | regular |
+| 8 Fonctions linéaires et affines | « linéaire / affine » named 19 %; increase or decrease by t % 40 % (7 of 9 in 2026); applying a percentage 85 % (a 5e–4e skill) | regular (percentages: almost every paper) |
+| 9 Statistiques et probabilités | probability 86 %; mean 57 %; median 49 %; range 38 %; two-stage experiments 14 %; frequency 14 %; histogram 1 % | almost every paper |
+| 10 Programmer | Scratch 96 % (none in the two Métropole 2026 papers); loop 65 %; custom block 59 %; condition 23 % | almost every paper |
+| 11 Rotations et homothéties | homothety 22 %; rotation 17 % (none in 2026); enlargement named 15 %; friezes / tilings 14 % | rare |
+| 12 Vitesses, débits et volumes | volume 70 %; speed 64 %; cylinder 26 %; sphere 19 %; cone / pyramid 18 %; flow / density 12 % | regular |
+| 13 Représenter l'espace | nets / views 8 %; latitude / longitude 4 %; plane sections 1 % | rare |
+
+Outside every 3e lesson (R4 §4.1): the spreadsheet (68 %), areas and perimeters (57 %), map scales (50 %), coordinates
+(29 %), the converse of Pythagoras (19 %), ratios a : b (12 %). Since 2026 the paper opens with 20 minutes of
+automatisms without calculator (R1, R4 §3).
 
 ## The draft's known limits — how they were solved (2026-11-22)
 

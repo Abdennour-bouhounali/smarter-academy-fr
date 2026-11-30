@@ -1,10 +1,370 @@
 {
   "_comment": [
-    "Les unités de 5e : aucune pour l’instant."
+    "The teaching units (séquences) of 5e. The ORDER of the units is the platform’s: the official texts fix no order within the year.",
+    "Each unit ends with its synthesis lesson « Bilan — … » (synthesisLessonCode), a rapid revision of the unit. `lessonCodes` is a review aid (the catalogue reads `unitId` on the lessons)."
   ],
   "grade": "5e",
   "schoolYear": "2026/2027",
-  "units": [],
+  "units": [
+    {
+      "code": "operations-et-divisibilite",
+      "chapterId": "nombres_calculs",
+      "order": 0,
+      "number": 1,
+      "title": "Opérations, multiples et diviseurs",
+      "subtitle": "Calculer dans le bon ordre, diviser par un décimal, reconnaître un diviseur",
+      "objectives": [
+        "Effectuer un enchaînement d’opérations en respectant les priorités, et le traduire en une seule expression.",
+        "Calculer vite avec la distributivité simple.",
+        "Diviser par un nombre décimal et choisir l’opération qui résout un problème.",
+        "Reconnaître multiples et diviseurs, avec la division euclidienne et les critères de divisibilité par 2, 3, 5, 9 et 10."
+      ],
+      "sourceTopicIds": [
+        "5e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-operations-et-divisibilite",
+      "lessonCodes": [
+        "priorites-operatoires",
+        "distributivite-pour-calculer-vite",
+        "diviser-par-un-decimal",
+        "multiples-diviseurs-division-euclidienne",
+        "criteres-par-3-et-9-et-diviseurs"
+      ]
+    },
+    {
+      "code": "demi-tour-et-angles",
+      "chapterId": "espace_geometrie",
+      "order": 1,
+      "number": 2,
+      "title": "Demi-tour et angles",
+      "subtitle": "Faire tourner une figure d’un demi-tour pour trouver des angles égaux",
+      "objectives": [
+        "Distinguer la symétrie axiale du demi-tour et placer l’image d’une figure par un demi-tour.",
+        "Utiliser les propriétés de conservation du demi-tour.",
+        "Nommer les angles d’une figure : adjacents, opposés par le sommet, supplémentaires, bissectrice.",
+        "Calculer des angles et prouver un parallélisme avec les angles alternes-internes et correspondants."
+      ],
+      "sourceTopicIds": [
+        "5e.m3",
+        "5e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-demi-tour-et-angles",
+      "lessonCodes": [
+        "du-pliage-au-demi-tour",
+        "ce-que-conserve-le-demi-tour",
+        "nommer-et-mesurer-des-angles",
+        "angles-alternes-internes-et-correspondants",
+        "prouver-que-deux-droites-sont-paralleles"
+      ]
+    },
+    {
+      "code": "fractions-ecrire-comparer-additionner",
+      "chapterId": "nombres_calculs",
+      "order": 2,
+      "number": 3,
+      "title": "Fractions : écrire, comparer, additionner",
+      "subtitle": "Un même nombre sous plusieurs formes, des parts qu’on compare et qu’on réunit",
+      "objectives": [
+        "Écrire un même nombre sous forme décimale, fractionnaire, d’entier plus fraction et de pourcentage.",
+        "Comparer et ranger des fractions.",
+        "Additionner et soustraire des fractions de dénominateurs quelconques.",
+        "Résoudre des problèmes de parts avec un modèle en barre."
+      ],
+      "sourceTopicIds": [
+        "5e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-fractions-ecrire-comparer-additionner",
+      "lessonCodes": [
+        "ecritures-d-une-fraction",
+        "comparer-des-fractions",
+        "additionner-des-fractions",
+        "problemes-de-fractions-en-barres"
+      ]
+    },
+    {
+      "code": "triangles-et-droites-remarquables",
+      "chapterId": "espace_geometrie",
+      "order": 3,
+      "number": 4,
+      "title": "Triangles : angles, constructions, droites remarquables",
+      "subtitle": "Prouver la somme des angles, construire avec peu de données, tracer hauteurs et médianes",
+      "objectives": [
+        "Démontrer et utiliser la somme des angles d’un triangle.",
+        "Construire un triangle à partir de données partielles.",
+        "Tracer le cercle circonscrit, les hauteurs et les médianes d’un triangle.",
+        "Calculer l’aire d’un triangle et raisonner avec les aires."
+      ],
+      "sourceTopicIds": [
+        "5e.m3",
+        "5e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-triangles-et-droites-remarquables",
+      "lessonCodes": [
+        "somme-des-angles-d-un-triangle",
+        "construire-un-triangle-avec-peu-de-donnees",
+        "cercle-circonscrit-a-un-triangle",
+        "hauteurs-et-aire-d-un-triangle",
+        "medianes-et-aires-egales"
+      ]
+    },
+    {
+      "code": "donnees-et-hasard",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "order": 4,
+      "number": 5,
+      "title": "Données et hasard",
+      "subtitle": "Enquêter, représenter, résumer par une moyenne, puis apprivoiser le hasard",
+      "objectives": [
+        "Organiser des données et calculer des effectifs et des fréquences.",
+        "Lire, critiquer et construire tableaux, diagrammes et graphiques.",
+        "Calculer et interpréter une moyenne simple.",
+        "Employer le vocabulaire des probabilités et attribuer des probabilités dans des cas d’équiprobabilité.",
+        "Répéter une expérience aléatoire et comparer les fréquences à la probabilité."
+      ],
+      "sourceTopicIds": [
+        "5e.m2"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-donnees-et-hasard",
+      "lessonCodes": [
+        "effectifs-et-frequences",
+        "lire-et-representer-des-donnees",
+        "moyenne-d-une-serie",
+        "experiences-aleatoires-et-evenements",
+        "une-chance-sur-quatre",
+        "repeter-une-experience-aleatoire"
+      ]
+    },
+    {
+      "code": "nombres-relatifs-et-sommes",
+      "chapterId": "nombres_calculs",
+      "order": 5,
+      "number": 6,
+      "title": "Nombres relatifs",
+      "subtitle": "Passer sous zéro : repérer, comparer, additionner et soustraire",
+      "objectives": [
+        "Représenter des grandeurs négatives et repérer un nombre relatif sur une droite graduée.",
+        "Donner l’opposé et la valeur absolue d’un nombre, comparer et ranger des nombres relatifs.",
+        "Additionner et soustraire des nombres relatifs.",
+        "Enchaîner additions et soustractions pour résoudre des problèmes."
+      ],
+      "sourceTopicIds": [
+        "5e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-nombres-relatifs-et-sommes",
+      "lessonCodes": [
+        "decouvrir-les-nombres-relatifs",
+        "comparer-des-nombres-relatifs",
+        "additionner-des-relatifs",
+        "soustraire-des-relatifs",
+        "enchainer-additions-et-soustractions-de-relatifs"
+      ]
+    },
+    {
+      "code": "parallelogrammes-et-aires",
+      "chapterId": "espace_geometrie",
+      "order": 6,
+      "number": 7,
+      "title": "Parallélogrammes et aires",
+      "subtitle": "Définir, prouver, construire, puis mesurer la surface",
+      "objectives": [
+        "Définir et construire un parallélogramme.",
+        "Utiliser les propriétés caractéristiques des côtés et des diagonales pour construire un quadrilatère ou prouver sa nature.",
+        "Définir le rectangle, le losange et le carré comme des parallélogrammes particuliers.",
+        "Calculer l’aire d’un parallélogramme et de figures complexes, et convertir des unités d’aire."
+      ],
+      "sourceTopicIds": [
+        "5e.m3",
+        "5e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-parallelogrammes-et-aires",
+      "lessonCodes": [
+        "definir-le-parallelogramme",
+        "proprietes-du-parallelogramme",
+        "rectangle-losange-carre",
+        "aire-du-parallelogramme",
+        "convertir-des-aires-sur-une-carte"
+      ]
+    },
+    {
+      "code": "puissances-et-calcul-litteral",
+      "chapterId": "nombres_calculs",
+      "order": 7,
+      "number": 8,
+      "title": "Puissances et calcul littéral",
+      "subtitle": "Carrés, cubes et lettres : écrire, calculer, transformer, démontrer",
+      "objectives": [
+        "Écrire et calculer le carré et le cube d’un nombre.",
+        "Produire une formule et calculer la valeur d’une expression littérale.",
+        "Développer, factoriser et réduire une expression littérale.",
+        "Démontrer une propriété générale avec des lettres, ou la réfuter par un contre-exemple."
+      ],
+      "sourceTopicIds": [
+        "5e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-puissances-et-calcul-litteral",
+      "lessonCodes": [
+        "carre-et-cube-d-un-nombre",
+        "motifs-et-formules",
+        "valeur-d-une-expression-avec-puissances",
+        "developper-et-factoriser-avec-k",
+        "reduire-une-expression-litterale",
+        "conjecturer-puis-demontrer"
+      ]
+    },
+    {
+      "code": "proportionnalite-et-pourcentages",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "order": 8,
+      "number": 9,
+      "title": "Proportionnalité et pourcentages",
+      "subtitle": "Prix, recettes, cartes, vitesses : reconnaître et calculer",
+      "objectives": [
+        "Reconnaître une situation de proportionnalité dans un contexte ou un tableau.",
+        "Calculer et utiliser un coefficient de proportionnalité : prix unitaire, échelle, vitesse moyenne.",
+        "Représenter une situation de proportionnalité par un tableau et le compléter.",
+        "Calculer et appliquer des proportions et des pourcentages."
+      ],
+      "sourceTopicIds": [
+        "5e.m2"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-proportionnalite-et-pourcentages",
+      "lessonCodes": [
+        "proportionnel-ou-pas",
+        "coefficient-de-proportionnalite",
+        "vitesse-moyenne-et-durees",
+        "proportions-et-pourcentages"
+      ]
+    },
+    {
+      "code": "premieres-equations",
+      "chapterId": "nombres_calculs",
+      "order": 9,
+      "number": 10,
+      "title": "Premières équations",
+      "subtitle": "Une égalité à tester, un nombre caché à trouver",
+      "objectives": [
+        "Tester si une égalité qui contient une lettre est vraie ou fausse.",
+        "Désigner un nombre inconnu par une lettre et mettre un problème en équation.",
+        "Résoudre des équations x + b = c et ax = c par l’opération inverse.",
+        "Résoudre un problème à l’aide d’une équation et vérifier la solution."
+      ],
+      "sourceTopicIds": [
+        "5e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-premieres-equations",
+      "lessonCodes": [
+        "tester-une-egalite",
+        "nombre-cache-et-lettre-inconnue",
+        "resoudre-par-operation-inverse",
+        "problemes-et-equations-simples"
+      ]
+    },
+    {
+      "code": "grandeurs-en-fonction",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "order": 10,
+      "number": 11,
+      "title": "Une grandeur en fonction d’une autre",
+      "subtitle": "Tableaux de valeurs, formules et graphiques",
+      "objectives": [
+        "Employer l’expression « en fonction de » et lire un tableau de valeurs.",
+        "Produire une formule et en tirer un tableau de valeurs.",
+        "Se repérer dans le plan et placer les points d’un tableau de valeurs.",
+        "Lire et interpréter un graphique cartésien.",
+        "Reconnaître graphiquement une situation de proportionnalité."
+      ],
+      "sourceTopicIds": [
+        "5e.m2",
+        "5e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-grandeurs-en-fonction",
+      "lessonCodes": [
+        "en-fonction-de",
+        "de-la-formule-au-tableau",
+        "reperer-et-placer-des-points",
+        "lire-un-graphique-cartesien",
+        "reconnaitre-la-proportionnalite-sur-un-graphique"
+      ]
+    },
+    {
+      "code": "solides-et-volumes",
+      "chapterId": "espace_geometrie",
+      "order": 11,
+      "number": 12,
+      "title": "Solides et volumes",
+      "subtitle": "Voir, dessiner, déplier, puis remplir",
+      "objectives": [
+        "Reconnaître les vues d’un empilement de cubes et dénombrer ses cubes.",
+        "Représenter un pavé, un prisme droit et un cylindre en perspective cavalière et les relier à leurs patrons.",
+        "Calculer le volume du cube, du pavé droit, du prisme droit et du cylindre de révolution.",
+        "Calculer l’aire d’un disque.",
+        "Convertir des unités de volume et de capacité."
+      ],
+      "sourceTopicIds": [
+        "5e.m3",
+        "5e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-solides-et-volumes",
+      "lessonCodes": [
+        "vues-d-empilements-de-cubes",
+        "perspective-cavaliere",
+        "patrons-de-solides-droits",
+        "volume-du-pave-et-du-prisme",
+        "litres-et-centimetres-cubes",
+        "disque-et-cylindre"
+      ]
+    },
+    {
+      "code": "programmer-sequences-et-boucles",
+      "chapterId": "algorithmique_programmation",
+      "order": 12,
+      "number": 13,
+      "title": "Programmer : séquences, formules, boucles",
+      "subtitle": "Des blocs dans le bon ordre, une donnée saisie, une boucle",
+      "objectives": [
+        "Séquencer des instructions et prévoir leur exécution.",
+        "Identifier les entrées et les sorties d’un programme.",
+        "Écrire une formule en blocs et prévoir sa valeur.",
+        "Répéter une séquence avec une boucle et modifier les paramètres d’un programme."
+      ],
+      "sourceTopicIds": [
+        "5e.m5"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-programmer-sequences-et-boucles",
+      "lessonCodes": [
+        "sequencer-des-instructions",
+        "entrees-et-sorties-d-un-programme",
+        "formules-en-blocs",
+        "boucle-repeter-et-parametres"
+      ]
+    }
+  ],
   "ownerChapters": [],
   "chapterIcons": {},
   "chapterOrder": {

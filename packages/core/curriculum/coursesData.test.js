@@ -8,13 +8,28 @@ import programme6e from './fr/programme_6e_2026_2027.json';
 import programme5e from './fr/programme_5e_2026_2027.json';
 import programme4e from './fr/programme_4e_2026_2027.json';
 import programme3e from './fr/programme_3e_2026_2027.json';
+import lessons6e from './fr/lessons_6e_2026_2027.json';
+import units6e from './fr/units_6e_2026_2027.json';
+import lessons5e from './fr/lessons_5e_2026_2027.json';
+import units5e from './fr/units_5e_2026_2027.json';
+import lessons4e from './fr/lessons_4e_2026_2027.json';
+import units4e from './fr/units_4e_2026_2027.json';
 import lessons3e from './fr/lessons_3e_2026_2027.json';
 import units3e from './fr/units_3e_2026_2027.json';
 
-// The builder's rules are checked on this small neutral trio of its own; the delivered catalogue (3e: 60 lessons, those
-// its file marks `available` — PUBLISHED, read from the file — and the others `coming_soon`; 6e–4e empty) is checked
-// below on its own facts.
+// The builder's rules are checked on this small neutral trio of its own; the delivered catalogue (3e: 60 lessons, 4e: 71
+// lessons, 5e: 77 and 6e: 82 since 2026-11-30, those their files mark `available` — PUBLISHED, read from the files — and
+// the others `coming_soon`) is checked below on its own facts.
 const PUBLISHED = lessons3e.lessons.filter((l) => l.status === 'available').map((l) => l.code);
+const PUBLISHED_4E = lessons4e.lessons.filter((l) => l.status === 'available').map((l) => l.code);
+const PUBLISHED_5E = lessons5e.lessons.filter((l) => l.status === 'available').map((l) => l.code);
+const PUBLISHED_6E = lessons6e.lessons.filter((l) => l.status === 'available').map((l) => l.code);
+const DELIVERED = [
+  ['6e', lessons6e, units6e, programme6e],
+  ['5e', lessons5e, units5e, programme5e],
+  ['4e', lessons4e, units4e, programme4e],
+  ['3e', lessons3e, units3e, programme3e],
+];
 const lesson = (code, extra) => ({
   code, order: 0, kind: 'lesson', titleSource: 'editorial', title: `Leçon ${code}`, description: `Description ${code}`,
   prerequisites: [], prerequisiteLessonCodes: [], pointsToLearn: [`Point 1 de ${code}`], durationMinutes: 45, difficulty: 1,
@@ -85,14 +100,17 @@ describe('getAllGrades', () => {
   });
 
   it('counts only PUBLISHED lessons, and says where each grade stands (I2)', () => {
-    // the lessons the 3e catalogue publishes (the first, 2026-11-23: `decomposer-en-facteurs-premiers`); 6e–4e none
+    // the lessons the 3e catalogue publishes (the first, 2026-11-23: `decomposer-en-facteurs-premiers`); 6e, 5e and 4e
+    // those their files publish (none on 2026-11-30)
     expect(PUBLISHED).toContain('decomposer-en-facteurs-premiers');
-    expect(grades.map((g) => [g.id, g.lessonCount])).toEqual([['6e', 0], ['5e', 0], ['4e', 0], ['3e', PUBLISHED.length]]);
+    expect(grades.map((g) => [g.id, g.lessonCount])).toEqual([
+      ['6e', PUBLISHED_6E.length], ['5e', PUBLISHED_5E.length], ['4e', PUBLISHED_4E.length], ['3e', PUBLISHED.length],
+    ]);
     for (const g of grades) expect(g.curriculumStatus, g.id).toBe('lessons_planned');
   });
 
-  it('counts the announced lessons apart: 3e has its year announced, 6e–4e nothing', () => {
-    expect(grades.map((g) => [g.id, g.catalogueLessonCount])).toEqual([['6e', 0], ['5e', 0], ['4e', 0], ['3e', 60]]);
+  it('counts the announced lessons apart: the four grades have their year announced (since 2026-11-30)', () => {
+    expect(grades.map((g) => [g.id, g.catalogueLessonCount])).toEqual([['6e', 82], ['5e', 77], ['4e', 71], ['3e', 60]]);
   });
 
   it('has no duplicate grade ids', () => {
@@ -132,47 +150,55 @@ describe('the delivered catalogue', () => {
     expect(getLessonById(null)).toBeNull();
   });
 
-  it('gives 6e, 5e and 4e no chapter (no lesson yet), and 3e its five thèmes in the order A…E', () => {
+  it('gives 6e, 4e and 3e their five thèmes in the order A…E, and 5e four (since 2026-11-30)', () => {
     const grades = allCourseLevels.flatMap((l) => l.grades);
-    for (const id of ['6e', '5e', '4e']) expect(grades.find((g) => g.id === id).chapters, id).toEqual([]);
-    const g3 = grades.find((g) => g.id === '3e');
-    expect(g3.chapters.map((c) => c.id)).toEqual([
+    // The 2026 programme (5e) has no « Grandeurs et mesures » domain: the 5e units that teach the 5e.m3 lines sit under
+    // « Espace et géométrie », so that thème carries no 5e lesson and is not shown.
+    const shown = { '6e': [1, 2, 3, 4, 5], '5e': [1, 2, 4, 5], '4e': [1, 2, 3, 4, 5], '3e': [1, 2, 3, 4, 5] };
+    const THEMES = [
       'nombres_calculs', 'organisation_gestion_donnees_fonctions', 'grandeurs_mesures', 'espace_geometrie',
       'algorithmique_programmation',
-    ]);
-    // Each thème carries one official topic: the 3e segment of the same thème.
-    expect(g3.chapters.map((c) => c.topics.map((t) => t.id))).toEqual([['3e.m1'], ['3e.m2'], ['3e.m3'], ['3e.m4'], ['3e.m5']]);
+    ];
+    for (const [id, ms] of Object.entries(shown)) {
+      const g = grades.find((x) => x.id === id);
+      expect(g.chapters.map((c) => c.id), id).toEqual(ms.map((m) => THEMES[m - 1]));
+      // Each thème carries one official topic: the segment of the grade for the same thème.
+      expect(g.chapters.map((c) => c.topics.map((t) => t.id)), id).toEqual(ms.map((m) => [`${id}.m${m}`]));
+    }
   });
 
-  it('builds every 3e lesson and unit of the files, each unit under its thème, its synthesis apart', () => {
-    const g3 = allCourseLevels.flatMap((l) => l.grades).find((g) => g.id === '3e');
-    const built = g3.chapters.flatMap((c) => c.lessons);
-    const units = g3.chapters.flatMap((c) => c.units);
-    expect(built).toHaveLength(lessons3e.lessons.length);
-    expect(units.map((u) => u.id).sort()).toEqual(units3e.units.map((u) => u.code).sort());
-    for (const chapter of g3.chapters) {
+  it.each(DELIVERED)('builds every %s lesson and unit of the files, each unit under its thème, its synthesis apart', (id, lessonFile, unitFile) => {
+    const g = allCourseLevels.flatMap((l) => l.grades).find((x) => x.id === id);
+    const built = g.chapters.flatMap((c) => c.lessons);
+    const units = g.chapters.flatMap((c) => c.units);
+    expect(built).toHaveLength(lessonFile.lessons.length);
+    expect(units.map((u) => u.id).sort()).toEqual(unitFile.units.map((u) => u.code).sort());
+    for (const chapter of g.chapters) {
       for (const u of chapter.units) {
-        const ofUnit = lessons3e.lessons.filter((l) => l.unitId === u.id);
+        const ofUnit = lessonFile.lessons.filter((l) => l.unitId === u.id);
         expect(ofUnit.every((l) => l.chapterId === chapter.id), u.id).toBe(true);
         expect(u.synthesis?.kind, u.id).toBe('synthesis');
         expect(u.lessons.length + 1, u.id).toBe(ofUnit.length);
       }
     }
     const lpIds = built.flatMap((l) => l.learningPoints.map((p) => p.id));
-    expect(lpIds).toHaveLength(lessons3e.lessons.reduce((n, l) => n + l.pointsToLearn.length, 0));
+    expect(lpIds).toHaveLength(lessonFile.lessons.reduce((n, l) => n + l.pointsToLearn.length, 0));
     for (const l of built) for (const p of l.learningPoints) for (const q of p.prerequisites) expect(lpIds, `${p.id} ← ${q.id}`).toContain(q.id);
   });
 
-  it('shows each 3e lesson under its OWN title, keeps the official topic title beside it, and links only the published one', () => {
-    const byCode = new Map(lessons3e.lessons.map((l) => [l.code, l]));
-    const topicTitle = new Map(programme3e.domains.flatMap((d) => d.topics.map((t) => [t.id, t.title])));
-    for (const { lesson: l } of lessonsOf(allCourseLevels)) {
+  it('shows each lesson of the four grades under its OWN title, keeps the official topic title beside it, and links only the published one', () => {
+    const byCode = new Map(DELIVERED.flatMap(([id, f]) => f.lessons.map((l) => [l.code, { ...l, grade: id }])));
+    const topicTitle = new Map(DELIVERED.flatMap(([, , , p]) => p.domains.flatMap((d) => d.topics.map((t) => [t.id, t.title]))));
+    const published = [...PUBLISHED, ...PUBLISHED_4E, ...PUBLISHED_5E, ...PUBLISHED_6E];
+    const all = lessonsOf(allCourseLevels);
+    expect(all).toHaveLength(byCode.size);
+    for (const { lesson: l } of all) {
       expect(l.title, l.id).toBe(byCode.get(l.id).title);
       expect(l.titleSource, l.id).toBe('editorial');
       expect(l.officialTopicTitle, l.id).toBe(topicTitle.get(byCode.get(l.id).sourceTopicId) ?? null);
-      expect(l.status, l.id).toBe(PUBLISHED.includes(l.id) ? 'available' : 'coming_soon');
-      expect(getLessonById(l.id)).toMatchObject({ id: l.id, gradeId: '3e' });
-      expect(getLessonPath(l.id), l.id).toBe(PUBLISHED.includes(l.id) ? l.path : null);
+      expect(l.status, l.id).toBe(published.includes(l.id) ? 'available' : 'coming_soon');
+      expect(getLessonById(l.id)).toMatchObject({ id: l.id, gradeId: byCode.get(l.id).grade });
+      expect(getLessonPath(l.id), l.id).toBe(published.includes(l.id) ? l.path : null);
       expect(getUnitOfLesson(l.id)?.id, l.id).toBe(byCode.get(l.id).unitId);
     }
   });

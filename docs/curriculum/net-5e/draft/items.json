@@ -1,0 +1,1571 @@
+{
+  "grade": "5e",
+  "source": "docs/curriculum/officiel/02_programme_maths_cycle4_2026_annexe2/annexe2-programme-mathematiques-cycle4-480716.pdf (text: _txt/programme_maths_c4_2026.txt)",
+  "status": "draft — not merged, not verified",
+  "segments": [
+    {
+      "id": "5e.m1",
+      "grade": "5e",
+      "number": 1,
+      "title": "Nombres et calculs — Opérations, Nombres relatifs, Nombres rationnels, Puissances, Calcul littéral et algébrique",
+      "domain": "nombres_calculs",
+      "verified": false,
+      "source": "programme-2026 (annexe 2), « Nombres et calculs › Cinquième », p. 7–9 (Opérations, Nombres relatifs, Nombres rationnels, Puissances, Calcul littéral et algébrique — the 2026 text puts algebra inside « Nombres et calculs »)."
+    },
+    {
+      "id": "5e.m2",
+      "grade": "5e",
+      "number": 2,
+      "title": "Organisation et gestion de données et probabilités ; Proportionnalité, fonctions",
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "source": "programme-2026, « Organisation et gestion de données et probabilités › Cinquième » (Statistiques, Probabilités), p. 16–17, and « Proportionnalité, fonctions › Cinquième » (Proportionnalité, Fonctions), p. 18–19; one automatisme on percentages from « Nombres rationnels », p. 8."
+    },
+    {
+      "id": "5e.m3",
+      "grade": "5e",
+      "number": 3,
+      "title": "Grandeurs et mesures — lines on lengths, areas, volumes, units and angle measures from « Espace et géométrie » (Représentation de l’espace, Triangles, Parallélogrammes, Angles)",
+      "domain": "grandeurs_mesures",
+      "verified": false,
+      "source": "programme-2026 has no « Grandeurs et mesures » domain: lines gathered from « Espace et géométrie › Cinquième » p. 12–13 (Représentation de l’espace, Angles, Triangles, Parallélogrammes) and one automatisme of « Nombres et calculs › Puissances » p. 8."
+    },
+    {
+      "id": "5e.m4",
+      "grade": "5e",
+      "number": 4,
+      "title": "Espace et géométrie — Repérage, Représentation de l’espace, Transformations, Angles, Triangles, Parallélogrammes",
+      "domain": "espace_geometrie",
+      "verified": false,
+      "source": "programme-2026, « Espace et géométrie › Cinquième », p. 12–13 (area, volume and unit lines are in 5e.m3)."
+    },
+    {
+      "id": "5e.m5",
+      "grade": "5e",
+      "number": 5,
+      "title": "La pensée informatique",
+      "domain": "algorithmique_programmation",
+      "verified": false,
+      "source": "programme-2026, « La pensée informatique › Cinquième », p. 20."
+    }
+  ],
+  "items": [
+    {
+      "id": "5e.m1.r01",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 1,
+      "text": "Calculer la valeur d’une expression littérale par substitution.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "objectif",
+      "replacesStub": true,
+      "stubNote": "Stub « Les élèves substituent une valeur numérique à une lettre pour calculer la valeur d’une expression littérale. » (reperes-2019 p. 5): same content, 2026 objectif of Cinquième."
+    },
+    {
+      "id": "5e.m1.r02",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 2,
+      "text": "Additionner, soustraire, multiplier et diviser pour résoudre des problèmes et contrôler la vraisemblance de son résultat.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Opérations",
+      "kind": "objectif",
+      "parts": [
+        "Connaitre le sens et les situations d’emploi de ces opérations."
+      ],
+      "automatismes": [
+        "Savoir calculer des produits en lien avec les tables : 0,6 × 7 ; 40 × 0,03.",
+        "Multiplier et diviser par 10, 100, 1 000.",
+        "Additionner et soustraire des décimaux, par exemple, 2,7 + 1,4 ; 3,4 – 0,8.",
+        "Additionner, soustraire, multiplier des nombres décimaux à une ou deux décimales."
+      ],
+      "automatismesNote": "The last automatisme is printed under « Nombres relatifs » (p. 7) but is about decimals."
+    },
+    {
+      "id": "5e.m1.r03",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 3,
+      "text": "Diviser par un nombre décimal.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Opérations",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r04",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 4,
+      "text": "Enchainer des opérations.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Opérations",
+      "kind": "objectif",
+      "parts": [
+        "Connaitre et utiliser les priorités opératoires."
+      ]
+    },
+    {
+      "id": "5e.m1.r05",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 5,
+      "text": "Traduire un problème, une succession donnée d’opérations, un programme de calcul, en une seule expression, en faisant appel ou non à des parenthèses.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Opérations",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r06",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 6,
+      "text": "Nommer un calcul, distinguer sommes et produits, termes et facteurs.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Opérations",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r07",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 7,
+      "text": "Connaitre et utiliser la distributivité simple sur des exemples numériques.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Opérations",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r08",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 8,
+      "text": "Utiliser les notions de multiples et diviseurs.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Opérations",
+      "kind": "objectif",
+      "automatismes": [
+        "Mobiliser les critères de divisibilité par 2, 5 et 10 vus en CM1 et CM2.",
+        "Déterminer le quotient et le reste dans une division euclidienne, par exemple, savoir que 17 = 3 × 5 + 2.",
+        "Utiliser les tables de multiplication pour factoriser des nombres entiers décomposables en produit de deux nombres différents de 1, par exemple, 21 = 3 × 7."
+      ]
+    },
+    {
+      "id": "5e.m1.r09",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 9,
+      "text": "Connaitre les critères de divisibilité par 3 et par 9.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Opérations",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r10",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 10,
+      "text": "Mobiliser un algorithme dans le cadre du calcul numérique.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Opérations",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r11",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 11,
+      "text": "Définir les nombres relatifs.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres relatifs",
+      "kind": "objectif",
+      "parts": [
+        "Définir la notion de nombre positif, strictement positif, négatif, strictement négatif."
+      ]
+    },
+    {
+      "id": "5e.m1.r12",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 12,
+      "text": "Définir l’opposé et la valeur absolue d’un nombre.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres relatifs",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r13",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 13,
+      "text": "Utiliser les nombres relatifs pour représenter des grandeurs observables qui peuvent prendre des valeurs inférieures à zéro (température, temps, altitude, etc.), en particulier dans le cadre de la résolution de problèmes.",
+      "origin": "programme-2026",
+      "page": 7,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres relatifs",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r14",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 14,
+      "text": "Lire l’abscisse d’un nombre relatif sur une droite graduée et placer un nombre relatif d’abscisse donnée.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres relatifs",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r15",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 15,
+      "text": "Comparer et ranger dans l’ordre croissant et décroissant des nombres décimaux relatifs.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres relatifs",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r16",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 16,
+      "text": "Additionner deux nombres décimaux relatifs.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres relatifs",
+      "kind": "objectif",
+      "parts": [
+        "Additionner plusieurs nombres décimaux relatifs."
+      ]
+    },
+    {
+      "id": "5e.m1.r17",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 17,
+      "text": "Soustraire deux nombres décimaux relatifs.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres relatifs",
+      "kind": "objectif",
+      "automatismes": [
+        "Savoir que pour compléter une addition à trou, on utilise une soustraction : 2 + ... = 7 se complète en calculant 7 – 2."
+      ]
+    },
+    {
+      "id": "5e.m1.r18",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 18,
+      "text": "Connaitre et justifier les situations dans lesquelles des parenthèses sont indispensables au sens des écritures.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres relatifs",
+      "kind": "objectif",
+      "parts": [
+        "Simplifier l’écriture de sommes comportant des parenthèses."
+      ]
+    },
+    {
+      "id": "5e.m1.r19",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 19,
+      "text": "Enchainer additions et soustractions de décimaux relatifs.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres relatifs",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r20",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 20,
+      "text": "Résoudre des problèmes mobilisant addition et soustraction de nombres décimaux relatifs.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres relatifs",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r21",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 21,
+      "text": "Comparer des fractions.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres rationnels",
+      "kind": "objectif",
+      "automatismes": [
+        "Reconnaitre des fractions égales : […]",
+        "Comparer deux fractions : […]",
+        "Lire l’abscisse d’un point sur une droite graduée en tiers, en quarts, en moitiés, en dixièmes."
+      ],
+      "formulas": [
+        "Reconnaitre des fractions égales : $\\frac{2}{3} = \\frac{…}{15}$ ; $\\frac{4}{7} = \\frac{…}{14}$.",
+        "Comparer deux fractions : $\\frac{2}{7}$ et $\\frac{5}{7}$ ; $\\frac{8}{12}$ et $\\frac{8}{21}$ ; $\\frac{3}{4}$ et $\\frac{7}{18}$ ; $\\frac{8}{3}$ et $\\frac{6}{7}$."
+      ]
+    },
+    {
+      "id": "5e.m1.r22",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 22,
+      "text": "Additionner et soustraire des fractions de dénominateurs quelconques.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres rationnels",
+      "kind": "objectif",
+      "automatismes": [
+        "Addition et soustraction de fractions simples : […]"
+      ],
+      "formulas": [
+        "Addition et soustraction de fractions simples : $\\frac{3}{5} + \\frac{4}{5}$ ; $1 – \\frac{2}{3}$ ; $\\frac{4}{7} – \\frac{2}{21}$ ; $3 + \\frac{2}{5}$ ; $\\frac{2}{5} + \\frac{1}{4}$."
+      ]
+    },
+    {
+      "id": "5e.m1.r23",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 23,
+      "text": "Résoudre des problèmes avec des additions et soustractions de fractions.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres rationnels",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r24",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 24,
+      "text": "Entretenir la connaissance et l’utilisation des tables de multiplication.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres rationnels",
+      "kind": "automatisme",
+      "automatismes": [
+        "Entretenir les tables de multiplications."
+      ],
+      "automatismesNote": "The second line is printed under « Puissances » (p. 8)."
+    },
+    {
+      "id": "5e.m1.r25",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 25,
+      "text": "Entretenir l’écriture décimale des fractions simples comme […]",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres rationnels",
+      "kind": "automatisme",
+      "formulas": [
+        "Entretenir l’écriture décimale des fractions simples comme $\\frac{1}{2}$ ; $\\frac{1}{4}$ ; $\\frac{3}{4}$ ; $\\frac{3}{2}$ ; $\\frac{4}{2}$ ; $\\frac{5}{2}$ ; $\\frac{1}{10}$ ; $\\frac{100}{100}$ ; $\\frac{7}{1}$."
+      ]
+    },
+    {
+      "id": "5e.m1.r26",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 26,
+      "text": "Faire vivre la notion de nombre quotient en complétant des multiplications à trou : 3 × … = 7 puis 3 × […] = …",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres rationnels",
+      "kind": "automatisme",
+      "automatismes": [
+        "Nombre quotient."
+      ],
+      "automatismesNote": "« Nombre quotient. » is printed under « Calcul littéral et algébrique » (p. 8).",
+      "formulas": [
+        "Faire vivre la notion de nombre quotient en complétant des multiplications à trou : $3 × … = 7$ puis $3 × \\frac{7}{3} = …$"
+      ]
+    },
+    {
+      "id": "5e.m1.r27",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 27,
+      "text": "Écrire une fraction sous la forme d’une somme d’un nombre entier et d’une fraction inférieure à 1 : […]",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres rationnels",
+      "kind": "automatisme",
+      "formulas": [
+        "Écrire une fraction sous la forme d’une somme d’un nombre entier et d’une fraction inférieure à 1 : $\\frac{17}{5} = 3 + \\frac{2}{5}$."
+      ]
+    },
+    {
+      "id": "5e.m1.r28",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 28,
+      "text": "Prendre une fraction simple d’un nombre : le […] de 18 ; le […] de 12.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres rationnels",
+      "kind": "automatisme",
+      "formulas": [
+        "Prendre une fraction simple d’un nombre : le $\\frac{1}{3}$ de 18 ; le $\\frac{1}{4}$ de 12."
+      ]
+    },
+    {
+      "id": "5e.m1.r29",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 29,
+      "text": "Écrire un même nombre sous de multiples formes, par exemple dire que 1,2 = […]",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Nombres rationnels",
+      "kind": "automatisme",
+      "formulas": [
+        "Écrire un même nombre sous de multiples formes, par exemple dire que $1,2 = \\frac{12}{10} = \\frac{6}{5} = 1 + \\frac{1}{5} = 120\\,\\% = \\frac{120}{100}$ etc."
+      ]
+    },
+    {
+      "id": "5e.m1.r30",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 30,
+      "text": "Découvrir la notion de puissance d’un nombre et sa notation dans le cas du carré et du cube.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Puissances",
+      "kind": "objectif",
+      "parts": [
+        "Savoir écrire un nombre sous la forme d’une puissance 2 ou 3."
+      ]
+    },
+    {
+      "id": "5e.m1.r31",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 31,
+      "text": "Connaitre les carrés des entiers de 0 à 12.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Puissances",
+      "kind": "objectif",
+      "parts": [
+        "Connaitre le cube de 10."
+      ]
+    },
+    {
+      "id": "5e.m1.r32",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 32,
+      "text": "Calculer la valeur numérique d’expressions contenant des puissances simples, additions, soustractions et produits.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Puissances",
+      "kind": "objectif",
+      "parts": [
+        "Calculer la valeur d’une expression littérale contenant une puissance simple."
+      ]
+    },
+    {
+      "id": "5e.m1.r33",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 33,
+      "text": "Identifier des régularités et poursuivre une suite de motifs évolutive.",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "automatisme",
+      "parts": [
+        "Trouver le nombre d’éléments pour une étape donnée dans une suite de motifs évolutive.",
+        "Identifier la structure d’un motif évolutif en repérant une régularité."
+      ]
+    },
+    {
+      "id": "5e.m1.r34",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 34,
+      "text": "Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.).",
+      "origin": "programme-2026",
+      "page": 8,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r35",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 35,
+      "text": "Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse.",
+      "origin": "programme-2026",
+      "page": 9,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r36",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 36,
+      "text": "Déterminer si une expression littérale est une somme ou un produit.",
+      "origin": "programme-2026",
+      "page": 9,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r37",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 37,
+      "text": "Exploiter les relations $k(a + b) = ka + kb$ ou $k(a – b) = ka – kb$ pour factoriser, ou développer une expression littérale.",
+      "origin": "programme-2026",
+      "page": 9,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r38",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 38,
+      "text": "Réduire une expression littérale de la forme $ax + b$, où a et b sont des nombres décimaux.",
+      "origin": "programme-2026",
+      "page": 9,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r39",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 39,
+      "text": "Démontrer une propriété générale par le calcul littéral.",
+      "origin": "programme-2026",
+      "page": 9,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "objectif",
+      "parts": [
+        "Utiliser un contre-exemple pour démontrer qu’une assertion est fausse."
+      ]
+    },
+    {
+      "id": "5e.m1.r40",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 40,
+      "text": "Formuler des conjectures en s’appuyant sur un langage algorithmique ou un tableur.",
+      "origin": "programme-2026",
+      "page": 9,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m1.r41",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 41,
+      "text": "Donner à la lettre le statut d’inconnue.",
+      "origin": "programme-2026",
+      "page": 9,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "objectif",
+      "parts": [
+        "Modéliser des problèmes relevant des opérations à trous par des équations du type $ax = c$ ou $x + b = c$ ."
+      ]
+    },
+    {
+      "id": "5e.m1.r42",
+      "segment": "5e.m1",
+      "grade": "5e",
+      "number": 42,
+      "text": "Résoudre des équations du type $ax = c$ ou $x + b = c$ par des méthodes arithmétiques s'appuyant sur les opérations inverses.",
+      "origin": "programme-2026",
+      "page": 9,
+      "domain": "nombres_calculs",
+      "verified": false,
+      "heading": "Nombres et calculs › Cinquième › Calcul littéral et algébrique",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r01",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 1,
+      "text": "Calculer des effectifs et des fréquences (exprimées sous forme décimale, fractionnaire ou de pourcentage).",
+      "origin": "programme-2026",
+      "page": 16,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Organisation et gestion de données et probabilités › Cinquième › Statistiques",
+      "kind": "objectif",
+      "replacesStub": true,
+      "stubNote": "Stub « Le traitement de données statistiques se prête à des calculs d’effectifs, de fréquences et de moyennes. » (reperes-2019 p. 7): effectifs and fréquences are this 2026 line; the moyenne is the separate 2026 line 5e.m2.r06 (same page)."
+    },
+    {
+      "id": "5e.m2.r02",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 2,
+      "text": "Lire et interpréter des informations présentées sous forme de tableaux, de diagrammes et de graphiques.",
+      "origin": "programme-2026",
+      "page": 16,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Organisation et gestion de données et probabilités › Cinquième › Statistiques",
+      "kind": "objectif",
+      "replacesStub": true,
+      "stubNote": "Stub « Il lit et interprète des données brutes ou présentées sous forme de tableaux, de diagrammes et de graphiques. » (attendus-2019 5e p. 5): same content; « données brutes » is no longer named."
+    },
+    {
+      "id": "5e.m2.r03",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 3,
+      "text": "Représenter, sur papier ou à l’aide d’un tableur-grapheur, des données sous la forme d’un tableau, d’un diagramme (diagramme en barres, diagramme circulaire) ou d’un graphique cartésien.",
+      "origin": "programme-2026",
+      "page": 16,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Organisation et gestion de données et probabilités › Cinquième › Statistiques",
+      "kind": "objectif",
+      "parts": [
+        "Choisir une représentation adaptée à ce qu’il convient de mettre en avant."
+      ],
+      "replacesStub": true,
+      "stubNote": "Stub « Selon les situations, la représentation de données statistiques … est réalisée à la main ou à l’aide d’un tableur-grapheur. » (reperes-2019 p. 7): same content."
+    },
+    {
+      "id": "5e.m2.r04",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 4,
+      "text": "Utiliser des proportions, des pourcentages.",
+      "origin": "programme-2026",
+      "page": 18,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Proportionnalité",
+      "kind": "objectif",
+      "parts": [
+        "Calculer, appliquer des proportions, des pourcentages."
+      ],
+      "automatismes": [
+        "Dans des situations simples, mobiliser une procédure adaptée (propriété de linéarité pour la multiplication ou l’addition, retour à l’unité) pour résoudre un problème lié à la proportionnalité. Par exemple : […]",
+        "Prendre 1 %, 10 % ou 50 % d’un nombre, en lien avec la proportionnalité."
+      ],
+      "automatismesNote": "The second automatisme is printed under « Nombres et calculs › Nombres rationnels » (p. 8).",
+      "replacesStub": true,
+      "stubNote": "Stub « Il résout des problèmes de proportionnalité dans diverses situations pouvant faire intervenir des pourcentages ou des échelles. » (attendus-2019 5e p. 6): the 2026 proportions/percentages objectifs with the problem-solving automatisme; échelles are named in 5e.m2.r12 and 5e.m2.r13."
+    },
+    {
+      "id": "5e.m2.r05",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 5,
+      "text": "Recueillir et organiser des données.",
+      "origin": "programme-2026",
+      "page": 16,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Organisation et gestion de données et probabilités › Cinquième › Statistiques",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r06",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 6,
+      "text": "Calculer et interpréter la moyenne simple d’une série de données.",
+      "origin": "programme-2026",
+      "page": 16,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Organisation et gestion de données et probabilités › Cinquième › Statistiques",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r07",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 7,
+      "text": "Aborder les questions relatives au hasard à partir de problèmes simples.",
+      "origin": "programme-2026",
+      "page": 17,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Organisation et gestion de données et probabilités › Cinquième › Probabilités",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r08",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 8,
+      "text": "Utiliser le vocabulaire des probabilités dans des contextes concrets : expérience aléatoire, issue, évènement.",
+      "origin": "programme-2026",
+      "page": 17,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Organisation et gestion de données et probabilités › Cinquième › Probabilités",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r09",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 9,
+      "text": "Positionner sur une échelle de probabilité les évènements du type :",
+      "origin": "programme-2026",
+      "page": 16,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Organisation et gestion de données et probabilités › Cinquième › Probabilités",
+      "kind": "automatisme",
+      "parts": [
+        "évènement impossible ;",
+        "évènement certain ;",
+        "obtenir pile en lançant une pièce équilibrée ;",
+        "obtenir une valeur donnée en lançant un dé équilibré ;",
+        "obtenir une couleur d’une boule lors du tirage dans une urne ;",
+        "ne pas obtenir la bonne combinaison au loto ;",
+        "obtenir 10 fois de suite la valeur 1 en lançant un dé à six faces."
+      ]
+    },
+    {
+      "id": "5e.m2.r10",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 10,
+      "text": "Attribuer des probabilités dans des cas simples (équiprobabilité).",
+      "origin": "programme-2026",
+      "page": 17,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Organisation et gestion de données et probabilités › Cinquième › Probabilités",
+      "kind": "objectif",
+      "automatismes": [
+        "Donner la probabilité sous diverses formes (fraction, décimale, pourcentage) pour les cinq premiers évènements ci-dessus.",
+        "Lier l’expression « une chance sur quatre » (par exemple) et la probabilité […]"
+      ],
+      "formulas": [
+        "Lier l’expression « une chance sur quatre » (par exemple) et la probabilité $\\frac{1}{4}$."
+      ]
+    },
+    {
+      "id": "5e.m2.r11",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 11,
+      "text": "Répéter matériellement une expérience aléatoire simple.",
+      "origin": "programme-2026",
+      "page": 17,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Organisation et gestion de données et probabilités › Cinquième › Probabilités",
+      "kind": "objectif",
+      "parts": [
+        "Enregistrer les résultats observés dans un tableau d’effectifs et de fréquences."
+      ]
+    },
+    {
+      "id": "5e.m2.r12",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 12,
+      "text": "Identifier des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles).",
+      "origin": "programme-2026",
+      "page": 18,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Proportionnalité",
+      "kind": "objectif",
+      "automatismes": [
+        "Reconnaitre si une situation donnée entre dans le cadre de la proportionnalité ou non."
+      ]
+    },
+    {
+      "id": "5e.m2.r13",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 13,
+      "text": "Utiliser un coefficient de proportionnalité dans des contextes concrets (prix unitaire, vitesse moyenne, échelle, etc.).",
+      "origin": "programme-2026",
+      "page": 18,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Proportionnalité",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r14",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 14,
+      "text": "Représenter une situation de proportionnalité par un tableau ou un graphique.",
+      "origin": "programme-2026",
+      "page": 18,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Proportionnalité",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r15",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 15,
+      "text": "Reconnaitre une situation de proportionnalité à partir d’un tableau ou d’un graphique.",
+      "origin": "programme-2026",
+      "page": 18,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Proportionnalité",
+      "kind": "objectif",
+      "parts": [
+        "Reconnaitre graphiquement qu’un nuage de points est ou n’est pas associé à une situation de proportionnalité entre données discrètes."
+      ]
+    },
+    {
+      "id": "5e.m2.r16",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 16,
+      "text": "Introduire l’expression : « en fonction de » dans des contextes concrets ou mathématiques.",
+      "origin": "programme-2026",
+      "page": 19,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Fonctions",
+      "kind": "objectif",
+      "generalText": [
+        "Dès la cinquième, on emploie l’expression « en fonction de »."
+      ],
+      "generalTextNote": "General paragraph of « Proportionnalité, fonctions », p. 18."
+    },
+    {
+      "id": "5e.m2.r17",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 17,
+      "text": "Produire un tableau de valeurs.",
+      "origin": "programme-2026",
+      "page": 19,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Fonctions",
+      "kind": "objectif",
+      "parts": [
+        "Lire et interpréter un tableau de valeurs."
+      ]
+    },
+    {
+      "id": "5e.m2.r18",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 18,
+      "text": "Placer dans un repère orthogonal donné des points correspondant à un tableau de valeurs.",
+      "origin": "programme-2026",
+      "page": 19,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Fonctions",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r19",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 19,
+      "text": "Lire et interpréter un graphique cartésien donné par une courbe ou un nuage de points.",
+      "origin": "programme-2026",
+      "page": 19,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Fonctions",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r20",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 20,
+      "text": "Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d’une formule.",
+      "origin": "programme-2026",
+      "page": 19,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Fonctions",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r21",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 21,
+      "text": "Produire une formule simple représentant la dépendance de deux grandeurs.",
+      "origin": "programme-2026",
+      "page": 19,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Fonctions",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m2.r22",
+      "segment": "5e.m2",
+      "grade": "5e",
+      "number": 22,
+      "text": "Caractériser graphiquement la proportionnalité.",
+      "origin": "programme-2026",
+      "page": 19,
+      "domain": "organisation_gestion_donnees_fonctions",
+      "verified": false,
+      "heading": "Proportionnalité, fonctions › Cinquième › Fonctions",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m3.r01",
+      "segment": "5e.m3",
+      "grade": "5e",
+      "number": 1,
+      "text": "Calculer le volume du cube, du pavé droit, du prisme droit.",
+      "origin": "programme-2026",
+      "page": 12,
+      "domain": "grandeurs_mesures",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Représentation de l’espace",
+      "kind": "objectif",
+      "replacesStub": true,
+      "stubNote": "Stub « La connaissance des formules donnant les aires du rectangle, du triangle et du disque, ainsi que le volume du pavé droit est entretenue … Elle est enrichie par celles de l’aire du parallélogramme, du volume du prisme et du cylindre. » (reperes-2019 p. 9): the 2026 5e text splits it — volumes here; aire du disque + volume du cylindre 5e.m3.r02; aire du triangle 5e.m3.r04; aire du parallélogramme 5e.m3.r05; the rectangle is not named in 5e (4e automatisme p. 14 « Savoir calculer l’aire des figures planes usuelles : triangle, rectangle, disque. »)."
+    },
+    {
+      "id": "5e.m3.r02",
+      "segment": "5e.m3",
+      "grade": "5e",
+      "number": 2,
+      "text": "Calculer l’aire du disque, le volume du cylindre de révolution.",
+      "origin": "programme-2026",
+      "page": 12,
+      "domain": "grandeurs_mesures",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Représentation de l’espace",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m3.r03",
+      "segment": "5e.m3",
+      "grade": "5e",
+      "number": 3,
+      "text": "Connaitre et convertir des unités usuelles (volume et capacité).",
+      "origin": "programme-2026",
+      "page": 12,
+      "domain": "grandeurs_mesures",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Représentation de l’espace",
+      "kind": "objectif",
+      "automatismes": [
+        "Connaitre les unités d’aires et de volume."
+      ],
+      "automatismesNote": "Printed under « Nombres et calculs › Puissances » (p. 8)."
+    },
+    {
+      "id": "5e.m3.r04",
+      "segment": "5e.m3",
+      "grade": "5e",
+      "number": 4,
+      "text": "Calculer l’aire d’un triangle.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "grandeurs_mesures",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Triangles",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m3.r05",
+      "segment": "5e.m3",
+      "grade": "5e",
+      "number": 5,
+      "text": "Savoir calculer l’aire d’un parallélogramme et de figures complexes.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "grandeurs_mesures",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Parallélogrammes",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m3.r06",
+      "segment": "5e.m3",
+      "grade": "5e",
+      "number": 6,
+      "text": "Résoudre des problèmes faisant appel à des conversions d’unités de longueur et d’unités d’aires.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "grandeurs_mesures",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Parallélogrammes",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m3.r07",
+      "segment": "5e.m3",
+      "grade": "5e",
+      "number": 7,
+      "text": "Savoir qu’un angle droit mesure 90°, qu’un angle plat mesure 180°.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "grandeurs_mesures",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Angles",
+      "kind": "automatisme",
+      "parts": [
+        "Connaitre les mesures des angles de l’équerre dont dispose l’élève (30° 60° 90° ou 45° 45° 90°)."
+      ]
+    },
+    {
+      "id": "5e.m4.r01",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 1,
+      "text": "Sur une droite graduée : […] Dans le plan muni d’un repère orthogonal : […]",
+      "origin": "programme-2026",
+      "page": 12,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Repérage sur une droite et dans le plan",
+      "kind": "objectif",
+      "parts": [
+        "lire l’abscisse d’un point donné ;",
+        "placer un point d’abscisse donnée.",
+        "lire les coordonnées d’un point donné ;",
+        "placer un point de coordonnées données."
+      ],
+      "automatismes": [
+        "Placer sur une demi-droite graduée un point dont l’abscisse est un nombre décimal.",
+        "Repérer un nombre décimal sur une demi-droite graduée."
+      ],
+      "replacesStub": true,
+      "stubNote": "Stub « Le repérage se fait sur une droite graduée ou dans le plan muni d’un repère orthogonal. » (reperes-2019 p. 10): same content."
+    },
+    {
+      "id": "5e.m4.r02",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 2,
+      "text": "Caractériser le parallélisme par les angles : angles alternes internes, angles correspondants.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Angles",
+      "kind": "objectif",
+      "replacesStub": true,
+      "stubNote": "Stub « La caractérisation angulaire du parallélisme (angles alternes-internes et angles correspondants) est énoncée. » (reperes-2019 p. 11): same content."
+    },
+    {
+      "id": "5e.m4.r03",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 3,
+      "text": "Définir le demi-tour, ou symétrie centrale.",
+      "origin": "programme-2026",
+      "page": 12,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Transformations",
+      "kind": "objectif",
+      "parts": [
+        "Connaitre les propriétés du demi-tour."
+      ],
+      "replacesStub": true,
+      "stubNote": "Stub « Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par symétrie centrale. » (reperes-2019 p. 12): the symétrie centrale stays in Cinquième as « demi-tour »; constructing the image of a point is only named as a 4e automatisme (p. 14 « Construire le symétrique d’un point par demi-tour. »)."
+    },
+    {
+      "id": "5e.m4.r04",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 4,
+      "text": "Reconnaitre des vues (de dessus, dessous…) d’empilements de cubes.",
+      "origin": "programme-2026",
+      "page": 12,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Représentation de l’espace",
+      "kind": "automatisme",
+      "parts": [
+        "Dénombrer des cubes dans des empilements."
+      ]
+    },
+    {
+      "id": "5e.m4.r05",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 5,
+      "text": "Construire et mettre en relation différentes représentations en perspectives cavalières des solides suivants : pavé droit, cube, cylindre de révolution, prisme droit.",
+      "origin": "programme-2026",
+      "page": 12,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Représentation de l’espace",
+      "kind": "objectif",
+      "automatismes": [
+        "Reconnaitre un cube, un pavé représenté en perspective cavalière."
+      ]
+    },
+    {
+      "id": "5e.m4.r06",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 6,
+      "text": "Savoir mettre en relation une représentation en perspective cavalière et un patron d’un pavé, d’un prisme droit ou d’un cylindre de révolution.",
+      "origin": "programme-2026",
+      "page": 12,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Représentation de l’espace",
+      "kind": "objectif",
+      "automatismes": [
+        "Reconnaitre un patron d’un cube."
+      ]
+    },
+    {
+      "id": "5e.m4.r07",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 7,
+      "text": "Reconnaitre et construire le symétrique d’une figure par symétrie axiale, dont l’axe est vertical, horizontal, ou en diagonale sur quadrillage.",
+      "origin": "programme-2026",
+      "page": 12,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Transformations",
+      "kind": "automatisme",
+      "parts": [
+        "Construire le symétrique, par rapport à un axe, d’un point, d’une figure, sur feuille blanche."
+      ]
+    },
+    {
+      "id": "5e.m4.r08",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 8,
+      "text": "Reconnaitre et citer sur une configuration géométrique des angles : angle plein, plat, nul, droit ; angles opposés par le sommet, adjacents, supplémentaires, aigus, obtus.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Angles",
+      "kind": "automatisme",
+      "parts": [
+        "Reconnaitre une bissectrice."
+      ]
+    },
+    {
+      "id": "5e.m4.r09",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 9,
+      "text": "Reconnaitre un triangle isocèle, équilatéral ou rectangle à partir d’un schéma codé.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Triangles",
+      "kind": "automatisme"
+    },
+    {
+      "id": "5e.m4.r10",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 10,
+      "text": "Connaitre la somme des angles d’un triangle et savoir la démontrer.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Triangles",
+      "kind": "objectif",
+      "automatismes": [
+        "Connaitre la somme des angles d’un triangle, calculer le 3e angle d’un triangle connaissant les mesures des deux autres."
+      ]
+    },
+    {
+      "id": "5e.m4.r11",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 11,
+      "text": "Construire des triangles à partir de données partielles.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Triangles",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m4.r12",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 12,
+      "text": "Connaitre les propriétés des médiatrices et du cercle circonscrit dans le cas de triangles particuliers.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Triangles",
+      "kind": "objectif",
+      "automatismes": [
+        "Connaitre la notion de médiatrice, de cercle circonscrit."
+      ]
+    },
+    {
+      "id": "5e.m4.r13",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 13,
+      "text": "Définir et tracer les hauteurs dans un triangle.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Triangles",
+      "kind": "objectif",
+      "parts": [
+        "Savoir que les hauteurs d’un triangle sont concourantes."
+      ]
+    },
+    {
+      "id": "5e.m4.r14",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 14,
+      "text": "Définir et tracer les médianes dans un triangle.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Triangles",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m4.r15",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 15,
+      "text": "Démontrer qu’une médiane partage un triangle en deux triangles d’aires égales.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Triangles",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m4.r16",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 16,
+      "text": "Utiliser ces propriétés dans le cas de triangles particuliers.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Triangles",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m4.r17",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 17,
+      "text": "Reconnaitre en justifiant un quadrilatère, un parallélogramme, un rectangle, un losange, un carré, un trapèze, un pentagone, un hexagone dans des figures complexes.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Parallélogrammes",
+      "kind": "automatisme"
+    },
+    {
+      "id": "5e.m4.r18",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 18,
+      "text": "Définir le parallélogramme.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Parallélogrammes",
+      "kind": "objectif",
+      "parts": [
+        "Construire des parallélogrammes."
+      ]
+    },
+    {
+      "id": "5e.m4.r19",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 19,
+      "text": "Connaitre les propriétés caractéristiques des côtés opposés et des diagonales.",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Parallélogrammes",
+      "kind": "objectif",
+      "parts": [
+        "Utiliser une propriété caractéristique sur les diagonales ou les côtés pour les construire ou donner la nature du quadrilatère."
+      ]
+    },
+    {
+      "id": "5e.m4.r20",
+      "segment": "5e.m4",
+      "grade": "5e",
+      "number": 20,
+      "text": "Définir les parallélogrammes particuliers (rectangle, losange, carré).",
+      "origin": "programme-2026",
+      "page": 13,
+      "domain": "espace_geometrie",
+      "verified": false,
+      "heading": "Espace et géométrie › Cinquième › Parallélogrammes",
+      "kind": "objectif",
+      "parts": [
+        "Connaitre les propriétés caractéristiques."
+      ],
+      "automatismes": [
+        "Exploiter le codage d’une figure pour identifier des parallélogrammes particuliers."
+      ]
+    },
+    {
+      "id": "5e.m5.r01",
+      "segment": "5e.m5",
+      "grade": "5e",
+      "number": 1,
+      "text": "Les notions aperçues au cycle 3 sont définies et manipulées avec précision. La notion de variable est vue uniquement à ce stade sous l’angle de la manipulation en lecture d’une donnée saisie.",
+      "origin": "programme-2026",
+      "page": 20,
+      "domain": "algorithmique_programmation",
+      "verified": false,
+      "heading": "La pensée informatique › Cinquième",
+      "kind": "cadrage",
+      "kindNote": "Paragraph that the text prints under « Cinquième » before the objectifs; kept as an item because it bounds the 5e content (the variable is read-only in 5e)."
+    },
+    {
+      "id": "5e.m5.r02",
+      "segment": "5e.m5",
+      "grade": "5e",
+      "number": 2,
+      "text": "Manipuler des instructions simples et les séquencer.",
+      "origin": "programme-2026",
+      "page": 20,
+      "domain": "algorithmique_programmation",
+      "verified": false,
+      "heading": "La pensée informatique › Cinquième",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m5.r03",
+      "segment": "5e.m5",
+      "grade": "5e",
+      "number": 3,
+      "text": "Identifier les entrées et sorties d’un programme.",
+      "origin": "programme-2026",
+      "page": 20,
+      "domain": "algorithmique_programmation",
+      "verified": false,
+      "heading": "La pensée informatique › Cinquième",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m5.r04",
+      "segment": "5e.m5",
+      "grade": "5e",
+      "number": 4,
+      "text": "Représenter des formules sous la forme d’une expression informatique dans un langage de programmation par blocs.",
+      "origin": "programme-2026",
+      "page": 20,
+      "domain": "algorithmique_programmation",
+      "verified": false,
+      "heading": "La pensée informatique › Cinquième",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m5.r05",
+      "segment": "5e.m5",
+      "grade": "5e",
+      "number": 5,
+      "text": "Calculer la valeur de formules à l’aide d’une suite d’instruction dans un langage de programmation par blocs.",
+      "origin": "programme-2026",
+      "page": 20,
+      "domain": "algorithmique_programmation",
+      "verified": false,
+      "heading": "La pensée informatique › Cinquième",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m5.r06",
+      "segment": "5e.m5",
+      "grade": "5e",
+      "number": 6,
+      "text": "Prévoir la valeur d’une expression informatique avant son exécution.",
+      "origin": "programme-2026",
+      "page": 20,
+      "domain": "algorithmique_programmation",
+      "verified": false,
+      "heading": "La pensée informatique › Cinquième",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m5.r07",
+      "segment": "5e.m5",
+      "grade": "5e",
+      "number": 7,
+      "text": "Analyser un programme simple donné et modifier ses paramètres.",
+      "origin": "programme-2026",
+      "page": 20,
+      "domain": "algorithmique_programmation",
+      "verified": false,
+      "heading": "La pensée informatique › Cinquième",
+      "kind": "objectif"
+    },
+    {
+      "id": "5e.m5.r08",
+      "segment": "5e.m5",
+      "grade": "5e",
+      "number": 8,
+      "text": "Effectuer une boucle inconditionnelle simple permettant de répéter une séquence linéaire d’instructions un nombre précis de fois.",
+      "origin": "programme-2026",
+      "page": 20,
+      "domain": "algorithmique_programmation",
+      "verified": false,
+      "heading": "La pensée informatique › Cinquième",
+      "kind": "objectif"
+    }
+  ],
+  "legacy": [],
+  "notes": [
+    "SCOPE. Items = every « Automatismes » and « Objectifs d’apprentissage » line that the 2026 text prints under « Cinquième » (p. 7–9, 12–13, 16–19, 20), plus the two general lines it gives to the 5e year: « Dès la cinquième, on emploie l’expression « en fonction de ». » (p. 18, attached to 5e.m2.r16 as generalText) and the 5e paragraph of « La pensée informatique » (p. 20, item 5e.m5.r01, kind « cadrage »). The « Prolongements possibles : mises en perspective historiques et culturelles » (p. 7 nombre premier, crible d’Ératosthène; p. 8 Brahmagupta; p. 9 Al Khwarizmi; p. 12 solides de Platon, Escher; p. 12–13 rosaces et pavages, formes de la nature; p. 13 Euclide I.27–28, droite d’Euler, pentagone régulier, ogives, rosaces trilobées, Reuleaux, instruments de mesure; p. 16 Florence Nightingale) are optional enrichments, not items.",
+    "NINE STUB IDS: all nine keep a 5e line in the 2026 text, so `legacy` is empty. Each carries replacesStub + stubNote. Meaning shifts to check: 5e.m2.r01 (effectifs/fréquences only; the moyenne is 5e.m2.r06), 5e.m2.r04 (now « Utiliser / Calculer, appliquer des proportions, des pourcentages » — échelles moved to 5e.m2.r12–r13), 5e.m3.r01 (now volumes of cube, pavé, prisme; the area formulas are split over 5e.m3.r02, r04, r05; the rectangle is no longer named in 5e), 5e.m4.r03 (« Définir le demi-tour, ou symétrie centrale » + its properties; « transformer une figure » is not said in 5e).",
+    "FORMULAS. pdftotext -layout scatters the stacked fractions of seven automatismes (p. 8 « Nombres rationnels », p. 17 « une chance sur quatre »): their `text` is cut with […] where a fraction stands, and a `formulas` field gives the full line rebuilt from `pdftotext -raw` of the PDF, in $…$ (to check against the PDF before merging).",
+    "OLD 5e → 2026 — Nombres premiers (≤ 30), décomposition en produit de facteurs premiers and its use to produce equal fractions (reperes-2019 p. 4; attendus 5e « Il détermine les nombres premiers inférieurs ou égaux à 30 », « Il décompose un nombre entier … en produit de facteurs premiers ») → no longer 5e content: 5e keeps them only as a Prolongement (p. 7 « Notion de nombre premier et développements sur ce thème »); decomposition becomes a 3e automatisme (p. 11 « Factoriser un nombre entier positif : 60 = 2² × 3 × 5. ») and fraction simplification a 3e automatisme (p. 11 « Simplifier une fraction dont le numérateur et le dénominateur sont dans une même table de multiplication »).",
+    "OLD 5e → 2026 — Critère de divisibilité par 2, 5, 10 is now an automatisme (« vus en CM1 et CM2 », p. 7); 3 and 9 stay 5e objectifs (p. 7). Quotient and remainder of the Euclidean division: 5e automatisme (p. 7).",
+    "OLD 5e → 2026 — Fractions: 2019 limited addition/subtraction and comparison to denominators « égaux ou multiples l’un de l’autre » (attendus 5e); 2026 5e says « Additionner et soustraire des fractions de dénominateurs quelconques » and « Comparer des fractions » (p. 8) — wider. « Il sait que soustraire revient à additionner l’opposé » (attendus 5e) is not said in 2026; 5e has only « Soustraire deux nombres décimaux relatifs » (p. 8).",
+    "OLD 5e → 2026 — Notations du calcul littéral « 2a pour a × 2 … ab pour a × b » (reperes-2019 p. 5; attendus 5e) are not named anywhere in the 2026 cycle 4 text; 5e names only the notation of the square and the cube (p. 8). « Réduire ax + bx » (reperes p. 5) becomes « Réduire une expression littérale de la forme a𝑥 + b » and « Exploiter les relations k(a + b) = ka + kb … pour factoriser, ou développer » (p. 9).",
+    "OLD 5e → 2026 — Equations: 2019 stopped at testing an equality « sans formalisation à ce stade » (reperes p. 6); 2026 5e keeps the test (p. 8) and ADDS the unknown, the modelling and the solving of a𝑥 = c and 𝑥 + b = c by inverse operations (p. 9). In 2019 the notion of solution was formalised in 4e (reperes 4e column).",
+    "OLD 5e → 2026 — Moyenne pondérée (attendus 5e « Il calcule une moyenne simple ou pondérée ») → 4e (p. 17 « Calculer une moyenne pondérée dans le cas d’une série discrète de petits effectifs … »). 5e keeps « la moyenne simple » (p. 16). The 2019 list of charts (diagramme semi-circulaire, angle ≤ 180°) is gone; 2026 names « diagramme en barres, diagramme circulaire » and « graphique cartésien » (p. 16).",
+    "OLD 5e → 2026 — Partage selon un ratio (attendus 5e « Il partage une quantité en deux ou trois parts selon un ratio donné ») → 4e (p. 19 « Résoudre des problèmes de partage proportionnel. », « Comparer deux nombres ou deux grandeurs à l’aide de leur rapport ou ratio. ») and 3e automatismes (p. 19 « Partager une somme en deux parts selon un certain ratio. »). Percentages: 2019 « 10 % ; 25 % ; 50 % » → 2026 5e automatisme « Prendre 1 %, 10 % ou 50 % d’un nombre » (p. 8); « a % de c » with 25 % is a 4e automatisme (p. 19).",
+    "OLD 5e → 2026 — Durées et horaires (reperes-2019 p. 9 « Les calculs portent aussi sur des durées et des horaires »; attendus 5e « Il effectue des calculs de durées et d’horaires », conversions de durées) → nowhere in the 2026 cycle 4 text; they are in the 2025 cycle 3 programme, Sixième (programme_maths_c3_2025.txt p. 20: « Effectuer des calculs sur des horaires et des durées », « Résoudre des problèmes impliquant des horaires et des durées »).",
+    "OLD 5e → 2026 — Grandeurs: « Les élèves sont sensibilisés au contrôle de la cohérence des résultats du point de vue des unités » (reperes p. 9) → not said in 2026. Périmètre (attendus 5e) → not named in 5e except in « Produire des formules (… aire, périmètre, etc.) » (p. 8). Volume d’un assemblage de solides (attendus 5e) → not said; « figures complexes » is said for areas only (p. 13). Correspondance volume/contenance → kept as « Connaitre et convertir des unités usuelles (volume et capacité) » (p. 12).",
+    "OLD 5e → 2026 — Solids: recognising pyramide, cône, boule (reperes p. 10; attendus 5e) → 4e (p. 14 « Reconnaitre des solides (pyramide, cône de révolution). ») and 3e (p. 15 « Définir la boule et la sphère. »). 5e keeps pavé, cube, cylindre de révolution, prisme droit (p. 12), and adds the prism to the patron work (2019: pavé or cylindre).",
+    "OLD 5e → 2026 — Symmetries: « l’effet des symétries axiale et centrale sur les longueurs, les aires, les angles » and their conservation properties (reperes p. 9 and p. 12; attendus 5e) → 5e says only « Connaitre les propriétés du demi-tour » (p. 12, the properties are not listed); determining images by a symmetry or a half-turn becomes a 4e automatisme (p. 14); conservation properties are listed in 4e only for the translation (p. 14). The link « symétrie centrale – parallélogramme » (reperes p. 12) is not said in 5e; 4e has « Parallélogrammes et translations » (p. 14). Frises, pavages, rosaces (reperes p. 12; attendus 5e) → only a 5e Prolongement (p. 13 « Rosaces et pavages dans l’art du Moyen Âge. »).",
+    "OLD 5e → 2026 — Inégalité triangulaire and the triangle built from three lengths (reperes p. 11 « L’inégalité triangulaire est énoncée ») → nowhere in the 2026 cycle 4 text, nor in the Sixième part of the 2025 cycle 3 programme (searched). « Construire des triangles à partir de données partielles » stays in 5e (p. 13). Médiatrices concourantes « peuvent … être démontrées » (reperes p. 11) → 5e now says « Connaitre les propriétés des médiatrices et du cercle circonscrit dans le cas de triangles particuliers » (p. 13).",
+    "OLD 5e → 2026 — Algorithmique: 2019 5e (reperes p. 13 « 1er niveau »; attendus 5e) had conditional instructions « si … alors », scripts triggered by an event, a variable in a programme, sub-programmes (blocs), several scripts in parallel. 2026: conditionals → 4e (p. 20 « Écrire des instructions conditionnelles. »); variable → 4e (« Manipuler une variable. ») — 5e reads a typed value only (p. 20); structuring programmes and the conditional loop → 3e (p. 20); events and parallel scripts → nowhere. 5e keeps only the unconditional loop (p. 20).",
+    "NEW IN 5e (2026): division par un nombre décimal (p. 7); nommer un calcul, termes et facteurs (p. 7); distributivité simple numérique as an objectif (p. 7); « Mobiliser un algorithme dans le cadre du calcul numérique » (p. 7); valeur absolue and the vocabulary positif / strictement positif (p. 7); puissances — carré, cube, carrés des entiers de 0 à 12, cube de 10 (p. 8; in 2019 the puissances were 4e); suites de motifs évolutives as automatismes (p. 8); somme ou produit, factoriser/développer with k(a ± b), réduire a𝑥 + b, contre-exemple, conjectures by algorithm or tableur (p. 9); equations a𝑥 = c, 𝑥 + b = c (p. 9); vues d’empilements de cubes (p. 12); hauteurs concourantes, médianes, « une médiane partage un triangle en deux triangles d’aires égales » (p. 13); parallélogrammes particuliers and their characteristic properties (p. 13); probabilities: repeat an experiment and record frequencies (p. 17); proportionnalité: nuage de points, vitesse moyenne, representing by a graph (p. 18); fonctions: « en fonction de », graphique cartésien, placing points from a table (p. 19); pensée informatique: inputs/outputs, formulas as block expressions, predicting a value (p. 20).",
+    "AMBIGUOUS — « Lire l’abscisse d’un nombre relatif sur une droite graduée … » (p. 8, Nombres relatifs) is kept in 5e.m1 (its heading), while the repérage objectif of Espace et géométrie (p. 12) is 5e.m4.r01: the two overlap; the net may link them.",
+    "AMBIGUOUS — Segment placement by domain rule: « Connaitre les unités d’aires et de volume. » (Puissances automatisme, p. 8) is attached to 5e.m3.r03; « Prendre 1 %, 10 % ou 50 % d’un nombre » (Nombres rationnels automatisme, p. 8) to 5e.m2.r04; « Calculer l’aire d’un triangle » (Triangles, p. 13) and the parallelogram area and unit-conversion lines (Parallélogrammes, p. 13) are in 5e.m3 though printed under Espace et géométrie. « Démontrer qu’une médiane partage un triangle en deux triangles d’aires égales » (p. 13) is kept in 5e.m4 (a proof, the « fil rouge des preuves utilisant les aires » of p. 12). « Produire des formules (… aire, périmètre …) » stays in 5e.m1.",
+    "AMBIGUOUS — « Utiliser ces propriétés dans le cas de triangles particuliers. » (p. 13, 5e.m4.r16) refers to the preceding Triangles lines without saying which; kept as its own item. « Connaitre les propriétés caractéristiques. » (p. 13) is read as the characteristic properties of the particular parallelograms (part of 5e.m4.r20).",
+    "AMBIGUOUS — Statistiques has no « Automatismes » rubric in Cinquième (p. 16); Fonctions neither (p. 19). The 2026 text sometimes writes « évènement » (p. 16–17); the items keep its spelling.",
+    "PAGES = PDF pages (1 + number of form feeds before the line in programme_maths_c4_2026.txt). An item spanning a page break takes the page of its first line."
+  ]
+}

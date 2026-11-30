@@ -1,0 +1,437 @@
+{
+  "_comment": [
+    "DRAFT (2026-11-30) — the teaching units of 6e, to be merged into packages/core/curriculum/fr/units_6e_2026_2027.json. The ORDER of the units is the platform’s: the official texts fix no order within the year. Review sheet: docs/curriculum/net-6e/REVIEW.md; checker: docs/curriculum/net-6e/draft/check.mjs.",
+    "Each unit ends with its synthesis lesson « Bilan — … » (synthesisLessonCode), a rapid revision of the unit. `lessonCodes` is a review aid (the catalogue reads `unitId` on the lessons)."
+  ],
+  "grade": "6e",
+  "schoolYear": "2026/2027",
+  "units": [
+    {
+      "code": "nombres-entiers-et-decimaux",
+      "chapterId": "nombres_calculs",
+      "order": 0,
+      "number": 1,
+      "title": "Nombres entiers et nombres décimaux",
+      "subtitle": "Lire, écrire, placer, comparer et arrondir les nombres de la vie courante",
+      "objectives": [
+        "Lire et écrire les grands nombres entiers, jusqu’aux centaines de milliards.",
+        "Passer d’une fraction décimale à l’écriture à virgule, et inversement.",
+        "Placer, comparer et ranger des nombres décimaux.",
+        "Encadrer un nombre décimal et en donner une valeur arrondie."
+      ],
+      "sourceTopicIds": [
+        "6e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-nombres-entiers-et-decimaux",
+      "lessonCodes": [
+        "lire-et-ecrire-les-grands-nombres",
+        "fractions-decimales-et-ecriture-a-virgule",
+        "placer-et-comparer-des-decimaux",
+        "encadrer-et-arrondir-un-decimal"
+      ]
+    },
+    {
+      "code": "droites-distances-et-cercles",
+      "chapterId": "espace_geometrie",
+      "order": 1,
+      "number": 2,
+      "title": "Droites, distances et cercles",
+      "subtitle": "Coder, reporter des longueurs, trouver un milieu, découvrir le cercle comme un ensemble de points",
+      "objectives": [
+        "Coder une figure et lire ses codages.",
+        "Tracer des droites perpendiculaires et parallèles (au-delà du programme officiel de 6e).",
+        "Mesurer, reporter et comparer des distances, construire le milieu d’un segment.",
+        "Distinguer le cercle et le disque, et résoudre des problèmes de distance à un point."
+      ],
+      "sourceTopicIds": [
+        "6e.m3",
+        "6e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-droites-distances-et-cercles",
+      "lessonCodes": [
+        "tracer-des-perpendiculaires-et-des-paralleles",
+        "distance-et-milieu-d-un-segment",
+        "cercle-et-disque"
+      ]
+    },
+    {
+      "code": "additionner-et-multiplier-des-decimaux",
+      "chapterId": "nombres_calculs",
+      "order": 2,
+      "number": 3,
+      "title": "Additionner et multiplier des décimaux",
+      "subtitle": "Calculer juste, prévoir l’ordre de grandeur, résoudre des problèmes",
+      "objectives": [
+        "Additionner et soustraire des nombres décimaux, mentalement ou en posant l’opération.",
+        "Multiplier par 10, 100, 1 000 et par 0,1, 0,01, 0,001.",
+        "Multiplier deux nombres décimaux et contrôler le résultat par un ordre de grandeur.",
+        "Résoudre des problèmes de multiplication et enchaîner des calculs (priorités : au-delà du programme officiel de 6e)."
+      ],
+      "sourceTopicIds": [
+        "6e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-additionner-et-multiplier-des-decimaux",
+      "lessonCodes": [
+        "additionner-et-soustraire-des-decimaux",
+        "multiplier-par-10-ou-par-0-1",
+        "multiplier-deux-decimaux",
+        "problemes-de-multiplication-et-priorites"
+      ]
+    },
+    {
+      "code": "les-angles-et-la-bissectrice",
+      "chapterId": "espace_geometrie",
+      "order": 3,
+      "number": 4,
+      "title": "Les angles",
+      "subtitle": "Mesurer, nommer, comparer et partager un angle",
+      "objectives": [
+        "Mesurer un angle au rapporteur et construire un angle de mesure donnée.",
+        "Nommer un angle et le classer : nul, aigu, droit, obtus, plat, plein.",
+        "Reconnaître des angles adjacents, opposés par le sommet, supplémentaires.",
+        "Construire la bissectrice d’un angle et l’utiliser."
+      ],
+      "sourceTopicIds": [
+        "6e.m3",
+        "6e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-les-angles-et-la-bissectrice",
+      "lessonCodes": [
+        "mesurer-et-construire-un-angle",
+        "nommer-et-classer-les-angles",
+        "angles-opposes-adjacents-supplementaires",
+        "bissectrice-d-un-angle"
+      ]
+    },
+    {
+      "code": "division-euclidienne-et-division-decimale",
+      "chapterId": "nombres_calculs",
+      "order": 4,
+      "number": 5,
+      "title": "Diviser des entiers et des décimaux",
+      "subtitle": "Partager, faire des paquets, et pousser la division après la virgule",
+      "objectives": [
+        "Effectuer la division euclidienne d’un entier par un entier inférieur à 100.",
+        "Reconnaître les multiples et les diviseurs d’un nombre.",
+        "Reconnaître un problème de division et interpréter son quotient et son reste.",
+        "Diviser un nombre décimal par un nombre entier (diviseur à deux chiffres : au-delà du programme officiel de 6e)."
+      ],
+      "sourceTopicIds": [
+        "6e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-division-euclidienne-et-division-decimale",
+      "lessonCodes": [
+        "poser-une-division-euclidienne",
+        "problemes-de-division-euclidienne",
+        "poser-une-division-decimale"
+      ]
+    },
+    {
+      "code": "proportionnalite-et-echelles",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "order": 5,
+      "number": 6,
+      "title": "La proportionnalité",
+      "subtitle": "Prix au kilo, recettes et plans : quand deux grandeurs varient ensemble",
+      "objectives": [
+        "Traduire « fois plus » et « fois moins » par une multiplication ou une division.",
+        "Reconnaître si une situation relève du modèle de la proportionnalité.",
+        "Résoudre un problème de proportionnalité par linéarité ou par retour à l’unité.",
+        "Représenter une situation par un tableau ou des flèches, et utiliser une échelle graphique."
+      ],
+      "sourceTopicIds": [
+        "6e.m2"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-proportionnalite-et-echelles",
+      "lessonCodes": [
+        "reconnaitre-une-situation-de-proportionnalite",
+        "resoudre-un-probleme-de-proportionnalite",
+        "tableau-de-proportionnalite",
+        "utiliser-une-echelle-graphique"
+      ]
+    },
+    {
+      "code": "perimetres-et-aires",
+      "chapterId": "grandeurs_mesures",
+      "order": 6,
+      "number": 7,
+      "title": "Périmètres et aires",
+      "subtitle": "Mesurer le tour et la surface des figures, du rectangle au disque",
+      "objectives": [
+        "Convertir des longueurs en lien avec les unités de numération.",
+        "Calculer le périmètre d’un disque et de figures composées.",
+        "Comparer et mesurer des aires, calculer l’aire d’un rectangle et d’un carré.",
+        "Convertir des aires entre m², dm² et cm²."
+      ],
+      "sourceTopicIds": [
+        "6e.m3"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-perimetres-et-aires",
+      "lessonCodes": [
+        "convertir-des-longueurs",
+        "perimetre-du-disque",
+        "perimetre-de-figures-composees",
+        "comparer-et-mesurer-des-aires",
+        "aire-du-rectangle-et-du-carre",
+        "convertir-des-aires"
+      ]
+    },
+    {
+      "code": "fractions-et-quotients",
+      "chapterId": "nombres_calculs",
+      "order": 7,
+      "number": 8,
+      "title": "Fractions et quotients",
+      "subtitle": "La fraction a/b, c’est le nombre qui, multiplié par b, donne a",
+      "objectives": [
+        "Reconnaître une fraction sur des représentations variées.",
+        "Relier une fraction au résultat exact d’une division.",
+        "Compléter des égalités à trou multiplicatives et reconnaître les fractions qui ne sont pas des décimaux.",
+        "Graduer un segment et placer une fraction sur une demi-droite graduée."
+      ],
+      "sourceTopicIds": [
+        "6e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-fractions-et-quotients",
+      "lessonCodes": [
+        "fraction-et-division",
+        "completer-une-multiplication-a-trou",
+        "placer-des-fractions-sur-une-demi-droite"
+      ]
+    },
+    {
+      "code": "mediatrice-et-triangles",
+      "chapterId": "espace_geometrie",
+      "order": 8,
+      "number": 9,
+      "title": "Médiatrice et triangles",
+      "subtitle": "Des points à égale distance aux angles du triangle",
+      "objectives": [
+        "Construire la médiatrice d’un segment et utiliser sa propriété caractéristique.",
+        "Construire un triangle à partir de longueurs et d’angles.",
+        "Utiliser la somme des angles d’un triangle et les angles des triangles particuliers.",
+        "Construire le cercle circonscrit à un triangle."
+      ],
+      "sourceTopicIds": [
+        "6e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-mediatrice-et-triangles",
+      "lessonCodes": [
+        "mediatrice-d-un-segment",
+        "problemes-de-mediatrice",
+        "construire-un-triangle-de-mesures-donnees",
+        "angles-d-un-triangle-et-angle-plat",
+        "angles-des-triangles-particuliers",
+        "mediatrices-concourantes-d-un-triangle"
+      ]
+    },
+    {
+      "code": "fractions-et-pourcentages",
+      "chapterId": "nombres_calculs",
+      "order": 9,
+      "number": 10,
+      "title": "Calculer avec des fractions et des pourcentages",
+      "subtitle": "Prendre une part, écrire autrement, comparer, additionner, appliquer un pourcentage",
+      "objectives": [
+        "Appliquer une fraction à un nombre par une multiplication.",
+        "Établir des égalités de fractions, comparer et ranger des fractions et des nombres mixtes.",
+        "Additionner et soustraire des fractions, multiplier une fraction par un entier, résoudre des problèmes.",
+        "Calculer une proportion, l’exprimer en pourcentage et appliquer un pourcentage."
+      ],
+      "sourceTopicIds": [
+        "6e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-fractions-et-pourcentages",
+      "lessonCodes": [
+        "prendre-une-fraction-d-un-nombre",
+        "ecrire-des-fractions-egales",
+        "ranger-des-fractions-et-des-nombres-mixtes",
+        "additionner-et-soustraire-des-fractions-simples",
+        "multiplier-une-fraction-par-un-entier",
+        "lire-et-appliquer-un-pourcentage"
+      ]
+    },
+    {
+      "code": "symetrie-par-rapport-a-une-droite",
+      "chapterId": "espace_geometrie",
+      "order": 10,
+      "number": 11,
+      "title": "La symétrie axiale",
+      "subtitle": "Plier, retourner, construire l’image d’une figure par rapport à une droite",
+      "objectives": [
+        "Reconnaître les axes de symétrie d’une figure.",
+        "Construire le symétrique d’un point par rapport à une droite.",
+        "Construire le symétrique d’une figure en utilisant ce que la symétrie conserve.",
+        "Reconnaître le carré et le rectangle, et construire les quadrilatères particuliers (au-delà du programme officiel de 6e)."
+      ],
+      "sourceTopicIds": [
+        "6e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-symetrie-par-rapport-a-une-droite",
+      "lessonCodes": [
+        "trouver-les-axes-de-symetrie",
+        "symetrique-d-un-point",
+        "construire-le-symetrique-d-une-figure",
+        "quadrilateres-particuliers"
+      ]
+    },
+    {
+      "code": "donnees-tableaux-et-hasard",
+      "chapterId": "organisation_gestion_donnees_fonctions",
+      "order": 11,
+      "number": 12,
+      "title": "Données et probabilités",
+      "subtitle": "Enquêter, ranger dans un tableau, lire un graphique, mesurer le hasard",
+      "objectives": [
+        "Lire un tableau, un diagramme ou une courbe, et construire un diagramme (au-delà du programme officiel de 6e).",
+        "Mener une enquête, relever des mesures et présenter des données dans un tableau.",
+        "Filtrer les données d’un tableau pour faire un choix.",
+        "Calculer une probabilité et la comparer aux résultats d’une expérience répétée."
+      ],
+      "sourceTopicIds": [
+        "6e.m2"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-donnees-tableaux-et-hasard",
+      "lessonCodes": [
+        "lire-et-construire-des-diagrammes",
+        "recueillir-des-donnees-dans-un-tableau",
+        "filtrer-les-donnees-d-un-tableau",
+        "echelle-des-probabilites",
+        "calculer-une-probabilite-simple",
+        "comparer-frequence-et-probabilite"
+      ]
+    },
+    {
+      "code": "horaires-et-durees",
+      "chapterId": "grandeurs_mesures",
+      "order": 12,
+      "number": 13,
+      "title": "Horaires et durées",
+      "subtitle": "Lire l’heure, calculer une durée, convertir, voyager à vitesse constante",
+      "objectives": [
+        "Lire l’heure et utiliser les relations entre jours, heures, minutes et secondes.",
+        "Calculer un horaire de début, un horaire de fin ou une durée.",
+        "Convertir des durées, entre unités emboîtées et entre écriture décimale et heures-minutes.",
+        "Résoudre des problèmes d’horaires et de durées, et de vitesse constante (au-delà du programme officiel de 6e)."
+      ],
+      "sourceTopicIds": [
+        "6e.m2",
+        "6e.m3"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-horaires-et-durees",
+      "lessonCodes": [
+        "calculer-un-horaire-ou-une-duree",
+        "convertir-des-durees",
+        "trajets-a-vitesse-constante"
+      ]
+    },
+    {
+      "code": "schemas-en-barres-et-motifs",
+      "chapterId": "nombres_calculs",
+      "order": 13,
+      "number": 14,
+      "title": "Problèmes à nombres inconnus",
+      "subtitle": "Schémas en barres et motifs qui grandissent : l’algèbre avant les lettres",
+      "objectives": [
+        "Représenter un problème par un schéma en barres.",
+        "Trouver plusieurs nombres inconnus à partir de leurs relations.",
+        "Compléter une égalité à trou issue d’un problème.",
+        "Identifier la structure d’un motif qui grandit et prévoir une étape lointaine."
+      ],
+      "sourceTopicIds": [
+        "6e.m1"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-schemas-en-barres-et-motifs",
+      "lessonCodes": [
+        "schematiser-un-probleme-en-barres",
+        "trouver-des-nombres-inconnus",
+        "motifs-qui-grandissent"
+      ]
+    },
+    {
+      "code": "solides-cubes-et-volumes",
+      "chapterId": "espace_geometrie",
+      "order": 14,
+      "number": 15,
+      "title": "Solides et volumes",
+      "subtitle": "Reconnaître les solides, compter les cubes, voir un assemblage sous toutes ses faces",
+      "objectives": [
+        "Reconnaître pyramides, boules, cubes, cylindres, pavés, cônes et prismes droits.",
+        "Déterminer et comparer des volumes en centimètres cubes.",
+        "Passer d’un assemblage de cubes à ses vues, et inversement.",
+        "Représenter un pavé droit en perspective et construire son patron (au-delà du programme officiel de 6e)."
+      ],
+      "sourceTopicIds": [
+        "6e.m3",
+        "6e.m4"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-solides-cubes-et-volumes",
+      "lessonCodes": [
+        "reconnaitre-les-solides",
+        "volume-en-centimetres-cubes",
+        "vues-d-un-assemblage-de-cubes",
+        "patron-et-perspective-du-pave"
+      ]
+    },
+    {
+      "code": "instructions-sequences-et-chemins",
+      "chapterId": "algorithmique_programmation",
+      "order": 15,
+      "number": 16,
+      "title": "Premiers pas en programmation",
+      "subtitle": "Des instructions, des séquences, des répétitions, un chemin",
+      "objectives": [
+        "Identifier une instruction et une séquence d’instructions.",
+        "Produire et exécuter une séquence d’instructions, par exemple un programme de calcul.",
+        "Répéter une séquence pour accomplir une tâche.",
+        "Programmer la construction d’un chemin simple."
+      ],
+      "sourceTopicIds": [
+        "6e.m5"
+      ],
+      "textbook": null,
+      "challenge": null,
+      "synthesisLessonCode": "bilan-instructions-sequences-et-chemins",
+      "lessonCodes": [
+        "instructions-et-sequences",
+        "repeter-une-sequence",
+        "programmer-un-chemin"
+      ]
+    }
+  ],
+  "ownerChapters": [],
+  "chapterIcons": {},
+  "chapterOrder": {
+    "order": []
+  }
+}
