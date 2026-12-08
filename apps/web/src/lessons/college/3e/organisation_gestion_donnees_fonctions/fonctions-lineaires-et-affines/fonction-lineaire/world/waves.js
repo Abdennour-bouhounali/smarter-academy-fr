@@ -24,7 +24,7 @@ const makeWave = (rand, base, right, slips) =>
   );
 
 /** The numbers each kind draws: [lowest, highest] of each. */
-export const RANGES = {
+const RANGES = {
   image: { a: [3, 15], x: [3, 9] },
   reconnaitre: { a: [2, 12], b: [1, 9] },
   point: { a: [2, 9], x: [3, 8] },

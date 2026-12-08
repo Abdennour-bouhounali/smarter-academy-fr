@@ -425,37 +425,6 @@ export const EXPRESS = {
     ],
   },
 
-  // ── THE CALCULATIONS OF THE ROAD (owner, 2026-12-07, decision 1: at most two bare calculations per ride, no figure,
-  //    no letter): on the ride TO each place, from the lesson's own computations — `[op, a, list]` gives a × n or
-  //    n ÷ a (the list holds multiples of a). Products of the charger (4x) before the station, of the bike (6x) before
-  //    the GPS, the speeds d ÷ t before the convoy, the ladles (40x, need ÷ 40) before the crêperie and the last round. ──
-  rideCalcs: {
-    borne: [
-      ['×', 4, [12, 13, 15, 16, 17]],
-      ['×', 4, [21, 23, 24, 25]],
-    ],
-    gps: [
-      ['×', 6, [15, 25, 35, 45]],
-      ['÷', 4, [48, 52, 56, 64, 72]],
-    ],
-    convoi: [
-      ['×', 6, [55, 65, 75, 85]],
-      ['÷', 7, [42, 49, 56, 63]],
-    ],
-    crepe: [
-      ['÷', 9, [45, 54, 63, 81]],
-      ['×', 40, [11, 12, 13, 14]],
-    ],
-    depot: [
-      ['×', 7, [12, 15, 20, 25]],
-      ['÷', 6, [54, 72, 96, 108]],
-    ],
-    rush: [
-      ['÷', 40, [440, 480, 520, 560, 600]],
-      ['×', 8, [35, 45, 55, 65]],
-    ],
-  },
-
   // ── THE ORDERS: the evening is a round of deliveries, and each place done delivers one — its slip, shown with
   //    the round's book once the place's window is closed (the lesson's words are already said there) ──
   orders: {

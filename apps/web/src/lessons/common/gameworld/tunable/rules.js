@@ -95,7 +95,8 @@ export function openOf(done, preview = false) {
   return done.map((d, i) => preview || d || i === next);
 }
 /**
- * The road map's model: one spot per place, in order — `state` 'done' (its stars), 'next' (glowing), 'shut';
+ * The road map's model: one spot per place, in order — `state` 'done' (its stars), 'next' (glowing), 'open' (a
+ * teacher's preview: every place drawn open, none done — owner, 2026-12-08), 'shut';
  * `here` the place he is at (Zéro's scooter), `open` whether a click goes there.
  */
 export function mapOf({ places, stars, here = -1, preview = false }) {
@@ -107,7 +108,7 @@ export function mapOf({ places, stars, here = -1, preview = false }) {
     name: p.name,
     art: p.art ?? null,
     stars: stars[p.id] ?? 0,
-    state: done[i] ? 'done' : i === next ? 'next' : 'shut',
+    state: done[i] ? 'done' : i === next ? 'next' : open[i] ? 'open' : 'shut',
     open: open[i],
     here: i === here,
     key: Boolean(p.key),

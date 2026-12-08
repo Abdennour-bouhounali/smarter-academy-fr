@@ -1,0 +1,234 @@
+/* KIT2D — THE ROAD'S WORLD's art (kit2d/city2d.js): Ligne Express's evening city and Zéro on his cargo bike, the
+   backdrop of every 2D lesson's ride, stage start and test run (owner, 2026-12-08: « exactly like the prototype »).
+   Moved from ligneExpress.css; the classes keep the art's own `lx-` names (rideArt.js, city.js), so any world's frame
+   (`.lx-frame`, `.k2-frame`) shows them the same. The hour is the frame's `eve-<n>` classes. */
+.lx-win {
+  opacity: 0.95;
+}
+.lx-win--f {
+  animation: lx-flicker 7s infinite;
+}
+@keyframes lx-flicker {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+.lx-halo {
+  animation: lx-halo 3s ease-in-out infinite;
+}
+@keyframes lx-halo {
+  50% {
+    opacity: 0.4;
+  }
+}
+.lx-eye {
+  animation: lx-blink 4.5s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes lx-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* the hour: the sky, the skylines, the kerbs, the clouds and the stars turn together (`engine.js › eve`) */
+.lx-city stop {
+  transition: stop-color var(--eve-t, 2.5s) ease-in-out;
+}
+.lx-eve-fade {
+  transition:
+    fill var(--eve-t, 2.5s) ease-in-out,
+    opacity var(--eve-t, 2.5s) ease-in-out;
+}
+.lx-orb {
+  transition: transform var(--eve-t, 2.5s) ease-in-out;
+}
+.lx-sun-disc {
+  transition: fill var(--eve-t, 2.5s) ease-in-out;
+}
+/* a window lights up at its own hour */
+.lx-win--1,
+.lx-win--2,
+.lx-win--3,
+.lx-win--4,
+.lx-win--5 {
+  opacity: 0;
+  animation: none;
+}
+.eve-1 .lx-win--1,
+.eve-2 .lx-win--2,
+.eve-3 .lx-win--3,
+.eve-4 .lx-win--4,
+.eve-5 .lx-win--5 {
+  opacity: 0.95;
+}
+.eve-1 .lx-win--1.lx-win--f,
+.eve-2 .lx-win--2.lx-win--f,
+.eve-3 .lx-win--3.lx-win--f,
+.eve-4 .lx-win--4.lx-win--f,
+.eve-5 .lx-win--5.lx-win--f {
+  animation: lx-flicker 7s infinite;
+}
+.lx-star:nth-child(3n) {
+  animation: lx-twinkle 3.2s ease-in-out infinite;
+}
+@keyframes lx-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+.lx-clouds {
+  fill: #fff;
+  opacity: 0.8;
+}
+.lx-cloud {
+  animation: lx-drift linear infinite;
+}
+@keyframes lx-drift {
+  from {
+    transform: translateX(calc(var(--fw, 1366px) + 160px));
+  }
+  to {
+    transform: translateX(-220px);
+  }
+}
+.lx-birds {
+  transition: opacity 3s;
+}
+.eve-3 .lx-birds {
+  opacity: 0;
+}
+.lx-flock {
+  animation: lx-flock 31s linear infinite;
+}
+@keyframes lx-flock {
+  from {
+    transform: translate(-140px, 250px);
+  }
+  55%,
+  to {
+    transform: translate(calc(var(--fw, 1366px) + 140px), 130px);
+  }
+}
+.lx-walker {
+  animation: lx-walk 0.55s ease-in-out infinite alternate;
+}
+@keyframes lx-walk {
+  to {
+    transform: translateY(-2.5px);
+  }
+}
+.lx-land__sign {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  fill: #fff;
+}
+.lx-land__small {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.lx-land__ping circle {
+  animation: lx-ping 1.6s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes lx-ping {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* his body: dust, the faces of Zéro, the cargo */
+.lx-face {
+  display: none;
+}
+.lx-zero.is-happy .lx-eye,
+.lx-zero.is-oops .lx-eye {
+  display: none;
+}
+.lx-zero.is-happy .lx-face--happy,
+.lx-zero.is-oops .lx-face--oops {
+  display: inline;
+}
+
+.lx-cargo {
+  animation: lx-cargo 0.35s ease-out;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.lx-cargo:not(:last-child) {
+  animation: none;
+}
+@keyframes lx-cargo {
+  from {
+    transform: translateY(-22px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.lx-firework {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lx-firework 1.2s ease-out forwards;
+}
+@keyframes lx-firework {
+  from {
+    transform: scale(0.1);
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-win,
+  .lx-halo,
+  .lx-eye {
+    animation: none;
+  }
+}
+
+/* what he meets on the road */
+.lx-coin {
+  animation: lx-coin 0.9s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes lx-coin {
+  to {
+    transform: translateY(-5px) scale(1.07);
+  }
+}
+.is-air .lx-coin circle {
+  fill: #fff0a0;
+}
+.lx-pad path {
+  animation: lx-pad 0.5s linear infinite;
+}
+@keyframes lx-pad {
+  50% {
+    opacity: 0.35;
+  }
+}

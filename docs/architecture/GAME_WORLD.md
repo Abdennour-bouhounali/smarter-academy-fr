@@ -129,11 +129,14 @@ design and how it changes in each manipulation » (2026-12-08). *Check:* walk �
 guides exist and the asked number is absent until typed; eye.
 
 **A11 — The questions live in the place's console.** The question, its field and its buttons sit in ONE case beside
-the manipulation, in the material of the place (the prototype's dark ink `#16203d` case, a bright number screen); the
-action button wears the colour of the handles he drags and stands by what he just set, labelled by state; Zéro's card
-never covers a control; a panel of the scene moves by its grip. *Why:* « the questions … and the button need to be
-enhanced and feel more integrated on the manipulation » (2026-12-08); « the validate button is not good: position and
-UI/UX » (2026-12-02); Zéro's card hid a button (2026-12-06). *Check:* walk — `noCover` on every place (model:
+the manipulation, in the world's LIGHT colours — a cream card (`#fffdf6`), a soft border and shadow, dark ink, a white
+field with a blue focus ring and a visible caret, its hint at ≥ 4.5 : 1 — never a navy case (owner, 2026-12-08, on the
+hauban's console: « use light color like the world not dark one »; his rule since 2026-11-28: no navy glass; kit2d's
+`k2-dock` and Ligne Express's `lx-dock`, the toast, a calculator or a loupe of the scene alike); the action button
+wears the colour of the handles he drags and stands by what he just set, labelled by state; Zéro's card never covers a
+control; a panel of the scene moves by its grip. *Why:* « the questions … and the button need to be enhanced and feel
+more integrated on the manipulation » (2026-12-08); « the validate button is not good: position and UI/UX »
+(2026-12-02); Zéro's card hid a button (2026-12-06). *Check:* walk — `noCover` on every place (model:
 `e2e/ligne-express.mjs`); eye.
 
 **A12 — Numbers are typed; every symbol is KaTeX.** A number he sets is TYPED, and the screen says so (caret, « ⌨ tape
@@ -157,12 +160,15 @@ stands on, as a ride — easy questions first, its report linking each weak skil
 evidence —, and ends with a last round in three parts (questions on the road, a sort, the opening problem written). In
 both: no clock, no speed control, the road never stops, the answers travel with him and he catches one; a wrong one
 drops away and he chooses again; fun obstacles between questions grade nothing. Between two study places there is
-always a ride, with at most two bare calculations taken from the lesson's own computations, a wrong result told by
-HIS number. *Why:* « make it as a game where the robot moves » (2026-12-03); « test KNOWLEDGE, not the speed of the
+always a ride, and **the ride is pure play** (owner, 2026-12-08: « remove the questions from the fun game between the
+stages from the kit and all lessons »): no question, no calculation on the road — jumps, lanes, bolts, the turbo, the
+arrival sign counting his haul. *Why:* « make it as a game where the robot moves » (2026-12-03); « test KNOWLEDGE, not the speed of the
 answer … like a platform game » (2026-12-06); « the correct answers must move too with him » (2026-12-07 — it replaces
 his 2026-12-02 « the questions must have a fixed position »); « at least after a while of studying … a fun game »
-(2026-12-03). *Check:* walk — no speed control and no clock in a test, Space jumps, a question waits for his answer, a
-wrong answer is not followed by the right one; design — no two study places in a row without a ride.
+(2026-12-03); « remove the questions from the fun game between the stages » (2026-12-08 — it replaces the rides'
+« ≤ 2 bare calculations » of 2026-12-07). *Check:* walk — no speed control and no clock in a test, Space jumps, a
+question waits for his answer, a wrong answer is not followed by the right one, no field on a ride; design — no two
+study places in a row without a ride; `storyErrors` refuses a story's `rideCalcs`.
 
 **A15 — The brevet copy opens by itself.** After each place, once the sentence before it is said: the situation as an
 exam question, centred over the dimmed scene, and his answer with holes (a number typed, a word picked); a wrong hole
@@ -170,14 +176,20 @@ turns red and keeps HIS value; the copy's conclusion is never asked a second tim
 without the need to click the button … bigger and centred » (2026-12-08); « but I already answered? » (2026-12-08).
 *Check:* walk — no « Rédiger » button, the copy shows after the voice, a wrong hole keeps his value.
 
-**A16 — The header, and what comes after.** The brand mark and the lesson's title; « 🗺️ Le plan » — a teacher opens any
-stage, a student the stages he reached (all of them once finished), the save unchanged; « 📘 Fiche » at any moment (the
+**A16 — The header, and what comes after.** The brand mark and the lesson's title; « 🗺️ Le plan » — a teacher (or an
+admin) opens EVERY stage from the start, none marked done, without passing through them, in every lesson however he
+entered the world; a student the stages he reached (all of them once finished), the save unchanged. ONE flag says who:
+`lessons/lessonEntry.js › teacherInWorld` (a viewer with `learningViewer.freeNavigation` who asks for the world —
+`?apercu=eleve` or `?monde=…`), decided in `LessonIndex` and passed to every world as `preview`, which also keeps his
+play out of the student's progress and evidence; a world never guesses the role; « 📘 Fiche » at any moment (the
 game pauses); « 🧪 Labo » at any stage — the lesson's atelier laid OVER the lesson, which waits frozen and silent, its
 way out « ← Retour à la leçon » returning exactly where he was —; ⛶, 🔊, 🎵, 🗣, ✕ (a pause: « Reprendre », « Tests sans
 obstacles », « Quitter la leçon »). After the lesson: its revision page (REVISION_PAGE.md §2) and an end screen that
 fits — stars from the skills, the windows to reopen, ONE advice. *Why:* « the teacher always could go to any stage …
-the student to any stage he already did » (2026-12-07); « inside the lesson in any stage the student could open the
-lab … and return to the lesson from where he left » (2026-12-08). *Check:* walk — the map as teacher and as student,
+the student to any stage he already did » (2026-12-07); « the teacher always has the access to all stages, without
+passing through all of them … in all lessons » (2026-12-08); « inside the lesson in any stage the student could open the
+lab … and return to the lesson from where he left » (2026-12-08). *Check:* walk — the map as teacher (`createWalk › teacher`:
+no stop disabled, none done) and as student,
 the fiche from a place, the lab opened then closed with the lesson's stage, voice and music back as they were.
 
 **A17 — One screen: 1366×768.** Nothing scrolls, nothing below the fold, no text under 12 px, no raw formula, nothing
@@ -187,38 +199,74 @@ on every screen it photographs.
 **A18 — What he knows is recorded, and he sees it.** Each skill's success is recorded by FORM (choose, predict,
 reverse, read, decide, explain, write) with a level that only climbs (découvert, réussi, solide); three bars per skill
 on the map and the end card; outings on later days (J+1, J+3, J+7, J+21) make a skill « solide ». *Why:* the structure
-plan (2026-12-07). *Check:* unit tests of the learning record (model: `ligneExpress/learning.test.js`).
+plan (2026-12-07). *Check:* unit tests of the learning record (model: `kit2d/learning.test.js`).
+
+**A19 — Every graph is ORTHONORMAL, and near-square.** One unit for both axes (the same px per unit across and up),
+one graduation step, so the grid is made of squares. When a situation's numbers do not fit, CHANGE THE SITUATION — its
+numbers or its units (km instead of m, so 1 stands for 1 000 m; an age, a height in metres; a lattice of square
+metres rather than an area against a side) —, never squash an axis. And choose the numbers so the frame is NEAR-SQUARE and fills its space: a strip 3 wide
+and 9 tall is orthonormal and still refused. *Why:* « the student at 3em are new to graphes and functions, and they see
+orthogonal (same unit in both axes) often or even always -> update the examples so it accept the orthogonality, ex
+instead of using m use km, so it is okay to use 1 -> which represent 1000 m, or even create examples that accept small
+numbers, like age or how tall is a human (do not take my examples as a limit, get the idea and be creative) »
+(2026-12-08); then, on the first orthonormal panel (0–3 by 0–9), « but it is so ugly » (2026-12-08). *Check:* kit2d
+`graph` THROWS on two scales or two steps (unit test « is orthonormal »); a walk measures the ticks; eye — the frame
+near-square. **Waiver**: Ligne Express's graphs (seconds against metres) pass `waiver` through `rideArt.js › graph`
+until their own redesign — the only one; the « Le panneau carré » of « Le stand du club sciences » is the first
+orthonormal place (the council's verdict of 2026-12-08: a lattice 0–6,5 m on both axes at 80 px per metre, the
+fabric a hatched square from the origin, the frame's corner on the diagonal; its loupe grows the band 5–6 by the same
+factor both ways, 500 px per metre; no curve « aire = c² » anywhere: the Fiche's square lab is the same lattice,
+0 … ⌈√a⌉ + 1 on both axes for the area he types, its frame's `bounds` tested inside the panel). Other flat worlds' graphs (`tunable-world`'s kinds, …) are NOT yet checked against A19.
+
+**A20 — The ride, the stage start and the parcel run are the prototype's, exactly.** Between two stages, at the start
+of a stage and in the check-up and the last round, every 2D lesson plays Ligne Express's: the evening city, the road
+and its lanes, its obstacles and pickups, Zéro on the cargo bike, the arrival sign and the iris, the parcels on
+balloons he jumps to catch, their sounds and music. Only the questions differ. A world passes no ride or run art;
+kit2d draws it by default (part B). *Why:* « i am not seeing the road .... ect it must be exactly like the prototype
+only the questions differ » (2026-12-08). *Check:* walk — the arrival sign before the check-up, parcels (`data-k2-parcel`)
+and no robot carrier; eye — the ride's screenshot is Ligne Express's.
 
 ### B. The shared machinery — what a lesson may reuse as it is, and what must first be extracted
 
-A lesson REUSES machinery; it never imports a scene, a drawing or a gesture of another lesson. Today the prototype's
-machinery mostly lives inside `ligneExpress/engine.js › mountExpress` (one closure of 3 400 lines) or imports the
-evening's palette, so most of it cannot be used by another world without being lifted out first.
+A lesson REUSES machinery; it never imports a scene, a drawing or a gesture of another lesson. Since 2026-12-08 the
+prototype's machinery lives in `gameworld/kit2d/` (« kit2d — the shared machinery of the flat worlds » below), each
+piece taking the world's class prefix, drawings and sound folder as parameters; Ligne Express is its first user
+(prefix `lx`, so its DOM hooks and `window.__lx` did not change).
 
 | Piece | Where today | Reusable as is? |
 |---|---|---|
 | the flat-world shell: save slots, runtime wiring, preview, the lab laid over the lesson (`opts.onLab(node, close)` → `LessonLab` `inline`, `backToLesson`) | `slabYard/SlabYard.jsx`, `lessonlab/LessonLab.jsx`, `workbench/Workbench.jsx` | **yes** — any engine mounted on `SlabYard` gets the lab by calling `opts.onLab` |
 | a number held / typed: `holdRepeat` | `lessons/common/holdRepeat.js` | **yes** |
 | KaTeX in an engine's strings | `slabYard/engine/tex.js` | **yes** |
-| the learning record (forms, levels, families, stars, outings, advice) — pure, names no lesson | `ligneExpress/learning.js` | **yes** by import; to move to a shared folder at the first second user |
-| the voice's offline generator and its ear (Cloud TTS Puck, `GOOGLE_TTS_API_KEY`) | `scripts/voice/generate-voice.mjs`, `scripts/voice/ear.py` | **yes** — it reads any lesson's `voice.js`; its output folder is given by `--out` |
+| the learning record (forms, levels, families, stars, outings, advice) — pure, names no lesson | `kit2d/learning.js` (moved from `ligneExpress/`; `barsOf(level, prefix)`) | **yes** |
+| numbers in French (`fr`, `typed`), `shuffle`, `gatesOf`, `checkReport`, `reachable` | `kit2d/num.js` (`ligneExpress/rules.js` re-exports them) | **yes** |
+| the voice (`say`, `afterVoice`, the cut guard, the words that light up, `follow`) | `kit2d/voice.js › createVoice` (+ `timeline`, pure) | **yes** |
+| the music (levels, duck under windows, `talking`) and the recorded effects (`RECORDED`, synth fallback) | `kit2d/audio.js › createAudio({ folder })` | **yes** — the sound folder is a parameter |
+| the parcel run of the check-up and the last round (questions on the road, the answers on parcels hanging from balloons, foes, first-try scoring) | `kit2d/testRun.js › createParcelRun` (+ `runFoes`, `stretchPlan`, `createAnswerBook`, pure) | **yes, exactly as it is** (A20, 2026-12-08) — Ligne Express plays it too; a world draws nothing of it |
+| the ride between two stages (pure play: lanes, jumps, bolts, turbo, the arrival sign) and the stage start (the arrival sign, the iris) | `kit2d/ride.js › rideScene`, `stageStart`, `createRoad`, `createFx`; `rideCss.js`; the formations `tracks.js` | **yes, exactly as it is** (A14, A20) — Ligne Express's, moved to kit2d on 2026-12-08; its badges and scripts stay in `ligneExpress/tracks.js` |
+| the city behind the ride and the run, Zéro on the cargo bike, the evening's hours | `kit2d/city2d.js › createCity`, `cityHtml`, `riderHtml`; the drawings `kit2d/rideArt.js`, `kit2d/city.js`, `kit2d/city.css` (`git mv` from `ligneExpress/art.js`, `city.js`) | **yes, every world's default** (A20) — a world passes no ride art |
+| the brevet copy (holes, check, opens after the voice) | `kit2d/copy.js › createCopy`, `copyOver` | **yes** |
+| the modal, the pause, Zéro's card, the toast, the frame's header and its fit | `kit2d/frame.js` (`createModal`, `pauseCard`, `createZeroCard`, `createToast`, `headerHtml`, `fitFrame`) | **yes**. Ligne Express keeps its own `holdWorld`, `closeLab` and `fit` |
+| the fiche (windows with idea, formula, method, trap, brevet, live lab) | `kit2d/fiche.js › openFiche` | **yes** — a window's live lab is the world's (`labOf`, or `w.lab` as a function); Ligne Express passes its four kinds |
+| the map | `kit2d/map.js › openMap` (+ `stopStates`, `spotsFor`, pure) | **yes** — the stops' spots, title and notes are parameters |
+| the console (`field`, `button`, `draggable`), `placeShell`, `reasonsBox`, `estimate` | `kit2d/console.js` | **yes** — `placeShell` paints no sky: the world gives `bg` and `art` (Ligne Express wraps it with its sky and skyline) |
+| the axes helper `graph(…)` and its marks | `kit2d/graph.js` | **yes** (pure SVG) — orthonormal only (A19) |
+| the whole journey (intro, opening question, stage start, check-up, rides (pure play), places, last round in three parts, end card, save, map, pause, lab) | `kit2d/world2d.js › mountWorld2d` | **yes** — what a NEW world mounts; Ligne Express does not mount it (its evening keeps its depot, repairs, outings) but plays the same kit ride, stage start and parcel run |
+| the skeleton of a new flat world | `npm run world2d:new` (`scripts/world2d-new.mjs`) | **yes** |
+| the voice's offline generator and its ear (Cloud TTS Puck, `GOOGLE_TTS_API_KEY`) | `scripts/voice/generate-voice.mjs`, `scripts/voice/ear.py` | **yes** — it reads a `voice.js` exporting `VOICE` or a content's `EXPRESS.voice`; its output folder is given by `--out` |
 | the walk's per-screen checks | `e2e/lib/walk.mjs › createWalk` | **yes** |
 | the lab ateliers, one per lesson | `lessonlab/workbench/` (LESSON_LAB.md §0) | **yes** — every lesson owes its own atelier |
 | `tunable-world`'s frame: the warm-up ride, the lesson window, the rail, the scene-kind API | `gameworld/tunable/` | **yes**, for its 29 lessons — a frame, not the prototype's |
-| the voice (`say`, `afterVoice`, the cut guard, the words that light up, `follow`) | inside `mountExpress` | **no — to extract** |
-| the music (levels, duck under windows, `talking`) and the recorded effects (`RECORDED`, synth fallback) | inside `mountExpress`; files under `public/sounds/ligne-express/` | **no — to extract**, the sound folder becoming a parameter |
-| the test run (questions on the road, three answers travelling with the runner, obstacles, first-try scoring) | `mountExpress › parcelRun` | **no — to extract**, with the RUNNER and the ANSWER CARRIER drawn by the world (a bike catching parcels on balloons is part C) |
-| the brevet copy (holes, check, opens after the voice) | `mountExpress › brevetCopy` | **no — to extract** |
-| the modal, the pause, the world held while a window or the lab is open | `mountExpress › modal`, `pauseMenu`, `holdWorld`, `closeLab` | **no — to extract** |
-| the fiche (windows with idea, formula, method, trap, brevet, live lab) | `ligneExpress/fiche.js` | **partly** — the window frame is generic; its `lab.kind` (`machine`, `line`, `ratio`, `situations`) is the function chapter's |
-| the map | `ligneExpress/map.js` | **partly** — it imports the evening's `rules.reachable` and stop list |
-| the console (`.lx-dock`), `reasonsBox`, `P.estimate` | `ligneExpress/places/shell.js`, `ligneExpress.css` | **partly** — `placeShell` paints the evening's sky and skyline; the console's styles are generic |
-| the axes helper `graph(…)` | `ligneExpress/art.js` | **yes** by import (pure SVG); the rest of `art.js` is part C |
 
-`Planned` — **the extraction**: these pieces move to a shared folder of the flat worlds (`gameworld/kit2d/`, to be
-created), each taking the world's drawings, palette and sound folder as parameters, with `ligne-express` as its first
-user and its walk green after each move. It is done step by step during the pilot lesson of the campaign (§9 of the
-plan says which step is done) — never in one sweep, never by copying a file into another world.
+**The extraction — what is done, what is left** (2026-12-08). Done: the pieces above are in `kit2d/`, Ligne Express
+imports them (prefix `lx`) — its unit tests pass; its walk `apps/web/e2e/ligne-express.mjs` was NOT run after the move.
+Left (`Planned`): Ligne Express's lab host, `holdWorld` and `fit` onto kit2d. Done on 2026-12-08 (A20): its ride, its
+stage start and its parcel run ARE kit2d's (`ligneExpress/engine.js` calls `rideScene`, `stageStart`,
+`createParcelRun`, `createCity`); its ride calculations are deleted (A14).
+Done since (2026-12-08, the pilot « Le stand du club sciences »): `lessonGlue.mjs` has the entry `science-stand`
+(`story: true`: the lesson's `world/index.js` imports `STORY` and passes `story`), `tunableLesson` passes `story`,
+`generate-voice.mjs` reads `STORY.voice` (and `--count` prints the lines and characters without making anything), and
+`mountWorld2d` was mounted in a browser — see « Le stand du club sciences » in §0bis.
 
 ### C. What belongs to Ligne Express alone — never in another lesson
 
@@ -230,9 +278,9 @@ plan says which step is done) — never in one sweep, never by copying a file in
   relay of two riders, a checkpoint flag, a live strip); the crêperie (a ladle from the sack, a scale and its TARE, a
   slate graph, the notebook on the counter); the depot (a conveyor belt between two racks, the four faces of one
   function); the repair « L’atelier express » (a pack minute after minute).
-- **Its drawings**: everything of `art.js` but `graph`, `city.js`, the places' scenes, the test run's look (parcels on
-  balloons, cones, « grignoteurs », the cargo box), the rides' formations (`tracks.js`), its eight badges' names and
-  pictures.
+- **Its drawings**: the places' scenes, its eight badges' names and pictures, the rides' SCRIPTS (`ligneExpress/
+  tracks.js`). Since 2026-12-08 the city, the street, Zéro on the cargo bike, the parcels on balloons and the rides'
+  formations are NOT Ligne Express's alone: they are kit2d's default for every world (part B, A20).
 - Its voice lines, its sentences and its numbers.
 
 Another lesson borrows a PRINCIPLE of these (a gesture on the real object, a ride between places, a trap that looks
@@ -256,19 +304,104 @@ console's material and its sounds.
 | 11 | Questions, fields and buttons in the place's console, by the manipulation; Zéro's card covers nothing? | walk, eye |
 | 12 | Numbers typed (presses of the longest answer counted); every symbol KaTeX? | walk, design |
 | 13 | Voice never cut, words lit, music under it; sounds of the right material, credited? | walk, report |
-| 14 | Prerequisite check and last round as play, no clock, no speed control, answers travelling with him; a ride between study places, ≤ 2 bare calculations? | walk, design |
+| 14 | Prerequisite check and last round as play, no clock, no speed control, answers travelling with him; a ride between study places, pure play (no question)? | walk, design |
 | 15 | Brevet copy opens by itself after each place; its conclusion not asked twice? | walk |
 | 16 | Header: the map (teacher / student), the Fiche, « 🧪 Labo » with « ← Retour à la leçon », ⛶ 🔊 🎵 🗣 ✕; the revision page; an end screen that fits? | walk |
 | 17 | 1366×768: nothing scrolls, nothing below the fold, no text under 12 px, no raw formula? | walk |
 | 18 | Skills recorded by form, three bars, outings? | tests |
+| 18b | Every graph orthonormal (one unit, one step) and near-square, the situation's numbers chosen for it? | `graph` throws, walk, eye |
+| 18c | The ride, the stage start and the parcel run are kit2d's, Ligne Express's exactly; no ride or run art in the world? | walk, eye, `grep` |
 | 19 | Its own atelier in the lab? | `status:lesson-v2` S8 |
-| 20 | Nothing imported from `ligneExpress/places/`, `art.js` (but `graph`), `city.js` or `tracks.js`? | `grep` |
+| 20 | Nothing imported from `ligneExpress/` (its places, its scripts, its badges)? The ride's art comes from kit2d only. | `grep` |
 
 **Where the prototype itself still misses §0** (its walk run on 2026-12-08 at 1366×768: 1 344 ok, 0 FAIL, 780 s, and
 its screens looked at): the station's counters and tickets (« x = 11 min », « f(11) = 44 % ») are plain text, not
 KaTeX (A12); on the GPS trap the label « (0 ; 120) » covers the axis's tick « 120 » (A17, eye); its lab is the
 chapter's shared workbench (« L’atelier des machines »), not an atelier of its own (line 19). The level is §0, not the
 prototype's every pixel.
+
+## 0bis. kit2d — the shared machinery of the flat worlds (`gameworld/kit2d/`, 2026-12-08)
+
+What every 2D lesson game reuses, lifted out of Ligne Express. **kit2d draws nothing of a lesson's story** — its
+places' scenes, people and words are the world's — **except the ride, the stage start and the parcel run**, which it
+draws as Ligne Express does, for every world (A20, 2026-12-08). Every module writes its
+classes and hooks with a PREFIX (`<p>-…`, `data-<p>-…`): a new world uses `k2` (styles `kit2d/kit2d.css`), Ligne
+Express passes `lx`. The reference of each signature is the README comment of `kit2d/index.js`, which re-exports all.
+
+**Every gesture is walked with the real mouse at least once** (2026-12-08: the owner could not move the hauban's pieces
+— a hit test read four corners of a triangle — while the walk laid them through a handle, green). A test handle may set
+a state to reach a beat; each drag, turn or pull of a place is ALSO played once with `page.mouse` (down, moved in steps,
+up) on the object's on-screen position — the scaffold's walk skeleton gives `centreOf` and `mouseDrag`.
+
+| Module | What it gives |
+|---|---|
+| `num.js` | `fr` (thousands with U+202F), `typed` (what he typed → a number or null), `shuffle`, `de`, `pick`, `gatesOf(question)`, `checkReport(questions, answers)`, `reachable` — pure |
+| `dom.js` | `el(html)`, `createLife()` → `{ later, on, alive, dispose }` (every timer and listener dies with the world) |
+| `audio.js` | `createAudio({ folder, recorded, music, levels, … })` → tones, recorded effects of `public/sounds/<folder>/` with a synth fallback, the music (`place`, `duck`, `talking`, `fade`) |
+| `voice.js` | `createVoice({ lines, clipUrl, timingsUrl, audio, root, prefix, … })` → `voice`, `afterVoice` (a step waits for the sentence), `cuts` (the guard), the words that light up; `timeline` pure |
+| `frame.js` | `headerHtml`, `mapButtonHtml`, `sayHtml`, `createZeroCard` (his card docks in the place's slot, never over a control), `createModal` (world held while open), `pauseCard` (« tests sans obstacles »), `createToast`, `fitFrame` |
+| `snap.js` | THE STANDARD OF EVERY DRAG (owner, 2026-12-08, of the hauban's square: « the student must not struggle to place the green square, it must be easy to position »): **no fine motor skill is ever the obstacle** — `snapRotate(angle, target, { tolerance, min, max })` (a turn clamped to one way, locked within its tolerance), `dropSnap(at, slots, { radius, fits })` (the nearest slot in a large reach: it fits and glides in, or springs back, the right slot never lit), `glide` (an ease-out into place); a click without a drag does the gesture for a mouse-only student — pure, tested |
+| `console.js` | `createConsole` → `field` (typed, « ⌨ tape le nombre »; `root`: the box under a √ for an exact value), `button`, `draggable`; `placeShell` (scene + side console), `reasonsBox`, `estimate` |
+| `copy.js` | `createCopy` → `brevetCopy(spec, done)` (`[[48]]` a number, `[[√45]]` a number typed under a √ — an exact value whose radicand is never printed beside the hole, `[[est|n’est pas]]` a word; a wrong hole is marked, never filled); `copyOver`; `holesOf`, `parseCopyLine` pure |
+| `fiche.js`, `map.js` | `openFiche(modal, o)` (the windows; a window's live lab from `o.labOf` or `w.lab(box, …)`); `openMap(modal, o)` (teacher: every stop; student: the stops reached), `stopStates` pure |
+| `graph.js` | `graph({ gx, gy, unit, xMax, yMax, step, xLabel, yLabel, id, prefix })` axes in SVG — ORTHONORMAL (A19): one `unit` and one `step`; the old form (`w`, `h`, `xStep`, `yStep`) throws when its two scales or steps differ; `waiver` (a reason) for Ligne Express only; `labelEvery` a number every k lines (a dense lattice); `bounds` the ink box, labels included, for a no-clip test; `nowPoint`, `stepMark`, `ghost`, `lineToAxis`, `originMark` |
+| `testRun.js` | `createParcelRun(env, { segment, count, item, counter, onAnswer, onEnd })` — Ligne Express's parcel run: the answers on parcels hanging from balloons, he jumps to catch the right one, foes (`runFoes(P)`) grade nothing, no clock; returns `{ stats, update, key, keyUp, tap, leave, phase, right }`; `stretchPlan`, `createAnswerBook` pure |
+| `ride.js` | `createRoad(o)` (lanes, speed, → / ←, `paintSpeed`), `createFx(o)` (bursts, shake, fly, iris), `rideScene(K, toId, then)` — the ride, pure play, its stats (`planned`, `worth`, no `calcs`) —, `stageStart(o, target, then)` — the arrival sign and the iris; `LANES`, `BOOSTS`, `JUMP`, `RIDE_LEN`, `speedHtml`, `streaksHtml`, `irisHtml` |
+| `rideCss.js` | `rideCss(P)` / `injectRideCss(P)`: the ride's and the run's styles for a prefix (one style tag per prefix) |
+| `tracks.js` | the rides' formations (`FORMATIONS`), `trackOf(script, len, stops, rand)`, `worthOf`, the turbo (`TURBO_NEED`, `fill`); a world may pass its scripts (`spec.scripts`) |
+| `city2d.js` | `cityHtml(P)`, `riderHtml(P)`, `hourAt(i, n)`, `createCity({ P, root, frame, FW, look, landmarkOf })` → `{ layers, eve, eveNow, placeOrbs, land, setLand, clearLand, paintBike(cargo), draw }`; imports `city.css` |
+| `rideArt.js`, `city.js`, `city.css` | the drawings of the ride (moved with `git mv` from `ligneExpress/art.js` and `city.js`, 2026-12-08): skyline, pavement, Zéro on his bike and from behind, `BIKE_COLORS`, `HELMETS`; `EVENING`, the street, `ROAD_ART`, `CAR_TINTS`, `landmark`, `firework`; classes `lx-…` in every world |
+| `learning.js` | what he knows: skills by FORM, three levels, mistake families, stars, outings, advice — pure |
+| `world2d.js` | `mountWorld2d(host, lesson, opts, spec)`: the whole journey on `lesson.story` — intro, the opening question (by instinct), the stage start, the check-up (the parcel run), for each place a ride (pure play) then `places[id].enter(ctx)`, the last round in three parts (the parcel run, a sort with reasons, the opening question as a brevet copy), the end card; save, map, fiche, pause, lab; dev hooks `window.__k2` (`demo`: `scene`, `jump`, `rideTo`, `ride`, `lane`, `boost`, `run`, `right`, `voice`, …). `storyErrors(story)` lists the keys a story lacks and refuses `rideCalcs` — pure |
+
+`spec` = `{ id, prefix: 'k2', sounds, scripts?, art: { face, faceBox?, standX?, hook?, placeMode }, places: { <place
+id>: { enter(ctx), update?, key?, keyUp?, leave? } } }` — no ride or run art since 2026-12-08 (A20). A place's `ctx` gives `story`, `say`,
+`afterVoice`, `field`, `button`, `shell`, `reasons`, `estimate`, `copyAfterVoice`, `windowOf(key, then)`, `learn`,
+`evidence(first, key, expected, value)`, `graph`, `finish()`.
+
+**A new flat world starts with** `npm run world2d:new -- --lesson <code> --world <world-id> --name "<nom>" [--keep
+<word>]`: in `gameworld/<camelCase>/` the component on `SlabYard` (a kept world still opens at `?monde=<word>`),
+`engine.js` on `mountWorld2d`, `art.js` and `places/example.js` stubs marked « TO DRAW », its css; the world registered
+in `worlds.js`, `worldKinds.js › FLAT_WORLDS` and `worldKinds.test.js`; the lesson's `world/story.js` (every key, values
+« TODO ») and `world/voice.js`; the walk `apps/web/e2e/<world-id>.mjs` (Zéro's card covers no control, no voice cut, no
+right answer after a wrong one, the map as teacher and student, the lab opened and closed). It refuses an existing file
+without `--force`. Since 2026-12-08 it also registers the world in `scripts/lib/lessonGlue.mjs` and retargets the
+lesson's blueprint (`world`, `keep` — the old world kept under its word, first —, `worldName`); then
+`npm run lesson:build -- <code> --only glue` writes the lesson's glue with `story`.
+
+**The kit's additions of 2026-12-08 (the pilot)**: `art.face` may be a function and `art.faceBox` its viewBox;
+`art.standX` (where Zéro stands, 540 by default — no longer behind his own card); `art.hook()` draws the opening
+question's situation in its card; `spec.labOf(box, lab, key)` reaches the fiche; (a ride calculation's known slips —
+DELETED with the rides' questions, 2026-12-08); the end card shows the opening answer beside the proved one (A3); in a test run
+Zéro's card moves to the bottom right; the run's last question leaves the top bar before the sort; the map's small
+lines are 12 px; under a copy Zéro's card is not veiled.
+
+**« Le stand du club sciences »** (`gameworld/scienceStand/`, 2026-12-08, the PILOT on kit2d,
+`docs/reports/PILOT_2D_RACINE_DESIGN.md`): `racine-carree-en-probleme` opens there; « Le monde réglable » stays at
+`?monde=reglable`, the climb at `?monde=zoom`. Open day at the collège, Zéro on foot, Inès of the science club. Places:
+`panneau` (the council's verdict, 2026-12-08: an orthonormal lattice 0–6,5 m, Inès's 28 m² fabric hatched from the
+origin; he first PREDICTS the two whole numbers around its side — a wrong pair deals a new fabric from 28, 30, 32, 34,
+41 —, then drags the frame's corner along the diagonal by whole metres, « 5 × 5 = 25 m² » and « 6 × 6 = 36 m² » big,
+the overlap the only verdict; then a loupe on the band 5–6 by tenths, 5,2 < √28 < 5,3 typed, the calculator's 5,291…;
+then Hugo's 5,5 m frame → 30,25 m², and a rectangular 28 m² panel; no live decimal area, no exact-value question —
+A19), `hauban` (rebuilt 2026-12-08 on the owner's words « the student brings the square 45 and turns it … builds the square
+45 using them »: he unrolls the 3 × 3 and 6 × 6 mats; the cable's empty square lies on [SA] from the start (owner, the
+same day: « the green box must remain in its position, no need for the horizontal positioning any more »; the hinged
+swing he had first is gone), undivided until both mats are built (« do not divide until building the 2 squares »);
+then the cut lines draw in ON the mats, which STAY whole on the legs (« just a copy of them, so the student sees both of
+them at the same time »), and its own guide lines draw in, dividing it into a centre square of 3 and four right
+triangles of legs 3 and 6 (an exact dissection: 45 unit squares cannot tile a square of side √45); the 36 mat cracks into
+the four triangles, the 9 mat is the centre, and he lays a COPY of each piece (its original turns lighter, outlined) — it turns into its slot, a wrong slot springs back
+with a magnet (`kit2d/snap.js › dropSnap`) — until « 36 + 9 = 45 m² »; then SA² = 45 and SA = √☐ typed; the reverse (a 10 m cable on an 8 m mast) is the same technique, « use the same technique of dividing the square to build the small one » (owner, 2026-12-08): PERIGAL's dissection (`perigalOf`, tested) — the 64 mat cut through its centre along and across the cable, its four pieces' copies TRANSLATED (no turn, each slot fits only its piece) into the corners of the cable's 100, the hole left at the centre (« 100 − 64 = ? ») dragged onto [PA], where its 6 × 6 grid draws in; Léo's copy is fixed by typing the exact value UNDER a √, « SA = √☐ m » — kit2d `field`'s
+`root`), `decoupe` (simplified 2026-12-08, « even 45 is not good, simplify the stage »: one cable, 6,7082… m, three
+orders — au mètre, au dixième, au centième —; the ruler takes each order's precision, he slides the blade and cuts; no
+dial, no exact value; a truncation is « trop court pour l'ancrage »). Repairs (`repairs.js`): `half` and `add`, a square
+grown by hand then two writings. Live labs (`labs.js`): `square` (the place's lattice for the area he types, 0,5 to 100: the hatched √a square, n × n
+and (n + 1) × (n + 1) outlined; no curve),
+`tiles`, `ruler`. Test handles on the place's view (`ssFrame`, `ssState`, `ssUnroll`, `ssRollEnd`, `ssPieces`, `ssOut`, `ssBlade`,
+`ssOrder`) and on the repair card (`ssSet`). Walk:
+`apps/web/e2e/science-stand.mjs` (written; run section by section, NOT run whole). Not played by the owner; voice
+clips not generated (163 lines, 11 261 characters).
 
 ## 1. What it is
 
@@ -280,7 +413,9 @@ hovering robot. The teacher sees his card instead (`CLASS_SESSION.md` §2).
   (`missionIsle/`, a unit's last lesson), `root-courts` (`rootCourts/`, square courts and their side). A FLAT world (no three.js):
   `slab-yard` (`slabYard/`, « Le chantier des dalles », §2ter-4).
 - Mount: `lessons/common/components/LessonIndex.jsx` renders the world for a STUDENT of any lesson whose pack names a
-  world, and for the teacher's preview (`?apercu=eleve`). `gameworld/LessonGameWorld.jsx` loads the WORLD (one entry per
+  world, and for the teacher's preview — a teacher or an admin at `?apercu=eleve` OR at the world's own address
+  (`?monde=1`, `?monde=<word>`; `lessonEntry.js › teacherInWorld`, owner 2026-12-08); his plain lesson address stays his
+  card « Pour le professeur ». `gameworld/LessonGameWorld.jsx` loads the WORLD (one entry per
   world, never per lesson) and the lesson's content (its pack) together, lazily — three.js never enters the entry
   bundle. A world names no lesson. Both are usually on their way before it mounts (`lessons/worldPreload.js`, §1bis).
 - A v2 lesson has no module page: its module addresses redirect to the home, which is the world
@@ -296,7 +431,7 @@ student sees between his click and the world's title, whatever is loading behind
 
 | Who mounts it | While |
 |---|---|
-| `lessons/LessonWaiting.jsx` (the route boundary `lessonRouteBoundary.jsx`, the lesson runtime, `lessonRoutes.jsx`) — only when `useOpensWorld(lessonId)`: the pack names a world AND the viewer is a student, or a teacher's `?apercu=eleve` | the lesson's routes, runtime and home arrive |
+| `lessons/LessonWaiting.jsx` (the route boundary `lessonRouteBoundary.jsx`, the lesson runtime, `lessonRoutes.jsx`) — only when `useOpensWorld(lessonId)`: the pack names a world AND the viewer is a student, or a teacher at `?apercu=eleve` or `?monde=…` (`teacherInWorld`) | the lesson's routes, runtime and home arrive |
 | `LessonIndex.jsx`, `classSession/LessonBoard.jsx` | the world's loader arrives |
 | `LessonGameWorld.jsx` | the world's code, the lesson's content and the server's save arrive |
 | `kit/LessonWorld.jsx` (`over`, then `leaving`: it fades over the title in 0.45 s and lets clicks through) | the 3D scene is built |
@@ -3263,7 +3398,9 @@ always the LAST places.
   points, `tag` = the function's formula tag on the formula line, `strip` = the sentence strip in words), filled by
   every launch; Zéro's bubble; the « Lancer ▸ » lever (Entrée) and its BATTERY (a few launches per goal; empty → Zéro
   recharges, it costs a star, it never blocks); the stars of a place from its misses; the ROAD MAP (an adventure map:
-  places done lit with their stars, the next one glowing, Zéro's scooter where he is; « Recommencer la leçon » with an
+  places done lit with their stars, the next one glowing, Zéro's scooter where he is; in a teacher's preview every place
+  open and drawn open — state `open`, none done — with the note « Aperçu enseignant : toutes les étapes sont ouvertes »
+  (`rules.js › mapOf`, owner 2026-12-08); « Recommencer la leçon » with an
   in-card confirmation resets this lesson's road only — never the evidence, never `keysEver`). Going back to a place
   REPLAYS THE ROAD from there, in order. A replay or a demo never posts evidence (`rules.js › countsHere`).
 - **Full screen** (the gallery's rule, `rules.js › fitOf`): the stage is scaled by the window's HEIGHT and is as wide as
@@ -5110,7 +5247,9 @@ formula — that reopen them, then « Refaire la tournée », the lesson's breve
 
 **The owner's eight decisions** (2026-12-07: « apply 1 to 8 with the best recommendations » — the council's
 recommendations of `docs/reports/ligne-express-council-plan.md`, all taken):
-1. *Calculations on the rides.* Each ride stops at a red light at a third and two thirds of the way, two at most
+1. *Calculations on the rides* — **DELETED on 2026-12-08** (owner: « remove the questions from the fun game between the
+   stages from the kit and all lessons »; A14): `express.rideCalcs`, `calcOf`, `calcVerdict` and their test are gone, the
+   ride is pure play. What it was: each ride stopped at a red light at a third and two thirds of the way, two at most
    (`express.rideCalcs[place]`, `[op, a, list]` → a × n or n ÷ a, `rules.js › calcOf`): one bare calculation, typed,
    from the lesson's own computations (4x before the station, 6x and a quotient before the GPS, d ÷ t before the convoy,
    40x and need ÷ 40 before the crêperie and the last round). A wrong result is told by HIS number (`calcVerdict`); after
@@ -5328,11 +5467,11 @@ one by one). Built step by step; what is NOT in this paragraph is `Planned`.
   drawn as a parcel's label.
 - **The dock is the place's console** (owner, 2026-12-08: « the ui ux of the questions that appear in all stages and
   the button need to be enhanced and feel more integrated on the manipulation, design color are not good »): in every
-  place the question, its field and its buttons sit in ONE dark case (`.lx-dock`, ink `#16203d` — the material of the
-  GPS's case, of the scale's display, of the relay's strip); the number is typed on a bright screen edged in cyan; the
-  action button (`.lx-dock .lx-btn--go`) is the yellow of the handles he drags in the scenes, the other buttons are
-  dark keys; the choices and the estimate live in the same case. Styles only (`ligneExpress.css`, the last block) —
-  no markup, no handle changed. NOT seen by him.
+  place the question, its field and its buttons sit in ONE case (`.lx-dock`); since the same day's « use light color
+  like the world not dark one » (A11) the case is LIGHT — cream, a soft border, dark ink, a white field edged in blue —
+  where it was navy; the action button (`.lx-dock .lx-btn--go`) is the yellow of the handles he drags in the scenes,
+  the other buttons are pale keys; the choices and the estimate live in the same case. Styles only
+  (`ligneExpress.css`, the last block) — no markup, no handle, no layout changed. NOT seen by him.
 - **The crêperie's graph answers each gesture** (owner, 2026-12-08: « enhance the graph design and how it changes in
   each manipulation »; `places/crepe.js › log`): (1) TWO SCALES of the same slope — `NEAR` (8 ladles, 400 g, a tick
   per ladle) on the first ladles, `FAR` (16 ladles, 800 g) as soon as a point of the series or of the ghost leaves
@@ -5426,7 +5565,6 @@ lesson generated on this structure writes these keys, and nothing else is needed
 | each place (`borne`, `gps`, `rivals`, `crepe`) | its skill `key`, its numbers, and its five beats: the choices of « dire » / « parce que » (`{ text, right? , why?, family? }`), the reverse question's targets, the trap and its choices, the teammate's mistake, the brevet copy | the place's module in `places/` |
 | `depot` | `faces` (orders: the face shown, the hidden coefficient, the skill fed), `sort` (six parcels: a sentence, a `graph` or a `table`, `linear`, its `signs`), `copies` (a teammate's copy per family: `lines`, `wrong`, `fix`, `said`) | `places/depot.js` |
 | `rush` | `kinds` and `generators` (part 1), `keys` (kind → skill), `sort` (part 2: `text`, `linear`, `key`, `reasons`), `sortHint` | `rushScene`, the outings |
-| `rideCalcs` | two bare calculations per ride, per stop — from the lesson's own computations | the rides |
 | `orders` | the slip of each place's delivery | the delivered card |
 | `voice.js` | one line per FIXED sentence (`say` as it is read aloud, `screen` the exact text shown); a sentence built from his answer has none | the engine's voice, `scripts/voice/generate-voice.mjs` |
 
@@ -5441,7 +5579,8 @@ content; only the depot, the opening, the last round, the outings, the map and t
 student also could go to any stage he already did, not the one he did not do yet »). « 🗺️ Le plan » in the top bar
 (`[data-lx-map]`, it names the stop he is at) replaces the row of route icons: `map.js › openMap` shows the evening's seven (the depot since the plan of 2026-12-07; six before)
 stops; a student opens any stop he has reached (`stage`), all of them once the evening is finished, the others are
-locked; a teacher's preview opens every stop. The world waits while it is open; a stop takes him there at once and the
+locked; a teacher's preview opens every stop (none done) — a teacher in the world is ALWAYS in preview
+(`lessonEntry.js › teacherInWorld`, A16). The world waits while it is open; a stop takes him there at once and the
 save is unchanged.
 
 **Zéro is never cut by the lesson** (owner, 2026-12-07, at the station: « it starts talking then it gets interrupted …

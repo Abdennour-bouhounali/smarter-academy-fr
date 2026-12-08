@@ -1624,6 +1624,11 @@ export function RoadMap({ title, model, preview, onGo, onClose, onRestart, onLes
           );
         })}
       </div>
+      {preview ? (
+        <p className="tw-map__note" data-tw-map-preview>
+          Aperçu enseignant : toutes les étapes sont ouvertes. Un clic sur une étape y mène directement.
+        </p>
+      ) : null}
       {asking ? (
         <div className="tw-confirm" data-tw-confirm>
           <p>Tu recommences la leçon depuis le début ? Tes étoiles de cette leçon repartent de zéro.</p>

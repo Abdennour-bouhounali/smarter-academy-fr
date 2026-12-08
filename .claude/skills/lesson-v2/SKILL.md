@@ -77,12 +77,18 @@ textbook is used to know what the student must learn in math, but we build for t
 
 **Read `docs/architecture/GAME_WORLD.md` §0 before designing, rebuilding or reviewing any lesson on a FLAT world** —
 the standard drawn from the prototype « Ligne Express » (`fonction-lineaire`): part A, its principles (each with its
-reason and its check); part B, the machinery a lesson may reuse and what must first be extracted from
-`gameworld/ligneExpress/`; part C, what belongs to Ligne Express alone and never appears in another lesson; and the
+reason and its check); part B, the machinery a lesson may reuse (since 2026-12-08 in `gameworld/kit2d/`, §0bis of
+GAME_WORLD.md) and what is still left in `gameworld/ligneExpress/`; part C, what belongs to Ligne Express alone and never appears in another lesson; and the
 checklist a 2D lesson is measured against. The forge pipeline of §2 is the 3D worlds'; a flat world's lesson keeps §0,
 §0bis, §0ter, the port of §1bis, the checks of §2 steps 4bis–9 and the closing step §5.
 
 The order of work for one 2D lesson (new or rebuilt):
+0. **A NEW flat world starts from its skeleton**: `npm run world2d:new -- --lesson <code> --world <world-id> --name
+   "<nom français>" [--keep <word>]` writes the world on kit2d (component, `engine.js` on `mountWorld2d`, `art.js` and
+   `places/example.js` marked « TO DRAW », css), registers it, writes the lesson's `world/story.js` (keys with « TODO »)
+   and `world/voice.js`, and the walk `apps/web/e2e/<world-id>.mjs`; it refuses an existing file without `--force`, and
+   prints what is left by hand (the lesson's glue carrying `story`, GAME_WORLD.md §0 B). A rebuild of Ligne Express
+   itself skips this step.
 1. **What he must learn**: `npm run -s lesson:brief -- <code>`; what the lessons before it already made him do (§0ter).
 2. **The lesson's OWN story**, a real situation from a 14-year-old's week (A3). For each place: « what must he
    understand here, and which object of THIS story carries it under his hand? » Write the design table — place →
@@ -92,7 +98,13 @@ The order of work for one 2D lesson (new or rebuilt):
 3. **The no-copy test, stage by stage, before building** (A4): could this stage move to another lesson by changing only
    its numbers and nouns? Then it fails — find the gesture only this situation allows. Compare the table with every
    other lesson of the chapter: no two rows share (unknown, gesture). Never import a scene, a drawing or a gesture from
-   `ligneExpress/places/`, `art.js` (but `graph`), `city.js` or `tracks.js`; reuse only part B.
+   `ligneExpress/` (its places, scripts, badges); reuse only part B.
+   **Three rules of 2026-12-08** (GAME_WORLD.md §0 A14, A19, A20): **the ride is pure play** (owner: « remove the
+   questions from the fun game between the stages from the kit and all lessons » — no calculation on the road, no
+   `rideCalcs`); the ride, the stage start and the parcel run are kit2d's, **exactly Ligne Express's** (« it must be
+   exactly like the prototype, only the questions differ » — the world passes no ride or run art); **every graph is
+   orthonormal and near-square** — one unit on both axes, the situation's numbers or units chosen for it (km for m, an
+   age, a 3 m² poster), never a squashed axis (kit2d `graph` throws).
 4. **Build, then check in proportion**: after each change, lint and the unit tests of what was touched, and a short
    targeted look at the stage changed (a throwaway script in the session's scratch folder that jumps to it and takes
    two or three screenshots, LOOKED AT). The lesson's FULL walk at 1366×768 runs ONCE, when the lesson is done,

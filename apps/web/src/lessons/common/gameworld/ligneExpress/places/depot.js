@@ -13,7 +13,7 @@
  *      met most, when he met one): he is the corrector — he finds the line, then writes the right result.
  * A wrong answer is told what is wrong with IT, never the right one. Nothing is clocked.
  */
-import { graph, zeroBody } from '../art';
+import { graph, zeroBody } from '../../kit2d/rideArt';
 import * as R from '../rules';
 import { enterPlace, placeShell, skyOf } from './shell';
 

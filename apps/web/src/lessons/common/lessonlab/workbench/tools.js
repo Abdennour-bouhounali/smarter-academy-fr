@@ -281,6 +281,17 @@ const NATIVE = [
     hint: 'Une vitesse ou un débit dans une autre unité, un carré et un cube découpés en unités plus petites.',
     load: () => import('./tools/ConvertAtelier').then((m) => ({ default: m.ConvertAtelier })),
   },
+  // « Comparer des séries : moyenne, médiane, étendue »: one series of real life, its values typed and dragged, ranged,
+  // its three indicators drawn live; two series compared on the same axes; a series found from its indicators
+  {
+    id: 'series-atelier',
+    lesson: 'etendue-d-une-serie',
+    serves: ['vers-le-brevet-statistiques-et-probabilites'],
+    icon: '📊',
+    name: 'L’atelier des séries',
+    hint: 'Tape ou tire tes valeurs, regarde-les se ranger : étendue, moyenne et médiane bougent avec elles. Compare deux séries, trouve une série mystère.',
+    load: () => import('./tools/SeriesAtelier').then((m) => ({ default: m.SeriesAtelier })),
+  },
 ];
 export const BENCH_TOOLS = NATIVE;
 
@@ -290,6 +301,7 @@ const DOMAINS = {
   grandeurs_mesures: 'Grandeurs et mesures',
   donnees_probabilites: 'Données et probabilités',
   organisation_gestion_donnees: 'Organisation et gestion de données',
+  organisation_gestion_donnees_fonctions: 'Organisation et gestion de données, fonctions',
   algorithmique_programmation: 'Algorithmique et programmation',
 };
 const domainOf = (tool) => DOMAINS[getLessonById(tool.lesson)?.chapterId] ?? 'Autres outils';

@@ -9,12 +9,17 @@
  *   node scripts/voice/generate-voice.mjs --script <voice.js> --out <dir> --jobs 3  (lines at the same time; 3)
  *   node scripts/voice/generate-voice.mjs --sample "<text>" --voices Puck,Achird --style "<style>" --out <dir>
  *
+ *   node scripts/voice/generate-voice.mjs --script <voice.js> --out <dir> --count  (nothing made: the lines that WOULD be
+ *                                                                                  sent and their characters — the cost)
  * Ligne Express: `--script <lesson>/world/express.js --out apps/web/public/sounds/ligne-express/voice/<voice.dir>`.
+ * A world on kit2d: `--script <lesson>/world/story.js --out apps/web/public/sounds/<world>/voice/<voice.dir>`.
  * `<voice.js>` exports `VOICE = { model, voice, style, lines: { id: { say, screen? } } }` — or a lesson's content module
- * whose `EXPRESS.voice` is that object (bundled first by esbuild). `say` is what is SPOKEN (the
+ * whose `EXPRESS.voice` or `STORY.voice` (kit2d) is that object (bundled first by esbuild). `say` is what is SPOKEN (the
  * maths written as it is read aloud), `screen` the exact text Zéro's card shows, when the card shows it. Each clip is
  * `<out>/<id>.mp3` (mono, 48 kb/s, silences trimmed, peak −3 dB); `<out>/manifest.json` keeps a hash of (model, voice,
- * style, say) per id — only a changed line is generated again — and its duration.
+ * style, say) per id — only a changed line is generated again — and its duration. `<out>/timings.json` keeps each
+ * clip's word times, its hash and the TEXT it speaks (`say`, 2026-12-08): the engine (kit2d/voice.js `clipStale`)
+ * never plays a clip whose text is not the line's any more.
  */
 import { createHash } from 'node:crypto';
 import { setDefaultResultOrder } from 'node:dns';
@@ -199,7 +204,8 @@ function encode(pcm, mime, out) {
 
 /**
  * The voice script: a lesson's module bundled by esbuild (its imports have no extension, as Vite allows), then read —
- * `VOICE`, or the content's `EXPRESS.voice` (a lesson's `world/express.js`).
+ * `VOICE`, or the content's `EXPRESS.voice` (a lesson's `world/express.js`), or `STORY.voice` (a kit2d lesson's
+ * `world/story.js`).
  */
 async function loadVoice(file) {
   const require = createRequire(import.meta.url);
@@ -219,8 +225,8 @@ async function loadVoice(file) {
   });
   try {
     const mod = await import(pathToFileURL(built).href);
-    const v = mod.VOICE ?? mod.EXPRESS?.voice;
-    if (!v?.lines) throw new Error(`${file}: no VOICE and no EXPRESS.voice`);
+    const v = mod.VOICE ?? mod.EXPRESS?.voice ?? mod.STORY?.voice;
+    if (!v?.lines) throw new Error(`${file}: no VOICE, no EXPRESS.voice and no STORY.voice`);
     return v;
   } finally {
     rmSync(built, { force: true });
@@ -481,6 +487,15 @@ async function main() {
     if (manifest[id]?.hash === hash && manifest[id].heard === 'right' && existsSync(file)) kept += 1;
     else todo.push({ id, line, hash, file });
   }
+  if (args.includes('--count')) {
+    // nothing is made: what WOULD be sent, for the cost report (Cloud TTS counts the characters of `say`)
+    const chars = todo.reduce((n, t) => n + spoken(t.line.say).length, 0);
+    const all = Object.values(lines).reduce((n, l) => n + spoken(l.say).length, 0);
+    console.log(
+      `${Object.keys(lines).length} lines, ${all} characters in all; to make now: ${todo.length} lines, ${chars} characters (${kept} kept)`,
+    );
+    return;
+  }
   // `--jobs N` (3 by default): N lines spoken and heard at the same time; the manifest is saved after each clip
   const jobs = Math.max(1, Number(opt('jobs') ?? 3));
   if (local) {
@@ -541,8 +556,19 @@ async function main() {
     );
     for (const id of stale) {
       const h = heardT[join(out, `${id}.mp3`)];
-      if (h) timings[id] = { hash: manifest[id].hash, words: timesOf(lines[id].say, h.words, manifest[id].dur) };
+      if (h)
+        timings[id] = {
+          hash: manifest[id].hash,
+          say: lines[id].say, // the text the clip speaks: the engine never plays it once the line's text differs
+          words: timesOf(lines[id].say, h.words, manifest[id].dur),
+        };
     }
+  }
+  // every entry names the text its clip speaks (`say`): a clip whose hash is the line's CURRENT one speaks that text
+  // (only symbols the voice never reads may differ), so its `say` is written again — the engine refuses the others
+  for (const [id, line] of Object.entries(lines)) {
+    const now = hashOf({ model, voice, style, say: spoken(line.say), enc: ENCODER });
+    if (timings[id] && timings[id].hash === now && manifest[id]?.hash === now) timings[id].say = line.say;
   }
   for (const id of Object.keys(timings)) if (!(id in manifest)) delete timings[id];
   writeFileSync(timingsFile, `${JSON.stringify(timings)}\n`);

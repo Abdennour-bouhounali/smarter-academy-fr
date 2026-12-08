@@ -30,7 +30,8 @@ describe('the road of « racine-carree-en-probleme »: the club’s workshop', (
     expect(BOARDS.map((id) => place(id).key.id)).toEqual(KEYS);
     expect(BOARDS.map((id) => place(id).module)).toEqual([1, 2, 3]);
     expect(lesson.road).toBe(ROAD);
-    expect(lesson.keep).toEqual({ zoom: 'grand-zoom' });
+    // since 2026-12-08 the lesson opens in « Le stand du club sciences »; this road stays at ?monde=reglable, the climb at ?monde=zoom
+    expect(lesson.keep).toEqual({ reglable: 'tunable-world', zoom: 'grand-zoom' });
   });
 
   it('ONE story, on foot, in the lab: no ruler to climb, no jetpack of the kept world', () => {

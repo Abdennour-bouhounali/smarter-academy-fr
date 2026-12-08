@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { seeded } from './art';
-import { EVENING } from './city';
+import { seeded } from '../kit2d/rideArt';
+import { EVENING } from '../kit2d/city';
 import * as R from './rules';
-import { BADGES, fill, FORMATIONS, SCRIPTS, SPAN, trackOf, TURBO_NEED, WORTH, worthOf } from './tracks';
+import { fill, FORMATIONS, SPAN, TURBO_NEED, WORTH, worthOf } from '../kit2d/tracks';
+import { BADGES, SCRIPTS, trackOf } from './tracks';
 
 const LEN = 7000;
 const STOPS = [0.34 * LEN, 0.67 * LEN];

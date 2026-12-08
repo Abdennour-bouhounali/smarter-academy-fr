@@ -109,6 +109,10 @@ describe('the road', () => {
     expect(map.map((s) => s.open)).toEqual([true, true, false, false]);
     expect(map[0]).toMatchObject({ id: 'a', stars: 3, here: true, key: true });
     expect(map[1].here).toBe(false);
+    // a teacher's preview: every place open and drawn so, none done (owner, 2026-12-08)
+    const seen = mapOf({ places: PLACES, stars: {}, here: 0, preview: true });
+    expect(seen.map((s) => s.state)).toEqual(['next', 'open', 'open', 'open']);
+    expect(seen.every((s) => s.open)).toBe(true);
   });
   it('the instruments: earned place after place, kept to the end', () => {
     expect(instrumentsAt(PLACES, 0)).toEqual(['roll']);

@@ -22,18 +22,45 @@
  * The frame is 768 px tall and as wide as the window's shape (at least 1366): the game fills the screen's width, never
  * scrolls; a place is a 1366 box in its middle whose decor runs to both edges.
  * THE OWNER'S EIGHT DECISIONS (2026-12-07, the council's recommendations, `docs/reports/ligne-express-council-plan.md`):
- * each ride stops twice at most for a bare calculation he types; his bike's colour and helmet are chosen free on the
+ * the rides were given two bare calculations — since 2026-12-08 a ride is pure play, nothing to solve; his bike's colour and helmet are chosen free on the
  * title card; music (since 2026-12-07 the owner's own track, playing from the title card to the end — its own 🎵 —,
  * lower in the four places, lower still under the fiche and the copies); ✕ opens a pause whose « tests sans obstacles » is off by default; an answer given after opening the fiche on
  * that question is « aidée » — kept in the save, never sent as evidence; the score only goes up (no combo reset, a
  * « Rebond » after a miss, a bump costs nothing, at least one star); the convoy is a relay between teammates.
  */
+import { createAudio } from '../kit2d/audio';
+import { createConsole } from '../kit2d/console';
+import { createCopy } from '../kit2d/copy';
+import {
+  createModal,
+  createToast,
+  createZeroCard,
+  headerHtml,
+  mapButtonHtml,
+  pauseCard,
+  sayHtml,
+} from '../kit2d/frame';
+import * as L from '../kit2d/learning';
+import {
+  createFx,
+  createRoad,
+  GRAVITY,
+  irisHtml,
+  JUMP,
+  rideScene as kitRide,
+  speedHtml,
+  streaksHtml,
+  injectRideCss,
+  ZX,
+} from '../kit2d/ride';
+import { createParcelRun, runFoes } from '../kit2d/testRun';
+import { cityHtml, createCity, riderHtml } from '../kit2d/city2d';
+import { createVoice, LEAD } from '../kit2d/voice';
 import { tex } from '../slabYard/engine/tex';
 import { runOf } from '../vault/rules';
-import { BIKE_COLORS, HELMETS, helmet, pavement, skyline, zeroBike, zeroBody } from './art';
-import { birds, CAR_TINTS, clouds, EVENING, firework, landmark, life, MOON, ROAD_ART, stars, street } from './city';
+import { BIKE_COLORS, HELMETS, helmet, zeroBody } from '../kit2d/rideArt';
+import { CAR_TINTS, firework, landmark, ROAD_ART } from '../kit2d/city';
 import { openFiche } from './fiche';
-import * as L from './learning';
 import { openMap } from './map';
 import { borneScene } from './places/borne';
 import { convoyScene } from './places/convoy';
@@ -43,17 +70,11 @@ import { gpsScene } from './places/gps';
 import { reasonsBox } from './places/shell';
 import { canRepair, repairCard } from './repairs';
 import * as R from './rules';
-import { BADGES, fill as fillTurbo, trackOf, TURBO_NEED, TURBO_TIME, worthOf } from './tracks';
+import { BADGES, trackOf } from './tracks';
 import './ligneExpress.css';
 
 const H = 768;
 const BOX = 1366;
-/** Where Zéro rides on the screen, and the three lanes of the road (the y of the wheels). */
-const ZX = 300;
-const LANES = [548, 628, 708];
-const BIKE_SCALE = 0.74;
-/** The speeds he may choose on a run: → one step up, ← one step down (never under the run's own pace). */
-const BOOSTS = [1, 1.5, 2, 2.5, 3];
 const ROUTE = [
   { id: 'check', icon: '🩺', name: 'Check-up' },
   { id: 'borne', icon: '🔌', name: 'La borne' },
@@ -79,14 +100,6 @@ const RECORDED = {
   bell: { g: 0.35, spread: 0 },
   page: { g: 0.5, spread: 0.05 },
 };
-const SOUND_URL = (name) => `${import.meta.env?.BASE_URL ?? '/'}sounds/ligne-express/${name}.mp3`;
-/** Each file is fetched once per page; each audio context decodes its own copy. */
-const fetched = {};
-const fetchSound = (name) =>
-  (fetched[name] ??= fetch(SOUND_URL(name)).then((r) =>
-    r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))),
-  ));
-
 const el = (html) => {
   const t = document.createElement('template');
   t.innerHTML = html.trim();
@@ -192,107 +205,29 @@ export function mountExpress(host, lesson, opts = {}) {
 
   // ───────────────────────── the sound ─────────────────────────
   let soundOn = opts.sound !== false;
-  let ac = null;
-  const audio = () => {
-    if (!soundOn) return null;
-    try {
-      ac ??= new (window.AudioContext || window.webkitAudioContext)();
-      if (ac.state === 'suspended') ac.resume();
-    } catch {
-      ac = null;
-    }
-    return ac;
-  };
-  const tone = (f, d = 0.12, type = 'sine', v = 0.08, when = 0, slide = 0) => {
-    const a = audio();
-    if (!a) return;
-    const t = a.currentTime + when;
-    const o = a.createOscillator();
-    const g = a.createGain();
-    o.type = type;
-    o.frequency.setValueAtTime(f, t);
-    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f + slide), t + d);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(v, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    o.connect(g).connect(a.destination);
-    o.start(t);
-    o.stop(t + d + 0.02);
-  };
-  /** A dry puff of powder: a short burst of noise, muffled, that falls off fast (the flour in the bowl). */
-  const powder = (d = 0.2, cutoff = 1500, v = 0.1) => {
-    const a = audio();
-    if (!a) return;
-    const n = Math.floor(a.sampleRate * d);
-    const buf = a.createBuffer(1, n, a.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < n; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
-    const src = a.createBufferSource();
-    src.buffer = buf;
-    const low = a.createBiquadFilter();
-    low.type = 'lowpass';
-    low.frequency.value = cutoff;
-    const g = a.createGain();
-    g.gain.setValueAtTime(0.0001, a.currentTime);
-    g.gain.exponentialRampToValueAtTime(v, a.currentTime + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + d);
-    src.connect(low).connect(g).connect(a.destination);
-    src.start();
-  };
+  let labOn = false; // « 🧪 Labo » is open over the lesson: the evening waits, silent
   /**
-   * REAL SOUNDS (owner, 2026-12-07: « integrate real sounds effect into the lesson and a real music »): recordings,
-   * CC0, found through Openverse on Freesound — `public/sounds/ligne-express/CREDITS.md`. They are fetched once per
-   * page and decoded when the first sound is asked for; until a file is ready — or if it never loads (offline, an old
-   * browser) — its synthesised tone answers, as before. The meters (`tick`, `charge`) and the lane / speed cues stay
-   * synthesised: they follow a number. `g`: each recording's gain.
+   * THE SOUND is kit2d's (`kit2d/audio.js`, 2026-12-08): REAL SOUNDS (owner, 2026-12-07: « integrate real sounds effect
+   * into the lesson and a real music »), recordings, CC0, found through Openverse on Freesound —
+   * `public/sounds/ligne-express/CREDITS.md`; until a file is ready — or if it never loads — its synthesised tone
+   * answers. The meters (`tick`, `charge`) and the lane / speed cues stay synthesised: they follow a number.
+   * THE MUSIC (owner, 2026-12-07: decision 3, then « use this music background : Quiet Study Groove.wav », then « the
+   * music … running from the beginning to the end with the ability to turn it off; in a mission stage like La borne,
+   * the music sound level goes down »): the owner's own track « Quiet Study Groove » (BeaconLaurel53, 2 min 44 s), on by
+   * default, on a loop the WHOLE evening; its own 🎵 (kept in the save). Full on the road and in the tests, DOWN in the
+   * four mission places (`place`), lower still under the fiche and the brevet copies (`duck`), very low while Zéro
+   * speaks, silent while the lab is open. The file sits at −16.6 LUFS: kit2d's default levels are set for that level.
    */
-  /**
-   * Decode with the callbacks (old Safari has no promise form) — and catch the promise Chrome returns all the same: it
-   * rejects too, and unhandled it is a page error (« Unable to decode audio data »).
-   */
-  const decode = (a) => (data) =>
-    new Promise((ok, ko) => {
-      const p = a.decodeAudioData(data, ok, ko);
-      p?.catch?.(() => {});
-    });
-  const buffers = {};
-  let decoding = null;
-  const decodeAll = (a) => {
-    if (decoding === a) return;
-    decoding = a;
-    [...Object.keys(RECORDED), 'music'].forEach((name) =>
-      fetchSound(name)
-        .then((data) => decode(a)(data.slice(0))) // slice: decoding detaches
-        .then((buf) => {
-          if (ac !== a) return;
-          buffers[name] = buf;
-          if (name === 'music') music.ready();
-        })
-        .catch(() => {}),
-    );
-  };
-  /** One recording, a little faster or slower each time so a repeated sound never sounds copied. */
-  const play = (name, synth, rate = 1) => {
-    const a = audio();
-    if (!a) return;
-    decodeAll(a);
-    const buf = buffers[name];
-    if (!buf) {
-      synth();
-      return;
-    }
-    try {
-      const src = a.createBufferSource();
-      src.buffer = buf;
-      src.playbackRate.value = rate * (1 + (Math.random() * 2 - 1) * (rate === 1 ? RECORDED[name].spread : 0));
-      const g = a.createGain();
-      g.gain.value = RECORDED[name].g;
-      src.connect(g).connect(a.destination);
-      src.start();
-    } catch {
-      synth();
-    }
-  };
+  const A = createAudio({
+    folder: 'ligne-express',
+    recorded: RECORDED,
+    music: 'music',
+    on: () => soundOn,
+    musicOn: () => S.music,
+    silent: () => labOn,
+  });
+  const audio = A.context;
+  const { tone, powder, play, buffers } = A;
   const sfx = {
     tap: () => play('tap', () => tone(660, 0.06, 'triangle', 0.05)),
     lane: () => tone(420, 0.07, 'sine', 0.05, 0, 160),
@@ -327,93 +262,7 @@ export function mountExpress(host, lesson, opts = {}) {
     down: () => tone(520, 0.12, 'triangle', 0.05, 0, -200),
   };
 
-  /**
-   * THE MUSIC (owner, 2026-12-07: decision 3, then « a real music », then « use this music background : Quiet Study
-   * Groove.wav », then « the music … running from the beginning to the end with the ability to turn it off; in a
-   * mission stage like La borne, the music sound level goes down »): the owner's own track « Quiet Study Groove »
-   * (BeaconLaurel53, 2 min 44 s), on by default, played on a loop the WHOLE evening — title card, check-up, rides,
-   * places, last round, end; its own 🎵 on / off (kept in the save). Three levels: full on the road and in the tests,
-   * DOWN in the four mission places (`place`), lower still under the fiche and the brevet copies (`duck`). Asked for
-   * before its file is decoded, it starts when it is; before his first gesture the browser keeps it silent, and the
-   * first click or key lets it play. The file sits at −16.6 LUFS: the gains below are set for that level.
-   */
-  /** The browser lets sound start only after a gesture on the page: a click that opened the lesson counts. */
-  let gestured = false;
-  const mayPlay = () => gestured || Boolean(navigator.userActivation?.hasBeenActive);
-  let labOn = false; // « 🧪 Labo » is open over the lesson: the evening waits, silent
-  const music = {
-    nodes: null,
-    wanted: false,
-    ducked: false,
-    inPlace: false,
-    talking: false,
-    level() {
-      if (!soundOn || !S.music || labOn) return 0.0001;
-      if (this.talking) return 0.05;
-      if (this.ducked) return 0.1;
-      return this.inPlace ? 0.2 : 0.48;
-    },
-    place(on) {
-      if (on === this.inPlace) return;
-      this.inPlace = on;
-      this.fade();
-    },
-    start() {
-      this.wanted = true;
-      // already playing (turned back on with 🎵 or 🔊): bring its level back — it was faded, never stopped
-      if (this.nodes) {
-        this.fade(0.12);
-        return;
-      }
-      if (!soundOn || !S.music || !mayPlay()) return;
-      const a = audio();
-      if (!a) return;
-      decodeAll(a);
-      if (!buffers.music) return; // `ready()` starts it
-      try {
-        const out = a.createGain();
-        out.gain.value = 0.0001;
-        out.connect(a.destination);
-        const src = a.createBufferSource();
-        src.buffer = buffers.music;
-        src.loop = true;
-        src.connect(out);
-        src.start();
-        this.nodes = { a, out, src };
-        this.fade();
-      } catch {
-        this.nodes = null;
-      }
-    },
-    ready() {
-      if (this.wanted) this.start();
-    },
-    /** `tc`: how fast (the time constant, s) — slow between scenes, quick when he presses 🎵 / 🔊. */
-    fade(tc = 0.4) {
-      if (!this.nodes) return;
-      const { out, a } = this.nodes;
-      out.gain.cancelScheduledValues(a.currentTime);
-      out.gain.setValueAtTime(out.gain.value, a.currentTime);
-      out.gain.setTargetAtTime(this.level(), a.currentTime, tc);
-    },
-    duck(on) {
-      if (on === this.ducked) return;
-      this.ducked = on;
-      this.fade();
-    },
-    stop() {
-      this.wanted = false;
-      if (!this.nodes) return;
-      const { a, out, src } = this.nodes;
-      this.nodes = null;
-      try {
-        out.gain.setTargetAtTime(0.0001, a.currentTime, 0.25);
-        src.stop(a.currentTime + 1.2);
-      } catch {
-        /* the context is already closed */
-      }
-    },
-  };
+  const music = A.music;
   const PLACES = ['borne', 'gps', 'convoi', 'crepe'];
 
   /**
@@ -426,407 +275,76 @@ export function mountExpress(host, lesson, opts = {}) {
    * the save); 🔊 off silences it too. While he speaks the music drops very low, and comes back 0.6 s after he stops.
    */
   const LINES = X.voice?.lines ?? {};
-  const BY_SCREEN = new Map(
-    Object.entries(LINES)
-      .filter(([, l]) => l.screen)
-      .map(([id, l]) => [l.screen, id]),
-  );
-  const clips = {};
-  const missing = new Set();
-  const LEAD = 450; // an automatic reading starts once its card or question has appeared
-  const clipOf = (a, id) =>
-    (clips[id] ??= fetch(`${import.meta.env?.BASE_URL ?? '/'}sounds/ligne-express/voice/${X.voice.dir}/${id}.mp3`)
-      // a clip not made yet: the dev server answers with its HTML page — refused before it is decoded
-      .then((r) =>
-        r.ok && !/html/.test(r.headers.get('content-type') ?? '')
-          ? r.arrayBuffer()
-          : Promise.reject(new Error(`voice ${id}: ${r.status}`)),
-      )
-      .then(decode(a))
-      .catch((err) => {
-        delete clips[id]; // a later play may try again
-        throw err;
-      }));
-  let talkT = 0;
-  const talk = (on) => {
-    clearTimeout(talkT);
-    if (on) {
-      music.talking = true;
-      music.fade(0.15);
-    } else
-      talkT = setTimeout(() => {
-        music.talking = false;
-        music.fade(0.5);
-      }, 600);
-  };
+  const voiceDir = `${import.meta.env?.BASE_URL ?? '/'}sounds/ligne-express/voice/${X.voice?.dir}/`;
   /**
-   * THE WORDS LIGHT UP as Zéro says them (owner, 2026-12-07: « add a highlight on the words being read one by one »).
-   * The element that shows a line carries `data-lx-read="<id> …"` (his card, the question, a window's block); its words
-   * are wrapped once in `.lx-w` (a formula is ONE piece: its `.katex`); `timings.json` (made offline by the generator's
-   * ear) gives each word of the line's `say` its [start, end]; the shown words are matched in order to the said ones,
-   * and a piece shown otherwise (a formula, « 15 » said « quinze ») takes the time of the words said between its two
-   * matched neighbours. `is-now` on the word being said; it stays where he paused.
+   * The voice is kit2d's (`kit2d/voice.js`, 2026-12-08): the clips, the words that light up (`data-lx-read`, `.lx-w`),
+   * the cut guard (`__lx.voice().cuts`), `afterVoice` — a step waits for the END of the sentence.
    */
-  let TIMES = {};
-  if (X.voice)
-    fetch(`${import.meta.env?.BASE_URL ?? '/'}sounds/ligne-express/voice/${X.voice.dir}/timings.json`)
-      .then((r) => (r.ok && /json/.test(r.headers.get('content-type') ?? '') ? r.json() : {}))
-      .then((j) => (TIMES = j))
-      .catch(() => {});
-  const norm = (w) => {
-    const s = w
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/’/g, "'")
-      .replace(/[^a-z0-9']+/g, '');
-    return s.length > 3 ? s.replace(/(ez|er|es|e|s|t|p|x)$/, '') : s;
-  };
-  const SKIP = 'button, svg, [data-lx-noread]';
-  const piecesOf = (el) => {
-    if (el.dataset.lxTok !== '1') {
-      const walk = (node) => {
-        [...node.childNodes].forEach((c) => {
-          if (c.nodeType === 1) {
-            if (c.classList.contains('katex')) c.classList.add('lx-w', 'lx-w--math');
-            else if (!c.matches(SKIP)) walk(c);
-          } else if (c.nodeType === 3 && c.textContent.trim()) {
-            const frag = document.createDocumentFragment();
-            c.textContent.split(/(\s+)/).forEach((part) => {
-              if (!part) return;
-              if (/^\s+$/.test(part)) frag.append(part);
-              else {
-                const s = document.createElement('span');
-                s.className = 'lx-w';
-                s.textContent = part;
-                frag.append(s);
-              }
-            });
-            c.replaceWith(frag);
-          }
-        });
-      };
-      walk(el);
-      el.dataset.lxTok = '1';
-    }
-    return [...el.querySelectorAll('.lx-w')];
-  };
-  const follow = {
-    raf: 0,
-    unread: new Set(),
-    shown: [], // [{ node, s, e }]
-    now: null,
-    /** The line `id` starts: its element is found, its words get their times. */
-    begin(id) {
-      this.clear();
-      const el = [...root.querySelectorAll('[data-lx-read]')].find(
-        (n) => n.dataset.lxRead.split(' ').includes(id) && n.offsetParent,
-      );
-      const said = TIMES[id]?.words;
-      if (!el) this.unread.add(id); // a line said where no shown text carries it (`__lx.voice().unread`)
-      if (!el || !said) return;
-      const words = LINES[id].say.split(/\s+/).filter(Boolean).map(norm);
-      if (said.length !== words.length) return; // timings of another wording: no highlight, never a guess
-      const nodes = piecesOf(el);
-      // each shown piece → the said word it matches (in order, a few words ahead at most), or none
-      const hit = nodes.map(() => -1);
-      let j = 0;
-      nodes.forEach((n, i) => {
-        if (n.classList.contains('lx-w--math')) return;
-        const w = norm(n.textContent);
-        if (!w) return;
-        for (let k = j; k < Math.min(words.length, j + 8); k += 1)
-          if (words[k] === w) {
-            hit[i] = k;
-            j = k + 1;
-            return;
-          }
-      });
-      const end = said.at(-1)[1];
-      this.shown = [];
-      let i = 0;
-      while (i < nodes.length) {
-        if (hit[i] >= 0) {
-          this.shown.push({ node: nodes[i], s: said[hit[i]][0], e: said[hit[i]][1] });
-          i += 1;
-          continue;
-        }
-        // a run of unmatched pieces shares the time of the said words between its matched neighbours
-        let b = i;
-        while (b < nodes.length && hit[b] < 0) b += 1;
-        const from = i > 0 ? said[hit[i - 1]][1] : 0;
-        const to = b < nodes.length ? said[hit[b]][0] : end;
-        const d = Math.max(0, to - from) / (b - i);
-        for (let n = i; n < b; n += 1)
-          this.shown.push({ node: nodes[n], s: from + (n - i) * d, e: from + (n - i + 1) * d });
-        i = b;
-      }
-      const tick = () => {
-        if (voice.state !== 'speaking' || !ac) return;
-        const t = ac.currentTime - voice.at;
-        const cur = this.shown.findLast((w) => w.s <= t && w.e > w.s);
-        if (cur?.node !== this.now) {
-          this.now?.classList.remove('is-now');
-          this.now = cur?.node ?? null;
-          this.now?.classList.add('is-now');
-        }
-        this.raf = requestAnimationFrame(tick);
-      };
-      this.raf = requestAnimationFrame(tick);
-    },
-    clear() {
-      cancelAnimationFrame(this.raf);
-      this.now?.classList.remove('is-now');
-      this.now = null;
-      this.shown = [];
-    },
-  };
-
-  // a sentence cut in its middle WITHOUT the student having just acted (owner, 2026-12-07: « it starts talking then it
-  // gets interrupted … these kinds of problems are so bad »): recorded for the walk (`__lx.voice().cuts`), which fails on one
-  let lastInput = -1e9;
-  const cuts = [];
-  const voice = {
-    /**
-     * Before a new line or silence: was a line being said with NO gesture of his since it began? If he acted while
-     * Zéro spoke (answered, clicked on), he chose to move on; if he did nothing, the lesson cut Zéro — a fault.
-     */
-    cut(by) {
-      const id = this.seq[this.k];
-      if ((this.state === 'speaking' || this.src) && id && id !== by && lastInput < this.askedAt)
-        cuts.push(`${id} ← ${by ?? 'silence'}`);
-    },
-    began: 0, // when the line being said started (performance.now())
-    askedAt: 0, // when what he hears was asked for: a gesture of his after that is his choice to move on
-    seq: [], // the line ids of what he hears now (🔁 replays them all)
-    ended: null, // the line that just finished by itself (a window's next ▶ glows)
-    asked: [], // what was asked to be said, clips missing or not (`__lx.voice()`)
-    heard: [], // the lines said to their END (`__lx.voice().heard`: the walk checks a step waited for its sentence)
-    k: 0,
-    src: null,
-    at: 0,
-    offset: 0,
-    token: 0,
-    state: 'idle', // idle · loading · speaking · paused · blocked (no sound yet: off, or before his first gesture)
-    misses: new Set(),
+  const V = createVoice({
+    lines: LINES,
+    clipUrl: (id) => `${voiceDir}${id}.mp3`,
+    timingsUrl: X.voice ? `${voiceDir}timings.json` : null,
+    audio: A,
+    root: () => root,
+    later,
+    prefix: 'lx',
     able: () => soundOn && S.voice && Boolean(X.voice),
-    /** `lead` (ms): an automatic reading waits for its text to finish appearing (cards fade in over 0.3 s). */
-    play(ids, lead = 0) {
-      this.cut(ids[0]);
-      this.halt();
-      follow.clear();
-      this.ended = null;
-      this.askedAt = performance.now();
-      this.asked = [...ids];
-      this.seq = ids.filter((id) => LINES[id] && !missing.has(id));
-      this.k = 0;
-      this.offset = 0;
-      if (!this.seq.length) this.idle();
-      else if (!lead) this.go();
-      else {
-        const t = this.token;
-        this.state = 'loading';
-        paintVoice();
-        later(() => t === this.token && this.state === 'loading' && this.go(), lead);
-      }
-    },
-    /** After what he is hearing (the next question waits for « Bonne réponse ! »). */
-    then(ids) {
-      if (!['loading', 'speaking', 'paused'].includes(this.state)) {
-        this.play(ids, LEAD);
-        return;
-      }
-      this.asked.push(...ids);
-      this.seq.push(...ids.filter((id) => LINES[id] && !missing.has(id)));
-    },
-    go() {
-      const a = this.able() && mayPlay() ? audio() : null;
-      if (!a) {
-        this.halt();
-        this.state = this.able() ? 'blocked' : 'idle';
-        talk(false);
-        paintVoice();
-        return;
-      }
-      const t = ++this.token;
-      const id = this.seq[this.k];
-      this.state = 'loading';
-      talk(true);
-      paintVoice();
-      clipOf(a, id)
-        .then((buf) => {
-          if (t !== this.token) return;
-          const src = a.createBufferSource();
-          src.buffer = buf;
-          src.connect(a.destination);
-          src.onended = () => {
-            if (t !== this.token) return;
-            this.src = null;
-            this.offset = 0;
-            this.k += 1;
-            this.heard.push(id);
-            follow.clear();
-            if (this.k < this.seq.length) later(() => t === this.token && this.go(), 260);
-            else {
-              this.ended = id; // the window's next ▶ glows (owner, 2026-12-07)
-              this.idle();
-            }
-          };
-          const from = Math.min(this.offset, Math.max(0, buf.duration - 0.05));
-          src.start(0, from);
-          this.src = src;
-          this.at = a.currentTime - from;
-          this.state = 'speaking';
-          this.began = performance.now();
-          this.ended = null;
-          // the words that light up are an extra: whatever goes wrong there, he goes on speaking (owner, 2026-12-07:
-          // « ta formule » then silence — timings older than the clip threw here, the line was taken for a missing
-          // clip and the next step came over it)
-          try {
-            follow.begin(id);
-          } catch {
-            follow.clear();
-          }
-          paintVoice();
-        })
-        .catch(() => {
-          // a line whose clip is missing (not made yet) or unreadable: forgotten until the page reloads, so his card
-          // never shows ⏸ / 🔁 for a sentence that has no voice
-          missing.add(id);
-          if (t !== this.token) return;
-          this.seq.splice(this.k, 1);
-          this.offset = 0;
-          if (this.k < this.seq.length) this.go();
-          else this.idle();
-        });
-    },
-    halt() {
-      this.token += 1;
-      cancelAnimationFrame(follow.raf);
-      if (!this.src) return;
-      this.src.onended = null;
-      try {
-        this.src.stop();
-      } catch {
-        /* already ended */
-      }
-      this.src = null;
-    },
-    idle() {
-      this.state = 'idle';
-      this.k = 0;
-      this.offset = 0;
-      follow.clear();
-      talk(false);
-      paintVoice();
-    },
-    stop() {
-      this.halt();
-      this.ended = null;
-      this.idle();
-    },
-    pause() {
-      if (this.state !== 'speaking' && this.state !== 'loading') return;
-      if (this.src && ac) this.offset = ac.currentTime - this.at;
-      this.halt();
-      this.state = 'paused';
-      talk(false);
-      paintVoice();
-    },
-    again() {
-      if (!this.seq.length) return;
-      this.halt();
-      follow.clear();
-      this.k = 0;
-      this.offset = 0;
-      this.go();
-    },
-  };
+    held: () => labOn,
+    onPaint: () => paintVoice(),
+  });
+  const { voice, afterVoice } = V;
 
   // ───────────────────────── the frame ─────────────────────────
-  const WIDE = 4200; // the decor runs this far: wider than any screen's shape at 768 px tall
   const root = el(`<div class="lx-root" data-lx-root>
     <div class="lx-frame">
-      <svg class="lx-world" data-lx-world aria-hidden="true">
-        <defs>
-          <linearGradient id="lx-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" data-lx-sky="0"/><stop offset=".55" data-lx-sky="1"/><stop offset="1" data-lx-sky="2"/>
-          </linearGradient>
-          <linearGradient id="lx-road" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" data-lx-road="0"/><stop offset="1" data-lx-road="1"/>
-          </linearGradient>
-        </defs>
-        <rect width="${WIDE}" height="${H}" fill="url(#lx-sky)"/>
-        <g data-lx-stars class="lx-eve-fade" style="opacity:0">${stars(WIDE)}</g>
-        <g data-lx-sun class="lx-orb"><circle r="70" opacity=".9" data-lx-sun-disc/><circle r="120" opacity=".25" data-lx-sun-disc/></g>
-        <g data-lx-moon class="lx-orb">${MOON}</g>
-        <g data-lx-clouds class="lx-clouds lx-eve-fade">${clouds()}</g>
-        <g data-lx-birds class="lx-birds">${birds()}</g>
-        <g data-lx-layer="far" opacity=".7" class="lx-eve-fade">${skyline(BOX, 470, 7, { win: '#fff7d6', minH: 90, maxH: 230, minW: 60, maxW: 130 })}</g>
-        <g data-lx-layer="mid" class="lx-eve-fade">${skyline(BOX, 470, 19, { win: '#ffe9a8', minH: 60, maxH: 170, minW: 90, maxW: 180 })}</g>
-        <g data-lx-layer="shops" transform="translate(0 454)">${street(BOX, 23)}</g>
-        <rect y="452" width="${WIDE}" height="36" class="lx-eve-fade" data-lx-kerb/>
-        <g data-lx-layer="near" transform="translate(0 470)">${pavement(BOX, 3)}${life(BOX, 5)}</g>
-        <g data-lx-land></g>
-        <rect y="482" width="${WIDE}" height="262" fill="url(#lx-road)"/>
-        <rect y="482" width="${WIDE}" height="6" fill="#9aa3c0"/>
-        <rect y="740" width="${WIDE}" height="28" class="lx-eve-fade" data-lx-kerb/>
-        <g data-lx-layer="dash">${Array.from({ length: 54 }, (_, i) =>
-          [588, 668]
-            .map((y) => `<rect x="${i * 80}" y="${y - 3}" width="44" height="6" rx="3" fill="#eef1fa"/>`)
-            .join(''),
-        ).join('')}</g>
-        <g data-lx-items></g>
-        <g data-lx-fireworks></g>
-      </svg>
-      <div class="lx-streaks" data-lx-streaks>${Array.from({ length: 14 }, (_, i) => `<i style="top:${490 + ((i * 53) % 240)}px;animation-delay:${((i * 0.13) % 0.9).toFixed(2)}s"></i>`).join('')}</div>
+      ${cityHtml('lx')}
+      ${streaksHtml('lx')}
       <div class="lx-gates" data-lx-gates></div>
-      <svg class="lx-world lx-rider" data-lx-rider aria-hidden="true"><ellipse data-lx-shadow rx="70" ry="9" fill="#16203d" opacity=".16"/><g data-lx-trail></g><g data-lx-bike transform="translate(${ZX} ${LANES[1]}) scale(${BIKE_SCALE})"></g><g data-lx-front></g></svg>
-      <div class="lx-iris" data-lx-iris></div>
+      ${riderHtml('lx')}
+      ${irisHtml('lx')}
       <div class="lx-stage" data-lx-stage></div>
-      <header class="lx-top">
-        <div class="lx-brand" data-lx-title><img class="lx-brand__mark" src="/brand/mark-color.svg" width="34" height="34" decoding="async" alt="Smarter Academy"/>${tex(lesson.text?.title ?? X.title)}</div>
-        <button class="lx-mapbtn" data-lx-map title="Le plan de la soirée"><span class="lx-mapbtn__icon">🗺️</span><em>Le plan</em><b data-lx-map-here></b></button>
-        <div class="lx-hud"><span class="lx-bolts" data-lx-bolts>⚡ ${R.fr(S.bolts)}</span>
-          <button class="lx-fiche-btn" data-lx-fiche title="Les fenêtres de la leçon">📘 <em>Fiche</em><b data-lx-fiche-count>${S.keys.length}/4</b></button>
-          ${opts.onLab ? '<button class="lx-lab-btn" data-lx-lab title="Mon labo — ouvre-le, puis reviens où tu en étais">🧪 <em>Labo</em></button>' : ''}
-          <button class="lx-icon" data-lx-full title="Plein écran">⛶</button>
-          <button class="lx-icon" data-lx-sound title="Son">${soundOn ? '🔊' : '🔈'}</button>
-          <button class="lx-icon ${S.music ? 'is-on' : 'is-off'}" data-lx-music title="Musique" aria-pressed="${S.music}">🎵</button>
-          ${X.voice ? `<button class="lx-icon ${S.voice ? 'is-on' : 'is-off'}" data-lx-voice title="La voix de Zéro" aria-pressed="${S.voice}">🗣</button>` : ''}
-          <button class="lx-icon lx-quit" data-lx-quit title="Pause">✕</button></div>
-      </header>
-      <div class="lx-speed" data-lx-speed>
-        <button class="lx-speed__btn" data-lx-slower title="Ralentir (←)">◀</button>
-        <div class="lx-speed__dial"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M10 54 A40 40 0 0 1 90 54" class="lx-speed__arc"/><path d="M10 54 A40 40 0 0 1 90 54" class="lx-speed__fill" data-lx-arc pathLength="100"/></svg>
-          <b data-lx-kmh>0</b><small>km/h</small><i data-lx-boost>×1</i></div>
-        <button class="lx-speed__btn" data-lx-faster title="Accélérer (→)">▶</button>
-        <div class="lx-turbo" data-lx-turbo title="Chaque ⚡ remplit la jauge : pleine, c’est le turbo"><b>TURBO</b><span><i data-lx-turbo-fill></i></span></div>
-      </div>
+      ${headerHtml({
+        prefix: 'lx',
+        title: tex(lesson.text?.title ?? X.title),
+        centre: mapButtonHtml({ prefix: 'lx', title: 'Le plan de la soirée' }),
+        lead: `<span class="lx-bolts" data-lx-bolts>⚡ ${R.fr(S.bolts)}</span>`,
+        ficheCount: `${S.keys.length}/4`,
+        lab: Boolean(opts.onLab),
+        soundOn,
+        music: S.music,
+        voice: X.voice ? S.voice : null,
+      })}
+      ${speedHtml('lx')}
       <div class="lx-ask" data-lx-ask></div>
-      <div class="lx-say" data-lx-say><svg viewBox="-40 -120 80 120" class="lx-say__face">${zeroBody('', { legs: false })}</svg><p data-lx-say-text></p>
-        <span class="lx-say__voice" data-lx-say-voice><i class="lx-say__waves" aria-hidden="true"><b></b><b></b><b></b></i>
-          <button tabindex="-1" data-lx-voice-toggle title="Pause">⏸</button><button tabindex="-1" data-lx-voice-again title="Réécouter">🔁</button></span></div>
+      ${sayHtml({ prefix: 'lx', face: zeroBody('', { legs: false }) })}
       <div class="lx-fx" data-lx-fx></div>
       <div class="lx-toast" data-lx-toast role="status" aria-live="polite"></div>
       <div class="lx-modal" data-lx-modal></div>
     </div>
   </div>`);
+  injectRideCss('lx'); // the ride's and the test run's styles (kit2d), once per page
   host.appendChild(root);
   // his gestures: a line cut right after one is HIS choice (he moves on), not a fault of the lesson
-  on(root, 'pointerdown', () => (lastInput = performance.now()), true);
-  on(window, 'keydown', () => (lastInput = performance.now()), true);
-  on(root, 'input', () => (lastInput = performance.now()), true); // a number pasted or filled in is a gesture too
+  on(root, 'pointerdown', V.touch, true);
+  on(window, 'keydown', V.touch, true);
+  on(root, 'input', V.touch, true); // a number pasted or filled in is a gesture too
   const frame = root.querySelector('.lx-frame');
   const $ = (s) => root.querySelector(s);
   const stage = $('[data-lx-stage]');
   const gatesBox = $('[data-lx-gates]');
   const items = $('[data-lx-items]');
-  const bike = $('[data-lx-bike]');
   const trail = $('[data-lx-trail]');
-  const shadow = $('[data-lx-shadow]');
   const sayBox = $('[data-lx-say]');
-  const layers = Object.fromEntries([...root.querySelectorAll('[data-lx-layer]')].map((g) => [g.dataset.lxLayer, g]));
+  /** The road's world (kit2d/city2d.js — this world's evening city, now every 2D lesson's): the hour, the bike, the landmarks. */
+  const city = createCity({
+    P: 'lx',
+    root,
+    frame,
+    FW: () => FW,
+    look: () => S.look,
+    // the depot of the crossroads is the couriers' depot he left at the start of the evening
+    landmarkOf: (id) => landmark(id === 'depot' ? 'check' : id),
+  });
 
   // the frame: 768 tall, as wide as the window's shape (never under 1366), scaled to the window — it fills the width
   let scale = 1;
@@ -849,33 +367,7 @@ export function mountExpress(host, lesson, opts = {}) {
    * turns, the moon comes up, the stars come out, the windows of the street light up one after the other. `eve(i, s)`
    * brings the hour of stop i in `s` seconds (a ride takes the whole road to change the light). Pale at every hour.
    */
-  let eveNow = -1;
-  let sunAt = EVENING[0].sun;
-  let moonAt = EVENING[0].moon;
-  function placeOrbs() {
-    $('[data-lx-sun]').style.transform = `translate(${FW - 330}px, ${sunAt}px)`;
-    $('[data-lx-moon]').style.transform = `translate(${FW - 250}px, ${moonAt}px)`;
-  }
-  const eve = (i, secs = 2.5) => {
-    const k = Math.max(0, Math.min(EVENING.length - 1, i));
-    if (k === eveNow) return;
-    eveNow = k;
-    const E = EVENING[k];
-    frame.style.setProperty('--eve-t', `${secs}s`);
-    root.querySelectorAll('[data-lx-sky]').forEach((n) => (n.style.stopColor = E.sky[Number(n.dataset.lxSky)]));
-    root.querySelectorAll('[data-lx-road]').forEach((n) => (n.style.stopColor = E.road[Number(n.dataset.lxRoad)]));
-    root.querySelectorAll('[data-lx-kerb]').forEach((n) => (n.style.fill = E.kerb));
-    root.querySelectorAll('[data-lx-sun-disc]').forEach((n) => (n.style.fill = E.sunC));
-    layers.far.style.fill = E.far;
-    layers.mid.style.fill = E.mid;
-    $('[data-lx-clouds]').style.fill = E.cloud;
-    $('[data-lx-stars]').style.opacity = String(E.stars);
-    sunAt = E.sun;
-    moonAt = E.moon;
-    placeOrbs();
-    frame.dataset.lxEve = String(k);
-    for (let n = 1; n < EVENING.length; n += 1) frame.classList.toggle(`eve-${n}`, k >= n);
-  };
+  const { eve, placeOrbs } = city;
   fit();
   on(window, 'resize', fit);
   const local = (e) => {
@@ -892,141 +384,30 @@ export function mountExpress(host, lesson, opts = {}) {
     a.classList.toggle('is-on', Boolean(html));
   };
   /**
-   * Zéro speaks: in a place, his card docks in the place's side column (`data-lx-say-slot`) — it never covers a control.
-   * His voice says the line whose `screen` is this text; `o.voice`: the lines to say instead, `o.queue`: after what he
-   * is saying, `o.mute`: no voice. A text with no line stops the voice (the card and the voice never disagree).
+   * Zéro speaks (kit2d's card, `kit2d/frame.js › createZeroCard`): in a place, his card docks in the place's side column
+   * (`data-lx-say-slot`) — it never covers a control. His voice says the line whose `screen` is this text; `o.voice`:
+   * the lines to say instead, `o.queue`: after what he is saying, `o.mute`: no voice. A text with no line stops the
+   * voice (the card and the voice never disagree). ⏸ / ▶ and 🔁 on his card; a window's ▶ (`paintPlays`, `press`).
    */
-  const say = (text, mood = '', o = {}) => {
-    const slot = stage.querySelector('[data-lx-say-slot]');
-    if (slot && sayBox.parentElement !== slot) slot.appendChild(sayBox);
-    if (!slot && sayBox.parentElement !== frame) frame.insertBefore(sayBox, $('[data-lx-fx]'));
-    sayBox.classList.toggle('in-slot', Boolean(slot));
-    if (!text) {
-      sayBox.classList.remove('is-on');
-      voice.cut(null);
-      voice.stop();
-      return;
-    }
-    const line = BY_SCREEN.get(text);
-    if (!line && !o.voice && X.voice) voice.misses.add(text);
-    const ids = o.mute ? [] : (o.voice ?? (line ? [line] : []));
-    const same =
-      ['loading', 'speaking'].includes(voice.state) && ids.length && ids.join() === voice.seq.slice(voice.k).join();
-    if (o.queue) voice.then(ids);
-    else if (!same) voice.play(ids, LEAD); // the same sentence again while he says it: he goes on
-    const p = sayBox.querySelector('p');
-    p.innerHTML = tex(text);
-    delete p.dataset.lxTok;
-    // the card reads the lines whose screen is this very text (its words light up as he says them)
-    p.dataset.lxRead = [line, ...(o.voice ?? [])].filter((id) => id && LINES[id]?.screen === text).join(' ');
-    sayBox.classList.remove('is-good', 'is-bad');
-    sayBox.classList.add('is-on');
-    if (mood) {
-      sayBox.classList.add(`is-${mood}`);
-      cheer(mood);
-    }
-    sayBox.style.animation = 'none';
-    void sayBox.offsetWidth;
-    sayBox.style.animation = '';
-  };
-  const PAUSE_SVG =
-    '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>';
-  const PLAY_SVG =
-    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9.4-5.8a.8.8 0 0 0 0-1.4L5.2 1.5A.8.8 0 0 0 4 2.2Z"/></svg>';
-  /**
-   * A window's ▶ buttons (owner, 2026-12-07): the block being read shows ⏸ (he can stop it, ▶ goes on where it
-   * stopped); when a block's reading ends by itself, the NEXT ▶ he can see glows — he knows it can be played.
-   */
-  const paintPlays = () => {
-    const talking = voice.state === 'speaking' || voice.state === 'loading';
-    const cur = voice.seq[voice.k];
-    const btns = [...root.querySelectorAll('[data-lx-play-id]')];
-    btns.forEach((b) => {
-      const mine = b.dataset.lxPlayId === cur && voice.state !== 'idle';
-      const playing = mine && talking;
-      b.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
-      b.title = playing ? 'Pause' : mine ? 'Continuer' : 'Écouter';
-      b.classList.toggle('is-playing', playing);
-      b.classList.toggle('is-paused', mine && !playing);
-      b.classList.remove('is-next');
-    });
-    if (voice.state === 'idle' && voice.ended) {
-      const seen = btns.filter((b) => b.offsetParent);
-      const at = seen.findIndex((b) => b.dataset.lxPlayId === voice.ended);
-      if (at >= 0) seen[at + 1]?.classList.add('is-next');
-    }
-  };
-  /** ▶ / ⏸ of a window's block: pause the block he hears, go on with it, or read another one. */
-  const press = (id) => {
-    const mine = voice.seq[voice.k] === id;
-    if (mine && (voice.state === 'speaking' || voice.state === 'loading')) voice.pause();
-    else if (mine && (voice.state === 'paused' || voice.state === 'blocked')) voice.go();
-    else voice.play([id]);
-  };
-  /**
-   * The next step comes when Zéro has FINISHED his sentence — never on a fixed timer that cuts him (owner, 2026-12-07,
-   * the borne: « it starts talking then it gets interrupted … these kinds of problems are so bad »). `fn` runs once he
-   * is silent (paused by the student counts as silent) and not before `min` ms; 25 s at most, whatever happens.
-   */
-  const afterVoice = (fn, min = 0) => {
-    const t0 = performance.now();
-    const wait = () => {
-      const busy = voice.state === 'speaking' || voice.state === 'loading';
-      const age = performance.now() - t0;
-      if (labOn || age < min || (busy && age < 25000)) later(wait, 120);
-      else fn();
-    };
-    later(wait, Math.min(min, 120));
-  };
-  /** Zéro's card shows ⏸ while he speaks, ▶ when paused or waiting for sound, 🔁 whenever the text has a voice. */
-  const paintVoice = () => {
-    paintPlays();
-    const has = voice.seq.length > 0 && voice.able();
-    const talking = voice.state === 'speaking' || voice.state === 'loading';
-    sayBox.classList.toggle('has-voice', has);
-    sayBox.classList.toggle('is-speaking', has && talking);
-    const t = sayBox.querySelector('[data-lx-voice-toggle]');
-    t.hidden = !(talking || voice.state === 'paused' || voice.state === 'blocked');
-    // drawn, not the ⏸ glyph: most fonts draw it tiny (it read « ıı » on his card)
-    t.innerHTML = talking ? PAUSE_SVG : PLAY_SVG;
-    t.title = talking ? 'Pause' : 'Écouter';
-  };
-  const voiceBtn = (b, fn) => {
-    on(b, 'mousedown', (e) => e.preventDefault()); // mouse only: never the keyboard's focus (Space jumps)
-    on(b, 'pointerdown', (e) => e.stopPropagation()); // not a lane change, not a jump
-    on(b, 'click', (e) => {
-      e.stopPropagation();
-      fn();
-    });
-  };
-  voiceBtn(sayBox.querySelector('[data-lx-voice-toggle]'), () => {
-    if (voice.state === 'speaking' || voice.state === 'loading') voice.pause();
-    else if (voice.state === 'paused' || voice.state === 'blocked') voice.go();
+  const { say, paintVoice, paintPlays, press } = createZeroCard({
+    box: sayBox,
+    frame,
+    stage,
+    fx: $('[data-lx-fx]'),
+    V,
+    tex,
+    on,
+    prefix: 'lx',
+    hasVoice: Boolean(X.voice),
+    onMood: (mood) => cheer(mood),
+    root,
   });
-  voiceBtn(sayBox.querySelector('[data-lx-voice-again]'), () => voice.again());
   /** A short word in a corner that covers nothing (the fiche's « aidée »): it goes by itself. */
-  let toastT = 0;
-  const toast = (text) => {
-    const t = $('[data-lx-toast]');
-    t.innerHTML = tex(text);
-    t.classList.add('is-on');
-    clearTimeout(toastT);
-    toastT = setTimeout(() => t.classList.remove('is-on'), 4200);
-  };
+  const toaster = createToast($('[data-lx-toast]'), tex);
+  const toast = (text) => toaster.show(text);
   /** His bike as he chose it (decision 2): repainted when he changes its colour or helmet. */
-  let wheels = [];
   let cargoN = 0; // the parcels of the test he is riding, stacked on his cargo box
-  const cargoArt = (n) =>
-    Array.from(
-      { length: Math.min(9, n) },
-      (_, k) =>
-        `<rect x="${26 + (k % 3) * 21}" y="${-104 - Math.floor(k / 3) * 17}" width="19" height="16" rx="3" fill="#e9c08f" stroke="#16203d" stroke-width="2.5" class="lx-cargo"/>`,
-    ).join('');
-  const paintBike = () => {
-    bike.innerHTML = zeroBike('', S.look) + cargoArt(cargoN);
-    wheels = [...bike.querySelectorAll('.lx-wheel')].map((g) => ({ g, base: g.getAttribute('transform') ?? '' }));
-  };
-  paintBike();
+  const paintBike = () => city.paintBike(cargoN);
   const setBolts = (n) => {
     S.bolts = Math.max(0, n);
     const b = $('[data-lx-bolts]');
@@ -1044,40 +425,18 @@ export function mountExpress(host, lesson, opts = {}) {
   };
   /** The hour of a stop of the evening (the title card: the hour of where he is). */
   const hourOf = (id) => Math.max(0, R.SEGMENTS.indexOf(id));
-  const burst = (x, y, word = '', good = true) => {
-    const fx = $('[data-lx-fx]');
-    const n = good ? 22 : 8;
-    for (let i = 0; i < n; i += 1) {
-      const p = document.createElement('i');
-      const ang = (i / n) * Math.PI * 2 + rand() * 0.4;
-      const dist = 60 + rand() * 80;
-      p.className = `lx-spark ${good ? '' : 'is-bad'}`;
-      p.style.left = `${x}px`;
-      p.style.top = `${y}px`;
-      p.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
-      p.style.setProperty('--dy', `${Math.sin(ang) * dist}px`);
-      p.style.background = good ? ['#3b6cf6', '#19a3a8', '#f2b84b', '#e86fa3', '#7a6ff0'][i % 5] : '#e0607e';
-      fx.appendChild(p);
-      later(() => p.remove(), 900);
-    }
-    if (word) {
-      const w = el(`<b class="lx-word ${good ? '' : 'is-bad'}" style="left:${x}px;top:${y}px">${word}</b>`);
-      fx.appendChild(w);
-      later(() => w.remove(), 1200);
-    }
-  };
-  /** A burst at the middle of a node (the places are a 1366 box in the middle of the frame). */
-  const burstAt = (node, word = '', good = true) => {
-    const r = node.getBoundingClientRect();
-    const [x, y] = local({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
-    burst(x, y, word, good);
-  };
-  const shake = (node = frame) => {
-    if (!node) return;
-    node.classList.remove('lx-shake');
-    void node.offsetWidth;
-    node.classList.add('lx-shake');
-  };
+  /** The effects (`kit2d/ride.js › createFx`): a burst, a pickup flying to the counter, dust, a shake, the iris. */
+  const { burst, burstAt, shake, fly, puff, iris } = createFx({
+    P: 'lx',
+    $,
+    frame,
+    rand,
+    later,
+    el,
+    local,
+    trail,
+    counter: () => $('[data-lx-bolts]'),
+  });
   /** Zéro's face says how it went: every Zéro on the screen smiles (and hops) or winces for a second. */
   let cheerT = 0;
   function cheer(mood) {
@@ -1091,29 +450,6 @@ export function mountExpress(host, lesson, opts = {}) {
     clearTimeout(cheerT);
     cheerT = setTimeout(() => all.forEach((z) => z.classList.remove('is-happy', 'is-oops')), 1300);
   }
-  /** A pickup flies from where he caught it to the counter of the top bar. */
-  const fly = (x, y, icon = '⚡', at = null) => {
-    const to = $('[data-lx-bolts]').getBoundingClientRect();
-    const [tx, ty] = at ?? local({ clientX: to.left + to.width / 2, clientY: to.top + to.height / 2 });
-    const n = el(
-      `<i class="lx-fly" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;--tx:${(tx - x).toFixed(0)}px;--ty:${(ty - y).toFixed(0)}px">${icon}</i>`,
-    );
-    $('[data-lx-fx]').appendChild(n);
-    later(() => n.remove(), 620);
-  };
-  /** Dust under the wheels (a landing, a hard brake). */
-  const puff = (x, y, n = 5) => {
-    for (let i = 0; i < n; i += 1) {
-      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      c.setAttribute('cx', String(x - 40 + rand() * 90));
-      c.setAttribute('cy', String(y - rand() * 8));
-      c.setAttribute('r', String(4 + rand() * 6));
-      c.setAttribute('class', 'lx-dust');
-      c.style.setProperty('--dx', `${(rand() * 2 - 1) * 46}px`);
-      trail.appendChild(c);
-      later(() => c.remove(), 520);
-    }
-  };
   /** Paper that rains over a win. */
   const confetti = (n = 70) => {
     const fx = $('[data-lx-fx]');
@@ -1128,23 +464,6 @@ export function mountExpress(host, lesson, opts = {}) {
       fx.appendChild(c);
       later(() => c.remove(), 3600);
     }
-  };
-  /**
-   * FROM THE ROAD INTO A PLACE, AND BACK: the picture closes like an iris on where he is, `mid` changes the scene behind
-   * it, and it opens again (owner, 2026-12-02: a learning game is a journey — smooth transitions, never a cut).
-   */
-  const irisBox = $('[data-lx-iris]');
-  const iris = (x, y, mid) => {
-    irisBox.style.setProperty('--ix', `${Math.round(x)}px`);
-    irisBox.style.setProperty('--iy', `${Math.round(y)}px`);
-    irisBox.classList.remove('is-open');
-    irisBox.classList.add('is-on', 'is-close');
-    later(() => {
-      mid();
-      irisBox.classList.remove('is-close');
-      irisBox.classList.add('is-open');
-      later(() => irisBox.classList.remove('is-on', 'is-open'), 560);
-    }, 440);
   };
   /**
    * THE BADGES (`tracks.js › BADGES`): a feat of the road or of the lesson, said once in a corner, kept in the save and
@@ -1165,128 +484,27 @@ export function mountExpress(host, lesson, opts = {}) {
    * THE LANDMARK of a stop (`city.js › landmark`) stands on the pavement and goes by with the road: the place he
    * leaves behind him, the place he brakes in front of.
    */
-  const landBox = $('[data-lx-land]');
-  const land = { g: null, x: 0 };
-  const clearLand = () => {
-    landBox.innerHTML = '';
-    land.g = null;
-  };
-  const setLand = (id, x) => {
-    // the depot of the crossroads is the couriers' depot he left at the start of the evening
-    landBox.innerHTML = `<g transform="translate(${x.toFixed(1)} 480)">${landmark(id === 'depot' ? 'check' : id)}</g>`;
-    land.g = landBox.firstElementChild;
-    land.x = x;
-  };
+  const { land, setLand, clearLand } = city;
 
-  // ───────────────────────── the world that rides ─────────────────────────
+  // ───────────────────────── the world that rides (`kit2d/ride.js › createRoad`) ─────────────────────────
   // x: where Zéro is across the road (the runs keep him at ZX; the tests' stop lets him ride to a parcel); jumpY: how
   // high he is off the ground; roll: his own wheels' speed when he moves while the world stands still
-  const world = {
-    scroll: 0,
-    speed: 0,
-    target: 0,
-    lane: 1,
-    laneY: LANES[1],
-    bob: 0,
-    wheel: 0,
-    lean: 0,
-    boost: 0,
-    x: ZX,
-    jumpY: 0,
-    roll: 0,
-    // his body's life: squash (> 0 flat, < 0 tall), a flip in the air (degrees), a wheelie (degrees, eased to `pose`)
-    sq: 0,
-    spin: 0,
-    wheelie: 0,
-    pose: 0,
-    turbo: false,
-  };
-  const boost = () => BOOSTS[world.boost];
   let scene = null;
-  const setLane = (i) => {
-    const n = Math.max(0, Math.min(2, i));
-    if (n !== world.lane) sfx.lane();
-    world.lane = n;
-  };
-  const paintSpeed = () => {
-    $('[data-lx-boost]').textContent = `×${R.fr(boost(), 1)}`;
-    frame.dataset.lxGear = String(world.boost);
-  };
-  /** → one step faster, ← one step slower — never under the run's own pace (owner, 2026-12-06). */
-  const setBoost = (i) => {
-    const n = Math.max(0, Math.min(BOOSTS.length - 1, i));
-    if (n === world.boost) {
-      shake($('[data-lx-speed]'));
-      return;
-    }
-    (n > world.boost ? sfx.up : sfx.down)();
-    world.boost = n;
-    paintSpeed();
-    scene?.onBoost?.();
-  };
-  $('[data-lx-faster]').onclick = (e) => {
-    e.stopPropagation();
-    setBoost(world.boost + 1);
-  };
-  $('[data-lx-slower]').onclick = (e) => {
-    e.stopPropagation();
-    setBoost(world.boost - 1);
-  };
-  let trailT = 0;
-  const arc = $('[data-lx-arc]');
-  const kmh = $('[data-lx-kmh]');
-  const rideWorld = (dt) => {
-    world.speed += (world.target - world.speed) * Math.min(1, dt * 3);
-    world.scroll += world.speed * dt;
-    const s = world.scroll;
-    layers.far.setAttribute('transform', `translate(${-((s * 0.12) % BOX)} 0)`);
-    layers.mid.setAttribute('transform', `translate(${-((s * 0.3) % BOX)} 0)`);
-    layers.shops.setAttribute('transform', `translate(${-((s * 0.5) % BOX)} 454)`);
-    layers.near.setAttribute('transform', `translate(${-((s * 0.75) % BOX)} 470)`);
-    if (land.g) {
-      land.x -= world.speed * dt;
-      land.g.setAttribute('transform', `translate(${land.x.toFixed(1)} 480)`);
-      if (land.x < -420) clearLand();
-    }
-    layers.dash.setAttribute('transform', `translate(${-(s % 80)} 0)`);
-    const before = world.laneY;
-    world.laneY += (LANES[world.lane] - world.laneY) * Math.min(1, dt * 12);
-    world.lean += ((world.laneY - before) * 1.6 - world.lean) * Math.min(1, dt * 10);
-    world.bob += dt * (4 + world.speed / 60);
-    world.wheel = (world.wheel + (world.speed + world.roll) * dt * 2.4) % 360;
-    const bobY =
-      world.jumpY > 0 ? 0 : world.speed > 10 ? Math.sin(world.bob * 2) * 1.6 : Math.sin(world.bob * 0.9) * 1.2;
-    world.sq += (0 - world.sq) * Math.min(1, dt * 9);
-    world.wheelie += (world.pose - world.wheelie) * Math.min(1, dt * 5);
-    const tilt = Math.max(-8, Math.min(8, world.lean)) + world.spin;
-    bike.setAttribute(
-      'transform',
-      `translate(${world.x.toFixed(1)} ${(world.laneY + bobY - world.jumpY).toFixed(1)}) rotate(${(-world.wheelie).toFixed(2)} ${(-58 * BIKE_SCALE).toFixed(1)} 0) rotate(${tilt.toFixed(2)} 0 ${(-52 * BIKE_SCALE).toFixed(1)}) scale(${(BIKE_SCALE * (1 + world.sq * 0.5)).toFixed(3)} ${(BIKE_SCALE * (1 - world.sq)).toFixed(3)})`,
-    );
-    // his shadow stays on the road, smaller as he flies
-    const air = Math.min(1, world.jumpY / 320);
-    shadow.setAttribute('cx', world.x.toFixed(1));
-    shadow.setAttribute('cy', (world.laneY + 3).toFixed(1));
-    shadow.setAttribute('rx', (62 * (1 - air * 0.5)).toFixed(1));
-    shadow.setAttribute('opacity', (0.16 * (1 - air * 0.6)).toFixed(3));
-    wheels.forEach(({ g, base }) => g.setAttribute('transform', `${base} rotate(${world.wheel.toFixed(1)})`));
-    const k = Math.round(world.speed / 9);
-    kmh.textContent = String(k);
-    arc.style.strokeDasharray = `${Math.min(100, k * 0.9).toFixed(1)} 100`;
-    // sparks behind the wheels when he rides faster than the run's pace
-    trailT -= dt;
-    if ((world.boost > 0 || world.turbo) && world.speed > 150 && trailT <= 0 && scene?.lanes) {
-      trailT = world.turbo ? 0.02 : 0.04;
-      const sp = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      sp.setAttribute('cx', String(ZX - 54 + rand() * 10));
-      sp.setAttribute('cy', String(world.laneY - world.jumpY - 4 - rand() * 16));
-      sp.setAttribute('r', String(2 + rand() * 3 + world.boost * 0.4 + (world.turbo ? 3 : 0)));
-      sp.setAttribute('class', 'lx-trail');
-      if (world.turbo) sp.style.fill = ['#e86fa3', '#f2b84b', '#19a3a8', '#3b6cf6', '#7a6ff0'][Math.floor(rand() * 5)];
-      trail.appendChild(sp);
-      later(() => sp.remove(), 520);
-    }
-  };
+  const road = createRoad({
+    P: 'lx',
+    $,
+    frame,
+    sfx,
+    rand,
+    later,
+    shake,
+    trail,
+    lanes: () => Boolean(scene?.lanes),
+    onBoost: () => scene?.onBoost?.(),
+    draw: city.draw,
+  });
+  const { world, setLane, setBoost, paintSpeed, laneKeys } = road;
+  const rideWorld = road.step;
 
   on(window, 'keydown', (e) => {
     if (labOn || e.target instanceof HTMLInputElement) return;
@@ -1297,30 +515,10 @@ export function mountExpress(host, lesson, opts = {}) {
     scene?.key?.(e);
   });
   on(window, 'keyup', (e) => !labOn && scene?.keyUp?.(e));
-  const laneKeys = (e) => {
-    if (['ArrowUp', 'z', 'w', 'Z', 'W'].includes(e.key)) {
-      setLane(world.lane - 1);
-      e.preventDefault();
-    } else if (['ArrowDown', 's', 'S'].includes(e.key)) {
-      setLane(world.lane + 1);
-      e.preventDefault();
-    } else if (['ArrowRight', 'd', 'D'].includes(e.key)) {
-      setBoost(world.boost + 1);
-      e.preventDefault();
-    } else if (['ArrowLeft', 'q', 'Q', 'a', 'A'].includes(e.key)) {
-      setBoost(world.boost - 1);
-      e.preventDefault();
-    }
-  };
   const laneClick = (e) => {
     if (!scene?.lanes || e.target.closest('button, .lx-card, .lx-speed, .lx-top, .lx-modal')) return;
-    const [, y] = local(e);
-    if (y < 482) return;
-    let best = 0;
-    LANES.forEach((ly, i) => {
-      if (Math.abs(ly - 30 - y) < Math.abs(LANES[best] - 30 - y)) best = i;
-    });
-    setLane(best);
+    const best = road.laneAt(local(e)[1]);
+    if (best !== null) setLane(best);
   };
   on(frame, 'pointerdown', laneClick);
   // a tap on the road in a test run: he jumps
@@ -1361,8 +559,8 @@ export function mountExpress(host, lesson, opts = {}) {
   };
   // his first click or key anywhere wakes the music, if the page had none before
   const wake = () => {
-    if (gestured) return;
-    gestured = true;
+    if (A.gestured) return;
+    A.gesture();
     if (music.wanted) music.start();
     if (voice.state === 'blocked') voice.go();
   };
@@ -1386,85 +584,16 @@ export function mountExpress(host, lesson, opts = {}) {
   };
 
   // ───────────────────────── the pieces every place uses ─────────────────────────
-  /** A number he TYPES (owner, 2026-12-05: no number press by press): a caret, the hint « ⌨ tape le nombre ». */
-  const field = (label, unit, id) => {
-    const node = el(`<label class="lx-field" data-lx-field="${id}"><span class="lx-field__label">${tex(label)}</span>
-      <span class="lx-field__row"><input inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="7" data-lx-input="${id}"/>
-      <span class="lx-field__unit">${tex(unit)}</span></span><span class="lx-field__hint">⌨ tape le nombre</span></label>`);
-    const input = node.querySelector('input');
-    on(input, 'input', () => {
-      input.value = input.value.replace(/[^\d,.\s]/g, '');
-      node.classList.toggle('has-value', input.value.trim() !== '');
-    });
-    return {
-      node,
-      input,
-      value: () => R.typed(input.value),
-      focus: () => later(() => input.focus(), 60),
-      clear: () => {
-        input.value = '';
-        node.classList.remove('has-value');
-      },
-      lock: (b) => {
-        input.disabled = b;
-      },
-    };
-  };
-  const button = (label, data, cls = '') =>
-    el(`<button class="lx-btn ${cls}" data-lx-btn="${data}">${tex(label)}</button>`);
-  /** A panel he can drag aside by its grip (owner, 2026-12-06: « move the card to see what is happening »). */
-  const draggable = (node) => {
-    const grip = node.querySelector('[data-lx-grip]') ?? node;
-    let start = null;
-    on(grip, 'pointerdown', (e) => {
-      if (e.target.closest('button, input')) return;
-      const [x, y] = local(e);
-      start = { x, y, dx: Number(node.dataset.dx ?? 0), dy: Number(node.dataset.dy ?? 0) };
-      grip.setPointerCapture?.(e.pointerId);
-      node.classList.add('is-dragging');
-      e.preventDefault();
-    });
-    on(grip, 'pointermove', (e) => {
-      if (!start) return;
-      const [x, y] = local(e);
-      node.dataset.dx = String(Math.round(start.dx + x - start.x));
-      node.dataset.dy = String(Math.round(start.dy + y - start.y));
-      node.style.translate = `${node.dataset.dx}px ${node.dataset.dy}px`;
-    });
-    const stop = () => {
-      start = null;
-      node.classList.remove('is-dragging');
-    };
-    on(grip, 'pointerup', stop);
-    on(grip, 'pointercancel', stop);
-    return node;
-  };
+  /**
+   * kit2d's console pieces (`kit2d/console.js`): a number he TYPES (owner, 2026-12-05: no number press by press — a
+   * caret, the hint « ⌨ tape le nombre »), a button, a panel he drags aside by its grip (owner, 2026-12-06).
+   */
+  const { field, button, draggable } = createConsole({ el, tex, on, later, typed: R.typed, local, prefix: 'lx' });
 
   // ───────────────────────── the lesson's windows (« 📘 Fiche », top right, at any moment) ─────────────────────────
   const modal = $('[data-lx-modal]');
-  let modalBack = null;
-  let fichePause = null;
   let pausedTarget = 0;
   let cardSeq = []; // what his card said when a window opened over it
-  function closeModal() {
-    if (!modal.classList.contains('is-on')) return;
-    modal.classList.remove('is-on');
-    fichePause?.dispose?.();
-    fichePause = null;
-    // a window's reading ends with the window, and 🔁 on his card replays the card again, never the window
-    if (voice.seq.some((id) => id.startsWith('win-'))) {
-      voice.stop();
-      voice.seq = cardSeq;
-    }
-    modal.innerHTML = '';
-    const back = modalBack;
-    modalBack = null;
-    if (scene?.paused) {
-      scene.paused = false;
-      world.target = pausedTarget;
-    }
-    back?.();
-  }
   /** The evening waits while a window is open: the bike stops, the run freezes. */
   const holdWorld = () => {
     if (scene && !scene.paused) {
@@ -1473,41 +602,58 @@ export function mountExpress(host, lesson, opts = {}) {
       world.target = 0;
     }
   };
+  /** kit2d's modal (`kit2d/frame.js › createModal`): the world held while it is open, given back when it closes. */
+  const M = createModal({
+    node: modal,
+    onHold: () => holdWorld(),
+    // a window's reading ends with the window, and 🔁 on his card replays the card again, never the window
+    onClose: () => {
+      if (voice.seq.some((id) => id.startsWith('win-'))) {
+        voice.stop();
+        voice.seq = cardSeq;
+      }
+    },
+    onRelease: () => {
+      if (scene?.paused) {
+        scene.paused = false;
+        world.target = pausedTarget;
+      }
+    },
+  });
+  function closeModal() {
+    M.close();
+  }
   /**
    * THE PAUSE (owner, 2026-12-07, decision 4): ✕ no longer quits at once. « Reprendre », the tests without obstacles
    * (for a student who cannot jump easily: off by default; the parcels still wait for his answer), « Quitter la leçon ».
    */
   const pauseMenu = () => {
-    holdWorld();
-    modal.innerHTML = '';
-    modal.classList.add('is-on');
-    modalBack = null;
-    const card = el(`<div class="lx-pause" data-lx-pause role="dialog" aria-modal="true" aria-labelledby="lx-pause-h">
-      <h2 id="lx-pause-h">⏸ Pause</h2>
-      <label class="lx-switch"><input type="checkbox" data-lx-nofoes ${S.noFoes ? 'checked' : ''}/>
-        <span><b>Tests sans obstacles</b><small>Pas de plots ni de grignoteurs dans le check-up et la dernière tournée : il suffit d’attraper le colis de ta réponse.</small></span></label>
-    </div>`);
-    const box = card.querySelector('[data-lx-nofoes]');
-    on(box, 'change', () => {
-      S.noFoes = box.checked;
-      write();
-      sfx.tap();
-    });
-    const row = el('<div class="lx-row lx-row--center"></div>');
-    const resume = button('Reprendre ▶', 'resume', 'lx-btn--go');
-    const quit = button('Quitter la leçon', 'quit');
-    row.append(quit, resume);
-    card.appendChild(row);
-    modal.appendChild(card);
-    resume.onclick = () => {
-      sfx.tap();
-      closeModal();
-    };
-    quit.onclick = () => {
-      write();
-      opts.onExit?.();
-    };
-    later(() => resume.focus(), 60);
+    M.open();
+    modal.appendChild(
+      pauseCard({
+        el,
+        on,
+        button,
+        later,
+        prefix: 'lx',
+        noFoes: S.noFoes,
+        noFoesText:
+          'Pas de plots ni de grignoteurs dans le check-up et la dernière tournée : il suffit d’attraper le colis de ta réponse.',
+        onToggle: (b) => {
+          S.noFoes = b;
+          write();
+          sfx.tap();
+        },
+        onResume: () => {
+          sfx.tap();
+          closeModal();
+        },
+        onQuit: () => {
+          write();
+          opts.onExit?.();
+        },
+      }),
+    );
   };
   /** Opens the windows on `key` (or the last he lived). With `then`: a window just lived — « J’ai compris ▶ » goes on. */
   /**
@@ -1516,10 +662,7 @@ export function mountExpress(host, lesson, opts = {}) {
    */
   const map = () => {
     sfx.page();
-    holdWorld();
-    modal.innerHTML = '';
-    modal.classList.add('is-on');
-    modalBack = null;
+    M.open();
     openMap(modal, {
       route: ROUTE,
       stage: S.stage,
@@ -1581,12 +724,9 @@ export function mountExpress(host, lesson, opts = {}) {
     };
   const fiche = (key = null, then = null) => {
     sfx.page();
-    holdWorld();
     cardSeq = voice.seq.filter((id) => !id.startsWith('win-'));
-    modal.innerHTML = '';
-    modal.classList.add('is-on');
-    modalBack = then;
-    fichePause = openFiche(modal, {
+    M.open({ back: then });
+    const opened = openFiche(modal, {
       windows: X.windows,
       open: S.keys,
       start: key ?? S.keys.at(-1) ?? Object.keys(X.windows)[0],
@@ -1603,6 +743,7 @@ export function mountExpress(host, lesson, opts = {}) {
       hush: () => voice.stop(),
       paint: () => paintPlays(),
     });
+    M.keep(opened);
   };
   $('[data-lx-fiche]').onclick = () => {
     // decision 5: the answer to the question on screen will be « aidée »
@@ -1626,11 +767,8 @@ export function mountExpress(host, lesson, opts = {}) {
    * like a window — the world waits, the card closes on its right choice (`repairs.js`), then `then`.
    */
   const openRepair = (family, p, then) => {
-    holdWorld();
-    modal.innerHTML = '';
-    modal.classList.add('is-on');
     let mended = false;
-    modalBack = () => then?.(mended);
+    M.open({ back: () => then?.(mended) });
     const card = repairCard({ el, tex, sfx, on, later, rand }, { family, ...p }, () => {
       mended = true;
       S.learn = L.repaired(S.learn, family);
@@ -1684,424 +822,68 @@ export function mountExpress(host, lesson, opts = {}) {
    * an exam question, its model answer with holes — a number he types, a word he picks. « Vérifier ma copie » marks each
    * hole; a wrong one turns red and is never replaced by the right one. All right: `done()`.
    */
-  const brevetCopy = (spec, done) => {
-    const card =
-      el(`<div class="lx-copy" data-lx-copy><div class="lx-copy__tag">📝 Comme au brevet <small>rédige la réponse</small></div>
-      <div class="lx-copy__ask">${spec.ask
-        .split(/ (?=\d\) )/)
-        .map((part, k) => `<p class="${k ? 'lx-copy__q' : 'lx-copy__given'}">${tex(part)}</p>`)
-        .join('')}</div><h4 class="lx-copy__mine">Ta réponse</h4><div class="lx-copy__lines"></div></div>`);
-    const holes = [];
-    const lines = card.querySelector('.lx-copy__lines');
-    spec.lines.forEach((line, li) => {
-      const row = el(`<div class="lx-copy__line" data-lx-line="${li}"></div>`);
-      line.split(/(\[\[[^\]]+\]\])/).forEach((part) => {
-        const m = part.match(/^\[\[([^\]]+)\]\]$/);
-        if (!m) {
-          if (part) row.insertAdjacentHTML('beforeend', `<span>${tex(part)}</span>`);
-          return;
-        }
-        const words = m[1].split('|');
-        if (words.length > 1) {
-          const pickBox = el('<span class="lx-pick"></span>');
-          let chosen = null;
-          R.shuffle(words, rand).forEach((wd) => {
-            const b = el(`<button class="lx-pick__w" data-lx-word="${wd.replace(/"/g, '&quot;')}">${tex(wd)}</button>`);
-            b.onclick = () => {
-              sfx.tap();
-              chosen = wd;
-              pickBox.querySelectorAll('button').forEach((x) => x.classList.toggle('is-on', x === b));
-              pickBox.classList.remove('is-no', 'is-ok');
-            };
-            pickBox.appendChild(b);
-          });
-          holes.push({
-            node: pickBox,
-            line: li,
-            ok: () => chosen === words[0],
-            filled: () => chosen !== null,
-            right: words[0],
-          });
-          row.appendChild(pickBox);
-        } else {
-          const input = el(
-            `<input class="lx-hole" inputmode="decimal" autocomplete="off" maxlength="7" data-lx-hole/>`,
-          );
-          on(input, 'input', () => {
-            input.value = input.value.replace(/[^\d,.]/g, '');
-            input.classList.remove('is-no', 'is-ok');
-          });
-          const want = R.typed(m[1]);
-          holes.push({
-            node: input,
-            line: li,
-            ok: () => R.typed(input.value) === want,
-            filled: () => input.value.trim() !== '',
-            right: m[1],
-          });
-          row.appendChild(input);
-        }
-      });
-      lines.appendChild(row);
-    });
-    const check = button('Vérifier ma copie ✓', 'copy-check', 'lx-btn--go');
-    card.appendChild(check);
-    // a test's handle: the right fill of each hole, in order (`e2e/ligne-express.mjs`)
-    card.lxHoles = holes;
-    let checks = 0; // a copy right at its FIRST complete check is a first-try success (`learn.ok(key, 'write')`)
-    check.onclick = () => {
-      if (holes.some((h) => !h.filled())) {
-        sfx.bad();
-        say('Complète toute la copie avant de la vérifier : chaque case compte au brevet.', 'bad');
-        return;
-      }
-      checks += 1;
-      const bad = holes.filter((h) => !h.ok());
-      holes.forEach((h) => {
-        h.node.classList.toggle('is-ok', h.ok());
-        h.node.classList.toggle('is-no', !h.ok());
-      });
-      if (bad.length) {
-        sfx.bad();
-        const rows = [...new Set(bad.map((h) => h.line + 1))];
-        say(
-          `${bad.length === 1 ? 'Une case ne va pas' : `${bad.length} cases ne vont pas`} : relis la ligne ${rows.join(' et la ligne ')}. Un correcteur la compterait fausse.`,
-          'bad',
-        );
-        return;
-      }
-      sfx.good(); // the window that follows plays the big chime: never the same jingle twice in a row
-      burstAt(card, 'Copie parfaite ✍️');
-      say('Copie parfaite : c’est exactement ce qu’un correcteur attend.', 'good');
-      check.disabled = true;
-      card.querySelectorAll('input, .lx-pick button').forEach((x) => (x.disabled = true));
-      afterVoice(() => done(checks === 1), 900); // the window comes once « Copie parfaite » is said
-    };
-    return card;
-  };
+  const brevetCopy = createCopy({
+    el,
+    tex,
+    on,
+    sfx,
+    say,
+    afterVoice,
+    burstAt,
+    shuffle: (list) => R.shuffle(list, rand),
+    typed: R.typed,
+    prefix: 'lx',
+  });
 
   // ───────────────────────── the tests: a platform run, then three parcels to catch ─────────────────────────
   let live = null;
   let runStats = null;
-  const GROUND = LANES[2];
-  /** Zéro's size on the screen: half his width, and how high his head is over the ground. */
-  const HALF = 62;
-  const TALL = 116;
-  /** The parcels hang this high (the bottom of their box): he catches one when his head reaches it. */
-  const HANG = 444;
-  const JUMP = 1000;
-  const GRAVITY = 2600;
-  const FOE = {
-    // a « grignoteur »: a little battery-eating bot that rolls towards him — he stomps it (+⚡) or jumps over it
-    bot: '<g class="lx-foe"><ellipse cy="-2" rx="26" ry="6" fill="#16203d" opacity=".15"/><g class="lx-foe__body"><circle cy="-26" r="24" fill="#8b93b8" stroke="#16203d" stroke-width="3"/><path d="M-24 -26 a24 24 0 0 1 48 0 Z" fill="#6c7499"/><circle cx="-8" cy="-30" r="8" fill="#fff" stroke="#16203d" stroke-width="2.5"/><circle cx="-10" cy="-30" r="3.5" fill="#e0405e"/><path d="M2 -16 h14 M4 -12 h10" stroke="#16203d" stroke-width="2.5" stroke-linecap="round"/><path d="M-6 -50 l-4 -10 M6 -50 l6 -9" stroke="#16203d" stroke-width="3" stroke-linecap="round"/><circle cx="-10" cy="-61" r="3.5" fill="#ffd25e" stroke="#16203d" stroke-width="2"/><circle cx="12" cy="-60" r="3.5" fill="#ffd25e" stroke="#16203d" stroke-width="2"/></g></g>',
-    cone: '<g><ellipse cy="-1" rx="22" ry="5" fill="#16203d" opacity=".15"/><path d="M-16 0 L0 -44 L16 0 Z" fill="#ff8a5c" stroke="#16203d" stroke-width="3"/><rect x="-21" y="-4" width="42" height="7" rx="3" fill="#16203d"/><path d="M-9 -20 h18" stroke="#fff" stroke-width="5"/></g>',
-    bolt: '<g class="lx-foe__bolt"><circle r="18" fill="#ffd25e" stroke="#16203d" stroke-width="3"/><path d="M3 -11 L-6 2 H1 L-3 12 L7 -2 H0 Z" fill="#16203d"/></g>',
-  };
   /**
-   * What he meets between question i and i + 1: one obstacle for the first ones, up to three — and a bolt in the air.
-   * « Tests sans obstacles » (the pause, decision 4): the bolt only.
+   * A TEST RUN (owner, 2026-12-06: « test the knowledge, not the speed »): the kit's run (`kit2d/testRun.js ›
+   * createParcelRun`, ONE source since 2026-12-08) — a short stretch of road, then the three answers as parcels on
+   * balloons that travel with him; the parcels he catches stack on his cargo box. `segment`: the test's name in the
+   * save's « aidée » list (decision 5).
    */
-  const stretchOf = (i) => {
-    const n = S.noFoes ? 0 : Math.min(3, 1 + Math.floor(i / 3));
-    const list = [];
-    for (let k = 0; k < n; k += 1) list.push({ kind: rand() < 0.6 ? 'bot' : 'cone', at: ZX + 900 + k * 440 });
-    list.push({ kind: 'bolt', at: ZX + 700 + Math.floor(rand() * 2) * 440, high: 150 });
-    return list;
-  };
-  /**
-   * A TEST RUN (owner, 2026-12-06: « test the knowledge, not the speed »): for each item { q, gates: [{ text, right,
-   * why }] } — first a short stretch of road (cones to jump, grignoteurs to stomp: fun, never a grade), then the three
-   * answers fly in from the right as parcels on balloons and TRAVEL WITH HIM (owner, 2026-12-07: « the robot must be
-   * walking and the answers must move too with him until he chose the correct answer »): the road never stops, the
-   * parcels sway beside him as long as he needs — no clock, no speed control. He rides under one (← →) and jumps
-   * (Space, ↑) to catch it, or clicks it. `onAnswer(i, ok, gate, tries)` after each catch (`tries` = 1 on his first);
-   * a wrong parcel is marked (never the right one), loses its balloon and falls behind, Zéro says why, and the others
-   * keep travelling until he catches the right one — which goes on by itself. Only the first try is scored, by the
-   * scene. `segment`: the test's name in the save's « aidée » list (decision 5).
-   */
-  const parcelRun = ({ segment, count, item, counter, onAnswer, onEnd }) => {
-    let i = -1;
-    let phase = 'idle';
-    let wait = 0.5;
-    let vy = 0;
-    let auto = -1;
-    let wave = null;
-    let things = [];
-    let parcels = [];
-    let invulnerable = 0;
-    let tries = 0;
-    let clock = 0;
-    const CRUISE = 170; // the road's pace while the parcels travel with him
-    const held = { l: false, r: false };
-    runStats = { jumps: 0, stomps: 0, bumps: 0, cleared: 0, bolts: 0 };
-    cargoN = 0;
-    paintBike();
-    const help = el(
-      '<p class="lx-run-help" data-lx-run-help><kbd>Espace</kbd> ou <kbd>↑</kbd> sauter · <kbd>←</kbd><kbd>→</kbd> avancer · ou clique sur un colis</p>',
-    );
-    stage.appendChild(help);
-    const grounded = () => world.jumpY <= 0 && vy <= 0;
-    const jump = () => {
-      if (!grounded() || phase === 'caught' || phase === 'done') return;
-      vy = JUMP;
-      world.sq = -0.2;
-      runStats.jumps += 1;
-      sfx.jump();
-    };
-    const clearThings = () => {
-      things.forEach((t) => t.g.remove());
-      things = [];
-    };
-    const next = () => {
-      i += 1;
-      parcels.forEach((p) => p.out || p.node.classList.add('is-gone'));
-      const old = parcels;
-      later(() => old.forEach((p) => p.node.remove()), 500);
-      parcels = [];
-      tries = 0;
-      if (i >= count) {
-        phase = 'done';
-        live = null;
-        clearThings();
-        help.remove();
-        world.target = 80;
-        afterVoice(onEnd); // « 7 bonnes réponses ! », « Multiplicateur fois 4 ! » said to the end before the scene changes
-        return;
-      }
-      wave = item(i);
-      live = wave;
-      fresh();
-      // the question comes WITH its answers (owner, 2026-12-07: « the question and the answers must appear together in
-      // one moment »): while the fun stretch runs, only the counter
-      ask('🚲 La question arrive avec ses colis…', counter(i));
-      clearThings();
-      stretchOf(i).forEach((s) => {
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.innerHTML = FOE[s.kind];
-        g.dataset.lxFoe = s.kind;
-        items.appendChild(g);
-        things.push({ ...s, g, x: s.at, done: false, y: GROUND - (s.high ?? 0) });
-      });
-      world.target = 280;
-      phase = 'run';
-    };
-    /** The road goes on: the three answers fly in from the right on their balloons, A B C, and ride along with him. */
-    const hang = () => {
-      phase = 'choose';
-      world.target = CRUISE;
-      clearThings();
-      ask(wave.q, counter(i), wave.voice ?? ''); // the question, at the moment its parcels fly in
-      const left = Math.round(FW / 2 - 200); // A is out of his reach where he rides: no catch by accident
-      parcels = wave.gates.map((g, k) => {
-        const node = el(`<button class="lx-parcel" data-lx-parcel="${k}" style="left:${left + k * 290 - 125}px">
-          <svg class="lx-parcel__balloon" viewBox="-40 -50 80 120" aria-hidden="true"><path d="M0 34 q-6 14 4 22 q8 8 -2 14" fill="none" stroke="#5b6588" stroke-width="2"/><ellipse cy="-4" rx="30" ry="36" fill="${['#ff8fb1', '#7ec8ff', '#ffd25e'][k]}" stroke="#16203d" stroke-width="3"/><path d="M-4 32 h8 l-4 6 Z" fill="#16203d"/><ellipse cx="-11" cy="-18" rx="7" ry="11" fill="#fff" opacity=".55"/></svg>
-          <span class="lx-parcel__box"><b class="lx-parcel__k">${'ABC'[k]}</b><span class="lx-parcel__t">${tex(g.text)}</span></span></button>`);
-        node.onclick = (e) => {
-          e.stopPropagation();
-          choose(k);
-        };
-        gatesBox.appendChild(node);
-        // `off`: how far right of its place it still is (it flies in); `x`: where it is now, sway included
-        const base = left + k * 290;
-        const off = FW - base + 160 + k * 140;
-        node.style.translate = `${off}px 0`;
-        return { node, k, base, off, x: base + off, gate: g, out: false, ready: false, drift: 0 };
-      });
-      // the question is read when its answers fly in (owner, 2026-12-07: it was read during the obstacles, « before the
-      // question appears »), after « Bonne réponse ! » if he is still saying it; the first time, how to catch a parcel
-      if (i === 0)
-        say(
-          'Les colis roulent avec toi : prends ton temps. Place-toi dessous et saute pour attraper ta réponse !',
-          '',
-          {
-            voice: [wave.voice, 'run-hint'].filter(Boolean),
-            queue: true,
-          },
-        );
-      else if (wave.voice) voice.then([wave.voice]);
-    };
-    /** The parcels ride along: in from the right, then a slow sway beside him; a dropped one falls behind. */
-    const carry = (dt) => {
-      clock += dt;
-      parcels.forEach((p) => {
-        if (p.out) {
-          p.drift -= world.speed * dt;
-          p.node.style.translate = `${(p.x - p.base + p.drift).toFixed(1)}px 0`;
-          return;
-        }
-        if (p.caught) return;
-        p.off += (0 - p.off) * Math.min(1, dt * 2.4);
-        if (!p.ready && p.off < 24) {
-          p.ready = true;
-          p.node.classList.add('is-ready');
-        }
-        // a gentle sway, neighbours nearly in step: two boxes (250 px on a 290 px pitch) never touch
-        p.x = p.base + p.off + Math.sin(clock * 1.3 + p.k * 1.1) * 14;
-        p.node.style.translate = `${(p.x - p.base).toFixed(1)}px 0`;
-      });
-    };
-    const choose = (k) => {
-      if (phase !== 'choose' || !parcels[k] || parcels[k].out) return;
-      auto = k;
-    };
-    const catchIt = (k) => {
-      auto = -1;
-      tries += 1;
-      const p = parcels[k];
-      const ok = p.gate.right;
-      p.node.classList.add(ok ? 'is-right' : 'is-wrong', 'is-caught');
-      vy = Math.min(vy, 0);
-      if (ficheSeen && tries === 1) noteAided(segment, `${segment}-${i + 1}`);
-      if (ok) {
-        phase = 'caught';
-        p.caught = true;
-        sfx.good();
-        burst(p.x, HANG - 40, '');
-        // his parcel goes into the cargo box: the bike fills up as the test goes
-        fly(p.x, HANG - 30, '📦', [world.x + 40, GROUND - 90]);
-        later(() => {
-          cargoN += 1;
+  const parcelRun = (o) => {
+    const run = createParcelRun(
+      {
+        P: 'lx',
+        world,
+        fx: { burst, shake, fly, puff },
+        rand,
+        el,
+        tex,
+        stage,
+        items,
+        gates: gatesBox,
+        FW: () => FW,
+        ask,
+        say,
+        voice,
+        afterVoice,
+        later,
+        sfx,
+        fresh,
+        gain: (n) => setBolts(S.bolts + n),
+        cheer,
+        rider: $('[data-lx-rider]'),
+        foeArt: FOE,
+        noFoes: () => S.noFoes,
+        aided: (segment, key) => ficheSeen && noteAided(segment, key),
+        onCargo: (n) => {
+          cargoN = n;
           paintBike();
-        }, 520);
-        onAnswer(i, ok, p.gate, tries);
-        wait = 1.1;
-        return;
-      }
-      // HIS parcel only: it loses its balloon and falls behind; the others keep riding with him
-      p.out = true;
-      sfx.bad();
-      shake(p.node);
-      later(() => p.node.classList.add('is-dropped'), 420);
-      later(() => p.node.remove(), 1700);
-      onAnswer(i, ok, p.gate, tries);
-    };
-    return {
-      update(dt) {
-        // his body: the jump, and his ride across the road while the world stands still
-        if (world.jumpY > 0 || vy > 0) {
-          vy -= GRAVITY * dt;
-          world.jumpY = Math.max(0, world.jumpY + vy * dt);
-          if (world.jumpY <= 0) {
-            vy = 0;
-            world.sq = 0.24;
-            puff(world.x, GROUND);
-            if (phase !== 'idle') sfx.tap();
-          }
-        }
-        invulnerable = Math.max(0, invulnerable - dt);
-        let move = 0;
-        if (phase === 'choose' || phase === 'caught') carry(dt);
-        if (phase === 'choose' && auto >= 0) {
-          const dx = parcels[auto].x - world.x;
-          move = Math.abs(dx) < 6 ? 0 : Math.sign(dx);
-          if (Math.abs(dx) < 14 && parcels[auto].ready) jump();
-        } else if (phase === 'choose') move = (held.r ? 1 : 0) - (held.l ? 1 : 0);
-        if (phase === 'choose') {
-          // the road goes on under him; ← → move him along it, beside his parcels
-          world.x = Math.max(HALF + 20, Math.min(FW - HALF - 20, world.x + move * 460 * dt));
-          world.roll = move * 460;
-          // a catch: his head reaches the bottom of a parcel he is under (one that has arrived, not one he dropped)
-          if (GROUND - world.jumpY - TALL <= HANG + 4) {
-            const k = parcels.findIndex((p) => p.ready && !p.out && Math.abs(p.x - world.x) < 130);
-            if (k >= 0) catchIt(k);
-          }
-        } else {
-          world.roll = 0;
-          if (phase === 'run') world.x += (ZX - world.x) * Math.min(1, dt * 3);
-        }
-        if (phase === 'idle') {
-          wait -= dt;
-          if (wait <= 0) next();
-          return;
-        }
-        if (phase === 'caught') {
-          wait -= dt;
-          if (wait <= 0) next();
-          return;
-        }
-        if (phase !== 'run') return;
-        // the stretch: cones, grignoteurs, a bolt in the air
-        things.forEach((t) => {
-          const rolling = t.kind === 'bot' && !t.done;
-          t.x -= (world.speed + (rolling ? 80 : 0)) * dt;
-          if (rolling)
-            t.g
-              .querySelector('.lx-foe__body')
-              ?.setAttribute('transform', `rotate(${((-t.x * 0.6) % 360).toFixed(1)} 0 -26)`);
-          t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${t.y})${t.squash ? ' scale(1.3 .35)' : ''}`);
-          if (t.done) return;
-          const dx = Math.abs(t.x - world.x);
-          if (t.kind === 'bolt') {
-            if (dx < HALF && world.jumpY > 60) {
-              t.done = true;
-              t.g.classList.add('is-taken');
-              runStats.bolts += 1;
-              sfx.bolt();
-              setBolts(S.bolts + 1);
-              fly(t.x, t.y);
-            } else if (t.x < world.x - HALF) t.done = true;
-            return;
-          }
-          if (dx < HALF - 8) {
-            if (t.kind === 'bot' && world.jumpY > 8 && world.jumpY < 80 && vy < 0) {
-              // stomped!
-              t.done = true;
-              t.squash = true;
-              runStats.stomps += 1;
-              vy = 620;
-              sfx.stomp();
-              setBolts(S.bolts + 1);
-              burst(t.x, GROUND - 40, '+1 ⚡');
-            } else if (world.jumpY < 36 && !invulnerable) {
-              // a bump costs nothing (decision 6: the score only goes up)
-              t.done = true;
-              runStats.bumps += 1;
-              invulnerable = 0.8;
-              sfx.bump();
-              shake($('[data-lx-rider]'));
-              cheer('bad');
-              t.g.classList.add('is-hit');
-            }
-          } else if (t.x < world.x - HALF) {
-            t.done = true;
-            runStats.cleared += 1;
-          }
-        });
-        if (things.every((t) => t.x < world.x - 160 || t.g.classList.contains('is-taken')) && grounded()) hang();
+        },
+        onLive: (wave) => {
+          live = wave;
+        },
       },
-      key(e) {
-        if ([' ', 'ArrowUp', 'w', 'W', 'z', 'Z'].includes(e.key)) {
-          e.preventDefault();
-          if (!e.repeat) jump();
-        } else if (['ArrowLeft', 'q', 'Q', 'a', 'A'].includes(e.key)) {
-          held.l = true;
-          auto = -1;
-          e.preventDefault();
-        } else if (['ArrowRight', 'd', 'D'].includes(e.key)) {
-          held.r = true;
-          auto = -1;
-          e.preventDefault();
-        } else if (['1', '2', '3'].includes(e.key)) choose(Number(e.key) - 1);
-      },
-      keyUp(e) {
-        if (['ArrowLeft', 'q', 'Q', 'a', 'A'].includes(e.key)) held.l = false;
-        if (['ArrowRight', 'd', 'D'].includes(e.key)) held.r = false;
-      },
-      tap(e) {
-        if (e.target.closest('button, .lx-card, .lx-top, .lx-modal, .lx-parcel')) return;
-        jump();
-      },
-      leave() {
-        world.x = ZX;
-        world.jumpY = 0;
-        world.roll = 0;
-        live = null;
-        cargoN = 0;
-        paintBike();
-      },
-      phase: () => phase,
-    };
+      o,
+    );
+    runStats = run.stats;
+    return run;
   };
+  const FOE = runFoes('lx');
   const runHelp =
     '<p class="lx-keys" data-lx-noread><kbd>Espace</kbd> sauter · <kbd>←</kbd><kbd>→</kbd> avancer · ou un clic sur le colis de ta réponse</p>';
 
@@ -2216,401 +998,57 @@ export function mountExpress(host, lesson, opts = {}) {
   };
 
   // ───────────────────────── the ride between two places: a designed track, a jump, a turbo ─────────────────────────
-  /** What pace he rides at: the ride's own, times the speed he chose, half as much again in a turbo. */
-  const paceOf = () => 300 * boost() * (world.turbo ? 1.5 : 1);
   /** Where a thing of the road is caught or hit: a little ahead of his saddle. */
   const HX = ZX + 10;
   /**
-   * A RIDE (`tracks.js`): the road to `toId` is a string of formations of its own — rows and zigzags of bolts, gates
-   * of cones, a cone to jump (Space) under an arc of bolts, ramps that throw him in the air for a flip, cars to
-   * overtake, grignoteurs to stomp, boost pads. Each pickup fills the TURBO meter (a bump leaves it as it is — decision
-   * 6: nothing is ever taken away): full, a few seconds of turbo — faster, the bolts fly to him, nothing stops him.
-   * A streak of pickups plays a rising scale. At the end the stop's landmark comes and he brakes in front of it.
+   * A RIDE (`kit2d/ride.js › rideScene`, ONE source since 2026-12-08; `tracks.js`): the road to `toId` is a string of
+   * formations of its own — rows and zigzags of bolts, gates of cones, a cone to jump (Space) under an arc of bolts,
+   * ramps that throw him in the air for a flip, cars to overtake, grignoteurs to stomp, boost pads. Each pickup fills
+   * the TURBO meter (a bump leaves it as it is — decision 6: nothing is ever taken away): full, a few seconds of turbo.
+   * Pure play, nothing to solve (owner, 2026-12-08). At the end the stop's landmark comes, the
+   * arrival sign, and he brakes in front of it.
    */
   const rideScene = (toId, then) => {
-    const target = ROUTE.find((r) => r.id === toId);
     const fromId = R.SEGMENTS[Math.max(0, R.SEGMENTS.indexOf(toId) - 1)];
-    // the distance to ride (owner, 2026-12-06: « double and a bit » the first rides): ~23 s at its own pace;
-    // faster (→) = sooner there
-    const LEN = 7000;
-    // THE CALCULATIONS OF THE ROAD (owner, 2026-12-07, decision 1): two at most, bare (no figure, no letter), from the
-    // lesson's own computations (`express.rideCalcs`). The road stops at a red light while he types; a wrong result is
-    // told by HIS number, and after two misses another calculation comes — the right result is never shown.
-    const specs = (X.rideCalcs?.[toId] ?? []).slice(0, 2);
-    const AT = specs.length === 1 ? [0.5] : [0.34, 0.67];
-    const plan = trackOf(
+    return kitRide(
+      {
+        P: 'lx',
+        road,
+        fx: { burst, burstAt, shake, fly, puff, iris },
+        rand,
+        stage,
+        frame,
+        items,
+        front: $('[data-lx-front]'),
+        el,
+        later,
+        ask,
+        sfx,
+        track: (len, stops) => trackOf(toId, len, stops, rand),
+        thingArt: (kind) => {
+          const tint = CAR_TINTS[Math.floor(rand() * CAR_TINTS.length)];
+          return kind === 'bot'
+            ? FOE.bot
+            : typeof ROAD_ART[kind] === 'function'
+              ? ROAD_ART[kind](tint)
+              : ROAD_ART[kind];
+        },
+        gain: (n) => setBolts(S.bolts + n),
+        cheer,
+        badge,
+        rider: $('[data-lx-rider]'),
+        route,
+        target: ROUTE.find((r) => r.id === toId),
+        from: ROUTE.find((r) => r.id === fromId),
+        fromId,
+        vehicle: '🛵',
+        hint: 'Attrape les ⚡ et les colis 📦 · Espace : saute · ↑ ↓ : change de voie',
+        land: { set: setLand, x: () => land.x, has: () => Boolean(land.g) },
+        FW: () => FW,
+      },
       toId,
-      LEN,
-      specs.map((_, k) => AT[k] * LEN),
-      rand,
+      then,
     );
-    const worth = worthOf(plan);
-    const front = $('[data-lx-front]');
-    const things = [];
-    let nextK = 0;
-    let t = 0;
-    let dist = 0;
-    let sign = null;
-    let got = 0;
-    let bumps = 0;
-    let ended = false;
-    let braking = false;
-    let arrived = false;
-    let vy = 0;
-    let flip = 0;
-    let streak = 0;
-    let streakT = 0;
-    let meter = 0;
-    let turboT = 0;
-    let safe = 0;
-    let calcK = 0;
-    let calc = null;
-    const grounded = () => world.jumpY <= 0 && vy <= 0;
-    const paintTurbo = () => {
-      const f = $('[data-lx-turbo-fill]');
-      f.style.width = `${Math.round((turboT > 0 ? turboT / TURBO_TIME : meter / TURBO_NEED) * 100)}%`;
-    };
-    const jump = (power = JUMP) => {
-      if (!grounded() || calc || ended) return;
-      vy = power;
-      world.sq = -0.2;
-      sfx.jump();
-    };
-    const take = (th) => {
-      th.done = true;
-      th.g.classList.add('is-taken');
-      const n = th.kind === 'parcel' ? 3 : 1;
-      streak = streakT > 0 ? streak + 1 : 0;
-      streakT = 0.75;
-      sfx.bolt(streak);
-      got += n;
-      setBolts(S.bolts + n);
-      fly(th.x, th.y, th.kind === 'parcel' ? '📦' : '⚡');
-      if (th.kind === 'parcel') burst(th.x, th.y - 30, '+3 📦');
-      if (turboT > 0) return;
-      const f = fillTurbo(meter, th.kind);
-      meter = f.meter;
-      if (f.fire) {
-        turboT = TURBO_TIME;
-        world.turbo = true;
-        world.pose = 14;
-        frame.classList.add('is-turbo');
-        sfx.turbo();
-        burst(ZX + 90, world.laneY - 150, 'TURBO ! 🚀');
-        badge('turbo');
-        if (!calc && !braking) world.target = paceOf();
-      }
-      paintTurbo();
-    };
-    const bump = (th) => {
-      th.hit = true;
-      if (turboT > 0 || safe > 0) return;
-      // a bump costs nothing (decision 6): it only slows him down
-      bumps += 1;
-      safe = 0.9;
-      streak = 0;
-      sfx.bump();
-      shake($('[data-lx-rider]'));
-      cheer('bad');
-      th.g.classList.add('is-hit');
-      if (world.boost > 0) setBoost(world.boost - 1);
-    };
-    const openCalc = () => {
-      const spec = specs[calcK];
-      let c = R.calcOf(spec, rand);
-      let misses = 0;
-      world.target = 0;
-      frame.classList.add('has-calc');
-      const card = el(`<div class="lx-card lx-calc" data-lx-calc>
-        <div class="lx-card__tag">🚦 Feu rouge · calcul ${calcK + 1} / ${specs.length}</div>
-        <p class="lx-calc__q" data-lx-calc-q>${tex(`$${c.tex} = \\;?$`)}</p></div>`);
-      const f = field('Ton résultat', '', 'calc');
-      const ok = button('Valider ✓', 'calc-go', 'lx-btn--go');
-      const row = el('<div class="lx-row lx-row--center"></div>');
-      row.append(f.node, ok);
-      card.appendChild(row);
-      stage.appendChild(card);
-      calc = { c: () => c };
-      f.focus();
-      on(f.input, 'keydown', (e) => {
-        if (e.key === 'Enter') ok.click();
-      });
-      ok.onclick = () => {
-        const v = f.value();
-        const verdict = R.calcVerdict(c, v);
-        if (v === null) {
-          say(verdict.msg, 'bad');
-          f.focus();
-          return;
-        }
-        if (verdict.ok) {
-          sfx.good();
-          burstAt(card, '+2 ⚡');
-          setBolts(S.bolts + 2);
-          say('Juste ! Le feu passe au vert.', 'good');
-          card.remove();
-          frame.classList.remove('has-calc');
-          calc = null;
-          calcK += 1;
-          world.target = paceOf();
-          world.pose = 10; // he pulls away on the back wheel
-          later(() => !world.turbo && (world.pose = 0), 500);
-          afterVoice(() => say(''), 1400); // his card goes once he has said it
-          return;
-        }
-        sfx.bad();
-        misses += 1;
-        if (misses >= 2) {
-          // another calculation of the same kind: the right result of this one is never shown
-          c = R.calcOf(spec, rand, c.n);
-          misses = 0;
-          card.querySelector('[data-lx-calc-q]').innerHTML = tex(`$${c.tex} = \\;?$`);
-          say(`${verdict.msg} Un autre calcul :`, 'bad');
-        } else say(verdict.msg, 'bad');
-        f.clear();
-        f.focus();
-      };
-    };
-    /** A thing of the plan comes on the road. */
-    const put = (p) => {
-      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      const tint = CAR_TINTS[Math.floor(rand() * CAR_TINTS.length)];
-      g.innerHTML =
-        p.kind === 'bot' ? FOE.bot : typeof ROAD_ART[p.kind] === 'function' ? ROAD_ART[p.kind](tint) : ROAD_ART[p.kind];
-      g.dataset.lxThing = p.kind;
-      if (p.air) g.classList.add('is-air');
-      items.appendChild(g);
-      things.push({ ...p, g, own: 0, x: FW + 200, y: 0, done: false, hit: false, front: false });
-    };
-    return {
-      id: 'ride',
-      to: toId,
-      lanes: true,
-      calc: () => calc?.c().r ?? null,
-      // a test's handle: what the ride holds and what he did with it (`e2e/ligne-express.mjs`)
-      stats: () => ({
-        worth,
-        got,
-        bumps,
-        meter,
-        turbo: turboT > 0,
-        things: things.length,
-        planned: plan.length,
-        dist,
-        jumpY: world.jumpY,
-      }),
-      enter() {
-        route(toId);
-        world.target = paceOf();
-        ask(
-          `Direction : ${target.icon} ${target.name}`,
-          'Attrape les ⚡ et les colis 📦 · Espace : saute · ↑ ↓ : change de voie',
-        );
-        const bar = el(
-          `<div class="lx-trip" data-lx-trip><span>${ROUTE.find((r) => r.id === fromId)?.icon ?? '🏁'}</span><div class="lx-trip__bar"><i data-lx-trip-fill></i><b data-lx-trip-dot>🛵</b></div><span>${target.icon}</span></div>`,
-        );
-        stage.appendChild(bar);
-        // the place he leaves stays behind him on the pavement
-        setLand(fromId, 210);
-        paintTurbo();
-        sfx.bell(); // the cargo bike's bell: a ride starts
-      },
-      onBoost() {
-        if (!braking && !calc) world.target = paceOf();
-      },
-      update(dt) {
-        if (ended) return;
-        if (!calc && calcK < specs.length && dist >= AT[calcK] * LEN) openCalc();
-        // the ride's clock stops at the red light: he thinks as long as he needs
-        if (!calc) t += dt;
-        dist += world.speed * dt;
-        const p = Math.min(1, dist / LEN);
-        const fillBar = stage.querySelector('[data-lx-trip-fill]');
-        if (fillBar) {
-          fillBar.style.width = `${(p * 100).toFixed(1)}%`;
-          stage.querySelector('[data-lx-trip-dot]').style.left = `${(p * 100).toFixed(1)}%`;
-        }
-        // his jump
-        if (world.jumpY > 0 || vy > 0) {
-          vy -= GRAVITY * dt;
-          world.jumpY = Math.max(0, world.jumpY + vy * dt);
-          if (flip) world.spin += flip * dt;
-          if (world.jumpY <= 0) {
-            vy = 0;
-            world.sq = 0.26;
-            puff(world.x, world.laneY);
-            sfx.tap();
-            if (flip) {
-              flip = 0;
-              world.spin = 0;
-              got += 3;
-              setBolts(S.bolts + 3);
-              burst(world.x + 30, world.laneY - 130, '+3 ⚡ FIGURE !');
-              cheer('good');
-              badge('figure');
-            }
-          }
-        }
-        safe = Math.max(0, safe - dt);
-        streakT = Math.max(0, streakT - dt);
-        if (turboT > 0) {
-          turboT -= dt;
-          paintTurbo();
-          if (turboT <= 0) {
-            turboT = 0;
-            world.turbo = false;
-            world.pose = 0;
-            frame.classList.remove('is-turbo');
-            if (!calc && !braking) world.target = paceOf();
-            paintTurbo();
-          }
-        }
-        // the plan comes on the road as he rides
-        while (nextK < plan.length && plan[nextK].at - dist < FW - HX + 140) {
-          put(plan[nextK]);
-          nextK += 1;
-        }
-        const heroY = world.laneY - world.jumpY - 50;
-        things.forEach((th) => {
-          // a car rides the same way, slower than him; a grignoteur rolls towards him
-          if (th.kind === 'car' || th.kind === 'van') th.own += 105 * dt;
-          else if (th.kind === 'bot' && !th.done) th.own -= 80 * dt;
-          let x = HX + th.at + th.own - dist;
-          let y = LANES[th.lane] - (th.air ?? (th.kind === 'bolt' || th.kind === 'parcel' ? 34 : 0));
-          const pick = th.kind === 'bolt' || th.kind === 'parcel';
-          // the turbo's magnet: what he can pick flies to him
-          if (pick && !th.done && turboT > 0 && x - HX < 330 && x - HX > -60)
-            th.pull = Math.min(1, (th.pull ?? 0) + dt * 4);
-          if (th.pull) {
-            x += (HX - x) * th.pull * 0.6;
-            y += (heroY - y) * th.pull;
-          }
-          th.x = x;
-          th.y = y;
-          if (th.kind === 'bot' && !th.done)
-            th.g
-              .querySelector('.lx-foe__body')
-              ?.setAttribute('transform', `rotate(${((-(th.at + th.own) * 0.6) % 360).toFixed(1)} 0 -26)`);
-          th.g.setAttribute(
-            'transform',
-            `translate(${x.toFixed(1)} ${y.toFixed(1)})${th.squash ? ' scale(1.3 .35)' : ''}`,
-          );
-          // a thing in a lane nearer than his is drawn over him
-          const nearer = LANES[th.lane] > world.laneY + 12 && !pick;
-          if (nearer !== th.front) {
-            th.front = nearer;
-            (nearer ? front : items).appendChild(th.g);
-          }
-          if (th.done || th.hit) return;
-          const dx = x - HX;
-          const same = th.lane === world.lane;
-          if (pick) {
-            const reach = th.pull ? Math.abs(dx) < 70 : same && Math.abs(dx) < 42;
-            const height = th.pull || (th.air ? world.jumpY > 36 : world.jumpY < 80);
-            if (reach && height) take(th);
-            return;
-          }
-          if (!same) return;
-          if (th.kind === 'cone') {
-            if (Math.abs(dx) < 34 && world.jumpY < 36) {
-              if (turboT > 0) {
-                th.done = true;
-                th.g.classList.add('is-knocked');
-              } else bump(th);
-            }
-          } else if (th.kind === 'ramp') {
-            if (Math.abs(dx) < 34 && grounded()) {
-              th.done = true;
-              vy = 1250;
-              flip = -360 / ((2 * 1250) / GRAVITY);
-              world.sq = -0.24;
-              sfx.whoosh();
-              sfx.jump();
-            }
-          } else if (th.kind === 'pad') {
-            if (Math.abs(dx) < 44 && grounded()) {
-              th.done = true;
-              th.g.classList.add('is-used');
-              if (world.boost < BOOSTS.length - 1) setBoost(world.boost + 1);
-              else setBolts(S.bolts + 2);
-              world.pose = 12;
-              later(() => !world.turbo && (world.pose = 0), 450);
-              sfx.whoosh();
-              burst(x, y - 60, '⏩');
-            }
-          } else if (th.kind === 'bot') {
-            if (Math.abs(dx) < 50) {
-              if (world.jumpY > 8 && world.jumpY < 96 && vy < 0) {
-                th.done = true;
-                th.squash = true;
-                vy = 620;
-                got += 2;
-                sfx.stomp();
-                setBolts(S.bolts + 2);
-                burst(x, y - 40, '+2 ⚡');
-              } else if (world.jumpY < 36) {
-                if (turboT > 0) {
-                  th.done = true;
-                  th.squash = true;
-                } else bump(th);
-              }
-            }
-          } else if (Math.abs(dx) < (th.kind === 'van' ? 116 : 104) && world.jumpY < 60) bump(th);
-        });
-        for (let k = things.length - 1; k >= 0; k -= 1)
-          if (things[k].x < -160) {
-            things[k].g.remove();
-            things.splice(k, 1);
-          }
-        // the stop comes: its landmark on the pavement, the sign, and he brakes in front of it
-        if (dist > LEN - 1000 && !sign) {
-          sign = el(
-            `<div class="lx-arrive" data-lx-arrive><span>${target.icon}</span>${target.name}<small>⚡ ${got} / ${worth}${bumps === 0 ? ' · sans accroc !' : ''}</small></div>`,
-          );
-          stage.appendChild(sign);
-          setLand(toId, HX + LEN + 240 - dist);
-        }
-        if (!braking && !calc && calcK >= specs.length && LEN - dist < world.speed / 3 + 30) {
-          braking = true;
-          world.target = 0;
-          world.pose = 0;
-        }
-        if (braking && !arrived && (world.speed < 26 || dist >= LEN + 60)) {
-          arrived = true;
-          puff(world.x, world.laneY, 7);
-          sfx.bell();
-        }
-        if ((arrived || t > 70) && !ended) {
-          ended = true;
-          if (bumps === 0) badge('as');
-          later(
-            () =>
-              iris(Math.min(FW - 80, Math.max(80, land.g ? land.x : world.x)), 380, () => {
-                items.innerHTML = '';
-                front.innerHTML = '';
-                then();
-              }),
-            arrived ? 420 : 0,
-          );
-        }
-      },
-      key(e) {
-        if (e.code === 'Space') {
-          e.preventDefault();
-          if (!e.repeat) jump();
-          return;
-        }
-        laneKeys(e);
-      },
-      leave() {
-        world.jumpY = 0;
-        world.spin = 0;
-        world.pose = 0;
-        world.turbo = false;
-        frame.classList.remove('is-turbo');
-        front.innerHTML = '';
-      },
-    };
   };
 
   // ───────────────────────── changing scene ─────────────────────────
@@ -2853,7 +1291,7 @@ export function mountExpress(host, lesson, opts = {}) {
               // questions of la dernière tournée are not being read »)
               return {
                 q: w.q,
-                voice: BY_SCREEN.get(w.q),
+                voice: V.byScreen.get(w.q),
                 gates: w.o.map((text, k) => ({ text, right: k === w.a, why: w.why[k] })),
               };
             },
@@ -3153,7 +1591,7 @@ export function mountExpress(host, lesson, opts = {}) {
               const w = gen();
               return {
                 q: w.q,
-                voice: BY_SCREEN.get(w.q),
+                voice: V.byScreen.get(w.q),
                 gates: w.o.map((text, n) => ({ text, right: n === w.a, why: w.why[n] })),
               };
             },
@@ -3353,7 +1791,7 @@ export function mountExpress(host, lesson, opts = {}) {
     window.__lx = {
       scene: () => scene?.id,
       jump: (id) => {
-        lastInput = performance.now(); // the walk's own jump is not a cut by the lesson
+        V.touch(); // the walk's own jump is not a cut by the lesson
         go(id === 'intro' ? intro() : SCENES[id]());
       },
       rushPart: (n) => scene?.part?.(n),
@@ -3379,40 +1817,23 @@ export function mountExpress(host, lesson, opts = {}) {
         talking: music.talking,
       }),
       // Zéro's voice: what he says, where he is in it, and the card texts that had no line
-      voice: () => ({
-        state: voice.state,
-        seq: [...voice.seq],
-        k: voice.k,
-        on: S.voice,
-        misses: [...voice.misses],
-        asked: [...voice.asked],
-        missing: [...missing],
-        clips: Object.keys(clips).length,
-        // the word lit up now (`.lx-w.is-now`), and how many words the line's element has
-        now: follow.now?.textContent ?? null,
-        words: follow.shown.length,
-        timed: Object.keys(TIMES).length,
-        unread: [...follow.unread],
-        cuts: [...cuts],
-        heard: [...voice.heard],
-      }),
-      calc: () => scene?.calc?.() ?? null,
+      voice: () => V.report(S.voice),
       ride: () => scene?.stats?.() ?? null,
       station: () => scene?.station?.() ?? null,
       learn: () => S.learn,
       repair: () => modal.querySelector('[data-lx-repair]'),
       // straight to a ride, to a place's delivery, to the last card (a walk's shortcuts — never a student's path)
       rideTo: (id) => {
-        lastInput = performance.now();
+        V.touch();
         go(rideScene(id, () => go(SCENES[id]())));
       },
       deliver: (id) => finish(id),
       end: (stars = 3, right = 8, score = 2000) => {
-        lastInput = performance.now();
+        V.touch();
         go({ id: 'rush', run: true, enter() {} });
         endScreen(stars, right, score);
       },
-      eve: () => eveNow,
+      eve: () => city.eveNow(),
       land: () => (land.g ? Math.round(land.x) : null),
       holes: () => stage.querySelector('[data-lx-copy]')?.lxHoles?.map((h) => h.right) ?? [],
     };
@@ -3423,17 +1844,16 @@ export function mountExpress(host, lesson, opts = {}) {
       disposed = true;
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
-      clearTimeout(toastT);
-      clearTimeout(talkT);
-      voice.halt();
+      toaster.dispose();
+      V.dispose();
       music.stop();
       offs.forEach((off) => off());
       try {
         if (document.fullscreenElement === root) document.exitFullscreen?.();
-        ac?.close();
       } catch {
         /* already closed */
       }
+      A.close();
       if (opts.demo) delete window.__lx;
       root.remove();
     },

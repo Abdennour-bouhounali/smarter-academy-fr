@@ -70,7 +70,9 @@ teacher's lesson page is the title and his card (`LessonIndex › teacherBoard`)
 
 **Try the lesson as a student** (`?apercu=eleve`): the teacher opens the student's own world — the game, the launch, the
 rule forge — under a preview banner (« nothing is recorded »). In preview no module is marked done and no game evidence
-is sent (`LessonIndex › previewAsStudent`).
+is sent (`LessonIndex › previewAsStudent`). The world's own address (`?monde=1`, `?monde=<word>`) opens the same preview
+for a teacher or an admin (`lessons/lessonEntry.js › teacherInWorld`, owner 2026-12-08): every stage of the map open from
+the start, none done.
 
 ## 2bis. The class tracking — the class on this lesson, student by student (`ClassTracking.jsx`, `tracking.js`)
 

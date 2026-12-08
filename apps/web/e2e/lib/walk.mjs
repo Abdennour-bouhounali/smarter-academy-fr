@@ -166,9 +166,10 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
    * A student session on a lesson page. `seed` = localStorage entries (already prefixed) written before the app starts;
    * every `/api/` call is answered by a mock (`auth/me` → the student) and RECORDED in `window.__api`; the bodies posted to
    * `/game-evidence` are kept in `window.__posts`. « L’échauffement » (the launch kit) of `lessonId` is seeded as played.
-   * `grade`: the student's year (3e by default; a walk of a lesson of another grade passes its own).
+   * `grade`: the student's year (3e by default; a walk of a lesson of another grade passes its own). `role`: 'teacher' or
+   * 'admin' signs that viewer in instead (`teacher(...)` below) — he reads lessons freely (`learningViewer.freeNavigation`).
    */
-  async function student({ uid, lessonId, url, seed = {}, grade = '3e' }) {
+  async function student({ uid, lessonId, url, seed = {}, grade = '3e', role = 'student' }) {
     if (!browser) await launch();
     const ctx = await browser.newContext({
       viewport: { width: SIZE[0], height: SIZE[1] },
@@ -176,7 +177,7 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
       ...(TOUCH ? { hasTouch: true, isMobile: true } : {}),
     });
     await ctx.addInitScript(
-      ([id, lesson, entries, year]) => {
+      ([id, lesson, entries, year, who]) => {
         window.__paperFast = true; // the paper gate's few seconds of « pick up your pen » are skipped by the walk
         window.__forgeFast = true;
         try {
@@ -187,7 +188,7 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
         } catch {
           /* noop */
         }
-        const user = { id, name: 'Lucas Martin', firstName: 'Lucas', lastName: 'Martin', role: 'student', roles: ['student'], email: 'eleve@example.test', email_verified_at: '2026-09-01T00:00:00Z', emailVerified: true, nameComplete: true, level: year, grade: year };
+        const user = { id, name: 'Lucas Martin', firstName: 'Lucas', lastName: 'Martin', role: who, roles: [who], email: 'eleve@example.test', email_verified_at: '2026-09-01T00:00:00Z', emailVerified: true, nameComplete: true, level: year, grade: year };
         const real = window.fetch.bind(window);
         window.fetch = async (input, init) => {
           const url = typeof input === 'string' ? input : input.url;
@@ -207,7 +208,7 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
           return real(input, init);
         };
       },
-      [uid, lessonId, seed, grade],
+      [uid, lessonId, seed, grade, role],
     );
     const page = await ctx.newPage();
     page.on('pageerror', (e) => {
@@ -550,7 +551,10 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
     await finish();
   }
 
-  return { out, expect, check, student, shot, ff, reachable, run, errors };
+  /** A TEACHER's session (same mocks): every stage of a world's map open from the start, nothing sent (`lessonEntry.teacherInWorld`). */
+  const teacher = (o) => student({ ...o, role: 'teacher' });
+
+  return { out, expect, check, student, teacher, shot, ff, reachable, run, errors };
 }
 
 // ───────────────────────────── arithmetic the walks compute THEMSELVES (never the lesson's own answers) ─────────────────────────────

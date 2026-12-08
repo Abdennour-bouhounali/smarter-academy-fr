@@ -41,7 +41,7 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le labo de sciences',
+  root: 'Le stand du club sciences',
   positions: { root: [50, 7], cote: [16, 32], pythagore: [50, 54], precision: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'cote', 'Encadrer'],

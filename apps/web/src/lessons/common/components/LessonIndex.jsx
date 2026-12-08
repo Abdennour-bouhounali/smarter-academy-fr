@@ -15,7 +15,7 @@ import MathLabel from './MathLabel';
 import WorldLoading from '../gameworld/WorldLoading';
 import { TeacherPanelSkeleton } from '../../../features/classSession/TeacherSkeletons';
 import { useCatalogueHref } from '../../../components/student/catalogueLink';
-import { opensWorldNow, toolAsked } from '../../lessonEntry';
+import { opensWorldNow, teacherInWorld, toolAsked } from '../../lessonEntry';
 import { lessonHasSheets, lessonHasTraining, worldHasKitTools } from '../gameworld/worldKinds';
 
 // The game world and the teacher's tools are lazy chunks, never in the entry bundle (three.js).
@@ -33,7 +33,8 @@ const LessonToolsBar = lazy(() => import('../../../features/classSession/LessonT
  *     pack (`lesson.pack.js › world`) is one step further, at `?monde=1`; leaving it comes back to this home;
  *   - a TEACHER sees one calm page: where he is, the title and his card « Pour le professeur » (TeacherLessonPanel), which holds
  *     every tool of the class session and « Essayer comme un élève » — the student's world in PREVIEW (`?apercu=eleve`, nothing is
- *     recorded or sent, CLASS_SESSION.md §2);
+ *     recorded or sent, CLASS_SESSION.md §2). The world's own address (`?monde=…`) opens the same preview for him: every
+ *     stage of the map open from the start (owner, 2026-12-08; `lessonEntry.teacherInWorld`);
  *   - a lesson that is not published, hidden by the teacher or above this account's tier shows why, and nothing of
  *     its content.
  *
@@ -147,7 +148,9 @@ export default function LessonIndex({ config, basePath }) {
   }
 
   const pack = lessonPackFlags(config.id);
-  const previewAsStudent = viewer.freeNavigation && searchParams.get('apercu') === 'eleve' && Boolean(pack.world);
+  // a teacher or an admin who asks for the world plays it as the TEACHER'S PREVIEW — every stage open, nothing written —
+  // however he came (`?apercu=eleve` or `?monde=…`): ONE flag, decided in `lessonEntry.teacherInWorld`, given to every world
+  const previewAsStudent = Boolean(pack.world) && teacherInWorld(viewer.freeNavigation, searchParams);
   const worldId = !viewer.freeNavigation || previewAsStudent ? (pack.world ?? null) : null;
   // one of the lesson's tools, opened from the home WITH NO WORLD (`?outil=…`, lessonEntry.js) — a flat world has only
   // « Mon labo » (the lab of every lesson): its other tools would open on content with no ladder (worldKinds.js)

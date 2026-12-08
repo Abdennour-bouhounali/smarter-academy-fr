@@ -207,7 +207,9 @@ function spaced(list) {
   return list.map((a, n) => {
     if (a.k !== 'op') return a;
     const prev = list[n - 1];
-    const unary = !prev || prev.pos !== a.pos || prev.k === 'op' || prev.s === '(' || prev.s === '[';
+    // a change of height makes a sign only when the operator itself is raised or lowered (« x^{-2} »);
+    // an operator on the baseline after an exponent is binary (« 4,0^2 = 16 »)
+    const unary = !prev || (prev.pos !== a.pos && a.pos !== 0) || prev.k === 'op' || prev.s === '(' || prev.s === '[';
     return unary ? { ...a, k: 'n' } : { ...a, k: 'n', s: ` ${a.s} ` };
   });
 }

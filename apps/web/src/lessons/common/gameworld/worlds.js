@@ -15,4 +15,5 @@ export const WORLDS = {
   'tunable-world': () => import('./tunable/Tunable'),
   'ligne-express': () => import('./ligneExpress/LigneExpress'),
   'nile-pyramids': () => import('./nilePyramids/NilePyramids'),
+  'science-stand': () => import('./scienceStand/ScienceStand'),
 };

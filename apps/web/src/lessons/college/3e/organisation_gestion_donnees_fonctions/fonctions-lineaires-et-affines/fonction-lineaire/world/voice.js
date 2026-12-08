@@ -155,7 +155,7 @@ const RUSH = {
 };
 
 /** One line per distinct SCREEN text of the last round: { id: line }. Ids say the kind and the screen's numbers. */
-export function rushLines(kinds) {
+function rushLines(kinds) {
   const out = {};
   const byScreen = new Map();
   const add = (id, say, screen) => {
@@ -207,8 +207,6 @@ export function voiceOf(X) {
       'Fin de la soirée ! Tout le quartier est livré. Clique sur une fenêtre pour revoir la leçon.',
       'Fin de la soirée ! Tout le quartier est livré. Clique sur une fenêtre pour revoir la leçon.',
     ),
-    // ── the road ──
-    'calc-right': line('Juste ! Le feu passe au vert.', 'Juste ! Le feu passe au vert.'),
     // ── the brevet copies ──
     'copy-incomplete': line(
       'Complète toute la copie avant de la vérifier : chaque case compte au brevet.',

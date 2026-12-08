@@ -34,9 +34,10 @@ export function checkRoad(road, keyIds = []) {
   return road;
 }
 
-export function tunableLesson({ road, keep = {}, express, ...rest }) {
+export function tunableLesson({ road, keep = {}, express, story, ...rest }) {
   const base = vaultLesson(rest);
   checkRoad(road, base.keys);
-  // the world « Ligne Express » plays the same lesson with its own content (`world/express.js`, GAME_WORLD.md « Ligne Express »)
-  return { ...base, road, keep, ...(express ? { express } : {}) };
+  // the world « Ligne Express » plays the same lesson with its own content (`world/express.js`, GAME_WORLD.md « Ligne Express »);
+  // a world on kit2d plays the lesson's STORY (`world/story.js`, `kit2d › mountWorld2d`)
+  return { ...base, road, keep, ...(express ? { express } : {}), ...(story ? { story } : {}) };
 }

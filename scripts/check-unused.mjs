@@ -72,7 +72,25 @@ const LESSON_ENGINE = 'lesson engine — no French lesson yet';
 const PYRAMIDS = 'pyramids world — read by the Algerian lesson; no French lesson on the world yet';
 const SLAB_API =
   'the slab yard’s lesson-side API (slabYard/index.js, kept whole) re-exports it for the unit’s next lessons';
+const KIT2D = 'kit2d’s API for the 2D lessons (GAME_WORLD.md §0); the next lessons of the campaign import it';
 const KEPT = {
+  // kit2d's API for the 2D lessons rebuilt to the standard of GAME_WORLD.md §0 (2026-12-08): the pilot
+  // `racine-carree-en-probleme` uses part of it, the chapter « Fonctions linéaires et affines » is next
+  'apps/web/src/lessons/common/gameworld/kit2d/index.js#graph': KIT2D,
+  'apps/web/src/lessons/common/gameworld/kit2d/index.js#snap': KIT2D,
+  'apps/web/src/lessons/common/gameworld/kit2d/index.js#learning': KIT2D,
+  'apps/web/src/lessons/common/gameworld/kit2d/index.js#ride': KIT2D,
+  'apps/web/src/lessons/common/gameworld/kit2d/index.js#tracks': KIT2D,
+  'apps/web/src/lessons/common/gameworld/kit2d/index.js#city': KIT2D,
+  'apps/web/src/lessons/common/gameworld/kit2d/snap.js#snapRotate': KIT2D,
+  'apps/web/src/lessons/common/gameworld/kit2d/snap.js#glide': KIT2D,
+  'apps/web/src/lessons/common/gameworld/kit2d/copy.js#holesOf': KIT2D,
+  'apps/web/src/lessons/common/gameworld/kit2d/testRun.js#RUN': KIT2D,
+  'apps/web/src/lessons/common/gameworld/kit2d/world2d.js#storyErrors':
+    'the validator of a 2D story: its test runs it on a story',
+  // the oracles of « L’atelier des séries »: its test checks the displayed means and the riddles with them (2026-12-08)
+  'apps/web/src/lessons/common/lessonlab/workbench/seriesAtelier.js#sumOf': 'the series atelier’s test oracle',
+  'apps/web/src/lessons/common/lessonlab/workbench/seriesAtelier.js#solved': 'the series atelier’s test oracle',
   // the slab yard's lesson-side API (GAME_WORLD.md « The slab yard »): lessons 2–4 of « Développer et factoriser » and
   // the unit's last lesson (`SlabRound`) import from it — each export a lesson does not use yet stays (2026-12-01)
   'apps/web/src/lessons/common/gameworld/slabYard/index.js':
@@ -97,10 +115,12 @@ const KEPT = {
     'vault world refused 2026-12-02, deletion awaits the owner’s word',
   // pure calculations whose only readers were legacy lessons retired on 2026-12-05 (`pythagore-3e`,
   // `fonctions-affines-3e`): tested, read by nothing
-  'packages/core/geometry.js#computeHypotenuse': 'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
+  'packages/core/geometry.js#computeHypotenuse':
+    'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
   'packages/core/geometry.js#computePythagoreanLeg':
     'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
-  'packages/core/algebra.js#affineFromTwoPoints': 'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
+  'packages/core/algebra.js#affineFromTwoPoints':
+    'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
   'packages/core/algebra.js#intersectionOfAffine':
     'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
   // the oracle of « Vers le brevet — Développer et factoriser »: its test evaluates every expression the page writes (2026-12-01)

@@ -16,7 +16,7 @@
  * 0 ladle is named (« 0 louche → 250 g »); and a new set-up (TARE, the bowl) keeps the series before it as a grey
  * ghost, so the two set-ups are compared.
  */
-import { graph, zeroBody } from '../art';
+import { graph, zeroBody } from '../../kit2d/rideArt';
 import * as R from '../rules';
 import { enterPlace, placeShell } from './shell';
 

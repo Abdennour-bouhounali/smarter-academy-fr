@@ -1,0 +1,1006 @@
+/* KIT2D — the NEUTRAL styles of a flat world built on kit2d (GAME_WORLD.md « kit2d »): the frame, the top bar, Zéro's
+   card, the cards, the console, the copy, the fiche, the map, the pause, the road's bolts counter (the ride and the test run: `rideCss.js`). A world imports this
+   file, then dresses these classes in ITS material (its own CSS, loaded after). Pale decor, shapes in the brand blue,
+   dark ink for text only; no text under 12 px; nothing scrolls at 1366 × 768. Ligne Express keeps its own `lx-` CSS. */
+.k2-root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: #eef1fa;
+  font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  color: #16203d;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.k2-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1366px;
+  height: 768px;
+  transform-origin: 50% 50%;
+  overflow: hidden;
+}
+.k2-world {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.k2-rider {
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ── the bar on top ── */
+.k2-top {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(59, 108, 246, 0.15);
+}
+.k2-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 380px;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+/* a long title wraps onto two lines, a smaller size, never cut */
+.k2-brand__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.k2-brand--long {
+  font-size: 14.5px;
+}
+.k2-brand__mark {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+.k2-mapbtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 6px 14px 6px 10px;
+  border: 2px solid #d6dcef;
+  border-radius: 999px;
+  background: #fff;
+  color: #16203d;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.k2-mapbtn em {
+  font-style: normal;
+}
+.k2-mapbtn b {
+  color: #3b6cf6;
+}
+.k2-hud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.k2-lead {
+  font-weight: 900;
+  font-size: 15px;
+}
+.k2-icon,
+.k2-fiche-btn,
+.k2-lab-btn {
+  height: 38px;
+  min-width: 38px;
+  padding: 0 10px;
+  border: 2px solid #d6dcef;
+  border-radius: 12px;
+  background: #fff;
+  color: #16203d;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.k2-fiche-btn em,
+.k2-lab-btn em {
+  font-style: normal;
+}
+.k2-fiche-btn b {
+  margin-left: 6px;
+  color: #3b6cf6;
+}
+.k2-icon.is-off {
+  opacity: 0.45;
+}
+
+/* ── the question on top, centred ── */
+.k2-ask {
+  position: absolute;
+  z-index: 20;
+  top: 70px;
+  left: 50%;
+  translate: -50% 0;
+  max-width: 900px;
+  padding: 10px 22px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(22, 32, 61, 0.12);
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.k2-ask.is-on {
+  opacity: 1;
+}
+.k2-ask__s {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5b6588;
+}
+
+/* ── Zéro's card ── */
+.k2-say {
+  position: absolute;
+  z-index: 25;
+  left: 16px;
+  bottom: 16px;
+  max-width: 440px;
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(22, 32, 61, 0.14);
+  border: 2px solid #d6dcef;
+}
+.k2-say.is-on {
+  display: flex;
+  animation: k2-in 0.3s ease-out;
+}
+.k2-say.is-good {
+  border-color: #19a3a8;
+}
+.k2-say.is-bad {
+  border-color: #e0405e;
+}
+.k2-say.in-slot {
+  position: static;
+  max-width: none;
+}
+.k2-say__face {
+  flex: none;
+  width: 48px;
+  height: 72px;
+}
+.k2-say p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.k2-say__voice {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+.k2-say.has-voice .k2-say__voice {
+  display: flex;
+}
+.k2-say__voice button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  line-height: 1;
+  border: 0;
+  border-radius: 50%;
+  background: #eef1fa;
+  font-size: 14px;
+  cursor: pointer;
+}
+.k2-say__voice svg {
+  width: 14px;
+  height: 14px;
+  fill: #3b6cf6;
+}
+.k2-say__waves {
+  display: none;
+}
+.k2-w.is-now {
+  background: #ffe58a;
+  border-radius: 4px;
+}
+@keyframes k2-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ── the stage: cards ── */
+.k2-stage {
+  position: absolute;
+  inset: 56px 0 0 0;
+  z-index: 10;
+}
+.k2-card {
+  position: absolute;
+  max-width: 640px;
+  padding: 24px 28px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(22, 32, 61, 0.16);
+  text-align: center;
+  animation: k2-in 0.3s ease-out;
+}
+.k2-card--center {
+  left: 50%;
+  top: 46%;
+  translate: -50% -50%;
+}
+.k2-card h1 {
+  margin: 6px 0;
+  font-size: 34px;
+}
+.k2-card h2 {
+  margin: 6px 0;
+  font-size: 24px;
+}
+.k2-card p {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.k2-card__tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #eef1fa;
+  font-size: 13px;
+  font-weight: 800;
+}
+.k2-card__calm {
+  color: #5b6588;
+  font-size: 14px !important;
+}
+.k2-score b {
+  font-size: 48px;
+}
+.k2-stars {
+  font-size: 40px;
+  color: #f5b400;
+}
+.k2-links,
+.k2-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.k2-row--center,
+.k2-links {
+  justify-content: center;
+}
+.k2-link {
+  border: 0;
+  background: none;
+  color: #3b6cf6;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.k2-hook__pic {
+  display: block;
+  width: 400px;
+  height: 180px;
+  margin: 4px auto 6px;
+}
+.k2-end-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+.k2-end-pair > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.k2-end-pair small {
+  font-size: 12px;
+  color: #5b6275;
+}
+.k2-end-keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.k2-end-keys button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  border: 2px solid #d6dcef;
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.k2-mastery {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+}
+.k2-mastery i {
+  width: 14px;
+  height: 6px;
+  border-radius: 3px;
+  background: #d6dcef;
+}
+.k2-mastery i.is-on {
+  background: #19a3a8;
+}
+.k2-mastery em {
+  margin-left: 4px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ── buttons: the action wears the handles' colour (a world sets --k2-handle) ── */
+.k2-btn {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border: 2px solid #d6dcef;
+  border-radius: 14px;
+  background: #fff;
+  color: #16203d;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.k2-btn--go {
+  border-color: var(--k2-handle, #3b6cf6);
+  background: var(--k2-handle, #3b6cf6);
+  color: #fff;
+}
+.k2-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ── a place: the scene left, the side column right ── */
+.k2-place {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background: var(--ground, #f3f5fc);
+}
+.k2-scenebox {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.k2-scene {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 960 / 712;
+}
+.k2-place__art {
+  width: 100%;
+  height: 100%;
+}
+.k2-side {
+  flex: none;
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.k2-goals {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff;
+}
+.k2-goals h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.k2-goals p {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 3px 0;
+  font-size: 14px;
+}
+/* the tick has its own column: « ✓ La toile », never « ✓La toile » */
+.k2-goals p i {
+  flex: none;
+  width: 14px;
+  font-style: normal;
+  font-weight: 900;
+  color: #1e9e5a;
+}
+/* the console: the case of the place's questions — in the world's LIGHT colours, never navy (owner, 2026-12-08: « use
+   light color like the world not dark one »; his rule since 2026-11-28: no navy glass) */
+.k2-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 2px solid #d6dcef;
+  border-radius: 16px;
+  background: #fffdf6;
+  box-shadow: 0 8px 24px rgba(22, 32, 61, 0.1);
+  color: #16203d;
+}
+.k2-dock:empty {
+  display: none;
+}
+/* a hint line in the light console: dark enough for WCAG AA (#4a5578 on #fffdf6 ≈ 7.3 : 1) */
+.k2-dock small {
+  color: #4a5578;
+}
+.k2-dock--ride {
+  position: absolute;
+  left: 50%;
+  top: 150px;
+  translate: -50% 0;
+  width: 360px;
+}
+.k2-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.k2-field__label {
+  font-size: 15px;
+  font-weight: 800;
+}
+.k2-field__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.k2-field input {
+  width: 140px;
+  padding: 8px 10px;
+  border: 2px solid #3b6cf6;
+  border-radius: 10px;
+  background: #fff;
+  color: #16203d;
+  font:
+    800 24px/1 ui-monospace,
+    monospace;
+  caret-color: #3b6cf6;
+}
+.k2-field input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59, 108, 246, 0.25);
+}
+.k2-field__unit {
+  font-size: 16px;
+}
+.k2-field__before {
+  font-size: 20px;
+  font-weight: 800;
+}
+/* an exact value: the box is the radicand of a √ (KaTeX's sign), its top edge the sign's bar */
+.k2-field__root {
+  display: inline-flex;
+  align-items: stretch;
+}
+.k2-field__surd {
+  display: flex;
+  align-items: flex-end;
+  font-size: 34px;
+  line-height: 1;
+  margin-right: -2px;
+}
+.k2-field--root input {
+  width: 90px;
+  border-top-width: 3px;
+  border-top-left-radius: 0;
+}
+.k2-field__hint {
+  font-size: 12px;
+  color: #4a5578;
+}
+.k2-field.has-value .k2-field__hint {
+  visibility: hidden;
+}
+.k2-reasons,
+.k2-estimate {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.k2-reason {
+  padding: 10px 12px;
+  border: 2px solid #d6dcef;
+  border-radius: 12px;
+  background: #fff;
+  color: #16203d;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.k2-reason.is-right {
+  border-color: #19a3a8;
+  background: #e3f7f6;
+}
+.k2-reason.is-wrong {
+  border-color: #e0405e;
+  background: #fde8ec;
+  text-decoration: line-through;
+}
+.k2-grip {
+  cursor: grab;
+  text-align: center;
+  color: #8b93b8;
+}
+
+/* ── the brevet copy: centred over the veiled place ── */
+/* the scene and the console are veiled under the copy — never Zéro's card: it says what is wrong with HIS copy */
+.k2-place.is-copying > :not(.k2-copy):not(.k2-side),
+.k2-place.is-copying > .k2-side > :not(.k2-say-slot) {
+  filter: blur(2px) brightness(0.92);
+  pointer-events: none;
+}
+.k2-copy {
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: #fffdf6;
+  box-shadow: 0 16px 40px rgba(22, 32, 61, 0.22);
+  font-size: 16px;
+}
+.k2-copy--scene {
+  position: absolute;
+  z-index: 15;
+  left: 50%;
+  top: 50%;
+  width: 860px;
+  max-height: 640px;
+  translate: -50% -50%;
+}
+.k2-copy__tag {
+  font-weight: 900;
+}
+.k2-copy__tag small {
+  margin-left: 6px;
+  font-weight: 700;
+  color: #5b6588;
+}
+.k2-copy__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+.k2-hole {
+  width: 84px;
+  padding: 4px 6px;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  font:
+    800 18px/1 ui-monospace,
+    monospace;
+}
+.k2-hole-root {
+  display: inline-flex;
+  align-items: stretch;
+}
+.k2-hole-root__surd {
+  display: flex;
+  align-items: flex-end;
+  font-size: 28px;
+  line-height: 1;
+  margin-right: -2px;
+}
+.k2-hole-root .k2-hole {
+  border-top-width: 3px;
+  border-top-left-radius: 0;
+}
+.k2-hole.is-ok,
+.k2-pick.is-ok {
+  border-color: #19a3a8;
+  background: #e3f7f6;
+}
+.k2-hole.is-no,
+.k2-pick.is-no {
+  border-color: #e0405e;
+  background: #fde8ec;
+}
+.k2-pick {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+}
+.k2-pick__w {
+  padding: 4px 8px;
+  border: 2px solid #d6dcef;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.k2-pick__w.is-on {
+  border-color: #3b6cf6;
+  background: #e8eeff;
+}
+
+/* ── the modal: the fiche, the map, the pause ── */
+.k2-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(22, 32, 61, 0.35);
+}
+.k2-modal.is-on {
+  display: flex;
+}
+.k2-fiche,
+.k2-map,
+.k2-pause {
+  width: min(1100px, 92%);
+  max-height: 700px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(22, 32, 61, 0.3);
+}
+.k2-pause {
+  width: 520px;
+  padding: 22px;
+}
+.k2-switch {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.k2-switch small {
+  display: block;
+  font-size: 13px;
+  color: #5b6588;
+}
+.k2-fiche__head,
+.k2-map__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e3e8f8;
+}
+.k2-fiche__tabs {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+.k2-fiche__tabs button {
+  padding: 6px 10px;
+  border: 2px solid #d6dcef;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.k2-fiche__tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.k2-fiche__tabs button.is-on {
+  border-color: #3b6cf6;
+}
+/* the window's icon never touches its title */
+.k2-fiche__text h2 > span:first-child {
+  margin-right: 8px;
+}
+/* a ▶ sits at the start of its own paragraph, on its first line */
+.k2-fiche__idea,
+.k2-fiche__methodbox,
+.k2-fiche__trap {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.k2-fiche__trap > b {
+  flex: none;
+  line-height: 26px;
+}
+.k2-fiche__idea > span {
+  line-height: 26px;
+}
+.k2-fiche__methodbox > ol {
+  margin: 0;
+  padding-left: 0;
+  line-height: 26px;
+}
+.k2-fiche__body {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 16px;
+  padding: 14px 18px;
+  overflow: hidden;
+}
+.k2-fiche__formula {
+  margin: 8px 0;
+  font-size: 22px;
+  text-align: center;
+}
+.k2-fiche__trap {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff4e5;
+}
+.k2-fiche__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 16px 14px;
+}
+.k2-play {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin-right: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef1fa;
+  cursor: pointer;
+}
+.k2-play svg {
+  width: 12px;
+  height: 12px;
+  fill: #3b6cf6;
+}
+.k2-play.is-next {
+  box-shadow: 0 0 0 3px #ffd25e;
+}
+.k2-map__board {
+  position: relative;
+  aspect-ratio: 1100 / 360;
+  margin: 10px 16px;
+}
+.k2-map__town {
+  width: 100%;
+  height: 100%;
+}
+/* a stop: its dot ON the road (the dot's centre is the spot), its words in a white card OFF the road — under a valley's
+   dot, above a crest's (owner, 2026-12-08: « the text is on the road and does not appear well ») */
+.k2-map__stop {
+  position: absolute;
+  translate: -50% -24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.k2-map__stop.is-up {
+  flex-direction: column-reverse;
+  translate: -50% calc(-100% + 24px);
+}
+.k2-map__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(30, 42, 90, 0.14);
+  white-space: nowrap;
+  color: #1c2440;
+}
+/* the small line under a stop (« Tu es ici », « Ouverte »): <small> would shrink it under 12 px */
+.k2-map__stop small {
+  font-size: 12px;
+  color: #4b5574;
+}
+/* a stop not reached: its dot fades, its words stay readable */
+.k2-map__stop:disabled {
+  cursor: default;
+}
+.k2-map__stop:disabled .k2-map__dot {
+  opacity: 0.55;
+}
+.k2-map__stop:disabled .k2-map__label {
+  color: #5b6588;
+}
+.k2-map__dot {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #d6dcef;
+  font-size: 22px;
+}
+.k2-map__stop.is-here .k2-map__dot {
+  border-color: #3b6cf6;
+}
+.k2-map__stop.is-done .k2-map__dot {
+  border-color: #19a3a8;
+}
+.k2-map__note {
+  margin: 0 16px 14px;
+  font-size: 14px;
+  color: #5b6588;
+}
+.k2-labhost {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  background: #fff;
+}
+
+/* ── the road: the bolts counter; Zéro's card out of the road's way (the ride and the run: kit2d/rideCss.js) ── */
+.k2-bolts {
+  white-space: nowrap;
+  font-weight: 900;
+  font-size: 16px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fff6cf;
+  border: 2px solid #f2b84b;
+}
+.k2-bolts.is-pop {
+  animation: k2-pop 0.35s;
+}
+@keyframes k2-pop {
+  50% {
+    transform: scale(1.18);
+  }
+}
+.k2-frame.has-lanes .k2-say:not(.in-slot) {
+  left: auto;
+  right: 18px;
+  bottom: auto;
+  top: 150px;
+}
+/* a test run: the parcels (under the stage) take the clicks the stage's empty space would catch */
+.k2-frame.has-run .k2-stage {
+  pointer-events: none;
+}
+.k2-frame.has-run .k2-stage > * {
+  pointer-events: auto;
+}
+.k2-frame.has-run .k2-say:not(.in-slot) {
+  left: 24px;
+  bottom: auto;
+  top: 150px;
+  max-width: 330px;
+}
+/* the last round's copy, centred over the empty stage: Zéro's card goes under it, never over its title */
+.k2-frame:has(.k2-place--copy) .k2-say:not(.in-slot) {
+  left: 24px;
+  top: auto;
+  bottom: 12px;
+  max-width: 420px;
+}
+
+/* ── the graph (kit2d/graph.js) ── */
+.k2-grid {
+  stroke: #e3e8f8;
+  stroke-width: 1;
+}
+.k2-axis {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.k2-tick,
+.k2-axis-label,
+.k2-step__label,
+.k2-now__label {
+  font-size: 14px;
+  fill: #16203d;
+}
+.k2-guide {
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+.k2-now__ring {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.k2-now__dot {
+  fill: #3b6cf6;
+}
+.k2-step__path {
+  fill: none;
+  stroke: #19a3a8;
+  stroke-width: 2.5;
+}
+.k2-ghost__line {
+  fill: none;
+  stroke: #c4cbe3;
+  stroke-width: 2;
+}
+.k2-ghost__dot {
+  fill: #c4cbe3;
+}
+.k2-fitline {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.k2-origin {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+
+/* ── the toast: top centre, under the bar, covers no control ── */
+.k2-toast {
+  position: absolute;
+  z-index: 35;
+  top: 64px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 8px 16px;
+  border: 2px solid #d6dcef;
+  border-radius: 12px;
+  background: #fffdf6;
+  box-shadow: 0 8px 24px rgba(22, 32, 61, 0.12);
+  color: #16203d;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.k2-toast.is-on {
+  opacity: 1;
+}

@@ -6,7 +6,16 @@
  * fiche: it has NO training space of the kit (« Espace d'entraînement » runs `kit/LessonTools` on a ladder, a trainer
  * and sittings a flat world's content does not have) and no knowledge sheets of the kit. Names WORLDS, never a lesson.
  */
-const FLAT_WORLDS = new Set(['slab-yard', 'vault', 'riddle-isle', 'grand-zoom', 'number-gallery', 'tunable-world', 'ligne-express']);
+const FLAT_WORLDS = new Set([
+  'slab-yard',
+  'vault',
+  'riddle-isle',
+  'grand-zoom',
+  'number-gallery',
+  'tunable-world',
+  'ligne-express',
+  'science-stand',
+]);
 
 export const isFlatWorld = (worldId) => FLAT_WORLDS.has(worldId);
 

@@ -62,6 +62,16 @@ const WORLDS = {
     express: true,
     comment: 'the FLAT world « Ligne Express » (no three.js)',
   },
+  // A WORLD ON KIT2D (`npm run world2d:new`, GAME_WORLD.md « kit2d », 2026-12-08): the content is a road lesson PLUS the
+  // lesson's story (`world/story.js › STORY`, by hand) that `mountWorld2d` plays; the road stays playable at
+  // `?monde=<word>` (`keep: { <word>: 'tunable-world' }`). The scaffold adds one entry per new world below.
+  'science-stand': {
+    dir: 'tunable',
+    lessonFn: 'tunableLesson',
+    road: true,
+    story: true,
+    comment: 'the FLAT world « Le stand du club sciences » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>
@@ -85,7 +95,7 @@ export function glueErrors(spec, lesson) {
         WORLDS[f.world]?.road &&
           /^[a-z]{3,16}$/.test(word) &&
           WORLDS[id] &&
-          (!WORLDS[id].road || (WORLDS[f.world].express && id === 'tunable-world')),
+          (!WORLDS[id].road || ((WORLDS[f.world].express || WORLDS[f.world].story) && id === 'tunable-world')),
         `flat.keep.${word}`,
       );
   need(Number.isInteger(f.minutes), 'flat.minutes: the lesson’s estimated duration');
@@ -367,10 +377,10 @@ import { ${W.lessonFn} } from '../../../../../../common/gameworld/${W.dir}';
 import { evidence } from './evidence';
 import { CARDS, KNOWLEDGE } from './knowledge';
 ${W.express ? "import { EXPRESS } from './express';\n" : ''}${W.road ? "import { ROAD } from './places';\n" : ''}import * as practice from './practice';
-import { YARD } from './yard';
+${W.story ? "import { STORY } from './story';\n" : ''}import { YARD } from './yard';
 
 export const lesson = ${W.lessonFn}({
-${W.road ? `  road: ROAD,\n  keep: ${js(f.keep ?? {})},\n` : ''}${W.express ? '  express: EXPRESS,\n' : ''}  yard: YARD,
+${W.road ? `  road: ROAD,\n  keep: ${js(f.keep ?? {})},\n` : ''}${W.express ? '  express: EXPRESS,\n' : ''}${W.story ? '  story: STORY,\n' : ''}  yard: YARD,
   evidence,
   text: { title: ${jsFr(info.title)}, subtitle: ${jsFr(f.worldName)} },
   practice,

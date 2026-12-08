@@ -10,7 +10,17 @@ describe('world kinds', () => {
   });
   it('every other world of WORLDS has the kit’s tools; no world, no tools', () => {
     for (const id of Object.keys(WORLDS).filter(
-      (w) => !['slab-yard', 'vault', 'riddle-isle', 'grand-zoom', 'number-gallery', 'tunable-world', 'ligne-express'].includes(w),
+      (w) =>
+        ![
+          'slab-yard',
+          'vault',
+          'riddle-isle',
+          'grand-zoom',
+          'number-gallery',
+          'tunable-world',
+          'ligne-express',
+          'science-stand',
+        ].includes(w),
     )) {
       expect(isFlatWorld(id), id).toBe(false);
       expect(worldHasKitTools(id), id).toBe(true);

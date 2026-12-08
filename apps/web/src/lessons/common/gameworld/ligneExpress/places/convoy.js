@@ -21,7 +21,7 @@
  * the left of the graph on the same scale, drawn in perspective, the two riders seen from behind; a rider at d metres
  * is at the height of d on the graph, and her checkpoint's flag is joined to her point by a horizontal line.
  */
-import { graph, riderBack, zeroBikeBack } from '../art';
+import { graph, riderBack, zeroBikeBack } from '../../kit2d/rideArt';
 import * as R from '../rules';
 import { enterPlace, placeShell } from './shell';
 

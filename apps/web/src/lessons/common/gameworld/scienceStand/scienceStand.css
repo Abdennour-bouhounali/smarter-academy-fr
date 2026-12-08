@@ -1,0 +1,546 @@
+/* « Le stand du club sciences » — this world's material over kit2d's classes (kit2d.css is loaded first).
+   Pale decor, shapes in the brand blue, dark ink for text only; no text under 12 px; nothing scrolls at 1366 × 768. */
+.k2-root[data-world='science-stand'] {
+  --k2-handle: #3b6cf6;
+  background: #f6f1e7;
+}
+
+/* ── Zéro on foot: the legs and arms swing in CSS while he walks or jogs ── */
+.ss-leg,
+.ss-arm {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.ss-runner--ride .ss-leg--a,
+.ss-runner--run .ss-leg--a {
+  animation: ss-step 0.6s ease-in-out infinite;
+}
+.ss-runner--ride .ss-leg--b,
+.ss-runner--run .ss-leg--b {
+  animation: ss-step 0.6s ease-in-out infinite reverse;
+}
+.ss-runner--run .ss-leg {
+  animation-duration: 0.36s !important;
+}
+.ss-runner--ride .ss-arm--a,
+.ss-runner--run .ss-arm--a {
+  animation: ss-swing 0.6s ease-in-out infinite;
+}
+.ss-runner--ride .ss-arm--b,
+.ss-runner--run .ss-arm--b {
+  animation: ss-swing 0.6s ease-in-out infinite reverse;
+}
+@keyframes ss-step {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+@keyframes ss-swing {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+.ss-eye {
+  animation: ss-blink 4.2s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes ss-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.15);
+  }
+}
+
+/* ── the places: their console question, their labels, their handles ── */
+.ss-q p {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.ss-q small {
+  display: block;
+  font-size: 14px;
+}
+.ss-pair {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.ss-pair > * {
+  flex: 1;
+}
+.ss-tag,
+.ss-curve-tag {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.ss-tag--big {
+  font-size: 24px;
+}
+/* his frame's own tiles, written big on it (« 5 × 5 = 25 m² »: the owner's 25 and 36 on the picture) */
+.ss-tag--huge {
+  font-size: 32px;
+}
+.ss-tag--small {
+  font-size: 15px;
+}
+.ss-tag--amber {
+  fill: #9a6a00;
+}
+.ss-tag--cable {
+  fill: #0f7c80;
+}
+.ss-read {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ss-read--fits {
+  fill: #1f9a59;
+}
+.ss-read--over,
+.ss-read--short {
+  fill: #b8405d;
+}
+.ss-small {
+  font-size: 13px;
+  fill: #4b5574;
+}
+.ss-small--amber {
+  fill: #9a6a00;
+}
+.ss-name {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ss-pt {
+  font-size: 20px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ss-count {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.ss-count--cable {
+  fill: #0f7c80;
+}
+.ss-count--ask {
+  font-size: 30px;
+  fill: #0f7c80;
+  opacity: 0.75;
+}
+.ss-lcd {
+  font-family: 'Courier New', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  fill: #123524;
+}
+.ss-note-h {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ss-note {
+  font-size: 18px;
+  font-family: 'Segoe Print', 'Comic Sans MS', cursive;
+  fill: #2b3a8c;
+}
+.ss-slip {
+  font-size: 15px;
+  line-height: 1.35;
+  color: #16203d;
+}
+.ss-handle {
+  cursor: grab;
+}
+.ss-handle circle {
+  fill: #f2b84b;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.ss-handle.is-live circle {
+  animation: ss-pulse 1.4s infinite;
+}
+@keyframes ss-pulse {
+  50% {
+    stroke-width: 7;
+    stroke: #3b6cf6;
+  }
+}
+.ss-hint text {
+  fill: #3b6cf6;
+}
+.ss-battens rect {
+  fill: #3b6cf6;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.ss-fabric,
+.ss-fab {
+  fill: #fde9b8;
+  stroke: #f2b84b;
+}
+
+/* ── le hauban: the squares of tiles, the mats, the cable ── */
+.ss-sq {
+  fill: rgba(59, 108, 246, 0.06);
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+.ss-sq--cable {
+  fill: rgba(25, 163, 168, 0.07);
+  stroke: #19a3a8;
+}
+.ss-mat polygon {
+  fill: #dfe8ff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.ss-mat.is-full polygon {
+  fill: #b9ccff;
+}
+.ss-mat__lines path,
+.ss-mat__lines line {
+  stroke: #3b6cf6;
+  stroke-width: 1;
+  opacity: 0.55;
+}
+/* the cable's square he brings, its slots, the pieces of the mats */
+.ss-sq--cable.is-placed {
+  stroke-dasharray: none;
+  stroke-width: 3;
+}
+.ss-slot {
+  fill: none;
+  stroke: #19a3a8;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.ss-slot.is-no {
+  stroke: #d64545;
+  stroke-width: 3.5;
+  stroke-dasharray: none;
+}
+.ss-piece {
+  fill: #b9ccff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  cursor: grab;
+}
+.ss-piece.is-rest {
+  fill: transparent;
+  stroke: none;
+}
+.ss-piece.is-rest:hover {
+  fill: rgba(59, 108, 246, 0.14);
+}
+/* the originals' cut lines, and a piece whose copy is taken: lighter, its outline kept */
+.ss-src {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 5;
+  pointer-events: none;
+}
+.ss-src.is-taken {
+  fill: rgba(255, 255, 255, 0.62);
+  stroke-dasharray: none;
+}
+/* the reverse: the square left at the centre of the cable's 100, which he drags onto [PA] */
+.ss-hole {
+  fill: rgba(255, 210, 94, 0.28);
+  stroke: #0f7c80;
+  stroke-width: 3;
+  stroke-dasharray: 9 6;
+  cursor: grab;
+}
+.ss-hole.is-drag {
+  cursor: grabbing;
+  fill: rgba(255, 210, 94, 0.45);
+}
+.ss-hole.is-in {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-dasharray: none;
+  cursor: default;
+}
+.ss-piece.is-drag {
+  opacity: 0.85;
+  cursor: grabbing;
+}
+.ss-piece.is-in {
+  fill: rgba(25, 163, 168, 0.4);
+  stroke: #19a3a8;
+  cursor: default;
+}
+.ss-fill {
+  fill: rgba(25, 163, 168, 0.35);
+  stroke: #19a3a8;
+  stroke-width: 2;
+}
+.ss-moving {
+  opacity: 0.8;
+  pointer-events: none;
+}
+.ss-mast {
+  stroke: #16203d;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.ss-cable {
+  stroke: #19a3a8;
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+  fill: none;
+}
+.ss-cable--his {
+  stroke-dasharray: none;
+  stroke-width: 4;
+}
+.ss-cable--ok {
+  stroke-dasharray: none;
+  stroke: #1f9a59;
+  stroke-width: 4;
+}
+.ss-gap {
+  stroke: #e0405e;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 5;
+  fill: none;
+}
+.ss-roll {
+  cursor: grab;
+}
+.ss-roll rect {
+  fill: #f2b84b;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.ss-people {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── la découpe: the dial, the ruler, the blade, the pieces ── */
+.ss-dial__knob {
+  fill: #3b6cf6;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.ss-dial__pos {
+  cursor: pointer;
+}
+.ss-dial__pos circle {
+  fill: #c6cfe0;
+}
+.ss-dial__pos text {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #4b5574;
+}
+.ss-dial__pos.is-on circle {
+  fill: #f2b84b;
+}
+.ss-dial__pos.is-on text {
+  fill: #16203d;
+}
+.ss-dial.is-fixed .ss-dial__pos {
+  cursor: default;
+}
+.ss-grad {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #16203d;
+}
+.ss-ruler.is-zoom .ss-grad {
+  fill: #0f4fd6;
+}
+.ss-blade {
+  cursor: grab;
+}
+.ss-blade.is-drag {
+  cursor: grabbing;
+}
+.ss-blade__v {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ss-wire {
+  stroke: #19a3a8;
+  stroke-width: 5;
+  stroke-linecap: round;
+  fill: none;
+}
+.ss-wire--no {
+  stroke: #e0405e;
+}
+.ss-stamp {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* ── the repair card: « L’établi d’Inès » ── */
+.ss-repair {
+  width: 640px;
+  max-height: 700px;
+  padding: 18px 24px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(22, 32, 61, 0.3);
+  color: #16203d;
+}
+.ss-repair__tag {
+  font-size: 14px;
+  font-weight: 900;
+  color: #9a6a00;
+}
+.ss-repair h2 {
+  margin: 4px 0;
+  font-size: 22px;
+}
+.ss-repair__lead {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.ss-repair__sq {
+  display: block;
+  width: 100%;
+  height: 250px;
+  outline: none;
+  cursor: ew-resize;
+}
+.ss-repair__sq:focus-visible {
+  outline: 3px solid #3b6cf6;
+  border-radius: 10px;
+}
+.ss-rp__tile {
+  fill: #b9ccff;
+}
+.ss-rp__leg {
+  fill: #dfe8ff;
+  stroke: #3b6cf6;
+}
+.ss-rp__lbl {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ss-repair__lines p {
+  margin: 2px 0;
+  font-size: 17px;
+}
+.ss-repair__ask p {
+  margin: 8px 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.ss-repair__opts {
+  display: flex;
+  gap: 12px;
+}
+.ss-repair__opts .is-ok {
+  background: #dfffe9;
+  border-color: #2fbf71;
+  color: #16203d;
+}
+.ss-repair__opts .is-no {
+  background: #ffe6ee;
+  border-color: #e0607e;
+  color: #16203d;
+}
+.ss-repair__note {
+  min-height: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ss-repair__note.is-good {
+  color: #1f9a59;
+}
+
+/* ── the fiche's live labs ── */
+.ss-lab__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.ss-lab__field input {
+  width: 80px;
+  padding: 4px 8px;
+  border: 2px solid #c7cfea;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 17px;
+}
+.ss-lab__row {
+  display: flex;
+  gap: 16px;
+}
+.ss-lab__svg {
+  display: block;
+  width: 100%;
+  height: 280px;
+}
+/* the square lab: its lattice drawn at about one px per px, ticks never under 12 px */
+.ss-lab__svg--square {
+  height: 352px;
+}
+.ss-lab__svg--ruler {
+  height: 110px;
+}
+.ss-lab__out {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ss-lab__dial {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+.ss-lab__pos {
+  padding: 4px 10px;
+  border: 2px solid #c7cfea;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ss-lab__pos[aria-checked='true'] {
+  border-color: #3b6cf6;
+  background: #e8efff;
+}

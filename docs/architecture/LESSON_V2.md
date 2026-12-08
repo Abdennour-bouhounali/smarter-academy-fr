@@ -242,7 +242,8 @@ more.
   de brevet », « Page de révision », « Résumé du chapitre » (each only where it exists), then « Ce que tu sauras faire ».
 - **The world is one step further, at `?monde=1`** (`lessons/lessonEntry.js` says it, for the home, the loading screen and
   the walks). Leaving the world (`exitTo`) comes back to this home, no longer to the catalogue. A teacher's preview
-  (`?apercu=eleve`) still opens the world directly.
+  (`?apercu=eleve`) still opens the world directly; a teacher or an admin at `?monde=…` is in the same preview
+  (`lessonEntry.js › teacherInWorld`, 2026-12-08: every stage of the map open, nothing written).
 - **The lesson's tools open WITH NO WORLD** (owner, 2026-11-26: « when the student enter one of this tools the world must
   not be loaded »): « Espace d'entraînement », « Fiche de connaissances » and « Mon labo » are on the home AND on the
   world's title screen (« they will exist in both »). From the home they are at `?outil=entrainement|fiche|labo`
@@ -326,7 +327,9 @@ walk names it. « Every rule is forged » prints ➖ (no forge in a flat world);
 6. its docs are updated and it is committed;
 7. **a 2D lesson game** (a flat world) answers « yes » to every line of the checklist of `GAME_WORLD.md` §0 — the
    answers written in its design page, with the stages that were looked at (owner, 2026-12-08: the prototype « Ligne
-   Express » is the level; each lesson keeps its own story, places and gestures, nothing of the prototype's part C);
+   Express » is the level; each lesson keeps its own story, places and gestures, nothing of the prototype's part C) —
+   among them, since 2026-12-08: the ride is pure play (no calculation on the road, A14), the ride, the stage start and
+   the parcel run are kit2d's — the prototype's exactly (A20) —, every graph is orthonormal and near-square (A19);
 8. it is published in the local base (« Bientôt » is never left — the publication steps below).
 
 NOT in the script yet: a weight budget per lesson; the content checks of `check:lessons` do not read a lesson's

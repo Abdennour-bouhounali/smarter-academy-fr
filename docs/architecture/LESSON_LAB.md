@@ -67,7 +67,7 @@ on the workbench (they remain the first lab's, §1–§7).
   `tools/TrigAtelier.jsx`): ONE atelier for the chapter « Trigonométrie » (`also`: its other lessons) — a right triangle
   set by its angle and its hypotenuse, read in five views (the names of the sides, the three quotients that stay when
   the triangle shrinks, a length, an angle, the whole triangle), ten situations. It is PLAINER than the others: no drawn
-  picture of the situation, no drag. The lessons of chapters 8 and 9 have no atelier.
+  picture of the situation, no drag. The lessons of chapter 8 have no atelier (chapter 9 has one since 2026-12-08, below).
   Since 2026-12-05 a twenty-first, `volume-atelier` « L’atelier des volumes » (`workbench/volumeAtelier.js`,
   `tools/VolumeAtelier.jsx`), for `volume-boule-et-assemblages`: a solid set by its radius and its height, read in four
   views (the ball beside its cylinder — V ÷ r³ never moves when the radius is doubled or tripled —, the exact value and
@@ -85,6 +85,24 @@ on the workbench (they remain the first lab's, §1–§7).
   ten, a measure converted towards the small unit or towards the big one; the litre named beside the dm³) —, twelve
   situations (a car, a cheetah, an ant, a tap, a pump, a leak, a tablecloth, a stamp, a sheet, an aquarium, a box). A
   volume offers four pairs of units only (it stops at 10⁶). Plain too: bars and a grid, no drag.
+  Since 2026-12-08 a twenty-fourth, `series-atelier` « L’atelier des séries » (`workbench/seriesAtelier.js`,
+  `tools/SeriesAtelier.jsx`, `tools/seriesPictures.jsx`), for `etendue-d-une-serie` (it serves the chapter's « Vers le
+  brevet »), at the level of « L’atelier des machines »: ONE series seen in three LINKED views at once — the raw values
+  (each TYPED: click, write, Entrée; « + une valeur », × to take one away; 2 to 12 values), a chart with one bar per
+  value DRAGGED up or down (↑ ↓ too; `data-lab-drag`), and the ordered line whose chips SLIDE into order as he changes
+  them (and on arrival); a value under the hand lights in all three. Four tabs choose the indicator drawn live: the
+  range (a bracket from min to max along the axis, min and max lit), the mean (its line; what goes above it is hatched,
+  what is missing below dashed; « ⚖ Tout au même niveau » levels the bars), the median (the middle value lit, or the two
+  middle ones and their half-sum), the three. The formula line says the definition with HIS numbers (the mean exact:
+  whole, a decimal, or a fraction and ≈). Modes « Une série », « Comparer » (two series on the SAME axes, side by side,
+  the more regular one named by its smaller range), « Mystère » (six riddles: five values with a given mean, median and
+  range; each check says whether HIS number is too small or too large — the world never shows a series; an answer per
+  riddle lives only in the test). Ten situations: « À moi », a week of temperatures in Lyon (vs Brest), a maths test
+  /20 (two groups with the same mean), minutes to school (an even count), tomato plants (with / without fertiliser),
+  two basketball teams, a TABLE of counts « frères et sœurs » (its cells typed, its bars of counts dragged, the
+  indicators read along the values), a pedometer's steps (thousands), a 100 m (decimals, an axis that does not start
+  at 0), nights of sleep (halves). The domain map of `tools.js` gained « Organisation et gestion de données,
+  fonctions » the same day (the function ateliers stood under « Autres outils » before). Not walked in a browser.
 - **The screen** (`Workbench.jsx`): a rail — « L’outil de la leçon » (open on arrival), « Utiles ici » (tagged as serving
   the lesson, or introduced earlier in its unit), « Sortis de l’armoire » (the last five taken out) —, the open tool on a
   large surface, and « Tout le labo »: every tool he has REACHED (`order.js › isReached`, the rule of §2), grouped by

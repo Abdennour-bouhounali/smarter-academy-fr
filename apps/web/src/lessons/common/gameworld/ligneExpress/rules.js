@@ -10,72 +10,20 @@ import { numbersOf } from '../vault/rules';
 export const SEGMENTS = ['check', 'borne', 'gps', 'convoi', 'crepe', 'depot', 'rush'];
 
 /**
- * May the map (« 🗺️ Le plan », `map.js`) open the stop of index `i`? (owner, 2026-12-07: « the teacher always could go
- * to any stage he wants … the student also could go to any stage he already did, not the one he did not do yet »).
- * `stage`: his save's index of the stop he is at; a teacher's preview and a finished evening open every stop.
+ * The generic helpers live in kit2d (`kit2d/num.js`, 2026-12-08): the map's rule `reachable` (read by `kit2d/map.js`, owner, 2026-12-07: « the
+ * teacher always could go to any stage he wants … the student also could go to any stage he already did »), `fr`,
+ * `typed`, `shuffle`, `de`, `pick`, `gatesOf`, `checkReport`. Re-exported here: the evening's code reads them as before.
  */
-export function reachable(i, stage, { preview = false, finished = false } = {}) {
-  return preview || finished || i <= stage;
-}
+import { checkReport, de, fr, gatesOf, pick, shuffle, typed } from '../kit2d/num';
 
-/** A number in French: a comma, a narrow space between thousands, at most `digits` decimals (trailing zeros dropped). */
-export function fr(n, digits = 2) {
-  if (!Number.isFinite(n)) return '—';
-  const r = Math.round(n * 10 ** digits) / 10 ** digits;
-  const [i, d] = Math.abs(r).toFixed(digits).split('.');
-  const int = i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  const dec = (d ?? '').replace(/0+$/, '');
-  return `${r < 0 ? '−' : ''}${int}${dec ? `,${dec}` : ''}`;
-}
+export { checkReport, de, fr, gatesOf, pick, shuffle, typed };
 /** Is `n` shown exactly by `fr(n, digits)`? (else the sentence says « ≈ ») */
 const exact = (n, digits = 2) => Math.abs(Math.round(n * 10 ** digits) - n * 10 ** digits) < 1e-9;
 const approx = (n) => `${exact(n) ? '' : '≈ '}${fr(n)}`;
 
-/** What he typed, as a number: « 1 500 », « 12,5 », « 12.5 »; null when it is not a number. */
-export function typed(s) {
-  const t = String(s ?? '')
-    .replace(/[\s  ]/g, '')
-    .replace(',', '.');
-  if (!/^-?\d+(\.\d+)?$/.test(t)) return null;
-  return Number(t);
-}
-
-/** The same list in another order (`rand` in [0, 1)). */
-export function shuffle(list, rand = Math.random) {
-  const out = [...list];
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rand() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-/** One of the list, never `not` when there is another. */
-/** « de Kenji », « d’Inès »: the elision before a name that starts with a vowel. */
-export const de = (name) => (/^[aeiouyéèêîôh]/i.test(name) ? `d’${name}` : `de ${name}`);
-
-export function pick(list, rand = Math.random, not = undefined) {
-  const pool = list.length > 1 ? list.filter((v) => v !== not) : list;
-  return pool[Math.floor(rand() * pool.length)];
-}
-
 // ───────────────────────── 0. the check-up ─────────────────────────
 
-/** A question of the check-up as three gates, dealt in a new order each time (owner, 2026-12-02: choices shuffled). */
-export function gatesOf(question, rand = Math.random) {
-  return shuffle(
-    [{ text: question.right, right: true }, ...question.wrong.map(([text, why]) => ({ text, right: false, why }))],
-    rand,
-  );
-}
-/** The end of the check-up: how many right, and the topics to revise (each once, in the order met). */
-export function checkReport(questions, answers) {
-  const right = answers.filter(Boolean).length;
-  const missed = [];
-  questions.forEach((q, i) => {
-    if (!answers[i] && !missed.includes(q.topic)) missed.push(q.topic);
-  });
-  return { right, total: questions.length, missed };
-}
+// (`gatesOf` and `checkReport`: kit2d, above)
 
 // ───────────────────────── 1. the charging station ─────────────────────────
 
@@ -234,12 +182,6 @@ export const MAX_LADLES = 40;
 export const evidenceOf = (key, expected, value) => numbersOf(key, [expected])([value]);
 
 /**
- * The stars of the rush: right answers out of `total` — at least one for an evening finished (owner, 2026-12-07,
- * decision 6: the score only goes up, the end card never shows three empty stars).
- */
-export const rushStars = (right, total) => (right >= total - 1 ? 3 : right >= Math.ceil(total * 0.6) ? 2 : 1);
-
-/**
  * What a right answer of the rush earns (owner, 2026-12-07, decision 6: no combo reset). The multiplier grows with
  * every right answer of the round — one step every two — and never comes down after a miss; a right answer just after
  * a miss is a « Rebond » (+50). `rights`: the right answers so far, this one included.
@@ -247,32 +189,6 @@ export const rushStars = (right, total) => (right >= total - 1 ? 3 : right >= Ma
 export function rushGain(rights, rebound) {
   const mult = Math.min(4, 1 + Math.floor((rights - 1) / 2));
   return { mult, points: 100 * mult + (rebound ? 50 : 0) };
-}
-
-// ───────────────────────── the rides: bare calculations ─────────────────────────
-
-/**
- * A bare calculation of the road (owner, 2026-12-07, decision 1: at most two per ride, no figure, no letter), dealt
- * from its spec `[op, a, list]`: `['×', 4, [12, 15]]` → 4 × 12; `['÷', 40, [480, 520]]` → 480 ÷ 40 (the list holds
- * multiples of `a`).
- */
-export function calcOf([op, a, list], rand = Math.random, not = undefined) {
-  const n = pick(list, rand, not);
-  if (op === '÷') return { op, a, n, tex: `${n} \\div ${a}`, r: n / a };
-  return { op, a, n, tex: `${a} \\times ${n}`, r: a * n };
-}
-/** His result of a calculation of the road: what HIS number is, never the right one. */
-export function calcVerdict(c, v) {
-  if (v === null) return { ok: false, msg: 'Tape ton résultat au clavier.' };
-  if (v === c.r) return { ok: true };
-  if (c.op === '÷')
-    return {
-      ok: false,
-      msg: `Vérifie en multipliant : $${fr(v)} \\times ${c.a} = ${fr(v * c.a)}$, pas $${fr(c.n)}$.`,
-    };
-  if (!Number.isInteger(v) || v % c.a !== 0)
-    return { ok: false, msg: `$${c.a} \\times ${c.n}$ est un multiple de ${c.a} : ${fr(v)} n’en est pas un.` };
-  return { ok: false, msg: `$${fr(v)} = ${c.a} \\times ${fr(v / c.a)}$ : ce n’est pas $${c.a} \\times ${c.n}$.` };
 }
 
 /**

@@ -15,7 +15,7 @@
  * Then, unchanged in what they ask: the formula of the charger's screen tested on HIS tickets (f(x) = 4x + 4 is refused
  * by his own rows), a prediction (the pack charges up to HIS %, the clock says when), the brevet copy, the window.
  */
-import { rider, zeroBody } from '../art';
+import { rider, zeroBody } from '../../kit2d/rideArt';
 import * as R from '../rules';
 import { enterPlace, placeShell, skyOf, townOf } from './shell';
 

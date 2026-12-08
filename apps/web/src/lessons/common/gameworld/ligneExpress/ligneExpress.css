@@ -30,58 +30,8 @@
   width: 100%;
   height: 100%;
 }
-.lx-win {
-  opacity: 0.95;
-}
-.lx-win--f {
-  animation: lx-flicker 7s infinite;
-}
-@keyframes lx-flicker {
-  0%,
-  100% {
-    opacity: 0.95;
-  }
-  50% {
-    opacity: 0.55;
-  }
-}
-.lx-halo {
-  animation: lx-halo 3s ease-in-out infinite;
-}
-@keyframes lx-halo {
-  50% {
-    opacity: 0.4;
-  }
-}
-.lx-eye {
-  animation: lx-blink 4.5s infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes lx-blink {
-  0%,
-  94%,
-  100% {
-    transform: scaleY(1);
-  }
-  97% {
-    transform: scaleY(0.1);
-  }
-}
-[data-lx-thing].is-taken {
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-[data-lx-thing].is-hit {
-  opacity: 0.35;
-}
-[data-lx-foe].is-taken {
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-[data-lx-foe].is-hit {
-  opacity: 0.35;
-}
+/* the city's and the bike's art (windows, halos, eyes, the evening, Zéro's faces, the cargo, fireworks): kit2d/city.css;
+   the ride between stages, its stage-start animation and their effects: kit2d/rideCss.js (one source, 2026-12-08) */
 
 /* ── the bar on top ── */
 .lx-top {
@@ -212,6 +162,12 @@
   border: 4px solid #19a3a8;
   box-shadow: 0 6px 16px rgba(22, 32, 61, 0.15);
   transition: transform 0.15s;
+}
+/* kit2d wraps a stop's words in one label (2026-12-08): stacked as before, Ligne Express's look unchanged */
+.lx-map__label {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
 }
 .lx-map__stop b {
   font-size: 15px;
@@ -537,30 +493,6 @@
 [data-lx-scene='convoi'] .lx-rider,
 [data-lx-scene='crepe'] .lx-rider {
   display: none;
-}
-.lx-arrive {
-  position: absolute;
-  right: 120px;
-  top: 250px;
-  padding: 14px 26px;
-  border-radius: 20px;
-  background: #3b6cf6;
-  color: #fff;
-  font-size: 30px;
-  font-weight: 900;
-  box-shadow: 0 10px 0 #2a50c8;
-  animation: lx-arrive 1.4s ease-out both;
-}
-.lx-arrive span {
-  margin-right: 10px;
-}
-@keyframes lx-arrive {
-  from {
-    transform: translateX(600px);
-  }
-  to {
-    transform: none;
-  }
 }
 
 /* ── the stage: cards and places ── */
@@ -1753,68 +1685,6 @@
   z-index: 45;
   pointer-events: none;
 }
-.lx-spark {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  animation: lx-spark 0.85s ease-out forwards;
-}
-.lx-spark.is-bad {
-  border-radius: 50%;
-}
-@keyframes lx-spark {
-  to {
-    transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(0.4);
-    opacity: 0;
-  }
-}
-.lx-word {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  font-size: 34px;
-  font-weight: 900;
-  color: #2fbf71;
-  text-shadow:
-    0 3px 0 #fff,
-    0 6px 16px rgba(22, 32, 61, 0.2);
-  white-space: nowrap;
-  animation: lx-word 1.1s ease-out forwards;
-}
-.lx-word.is-bad {
-  color: #e0607e;
-}
-@keyframes lx-word {
-  0% {
-    transform: translate(-50%, -30%) scale(0.5);
-    opacity: 0;
-  }
-  20% {
-    transform: translate(-50%, -60%) scale(1.15);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -160%) scale(1);
-    opacity: 0;
-  }
-}
-.lx-shake {
-  animation: lx-shake 0.4s;
-}
-@keyframes lx-shake {
-  20% {
-    translate: -8px 0;
-  }
-  40% {
-    translate: 7px 0;
-  }
-  60% {
-    translate: -5px 0;
-  }
-  80% {
-    translate: 3px 0;
-  }
-}
 @keyframes lx-pop {
   40% {
     transform: scale(1.18);
@@ -1875,179 +1745,6 @@
   color: #3b6cf6;
 }
 
-.lx-speed {
-  position: absolute;
-  z-index: 26;
-  left: 16px;
-  top: 68px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border-radius: 22px;
-  background: rgba(22, 32, 61, 0.88);
-  box-shadow: 0 12px 30px rgba(22, 32, 61, 0.25);
-  transition: opacity 0.3s;
-}
-.lx-frame:not(.has-lanes) .lx-speed,
-[data-lx-scene='intro'] .lx-speed {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.lx-speed__btn {
-  width: 46px;
-  height: 46px;
-  border: 0;
-  border-radius: 14px;
-  background: #2c3a6b;
-  color: #fff;
-  font-size: 20px;
-  cursor: pointer;
-  box-shadow: 0 4px 0 #0d1530;
-}
-.lx-speed__btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #0d1530;
-}
-.lx-speed__btn[data-lx-faster] {
-  background: linear-gradient(#ff9a5c, #ff7a59);
-}
-.lx-speed__dial {
-  position: relative;
-  width: 104px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-}
-.lx-speed__dial svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.lx-speed__arc {
-  fill: none;
-  stroke: #3a4777;
-  stroke-width: 8;
-  stroke-linecap: round;
-}
-.lx-speed__fill {
-  fill: none;
-  stroke: #6ff0ff;
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-dasharray: 0 100;
-  transition: stroke 0.3s;
-}
-[data-lx-gear='2'] .lx-speed__fill,
-[data-lx-gear='3'] .lx-speed__fill {
-  stroke: #ffd25e;
-}
-[data-lx-gear='4'] .lx-speed__fill {
-  stroke: #ff7a59;
-}
-.lx-speed__dial b {
-  margin-top: 14px;
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-}
-.lx-speed__dial small {
-  position: absolute;
-  bottom: -2px;
-  font-size: 12px;
-  font-weight: 800;
-  color: #9fb0d8;
-}
-.lx-speed__dial i {
-  position: absolute;
-  top: -4px;
-  right: -6px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: #ffd25e;
-  color: #16203d;
-  font-style: normal;
-  font-size: 13px;
-  font-weight: 900;
-}
-.lx-streaks {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-.lx-frame.has-lanes:not([data-lx-gear='0']) .lx-streaks {
-  opacity: 0.8;
-}
-.lx-streaks i {
-  position: absolute;
-  left: 100%;
-  width: 160px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, transparent, #fff);
-  animation: lx-streak 0.7s linear infinite;
-}
-[data-lx-gear='3'] .lx-streaks i,
-[data-lx-gear='4'] .lx-streaks i {
-  animation-duration: 0.42s;
-  background: linear-gradient(90deg, transparent, #ffe9a8);
-}
-@keyframes lx-streak {
-  to {
-    transform: translateX(calc(-1 * var(--fw, 1366px) - 200px));
-  }
-}
-.lx-trail {
-  fill: #ffd25e;
-  animation: lx-trail 0.5s ease-out forwards;
-}
-@keyframes lx-trail {
-  to {
-    transform: translateX(-60px);
-    opacity: 0;
-  }
-}
-.lx-trip {
-  position: absolute;
-  left: 50%;
-  top: 146px;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  font-size: 20px;
-  pointer-events: none;
-}
-.lx-trip__bar {
-  position: relative;
-  width: 420px;
-  height: 10px;
-  border-radius: 6px;
-  background: #dfe6ff;
-}
-.lx-trip__bar i {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  border-radius: 6px;
-  background: linear-gradient(90deg, #19a3a8, #3b6cf6);
-}
-.lx-trip__bar b {
-  position: absolute;
-  top: -14px;
-  transform: translateX(-50%) scaleX(-1);
-  font-size: 22px;
-}
 [data-lx-scene='rush'] .lx-combo {
   left: auto;
   right: 20px;
@@ -2484,21 +2181,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lx-win,
-  .lx-halo,
-  .lx-eye,
   .lx-origin {
     animation: none;
   }
 }
 
 /* ── the two tests: a platform run, then three parcels on balloons (owner, 2026-12-06: no clock, no speed) ── */
-.lx-gates {
-  position: absolute;
-  inset: 0;
-  z-index: 7;
-  pointer-events: none;
-}
 .lx-card__calm {
   display: inline-block;
   padding: 6px 14px;
@@ -2517,160 +2205,6 @@
 .lx-frame.is-end .lx-say:not(.in-slot) {
   top: auto;
   bottom: 40px;
-}
-.lx-run-help {
-  position: absolute;
-  left: 50%;
-  bottom: 6px;
-  transform: translateX(-50%);
-  margin: 0;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  font-size: 13px;
-  font-weight: 800;
-  color: #3a4466;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.lx-run-help kbd {
-  display: inline-block;
-  min-width: 22px;
-  padding: 0 6px;
-  margin: 0 2px;
-  border-radius: 6px;
-  border: 2px solid #c7cfea;
-  border-bottom-width: 3px;
-  background: #fff;
-  font-family: inherit;
-  font-size: 12px;
-}
-/* the test's parcels fly in from the right and travel with him (owner, 2026-12-07): `translate`, set by the engine
-   each frame, carries them along; `transform` is left to the float, the send-off and the fall */
-.lx-parcel {
-  position: absolute;
-  top: 196px;
-  width: 250px;
-  height: 248px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-family: inherit;
-  color: #16203d;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  pointer-events: auto;
-  cursor: pointer;
-}
-.lx-parcel.is-ready {
-  animation: lx-float 2.6s ease-in-out infinite;
-}
-.lx-parcel:nth-child(2).is-ready {
-  animation-delay: -0.9s;
-}
-.lx-parcel:nth-child(3).is-ready {
-  animation-delay: -1.7s;
-}
-@keyframes lx-float {
-  50% {
-    transform: translateY(-6px);
-  }
-}
-.lx-parcel.is-gone {
-  transform: translateY(-560px);
-  transition: transform 0.5s ease-in;
-  animation: none;
-}
-.lx-parcel__balloon {
-  width: 70px;
-  height: 104px;
-  flex: none;
-}
-.lx-parcel__box {
-  position: relative;
-  width: 100%;
-  min-height: 70px;
-  display: grid;
-  place-items: center;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: linear-gradient(#f3d3a8, #e9c08f);
-  border: 3px solid #16203d;
-  box-shadow: 0 6px 0 #b98d5c;
-  font-size: 20px;
-  font-weight: 900;
-  line-height: 1.15;
-  text-align: center;
-}
-.lx-parcel__box::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 10px;
-  transform: translateX(-50%);
-  background: rgba(22, 32, 61, 0.12);
-}
-.lx-parcel__t {
-  position: relative;
-  padding: 3px 8px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.9);
-}
-.lx-parcel__k {
-  position: absolute;
-  left: -12px;
-  top: -12px;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #16203d;
-  color: #ffd25e;
-  font-size: 15px;
-}
-.lx-parcel:hover .lx-parcel__box {
-  border-color: #3b6cf6;
-}
-.lx-parcel.is-caught {
-  animation: none;
-}
-.lx-parcel.is-right .lx-parcel__box {
-  background: #dfffe9;
-  border-color: #2fbf71;
-  box-shadow:
-    0 6px 0 #1f9a59,
-    0 0 26px rgba(47, 191, 113, 0.6);
-  animation: lx-pop 0.4s;
-}
-.lx-parcel.is-wrong .lx-parcel__box {
-  background: #ffe6ee;
-  border-color: #e0607e;
-  box-shadow: 0 6px 0 #b8405d;
-}
-.lx-parcel.is-wrong .lx-parcel__balloon {
-  opacity: 0.4;
-}
-/* a wrong parcel: its balloon pops, it falls and stays behind on the road */
-.lx-parcel.is-dropped {
-  animation: none;
-  transform: translateY(540px) rotate(16deg);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform 1.1s cubic-bezier(0.55, 0, 0.9, 0.55),
-    opacity 1.1s ease-in;
-}
-.lx-parcel.is-dropped .lx-parcel__balloon {
-  opacity: 0;
-  transform: scale(1.6);
-  transition:
-    opacity 0.18s,
-    transform 0.18s;
 }
 
 /* ── the owner's eight decisions (2026-12-07): the bike's look, the music, the pause, the « aidée » note, the road's
@@ -2804,188 +2338,10 @@
   opacity: 1;
   transform: translate(-50%, 0);
 }
-/* decision 1: a red light on the ride, one bare calculation he types */
-.lx-calc {
-  left: 50%;
-  top: 196px;
-  width: 600px;
-  transform: translateX(-50%);
-  z-index: 8;
-}
-.lx-card .lx-calc__q {
-  margin: 10px 0 16px;
-  font-size: 40px;
-  font-weight: 900;
-  color: #16203d;
-}
-.lx-calc .lx-btn {
-  white-space: nowrap;
-}
-.lx-calc .lx-row {
-  align-items: center;
-  gap: 12px;
-}
-/* at the red light the bike stands still: no speed streaks */
-.lx-frame.has-calc .lx-streaks {
-  display: none;
-}
 
 /* ══ « THE EVENING PASSES » and the game's feel (2026-12-07, GAME_WORLD.md « Ligne Express ») ══ */
-/* the hour: the sky, the skylines, the kerbs, the clouds and the stars turn together (`engine.js › eve`) */
-.lx-world stop {
-  transition: stop-color var(--eve-t, 2.5s) ease-in-out;
-}
-.lx-eve-fade {
-  transition:
-    fill var(--eve-t, 2.5s) ease-in-out,
-    opacity var(--eve-t, 2.5s) ease-in-out;
-}
-.lx-orb {
-  transition: transform var(--eve-t, 2.5s) ease-in-out;
-}
-[data-lx-sun-disc] {
-  transition: fill var(--eve-t, 2.5s) ease-in-out;
-}
-/* a window lights up at its own hour */
-.lx-frame:not(.eve-1) .lx-win--1,
-.lx-frame:not(.eve-2) .lx-win--2,
-.lx-frame:not(.eve-3) .lx-win--3,
-.lx-frame:not(.eve-4) .lx-win--4,
-.lx-frame:not(.eve-5) .lx-win--5 {
-  opacity: 0;
-  animation: none;
-}
-.lx-star:nth-child(3n) {
-  animation: lx-twinkle 3.2s ease-in-out infinite;
-}
-@keyframes lx-twinkle {
-  50% {
-    opacity: 0.25;
-  }
-}
-.lx-clouds {
-  fill: #fff;
-  opacity: 0.8;
-}
-.lx-cloud {
-  animation: lx-drift linear infinite;
-}
-@keyframes lx-drift {
-  from {
-    transform: translateX(calc(var(--fw, 1366px) + 160px));
-  }
-  to {
-    transform: translateX(-220px);
-  }
-}
-.lx-birds {
-  transition: opacity 3s;
-}
-.eve-3 .lx-birds {
-  opacity: 0;
-}
-.lx-flock {
-  animation: lx-flock 31s linear infinite;
-}
-@keyframes lx-flock {
-  from {
-    transform: translate(-140px, 250px);
-  }
-  55%,
-  to {
-    transform: translate(calc(var(--fw, 1366px) + 140px), 130px);
-  }
-}
-.lx-walker {
-  animation: lx-walk 0.55s ease-in-out infinite alternate;
-}
-@keyframes lx-walk {
-  to {
-    transform: translateY(-2.5px);
-  }
-}
-.lx-land__sign {
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  fill: #fff;
-}
-.lx-land__small {
-  font-size: 15px;
-  font-weight: 900;
-  fill: #16203d;
-}
-.lx-land__ping circle {
-  animation: lx-ping 1.6s ease-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes lx-ping {
-  from {
-    transform: scale(0.4);
-    opacity: 1;
-  }
-  to {
-    transform: scale(1.5);
-    opacity: 0;
-  }
-}
+/* what he meets on the road (the bolts' bob, the boost pads): kit2d/rideCss.js */
 
-/* what he meets on the road */
-.lx-coin {
-  animation: lx-coin 0.9s ease-in-out infinite alternate;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes lx-coin {
-  to {
-    transform: translateY(-5px) scale(1.07);
-  }
-}
-[data-lx-thing].is-air .lx-coin circle {
-  fill: #fff0a0;
-}
-[data-lx-thing].is-knocked {
-  opacity: 0;
-  transition: opacity 0.35s;
-}
-[data-lx-thing].is-used {
-  opacity: 0.45;
-}
-.lx-pad path {
-  animation: lx-pad 0.5s linear infinite;
-}
-@keyframes lx-pad {
-  50% {
-    opacity: 0.35;
-  }
-}
-
-/* his body: dust, the faces of Zéro, the cargo */
-.lx-dust {
-  fill: #fff;
-  opacity: 0.85;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: lx-dust 0.5s ease-out forwards;
-}
-@keyframes lx-dust {
-  to {
-    transform: translate(var(--dx, 0), -16px) scale(1.9);
-    opacity: 0;
-  }
-}
-.lx-face {
-  display: none;
-}
-.lx-zero.is-happy .lx-eye,
-.lx-zero.is-oops .lx-eye {
-  display: none;
-}
-.lx-zero.is-happy .lx-face--happy,
-.lx-zero.is-oops .lx-face--oops {
-  display: inline;
-}
 /* a Zéro on his feet hops when it goes well, shakes his head when it does not (on the bike, the bike moves) */
 .lx-place .lx-zero.is-happy {
   animation: lx-hop 0.5s ease-out 2;
@@ -3006,37 +2362,7 @@
     transform: translateX(4px);
   }
 }
-.lx-cargo {
-  animation: lx-cargo 0.35s ease-out;
-  transform-box: fill-box;
-  transform-origin: center bottom;
-}
-.lx-cargo:not(:last-child) {
-  animation: none;
-}
-@keyframes lx-cargo {
-  from {
-    transform: translateY(-22px) scale(0.6);
-    opacity: 0;
-  }
-}
 
-/* effects: a pickup flies to the counter, paper rains, the iris, a badge */
-.lx-fly {
-  position: absolute;
-  font-size: 24px;
-  font-style: normal;
-  line-height: 1;
-  transform: translate(-50%, -50%);
-  animation: lx-fly 0.6s cubic-bezier(0.5, -0.2, 0.8, 0.7) forwards;
-}
-@keyframes lx-fly {
-  to {
-    translate: var(--tx) var(--ty);
-    scale: 0.55;
-    opacity: 0.5;
-  }
-}
 .lx-confetti {
   position: absolute;
   top: -24px;
@@ -3048,51 +2374,6 @@
 @keyframes lx-confetti {
   to {
     transform: translate(var(--sway, 0), 830px) rotate(760deg);
-  }
-}
-@property --ir {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 1800px;
-}
-.lx-iris {
-  position: absolute;
-  inset: 0;
-  z-index: 39;
-  display: none;
-  background: #3b6cf6;
-  -webkit-mask: radial-gradient(
-    circle at var(--ix, 50%) var(--iy, 50%),
-    transparent var(--ir),
-    #000 calc(var(--ir) + 2px)
-  );
-  mask: radial-gradient(circle at var(--ix, 50%) var(--iy, 50%), transparent var(--ir), #000 calc(var(--ir) + 2px));
-}
-.lx-iris.is-on {
-  display: block;
-}
-.lx-iris.is-close {
-  animation: lx-iris-close 0.44s ease-in forwards;
-}
-.lx-iris.is-open {
-  animation: lx-iris-open 0.55s ease-out forwards;
-  /* the place is already his while the iris opens on it */
-  pointer-events: none;
-}
-@keyframes lx-iris-close {
-  from {
-    --ir: 1800px;
-  }
-  to {
-    --ir: 0px;
-  }
-}
-@keyframes lx-iris-open {
-  from {
-    --ir: 0px;
-  }
-  to {
-    --ir: 1800px;
   }
 }
 .lx-badge-pop {
@@ -3150,62 +2431,6 @@
     transform: translate(-50%, 60px) scale(0.9);
     opacity: 0;
   }
-}
-
-/* the turbo: its meter under the speed dial, the road when it fires */
-.lx-turbo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + 6px);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 24px;
-  padding: 0 12px;
-  border-radius: 12px;
-  background: rgba(22, 32, 61, 0.88);
-  color: #ffd25e;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-.lx-turbo span {
-  flex: 1;
-  height: 8px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.2);
-  overflow: hidden;
-}
-.lx-turbo i {
-  display: block;
-  width: 0;
-  height: 100%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #f2b84b, #e86fa3);
-  transition: width 0.2s;
-}
-.lx-frame.is-turbo .lx-turbo i {
-  background: linear-gradient(90deg, #6ff0ff, #7a6ff0);
-  transition: none;
-}
-.lx-frame.is-turbo .lx-turbo b {
-  animation: lx-pad 0.3s linear infinite;
-}
-.lx-frame.is-turbo.has-lanes .lx-streaks {
-  opacity: 1;
-}
-.lx-frame.is-turbo .lx-streaks i {
-  animation-duration: 0.3s;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, #b9f6ff);
-}
-.lx-arrive small {
-  display: block;
-  margin-top: 2px;
-  font-size: 15px;
-  font-weight: 800;
-  opacity: 0.92;
 }
 
 /* an order delivered: its slip over the place, the round's book */
@@ -3329,24 +2554,6 @@
 }
 .lx-badges .is-on small {
   color: #6b4a08;
-}
-.lx-firework {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: lx-firework 1.2s ease-out forwards;
-}
-@keyframes lx-firework {
-  from {
-    transform: scale(0.1);
-    opacity: 1;
-  }
-  60% {
-    opacity: 1;
-  }
-  to {
-    transform: scale(1.5);
-    opacity: 0;
-  }
 }
 
 /* a place stands in the same evening as the road: its town runs to both edges */
@@ -4563,19 +3770,20 @@
   }
 }
 
-/* ── the dock is the place's CONSOLE (owner, 2026-12-08: « the ui ux of the questions … and the button need to be
-   enhanced and feel more integrated on the manipulation, design color are not good »): one dark case — the material
-   of the GPS, of the scale's display, of the relay's strip — holds the question, its screen and its button; the
-   action takes the yellow of the handles he drags in the scenes. ── */
+/* ── the console (owner, 2026-12-08: « use light color like the world not dark one », said for all lessons; his rule since
+   2026-11-28: no navy glass): a LIGHT case in the world's colours — a cream card, a soft border and shadow, dark ink, a
+   white field with a blue focus ring; the action keeps the yellow of the handles he drags in the scenes. Its layout is
+   the one of 2026-12-08 (« the questions … and the button need to be enhanced and feel more integrated »). ── */
 .lx-dock {
   position: relative;
   gap: 10px;
   padding: 16px 14px 14px;
   border-radius: 24px;
-  background: #16203d;
+  background: #fffdf6;
   box-shadow:
-    0 14px 30px rgba(22, 32, 61, 0.22),
-    inset 0 0 0 3px #2a3763;
+    0 14px 30px rgba(22, 32, 61, 0.12),
+    inset 0 0 0 2px #d6dcef;
+  color: #16203d;
 }
 .lx-dock::before {
   content: '';
@@ -4586,7 +3794,7 @@
   height: 4px;
   margin-left: -27px;
   border-radius: 2px;
-  background: #3a4a80;
+  background: #d6dcef;
 }
 .lx-dock .lx-field {
   gap: 10px 12px;
@@ -4594,41 +3802,42 @@
   border: 0;
   background: none;
   box-shadow: none;
-  color: #fff;
+  color: #16203d;
 }
 .lx-dock .lx-field__label,
 .lx-dock .lx-field__unit {
-  color: #fff;
+  color: #16203d;
 }
 .lx-dock .lx-field input {
   width: 132px;
   padding: 9px 10px;
-  border: 3px solid #6ff0ff;
+  border: 3px solid #3b6cf6;
   border-radius: 14px;
-  background: #f6f8ff;
+  background: #fff;
   font-size: 28px;
-  caret-color: #16203d;
-  box-shadow: inset 0 3px 0 rgba(22, 32, 61, 0.08);
+  caret-color: #3b6cf6;
+  box-shadow: inset 0 3px 0 rgba(22, 32, 61, 0.06);
 }
 .lx-dock .lx-field input:focus {
   box-shadow:
-    inset 0 3px 0 rgba(22, 32, 61, 0.08),
-    0 0 0 5px rgba(111, 240, 255, 0.28);
+    inset 0 3px 0 rgba(22, 32, 61, 0.06),
+    0 0 0 5px rgba(59, 108, 246, 0.25);
 }
 .lx-dock .lx-field input:disabled {
-  background: #c9d2ee;
-  border-color: #5b6a9c;
+  background: #eef1f8;
+  border-color: #b9c3dd;
 }
+/* the hint at WCAG AA on the cream case: #4a5578 on #fffdf6 ≈ 7.3 : 1 */
 .lx-dock .lx-field__hint {
-  color: #6ff0ff;
+  color: #4a5578;
 }
 .lx-dock .lx-btn {
-  color: #fff;
-  background: #2f3d6e;
-  box-shadow: 0 5px 0 #0c1430;
+  color: #16203d;
+  background: #eef2fb;
+  box-shadow: 0 5px 0 #c3cbe6;
 }
 .lx-dock .lx-btn:active {
-  box-shadow: 0 1px 0 #0c1430;
+  box-shadow: 0 1px 0 #c3cbe6;
 }
 .lx-dock .lx-btn--go {
   color: #16203d;
@@ -4641,21 +3850,23 @@
 .lx-dock .lx-reason,
 .lx-dock .lx-tile {
   border: 0;
-  background: #f6f8ff;
-  box-shadow: 0 4px 0 #0c1430;
+  background: #fff;
+  box-shadow:
+    0 4px 0 #c3cbe6,
+    0 0 0 2px #d6dcef;
 }
 .lx-dock .lx-reason:hover:not(:disabled),
 .lx-dock .lx-tile:hover:not(:disabled) {
   background: #fff;
   box-shadow:
-    0 4px 0 #0c1430,
-    0 0 0 3px #6ff0ff;
+    0 4px 0 #c3cbe6,
+    0 0 0 3px #3b6cf6;
 }
 .lx-dock .lx-reason.is-right,
 .lx-dock .lx-tile.is-right {
   background: #dfffe9;
   box-shadow:
-    0 4px 0 #0c1430,
+    0 4px 0 #c3cbe6,
     0 0 0 3px #2fbf71;
 }
 .lx-dock .lx-reason.is-wrong,
@@ -4669,7 +3880,7 @@
   box-shadow: none;
 }
 .lx-dock .lx-estimate p {
-  color: #fff;
+  color: #16203d;
 }
 
 /* ── the crêperie's graph answers each gesture (owner, 2026-12-08) ── */

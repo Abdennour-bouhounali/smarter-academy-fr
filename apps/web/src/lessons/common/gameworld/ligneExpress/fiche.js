@@ -5,93 +5,14 @@
  * the method, the trap, the brevet question with its model answer (hidden until he asks: he tries first), and a LIVE
  * LAB where he changes the numbers himself (`lab.kind`: machine, line, ratio, situations). A window he has not lived
  * yet stays locked. `openFiche(modal, o)` → { dispose }.
+ * Since 2026-12-08 the window's frame is kit2d's (`kit2d/fiche.js`), drawn with this world's prefix `lx`; the four LIVE
+ * LABS below (`lab.kind`: machine, line, ratio, situations) are this lesson's chapter's, and stay here.
  */
+import { openFiche as kitFiche } from '../kit2d/fiche';
 import { fr } from './rules';
 
 export function openFiche(modal, o) {
-  const { windows, open, start, fresh, tex, el, on, close, sfx } = o;
-  // Zéro's voice (engine): the idea is read when a window shows; ▶ on each block reads it (`win-<key>-<part>`)
-  const voiced = o.voiced ?? (() => false);
-  // the engine paints each ▶ (⏸ while its block is read, a glow on the next one) by `data-lx-play-id`; a block's text
-  // carries `data-lx-read`, so its words light up as Zéro says them (owner, 2026-12-07)
-  const playBtn = (key, part) =>
-    voiced(`win-${key}-${part}`)
-      ? `<button class="lx-play" tabindex="-1" data-lx-play="${part}" data-lx-play-id="win-${key}-${part}" title="Écouter">▶</button>`
-      : '';
-  const read = (key, part) => `data-lx-read="win-${key}-${part}"`;
-  const keys = Object.keys(windows);
-  const card = el(`<div class="lx-fiche" data-lx-fiche-card>
-    <header class="lx-fiche__head">
-      <div class="lx-fiche__tag">📘 ${fresh ? 'Ce que tu viens de découvrir' : 'La fiche de la leçon'}</div>
-      <nav class="lx-fiche__tabs">${keys
-        .map((k) => {
-          const w = windows[k];
-          const lock = !open.includes(k);
-          return `<button data-lx-tab="${k}" class="${lock ? 'is-locked' : ''}">${lock ? '🔒' : w.icon}<span>${tex(w.title)}</span></button>`;
-        })
-        .join('')}</nav>
-      <button class="lx-icon" data-lx-fiche-close title="Fermer (Échap)">✕</button>
-    </header>
-    <div class="lx-fiche__body" data-lx-fiche-body></div>
-    <footer class="lx-fiche__foot"></footer>
-  </div>`);
-  modal.appendChild(card);
-  const body = card.querySelector('[data-lx-fiche-body]');
-  const foot = card.querySelector('.lx-fiche__foot');
-  const done = el(
-    fresh
-      ? '<button class="lx-btn lx-btn--go" data-lx-btn="understood">J’ai compris ▶</button>'
-      : '<button class="lx-btn" data-lx-btn="fiche-close">Retour au jeu ▶</button>',
-  );
-  done.onclick = () => {
-    sfx.tap();
-    close();
-  };
-  foot.appendChild(done);
-  card.querySelector('[data-lx-fiche-close]').onclick = () => close();
-  card.querySelectorAll('[data-lx-tab]').forEach((b) => {
-    b.onclick = () => {
-      sfx.tap();
-      show(b.dataset.lxTab);
-    };
-  });
-
-  function show(key) {
-    card.querySelectorAll('[data-lx-tab]').forEach((b) => b.classList.toggle('is-on', b.dataset.lxTab === key));
-    const w = windows[key];
-    if (!open.includes(key)) {
-      body.innerHTML = `<div class="lx-fiche__locked" data-lx-window="${key}"><b>🔒</b><h2>${tex(w.title)}</h2>
-        <p>Cette fenêtre s’ouvrira quand tu l’auras vécue, plus loin dans la soirée.</p></div>`;
-      o.hush?.();
-      return;
-    }
-    // the exam's ▶ waits inside the model copy: its reading says the answer, and he tries first
-    body.innerHTML = `<div class="lx-fiche__text" data-lx-window="${key}">
-        <h2><span>${w.icon}</span>${tex(w.title)}</h2>
-        <p class="lx-fiche__idea">${playBtn(key, 'idea')}<span ${read(key, 'idea')}>${tex(w.idea)}</span></p>
-        <div class="lx-fiche__formula">${tex(`$${w.formula}$`)}</div>
-        <div class="lx-fiche__methodbox">${playBtn(key, 'method')}<ol class="lx-fiche__method" ${read(key, 'method')}>${w.method.map((m) => `<li>${tex(m)}</li>`).join('')}</ol></div>
-        <p class="lx-fiche__trap"><b>⚠️ Le piège</b>${playBtn(key, 'trap')} <span ${read(key, 'trap')}>${tex(w.trap)}</span></p>
-        <div class="lx-fiche__exam" ${read(key, 'exam')}><b>📝 Au brevet</b><p>${tex(w.exam.ask)}</p>
-          <button class="lx-link" data-lx-model>Voir la copie modèle</button>
-          <div class="lx-fiche__answer" data-lx-answer hidden>${playBtn(key, 'exam')}${w.exam.answer.map((l) => `<p>${tex(l)}</p>`).join('')}</div></div>
-      </div>
-      <div class="lx-fiche__lab" data-lx-lab></div>`;
-    const reveal = body.querySelector('[data-lx-model]');
-    reveal.onclick = () => {
-      sfx.tap();
-      body.querySelector('[data-lx-answer]').hidden = false;
-      reveal.remove();
-      o.paint?.();
-    };
-    body.querySelectorAll('[data-lx-play]').forEach((b) => {
-      on(b, 'mousedown', (e) => e.preventDefault());
-      on(b, 'click', () => o.speak?.(`win-${key}-${b.dataset.lxPlay}`));
-    });
-    lab(body.querySelector('[data-lx-lab]'), w.lab);
-    o.paint?.();
-    if (voiced(`win-${key}-idea`)) o.speak?.(`win-${key}-idea`, true);
-  }
+  const { tex, el, on, sfx } = o;
 
   // ───────────────────────── the live labs: he changes the numbers ─────────────────────────
   const slider = (label, min, max, value, step = 1) =>
@@ -234,6 +155,10 @@ export function openFiche(modal, o) {
     }
   }
 
-  show(start && windows[start] ? start : keys[0]);
-  return { dispose() {} };
+  return kitFiche(modal, {
+    ...o,
+    prefix: 'lx',
+    lockedText: 'Cette fenêtre s’ouvrira quand tu l’auras vécue, plus loin dans la soirée.',
+    labOf: (box, L) => lab(box, L),
+  });
 }

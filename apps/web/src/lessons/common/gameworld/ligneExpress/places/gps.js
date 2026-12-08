@@ -19,7 +19,7 @@
  * steady rides, one ride in traffic. Then a client's point he places by TYPING its ordinate (the line from the origin
  * through HIS point is drawn), the brevet copy, the window.
  */
-import { graph, riderBack, zeroBikeBack } from '../art';
+import { graph, riderBack, zeroBikeBack } from '../../kit2d/rideArt';
 import * as R from '../rules';
 import { enterPlace, placeShell } from './shell';
 

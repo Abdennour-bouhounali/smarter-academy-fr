@@ -6,8 +6,8 @@
 // « 📘 » fiche, the brevet copies (a wrong hole is marked, never filled in); it checks the frame fills the window's
 // width and that Zéro's card never covers a control. The two tests (check-up, last round) are a platform run: no speed
 // control, a jump, obstacles on the road, and the world WAITS for his answer (owner, 2026-12-06: no clock); the end
-// card's four windows fit. The owner's eight decisions (2026-12-07): two bare calculations at most on each ride, typed
-// at a red light (the first one wrong on purpose: HIS number, never the right one); the bike's colour chosen on the
+// card's four windows fit. A ride is pure play, nothing to solve (owner, 2026-12-08: « remove the questions from the fun
+// game between the stages »). The owner's eight decisions (2026-12-07): the bike's colour chosen on the
 // title card; the music in the places only, lower under the fiche and the copies; ✕ opens a pause whose « tests sans
 // obstacles » is off by default (then on for the last round); an answer after opening the fiche is « aidée »; a
 // « Rebond » after a miss; the convoy is a relay; at least one star. Then `?monde=randonnee` opens the hike.
@@ -190,8 +190,7 @@ await w.run(async () => {
       `window ${key}: its reading stops when the window closes`,
     );
   };
-  /** A ride (decision 1): it stops at a red light for each bare calculation, two at most; he types the result. */
-  let calcWrong = false;
+  /** A ride: pure play (owner, 2026-12-08) — no red light, nothing to type; the arrival sign counts his haul. */
   // 2026-12-07 (game feel): the evening passes — one hour per stop, in the order of the round
   const STOPS = ['check', 'borne', 'gps', 'convoi', 'crepe', 'depot', 'rush'];
   /** A place done: its order slip, stamped in the round's book; « En route » starts the next ride. */
@@ -226,7 +225,7 @@ await w.run(async () => {
       await btn('depot-done');
       await until(() => window.__lx.scene() === 'ride', null, 10000);
     } else if (id !== 'borne') await deliverGo(STOPS[STOPS.indexOf(id) - 1]);
-    let calcs = 0;
+    let sawCalc = false;
     let sign = null;
     const plan = await page.evaluate(() => window.__lx.ride());
     w.check(
@@ -237,13 +236,12 @@ await w.run(async () => {
     while (Date.now() < end) {
       const at = await page.evaluate(() => ({
         s: window.__lx.scene(),
-        r: window.__lx.calc(),
         sign: document.querySelector('[data-lx-arrive]')?.textContent ?? null,
         land: window.__lx.land(),
       }));
       if (at.sign && at.land !== null) sign = at.sign;
       if (at.s === id) {
-        w.check(calcs >= 1 && calcs <= 2, `ride to ${id}: ${calcs} calculation(s) on the road, two at most`);
+        w.check(!sawCalc, `ride to ${id}: no red light, nothing to type on the road (pure play)`);
         w.check(
           /⚡ \d+ \/ \d+/.test(sign ?? ''),
           `ride to ${id}: he brakes at the stop's landmark, the sign counts his haul (${sign})`,
@@ -252,38 +250,8 @@ await w.run(async () => {
         w.check(hour === STOPS.indexOf(id), `evening: at ${id} it is hour ${STOPS.indexOf(id)} (${hour})`);
         return;
       }
-      if (at.r === null || !(await page.locator('[data-lx-input="calc"]').count())) {
-        await page.waitForTimeout(250);
-        continue;
-      }
-      if (!calcWrong) {
-        calcWrong = true;
-        // the field takes the caret 60 ms after it appears (`field().focus`): wait for it, never race it
-        const caret = await page
-          .waitForFunction(() => document.activeElement?.dataset?.lxInput === 'calc', null, { timeout: 1500 })
-          .then(
-            () => true,
-            () => false,
-          );
-        w.check(
-          (await page.locator('[data-lx-calc]').count()) === 1 && caret,
-          'ride: the road stops at a red light, the caret in the result',
-        );
-        await type('calc', at.r + 1);
-        await btn('calc-go');
-        await page.waitForTimeout(300);
-        w.check((await page.locator('[data-lx-calc]').count()) === 1, 'ride: a wrong result keeps the red light');
-        w.check(
-          !new RegExp(`(^|\\D)${at.r}(\\D|$)`).test(await sayText()),
-          'ride: a wrong result does not show the right one',
-        );
-        await w.shot(page, '06b-ride-calc-wrong');
-        continue;
-      }
-      await type('calc', at.r);
-      await btn('calc-go');
-      calcs += 1;
-      await until(() => !document.querySelector('[data-lx-calc]'), null, 5000);
+      if (await page.locator('[data-lx-calc], [data-lx-input="calc"]').count()) sawCalc = true;
+      await page.waitForTimeout(250);
     }
     throw new Error(`ride to ${id}: never arrived`);
   };

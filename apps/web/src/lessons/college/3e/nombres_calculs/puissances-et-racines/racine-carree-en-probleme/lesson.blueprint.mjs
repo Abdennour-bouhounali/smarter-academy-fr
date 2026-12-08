@@ -234,11 +234,11 @@ export default {
     next: 'Vers le brevet : la révision rapide de tout le chapitre.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the club's workshop: the square panel,
-    // the mast's guy-wire, the orders); the climb stays playable at `?monde=zoom`
-    world: 'tunable-world',
-    keep: { zoom: 'grand-zoom' },
-    worldName: 'Le labo de sciences',
+    // « Le stand du club sciences » since 2026-12-08 (kit2d; its story: world/story.js); « Le monde réglable »
+    // (world/places.js) stays at `?monde=reglable`, the climb at `?monde=zoom`
+    world: 'science-stand',
+    keep: { reglable: 'tunable-world', zoom: 'grand-zoom' },
+    worldName: 'Le stand du club sciences',
     emoji: '📐',
     minutes: 60,
     description:

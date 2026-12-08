@@ -58,6 +58,7 @@ const TOOLS = [
   { id: 'square-equation-atelier', unit: NC, lesson: 'equation-x-carre-egal-a', play: tour },
   { id: 'trig-atelier', unit: EG, lesson: 'cosinus-sinus-tangente', play: tour },
   { id: 'volume-atelier', unit: GM, lesson: 'volume-boule-et-assemblages', play: tour },
+  { id: 'series-atelier', unit: FN, lesson: 'etendue-d-une-serie', play: tour },
   { id: 'rate-atelier', unit: GM, lesson: 'grandeurs-composees', play: tour },
   { id: 'convert-atelier', unit: GM, lesson: 'conversions-grandeurs-composees', play: tour },
 ];

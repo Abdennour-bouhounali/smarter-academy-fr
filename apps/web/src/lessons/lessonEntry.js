@@ -20,6 +20,18 @@ export const worldVersion = (params) => {
 export const opensWorldNow = (params) => params.get(WORLD_PARAM) === '1' || worldVersion(params) !== null;
 
 /**
+ * A TEACHER OR AN ADMIN IN THE WORLD (owner, 2026-12-08: « the teacher always has the access to all stages, without
+ * passing through all of them … in all lessons »). Whoever reads lessons freely (`learningViewer.freeNavigation`) and
+ * asks for the world — « Essayer comme un élève » (`?apercu=eleve`) or the world's own address (`?monde=1`,
+ * `?monde=<word>`) — plays it as the TEACHER'S PREVIEW: every stage of the map open from the start, none done, nothing
+ * written or sent. ONE decision, here; `LessonIndex` passes it to every world as `preview`, `LessonWaiting` reads the
+ * same. A world never guesses the role. His plain lesson address stays his card « Pour le professeur ».
+ */
+const PREVIEW_PARAM = 'apercu';
+export const teacherInWorld = (freeNavigation, params) =>
+  Boolean(freeNavigation) && (params.get(PREVIEW_PARAM) === 'eleve' || opensWorldNow(params));
+
+/**
  * THE LESSON'S TOOLS, OPENED WITH NO WORLD (owner, 2026-11-26): « Espace d'entraînement », « Fiche de connaissances » and
  * « Mon labo » are at the lesson's address with `?outil=<tool>` — the 3D world is NOT loaded (`LessonIndex`,
  * `gameworld/LessonToolsLoader`). Closing one comes back to the home.

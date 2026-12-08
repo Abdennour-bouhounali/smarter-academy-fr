@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { verifyClaim } from '../kit/claims';
-import { seeded } from './art';
+import { seeded } from '../kit2d/rideArt';
+import { reachable } from '../kit2d/num';
 import * as R from './rules';
 
 describe('Ligne Express — the rules', () => {
   it('the map opens what he did and where he is, never ahead; a teacher opens all', () => {
     // he is at the GPS (index 2): the check-up and the borne done
-    expect([0, 1, 2, 3, 4, 5].map((i) => R.reachable(i, 2))).toEqual([true, true, true, false, false, false]);
-    expect([0, 1, 2, 3, 4, 5].every((i) => R.reachable(i, 0, { preview: true }))).toBe(true);
-    expect([0, 1, 2, 3, 4, 5].every((i) => R.reachable(i, 5, { finished: true }))).toBe(true);
-    expect(R.reachable(1, 0)).toBe(false);
+    expect([0, 1, 2, 3, 4, 5].map((i) => reachable(i, 2))).toEqual([true, true, true, false, false, false]);
+    expect([0, 1, 2, 3, 4, 5].every((i) => reachable(i, 0, { preview: true }))).toBe(true);
+    expect([0, 1, 2, 3, 4, 5].every((i) => reachable(i, 5, { finished: true }))).toBe(true);
+    expect(reachable(1, 0)).toBe(false);
   });
   it('writes numbers the French way and reads what he typed', () => {
     expect(R.fr(1500)).toBe('1 500');
@@ -226,16 +227,6 @@ describe('Ligne Express — the rules', () => {
     expect(R.scaleIsProportional(K, true, 330)).toBe(false);
   });
 
-  it('the rush gives stars by right answers', () => {
-    expect(R.rushStars(8, 8)).toBe(3);
-    expect(R.rushStars(7, 8)).toBe(3);
-    expect(R.rushStars(5, 8)).toBe(2);
-    expect(R.rushStars(3, 8)).toBe(1);
-    // owner, 2026-12-07 (decision 6): an evening finished never shows three empty stars
-    expect(R.rushStars(2, 8)).toBe(1);
-    expect(R.rushStars(0, 8)).toBe(1);
-  });
-
   it('the rush multiplier only goes up, and a right answer after a miss is a « Rebond »', () => {
     expect(R.rushGain(1, false)).toEqual({ mult: 1, points: 100 });
     expect(R.rushGain(2, false)).toEqual({ mult: 1, points: 100 });
@@ -245,27 +236,5 @@ describe('Ligne Express — the rules', () => {
     // a miss changes nothing of the count of right answers: the multiplier cannot come down
     const mults = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => R.rushGain(n, false).mult);
     expect(mults).toEqual([...mults].sort((a, b) => a - b));
-  });
-
-  it('a calculation of the road is dealt from its spec, and a wrong result is told by HIS number', () => {
-    const one = () => 0;
-    const p = R.calcOf(['×', 4, [12, 15]], one);
-    expect(p).toMatchObject({ tex: '4 \\times 12', r: 48 });
-    const q = R.calcOf(['÷', 40, [480, 520]], one);
-    expect(q).toMatchObject({ tex: '480 \\div 40', r: 12 });
-    expect(R.calcVerdict(p, 48).ok).toBe(true);
-    expect(R.calcVerdict(q, 12).ok).toBe(true);
-    expect(R.calcVerdict(p, null).ok).toBe(false);
-    [
-      [p, 50, '48'],
-      [p, 52, '48'],
-      [q, 13, '12'],
-    ].forEach(([c, v, right]) => {
-      const out = R.calcVerdict(c, v);
-      expect(out.ok).toBe(false);
-      expect(out.msg).not.toMatch(new RegExp(`(^|[^\\d])${right}([^\\d]|$)`));
-    });
-    expect(R.calcVerdict(p, 52).msg).toContain('4 \\times 13');
-    expect(R.calcVerdict(q, 13).msg).toContain('520');
   });
 });
