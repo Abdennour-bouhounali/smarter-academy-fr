@@ -243,9 +243,10 @@ export default {
     next: 'La dernière étape du chapitre : « Vers le brevet », la révision rapide des fonctions linéaires et affines.',
   },
   flat: {
-    // « Le monde réglable »: ONE story, « En route pour la fête » (its road: world/places.js — the blue taxi, the green
-    // taxi, the two compared on one graph, then Léa's kitchen scale)
-    world: 'tunable-world',
+    // « En route pour la fête » on kit2d since 2026-12-08 (its story: world/story.js — the blue taxi, the dance floor,
+    // the guests' two taxis, the garden's candles); « Le monde réglable » stays at `?monde=reglable` (world/places.js)
+    world: 'party-road',
+    keep: { reglable: 'tunable-world' },
     worldName: 'En route pour la fête',
     emoji: '🚕',
     minutes: 60,
@@ -256,22 +257,22 @@ export default {
       warm: { desc: 'Six questions éclair : une image, un antécédent, un tableau de valeurs.' },
       formule: {
         slug: 'ecrire-la-formule',
-        title: 'Le taxi bleu',
-        desc: 'Un compteur de taxi : rouler, lire, remplir son tableau, puis écrire le prix avec $x$.',
+        title: 'La piste de danse',
+        desc: 'Une guirlande de 10 m autour de la piste : tirer le piquet, lire l’aire, puis l’écrire avec $x$.',
         action: 'J’écris la formule',
         minutes: 15,
       },
       comparer: {
         slug: 'comparer-deux-tarifs',
-        title: 'Quel taxi choisir ?',
-        desc: 'Deux taxis sur un même graphique : où les prix sont égaux, lequel est le moins cher avant et après.',
+        title: 'Quel taxi pour mes invités ?',
+        desc: 'Deux taxis sur un même graphique : chaque invité dans le moins cher, et la distance où les prix sont égaux.',
         action: 'Je compare deux tarifs',
         minutes: 15,
       },
       choisir: {
         slug: 'choisir-son-outil',
-        title: 'La cuisine de Léa',
-        desc: 'La balance et son bol : tableau, graphique ou calcul pour trouver le bon nombre de louches.',
+        title: 'Les bougies du jardin',
+        desc: 'Une bougie qui fond : tableau, graphique ou calcul — choisir l’outil qui répond exactement.',
         action: 'Je choisis mon outil',
       },
       fiche: { desc: 'Les trois méthodes, un exemple pas à pas, les pièges, les mots.' },

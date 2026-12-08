@@ -15,6 +15,7 @@ const FLAT_WORLDS = new Set([
   'tunable-world',
   'ligne-express',
   'science-stand',
+  'party-road',
   'panoramic-tower',
 ]);
 

@@ -254,7 +254,7 @@ describe('the road of « modeliser-avec-une-fonction »: en route pour la fête'
 
   it('the lesson object carries its road and its three keys', () => {
     expect(lesson.road).toBe(ROAD);
-    expect(lesson.keep).toEqual({});
+    expect(lesson.keep).toEqual({ reglable: 'tunable-world' });
     expect(lesson.keys).toEqual(['formule', 'comparer', 'choisir']);
   });
 

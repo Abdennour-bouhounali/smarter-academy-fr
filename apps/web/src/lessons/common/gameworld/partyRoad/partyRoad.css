@@ -1,0 +1,345 @@
+/* « En route pour la fête » — this world's material over kit2d's classes (kit2d.css is loaded first), scoped to its
+   root. Pale decor, shapes in the brand blue, dark ink for text only; the consoles and cards in the world's LIGHT
+   colours, never dark; no text under 12 px; nothing scrolls at 1366 × 768. */
+.k2-root[data-world='party-road'] {
+  --k2-handle: #3d5afe;
+  background: #f3f5fb;
+}
+
+/* ── Zéro and the people ── */
+.pr-eye {
+  animation: pr-blink 4.2s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pr-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.15);
+  }
+}
+.pr-name {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+
+/* ── the console's question, its fields ── */
+.pr-q p {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.pr-q small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.pr-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+.pr-fields > * {
+  flex: 1;
+  min-width: 0;
+}
+.pr-fields .k2-field input {
+  min-width: 0;
+  width: 100%;
+}
+.pr-calc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+.pr-calc > .k2-field {
+  flex: 1;
+  min-width: 0;
+}
+.pr-calc .k2-btn {
+  flex: none;
+  font-size: 14px;
+  padding: 8px 12px;
+}
+.k2-root[data-world='party-road'] .k2-field.is-no input {
+  border-color: #d64545;
+  background: #fff1f1;
+}
+.k2-root[data-world='party-road'] .k2-field.is-ok input {
+  border-color: #1f9d63;
+  background: #effaf3;
+}
+
+/* ── labels drawn in a scene ── */
+.pr-tag {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.pr-tag--big {
+  font-size: 24px;
+}
+.pr-tag--small {
+  font-size: 15px;
+  stroke-width: 4px;
+}
+.pr-tag--tiny {
+  font-size: 13px;
+  stroke-width: 3px;
+}
+.pr-ink--red {
+  fill: #b3262b;
+}
+.pr-ink--green {
+  fill: #14724a;
+}
+.pr-ink--yellow {
+  fill: #8a5a00;
+}
+.pr-note {
+  font-size: 18px;
+  font-weight: 700;
+  fill: #2b3a8c;
+}
+.pr-note--big {
+  font-size: 26px;
+}
+.pr-lcd {
+  font-size: 26px;
+  font-weight: 800;
+  fill: #2437b8;
+}
+.pr-hint text {
+  fill: #3d5afe;
+}
+.pr-hint {
+  pointer-events: none;
+  animation: pr-hint 1.6s ease-in-out infinite;
+}
+@keyframes pr-hint {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ── the handles he drags: the same warm yellow everywhere, a dark outline ── */
+.pr-handle {
+  cursor: grab;
+}
+.pr-handle circle,
+.pr-handle rect {
+  fill: #f2b84b;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.pr-handle.is-live circle {
+  animation: pr-pulse 1.4s infinite;
+}
+@keyframes pr-pulse {
+  50% {
+    stroke-width: 7;
+    stroke: #3d5afe;
+  }
+}
+.pr-link {
+  stroke: #3d5afe;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.pr-link--red {
+  stroke: #e5484d;
+}
+.pr-link--green {
+  stroke: #1f9d63;
+}
+
+/* ── le taxi bleu: the plate's pieces, the ruler of euros ── */
+.pr-rail {
+  fill: #fffdf6;
+  stroke: #d6dcef;
+  stroke-width: 2.5;
+}
+.pr-piece rect {
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.pr-piece text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  pointer-events: none;
+}
+.pr-piece--fee rect {
+  fill: #ffd98a;
+}
+.pr-piece--km rect {
+  fill: #b9c8ff;
+}
+svg.is-live [data-pr-piece],
+svg.is-live [data-pr-laid-piece] {
+  cursor: grab;
+}
+svg.is-live [data-pr-piece] rect {
+  animation: pr-pulse 1.6s infinite;
+}
+.pr-piece.is-fly {
+  opacity: 0.85;
+  pointer-events: none;
+}
+.pr-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+svg.is-riding .pr-wheel {
+  animation: pr-spin 0.5s linear infinite;
+}
+svg.is-riding .pr-street {
+  animation: pr-slide 1.5s linear infinite;
+}
+svg.is-riding .pr-roadline {
+  animation: pr-dash 0.4s linear infinite;
+}
+@keyframes pr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pr-slide {
+  to {
+    transform: translateX(-260px);
+  }
+}
+@keyframes pr-dash {
+  to {
+    stroke-dashoffset: 64;
+  }
+}
+
+/* ── la piste de danse ── */
+.pr-bulb {
+  fill: #ffd166;
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.pr-dot {
+  fill: #3d5afe;
+  stroke: #fff;
+  stroke-width: 2;
+}
+[data-pr-row].is-now text {
+  fill: #16203d;
+  font-weight: 900;
+}
+
+/* ── quel taxi pour mes invités ? ── */
+.pr-pt {
+  fill: #fff;
+  stroke-width: 3;
+}
+.pr-pt--red {
+  stroke: #e5484d;
+}
+.pr-pt--green {
+  stroke: #1f9d63;
+}
+.pr-pt--red.is-solid {
+  fill: #e5484d;
+}
+.pr-pt--green.is-solid {
+  fill: #1f9d63;
+}
+.pr-pt--burn {
+  fill: #ff9d3c;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.pr-line line {
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.pr-line--red line {
+  stroke: #e5484d;
+}
+.pr-line--green line {
+  stroke: #1f9d63;
+}
+.pr-line--yellow line {
+  stroke: #d99a1c;
+  stroke-dasharray: 9 6;
+}
+.pr-line--blue line {
+  stroke: #3d5afe;
+}
+.pr-guest.is-live,
+.pr-board {
+  cursor: pointer;
+}
+.pr-guest.is-pick .pr-person {
+  filter: drop-shadow(0 0 6px #3d5afe);
+}
+.pr-flying {
+  opacity: 0.85;
+  pointer-events: none;
+}
+.pr-sign rect {
+  fill: #ffd166;
+}
+svg.is-dim [data-pr-graph],
+svg.is-dim [data-pr-lines],
+svg.is-dim [data-pr-points],
+svg.is-dim [data-pr-ruler],
+svg.is-dim [data-pr-candle],
+svg.is-dim [data-pr-dyn] {
+  opacity: 0.22;
+}
+
+/* ── les bougies du jardin ── */
+.pr-row rect {
+  fill: #fff;
+  stroke: #d6dcef;
+  stroke-width: 2;
+}
+.pr-row.is-live {
+  cursor: grab;
+}
+.pr-row.is-live rect {
+  stroke: #f2b84b;
+  stroke-width: 3;
+}
+.pr-row.is-on rect {
+  fill: #fff3cf;
+}
+.pr-row.is-fly {
+  opacity: 0.85;
+  pointer-events: none;
+}
+.pr-flame.is-burning path {
+  animation: pr-flicker 0.35s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes pr-flicker {
+  to {
+    transform: scale(1.12, 0.92);
+  }
+}
+/* the night comes while the candle burns: a PALE lavender, never navy */
+[data-pr-sky] {
+  transition: fill 1.2s;
+}
+svg.is-night [data-pr-sky],
+svg.is-night [data-pr-moon] {
+  fill: #e6dff5;
+}

@@ -157,8 +157,20 @@ export function placeShell(ctx, { id, ground = '#f3f5fc', bg = '', art = '', ove
   const scene = view.querySelector(`[data-${P}-scene-box]`);
   const dock = view.querySelector(`[data-${P}-dock]`);
   const goalsBox = view.querySelector(`[data-${P}-goals]`);
-  /** A point of the pointer in the scene's units. */
+  /**
+   * A point of the pointer in the scene's units. Through the svg's own screen matrix, so the point stays right when the
+   * box is not the viewBox's shape (the drawing is centred, « meet »: a wider window, a browser zoom); the linear
+   * fallback only where no matrix exists (jsdom).
+   */
   const toSvg = (e) => {
+    const m = typeof svg.getScreenCTM === 'function' ? svg.getScreenCTM() : null;
+    if (m && typeof svg.createSVGPoint === 'function') {
+      const pt = svg.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      const q = pt.matrixTransform(m.inverse());
+      return [q.x, q.y];
+    }
     const r = svg.getBoundingClientRect();
     return [((e.clientX - r.left) / r.width) * w, ((e.clientY - r.top) / r.height) * h];
   };

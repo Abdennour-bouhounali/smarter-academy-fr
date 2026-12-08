@@ -20,6 +20,7 @@ describe('world kinds', () => {
           'tunable-world',
           'ligne-express',
           'science-stand',
+          'party-road',
           'panoramic-tower',
         ].includes(w),
     )) {

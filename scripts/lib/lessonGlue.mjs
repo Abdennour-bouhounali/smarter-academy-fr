@@ -72,6 +72,13 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le stand du club sciences » on kit2d (no three.js)',
   },
+  'party-road': {
+    dir: 'tunable',
+    lessonFn: 'tunableLesson',
+    road: true,
+    story: true,
+    comment: 'the FLAT world « En route pour la fête » on kit2d (no three.js)',
+  },
   'panoramic-tower': {
     dir: 'tunable',
     lessonFn: 'tunableLesson',

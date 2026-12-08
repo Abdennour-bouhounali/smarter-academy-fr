@@ -263,6 +263,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   injectRideCss(P); // the ride's and the test run's styles, once per page
   host.appendChild(root);
   on(root, 'pointerdown', V.touch, true);
+  on(root, 'pointerup', V.touch, true); // letting go of a dragged piece is his gesture too: a drop's verdict cuts by HIS choice
   on(window, 'keydown', V.touch, true);
   on(root, 'input', V.touch, true);
   on(root, 'click', V.touch, true); // a press on a choice is his gesture, even a click with no pointer (keyboard, a walk)

@@ -461,6 +461,48 @@ starts there). Design page: `docs/reports/DESIGN_2D_FONCTION_AFFINE.md`.
 19); no repair card; the sounds are kit2d's defaults (no recorded tower sounds, no CREDITS file of its own). The revision page (`revision.js`, generated from the blueprint) still
 tells the tower in metres (3x + 12…), not in levels — valid maths, text only.
 
+### « En route pour la fête » — the flat world `party-road` (`gameworld/partyRoad/`, 2026-12-08)
+
+The 3e lesson `modeliser-avec-une-fonction` (« Choisir une fonction pour résoudre un problème ») opens since 2026-12-08
+in its own flat world on kit2d (§0bis), held to §0. Its first world, a story road of `tunable-world`, stays at
+`?monde=reglable`. Design page, the brief, the no-copy test and the §0 checklist answered line by line:
+`docs/reports/DESIGN_2D_MODELISER_AVEC_UNE_FONCTION.md`. Walk: `apps/web/e2e/party-road.mjs`. Built, walked at
+1366×768, NOT played by the owner.
+
+The story: Saturday is Léa's birthday, Zéro helps her prepare. Four places, in the order of the day; the ride between
+them, the stage start, the check-up (8 questions, easy first) and the last round's run are kit2d's (Ligne Express's).
+
+| Place (id) | The one unknown | The one gesture | Module |
+|---|---|---|---|
+| « Le taxi bleu » (`taxi`) | the price of a ride as a formula, `f(x) = 2x + 5` | COPIES of the plate's two pieces (the fee, a kilometre) dragged onto a ruler of euros, laid end to end — the originals stay | — |
+| « La piste de danse » (`piste`) | the area of a floor inside a 10 m garland, `A(x) = x(5 − x)` | the garland's stake pulled along the lawn (half metres, ← →) | 1 |
+| « Quel taxi pour mes invités ? » (`invites`) | where red `0,5x + 4` and green `x` cost the same (8 km) | each guest dragged into a taxi; the sign « Même prix » dragged along the avenue | 2 |
+| « Les bougies du jardin » (`bougies`) | the tool that answers EXACTLY, for `h(x) = 12 − 0,8x` | a row of the note brought to the ruler of hours, the graph's point dragged, or a calculation typed — then the candle burns | 3 |
+
+Each place plays five beats (vivre, dire, prévoir, varier — reverse, trap, a teammate's mistake —, a launch, écrire),
+then its window (`formule`, `grandeur`, `comparer`, `choisir`). Evidence is sent on `formule`, `comparer`, `choisir`
+(first tries).
+
+What is this world's own, and reusable as a PATTERN (never as a place):
+- **A formula built from pieces** (`places/taxi.js`: `ticketOf`, `ticketVerdict`, `canLay`): the two terms of `ax + b`
+  are two pieces on a plate; copies lie end to end on a ruler whose unit is the quantity's; the ticket is judged by its
+  pieces, never by a number told.
+- **The scene is the axis** (§0 A9): the lawn's hedge is the area graph's x-axis (`piste.stakeAt`), the avenue is the
+  tariffs' x-axis (`invites.avenueX`), the candle stands along the y-axis at the graph's scale. Tested in
+  `partyRoad.test.js`.
+- **Numbers chosen for near-square orthonormal frames**: 6 × 7 (unit 50 px), 13 × 13 (40 px), 16 × 13 (30 px). The
+  candle's line meets a grid corner only at 0, 5, 10, 15 h, so « a reading is exact on a corner only » is a fact of the
+  drawing (`bougies.onCorner`, `exactBy`).
+- **A prediction is run, then another is dealt**: the taxi drives the typed prediction's distance and the meter builds
+  its ticket; a wrong one deals another distance (`prState().ask`).
+
+Files: `engine.js` (the four places given to `mountWorld2d`), `art.js` (Zéro standing / seated, Léa, a guest, a taxi,
+the hook's picture — no ride, no run), `partyRoad.css` (light, scoped `pr-`), `places/common.js` (`askNumbers`,
+`askChoice`, `askEstimate`, `beats`), `places/{taxi,piste,invites,bougies}.js`, `partyRoad.test.js`.
+
+**Planned (not built):** the repair scenes (`spec.repair`), the Fiche's live labs (`spec.labOf`), outings on later
+days, the lesson's own atelier in the lab (§0 line 19).
+
 ## 1. What it is
 
 A student who opens a lesson whose pack names a world enters it: a three.js scene played in a full window with a small
