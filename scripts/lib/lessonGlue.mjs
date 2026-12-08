@@ -72,6 +72,13 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le stand du club sciences » on kit2d (no three.js)',
   },
+  'panoramic-tower': {
+    dir: 'tunable',
+    lessonFn: 'tunableLesson',
+    road: true,
+    story: true,
+    comment: 'the FLAT world « La tour panoramique » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

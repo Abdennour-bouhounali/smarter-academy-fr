@@ -16,4 +16,5 @@ export const WORLDS = {
   'ligne-express': () => import('./ligneExpress/LigneExpress'),
   'nile-pyramids': () => import('./nilePyramids/NilePyramids'),
   'science-stand': () => import('./scienceStand/ScienceStand'),
+  'panoramic-tower': () => import('./panoramicTower/PanoramicTower'),
 };

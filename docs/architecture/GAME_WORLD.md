@@ -405,6 +405,62 @@ and (n + 1) × (n + 1) outlined; no curve),
 `apps/web/e2e/science-stand.mjs` (written; run section by section, NOT run whole). Not played by the owner; voice
 clips not generated (163 lines, 11 261 characters).
 
+### « La tour panoramique » (`panoramic-tower`, `gameworld/panoramicTower/`, 2026-12-08 — NOT played by the owner)
+
+The 3e lesson `fonction-affine` (« Fonction affine et sa droite ») as a 2D lesson game on kit2d, held to §0. It replaces
+the lesson's story road of `tunable-world` (« Lesson G »), which stays at `?monde=reglable` (`lesson.keep`).
+
+**The story.** A Saturday afternoon, Zéro and his friend Yanis visit the town's panoramic tower. Heights are counted in
+LEVELS and durations in SECONDS, so every graph is orthonormal: one second across and one level up are the same length
+(34 px in two places, 32 px in the façade), in a near-square frame. The opening question: Yanis has 13 s of video left;
+the express lift's screen reads « 2 s : niveau 1 », « 6 s : niveau 9 »; the terrace is at level 21 — does his video
+hold? It is proved in the last round's copy (h(x) = 2x − 3, a start UNDER the ground, 12 s).
+
+**The scene every place shares** (`tower.js`, `places/common.js › towerScene`): the lift's SHAFT is the axis of
+ordinates — it stands against the grid at the grid's own scale —, so the cabin's floor and its point are joined by a
+horizontal guide (§0 A9). The cabin is as tall as a person (104 px; a person of the story is drawn about 100 px) and
+Zéro stands in it at 0.58 of his drawing, never smaller: the frame's unit does not shrink them. The grid is the
+world's own (`frameOf`, `gridSvg`): kit2d's `graph()` has no negative axis, and the car park is under the ground.
+
+**Three places** (the stage count fits the lesson: the signs are a BEAT of the façade, `module: [2, 3]`):
+
+| Place | The unknown | The gesture only it has | Modules |
+|---|---|---|---|
+| `verre` « L’ascenseur de verre » — h(x) = 2x + 3 | the FORMULA: what multiplies x, what is added once | he HOLDS a lever: the cabin climbs while he holds, its height is painted on the glass (a gold block: the footbridge, then one blue panel per second) | 1 |
+| `facade` « La façade lumineuse » — trips from the car park (level −4) to the top | the LINE of a trip (two points are enough), then the SIGNS of a and b read on it | he plants two LIGHTS on the crossings of an LED façade (click or drag, snapped): the wire stretches through them to the shaft; then a board of two switches (▲ / ▼, a start above / under the ground) sets a cabin beside a line shown without its formula | 2, 3 |
+| `monte` « Le monte-charge » — two readings of a logbook | the EXPRESSION BY CALCULATION | he hooks a TAPE along the shaft and a STOPWATCH along the time rail onto the readings (each end snaps onto a hook); the tape reads « fin − début » (negative for a cabin going down) | 4 |
+
+**Build the proof with pieces** (owner, 2026-12-08; copies, the originals stay; exact):
+- `verre`: the height at 4 s is rebuilt ON the graph, at abscissa 4, with COPIES of the two pieces painted on the
+  glass — the gold block once, the blue panel four times: 3 + 4 × 2 = 11; the cabin then rides to 4 s and its floor
+  lands on the top of his column. A second gold block is refused (« le départ ne compte qu’une fois »).
+- `facade`: the wire's first STEP (+1 s across, +a levels up) is copied and laid four times along the wire: the same
+  step fits everywhere, so the points are aligned.
+
+**What the world answers on HIS number** (never the right one): the plate he types runs at 4 s beside the cabin's real
+level; a predicted level stays as his mark on the shaft while the cabin rides to its own; a second he types sends the
+cabin to THAT second; the pace he types sends a cabin from reading 1 — it meets reading 2 or passes beside it; the
+start he types rewinds the cabin to HIS level and runs it again.
+
+**A number with a minus sign.** kit2d's `field` and the copy's holes keep digits only. The world has its own
+`signedField` (`places/common.js`, same look and hooks as kit2d's field); in a brevet copy a negative answer is a pick
+(`[[−3|3|−1]]`). `Planned`: a signed field in kit2d.
+
+**Eight mistake families** (`story.families`): swap, sum, priority, origin, slopeb, ground, linear, order. No repair
+card yet (`spec.repair` is not given) — `Planned`.
+
+**Files**: `gameworld/panoramicTower/` — `tower.js` (frames, grid, shaft, cabin, Zéro, persons, dots, lines, steps),
+`art.js` (face, the opening question's drawing), `places/common.js`, `places/verre.js`, `places/facade.js`,
+`places/monte.js`, `labs.js` (the fiche's live lab: a line from two typed numbers, on an orthonormal grid),
+`engine.js`, `panoramicTower.css`, `panoramicTower.test.js`; the lesson's `world/story.js`, `world/voice.js`,
+`world/story.test.js`; the voice `public/sounds/panoramic-tower/voice/fonction-affine/`. Walk:
+`E2E_BASE=http://localhost:5173 node apps/web/e2e/panoramic-tower.mjs <outDir>` (`PT_FROM=verre|facade|monte|rush|teacher`
+starts there). Design page: `docs/reports/DESIGN_2D_FONCTION_AFFINE.md`.
+
+**Gaps against §0** (honest): the lab button opens the chapter's shared workbench, not an atelier of its own (line
+19); no repair card; the sounds are kit2d's defaults (no recorded tower sounds, no CREDITS file of its own). The revision page (`revision.js`, generated from the blueprint) still
+tells the tower in metres (3x + 12…), not in levels — valid maths, text only.
+
 ## 1. What it is
 
 A student who opens a lesson whose pack names a world enters it: a three.js scene played in a full window with a small

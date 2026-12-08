@@ -20,6 +20,7 @@ describe('world kinds', () => {
           'tunable-world',
           'ligne-express',
           'science-stand',
+          'panoramic-tower',
         ].includes(w),
     )) {
       expect(isFlatWorld(id), id).toBe(false);

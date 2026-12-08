@@ -468,7 +468,7 @@ export function registerFlat(text, id) {
 
 /** Add `id` to the test's list of flat worlds (the 3D worlds' checks skip them). PURE. */
 export function registerFlatTest(text, id) {
-  const m = text.match(/\(w\) => !\[([^\]]*)\]\.includes\(w\)/);
+  const m = text.match(/\(w\)\s*=>\s*!\[([^\]]*)\]\.includes\(w\)/);
   if (!m) throw new Error('worldKinds.test.js: no list of flat worlds `(w) => ![…].includes(w)` found');
   if (m[1].includes(`'${id}'`)) return text;
   return text.replace(m[0], `(w) => ![${m[1].replace(/,?\s*$/, '')}, '${id}'].includes(w)`);

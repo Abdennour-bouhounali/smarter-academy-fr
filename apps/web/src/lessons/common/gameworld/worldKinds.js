@@ -15,6 +15,7 @@ const FLAT_WORLDS = new Set([
   'tunable-world',
   'ligne-express',
   'science-stand',
+  'panoramic-tower',
 ]);
 
 export const isFlatWorld = (worldId) => FLAT_WORLDS.has(worldId);

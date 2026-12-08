@@ -1,11 +1,145 @@
 # 2D standard: `fonction-affine` on its own world « La tour panoramique » (`panoramic-tower`)
 
+## 2026-12-08 — AS BUILT (this section is the truth; what follows it is the design written before the code)
+
+Status: BUILT on 2026-12-08, walked at 1366×768 (numbers at the end of this section). NOT played by the owner, not
+committed by the builder. Where the earlier design below differs, this section wins: the road has THREE places, not
+four; a ride asks no calculation (pure play); no repair card is built; the numbers are those listed here.
+
+### The brief (`npm run lesson:brief -- fonction-affine`, 2026-12-08): each skill has its stage or its beat
+
+Programme items `3e.m2.r16` (représenter graphiquement une fonction affine) and `3e.m2.r17` (interpréter ses
+paramètres suivant l’allure de la courbe). It stands on `fonction-lineaire` (the check-up asks its images, its
+coefficient, a point of its line; a wrong answer links to that lesson) and must NOT rebuild it: its added value is b,
+the line that no longer passes through the origin.
+
+| Learning point | Where it is taught | Why a stage / why a beat |
+|---|---|---|
+| `3e_fonction-affine_P1` — reconnaître f(x) = ax + b | STAGE A « L’ascenseur de verre » (module 1) | the lesson's first idea: two quantities, one repeated, one added once |
+| `…_P2` — la droite, tracée à partir de deux points | STAGE B « La façade lumineuse » (module 2) | a new object (the line) and a new gesture (two lights) |
+| `…_P3` — le signe de a et de b lu sur la droite | a BEAT of stage B (module 3; `module: [2, 3]`) | reading the line he has just built is a technique on the same object, not a new place (owner, 2026-12-08: a small skill is a beat) |
+| `…_P4` — l’expression par le calcul, deux nombres et leurs images | STAGE C « Le monte-charge » (module 4) | a new unknown (a and b, nobody saw the start) and a new gesture (the tape and the stopwatch) |
+
+### The no-copy test (§0 A4) — each stage, against the chapter and the two prototypes
+
+A stage passes when it cannot be moved to another lesson by changing numbers and nouns.
+
+- **A, the lever and the painted glass.** The height is not read: it is PAINTED while he holds the lever — a gold block
+  that was there before the clock (b), then one blue panel per second (a). The proof rebuilds h(4) on the graph with
+  copies of exactly those two pieces. Moved to `fonction-lineaire`, the gold block does not exist: the stage has no
+  second piece and no reason to be. Near things named: Ligne Express's station (a plug dragged into cells: one
+  quantity, no start) and the science stand's lattice (a square grown: an area). Neither has a piece laid ONCE and a
+  piece laid x times.
+- **B, the two lights and the wire.** The object is the façade's lattice itself — one column per second, one row per
+  level — and the gesture is to plant two points BEFORE the trip, which the cabin then proves or refutes second by
+  second. The second demand needs a light at 0 s ON THE SHAFT: the ordinate at the origin is a place of the tower.
+  Moved to a linear lesson, one light would do (the other is the origin) — the stage's point, « two », disappears.
+  The signs' board (▲ / ▼, above / under the ground) only means something where a start can be under the ground.
+  Near thing named: Ligne Express's GPS (a road beside a graph; a point dragged along it) — there the student reads
+  a point, here he builds a line from two and the world runs it.
+- **C, the tape and the stopwatch.** The two tools lie ALONG the two axes at their scale and snap onto the readings'
+  hooks; they start hooked the way the linear habit would (from the ground, from 0 s), so that habit is a hooking he
+  can see and undo. The tape points down and reads a negative number for a cabin going down. Moved to a linear
+  lesson, one reading is enough and the tools have nothing to span. Near thing named: the science stand's hauban
+  (pieces cut and rebuilt): no measure between two points there.
+
+### The road as built
+
+Intro → the opening question (Yanis's 13 s of video; answered by instinct) → stage start → check-up (kit2d parcel
+run, 8 questions on `fonction-lineaire`, easy first, no clock) → ride → A → ride → B → ride → C → ride → the last
+round (parcel run of 5, four sorts, the opening problem written as on the brevet) → the end (his first answer beside
+the proved one, the four windows with their live lab).
+
+**A — « L’ascenseur de verre », h(x) = 2x + 3** (`places/verre.js`)
+1. vivre: he holds the lever (mouse, or the space bar); the cabin climbs, the glass is painted; let go, it settles on
+   a whole second and a point falls on the grid. Two stops asked: 1 s and 3 s. A table fills in the console.
+2. build the proof: copies of the gold block and of the blue panel, dragged (or clicked) onto a dotted column at 4 s:
+   3 + 2 + 2 + 2 + 2, then « 3 + 4 × 2 = 11 »; the cabin rides to 4 s and lands on the column's top.
+3. the plate « h(x) = ☐ × x + ☐ »: two numbers typed; a wrong plate is run at 4 s beside the real level.
+4. dire (a choice of three sentences), 5. prévoir: by eye, then h(5) typed — the cabin rides and HIS mark stays on the
+   shaft; a wrong one deals another duration (6 s) —, then why (multiply first).
+6. the reverse: level 7 → its second, typed; the cabin goes to HIS second. 7. the trap: an old lift at levels 1, 2, 5,
+   10 — its panels are not equal. 8. Clara's plate 3x + 2. 9. the brevet copy, then the window « La fonction affine ».
+
+**B — « La façade lumineuse »** (`places/facade.js`), trips x + 4, 2x + 1, x + 6, 2x − 3
+1. vivre: two lights, the wire, « Démarrer ▸ »: the cabin rides, a dot each second, green on the wire, red off it. A
+   missed trip deals another. The second demand: one light at 0 s.
+2. build the proof: the step (+1 s, +a) copied four times along the wire.
+3. dire (« droite », « ordonnée à l’origine »). 4. Clara's wire from the tower's foot: named, then repaired by
+   dragging her light up the shaft. → the window « La droite d’une fonction affine ».
+5. THE SIGNS (module 3): a line without its formula, two switches, « Démarrer ▸ »: the cabin runs from HIS settings.
+   Three lines read right out of 2x − 3, −x + 10, −x − 1, x + 3 (dealt anew). 6. dire. 7. the trap: −2x + 8 ENDS under
+   the ground — b is where it starts. 8. the copy, then the window « Les signes de a et de b ».
+
+**C — « Le monte-charge »** (`places/monte.js`), readings (2 ; 5) and (6 ; 13)
+1. vivre: the tape and the stopwatch hooked, their quotient typed (it must be the quotient of what the tools read);
+   the cabin runs at HIS pace from reading 1. 2. dire. 3. b typed: the cabin rewinds to HIS level and runs again.
+4. a cabin going down, (2 ; 10) and (6 ; 2): the tape reads −8, a = −2 (the minus sign is typed), b = 14.
+5. the reverse: a = 2 known, one reading (4 ; 11): b alone. 6. Clara: « a = 3 ÷ 1 » from one reading; her cabin passes
+   beside both. 7. the copy (f(1) = 5, f(3) = 11), then the window « Retrouver a et b ».
+
+Typing: the longest answer is two characters (« −2 », « 14 », « 15 »); nothing is reached press by press.
+
+### The checklist of GAME_WORLD.md §0, answered — and what proves each line
+
+| # | Answer | What proves it |
+|---|---|---|
+| 1 | Yes. One visit of a tower, hall → outside wall → service lift; between places kit2d's ride (Ligne Express's, the owner's rule of 2026-12-08), in a place Zéro stands in the cabin | walk: the three `ride to …` lines, shots `11-verre`, `30-facade`, `50-monte` |
+| 2 | Yes. kit2d's `placeShell` edge to edge; the cabin 104 px and Zéro 77 px in it, persons about 100 px; pale tower (`#f4f7fc`, `#eef2f8`) | walk: « verre: the cabin is a person's size »; eye on the shots |
+| 3 | Yes. Yanis's 13 s of video (`story.hook`); the last round's copy proves it (a = 2, b = −3, 12 s, « suffit ») and the end card shows his first answer beside it | walk: « the end: the opening answer beside the proved one », shots `05-hook`, `61-rush-copy`, `62-end` |
+| 4 | Yes: the table and the no-copy test above | this page |
+| 5 | Yes: one lever, one hint (« maintiens appuyé ▸ »), two stops | shot `11-verre`; walk: « the lever held with the mouse » |
+| 6 | Yes: lever, the glass's two pieces, lights, the step, Clara's light, the two switches, the tape's and the stopwatch's four ends — each changes the maths. No decor handle (persons, car park sign, logbook are not clickable) | walk: every gesture with `page.mouse` |
+| 7 | Yes, with the beats listed above (each place: vivre, dire, prévoir or its equal — the world runs his number —, a reverse, a trap, Clara's mistake, écrire). Every word (« fonction affine », « droite », « ordonnée à l’origine », « coefficient directeur ») is lived, then stated in its window, none before its place | `story.test.js` (windows after their place), walk |
+| 8 | Yes for: his answer stays, the reason is about HIS number, the right one never shown, choices dealt anew, first try only as evidence, eight families recorded. NO for the repair: no repair card is built | walk: the « … is not shown / not said / not marked » lines; `story.test.js` (every wrong choice has its own reason) |
+| 9 | Yes: the shaft IS the axis of ordinates at the grid's scale; the tape lies along it, the stopwatch along the time rail; guides horizontal and vertical only | `panoramicTower.test.js` (the cabin's floor and its point share an ordinate), eye |
+| 10 | Yes: the ring and its two guides at each stop, his mark on the shaft, the dots green / red on his wire, the dotted path of the cabin he sent; none gives the asked answer | shots `13`, `19`, `32`, `51` |
+| 11 | Yes: every question, field and button is in the place's console (light cards); Zéro's card is docked under it | walk: `noCover` at each console, « the console and its cards are light » |
+| 12 | Yes: every number typed (longest: two characters); the minus sign typed in the world's own field; formulas in KaTeX (the plate, the console, the copies). Coordinates on the grid and the tools' readings (« 📏 −8 niveaux ») are SVG text | walk: « the minus sign is typed », `rawLatex` of each shot |
+| 13 | Voice: see the numbers below. Music under it: kit2d's. Sounds: kit2d's defaults, NOT recorded for the tower's materials, no CREDITS of its own — a gap | walk: `noCut`, the highlight line, `unread`, `stale` |
+| 14 | Yes: check-up and last round are kit2d's parcel run, no clock, easy first; the rides ask nothing | walk: « pure play, no calculation on the road », the parcel lines |
+| 15 | Yes: each place ends on its copy, opened by itself after the voice; the conclusion is written once | walk: the three « the copy has holes » lines |
+| 16 | Header from kit2d: the map (teacher 5 stops, student 1 at the start), the Fiche with four windows and their lab, « 🧪 Labo », ⛶ 🔊 🎵 🗣 ✕; the revision page exists (`revision.js`, generated, in metres: unchanged); the end card fits | walk: the map lines, the teacher's session, shots `62-end`, `63-fiche-lab-*` |
+| 17 | Yes | walk: the per-shot checks (nothing scrolls, nothing cut, no text under 12 px, no raw formula) |
+| 18 | Forms recorded: affine — write, explain, predict, reverse, decide; droite — predict, choose, explain, decide, write; signes — read, explain, decide, write; calcul — predict, explain, decide, reverse, write. Three bars on the end card. Outings: kit2d's | shot `62-end` |
+| 18b | Yes: 34 px a second and a level (verre, monte), 32 px (façade); frames 442 × 544 and 448 × 544 | `panoramicTower.test.js`; walk: « the graph is orthonormal », « the frame is near-square » |
+| 18c | Yes: nothing of a ride or a run is drawn by the world | `engine.js` passes no ride or run art to kit2d; `grep -rn "parcel\|rideScene" gameworld/panoramicTower` finds comments only |
+| 19 | NO: « 🧪 Labo » opens the chapter's shared workbench; an atelier of its own is owed. The fiche's windows have their own small live lab (`labs.js`) | shot `04-lab` |
+| 20 | Yes | `grep -r "ligneExpress\|scienceStand" gameworld/panoramicTower` → nothing |
+
+### What waits for the owner (decided by default, not by him)
+
+- heights in LEVELS, 1 or 2 levels a second, so that the graphs are orthonormal;
+- three places, the signs as a beat of the façade;
+- the cabin at a person's size, not at the grid's scale (a level is 34 px, the cabin 104 px);
+- the world keeps kit2d's cargo-bike ride between places (his rule), though the story is a visit on foot.
+
+
+### The checks (2026-12-08)
+
+- Unit tests: `npx vitest run <world>/panoramicTower.test.js <lesson>/world/story.test.js --maxWorkers=2` → 2 files, 26 tests
+  passed, 0 failed.
+- The walk: `E2E_BASE=http://localhost:5173 node apps/web/e2e/panoramic-tower.mjs <outDir>` → **1 000 ok, 0 FAIL, 585 s** (after the main session's review: the shaft's name moved to its base, every line clipped to the grid's frame, an old verdict cleared when a new case is dealt — each with its walk check)
+  at 1366×768: every gesture once with the real mouse, one wrong answer per place, the three copies, the last round, the
+  end, a TEACHER's session that opens each of the three stages from the map's own button. Until
+  `npm run generate:lesson-index` is run (a shared generated file), the walk serves the lesson index with this
+  lesson's world named as its pack names it (`indexAsThePackSays`).
+- The voice: Google Cloud TTS, Chirp 3 HD Puck; 99 lines, 10 403 characters sent in all (9 813, then 590 for seven
+  clips made again after a fix of `spoken()`); `timings.json` by the local ear. Seen in the walk: the opening
+  question's words light up one by one, a window's idea lights up while read, 0 line cut, 0 unread, 0 stale, 0
+  without timings. Four clips the ear « heard wrong » (`check-q1`, `win-droite-exam`, `mo-startOk`, `mo-downDone`):
+  it writes « f de x » as « f2x » — NOT listened to by a person.
+- `npx eslint` and `npx prettier --check` on the world, the lesson's `world/` and the walk: clean.
+
+---
+
 Design page for the 3e lesson « Fonction affine et sa droite », rebuilt to `GAME_WORLD.md` §0 at the level of the
 prototype « Ligne Express ». It is built on `gameworld/kit2d/` and the scaffold `npm run world2d:new`, and follows the
 format of `PILOT_2D_RACINE_DESIGN.md`.
 
-Status: DESIGN ONLY (2026-12-08), written before any code. No code, no commit. The owner has not seen or played it.
-Every choice marked « à trancher » waits for his word.
+## THE DESIGN WRITTEN BEFORE THE CODE (2026-12-08, kept for its reasoning; superseded by the section above where they differ)
+
+Status then: design only, written before any code. Every choice marked « à trancher » waits for the owner's word.
 
 > **Revised 2026-12-08 for four owner decisions:**
 > 1. **The rides between places** are Ligne Express's own ride game, identical, from kit2d (`kit2d/ride.js › rideScene`,

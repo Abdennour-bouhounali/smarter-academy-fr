@@ -278,7 +278,7 @@ describe('the road of « fonction-affine »: la tour panoramique', () => {
 
   it('the lesson object carries its road and its four keys, in the order of the story', () => {
     expect(lesson.road).toBe(ROAD);
-    expect(lesson.keep).toEqual({});
+    expect(lesson.keep).toEqual({ reglable: 'tunable-world' });
     expect(lesson.keys).toEqual(KEYS);
     expect(ROAD.places.filter((q) => q.key).map((q) => q.key.id)).toEqual(KEYS);
   });

@@ -294,9 +294,10 @@ export default {
     next: 'La leçon suivante : « Augmenter ou baisser d’un pourcentage » — une seule multiplication.',
   },
   flat: {
-    // « Le monde réglable »: ONE story, « La tour panoramique » (its road: world/places.js — the glass lift, the
-    // panoramic lift, the car park's cabins, the mystery cabin). He WALKS from one lift to the next.
-    world: 'tunable-world',
+    // « La tour panoramique » on kit2d since 2026-12-08 (its story: world/story.js — the glass lift, the LED façade
+    // whose beat is the signs, the goods lift); « Le monde réglable » stays at `?monde=reglable` (world/places.js).
+    world: 'panoramic-tower',
+    keep: { reglable: 'tunable-world' },
     worldName: 'La tour panoramique',
     emoji: '🗼',
     minutes: 60,
@@ -319,22 +320,22 @@ export default {
       },
       droite: {
         slug: 'le-panoramique',
-        title: 'Le panoramique',
-        desc: 'Un altimètre et un graphique : placer le point de départ, puis un second point, et voir la droite.',
+        title: 'La façade lumineuse',
+        desc: 'Une façade de lumières : planter deux lumières, tendre le fil, et voir la cabine suivre la droite.',
         action: 'Je trace la droite',
         minutes: 12,
       },
       signes: {
         slug: 'le-parking',
-        title: 'Le parking',
-        desc: 'Des cabines qui partent du sous-sol ou du toit : lire sur leur droite d’où elles partent et où elles vont.',
+        title: 'Les signes de la façade',
+        desc: 'Une droite sans sa formule : dire si la cabine monte ou descend, et si elle part au-dessus ou sous le sol.',
         action: 'Je lis les signes',
         minutes: 10,
       },
       calcul: {
         slug: 'la-cabine-mystere',
-        title: 'La cabine mystère',
-        desc: 'Deux mesures d’une cabine : retrouver sa vitesse et son point de départ.',
+        title: 'Le monte-charge',
+        desc: 'Deux relevés du monte-charge : tendre le mètre et le chrono, retrouver sa vitesse et son départ.',
         action: 'Je retrouve $a$ et $b$',
       },
       fiche: { desc: 'Les quatre méthodes, un exemple pas à pas, les pièges, les mots.' },

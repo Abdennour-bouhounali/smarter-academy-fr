@@ -1,0 +1,398 @@
+/* « La tour panoramique » — this world's material over kit2d's classes (kit2d.css is loaded first): a tower of glass
+   and brushed steel. PALE decor, shapes in the brand blue, dark ink for text only; the console is a LIGHT control desk
+   (never navy); no text under 12 px; nothing scrolls at 1366 × 768. */
+.k2-root[data-world='panoramic-tower'] {
+  --k2-handle: #3b6cf6;
+  background: #f4f7fc;
+}
+.k2-root[data-world='panoramic-tower'] .k2-dock {
+  border-color: #cfd8e8;
+  background: linear-gradient(#fffdf6, #fbf8ee);
+}
+
+/* ── the square grid, the shaft, the cabin ── */
+.pt-grid {
+  stroke: #dfe6f5;
+  stroke-width: 1;
+}
+.pt-axis {
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.pt-tick,
+.pt-axis-label {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+}
+.pt-tick--zero {
+  font-weight: 900;
+}
+.pt-name {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.pt-label,
+.pt-tool {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.pt-tool {
+  font-size: 15px;
+}
+.pt-screen {
+  font:
+    900 15px/1 ui-monospace,
+    monospace;
+  fill: #8a5a00;
+}
+.pt-cabin.is-ghost {
+  opacity: 0.4;
+}
+.pt-eye {
+  animation: pt-blink 4.2s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pt-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.15);
+  }
+}
+.pt-zero.is-happy {
+  animation: pt-hop 0.5s ease-out 2;
+}
+@keyframes pt-hop {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ── points, guides, lines, steps ── */
+.pt-dot {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.pt-dot--ghost {
+  fill: #a9b8e6;
+}
+.pt-dot--ok {
+  fill: #1e9e6a;
+}
+.pt-dot--no {
+  fill: #e0405e;
+}
+.pt-dot--reading {
+  fill: #f2b84b;
+  stroke: #16203d;
+}
+.pt-ring {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.pt-guide {
+  stroke: #3b6cf6;
+  stroke-width: 1.8;
+  stroke-dasharray: 5 5;
+}
+.pt-guide--thin {
+  stroke: #c79a2b;
+  stroke-width: 1.4;
+}
+.pt-line {
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.pt-line--rod {
+  stroke: #f2a81d;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 5px rgba(242, 168, 29, 0.6));
+}
+.pt-line--shown {
+  stroke: #3b6cf6;
+  stroke-width: 4.5;
+}
+.pt-path {
+  fill: none;
+  stroke: #7a5cf0;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+}
+.pt-stair__path {
+  fill: none;
+  stroke: #0f7c80;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.pt-stair__fill {
+  fill: #19a3a8;
+  fill-opacity: 0.22;
+}
+.pt-stair--copy .pt-stair__fill {
+  fill-opacity: 0.36;
+}
+.pt-stair--orig .pt-stair__path {
+  stroke-width: 4;
+}
+.pt-stair--carry {
+  opacity: 0.8;
+}
+.pt-stair__label {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #0b5d60;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+}
+.pt-stair__slot {
+  fill: none;
+  stroke: #7fb9bb;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+/* ── the handles: the lever, the lights, the tape's and the stopwatch's ends, the pieces ── */
+.pt-lever__knob {
+  fill: #c8cfdd;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.pt-lever.is-live {
+  cursor: pointer;
+}
+.pt-lever.is-live .pt-lever__knob {
+  fill: #3b6cf6;
+}
+.pt-lever.is-down .pt-lever__knob {
+  fill: #2346c9;
+  transform: translateY(3px);
+}
+.pt-hint {
+  animation: pt-pulse 1.2s ease-in-out infinite;
+}
+@keyframes pt-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+[data-pt-orig] {
+  cursor: grab;
+}
+.pt-light__halo {
+  fill: #ffd56b;
+  fill-opacity: 0.45;
+}
+.pt-light__core {
+  fill: #f2a81d;
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.pt-light.is-live {
+  cursor: grab;
+}
+.pt-light.is-live .pt-light__core {
+  fill: #3b6cf6;
+}
+.pt-tape__band {
+  stroke: #f2b84b;
+  stroke-width: 9;
+  stroke-linecap: butt;
+}
+.pt-tape--watch .pt-tape__band {
+  stroke: #9db4ff;
+}
+.pt-tape__end {
+  fill: #3b6cf6;
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.pt-tape__end--a {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.pt-tape.is-live .pt-tape__end {
+  cursor: grab;
+}
+
+/* ── the labels laid over the scene (KaTeX) ── */
+.pt-plates {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pt-plate {
+  position: absolute;
+  translate: -50% -50%;
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 800;
+  color: #16203d;
+}
+.pt-plate--door {
+  padding: 8px 14px;
+  border: 2.5px solid #d9a520;
+  border-radius: 12px;
+  background: #fff8e6;
+  box-shadow: 0 6px 16px rgba(22, 32, 61, 0.12);
+  font-size: 20px;
+}
+.pt-plate--door.is-ok {
+  border-color: #1e9e6a;
+  background: #ecfbf3;
+}
+.pt-plate--door.is-no {
+  border-color: #e0405e;
+  background: #fff0f3;
+}
+.pt-plate--note {
+  translate: 0 -50%;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+}
+
+/* ── the console: the question, the fields, the stops' table, the control board ── */
+.pt-q p {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.pt-q small {
+  display: block;
+  font-size: 14px;
+  color: #4a5578;
+}
+.pt-fields--pair {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.pt-fields--pair .k2-field input {
+  width: 74px;
+}
+.k2-root[data-world='panoramic-tower'] .k2-field.is-no input {
+  border-color: #e0405e;
+  background: #fff0f3;
+}
+.k2-root[data-world='panoramic-tower'] .k2-field.is-ok input {
+  border-color: #1e9e6a;
+  background: #ecfbf3;
+}
+.pt-sum {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+}
+.pt-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 15px;
+}
+.pt-table th,
+.pt-table td {
+  padding: 3px 8px;
+  border: 1.5px solid #d6dcef;
+  text-align: center;
+}
+.pt-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 2px solid #c9d1e2;
+  border-radius: 12px;
+  background: linear-gradient(#f4f6fa, #e9edf5);
+}
+.pt-board__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #4a5578;
+}
+.pt-switch {
+  display: flex;
+  gap: 6px;
+}
+.pt-switch button {
+  flex: 1;
+  padding: 8px 6px;
+  border: 2px solid #b9c3d6;
+  border-radius: 10px;
+  background: #fff;
+  color: #16203d;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pt-switch button.is-on {
+  border-color: #3b6cf6;
+  background: #3b6cf6;
+  color: #fff;
+}
+
+/* ── the fiche's live lab ── */
+.pt-lab {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.pt-lab svg {
+  width: 250px;
+  flex: none;
+}
+.pt-lab__set {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.pt-lab__set input {
+  width: 64px;
+  margin-left: 6px;
+  padding: 5px 8px;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  font:
+    800 18px/1 ui-monospace,
+    monospace;
+}
+.pt-lab__set small {
+  font-size: 12px;
+  color: #4a5578;
+}
+
+/* the fiche's lab is drawn at 250 px for a 330 box: its texts are set larger, to stay above 12 px on screen */
+.pt-lab svg .pt-tick,
+.pt-lab svg .pt-axis-label,
+.pt-lab svg .pt-stair__label {
+  font-size: 17px;
+}
