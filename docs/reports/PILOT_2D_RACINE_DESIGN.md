@@ -261,3 +261,11 @@ calculator a moment; the console's dark card comes from kit2d (Ligne Express's l
 > - The « unsure » points above are fixed: the hauban's square sits on [SA] from the start and its lines appear only
 >   after both mats; the toast no longer covers the découpe; the console is a light card in kit2d and Ligne Express.
 > - Published locally (`available | published`), the local base backed up first. Not played by the owner.
+
+> 2026-12-08, after the owner's play — « La découpe » is DELETED. He did not see its goal, then: « i do not think that
+> this (rounding a square root to the precision you're asked for) need a full stage? → do not think that the number of
+> stages must fit the number of stages in the prototype → it could be more or less ». Its story also contradicted the
+> maths (a cable cut to the NEAREST value may be too short). Rounding is now a beat at the end of « Le hauban »: the
+> calculator shows √45 = 6,7082…, he types SA to the tenth (6,7) then to the hundredth (6,71; 6,70 is named as
+> truncation, the right number never shown); the hauban proves modules 2 and 3; its copy (« au dixième près ») and the
+> window « Arrondir » follow the window of Pythagoras. The lesson has two stages.

@@ -11,10 +11,9 @@ import { labOf } from './labs';
 import { repair } from './repairs';
 import panneau from './places/panneau';
 import hauban from './places/hauban';
-import decoupe from './places/decoupe';
 
 /** Each place of the story (its `id` in `story.places`) → its module `{ enter(ctx), update?, key?, keyUp?, leave? }`. */
-const PLACES = { panneau, hauban, decoupe };
+const PLACES = { panneau, hauban };
 
 export function mountScienceStand(host, lesson, opts) {
   return mountWorld2d(host, lesson, opts, {

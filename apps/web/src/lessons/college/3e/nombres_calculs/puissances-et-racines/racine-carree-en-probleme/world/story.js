@@ -4,8 +4,9 @@
  * collège: Zéro helps Inès of the science club set up its stand, on foot from the workshop to the courtyard; every
  * length of the workshop is known by its SQUARE. The opening question — is a reel of 6,5 m enough for the cable of the
  * weather mast? (√45 ≈ 6,71: no) — is proved at the end as a brevet copy.
- * Three places, one unknown each (GAME_WORLD.md §0 A4): A « Le panneau carré » — the SIDE of a square of known area;
- * B « Le hauban » — a LENGTH by Pythagoras; C « La découpe » — ROUNDING to the precision an order asks (no exact value).
+ * Two places (GAME_WORLD.md §0 A4; rounding is a beat of the second): A « Le panneau carré » — the SIDE of a square of known area;
+ * B « Le hauban » — a LENGTH by Pythagoras, then that length ROUNDED to the tenth and the hundredth (a beat, not a
+ * place: owner, 2026-12-08).
  * Every number is computed again by `story.test.js` (in whole numbers: `tunable/root/root.js`). Rules: GAME_WORLD.md §0
  * (a wrong answer is told by HIS value, never followed by the right one; no clock; choices dealt anew).
  * French typography (a narrow space before ? ! ;, a no-break space before : and inside « ») is set by `fr()` below.
@@ -232,9 +233,23 @@ const STORY0 = {
       name: 'Le hauban',
       icon: '📡',
       key: 'pythagore',
-      module: 2,
+      // the hauban also proves the rounding: a short beat, not a place of its own (owner, 2026-12-08)
+      module: [2, 3],
       set: {
         station: { S: [0, 6], A: [3, 0] },
+        // √45 written as a decimal: to the tenth (cutting the digits falls right), then to the hundredth (it does not)
+        round: {
+          calc: '6,7082…',
+          tenth: { q: 'La notice du kit : $SA$ au dixième près.', label: 'Au dixième', id: 'ha-r1', right: 670, digits: 1, cut: null },
+          hundredth: {
+            q: 'La fiche du jury : $SA$ au centième près.',
+            label: 'Au centième',
+            id: 'ha-r2',
+            right: 671,
+            digits: 2,
+            cut: 670,
+          },
+        },
         predict: { S: [0, 6], A: [4, 0], tenth: 72 },
         reverse: { S: [0, 8], A: [6, 0], la: 'PA = ?', ls: 'SP = 8 m' },
         lean: { S: [-1.6, 5.78], A: [3, 0], ls: '6 m' },
@@ -292,113 +307,6 @@ const STORY0 = {
         },
       },
     },
-    {
-      id: 'decoupe',
-      name: 'La découpe',
-      icon: '✂️',
-      key: 'precision',
-      module: 3,
-      set: {
-        // ONE cable, the hauban's (6,7082… m, met at the hauban), three precisions (owner, 2026-12-08: « simplify the stage »)
-        orders: [
-          {
-            r: 45,
-            want: 0,
-            calc: '6,7082…',
-            from: 'le magasin',
-            text: 'Commander le câble du hauban au magasin : au mètre près.',
-            goal: 'Le magasin, au mètre',
-            say: '',
-            thanks: 'Au mètre près : le magasin a sa commande.',
-          },
-          {
-            r: 45,
-            want: 1,
-            calc: '6,7082…',
-            from: 'la notice',
-            text: 'La longueur du hauban sur la notice du kit : au dixième près.',
-            goal: 'La notice, au dixième',
-            say: 'Le bon suivant est pour la notice du kit.',
-            thanks: 'Au dixième : la notice a sa longueur.',
-          },
-          {
-            r: 45,
-            want: 2,
-            calc: '6,7082…',
-            from: 'le hauban',
-            text: 'Le câble du hauban lui-même : au centième près.',
-            goal: 'Le hauban, au centième',
-            say: 'Dernier bon : le câble du hauban lui-même.',
-            thanks: 'Au centième : le hauban est prêt.',
-          },
-        ],
-        predict: {
-          r: 52,
-          want: 1,
-          calc: '7,2111…',
-          from: 'le mât du drapeau',
-          text: 'Le câble du mât du drapeau : au dixième près.',
-        },
-        trap: {
-          r: 46,
-          want: 1,
-          calc: '6,7823…',
-          from: 'la girouette',
-          text: 'Le hauban de la girouette : au dixième près.',
-        },
-        ines: {
-          r: 45,
-          want: 2,
-          calc: '6,7082…',
-          from: 'Inès',
-          text: 'Le hauban de rechange : au centième près.',
-        },
-        dire: [
-          r('On regarde le chiffre juste après la précision demandée'),
-          w(
-            'On garde les chiffres jusqu’à la précision, sans regarder la suite',
-            'Garder sans regarder la suite, c’est tronquer : au mètre, 6 m serait trop court pour l’ancrage.',
-            'cut',
-          ),
-          w(
-            'On coupe au nombre de la calculatrice',
-            'La calculatrice n’affiche que le début : 6,7082… continue après le 2, aucune lame ne coupe là.',
-          ),
-        ],
-        why: [
-          r('$7{,}2111\\ldots$ : après les dixièmes vient un 1, on garde $7{,}2$'),
-          w('On arrondit toujours au-dessus', 'Au-dessus, c’est 7,3 : la mesure en est plus loin que de 7,2.'),
-          w(
-            'On garde les chiffres jusqu’aux dixièmes',
-            'Garder sans regarder la suite, c’est tronquer : ici cela tombe juste, pas toujours.',
-            'cut',
-          ),
-        ],
-        reverse: [
-          r('Toute longueur de 6,65 m à 6,75 m'),
-          w(
-            'Toute longueur de 6,7 m à 6,8 m',
-            'Ça, c’est tronquer : une commande de 6,78 m s’arrondit à 6,8, pas à 6,7.',
-            'cut',
-          ),
-          w('Exactement 6,7 m', 'Au dixième près, bien d’autres longueurs donnent aussi 6,7 : 6,72 m par exemple.'),
-        ],
-        inesWhy: [
-          r('Le bon demande le centième, elle a coupé au dixième'),
-          w('Elle a tronqué', 'Au dixième, 6,7082… donne bien 6,7 : son arrondi est juste, sa précision ne l’est pas.'),
-          w('Elle a bien fait : 6,7 m suffit', 'Le bon dit « au centième » : il veut deux chiffres après la virgule.'),
-        ],
-        copy: {
-          // the place's own cable (owner, 2026-12-08: the « Au brevet » parts agree with the places)
-          ask: 'La calculatrice affiche la longueur du câble du hauban : $6{,}7082\\ldots$ m. Donne son arrondi au mètre, au dixième, puis au centième.',
-          lines: [
-            'Au mètre : $6{,}7082\\ldots \\approx$ [[7]] m.',
-            'Au dixième : $6{,}7082\\ldots \\approx$ [[6,7]] m.',
-            'Au centième : $6{,}7082\\ldots \\approx$ [[6,71]] m.',
-          ],
-        },
-      },
-    },
   ],
   // ── the windows: what he has just lived, stated (A7); none uses a word of a later place ──
   windows: {
@@ -442,7 +350,7 @@ const STORY0 = {
       lab: { kind: 'tiles' },
     },
     precision: {
-      icon: '✂️',
+      icon: '🔎',
       title: 'Arrondir à la précision demandée',
       idea: 'La calculatrice n’affiche que le début de la valeur ; on arrondit à la précision demandée : on regarde le chiffre qui suit.',
       formula: '6{,}7082\\ldots \\approx 7 \\approx 6{,}7 \\approx 6{,}71',
@@ -451,7 +359,7 @@ const STORY0 = {
         'On regarde le chiffre juste après : de 0 à 4 on garde, de 5 à 9 on augmente le dernier chiffre gardé.',
         'On écrit « $\\approx$ » devant une valeur arrondie.',
       ],
-      trap: 'Couper les chiffres (tronquer) n’est pas arrondir : $6{,}7823\\ldots$ s’arrondit à $6{,}8$ au dixième, pas à $6{,}7$ — le câble serait trop court.',
+      trap: 'Couper les chiffres (tronquer) n’est pas arrondir : $6{,}7823\\ldots$ s’arrondit à $6{,}8$ au dixième, pas à $6{,}7$.',
       exam: {
         ask: 'La calculatrice affiche $\\sqrt{60} = 7{,}7459\\ldots$ Donne l’arrondi au dixième, puis au centième.',
         answer: ['Au dixième : $\\sqrt{60} \\approx 7{,}7$.', 'Au centième : $\\sqrt{60} \\approx 7{,}75$.'],
@@ -525,15 +433,15 @@ const STORY0 = {
     sort: [
       {
         key: 'precision',
-        text: '✂️ Couper le câble du hauban, au centième près. La calculatrice : $6{,}7082\\ldots$ m.',
+        text: '📝 La fiche du hauban, au centième près. La calculatrice : $6{,}7082\\ldots$ m.',
         choices: [
           r('6,71 m'),
           w(
             '6,70 m',
-            'Garder les chiffres sans regarder le suivant, c’est tronquer : le câble serait trop court.',
+            'Garder les chiffres sans regarder le suivant, c’est tronquer, pas arrondir.',
             'cut',
           ),
-          w('6,7 m', '6,7 n’a qu’un chiffre après la virgule : c’est une coupe au dixième.'),
+          w('6,7 m', '6,7 n’a qu’un chiffre après la virgule : c’est un arrondi au dixième.'),
         ],
       },
       {
@@ -541,17 +449,17 @@ const STORY0 = {
         text: '📦 Commander le câble au magasin, au mètre près. La calculatrice : $6{,}7082\\ldots$ m.',
         choices: [
           r('7 m'),
-          w('6 m', 'Couper la virgule, c’est tronquer : 6 m de câble n’atteindraient pas l’ancrage.', 'cut'),
+          w('6 m', 'Couper la virgule, c’est tronquer, pas arrondir : regarde le chiffre qui suit.', 'cut'),
           w('6,7 m', 'Le magasin vend au mètre : il lui faut un nombre entier de mètres.'),
         ],
       },
       {
         key: 'precision',
-        text: '🚩 Le câble du mât du drapeau, au dixième près. La calculatrice : $7{,}2111\\ldots$ m.',
+        text: '🚩 Le hauban du mât du drapeau, au dixième près. La calculatrice : $7{,}2111\\ldots$ m.',
         choices: [
           r('7,2 m'),
           w('7,3 m', 'Après les dixièmes vient un 1 : 7,2111… est plus près de 7,2 que de 7,3.'),
-          w('7,21 m', '7,21 a deux chiffres après la virgule : c’est une coupe au centième.'),
+          w('7,21 m', '7,21 a deux chiffres après la virgule : c’est un arrondi au centième.'),
         ],
       },
       {
@@ -707,48 +615,15 @@ const STORY0 = {
       leoOther: (v) =>
         `$\\sqrt{${v.replace(',', '{,}')}}$ : ce n’est pas le nombre de carreaux versés dans le carré du câble.`,
       leoOk: 'Copie corrigée : $SA = \\sqrt{45}$ m.',
+      round:
+        'Le câble mesure $\\sqrt{45}$ m. Pour la notice et la fiche du jury, il faut un nombre décimal : la calculatrice en affiche le début.',
+      roundDigits1: (v) => `${v} : au dixième, on écrit un seul chiffre après la virgule.`,
+      roundDigits2: (v) => `${v} : au centième, on écrit deux chiffres après la virgule.`,
+      roundCut: (v) => `${v} : tu as gardé les chiffres sans regarder celui qui suit.`,
+      roundFar: (v) => `${v} : compare avec l’écran de la calculatrice, chiffre par chiffre.`,
+      roundTenthOk: 'Au dixième, c’est noté sur la notice.',
+      roundOk: 'Au centième aussi : on a regardé le chiffre qui suit. C’est ARRONDIR.',
       copy: 'À toi d’écrire, comme au brevet.',
-    },
-    decoupe: {
-      hello:
-        'Retour à l’atelier, devant la machine à couper le câble. La calculatrice affiche la longueur du hauban ; chaque bon demande une précision : glisse la lame, coupe.',
-      orderQ: 'Glisse la lame où le bon le demande, puis coupe.',
-      orderHow: 'La règle est graduée à la précision du bon ; glisse la lame.',
-      cutTrunc: (v) =>
-        `${v} m : le câble est trop court pour l’ancrage. Tu as gardé les chiffres sans regarder celui qui suit.`,
-      cutShort: (v) => `Coupé à ${v} m : trop court pour ce que demande le bon.`,
-      cutLong: (v) => `Coupé à ${v} m : trop long pour ce que demande le bon.`,
-      thanks: 'Trois bons, trois coupes différentes pour le même câble. Merci !',
-      dire: 'Le même câble, trois coupes. Comment as-tu choisi la graduation ?',
-      direQ: 'Pour couper à la précision du bon, on…',
-      named:
-        'Oui : c’est ARRONDIR. La calculatrice n’affiche que le début de la valeur ; on arrondit à la précision demandée.',
-      predict: 'Un nouveau bon : le mât du drapeau. Prévois avant le zoom.',
-      predictQ: 'Le bon : le câble du drapeau, $7{,}2111\\ldots$ m, au dixième près',
-      estimate: 'Avant le zoom : plutôt 7,2 m ou 7,3 m ?',
-      estimateChoices: [
-        ['a', 'Plutôt 7,2 m'],
-        ['b', 'Plutôt 7,3 m'],
-      ],
-      estimated: 'La règle zoome au dixième. Donne ta coupe : la lame coupera à ton nombre.',
-      cutQ: 'Où couper le câble de $7{,}2111\\ldots$ m, au dixième près ?',
-      notTenth: (v) => `${v} m n’est pas au dixième : un seul chiffre après la virgule.`,
-      offRuler: (v) => `${v} m est hors de cette règle : la calculatrice affiche 7,2111…`,
-      cutOk: 'Coupé à ton nombre : le morceau correspond au bon.',
-      why: 'Pourquoi cette coupe-là ?',
-      whyQ: 'Pourquoi 7,2 et pas 7,3 ?',
-      whyOk: 'C’est ça : on regarde le chiffre qui suit la précision demandée.',
-      revSlip: 'Un morceau a été coupé à 6,7 m, au dixième près.',
-      reverse: 'Dans l’autre sens : ce morceau a été coupé à 6,7 m au dixième près. On a perdu son bon.',
-      reverseQ: 'Quelles longueurs commandées donnent ce morceau ?',
-      reverseOk: 'Oui : de 6,65 m à 6,75 m, toutes s’arrondissent à 6,7 au dixième.',
-      trap: 'Le bon de la girouette. Attention à l’écran de la calculatrice !',
-      trapOk: 'Bien vu : 6,78… s’arrondit à 6,8. Couper les chiffres aurait fait 6,7, trop court.',
-      ines: 'Inès a coupé le hauban de rechange. Regarde son bon et son morceau.',
-      inesQ: 'Qu’est-ce qui ne va pas dans la coupe d’Inès ?',
-      inesFix: 'Refais la coupe d’Inès, comme le demande le bon.',
-      inesOk: 'Voilà le hauban de rechange, au centième.',
-      copy: 'Dernière étape de l’atelier : écris-le comme au brevet.',
     },
   },
 };

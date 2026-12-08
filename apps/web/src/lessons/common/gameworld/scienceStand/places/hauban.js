@@ -1046,13 +1046,65 @@ export default {
         );
       });
     };
+    // ── ARRONDIR: a short beat, not a place (owner, 2026-12-08: rounding does not « need a full stage »). The
+    // calculator shows the start of √45; he writes it to the tenth, then to the hundredth, where cutting the digits
+    // goes wrong. ──
+    const R = SET.round;
+    const arrondir = (next) => {
+      $('[data-ss-note]').innerHTML =
+        `<g transform="translate(600 40)" data-ss-calc><rect width="300" height="96" rx="16" fill="#eef2fb" stroke="${BLUE}" stroke-width="2.5"/><rect x="14" y="14" width="272" height="52" rx="8" fill="#cfe8d8"/>
+        <text x="272" y="50" text-anchor="end" class="ss-lcd">√45 = ${R.calc}</text><text x="150" y="86" text-anchor="middle" class="ss-small">la calculatrice</text></g>`;
+      typeset(sh.svg);
+      ctx.say(T.round);
+      const step = (o, form, then) =>
+        askNumber(
+          ctx,
+          sh,
+          {
+            q: o.q,
+            label: o.label,
+            before: '$SA \\approx$',
+            unit: 'm',
+            id: o.id,
+            right: (v) => Math.round(v * 100) === o.right,
+            wrong: (v) => {
+              const c = Math.round(v * 100);
+              if (c === o.cut) return { say: T.roundCut(fr(v)), family: 'cut' };
+              if (o.digits === 1 && c % 10 !== 0) return { say: T.roundDigits1(fr(v)) };
+              if (o.digits === 2 && c % 10 === 0) return { say: T.roundDigits2(fr(v)) };
+              return { say: T.roundFar(fr(v)) };
+            },
+            key: 'precision',
+            form,
+            ev: ['precision', o.right / 100, 100],
+          },
+          then,
+        );
+      step(R.tenth, 'choose', () => {
+        ctx.say(T.roundTenthOk, 'good');
+        ctx.afterVoice(
+          () =>
+            step(R.hundredth, 'decide', () => {
+              ctx.say(T.roundOk, 'good');
+              ctx.afterVoice(() => {
+                $('[data-ss-note]').innerHTML = '';
+                next();
+              }, 500);
+            }),
+          300,
+        );
+      });
+    };
     // ── ÉCRIRE ──
     const ecrire = () => {
       sh.setDock();
       ctx.say(T.copy);
       ctx.copyAfterVoice(sh.view, SET.copy, (first) => {
-        if (first) ctx.learn.ok('pythagore', 'write');
-        ctx.windowOf('pythagore', () => ctx.finish());
+        if (first) {
+          ctx.learn.ok('pythagore', 'write');
+          ctx.learn.ok('precision', 'write'); // its last line: « au dixième près »
+        }
+        ctx.windowOf('pythagore', () => ctx.windowOf('precision', () => ctx.finish()));
       });
     };
 
@@ -1062,6 +1114,6 @@ export default {
       'beforeend',
       `<svg class="ss-people" viewBox="0 0 ${W} ${H}" aria-hidden="true">${zeroSvg(70, 690, 0.9)}${inesSvg(150, 690, 'Inès')}</svg>`,
     );
-    beats([vivre, dire, prevoir, reverse, trap, leo, ecrire]).start();
+    beats([vivre, dire, prevoir, reverse, trap, leo, arrondir, ecrire]).start();
   },
 };

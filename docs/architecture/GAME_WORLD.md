@@ -67,6 +67,8 @@ same problem comes back at the end as a brevet copy he can now prove, and his tw
 validated (« execute the plan », 2026-12-07). *Check:* design — the opening question is solvable with the lesson's
 own tools only; walk — `opening` and `closing` saved.
 
+**A4bis — The number of stages fits the lesson, never the prototype's.** A STAGE is given only to an idea that needs its own situation and gesture; a small technique (rounding, a unit, a reading) is a short BEAT at the end of the stage where its number is born, and that stage may prove several modules (`module: [2, 3]`, `kit2d/world2d.js`). *Why:* « do not think that the number of stages must fit the number of stages in the prototype → it could be more or less » (owner, 2026-12-08, after « La découpe » of `racine-carree-en-probleme`, a whole stage for rounding whose story contradicted the maths). *Check:* design — each stage's line names the idea that needs it; a skill with no situation of its own is a beat.
+
 **A4 — One unknown per place, one gesture on the place's own objects.** Each place asks ONE thing he does not know
 (the output, the machine, the writing, the input, the meaning…) through ONE clear gesture on an object of THAT place —
 never a lab widget laid on a backdrop, never a − / + bar under a picture. Two places that ask the same unknown with

@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { runner, hook } from './art';
 import { FABRICS, fitOf, loupeAt, pairOf, sideAt } from './places/panneau';
 import { areaOf, inside, perigalOf, piecesOf, setupOf, slotsOf, squareOn } from './places/hauban';
-import { PRECISION_NAMES, verdictOf, windowOf } from './places/decoupe';
 import { repair, textOf } from './repairs';
 import { labGraphOf, latticeOf, rulerRead, squareRead, tilesRead } from './labs';
 
@@ -128,26 +127,6 @@ describe('le hauban, the reverse: Perigal’s dissection of the 64 mat (owner, 2
         expect(k, `${x}, ${y}`).toBe(1);
       }
     expect(n).toBeGreaterThan(4000);
-  });
-});
-
-describe('la découpe', () => {
-  it('the ruler shows ten intervals around √r at each precision', () => {
-    expect(windowOf(45, 0)).toBe(1); // 1 … 11 m
-    expect(windowOf(45, 1)).toBe(60); // 6,0 … 7,0
-    expect(windowOf(45, 2)).toBe(670); // 6,70 … 6,80
-  });
-  it('a cut is judged on HIS graduation: ok, truncated, too short or too long — never the graduation to choose', () => {
-    const o = { r: 46, want: 1 }; // 6,7823… → 6,8
-    expect(verdictOf(o, 68)).toBe('ok');
-    expect(verdictOf(o, 67)).toBe('cut'); // truncated: too short for the anchor
-    expect(verdictOf(o, 66)).toBe('short');
-    expect(verdictOf(o, 69)).toBe('long');
-    // the hauban's one cable, three orders: 7 m, 6,7 m, 6,71 m
-    expect([0, 1, 2].map((want) => verdictOf({ r: 45, want }, [7, 67, 671][want]))).toEqual(['ok', 'ok', 'ok']);
-    expect(verdictOf({ r: 45, want: 0 }, 6)).toBe('cut');
-    expect(verdictOf({ r: 45, want: 2 }, 670)).toBe('cut');
-    expect(PRECISION_NAMES).toEqual(['au mètre', 'au dixième', 'au centième']);
   });
 });
 

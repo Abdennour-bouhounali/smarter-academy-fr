@@ -524,64 +524,25 @@ await w.run(async () => {
     'hauban: the exact value is typed under a √',
   );
   await answer('ha-leo-fix', 45);
-  await copy('hauban', '25-hauban-copy', true, 'pythagore');
-
-  // ── « La découpe » (owner, 2026-12-08: « simplify the stage »): ONE cable, three precisions, the blade, no dial ──
-  await ride('decoupe');
-  await w.shot(page, '30-decoupe');
+  // ── rounding, a beat of the hauban (owner, 2026-12-08: it does not « need a full stage »): √45 = 6,7082… ──
+  await page.waitForSelector('[data-ss-calc]', { timeout: 40000 });
   w.check(
-    (await page.locator('[data-ss-dial-knob], [data-ss-engraver], [data-ss-label]').count()) === 0,
-    'découpe: no dial, no engraver, no label',
+    /6,7082/.test(await page.locator('[data-ss-calc]').textContent()),
+    'hauban, rounding: the calculator shows the start of √45',
   );
-  /** One slip (its root `r`, its precision `want`): the ruler at that precision, the blade on the rounded value, cut. */
-  const cut = async ([r, want], truncate = false) => {
-    await until(
-      ([r, want]) => {
-        const o = document.querySelector('[data-k2-place]')?.ssOrder?.();
-        return (
-          o &&
-          o.r === r &&
-          o.want === want &&
-          o.p === want &&
-          document.querySelector('[data-k2-btn="de-cut"]:not([disabled])')
-        );
-      },
-      [r, want],
-      40000,
-    );
-    const v = Math.sqrt(r) * 10 ** want;
-    await view('ssBlade', truncate ? Math.floor(v) : Math.round(v));
-    await btn('de-cut');
-  };
-  await cut([45, 0], true); // au mètre: 6 m on purpose — truncated, too short for the anchor
-  await wrongNotFollowedByRight('découpe, the metre', 7);
-  w.check(/trop court/.test(await sayText()), 'découpe: the truncated cut is too short for the anchor');
-  await w.shot(page, '31-decoupe-truncated');
-  await view('ssBlade', 7);
-  await btn('de-cut');
-  for (const [k, order] of [
-    [45, 1],
-    [45, 2],
-  ].entries()) {
-    await cut(order);
-    if (k === 1) await w.shot(page, '32-decoupe-hundredth');
-  }
-  await reason('de-dire');
-  await estimate();
-  await answer('de-pre', 7.2); // 7,2111… → 7,2 at the tenth
-  await reason('de-why');
-  await reason('de-rev');
-  await cut([46, 1], true); // 6,7823…: cut at 6,7 on purpose (truncation, the family's second mistake)
-  await wrongNotFollowedByRight('découpe, the trap', 6.8);
-  await repairIfAny('33-decoupe');
-  await page.waitForTimeout(600);
-  const o = await view('ssOrder');
-  w.check(o.r === 46, 'découpe: the truncated slip stays on the machine');
-  await view('ssBlade', Math.round(Math.sqrt(46) * 10)); // the same slip, now rounded
-  await btn('de-cut');
-  await reason('de-ines');
-  await cut([45, 2]);
-  await copy('decoupe', '34-decoupe-copy');
+  await answer('ha-r1', 6.71); // two digits at the tenth
+  await wrongNotFollowedByRight('hauban, rounding to the tenth', 6.7);
+  w.check(/un seul chiffre/.test(await sayText()), 'hauban, rounding: 6,71 at the tenth has one digit too many');
+  await answer('ha-r1', 6.7);
+  await answer('ha-r2', 6.7); // the digits cut at the hundredth: truncation
+  await wrongNotFollowedByRight('hauban, rounding to the hundredth', 6.71);
+  w.check(/sans regarder celui qui suit/.test(await sayText()), 'hauban, rounding: truncation is named');
+  await w.shot(page, '25a-hauban-rounding');
+  await answer('ha-r2', 6.71);
+  await copy('hauban', '25-hauban-copy', true, 'pythagore');
+  // the rounding's window follows Pythagoras's
+  await page.waitForTimeout(800);
+  await btn('understood');
 
   // ── the last round: on the road, the sort, the opening problem written ──
   await ride('rush');

@@ -26,7 +26,17 @@ describe('the story', () => {
       expect(q.wrong).toHaveLength(2);
     }
   });
-  it('three windows, one per place, each named after what its place lived', () => {
+  it('rounding is a beat of the hauban, not a place: √45 to the tenth and to the hundredth, the trap at the hundredth', () => {
+    expect(STORY.places.map((p) => p.id)).toEqual(['panneau', 'hauban']);
+    const h = STORY.places[1];
+    expect(h.module).toEqual([2, 3]);
+    const R = h.set.round;
+    expect(R.tenth.right).toBe(roundedOf(45, 1) * 10); // 6,70 → 6,7
+    expect(R.hundredth.right).toBe(roundedOf(45, 2)); // 6,71
+    expect(R.hundredth.cut).toBe(Math.floor(Math.sqrt(45) * 100)); // 6,70: the digits cut
+    expect(R.hundredth.cut).not.toBe(R.hundredth.right);
+  });
+  it('three windows, each named after what was lived', () => {
     expect(Object.keys(STORY.windows)).toEqual(['cote', 'pythagore', 'precision']);
     for (const w of Object.values(STORY.windows)) expect(['square', 'tiles', 'ruler']).toContain(w.lab.kind);
   });

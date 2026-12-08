@@ -938,7 +938,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
           place: p,
           evidence: (first, key, expected, value) => evidence(p.id, first, key, expected, value),
           finish: () => {
-            if (Number.isInteger(p.module)) opts.onModule?.(p.module);
+            // a place may prove more than one module (e.g. a skill folded into it as a beat)
+            for (const m of [].concat(p.module ?? [])) if (Number.isInteger(m)) opts.onModule?.(m);
             advance(p.id);
           },
         });
