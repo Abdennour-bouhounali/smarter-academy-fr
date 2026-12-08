@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l4-001",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une équation avec des parenthèses",
+    "estimatedMinutes": 8,
+    "tags": [
+      "résoudre",
+      "développer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $3(x + 4) = x + 24$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Développe le membre de gauche, $3(x + 4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "3x+12",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le 3 multiplie chaque terme de la parenthèse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 \\times x$ et $3 \\times 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3(x + 4) = 3x + 12$.",
+        "incorrect": "Distribue le facteur sur les deux termes de la parenthèse."
+      },
+      "solution": {
+        "lines": [
+          "$3(x + 4) = 3 \\times x + 3 \\times 4 = 3x + 12$."
+        ],
+        "result": "3x + 12"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de l’équation ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’équation est devenue $3x + 12 = x + 24$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Rassemble les $x$ dans un membre, les nombres dans l’autre, puis divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 6$.",
+        "incorrect": "Fais la même opération sur les deux membres, une ligne par opération."
+      },
+      "solution": {
+        "lines": [
+          "$3x + 12 = x + 24$.",
+          "$2x = 12$.",
+          "$x = 6$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

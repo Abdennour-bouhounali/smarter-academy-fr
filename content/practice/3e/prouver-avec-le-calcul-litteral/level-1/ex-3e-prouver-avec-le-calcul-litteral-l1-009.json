@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l1-009",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux étapes, deux ordres",
+    "estimatedMinutes": 4,
+    "tags": [
+      "programme de calcul",
+      "parenthèses"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui ajouter 6 ; multiplier le résultat par 4. Programme B : choisir un nombre ; le multiplier par 4 ; ajouter 6 au résultat."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le programme A, quel résultat obtient-on en choisissant 5 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "44",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Suis les étapes dans l’ordre, une par une."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord $5 + 6$, puis multiplie ce résultat."
+        }
+      ],
+      "feedback": {
+        "correct": "$(5 + 6) \\times 4 = 44$.",
+        "incorrect": "Reprends les étapes dans l’ordre : l’addition d’abord, la multiplication ensuite."
+      },
+      "solution": {
+        "lines": [
+          "$5 + 6 = 11$.",
+          "$11 \\times 4 = 44$."
+        ],
+        "result": "44"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On choisit $x$. Écris le résultat du programme A, développé et réduit.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "4x+24",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’addition se fait d’abord : c’est tout son résultat qui est multiplié, il faut des parenthèses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $4(x + 6)$, puis distribue 4 sur chaque terme."
+        }
+      ],
+      "feedback": {
+        "correct": "$4(x + 6) = 4x + 24$.",
+        "incorrect": "Le multiplicateur agit sur tout le résultat précédent : place des parenthèses, puis développe."
+      },
+      "solution": {
+        "lines": [
+          "Les étapes : $x$, puis $x + 6$, puis $4(x + 6)$.",
+          "$4(x + 6) = 4 \\times x + 4 \\times 6 = 4x + 24$."
+        ],
+        "result": "4x + 24"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Écris le résultat du programme B, réduit.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "4x+6",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ici la multiplication se fait d’abord : seul le nombre de départ est multiplié."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $4 \\times x$, puis ajoute 6."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne $4x + 6$ : les mêmes opérations dans un autre ordre, une autre expression.",
+        "incorrect": "Dans le programme B, l’addition vient en dernier : elle n’est pas multipliée."
+      },
+      "solution": {
+        "lines": [
+          "Les étapes : $x$, puis $4x$, puis $4x + 6$."
+        ],
+        "result": "4x + 6"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-calculer-un-angle-l1-010",
+  "lessonCode": "calculer-un-angle",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le quotient qui donne l’angle",
+    "estimatedMinutes": 4,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente",
+      "choisir"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $MNP$ est rectangle en $N$, avec $NP = 20$ cm et $MN = 21$ cm. On cherche la mesure de l’angle $\\widehat{NMP}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel quotient les deux longueurs connues permettent-elles d’écrire ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Donne un rôle, pour l’angle cherché, à chacune des deux longueurs connues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[NP]$ est le côté opposé ; $[MN]$ est le côté adjacent. Un seul des trois quotients compare ces deux côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "On connaît le côté opposé et le côté adjacent : ce sont les deux côtés de la tangente.",
+        "incorrect": "Un quotient qui contient un côté de longueur inconnue ne donne pas l’angle."
+      },
+      "solution": {
+        "lines": [
+          "$[NP]$ : le côté opposé",
+          "$[MN]$ : le côté adjacent",
+          "le quotient : la tangente"
+        ],
+        "result": "3 (la tangente)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Écris ce quotient sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20/21",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La tangente divise le côté opposé par le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{NMP}$ : le côté opposé est $[NP]$, le côté adjacent est $[MN]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan \\widehat{NMP} = \\dfrac{NP}{MN} = \\dfrac{20}{21}$.",
+        "incorrect": "Regarde quel côté est en haut du quotient et lequel est en bas : les échanger change la valeur."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan \\widehat{NMP} = \\dfrac{NP}{MN}$",
+          "$\\tan \\widehat{NMP} = \\dfrac{20}{21}$"
+        ],
+        "result": "$\\dfrac{20}{21}$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import {
   leftCells,
   proofOf,
   blanks,
+  capFirst,
   railOf,
   groupsOf,
   LOG_MAX,
@@ -145,6 +146,26 @@ describe('séance en classe — the helpers of a script', () => {
       { t: 'text', v: ' signifie' },
     ]);
     expect(blanks('rien', [])).toEqual([{ t: 'text', v: 'rien' }]);
+    // inside a formula: a whole side of an equality, or a whole term of a sum — never a piece of a term
+    expect(blanks('$x = \\sqrt{a}$ ou $x = -\\sqrt{a}$', ['-\\sqrt{a}'])).toEqual([
+      { t: 'math', v: '$x = \\sqrt{a}$' },
+      { t: 'text', v: ' ou ' },
+      { t: 'math', v: '$x =$' },
+      { t: 'text', v: ' ' },
+      { t: 'blank', v: '$-\\sqrt{a}$' },
+    ]);
+    expect(blanks('$(a + b)^2 = a^2 + 2ab + b^2$', ['2ab'])).toEqual([
+      { t: 'math', v: '$(a + b)^2 = a^2 +$' },
+      { t: 'text', v: ' ' },
+      { t: 'blank', v: '$2ab$' },
+      { t: 'text', v: ' ' },
+      { t: 'math', v: '$+ b^2$' },
+    ]);
+    expect(blanks('$-(a + b) = -a - b$', ['a - b', 'a'])).toEqual([{ t: 'math', v: '$-(a + b) = -a - b$' }]);
+    // the naming card: a line written to be read mid-sentence starts with a capital there; a formula or a blank first stays
+    expect(capFirst(blanks('pour l’image de $5$ par $g$'))[0]).toEqual({ t: 'text', v: 'Pour l’image de ' });
+    expect(capFirst(blanks('$x$ entre'))[0]).toEqual({ t: 'math', v: '$x$' });
+    expect(capFirst(blanks('donne plus', ['donne plus']))).toEqual([{ t: 'blank', v: 'donne plus' }]);
     let long = [];
     for (let b = 2; b <= 12; b += 1) long = classLog(long, { a: 60, b });
     expect(long).toHaveLength(LOG_MAX);

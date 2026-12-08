@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-fonction-affine-l1-002",
+  "lessonCode": "fonction-affine",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des mots à la fonction",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "expression"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une citerne contient déjà $150$ litres d’eau. Une pompe y ajoute $12$ litres chaque minute. On note $f(x)$ le volume, en litres, au bout de $x$ minutes, et on l’écrit $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "150",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche ce qui est déjà là au départ, quand $x$ vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $b$ est l’image de 0."
+        }
+      ],
+      "feedback": {
+        "correct": "Au départ, il y a $150$ litres : $b = 150$.",
+        "incorrect": "Le nombre $b$ ne se répète pas : il est là dès le départ."
+      },
+      "solution": {
+        "lines": [
+          "Pour $x = 0$ : $150$ litres.",
+          "$b = 150$"
+        ],
+        "result": "150"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche ce qui s’ajoute à chaque fois, pour une seule des minutes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $a$ est ce qui se répète."
+        }
+      ],
+      "feedback": {
+        "correct": "Chaque fois, $12$ litres de plus : $a = 12$, et $f(x) = 12x + 150$.",
+        "incorrect": "Le nombre $a$ est la quantité ajoutée pour une unité."
+      },
+      "solution": {
+        "lines": [
+          "Pour 1 de plus : $12$ litres.",
+          "$f(x) = 12x + 150$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $f(8)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "246",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $8$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $8$ par $12$, puis ajoute $150$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(8) = 12 \\times 8 + 150 = 246$ : $246$ litres au bout de $8$ minutes.",
+        "incorrect": "La multiplication se fait avant l’addition."
+      },
+      "solution": {
+        "lines": [
+          "$f(8) = 12 \\times 8 + 150$",
+          "$f(8) = 246$"
+        ],
+        "result": "246"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

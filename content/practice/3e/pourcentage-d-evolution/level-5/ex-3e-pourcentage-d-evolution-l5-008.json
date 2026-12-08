@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l5-008",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un bilan sur trois mois",
+    "estimatedMinutes": 8,
+    "tags": [
+      "pourcentage d’évolution",
+      "coefficient multiplicateur",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un parc a compté $1200$ promeneurs en mai. En juin, ce nombre augmente de $50\\,\\%$. En juillet, il diminue de $30\\,\\%$ par rapport à juin."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de promeneurs en juin ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1800",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Écris d’abord le coefficient de la première évolution."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $1200$ par $1{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1200 \\times 1{,}5 = 1800$ promeneurs en juin.",
+        "incorrect": "Une seule multiplication : la valeur de départ par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "coefficient : $1{,}5$",
+          "$1200 \\times 1{,}5 = 1800$"
+        ],
+        "result": "1800"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de promeneurs en juillet ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1260",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La seconde évolution part de la valeur de juin."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $1800$ par $0{,}7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1800 \\times 0{,}7 = 1260$ promeneurs en juillet.",
+        "incorrect": "Le pourcentage s’applique à la valeur de juin, pas à celle de mai."
+      },
+      "solution": {
+        "lines": [
+          "coefficient : $0{,}7$",
+          "$1800 \\times 0{,}7 = 1260$"
+        ],
+        "result": "1260"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Entre mai et juillet, quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De mai à juillet, le nombre passe de $1200$ à $1260$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1260 \\div 1200$, puis compare à 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$1260 \\div 1200 = 1{,}05$, et $1{,}05 - 1 = 0{,}05$ : une augmentation de $5\\,\\%$.",
+        "incorrect": "Les deux pourcentages ne s’ajoutent pas : cherche le coefficient du total."
+      },
+      "solution": {
+        "lines": [
+          "$1260 \\div 1200 = 1{,}05$",
+          "$1{,}05 - 1 = 0{,}05$",
+          "$+5\\,\\%$"
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

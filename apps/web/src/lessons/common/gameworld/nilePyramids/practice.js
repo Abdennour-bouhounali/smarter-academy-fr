@@ -31,7 +31,7 @@ export const roundOfWave = (w) => ({
   right: w.good,
   why: w.gates.map((g, k) => (k === w.good ? w.why.right : (w.why.wrong?.[g] ?? w.why.right))),
   seconds: w.seconds,
-  // the drawing of a wave that names points (`nilePyramids/figure.js › buoyFigure`), drawn beside the order
+  // the drawing of a wave that names points, drawn beside the order
   ...(w.figure ? { figure: w.figure } : {}),
 });
 

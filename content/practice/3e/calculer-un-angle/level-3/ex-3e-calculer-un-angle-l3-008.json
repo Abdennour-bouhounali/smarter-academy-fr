@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-calculer-un-angle-l3-008",
+  "lessonCode": "calculer-un-angle",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un angle dans une situation",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "angle",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le fil d’un cerf-volant, bien tendu, mesure $40$ m ; le cerf-volant vole $31$ m plus haut que la main qui tient le fil. On cherche l’angle que le fil fait avec l’horizontale."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel quotient de cet angle les deux longueurs connues donnent-elles ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Donne un rôle, pour l’angle cherché, à chacune des deux longueurs connues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "la hauteur du cerf-volant au-dessus de la main est le côté opposé ; le fil est l’hypoténuse. Un seul des trois quotients compare ces deux côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "On connaît le côté opposé et l’hypoténuse : ce sont les deux côtés du sinus.",
+        "incorrect": "Un quotient qui contient un côté de longueur inconnue ne donne pas l’angle."
+      },
+      "solution": {
+        "lines": [
+          "la hauteur du cerf-volant au-dessus de la main : le côté opposé",
+          "le fil : l’hypoténuse",
+          "le quotient : le sinus"
+        ],
+        "result": "2 (le sinus)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’angle que le fil fait avec l’horizontale, arrondi au degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "51",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour cet angle, la hauteur du cerf-volant au-dessus de la main est le côté opposé et le fil est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux longueurs, puis remonte à l’angle avec la touche arcsin."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin \\alpha = \\dfrac{31}{40}$, donc $\\alpha = \\arcsin\\left(\\dfrac{31}{40}\\right) \\approx 51^\\circ$.",
+        "incorrect": "Vérifie les deux côtés du quotient, puis la touche : celle qui part d’un quotient. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin \\alpha = \\dfrac{31}{40}$",
+          "$\\alpha = \\arcsin\\left(\\dfrac{31}{40}\\right) \\approx 51^\\circ$"
+        ],
+        "result": "$51^\\circ$"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

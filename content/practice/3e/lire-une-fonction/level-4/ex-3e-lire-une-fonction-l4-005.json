@@ -1,0 +1,159 @@
+{
+  "id": "ex-3e-lire-une-fonction-l4-005",
+  "lessonCode": "lire-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire et interpréter dans la situation",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction",
+      "lecture",
+      "interprétation",
+      "unités"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le tableau donne la distance $d(x)$, en km, entre le car de la classe et Marseille, $x$ heures après le départ. $\\begin{array}{|c|c|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3 & 4 & 5 \\\\ \\hline d(x) & 300 & 240 & 180 & 150 & 90 & 30 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À quelle distance de Marseille est le car au bout de $2$ h ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "180",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’image de $2$ par $d$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $2$ dans la ligne des $x$, puis lis en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$d(2) = 180$ : $180$ km.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$d(2) = 180$.",
+          "Réponse : $180$ km."
+        ],
+        "result": "180"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Au bout de combien d’heures le car est-il à $90$ km de Marseille ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche un antécédent de $90$ par $d$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $90$ dans la seconde ligne, puis lis au-dessus."
+        }
+      ],
+      "feedback": {
+        "correct": "$d(4) = 90$ : $4$ h.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$d(4) = 90$.",
+          "Réponse : $4$ h."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de kilomètres le car parcourt-il pendant la première heure ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "60",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Traduis la question en deux lectures du tableau."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Lis les deux valeurs utiles, puis calcule leur écart."
+        }
+      ],
+      "feedback": {
+        "correct": "$60$ km.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "On calcule $d(0) - d(1)$.",
+          "$d(0) - d(1) = 60$ : $60$ km."
+        ],
+        "result": "60"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

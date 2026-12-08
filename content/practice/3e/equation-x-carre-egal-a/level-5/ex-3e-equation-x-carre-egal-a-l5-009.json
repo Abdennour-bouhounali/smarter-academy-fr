@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l5-009",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le carré d’une parenthèse",
+    "estimatedMinutes": 10,
+    "tags": [
+      "équation",
+      "carré",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $(x − 4)^2 = 81$. On pose $X = x − 4$ : l’équation devient $X^2 = 81$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la solution positive de $X^2 = 81$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 81."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés des nombres entiers."
+        }
+      ],
+      "feedback": {
+        "correct": "$X = 9$ ou $X = −9$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 81."
+      },
+      "solution": {
+        "lines": [
+          "$X^2 = 81$ : $X = 9$ ou $X = −9$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la plus grande solution $x$ de l’équation de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$X = x − 4$ : pour retrouver $x$, on ajoute 4."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x − 4 = 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 4 + 9 = 13$.",
+        "incorrect": "Reviens à $x$ : chaque valeur de $X$ donne une valeur de $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x − 4 = 9$ donne $x = 13$."
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la plus petite solution ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’autre valeur de $X$ est −9."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x − 4 = −9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 4 − 9 = −5$. Vérification : $(−5 − 4)^2 = (−9)^2 = 81$.",
+        "incorrect": "N’oublie pas la valeur négative de $X$."
+      },
+      "solution": {
+        "lines": [
+          "$x − 4 = −9$ donne $x = −5$.",
+          "Les solutions sont −5 et 13."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

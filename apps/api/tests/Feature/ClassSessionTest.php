@@ -124,6 +124,19 @@ class ClassSessionTest extends TestCase
         $this->assertSame(0, ClassTest::count());
     }
 
+    public function test_a_signed_or_decimal_number_answer_is_kept_as_a_number(): void
+    {
+        $q = fn (string $id, $answer) => ['id' => $id, 'kind' => 'number', 'text' => 'Combien ?', 'answer' => $answer];
+        $saved = $this->own('PUT', '/class-tests/'.self::LESSON, [
+            'start' => [$q('a', -15), $q('b', 0.004), $q('c', '0,7'), $q('d', '−256'), $q('e', '1.69'), $q('f', 12), $q('g', 40000000)],
+            'end' => [],
+        ])->assertOk();
+        $this->assertSame([-15, 0.004, 0.7, -256, 1.69, 12, 40000000], array_column($saved->json('mine.start'), 'answer'));
+        foreach (['douze', '1,2,3', '', true] as $bad) {
+            $this->own('PUT', '/class-tests/'.self::LESSON, ['start' => [$q('x', $bad)], 'end' => []])->assertStatus(422);
+        }
+    }
+
     public function test_a_malformed_question_is_refused_and_an_unknown_lesson_is_404(): void
     {
         $bad = [

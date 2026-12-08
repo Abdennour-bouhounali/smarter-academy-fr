@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l3-010",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Ajouter ou retrancher",
+    "estimatedMinutes": 4,
+    "tags": [
+      "assemblage",
+      "solide évidé",
+      "somme",
+      "différence"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un cube de mousse de volume $512$ cm³ est creusé d’un logement en forme de pavé droit, de volume $96$ cm³."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour obtenir le volume de matière de cet objet, que fait-on des deux volumes ? Écris $1$ pour « on les ajoute », $2$ pour « on retranche le second du premier ».",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Demande-toi si la seconde partie est pleine de matière, ou si c’est un vide."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La seconde partie est un creux : à cet endroit, il n’y a pas de matière."
+        }
+      ],
+      "feedback": {
+        "correct": "Un creux enlève de la matière : son volume se retranche.",
+        "incorrect": "Une partie pleine ajoute son volume ; un creux, un trou ou un logement retranche le sien."
+      },
+      "solution": {
+        "lines": [
+          "un creux : une différence"
+        ],
+        "result": "2 (on retranche le second du premier)"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le volume de matière de cet objet, en cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "416",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux volumes sont dans la même unité : il reste une seule opération à faire."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire le volume du creux du volume du solide plein."
+        }
+      ],
+      "feedback": {
+        "correct": "$512 - 96 = 416$ cm³.",
+        "incorrect": "Vérifie l’opération choisie, puis le calcul posé."
+      },
+      "solution": {
+        "lines": [
+          "$512 - 96 = 416$ cm³"
+        ],
+        "result": "$416$ cm³"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

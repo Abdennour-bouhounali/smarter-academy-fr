@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l4-004",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le cornet de glace",
+    "estimatedMinutes": 7,
+    "tags": [
+      "assemblage",
+      "cône",
+      "demi-boule",
+      "valeur approchée",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une glace est formée d’un cornet en forme de cône, de rayon $3$ cm et de hauteur $11$ cm, rempli à ras bord et surmonté d’une demi-boule de glace de même rayon."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le volume exact de la glace contenue dans le cornet s’écrit $k \\times \\pi$ cm³. Calcule le nombre $k$.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "33",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le cornet est un cône : son volume est le tiers de celui du cylindre de même base et de même hauteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $r^2 \\times h$, puis prends-en le tiers : $\\pi$ reste en facteur."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{1}{3} \\times \\pi \\times 3^2 \\times 11 = 33\\pi$ cm³.",
+        "incorrect": "Le rayon est au carré, et il ne faut pas oublier le tiers : sans lui, on obtient le volume d’un cylindre."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{1}{3} \\times \\pi \\times 3^2 \\times 11 = 33\\pi$ cm³"
+        ],
+        "result": "$33$ (le cornet : $33\\pi$ cm³)"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le volume de toute la glace, arrondi au dixième de cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "160.2",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ajoute au cornet la demi-boule posée dessus : garde $\\pi$ jusqu’à la somme, et arrondis une seule fois."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Demi-boule : la moitié de $\\dfrac{4}{3} \\times \\pi \\times r^3$. Ajoute les deux valeurs exactes, puis utilise la touche $\\pi$."
+        }
+      ],
+      "feedback": {
+        "correct": "Demi-boule : $\\dfrac{2}{3} \\times \\pi \\times 3^3 = 18\\pi$. Glace : $33\\pi + 18\\pi = 51\\pi = 160{,}221\\ldots$, soit $160{,}2$ cm³ au dixième.",
+        "incorrect": "Un arrondi n’est pas une coupure : le chiffre qui suit celui que tu gardes décide. Vérifie aussi que tu as bien utilisé la touche $\\pi$."
+      },
+      "solution": {
+        "lines": [
+          "demi-boule : $\\dfrac{2}{3} \\times \\pi \\times 3^3 = 18\\pi$",
+          "glace : $33\\pi + 18\\pi = 51\\pi$",
+          "$V \\approx 160{,}2$ cm³"
+        ],
+        "result": "$160{,}2$ cm³"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

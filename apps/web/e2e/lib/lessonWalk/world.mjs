@@ -309,7 +309,7 @@ export function worldOf(w, page, L) {
       `${where}: the ✕ leaves the world for the lesson's home (${gone.path}, home ${gone.home}, after ${Date.now() - t0} ms)`,
     );
     check(
-      Boolean(gone.enter) && L.url.endsWith(gone.enter),
+      Boolean(gone.enter) && (L.enterUrl ?? L.url).endsWith(gone.enter),
       `${where}: the home's huge button goes back into the world (${gone.enter})`,
     );
     await page.goto(L.url, { waitUntil: 'domcontentloaded' });

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l1-006",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une seule opération",
+    "estimatedMinutes": 4,
+    "tags": [
+      "résoudre",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On résout chaque équation en faisant UNE opération sur les deux membres."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la solution de $x + 25 = 52$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour faire disparaître $+ 25$, on retire 25 aux deux membres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $52 − 25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 27$, car $27 + 25 = 52$.",
+        "incorrect": "Retire le même nombre aux deux membres : à gauche il ne reste que $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x + 25 − 25 = 52 − 25$.",
+          "$x = 27$."
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de $4x = 48$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$4x$ est le produit de 4 par $x$ : on divise les deux membres par 4."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $48 \\div 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 12$, car $4 \\times 12 = 48$.",
+        "incorrect": "Divise les deux membres par le nombre qui multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$4x \\div 4 = 48 \\div 4$.",
+          "$x = 12$."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

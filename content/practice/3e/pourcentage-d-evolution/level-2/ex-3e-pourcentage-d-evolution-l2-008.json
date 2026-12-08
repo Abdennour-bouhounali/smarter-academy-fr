@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l2-008",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une quantité qui diminue",
+    "estimatedMinutes": 4,
+    "tags": [
+      "pourcentage",
+      "diminution",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un musée a reçu $1500$ visiteurs en juillet. En septembre, il en reçoit $6\\,\\%$ de moins."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre multiplie-t-on la valeur de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0,94",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur diminue : le coefficient est plus petit que 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 - \\dfrac{6}{100}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - 0{,}06 = 0{,}94$.",
+        "incorrect": "Le coefficient d’une diminution est la part qui reste."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{6}{100} = 0{,}94$"
+        ],
+        "result": "0{,}94"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la nouvelle valeur ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1410",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On multiplie la valeur de départ par le coefficient."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1500 \\times 0{,}94$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1500 \\times 0{,}94 = 1410$ : 1410 visiteurs.",
+        "incorrect": "Une seule multiplication : la valeur de départ par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$1500 \\times 0{,}94 = 1410$"
+        ],
+        "result": "1410"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

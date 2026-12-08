@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-oppose-d-une-expression-l2-001",
+  "lessonCode": "oppose-d-une-expression",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un moins devant une parenthèse",
+    "estimatedMinutes": 4,
+    "tags": [
+      "parenthèses",
+      "réduire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_oppose-d-une-expression_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Dans chaque expression, $x$ désigne un nombre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Supprime la parenthèse, puis réduis : $A = 7x − (2x + 3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "5x-3",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un signe $-$ précède la parenthèse : ses deux termes changent de signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la ligne sans parenthèse, puis regroupe les termes en $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = 5x − 3$.",
+        "incorrect": "Vérifie le second terme de la parenthèse : il change de signe, lui aussi."
+      },
+      "solution": {
+        "lines": [
+          "$A = 7x − 2x − 3$.",
+          "On regroupe les termes en $x$ : $A = 5x − 3$."
+        ],
+        "result": "5x − 3"
+      },
+      "timeSeconds": 100
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Supprime la parenthèse, puis réduis : $B = 8x − (2x − 3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "6x+3",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde le signe du second terme de la parenthèse avant de l’enlever."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Chaque terme de la parenthèse change de signe, quel que soit son signe de départ."
+        }
+      ],
+      "feedback": {
+        "correct": "$B = 6x + 3$.",
+        "incorrect": "Le second terme de la parenthèse a changé de signe : vérifie-le."
+      },
+      "solution": {
+        "lines": [
+          "$B = 8x − 2x + 3$.",
+          "On regroupe les termes en $x$ : $B = 6x + 3$."
+        ],
+        "result": "6x + 3"
+      },
+      "timeSeconds": 100
+    }
+  ]
+}

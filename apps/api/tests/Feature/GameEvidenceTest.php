@@ -60,6 +60,20 @@ class GameEvidenceTest extends TestCase
         $this->assertSame('scale-136x85', ClaimVerifier::itemId($claim));
     }
 
+    public function test_a_poly_claim_with_its_nested_terms_is_accepted_without_a_and_b(): void
+    {
+        [, $token] = $this->student();
+        // (2x + 3)² − 16 = 4x² + 12x − 7
+        $claim = ['kind' => 'poly', 'terms' => [['k' => 1, 'f' => [[2, 3], [2, 3]]], ['k' => -16, 'f' => []]], 'out' => [4, 12, -7]];
+        $this->send($token, ['claim' => $claim])->assertStatus(201)->assertJsonPath('outcome', 'correct');
+        // the forgotten double product, sent as right: recorded wrong
+        $this->send($token, ['attemptId' => 'gw-0002', 'claim' => [...$claim, 'out' => [4, 0, -7]]])
+            ->assertStatus(201)->assertJsonPath('outcome', 'incorrect');
+        // no terms, or an out that is not three numbers: refused before the verifier
+        $this->send($token, ['attemptId' => 'gw-0003', 'claim' => ['kind' => 'poly', 'out' => [4, 12, -7]]])->assertStatus(422);
+        $this->send($token, ['attemptId' => 'gw-0004', 'claim' => [...$claim, 'out' => [12, -7]]])->assertStatus(422);
+    }
+
     public function test_the_two_verifiers_share_one_fixture(): void
     {
         $fixture = json_decode(file_get_contents(base_path('tests/Fixtures/game-claims.json')), true);

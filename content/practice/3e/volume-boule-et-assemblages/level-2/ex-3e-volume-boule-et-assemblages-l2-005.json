@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l2-005",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La demi-boule et la boule",
+    "estimatedMinutes": 5,
+    "tags": [
+      "boule",
+      "demi-boule",
+      "valeur exacte"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un moule à gâteau a la forme d’une demi-boule de rayon $9$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le volume d’une boule entière de même rayon s’écrit $k \\times \\pi$ cm³. Calcule le nombre $k$.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "972",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le volume d’une boule de rayon $r$ : $\\dfrac{4}{3} \\times \\pi \\times r^3$. On garde $\\pi$ et l’on calcule le reste."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le cube du rayon, puis prends-en les quatre tiers : divise par $3$, multiplie par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{4}{3} \\times 9^3 = \\dfrac{4}{3} \\times 729 = 972$ : la boule a pour volume $972\\pi$ cm³.",
+        "incorrect": "Vérifie la puissance : un volume demande le cube du rayon. Puis les quatre tiers de ce cube."
+      },
+      "solution": {
+        "lines": [
+          "$r^3 = 729$",
+          "$\\dfrac{4}{3} \\times 729 = 972$",
+          "$V = 972\\pi$ cm³"
+        ],
+        "result": "$972$ (la boule : $972\\pi$ cm³)"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Le volume du moule s’écrit $m \\times \\pi$ cm³. Calcule le nombre $m$.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "486",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une demi-boule est la moitié d’une boule de même rayon."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends la moitié du volume de la boule entière : $\\pi$ reste en facteur."
+        }
+      ],
+      "feedback": {
+        "correct": "$972\\pi \\div 2 = 486\\pi$ cm³.",
+        "incorrect": "La demi-boule contient deux fois moins que la boule entière : on divise son volume par $2$."
+      },
+      "solution": {
+        "lines": [
+          "$972\\pi \\div 2 = 486\\pi$",
+          "$V = 486\\pi$ cm³"
+        ],
+        "result": "$486$ (un moule à gâteau : $486\\pi$ cm³)"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

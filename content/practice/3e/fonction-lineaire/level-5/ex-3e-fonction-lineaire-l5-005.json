@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-fonction-lineaire-l5-005",
+  "lessonCode": "fonction-lineaire",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux allures régulières",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction linéaire",
+      "comparer",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Deux machines emballent des colis. La première emballe $16$ colis par unité de temps, la seconde $11$. Au bout de $x$ minutes : $f(x) = 16x$ et $g(x) = 11x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(6)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "96",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $6$ dans $16x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $6$ par $16$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(6) = 16 \\times 6 = 96$.",
+        "incorrect": "Dans $ax$, le coefficient multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$f(6) = 16 \\times 6 = 96$"
+        ],
+        "result": "96"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Au bout de $6$ minutes, quel est l’écart, en colis, entre les deux ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On compare $f(6)$ et $g(6)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(6)$, puis la différence."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(6) = 66$, et $96 - 66 = 30$.",
+        "incorrect": "Calcule les deux images, puis soustrais."
+      },
+      "solution": {
+        "lines": [
+          "$g(6) = 11 \\times 6 = 66$",
+          "$96 - 66 = 30$"
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "L’écart vaut $5x$. Au bout de combien de minutes atteint-il $85$ colis ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $5x = 85$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $85$ par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 85 \\div 5 = 17$.",
+        "incorrect": "L’écart est lui aussi proportionnel à la durée."
+      },
+      "solution": {
+        "lines": [
+          "$5x = 85$",
+          "$x = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

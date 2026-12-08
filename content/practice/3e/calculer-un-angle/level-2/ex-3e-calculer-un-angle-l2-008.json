@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-calculer-un-angle-l2-008",
+  "lessonCode": "calculer-un-angle",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un angle à partir de deux longueurs",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "angle",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $JKL$ est rectangle en $K$, avec $JK = 8$ cm et $JL = 15$ cm. On cherche la mesure de l’angle $\\widehat{KLJ}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel quotient permet de calculer cet angle ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Donne un rôle, pour l’angle cherché, à chacune des deux longueurs connues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[JK]$ est le côté opposé ; $[JL]$ est l’hypoténuse. Un seul des trois quotients compare ces deux côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "On connaît le côté opposé et l’hypoténuse : ce sont les deux côtés du sinus.",
+        "incorrect": "Un quotient qui contient un côté de longueur inconnue ne donne pas l’angle."
+      },
+      "solution": {
+        "lines": [
+          "$[JK]$ : le côté opposé",
+          "$[JL]$ : l’hypoténuse",
+          "le quotient : le sinus"
+        ],
+        "result": "2 (le sinus)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la mesure de l’angle $\\widehat{KLJ}$, arrondie au degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "32",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour cet angle, $[JK]$ est le côté opposé et $[JL]$ est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux longueurs, puis remonte à l’angle avec la touche arcsin."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin \\widehat{KLJ} = \\dfrac{8}{15}$, donc $\\widehat{KLJ} = \\arcsin\\left(\\dfrac{8}{15}\\right) \\approx 32^\\circ$.",
+        "incorrect": "Vérifie les deux côtés du quotient, puis la touche : celle qui part d’un quotient. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin \\widehat{KLJ} = \\dfrac{8}{15}$",
+          "$\\widehat{KLJ} = \\arcsin\\left(\\dfrac{8}{15}\\right) \\approx 32^\\circ$"
+        ],
+        "result": "$32^\\circ$"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

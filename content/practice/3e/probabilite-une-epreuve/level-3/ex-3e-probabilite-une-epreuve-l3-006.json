@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l3-006",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’événement contraire",
+    "estimatedMinutes": 4,
+    "tags": [
+      "événement contraire",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "La probabilité qu’un membre d’un club choisi au hasard soit gaucher est $\\dfrac{3}{16}$. La probabilité qu’un livre pris au hasard sur une étagère soit un roman est $\\dfrac{5}{12}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité de l’événement contraire du premier événement ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13/16",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un événement et son contraire se partagent toutes les issues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $\\dfrac{3}{16}$ à $1$, écrit avec le même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{3}{16} = \\dfrac{13}{16}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre d’issues possibles."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{3}{16} = \\dfrac{16}{16} - \\dfrac{3}{16}$",
+          "$p = \\dfrac{13}{16}$"
+        ],
+        "result": "13/16"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de l’événement contraire du second événement ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7/12",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un événement et son contraire se partagent toutes les issues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $\\dfrac{5}{12}$ à $1$, écrit avec le même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{5}{12} = \\dfrac{7}{12}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre d’issues possibles."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{5}{12} = \\dfrac{12}{12} - \\dfrac{5}{12}$",
+          "$p = \\dfrac{7}{12}$"
+        ],
+        "result": "7/12"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

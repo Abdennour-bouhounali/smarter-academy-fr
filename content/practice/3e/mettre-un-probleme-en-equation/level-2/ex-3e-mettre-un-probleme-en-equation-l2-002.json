@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l2-002",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Tester une valeur",
+    "estimatedMinutes": 5,
+    "tags": [
+      "vérifier",
+      "solution"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère l’équation $4x + 3 = 2x + 13$. Deux élèves proposent 3 et 5."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule le membre de gauche pour $x = 3$.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 3 dans $4x + 3$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4 \\times 3$, puis ajoute 3."
+        }
+      ],
+      "feedback": {
+        "correct": "À gauche : 15.",
+        "incorrect": "Le produit d’abord, puis l’addition ou la soustraction."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 3 + 3 = 15$."
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le membre de droite pour $x = 3$.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "19",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 3 dans $2x + 13$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2 \\times 3$, puis ajoute 13."
+        }
+      ],
+      "feedback": {
+        "correct": "À droite : 19. Les deux membres sont différents : 3 n’est pas la solution.",
+        "incorrect": "Le produit d’abord, puis l’addition ou la soustraction."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 3 + 13 = 19$.",
+          "15 et 19 : l’égalité n’est pas vraie pour $x = 3$."
+        ],
+        "result": "19"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Pour $x = 5$, les deux membres donnent le même nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "23",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 5 dans l’un des deux membres, puis contrôle avec l’autre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4 \\times 5 + 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "23 des deux côtés : 5 est la solution.",
+        "incorrect": "Calcule chaque membre pour cette valeur : ils doivent être égaux."
+      },
+      "solution": {
+        "lines": [
+          "À gauche : $4 \\times 5 + 3 = 23$.",
+          "À droite : $2 \\times 5 + 13 = 23$."
+        ],
+        "result": "23"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

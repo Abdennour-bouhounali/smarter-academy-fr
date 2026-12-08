@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l2-008",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Tester une valeur",
+    "estimatedMinutes": 5,
+    "tags": [
+      "vérifier",
+      "solution"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère l’équation $6x − 5 = 4x + 1$. Deux élèves proposent 1 et 3."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule le membre de gauche pour $x = 1$.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 1 dans $6x − 5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $6 \\times 1$, puis retire 5."
+        }
+      ],
+      "feedback": {
+        "correct": "À gauche : 1.",
+        "incorrect": "Le produit d’abord, puis l’addition ou la soustraction."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 1 − 5 = 1$."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le membre de droite pour $x = 1$.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 1 dans $4x + 1$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4 \\times 1$, puis ajoute 1."
+        }
+      ],
+      "feedback": {
+        "correct": "À droite : 5. Les deux membres sont différents : 1 n’est pas la solution.",
+        "incorrect": "Le produit d’abord, puis l’addition ou la soustraction."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 1 + 1 = 5$.",
+          "1 et 5 : l’égalité n’est pas vraie pour $x = 1$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Pour $x = 3$, les deux membres donnent le même nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 3 dans l’un des deux membres, puis contrôle avec l’autre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $6 \\times 3 − 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "13 des deux côtés : 3 est la solution.",
+        "incorrect": "Calcule chaque membre pour cette valeur : ils doivent être égaux."
+      },
+      "solution": {
+        "lines": [
+          "À gauche : $6 \\times 3 − 5 = 13$.",
+          "À droite : $4 \\times 3 + 1 = 13$."
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

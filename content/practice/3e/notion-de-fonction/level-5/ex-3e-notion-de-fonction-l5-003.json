@@ -1,0 +1,199 @@
+{
+  "id": "ex-3e-notion-de-fonction-l5-003",
+  "lessonCode": "notion-de-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux programmes de calcul",
+    "estimatedMinutes": 8,
+    "tags": [
+      "programme de calcul",
+      "fonction",
+      "image",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; multiplier par $5$ ; puis ajouter $1$. Programme B : choisir un nombre ; ajouter $6$ ; puis multiplier par $2$. On note $f$ la fonction qui, au nombre choisi $x$, associe le résultat du programme A."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat donne le programme A avec $3$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes du programme A dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : multiplier par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A donne $16$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times 5 = 15$",
+          "$15 + 1 = 16$"
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat donne le programme B avec $-1$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes du programme B dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : ajouter $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne $10$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$-1 + 6 = 5$",
+          "$5 \\times 2 = 10$"
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Écris $f(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "5x+1",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais tourner le programme A sur la lettre $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La première étape donne $5x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(x) = 5x + 1$.",
+        "incorrect": "Suis les étapes du programme A dans l’ordre, avec la lettre $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 5 = 5x$",
+          "$f(x) = 5x + 1$"
+        ],
+        "result": "5x + 1"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Le résultat de la question 1 est l’image d’un nombre par $f$. Quel est ce nombre, un antécédent de $16$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un antécédent est le nombre qui entre dans le programme."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis la question 1 : quel nombre avais-tu choisi ?"
+        }
+      ],
+      "feedback": {
+        "correct": "$f(3) = 16$ : $3$ est un antécédent de $16$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$f(3) = 16$",
+          "$3$ est un antécédent de $16$ par $f$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

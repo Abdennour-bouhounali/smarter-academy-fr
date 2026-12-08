@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-equation-produit-nul-l5-002",
+  "lessonCode": "equation-produit-nul",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Factoriser pour résoudre",
+    "estimatedMinutes": 10,
+    "tags": [
+      "factoriser",
+      "équation produit nul",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "On considère l’expression $E = (x − 3)^2 − 25$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $E$ pour $x = 0$.",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-16",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour $x = 0$, la parenthèse vaut $−3$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−3)^2 − 25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9 − 25 = −16$.",
+        "incorrect": "Le carré d’un nombre négatif est positif."
+      },
+      "solution": {
+        "lines": [
+          "$(0 − 3)^2 − 25 = 9 − 25 = −16$."
+        ],
+        "result": "−16"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la plus petite solution de $E = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$E$ est une différence de deux carrés : celui de $x − 3$ et celui de 5."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Factorise $E$, puis résous chaque facteur égal à 0."
+        }
+      ],
+      "feedback": {
+        "correct": "Les solutions sont −2 et 8 : la plus petite est −2.",
+        "incorrect": "Résous chaque facteur égal à 0, puis compare les deux solutions."
+      },
+      "solution": {
+        "lines": [
+          "Un produit vaut 0 exactement quand l’un de ses facteurs vaut 0.",
+          "$E = (x − 3 + 5)(x − 3 − 5) = (x + 2)(x − 8)$.",
+          "Les solutions sont −2 et 8."
+        ],
+        "result": "−2"
+      },
+      "timeSeconds": 240
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la plus grande solution ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est la solution donnée par l’autre facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux solutions trouvées."
+        }
+      ],
+      "feedback": {
+        "correct": "La plus grande solution est 8.",
+        "incorrect": "L’équation a deux solutions : une par facteur."
+      },
+      "solution": {
+        "lines": [
+          "Les solutions sont −2 et 8."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

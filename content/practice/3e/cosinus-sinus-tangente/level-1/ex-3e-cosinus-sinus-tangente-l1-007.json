@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l1-007",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Nommer les côtés",
+    "estimatedMinutes": 3,
+    "tags": [
+      "triangle rectangle",
+      "vocabulaire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $RST$ est rectangle en $S$, avec $ST = 7$ cm, $RS = 24$ cm et $RT = 25$ cm. On regarde l’angle $\\widehat{STR}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la longueur de l’hypoténuse, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Repère d’abord l’angle droit : l’hypoténuse lui fait face."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’angle droit est en $S$ : quel côté ne touche pas ce sommet ?"
+        }
+      ],
+      "feedback": {
+        "correct": "L’hypoténuse est $[RT]$, en face de l’angle droit : $25$ cm.",
+        "incorrect": "L’hypoténuse ne touche pas le sommet de l’angle droit ; c’est le plus long côté."
+      },
+      "solution": {
+        "lines": [
+          "angle droit en $S$",
+          "hypoténuse : $[RT]$, soit $25$ cm"
+        ],
+        "result": "25 cm"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la longueur du côté adjacent à l’angle $\\widehat{STR}$, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le côté adjacent à un angle touche son sommet, et ce n’est pas l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le sommet de l’angle est $T$ : cherche le côté de l’angle droit qui le touche."
+        }
+      ],
+      "feedback": {
+        "correct": "Le côté adjacent à l’angle $\\widehat{STR}$ est $[ST]$ : $7$ cm.",
+        "incorrect": "Adjacent : il touche le sommet de l’angle. Opposé : il est en face."
+      },
+      "solution": {
+        "lines": [
+          "sommet de l’angle : $T$",
+          "côté adjacent : $[ST]$, soit $7$ cm"
+        ],
+        "result": "7 cm"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

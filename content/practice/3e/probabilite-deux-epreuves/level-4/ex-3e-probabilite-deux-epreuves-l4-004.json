@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l4-004",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Au moins une fois par le contraire",
+    "estimatedMinutes": 6,
+    "tags": [
+      "événement contraire",
+      "tableau à double entrée"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On lance deux dés dont les six faces sont numérotées de $1$ à $6$. Le tableau à double entrée des issues a $36$ cases."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Dans combien de cases le nombre $5$ n’apparaît-il pas du tout ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ces cases évitent la ligne du $5$ et la colonne du $5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les lignes qui restent et les colonnes qui restent, puis multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "Il reste $5$ lignes et $5$ colonnes : $5 \\times 5 = 25$ cases.",
+        "incorrect": "Retire une ligne ET une colonne du tableau avant de compter."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 5 = 25$"
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité d’obtenir au moins une fois le nombre $5$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11/36",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Au moins une fois » est le contraire de « aucune fois »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la probabilité de n’obtenir aucun $5$, puis retire-la à $1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{25}{36} = \\dfrac{11}{36}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre de cases du tableau."
+      },
+      "solution": {
+        "lines": [
+          "$p(\\text{aucun } 5) = \\dfrac{25}{36}$",
+          "$1 - \\dfrac{25}{36} = \\dfrac{11}{36}$"
+        ],
+        "result": "11/36"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

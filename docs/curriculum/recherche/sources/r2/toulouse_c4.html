@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-fr-js="true" data-fr-scheme="system">
+  <head>
+    <meta charset="utf-8" />
+<script type="module">const e = "system", t = "dark", c = "dark";
+const o = "data-fr-theme", a = "data-fr-scheme";
+const r = `:root[${o}], :root[${a}]`;
+
+const applyDark = () => {
+  document.documentElement.setAttribute(o, c);
+  document.documentElement.style.colorScheme = "dark";
+};
+
+const checkSystem = () => {
+  if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    applyDark();
+  }
+};
+
+(() => {
+  if (document.documentElement.matches(r)) {
+    const stored = (() => {
+      try {
+        return "localStorage" in window && window.localStorage !== null;
+      } catch (e) {
+        return false;
+      }
+    })() ? localStorage.getItem("scheme") : "";
+    const attr = document.documentElement.getAttribute(a);
+
+    switch (true) {
+      case stored === t: applyDark(); break;
+      case stored === e: checkSystem(); break;
+      case attr === t: applyDark(); break;
+      case attr === e: checkSystem(); break;
+    }
+  }
+})();
+</script>
+<script>window.dsfr = {"production":1,"verbose":0,"level":"error","mode":"auto"};</script>
+<noscript><style>form.antibot > * { display: none !important; } form.antibot noscript { display: block !important; }</style>
+</noscript><script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://webstat.ac-montpellier.fr/" : "https://webstat.ac-montpellier.fr/");_paq.push(["setSiteId", "393"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<style>nav#main-menu > .fr-nav__list > .fr-nav__item a[href="/mathematiques/"] {
+          font-size: 0;
+          &:after {
+            box-sizing: inherit;
+            content: "";
+            -webkit-mask-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCI+PHBhdGggZD0iTTEyLjY3MyAxLjYxMiAyMyAxMWgtM3Y5YTEgMSAwIDAgMS0xIDFINWExIDEgMCAwIDEtMS0xdi05SDFsMTAuMzI3LTkuMzg4YTEgMSAwIDAgMSAxLjM0NiAwWk0xMyAxM2gtMnY2aDJ2LTZaIi8+PC9zdmc+);
+            mask-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCI+PHBhdGggZD0iTTEyLjY3MyAxLjYxMiAyMyAxMWgtM3Y5YTEgMSAwIDAgMS0xIDFINWExIDEgMCAwIDEtMS0xdi05SDFsMTAuMzI3LTkuMzg4YTEgMSAwIDAgMSAxLjM0NiAwWk0xMyAxM2gtMnY2aDJ2LTZaIi8+PC9zdmc+);
+            --icon-size: 1.5rem;
+            background-color: currentColor;
+            display: inline-block;
+            flex: 0 0 auto;
+            height: 1.5rem;
+            height: var(--icon-size);
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+            vertical-align: calc(.375em - .75rem);
+            vertical-align: calc((.75em - var(--icon-size))* .5);
+            width: 1.5rem;
+            width: var(--icon-size);
+          }</style>
+<meta name="theme-color" content="#000091" data-fr-theme-color="#000091" data-fr-theme-color-dark="#161616" />
+<link rel="canonical" href="https://pedagogie.ac-toulouse.fr/mathematiques/les-nouveaux-programmes-de-cycle-4" />
+<link rel="shortlink" href="https://pedagogie.ac-toulouse.fr/mathematiques/node/898" />
+<link rel="apple-touch-icon" href="/mathematiques/libraries/dsfr/dist/favicon/apple-touch-icon.png" />
+<link rel="icon" href="/mathematiques/libraries/dsfr/dist/favicon/favicon.svg" type="image/svg+xml" />
+<link rel="shortcut icon" href="/mathematiques/libraries/dsfr/dist/favicon/favicon.ico" type="image/x-icon" />
+<link rel="manifest" href="/mathematiques/libraries/dsfr/dist/favicon/manifest.webmanifest" crossorigin="use-credentials" />
+
+    <title>Les nouveaux programmes de cycle 4 | Mathématiques</title>
+    
+    <link rel="stylesheet" media="all" href="/mathematiques/sites/default/files/css/css_YOs20sAGoB2fPjMe6ki1Zo3k1xUuJGCOWTFguDiM4Hk.css?delta=0&amp;language=fr&amp;theme=peda_sec&amp;include=eJx1j0sOwyAMRC8E5UjIASdx-TjCplJvX6gqkU03lubN2BoHrpGUuEL2BUXgQBcWsz9mArdplIsrVpVHlL1ZW4CqHXEd7E-kwosOmNfMBC7T9tgaQgytl22xnVmxLX2OyF03iMRLSjix4E0nujLVZC6M4AWDm5YPXZSLkbcoFreBoFEIT3HfaZR75i6jdsLxMo8F5kTod8qjzQcg-W2F" />
+<link rel="stylesheet" media="all" href="/mathematiques/sites/default/files/css/css_MXVOQnf4qcxXesU6nFA6fwGwGu8hE3kEwRe50V4DQow.css?delta=1&amp;language=fr&amp;theme=peda_sec&amp;include=eJx1j0sOwyAMRC8E5UjIASdx-TjCplJvX6gqkU03lubN2BoHrpGUuEL2BUXgQBcWsz9mArdplIsrVpVHlL1ZW4CqHXEd7E-kwosOmNfMBC7T9tgaQgytl22xnVmxLX2OyF03iMRLSjix4E0nujLVZC6M4AWDm5YPXZSLkbcoFreBoFEIT3HfaZR75i6jdsLxMo8F5kTod8qjzQcg-W2F" />
+
+    
+
+    
+    
+          </head>
+  <body>
+          <div class="fr-skiplinks">
+  <nav class="fr-container" role="navigation" aria-label="Accès rapide">
+    <ul class="fr-skiplinks__list">
+              <li>
+            <a href="#menu-main" class="fr-link">Navigation</a>
+
+        </li>
+              <li>
+            <a href="#main-content" class="fr-link">Contenu principal</a>
+
+        </li>
+              <li>
+            <a href="#footer" class="fr-link">Footer</a>
+
+        </li>
+          </ul>
+  </nav>
+</div>
+
+
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+<header role="banner" class="fr-header">
+  <div class="fr-header__body">
+    <div class="fr-container">
+      <div class="fr-header__body-row">
+        <div class="fr-header__brand fr-enlarge-link">
+          <div class="fr-header__brand-top">
+            <div class="fr-header__logo">
+              
+  
+<p class="fr-logo fr-logo--" id="fr-logo--349654849">
+  Académie<br />
+de Toulouse
+</p>
+
+            </div>
+                        <div class="fr-header__navbar">
+              <button data-fr-opened="false" aria-controls="modal-search" title="Rechercher" type="button" id="button-search" class="fr-btn--search fr-btn">Rechercher</button>
+              <button data-fr-opened="false" aria-controls="modal-nav" title="Menu principal" type="button" id="button-menu" class="fr-btn--menu fr-btn">Menu principal</button>
+            </div>
+          </div>
+          <div class="fr-header__service">
+            <a href="https://pedagogie.ac-toulouse.fr/mathematiques/" title="Mathématiques">
+              <p class="fr-header__service-title">
+                Mathématiques
+                              </p>
+            </a>
+                        <p class="fr-header__service-tagline">Portail académique de ressources</p>
+                      </div>
+        </div>
+        <div class="fr-header__tools">
+                    <div class="fr-header__tools-links">
+                
+        
+  
+  
+        
+  
+
+        
+  
+
+      
+
+
+        <ul class="fr-links-group">
+                    <li>
+          
+          <a href="https://pedagogie.ac-toulouse.fr/premier-degre" class="fr-link fr-icon-arrow-right-line">Réseau 1D</a>
+        </li>
+              <li>
+          
+          <a href="https://pedagogie.ac-toulouse.fr/second-degre" class="fr-link fr-icon-arrow-right-line">Réseau 2D</a>
+        </li>
+              <li>
+          
+          <a href="https://pedagogie.ac-toulouse.fr/actions-educatives" class="fr-link fr-icon-arrow-right-line">Actions Éducatives</a>
+        </li>
+          </ul>
+  
+
+
+  
+
+  
+          </div>
+                              <div class="fr-header__search fr-modal" id="modal-search" aria-labelledby="button-search">
+                    
+        
+    <form class="search-block-form" data-drupal-selector="search-block-form" accept-charset="UTF-8" action="/mathematiques/search/node" method="get" id="search-block-form" novalidate>
+  <div class="js-form-item form-item js-form-type-search form-item-keys js-form-item-keys form-item--no-label">
+      <label for="edit-keys" class="visually-hidden fr-label">Rechercher</label>
+  
+      
+<div class="fr-search-bar" id="search-dsfr-drupal-edit-keys" role="search">
+    <label class="fr-label" for="edit-keys">Rechercher</label>
+    <input placeholder="Rechercher"  title="Saisir les termes à rechercher." placeholder="Rechercher" data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search fr-input"> 
+    <button class="fr-btn" title="Rechercher">
+        Rechercher
+    </button>
+</div>
+      </div>
+
+</form>
+
+
+  
+          </div>
+                  </div>
+      </div>
+    </div>
+  </div>
+  <div class="fr-header__menu fr-modal" id="modal-nav" aria-labelledby="button-menu">
+    <div class="fr-container">
+      <button aria-controls="modal-nav" title="Fermer" type="button" class="fr-btn--close fr-btn">Fermer</button>
+      <div class="fr-header__menu-links">
+      </div>
+          
+          
+  
+  
+        
+  
+
+        
+  
+
+      
+
+<nav class="fr-nav" role="navigation" aria-label="Menu principal" id="main-menu">
+  <ul class="fr-nav__list">
+                              <li class="fr-nav__item">
+                            <a href="/mathematiques/" class="fr-nav__link" data-drupal-link-system-path="&lt;front&gt;">Accueil</a>
+
+                  </li>
+              <li class="fr-nav__item">
+                                  <button class="fr-nav__btn" aria-expanded="false"
+                    aria-controls="mega-menu-2-854272438">
+              <span data-href="/mathematiques/node/76">Enseigner</span>
+            </button>
+            <div class="fr-collapse fr-mega-menu" id="mega-menu-2-854272438"
+                 tabindex="-1">
+                          <div class="fr-container fr-container--fluid fr-container-lg">
+        <button class="fr-btn fr-btn--close" aria-controls="mega-menu-2-854272438"
+                title="Fermer">Fermer</button>
+        <div class="fr-grid-row fr-grid-row-lg--gutters">
+                                                                                                                                                            <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/696" class="fr-nav__link" data-drupal-link-system-path="node/696">Collège</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/697" class="fr-nav__link" data-drupal-link-system-path="node/697">Lycée</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/698" class="fr-nav__link" data-drupal-link-system-path="node/698">BTS</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/enseigner/avec-un-sia" class="fr-nav__link" data-drupal-link-system-path="node/887">... avec un SIA</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/enseigner/accueillir-et-inclure-un-eleve-allophone-en-classe-ordinaire-en-cours-de-mathematiques" class="fr-nav__link" data-drupal-link-system-path="node/823">Accompagner les EANA</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/enseigner/accompagnement-des-eleves-bep" class="fr-nav__link" data-drupal-link-system-path="node/753">Accompagner les élèves à BEP</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/716" class="fr-nav__link" data-drupal-link-system-path="node/716">Avec le numérique</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/606" class="fr-nav__link" data-drupal-link-system-path="node/606">Continuité pédagogique</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/enseigner/remplacement-de-courte-duree" class="fr-nav__link" data-drupal-link-system-path="node/798">Remplacement de courte durée</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/385" class="fr-nav__link" data-drupal-link-system-path="node/385">D.N.L.</a>
+
+                              </h4>
+                          </div>
+                  </div>
+      </div>
+      
+            </div>
+                  </li>
+              <li class="fr-nav__item">
+                                  <button class="fr-nav__btn" aria-expanded="false"
+                    aria-controls="mega-menu-3-1105887665">
+              <span data-href="">Se former</span>
+            </button>
+            <div class="fr-collapse fr-mega-menu" id="mega-menu-3-1105887665"
+                 tabindex="-1">
+                          <div class="fr-container fr-container--fluid fr-container-lg">
+        <button class="fr-btn fr-btn--close" aria-controls="mega-menu-3-1105887665"
+                title="Fermer">Fermer</button>
+        <div class="fr-grid-row fr-grid-row-lg--gutters">
+                                                                                                                                                            <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/354" class="fr-nav__link" data-drupal-link-system-path="node/354">Journées Pédagogiques Collège</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/132" class="fr-nav__link" data-drupal-link-system-path="node/132">Journées Pédagogiques Lycée</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/se-former/programme-academique-de-formation" class="fr-nav__link" data-drupal-link-system-path="node/790">PRogramme Académique de Formation</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/se-former/mgistere" class="fr-nav__link" data-drupal-link-system-path="node/700">M@gistère</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/427" class="fr-nav__link" data-drupal-link-system-path="node/427">Professeurs contractuels et alternants</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/se-former/professeurs-stagiaires" class="fr-nav__link" data-drupal-link-system-path="node/711">Professeurs stagiaires</a>
+
+                              </h4>
+                          </div>
+                  </div>
+      </div>
+      
+            </div>
+                  </li>
+              <li class="fr-nav__item">
+                                  <button class="fr-nav__btn" aria-expanded="false"
+                    aria-controls="mega-menu-4-1532311939">
+              <span data-href="/mathematiques/node/289">S&#039;informer</span>
+            </button>
+            <div class="fr-collapse fr-mega-menu" id="mega-menu-4-1532311939"
+                 tabindex="-1">
+                          <div class="fr-container fr-container--fluid fr-container-lg">
+        <button class="fr-btn fr-btn--close" aria-controls="mega-menu-4-1532311939"
+                title="Fermer">Fermer</button>
+        <div class="fr-grid-row fr-grid-row-lg--gutters">
+                                                                                                                                                            <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/734" class="fr-nav__link" data-drupal-link-system-path="node/734">Programmes, documents d&#039;accompagnement</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/69" class="fr-nav__link" data-drupal-link-system-path="node/69">Lettres et bulletins d&#039;informations</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/13" class="fr-nav__link" data-drupal-link-system-path="node/13">L&#039;Inspection Pédagogique Régionale</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/sinformer/evaluation" class="fr-nav__link" data-drupal-link-system-path="node/726">Evaluation</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/494" class="fr-nav__link" data-drupal-link-system-path="node/494">Rendez-vous de carrière : mode d&#039;emploi</a>
+
+                              </h4>
+                          </div>
+                  </div>
+      </div>
+      
+            </div>
+                  </li>
+              <li class="fr-nav__item">
+                                  <button class="fr-nav__btn" aria-expanded="false"
+                    aria-controls="mega-menu-5-137006267">
+              <span data-href="/mathematiques/plan-mathematiques">Plan mathématiques</span>
+            </button>
+            <div class="fr-collapse fr-mega-menu" id="mega-menu-5-137006267"
+                 tabindex="-1">
+                          <div class="fr-container fr-container--fluid fr-container-lg">
+        <button class="fr-btn fr-btn--close" aria-controls="mega-menu-5-137006267"
+                title="Fermer">Fermer</button>
+        <div class="fr-grid-row fr-grid-row-lg--gutters">
+                                                                                                                                                            <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/plan-mathematiques/actualites" class="fr-nav__link" data-drupal-link-system-path="node/832">Actualités</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/plan-mathematiques/labo-et-club" class="fr-nav__link" data-drupal-link-system-path="node/833">Labo et club</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/mathemakit" class="fr-nav__link" data-drupal-link-system-path="node/836">Mathémakit</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/plan-mathematiques/ressources" class="fr-nav__link" data-drupal-link-system-path="node/834">Ressources</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/plan-mathematiques/contacts" class="fr-nav__link" data-drupal-link-system-path="node/835">Contacts</a>
+
+                              </h4>
+                          </div>
+                  </div>
+      </div>
+      
+            </div>
+                  </li>
+              <li class="fr-nav__item">
+                                  <button class="fr-nav__btn" aria-expanded="false"
+                    aria-controls="mega-menu-6-1580156959">
+              <span data-href="/mathematiques/vie-des-mathematiques">Vie des mathématiques</span>
+            </button>
+            <div class="fr-collapse fr-mega-menu" id="mega-menu-6-1580156959"
+                 tabindex="-1">
+                          <div class="fr-container fr-container--fluid fr-container-lg">
+        <button class="fr-btn fr-btn--close" aria-controls="mega-menu-6-1580156959"
+                title="Fermer">Fermer</button>
+        <div class="fr-grid-row fr-grid-row-lg--gutters">
+                                                                                                                                                            <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/vie-des-mathematiques/concours" class="fr-nav__link" data-drupal-link-system-path="node/707">Concours</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/vie-des-mathematiques/culture-mathematique" class="fr-nav__link" data-drupal-link-system-path="node/692">Culture mathématique</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/vie-des-mathematiques/dans-les-etablissements" class="fr-nav__link" data-drupal-link-system-path="node/772">Dans les établissements</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="https://pedagogie.ac-toulouse.fr/mathematiques/la-semaine-des-mathematiques-sur-le-theme-mathematiques-limportant-cest-de-participer" class="fr-nav__link">La semaine des mathématiques</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/node/150" class="fr-nav__link" data-drupal-link-system-path="node/150">Jeunes Talents Mathématiques</a>
+
+                              </h4>
+                          </div>
+                  </div>
+      </div>
+      
+            </div>
+                  </li>
+              <li class="fr-nav__item">
+                                  <button class="fr-nav__btn" aria-expanded="false"
+                    aria-controls="mega-menu-7-2105618447">
+              <span data-href="/mathematiques/plan-filles-et-maths">Plan Filles et Maths</span>
+            </button>
+            <div class="fr-collapse fr-mega-menu" id="mega-menu-7-2105618447"
+                 tabindex="-1">
+                          <div class="fr-container fr-container--fluid fr-container-lg">
+        <button class="fr-btn fr-btn--close" aria-controls="mega-menu-7-2105618447"
+                title="Fermer">Fermer</button>
+        <div class="fr-grid-row fr-grid-row-lg--gutters">
+                                                                                                                                                            <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/plan-filles-et-maths/actualites-plan-filles-et-maths" class="fr-nav__link" data-drupal-link-system-path="node/875">Actualités</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/plan-filles-et-maths/classes-chams" class="fr-nav__link" data-drupal-link-system-path="node/903">Classes CHAMS</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/plan-filles-et-maths/contact-pour-le-plan-filles-et-maths" class="fr-nav__link" data-drupal-link-system-path="node/878">Contact</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/plan-filles-et-maths/plan-filles-et-maths-dans-les-etablissements" class="fr-nav__link" data-drupal-link-system-path="node/877">Dans les établissements</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/plan-filles-et-maths/lexposition-mathematiques-et-informatique-avec-elles" class="fr-nav__link" data-drupal-link-system-path="node/893">L&#039;exposition... Avec Elles !</a>
+
+                              </h4>
+                          </div>
+                                                                                                                                        <div  class="fr-col-12 fr-col-md-3 fr-col-lg-2">
+              <h4 class="fr-mega-menu__category">
+                                        <a href="/mathematiques/plan-filles-et-maths/ressources-du-plan-filles" class="fr-nav__link" data-drupal-link-system-path="node/876">Ressources</a>
+
+                              </h4>
+                          </div>
+                  </div>
+      </div>
+      
+            </div>
+                  </li>
+            
+      </ul>
+</nav>
+
+
+
+
+
+  
+
+  
+    </div>
+  </div>
+</header>
+
+
+
+  
+<main id="main" tabindex="-1" role="main">
+  
+
+
+
+  <div class="fr-container fr-pt-0v fr-pb-0v">
+    <div class="fr-grid-row">
+      <div class="fr-col-12">      
+    
+  
+
+<nav class="fr-breadcrumb" aria-label="Vous êtes ici" role="navigation">
+  <button class="fr-breadcrumb__button" aria-expanded="false" aria-controls="breadcrumb-default">
+    Voir le fil d’Ariane
+  </button>
+  <div class="fr-collapse" id="breadcrumb-default">
+    <ol class="fr-breadcrumb__list">
+                      <li>
+                                          <a class="fr-breadcrumb__link" href="/mathematiques/">Accueil</a>
+        </li>
+          </ol>
+  </div>
+</nav>
+
+
+
+  </div>
+    </div>
+  </div>
+
+<div class="fr-container fr-pt-0v fr-pb-0v">
+<div class="fr-grid-row fr-grid-row--gutters dsfr-grid-no-outer">
+    <div class="fr-col-12 fr-col-md-12 dsfr__main_content">
+              
+  
+    
+    
+    
+    <div  class="fr-container fr-pt-0v fr-pb-0v">
+          <div id="block-peda-sec-pagetitle">
+  
+    
+  <div>
+    
+  <h1>
+<span>Les nouveaux programmes de cycle 4</span>
+</h1>
+
+
+  </div>
+</div>
+<div data-drupal-messages-fallback class="hidden"></div>
+
+<article data-history-node-id="898">
+  
+    
+
+    <div>
+      <div  class="layout__region layout__region--content">
+    <div>
+  
+    
+  <div>
+    
+            <div><h3>Ressources d'accompagnement du programme de mathématiques au cycle 4 :</h3><p class="MsoNormal"><a href="https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A" target="_blank" rel="noopener noreferrer"><span style="font-family:&apos;marianne&apos;;">Le Bulletin Officiel n°10 du jeudi 5 mars</span></a><span style="font-family:&apos;marianne&apos;;"> précise les modalités de mise en œuvre et le contenu des nouveaux programmes de mathématiques pour le cycle 4.</span></p><p style="margin-left:39pt;text-indent:-18pt;"><span style="font-family:&apos;wingdings&apos;;font-size:11pt;">Ø</span><span style="font-family:&apos;wingdings&apos;;font-size:11pt;font:7pt &apos;times new roman&apos;;">&nbsp; </span><span style="font-family:&apos;marianne&apos;;font-size:11pt;">Voici le lien pour télécharger le nouveau </span><a href="https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf" target="_blank" rel="noopener noreferrer"><span style="font-family:&apos;marianne&apos;;font-size:11pt;">programme de mathématiques du cycle 4</span></a><span style="font-family:&apos;marianne&apos;;font-size:11pt;"> qui entre progressivement en application&nbsp;:</span></p><p class="MsoNormal" style="margin-left:75pt;text-indent:-18pt;"><span style="font-family:&apos;symbol&apos;;font-size:10pt;">·</span><span style="font-family:&apos;symbol&apos;;font-size:10pt;font:7pt &apos;times new roman&apos;;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="font-family:&apos;marianne&apos;;">en 5<sup>e</sup> à la rentrée scolaire 2026-2027&nbsp;;</span></p><p class="MsoNormal" style="margin-left:75pt;text-indent:-18pt;"><span style="font-family:&apos;symbol&apos;;font-size:10pt;">·</span><span style="font-family:&apos;symbol&apos;;font-size:10pt;font:7pt &apos;times new roman&apos;;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="font-family:&apos;marianne&apos;;">en 4<sup>e</sup> à la rentrée scolaire 2027-2028 ;</span></p><p class="MsoNormal" style="margin-left:75pt;text-indent:-18pt;"><span style="font-family:&apos;symbol&apos;;font-size:10pt;">·</span><span style="font-family:&apos;symbol&apos;;font-size:10pt;font:7pt &apos;times new roman&apos;;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style="font-family:&apos;marianne&apos;;">en 3<sup>e</sup> à la rentrée scolaire 2028-2029.</span></p><p style="margin-left:39pt;text-indent:-18pt;"><span style="font-family:&apos;wingdings&apos;;font-size:11pt;">Ø</span><span style="font-family:&apos;wingdings&apos;;font-size:11pt;font:7pt &apos;times new roman&apos;;">&nbsp; </span><span style="font-family:&apos;marianne&apos;;font-size:11pt;">Voici le lien pour télécharger les </span><a href="https://eduscol.education.fr/document/71303/download" target="_blank" rel="noopener noreferrer"><span style="font-family:&apos;marianne&apos;;font-size:11pt;">exemples pour la mise en œuvre du nouveau programme</span></a><span style="font-family:&apos;marianne&apos;;font-size:11pt;"> qui complètent le programme de mathématiques.</span></p><p style="margin-left:39pt;"><span style="font-family:&apos;marianne&apos;;font-size:11pt;">Il s'agit d'exemples de réussite associés aux objectifs d’apprentissage.</span></p></div>
+      
+  </div>
+</div>
+<div>
+  
+    
+  <div>
+    
+  </div>
+</div>
+<div  class="fr-tags-group" >
+  
+    
+      <div class="fr-tags-group" >
+    <a href="/mathematiques/etiquettes/college" class="fr-tag" hreflang="fr">college</a><a href="/mathematiques/etiquettes/programme" class="fr-tag" hreflang="fr">programme</a><a href="/mathematiques/etiquettes/cycle4" class="fr-tag" hreflang="fr">cycle4</a><a href="/mathematiques/etiquettes/actu" class="fr-tag" hreflang="fr">actu</a>  </div>
+
+  </div>
+
+  </div>
+
+  </div>
+</article>
+
+  
+    </div>
+
+  </div>
+  </div>
+</div>
+    <dialog id="fr-theme-modal" class="fr-modal" aria-labelledby="fr-theme-modal-title">
+    <div class="fr-container fr-container--fluid fr-container-md">
+        <div class="fr-grid-row fr-grid-row--center">
+            <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+                <div class="fr-modal__body">
+                    <div class="fr-modal__header">
+                        <button aria-controls="fr-theme-modal" title="Fermer" type="button" class="fr-btn--close fr-btn">Fermer</button>
+                    </div>
+                    <div class="fr-modal__content">
+                        <h1 id="fr-theme-modal-title" class="fr-modal__title">
+                            Paramètres d'affichage
+                        </h1>
+                        <div id="fr-display" class="fr-display">
+                            <fieldset class="fr-fieldset" id="display-fieldset">
+                                <legend class="fr-fieldset__legend--regular fr-fieldset__legend" id="display-fieldset-legend">
+                                    Choisir une apparence personnalisée
+                                </legend>
+                                <div class="fr-fieldset__element">
+                                    <div class="fr-radio-group fr-radio-rich">
+                                        <input value="light" type="radio" id="fr-radios-theme-light" name="fr-radios-theme">
+                                        <label class="fr-label" for="fr-radios-theme-light">
+                                            Thème clair
+                                        </label>
+                                        <div class="fr-radio-rich__pictogram">
+                                            <svg aria-hidden="true" class="fr-artwork" viewBox="0 0 80 80" width="80px" height="80px">
+                                                <use class="fr-artwork-decorative" href="/libraries/dsfr/dist/artwork/pictograms/environment/sun.svg#artwork-decorative"></use>
+                                                <use class="fr-artwork-minor" href="/libraries/dsfr/dist/artwork/pictograms/environment/sun.svg#artwork-minor"></use>
+                                                <use class="fr-artwork-major" href="/libraries/dsfr/dist/artwork/pictograms/environment/sun.svg#artwork-major"></use>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="fr-fieldset__element">
+                                    <div class="fr-radio-group fr-radio-rich">
+                                        <input value="dark" type="radio" id="fr-radios-theme-dark" name="fr-radios-theme">
+                                        <label class="fr-label" for="fr-radios-theme-dark">
+                                            Thème sombre
+                                        </label>
+                                        <div class="fr-radio-rich__pictogram">
+                                            <svg aria-hidden="true" class="fr-artwork" viewBox="0 0 80 80" width="80px" height="80px">
+                                                <use class="fr-artwork-decorative" href="/libraries/dsfr/dist/artwork/pictograms/environment/moon.svg#artwork-decorative"></use>
+                                                <use class="fr-artwork-minor" href="/libraries/dsfr/dist/artwork/pictograms/environment/moon.svg#artwork-minor"></use>
+                                                <use class="fr-artwork-major" href="/libraries/dsfr/dist/artwork/pictograms/environment/moon.svg#artwork-major"></use>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="fr-fieldset__element">
+                                    <div class="fr-radio-group fr-radio-rich">
+                                        <input value="system" type="radio" id="fr-radios-theme-system" name="fr-radios-theme">
+                                        <label class="fr-label" for="fr-radios-theme-system">
+                                            Thème du système
+                                            <span class="fr-hint-text">Utilise les paramètres système</span>
+                                        </label>
+                                        <div class="fr-radio-rich__pictogram">
+                                            <svg aria-hidden="true" class="fr-artwork" viewBox="0 0 80 80" width="80px" height="80px">
+                                                <use class="fr-artwork-decorative" href="/libraries/dsfr/dist/artwork/pictograms/system/system.svg#artwork-decorative"></use>
+                                                <use class="fr-artwork-minor" href="/libraries/dsfr/dist/artwork/pictograms/system/system.svg#artwork-minor"></use>
+                                                <use class="fr-artwork-major" href="/libraries/dsfr/dist/artwork/pictograms/system/system.svg#artwork-major"></use>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+
+</main>
+
+  
+          
+<footer class="fr-footer">
+  <div class="fr-footer__top">
+    <div class="fr-container">
+      <div class="fr-grid-row fr-grid-row--start fr-grid-row--gutters">
+                                      </div>
+    </div>
+  </div>
+  <div class="fr-container">
+    <div class="fr-footer__body">
+      <div class="fr-footer__brand fr-enlarge-link">
+        
+  
+<p class="fr-logo fr-logo--" id="fr-logo--1050260988">
+  Académie<br />
+de Toulouse
+</p>
+
+              </div>
+      <div class="fr-footer__content">
+        <div class="fr-footer__content-desc">
+          
+        </div>
+            
+        
+  
+  
+        
+  
+
+        
+  
+
+      
+    
+    <ul class="fr-footer__content-list">
+      
+                
+        <li class="fr-footer__content-item">
+
+            <a href="http://www.education.gouv.fr/" title="" class="fr-footer__content-link" target="_blank">Ministère de l&#039;éducation nationale</a>
+        </li>
+
+      
+                
+        <li class="fr-footer__content-item">
+
+            <a href="http://www.ac-toulouse.fr/" title="" class="fr-footer__content-link" target="_blank">Académie de Toulouse</a>
+        </li>
+
+      
+                
+        <li class="fr-footer__content-item">
+
+            <a href="http://eduscol.education.fr/" title="" class="fr-footer__content-link" target="_blank">Eduscol</a>
+        </li>
+
+      
+                
+        <li class="fr-footer__content-item">
+
+            <a href="http://eduscol.education.fr/cid57544/edu-bases-des-usages-repertories-pour-les-enseignants.html" title="" class="fr-footer__content-link" target="_blank">EduBase</a>
+        </li>
+
+      
+                                  
+        <li class="fr-footer__content-item">
+
+            <a href="https://eduscol.education.fr/398/protection-des-donnees-personnelles-et-assistance" target="_blank" class="fr-footer__content-link">Internet Responsable</a>
+        </li>
+
+      
+                
+        <li class="fr-footer__content-item">
+
+            <a href="https://pedagogie.ac-toulouse.fr/" class="fr-footer__content-link" target="_blank">Portail Pédagogique Académique</a>
+        </li>
+
+          </ul>
+  
+
+
+  
+
+  
+      </div>
+    </div>
+        <div class="fr-footer__bottom">
+                  
+          
+  
+  
+        
+  
+
+        
+  
+
+                            <ul class="fr-list fr-footer__bottom-list">
+                      <li class="fr-footer__bottom-item">
+                      <a href="https://pedagogie.ac-toulouse.fr/accessibilite" class="fr-footer__bottom-link">Accessibilité : non conforme</a>
+                            </li>
+                      <li class="fr-footer__bottom-item">
+                      <a href="https://pedagogie.ac-toulouse.fr/mentions-legales" class="fr-footer__bottom-link">Mentions Légales</a>
+                            </li>
+                      <li class="fr-footer__bottom-item">
+                      <a href="/mathematiques/auth/login" class="fr-footer__bottom-link" data-drupal-link-system-path="auth/login">Se connecter</a>
+                            </li>
+                      <li class="fr-footer__bottom-item">
+                      <button type="button" class="fr-link fr-icon-theme-fill fr-link--icon-left fr-footer__bottom-link" aria-controls="fr-theme-modal" data-fr-opened="false">Paramètres d'affichage</button>
+
+                            </li>
+                      <li class="fr-footer__bottom-item">
+                      <button type="button" class="fr-link fr-icon-git-repository-private-line fr-link--icon-left fr-footer__bottom-link" onclick="tarteaucitron.userInterface.openPanel();">Gestion des cookies</button>
+
+                            </li>
+          </ul>
+  
+
+
+  
+
+  
+                        <div class="fr-footer__bottom-copy">
+        <p>
+          Sauf mention contraire, tous les textes de ce site sont sous
+          <a href="https://github.com/etalab/licence-ouverte/blob/master/LO.md" rel='noopener' target="_blank">license etalab-2.0</a>
+        </p>
+      </div>
+          </div>
+  </div>
+</footer>
+
+
+  </div>
+
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/mathematiques\/","pathPrefix":"","currentPath":"node\/898","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"fr"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"matomo":{"disableCookies":false,"trackColorbox":true,"trackMailto":true},"tacjs":{"dialog":{"privacyUrl":"","bodyPosition":"bottom","hashtag":"#tarteaucitron","cookieName":"mathematiques","orientation":"middle","groupServices":false,"serviceDefaultState":"wait","showAlertSmall":false,"cookieslist":false,"showIcon":false,"iconSrc":"","iconPosition":"BottomRight","adblocker":false,"DenyAllCta":true,"AcceptAllCta":true,"highPrivacy":true,"handleBrowserDNTRequest":false,"removeCredit":false,"moreInfoLink":true,"useExternalCss":true,"useExternalJs":true,"cookieDomain":"pedagogie.ac-toulouse.fr","readmoreLink":"","mandatory":true,"mandatoryCta":false,"closePopup":false,"customCloserId":""},"services":{"matomo":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"genially":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"twitterwidgetsapi":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"twitter":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"twitterembed":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"twittertimeline":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"dailymotion":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"vimeo":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"youtube":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"youtubeapi":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"pearltrees":{"status":true,"languages":[],"readMore":"","readmoreLink":"","needConsent":false}},"user":[],"texts":[],"expire":null},"ajaxTrustedUrl":{"\/mathematiques\/search\/node":true},"user":{"uid":0,"permissionsHash":"02427e4506e234d2bc7d9b4cdb8f5314c9c79350b595eb6ab0f3c8f89c727fd1"}}</script>
+<script src="/mathematiques/libraries/dsfr/dist/core/core.module.js?tp5zof" type="module"></script>
+<script src="/mathematiques/libraries/dsfr/dist/component/breadcrumb/breadcrumb.module.js?tp5zof" type="module"></script>
+<script src="/mathematiques/libraries/dsfr/dist/scheme/scheme.module.js?tp5zof" type="module"></script>
+<script src="/mathematiques/libraries/dsfr/dist/component/modal/modal.module.js?tp5zof" type="module"></script>
+<script src="/mathematiques/libraries/dsfr/dist/component/display/display.module.js?tp5zof" type="module"></script>
+<script src="/mathematiques/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/mathematiques/sites/default/files/languages/fr_txSFoZyVRXaMyfJTdp-4gFEvyVEM1gORwuljiC01090.js?tp5zof"></script>
+<script src="/mathematiques/core/misc/drupalSettingsLoader.js?v=11.4.14"></script>
+<script src="/mathematiques/core/misc/drupal.js?v=11.4.14"></script>
+<script src="/mathematiques/core/misc/drupal.init.js?v=11.4.14"></script>
+<script src="/mathematiques/modules/contrib/conditional_message/js/conditional_message.js?tp5zof"></script>
+<script src="/mathematiques/libraries/dsfr/dist/component/button/button.module.js?tp5zof" type="module"></script>
+<script src="/mathematiques/libraries/dsfr/dist/component/navigation/navigation.module.js?tp5zof" type="module"></script>
+<script src="/mathematiques/libraries/dsfr/dist/component/header/header.module.js?tp5zof" type="module"></script>
+<script src="/mathematiques/modules/contrib/matomo/js/matomo.js?tp5zof"></script>
+<script src="/mathematiques/themes/custom/dsfr_occitanie/js/dsfr_occitanie.js?tp5zof"></script>
+<script src="/mathematiques/libraries/dsfr/dist/component/accordion/accordion.module.js?tp5zof" type="module"></script>
+<script src="/mathematiques/libraries/dsfr/dist/component/table/table.module.js?tp5zof" type="module"></script>
+<script src="/mathematiques/themes/custom/peda_sec/js/peda_sec.js?tp5zof"></script>
+<script src="/mathematiques/libraries/tarteaucitronjs/tarteaucitron.js?v=1.21.0"></script>
+<script src="/mathematiques/modules/contrib/tacjs/js/tacjs.js?tp5zof"></script>
+<script src="/mathematiques/libraries/tarteaucitronjs/lang/tarteaucitron.fr.js?tp5zof"></script>
+<script src="/mathematiques/libraries/tarteaucitronjs/tarteaucitron.services.js?tp5zof"></script>
+<script src="/mathematiques/modules/custom/toulouse/js/cookie.js?tp5zof"></script>
+
+  </body>
+</html>

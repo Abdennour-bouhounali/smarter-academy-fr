@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l1-002",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Écrire les quotients",
+    "estimatedMinutes": 4,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $ABC$ est rectangle en $B$, avec $AB = 4$ cm, $BC = 3$ cm et $AC = 5$ cm. On regarde l’angle $\\widehat{BAC}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $\\cos \\widehat{BAC}$ sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4/5",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le cosinus d’un angle aigu divise le côté adjacent par l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{BAC}$ : le côté adjacent est $[AB]$, l’hypoténuse est $[AC]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos \\widehat{BAC} = \\dfrac{AB}{AC} = \\dfrac{4}{5}$.",
+        "incorrect": "Nomme d’abord les trois côtés pour cet angle, puis choisis les deux que ce quotient compare."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos \\widehat{BAC} = \\dfrac{AB}{AC}$",
+          "$\\cos \\widehat{BAC} = \\dfrac{4}{5}$"
+        ],
+        "result": "$\\dfrac{4}{5}$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Écris $\\sin \\widehat{BAC}$ sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/5",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le sinus d’un angle aigu divise le côté opposé par l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{BAC}$ : le côté opposé est $[BC]$, l’hypoténuse est $[AC]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin \\widehat{BAC} = \\dfrac{BC}{AC} = \\dfrac{3}{5}$.",
+        "incorrect": "Nomme d’abord les trois côtés pour cet angle, puis choisis les deux que ce quotient compare."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin \\widehat{BAC} = \\dfrac{BC}{AC}$",
+          "$\\sin \\widehat{BAC} = \\dfrac{3}{5}$"
+        ],
+        "result": "$\\dfrac{3}{5}$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

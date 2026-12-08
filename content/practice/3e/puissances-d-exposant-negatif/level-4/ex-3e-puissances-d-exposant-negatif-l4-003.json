@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l4-003",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un calcul en deux temps",
+    "estimatedMinutes": 6,
+    "tags": [
+      "produit",
+      "quotient",
+      "une seule puissance"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On considère $B = \\dfrac{2^{4} \\times 2^{-6}}{2^{-3}}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le numérateur s’écrit $2^{k}$. Que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Au numérateur : 4 facteurs en haut, 6 en bas."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Simplifie par paires et compte ce qui reste."
+        }
+      ],
+      "feedback": {
+        "correct": "Le numérateur vaut $2^{-2}$.",
+        "incorrect": "Déplie les deux puissances en facteurs avant de compter."
+      },
+      "solution": {
+        "lines": [
+          "$2^{4} \\times 2^{-6} = 2^{-2}$."
+        ],
+        "result": "−2"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Diviser par $2^{-3}$, c’est multiplier par $2^{3}$. Écris $B$ sous la forme $2^{k}$ : que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Multiplier par $2^{3}$ ajoute 3 facteurs en haut."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pars de l’exposant $-2$ et monte de 3 crans."
+        }
+      ],
+      "feedback": {
+        "correct": "$B = 2^{1}$.",
+        "incorrect": "Diviser par un inverse, c’est multiplier : l’exposant monte."
+      },
+      "solution": {
+        "lines": [
+          "$B = 2^{-2} \\times 2^{3}$.",
+          "$B = 2^{1}$."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

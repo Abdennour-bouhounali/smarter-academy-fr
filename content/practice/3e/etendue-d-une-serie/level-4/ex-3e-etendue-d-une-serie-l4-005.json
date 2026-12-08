@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l4-005",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une série dans un tableau",
+    "estimatedMinutes": 6,
+    "tags": [
+      "tableau d’effectifs",
+      "étendue",
+      "moyenne"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les notes d’une classe à un contrôle : $\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Valeur} & 8 & 10 & 12 & 15 & 18 \\\\ \\hline \\text{Effectif} & 2 & 6 & 7 & 4 & 1 \\\\ \\hline \\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’effectif total ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’effectif total est le nombre de valeurs de la série."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les effectifs."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 + 6 + 7 + 4 + 1 = 20$.",
+        "incorrect": "Ce sont les effectifs qu’on additionne, pas les valeurs."
+      },
+      "solution": {
+        "lines": [
+          "$2 + 6 + 7 + 4 + 1 = 20$"
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’étendue de cette série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’étendue se lit sur la ligne des valeurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $18 - 8$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs vont de $8$ à $18$ : l’étendue est $18 - 8 = 10$ points.",
+        "incorrect": "Les effectifs disent combien de fois chaque valeur apparaît : l’étendue se calcule avec les valeurs."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $18$",
+          "plus petite valeur : $8$",
+          "$18 - 8 = 10$"
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la moyenne de cette série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11,9",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque valeur compte autant de fois que son effectif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie chaque valeur par son effectif, additionne, puis divise par l’effectif total."
+        }
+      ],
+      "feedback": {
+        "correct": "$8 \\times 2 + 10 \\times 6 + 12 \\times 7 + 15 \\times 4 + 18 \\times 1 = 238$ et $238 \\div 20 = 11{,}9$.",
+        "incorrect": "On divise par l’effectif total, pas par le nombre de colonnes du tableau."
+      },
+      "solution": {
+        "lines": [
+          "$16 + 60 + 84 + 60 + 18 = 238$",
+          "$238 \\div 20 = 11{,}9$"
+        ],
+        "result": "11{,}9"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

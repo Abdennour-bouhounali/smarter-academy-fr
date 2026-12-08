@@ -1,0 +1,680 @@
+/* « L’atelier de Thalès » (ThalesAtelier.jsx), inside the lab's kit (labKit.css, its --lk-* colours). The decor is
+   pale; the shapes are the brand blue, never black; what he handles (M, N) is gold; each ratio has its colour and the
+   ratios that are EQUAL share one (two: gold, three: green). Nothing under 12 px; nothing leaves the stage. */
+[data-lab-tool='thales-atelier'] {
+  --th-m: #3b6fd4;
+  --th-n: #e0763a;
+  --th-mn: #19a3a8;
+  --th-pair: #c08a1e;
+  --th-all: #2fae6b;
+}
+[data-lab-tool='thales-atelier'] .lk-card__icon svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+}
+[data-lab-tool='thales-atelier'] .lk-tabs {
+  align-self: stretch;
+}
+[data-lab-tool='thales-atelier'] .lk-tab {
+  flex: 1;
+  padding: 5px 6px;
+  white-space: nowrap;
+}
+[data-lab-tool='thales-atelier'] .lk-formula {
+  font-size: 21px;
+}
+.th-formula {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+.th-formula em {
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+
+/* —— a view —— */
+.th-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+.th-svg,
+.th-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 290px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  touch-action: none;
+}
+.th-svg.is-dragging {
+  cursor: grabbing;
+}
+
+/* —— the figure —— */
+.th-axis {
+  stroke: #b9c9ea;
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+.th-tri {
+  stroke-linejoin: round;
+  transition: fill 0.25s;
+}
+.th-tri.is-big {
+  fill: #3b6fd414;
+  stroke: var(--lk-x);
+  stroke-width: 3;
+}
+.th-tri.is-small {
+  fill: #e0763a1c;
+  stroke: var(--lk-x2);
+  stroke-width: 2.5;
+}
+.th-tri.is-small.is-ok {
+  fill: #2fae6b24;
+}
+.th-seg {
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke 0.25s;
+}
+.th-seg.is-bc {
+  stroke: var(--lk-x);
+}
+.th-seg.is-mn {
+  stroke: var(--th-n);
+}
+.th-seg.is-mn.is-ok {
+  stroke: var(--th-all);
+}
+.th-chev {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: th-in 0.35s ease-out;
+}
+.th-chev.is-bc {
+  stroke: var(--lk-x2);
+}
+.th-chev.is-mn {
+  stroke: var(--th-all);
+}
+.th-dot {
+  fill: #fff;
+  stroke: var(--lk-x);
+  stroke-width: 2.5;
+}
+.th-dot.is-a {
+  fill: var(--lk-x);
+}
+.th-dot.is-gold {
+  fill: var(--lk-gold);
+  stroke: var(--lk-brass);
+}
+.th-letter {
+  font-family: 'Times New Roman', Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  font-weight: 700;
+  fill: var(--lk-ink);
+  pointer-events: none;
+}
+.th-handle {
+  cursor: grab;
+  outline: none;
+}
+.th-handle__halo {
+  fill: var(--lk-gold);
+  opacity: 0.18;
+  transition: opacity 0.15s;
+}
+.th-handle:hover .th-handle__halo,
+.th-handle:focus-visible .th-handle__halo,
+.th-handle.is-held .th-handle__halo {
+  opacity: 0.42;
+}
+.th-handle:focus-visible .th-handle__dot {
+  stroke: var(--lk-x2);
+  stroke-width: 4;
+}
+.th-handle__dot {
+  fill: var(--lk-gold);
+  stroke: var(--lk-brass);
+  stroke-width: 3;
+}
+
+/* —— the box a figure fills (its SVG is the box's own size: the text is never scaled) —— */
+.th-box {
+  position: relative;
+  flex: 1;
+  min-height: 150px;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  overflow: hidden;
+}
+.th-svg--fill {
+  position: absolute;
+  inset: 0;
+  max-height: none;
+  background: none;
+}
+
+/* —— the three ratios, three cards side by side —— */
+.th-cards {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.th-card {
+  --c: var(--th-m);
+  display: grid;
+  gap: 6px;
+  padding: 6px 10px 8px;
+  border: 2px solid color-mix(in srgb, var(--c) 35%, transparent);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--c);
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+.th-card.is-n {
+  --c: var(--th-n);
+}
+.th-card.is-mn {
+  --c: var(--th-mn);
+}
+.th-card.is-pair {
+  --c: var(--th-pair);
+}
+.th-card.is-all {
+  --c: var(--th-all);
+}
+.th-card__frac {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.th-card__frac b {
+  font-size: 15px;
+}
+.th-card__track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--lk-cell);
+  overflow: hidden;
+}
+.th-card__track i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--c);
+  transition:
+    width 0.3s ease-out,
+    background 0.25s;
+}
+.th-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  white-space: nowrap;
+}
+.th-row .lk-chips {
+  flex-wrap: nowrap;
+}
+.th-row .lk-chip {
+  padding: 5px 10px;
+}
+.th-row .lk-go--quiet {
+  height: 34px;
+  padding: 0 12px;
+}
+.th-row .th-toggle {
+  margin-right: auto;
+}
+.th-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--lk-line);
+  border-radius: 999px;
+  background: var(--lk-tint);
+  color: var(--lk-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.th-toggle i {
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  background: #c9d3ea;
+  position: relative;
+  transition: background 0.2s;
+}
+.th-toggle i::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.th-toggle.is-on {
+  color: var(--th-all);
+  border-color: var(--th-all);
+  background: #fff;
+}
+.th-toggle.is-on i {
+  background: var(--th-all);
+}
+.th-toggle.is-on i::after {
+  transform: translateX(12px);
+}
+
+/* —— the bench —— */
+.th-line {
+  stroke: var(--lk-x);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+  opacity: 0.75;
+}
+.th-line.is-big {
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+.th-line.is-small {
+  stroke: var(--th-all);
+  stroke-width: 3;
+  stroke-dasharray: none;
+  opacity: 1;
+}
+.th-len {
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--lk-x2);
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.th-len.is-x {
+  transform-box: fill-box;
+  transform-origin: center;
+  font-size: 15px;
+  fill: var(--lk-brass);
+  animation: th-pop 0.45s ease-out;
+}
+.th-note {
+  font-size: 12px;
+  font-style: italic;
+  fill: var(--lk-soft);
+}
+.th-cross {
+  flex: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #fff7e2;
+  border: 1px solid #f2dca4;
+  font-size: 17px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.th-knowns {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.th-knowns .lk-stepper {
+  flex: 1;
+  min-width: 0;
+}
+.th-knowns .lk-stepper__label {
+  font-size: 12px;
+  line-height: 1.2;
+  min-height: 29px;
+}
+.th-knowns .lk-stepper__row output {
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+}
+.th-measure .lk-chips {
+  flex: none;
+}
+
+/* —— the table —— */
+.th-table__wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex: none;
+}
+.th-grid {
+  flex: 1;
+  border-collapse: separate;
+  border-spacing: 6px;
+}
+.th-grid th {
+  width: 118px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lk-soft);
+  text-align: left;
+  line-height: 1.2;
+}
+.th-grid td {
+  padding: 0;
+}
+.th-cell {
+  width: 100%;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  gap: 0;
+  border: 2px solid var(--lk-line);
+  border-radius: 12px;
+  background: var(--lk-tint);
+  color: var(--lk-ink);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.th-cell:hover {
+  border-color: var(--lk-x);
+}
+.th-cell small {
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.th-cell b {
+  font-size: 18px;
+}
+.th-cell.is-d1 {
+  background: #fff3d6;
+  border-color: var(--lk-gold);
+}
+.th-cell.is-d2 {
+  background: #e6efff;
+  border-color: var(--lk-x);
+}
+.th-cell.is-hidden {
+  border-style: dashed;
+  border-color: var(--lk-brass);
+}
+.th-cell__q {
+  display: grid;
+  place-items: center;
+}
+.th-cell__q > span {
+  grid-area: 1 / 1;
+}
+.th-cell__mark {
+  font-size: 24px;
+  color: var(--lk-brass);
+  opacity: 0;
+  animation: th-fade-out 1.6s ease-in both;
+}
+.th-cell__val {
+  color: var(--lk-brass);
+  animation: th-fade-in 0.5s ease-out 1.1s both;
+}
+.th-k {
+  width: 70px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: var(--th-all);
+  font-size: 15px;
+  font-weight: 800;
+}
+.th-k i {
+  position: absolute;
+  inset: 18px 22px 18px 8px;
+  border: 3px solid var(--th-all);
+  border-left: 0;
+  border-radius: 0 18px 18px 0;
+}
+.th-k span {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  padding: 2px 3px;
+}
+.th-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.th-table__low {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+.th-mini {
+  flex: none;
+  border-radius: 12px;
+  background: var(--lk-tint);
+}
+.th-mini .th-letter {
+  font-size: 15px;
+}
+.th-mini__seg {
+  stroke: transparent;
+  stroke-width: 4;
+}
+.th-mini__seg.is-hidden {
+  stroke: var(--lk-brass);
+  stroke-width: 5;
+  stroke-dasharray: 6 4;
+  animation: th-dash 1s linear infinite;
+}
+.th-crossbox {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.th-crossbox p {
+  margin: 4px 0;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.th-crossbox__num {
+  color: var(--lk-brass);
+}
+.th-crossbox__eq {
+  color: var(--lk-soft);
+}
+
+/* —— the tester —— */
+.th-order {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  font-size: 16px;
+}
+.th-order__cap {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lk-soft);
+}
+.th-order__line {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #fff;
+}
+.th-order b {
+  margin-left: auto;
+  font-size: 14px;
+}
+.th-order b.is-ok,
+.th-test.is-ok {
+  color: var(--th-all);
+}
+.th-order b.is-off,
+.th-test.is-off {
+  color: var(--th-n);
+}
+.th-test {
+  flex: none;
+  display: grid;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 2px solid currentColor;
+  background: #fff;
+  transition: color 0.25s;
+}
+.th-test p {
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.th-test__cross {
+  font-size: 15px !important;
+  color: var(--lk-ink);
+}
+
+/* —— the side panel —— */
+.th-steps {
+  display: grid;
+  gap: 6px;
+}
+.th-steps .lk-stepper__row output {
+  min-width: 90px;
+  font-size: 17px;
+}
+.th-steps--four {
+  gap: 3px;
+}
+.th-steps--four .lk-stepper {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.th-steps--four .lk-stepper__row button {
+  width: 32px;
+  height: 32px;
+}
+.th-steps--four .lk-stepper__row output {
+  min-width: 56px;
+}
+.th-steps--four .lk-chips {
+  margin-top: 4px;
+}
+.th-steps--four .lk-chip {
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.th-say p {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.th-say--big p {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lk-brass);
+}
+.th-pop {
+  animation: th-pop 0.45s ease-out;
+}
+.th-points {
+  min-height: 0;
+  overflow: hidden;
+}
+.th-points p {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 6px;
+  margin: 0 0 3px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--lk-soft);
+}
+.th-points b {
+  color: var(--lk-ink);
+  font-size: 14px;
+}
+
+@keyframes th-pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.2;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes th-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes th-fade-out {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes th-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes th-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}

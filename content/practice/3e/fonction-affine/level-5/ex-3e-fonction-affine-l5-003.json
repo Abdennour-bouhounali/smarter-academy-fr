@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-fonction-affine-l5-003",
+  "lessonCode": "fonction-affine",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une quantité qui diminue",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "coefficient négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un réservoir contient $180$ litres. Il se vide de $15$ litres chaque minute. On note $f(x)$ le volume restant, en litres, au bout de $x$ minutes, et on l’écrit $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-15",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La quantité diminue : son coefficient est négatif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $a$ est ce qui change à chaque fois, avec son signe."
+        }
+      ],
+      "feedback": {
+        "correct": "Chaque fois, il y a $15$ de moins : $a = -15$ et $f(x) = -15x + 180$.",
+        "incorrect": "Quand la quantité diminue, la droite descend : $a$ est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$b = 180$ : ce qu’il y a au départ.",
+          "$a = -15$ : ce qui s’en va à chaque fois."
+        ],
+        "result": "−15"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(7)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "75",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $7$ dans $-15x + 180$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $180 - 15 \\times 7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(7) = -15 \\times 7 + 180 = 75$.",
+        "incorrect": "Le produit est négatif : on le retire de ce qu’il y avait au départ."
+      },
+      "solution": {
+        "lines": [
+          "$f(7) = -15 \\times 7 + 180$",
+          "$f(7) = -105 + 180 = 75$"
+        ],
+        "result": "75"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de minutes peut-on dire : « il est vide » ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $f(x) = 0$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $-15x + 180 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "$15x = 180$ donne $x = 12$ : la droite coupe l’axe des abscisses en $12$.",
+        "incorrect": "Vérifie en recalculant $f$ avec ta réponse : on doit trouver 0."
+      },
+      "solution": {
+        "lines": [
+          "$-15x + 180 = 0$",
+          "$15x = 180$",
+          "$x = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

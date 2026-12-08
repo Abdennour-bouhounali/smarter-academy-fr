@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l2-004",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un essai qui trompe",
+    "estimatedMinutes": 4,
+    "tags": [
+      "contre-exemple",
+      "réfuter"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Tom affirme : « Pour tout nombre $x$, les expressions $2x$ et $x + 7$ donnent le même résultat. » Il a essayé avec 7."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour $x = 7$, les deux expressions donnent le même nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 7 dans l’une des deux expressions."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2 \\times 7$, puis contrôle avec $7 + 7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 7 = 14$ et $7 + 7 = 14$ : l’essai de Tom marche.",
+        "incorrect": "Remplace $x$ par 7 dans chaque expression : les deux calculs donnent le même nombre."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 7 = 14$.",
+          "$7 + 7 = 14$."
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $2x$ pour $x = 3$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 3."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2 \\times 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 3 = 6$.",
+        "incorrect": "$2x$ est le produit de 2 par le nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 3 = 6$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $x + 7$ pour $x = 3$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 3."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 + 7$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 3$, on trouve 6 d’un côté et 10 de l’autre : 3 est un contre-exemple, l’affirmation de Tom est réfutée.",
+        "incorrect": "Ajoute 7 au nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$3 + 7 = 10$.",
+          "Les deux résultats, 6 et 10, sont différents : 3 est un contre-exemple.",
+          "Un seul contre-exemple suffit : l’affirmation de Tom ne tient pas."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

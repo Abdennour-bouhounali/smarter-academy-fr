@@ -1,0 +1,117 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l5-002",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un membre choisi au hasard",
+    "estimatedMinutes": 6,
+    "tags": [
+      "probabilité",
+      "événement contraire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Dans un club de sport, chaque membre pratique une seule activité : $12$ font natation, $9$ font judo, $7$ font escalade. On choisit un membre au hasard."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité qu’il pratique natation ou judo ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/4",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{21}{28} = \\dfrac{3}{4}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues possibles : $12 + 9 + 7 = 28$",
+          "issues favorables : $12 + 9 = 21$",
+          "$p = \\dfrac{21}{28} = \\dfrac{3}{4}$"
+        ],
+        "result": "3/4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité qu’il ne pratique pas natation ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4/7",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cet événement est le contraire de « il pratique cette activité »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord la probabilité qu’il la pratique, puis retire-la à $1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{12}{28} = \\dfrac{16}{28} = \\dfrac{4}{7}$.",
+        "incorrect": "Le dénominateur compte tous les membres, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "$p(\\text{natation}) = \\dfrac{12}{28}$",
+          "$1 - \\dfrac{12}{28} = \\dfrac{4}{7}$"
+        ],
+        "result": "4/7"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

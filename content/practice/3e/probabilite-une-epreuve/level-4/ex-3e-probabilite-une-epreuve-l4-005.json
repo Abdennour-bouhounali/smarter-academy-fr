@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l4-005",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une roue de couleurs",
+    "estimatedMinutes": 5,
+    "tags": [
+      "probabilité",
+      "équiprobabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une roue est partagée en $16$ parts égales : $8$ pour le vert, $4$ pour le violet, $4$ pour le noir. On la fait tourner une fois."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité que la roue s’arrête sur le violet ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/4",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les couleurs ne sont pas équiprobables : ce sont les parts égales qui le sont."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{4}{16} = \\dfrac{1}{4}$.",
+        "incorrect": "Compte les parts égales, pas les couleurs, et rends la fraction irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues favorables : $4$ ; issues possibles : $16$",
+          "$p = \\dfrac{4}{16} = \\dfrac{1}{4}$"
+        ],
+        "result": "1/4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité que la roue s’arrête sur le vert ou sur le noir ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/4",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{12}{16} = \\dfrac{3}{4}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues favorables : $8 + 4 = 12$",
+          "$p = \\dfrac{12}{16} = \\dfrac{3}{4}$"
+        ],
+        "result": "3/4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -136,7 +136,9 @@ Rules the validator (`npm run validate:lessons`) enforces:
   **this** lesson.
 - `learningPoints` carries exactly one `primary` (at most 4 entries).
   `learningPointIds` with **more than one** id is an error in a live lesson
-  (it would declare several primaries — the registry refuses that).
+  (it would declare several primaries — the registry refuses that). In a
+  frozen LEGACY lesson it is a warning: the registry export takes the first
+  id as the primary and the others as secondary (2026-12-05).
 - `difficulty`, when present, is an integer literal 1..5; `correct`, when
   present, is a numeric literal (a computed `correct` cannot be exported, so
   the server could not judge the question).

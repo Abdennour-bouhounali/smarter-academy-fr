@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-racine-carree-en-probleme-l4-002",
+  "lessonCode": "racine-carree-en-probleme",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer un côté de l’angle droit",
+    "estimatedMinutes": 6,
+    "tags": [
+      "Pythagore",
+      "racine carrée",
+      "soustraction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_racine-carree-en-probleme_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Dans un triangle rectangle, l’hypoténuse mesure $9$ cm et un côté de l’angle droit $4$ cm. On note $x$ la longueur du troisième côté, en cm. La calculatrice affiche $\\sqrt{65} \\approx 8{,}062\\,3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $x^{2}$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "65",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’hypoténuse est le plus long côté : son carré est la somme des deux autres carrés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "On cherche un côté de l’angle droit : pars de $9^{2}$ et enlève $4^{2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^{2} = 81 - 16 = 65$.",
+        "incorrect": "Reprends le calcul ligne par ligne."
+      },
+      "solution": {
+        "lines": [
+          "$9^{2} = x^{2} + 4^{2}$.",
+          "$x^{2} = 81 - 16 = 65$."
+        ],
+        "result": "65"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne la valeur approchée de $x$ au dixième près.",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8,1",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour arrondir au dixième près, on regarde le chiffre des centièmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À partir de 5, on arrondit au-dessus ; sinon on garde le chiffre."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sqrt{65} \\approx 8{,}1$ cm au dixième près.",
+        "incorrect": "Regarde le chiffre qui suit celui que tu gardes."
+      },
+      "solution": {
+        "lines": [
+          "$\\sqrt{65} \\approx 8{,}062\\,3$.",
+          "Au dixième près : $8{,}1$ cm."
+        ],
+        "result": "8{,}1"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

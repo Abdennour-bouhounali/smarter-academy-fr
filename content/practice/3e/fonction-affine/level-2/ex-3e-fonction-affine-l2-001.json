@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-fonction-affine-l2-001",
+  "lessonCode": "fonction-affine",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux points de la droite",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "représentation graphique",
+      "point"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On trace, dans un repère, la droite qui représente la fonction affine $f(x) = 2x + 3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’ordonnée du point de cette droite d’abscisse 0 ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée d’un point de la droite est l’image de son abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $f(0)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(0) = 3$ : la droite coupe l’axe des ordonnées au point $(0\\,;3)$.",
+        "incorrect": "Remplace $x$ par 0 : il ne reste que le nombre ajouté."
+      },
+      "solution": {
+        "lines": [
+          "$f(0) = 2 \\times 0 + 3 = 3$",
+          "Le point $(0\\,;3)$ est sur la droite."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’ordonnée du point de cette droite d’abscisse $5$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée est l’image de l’abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $f(5)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(5) = 2 \\times 5 + 3 = 13$ : le point $(5\\,;13)$.",
+        "incorrect": "L’ordonnée est l’image de l’abscisse par la fonction."
+      },
+      "solution": {
+        "lines": [
+          "$f(5) = 2 \\times 5 + 3 = 13$",
+          "Les points $(0\\,;3)$ et $(5\\,;13)$ suffisent pour tracer la droite."
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-produit-nul-l3-008",
+  "lessonCode": "equation-produit-nul",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un facteur commun",
+    "estimatedMinutes": 6,
+    "tags": [
+      "factoriser",
+      "équation produit nul"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre $x^2 − 20x = 0$, puis $x^2 + 6x = 0$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$x^2 − 20x$ se factorise en $x(x − c)$. Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le facteur commun aux deux termes est $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$x^2 = x \\times x$ et $20x = 20 \\times x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^2 − 20x = x(x − 20)$.",
+        "incorrect": "Mets $x$ en facteur : que reste-t-il de chaque terme ?"
+      },
+      "solution": {
+        "lines": [
+          "$x^2 − 20x = x \\times x − 20 \\times x = x(x − 20)$."
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’équation $x^2 − 20x = 0$ a deux solutions. L’une est 0. Quelle est l’autre ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un produit vaut 0 exactement quand l’un de ses facteurs vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$x = 0$ ou $x − 20 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les solutions sont 0 et 20.",
+        "incorrect": "Le second facteur donne l’autre solution."
+      },
+      "solution": {
+        "lines": [
+          "$x(x − 20) = 0$.",
+          "$x = 0$ ou $x = 20$."
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la solution non nulle de $x^2 + 6x = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-6",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Factorise : $x^2 + 6x = x(x + 6)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x + 6 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les solutions sont 0 et −6.",
+        "incorrect": "Factorise par $x$, puis résous chaque facteur égal à 0 : attention au signe."
+      },
+      "solution": {
+        "lines": [
+          "$x(x + 6) = 0$.",
+          "$x = 0$ ou $x = −6$."
+        ],
+        "result": "−6"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

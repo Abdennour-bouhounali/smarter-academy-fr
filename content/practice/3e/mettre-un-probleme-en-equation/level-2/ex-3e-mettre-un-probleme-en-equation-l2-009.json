@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l2-009",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux opérations",
+    "estimatedMinutes": 5,
+    "tags": [
+      "résoudre",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $6x + 13 = 37$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On retire 13 aux deux membres. L’équation devient $6x = k$. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La même opération se fait sur le membre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $37 − 13$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6x = 24$.",
+        "incorrect": "Ce que tu fais à gauche, fais-le aussi à droite."
+      },
+      "solution": {
+        "lines": [
+          "$6x + 13 − 13 = 37 − 13$.",
+          "$6x = 24$."
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de l’équation ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à diviser les deux membres par 6."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $24 \\div 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 4$ : on vérifie, $6 \\times 4 + 13 = 37$.",
+        "incorrect": "Divise les deux membres par le nombre qui multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x = 24 \\div 6 = 4$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

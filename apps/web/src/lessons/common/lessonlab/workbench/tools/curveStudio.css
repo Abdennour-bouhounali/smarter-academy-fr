@@ -1,0 +1,865 @@
+/* « Le studio des courbes » (CurveStudio.jsx) — on the lab's kit (labKit.css, its --lk-* colours). The decor is pale;
+   colour is for what he handles: the blue cursor, the red level line, the curve, the gold marks, the teal twin.
+   The graph is the star: 560 × 440 in its viewBox, as large as the stage allows; nothing scrolls. */
+
+/* —— the formula line —— */
+.cs-f {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 21px;
+}
+.cs-live {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+}
+.cs-live__icon {
+  width: 34px;
+  height: 34px;
+}
+.cs-live__gauge {
+  position: relative;
+  width: 10px;
+  height: 34px;
+  border-radius: 5px;
+  background: #fff;
+  border: 1.5px solid var(--lk-x2);
+  overflow: hidden;
+}
+.cs-live__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--lk-gold), var(--lk-x));
+  transform-origin: bottom;
+  transition: transform 0.25s ease-out;
+}
+.cs-f__sep {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lk-line);
+}
+.cs-f__x {
+  color: var(--lk-x2);
+}
+.cs-f__twin {
+  color: var(--lk-teal);
+}
+.cs-f__level,
+.cs-f__zone {
+  color: var(--lk-red);
+}
+.cs-f__zone {
+  color: #1f8a55;
+}
+
+/* —— the wall's little pictures —— */
+.cs-icon {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cs-icon .ic-line {
+  stroke: var(--lk-soft);
+}
+.cs-icon .ic-x {
+  stroke: var(--lk-x);
+}
+.cs-icon .ic-gold {
+  stroke: var(--lk-brass);
+  fill: #ffe3a3;
+}
+.cs-icon .ic-ok {
+  stroke: none;
+  fill: var(--lk-ok);
+}
+.cs-icon .ic-back {
+  stroke: #b65a24;
+  fill: #f6b07f;
+}
+.cs-icon .ic-red {
+  stroke: var(--lk-red);
+  fill: #fbd4d3;
+}
+.cs-icon .ic-teal {
+  stroke: var(--lk-teal);
+}
+
+/* —— the stage's two bars —— */
+.cs-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cs-top {
+  justify-content: space-between;
+}
+.cs-toggle,
+.cs-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--lk-line);
+  background: var(--lk-tint);
+  color: var(--lk-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    transform 0.1s;
+}
+.cs-toggle:hover,
+.cs-mark:hover:not(:disabled) {
+  border-color: var(--lk-x);
+}
+.cs-toggle:active,
+.cs-mark:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.cs-toggle__dot {
+  width: 26px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--lk-line);
+  position: relative;
+  transition: background 0.2s;
+}
+.cs-toggle__dot::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.cs-toggle.is-on {
+  background: #fff;
+  border-color: var(--lk-x);
+  color: var(--lk-x2);
+}
+.cs-toggle.is-on .cs-toggle__dot {
+  background: var(--lk-x);
+}
+.cs-toggle.is-on .cs-toggle__dot::after {
+  transform: translateX(12px);
+}
+.cs-toggle--twin.is-on {
+  border-color: var(--lk-teal);
+  color: #0f6f73;
+}
+.cs-toggle--twin.is-on .cs-toggle__dot {
+  background: var(--lk-teal);
+}
+.cs-marks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+.cs-marks .cs-mark,
+.cs-marks .cs-toggle {
+  height: auto;
+  min-height: 32px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.15;
+  white-space: normal;
+  text-align: left;
+}
+.cs-mark__ic,
+.cs-toggle__dot {
+  flex: none;
+}
+.cs-mark__ic {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--lk-line);
+}
+.cs-mark--max .cs-mark__ic,
+.cs-mark--min .cs-mark__ic {
+  clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 61%, 81% 100%, 50% 78%, 19% 100%, 29% 61%, 0 38%, 37% 35%);
+  border-radius: 0;
+}
+.cs-mark--vary .cs-mark__ic {
+  background: linear-gradient(90deg, var(--lk-ok) 50%, var(--lk-back) 50%);
+}
+.cs-mark.is-on {
+  background: #fff;
+  color: var(--lk-ink);
+  border-color: var(--lk-gold);
+  box-shadow: 0 0 0 2px var(--lk-gold);
+}
+.cs-mark--max.is-on .cs-mark__ic,
+.cs-mark--min.is-on .cs-mark__ic {
+  background: var(--lk-gold);
+}
+.cs-mark:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* —— the graph —— */
+/* The plot takes the height the stage leaves; the SVG and its overlay are fitted inside at the viewBox's
+   ratio (560 × 440), centred, as large as fits — so nothing leaves the stage, rail open or hidden. */
+.cs-plot {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+}
+.cs-svg,
+.cs-plot > .cs-over {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100cqw, 100cqh * 560 / 440);
+  height: min(100cqh, 100cqw * 440 / 560);
+}
+.cs-svg {
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  outline: none;
+  border-radius: 12px;
+}
+.cs-svg:focus-visible {
+  box-shadow: 0 0 0 3px #3b6fd455;
+}
+.cs-svg.is-held {
+  cursor: grabbing;
+}
+.cs-grid path {
+  stroke: #eef2fa;
+  stroke-width: 1;
+}
+.cs-grid path.is-major {
+  stroke: #dfe6f4;
+}
+.cs-grid__bg {
+  fill: #fbfcff;
+  stroke: none;
+}
+.cs-grid .cs-grid__axis {
+  stroke: #7d89ad;
+  stroke-width: 1.6;
+  fill: none;
+}
+.cs-grid__tick {
+  font-size: 13px;
+  fill: var(--lk-soft);
+  font-weight: 600;
+}
+.cs-grid__name {
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--lk-x2);
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4;
+}
+.cs-curve {
+  fill: none;
+  stroke: var(--lk-x);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cs-area {
+  fill: url(#cs-area);
+  stroke: none;
+  animation: cs-fade 0.9s ease-out;
+}
+.cs-halo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cs-curve--draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cs-draw 0.9s ease-out forwards;
+}
+.cs-curve--up {
+  stroke: var(--lk-ok);
+  stroke-width: 5;
+}
+.cs-curve--down {
+  stroke: var(--lk-back);
+  stroke-width: 5;
+}
+.cs-curve--flat {
+  stroke: #8a94b3;
+  stroke-width: 5;
+}
+.cs-twin {
+  fill: none;
+  stroke: var(--lk-teal);
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+  animation: cs-fade 0.4s ease-out;
+}
+.cs-dot {
+  fill: #fff;
+  stroke: var(--lk-x2);
+  stroke-width: 2;
+}
+.cs-dot.is-big {
+  fill: var(--lk-x);
+  stroke: #fff;
+  stroke-width: 2.5;
+  animation: cs-pop 0.35s ease-out;
+}
+.cs-zone__fill {
+  fill: #2fae6b26;
+  stroke: none;
+  animation: cs-fade 0.3s ease-out;
+}
+.cs-zone__band {
+  fill: var(--lk-ok);
+  opacity: 0.85;
+}
+.cs-hit {
+  stroke: transparent;
+  stroke-width: 26;
+  fill: none;
+  cursor: grab;
+}
+
+/* the level line, red */
+.cs-level__line {
+  stroke: var(--lk-red);
+  stroke-width: 2.5;
+}
+.cs-level__knob {
+  fill: var(--lk-red);
+  stroke: #fff;
+  stroke-width: 2.5;
+  cursor: ns-resize;
+  transition: r 0.12s;
+}
+.cs-level.is-held .cs-level__knob {
+  r: 15;
+}
+.cs-level__arrows,
+.cs-handle__arrows {
+  stroke: #fff;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.cs-flag {
+  animation: cs-fade 0.3s ease-out;
+}
+.cs-flag__drop {
+  stroke: var(--lk-red);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+.cs-flag__pt {
+  fill: #fff;
+  stroke: var(--lk-red);
+  stroke-width: 3;
+}
+.cs-flag__flag {
+  fill: var(--lk-red);
+  stroke: var(--lk-red);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.cs-flag--span rect {
+  fill: var(--lk-red);
+  opacity: 0.8;
+}
+.cs-flag__span {
+  stroke: var(--lk-red);
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+/* the cursor, blue: x → the curve → the axis */
+.cs-cursor__line {
+  stroke: var(--lk-x);
+  stroke-width: 1.4;
+  opacity: 0.35;
+}
+.cs-cursor__guide {
+  fill: none;
+  stroke: var(--lk-x2);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 5;
+  animation: cs-march 0.7s linear infinite;
+}
+.cs-cursor__runner {
+  fill: var(--lk-x2);
+  stroke: #fff;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.cs-cursor__guide--twin {
+  stroke: var(--lk-teal);
+}
+.cs-cursor__arrow {
+  fill: none;
+  stroke: var(--lk-x2);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cs-cursor__pt {
+  fill: var(--lk-gold);
+  stroke: var(--lk-ink);
+  stroke-width: 2.5;
+  animation: cs-ring 0.45s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cs-cursor__pt--twin {
+  fill: #bdf0f1;
+  stroke: var(--lk-teal);
+}
+.cs-cursor__knob {
+  fill: var(--lk-x);
+  stroke: #fff;
+  stroke-width: 2.5;
+  cursor: ew-resize;
+  transition: r 0.12s;
+}
+.cs-cursor.is-held .cs-cursor__knob {
+  r: 15;
+}
+.cs-cross circle {
+  fill: none;
+  stroke: var(--lk-teal);
+  stroke-width: 3;
+  animation: cs-pop 0.35s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cs-cross path {
+  stroke: var(--lk-teal);
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+/* the highest and the lowest */
+.cs-ext__guide {
+  stroke: var(--lk-brass);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 4;
+}
+.cs-ext__star {
+  fill: var(--lk-gold);
+  stroke: var(--lk-brass);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  animation: cs-pop 0.4s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cs-ext--min .cs-ext__star {
+  fill: #ffe9b8;
+}
+path.cs-ext {
+  stroke: var(--lk-gold);
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+/* his own curve: the handles */
+.cs-handle {
+  cursor: ns-resize;
+  touch-action: none;
+}
+.cs-handle__hit {
+  fill: transparent;
+}
+.cs-handle__knob {
+  fill: var(--lk-x);
+  stroke: #fff;
+  stroke-width: 2.5;
+  transition: r 0.12s;
+}
+.cs-handle.is-on .cs-handle__knob {
+  fill: var(--lk-gold);
+  stroke: var(--lk-ink);
+  r: 12;
+}
+.cs-handle.is-held .cs-handle__knob {
+  r: 15;
+}
+.cs-handle.is-on .cs-handle__arrows {
+  stroke: var(--lk-ink);
+}
+
+/* the numbers over the graph (KaTeX) */
+.cs-over {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cs-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1px 7px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  background: #fff;
+  border: 1.5px solid var(--lk-line);
+  color: var(--lk-ink);
+  box-shadow: 0 2px 6px #16203d14;
+}
+.cs-tag--x {
+  background: var(--lk-x);
+  border-color: var(--lk-x);
+  color: #fff;
+}
+.cs-tag--y {
+  transform: translate(-100%, -50%);
+  background: var(--lk-gold);
+  border-color: var(--lk-brass);
+  animation: cs-pop 0.3s ease-out;
+}
+.cs-tag--ask {
+  background: var(--lk-cell);
+  color: var(--lk-x2);
+  font-size: 16px;
+}
+.cs-tag--level {
+  transform: translate(-100%, -50%);
+  color: var(--lk-red);
+  border-color: #f2b9b8;
+}
+.cs-tag--hit {
+  color: var(--lk-red);
+  border-color: #f2b9b8;
+  font-size: 13px;
+  animation: cs-pop 0.3s ease-out;
+}
+.cs-tag--max,
+.cs-tag--min {
+  font-size: 12px;
+  background: #fff7e2;
+  border-color: var(--lk-gold);
+  color: var(--lk-brass);
+  animation: cs-pop 0.35s ease-out;
+}
+
+/* —— the table, linked to the curve —— */
+.cs-table {
+  flex: none;
+  display: grid;
+  gap: 3px;
+}
+.cs-table__row {
+  display: flex;
+  gap: 3px;
+}
+.cs-table__head {
+  flex: 0 0 52px;
+  display: grid;
+  place-items: center;
+  height: 25px;
+  border-radius: 7px;
+  background: var(--lk-tint);
+  font-size: 14px;
+}
+.cs-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 25px;
+  padding: 0;
+  border: 1px solid var(--lk-line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.12s;
+}
+.cs-cell:hover {
+  border-color: var(--lk-x);
+}
+.cs-cell.is-on {
+  background: var(--lk-gold);
+  border-color: var(--lk-brass);
+  transform: translateY(-1px);
+  font-weight: 800;
+}
+.cs-cell.is-hit {
+  box-shadow: inset 0 -3px 0 var(--lk-red);
+}
+
+/* —— « Une seule image » —— */
+.cs-sweep {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cs-sweep__grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+}
+.cs-shape {
+  margin: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--lk-line);
+  border-radius: 14px;
+  background: var(--lk-tint);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.cs-shape.is-many {
+  border-color: var(--lk-red);
+  box-shadow: 0 0 0 2px #e0524f33;
+}
+.cs-shape__svg {
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  touch-action: none;
+  cursor: ew-resize;
+  outline: none;
+  background: #fff;
+  border-radius: 10px;
+}
+.cs-shape__svg:focus-visible {
+  box-shadow: 0 0 0 3px #3b6fd455;
+}
+.cs-shape__grid {
+  stroke: #eef2fa;
+  stroke-width: 1;
+}
+.cs-shape__line {
+  fill: none;
+  stroke: #7d89ad;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cs-shape__line.is-fn {
+  stroke: var(--lk-x);
+}
+.cs-sweep__bar {
+  stroke: var(--lk-red);
+  stroke-width: 2.5;
+}
+.cs-sweep__pt {
+  fill: var(--lk-gold);
+  stroke: var(--lk-ink);
+  stroke-width: 2;
+  animation: cs-pop 0.25s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cs-shape figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.cs-count {
+  min-width: 26px;
+  height: 26px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--lk-x);
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+  animation: cs-pop 0.3s ease-out;
+}
+.cs-shape.is-many .cs-count {
+  background: var(--lk-red);
+}
+.cs-sweep__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cs-sweep__hint {
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+
+/* —— the side panel —— */
+.cs-panel {
+  flex: none;
+}
+.cs-panel--marks {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.cs-panel--x {
+  border-left: 4px solid var(--lk-x);
+}
+.cs-panel--level {
+  border-left: 4px solid var(--lk-red);
+}
+.cs-panel--zone {
+  border-left: 4px solid var(--lk-ok);
+}
+.cs-panel .lk-chips {
+  margin-bottom: 6px;
+}
+.cs-panel .lk-chip {
+  padding: 3px 9px;
+  font-size: 13px;
+}
+.cs-say {
+  margin: 0 0 5px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.cs-say:last-child {
+  margin-bottom: 0;
+}
+.cs-say--big {
+  font-size: 14px;
+  font-weight: 700;
+}
+.cs-say--soft {
+  color: var(--lk-soft);
+}
+.cs-say.is-many {
+  color: #b2302d;
+  font-weight: 700;
+}
+.cs-countrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.cs-count--big {
+  flex: none;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 17px;
+  background: var(--lk-red);
+  font-size: 19px;
+}
+.cs-pad {
+  flex: none;
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--lk-line);
+  border-radius: 16px;
+  background: var(--lk-panel);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.cs-pad__keys {
+  display: flex;
+  gap: 6px;
+}
+.cs-key {
+  flex: 1;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid var(--lk-x);
+  background: #fff;
+  color: var(--lk-x2);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.cs-key:hover:not(:disabled) {
+  background: var(--lk-cell);
+}
+.cs-key:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.cs-key:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@keyframes cs-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cs-march {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@keyframes cs-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes cs-ring {
+  from {
+    scale: 1.8;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes cs-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

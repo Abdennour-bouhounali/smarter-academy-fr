@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-notation-scientifique-en-probleme-l2-009",
+  "lessonCode": "notation-scientifique-en-probleme",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un petit nombre",
+    "estimatedMinutes": 3,
+    "tags": [
+      "notation scientifique",
+      "petit nombre"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notation-scientifique-en-probleme_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On veut écrire $0{,}082$ en notation scientifique, sous la forme $a \\times 10^{n}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $a$ placé devant ?",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8,2",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La virgule se place après le premier chiffre non nul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le premier chiffre non nul est 8."
+        }
+      ],
+      "feedback": {
+        "correct": "Le nombre placé devant est $8{,}2$.",
+        "incorrect": "Un seul chiffre non nul avant la virgule."
+      },
+      "solution": {
+        "lines": [
+          "Le nombre placé devant : $8{,}2$."
+        ],
+        "result": "8{,}2"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’exposant $n$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre est plus petit que 1 : l’exposant est négatif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les rangs dont la virgule avance vers la droite."
+        }
+      ],
+      "feedback": {
+        "correct": "L’exposant est $-2$.",
+        "incorrect": "Compte les rangs un par un ; un nombre plus petit que 1 a un exposant négatif."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}082 = 8{,}2 \\times 10^{-2}$."
+        ],
+        "result": "−2"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

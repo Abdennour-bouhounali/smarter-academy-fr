@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notion-de-fonction-l1-005",
+  "lessonCode": "notion-de-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une image",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "image",
+      "expression"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $h$ définie par $h(x) = 5x + 2$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule l’image de $3$ par $h$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $3$ dans $5x + 2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$5x$ veut dire $5 \\times x$ : la multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(3) = 17$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$h(3) = 5 \\times 3 + 2 = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’image de $0$ par $h$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $0$ dans $5x + 2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$5x$ veut dire $5 \\times x$ : la multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(0) = 2$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$h(0) = 5 \\times 0 + 2 = 2$"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

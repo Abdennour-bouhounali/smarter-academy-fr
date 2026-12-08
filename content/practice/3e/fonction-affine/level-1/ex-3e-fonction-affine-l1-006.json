@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-fonction-affine-l1-006",
+  "lessonCode": "fonction-affine",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des mots à la fonction",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "expression"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une bibliothèque possède $480$ livres. Elle en reçoit $25$ nouveaux chaque mois. On note $f(x)$ le nombre de livres au bout de $x$ mois, et on l’écrit $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "480",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche ce qui est déjà là au départ, quand $x$ vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $b$ est l’image de 0."
+        }
+      ],
+      "feedback": {
+        "correct": "Au départ, il y a $480$ livres : $b = 480$.",
+        "incorrect": "Le nombre $b$ ne se répète pas : il est là dès le départ."
+      },
+      "solution": {
+        "lines": [
+          "Pour $x = 0$ : $480$ livres.",
+          "$b = 480$"
+        ],
+        "result": "480"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche ce qui s’ajoute à chaque fois, pour une seule des mois."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $a$ est ce qui se répète."
+        }
+      ],
+      "feedback": {
+        "correct": "Chaque fois, $25$ livres de plus : $a = 25$, et $f(x) = 25x + 480$.",
+        "incorrect": "Le nombre $a$ est la quantité ajoutée pour une unité."
+      },
+      "solution": {
+        "lines": [
+          "Pour 1 de plus : $25$ livres.",
+          "$f(x) = 25x + 480$"
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $f(7)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "655",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $7$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $7$ par $25$, puis ajoute $480$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(7) = 25 \\times 7 + 480 = 655$ : $655$ livres au bout de $7$ mois.",
+        "incorrect": "La multiplication se fait avant l’addition."
+      },
+      "solution": {
+        "lines": [
+          "$f(7) = 25 \\times 7 + 480$",
+          "$f(7) = 655$"
+        ],
+        "result": "655"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

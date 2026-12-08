@@ -1,0 +1,158 @@
+{
+  "id": "ex-3e-notion-de-fonction-l4-007",
+  "lessonCode": "notion-de-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fonction de la vie courante",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction",
+      "image",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un cours de guitare coûte $20$ € d’inscription, puis $15$ € par heure. On note $g(x)$ le prix payé, en euros, pour $x$ heures."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $g(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "15x+20",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour $x$ heures, on paie $x$ fois le prix unitaire, puis on ajoute la somme fixe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le prix unitaire : $15$ € ; la somme fixe : $20$ €."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(x) = 15x + 20$.",
+        "incorrect": "Sépare ce qui dépend du nombre de ce qui se paie une seule fois."
+      },
+      "solution": {
+        "lines": [
+          "$g(x) = 15x + 20$"
+        ],
+        "result": "15x + 20"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $g(4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "80",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(4) = 80$ : pour $4$ heures, on paie $80$ €.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$g(4) = 15 \\times 4 + 20 = 80$",
+          "Pour $4$ heures, on paie $80$ €."
+        ],
+        "result": "80"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Complète : « … est l’image de $9$ par $g$ ».",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "155",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’image de $9$ est le nombre que la fonction associe à $9$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(9)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$155$ est l’image de $9$ par $g$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$g(9) = 15 \\times 9 + 20 = 155$",
+          "$155$ est l’image de $9$ par $g$."
+        ],
+        "result": "155"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

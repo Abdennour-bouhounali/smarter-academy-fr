@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-grandeurs-composees-l2-001",
+  "lessonCode": "grandeurs-composees",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une distance, un volume, une masse",
+    "estimatedMinutes": 4,
+    "tags": [
+      "grandeur composée",
+      "produit",
+      "distance",
+      "volume"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un tapis roulant avance à $2$ m/s."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle distance parcourt-il en $45$ s ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "90",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité m/s dit ce qui correspond à une seule unité : $2$ m pour chaque seconde."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour $45$ s, c’est $45$ fois ce qui correspond à $1$ s."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 45 = 90$ m.",
+        "incorrect": "La mesure connue est en s, comme le dénominateur de l’unité m/s : la grandeur composée se multiplie par elle."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 45 = 90$ m"
+        ],
+        "result": "$90$ m"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle distance parcourt-il en $90$ s ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "180",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité m/s dit ce qui correspond à une seule unité : $2$ m pour chaque seconde."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour $90$ s, c’est $90$ fois ce qui correspond à $1$ s."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 90 = 180$ m.",
+        "incorrect": "La mesure connue est en s, comme le dénominateur de l’unité m/s : la grandeur composée se multiplie par elle."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 90 = 180$ m"
+        ],
+        "result": "$180$ m"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

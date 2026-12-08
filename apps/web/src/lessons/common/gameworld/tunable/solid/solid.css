@@ -1,0 +1,353 @@
+/* THE SCENE KIND `solid` (SolidScene.jsx): the equipment room of a swimming pool on the canvas of the kind `meter`
+   (it borrows that kind's shell classes: `.mt-root`, `.mt-canvas`, `.mt-table`, `.mt-bar`, `.mt-num`, `.mt-ask`).
+   The room is pale; colour belongs to the solid he works on (the brand blue), to the water (a pale blue), to what
+   HIS answer draws (violet) and to what the jar says (green). Light and dark. */
+.so-root {
+  --so-wall: #f2f6f8;
+  --so-floor: #e7edf0;
+  --so-line: #d3dde3;
+  --so-pool: #e3f0f6;
+  --so-water: #bfe1f1;
+  --so-glass: #8fa6b6;
+  --so-wood: #e3d6c0;
+  --so-wood-edge: #c9b99c;
+  --so-solid: #3b6fd4;
+  --so-his: #8a5cf0;
+  --so-want: #d98a00;
+  --so-ok: #1f9a6c;
+  --so-ink: #16203d;
+  --so-panel: #ffffff;
+}
+.tw-app[data-theme='dark'] .so-root {
+  --so-wall: #172024;
+  --so-floor: #1b262b;
+  --so-line: #2f3f47;
+  --so-pool: #1c2e37;
+  --so-water: #2a5368;
+  --so-glass: #6f8796;
+  --so-wood: #3a3327;
+  --so-wood-edge: #5a4f3c;
+  --so-solid: #7ea2ee;
+  --so-his: #b596ff;
+  --so-want: #f4c05f;
+  --so-ok: #5fd0a2;
+  --so-ink: #f1ede2;
+  --so-panel: #232a2a;
+}
+/* the place is the whole screen: the wall above the scene, the floor under it */
+.tw-app[data-tw-bleed='solid'] {
+  --tw-wall: #f2f6f8;
+  --tw-floor: #e7edf0;
+}
+.tw-app[data-tw-bleed='solid'][data-theme='dark'] {
+  --tw-wall: #172024;
+  --tw-floor: #1b262b;
+}
+.so-wall {
+  fill: var(--so-wall);
+}
+.so-floor {
+  fill: var(--so-floor);
+}
+.so-tile,
+.so-edge {
+  fill: none;
+  stroke: var(--so-line);
+  stroke-width: 1.5;
+}
+.so-edge {
+  stroke-width: 2;
+}
+.so-pool {
+  fill: var(--so-pool);
+  stroke: var(--so-line);
+  stroke-width: 2;
+}
+.so-lane {
+  fill: none;
+  stroke: var(--so-line);
+  stroke-width: 3;
+  stroke-dasharray: 10 8;
+}
+.so-buoy {
+  fill: #f6d9cf;
+  stroke: var(--so-wood-edge);
+  stroke-width: 1.5;
+}
+.tw-app[data-theme='dark'] .so-buoy {
+  fill: #4a3630;
+}
+.so-rail {
+  fill: none;
+  stroke: var(--so-glass);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.so-chair {
+  fill: none;
+  stroke: var(--so-wood-edge);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.so-bench {
+  fill: var(--so-wood);
+  stroke: var(--so-wood-edge);
+  stroke-width: 2;
+}
+.so-bench__leg {
+  fill: none;
+  stroke: var(--so-wood-edge);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+/* —— the basin and the jar —— */
+.so-water {
+  fill: var(--so-water);
+  opacity: 0.85;
+}
+.so-glass,
+.so-spout {
+  fill: none;
+  stroke: var(--so-glass);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.so-spout {
+  stroke-width: 7;
+}
+.so-drip {
+  fill: none;
+  stroke: var(--so-water);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 7;
+  animation: so-drip 0.5s linear infinite;
+}
+@keyframes so-drip {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.so-grad {
+  fill: none;
+  stroke: var(--so-glass);
+  stroke-width: 2;
+}
+.so-grad__text {
+  fill: var(--so-ink);
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+/* —— the solid —— */
+.so-hang {
+  transition: transform 0.9s ease-in-out;
+}
+.so-rope {
+  fill: var(--so-ink);
+  opacity: 0.55;
+  transition: height 0.9s ease-in-out;
+}
+.so-piece > * {
+  fill: color-mix(in srgb, var(--so-solid) 20%, var(--so-panel));
+  stroke: var(--so-solid);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition:
+    fill 0.25s ease,
+    stroke 0.25s ease;
+}
+.so-piece > .so-piece__line {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+}
+.so-piece > .so-piece__side {
+  fill: color-mix(in srgb, var(--so-solid) 34%, var(--so-panel));
+}
+.so-piece--hole > * {
+  fill: var(--so-wall);
+  stroke-dasharray: 7 5;
+  stroke-width: 2.4;
+}
+.so-piece.is-pass > * {
+  stroke: var(--so-ok);
+  fill: color-mix(in srgb, var(--so-ok) 22%, var(--so-panel));
+}
+.so-piece.is-fail > * {
+  stroke: var(--so-want);
+  fill: color-mix(in srgb, var(--so-want) 20%, var(--so-panel));
+}
+.so-tag rect {
+  fill: var(--so-panel);
+  stroke: var(--so-solid);
+  stroke-width: 1.8;
+}
+.so-tag text {
+  fill: var(--so-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+.so-tag--head rect {
+  fill: color-mix(in srgb, var(--so-solid) 18%, var(--so-panel));
+}
+.so-tag--his rect {
+  stroke: var(--so-his);
+  fill: color-mix(in srgb, var(--so-his) 14%, var(--so-panel));
+}
+.so-tag--ok rect {
+  stroke: var(--so-ok);
+  fill: color-mix(in srgb, var(--so-ok) 14%, var(--so-panel));
+}
+.so-tag--off rect {
+  stroke: var(--so-want);
+  fill: color-mix(in srgb, var(--so-want) 16%, var(--so-panel));
+}
+/* —— what HIS answer draws —— */
+.so-his {
+  fill: none;
+  stroke: var(--so-his);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.so-root.is-ok .so-his {
+  stroke: var(--so-ok);
+}
+.so-his--arrow {
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.so-his__dot {
+  fill: var(--so-his);
+  stroke: var(--so-panel);
+  stroke-width: 2.5;
+}
+.so-root.is-ok .so-his__dot {
+  fill: var(--so-ok);
+}
+/* —— the calculator —— */
+.so-screen {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 4px 16px 6px;
+  border-radius: 12px;
+  background: #16203d;
+  color: #9ff0c4;
+  border: 2px solid #2b3a63;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--tw-shadow);
+  text-align: center;
+}
+.so-screen small {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a8b4d2;
+}
+.so-calc {
+  fill: var(--so-panel);
+  stroke: var(--so-ink);
+  stroke-width: 2.5;
+}
+.so-calc__screen {
+  fill: #16203d;
+}
+.so-calc__digits {
+  fill: #9ff0c4;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.so-calc__input {
+  fill: #a8b4d2;
+  font-size: 18px;
+  font-weight: 700;
+}
+.so-calc__key {
+  fill: var(--so-line);
+}
+.so-rule {
+  fill: none;
+  stroke: var(--so-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.so-rule--value {
+  stroke: var(--so-want);
+  stroke-dasharray: 4 4;
+}
+.so-rule__value {
+  fill: var(--so-want);
+  stroke: var(--so-panel);
+  stroke-width: 2.5;
+}
+/* —— his words —— */
+.so-bar {
+  gap: 8px;
+}
+.so-choice {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 10px;
+}
+.so-choice.is-focus {
+  outline: 2px solid var(--tw-gold);
+}
+.so-choice button,
+.so-chip {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 9px;
+  border: 2px solid var(--tw-line);
+  border-radius: 8px;
+  background: var(--tw-panel);
+  color: var(--tw-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.so-choice button.is-on {
+  border-color: var(--so-his);
+  background: color-mix(in srgb, var(--so-his) 22%, var(--tw-panel));
+}
+.so-chip {
+  background: var(--tw-tint);
+}
+.so-chip.is-focus {
+  border-color: var(--tw-gold);
+  background: color-mix(in srgb, var(--tw-gold) 18%, var(--tw-panel));
+}
+.mt-num button.so-big {
+  width: 38px;
+  font-size: 13px;
+}
+.so-comma {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 -4px;
+}
+/* a row holds a formula: taller than the shared row */
+.so-table .mt-table__row {
+  height: 34px;
+  font-size: 13px;
+}
+.so-table .mt-table__row.is-off {
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .so-hang,
+  .so-rope {
+    transition: none;
+  }
+  .so-drip {
+    animation: none;
+  }
+}

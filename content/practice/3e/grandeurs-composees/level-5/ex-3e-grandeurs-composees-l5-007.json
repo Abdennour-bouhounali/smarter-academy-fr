@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-grandeurs-composees-l5-007",
+  "lessonCode": "grandeurs-composees",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "La matière d’un objet",
+    "estimatedMinutes": 8,
+    "tags": [
+      "masse volumique",
+      "masse",
+      "volume",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un bloc de glace a la forme d’un pavé droit de $10$ cm sur $10$ cm sur $5$ cm. Sa masse est de $450$ g."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la masse volumique de sa matière, en g/cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.9",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La masse volumique est la masse divisée par le volume : il faut d’abord le volume du pavé droit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le volume : $10 \\times 10 \\times 5 = 500$ cm³. Divise ensuite la masse par ce volume."
+        }
+      ],
+      "feedback": {
+        "correct": "$450 \\div 500 = 0{,}9$ g/cm³ : $0{,}9$ g pour chaque centimètre cube.",
+        "incorrect": "Vérifie le volume du pavé droit, puis le sens de la division : des grammes divisés par des cm³."
+      },
+      "solution": {
+        "lines": [
+          "$V = 10 \\times 10 \\times 5 = 500$ cm³",
+          "$450 \\div 500 = 0{,}9$ g/cm³"
+        ],
+        "result": "$0{,}9$ g/cm³"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Une autre pièce de la même matière a un volume de $200$ cm³. Quelle est sa masse, en grammes ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "180",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La même matière : la même masse volumique, que tu viens de calculer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie la masse volumique par le volume de cette pièce."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}9 \\times 200 = 180$ g. Les unités : des g/cm³ multipliés par des cm³ donnent des g.",
+        "incorrect": "Une masse : la masse volumique multipliée par le volume. Contrôle par les unités."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}9 \\times 200 = 180$ g"
+        ],
+        "result": "$180$ g"
+      },
+      "timeSeconds": 80
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Une troisième pièce de cette matière a une masse de $90$ g. Quel est son volume, en cm³ ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "100",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cette fois la masse est connue : c’est le volume que l’on cherche."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la masse de cette pièce par la masse volumique."
+        }
+      ],
+      "feedback": {
+        "correct": "$90 \\div 0{,}9 = 100$ cm³. Les unités : des g divisés par des g/cm³ donnent des cm³.",
+        "incorrect": "Un volume : la masse divisée par la masse volumique. Contrôle par les unités."
+      },
+      "solution": {
+        "lines": [
+          "$90 \\div 0{,}9 = 100$ cm³"
+        ],
+        "result": "$100$ cm³"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

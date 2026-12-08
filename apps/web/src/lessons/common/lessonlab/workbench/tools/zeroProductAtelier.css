@@ -1,0 +1,1016 @@
+/* « Le produit nul » (ZeroProductAtelier.jsx), inside the lab's kit (labKit.css, its --lk-* colours). The decor is
+   pale; the FIRST factor is blue, the SECOND orange, the product violet, a ZERO is gold and glows. Sized for the
+   workbench's 1026 × 655: the stage is about 554 × 563 inside; nothing scrolls. No text under 12 px. A box that holds
+   a formula styles ITSELF, never `… span` (KaTeX). */
+.zp-stage {
+  --zp-a: #3b6fd4;
+  --zp-a-t: #eaf0ff;
+  --zp-b: #e0763a;
+  --zp-b-t: #fdeee4;
+  --zp-p: #7b5bd6;
+  --zp-p-t: #f0ebff;
+  --zp-zero: #f2b84b;
+  --zp-zero-d: #8d6a22;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zp-stage .lk-tab {
+  padding: 5px 11px;
+}
+.zp-view {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.zp-soft {
+  margin: 0;
+  color: var(--lk-soft);
+  font-size: 13px;
+}
+
+/* —— the formula line —— */
+.zp-formula {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 21px;
+}
+.zp-formula em {
+  font-style: normal;
+  color: var(--lk-soft);
+}
+.zp-formula__sep {
+  width: 2px;
+  height: 30px;
+  background: var(--lk-line);
+}
+
+/* —— the bar of x —— */
+.zp-xbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+}
+.zp-xbar .lk-stepper__row output {
+  min-width: 58px;
+  font-size: 17px;
+}
+.zp-xbar .lk-slider__label {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* —— Aire —— */
+.zp-area {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 104px;
+  gap: 8px;
+}
+.zp-gauges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  align-items: start;
+}
+.zp-gauge {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  border-radius: 14px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  transition:
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.zp-gauge__name {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.zp-gauge__tube {
+  fill: #fff;
+  stroke: var(--lk-line);
+  stroke-width: 2;
+}
+.zp-gauge__fill {
+  transition:
+    y 0.18s,
+    height 0.18s;
+}
+.zp-gauge--first .zp-gauge__fill {
+  fill: var(--zp-a);
+}
+.zp-gauge--second .zp-gauge__fill {
+  fill: var(--zp-b);
+}
+.zp-gauge__fill.is-neg {
+  opacity: 0.6;
+}
+.zp-gauge__zero {
+  stroke: var(--lk-ink);
+  stroke-width: 2;
+}
+.zp-gauge__val {
+  font-size: 17px;
+}
+.zp-gauge.is-zero {
+  background: #fff6dd;
+  box-shadow:
+    0 0 0 2px var(--zp-zero),
+    0 0 16px #f2b84b88;
+}
+.zp-gauge.is-zero .zp-gauge__zero {
+  stroke: var(--zp-zero-d);
+  stroke-width: 4;
+}
+.zp-rect {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 14px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  overflow: hidden;
+}
+.zp-rect svg {
+  display: block;
+}
+.zp-rect__fill {
+  fill: #2fae6b40;
+  stroke: #2fae6b;
+  stroke-width: 2;
+  transition: transform 0.2s;
+}
+.zp-rect__fill.is-neg {
+  fill: #e0524f33;
+  stroke: var(--lk-red);
+}
+.zp-rect__side {
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: all 0.2s;
+}
+.zp-rect__side--a {
+  stroke: var(--zp-a);
+}
+.zp-rect__side--b {
+  stroke: var(--zp-b);
+}
+.zp-rect__zero {
+  fill: var(--zp-zero);
+  stroke: var(--zp-zero-d);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zp-pop 0.5s;
+}
+.zp-rect__cap {
+  position: absolute;
+  left: 10px;
+  bottom: 6px;
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.zp-rect.is-flat .zp-rect__cap {
+  color: var(--zp-zero-d);
+  font-weight: 800;
+}
+.zp-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: #ffffffe0;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    left 0.2s,
+    top 0.2s;
+}
+.zp-tag--area {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--lk-ink);
+  border: 1px solid var(--lk-line);
+}
+.zp-tag.is-zero {
+  background: #fff1c9;
+  border-color: var(--zp-zero);
+  box-shadow: 0 0 12px #f2b84b99;
+}
+.zp-strip {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.zp-mult {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+  animation: zp-in 0.3s;
+}
+.zp-num {
+  min-width: 58px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 19px;
+  border: 2px solid;
+  transition:
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.zp-num--a {
+  border-color: var(--zp-a);
+  background: var(--zp-a-t);
+}
+.zp-num--b {
+  border-color: var(--zp-b);
+  background: var(--zp-b-t);
+}
+.zp-num--p {
+  border-color: var(--zp-p);
+  background: var(--zp-p-t);
+}
+.zp-num.is-zero {
+  background: #fff1c9;
+  border-color: var(--zp-zero);
+  box-shadow: 0 0 14px #f2b84baa;
+  animation: zp-pop 0.45s;
+}
+.zp-wire {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.zp-wire small {
+  font-size: 12px;
+  color: var(--lk-soft);
+  max-width: 220px;
+  text-align: center;
+}
+.zp-circuit {
+  width: 210px;
+  height: 72px;
+}
+.zp-switch__arm {
+  transition: transform 0.25s;
+}
+.zp-switch.is-open .zp-switch__arm {
+  transform: rotate(-32deg);
+}
+.zp-circuit__wire {
+  transition: stroke 0.25s;
+}
+.zp-circuit__glow {
+  animation: zp-glow 1.6s infinite alternate;
+}
+
+/* —— shared graph bits —— */
+.zp-tick {
+  font-size: 12px;
+  fill: var(--lk-soft);
+}
+.zp-axis {
+  stroke: #9aa6c4;
+  stroke-width: 1.5;
+}
+.zp-axis--zero {
+  stroke: var(--lk-ink);
+  stroke-width: 2;
+}
+.zp-grid {
+  stroke: #eef1f8;
+  stroke-width: 1;
+}
+.zp-zero {
+  fill: var(--zp-zero);
+  stroke: var(--zp-zero-d);
+  stroke-width: 2;
+}
+
+/* —— Courbe —— */
+.zp-curveview {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.zp-curveview .lk-chip {
+  font-size: 13px;
+  padding: 4px 10px;
+}
+.zp-plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--lk-line);
+  overflow: hidden;
+}
+.zp-plot.is-small {
+  flex: 1;
+  min-height: 150px;
+}
+.zp-plot svg {
+  display: block;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.zp-plot.is-small svg {
+  cursor: default;
+}
+.zp-plot svg:focus-visible {
+  outline: 3px solid var(--zp-a);
+  outline-offset: -3px;
+}
+.zp-curve {
+  fill: none;
+  stroke: var(--zp-p);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.zp-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+.zp-line--a {
+  stroke: var(--zp-a);
+}
+.zp-line--b {
+  stroke: var(--zp-b);
+}
+.zp-kline {
+  stroke: var(--lk-teal);
+  stroke-width: 2.5;
+  stroke-dasharray: 10 6;
+}
+.zp-cursor {
+  stroke: #9aa6c4;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.zp-dot {
+  stroke: #fff;
+  stroke-width: 2;
+  transition: r 0.15s;
+}
+.zp-dot--a {
+  fill: var(--zp-a);
+}
+.zp-dot--b {
+  fill: var(--zp-b);
+}
+.zp-dot--p {
+  fill: var(--zp-p);
+  stroke: var(--lk-ink);
+}
+.zp-dot--p.is-zero {
+  fill: var(--zp-zero);
+  stroke: var(--zp-zero-d);
+  stroke-width: 3;
+}
+.zp-mark {
+  stroke-width: 3;
+}
+.zp-mark.is-trick {
+  fill: #fff;
+  stroke: var(--lk-red);
+}
+.zp-mark.is-real {
+  fill: var(--lk-teal);
+  stroke: #fff;
+}
+.zp-tag--pt {
+  font-size: 15px;
+  border: 1px solid var(--zp-p);
+  color: var(--lk-ink);
+}
+.zp-plot__ax {
+  position: absolute;
+  right: 14px;
+  bottom: 26px;
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--lk-soft);
+}
+
+/* —— Signes —— */
+.zp-signs {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  border: 1px solid var(--lk-line);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 16px;
+}
+.zp-table th {
+  width: 104px;
+  padding: 6px 8px;
+  background: var(--lk-tint);
+  border-right: 2px solid var(--lk-line);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lk-soft);
+  text-align: left;
+  white-space: nowrap;
+}
+.zp-table td {
+  height: 40px;
+  padding: 0 4px;
+  text-align: center;
+  border-top: 1px solid var(--lk-line);
+  transition: background 0.2s;
+}
+.zp-table tr:first-child td,
+.zp-table tr:first-child th {
+  border-top: 0;
+}
+.zp-table td.is-z {
+  width: 58px;
+  background: #fffaf0;
+}
+.zp-table td.is-at {
+  background: var(--zp-p-t);
+}
+.zp-table td.is-z.is-at {
+  background: #fff1c9;
+  box-shadow: inset 0 0 0 2px var(--zp-zero);
+}
+.zp-table__gap {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  color: var(--lk-soft);
+}
+.zp-sg {
+  font-size: 20px;
+  font-weight: 800;
+}
+.zp-sg.is-known {
+  animation: zp-in 0.35s;
+}
+.zp-sg.is-known.is-pos {
+  color: var(--lk-ok);
+}
+.zp-sg.is-known.is-neg {
+  color: var(--lk-red);
+}
+.zp-sg.is-known.is-zero {
+  color: var(--zp-zero-d);
+}
+.zp-sg__q {
+  color: #c9d3ea;
+  font-size: 18px;
+}
+.zp-row--p th {
+  color: var(--zp-p);
+}
+.zp-row--p td {
+  border-top: 2px solid var(--lk-line);
+}
+.zp-nline {
+  flex: none;
+  height: 70px;
+  border-radius: 14px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  overflow: hidden;
+}
+.zp-nline svg {
+  display: block;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.zp-nline svg:focus-visible {
+  outline: 3px solid var(--zp-a);
+  outline-offset: -3px;
+}
+.zp-nline__axis {
+  stroke: #9aa6c4;
+  stroke-width: 2;
+}
+.zp-nline__gap {
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.18;
+  transition: opacity 0.3s;
+}
+.zp-nline__gap.is-known {
+  opacity: 0.85;
+}
+.zp-nline__gap.is-pos {
+  stroke: var(--lk-ok);
+}
+.zp-nline__gap.is-neg {
+  stroke: var(--lk-red);
+}
+.zp-nline__tick {
+  stroke: #9aa6c4;
+  stroke-width: 1.5;
+}
+.zp-nline__knob {
+  transition: transform 0.12s;
+}
+.zp-nline__knob path {
+  fill: var(--zp-p);
+  stroke: var(--lk-ink);
+  stroke-width: 1.5;
+}
+.zp-nline__knob path.is-zero {
+  fill: var(--zp-zero);
+  stroke: var(--zp-zero-d);
+}
+.zp-nline__knob circle {
+  fill: #fff;
+  stroke: var(--lk-ink);
+  stroke-width: 2;
+}
+.zp-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--lk-line);
+  font-size: 19px;
+}
+.zp-now__words {
+  margin: 0;
+  font-size: 14px;
+  color: var(--lk-ink);
+}
+
+/* —— = 6 ? —— */
+.zp-six {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zp-six__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.zp-six__ask {
+  font-size: 15px;
+  font-weight: 700;
+}
+.zp-six__body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 10px;
+}
+.zp-six__pairs,
+.zp-six__trick {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+}
+.zp-pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.zp-pair {
+  display: grid;
+  justify-items: center;
+  padding: 4px 2px 6px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--lk-line);
+  font-size: 15px;
+  animation: zp-in 0.35s both;
+}
+.zp-pair:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.zp-pair:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.zp-pair:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.zp-pair:nth-child(5) {
+  animation-delay: 0.2s;
+}
+.zp-pair:nth-child(6) {
+  animation-delay: 0.25s;
+}
+.zp-pair.is-zero {
+  border-color: var(--zp-zero);
+  background: #fffaf0;
+}
+.zp-pair__rect {
+  fill: #2fae6b40;
+  stroke: var(--lk-ok);
+  stroke-width: 2;
+}
+.zp-pair__rect.is-neg {
+  fill: #e0524f33;
+  stroke: var(--lk-red);
+}
+.zp-pair__flat {
+  stroke: var(--zp-zero-d);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.zp-try {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--lk-line);
+  font-size: 15px;
+}
+.zp-try small {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.zp-try.is-off {
+  border-color: #f3b9b8;
+}
+.zp-try.is-ok {
+  border-color: var(--zp-zero);
+  background: #fffaf0;
+}
+
+/* —— Factoriser —— */
+.zp-factor {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zp-factor__body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 10px;
+}
+.zp-steps {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zp-steps__moi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.zp-steps__moi .lk-chip {
+  font-size: 13px;
+  padding: 4px 9px;
+}
+.zp-steps__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+.zp-steps__list li {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  white-space: nowrap;
+}
+.zp-steps__list li.is-new {
+  background: #fff;
+  border-color: var(--zp-p);
+  box-shadow: 0 0 0 1px var(--zp-p);
+  animation: zp-in 0.4s;
+}
+.zp-steps__go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+.zp-steps__go .lk-go {
+  min-width: 0;
+}
+.zp-tiles {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 26px;
+  padding: 24px 0 0;
+}
+.zp-tiles svg {
+  display: block;
+}
+.zp-tile {
+  stroke-width: 1.5;
+  transition: all 0.2s;
+}
+.zp-tile--sq {
+  fill: var(--zp-a-t);
+  stroke: var(--zp-a);
+}
+.zp-tile--minus {
+  fill: #fdeaea;
+  stroke: var(--lk-red);
+}
+.zp-tile--plus {
+  fill: #e7f7ee;
+  stroke: var(--lk-ok);
+}
+.zp-tile--rect {
+  fill: #2fae6b40;
+  stroke: var(--lk-ok);
+  stroke-width: 2.5;
+}
+.zp-tile--neg {
+  fill: #e0524f33;
+  stroke: var(--lk-red);
+  stroke-width: 2.5;
+}
+.zp-tile__flat {
+  stroke: var(--zp-zero-d);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.zp-tiles__op {
+  stroke: var(--lk-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.zp-tiles__lab {
+  position: absolute;
+  left: 4px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.zp-tiles__lab--before {
+  top: 0;
+}
+.zp-tiles__lab--after {
+  top: 176px;
+}
+
+/* —— Vérifier —— */
+.zp-check {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zp-eq {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px dashed #c9d3ea;
+  background: var(--lk-tint);
+  font-size: 22px;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.zp-eq small {
+  font-size: 12px;
+  color: var(--lk-soft);
+}
+.zp-eq.is-over {
+  border-color: var(--zp-zero);
+  background: #fffaf0;
+}
+.zp-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.zp-token,
+.zp-ghost {
+  min-width: 48px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 2px solid #c08a1e;
+  background: #fff1c9;
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 17px;
+  cursor: grab;
+  touch-action: none;
+}
+.zp-token:hover {
+  transform: translateY(-2px);
+}
+.zp-ghost {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  pointer-events: none;
+  box-shadow: 0 8px 18px #16203d33;
+}
+.zp-check__own {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.zp-check__or {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.zp-tries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.zp-tries li {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.zp-tries li.is-new {
+  animation: zp-in 0.35s;
+}
+.zp-tries li em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lk-soft);
+}
+.zp-tries li.is-zero {
+  background: #fffaf0;
+  border-color: var(--zp-zero);
+}
+.zp-tries li.is-zero em {
+  color: var(--zp-zero-d);
+}
+
+/* —— the side —— */
+.zp-edit__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 0;
+}
+.zp-edit__row + .zp-edit__row {
+  border-top: 1px solid var(--lk-line);
+}
+.zp-edit__tex {
+  flex-basis: 100%;
+  font-size: 17px;
+}
+.zp-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.zp-mini button {
+  width: 24px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--lk-x);
+  background: #fff;
+  color: var(--lk-x2);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.zp-mini button:hover {
+  background: var(--lk-cell);
+}
+.zp-mini output {
+  min-width: 44px;
+  text-align: center;
+  font-size: 13px;
+}
+.zp-words p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.zp-words__real {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--lk-tint);
+  border-left: 3px solid var(--zp-p);
+}
+.zp-found__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.zp-found__chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--zp-zero);
+  background: #fff1c9;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  animation: zp-pop 0.45s;
+}
+.zp-trap {
+  border-color: #f3b9b8;
+}
+.zp-trap p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+@keyframes zp-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes zp-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes zp-glow {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.4;
+  }
+}

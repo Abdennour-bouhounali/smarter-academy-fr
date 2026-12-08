@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l3-010",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un partage inégal",
+    "estimatedMinutes": 7,
+    "tags": [
+      "problème",
+      "mise en équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Léo et Ana se partagent 84 cartes. Ana en reçoit 3 fois plus que Léo. On appelle $x$ le nombre de cartes de Léo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le nombre de cartes de Ana s’écrit $kx$. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ana en a 3 fois plus que Léo."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "« 3 fois plus » : on multiplie le nombre de cartes de Léo."
+        }
+      ],
+      "feedback": {
+        "correct": "Ana a $3x$ cartes.",
+        "incorrect": "Relis : combien de fois le nombre de cartes de Léo ?"
+      },
+      "solution": {
+        "lines": [
+          "Léo : $x$ cartes. Ana : $3x$ cartes."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’équation du problème s’écrit $ax = 84$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "À eux deux, ils ont toutes les cartes : on ajoute les deux parts."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Réduis $x + 3x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x + 3x = 4x$ : l’équation est $4x = 84$.",
+        "incorrect": "N’oublie pas la part de Léo : elle vaut une fois $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x + 3x = 84$.",
+          "$4x = 84$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de cartes reçoit Ana ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "63",
+      "answerFormat": "Un nombre entier de cartes, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Résous l’équation, puis reviens à la question : on demande la part de Ana."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Trouve $x$, puis multiplie-le par 3."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 21$ : Léo a 21 cartes et Ana en a 63.",
+        "incorrect": "$x$ est la part de Léo : la question porte sur celle de Ana."
+      },
+      "solution": {
+        "lines": [
+          "$x = 84 \\div 4 = 21$.",
+          "Ana : $3 \\times 21 = 63$ cartes.",
+          "Vérification : $21 + 63 = 84$."
+        ],
+        "result": "63"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

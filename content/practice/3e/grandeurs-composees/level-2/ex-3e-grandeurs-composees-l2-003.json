@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-grandeurs-composees-l2-003",
+  "lessonCode": "grandeurs-composees",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une distance, un volume, une masse",
+    "estimatedMinutes": 4,
+    "tags": [
+      "grandeur composée",
+      "produit",
+      "distance",
+      "volume"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une randonneuse marche à $4$ km/h."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle distance parcourt-elle en $3$ h ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité km/h dit ce qui correspond à une seule unité : $4$ km pour chaque heure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour $3$ h, c’est $3$ fois ce qui correspond à $1$ h."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 3 = 12$ km.",
+        "incorrect": "La mesure connue est en h, comme le dénominateur de l’unité km/h : la grandeur composée se multiplie par elle."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 3 = 12$ km"
+        ],
+        "result": "$12$ km"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle distance parcourt-elle en $5$ h ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité km/h dit ce qui correspond à une seule unité : $4$ km pour chaque heure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour $5$ h, c’est $5$ fois ce qui correspond à $1$ h."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 5 = 20$ km.",
+        "incorrect": "La mesure connue est en h, comme le dénominateur de l’unité km/h : la grandeur composée se multiplie par elle."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 5 = 20$ km"
+        ],
+        "result": "$20$ km"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

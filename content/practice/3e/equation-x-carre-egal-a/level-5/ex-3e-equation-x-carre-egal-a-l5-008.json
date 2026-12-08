@@ -1,0 +1,189 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l5-008",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un programme à l’envers",
+    "estimatedMinutes": 10,
+    "tags": [
+      "programme de calcul",
+      "équation",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme : choisir un nombre ; l’élever au carré ; multiplier le résultat par 4 ; soustraire 9."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant −1 ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le carré d’un nombre négatif est positif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−1)^2$, multiplie par 4, puis retire 9."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 1 − 9 = −5$.",
+        "incorrect": "Commence par le carré : il est positif."
+      },
+      "solution": {
+        "lines": [
+          "$(−1)^2 = 1$.",
+          "$4 \\times 1 − 9 = −5$."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On veut obtenir 135. Cela revient à résoudre $x^2 = a$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Avec $x$ au départ, le programme donne $4x^2 − 9$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $4x^2 − 9 = 135$ : ajoute 9, puis divise par 4."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x^2 = 144$, donc $x^2 = 36$.",
+        "incorrect": "Remonte le programme : défais la soustraction, puis la multiplication."
+      },
+      "solution": {
+        "lines": [
+          "$4x^2 − 9 = 135$.",
+          "$4x^2 = 144$.",
+          "$x^2 = 36$."
+        ],
+        "result": "36"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel nombre NÉGATIF faut-il choisir pour obtenir 135 ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-6",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Deux nombres opposés donnent ce résultat."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche les nombres dont le carré est 36."
+        }
+      ],
+      "feedback": {
+        "correct": "6 et −6 donnent tous les deux 135.",
+        "incorrect": "L’équation a deux solutions : on demande la négative."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 = 36$ : $x = 6$ ou $x = −6$."
+        ],
+        "result": "−6"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Combien de nombres donnent le résultat −13 ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Isole $x^2$, puis regarde le signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $4x^2 − 9 = −13$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x^2 = −4$, donc $x^2 = −1$ : aucun nombre ne convient.",
+        "incorrect": "Une fois $x^2$ isolé, le membre de droite est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$4x^2 = −13 + 9 = −4$.",
+          "$x^2 = −1$ : un carré n’est jamais négatif."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

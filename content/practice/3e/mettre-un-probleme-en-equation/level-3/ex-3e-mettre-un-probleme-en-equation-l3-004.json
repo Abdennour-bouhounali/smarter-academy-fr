@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l3-004",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un partage inégal",
+    "estimatedMinutes": 7,
+    "tags": [
+      "problème",
+      "mise en équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Noé et Mia se partagent 85 cartes. Mia en reçoit 4 fois plus que Noé. On appelle $x$ le nombre de cartes de Noé."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le nombre de cartes de Mia s’écrit $kx$. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Mia en a 4 fois plus que Noé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "« 4 fois plus » : on multiplie le nombre de cartes de Noé."
+        }
+      ],
+      "feedback": {
+        "correct": "Mia a $4x$ cartes.",
+        "incorrect": "Relis : combien de fois le nombre de cartes de Noé ?"
+      },
+      "solution": {
+        "lines": [
+          "Noé : $x$ cartes. Mia : $4x$ cartes."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’équation du problème s’écrit $ax = 85$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "À eux deux, ils ont toutes les cartes : on ajoute les deux parts."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Réduis $x + 4x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x + 4x = 5x$ : l’équation est $5x = 85$.",
+        "incorrect": "N’oublie pas la part de Noé : elle vaut une fois $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x + 4x = 85$.",
+          "$5x = 85$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de cartes reçoit Mia ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "68",
+      "answerFormat": "Un nombre entier de cartes, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Résous l’équation, puis reviens à la question : on demande la part de Mia."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Trouve $x$, puis multiplie-le par 4."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 17$ : Noé a 17 cartes et Mia en a 68.",
+        "incorrect": "$x$ est la part de Noé : la question porte sur celle de Mia."
+      },
+      "solution": {
+        "lines": [
+          "$x = 85 \\div 5 = 17$.",
+          "Mia : $4 \\times 17 = 68$ cartes.",
+          "Vérification : $17 + 68 = 85$."
+        ],
+        "result": "68"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

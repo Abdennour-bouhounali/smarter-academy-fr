@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-fonction-affine-l1-010",
+  "lessonCode": "fonction-affine",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des mots à la fonction",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "expression"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un bac à compost contient $600$ kg de déchets. On y ajoute $35$ kg chaque semaine. On note $f(x)$ sa masse, en kg, au bout de $x$ semaines, et on l’écrit $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "600",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche ce qui est déjà là au départ, quand $x$ vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $b$ est l’image de 0."
+        }
+      ],
+      "feedback": {
+        "correct": "Au départ, il y a $600$ kg : $b = 600$.",
+        "incorrect": "Le nombre $b$ ne se répète pas : il est là dès le départ."
+      },
+      "solution": {
+        "lines": [
+          "Pour $x = 0$ : $600$ kg.",
+          "$b = 600$"
+        ],
+        "result": "600"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche ce qui s’ajoute à chaque fois, pour une seule des semaines."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $a$ est ce qui se répète."
+        }
+      ],
+      "feedback": {
+        "correct": "Chaque fois, $35$ kg de plus : $a = 35$, et $f(x) = 35x + 600$.",
+        "incorrect": "Le nombre $a$ est la quantité ajoutée pour une unité."
+      },
+      "solution": {
+        "lines": [
+          "Pour 1 de plus : $35$ kg.",
+          "$f(x) = 35x + 600$"
+        ],
+        "result": "35"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $f(4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "740",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $4$ par $35$, puis ajoute $600$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(4) = 35 \\times 4 + 600 = 740$ : $740$ kg au bout de $4$ semaines.",
+        "incorrect": "La multiplication se fait avant l’addition."
+      },
+      "solution": {
+        "lines": [
+          "$f(4) = 35 \\times 4 + 600$",
+          "$f(4) = 740$"
+        ],
+        "result": "740"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

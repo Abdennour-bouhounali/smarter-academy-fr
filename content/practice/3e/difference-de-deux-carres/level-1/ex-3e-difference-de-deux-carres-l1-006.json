@@ -1,0 +1,146 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l1-006",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Reconnaître deux carrés",
+    "estimatedMinutes": 4,
+    "tags": [
+      "carrés",
+      "reconnaître"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une différence de deux carrés s’écrit $a^2 − b^2$, avec $b$ positif."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$x^2 − 64$ est la différence des carrés de $x$ et de quel nombre positif ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 64."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés : 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144."
+        }
+      ],
+      "feedback": {
+        "correct": "$64 = 8^2$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 64."
+      },
+      "solution": {
+        "lines": [
+          "$8 \\times 8 = 64$, donc $x^2 − 64 = x^2 − 8^2$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "$x^2 − 100$ est la différence des carrés de $x$ et de quel nombre positif ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 100."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés : 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144."
+        }
+      ],
+      "feedback": {
+        "correct": "$100 = 10^2$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 100."
+      },
+      "solution": {
+        "lines": [
+          "$10 \\times 10 = 100$, donc $x^2 − 100 = x^2 − 10^2$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "$25x^2 − 9$ est la différence des carrés de $kx$ et de 3. Quel est le nombre positif $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le carré de $kx$ est $k^2x^2$ : il faut que $k^2$ soit 25."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre positif dont le carré est 25."
+        }
+      ],
+      "feedback": {
+        "correct": "$25x^2 = (5x)^2$.",
+        "incorrect": "Le coefficient est au carré lui aussi : cherche sa racine."
+      },
+      "solution": {
+        "lines": [
+          "$(5x)^2 = 5 \\times 5 \\times x \\times x = 25x^2$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

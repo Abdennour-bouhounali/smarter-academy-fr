@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l4-007",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un calcul en deux temps",
+    "estimatedMinutes": 6,
+    "tags": [
+      "produit",
+      "quotient",
+      "une seule puissance"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On considère $B = \\dfrac{3^{5} \\times 3^{-3}}{3^{-4}}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le numérateur s’écrit $3^{k}$. Que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Au numérateur : 5 facteurs en haut, 3 en bas."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Simplifie par paires et compte ce qui reste."
+        }
+      ],
+      "feedback": {
+        "correct": "Le numérateur vaut $3^{2}$.",
+        "incorrect": "Déplie les deux puissances en facteurs avant de compter."
+      },
+      "solution": {
+        "lines": [
+          "$3^{5} \\times 3^{-3} = 3^{2}$."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Diviser par $3^{-4}$, c’est multiplier par $3^{4}$. Écris $B$ sous la forme $3^{k}$ : que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Multiplier par $3^{4}$ ajoute 4 facteurs en haut."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pars de l’exposant $2$ et monte de 4 crans."
+        }
+      ],
+      "feedback": {
+        "correct": "$B = 3^{6}$.",
+        "incorrect": "Diviser par un inverse, c’est multiplier : l’exposant monte."
+      },
+      "solution": {
+        "lines": [
+          "$B = 3^{2} \\times 3^{4}$.",
+          "$B = 3^{6}$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

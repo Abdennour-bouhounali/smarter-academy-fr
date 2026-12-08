@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l3-008",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Développer avec un coefficient",
+    "estimatedMinutes": 5,
+    "tags": [
+      "développer",
+      "coefficient"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $B = (4x + 3)(4x − 3)$. Une fois développée et réduite, $B$ s’écrit $px^2 − q$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$p$ vient du carré de $4x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$(4x)^2 = 4 \\times 4 \\times x^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p = 16$.",
+        "incorrect": "Le coefficient est au carré lui aussi."
+      },
+      "solution": {
+        "lines": [
+          "$(4x + 3)(4x − 3) = (4x)^2 − 3^2$.",
+          "$(4x + 3)(4x − 3) = 16x^2 − 9$."
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$q$ est le carré de 3."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 \\times 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$q = 9$.",
+        "incorrect": "Le second terme est le carré de 3."
+      },
+      "solution": {
+        "lines": [
+          "$(4x + 3)(4x − 3) = (4x)^2 − 3^2$.",
+          "$(4x + 3)(4x − 3) = 16x^2 − 9$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $B$ pour $x = 1$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme développée : elle est plus rapide à calculer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par 1 dans $16x^2 − 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 1$, $B = 7$.",
+        "incorrect": "Calcule d’abord le carré de $x$, puis multiplie, puis retire."
+      },
+      "solution": {
+        "lines": [
+          "$16 \\times 1^2 − 9 = 16 − 9 = 7$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

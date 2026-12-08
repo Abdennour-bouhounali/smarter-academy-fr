@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l3-009",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le bon outil dans une situation",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "problème",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un escalier mécanique rectiligne mesure $14$ m ; il fait un angle de $30^\\circ$ avec le sol horizontal."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On cherche la longueur que cet escalier occupe au sol. Quel outil utilise-t-on ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente, $4$ pour le théorème de Pythagore.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1, 2, 3 ou 4",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un angle aigu est en jeu : donne un rôle, pour cet angle, aux deux côtés en jeu."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "la longueur au sol est le côté adjacent ; l’escalier est l’hypoténuse. Un seul des trois quotients compare ces deux côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "Sont en jeu le côté adjacent et l’hypoténuse : ce sont les deux côtés du cosinus.",
+        "incorrect": "Le bon quotient contient les deux côtés en jeu : celui qui est connu et celui qui est cherché ou connu."
+      },
+      "solution": {
+        "lines": [
+          "la longueur au sol : le côté adjacent",
+          "l’escalier : l’hypoténuse",
+          "outil : le cosinus"
+        ],
+        "result": "1 (le cosinus)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur que cet escalier occupe au sol, arrondie au dixième de mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12.1",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $30^\\circ$, la longueur au sol est le côté adjacent et l’escalier est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en haut du quotient, on multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 30^\\circ = \\dfrac{d}{14}$, donc $d = 14 \\times \\cos 30^\\circ \\approx 12{,}1$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 30^\\circ = \\dfrac{d}{14}$",
+          "$d = 14 \\times \\cos 30^\\circ \\approx 12{,}1$ m"
+        ],
+        "result": "12{,}1 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

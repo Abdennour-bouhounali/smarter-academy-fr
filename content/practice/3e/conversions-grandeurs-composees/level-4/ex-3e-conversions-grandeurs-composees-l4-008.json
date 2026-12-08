@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l4-008",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Remplir une citerne",
+    "estimatedMinutes": 7,
+    "tags": [
+      "débit",
+      "volume",
+      "conversion",
+      "durée"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une citerne vide a un volume de $1{,}5$ m³. On la remplit avec un tuyau dont le débit est de $10$ L/min."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le volume de la citerne, en litres ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1500",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le débit est en litres par minute : il faut le volume en litres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un mètre cube contient $1\\,000$ litres : convertis $1{,}5$ m³."
+        }
+      ],
+      "feedback": {
+        "correct": "$1{,}5 \\times 1\\,000 = 1\\,500$ : la citerne contient $1\\,500$ L.",
+        "incorrect": "Le litre est plus petit que le mètre cube : le nombre grandit."
+      },
+      "solution": {
+        "lines": [
+          "$1{,}5$ m³ $= 1\\,500$ L"
+        ],
+        "result": "$1\\,500$ L"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de minutes faut-il pour la remplir ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "150",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La durée est le volume divisé par le débit, dans des unités qui s’accordent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le volume, en litres, par le débit, en litres par minute."
+        }
+      ],
+      "feedback": {
+        "correct": "$1\\,500 \\div 10 = 150$ : il faut $150$ min.",
+        "incorrect": "Des litres divisés par des litres par minute donnent des minutes : c’est une division."
+      },
+      "solution": {
+        "lines": [
+          "$1\\,500 \\div 10 = 150$ min"
+        ],
+        "result": "$150$ min"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Convertis le débit du tuyau en m³/h.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.6",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le volume écoulé en une heure, puis écris-le en mètres cubes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "En une heure : $10 \\times 60$ litres. Puis divise par $1\\,000$."
+        }
+      ],
+      "feedback": {
+        "correct": "$10 \\times 60 = 600$ L en une heure, soit $0{,}6$ m³ : $0{,}6$ m³/h.",
+        "incorrect": "Deux conversions : la durée (une heure dure $60$ minutes), puis le volume."
+      },
+      "solution": {
+        "lines": [
+          "$10 \\times 60 = 600$ L en $1$ h : $0{,}6$ m³/h"
+        ],
+        "result": "$0{,}6$ m³/h"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

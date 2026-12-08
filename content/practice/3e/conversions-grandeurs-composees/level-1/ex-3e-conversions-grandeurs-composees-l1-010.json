@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l1-010",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "D’un débit à l’autre",
+    "estimatedMinutes": 3,
+    "tags": [
+      "débit",
+      "conversion",
+      "durée"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une douche a un débit de $0{,}5$ L/s."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour exprimer ce débit en L/min, que fait-on ? Écris $1$ pour « multiplier par $60$ », $2$ pour « diviser par $60$ ».",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare les deux durées : une minute est-elle plus longue ou plus courte qu’une seconde ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une minute dure $60$ secondes."
+        }
+      ],
+      "feedback": {
+        "correct": "En une minute, il s’écoule $60$ fois plus qu’en une seconde : on multiplie.",
+        "incorrect": "Demande-toi si, pendant la nouvelle durée, il s’écoule plus d’eau ou moins d’eau."
+      },
+      "solution": {
+        "lines": [
+          "$1$ min $= 60$ s : on multiplie par $60$"
+        ],
+        "result": "1 (multiplier par $60$)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule ce débit en L/min.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le volume garde son unité : seule la durée change."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $0{,}5$ par $60$."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}5 \\times 60 = 30$ : $30$ L/min.",
+        "incorrect": "Reprends le calcul avec le nombre de la première question."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}5 \\times 60 = 30$ L/min"
+        ],
+        "result": "$30$ L/min"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

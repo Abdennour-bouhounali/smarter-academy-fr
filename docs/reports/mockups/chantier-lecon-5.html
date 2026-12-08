@@ -1,0 +1,1662 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon 5 · Vers le brevet</title>
+<style>:root { --bg:#0e1426; --panel:#182039; --panel2:#212b4b; --ink:#f4f6ff; --soft:#a9b6e0; --line:#2f3b66;
+        --sq:#3b6fd4; --strip:#19a38a; --unit:#f2b84b; --red:#e0524f; --hot:#f59e0b; --ok:#3ddc84; --board:#121a31; --bed:#2a3355; --blk:#7a5ad6; --water:#4aa8e8; }
+[data-theme="light"] { --bg:#eef2fb; --panel:#ffffff; --panel2:#e6ecfb; --ink:#16203d; --soft:#52608a; --line:#cdd6ee; --board:#f7f9ff; --bed:#dfe6f7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Tahoma, Arial, sans-serif; overflow: hidden; user-select: none; }
+.app { width: 1366px; height: 768px; margin: 0 auto; display: grid; grid-template-rows: 54px 1fr 62px; gap: 8px; padding: 8px 12px; }
+.top { display: flex; align-items: center; gap: 10px; }
+.top h1 { margin: 0; font-size: 1.08rem; white-space: nowrap; }
+.pips { display: flex; gap: 6px; flex: 1; }
+.pips i { width: 30px; height: 10px; border-radius: 6px; background: var(--line); }
+.pips i.on { background: var(--hot); } .pips i.done { background: var(--ok); }
+.hud { display: flex; gap: 6px; align-items: center; font-weight: 800; }
+.hud span { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 6px 10px; white-space: nowrap; }
+#hcombo { border-color: var(--hot); color: var(--hot); visibility: hidden; }
+.ghost { font: inherit; font-weight: 800; font-size: .85rem; padding: 8px 11px; border-radius: 10px; border: 2px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.mid { display: grid; grid-template-columns: 1fr 350px; gap: 10px; min-height: 0; }
+.board { background: var(--board); border: 2px solid var(--line); border-radius: 18px; position: relative; overflow: hidden; touch-action: none; }
+.board.shake { animation: bshake .3s ease; }
+@keyframes bshake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.board svg { width: 100%; height: 100%; display: block; }
+#html { position: absolute; inset: 0; pointer-events: none; }
+#html > * { pointer-events: auto; }
+.side { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-height: 0; }
+.zero { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border: 3px solid #19b6c9; border-radius: 18px; padding: 10px 12px; min-height: 124px; }
+.zero svg { flex: 0 0 76px; }
+.zero b { display: block; color: #19b6c9; font-size: .76rem; letter-spacing: .06em; }
+#say { font-size: .98rem; line-height: 1.36; font-weight: 600; }
+.zero.cheer svg { animation: hop .5s ease 3; } .zero.sad svg { animation: zshake .35s ease; }
+@keyframes hop { 50% { transform: translateY(-12px) rotate(8deg); } }
+@keyframes zshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.card { background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+.card h2 { margin: 0; font-size: 1.05rem; }
+.card p, .card li { margin: 0; line-height: 1.4; color: var(--soft); font-size: .92rem; }
+.card ul { margin: 0; padding-left: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: var(--panel2); border-radius: 99px; padding: 4px 10px; font-weight: 800; font-size: .84rem; }
+.keys { display: flex; flex-direction: column; gap: 5px; margin-top: auto; }
+.key { display: flex; gap: 8px; align-items: center; background: var(--panel2); border-radius: 10px; padding: 5px 9px; font-size: .8rem; font-weight: 700; opacity: .38; }
+.key.won { opacity: 1; outline: 2px solid var(--unit); }
+.bottom { display: grid; grid-template-columns: 210px 1fr 110px 200px; gap: 10px; align-items: center; }
+#line { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; white-space: pre-wrap; text-align: center; padding: 0 10px; }
+#line.flash { animation: lflash .4s ease; }
+@keyframes lflash { 30% { border-color: var(--hot); transform: scale(1.02); } }
+.nav { font: inherit; font-weight: 800; font-size: 1rem; height: 100%; border: 0; border-radius: 16px; cursor: pointer; background: var(--panel2); color: var(--ink); }
+.nav.next { background: var(--ok); color: #06261a; }
+.nav.demo { background: transparent; border: 2px dashed var(--line); color: var(--soft); font-size: .85rem; }
+.nav:disabled { opacity: .35; cursor: default; }
+.toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: #0e1426ee; color: #fff; border: 2px solid var(--hot); border-radius: 14px; padding: 8px 16px; font-weight: 800; pointer-events: none; opacity: 0; transition: opacity .2s; max-width: 90%; text-align: center; z-index: 5; }
+.toast.show { opacity: 1; }
+.over { position: absolute; inset: 0; background: #0b1020e0; display: none; align-items: center; justify-content: center; z-index: 6; }
+.over.show { display: flex; }
+.over > div { background: var(--panel); border: 3px solid var(--unit); border-radius: 22px; padding: 20px 28px; text-align: center; max-width: 620px; animation: rise .35s ease; }
+@keyframes rise { from { transform: translateY(30px) scale(.92); opacity: 0; } }
+.over .stars { font-size: 2.6rem; letter-spacing: 8px; color: var(--unit); }
+.over h3 { margin: 6px 0; font-size: 1.3rem; }
+.over .rule { background: linear-gradient(135deg, #f2b84b, #f59e0b); color: #2b1d00; border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 1.15rem; margin: 10px 0; white-space: pre-wrap; }
+.over p { margin: 6px 0; color: var(--soft); }
+.big { font: inherit; font-weight: 800; font-size: 1.1rem; border: 0; border-radius: 14px; padding: 12px 20px; margin: 6px; background: var(--sq); color: #fff; cursor: pointer; box-shadow: 0 4px 0 #24468c; }
+.big:active { transform: translateY(3px); box-shadow: 0 1px 0 #24468c; }
+.big.alt { background: var(--panel2); color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+.big.go { background: var(--unit); color: #2b1d00; box-shadow: 0 4px 0 #a9781f; }
+.big:disabled { opacity: .4; cursor: default; }
+.big.wrong { background: var(--red); box-shadow: 0 4px 0 #8f2a28; opacity: .55; }
+.big.right { background: var(--ok); color: #06261a; box-shadow: 0 4px 0 #1f8a52; }
+svg text { font-family: inherit; font-weight: 800; fill: var(--ink); pointer-events: none; }
+svg text.soft { fill: var(--soft); }
+.pc { cursor: grab; } .pc:active { cursor: grabbing; }
+.pc rect, .cell { transform-box: fill-box; transform-origin: center; }
+.hotslot { fill: none; stroke: var(--hot); stroke-width: 4; stroke-dasharray: 8 6; pointer-events: none; }
+.btn { cursor: pointer; } .btn:hover > rect, .btn:hover > circle { filter: brightness(1.3); }
+.cutline { stroke: var(--hot); stroke-width: 4; stroke-dasharray: 10 7; pointer-events: none; }
+.node { cursor: pointer; } .node:hover circle { stroke: var(--hot); }
+
+/* —— panels drawn in HTML over the board —— */
+.panel { position: absolute; background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.panel h3 { margin: 0; font-size: 1.15rem; }
+.panel p { margin: 0; color: var(--soft); line-height: 1.45; font-size: .98rem; }
+.panel.center { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 700px; text-align: center; align-items: center; }
+.panel.right { right: 16px; top: 16px; bottom: 16px; width: 400px; }
+.panel.full { inset: 14px; }
+.caption { position: absolute; left: 16px; right: 16px; bottom: 14px; background: var(--panel); border: 3px solid #19b6c9; border-radius: 18px; padding: 12px 16px; display: flex; gap: 14px; align-items: center; }
+.caption b { color: #19b6c9; font-size: .8rem; letter-spacing: .06em; display: block; }
+.caption span { font-size: 1.08rem; font-weight: 600; line-height: 1.4; flex: 1; }
+.qbig { font-size: 2.3rem; font-weight: 800; margin: 6px 0 12px; }
+.qsmall { font-size: 1.05rem; color: var(--soft); font-weight: 700; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.opts .big { font-size: 1.35rem; min-width: 150px; padding: 14px 22px; }
+.timer { width: 100%; height: 14px; background: var(--panel2); border-radius: 8px; overflow: hidden; }
+.timer i { display: block; height: 100%; background: var(--hot); width: 100%; }
+.score { font-size: 1.3rem; font-weight: 800; }
+table.ev { border-collapse: collapse; width: 100%; font-size: .95rem; }
+table.ev td, table.ev th { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; }
+table.ev th { color: var(--soft); font-weight: 700; font-size: .82rem; }
+.sentence { font-size: 1.05rem; font-weight: 700; line-height: 2.3; }
+.pick { display: inline-flex; gap: 4px; vertical-align: middle; flex-wrap: wrap; }
+.chip { font: inherit; font-weight: 800; font-size: .98rem; border: 2px solid var(--line); border-radius: 12px; padding: 5px 10px; background: var(--panel2); color: var(--ink); cursor: pointer; }
+.chip.on { background: var(--sq); border-color: var(--sq); color: #fff; }
+.seal { background: linear-gradient(135deg, #f2b84b, #f59e0b); color: #2b1d00; border-radius: 14px; padding: 10px 14px; font-weight: 800; white-space: pre-wrap; }
+.expr { font-size: 1.5rem; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: center; }
+input.num { width: 70px; font: inherit; font-weight: 800; font-size: 1.4rem; text-align: center; border: 3px solid var(--sq); border-radius: 12px; padding: 5px; background: var(--panel2); color: var(--ink); }
+input.num.bad { border-color: var(--red); } input.num.good { border-color: var(--ok); }
+.sheet { text-align: left; }
+.sheet .part { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.sheet .part.locked { opacity: .35; pointer-events: none; }
+.sheet .part.won .big { display: none; }
+.sheet .expr { justify-content: flex-start; font-size: 1.25rem; }
+.sheet .tag { font-size: .78rem; color: var(--hot); font-weight: 800; letter-spacing: .05em; }
+.helpt { color: var(--hot) !important; font-weight: 700; }
+.fiche { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; height: 100%; }
+.fiche section { background: var(--panel2); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+.fiche h4 { margin: 0; font-size: .82rem; color: var(--hot); letter-spacing: .06em; text-transform: uppercase; }
+.fiche .r { background: var(--panel); border-left: 5px solid var(--unit); border-radius: 10px; padding: 7px 10px; }
+.fiche .r b { font-size: 1.08rem; display: block; }
+.fiche .r small { color: var(--soft); font-size: .88rem; }
+.fiche p, .fiche li { margin: 0; font-size: .93rem; line-height: 1.4; color: var(--ink); }
+.fiche ul { margin: 0; padding-left: 18px; }
+.fiche .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+.mt { color: var(--soft); font-size: .92rem; line-height: 1.4; }
+.mt ul { margin: 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<script>(() => {
+  // docs/reports/mockups/chantier/core.js
+  var NS = "http://www.w3.org/2000/svg";
+  var U = 44;
+  var X = 150;
+  var FILL = { sq: "var(--sq)", strip: "var(--strip)", unit: "var(--unit)" };
+  var NEG = "url(#neg)";
+  var fillOf = (k, neg) => neg ? NEG : FILL[k];
+  var $ = (id) => document.getElementById(id);
+  var G = {
+    lesson: null,
+    view: "map",
+    step: 0,
+    round: 0,
+    moves: 0,
+    miss: 0,
+    combo: 0,
+    busy: false,
+    bet: null,
+    sound: true,
+    tk: 0,
+    solver: null,
+    starOverride: null,
+    save: { stars: {}, gems: {} }
+  };
+  var svg;
+  var stage;
+  var fx;
+  var hintG;
+  var htmlL;
+  var el = (tag, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || stage).appendChild(e);
+    return e;
+  };
+  var text = (t, x, y, size = 20, cls = "", parent) => {
+    const e = el("text", { x, y, "font-size": size, "text-anchor": "middle", class: cls }, parent);
+    e.textContent = t;
+    return e;
+  };
+  var html = (markup) => {
+    htmlL.innerHTML = markup;
+    return htmlL;
+  };
+  var wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  var sgn = (n) => n < 0 ? "\u2212" : "+";
+  var term = (c, s, first) => {
+    if (c === 0) return "";
+    const n = Math.abs(c);
+    const b = s === "" ? String(n) : (n === 1 ? "" : n) + s;
+    return first ? (c < 0 ? "\u2212" : "") + b : ` ${sgn(c)} ${b}`;
+  };
+  var sum = (parts) => {
+    let o = "";
+    parts.forEach(([c, s]) => o += term(c, s, o === ""));
+    return o || "0";
+  };
+  var poly = (c2, c1, c0) => sum([
+    [c2, "x\xB2"],
+    [c1, "x"],
+    [c0, ""]
+  ]);
+  var side = (n) => n < 0 ? `x \u2212 ${-n}` : `x + ${n}`;
+  var pt = (e) => {
+    const p = svg.createSVGPoint();
+    p.x = e.clientX;
+    p.y = e.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  };
+  function line(t) {
+    const l = $("line");
+    if (l.textContent === t) return;
+    l.textContent = t;
+    l.classList.remove("flash");
+    void l.offsetWidth;
+    l.classList.add("flash");
+  }
+  var ac = null;
+  function tone(freqs, dur = 0.09, type = "triangle") {
+    if (!G.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const up = 1 + Math.min(G.combo, 10) * 0.04;
+      freqs.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = type;
+        o.frequency.value = f * up;
+        o.connect(g);
+        g.connect(ac.destination);
+        const t = ac.currentTime + i * dur;
+        g.gain.setValueAtTime(1e-4, t);
+        g.gain.exponentialRampToValueAtTime(0.15, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(1e-4, t + dur * 1.6);
+        o.start(t);
+        o.stop(t + dur * 1.7);
+      });
+    } catch {
+    }
+  }
+  var SFX = {
+    snap: () => tone([520]),
+    pop: () => tone([660, 880], 0.06),
+    bad: () => tone([170, 130], 0.11, "sawtooth"),
+    cut: () => tone([900, 500], 0.05, "square"),
+    flip: () => tone([440, 620], 0.05),
+    tick: () => tone([760], 0.04),
+    wave: () => tone([523, 784], 0.1),
+    win: () => tone([523, 659, 784, 1047], 0.12)
+  };
+  function zero(msg, chestText = null, mood = "") {
+    $("say").textContent = msg;
+    if (chestText !== null) $("zchest").textContent = chestText;
+    $("zchest").style.fill = mood === "sad" ? "#ff7a7a" : mood === "ok" ? "#8dffb0" : "#7dfcff";
+    $("zscreen").setAttribute("fill", mood === "sad" ? "#2b0b10" : mood === "ok" ? "#06261a" : "#06202b");
+    document.querySelectorAll(".eye").forEach((e) => {
+      e.setAttribute("height", mood === "sad" ? 5 : 10);
+      e.setAttribute("y", mood === "sad" ? 31 : 27);
+    });
+    $("zhead").setAttribute("transform", mood === "sad" ? "rotate(8 42 32)" : "");
+    const z = $("zero");
+    z.classList.remove("cheer", "sad");
+    void z.offsetWidth;
+    if (mood === "ok") z.classList.add("cheer");
+    if (mood === "sad") z.classList.add("sad");
+  }
+  var chest = (v) => $("zchest").textContent = v;
+  var toastT = 0;
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.remove("show"), 2100);
+  }
+  function burst(x, y, color = "var(--unit)", n = 10) {
+    for (let i = 0; i < n; i++) {
+      const c = el("circle", { cx: x, cy: y, r: 3 + Math.random() * 4, fill: color }, fx), a = Math.random() * 6.28, d = 30 + Math.random() * 60;
+      c.animate(
+        [
+          { transform: "translate(0,0)", opacity: 1 },
+          { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`, opacity: 0 }
+        ],
+        { duration: 560, easing: "ease-out" }
+      ).onfinish = () => c.remove();
+    }
+  }
+  function floatText(t, x, y, color = "var(--ok)") {
+    const e = text(t, x, y, 22, "", fx);
+    e.style.fill = color;
+    e.animate(
+      [
+        { transform: "translateY(0)", opacity: 1 },
+        { transform: "translateY(-44px)", opacity: 0 }
+      ],
+      { duration: 1100 }
+    ).onfinish = () => e.remove();
+  }
+  function stats() {
+    $("mmoves").textContent = `gestes : ${G.moves}`;
+    $("mmiss").textContent = `rat\xE9s : ${G.miss}`;
+    $("hcombo").textContent = `\xD7${G.combo}`;
+    $("hcombo").style.visibility = G.combo >= 3 ? "visible" : "hidden";
+  }
+  var good = () => {
+    G.moves++;
+    G.combo++;
+    stats();
+  };
+  function bad(msg, quiet = false) {
+    G.miss++;
+    G.combo = 0;
+    stats();
+    toast(msg);
+    zero(msg, null, "sad");
+    if (!quiet) SFX.bad();
+    const b = $("board");
+    b.classList.remove("shake");
+    void b.offsetWidth;
+    b.classList.add("shake");
+  }
+  var penalty = (n) => {
+    G.miss += n;
+    stats();
+  };
+  var hintT = 0;
+  var clearHint = () => {
+    clearTimeout(hintT);
+    if (hintG) hintG.innerHTML = "";
+  };
+  function hint(from, to = null) {
+    clearHint();
+    hintT = setTimeout(() => {
+      if (G.busy) return;
+      const g = el("g", {}, hintG);
+      el("circle", { r: 17, fill: "none", stroke: "#fff", "stroke-width": 4 }, g);
+      text("\u261D", 0, 9, 26, "", g).style.fill = "#fff";
+      const at = (p, s = 1) => ({ transform: `translate(${p[0]}px,${p[1]}px) scale(${s})` });
+      g.animate(to ? [at(from), at(to)] : [at(from), at(from, 1.5), at(from)], {
+        duration: 1300,
+        iterations: 3,
+        easing: "ease-in-out"
+      }).onfinish = () => hintG.innerHTML = "";
+    }, 6e3);
+  }
+  function drag(node, { start, move, end }) {
+    node.addEventListener("pointerdown", (e) => {
+      if (G.busy) return;
+      e.preventDefault();
+      const s = pt(e);
+      let moved = false;
+      start?.(s);
+      const mv = (ev) => {
+        const q = pt(ev);
+        if (Math.hypot(q.x - s.x, q.y - s.y) > 5) moved = true;
+        move?.(q, q.x - s.x, q.y - s.y);
+      };
+      const up = (ev) => {
+        window.removeEventListener("pointermove", mv);
+        window.removeEventListener("pointerup", up);
+        end?.(pt(ev), moved);
+      };
+      window.addEventListener("pointermove", mv);
+      window.addEventListener("pointerup", up);
+    });
+  }
+  var piece = (x, y, w, h, fill, cls = "pc", parent) => {
+    const g = el("g", { class: cls, transform: `translate(${x},${y})` }, parent);
+    g.r = el("rect", { x: 2, y: 2, width: w - 4, height: h - 4, rx: 7, fill }, g);
+    Object.assign(g, { px: x, py: y, pw: w, ph: h });
+    return g;
+  };
+  var KIND_NAME = { sq: "x\xB2", strip: "x", unit: "1" };
+  var nameOf = (p) => `${p.neg ? "\u2212" : "+"} ${KIND_NAME[p.k]}`;
+  var tagPiece = (p) => {
+    if (!p.t) {
+      p.t = text("", p.pw / 2, p.ph / 2 + 6, p.k === "unit" ? 14 : 17, "", p);
+      p.t.style.fill = "#fff";
+    }
+    p.t.textContent = nameOf(p);
+    return p;
+  };
+  var moveTo = (g, x, y) => {
+    g.px = x;
+    g.py = y;
+    g.setAttribute("transform", `translate(${x},${y})`);
+  };
+  var inside = (p, r, pad = 0) => p.x > r.px - pad && p.x < r.px + r.pw + pad && p.y > r.py - pad && p.y < r.py + r.ph + pad;
+  function popOut(g) {
+    g.style.pointerEvents = "none";
+    g.gone = true;
+    g.r.animate(
+      [
+        { transform: "scale(1)", opacity: 1 },
+        { transform: "scale(1.25)", opacity: 1 },
+        { transform: "scale(.1)", opacity: 0 }
+      ],
+      { duration: 380 }
+    ).onfinish = () => g.remove();
+  }
+  function flipAnim(p, after) {
+    p.r.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 340 });
+    setTimeout(after, 170);
+  }
+  function button(label, x, y, w, onClick, fill = "var(--ok)") {
+    const g = el("g", { class: "btn", transform: `translate(${x},${y})` });
+    el("rect", { width: w, height: 52, rx: 16, fill }, g);
+    text(label, w / 2, 33, 19, "", g).style.fill = "#06261a";
+    g.addEventListener("click", () => !G.busy && onClick());
+    return g;
+  }
+  var cur = () => G.lesson.steps[G.step];
+  var key = () => `chantier:${G.lesson.id}`;
+  function load() {
+    try {
+      Object.assign(G.save, JSON.parse(localStorage.getItem(key()) || "{}"));
+    } catch {
+    }
+    G.save.stars ||= {};
+    G.save.gems ||= {};
+  }
+  function store() {
+    try {
+      localStorage.setItem(key(), JSON.stringify(G.save));
+    } catch {
+    }
+  }
+  var starsOf = (s) => G.save.stars[s.id] || 0;
+  var setSolver = (fn) => G.solver = fn;
+  function hud() {
+    const steps = G.lesson.steps, keys = steps.filter((s2) => s2.key), gems = steps.filter((s2) => s2.bet);
+    $("hstars").textContent = `\u2605 ${steps.reduce((t, s2) => t + starsOf(s2), 0)} / ${steps.length * 3}`;
+    $("hkeys").textContent = `\u{1F5DD} ${keys.filter(starsOf).length} / ${keys.length}`;
+    $("hgems").textContent = `\u{1F48E} ${gems.filter((s2) => G.save.gems[s2.id]).length} / ${gems.length}`;
+    $("keys").innerHTML = keys.map(
+      (s2) => `<div class="key${starsOf(s2) ? " won" : ""}"><span>\u{1F5DD}</span><span>${starsOf(s2) ? s2.key.rule.replace(/\n/g, " \xB7 ") : "???"}</span></div>`
+    ).join("");
+    const play = G.view === "play", s = cur();
+    $("ltitle").textContent = play ? `${s.icon} ${s.name}` : `Le\xE7on ${G.lesson.n} \xB7 ${G.lesson.title}`;
+    $("pips").innerHTML = play && s.rounds.length > 1 ? s.rounds.map((_, i) => `<i class="${i < G.round ? "done" : i === G.round ? "on" : ""}"></i>`).join("") : "";
+    $("again").disabled = !play;
+    $("demo").disabled = !play;
+    $("next").disabled = !play || G.step === steps.length - 1 || !starsOf(s);
+    stats();
+  }
+  function reset() {
+    G.tk++;
+    G.onLeave?.();
+    G.onLeave = null;
+    stage.innerHTML = "";
+    fx.innerHTML = "";
+    htmlL.innerHTML = "";
+    clearHint();
+    $("win").classList.remove("show");
+    $("bet").classList.remove("show");
+  }
+  function showMap() {
+    G.view = "map";
+    G.busy = false;
+    G.solver = null;
+    reset();
+    const L = G.lesson, n = L.steps.length;
+    const P = L.steps.map((_, i) => [100 + i * 760 / (n - 1), 320 + (i % 2 ? -62 : 46)]);
+    el("path", {
+      d: "M" + P.map((p) => p.join(" ")).join(" L"),
+      fill: "none",
+      stroke: "var(--line)",
+      "stroke-width": 10,
+      "stroke-linecap": "round",
+      "stroke-dasharray": "2 22"
+    });
+    text(L.title, 480, 84, 32);
+    text(L.tagline, 480, 120, 18, "soft");
+    L.steps.forEach((s, i) => {
+      const g = el("g", { class: "node", transform: `translate(${P[i][0]},${P[i][1]})` });
+      el(
+        "circle",
+        {
+          r: s.key ? 40 : 33,
+          fill: starsOf(s) ? "var(--strip)" : s.key ? "var(--sq)" : "var(--panel2)",
+          stroke: "var(--line)",
+          "stroke-width": 5
+        },
+        g
+      );
+      text(s.icon, 0, 10, 28, "", g);
+      text(s.name, 0, s.key ? 68 : 60, 16, "", g);
+      text("\u2605".repeat(starsOf(s)) + "\u2606".repeat(3 - starsOf(s)), 0, s.key ? 88 : 80, 15, "", g).style.fill = "var(--unit)";
+      g.addEventListener("click", () => startStep(i));
+    });
+    const all = L.steps.every(starsOf);
+    if (all) text("Le\xE7on termin\xE9e : toutes les \xE9tapes sont r\xE9ussies \u2714", 480, 478, 19).style.fill = "var(--ok)";
+    if (L.next) {
+      const t = button(
+        `Le\xE7on suivante \u2192 ${L.next.title}`,
+        160,
+        500,
+        640,
+        () => location.href = L.next.href,
+        all ? "var(--ok)" : "var(--panel2)"
+      ).querySelector("text");
+      t.style.fill = all ? "#06261a" : "var(--soft)";
+      t.setAttribute("font-size", 17);
+    }
+    $("mtitle").textContent = "Ce que tu sauras faire";
+    $("mtext").innerHTML = `<ul>${L.goals.map((g) => `<li>${g}</li>`).join("")}</ul>`;
+    $("mchips").innerHTML = "";
+    line(L.world);
+    zero(L.hello, "?");
+    hud();
+  }
+  function startStep(i) {
+    Object.assign(G, {
+      view: "play",
+      step: i,
+      round: 0,
+      moves: 0,
+      miss: 0,
+      combo: 0,
+      bet: null,
+      busy: true,
+      starOverride: null
+    });
+    const s = cur();
+    reset();
+    $("mtitle").textContent = s.key ? "Une cl\xE9 \xE0 forger" : s.name;
+    $("mtext").textContent = s.text || "";
+    $("mchips").innerHTML = (s.gesture || "").split(" \xB7 ").filter(Boolean).map((g) => `<span>\u{1F5B1} ${g}</span>`).join("");
+    hud();
+    line("\u2026");
+    if (!s.bet) return startRound(0);
+    zero("Avant de toucher au plateau : ton pari ?", "?");
+    $("bq").textContent = s.bet.q;
+    $("bopts").innerHTML = s.bet.o.map((o, k) => `<button class="big" data-bet="${k}">${o}</button>`).join("");
+    document.querySelectorAll("[data-bet]").forEach(
+      (b) => b.onclick = () => {
+        G.bet = +b.dataset.bet;
+        SFX.flip();
+        startRound(0);
+      }
+    );
+    $("bet").classList.add("show");
+  }
+  function startRound(r) {
+    reset();
+    G.round = r;
+    G.busy = false;
+    G.combo = 0;
+    G.solver = null;
+    G.starOverride = null;
+    cur().rounds[r]();
+    hud();
+  }
+  function done(msg, { quiet = false, chestText = "0" } = {}) {
+    if (G.busy) return;
+    G.busy = true;
+    clearHint();
+    if (msg) zero(msg, chestText, "ok");
+    if (!quiet) burst(480, 260, "var(--ok)", 22);
+    const s = cur(), last = G.round === s.rounds.length - 1, tk = G.tk;
+    if (!last) {
+      if (!quiet) {
+        SFX.wave();
+        toast(`Manche ${G.round + 1} sur ${s.rounds.length} r\xE9ussie`);
+      }
+      return setTimeout(() => G.tk === tk && startRound(G.round + 1), quiet ? 250 : 1900);
+    }
+    const stars = G.starOverride ?? (G.miss === 0 ? 3 : G.miss <= 2 ? 2 : 1);
+    G.save.stars[s.id] = Math.max(starsOf(s), stars);
+    const betOk = s.bet && G.bet === s.bet.a;
+    if (betOk) G.save.gems[s.id] = 1;
+    store();
+    hud();
+    const lastStep = G.step === G.lesson.steps.length - 1;
+    if (s.auto)
+      return setTimeout(() => G.tk === tk && (lastStep ? showMap() : startStep(G.step + 1)), quiet ? 300 : 1500);
+    $("wstars").textContent = "\u2605".repeat(stars) + "\u2606".repeat(3 - stars);
+    $("wtitle").textContent = s.key ? `Cl\xE9 gagn\xE9e : ${s.key.name}` : `${s.name} : r\xE9ussi`;
+    $("wkey").style.display = s.key ? "" : "none";
+    if (s.key) $("wrule").textContent = s.key.rule;
+    $("wbet").textContent = !s.bet ? s.bravo || "" : betOk ? `Ton pari \xAB ${s.bet.o[G.bet]} \xBB \xE9tait le bon : \u{1F48E} gemme gagn\xE9e.` : `Ton pari : \xAB ${s.bet.o[G.bet]} \xBB. Le plateau a montr\xE9 \xAB ${s.bet.o[s.bet.a]} \xBB.`;
+    $("wnext").style.display = lastStep ? "none" : "";
+    SFX.win();
+    setTimeout(() => G.tk === tk && $("win").classList.add("show"), quiet ? 200 : 1400);
+  }
+  var ZERO_SVG = `<svg viewBox="0 0 84 104" width="76" height="94" aria-hidden="true">
+  <line x1="42" y1="5" x2="42" y2="18" stroke="#1c2540" stroke-width="3"/><circle cx="42" cy="6" r="5" fill="#ffd34d"/>
+  <g id="zhead"><rect x="16" y="16" width="52" height="32" rx="14" fill="#f3f6fb" stroke="#1c2540" stroke-width="3"/>
+  <rect x="22" y="22" width="40" height="20" rx="8" fill="#1c2540"/>
+  <rect class="eye" x="29" y="27" width="8" height="10" rx="4" fill="#7dfcff"/><rect class="eye" x="47" y="27" width="8" height="10" rx="4" fill="#7dfcff"/></g>
+  <ellipse cx="42" cy="72" rx="28" ry="25" fill="#f3f6fb" stroke="#1c2540" stroke-width="3"/>
+  <path d="M15 82h54" stroke="#19b6c9" stroke-width="6" stroke-linecap="round"/>
+  <rect id="zscreen" x="25" y="56" width="34" height="24" rx="5" fill="#06202b"/>
+  <text id="zchest" x="42" y="74" font-size="18" text-anchor="middle" style="fill:#7dfcff">?</text>
+  <ellipse cx="42" cy="101" rx="12" ry="3" fill="#19b6c9" opacity=".7"/></svg>`;
+  function mount(lesson) {
+    G.lesson = lesson;
+    document.title = `Le\xE7on ${lesson.n} \xB7 ${lesson.title} \u2014 Le chantier des dalles`;
+    document.body.innerHTML = `<div class="app">
+  <div class="top">
+    <a class="ghost" href="chantier.html">\u2302 Unit\xE9</a><button class="ghost" id="map">\u2630 Carte</button>
+    <h1 id="ltitle"></h1><div class="pips" id="pips"></div>
+    <div class="hud"><span id="hcombo">\xD73</span><span id="hstars"></span><span id="hkeys"></span><span id="hgems"></span></div>
+    <button class="ghost" id="snd">Son : oui</button><button class="ghost" id="theme">Clair / Sombre</button>
+  </div>
+  <div class="mid">
+    <div class="board" id="board">
+      <svg id="svg" viewBox="0 0 960 560" role="img" aria-label="Le plateau">
+        <defs><pattern id="neg" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#e0524f"/><rect width="5" height="12" fill="#a82c2a"/></pattern></defs>
+        <g id="stage"></g><g id="fx"></g><g id="hint" pointer-events="none"></g>
+      </svg>
+      <div id="html"></div>
+      <div class="toast" id="toast"></div>
+      <div class="over" id="bet"><div><h3 id="bq"></h3><p>Parie avant de jouer : un bon pari gagne une gemme \u{1F48E}.</p><div id="bopts"></div></div></div>
+      <div class="over" id="win"><div>
+        <div class="stars" id="wstars"></div><h3 id="wtitle"></h3>
+        <div id="wkey"><p>Nouvelle r\xE8gle dans ton trousseau :</p><div class="rule" id="wrule"></div></div><p id="wbet"></p>
+        <button class="big alt" id="wmap">\u2630 Carte</button><button class="big" id="wnext">\xC9tape suivante \u2192</button>
+      </div></div>
+    </div>
+    <div class="side">
+      <div class="zero" id="zero">${ZERO_SVG}<div><b>Z\xC9RO</b><span id="say"></span></div></div>
+      <div class="card"><h2 id="mtitle"></h2><div id="mtext" class="mt"></div><div class="chips" id="mchips"></div>
+        <div class="chips"><span id="mmoves"></span><span id="mmiss"></span></div><div class="keys" id="keys"></div></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <button class="nav" id="again">\u21BA Recommencer la manche</button><div id="line"></div>
+    <button class="nav demo" id="demo" title="Pour la relecture : joue la solution de la manche">D\xE9mo \u25B8</button>
+    <button class="nav next" id="next">\xC9tape suivante \u2192</button>
+  </div></div>`;
+    svg = $("svg");
+    stage = $("stage");
+    fx = $("fx");
+    hintG = $("hint");
+    htmlL = $("html");
+    $("board").addEventListener("pointerdown", clearHint, true);
+    $("again").onclick = () => G.view === "play" && startRound(G.round);
+    $("next").onclick = $("wnext").onclick = () => startStep(G.step + 1);
+    $("wmap").onclick = $("map").onclick = showMap;
+    $("demo").onclick = async () => {
+      if (G.busy || G.view !== "play") return;
+      if (G.solver) await G.solver();
+      else done("Manche pass\xE9e.", { quiet: true });
+    };
+    $("snd").onclick = () => {
+      G.sound = !G.sound;
+      $("snd").textContent = `Son : ${G.sound ? "oui" : "non"}`;
+    };
+    $("theme").onclick = () => {
+      const r = document.documentElement;
+      r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+    };
+    document.documentElement.dataset.theme ||= "dark";
+    load();
+    showMap();
+    window.__chantier = {
+      G,
+      startStep,
+      startRound,
+      showMap,
+      solve: async () => G.solver && G.solver(),
+      reset: () => {
+        localStorage.removeItem(key());
+        G.save = { stars: {}, gems: {} };
+        showMap();
+      }
+    };
+  }
+
+  // docs/reports/mockups/chantier/gestures.js
+  var KINDS = ["sq", "strip", "unit"];
+  var LET = { sq: "x\xB2", strip: "x", unit: "" };
+  var S = (k, neg = false) => ({ k, neg });
+  var many = (n, k, neg = false) => Array.from({ length: n }, () => S(k, neg));
+  var exprOf = (list) => sum(
+    KINDS.flatMap(
+      (k) => [false, true].map((neg) => [(neg ? -1 : 1) * list.filter((o) => o.k === k && o.neg === neg).length, LET[k]])
+    ).filter(([c]) => c)
+  );
+  var MINI = { sq: [104, 104], strip: [32, 104], unit: [32, 32] };
+  function layout(list, x0, y0, maxW = 380) {
+    const out = [];
+    let cx = x0, cy = y0, urow = 0;
+    list.forEach((o) => {
+      const [w, h] = MINI[o.k];
+      if (o.k === "unit") {
+        if (urow === 3) {
+          urow = 0;
+          cx += w + 6;
+        }
+        out.push([cx, cy + urow * (h + 4), w, h]);
+        urow++;
+        return;
+      }
+      if (urow) {
+        cx += MINI.unit[0] + 10;
+        urow = 0;
+      }
+      if (cx + w > x0 + maxW) {
+        cx = x0;
+        cy += 116;
+      }
+      out.push([cx, cy, w, h]);
+      cx += w + 8;
+    });
+    return out;
+  }
+  var slab = (o, at, cls = "pc") => tagPiece(
+    Object.assign(piece(at[0], at[1], at[2], at[3], fillOf(o.k, o.neg), cls), {
+      k: o.k,
+      neg: o.neg,
+      hx: at[0],
+      hy: at[1]
+    })
+  );
+  function legend(y = 500) {
+    el("rect", { x: 60, y: y - 19, width: 26, height: 26, rx: 6, fill: FILL.strip });
+    text("plein = \xE0 poser (+)", 180, y, 16, "soft");
+    el("rect", { x: 300, y: y - 19, width: 26, height: 26, rx: 6, fill: NEG });
+    text("hachur\xE9 = \xE0 retirer (\u2212)", 440, y, 16, "soft");
+    text("une dalle + et la m\xEAme dalle \u2212 s\u2019annulent", 740, y, 16, "soft");
+  }
+  function flip(p) {
+    p.neg = !p.neg;
+    flipAnim(p, () => {
+      p.r.setAttribute("fill", fillOf(p.k, p.neg));
+      p.t.textContent = nameOf(p);
+    });
+    SFX.flip();
+  }
+  function cutter(cols, rows, par, intro) {
+    const [ox, oy] = [170, 104], size = (t) => t === "x" ? X : U;
+    zero(intro, "?");
+    const edges = (atoms) => atoms.reduce((e, t) => [...e, e[e.length - 1] + size(t)], [0]);
+    const bx = edges(cols), by = edges(rows), W = bx[bx.length - 1], D = by[by.length - 1];
+    const V = /* @__PURE__ */ new Set(), H = /* @__PURE__ */ new Set(), layer = el("g");
+    const seg = (atoms, i0, i1) => ({
+      x: atoms.slice(i0, i1).filter((t) => t === "x").length,
+      c: atoms.slice(i0, i1).filter((t) => t === 1).length
+    });
+    const nm = (s) => sum([
+      [s.x, "x"],
+      [s.c, ""]
+    ]);
+    const single = (s) => !(s.x && s.c);
+    const pow = (A, B) => (A.x ? 1 : 0) + (B.x ? 1 : 0), coef = (A, B) => (A.x || A.c) * (B.x || B.c);
+    const label = (A, B) => {
+      if (single(A) && single(B)) return (coef(A, B) === 1 && pow(A, B) ? "" : coef(A, B)) + ["", "x", "x\xB2"][pow(A, B)];
+      if (single(A)) return `${nm(A)}(${nm(B)})`;
+      if (single(B)) return `${nm(B)}(${nm(A)})`;
+      return `(${nm(A)})(${nm(B)})`;
+    };
+    const whole = `(${nm(seg(cols, 0, cols.length))})(${nm(seg(rows, 0, rows.length))})`;
+    const runs = (atoms, e, put) => {
+      let i = 0;
+      while (i < atoms.length) {
+        let j = i;
+        if (atoms[i] === 1) while (j + 1 < atoms.length && atoms[j + 1] === 1) j++;
+        put(atoms[i] === "x" ? "x" : `${j - i + 1}`, (e[i] + e[j + 1]) / 2);
+        i = j + 1;
+      }
+    };
+    runs(cols, bx, (t, m) => text(t, ox + m, oy - 76, 22));
+    runs(rows, by, (t, m) => text(t, ox - 104, oy + m + 8, 22));
+    const render = () => {
+      layer.innerHTML = "";
+      const xs = [0, ...[...V].sort((m, n) => m - n), cols.length], ys = [0, ...[...H].sort((m, n) => m - n), rows.length];
+      const names = [], tot = [0, 0, 0];
+      let blocks = 0;
+      for (let j = 0; j < ys.length - 1; j++)
+        for (let i = 0; i < xs.length - 1; i++) {
+          const A = seg(cols, xs[i], xs[i + 1]), B = seg(rows, ys[j], ys[j + 1]), ok = single(A) && single(B);
+          const k = !ok ? "blk" : ["unit", "strip", "sq"][pow(A, B)];
+          if (ok) tot[2 - pow(A, B)] += coef(A, B);
+          else blocks++;
+          const x0 = bx[xs[i]], y0 = by[ys[j]], w = bx[xs[i + 1]] - x0, h = by[ys[j + 1]] - y0;
+          el(
+            "rect",
+            { class: "cell", x: ox + x0 + 3, y: oy + y0 + 3, width: w - 6, height: h - 6, rx: 8, fill: `var(--${k})` },
+            layer
+          ).animate([{ transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 180 });
+          if (w > 40 && h > 26)
+            text(label(A, B), ox + x0 + w / 2, oy + y0 + h / 2 + 7, w > 100 ? 20 : 15, "", layer).style.fill = "#fff";
+          names.push(label(A, B));
+        }
+      V.forEach(
+        (i) => el("line", { class: "cutline", x1: ox + bx[i], y1: oy - 6, x2: ox + bx[i], y2: oy + D + 6 }, layer)
+      );
+      H.forEach(
+        (i) => el("line", { class: "cutline", x1: ox - 6, y1: oy + by[i], x2: ox + W + 6, y2: oy + by[i] }, layer)
+      );
+      const cuts = V.size + H.size;
+      line(`${whole} = ${cuts ? names.join(" + ") : "?"}`);
+      chest(cuts ? blocks : "?");
+      if (!blocks && cuts) {
+        const extra = Math.max(0, cuts - par);
+        if (extra) penalty(extra);
+        line(`${whole} = ${poly(...tot)}`);
+        done(
+          extra ? `R\xE9ussi en ${cuts} coupes ; ${par} suffisaient. R\xE9duit : ${poly(...tot)}.` : `${par} coupes, pas une de plus : chaque terme multiplie chaque terme. R\xE9duit : ${poly(...tot)}.`
+        );
+      } else if (cuts === 1)
+        zero(`Deux bandes : ${names.join(" et ")}. C\u2019est la distributivit\xE9 simple. Coupe encore.`, null);
+      else if (cuts) zero("Un morceau violet garde une parenth\xE8se : il n\u2019a pas encore de nom simple.", null);
+    };
+    const toggle = (set, i) => {
+      if (G.busy) return;
+      set.has(i) ? set.delete(i) : set.add(i);
+      good();
+      SFX.cut();
+      render();
+    };
+    const scissor = (set, i, cx, cy) => {
+      const g = el("g", { class: "btn", transform: `translate(${cx},${cy})` });
+      el("circle", { r: 16, fill: "var(--panel2)", stroke: "var(--hot)", "stroke-width": 3 }, g);
+      text("\u2702", 0, 6, 17, "", g);
+      g.addEventListener("click", () => toggle(set, i));
+    };
+    for (let i = 1; i < cols.length; i++) scissor(V, i, ox + bx[i], oy - 40);
+    for (let j = 1; j < rows.length; j++) scissor(H, j, ox - 54, oy + by[j]);
+    text(`objectif : ${par} coupes`, 780, 130, 20, "soft");
+    const change = (atoms) => atoms.map((t, i) => i && atoms[i - 1] !== t ? i : 0).filter(Boolean);
+    setSolver(async () => {
+      [...V].forEach((i) => V.delete(i));
+      [...H].forEach((i) => H.delete(i));
+      for (const i of change(cols)) {
+        toggle(V, i);
+        await wait(350);
+      }
+      for (const j of change(rows)) {
+        toggle(H, j);
+        await wait(350);
+      }
+    });
+    hint([ox + bx[change(cols)[0] || 1], oy - 40]);
+    render();
+  }
+  function flipper(orderList, lotNeg, intro) {
+    zero(intro, orderList.length);
+    el("rect", { x: 40, y: 84, width: 420, height: 300, rx: 16, fill: "var(--bed)" });
+    el("rect", { x: 500, y: 84, width: 420, height: 300, rx: 16, fill: "var(--bed)", "fill-opacity": 0.5 });
+    const table = layout(orderList, 70, 120).map((at, i) => slab(orderList[i], at, ""));
+    const lot = layout(orderList, 530, 120).map((at, i) => slab({ k: orderList[i].k, neg: lotNeg[i] }, at));
+    text(`\u2460 la commande sur la table : ${exprOf(orderList)}`, 250, 68, 18, "soft");
+    text("\u2461 ton lot de retour", 710, 68, 18, "soft");
+    text("But : vider la table", 250, 362, 17, "soft");
+    text("clic = retourner la dalle \xB7 puis glisse-la sur la table", 710, 362, 16, "soft");
+    legend(440);
+    let touched = false;
+    const refresh = () => {
+      line(`\u2212(${exprOf(orderList)}) = ${touched ? exprOf(lot) : "?"}`);
+      const left = table.filter((p) => !p.gone).length;
+      chest(left);
+      if (!left) done("Table vide : l\u2019oppos\xE9 d\u2019une somme, c\u2019est l\u2019oppos\xE9 de CHAQUE terme.");
+    };
+    const doFlip = (p) => {
+      touched = true;
+      flip(p);
+      good();
+      zero(p.neg ? "Retourn\xE9e : hachur\xE9e, c\u2019est une dalle \xE0 retirer." : "Retourn\xE9e : c\u2019est une dalle \xE0 poser.", null);
+      refresh();
+    };
+    const drop = (p) => {
+      const twin = table.find((t) => !t.gone && t.k === p.k && t.neg !== p.neg);
+      if (twin) {
+        touched = true;
+        p.used = true;
+        p.style.pointerEvents = "none";
+        moveTo(p, twin.px, twin.py);
+        good();
+        SFX.pop();
+        burst(twin.px + twin.pw / 2, twin.py + twin.ph / 2);
+        floatText(`${nameOf(twin)} et ${nameOf(p)} : 0`, 250, 340);
+        popOut(twin);
+        popOut(p);
+        zero("Une dalle et son oppos\xE9e : il ne reste rien \xE0 cet endroit.", null);
+        return refresh();
+      }
+      const twinSame = table.find((t) => !t.gone && t.k === p.k);
+      if (twinSame) {
+        moveTo(p, twinSame.px + 10, twinSame.py + 10);
+        floatText(`${nameOf(twinSame)} et ${nameOf(p)} : \xE7a fait 2, pas 0`, 250, 340, "var(--hot)");
+      }
+      bad(`Sur la table, aucune dalle n\u2019est l\u2019oppos\xE9e de \xAB ${nameOf(p)} \xBB : retourne-la d\u2019abord (clic).`);
+      setTimeout(() => !p.used && moveTo(p, p.hx, p.hy), twinSame ? 1100 : 0);
+    };
+    lot.forEach(
+      (p) => drag(p, {
+        move: (q, dx, dy) => !p.used && moveTo(p, p.hx + dx, p.hy + dy),
+        end: (q, moved) => {
+          if (p.used) return;
+          if (!moved) return doFlip(p);
+          if (q.x > 470) return moveTo(p, p.hx, p.hy);
+          drop(p);
+        }
+      })
+    );
+    setSolver(async () => {
+      for (let i = 0; i < lot.length; i++) {
+        const p = lot[i];
+        if (p.used) continue;
+        if (p.neg === orderList[i].neg) {
+          doFlip(p);
+          await wait(380);
+        }
+        drop(p);
+        await wait(260);
+      }
+    });
+    hint([lot[0].hx + 16, lot[0].hy + 40]);
+    line(`\u2212(${exprOf(orderList)}) = ?`);
+  }
+  function canceller(a, b, intro) {
+    const [ox, oy] = [90, 96];
+    zero(intro, "?");
+    text(`(${side(a)})(${side(b)})`, ox + 160, oy - 34, 22, "soft");
+    piece(ox, oy, X, X, FILL.sq, "");
+    const strips = [];
+    for (let i = 0; i < Math.abs(a); i++)
+      strips.push(Object.assign(piece(ox + X + 16 + i * U, oy, U, X, fillOf("strip", a < 0)), { neg: a < 0 }));
+    for (let j = 0; j < Math.abs(b); j++)
+      strips.push(Object.assign(piece(ox, oy + X + 16 + j * U, X, U, fillOf("strip", b < 0)), { neg: b < 0 }));
+    const units = [];
+    for (let j = 0; j < Math.abs(b); j++)
+      for (let i = 0; i < Math.abs(a); i++)
+        units.push(piece(ox + X + 16 + i * U, oy + X + 16 + j * U, U, U, fillOf("unit", a * b < 0), ""));
+    const live = (neg) => strips.filter((s) => !s.gone && s.neg === neg);
+    const refresh = () => {
+      line(
+        sum([
+          [1, "x\xB2"],
+          [live(false).length, "x"],
+          [-live(true).length, "x"],
+          [a * b, ""]
+        ])
+      );
+      chest(Math.min(live(false).length, live(true).length));
+    };
+    const cancel = (p, other) => {
+      good();
+      SFX.pop();
+      burst(other.hx + other.pw / 2, other.hy + other.ph / 2);
+      floatText("x \u2212 x = 0", other.hx + other.pw / 2, other.hy - 4);
+      popOut(p);
+      popOut(other);
+      zero("Une bande \xE0 poser, une bande \xE0 retirer : z\xE9ro.", null);
+      refresh();
+    };
+    strips.forEach((p) => {
+      p.hx = p.px;
+      p.hy = p.py;
+      drag(p, {
+        move: (q, dx, dy) => moveTo(p, p.hx + dx, p.hy + dy),
+        end: (q, moved) => {
+          const other = strips.find(
+            (s) => s !== p && !s.gone && inside(q, { px: s.hx, py: s.hy, pw: s.pw, ph: s.ph }, 8)
+          );
+          if (moved && other && other.neg !== p.neg) return cancel(p, other);
+          moveTo(p, p.hx, p.hy);
+          if (moved && other) bad("Deux bandes de m\xEAme signe ne s\u2019annulent pas : elles s\u2019ajoutent.");
+          else if (moved && units.some((u) => inside(q, u, 4)))
+            bad("Une bande x et une dalle 1 ne sont pas de la m\xEAme sorte.");
+        }
+      });
+    });
+    const check = () => {
+      if (live(false).length && live(true).length)
+        return bad("Il reste une bande \xE0 poser et une bande \xE0 retirer : elles s\u2019annulent.");
+      good();
+      line(`(${side(a)})(${side(b)}) = ${poly(1, a + b, a * b)}`);
+      done(
+        a < 0 && b < 0 ? "Rien \xE0 annuler : les bandes \xE0 retirer s\u2019ajoutent, et moins par moins donne des dalles \xE0 poser." : `R\xE9duite : ${poly(1, a + b, a * b)}.`
+      );
+    };
+    button("\u2713 Commande r\xE9duite", 640, 400, 270, check);
+    text("Glisse une bande sur une bande", 775, 140, 16, "soft");
+    text("de signe contraire.", 775, 162, 16, "soft");
+    text("Quand tout est r\xE9duit, valide.", 775, 196, 16, "soft");
+    setSolver(async () => {
+      while (live(false).length && live(true).length) {
+        cancel(live(false)[0], live(true)[0]);
+        await wait(420);
+      }
+      check();
+    });
+    const from = live(false)[0], to = live(true)[0];
+    if (from && to) hint([from.hx + from.pw / 2, from.hy + from.ph / 2], [to.hx + to.pw / 2, to.hy + to.ph / 2]);
+    refresh();
+  }
+  function namer(s) {
+    const [ox, oy, a, b] = [110, 150, 220, 84];
+    zero(s.intro, 2);
+    el("rect", { x: ox, y: oy, width: a, height: a, rx: 8, fill: FILL.strip });
+    el("rect", { x: ox + a - b, y: oy + a - b, width: b, height: b, rx: 8, fill: "var(--water)" });
+    text(`aire du carr\xE9 : ${s.t1}`, ox + a / 2 - 20, oy + 70, 19).style.fill = "#fff";
+    text(`aire : ${s.t2}`, ox + a - b / 2, oy + a - b / 2 + 6, 15);
+    const slot = (x, y, lab, accept) => {
+      el("rect", {
+        x: x - 60,
+        y: y - 24,
+        width: 120,
+        height: 44,
+        rx: 14,
+        fill: "none",
+        stroke: "var(--hot)",
+        "stroke-width": 3,
+        "stroke-dasharray": "8 6"
+      });
+      const t = text(`${lab} = ?`, x, y + 6, 19, "soft");
+      return { x, y, lab, accept, t, full: false };
+    };
+    const slots = [slot(ox + a / 2, oy - 34, "c\xF4t\xE9 a", s.A), slot(ox + a + 90, oy + a - b / 2, "c\xF4t\xE9 b", s.B)];
+    text("Glisse le bon c\xF4t\xE9 sur chaque \xE9tiquette", 740, 150, 17, "soft");
+    const fill = (t, c, v) => {
+      t.full = true;
+      t.t.textContent = `${t.lab} = ${v}`;
+      t.t.setAttribute("class", "");
+      c.remove();
+      good();
+      SFX.snap();
+      burst(t.x, t.y);
+      const left = slots.filter((k) => !k.full).length;
+      chest(left);
+      if (!left) {
+        line(`${s.expr} = ${s.result}`);
+        done(`a = ${s.A} et b = ${s.B} : ${s.expr} = ${s.result}.`);
+      }
+    };
+    const chips = s.chips.map((v, i) => {
+      const hx = 620 + i % 3 * 100, hy = 190 + Math.floor(i / 3) * 70;
+      const c = piece(hx, hy, 86, 50, "var(--panel2)");
+      c.r.setAttribute("stroke", "var(--sq)");
+      c.r.setAttribute("stroke-width", 3);
+      text(v, 43, 33, 21, "", c);
+      c.v = v;
+      drag(c, {
+        move: (q, dx, dy) => moveTo(c, hx + dx, hy + dy),
+        end: (q, moved) => {
+          const t = slots.find((k) => !k.full && Math.hypot(q.x - k.x, q.y - k.y) < 80);
+          if (!moved || !t) return moveTo(c, hx, hy);
+          if (v !== t.accept) {
+            moveTo(c, hx, hy);
+            return bad(
+              v === s.t2 || v === s.t1 ? "C\u2019est une aire, pas un c\xF4t\xE9 : quel c\xF4t\xE9, multipli\xE9 par lui-m\xEAme, donne cette aire ?" : `${v} fois ${v} ne donne pas l\u2019aire \xE9crite.`
+            );
+          }
+          fill(t, c, v);
+        }
+      });
+      return c;
+    });
+    setSolver(async () => {
+      for (const t of slots) {
+        if (t.full) continue;
+        fill(
+          t,
+          chips.find((c) => c.v === t.accept && c.isConnected),
+          t.accept
+        );
+        await wait(450);
+      }
+    });
+    hint([663, 215], [ox + a / 2, oy - 34]);
+    line(`${s.expr} = (a + b)(a \u2212 b)     a = ?   b = ?`);
+  }
+  function cheater(s) {
+    zero(s.intro, "?");
+    text(s.who || "Un camarade affirme :", 480, 110, 20, "soft");
+    text(`${s.fl} = ${s.gl}`, 480, 160, 34);
+    text("Choisis une valeur de x", 480, 230, 18, "soft");
+    const out = el("g"), xs = s.xs || [0, 1, 2, 3, 4];
+    const pick = (x) => {
+      if (G.busy) return;
+      const [f, h] = [s.f(x), s.g(x)];
+      out.innerHTML = "";
+      text(`${s.fl} = ${String(f).replace("-", "\u2212")}`, 320, 420, 28, "", out);
+      text(`${s.gl} = ${String(h).replace("-", "\u2212")}`, 660, 420, 28, "", out).style.fill = f === h ? "" : "var(--red)";
+      text(f === h ? "\xE9gaux pour cette valeur" : "diff\xE9rents !", 480, 470, 20, "soft", out);
+      good();
+      if (f === h) {
+        SFX.flip();
+        zero(
+          `Pour x = ${x}, les deux donnent ${String(f).replace("-", "\u2212")}. Une valeur qui marche ne prouve rien : cherche encore.`,
+          "?"
+        );
+      } else {
+        burst(660, 410, "var(--red)", 16);
+        done(
+          `Pour x = ${x} : ${String(f).replace("-", "\u2212")} d\u2019un c\xF4t\xE9, ${String(h).replace("-", "\u2212")} de l\u2019autre. Un seul contre-exemple suffit.`
+        );
+      }
+    };
+    xs.forEach((x, i) => {
+      const g = el("g", { class: "btn", transform: `translate(${480 - (xs.length - 1) * 45 + i * 90},280)` });
+      el("circle", { r: 30, fill: "var(--panel2)", stroke: "var(--sq)", "stroke-width": 3 }, g);
+      text(String(x).replace("-", "\u2212"), 0, 9, 26, "", g);
+      g.addEventListener("click", () => pick(x));
+    });
+    setSolver(async () => {
+      const agree = xs.find((x) => s.f(x) === s.g(x));
+      if (agree !== void 0) {
+        pick(agree);
+        await wait(700);
+      }
+      pick(xs.find((x) => s.f(x) !== s.g(x)));
+    });
+    hint([480 - (xs.length - 1) * 45, 280]);
+    line(`${s.fl} = ${s.gl} ?`);
+  }
+
+  // docs/reports/mockups/chantier/panels.js
+  var shuffle = (a) => a.map((v) => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  var minus = (s) => String(s).trim().replace(/−/g, "-").replace(/\s+/g, "").replace(",", ".");
+  function quiz({ title = "\xC9chauffement", intro, items, bravo = "Tout est en place pour la suite." }) {
+    let i = 0;
+    zero(intro, items.length);
+    const show = () => {
+      const it = items[i], opts = shuffle(it.o.map((t, k) => ({ t, ok: k === it.a })));
+      line(it.line || title);
+      const L = html(
+        `<div class="panel center"><div class="qsmall">${title} \xB7 ${i + 1} / ${items.length}</div><div class="qbig">${it.q}</div><div class="opts">${opts.map((o) => `<button class="big" data-ok="${o.ok ? 1 : 0}">${o.t}</button>`).join("")}</div></div>`
+      );
+      L.querySelectorAll(".opts .big").forEach(
+        (b) => b.onclick = () => {
+          if (G.busy || b.disabled) return;
+          if (b.dataset.ok === "1") {
+            good();
+            SFX.pop();
+            b.classList.add("right");
+            L.querySelectorAll(".opts .big").forEach((o) => o.disabled = true);
+            chest(items.length - i - 1);
+            if (it.yes) zero(it.yes, null);
+            setTimeout(() => {
+              if (++i >= items.length) done(bravo);
+              else show();
+            }, 520);
+          } else {
+            b.classList.add("wrong");
+            b.disabled = true;
+            bad(it.why || "Regarde encore : ce n\u2019est pas ce que donne le calcul.");
+          }
+        }
+      );
+    };
+    setSolver(async () => {
+      while (!G.busy) {
+        document.querySelector('#html [data-ok="1"]:not(:disabled)')?.click();
+        await wait(650);
+      }
+    });
+    show();
+  }
+  function fields(template, id) {
+    let n = 0;
+    const markup = template.map((p) => {
+      if (typeof p === "string") return `<span>${p}</span>`;
+      const k = `${id}_${n++}`;
+      return p.o ? `<button class="chip" id="${k}" data-v="">?</button>` : `<input class="num" id="${k}" inputmode="numeric" autocomplete="off" style="width:${p.w || 70}px">`;
+    }).join("");
+    const holes = template.filter((p) => typeof p !== "string");
+    const node = (i) => $(`${id}_${i}`);
+    const wire = () => holes.forEach((p, i) => {
+      if (p.o)
+        node(i).onclick = () => {
+          const e = node(i), at = p.o.indexOf(e.dataset.v);
+          e.dataset.v = p.o[(at + 1) % p.o.length];
+          e.textContent = e.dataset.v;
+          e.classList.add("on");
+          SFX.tick();
+        };
+    });
+    const read = (i) => holes[i].o ? node(i).dataset.v : minus(node(i).value);
+    const right = (i) => holes[i].o ? read(i) === holes[i].a : read(i) !== "" && Number(read(i)) === holes[i].a;
+    const check = () => {
+      let ok = true;
+      holes.forEach((p, i) => {
+        const good1 = right(i);
+        ok = ok && good1;
+        if (!p.o) {
+          node(i).classList.toggle("bad", !good1);
+          node(i).classList.toggle("good", good1);
+        }
+      });
+      return ok;
+    };
+    const solve = () => holes.forEach((p, i) => {
+      if (p.o) {
+        node(i).dataset.v = p.a;
+        node(i).textContent = p.a;
+      } else node(i).value = String(p.a);
+    });
+    return { markup, wire, check, solve };
+  }
+  function brevet({ title, source = "D\xE9fi brevet", statement, parts, bravo }) {
+    zero("Comme au brevet : tout est dans l\u2019\xE9nonc\xE9. R\xE9ponds question par question.", parts.length);
+    const fs = parts.map((p, i) => fields(p.template, `b${i}`));
+    html(`<div class="panel full sheet"><div class="tag">${source.toUpperCase()}</div><h3>${title}</h3><p>${statement}</p>
+    ${parts.map((p, i) => `<div class="part${i ? " locked" : ""}" id="part${i}"><p><b>${i + 1}.</b> ${p.q}</p><div class="expr">${fs[i].markup}<button class="big go" id="bok${i}" style="font-size:.95rem;padding:8px 14px">Valider</button></div><p class="helpt" id="bh${i}"></p></div>`).join("")}</div>`);
+    let at = 0;
+    const check = (i) => {
+      if (G.busy || i !== at) return;
+      if (!fs[i].check()) {
+        $(`bh${i}`).textContent = parts[i].help || "";
+        return bad(parts[i].help || "Une case ne va pas : reprends ce calcul.");
+      }
+      good();
+      SFX.pop();
+      $(`part${i}`).classList.add("won");
+      $(`bh${i}`).textContent = parts[i].ok || "\u2714";
+      $(`bh${i}`).style.color = "var(--ok)";
+      at++;
+      chest(parts.length - at);
+      if (at === parts.length) return done(bravo || "Exercice complet : chaque r\xE9ponse est juste.");
+      $(`part${at}`).classList.remove("locked");
+    };
+    fs.forEach((f, i) => {
+      f.wire();
+      $(`bok${i}`).onclick = () => check(i);
+    });
+    setSolver(async () => {
+      while (at < parts.length && !G.busy) {
+        fs[at].solve();
+        await wait(250);
+        check(at);
+        await wait(250);
+      }
+    });
+    line(title);
+  }
+  function fiche({ rules, example, traps, words }) {
+    zero("Ta fiche : tout ce que tu as forg\xE9 dans cette le\xE7on, sur un seul \xE9cran.", "\u2713");
+    html(`<div class="panel full"><div class="fiche">
+    <div class="col"><section style="flex:1"><h4>Les r\xE8gles forg\xE9es</h4>${rules.map((r) => `<div class="r"><b>${r.rule}</b><small>${r.name} \u2014 ex. ${r.ex}</small></div>`).join("")}</section>
+      <section><h4>Un exemple pas \xE0 pas</h4>${example.map((l) => `<p>${l}</p>`).join("")}</section></div>
+    <div class="col"><section><h4>Les pi\xE8ges</h4><ul>${traps.map((t) => `<li>${t}</li>`).join("")}</ul></section>
+      <section style="flex:1"><h4>Les mots</h4>${words.map(([w, d]) => `<p><b>${w}</b> : ${d}</p>`).join("")}</section>
+      <button class="big go" id="fok">J\u2019ai tout relu \u2714</button></div></div></div>`);
+    const ok = () => !G.busy && done("Le\xE7on boucl\xE9e. La fiche reste ouverte depuis la carte.", { quiet: true, chestText: "\u2713" });
+    $("fok").onclick = ok;
+    setSolver(async () => ok());
+    line("La fiche de la le\xE7on");
+  }
+
+  // docs/reports/mockups/chantier/l5.js
+  function recap({ n, title, idea, rule, trap, words }) {
+    zero(`Le\xE7on ${n} en un \xE9cran. Lis, puis refais le geste : vingt secondes.`, n);
+    html(`<div class="panel full"><div class="fiche" style="grid-template-columns:1fr 1fr">
+    <div class="col"><section style="flex:1"><h4>L\u2019id\xE9e</h4><p style="font-size:1.08rem">${idea}</p></section>
+      <section><h4>La r\xE8gle</h4>${rule.map((r) => `<div class="r"><b>${r}</b></div>`).join("")}</section></div>
+    <div class="col"><section><h4>Le pi\xE8ge</h4><p style="font-size:1.05rem">${trap}</p></section>
+      <section style="flex:1"><h4>Les mots</h4>${words.map(([w, d]) => `<p><b>${w}</b> : ${d}</p>`).join("")}</section>
+      <button class="big go" id="rgo">\xC0 la main \u25B8</button></div></div></div>`);
+    const go = () => !G.busy && done("", { quiet: true });
+    $("rgo").onclick = go;
+    setSolver(async () => go());
+    line(`Le\xE7on ${n} \xB7 ${title}`);
+  }
+  function solved({ title, statement, steps }) {
+    let at = 0;
+    zero("Un exercice r\xE9solu. \xC0 chaque ligne, choisis la suite : tu relis en cherchant.", steps.length);
+    const draw = () => {
+      const s = steps[at];
+      const opts = s ? s.o.map((t, k) => ({ t, ok: k === s.a })).sort(() => Math.random() - 0.5) : [];
+      html(`<div class="panel full sheet"><div class="tag">EXERCICE R\xC9SOLU</div><h3>${title}</h3><p>${statement}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">${steps.slice(0, at).map(
+        (p) => `<div class="expr" style="justify-content:flex-start;font-size:1.2rem">${p.o[p.a]}<span style="font-size:.85rem;color:var(--soft);font-weight:600">  ${p.say}</span></div>`
+      ).join("")}</div>
+      ${s ? `<p style="margin-top:6px"><b>${s.q}</b></p><div class="opts" style="justify-content:flex-start">${opts.map((o) => `<button class="big" data-ok="${o.ok ? 1 : 0}" style="font-size:1.1rem;min-width:0">${o.t}</button>`).join("")}</div>` : ""}</div>`);
+      document.querySelectorAll("#html .opts .big").forEach(
+        (b) => b.onclick = () => {
+          if (G.busy || b.disabled) return;
+          if (b.dataset.ok === "1") {
+            good();
+            SFX.pop();
+            at++;
+            chest(steps.length - at);
+            if (at === steps.length) {
+              draw();
+              return done("Exercice relu jusqu\u2019au bout, ligne par ligne.");
+            }
+            draw();
+          } else {
+            b.classList.add("wrong");
+            b.disabled = true;
+            bad(s.why);
+          }
+        }
+      );
+    };
+    setSolver(async () => {
+      while (!G.busy) {
+        document.querySelector('#html [data-ok="1"]')?.click();
+        await wait(350);
+      }
+    });
+    draw();
+    line(title);
+  }
+  var LESSON = {
+    id: "l5",
+    n: 5,
+    title: "Vers le brevet",
+    tagline: "D\xE9velopper et factoriser : toute l\u2019unit\xE9, vite",
+    world: "Le chantier des dalles",
+    hello: "Derni\xE8re ligne droite : on ne d\xE9couvre plus rien, on r\xE9vise tout, vite. Quatre \xE9crans, deux exercices, un quiz\u2026 et le coffre.",
+    goals: [
+      "retrouver en un coup d\u2019\u0153il les r\xE8gles de l\u2019unit\xE9",
+      "refaire chaque geste en vingt secondes",
+      "traiter un exercice de brevet entier"
+    ],
+    steps: [
+      {
+        id: "r1",
+        name: "L\u2019oppos\xE9",
+        icon: "\u2460",
+        gesture: "lire \xB7 retourner",
+        text: "Le\xE7on 1 en un \xE9cran, puis un retour \xE0 la main.",
+        bravo: "Chaque terme change de signe : c\u2019est en place.",
+        rounds: [
+          () => recap({
+            n: 1,
+            title: "L\u2019oppos\xE9 et les parenth\xE8ses",
+            idea: "Annuler une commande, c\u2019est lui ajouter son oppos\xE9 : chaque dalle rencontre sa dalle retourn\xE9e, il ne reste rien.",
+            rule: ["\u2212(a + b) = \u2212a \u2212 b", "a \u2212 (b \u2212 c) = a \u2212 b + c", "\u2212k(a \u2212 b) = \u2212ka + kb"],
+            trap: "Changer le signe du PREMIER terme seulement : \u2212(2x + 3) n\u2019est pas \u22122x + 3.",
+            words: [
+              ["oppos\xE9", "ce qui, ajout\xE9, donne 0"],
+              ["r\xE9duire", "regrouper les termes de m\xEAme sorte"]
+            ]
+          }),
+          () => flipper([S("strip"), ...many(2, "unit", true)], [false, true, true], "Vingt secondes : l\u2019oppos\xE9 de x \u2212 2.")
+        ]
+      },
+      {
+        id: "r2",
+        name: "Quatre produits",
+        icon: "\u2461",
+        gesture: "lire \xB7 couper",
+        text: "Le\xE7on 2 en un \xE9cran, puis deux coups de ciseau.",
+        bravo: "Chaque terme multiplie chaque terme.",
+        rounds: [
+          () => recap({
+            n: 2,
+            title: "D\xE9velopper un produit de deux sommes",
+            idea: "Une terrasse de x + 3 sur x + 2 se coupe en quatre morceaux : un x\xB2, des bandes x, des dalles 1. Quatre produits, quel que soit x.",
+            rule: ["(a + b)(c + d) = ac + ad + bc + bd", "(x \u2212 3)(x + 2) = x\xB2 \u2212 x \u2212 6"],
+            trap: "Oublier les deux produits du milieu : (x + 3)(x + 2) n\u2019est pas x\xB2 + 6.",
+            words: [
+              ["d\xE9velopper", "transformer un produit en somme"],
+              ["contr\xF4ler", "remplacer x par un nombre des deux c\xF4t\xE9s"]
+            ]
+          }),
+          () => cutter(["x", 1], ["x", 1, 1, 1], 2, "Vingt secondes : coupe x + 1 sur x + 3, sans coupe de trop.")
+        ]
+      },
+      {
+        id: "r3",
+        name: "Les carr\xE9s",
+        icon: "\u2462",
+        gesture: "lire \xB7 nommer",
+        text: "Le\xE7on 3 en un \xE9cran, puis a et b \xE0 nommer.",
+        bravo: "a et b trouv\xE9s : la factorisation s\u2019\xE9crit toute seule.",
+        rounds: [
+          () => recap({
+            n: 3,
+            title: "La diff\xE9rence de deux carr\xE9s",
+            idea: "Un carr\xE9 de c\xF4t\xE9 a, trou\xE9 d\u2019un carr\xE9 de c\xF4t\xE9 b : ce qui reste se range en UN rectangle de a + b sur a \u2212 b.",
+            rule: ["a\xB2 \u2212 b\xB2 = (a + b)(a \u2212 b)", "(a + b)\xB2 = a\xB2 + 2ab + b\xB2", "(a \u2212 b)\xB2 = a\xB2 \u2212 2ab + b\xB2"],
+            trap: "Prendre l\u2019aire pour le c\xF4t\xE9 : dans 4x\xB2 \u2212 49, a = 2x et b = 7 (pas 4x, pas 49). Et (a + b)\xB2 n\u2019est pas a\xB2 + b\xB2.",
+            words: [
+              ["factoriser", "transformer une somme en produit"],
+              ["identit\xE9", "une \xE9galit\xE9 vraie pour toutes les valeurs"]
+            ]
+          }),
+          () => namer({
+            expr: "x\xB2 \u2212 16",
+            t1: "x\xB2",
+            t2: "16",
+            A: "x",
+            B: "4",
+            chips: ["16", "x", "8", "4", "x\xB2", "2"],
+            result: "(x + 4)(x \u2212 4)",
+            intro: "Vingt secondes : factorise x\xB2 \u2212 16."
+          })
+        ]
+      },
+      {
+        id: "r4",
+        name: "Prouver",
+        icon: "\u2463",
+        gesture: "lire \xB7 d\xE9masquer",
+        text: "Le\xE7on 4 en un \xE9cran, puis un tricheur \xE0 d\xE9masquer.",
+        bravo: "Un contre-exemple suffit ; mille exemples ne prouvent rien.",
+        rounds: [
+          () => recap({
+            n: 4,
+            title: "Prouver avec des lettres",
+            idea: "Un programme de calcul s\u2019\xE9crit avec une lettre. Deux programmes sont TOUJOURS \xE9gaux si leurs expressions, d\xE9velopp\xE9es et r\xE9duites, sont les m\xEAmes.",
+            rule: [
+              "des essais ne prouvent pas",
+              "un contre-exemple suffit \xE0 r\xE9futer",
+              "n + (n + 1) + (n + 2) = 3(n + 1)"
+            ],
+            trap: "Oublier la parenth\xE8se : \xAB ajouter 3 puis multiplier par 2 \xBB, c\u2019est 2(x + 3), pas 2x + 3.",
+            words: [
+              ["conjecture", "ce qu\u2019on pense vrai, pas encore prouv\xE9"],
+              ["contre-exemple", "un cas o\xF9 l\u2019affirmation ne marche pas"]
+            ]
+          }),
+          () => cheater({
+            fl: "(x + 2)\xB2",
+            gl: "x\xB2 + 4",
+            f: (x) => (x + 2) ** 2,
+            g: (x) => x * x + 4,
+            intro: "Vingt secondes : d\xE9masque-le. Attention, x = 0 ne prouve rien."
+          })
+        ]
+      },
+      {
+        id: "ex",
+        name: "Deux exercices r\xE9solus",
+        icon: "\u270D",
+        gesture: "choisir la ligne suivante",
+        text: "Deux exercices corrig\xE9s : \xE0 chaque ligne, c\u2019est toi qui choisis la suite.",
+        bravo: "Tu sais relire une solution en la refaisant.",
+        rounds: [
+          () => solved({
+            title: "D\xE9velopper et r\xE9duire",
+            statement: "D\xE9veloppe et r\xE9duis <b>A = (x + 4)(x \u2212 3) \u2212 (x\xB2 \u2212 5)</b>.",
+            steps: [
+              {
+                q: "D\u2019abord, d\xE9veloppe le produit (x + 4)(x \u2212 3).",
+                o: ["x\xB2 \u2212 3x + 4x \u2212 12", "x\xB2 \u2212 12", "x\xB2 + 4x \u2212 3x + 12"],
+                a: 0,
+                say: "quatre produits",
+                why: "Il y a quatre produits : x\xB7x, x\xB7(\u22123), 4\xB7x et 4\xB7(\u22123) = \u221212."
+              },
+              {
+                q: "Puis supprime la parenth\xE8se pr\xE9c\xE9d\xE9e du moins.",
+                o: ["x\xB2 + x \u2212 12 \u2212 x\xB2 + 5", "x\xB2 + x \u2212 12 \u2212 x\xB2 \u2212 5", "x\xB2 + x \u2212 12 + x\xB2 \u2212 5"],
+                a: 0,
+                say: "chaque terme change de signe",
+                why: "L\u2019oppos\xE9 de x\xB2 \u2212 5 est \u2212x\xB2 + 5 : les DEUX signes changent."
+              },
+              {
+                q: "Enfin, r\xE9duis.",
+                o: ["A = x \u2212 7", "A = 2x\xB2 + x \u2212 7", "A = x \u2212 17"],
+                a: 0,
+                say: "x\xB2 \u2212 x\xB2 = 0 et \u221212 + 5 = \u22127",
+                why: "x\xB2 et \u2212x\xB2 s\u2019annulent ; il reste x, puis \u221212 + 5 = \u22127."
+              }
+            ]
+          }),
+          () => solved({
+            title: "Factoriser, puis calculer",
+            statement: "On donne <b>E = (x + 5)\xB2 \u2212 9</b>. Factorise E, puis calcule E pour x = \u22122.",
+            steps: [
+              {
+                q: "E est une diff\xE9rence de deux carr\xE9s a\xB2 \u2212 b\xB2. Qui sont a et b ?",
+                o: ["a = x + 5 et b = 3", "a = x + 5 et b = 9", "a = x et b = 3"],
+                a: 0,
+                say: "9 = 3\xB2",
+                why: "b\xB2 = 9, donc b = 3 ; et a\xB2 = (x + 5)\xB2, donc a = x + 5."
+              },
+              {
+                q: "\xC9cris (a + b)(a \u2212 b).",
+                o: ["(x + 5 + 3)(x + 5 \u2212 3)", "(x + 5 + 9)(x + 5 \u2212 9)", "(x + 8)(x \u2212 8)"],
+                a: 0,
+                say: "a + b et a \u2212 b",
+                why: "On ajoute b = 3 d\u2019un c\xF4t\xE9, on le retire de l\u2019autre."
+              },
+              {
+                q: "R\xE9duis chaque facteur.",
+                o: ["E = (x + 8)(x + 2)", "E = (x + 8)(x \u2212 2)", "E = (x + 2)(x \u2212 8)"],
+                a: 0,
+                say: "5 + 3 = 8 et 5 \u2212 3 = 2",
+                why: "5 + 3 = 8, et 5 \u2212 3 = 2 : les deux facteurs ont un plus."
+              },
+              {
+                q: "Calcule E pour x = \u22122 avec la forme factoris\xE9e.",
+                o: ["E = 6 \xD7 0 = 0", "E = 10 \xD7 4 = 40", "E = \u22126 \xD7 0 = 0"],
+                a: 0,
+                say: "un facteur nul : produit nul",
+                why: "\u22122 + 8 = 6 et \u22122 + 2 = 0 : le produit vaut 0."
+              }
+            ]
+          })
+        ]
+      },
+      {
+        id: "quiz",
+        name: "Le quiz",
+        icon: "\u26A1",
+        gesture: "toucher",
+        text: "Six questions sur toute l\u2019unit\xE9.",
+        bravo: "Six sur six : l\u2019unit\xE9 tient debout.",
+        rounds: [
+          () => quiz({
+            title: "Quiz de l\u2019unit\xE9",
+            intro: "Six questions, une par pi\xE8ge de l\u2019unit\xE9.",
+            bravo: "Les six pi\xE8ges sont d\xE9jou\xE9s.",
+            items: [
+              {
+                q: "\u2212(3x \u2212 4)",
+                o: ["\u22123x + 4", "\u22123x \u2212 4", "3x + 4"],
+                a: 0,
+                why: "Chaque terme change de signe : \u22124 devient + 4."
+              },
+              {
+                q: "8x \u2212 (2x + 5)",
+                o: ["6x \u2212 5", "6x + 5", "10x \u2212 5"],
+                a: 0,
+                why: "8x \u2212 2x \u2212 5 : le + 5 de la parenth\xE8se devient \u2212 5."
+              },
+              {
+                q: "(x + 2)(x + 6)",
+                o: ["x\xB2 + 8x + 12", "x\xB2 + 12", "x\xB2 + 12x + 8"],
+                a: 0,
+                why: "Quatre produits : x\xB2, 6x, 2x et 12."
+              },
+              {
+                q: "(x \u2212 5)\xB2",
+                o: ["x\xB2 \u2212 10x + 25", "x\xB2 \u2212 25", "x\xB2 \u2212 5x + 25"],
+                a: 0,
+                why: "a\xB2 \u2212 2ab + b\xB2 : le terme du milieu est \u22122 \xD7 x \xD7 5."
+              },
+              {
+                q: "9x\xB2 \u2212 4",
+                o: ["(3x + 2)(3x \u2212 2)", "(9x + 2)(9x \u2212 2)", "(3x \u2212 2)\xB2"],
+                a: 0,
+                why: "a = 3x car (3x)\xB2 = 9x\xB2, et b = 2."
+              },
+              {
+                q: "\xAB Ajouter 4, puis multiplier par 3 \xBB",
+                o: ["3(x + 4)", "3x + 4", "x + 12"],
+                a: 0,
+                why: "Multiplier par 3 agit sur TOUT le r\xE9sultat : il faut la parenth\xE8se."
+              }
+            ]
+          })
+        ]
+      },
+      {
+        id: "coffre",
+        name: "Le coffre",
+        icon: "\u{1F5DD}",
+        gesture: "tous les gestes",
+        key: { name: "le coffre du carreleur", rule: "d\xE9velopper \xB7 r\xE9duire \xB7 factoriser \xB7 contr\xF4ler" },
+        text: "Cinq serrures, cinq gestes de l\u2019unit\xE9. Aucune aide.",
+        bravo: "Le coffre est ouvert : tu es ma\xEEtre carreleur.",
+        rounds: [
+          () => cutter(["x", 1, 1], ["x", 1, 1, 1, 1], 2, "Serrure 1 : coupe x + 2 sur x + 4."),
+          () => flipper(
+            [S("sq"), ...many(2, "strip", true), S("unit")],
+            [false, true, true, false],
+            "Serrure 2 : l\u2019oppos\xE9 de x\xB2 \u2212 2x + 1."
+          ),
+          () => canceller(1, -1, "Serrure 3 : r\xE9duis x + 1 sur x \u2212 1. Tiens, tiens\u2026"),
+          () => namer({
+            expr: "9x\xB2 \u2212 25",
+            t1: "9x\xB2",
+            t2: "25",
+            A: "3x",
+            B: "5",
+            chips: ["9x", "5", "25", "3x", "x", "12,5"],
+            result: "(3x + 5)(3x \u2212 5)",
+            intro: "Serrure 4 : factorise 9x\xB2 \u2212 25."
+          }),
+          () => cheater({
+            fl: "(x \u2212 1)\xB2",
+            gl: "x\xB2 \u2212 1",
+            f: (x) => (x - 1) ** 2,
+            g: (x) => x * x - 1,
+            xs: [1, 0, 2, 3, -1],
+            intro: "Derni\xE8re serrure : un tricheur. Une valeur le sauve\u2026 trouve celle qui le d\xE9masque."
+          })
+        ]
+      },
+      {
+        id: "brevet",
+        name: "Sujet de brevet",
+        icon: "\u{1F393}",
+        gesture: "\xE9crire",
+        text: "Un exercice entier, comme le jour de l\u2019\xE9preuve.",
+        bravo: "Un exercice de brevet complet, sans une erreur de signe.",
+        rounds: [
+          () => brevet({
+            title: "Deux programmes de calcul",
+            source: "Vers le brevet",
+            statement: "<b>Programme A</b> : choisir un nombre ; ajouter 3 ; \xE9lever le r\xE9sultat au carr\xE9 ; soustraire 9.<br><b>Programme B</b> : choisir un nombre ; ajouter 6 ; multiplier le r\xE9sultat par le nombre de d\xE9part.",
+            parts: [
+              {
+                q: "Quel r\xE9sultat donne le programme A si on choisit 2 ?",
+                template: ["A donne ", { a: 16 }],
+                help: "2 + 3 = 5 ; 5\xB2 = 25 ; 25 \u2212 9 = 16.",
+                ok: "(2 + 3)\xB2 \u2212 9 = 16"
+              },
+              {
+                q: "Et le programme B avec \u22121 ?",
+                template: ["B donne ", { a: -5 }],
+                help: "\u22121 + 6 = 5 ; 5 \xD7 (\u22121) = \u22125.",
+                ok: "(\u22121 + 6) \xD7 (\u22121) = \u22125"
+              },
+              {
+                q: "On note x le nombre choisi. D\xE9veloppe et r\xE9duis l\u2019expression du programme A : (x + 3)\xB2 \u2212 9.",
+                template: ["A = x\xB2 + ", { a: 6 }, "x + ", { a: 0 }],
+                help: "(x + 3)\xB2 = x\xB2 + 6x + 9, puis 9 \u2212 9 = 0.",
+                ok: "A = x\xB2 + 6x"
+              },
+              {
+                q: "D\xE9veloppe l\u2019expression du programme B : x(x + 6). Les deux programmes donnent-ils toujours le m\xEAme r\xE9sultat ?",
+                template: [
+                  "B = x\xB2 + ",
+                  { a: 6 },
+                  "x, donc : ",
+                  { a: "toujours \xE9gaux", o: ["toujours \xE9gaux", "pas toujours"] }
+                ],
+                help: "x \xD7 x = x\xB2 et x \xD7 6 = 6x : compare avec A.",
+                ok: "A = B = x\xB2 + 6x pour tout x"
+              }
+            ]
+          })
+        ]
+      },
+      {
+        id: "fiche",
+        name: "La fiche de l\u2019unit\xE9",
+        icon: "\u{1F4C4}",
+        auto: true,
+        text: "Toute l\u2019unit\xE9 sur une page.",
+        rounds: [
+          () => fiche({
+            rules: [
+              { rule: "\u2212(a + b) = \u2212a \u2212 b", name: "oppos\xE9", ex: "\u2212(2x + 3) = \u22122x \u2212 3" },
+              {
+                rule: "(a + b)(c + d) = ac + ad + bc + bd",
+                name: "double distributivit\xE9",
+                ex: "(x + 3)(x + 2) = x\xB2 + 5x + 6"
+              },
+              {
+                rule: "a\xB2 \u2212 b\xB2 = (a + b)(a \u2212 b)",
+                name: "diff\xE9rence de deux carr\xE9s",
+                ex: "4x\xB2 \u2212 49 = (2x + 7)(2x \u2212 7)"
+              },
+              {
+                rule: "(a \xB1 b)\xB2 = a\xB2 \xB1 2ab + b\xB2",
+                name: "carr\xE9 d\u2019une somme, d\u2019une diff\xE9rence",
+                ex: "(x \u2212 5)\xB2 = x\xB2 \u2212 10x + 25"
+              }
+            ],
+            example: ["E = (x + 5)\xB2 \u2212 9", "= (x + 5 + 3)(x + 5 \u2212 3)", "= (x + 8)(x + 2)"],
+            traps: [
+              "Un moins devant une parenth\xE8se change TOUS les signes.",
+              "(a + b)\xB2 n\u2019est pas a\xB2 + b\xB2 : il manque 2ab.",
+              "Un exemple ne prouve pas ; un contre-exemple r\xE9fute."
+            ],
+            words: [
+              ["d\xE9velopper", "produit \u2192 somme"],
+              ["factoriser", "somme \u2192 produit"],
+              ["r\xE9duire", "regrouper les termes de m\xEAme sorte"],
+              ["conjecture", "vrai sur des essais, pas encore prouv\xE9"]
+            ]
+          })
+        ]
+      }
+    ]
+  };
+  mount(LESSON);
+})();
+</script>
+</body>
+</html>

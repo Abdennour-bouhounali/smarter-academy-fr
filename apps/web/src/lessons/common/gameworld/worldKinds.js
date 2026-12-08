@@ -1,0 +1,27 @@
+/**
+ * WHAT KIND OF WORLD A LESSON PLAYS IN — answered from its pack's flag (`lessonPackFlags(id).world`), nothing loaded.
+ * Light on purpose: the lesson's home and its address read it before any world arrives.
+ *
+ * A FLAT world (GAME_WORLD.md « The slab yard ») is a board of SVG and DOM, no three.js, with its own map, steps and
+ * fiche: it has NO training space of the kit (« Espace d'entraînement » runs `kit/LessonTools` on a ladder, a trainer
+ * and sittings a flat world's content does not have) and no knowledge sheets of the kit. Names WORLDS, never a lesson.
+ */
+const FLAT_WORLDS = new Set(['slab-yard', 'vault', 'riddle-isle', 'grand-zoom', 'number-gallery', 'tunable-world', 'ligne-express']);
+
+export const isFlatWorld = (worldId) => FLAT_WORLDS.has(worldId);
+
+/** Does this world give the kit's tools opened with no world (`?outil=entrainement`, `?outil=fiche`)? */
+export const worldHasKitTools = (worldId) => Boolean(worldId) && !isFlatWorld(worldId);
+
+/**
+ * Does this LESSON have the kit's « Espace d'entraînement »? Every lesson of a 3D world; a lesson of a flat world when its
+ * pack says so (`lesson.pack.js › training: true` — its world content then carries a ladder, sittings and a journey).
+ * `flags` = `lessonPackFlags(id)`.
+ */
+export const lessonHasTraining = (flags) => worldHasKitTools(flags?.world) || Boolean(flags?.world && flags.training);
+
+/**
+ * Does the lesson have the kit's « Fiche de connaissances »? Every world of the kit whose pack has sheets, and a FLAT
+ * world's lesson once its sheets are written (`pack.knowledge` — owner, 2026-12-01).
+ */
+export const lessonHasSheets = (flags) => Boolean(flags?.world && flags.knowledge);

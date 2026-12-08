@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l1-005",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Somme × différence",
+    "estimatedMinutes": 4,
+    "tags": [
+      "développer",
+      "différence de deux carrés"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Chaque produit, une fois développé et réduit, s’écrit $x^2 − c$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$(x + 5)(x − 5)$ s’écrit $x^2 − c$. Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux parenthèses ont les mêmes termes : une somme et une différence."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les produits croisés s’annulent : il reste $x^2$ et le carré de 5."
+        }
+      ],
+      "feedback": {
+        "correct": "$(x + 5)(x − 5) = x^2 − 25$.",
+        "incorrect": "Fais les quatre produits : les deux du milieu s’annulent."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 5)(x − 5) = x^2 − 5x + 5x − 25$.",
+          "$(x + 5)(x − 5) = x^2 − 25$."
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "$(x + 8)(x − 8)$ s’écrit $x^2 − c$. Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "64",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux parenthèses ont les mêmes termes : une somme et une différence."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les produits croisés s’annulent : il reste $x^2$ et le carré de 8."
+        }
+      ],
+      "feedback": {
+        "correct": "$(x + 8)(x − 8) = x^2 − 64$.",
+        "incorrect": "Fais les quatre produits : les deux du milieu s’annulent."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 8)(x − 8) = x^2 − 8x + 8x − 64$.",
+          "$(x + 8)(x − 8) = x^2 − 64$."
+        ],
+        "result": "64"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "$(x + 11)(x − 11)$ s’écrit $x^2 − c$. Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "121",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux parenthèses ont les mêmes termes : une somme et une différence."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les produits croisés s’annulent : il reste $x^2$ et le carré de 11."
+        }
+      ],
+      "feedback": {
+        "correct": "$(x + 11)(x − 11) = x^2 − 121$.",
+        "incorrect": "Fais les quatre produits : les deux du milieu s’annulent."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 11)(x − 11) = x^2 − 11x + 11x − 121$.",
+          "$(x + 11)(x − 11) = x^2 − 121$."
+        ],
+        "result": "121"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

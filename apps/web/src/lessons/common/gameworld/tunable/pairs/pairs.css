@@ -1,0 +1,349 @@
+/* THE SCENE KIND `pairs` (PairsScene.jsx): a stand of the school fair on the canvas of the kind `meter` (it borrows
+   that kind's shell classes: `.mt-root`, `.mt-canvas`, `.mt-table`, `.mt-bar`, `.mt-num`, `.mt-ask`). The stand is
+   pale; colour belongs to what he counts: the faces of the two experiments, the cells of the table, his ticks. */
+.pa-root {
+  --pa-wall: #f5f3ee;
+  --pa-floor: #e9e4d9;
+  --pa-line: #d6cdbb;
+  --pa-water: #dcedf5;
+  --pa-his: #8a5cf0;
+  --pa-ink: #16203d;
+  --pa-panel: #ffffff;
+  --pa-blank: #f6f2e8;
+}
+.tw-app[data-theme='dark'] .pa-root {
+  --pa-wall: #1a1a1c;
+  --pa-floor: #222125;
+  --pa-line: #4a4650;
+  --pa-water: #24343d;
+  --pa-his: #b596ff;
+  --pa-ink: #f1ede2;
+  --pa-panel: #27262b;
+  --pa-blank: #34323a;
+}
+/* the place is the whole screen: the wall above the scene, the floor under it */
+.tw-app[data-tw-bleed='pairs'] {
+  --tw-wall: #f5f3ee;
+  --tw-floor: #e9e4d9;
+}
+.tw-app[data-tw-bleed='pairs'][data-theme='dark'] {
+  --tw-wall: #1a1a1c;
+  --tw-floor: #222125;
+}
+.pa-wall {
+  fill: var(--pa-wall);
+}
+.pa-floor {
+  fill: var(--pa-floor);
+}
+.pa-skirting,
+.pa-string {
+  fill: none;
+  stroke: var(--pa-line);
+  stroke-width: 2;
+}
+.pa-flag {
+  opacity: 0.55;
+}
+.pa-flag--0 {
+  fill: #f3c9a6;
+}
+.pa-flag--1 {
+  fill: #bcd6f2;
+}
+.pa-flag--2 {
+  fill: #d9c8f2;
+}
+.tw-app[data-theme='dark'] .pa-flag {
+  opacity: 0.3;
+}
+.pa-post,
+.pa-foot {
+  fill: var(--pa-line);
+}
+.pa-leg {
+  fill: none;
+  stroke: var(--pa-line);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.pa-awning {
+  stroke: var(--pa-line);
+  stroke-width: 1.5;
+}
+.pa-awning--0 {
+  fill: #cfe3f1;
+}
+.pa-awning--1 {
+  fill: #fdf9f0;
+}
+.tw-app[data-theme='dark'] .pa-awning--0 {
+  fill: #2a3c49;
+}
+.tw-app[data-theme='dark'] .pa-awning--1 {
+  fill: #2d2a24;
+}
+.pa-pennant {
+  fill: #f3c9a6;
+  stroke: var(--pa-line);
+  stroke-width: 1.5;
+}
+.tw-app[data-theme='dark'] .pa-pennant {
+  fill: #4a3a2c;
+}
+.pa-rod {
+  fill: none;
+  stroke: var(--pa-line);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.pa-line {
+  fill: none;
+  stroke: var(--pa-ink);
+  stroke-width: 1.2;
+  opacity: 0.5;
+}
+.pa-hook {
+  fill: none;
+  stroke: var(--pa-ink);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+/* —— the wheel —— */
+.pa-rim {
+  fill: var(--pa-panel);
+  stroke: var(--pa-ink);
+  stroke-width: 2.5;
+}
+.pa-rimtick {
+  stroke: var(--pa-ink);
+  stroke-width: 2.5;
+}
+.pa-part {
+  stroke: var(--pa-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.pa-fill--0 {
+  fill: #e8695a;
+}
+.pa-fill--1 {
+  fill: #5b98e6;
+}
+.pa-fill--2 {
+  fill: #62bd74;
+}
+.pa-fill--3 {
+  fill: #f4cd55;
+}
+.pa-fill--4 {
+  fill: #9a74f2;
+}
+.pa-fill--5 {
+  fill: #f29aba;
+}
+.pa-fill--6 {
+  fill: var(--pa-blank);
+}
+.pa-fill--7 {
+  fill: #fbe9a8;
+}
+.tw-app[data-theme='dark'] .pa-fill--7 {
+  fill: #6a5a22;
+}
+.pa-star {
+  fill: #d98a12;
+  font-size: 20px;
+}
+.tw-app[data-theme='dark'] .pa-star {
+  fill: #ffd76a;
+}
+.pa-hub {
+  fill: var(--pa-panel);
+  stroke: var(--pa-ink);
+  stroke-width: 3;
+}
+.pa-pointer {
+  fill: var(--pa-ink);
+  stroke: var(--pa-panel);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.pa-check {
+  fill: none;
+  stroke: var(--pa-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 2px var(--pa-panel));
+}
+.pa-mark {
+  fill: var(--pa-panel);
+  stroke: var(--pa-his);
+  stroke-width: 3;
+}
+.pa-mark__text {
+  fill: var(--pa-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+.pa-count {
+  fill: var(--pa-ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+.pa-tag {
+  fill: var(--pa-panel);
+  stroke: var(--pa-his);
+  stroke-width: 2;
+}
+/* —— the board —— */
+.pa-board {
+  fill: var(--pa-panel);
+  stroke: var(--pa-line);
+  stroke-width: 3;
+}
+.pa-board__title {
+  fill: var(--pa-ink);
+  opacity: 0.7;
+  font-size: 14px;
+  font-weight: 800;
+}
+.pa-board__text {
+  fill: var(--pa-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.pa-cell {
+  stroke: var(--pa-ink);
+  stroke-width: 1.5;
+}
+.pa-cell.is-event {
+  fill: #fbe9a8;
+}
+.pa-cell.is-his {
+  fill: color-mix(in srgb, var(--pa-his) 55%, var(--pa-panel));
+}
+.pa-cell.is-empty {
+  fill: none;
+  stroke-dasharray: 4 3;
+  opacity: 0.6;
+}
+.pa-cell.is-over {
+  fill: color-mix(in srgb, var(--pa-his) 55%, var(--pa-panel));
+  stroke-dasharray: 4 3;
+}
+/* a row holds a fraction: taller than the shared row */
+.pa-table .mt-table__row {
+  height: 34px;
+  font-size: 13px;
+}
+.pa-table .mt-table__row.is-off {
+  opacity: 0.7;
+}
+/* —— the two experiments: the first gives the rows, the second the columns —— */
+.pa-root {
+  --pa-second: #2f9aa0;
+}
+.tw-app[data-theme='dark'] .pa-root {
+  --pa-second: #6fd0d6;
+}
+.pa-ring {
+  fill: none;
+  stroke-width: 4;
+}
+.pa-ring--0 {
+  stroke: var(--pa-his);
+}
+.pa-ring--1 {
+  stroke: var(--pa-second);
+}
+.pa-caption {
+  fill: var(--pa-ink);
+  opacity: 0.8;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.pa-die {
+  fill: var(--pa-panel);
+  stroke: var(--pa-ink);
+  stroke-width: 2.5;
+}
+.pa-pip {
+  fill: var(--pa-ink);
+}
+.pa-digit {
+  fill: var(--pa-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+.pa-digit--small {
+  font-size: 13px;
+}
+.pa-token {
+  stroke: var(--pa-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+/* —— the table —— */
+.pa-head {
+  stroke: var(--pa-ink);
+  stroke-width: 1.5;
+}
+.pa-head--row {
+  fill: color-mix(in srgb, var(--pa-his) 20%, var(--pa-panel));
+}
+.pa-head--col {
+  fill: color-mix(in srgb, var(--pa-second) 22%, var(--pa-panel));
+}
+.pa-head.is-empty,
+.pa-box.is-empty {
+  stroke-dasharray: 4 3;
+}
+.pa-box {
+  fill: var(--pa-panel);
+  stroke: var(--pa-ink);
+  stroke-width: 1.2;
+}
+.pa-box.is-empty {
+  fill: var(--pa-blank);
+}
+.pa-box.is-ticked {
+  fill: #fbe9a8;
+}
+.tw-app[data-theme='dark'] .pa-box.is-ticked {
+  fill: #6a5a22;
+}
+.pa-box.is-shade {
+  fill: color-mix(in srgb, var(--pa-ink) 20%, var(--pa-panel));
+}
+.pa-box.is-his {
+  fill: color-mix(in srgb, var(--pa-his) 42%, var(--pa-panel));
+}
+.pa-dim {
+  opacity: 0.4;
+}
+.pa-sum {
+  fill: var(--pa-ink);
+  font-size: 17px;
+  font-weight: 800;
+}
+.pa-rank {
+  fill: var(--pa-his);
+  font-size: 12px;
+  font-weight: 800;
+}
+.pa-tick {
+  fill: none;
+  stroke: var(--pa-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pa-over {
+  fill: color-mix(in srgb, var(--pa-his) 42%, var(--pa-panel));
+  stroke: var(--pa-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}

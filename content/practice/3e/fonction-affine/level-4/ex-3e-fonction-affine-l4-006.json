@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-affine-l4-006",
+  "lessonCode": "fonction-affine",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Compléter un tableau de valeurs",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction affine",
+      "tableau de valeurs",
+      "calcul"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Voici un tableau de valeurs d’une fonction affine $h$. $\\begin{array}{|c|c|c|c|}\\hline x & 3 & 7 & 9 \\\\ \\hline h(x) & 21 & 29 & ? \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient $a$ de $h$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Entre $3$ et $7$, l’image passe de $21$ à $29$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la différence des images par la différence des nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = \\dfrac{29 - 21}{7 - 3} = 2$.",
+        "incorrect": "Compare les deux colonnes connues : de combien change l’image, pour combien de plus ?"
+      },
+      "solution": {
+        "lines": [
+          "$a = \\dfrac{8}{4} = 2$"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel nombre manque dans le tableau ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "33",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De $7$ à $9$, le nombre augmente de $2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute $2$ fois le coefficient à $29$."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(9) = 29 + 2 \\times 2 = 33$.",
+        "incorrect": "Chaque fois que $x$ augmente de 1, l’image augmente du coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$h(9) = 29 + 2 \\times 2$",
+          "$h(9) = 33$"
+        ],
+        "result": "33"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

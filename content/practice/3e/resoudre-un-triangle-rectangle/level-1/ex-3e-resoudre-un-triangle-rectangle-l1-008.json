@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l1-008",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le troisième côté et l’autre angle",
+    "estimatedMinutes": 4,
+    "tags": [
+      "Pythagore",
+      "angles aigus",
+      "résoudre"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $JKL$ est rectangle en $K$, avec $JL = 25$ cm et $JK = 7$ cm. L’angle $\\widehat{KLJ}$ mesure environ $16^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $KL$, en centimètres.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche un côté de l’angle droit : son carré est une différence de carrés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire du carré de l’hypoténuse le carré du côté connu, puis prends la racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "$KL^2 = 25^2 - 7^2 = 576$, donc $KL = \\sqrt{576} = 24$ cm.",
+        "incorrect": "Pour un côté de l’angle droit, on soustrait : l’hypoténuse reste le plus long côté."
+      },
+      "solution": {
+        "lines": [
+          "$KL^2 = 25^2 - 7^2 = 576$",
+          "$KL = 24$ cm"
+        ],
+        "result": "24 cm"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien mesure environ l’angle $\\widehat{KJL}$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "74",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans un triangle rectangle, les deux angles aigus font $90^\\circ$ à eux deux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire de $90^\\circ$ la mesure de l’angle aigu donné dans l’énoncé."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\widehat{KJL} \\approx 90^\\circ - 16^\\circ = 74^\\circ$.",
+        "incorrect": "Aucune calculatrice ici : l’angle droit prend $90^\\circ$, les deux angles aigus se partagent le reste."
+      },
+      "solution": {
+        "lines": [
+          "$\\widehat{KJL} \\approx 90^\\circ - 16^\\circ$",
+          "$\\widehat{KJL} \\approx 74^\\circ$"
+        ],
+        "result": "$74^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

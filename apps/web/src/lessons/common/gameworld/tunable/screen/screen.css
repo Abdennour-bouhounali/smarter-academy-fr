@@ -1,0 +1,354 @@
+/* THE SCENE KIND `screen` (ScreenScene.jsx): the projection room of a film club on the canvas of the kind `meter` (it
+   borrows that kind's shell classes: `.mt-root`, `.mt-canvas`, `.mt-table`, `.mt-bar`, `.mt-num`, `.mt-ask`). The room
+   is pale; colour belongs to what he reads and handles: the image, the console, the curtains he moves. */
+.sn-root {
+  --sn-wall: #f3f1f7;
+  --sn-floor: #e6e1ea;
+  --sn-line: #cfcadb;
+  --sn-frame: #d9d4e4;
+  --sn-back: #e9e6f0;
+  --sn-curtain: #c9b8dd;
+  --sn-fold: #b3a0cd;
+  --sn-canvas: #ffffff;
+  --sn-sky: #dcebfb;
+  --sn-sun: #f2c14e;
+  --sn-hill: #3b6fd4;
+  --sn-panel: #ffffff;
+}
+.tw-app[data-theme='dark'] .sn-root {
+  --sn-wall: #191726;
+  --sn-floor: #211e2e;
+  --sn-line: #3d3856;
+  --sn-frame: #33304a;
+  --sn-back: #12111c;
+  --sn-curtain: #4a3d6b;
+  --sn-fold: #5e4f86;
+  --sn-canvas: #2b2940;
+  --sn-sky: #24365c;
+  --sn-sun: #d8a93c;
+  --sn-hill: #7ea2ee;
+  --sn-panel: #232136;
+}
+/* the place is the whole screen: the wall above the scene, the floor under it */
+.tw-app[data-tw-bleed='screen'] {
+  --tw-wall: #f3f1f7;
+  --tw-floor: #e6e1ea;
+}
+.tw-app[data-tw-bleed='screen'][data-theme='dark'] {
+  --tw-wall: #191726;
+  --tw-floor: #211e2e;
+}
+.sn-wall {
+  fill: var(--sn-wall);
+}
+.sn-floor {
+  fill: var(--sn-floor);
+}
+.sn-skirting {
+  fill: none;
+  stroke: var(--sn-line);
+  stroke-width: 3;
+}
+.sn-lamp {
+  fill: var(--sn-frame);
+  stroke: var(--sn-line);
+  stroke-width: 2;
+}
+.sn-seat {
+  fill: var(--sn-frame);
+  stroke: var(--sn-line);
+  stroke-width: 2;
+}
+.sn-frame {
+  fill: var(--sn-frame);
+  stroke: var(--sn-line);
+  stroke-width: 2.5;
+}
+.sn-back {
+  fill: var(--sn-back);
+}
+.sn-canvas {
+  fill: var(--sn-canvas);
+  stroke: var(--sn-line);
+  stroke-width: 2;
+}
+.sn-canvas.is-lit {
+  fill: var(--sn-sky);
+  stroke: var(--sn-hill);
+  stroke-width: 3;
+}
+.sn-pic__sun {
+  fill: var(--sn-sun);
+}
+.sn-pic__hill {
+  fill: var(--sn-hill);
+}
+.sn-curtain {
+  fill: var(--sn-curtain);
+}
+.sn-fold {
+  fill: none;
+  stroke: var(--sn-fold);
+  stroke-width: 2;
+}
+.sn-roller {
+  fill: var(--sn-frame);
+  stroke: var(--sn-line);
+  stroke-width: 2;
+}
+.sn-root .sn-out {
+  font-size: 22px;
+  font-weight: 800;
+  fill: var(--tw-ink, #16203d);
+  opacity: 0.7;
+}
+.sn-ruler path {
+  fill: none;
+  stroke: var(--tw-ink, #16203d);
+  stroke-width: 2;
+  opacity: 0.55;
+}
+.sn-root .sn-ruler text {
+  font-size: 16px;
+  font-weight: 800;
+  fill: var(--tw-ink, #16203d);
+}
+/* the console: what each motor reads */
+.sn-console {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--sn-panel);
+  border: 2px solid var(--sn-line);
+  color: var(--tw-ink, #16203d);
+  transition: opacity 0.3s;
+}
+.sn-console__line,
+.sn-console__card {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.sn-console small {
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.7;
+}
+.sn-console b {
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sn-console__card {
+  padding-bottom: 6px;
+  border-bottom: 2px dashed var(--sn-line);
+}
+.sn-console__area {
+  padding-top: 6px;
+  border-top: 2px solid var(--sn-line);
+}
+.sn-console__area b {
+  font-size: 24px;
+  color: var(--sn-hill);
+}
+.sn-console__area.is-out b {
+  color: var(--mt-green);
+}
+.sn-console__found {
+  display: flex;
+  gap: 6px;
+}
+.sn-console__found span {
+  flex: 1;
+  text-align: center;
+  padding: 3px 0;
+  border-radius: 8px;
+  border: 2px dashed var(--sn-line);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sn-console__found span.is-on {
+  border-style: solid;
+  border-color: var(--mt-green);
+  color: var(--mt-green);
+}
+.sn-table .mt-table__head {
+  font-size: 12px;
+}
+.sn-table .mt-table__row.is-off {
+  background: color-mix(in srgb, var(--pc-his, #8a5cf0) 22%, var(--tw-panel));
+}
+/* a `plates` goal: the motors' plate HOLDERS on the console (empty: dashed), the RACK of shapes on the bar; his hand
+   carries a shape onto a holder, the ☐ of a plate is a field he types (`.mt-num`, its caret) */
+.sn-holder {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 2px dashed var(--sn-line);
+  background: var(--tw-tint, #f1f3f9);
+  font-size: 19px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+}
+.sn-holder i {
+  font-size: 13px;
+  font-weight: 700;
+  font-style: normal;
+  opacity: 0.65;
+}
+.sn-holder.is-full {
+  border-style: solid;
+  border-color: var(--sn-hill);
+  background: color-mix(in srgb, var(--tw-gold, #e0a526) 22%, var(--sn-panel));
+  cursor: grab;
+}
+.sn-holder.is-target {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tw-gold, #e0a526) 55%, transparent);
+}
+.sn-holder.is-focus {
+  border-color: var(--tw-gold, #e0a526);
+}
+.sn-holder .mt-num b {
+  min-width: 34px;
+  text-align: center;
+}
+.sn-shape {
+  min-width: 52px;
+}
+/* an `isolate` goal: THE WALL OF PHOTOS where the console stands — k identical square photos and the title strip,
+   pale until his photos cover them; the area of one photo is typed ON the photo he tapped (`.mt-num`, its caret) */
+.sn-photos {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px 10px;
+  border-radius: 12px;
+  background: var(--sn-panel);
+  border: 2px solid var(--sn-line);
+  color: var(--tw-ink, #16203d);
+  transition: opacity 0.3s;
+}
+.sn-photos small {
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.7;
+}
+.sn-photos__board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 6px;
+  border-radius: 10px;
+  background: var(--sn-back);
+}
+.sn-photos__row {
+  display: flex;
+  gap: 10px;
+}
+.sn-photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 0 4px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 2px solid var(--sn-line);
+  background: var(--sn-canvas);
+  color: var(--tw-ink, #16203d);
+  font: inherit;
+  cursor: text;
+  overflow: hidden;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.sn-photo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+}
+.sn-photo.is-lit {
+  background: var(--sn-sky);
+  border-color: var(--sn-hill);
+}
+.sn-photo.is-lit svg {
+  opacity: 0.8;
+}
+.sn-photo.is-focus {
+  border-color: var(--tw-gold, #e0a526);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tw-gold, #e0a526) 45%, transparent);
+}
+.sn-photo .mt-num {
+  position: relative;
+  font-size: 17px;
+}
+.sn-photo .mt-num b {
+  min-width: 30px;
+  padding: 0 3px;
+  background: var(--sn-panel);
+}
+.sn-photo i {
+  position: relative;
+  font-size: 12px;
+  font-weight: 800;
+  font-style: normal;
+}
+.sn-strip {
+  align-self: stretch;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 2px dashed var(--sn-line);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  opacity: 0.8;
+}
+.sn-strip.is-lit {
+  border-style: solid;
+  border-color: var(--sn-hill);
+  background: color-mix(in srgb, var(--sn-sky) 70%, var(--sn-panel));
+  opacity: 1;
+}
+.sn-photos__sum {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+.sn-photos__sum b {
+  font-size: 19px;
+  font-weight: 800;
+}
+.sn-photos__sum i {
+  margin-left: -8px;
+  font-size: 19px;
+  font-weight: 800;
+  font-style: normal;
+}
+.sn-photos__mine {
+  padding-top: 6px;
+  border-top: 2px solid var(--sn-line);
+}
+.sn-photos__mine b {
+  color: var(--sn-hill);
+}
+.sn-photos.is-ok .sn-photos__mine b {
+  color: var(--mt-green);
+}

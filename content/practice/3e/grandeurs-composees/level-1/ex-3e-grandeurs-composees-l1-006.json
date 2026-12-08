@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-grandeurs-composees-l1-006",
+  "lessonCode": "grandeurs-composees",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un débit, une masse volumique",
+    "estimatedMinutes": 3,
+    "tags": [
+      "débit",
+      "masse volumique",
+      "quotient",
+      "unité composée"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une source donne $900$ L en $3$ h."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec ces deux mesures, dans quelle unité exprime-t-on le débit ? Écris $1$ pour « h/L », $2$ pour « L·h », $3$ pour « L/h ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité d’une grandeur composée se construit comme son calcul : repère la mesure que l’on divise par l’autre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le volume écoulé est en L, la durée en h : on divise le volume écoulé par la durée."
+        }
+      ],
+      "feedback": {
+        "correct": "Des L divisés par des h : le débit s’exprime en L/h.",
+        "incorrect": "L’unité suit le calcul : d’abord celle de la mesure que l’on divise, puis la barre, qui se lit « par », puis celle de la mesure qui divise."
+      },
+      "solution": {
+        "lines": [
+          "le débit : des L divisés par des h, des L/h"
+        ],
+        "result": "3 (L/h)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le débit.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "300",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le débit est un quotient : le volume écoulé divisé par la durée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $900$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$900 \\div 3 = 300$ : $300$ L pour chaque heure.",
+        "incorrect": "Vérifie le sens de la division, puis le calcul posé : le résultat dit ce qui correspond à une seule unité."
+      },
+      "solution": {
+        "lines": [
+          "$900 \\div 3 = 300$ L/h"
+        ],
+        "result": "$300$ L/h"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

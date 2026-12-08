@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-grandeurs-composees-l5-002",
+  "lessonCode": "grandeurs-composees",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le compteur d’eau",
+    "estimatedMinutes": 8,
+    "tags": [
+      "débit",
+      "durée",
+      "unités",
+      "cohérence",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Avant l’arrosage du potager, un compteur d’eau indique $1\\,250$ L. Après $12$ min d’arrosage, il indique $1\\,430$ L."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule le débit de l’eau, en L/min.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le débit est le volume écoulé divisé par la durée : quel volume a traversé le compteur ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le volume écoulé : $1\\,430 - 1\\,250 = 180$ L, en $12$ min."
+        }
+      ],
+      "feedback": {
+        "correct": "$180 \\div 12 = 15$ L/min.",
+        "incorrect": "Le compteur ne part pas de zéro : le volume écoulé est la différence des deux relevés."
+      },
+      "solution": {
+        "lines": [
+          "$1\\,430 - 1\\,250 = 180$ L",
+          "$180 \\div 12 = 15$ L/min"
+        ],
+        "result": "$15$ L/min"
+      },
+      "timeSeconds": 100
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "À ce débit, combien de minutes faut-il pour verser $300$ L ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le débit dit combien de litres passent à chaque minute."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le volume à verser par le débit."
+        }
+      ],
+      "feedback": {
+        "correct": "$300 \\div 15 = 20$ min.",
+        "incorrect": "Une durée : le volume divisé par le débit. Le résultat doit être en minutes."
+      },
+      "solution": {
+        "lines": [
+          "$300 \\div 15 = 20$ min"
+        ],
+        "result": "$20$ min"
+      },
+      "timeSeconds": 80
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Pour cette durée, Tom propose de multiplier le volume à verser, en L, par le débit, en L/min. Quelle serait l’unité de son résultat ? Écris $1$ pour « L/min », $2$ pour « L²/min », $3$ pour « min ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Écris les unités des deux nombres que Tom multiplie : quelque chose se simplifie-t-il ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Des litres multipliés par des litres par minute : les litres sont deux fois au numérateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\text{L} \\times \\dfrac{\\text{L}}{\\text{min}} = \\dfrac{\\text{L}^2}{\\text{min}}$ : ce n’est pas une durée, le calcul de Tom est incohérent.",
+        "incorrect": "Une unité se simplifie seulement si elle est présente au numérateur et au dénominateur."
+      },
+      "solution": {
+        "lines": [
+          "$\\text{L} \\times \\dfrac{\\text{L}}{\\text{min}} = \\dfrac{\\text{L}^2}{\\text{min}}$"
+        ],
+        "result": "2 (L²/min)"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

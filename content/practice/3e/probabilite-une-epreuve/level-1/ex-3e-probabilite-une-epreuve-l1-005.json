@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l1-005",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lister les issues",
+    "estimatedMinutes": 3,
+    "tags": [
+      "issue",
+      "événement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On choisit au hasard un jour de la semaine."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien d’issues cette expérience a-t-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une issue est un résultat possible de l’expérience."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Liste tous les résultats possibles, sans en oublier, puis compte-les."
+        }
+      ],
+      "feedback": {
+        "correct": "L’expérience a $7$ résultats possibles : $7$ issues.",
+        "incorrect": "Une seule issue se réalise, mais toutes les issues possibles se comptent."
+      },
+      "solution": {
+        "lines": [
+          "$7$ issues"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’issues réalisent l’événement « choisir un jour dont le nom commence par la lettre M » ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un événement est réalisé par certaines issues seulement."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Passe les issues en revue une à une et garde celles qui conviennent."
+        }
+      ],
+      "feedback": {
+        "correct": "Les issues qui conviennent : mardi, mercredi.",
+        "incorrect": "Vérifie chaque issue : certaines ne réalisent pas l’événement."
+      },
+      "solution": {
+        "lines": [
+          "mardi, mercredi",
+          "$2$ issues"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

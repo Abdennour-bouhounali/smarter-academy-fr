@@ -1,0 +1,676 @@
+/* « L’atelier des triangles semblables » (SimilarAtelier.jsx), inside the lab's kit (labKit.css, its --lk-* colours).
+   The decor is pale; colour belongs to what he handles: ABC is the brand blue, the other triangle blue on a gold tint,
+   the angles wear one colour each (the same colour means the same angle). Every board keeps the aspect ratio of its
+   SVG, so its KaTeX labels (placed in %) sit exactly on the drawing. Nothing under 12 px. */
+
+.sa-pic {
+  display: block;
+  flex: none;
+}
+
+/* —— the tabs row —— */
+.sa-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sa-tabs .lk-tab {
+  padding: 5px 10px;
+}
+.sa-formula {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* —— a view —— */
+.sa-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sa-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sa-board {
+  position: relative;
+  width: 100%;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 140px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle, #dbe2f3 1px, transparent 1.4px) 0 0 / 22px 22px,
+    var(--lk-tint);
+  overflow: hidden;
+  transition: box-shadow 0.25s;
+}
+.sa-board.is-covered {
+  box-shadow: inset 0 0 0 3px var(--lk-ok);
+}
+.sa-svg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sa-svg polygon,
+.sa-svg path,
+.sa-svg line,
+.sa-svg circle {
+  vector-effect: non-scaling-stroke;
+}
+.sa-board__cap {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+  pointer-events: none;
+}
+.sa-board__done {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e7f7ee;
+  color: #1d7a49;
+  font-size: 13px;
+  font-weight: 800;
+  animation: sa-pop 0.3s ease-out;
+}
+.sa-board__go {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+}
+.sa-board__go .lk-go {
+  height: 32px;
+  font-size: 13px;
+}
+
+/* —— the triangles —— */
+.sa-tri__face {
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: fill 0.25s;
+}
+.sa-tri--a .sa-tri__face {
+  fill: #3b6fd41f;
+  stroke: var(--lk-x);
+}
+.sa-tri--b .sa-tri__face {
+  fill: #f2b84b40;
+  stroke: var(--lk-x2);
+}
+.sa-tri.is-covering .sa-tri__face {
+  fill: #2fae6b40;
+  stroke: var(--lk-ok);
+}
+.sa-tri__arc {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sa-tri__lit {
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.85;
+  animation: sa-tile 0.3s ease-out;
+}
+.sa-grab {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.sa-grab.is-held {
+  cursor: grabbing;
+}
+.sa-grab:focus-visible .sa-tri__face {
+  stroke-dasharray: 7 4;
+}
+.sa-target {
+  fill: none;
+  stroke: var(--lk-x);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.sa-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.sa-handle circle {
+  fill: #fff;
+  stroke-width: 3;
+}
+.sa-handle--turn circle {
+  stroke: var(--lk-teal);
+}
+.sa-handle--size circle {
+  stroke: var(--lk-back);
+}
+.sa-handle text {
+  font-size: 16px;
+  font-weight: 800;
+  pointer-events: none;
+}
+.sa-handle--turn text {
+  fill: var(--lk-teal);
+}
+.sa-handle--size text {
+  fill: var(--lk-back);
+}
+
+/* the labels over a board (KaTeX) */
+.sa-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1;
+}
+.sa-label.is-vertex {
+  font-size: 17px;
+  font-weight: 700;
+}
+.sa-label.is-side {
+  font-size: 13px;
+  padding: 1px 3px;
+  border-radius: 5px;
+  background: #ffffffcc;
+}
+.sa-label.is-a {
+  color: var(--lk-x2);
+}
+.sa-label.is-b {
+  color: #6b4f12;
+}
+
+/* —— the pad of « Superposer » —— */
+.sa-pad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sa-pad__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+}
+.sa-pad__group button {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--lk-x);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--lk-x2);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.sa-pad__group button:hover {
+  background: var(--lk-cell);
+}
+.sa-pad__group button.is-on {
+  background: var(--lk-x);
+  color: #fff;
+}
+.sa-pad__val {
+  min-width: 42px;
+  text-align: center;
+  font-size: 15px;
+}
+.sa-pad__val.is-wide {
+  min-width: 58px;
+}
+.sa-pad .lk-go {
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* —— the bars —— */
+.sa-bars {
+  display: grid;
+  gap: 2px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--lk-line);
+  background: #fff;
+}
+.sa-bar {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+.sa-bar--head {
+  min-height: 16px;
+}
+.sa-bar__tex {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sa-bar__track {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--lk-cell);
+}
+.sa-bar__track.is-head {
+  height: 16px;
+  background: none;
+}
+.sa-bar__track em {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--lk-soft);
+  white-space: nowrap;
+}
+.sa-bar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #8fb0ee, var(--lk-x));
+  transition: width 0.28s ease-out;
+}
+.sa-bar.is-hit .sa-bar__fill {
+  background: linear-gradient(90deg, #7fd4a5, var(--lk-ok));
+}
+.sa-bar__mark {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 0;
+  border-left: 2px dashed var(--lk-ink);
+}
+.sa-bar__val {
+  font-size: 15px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* —— « Agrandir » —— */
+.sa-tile {
+  fill: #c9d9fb;
+  stroke: #8d6a22;
+  stroke-width: 1.5;
+  animation: sa-tile 0.35s ease-out backwards;
+}
+.sa-tile.is-up {
+  fill: #f7cf78;
+}
+.sa-scale-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 8px;
+}
+.sa-scale-side {
+  flex: none;
+  width: 118px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.sa-scale-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  font-size: 15px;
+}
+.sa-scale-fact small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.sa-origin {
+  fill: none;
+  stroke: var(--lk-x);
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+}
+.sa-count {
+  display: grid;
+  justify-items: center;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--lk-gold);
+  box-shadow: 0 4px 10px #8d6a2222;
+}
+.sa-count b {
+  font-size: 24px;
+}
+.sa-count small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.sa-view--scale .lk-chip {
+  font-size: 14px;
+  padding: 5px 10px;
+}
+
+/* —— « Homologues » —— */
+.sa-sep {
+  stroke: var(--lk-line);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+}
+.sa-link {
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+  opacity: 0.7;
+}
+.sa-band {
+  stroke: var(--lk-ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+.sa-vtx {
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.sa-vtx circle {
+  fill: #ffffff01;
+  stroke: transparent;
+  stroke-width: 3;
+}
+.sa-vtx:hover circle,
+.sa-vtx:focus-visible circle {
+  stroke: var(--lk-soft);
+}
+.sa-vtx.is-on circle {
+  stroke: var(--lk-gold);
+  fill: #f2b84b33;
+}
+.sa-angles {
+  display: flex;
+  justify-content: space-around;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sa-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 3px;
+  font-size: 14px;
+}
+.sa-table th {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--lk-soft);
+  text-align: center;
+}
+.sa-table td {
+  height: 40px;
+  padding: 0 8px;
+  text-align: center;
+  background: var(--lk-tint);
+  border-top: 2px solid var(--sa-ink, var(--lk-line));
+  border-bottom: 2px solid var(--sa-ink, var(--lk-line));
+  animation: sa-tile 0.3s ease-out;
+}
+.sa-table td:first-child {
+  border-left: 2px solid var(--sa-ink, var(--lk-line));
+  border-radius: 10px 0 0 10px;
+}
+.sa-table td:last-child {
+  border-right: 2px solid var(--sa-ink, var(--lk-line));
+  border-radius: 0 10px 10px 0;
+}
+.sa-table tr.is-empty td {
+  color: var(--lk-soft);
+  font-size: 13px;
+  border-style: dashed;
+  border-radius: 10px;
+}
+.sa-view--pair .lk-go,
+.sa-view--two .lk-go {
+  min-width: 0;
+}
+
+/* —— « Deux angles » —— */
+.sa-ghost {
+  fill: #e0763a22;
+  stroke: var(--lk-back);
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+  animation: sa-tile 0.3s ease-out;
+}
+.sa-ghost.is-covering {
+  fill: #2fae6b33;
+  stroke: var(--lk-ok);
+}
+.sa-two-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sa-two-controls > div {
+  display: flex;
+  gap: 4px;
+}
+.sa-two-controls .lk-stepper__row button,
+.sa-free .lk-stepper__row button,
+.sa-bench .lk-stepper__row button,
+.sa-list .lk-stepper__row button {
+  width: 30px;
+  height: 32px;
+  font-size: 18px;
+}
+.sa-two-controls .lk-stepper__row output,
+.sa-free .lk-stepper__row output {
+  min-width: 38px;
+  font-size: 16px;
+}
+.sa-two-controls .lk-stepper__row,
+.sa-free .lk-stepper__row,
+.sa-list .lk-stepper__row,
+.sa-bench .lk-stepper__row {
+  gap: 3px;
+}
+
+/* —— « Détective » —— */
+.sa-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--lk-line);
+}
+.sa-list--a {
+  background: #eef3ff;
+}
+.sa-list--b {
+  background: #fff8e6;
+}
+.sa-list__head {
+  width: 54px;
+  display: grid;
+  line-height: 1.2;
+}
+.sa-list__head b {
+  font-size: 15px;
+}
+.sa-list__head small {
+  font-size: 12px;
+  color: var(--lk-soft);
+}
+.sa-list .lk-stepper__row output {
+  min-width: 64px;
+  font-size: 16px;
+}
+.sa-thumb {
+  flex: none;
+  margin-left: auto;
+}
+.sa-thumb .sa-tri__face {
+  stroke-width: 2.5;
+}
+.sa-thumb.is-open path {
+  fill: none;
+  stroke: var(--lk-red);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 6 4;
+}
+.sa-pairs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 78px;
+}
+.sa-pairs__cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  animation: sa-drop 0.3s ease-out backwards;
+  animation-delay: calc(var(--i) * 70ms);
+}
+.sa-pairs__eq {
+  font-size: 22px;
+  color: var(--lk-back);
+}
+.sa-pairs__eq.is-eq {
+  color: var(--lk-ok);
+}
+.sa-pairs__frac {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 70px;
+}
+.sa-pairs__frac > span {
+  padding: 2px 10px;
+  border-radius: 9px;
+  font-size: 17px;
+}
+.sa-pairs__frac .is-b {
+  background: #fff1c9;
+  border: 2px solid var(--lk-gold);
+}
+.sa-pairs__frac .is-a {
+  background: #eaf0ff;
+  border: 2px solid var(--lk-x);
+}
+.sa-pairs__frac i {
+  width: 100%;
+  height: 2px;
+  background: var(--lk-ink);
+}
+.sa-pairs__note {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--lk-soft);
+}
+
+/* —— the side —— */
+.sa-twin {
+  display: grid;
+  gap: 4px;
+}
+.sa-twin small {
+  font-size: 12px;
+  color: var(--lk-soft);
+  padding: 0 4px;
+}
+.sa-twin .lk-chip {
+  font-size: 13px;
+  padding: 4px 10px;
+}
+.sa-words p,
+.sa-bench p,
+.sa-free p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sa-words p:last-child,
+.sa-bench p:last-child {
+  margin-bottom: 0;
+}
+.sa-free__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+}
+.sa-bench__head {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.sa-bench .lk-stepper__label {
+  font-size: 12px;
+}
+.sa-bench .lk-stepper__row output {
+  min-width: 44px;
+  font-size: 16px;
+}
+
+@keyframes sa-pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0.3;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes sa-tile {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sa-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

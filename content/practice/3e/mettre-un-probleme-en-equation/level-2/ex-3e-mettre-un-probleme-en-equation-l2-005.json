@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l2-005",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux opérations",
+    "estimatedMinutes": 5,
+    "tags": [
+      "résoudre",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $4x + 11 = 3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On retire 11 aux deux membres. L’équation devient $4x = k$. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-8",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La même opération se fait sur le membre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 − 11$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x = −8$.",
+        "incorrect": "Ce que tu fais à gauche, fais-le aussi à droite."
+      },
+      "solution": {
+        "lines": [
+          "$4x + 11 − 11 = 3 − 11$.",
+          "$4x = −8$."
+        ],
+        "result": "−8"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de l’équation ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à diviser les deux membres par 4."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $−8 \\div 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = −2$ : on vérifie, $4 \\times (−2) + 11 = 3$.",
+        "incorrect": "Divise les deux membres par le nombre qui multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x = −8 \\div 4 = −2$."
+        ],
+        "result": "−2"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

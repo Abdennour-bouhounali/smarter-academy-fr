@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l2-004",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une machine qui soustrait",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "antécédent",
+      "équation du premier degré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $f : x \\mapsto 6x − 5$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On cherche l’antécédent de $43$ par $f$ : on résout $6x − 5 = 43$. Combien vaut $6x$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "48",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La machine multiplie par $6$, puis soustrait $5$ : c’est cette dernière étape qu’on défait d’abord."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "On ajoute $5$ aux deux membres."
+        }
+      ],
+      "feedback": {
+        "correct": "$6x = 43 + 5 = 48$.",
+        "incorrect": "Défais la dernière étape de la machine, et elle seule."
+      },
+      "solution": {
+        "lines": [
+          "$6x − 5 = 43$",
+          "$6x = 48$"
+        ],
+        "result": "48"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’antécédent de $43$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à défaire la multiplication par $6$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $48$ par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 48 \\div 6 = 8$, et $f(8) = 43$.",
+        "incorrect": "Vérifie en calculant l’image de ta réponse : elle doit redonner le nombre de départ."
+      },
+      "solution": {
+        "lines": [
+          "$6x = 48$",
+          "$x = 8$",
+          "Vérification : $6 \\times 8 - 5 = 43$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l3-008",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "La longueur cherchée est en bas",
+    "estimatedMinutes": 5,
+    "tags": [
+      "sinus",
+      "tangente",
+      "longueur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un sentier rectiligne monte de $150$ m entre le parking et le refuge, avec un angle de $14^\\circ$ par rapport au sol horizontal."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur du sentier, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "620",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $14^\\circ$, la hauteur est le côté opposé et la longueur du sentier est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés : la longueur cherchée est en bas du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 14^\\circ = \\dfrac{150}{L}$, donc $L = 150 \\div \\sin 14^\\circ \\approx 620$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 14^\\circ = \\dfrac{150}{L}$",
+          "$L = 150 \\div \\sin 14^\\circ \\approx 620$ m"
+        ],
+        "result": "620 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la distance horizontale parcourue, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "601.6",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $14^\\circ$, la hauteur est le côté opposé et la distance horizontale parcourue est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés : la longueur cherchée est en bas du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 14^\\circ = \\dfrac{150}{d}$, donc $d = 150 \\div \\tan 14^\\circ \\approx 601{,}6$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 14^\\circ = \\dfrac{150}{d}$",
+          "$d = 150 \\div \\tan 14^\\circ \\approx 601{,}6$ m"
+        ],
+        "result": "601{,}6 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

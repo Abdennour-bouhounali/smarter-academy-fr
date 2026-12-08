@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l5-010",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux choix au hasard",
+    "estimatedMinutes": 7,
+    "tags": [
+      "tableau à double entrée",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Sans regarder, Yanis prend un maillot parmi $4$, dont $1$ jaune, puis un short parmi $5$, dont $2$ jaunes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de choix différents Yanis peut-il obtenir en tout ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un choix est une case du tableau à double entrée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une ligne par premier objet, une colonne par second objet : multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$4$ lignes de $5$ cases : $4 \\times 5 = 20$ choix.",
+        "incorrect": "Les deux nombres d’objets ne s’ajoutent pas : chaque premier objet va avec chacun des seconds."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 5 = 20$"
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité que les deux objets pris soient jaunes ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/10",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les cases qui conviennent croisent les lignes et les colonnes de cette couleur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie le nombre de premiers objets de cette couleur par le nombre de seconds objets de cette couleur, puis divise par le nombre de cases."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{2}{20} = \\dfrac{1}{10}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "cases favorables : $1 \\times 2 = 2$ ; cases en tout : $20$",
+          "$p = \\dfrac{2}{20} = \\dfrac{1}{10}$"
+        ],
+        "result": "1/10"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

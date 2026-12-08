@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l4-001",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux abonnements",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction",
+      "comparer",
+      "équation",
+      "affine"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Deux opérateurs louent des vélos. Le premier demande $f(x) = 5x + 6$ euros pour $x$ heures ; le second, $g(x) = 2x + 30$ euros."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour combien de heures paie-t-on le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $5x + 6 = 2x + 30$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $2x$, puis $6$, aux deux membres."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 24$, donc $x = 8$.",
+        "incorrect": "La même opération sur les deux membres, à chaque ligne."
+      },
+      "solution": {
+        "lines": [
+          "$5x + 6 = 2x + 30$",
+          "$3x = 24$",
+          "$x = 8$"
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien coûte le second pour $12$ heures ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Au-delà de $8$ heures, le second est le moins cher : sa droite est en dessous."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(12)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(12) = 2 \\times 12 + 30 = 54$, contre $66$ pour le premier.",
+        "incorrect": "Remplace $x$ dans la formule du second."
+      },
+      "solution": {
+        "lines": [
+          "$g(12) = 54$",
+          "$f(12) = 66$"
+        ],
+        "result": "54"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

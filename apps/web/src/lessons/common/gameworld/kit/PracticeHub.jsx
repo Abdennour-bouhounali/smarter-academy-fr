@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { X, Star, Lock, Play, Lightbulb, Truck, Zap, BookOpen, FileText } from 'lucide-react';
+import MathText from '../../components/MathText';
 import Fit, { cardRoom } from './Fit';
 import { useLesson } from './LessonContext';
 import { SUMMARY } from './ladder';
@@ -25,7 +26,7 @@ function nudgeNodes(map) {
  * its levels. The panel beside it reminds the rule and lists the levels, easiest first.
  */
 export default function PracticeHub({ s, game, sel: selFrom, space0 }) {
-  const { ladder, rules, text, practiceMap } = useLesson();
+  const { ladder, rules, text, practiceMap, knowledge } = useLesson();
   const nodeMeta = (id) => (id === SUMMARY ? text.summary : rules[id]);
   // « no rule is told »: a key's name (its tablet's title) and its levels' names appear only once he holds the key
   const nameOf = (id, isOpen) => (isOpen || id === SUMMARY ? nodeMeta(id).title : KT.hidden);
@@ -107,9 +108,12 @@ export default function PracticeHub({ s, game, sel: selFrom, space0 }) {
                 <i style={{ width: `${(total / ladder.MAX_PRACTICE_STARS) * 100}%` }} />
               </span>
             </div>
-            <button type="button" className="di-btn di-btn--map" onClick={() => game.openKnow()} data-di-hub-know>
-              <BookOpen size={17} /> {TX.hub.toKnow}
-            </button>
+            {/* a lesson whose knowledge sheets are not written yet has no door to them (a flat world's first lessons) */}
+            {knowledge && (
+              <button type="button" className="di-btn di-btn--map" onClick={() => game.openKnow()} data-di-hub-know>
+                <BookOpen size={17} /> {TX.hub.toKnow}
+              </button>
+            )}
             <button
               type="button"
               className="di-icon"
@@ -198,7 +202,9 @@ export default function PracticeHub({ s, game, sel: selFrom, space0 }) {
                 {open && node.id !== SUMMARY && (
                   <div className="di-map__rule">
                     <M>{meta.math[0]}</M>
-                    <p>{meta.notes[0]}</p>
+                    <p>
+                      <MathText>{meta.notes[0] ?? ''}</MathText>
+                    </p>
                     <button type="button" className="di-link" onClick={() => game.showRule(node.id, { sel, space })}>
                       <Lightbulb size={15} /> {KT.map.rule}
                     </button>

@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l3-003",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux dépenses",
+    "estimatedMinutes": 7,
+    "tags": [
+      "problème",
+      "fraction",
+      "reste"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Inaya a économisé 96 €. Avec $\\dfrac{3}{8}$ de cette somme, on achète un jeu ; puis, avec $\\dfrac{1}{3}$ de ce qui reste, un casque."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le prix du jeu, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le jeu coûte une fraction de la somme de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les $\\dfrac{3}{8}$ de 96."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{8} \\times 96 = 36$ €.",
+        "incorrect": "Divise la somme par le dénominateur, puis multiplie par le numérateur."
+      },
+      "solution": {
+        "lines": [
+          "$96 \\div 8 = 12$, puis $3 \\times 12 = 36$."
+        ],
+        "result": "36"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le prix du casque, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le casque coûte une fraction de CE QUI RESTE après le jeu."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord ce qui reste, puis prends-en les $\\dfrac{1}{3}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il restait 60 € : $\\dfrac{1}{3} \\times 60 = 20$ €.",
+        "incorrect": "La seconde fraction ne porte pas sur la somme de départ."
+      },
+      "solution": {
+        "lines": [
+          "Reste après le jeu : $96 - 36 = 60$ €.",
+          "$\\dfrac{1}{3} \\times 60 = 20$ €."
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien d’euros reste-t-il après les deux achats ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Retire les deux achats de la somme de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pars de ce qui restait après le jeu, et retire le prix du casque."
+        }
+      ],
+      "feedback": {
+        "correct": "$60 - 20 = 40$ €.",
+        "incorrect": "Calcule ce qui reste après chaque achat, l’un après l’autre."
+      },
+      "solution": {
+        "lines": [
+          "$60 - 20 = 40$."
+        ],
+        "result": "40"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

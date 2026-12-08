@@ -114,6 +114,8 @@ const startIn = (text) => {
 export default {
   id: 'multiples-et-diviseurs-communs',
   uid: 9340,
+  // « Jouer » opens the new world (`world/places.js`): the islands are kept at `?monde=iles`
+  monde: 'iles',
   // the words of each key no screen shows before its tablet (its tablet's title is added by the library) — the forges'
   // own `FORBIDDEN` (world/forges.test.js) and the design's « No rule told before its seal »; case-sensitive
   forbidden: {

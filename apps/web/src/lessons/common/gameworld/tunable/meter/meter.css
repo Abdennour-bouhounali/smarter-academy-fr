@@ -1,0 +1,778 @@
+/* THE SCENE KIND `meter` (MeterScene.jsx): a canvas of 478 units high, as wide as the scene's element, scaled to it.
+   The world is pale (street, houses, kitchen); colour belongs to what he reads and handles: each LINE has its tint
+   (the blue taxi, the green taxi, the scale) — on its car, in the table's head, on the graph. Light and dark. */
+.mt-host,
+.mt-root {
+  position: absolute;
+  inset: 0;
+}
+.mt-root {
+  --mt-sky: #f3f6fb;
+  --mt-house: #e8edf6;
+  --mt-pave: #eceae4;
+  --mt-road: #d9dce4;
+  --mt-dash: #ffffff;
+  --mt-wood: #efe6d6;
+  --mt-wood-top: #e2d5bd;
+  --mt-steel: #b9c2d8;
+  --mt-screen: #16203d;
+  --mt-digit: #9ff0c4;
+  --mt-blue: #3b6fd4;
+  --mt-green: #1f9a6c;
+  --mt-rose: #d4577e;
+  --mt-flour: #f3e6c4;
+  overflow: hidden;
+  user-select: none;
+}
+.tw-app[data-theme='dark'] .mt-root {
+  --mt-sky: #171d2c;
+  --mt-house: #20283b;
+  --mt-pave: #1b2231;
+  --mt-road: #2b3348;
+  --mt-dash: #56607c;
+  --mt-wood: #2a3144;
+  --mt-wood-top: #394158;
+  --mt-steel: #56607c;
+  --mt-screen: #0c1224;
+  --mt-digit: #9ff0c4;
+  --mt-blue: #7ea2ee;
+  --mt-green: #5fd0a2;
+  --mt-rose: #f08fb0;
+  --mt-flour: #cdbf9a;
+}
+/* the place is the whole screen: the frame's backdrop is this sky above the scene, this pavement under it */
+.tw-app[data-tw-bleed='meter'] {
+  --tw-wall: #f3f6fb;
+  --tw-floor: #eceae4;
+}
+.tw-app[data-tw-bleed='meter'][data-theme='dark'] {
+  --tw-wall: #171d2c;
+  --tw-floor: #1b2231;
+}
+.tw-app[data-tw-bleed='meter-tower'] {
+  --tw-wall: #f3f6fb;
+  --tw-floor: #e4dccd;
+}
+.tw-app[data-tw-bleed='meter-tower'][data-theme='dark'] {
+  --tw-wall: #171d2c;
+  --tw-floor: #262019;
+}
+.tw-app[data-tw-bleed='meter-green'] {
+  --tw-wall: #eef5fb;
+  --tw-floor: #e6efdc;
+}
+.tw-app[data-tw-bleed='meter-green'][data-theme='dark'] {
+  --tw-wall: #171d2c;
+  --tw-floor: #1b2a22;
+}
+/* a trail, a fountain in the park: the same pale world, in the greens of a meadow and the brown of a path */
+.mt-root--trail,
+.mt-root--fountain {
+  --mt-sky: #eef5fb;
+  --mt-pave: #e6efdc;
+  --mt-road: #eadfcb;
+  --mt-dash: #eadfcb;
+  --mt-tree: #d3e6c8;
+  --mt-trunk: #d9c9ae;
+  --mt-wood: #e9e6df;
+  --mt-wood-top: #d8d4ca;
+  --mt-water: #a9d6f2;
+}
+.tw-app[data-theme='dark'] .mt-root--trail,
+.tw-app[data-theme='dark'] .mt-root--fountain {
+  --mt-sky: #171d2c;
+  --mt-pave: #1b2a22;
+  --mt-road: #3a3428;
+  --mt-dash: #3a3428;
+  --mt-tree: #24392f;
+  --mt-trunk: #3d3528;
+  --mt-wood: #2a3144;
+  --mt-wood-top: #394158;
+  --mt-water: #2d5f8f;
+}
+.mt-tree rect {
+  fill: var(--mt-trunk);
+}
+.mt-tree ellipse {
+  fill: var(--mt-tree);
+}
+.mt-hedge {
+  fill: var(--mt-tree);
+  opacity: 0.55;
+}
+.mt-tap path {
+  fill: none;
+  stroke: var(--mt-steel);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.mt-tap rect {
+  fill: var(--mt-steel);
+}
+.mt-tap .mt-stream,
+.mt-water-in {
+  fill: var(--mt-water);
+}
+.mt-water-in {
+  stroke: var(--mt-steel);
+  stroke-width: 2;
+}
+/* HIS point on the graph and the line from the origin through it (a `draw` goal) */
+.mt-his path {
+  stroke: #8b5cf6;
+  stroke-width: 3;
+  stroke-dasharray: 7 6;
+  stroke-linecap: round;
+  fill: none;
+}
+.mt-his circle {
+  fill: var(--tw-panel);
+  stroke: #8b5cf6;
+  stroke-width: 3.5;
+}
+.tw-app[data-theme='dark'] .mt-his path,
+.tw-app[data-theme='dark'] .mt-his circle {
+  stroke: #b79cff;
+}
+.mt-tint--blue {
+  --mt-tint: var(--mt-blue);
+}
+.mt-tint--green {
+  --mt-tint: var(--mt-green);
+}
+.mt-tint--rose {
+  --mt-tint: var(--mt-rose);
+}
+.mt-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.mt-svg {
+  display: block;
+}
+.mt-svg text {
+  font-family: inherit;
+}
+.mt-sky {
+  fill: var(--mt-sky);
+}
+.mt-fade {
+  transition: opacity 0.3s ease;
+}
+
+/* the street */
+.mt-house rect {
+  fill: var(--mt-house);
+}
+.mt-house path {
+  stroke: var(--mt-sky);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.mt-pave {
+  fill: var(--mt-pave);
+}
+.mt-road {
+  fill: var(--mt-road);
+}
+.mt-road__dash {
+  stroke: var(--mt-dash);
+  stroke-width: 3;
+  stroke-dasharray: 16 14;
+}
+.mt-ruler path {
+  stroke: var(--tw-soft);
+  stroke-width: 2;
+  fill: none;
+}
+.mt-ruler text {
+  font-size: 13px;
+  font-weight: 800;
+  fill: var(--tw-soft);
+}
+.mt-sign path {
+  stroke: var(--mt-steel);
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
+.mt-sign circle {
+  fill: var(--tw-panel);
+  stroke: var(--mt-steel);
+  stroke-width: 3;
+}
+.mt-sign text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: var(--tw-ink);
+}
+.mt-sign--b path + path {
+  fill: var(--tw-gold);
+  stroke: none;
+}
+.mt-sign--b text {
+  font-size: 14px;
+  fill: #16203d;
+}
+.mt-meter rect,
+.mt-scale__screen {
+  fill: var(--mt-screen);
+  stroke: var(--mt-tint);
+  stroke-width: 3;
+}
+.mt-meter text,
+.mt-scale__value {
+  font-size: 17px;
+  font-weight: 900;
+  fill: var(--mt-digit);
+  font-variant-numeric: tabular-nums;
+}
+.mt-root.is-ok .mt-meter rect,
+.mt-root.is-ok .mt-scale__screen {
+  stroke: var(--tw-gold);
+}
+
+/* the kitchen */
+.mt-tile {
+  stroke: var(--mt-house);
+  stroke-width: 3;
+}
+.mt-shelf,
+.mt-counter__top {
+  fill: var(--mt-wood-top);
+}
+.mt-jar {
+  fill: var(--mt-house);
+}
+.mt-floor {
+  fill: var(--mt-pave);
+}
+.mt-counter {
+  fill: var(--mt-wood);
+}
+.mt-flour path {
+  fill: var(--mt-sky);
+  stroke: var(--mt-steel);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.mt-flour text {
+  font-size: 13px;
+  font-weight: 800;
+  fill: var(--tw-soft);
+}
+.mt-scale__body {
+  fill: var(--mt-steel);
+}
+.mt-scale__plate {
+  fill: var(--tw-panel);
+  stroke: var(--mt-steel);
+  stroke-width: 2.5;
+}
+.mt-bowl {
+  fill: none;
+  stroke: var(--mt-tint);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.mt-flour-in {
+  fill: var(--mt-flour);
+  stroke: var(--mt-steel);
+  stroke-width: 2;
+}
+.mt-count {
+  font-size: 16px;
+  font-weight: 800;
+  fill: var(--tw-ink);
+}
+.mt-ladle path {
+  fill: var(--mt-steel);
+  stroke: var(--mt-steel);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.mt-gem {
+  font-size: 34px;
+  fill: var(--tw-gold);
+}
+.mt-zero.is-pulling {
+  animation: mt-pull 0.45s ease;
+}
+@keyframes mt-pull {
+  40% {
+    transform: translateY(-7px);
+  }
+}
+
+/* the graph */
+.mt-graph__bg {
+  fill: var(--tw-panel);
+  stroke: var(--tw-line);
+  stroke-width: 2;
+}
+.mt-graph__grid {
+  stroke: var(--tw-line);
+  stroke-width: 1;
+}
+.mt-graph__axis {
+  fill: none;
+  stroke: var(--tw-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.mt-graph text {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--tw-soft);
+}
+.mt-graph .mt-graph__unit {
+  font-weight: 800;
+  fill: var(--tw-ink);
+}
+.mt-graph__at {
+  stroke: var(--tw-gold);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.mt-line path {
+  fill: none;
+  stroke: var(--mt-tint);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.mt-line circle {
+  fill: var(--mt-tint);
+  stroke: var(--tw-panel);
+  stroke-width: 2;
+}
+.mt-zone {
+  fill: var(--mt-tint);
+}
+
+/* what is written over the drawing */
+.mt-table,
+.mt-bar,
+.mt-read,
+.mt-ask {
+  position: absolute;
+  color: var(--tw-ink);
+}
+.mt-table {
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  overflow: hidden;
+  font-size: 15px;
+}
+.mt-table__head,
+.mt-table__row {
+  display: flex;
+}
+.mt-table__head > span,
+.mt-table__row > span {
+  flex: 1;
+  text-align: center;
+  padding: 2px 4px;
+  white-space: nowrap;
+}
+.mt-table__head {
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--tw-tint);
+  border-bottom: 2px solid var(--tw-line);
+}
+.mt-table__head > span[class] {
+  color: var(--mt-tint);
+}
+.mt-table__row {
+  height: 23px;
+  align-items: center;
+  font-weight: 700;
+}
+.mt-table__row + .mt-table__row {
+  border-top: 1px solid var(--tw-line);
+}
+.mt-table__row.is-fresh {
+  background: color-mix(in srgb, var(--tw-gold) 20%, var(--tw-panel));
+}
+.mt-table__empty {
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tw-soft);
+}
+.mt-bar {
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  box-shadow: var(--tw-shadow);
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 700;
+}
+.mt-bar__say {
+  color: var(--tw-soft);
+}
+.mt-bar__say--mine {
+  color: var(--tw-ink);
+  font-size: 18px;
+}
+.mt-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 18px;
+}
+.mt-num b {
+  min-width: 38px;
+  text-align: center;
+  padding: 2px 4px;
+  border-radius: 8px;
+  border: 2px solid var(--tw-line);
+  cursor: pointer;
+}
+.mt-num.is-focus b {
+  border-color: var(--tw-gold);
+  background: color-mix(in srgb, var(--tw-gold) 18%, var(--tw-panel));
+}
+/* THE NUMBER IN FOCUS IS A FIELD (owner, 2026-12-05): a caret blinks in it and the bar says that it can be typed —
+   the digits of the keyboard write it (every director's `onKey('digit')`), − and + repeat while they are held
+   (`lessons/common/holdRepeat.js`). Nobody reaches 150 press by press. */
+.mt-num b {
+  cursor: text;
+}
+.mt-num.is-focus b::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.16em;
+  background: var(--tw-gold);
+  animation: mt-caret 1.1s steps(1) infinite;
+}
+@keyframes mt-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.mt-bar:has(.mt-num.is-focus)::after {
+  content: '⌨ tape le nombre';
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tw-gold) 16%, var(--tw-panel));
+  color: var(--tw-soft);
+  font-size: 12px;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-num.is-focus b::after {
+    animation: none;
+  }
+}
+.mt-num i {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+.mt-num button,
+.mt-pick {
+  height: 28px;
+  border-radius: 8px;
+  border: 1.5px solid var(--tw-line);
+  background: var(--tw-tint);
+  color: var(--tw-ink);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.mt-num button {
+  width: 28px;
+  font-size: 16px;
+  padding: 0;
+}
+.mt-pick {
+  padding: 0 10px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.mt-num button:hover,
+.mt-pick:hover,
+.mt-pick.is-on {
+  border-color: var(--tw-gold);
+}
+.mt-pick.is-on {
+  background: color-mix(in srgb, var(--tw-gold) 24%, var(--tw-panel));
+}
+.mt-read {
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 9px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.mt-ask {
+  box-sizing: border-box;
+  padding: 8px 14px 9px;
+  border-radius: 14px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 600;
+  box-shadow: var(--tw-shadow);
+}
+.mt-ask small {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tw-teal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-root *,
+  .mt-root {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* —— a `ratio` goal: the numbers the person said are CHIPS in the bubble; his hand carries them into the holes of
+   « a = ☐ ÷ ☐ » on the bar (`hand.js`) —— */
+.mt-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 28px;
+  margin: 1px 2px;
+  padding: 0 8px;
+  vertical-align: middle;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 2px solid var(--tw-ink);
+  background: color-mix(in srgb, var(--tw-gold) 38%, var(--tw-panel));
+  color: var(--tw-ink);
+  font-size: 17px;
+  font-weight: 800;
+  cursor: grab;
+  touch-action: none;
+}
+.mt-chip.is-gone {
+  opacity: 0.3;
+  cursor: default;
+}
+.mt-chip.is-held {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9;
+  box-shadow: var(--tw-shadow);
+}
+.mt-hole {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  height: 32px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 2px dashed var(--tw-line);
+  background: var(--tw-tint);
+  font-style: normal;
+  font-size: 18px;
+}
+.mt-hole.is-full {
+  border-style: solid;
+  border-color: var(--tw-ink);
+  background: color-mix(in srgb, var(--tw-gold) 38%, var(--tw-panel));
+  cursor: grab;
+  touch-action: none;
+}
+.mt-hole.is-target {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tw-gold) 55%, transparent);
+}
+.mt-bar__keys {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tw-gold) 16%, var(--tw-panel));
+  color: var(--tw-soft);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* —— a LIFT in a tower (`Tower.jsx`): the ground and the earth under it, the tower and its car park, the glass
+   shaft, the cabin and its altimeter, the ruler of heights —— */
+.mt-root--lift {
+  --mt-earth: #e4dccd;
+  --mt-tower: #dfe5f1;
+  --mt-under: #cfc4b0;
+  --mt-glass: #f7fbff;
+  --mt-ink: #5b6480;
+}
+.tw-app[data-theme='dark'] .mt-root--lift {
+  --mt-earth: #262019;
+  --mt-tower: #262f45;
+  --mt-under: #3a3024;
+  --mt-glass: #1d2740;
+  --mt-ink: #9aa5c4;
+}
+.mt-earth {
+  fill: var(--mt-earth);
+}
+.mt-tower {
+  fill: var(--mt-tower);
+}
+.mt-tower--under {
+  fill: var(--mt-under);
+}
+.mt-level {
+  fill: none;
+  stroke: var(--mt-sky);
+  stroke-width: 2;
+}
+.mt-level--under {
+  stroke: var(--mt-earth);
+}
+.mt-ground {
+  fill: none;
+  stroke: var(--mt-ink);
+  stroke-width: 3;
+}
+.mt-shaft {
+  fill: var(--mt-glass);
+  stroke: var(--mt-steel);
+  stroke-width: 2;
+}
+.mt-cabin__box {
+  fill: var(--mt-glass);
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.mt-cabin__floor {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.mt-cabin__wire {
+  fill: none;
+  stroke: var(--mt-steel);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.mt-ruler--up text {
+  font-size: 13px;
+}
+.mt-ruler__zero {
+  font-weight: 800;
+}
+/* the two announcements of a `signs` goal: two words each, the one in focus underlined */
+.mt-choice {
+  display: inline-flex;
+  gap: 6px;
+  padding: 3px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+}
+.mt-choice.is-focus {
+  border-color: var(--tw-gold, #f2b84b);
+}
+
+/* —— a `ratio` goal on TWO readings: « a = (☐ − ☐) ÷ (☐ − ☐) », then b typed — four holes, a tighter bar; the hole the
+   keys fill (← → to it, ↑ ↓ to lay a chip) is gold —— */
+.mt-bar--two {
+  gap: 5px;
+  padding: 6px 10px;
+}
+.mt-bar--two .mt-hole {
+  min-width: 46px;
+}
+.mt-hole.is-focus {
+  border-color: var(--tw-gold);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tw-gold) 45%, transparent);
+}
+.mt-num[data-mt-num='b'] b {
+  min-width: 52px;
+}
+.mt-bar--two .mt-bar__b {
+  margin-left: 14px;
+}
+
+/* —— a `tool` goal: the table and the graph are GIVEN; the tool in his hand lights its object (gold), a row of the
+   table answers his tap, the graph's reading point his drag; the calculation is a field typed on the bar —— */
+.mt-table.is-given .mt-table__row {
+  cursor: pointer;
+}
+.mt-table.is-given .mt-table__row:hover {
+  background: color-mix(in srgb, var(--tw-gold) 12%, var(--tw-panel));
+}
+.mt-table.is-lit,
+.mt-graph.is-lit .mt-graph__bg {
+  border-color: var(--tw-gold);
+  stroke: var(--tw-gold);
+}
+.mt-table.is-lit {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tw-gold) 35%, transparent);
+}
+.mt-table__row.is-pick {
+  background: color-mix(in srgb, var(--tw-gold) 34%, var(--tw-panel));
+  box-shadow: inset 3px 0 0 var(--tw-gold);
+}
+.mt-graph__fine path {
+  stroke: var(--tw-line);
+  stroke-width: 0.8;
+}
+.mt-pt__dot {
+  fill: var(--tw-panel);
+  stroke: var(--tw-soft);
+  stroke-width: 2.5;
+}
+.mt-pt.is-on .mt-pt__dot {
+  stroke: #8b5cf6;
+  stroke-width: 3.5;
+}
+.mt-pt.is-on.is-exact .mt-pt__dot {
+  fill: #8b5cf6;
+}
+.mt-pt__hit {
+  fill: transparent;
+  stroke: none;
+  cursor: grab;
+  touch-action: none;
+}
+.mt-pt__guide {
+  fill: none;
+  stroke: #8b5cf6;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.tw-app[data-theme='dark'] .mt-pt.is-on .mt-pt__dot,
+.tw-app[data-theme='dark'] .mt-pt__guide {
+  stroke: #b79cff;
+}
+.tw-app[data-theme='dark'] .mt-pt.is-on.is-exact .mt-pt__dot {
+  fill: #b79cff;
+}
+.mt-bar__hint {
+  font-size: 13px;
+}
+.mt-calc b {
+  min-width: 52px;
+}

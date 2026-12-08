@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-equation-produit-nul-l2-010",
+  "lessonCode": "equation-produit-nul",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La valeur qui annule",
+    "estimatedMinutes": 5,
+    "tags": [
+      "produit nul",
+      "tester"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère le produit $B = (x − 2)(x + 9)$ et les nombres 2, 9, 18."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Parmi ces trois nombres, lequel annule $B$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre pour lequel un des deux facteurs vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Teste chaque nombre dans le premier facteur."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 2$, le facteur $x − 2$ vaut 0.",
+        "incorrect": "Un seul des trois nombres rend un facteur égal à 0."
+      },
+      "solution": {
+        "lines": [
+          "$x − 2 = 0$ pour $x = 2$.",
+          "Le facteur $x + 9$ vaut 0 pour $x = −9$, qui n’est pas dans la liste."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $B$ pour $x = 9$.",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "126",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Attention : 9 n’annule aucun facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les facteurs valent $9 − 2$ et $9 + 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 \\times 18 = 126$ : le signe + du second facteur compte.",
+        "incorrect": "$x + 9$ vaut 0 pour l’opposé de 9, pas pour 9."
+      },
+      "solution": {
+        "lines": [
+          "$(9 − 2)(9 + 9) = 7 \\times 18 = 126$."
+        ],
+        "result": "126"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

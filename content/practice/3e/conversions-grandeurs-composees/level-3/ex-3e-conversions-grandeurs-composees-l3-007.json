@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l3-007",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une puissance de 10",
+    "estimatedMinutes": 5,
+    "tags": [
+      "aire",
+      "volume",
+      "puissance de 10",
+      "conversion"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un champ a une aire de $4$ km²."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On sait que $1$ km² $= 10^{n}$ m². Écris l’exposant $n$.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde d’abord la longueur : $1$ km $= 1\\,000$ m."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une aire a deux directions : compte la puissance de $10$ du côté deux fois."
+        }
+      ],
+      "feedback": {
+        "correct": "$1$ km $= 1\\,000$ m, soit $10^{3}$ m. Une aire a deux directions : $1$ km² $= 10^{6}$ m².",
+        "incorrect": "Ne convertis pas comme une longueur : une aire a deux directions."
+      },
+      "solution": {
+        "lines": [
+          "$1$ km² $= 10^{6}$ m²"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Convertis cette aire en m².",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4000000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Vers une unité plus petite, il en faut davantage : on multiplie."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $4$ par $10^{6}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 10^{6} = 4\\,000\\,000$ : $4\\,000\\,000$ m².",
+        "incorrect": "Multiplier par $10^{6}$, c’est décaler la virgule de $6$ rangs."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 10^{6} = 4\\,000\\,000$ m²"
+        ],
+        "result": "$4\\,000\\,000$ m²"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

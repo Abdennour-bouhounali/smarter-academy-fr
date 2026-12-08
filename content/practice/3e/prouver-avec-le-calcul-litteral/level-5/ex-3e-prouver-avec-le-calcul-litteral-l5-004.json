@@ -1,0 +1,230 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l5-004",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une propriété des entiers",
+    "estimatedMinutes": 10,
+    "tags": [
+      "entiers",
+      "prouver",
+      "multiple",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Le nombre $n$ désigne un entier. On calcule la différence entre le carré de $n + 4$ et le carré de $n$ : $(n + 4)^2 − n^2$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule cette différence pour $n = 5$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "56",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour $n = 5$, l’autre entier est 9."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $9^2 − 5^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9^2 − 5^2 = 56$.",
+        "incorrect": "Calcule chaque carré, puis soustrais le plus petit du plus grand."
+      },
+      "solution": {
+        "lines": [
+          "$9^2 − 5^2 = 81 − 25 = 56$."
+        ],
+        "result": "56"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Développée et réduite, la différence s’écrit $an + b$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Développe le carré de la somme ; les deux $n^2$ s’annulent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre de $n$ vient du double produit."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 8$ : c’est le double produit $2 \\times n \\times 4$.",
+        "incorrect": "Le carré d’une somme a trois termes : écris-les tous avant de retirer $n^2$."
+      },
+      "solution": {
+        "lines": [
+          "$(n + 4)^2 = n^2 + 8n + 16$.",
+          "$(n + 4)^2 − n^2 = n^2 + 8n + 16 − n^2 = 8n + 16$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre seul est le second carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4 \\times 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 16$ : la différence s’écrit $8n + 16$.",
+        "incorrect": "Le dernier terme du développement est le carré du nombre ajouté à $n$."
+      },
+      "solution": {
+        "lines": [
+          "$(n + 4)^2 = n^2 + 8n + 16$.",
+          "$(n + 4)^2 − n^2 = n^2 + 8n + 16 − n^2 = 8n + 16$."
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "La différence s’écrit aussi $k \\times (pn + q)$, où $p$ et $q$ sont des entiers. Quel est le plus grand entier $k$ possible ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche un facteur commun aux deux termes de la forme réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le plus grand facteur commun est le plus grand diviseur commun de 8 et de 16."
+        }
+      ],
+      "feedback": {
+        "correct": "$8n + 16 = 8(n + 2)$ : la différence est toujours un multiple de 8.",
+        "incorrect": "Cherche le plus grand nombre qui divise à la fois le nombre de $n$ et le nombre seul."
+      },
+      "solution": {
+        "lines": [
+          "Le plus grand diviseur commun de 8 et de 16 est 8.",
+          "$8n + 16 = 8(n + 2)$, et $n + 2$ est un entier.",
+          "Pour tout entier $n$, la différence est un multiple de 8."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q5",
+      "step": "05",
+      "statement": "Pour quel entier $n$ la différence vaut-elle 88 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme réduite : elle doit valoir le nombre demandé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 16 du nombre demandé, puis divise par 8."
+        }
+      ],
+      "feedback": {
+        "correct": "$8 \\times 9 + 16 = 88$.",
+        "incorrect": "Pars de la forme réduite et remonte les opérations, de la dernière à la première."
+      },
+      "solution": {
+        "lines": [
+          "$8n + 16 = 88$.",
+          "$8n = 88 − 16 = 72$.",
+          "$n = 72 \\div 8 = 9$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notation-scientifique-en-probleme-l5-004",
+  "lessonCode": "notation-scientifique-en-probleme",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Combien de fois ?",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "ordre de grandeur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notation-scientifique-en-probleme_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une plage contient $6 \\times 10^{12}$ grains de sable. Pour un seau, il en faut $2 \\times 10^{7}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de fois faut-il un seau ? Écris le résultat en notation scientifique et donne le nombre placé devant.",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Combien de fois » : on divise la grande quantité par la petite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $6 \\div 2$, puis remets en forme si besoin."
+        }
+      ],
+      "feedback": {
+        "correct": "Le nombre placé devant est $3$.",
+        "incorrect": "Un seul chiffre non nul avant la virgule."
+      },
+      "solution": {
+        "lines": [
+          "Le nombre placé devant : $3$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’exposant de dix de ce résultat ?",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les puissances : $10^{12} \\div 10^{7}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "On soustrait les exposants."
+        }
+      ],
+      "feedback": {
+        "correct": "L’exposant est $5$.",
+        "incorrect": "Compte les rangs un par un ; un nombre plus petit que 1 a un exposant négatif."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{6 \\times 10^{12}}{2 \\times 10^{7}} = 3 \\times 10^{5}$.",
+          "Soit $3 \\times 10^{5}$ : environ $10^{5}$ fois."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

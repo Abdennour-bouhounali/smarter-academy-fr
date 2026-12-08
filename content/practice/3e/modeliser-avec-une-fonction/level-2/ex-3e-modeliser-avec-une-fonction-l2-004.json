@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l2-004",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver la valeur de départ",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "affine",
+      "antécédent",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une salle d’escalade demande $4$ € pour les chaussons, puis $7$ € par heure. Le prix pour $x$ heures est $p(x) = 7x + 4$. On a payé $46$ €."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On résout $7x + 4 = 46$. Combien vaut $7x$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "42",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On défait d’abord la dernière opération : l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $4$ aux deux membres."
+        }
+      ],
+      "feedback": {
+        "correct": "$7x = 46 - 4 = 42$.",
+        "incorrect": "Retire aux deux membres ce qui est payé une seule fois."
+      },
+      "solution": {
+        "lines": [
+          "$7x + 4 = 46$",
+          "$7x = 42$"
+        ],
+        "result": "42"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour combien de heures a-t-on payé $46$ € ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à défaire la multiplication par $7$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $42$ par $7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 42 \\div 7 = 6$, et $p(6) = 46$.",
+        "incorrect": "Vérifie en calculant le prix avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$7x = 42$",
+          "$x = 6$",
+          "Vérification : $7 \\times 6 + 4 = 46$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

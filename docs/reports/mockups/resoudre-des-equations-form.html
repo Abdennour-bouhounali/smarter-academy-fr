@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résoudre des équations — trois propositions de jeu</title>
+<style>
+  :root{--bg:#f3ead6;--panel:#fffaf0;--ink:#1d2440;--soft:#5d6585;--line:#d9c9a3;--brass:#b98a2f;--brass2:#8d6a22;
+    --x:#3b6fd4;--teal:#19a38a;--gold:#f2b84b;--red:#e0524f;--ok:#2fae6b;--sky:#cfe6f5;--sea:#5aa9d6;--grass:#8cc56a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:28px 40px 8px;max-width:1280px;margin:auto}
+  h1{font-size:30px;margin:0 0 6px}
+  h2{font-size:24px;margin:0}
+  p{margin:6px 0}
+  .lead{color:var(--soft);max-width:900px}
+  main{max-width:1280px;margin:auto;padding:0 40px 60px}
+  .prop{background:var(--panel);border:3px solid var(--brass);border-radius:22px;box-shadow:0 6px 0 var(--brass2);margin:26px 0;padding:22px 26px}
+  .tag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px;margin-right:10px}
+  .tag.reco{background:var(--ok)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .pic{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .pic svg{display:block;width:100%;height:auto}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{color:var(--soft);font-weight:600;width:170px}
+  .m{font-family:"Latin Modern Math","STIX Two Math",Cambria Math,Georgia,serif;font-style:italic}
+  .n{font-family:"Latin Modern Math","STIX Two Math",Cambria Math,Georgia,serif}
+  .play{border:2px dashed var(--brass);border-radius:16px;padding:14px 16px;background:#fffdf7;margin-top:14px}
+  .play > b:first-child{color:var(--brass2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:9px 14px;background:#fff;color:var(--ink);
+    box-shadow:0 3px 0 var(--line), inset 0 0 0 2px var(--line);cursor:pointer;margin:4px 6px 4px 0}
+  button:hover{transform:translateY(-1px)} button:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px var(--line)}
+  button.go{background:var(--gold);box-shadow:0 3px 0 var(--brass2)} button:disabled{opacity:.4;cursor:default;transform:none}
+  .say{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #25b8cf;border-radius:14px;padding:8px 12px;margin:10px 0;min-height:48px}
+  .say b{color:#149fb5;font-size:12px;letter-spacing:.1em}
+  .hud{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+  .chip{background:#fff;border-radius:999px;padding:3px 12px;font-weight:700;box-shadow:inset 0 0 0 2px var(--line);font-size:14px}
+  .scale{display:grid;grid-template-columns:1fr 60px 1fr;gap:10px;align-items:end;margin:10px 0;transition:transform .3s}
+  .pan{min-height:74px;border-bottom:8px solid var(--brass2);border-radius:0 0 14px 14px;display:flex;flex-wrap:wrap;gap:5px;align-items:flex-end;justify-content:center;padding:6px}
+  .crate{width:38px;height:38px;border-radius:7px;background:var(--x);color:#fff;display:grid;place-items:center;font-weight:700;box-shadow:inset 0 -4px 0 #2a54a8}
+  .w{width:26px;height:26px;border-radius:50%;background:var(--gold);box-shadow:inset 0 -3px 0 var(--brass2);display:grid;place-items:center;font-size:12px;font-weight:700}
+  .eq{font-size:26px;text-align:center}
+  .clue{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+  .lineup{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .sus{width:52px;height:64px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font-weight:800;font-size:20px;cursor:pointer}
+  .sus.out{opacity:.25;text-decoration:line-through;cursor:default} .sus.hit{background:var(--ok);color:#fff}
+  .stamp{display:inline-block;border:4px solid var(--red);color:var(--red);font-weight:900;padding:4px 14px;border-radius:8px;transform:rotate(-6deg);letter-spacing:.1em}
+  input[type=range]{width:260px;accent-color:var(--x)}
+  .foot{color:var(--soft);font-size:14px}
+  @media (max-width:980px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="zero" viewBox="0 0 80 110">
+    <circle cx="40" cy="6" r="5" fill="#f2b84b"/><rect x="38" y="8" width="4" height="10" fill="#1d2440"/>
+    <rect x="12" y="16" width="56" height="36" rx="14" fill="#fff" stroke="#1d2440" stroke-width="4"/>
+    <rect x="20" y="24" width="40" height="20" rx="9" fill="#1d2440"/><rect x="27" y="29" width="8" height="10" rx="4" fill="#6ff0ff"/><rect x="45" y="29" width="8" height="10" rx="4" fill="#6ff0ff"/>
+    <ellipse cx="40" cy="78" rx="28" ry="26" fill="#fff" stroke="#1d2440" stroke-width="4"/>
+    <rect x="24" y="64" width="32" height="22" rx="6" fill="#0d2233"/><rect x="10" y="88" width="60" height="6" rx="3" fill="#19b6c9"/>
+  </symbol>
+</svg>
+
+<header>
+  <h1>Chapitre 4 — « Résoudre des équations » : three game designs</h1>
+  <p class="lead">Your remark: this chapter simply reused the game of « Développer et factoriser » (road, bet, forge, Zéro's run), and its second step —
+  the story panel with only « Continuer » — is weak and not needed everywhere. Below are three designs that belong to THIS chapter only.
+  All keep the platform's beauty (Zéro, the warm palette, the hanging sign, stars, gems, keys, sound). Each has a small part you can play here.
+  Formulas are plain text in this page only; in the lessons they stay in KaTeX.</p>
+  <p class="lead"><b>In all three, the story panel disappears</b>: the real situation is no longer told before the game, it IS the level the student plays.</p>
+</header>
+
+<main>
+
+<!-- ============ A ============ -->
+<section class="prop">
+  <p><span class="tag">A</span><span class="tag reco">my recommendation</span></p>
+  <h2>« L'expédition de Zéro » — an adventure where every obstacle is a machine to set, then to ride</h2>
+  <div class="cols">
+    <div>
+      <p>Zéro crosses an island from left to right, steered with the arrows. No list of steps: the path itself is the lesson.
+      Each obstacle is a machine. The student sets it with the maths, then Zéro <b>rides it</b> — if the setting is right he crosses, otherwise he sees exactly what goes wrong.</p>
+      <table>
+        <tr><th>Fractions</th><td><b>The water lift.</b> Pour a third of the tank, then a quarter of <i>what is left</i>: the lift rises only at the exact level.</td></tr>
+        <tr><th>Mettre en équation</th><td><b>The seesaw bridge.</b> The bridge is a balance: Zéro can walk on it only when it stays level — same gesture on both sides.</td></tr>
+        <tr><th>Produit nul</th><td><b>The catapult.</b> The height is a product; the ball touches the ground where one factor is zero. Aim at the raft.</td></tr>
+        <tr><th><span class="m">x</span>² = <span class="m">a</span></th><td><b>The mirror lake.</b> Zéro steps on √a and his reflection appears on −√a: two gates open, one, or none.</td></tr>
+        <tr><th>Vers le brevet</th><td>The return trip at speed: one machine of each kind, then the exam sheet at the lighthouse.</td></tr>
+        <tr><th>The second step</th><td>Gone. A villager says one line at the obstacle (« Le radeau est à 6 m ») and the play starts.</td></tr>
+        <tr><th>What stays</th><td>Stars, gems, three keys per lesson, the written answers that count as evidence, the exam sheet, the revision page.</td></tr>
+        <tr><th>Cost</th><td>The highest of the three: a side-scrolling island and four machines. About the work of the first slab yard.</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="pic">
+        <svg viewBox="0 0 600 300">
+          <rect width="600" height="300" fill="#cfe6f5"/><circle cx="520" cy="56" r="26" fill="#ffe08a"/>
+          <path d="M0 230h600v70H0z" fill="#5aa9d6"/>
+          <path d="M0 210q60-34 150-18l10 108H0z" fill="#8cc56a"/><path d="M440 204q80-30 160-8v104H430z" fill="#8cc56a"/>
+          <rect x="250" y="222" width="90" height="12" rx="4" fill="#8d6a22"/><rect x="262" y="212" width="66" height="10" rx="3" fill="#b98a2f"/>
+          <path d="M120 196 Q 215 20 295 212" fill="none" stroke="#1d2440" stroke-width="3" stroke-dasharray="7 7"/>
+          <circle cx="210" cy="92" r="9" fill="#e0524f"/>
+          <path d="M96 198l28-22 6 8-26 20z" fill="#8d6a22"/><rect x="84" y="196" width="34" height="10" rx="3" fill="#5d4514"/>
+          <use href="#zero" x="34" y="130" width="52" height="72"/>
+          <rect x="196" y="16" width="208" height="40" rx="10" fill="#fff" stroke="#b98a2f" stroke-width="3"/>
+          <text x="300" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#1d2440">hauteur = x (6 − x)</text>
+          <path d="M470 204v-58l40 14-40 14" fill="#e0524f" stroke="#1d2440" stroke-width="2"/>
+          <text x="296" y="262" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">radeau à 6 m</text>
+        </svg>
+      </div>
+      <div class="play" id="pA">
+        <b>Play it — the catapult</b>
+        <div class="hud"><span class="chip">★ <span id="aStars">0</span></span><span class="chip">radeau à <span id="aT">6</span> m</span><span class="chip">ratés <span id="aMiss">0</span></span></div>
+        <svg id="aSvg" viewBox="0 0 560 210" style="width:100%;background:#cfe6f5;border-radius:12px">
+          <rect y="170" width="560" height="40" fill="#5aa9d6"/><rect y="164" width="70" height="46" fill="#8cc56a"/>
+          <g id="aTicks"></g><rect id="aRaft" x="0" y="164" width="44" height="10" rx="3" fill="#8d6a22"/>
+          <path id="aPath" fill="none" stroke="#1d2440" stroke-width="2" stroke-dasharray="6 6" opacity=".5"/>
+          <circle id="aBall" cx="60" cy="160" r="8" fill="#e0524f"/><use href="#zero" x="8" y="108" width="40" height="56"/>
+        </svg>
+        <p class="eq">hauteur = <span class="m">x</span> (<span class="n" id="aA">4</span> − <span class="m">x</span>)</p>
+        <p>Règle le deuxième facteur : <input type="range" id="aRange" min="1" max="8" value="4"> <button class="go" id="aGo">Lancer ▸</button></p>
+        <div class="say"><b>ZÉRO</b><span id="aSay">La balle touche l'eau là où la hauteur vaut 0. Choisis le facteur pour qu'elle retombe sur le radeau.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="prop">
+  <p><span class="tag">B</span></p>
+  <h2>« L'agence Zéro » — a detective game: the unknown is the culprit</h2>
+  <div class="cols">
+    <div>
+      <p>Each lesson is a series of cases. A client walks in with a real problem; the statement's sentences are the <b>clues</b>. The student pins them on the board to write the equation,
+      deduces line by line, then <b>accuses</b> a number — the accusation is the verification in the statement. A wrongful accusation costs a gem and gives the alibi.</p>
+      <table>
+        <tr><th>Fractions</th><td><b>The emptied cash box.</b> Who took what: a third, then a quarter of what was left — the sums must match the box.</td></tr>
+        <tr><th>Mettre en équation</th><td><b>One culprit.</b> Clues → equation → deduction → accusation → answer written to the client.</td></tr>
+        <tr><th>Produit nul</th><td><b>Two culprits.</b> Each factor is an alibi; the product is zero when one alibi falls.</td></tr>
+        <tr><th><span class="m">x</span>² = <span class="m">a</span></th><td><b>The twins.</b> Whoever accuses 7 must accuse −7; for a negative <span class="m">a</span>, the case has no culprit.</td></tr>
+        <tr><th>Vers le brevet</th><td>The chief's file: four quick cases, then the exam sheet as the final report.</td></tr>
+        <tr><th>The second step</th><td>Gone. The client's line opens the case and the clues are already on the desk.</td></tr>
+        <tr><th>Arcade part</th><td>The chase: Zéro runs after the culprit on the roofs and jumps on the right answers.</td></tr>
+        <tr><th>Cost</th><td>Medium: one office scene, the clue board, the line-up; the run already exists.</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="pic">
+        <svg viewBox="0 0 600 300">
+          <rect width="600" height="300" fill="#efe2c4"/><rect y="236" width="600" height="64" fill="#c9ab74"/>
+          <rect x="40" y="36" width="330" height="180" rx="10" fill="#b98a2f"/><rect x="50" y="46" width="310" height="160" rx="6" fill="#f7ecd2"/>
+          <rect x="66" y="60" width="120" height="44" rx="4" fill="#fff" stroke="#d9c9a3" stroke-width="2"/><text x="126" y="87" text-anchor="middle" font-size="13" fill="#1d2440">5 € l'entrée</text>
+          <rect x="222" y="66" width="124" height="44" rx="4" fill="#fff" stroke="#d9c9a3" stroke-width="2"/><text x="284" y="86" text-anchor="middle" font-size="12" fill="#1d2440">carte 24 €, puis</text><text x="284" y="101" text-anchor="middle" font-size="12" fill="#1d2440">2 € l'entrée</text>
+          <rect x="130" y="140" width="160" height="44" rx="6" fill="#fff" stroke="#3b6fd4" stroke-width="3"/><text x="210" y="169" text-anchor="middle" font-size="19" font-weight="700" fill="#3b6fd4">5x = 2x + 24</text>
+          <path d="M126 104L190 140M284 110L236 140" stroke="#e0524f" stroke-width="3"/><circle cx="126" cy="62" r="5" fill="#e0524f"/><circle cx="284" cy="68" r="5" fill="#e0524f"/>
+          <g font-size="16" font-weight="800" text-anchor="middle" fill="#1d2440">
+            <rect x="400" y="60" width="40" height="52" rx="6" fill="#fff" stroke="#d9c9a3" stroke-width="2"/><text x="420" y="92" opacity=".3">6</text>
+            <rect x="446" y="60" width="40" height="52" rx="6" fill="#fff" stroke="#d9c9a3" stroke-width="2"/><text x="466" y="92" opacity=".3">7</text>
+            <rect x="492" y="60" width="40" height="52" rx="6" fill="#2fae6b"/><text x="512" y="92" fill="#fff">8</text>
+            <rect x="538" y="60" width="40" height="52" rx="6" fill="#fff" stroke="#d9c9a3" stroke-width="2"/><text x="558" y="92" opacity=".3">9</text>
+          </g>
+          <use href="#zero" x="440" y="130" width="76" height="104"/>
+        </svg>
+      </div>
+      <div class="play" id="pB">
+        <b>Play it — the pool case</b>
+        <div class="hud"><span class="chip">💎 <span id="bGems">3</span></span><span class="chip">affaire : la piscine</span></div>
+        <div class="clue">« Sans carte, l'entrée coûte 5 €. » Pour <span class="m">x</span> entrées :
+          <button data-b="c1" data-ok="1">5<span class="m">x</span></button><button data-b="c1" data-ok="0"><span class="m">x</span> + 5</button></div>
+        <div class="clue">« Avec la carte à 24 €, l'entrée coûte 2 €. » Pour <span class="m">x</span> entrées :
+          <button data-b="c2" data-ok="0">24<span class="m">x</span> + 2</button><button data-b="c2" data-ok="1">2<span class="m">x</span> + 24</button></div>
+        <p class="eq" id="bEq">? = ?</p>
+        <p><button id="bD1" disabled>− 2<span class="m">x</span> des deux côtés</button><button id="bD2" disabled>÷ 3 des deux côtés</button></p>
+        <div class="lineup" id="bLine"></div>
+        <div class="say"><b>ZÉRO</b><span id="bSay">Les deux tarifs coûtent pareil pour combien d'entrées ? Épingle d'abord les deux indices.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="prop">
+  <p><span class="tag">C</span></p>
+  <h2>« Le casse du siècle » — a puzzle game by levels, stars for the fewest gestures</h2>
+  <div class="cols">
+    <div>
+      <p>The vault stays, but the game changes completely: no road, no bet, no forge. The chapter is the building's plan; each lesson is a floor of short <b>levels</b>.
+      One level = one lock to open in the fewest gestures (three stars at par). A forbidden gesture rings the alarm. Every third level is an alarm level against the clock.</p>
+      <table>
+        <tr><th>Fractions</th><td><b>The bar to share.</b> Cut the gold bar for each accomplice: a third, then a quarter of the rest.</td></tr>
+        <tr><th>Mettre en équation</th><td><b>The balance lock.</b> Empty the pans down to one crate; touching one pan only rings the alarm.</td></tr>
+        <tr><th>Produit nul</th><td><b>The two-bolt lock.</b> Slide <span class="m">x</span>: each bolt opens when its factor is zero.</td></tr>
+        <tr><th><span class="m">x</span>² = <span class="m">a</span></th><td><b>The mirror lock.</b> Two keys, one, or none.</td></tr>
+        <tr><th>Vers le brevet</th><td>The escape: the last floor mixes the four locks, then the exam sheet.</td></tr>
+        <tr><th>The second step</th><td>Gone. The level's order slip carries the situation in one line.</td></tr>
+        <tr><th>Cost</th><td>The lowest: the four locks exist; the level map, the par and the alarm are new. But it is the closest to what you just refused.</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="pic">
+        <svg viewBox="0 0 600 300">
+          <rect width="600" height="300" fill="#1d2440"/>
+          <g fill="none" stroke="#6ff0ff" stroke-width="2" opacity=".8">
+            <rect x="40" y="40" width="520" height="220" rx="6"/><path d="M40 114h520M40 188h520M214 40v220M388 40v220"/>
+          </g>
+          <g font-size="13" fill="#6ff0ff" font-weight="700"><text x="52" y="60">ÉTAGE 3 · PRODUIT NUL</text><text x="52" y="134">ÉTAGE 2 · ÉQUATIONS</text><text x="52" y="208">ÉTAGE 1 · FRACTIONS</text></g>
+          <g font-size="18" text-anchor="middle">
+            <text x="127" y="238" fill="#f2b84b">★★★</text><text x="301" y="238" fill="#f2b84b">★★☆</text><text x="475" y="238" fill="#f2b84b">★☆☆</text>
+            <text x="127" y="164" fill="#f2b84b">★★☆</text><text x="301" y="164" fill="#6ff0ff">▶</text><text x="475" y="164" fill="#5d6585">🔒</text>
+            <text x="127" y="90" fill="#5d6585">🔒</text><text x="301" y="90" fill="#5d6585">🔒</text><text x="475" y="90" fill="#5d6585">🔒</text>
+          </g>
+          <use href="#zero" x="268" y="118" width="26" height="36"/>
+        </svg>
+      </div>
+      <div class="play" id="pC">
+        <b>Play it — the balance lock</b>
+        <div class="hud"><span class="chip">gestes <span id="cMoves">0</span> · par 4</span><span class="chip" id="cStars">☆☆☆</span><span class="chip">alarme <span id="cAlarm">0</span></span></div>
+        <div class="scale" id="cScale"><div class="pan" id="cL"></div><div style="text-align:center;font-size:30px">⚖</div><div class="pan" id="cR"></div></div>
+        <p class="eq" id="cEq"></p>
+        <p><button data-c="w">− 1 poids des deux côtés</button><button data-c="x">− 1 caisse des deux côtés</button><button data-c="d">partager en parts égales</button><button data-c="bad">− 1 poids à gauche seulement</button><button data-c="r">↺</button></p>
+        <div class="say"><b>ZÉRO</b><span id="cSay">Vide les plateaux jusqu'à une seule caisse, sans jamais faire pencher la balance.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prop">
+  <h2>What I recommend, and what I need from you</h2>
+  <p><b>A, « L'expédition de Zéro ».</b> It is the one where the student really plays — he steers Zéro, sets a machine and rides it — and each lesson has its own machine,
+  so the four lessons do not look alike. It is also the most expensive. B is the most original for « every lesson starts from a real situation ». C is cheap but close to what you refused.</p>
+  <p>Tell me <b>A, B or C</b> (or a mix: for example A's island with B's cases as the villagers' problems). I rebuild lesson 2 « Mettre un problème en équation » first, you play it, then the three others.</p>
+  <p class="foot">Nothing in the platform was changed for this page. The current lessons of the chapter stay playable until the new ones replace them.</p>
+</section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* ---------- A: the catapult ---------- */
+(() => {
+  const X0 = 60, U = 56, GY = 164;                    // x of the launch, pixels per metre, the ground
+  let target = 6, stars = 0, miss = 0, busy = false;
+  const ticks = $('aTicks');
+  for (let k = 0; k <= 8; k++)
+    ticks.innerHTML += `<line x1="${X0 + k * U}" y1="174" x2="${X0 + k * U}" y2="182" stroke="#fff" stroke-width="2"/><text x="${X0 + k * U}" y="198" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">${k}</text>`;
+  const curve = (a) => {
+    const top = Math.min(130, a * 22), pts = [];
+    for (let i = 0; i <= 40; i++) { const x = (a * i) / 40; pts.push([X0 + x * U, GY - 4 - (4 * top * x * (a - x)) / (a * a)]); }
+    return pts;
+  };
+  const draw = () => {
+    const a = +$('aRange').value;
+    $('aA').textContent = a; $('aT').textContent = target;
+    $('aRaft').setAttribute('x', X0 + target * U - 22);
+    $('aPath').setAttribute('d', 'M' + curve(a).map((p) => p.join(' ')).join('L'));
+    $('aBall').setAttribute('cx', X0); $('aBall').setAttribute('cy', GY - 4);
+  };
+  $('aRange').oninput = () => !busy && draw();
+  $('aGo').onclick = () => {
+    if (busy) return;
+    busy = true;
+    const a = +$('aRange').value, pts = curve(a);
+    let i = 0;
+    const step = () => {
+      $('aBall').setAttribute('cx', pts[i][0]); $('aBall').setAttribute('cy', pts[i][1]);
+      if (++i < pts.length) return requestAnimationFrame(step);
+      busy = false;
+      if (a === target) {
+        stars++; $('aStars').textContent = stars;
+        $('aSay').textContent = `Sur le radeau ! x (${a} − x) vaut 0 pour x = 0 (le départ) et pour x = ${a}. Nouveau radeau…`;
+        let next = target; while (next === target) next = 2 + Math.floor(Math.random() * 7);
+        target = next; setTimeout(draw, 1400);
+      } else {
+        miss++; $('aMiss').textContent = miss;
+        $('aSay').textContent = `Plouf. Avec ce facteur, la hauteur vaut 0 pour x = ${a} : la balle retombe à ${a} m, pas à ${target} m.`;
+      }
+    };
+    step();
+  };
+  draw();
+})();
+
+/* ---------- B: the pool case ---------- */
+(() => {
+  let ok = { c1: false, c2: false }, stage = 0, gems = 3, closed = false;
+  const line = $('bLine');
+  for (let n = 4; n <= 12; n++) line.innerHTML += `<div class="sus" data-n="${n}">${n}</div>`;
+  const say = (t) => ($('bSay').innerHTML = t);
+  const eq = () => {
+    const l = ok.c1 ? '5<span class="m">x</span>' : '?', r = ok.c2 ? '2<span class="m">x</span> + 24' : '?';
+    $('bEq').innerHTML = stage === 0 ? `${l} = ${r}` : stage === 1 ? '3<span class="m">x</span> = 24' : '<span class="m">x</span> = 8';
+    $('bD1').disabled = !(ok.c1 && ok.c2 && stage === 0);
+    $('bD2').disabled = stage !== 1;
+  };
+  document.querySelectorAll('[data-b]').forEach((b) => (b.onclick = () => {
+    if (b.dataset.ok === '1') {
+      ok[b.dataset.b] = true;
+      document.querySelectorAll(`[data-b="${b.dataset.b}"]`).forEach((o) => (o.disabled = true));
+      say(ok.c1 && ok.c2 ? 'L\'équation est écrite. Déduis, ligne après ligne — ou accuse tout de suite, à tes risques.' : 'Indice épinglé. L\'autre maintenant.');
+    } else { b.disabled = true; say('Pas cette écriture : le prix à l\'entrée se MULTIPLIE par le nombre d\'entrées, le prix de la carte se paie une seule fois.'); }
+    eq();
+  }));
+  $('bD1').onclick = () => { stage = 1; eq(); say('On retire 2x aux deux membres : l\'égalité reste vraie.'); };
+  $('bD2').onclick = () => { stage = 2; eq(); say('Un seul suspect reste possible. Accuse-le : la vérification se fait dans l\'énoncé.'); };
+  line.querySelectorAll('.sus').forEach((s) => (s.onclick = () => {
+    if (closed || s.classList.contains('out')) return;
+    const n = +s.dataset.n, a = 5 * n, c = 2 * n + 24;
+    if (a === c) {
+      closed = true; s.classList.add('hit');
+      say(`Pour 8 entrées : 5 × 8 = 40 € et 2 × 8 + 24 = 40 €. Les deux tarifs coûtent pareil. <span class="stamp">AFFAIRE CLASSÉE</span>`);
+    } else {
+      s.classList.add('out'); gems = Math.max(0, gems - 1); $('bGems').textContent = gems;
+      say(`Alibi : pour ${n} entrées, ${a} € sans carte et ${c} € avec — les deux prix sont différents. Une gemme perdue : déduire coûte moins cher qu'accuser au hasard.`);
+    }
+  }));
+  eq();
+})();
+
+/* ---------- C: the balance lock ---------- */
+(() => {
+  let S, moves, alarm = 0, done;
+  const reset = () => { S = { lx: 3, lw: 2, rx: 1, rw: 8 }; moves = 0; done = false; draw(); $('cStars').textContent = '☆☆☆'; $('cSay').textContent = 'Vide les plateaux jusqu\'à une seule caisse, sans jamais faire pencher la balance.'; };
+  const side = (x, w) => [x ? (x > 1 ? x : '') + '<span class="m">x</span>' : '', w ? w : ''].filter(Boolean).join(' + ') || '0';
+  const draw = () => {
+    const pan = (x, w) => '<div class="crate"><span class="m">x</span></div>'.repeat(x) + '<div class="w">1</div>'.repeat(w);
+    $('cL').innerHTML = pan(S.lx, S.lw); $('cR').innerHTML = pan(S.rx, S.rw);
+    $('cEq').innerHTML = `${side(S.lx, S.lw)} = ${side(S.rx, S.rw)}`;
+    $('cMoves').textContent = moves; $('cAlarm').textContent = alarm;
+    if (S.lx === 1 && S.lw === 0 && S.rx === 0 && !done) {
+      done = true;
+      const st = moves <= 4 ? 3 : moves <= 6 ? 2 : 1;
+      $('cStars').textContent = '★'.repeat(st) + '☆'.repeat(3 - st);
+      $('cSay').textContent = `Ouvert : une caisse pèse ${S.rw}. Vérifie : 3 × 3 + 2 = 11 et 3 + 8 = 11.`;
+    }
+  };
+  document.querySelectorAll('[data-c]').forEach((b) => (b.onclick = () => {
+    const k = b.dataset.c;
+    if (k === 'r') return reset();
+    if (done) return;
+    if (k === 'bad') {
+      alarm++; $('cScale').style.transform = 'rotate(4deg)';
+      setTimeout(() => ($('cScale').style.transform = ''), 600);
+      $('cSay').textContent = 'Alarme ! Un seul plateau touché : la balance penche, l\'égalité est perdue. Le poids est remis.';
+      return draw();
+    }
+    if (k === 'w' && S.lw && S.rw) { S.lw--; S.rw--; moves++; $('cSay').textContent = 'Le même poids retiré des deux côtés : la balance reste droite.'; }
+    else if (k === 'x' && S.lx && S.rx) { S.lx--; S.rx--; moves++; $('cSay').textContent = 'Une caisse retirée de chaque côté : la balance reste droite.'; }
+    else if (k === 'd' && S.lw === 0 && S.rx === 0 && S.lx > 1 && S.rw % S.lx === 0) { S.rw /= S.lx; S.lx = 1; moves++; }
+    else $('cSay').textContent = 'Ce geste n\'est pas possible ici : regarde ce qu\'il y a sur chaque plateau.';
+    draw();
+  }));
+  reset();
+})();
+</script>
+</body>
+</html>

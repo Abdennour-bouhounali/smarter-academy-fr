@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l2-004",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une quantité qui diminue",
+    "estimatedMinutes": 4,
+    "tags": [
+      "pourcentage",
+      "diminution",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un trajet dure $80$ minutes. Une nouvelle route réduit sa durée de $15\\,\\%$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre multiplie-t-on la valeur de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0,85",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur diminue : le coefficient est plus petit que 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 - \\dfrac{15}{100}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - 0{,}15 = 0{,}85$.",
+        "incorrect": "Le coefficient d’une diminution est la part qui reste."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{15}{100} = 0{,}85$"
+        ],
+        "result": "0{,}85"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la nouvelle valeur ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "68",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On multiplie la valeur de départ par le coefficient."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $80 \\times 0{,}85$."
+        }
+      ],
+      "feedback": {
+        "correct": "$80 \\times 0{,}85 = 68$ : 68 minutes.",
+        "incorrect": "Une seule multiplication : la valeur de départ par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$80 \\times 0{,}85 = 68$"
+        ],
+        "result": "68"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

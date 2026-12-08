@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l3-006",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une racine qui ne tombe pas juste",
+    "estimatedMinutes": 6,
+    "tags": [
+      "racine carrée",
+      "encadrer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère l’équation $x^2 = 90$. Le nombre 90 n’est pas un carré parfait."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de solutions a l’équation $x^2 = 90$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde seulement le signe du nombre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un carré peut-il être positif ? nul ? négatif ?"
+        }
+      ],
+      "feedback": {
+        "correct": "90 est positif : deux solutions.",
+        "incorrect": "Le carré d’un nombre n’est jamais négatif, et seul 0 a pour carré 0."
+      },
+      "solution": {
+        "lines": [
+          "90 est positif : deux solutions."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "La solution positive s’écrit $\\sqrt{90}$. Elle est comprise entre deux entiers qui se suivent. Quel est le plus petit des deux ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche deux carrés parfaits qui se suivent, l’un plus petit que 90, l’autre plus grand."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés des entiers, de celui de 1 à celui de 13."
+        }
+      ],
+      "feedback": {
+        "correct": "$9^2 = 81$ et $10^2 = 100$ : $\\sqrt{90}$ est entre 9 et 10.",
+        "incorrect": "Encadre 90 par deux carrés parfaits qui se suivent."
+      },
+      "solution": {
+        "lines": [
+          "$81 < 90 < 100$.",
+          "Donc $9 < \\sqrt{90} < 10$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "L’autre solution est comprise entre deux entiers négatifs qui se suivent. Quel est le plus petit des deux ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-10",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’autre solution est $-\\sqrt{90}$, l’opposé de la première."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends les opposés des deux entiers trouvés : attention à l’ordre des nombres négatifs."
+        }
+      ],
+      "feedback": {
+        "correct": "$-\\sqrt{90}$ est entre −10 et −9.",
+        "incorrect": "Sur la droite graduée, les opposés se rangent dans l’ordre inverse."
+      },
+      "solution": {
+        "lines": [
+          "$9 < \\sqrt{90} < 10$.",
+          "Donc $−10 < -\\sqrt{90} < −9$."
+        ],
+        "result": "−10"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

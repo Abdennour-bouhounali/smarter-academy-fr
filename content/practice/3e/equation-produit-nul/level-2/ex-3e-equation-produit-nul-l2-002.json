@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-equation-produit-nul-l2-002",
+  "lessonCode": "equation-produit-nul",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La valeur qui annule",
+    "estimatedMinutes": 5,
+    "tags": [
+      "produit nul",
+      "tester"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère le produit $B = (x − 6)(x + 2)$ et les nombres 2, 6, 12."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Parmi ces trois nombres, lequel annule $B$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre pour lequel un des deux facteurs vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Teste chaque nombre dans le premier facteur."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 6$, le facteur $x − 6$ vaut 0.",
+        "incorrect": "Un seul des trois nombres rend un facteur égal à 0."
+      },
+      "solution": {
+        "lines": [
+          "$x − 6 = 0$ pour $x = 6$.",
+          "Le facteur $x + 2$ vaut 0 pour $x = −2$, qui n’est pas dans la liste."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $B$ pour $x = 2$.",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-16",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Attention : 2 n’annule aucun facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les facteurs valent $2 − 6$ et $2 + 2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−4) \\times 4 = −16$ : le signe + du second facteur compte.",
+        "incorrect": "$x + 2$ vaut 0 pour l’opposé de 2, pas pour 2."
+      },
+      "solution": {
+        "lines": [
+          "$(2 − 6)(2 + 2) = (−4) \\times 4 = −16$."
+        ],
+        "result": "−16"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

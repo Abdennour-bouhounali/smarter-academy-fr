@@ -1,0 +1,158 @@
+{
+  "id": "ex-3e-notion-de-fonction-l4-003",
+  "lessonCode": "notion-de-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fonction de la vie courante",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction",
+      "image",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une sortie en kayak coûte $6$ € par heure, plus $10$ € pour le gilet et la pagaie. On note $k(x)$ le prix payé, en euros, pour $x$ heures."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $k(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "6x+10",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour $x$ heures, on paie $x$ fois le prix unitaire, puis on ajoute la somme fixe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le prix unitaire : $6$ € ; la somme fixe : $10$ €."
+        }
+      ],
+      "feedback": {
+        "correct": "$k(x) = 6x + 10$.",
+        "incorrect": "Sépare ce qui dépend du nombre de ce qui se paie une seule fois."
+      },
+      "solution": {
+        "lines": [
+          "$k(x) = 6x + 10$"
+        ],
+        "result": "6x + 10"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $k(3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "28",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $3$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$k(3) = 28$ : pour $3$ heures, on paie $28$ €.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$k(3) = 6 \\times 3 + 10 = 28$",
+          "Pour $3$ heures, on paie $28$ €."
+        ],
+        "result": "28"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Complète : « … est l’image de $2$ par $k$ ».",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’image de $2$ est le nombre que la fonction associe à $2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $k(2)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$22$ est l’image de $2$ par $k$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$k(2) = 6 \\times 2 + 10 = 22$",
+          "$22$ est l’image de $2$ par $k$."
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

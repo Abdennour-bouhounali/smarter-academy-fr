@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-equation-produit-nul-l1-004",
+  "lessonCode": "equation-produit-nul",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les petites équations",
+    "estimatedMinutes": 4,
+    "tags": [
+      "équation",
+      "premier degré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Chaque facteur d’un produit nul donne une petite équation comme celles-ci."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la solution de $x − 7 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On ajoute 7 aux deux membres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre auquel on retire cette valeur pour obtenir 0."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 7$.",
+        "incorrect": "Ajoute le même nombre aux deux membres."
+      },
+      "solution": {
+        "lines": [
+          "$x − 7 = 0$ donne $x = 7$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de $x + 15 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-15",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On retire 15 aux deux membres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La solution est un nombre négatif."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = −15$.",
+        "incorrect": "Retire le même nombre aux deux membres : le résultat est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$x + 15 = 0$ donne $x = −15$."
+        ],
+        "result": "−15"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la solution de $3x − 27 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On ajoute 27 aux deux membres, puis on divise par 3."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $27 \\div 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 27$, donc $x = 9$.",
+        "incorrect": "Deux opérations : isoler le terme en $x$, puis diviser."
+      },
+      "solution": {
+        "lines": [
+          "$3x = 27$.",
+          "$x = 27 \\div 3 = 9$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

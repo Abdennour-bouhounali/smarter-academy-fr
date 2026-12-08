@@ -38,7 +38,7 @@ import {
 } from './engine';
 
 describe('L’échauffement — the families and how an answer is graded', () => {
-  it('has the families of the French net: `4e.m1.r06` (the first 3e lesson), `3e.m1.r05` and `4e.m1.r08` (the second), `4e.m4.r04` and `4e.m2.r09` (the butterfly), `4e.m1.r07` (the equal fractions), `4e.m2.r07` (the fourth proportional)', () => {
+  it('has the families of the French net: `4e.m1.r06` (the first 3e lesson), `3e.m1.r05` and `4e.m1.r08` (the second), `4e.m4.r04` and `4e.m2.r09` (the butterfly), `4e.m1.r07` (the equal fractions), `4e.m2.r07` (the fourth proportional), and the fifteen core tools of the four compiler-built chapters', () => {
     expect(Object.keys(FAMILIES)).toEqual([
       '4e.m1.r06',
       '3e.m1.r05',
@@ -47,6 +47,21 @@ describe('L’échauffement — the families and how an answer is graded', () =>
       '4e.m2.r09',
       '4e.m1.r07',
       '4e.m2.r07',
+      '4e.m1.r10',
+      '3e.m1.r10',
+      '4e.m1.r11',
+      '4e.m1.r04',
+      '4e.m1.r03',
+      '4e.m1.r05',
+      '4e.m1.r01',
+      '4e.m1.r12',
+      '4e.m1.r13',
+      '3e.m1.r13',
+      '4e.m2.r10',
+      '5e.m1.r01',
+      '3e.m2.r10',
+      '4e.m2.r11',
+      '4e.m2.r12',
     ]);
     expect(familyFor('6e.t1.r01')).toBeNull();
   });
@@ -1380,5 +1395,602 @@ describe('L’échauffement — « La quatrième proportionnelle » (4e.m2.r07),
       expect(t, t).not.toMatch(/undefined|NaN|\$-|-\d/);
       expect(t.toLowerCase(), t).not.toMatch(KEY_WORDS);
     }
+  });
+});
+
+// ───────────────────────── the core tools of the four compiler-built chapters (2026-12-03) ─────────────────────────
+// Fifteen families (`familiesAlgebra.js`, `familiesFunctions.js`), each the warm-up of ONE earlier savoir-faire of the net:
+// every generated question is answered HERE, apart (from what the screen shows: the tokens, the prompt, the graph), and
+// graded right; every slip is named; every card goes in the box its truth says; the worked examples are true; the texts
+// are French and say no word of the lessons they open.
+describe('L’échauffement — the core tools of « Développer et factoriser », « Puissances et racines », « Résoudre des équations », « La notion de fonction »', () => {
+  const rng = (seed) => {
+    let s = seed;
+    const next = () => {
+      s = (s * 16807) % 2147483647;
+      return (s - 1) / 2147483646;
+    };
+    // a small seed makes the first draws all near 0 (so a family's first `pick` was always its first shape): burn them
+    for (let i = 0; i < 4; i += 1) next();
+    return next;
+  };
+  /** The lessons of the four chapters, each with the items the net gives it as CORE tools. */
+  const LESSONS = {
+    'oppose-d-une-expression': ['4e.m1.r10'],
+    'double-distributivite': ['4e.m1.r10'],
+    'difference-de-deux-carres': ['3e.m1.r10'],
+    'prouver-avec-le-calcul-litteral': ['4e.m1.r11'],
+    'puissances-d-exposant-negatif': ['4e.m1.r04'],
+    'notation-scientifique-en-probleme': ['4e.m1.r03'],
+    'racine-carree-en-probleme': ['4e.m1.r05'],
+    'calculer-avec-des-fractions': ['4e.m1.r01'],
+    'mettre-un-probleme-en-equation': ['4e.m1.r12', '4e.m1.r13'],
+    'equation-produit-nul': ['3e.m1.r13'],
+    'equation-x-carre-egal-a': ['4e.m1.r05'],
+    'notion-de-fonction': ['4e.m2.r10', '5e.m1.r01'],
+    'lire-une-fonction': ['3e.m2.r10', '4e.m2.r11', '4e.m2.r12', '5e.m1.r01'],
+    'antecedent-par-le-calcul': ['3e.m1.r13', '3e.m2.r10'],
+  };
+  const ITEMS = [...new Set(Object.values(LESSONS).flat())];
+  /** The words of the lessons each family opens (their keys and their discoveries): a warm-up is played BEFORE them. */
+  const KEYS = {
+    // a minus sign is a key of these two lessons: met in a formula ($…$) or a token, never in a hyphenated word (« est-elle »)
+    '4e.m1.r10': /oppos|moins|négati|\)\(|−|\$[^$]*-[^$]*\$|^-|[\s(]-\s?[\dx(]/,
+    '3e.m1.r10': /carré|différence|identit|−|\$[^$]*-[^$]*\$|^-|[\s(]-\s?[\dx(]/,
+    '4e.m1.r11': /prouv|démontr|contre-exemple|consécuti|toujours vrai/,
+    '4e.m1.r04': /négati|inverse|quotient|÷|\\div|\\frac|\^\{?-|\^\{?−/,
+    '4e.m1.r03': /ordre de grandeur|problème|environ|arrondi/,
+    '4e.m1.r05': /solution|équation|aire|côté|approch|arrondi|pythagore|négati|-\\sqrt|−\\sqrt|x\^2/,
+    '4e.m1.r01': /irréductible|reste|priorit|négati|énoncé/,
+    '4e.m1.r12': /résou|solution|membre|vérifi|développ/,
+    '4e.m1.r13': /développ|parenthès|vérifi|contexte|deux côtés/,
+    '3e.m1.r13': /antécédent|fonction|image|produit nul|= 0(?!\d)|\)\(/,
+    '4e.m2.r10': /fonction|image|antécédent|f\(|↦|\\mapsto|associe/,
+    '5e.m1.r01': /fonction|image|antécédent|f\(|↦|\\mapsto|tableau|courbe/,
+    '3e.m2.r10': /courbe|graphique|tableau|résou|équation/,
+    '4e.m2.r11': /image|antécédent|fonction|courbe/,
+    '4e.m2.r12': /image|antécédent|fonction|courbe/,
+  };
+
+  // ── an evaluator written HERE: a LaTeX or plain expression of x, read as the screen writes it ──
+  const jsOf = (text) => {
+    let t = String(text)
+      .replace(/\\left|\\right/g, '')
+      .replace(/\{,\}/g, '.')
+      .replace(/(\d),(\d)/g, '$1.$2')
+      .replace(/\\,|\\;| | /g, '');
+    for (let i = 0; i < 4; i += 1) t = t.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))');
+    return t
+      .replace(/\\sqrt\{([^{}]*)\}/g, 'Math.sqrt($1)')
+      .replace(/√(\d+)/g, 'Math.sqrt($1)')
+      .replace(/\\times|×/g, '*')
+      .replace(/\\div|÷/g, '/')
+      .replace(/−/g, '-')
+      .replace(/²/g, '^2')
+      .replace(/\^\{([^{}]*)\}/g, '**($1)')
+      .replace(/\^(\d)/g, '**$1')
+      .replace(/(\d)\s*x/g, '$1*x')
+      .replace(/(\d|\))\s*\(/g, '$1*(')
+      .replace(/x\s*\(/g, 'x*(')
+      .replace(/\)\s*x/g, ')*x');
+  };
+  const valueAt = (text, x) => Function('x', `return (${jsOf(text)});`)(x);
+  const near = (u, v) => Math.abs(u - v) < 1e-9;
+  /** An equality « A = B (= C…) » holds for every x tried (an identity, or numbers only). */
+  const holds = (tex, xs = [2, 3, 7]) => {
+    const sides = tex.split('=');
+    return xs.every((x) => sides.slice(1).every((s) => near(valueAt(sides[0], x), valueAt(s, x))));
+  };
+  /** The root of a first-degree equation « A = B » in x (null when it holds for every x). */
+  const rootOf = (tex) => {
+    const [L, R] = tex.split('=');
+    const f = (x) => valueAt(L, x) - valueAt(R, x);
+    const [f0, f1] = [f(0), f(1)];
+    return near(f1, f0) ? null : -f0 / (f1 - f0);
+  };
+  const formulas = (text) => [...String(text).matchAll(/\$([^$]+)\$/g)].map((m) => m[1]);
+  /** Letters other than x, once the LaTeX commands are gone: a formula of another letter is not evaluated here. */
+  const otherLetters = (tex) => /[a-wyzA-Z]/.test(tex.replace(/\\[a-zA-Z]+/g, ''));
+
+  /** The answer of a « write » question, found apart from what the screen shows. */
+  const strs = (q) => (q.tokens ?? []).filter((t) => typeof t === 'string');
+  const nums = (s) => [...String(s).matchAll(/\d+/g)].map((m) => Number(m[0]));
+  const fracs = (q) =>
+    q.tokens.filter((t) => t.frac && t.frac.every((x) => typeof x === 'string')).map((t) => t.frac.map(Number));
+  const WORD = { double: 2, triple: 3, quadruple: 4 };
+  const graphAt = (g, x) => {
+    const i = g.points.findIndex(([px], k) => px <= x && g.points[k + 1] && g.points[k + 1][0] >= x);
+    const [[x0, y0], [x1, y1]] = [g.points[i], g.points[i + 1]];
+    return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+  };
+  const ANSWER = {
+    expand: (q) => {
+      const L = (x) => valueAt(q.tokens[0], x);
+      return { c: L(1) - L(0), v: L(0) };
+    },
+    expandReduce: (q) => ANSWER.expand(q),
+    factor1: (q) => {
+      const L = (x) => valueAt(q.tokens[0], x);
+      return { v: L(0) / (L(1) - L(0)) };
+    },
+    twin: (q) => ({ v: valueAt(q.tokens[0], 0) }),
+    double: (q) => {
+      const L = (x) => valueAt(q.tokens[0], x);
+      const s = (L(1) + L(-1) - 2 * L(0)) / 2;
+      const out = { m: (L(1) - L(-1)) / 2, v: L(0) };
+      return q.tokens.some((t) => t.slot === 's') ? { s, ...out } : out;
+    },
+    program: (q) => {
+      const [a, k, n] = nums(q.prompt);
+      return { v: (n + a) * k };
+    },
+    count: (q) => ({ e: q.tokens[0].split('×').length }),
+    mixed: (q) => {
+      const fs = q.tokens[0].split(' × ');
+      const [b1, b2] = q.tokens.filter((t) => t.pow).map((t) => t.pow[0]);
+      return { e: fs.filter((f) => f === b1).length, f: fs.filter((f) => f === b2).length };
+    },
+    pow: (q) => ({ v: valueAt(`${q.tokens[0].pow[0]}^{${q.tokens[0].pow[1]}}`, 0) }),
+    sci: (q) => ({ v: Math.round(valueAt(`${q.tokens[0]} * 10^{${q.tokens[2].pow[1]}}`, 0)) }),
+    sciFrac: (q) => ({
+      v: Math.round(valueAt(`${q.tokens[0]} * 10^{${q.tokens[2].pow[1]}} * ${q.tokens[4].frac[1]}`, 0)),
+    }),
+    sqrt: (q) => {
+      const a = nums(q.tokens[0])[0];
+      return { v: Array.from({ length: 40 }, (_, i) => i).find((r) => r * r === a) };
+    },
+    fracAdd: (q) => {
+      const [[a, b], [c, d]] = fracs(q);
+      const D = Number(q.tokens.at(-1).frac[1]);
+      return { v: Math.round(valueAt(`(${a}/${b} ${q.tokens[1] === '+' ? '+' : '-'} ${c}/${d}) * ${D}`, 0)) };
+    },
+    fracTimes: (q) => {
+      const [[a, b], [c, d]] = fracs(q);
+      return { n: a * c, d: b * d };
+    },
+    inverse: (q) => {
+      const [, [c, d]] = fracs(q);
+      return { n: d, d: c };
+    },
+    linear: (q) => {
+      const p = q.prompt;
+      let m = p.match(/(double|triple|quadruple) de son âge, plus (\d+) ans/);
+      if (m) return { c: WORD[m[1]] + 1, v: Number(m[2]) };
+      m = p.match(/(double|triple|quadruple) de (?:ce nombre|cette somme), (?:augmenté de|plus) (\d+)/);
+      if (m) return { c: WORD[m[1]], v: Number(m[2]) };
+      m = p.match(/coûte (\d+) €, plus (\d+) € par heure/) ?? p.match(/demande (\d+) € au départ, puis (\d+) €/);
+      return { c: Number(m[2]), v: Number(m[1]) };
+    },
+    solve1: (q) => ({ v: rootOf(q.tokens[0]) }),
+    solve2: (q) => ({ v: rootOf(q.tokens[0]) }),
+    solveFrac: (q) => {
+      const [L, R] = q.tokens[0].split('=');
+      return { n: valueAt(R, 0), d: valueAt(L, 1) };
+    },
+    side4: () => ({ c: 4 }), // a square has four equal sides
+    perim: (q) => ({ v: 2 * nums(q.prompt.match(/largeur de (\d+)/)[1])[0] }),
+    drain: (q) => {
+      const [b, k] = nums(q.prompt);
+      return { v: b, c: k };
+    },
+    subst: (q) => {
+      const x = Number((q.prompt.match(/\$x = (\d+)\$/) ?? q.tokens[0].match(/\((\d+)\)/))[1]);
+      const expr = q.prompt.match(/\$x = \d+\$/) ? q.tokens[0] : q.prompt.match(/(?:\(x\) =|\\mapsto) ([^$]+)\$/)[1];
+      return { v: valueAt(expr, x) };
+    },
+    point: (q) => {
+      const m = q.prompt.match(/A\((\d+)\\,;\\,(\d+)\)/);
+      if (m) return { x: Number(m[1]), y: Number(m[2]) };
+      const [x, y] = nums(q.prompt);
+      return { x, y };
+    },
+    read: (q) => ({ v: graphAt(q.graph, nums(q.prompt).at(-1)) }),
+    readX: (q) => {
+      const y = nums(q.prompt).at(-1);
+      return { v: Array.from({ length: q.graph.xMax + 1 }, (_, x) => x).find((x) => near(graphAt(q.graph, x), y)) };
+    },
+  };
+  const typed = (a) => Object.fromEntries(Object.entries(a).map(([k, v]) => [k, String(v)]));
+
+  /** Is a sort card true, judged apart? */
+  const cardTrue = (q, c, item) => {
+    const t = c.text;
+    if (item === '4e.m1.r11') {
+      const run = (n) =>
+        [...t.matchAll(/(ajoute|multiplie par|retire) (\d+)/gi)].reduce((v, [, verb, k]) => {
+          const K = Number(k);
+          return /ajoute/i.test(verb) ? v + K : /retire/i.test(verb) ? v - K : v * K;
+        }, n);
+      return [1, 2, 5, 11].every((n) => run(n) === (n + q.base.a) * q.base.k);
+    }
+    if (item === '4e.m1.r12') {
+      const { k, b, c: total, inside } = q.said;
+      const s = inside ? total / k - b : (total - b) / k;
+      return holds(formulas(t)[0], [s]);
+    }
+    if (item === '4e.m1.r13') {
+      if (q.eq) {
+        const v = Number(t.match(/x = (\d+)/)[1]);
+        return q.eq.a * v + q.eq.b === q.eq.c;
+      }
+      const [e1, e2] = formulas(t);
+      return near(rootOf(e1), rootOf(e2));
+    }
+    if (item === '3e.m1.r13') {
+      const [eq, sol] = formulas(t);
+      return holds(eq, [valueAt(sol.split('=')[1], 0)]);
+    }
+    if (item === '4e.m1.r03' && !t.includes('=')) {
+      const m = t.match(/^\$([\d{},]+) \\times 10\^\{(-?\d+)\}\$$/);
+      const a = valueAt(m[1], 0);
+      return a >= 1 && a < 10;
+    }
+    if (item === '4e.m2.r10') {
+      const f = formulas(t)[0].split('=')[1].replaceAll(q.scene.letter, 'x');
+      // the price added up hour after hour, here
+      const price = (h) => Array.from({ length: h }).reduce((p) => p + q.scene.k, q.scene.b);
+      return [1, 2, 3, 4].every((h) => near(valueAt(f, h), price(h)));
+    }
+    if (item === '5e.m1.r01') return holds(formulas(t)[0], [q.x]);
+    if (item === '3e.m2.r10') {
+      const { p, q: im } = q.pair;
+      let m = t.match(/L’image de (\d+) par f est (\d+)/);
+      if (m) return Number(m[1]) === p && Number(m[2]) === im;
+      m = t.match(/^(\d+) est un antécédent de (\d+)/);
+      if (m) return Number(m[1]) === p && Number(m[2]) === im;
+      m = t.match(/g\((\d+)\) = (\d+)/) ?? t.match(/g : (\d+) \\mapsto (\d+)/);
+      return Number(m[1]) === p && Number(m[2]) === im;
+    }
+    if (item === '4e.m2.r11') {
+      const [x, y] = nums(t);
+      return q.table.some(([a, b]) => a === x && b === y);
+    }
+    if (item === '4e.m2.r12') {
+      const [x, y] = nums(t.replace('°C', ''));
+      return x <= q.graph.xMax && near(graphAt(q.graph, x), y);
+    }
+    // an equality of numbers, or of x for every x
+    return holds(formulas(t)[0]);
+  };
+  const right = (q, item) =>
+    q.gesture === 'sort'
+      ? Object.fromEntries(q.cards.map((c) => [c.id, cardTrue(q, c, item) ? 'yes' : 'no']))
+      : typed(ANSWER[q.calc.op](q));
+
+  /** Slips written apart, by operation: [an answer, the mistake it must be named]. */
+  const SLIPS = {
+    expand: (q, a) => [[{ c: a.c, v: q.calc.a }, 'distribute-all']],
+    expandReduce: (q, a) => [[{ c: a.c, v: q.calc.a }, 'distribute-all']],
+    factor1: (q) => [[{ v: q.calc.s }, 'factor-keep']],
+    twin: (q) => [[{ v: q.calc.a }, 'distribute-all']],
+    double: (q, a) => [[{ ...a, v: q.calc.a + q.calc.b }, 'constant-sum']],
+    program: (q) => [[{ v: q.calc.n * q.calc.k + q.calc.a }, 'order-steps']],
+    count: (q) => [[{ e: q.calc.b }, 'base-exponent']],
+    mixed: (q, a) => [[{ e: a.f, f: a.e }, 'mixed-bases']],
+    pow: (q) => [[{ v: q.calc.x * q.calc.e }, 'power-times']],
+    sci: (q) => [[{ v: q.calc.d * 10 ** q.calc.e }, 'zeros-count']],
+    sciFrac: (q, a) => [[{ v: a.v * 10 }, 'zeros-count']],
+    sqrt: (q) => (q.calc.a % 2 === 0 ? [[{ v: q.calc.a / 2 }, 'root-half']] : [[{ v: 1 }, 'root-close']]),
+    fracAdd: (q) => (q.calc.b !== q.calc.d ? [[{ v: q.calc.a + q.calc.sign * q.calc.c }, 'add-tops']] : []),
+    fracTimes: (q) => [[{ n: q.calc.a * q.calc.c, d: q.calc.b }, 'times-terms']],
+    inverse: (q) => [[{ n: q.calc.c, d: q.calc.d }, 'divide-no-inverse']],
+    linear: (q, a) => [[{ c: a.v, v: a.c }, 'coef-swapped']],
+    solve1: (q) => [[{ v: (q.calc.c + q.calc.b) / q.calc.a }, 'undo-sign']],
+    solve2: (q) => [[{ v: (q.calc.d - q.calc.b) / (q.calc.a + q.calc.c) }, 'move-sign']],
+    solveFrac: (q, a) => [[{ n: a.d, d: a.n }, 'quotient-flipped']],
+    side4: () => [[{ c: 2 }, 'perimeter-sides']],
+    perim: (q) => [[{ v: q.calc.w }, 'perimeter-sides']],
+    drain: (q, a) => [[{ v: a.c, c: a.v }, 'coef-swapped']],
+    subst: () => [],
+    point: (q, a) => [[{ x: a.y, y: a.x }, 'coords-swapped']],
+    read: (q, a) => (q.graph.yStep > 1 ? [[{ v: a.v / q.graph.yStep }, 'grid-step']] : []),
+    readX: () => [],
+  };
+
+  const each = (item, fn) => {
+    const F = FAMILIES[item];
+    for (const level of [1, 2])
+      for (const form of F.forms[level])
+        for (let seed = 1; seed <= 120; seed += 1)
+          fn(level, form, makeQuestion(rng(seed * 11 + level), item, level, form, { first: seed % 5 === 0 }), seed);
+  };
+
+  it('a family for every core tool the net gives each of the fourteen lessons, in the net, with its rules, its memo and no instrument', () => {
+    for (const [code, items] of Object.entries(LESSONS)) {
+      const core = toolsForLesson(code)
+        .filter((t) => t.weight !== 'support')
+        .map((t) => t.id);
+      expect(core.sort(), code).toEqual([...items].sort());
+      const planned = planTools(toolsForLesson(code), (id) => Boolean(familyFor(id))).map((t) => t.item);
+      for (const id of items) expect(planned, `${code}: ${id}`).toContain(id);
+    }
+    const names = new Set();
+    const icons = new Set();
+    for (const F of Object.values(FAMILIES)) {
+      expect(names.has(F.name), F.name).toBe(false);
+      expect(icons.has(F.icon), F.icon).toBe(false);
+      names.add(F.name);
+      icons.add(F.icon);
+    }
+    for (const item of ITEMS) {
+      const F = FAMILIES[item];
+      expect(getItem(item), item).toBeTruthy();
+      expect(F.item).toBe(item);
+      expect(F.memo.length, item).toBeGreaterThanOrEqual(3);
+      expect(F.memo.length, item).toBeLessThanOrEqual(4);
+      expect(F.rules.length, item).toBeGreaterThanOrEqual(2);
+      expect(F.forms[1].length, item).toBeGreaterThanOrEqual(2);
+      expect(F.forms[2][0], item).toBe('sort');
+      for (const m of F.mistakes) expect(MISTAKES[m], `${item} ${m}`).toBeTruthy();
+      // no French lesson before these has an instrument in « Mon labo » for them: the capsule skips its lab step
+      expect(F.labTool, item).toBeNull();
+    }
+  });
+
+  it('every generated question is true: answered apart from what the screen shows, graded right, typed on the keypad', () => {
+    let n = 0;
+    for (const item of ITEMS)
+      each(item, (level, form, q) => {
+        n += 1;
+        const a = right(q, item);
+        const where = `${item} L${level} ${form}: ${JSON.stringify(q).slice(0, 240)}`;
+        expect(complete(q, a), where).toBe(true);
+        expect(grade(q, a), where).toEqual({ correct: true, mistake: null });
+        const shown = [q.prompt, ...strs(q), ...(q.cards ?? []).map((c) => c.text)].join(' ');
+        expect(shown, where).not.toMatch(/undefined|NaN|null|\[object/);
+        if (q.gesture === 'write') {
+          for (const [slot, v] of Object.entries(a)) {
+            // the keypad: digits only, three a box — a whole number from 0 to 999
+            expect(/^\d{1,3}$/.test(v), `${where} ${slot}=${v}`).toBe(true);
+            expect(
+              slotsOf(q.tokens).map((t) => t.slot),
+              where,
+            ).toContain(slot);
+          }
+          expect(grade(q, { ...a, [Object.keys(a)[0]]: String(Number(Object.values(a)[0]) + 1) }).correct, where).toBe(
+            false,
+          );
+        } else {
+          expect(q.cards, where).toHaveLength(3);
+          expect(new Set(q.cards.map((c) => c.text)).size, where).toBe(3);
+          expect(q.cards.some((c) => c.bin === 'yes') && q.cards.some((c) => c.bin === 'no'), where).toBe(true);
+          for (const c of q.cards) expect(c.bin, `${where} ${c.text}`).toBe(a[c.id]);
+        }
+      });
+    expect(n).toBe(ITEMS.length * 4 * 120);
+  });
+
+  it('a wrong answer names its mistake — never one the family does not declare — and every declared mistake is met', () => {
+    for (const item of ITEMS) {
+      const F = FAMILIES[item];
+      const seen = new Set();
+      each(item, (level, form, q) => {
+        const a = right(q, item);
+        if (q.gesture === 'sort') {
+          for (const c of q.cards) {
+            if (c.bin !== 'no') continue;
+            expect(c.trap, `${item} ${c.text}`).toBeTruthy();
+            expect(F.mistakes, `${item} ${c.trap}`).toContain(c.trap);
+            expect(grade(q, { ...a, [c.id]: 'yes' }), `${item} ${c.text}`).toEqual({ correct: false, mistake: c.trap });
+            seen.add(c.trap);
+          }
+          return;
+        }
+        for (const [slip, mistake] of SLIPS[q.calc.op](
+          q,
+          Object.fromEntries(Object.entries(a).map(([k, v]) => [k, Number(v)])),
+        )) {
+          const typedSlip = typed(slip);
+          if (Object.keys(typedSlip).every((k) => typedSlip[k] === a[k])) continue;
+          // a slip the keypad cannot type (a decimal, a negative, four digits) is never met: nothing to name
+          if (!Object.values(typedSlip).every((v) => /^\d{1,3}$/.test(v))) continue;
+          expect(
+            grade(q, { ...a, ...typedSlip }),
+            `${item} ${form} ${JSON.stringify(q.calc)} ${JSON.stringify(slip)}`,
+          ).toEqual({
+            correct: false,
+            mistake,
+          });
+          seen.add(mistake);
+        }
+        // whatever the wrong answer, a named mistake is one the family declares
+        for (const k of Object.keys(a)) {
+          const m = grade(q, { ...a, [k]: String(Number(a[k]) + 3) }).mistake;
+          if (m) expect(F.mistakes, `${item} ${form} ${m}`).toContain(m);
+        }
+      });
+      // the slips of an expression's value are named by the grader alone: met by a wrong value per kind
+      if (item === '5e.m1.r01' || item === '3e.m2.r10')
+        for (const [kind, wrong, m] of [
+          ['lin', (c) => Number(`${c.a}${c.x}`) + c.b, 'juxtapose'],
+          ['br', (c) => c.a * c.x + c.b, 'brackets-first'],
+          ['sq2', (c) => (c.a * c.x) ** 2, 'square-first'],
+          ['sq', (c) => 2 * c.x + c.b, 'power-times'],
+        ]) {
+          const c = { op: 'subst', kind, a: 3, b: 5, x: 4 };
+          expect(grade({ gesture: 'write', calc: c, tokens: [{ slot: 'v' }] }, { v: String(wrong(c)) }).mistake).toBe(
+            m,
+          );
+          if (F.mistakes.includes(m)) seen.add(m);
+        }
+      if (item === '4e.m1.r13') {
+        const q = { gesture: 'write', calc: { op: 'solve1', a: 3, b: 6, c: 21 }, tokens: [{ slot: 'v' }] };
+        expect(grade(q, { v: '12' }).mistake).toBe('divide-coef'); // 21 − 6 − 3
+        expect(grade(q, { v: '1' }).mistake).toBe('undo-order'); // 21 ÷ 3 − 6
+        seen.add('divide-coef').add('undo-order');
+      }
+      if (item === '4e.m1.r12') {
+        const q = {
+          gesture: 'write',
+          calc: { op: 'linear', k: 3, b: 25, one: 2 },
+          tokens: [{ slot: 'c' }, { slot: 'v' }],
+        };
+        expect(grade(q, { c: '2', v: '25' }).mistake).toBe('sum-both');
+        seen.add('sum-both');
+      }
+      if (item === '4e.m1.r10') {
+        const q = makeQuestion(rng(9), item, 1, 'expand');
+        expect(grade(q, { c: String(q.calc.k), v: String(q.calc.k + q.calc.a) }).mistake).toBe('distribute-add');
+        seen.add('distribute-add');
+      }
+      if (item === '4e.m1.r11') {
+        const q = makeQuestion(rng(9), item, 1, 'twin');
+        expect(grade(q, { v: String(q.calc.k + q.calc.a) }).mistake).toBe('distribute-add');
+        seen.add('distribute-add');
+      }
+      if (item === '4e.m1.r05') {
+        const q = makeQuestion(rng(3), item, 1, 'root');
+        const r = Math.sqrt(q.calc.a);
+        expect(grade(q, { v: String(r + 1) }).mistake).toBe('root-close');
+        seen.add('root-close');
+        const small = { gesture: 'write', calc: { op: 'sqrt', a: 16 }, tokens: [{ slot: 'v' }] };
+        expect(grade(small, { v: '256' }).mistake).toBe('root-square');
+        seen.add('root-square');
+      }
+      if (item === '3e.m1.r13') {
+        const q = { gesture: 'write', calc: { op: 'solve2', a: 5, b: 3, c: 2, d: 18 }, tokens: [{ slot: 'v' }] };
+        expect(grade(q, { v: '7' }).mistake).toBe('undo-sign'); // (18 + 3) ÷ 3
+        seen.add('undo-sign');
+      }
+      if (item === '4e.m2.r12') {
+        const g = {
+          points: [
+            [0, 0],
+            [1, 6],
+            [2, 3],
+            [3, 9],
+          ],
+          yStep: 3,
+          xStep: 1,
+        };
+        const q = { gesture: 'write', calc: { op: 'read', points: g.points, x: 3, yStep: 3 }, tokens: [{ slot: 'v' }] };
+        expect(grade(q, { v: '3' }).mistake).toBe('grid-step'); // 9 read as 3 squares
+        expect(grade(q, { v: '2' }).mistake).toBe('axes-swapped'); // the point (2 ; 3) read the other way
+      }
+      expect([...seen].sort(), item).toEqual([...F.mistakes].sort());
+    }
+  });
+
+  it('the very first question of a launch is a near-certain win: the first easy form, small numbers', () => {
+    for (const item of ITEMS) {
+      const F = FAMILIES[item];
+      for (let seed = 1; seed <= 40; seed += 1) {
+        const q = makeQuestion(rng(seed), item, 1, F.forms[1][0], { first: true });
+        const a = right(q, item);
+        expect(grade(q, a).correct, item).toBe(true);
+        const shown = [q.prompt, ...strs(q)].flatMap(nums).filter((x) => x !== 10 && x !== 100);
+        expect(
+          Math.max(
+            ...shown,
+            ...Object.values(a)
+              .map(Number)
+              .filter((v) => v < 100),
+          ),
+          `${item} ${q.prompt}`,
+        ).toBeLessThanOrEqual(item === '4e.m1.r03' ? 900 : 40);
+      }
+      // the easy forms are all met by a launch that misses everything (station, workshop, capsule)
+      const used = [];
+      for (let i = 0; i < 4; i += 1) used.push(`1:${pickForm(item, 1, used)}`);
+      expect(new Set(used.map((u) => u.slice(2))), item).toEqual(new Set(F.forms[1]));
+    }
+  });
+
+  it('the worked examples, the rules and the memo are true', () => {
+    const check = (item, text, where) => {
+      for (const f of formulas(text)) {
+        if (!f.includes('=') || otherLetters(f) || /\\mapsto|\\text/.test(f)) continue;
+        const sides = f.split('=');
+        // « x = 5 », « x = \frac{3}{7} »: a solution said, read with its equation (below)
+        if (sides[0].trim() === 'x') continue;
+        if (holds(f)) continue;
+        // an equation of the first degree: its root is the example's solution
+        expect(['4e.m1.r13', '3e.m1.r13', '4e.m1.r12'], `${where}: ${f}`).toContain(item);
+      }
+    };
+    for (const item of ITEMS) {
+      const F = FAMILIES[item];
+      for (let seed = 1; seed <= 40; seed += 1)
+        for (const level of [1, 2])
+          for (const mistake of [null, ...F.mistakes]) {
+            const e = F.example(rng(seed), level, { mistake });
+            expect(e.steps.length, item).toBeGreaterThanOrEqual(3);
+            expect(e.title, item).not.toMatch(/\$|\\/);
+            for (const s of e.steps) check(item, s, `${item} ${mistake}`);
+            // an equation's steps all keep ONE solution, the one said at the end
+            if (item === '4e.m1.r13' || item === '3e.m1.r13') {
+              const eqs = e.steps
+                .flatMap(formulas)
+                .filter((f) => f.includes('x') && f.includes('=') && f.split('=').length === 2);
+              const roots = eqs.map(rootOf).filter((r) => r !== null);
+              expect(roots.length, `${item} ${e.title}`).toBeGreaterThanOrEqual(2);
+              for (const r of roots) expect(near(r, roots[0]), `${item} ${e.steps.join(' | ')}`).toBe(true);
+            }
+          }
+      for (const r of F.rules) {
+        check(item, r.text, `${item} rule ${r.id}`);
+        check(item, r.example, `${item} rule ${r.id}`);
+      }
+      for (const m of F.memo) check(item, m, `${item} memo`);
+    }
+    // the rules' own numbers
+    expect(holds('3(x + 4) = 3x + 12') && holds('(x + 2)(x + 5) = x^2 + 7x + 10')).toBe(true);
+    expect(rootOf('5x + 3 = 2x + 18')).toBe(5);
+    expect(rootOf('4x + 3 = 31')).toBe(7);
+  });
+
+  it('writes French — no formula in a plain string — and no word of the lessons it opens', () => {
+    for (const item of ITEMS) {
+      const F = FAMILIES[item];
+      const plain = [F.name, ...F.mistakes.map((m) => MISTAKES[m])];
+      const texts = [...stringsIn({ rules: F.rules, memo: F.memo }), ...plain];
+      each(item, (level, form, q, seed) => {
+        if (seed > 30) return;
+        texts.push(q.prompt, ...(q.bins ?? []).map((b) => b.label));
+        for (const c of q.cards ?? []) (c.say ? plain : texts).push(c.text);
+        plain.push(...strs(q), ...slotsOf(q.tokens ?? []).map((t) => t.label));
+      });
+      for (let seed = 1; seed <= 30; seed += 1)
+        for (const level of [1, 2])
+          for (const mistake of [null, ...F.mistakes]) {
+            const e = F.example(rng(seed), level, { mistake });
+            texts.push(...e.steps);
+            plain.push(e.title);
+          }
+      for (const t of plain) expect(t, `${item}: ${t}`).not.toMatch(/\$|\\/);
+      for (const t of [...texts, ...plain]) {
+        expect(typographyErrors(t), `${item}: ${t}`).toEqual([]);
+        expect(agreementErrors(t), `${item}: ${t}`).toEqual([]);
+        expect(t, `${item}: ${t}`).not.toMatch(/undefined|NaN|faux/);
+        expect(t.toLowerCase(), `${item}: ${t}`).not.toMatch(KEYS[item]);
+      }
+    }
+  });
+
+  it('keeps the lessons’ discoveries out: no square of a sum nor product with a minus, no two powers of one number multiplied, the unknown never in both members before its lesson', () => {
+    const cardsAndTokens = (item) => {
+      const out = [];
+      each(item, (level, form, q) => out.push(...(q.cards ?? []).map((c) => c.text), ...strs(q), q.prompt));
+      return out;
+    };
+    for (const t of cardsAndTokens('3e.m1.r10')) expect(t, t).not.toMatch(/\((\d*x \+ \d+)\)\(\1\)/);
+    for (const t of cardsAndTokens('4e.m1.r04')) expect(t, t).not.toMatch(/(\d+)\^\{?\d+\}? \\times \1\^/);
+    for (const item of ['4e.m1.r12', '4e.m1.r13'])
+      for (const t of cardsAndTokens(item))
+        for (const f of [...formulas(t), t])
+          if (f.includes('=') && /x/.test(f)) expect(f.split('=').at(-1), `${item}: ${f}`).not.toMatch(/x/);
+    for (const t of cardsAndTokens('4e.m1.r03')) expect(t, t).not.toMatch(/10\^[^$]*\\times[^$]*10\^/);
+    // a graph question shows its graph; no other family draws one
+    for (const item of ITEMS)
+      each(item, (level, form, q) => {
+        if (item === '4e.m2.r12') {
+          expect(q.graph, form).toBeTruthy();
+          for (const [x, y] of q.graph.points) {
+            expect(x % q.graph.xStep, 'on a node').toBe(0);
+            expect(y % q.graph.yStep, 'on a node').toBe(0);
+            expect(y).toBeLessThanOrEqual(q.graph.yMax);
+          }
+        } else expect(q.graph, item).toBeUndefined();
+      });
   });
 });

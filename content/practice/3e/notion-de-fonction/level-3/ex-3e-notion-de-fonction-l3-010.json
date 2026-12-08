@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-notion-de-fonction-l3-010",
+  "lessonCode": "notion-de-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer, puis le dire",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "image",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $r : x \\mapsto x^2 - 10$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule l’image de $5$ par $r$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$5^2 = 5 \\times 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$r(5) = 15$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$r(5) = 5^2 - 10 = 25 - 10 = 15$"
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Complète la phrase : « $5$ est un antécédent de … par $r$ ».",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un antécédent entre dans la fonction ; de quel nombre est-il l’antécédent ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "C’est le nombre que tu viens de calculer."
+        }
+      ],
+      "feedback": {
+        "correct": "$5$ est un antécédent de $15$ par $r$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$r(5) = 15$",
+          "$5$ est un antécédent de $15$ par $r$."
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

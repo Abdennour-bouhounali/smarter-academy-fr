@@ -15,6 +15,16 @@ const quizMessage = (correct, total) => (correct === total ? L.all : correct >= 
 
 export default function RevisionQuiz({ questions }) {
   const [picked, setPicked] = useState({});
+  // The options are dealt anew each time the page opens (owner, 2026-12-02: the right answer must never sit at a place
+  // he can learn): `j` stays the option's index in the lesson's data, only the order on the screen changes.
+  const [order] = useState(() =>
+    questions.map((q) =>
+      q.options
+        .map((_, j) => [Math.random(), j])
+        .sort((u, w) => u[0] - w[0])
+        .map((p) => p[1]),
+    ),
+  );
   const answered = Object.keys(picked).length;
   const correct = questions.filter((q, i) => picked[i] === q.correct).length;
 
@@ -28,7 +38,8 @@ export default function RevisionQuiz({ questions }) {
               <bdi dir="ltr">{i + 1}</bdi>) <MathText>{q.q}</MathText>
             </p>
             <div className="rv-options">
-              {q.options.map((option, j) => {
+              {order[i].map((j) => {
+                const option = q.options[j];
                 const mark = !done ? '' : j === q.correct ? 'is-right' : j === picked[i] ? 'is-wrong' : '';
                 return (
                   <button

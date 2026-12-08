@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l1-004",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Écrire les quotients",
+    "estimatedMinutes": 4,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $DEF$ est rectangle en $E$, avec $DE = 12$ cm, $EF = 5$ cm et $DF = 13$ cm. On regarde l’angle $\\widehat{EDF}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $\\sin \\widehat{EDF}$ sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5/13",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le sinus d’un angle aigu divise le côté opposé par l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{EDF}$ : le côté opposé est $[EF]$, l’hypoténuse est $[DF]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin \\widehat{EDF} = \\dfrac{EF}{DF} = \\dfrac{5}{13}$.",
+        "incorrect": "Nomme d’abord les trois côtés pour cet angle, puis choisis les deux que ce quotient compare."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin \\widehat{EDF} = \\dfrac{EF}{DF}$",
+          "$\\sin \\widehat{EDF} = \\dfrac{5}{13}$"
+        ],
+        "result": "$\\dfrac{5}{13}$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Écris $\\tan \\widehat{EDF}$ sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5/12",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La tangente d’un angle aigu divise le côté opposé par le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{EDF}$ : le côté opposé est $[EF]$, le côté adjacent est $[DE]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan \\widehat{EDF} = \\dfrac{EF}{DE} = \\dfrac{5}{12}$.",
+        "incorrect": "Nomme d’abord les trois côtés pour cet angle, puis choisis les deux que ce quotient compare."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan \\widehat{EDF} = \\dfrac{EF}{DE}$",
+          "$\\tan \\widehat{EDF} = \\dfrac{5}{12}$"
+        ],
+        "result": "$\\dfrac{5}{12}$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

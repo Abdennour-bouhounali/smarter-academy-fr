@@ -1,0 +1,189 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l4-007",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux programmes, un même résultat",
+    "estimatedMinutes": 9,
+    "tags": [
+      "programme de calcul",
+      "double distributivité",
+      "prouver"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui ajouter 4 ; multiplier le résultat par la somme du nombre de départ et de 6 ; soustraire 20. Programme B : choisir un nombre ; lui ajouter 10 ; multiplier le résultat par le nombre de départ ; ajouter 4."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le programme A, quel résultat obtient-on en choisissant −1 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme A multiplie deux sommes, puis soustrait."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−1 + 4) \\times (−1 + 6)$, puis retire 20."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−1 + 4) \\times (−1 + 6) − 20 = −5$.",
+        "incorrect": "Calcule chacune des deux sommes, multiplie-les, puis soustrais."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times 5 = 15$.",
+          "$15 − 20 = −5$."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec le programme B, quel résultat obtient-on en choisissant −1 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme B multiplie une somme par le nombre de départ, puis ajoute."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−1 + 10) \\times (−1)$, puis ajoute 4."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne aussi −5. Un essai ne prouve rien : il faut une lettre.",
+        "incorrect": "Fais l’addition, multiplie par le nombre choisi, puis ajoute."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\times (−1) = −9$.",
+          "$−9 + 4 = −5$."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Le programme A donne $(x + 4)(x + 6) − 20$. Développé et réduit, il s’écrit $x^2 + px + q$. Quel est le nombre $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les quatre produits de la double distributivité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Deux des quatre produits contiennent $x$ : regroupe-les."
+        }
+      ],
+      "feedback": {
+        "correct": "$6x + 4x = 10x$ : $p = 10$.",
+        "incorrect": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde."
+      },
+      "solution": {
+        "lines": [
+          "Programme A : $(x + 4)(x + 6) − 20 = x^2 + 6x + 4x + 24 − 20 = x^2 + 10x + 4$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quel est le nombre $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre seul vient du dernier produit, puis de la soustraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4 \\times 6 − 20$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A s’écrit $x^2 + 10x + 4$, comme le programme B : ils donnent le même résultat pour tout nombre.",
+        "incorrect": "Regroupe les deux nombres seuls : le dernier des quatre produits, puis ce que le programme soustrait."
+      },
+      "solution": {
+        "lines": [
+          "Programme A : $(x + 4)(x + 6) − 20 = x^2 + 6x + 4x + 24 − 20 = x^2 + 10x + 4$.",
+          "Programme B : $(x + 10) \\times x + 4 = x^2 + 10x + 4$.",
+          "La même forme réduite : les deux programmes donnent le même résultat pour tout nombre."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

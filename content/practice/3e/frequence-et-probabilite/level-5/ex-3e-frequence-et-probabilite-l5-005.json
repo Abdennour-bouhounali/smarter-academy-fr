@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l5-005",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un modèle annoncé",
+    "estimatedMinutes": 7,
+    "tags": [
+      "modèle",
+      "fréquence"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un générateur de codes doit tirer chaque chiffre de $0$ à $9$ avec la probabilité $10\\,\\%$. Sur $2\\,000$ chiffres tirés, le $7$ apparaît $220$ fois."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le modèle annoncé, environ combien de $7$ sont attendus ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "200",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’effectif attendu est la part du total que donne la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends le pourcentage annoncé du nombre total d’essais."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{10}{100} \\times 2\\,000 = 200$ environ.",
+        "incorrect": "Multiplie la probabilité par le nombre d’essais."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{10}{100} \\times 2\\,000 = 200$"
+        ],
+        "result": "200"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la fréquence observée du $7$, en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare le nombre de sorties au nombre d’essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de sorties par le nombre d’essais, puis écris le résultat sur $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{220}{2\\,000} = \\dfrac{11}{100}$, soit $11\\,\\%$.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{220}{2\\,000} = \\dfrac{11}{100}$",
+          "$11\\,\\%$"
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

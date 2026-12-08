@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l2-008",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "De la valeur exacte à l’arrondi",
+    "estimatedMinutes": 4,
+    "tags": [
+      "valeur exacte",
+      "valeur approchée",
+      "arrondi",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une boîte de conserve a pour volume exact $100\\pi$ cm³."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Donne ce volume arrondi au cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "314",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pars de la valeur exacte : la touche $\\pi$ de la calculatrice donne la valeur approchée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Garde la partie entière, puis regarde le chiffre qui suit : à partir de $5$, on arrondit au-dessus."
+        }
+      ],
+      "feedback": {
+        "correct": "La calculatrice affiche $100\\pi = 314{,}159\\ldots$, soit $314$ cm³ à l’unité.",
+        "incorrect": "Un arrondi n’est pas une coupure : le chiffre qui suit celui que tu gardes décide. Vérifie aussi que tu as bien utilisé la touche $\\pi$."
+      },
+      "solution": {
+        "lines": [
+          "$100\\pi = 314{,}159\\ldots$",
+          "$V \\approx 314$ cm³"
+        ],
+        "result": "$314$ cm³"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne ce volume arrondi au dixième de cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "314.2",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pars de la valeur exacte : la touche $\\pi$ de la calculatrice donne la valeur approchée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Garde un chiffre après la virgule, puis regarde le chiffre qui suit : à partir de $5$, on arrondit au-dessus."
+        }
+      ],
+      "feedback": {
+        "correct": "La calculatrice affiche $100\\pi = 314{,}159\\ldots$, soit $314{,}2$ cm³ au dixième.",
+        "incorrect": "Un arrondi n’est pas une coupure : le chiffre qui suit celui que tu gardes décide. Vérifie aussi que tu as bien utilisé la touche $\\pi$."
+      },
+      "solution": {
+        "lines": [
+          "$100\\pi = 314{,}159\\ldots$",
+          "$V \\approx 314{,}2$ cm³"
+        ],
+        "result": "$314{,}2$ cm³"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

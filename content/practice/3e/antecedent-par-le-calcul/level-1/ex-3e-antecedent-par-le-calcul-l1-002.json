@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l1-002",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’image du nombre lu",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "image",
+      "lecture graphique"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Sur la courbe de la fonction $f : x \\mapsto 3x + 5$, Léna lit qu’un antécédent de $20$ est $5$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$ dans $3x + 5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie d’abord par $3$, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(5) = 3 \\times 5 + 5 = 20$.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(5) = 3 \\times 5 + 5 = 20$"
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $20 - f(5)$. Si la lecture de Léna est exacte, tu trouves $0$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare $f(5)$ avec $20$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais la soustraction ; le résultat peut être négatif."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(5) = 20$ : la lecture est exacte.",
+        "incorrect": "Reprends l’image que tu as calculée et retranche-la du nombre visé."
+      },
+      "solution": {
+        "lines": [
+          "$20 - 20 = 0$",
+          "La lecture est exacte."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

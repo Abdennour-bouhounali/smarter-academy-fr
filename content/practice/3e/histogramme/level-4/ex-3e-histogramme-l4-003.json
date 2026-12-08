@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-histogramme-l4-003",
+  "lessonCode": "histogramme",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Entre deux valeurs",
+    "estimatedMinutes": 6,
+    "tags": [
+      "histogramme",
+      "fréquence"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les durées des trajets des élèves d’une classe sont représentées par un histogramme. Ses classes, en min, et les hauteurs de ses barres : $\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Classe} & [0\\,;10[ & [10\\,;20[ & [20\\,;30[ & [30\\,;40[ & [40\\,;50[ \\\\ \\hline \\text{Effectif} & 4 & 9 & 8 & 3 & 1 \\\\ \\hline \\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’effectif total de la série ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque valeur est comptée dans une barre, et une seule."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les hauteurs de toutes les barres."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 + 9 + 8 + 3 + 1 = 25$.",
+        "incorrect": "Ce sont les effectifs qu’on additionne, pas les bornes des classes."
+      },
+      "solution": {
+        "lines": [
+          "$4 + 9 + 8 + 3 + 1 = 25$"
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de valeurs sont d’au moins $10$ min et de moins de $30$ min ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le groupe réunit des classes qui se suivent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les effectifs des classes de $10$ à $30$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9 + 8 = 17$.",
+        "incorrect": "La classe qui commence à $30$ ne fait pas partie du groupe."
+      },
+      "solution": {
+        "lines": [
+          "$9 + 8 = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la fréquence, en pourcentage, de ce groupe de valeurs ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "68",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare l’effectif du groupe à l’effectif total."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $17 \\div 25$, puis écris le résultat en pourcentage."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{17}{25} = 0{,}68$, soit $68\\,\\%$.",
+        "incorrect": "L’effectif du groupe n’est pas sa fréquence : il faut le diviser par l’effectif total."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{17}{25} = 0{,}68$",
+          "fréquence : $68\\,\\%$"
+        ],
+        "result": "68\\,\\%"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

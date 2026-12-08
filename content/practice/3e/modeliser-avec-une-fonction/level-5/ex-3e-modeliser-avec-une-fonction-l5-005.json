@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l5-005",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rectangle de périmètre fixé",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction",
+      "modéliser",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un rectangle a pour périmètre $30$ cm. On note $x$ sa largeur, en centimètres, et $A(x)$ son aire, en cm²."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est sa longueur, en centimètres, quand $x = 6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Largeur et longueur font ensemble la moitié du périmètre : $15$ cm."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $6$ à $15$."
+        }
+      ],
+      "feedback": {
+        "correct": "La longueur mesure $15 - 6 = 9$ cm : en général, $15 - x$.",
+        "incorrect": "Le périmètre compte deux largeurs et deux longueurs."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times (\\text{largeur} + \\text{longueur}) = 30$",
+          "longueur $= 15 - x$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On a donc $A(x) = x(15 - x)$. Calcule $A(6)$.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’aire d’un rectangle est le produit de sa largeur par sa longueur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La parenthèse d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$A(6) = 6 \\times 9 = 54$.",
+        "incorrect": "Calcule d’abord la parenthèse, puis multiplie."
+      },
+      "solution": {
+        "lines": [
+          "$A(6) = 6 \\times (15 - 6)$",
+          "$A(6) = 54$"
+        ],
+        "result": "54"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

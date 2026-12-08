@@ -7,7 +7,8 @@
  * game uses it to show « Ma progression » at once.
  *
  * A claim kind belongs to no lesson: it is a statement about natural numbers that any lesson may use (a decimal length is
- * sent as a natural in a smaller unit: `scaleClaim`).
+ * sent as a natural in a smaller unit: `scaleClaim`) — or, for `poly`, about polynomials of degree ≤ 2 with integer
+ * coefficients (negatives allowed).
  * TO ADD A KIND (a lesson needs a statement none of these makes): write it HERE and in `ClaimVerifier.php` (`KINDS` and
  * `verify`), add rows that are true and rows that are false to the ONE fixture both sides read
  * (`apps/api/tests/Fixtures/game-claims.json`). `claims.test.js` fails when the two lists differ, when a kind has no row of
@@ -69,6 +70,42 @@ function lcmOf(ns) {
     if (m > MAX) return 0;
   }
   return m;
+}
+
+/** The bounds of a `poly` claim: |k|, |a|, |b| ≤ 1000 and |c| ≤ 10^9 — a term's coefficient is then ≤ 2 × 10^9, six
+ * terms ≤ 1.2 × 10^10: exact in a double and in PHP's int (the server's `POLY_COEF`, `POLY_OUT`). */
+const POLY_COEF = 1000;
+const POLY_OUT = 1000000000;
+const bounded = (x, max) => Number.isInteger(x) && Math.abs(x) <= max;
+/**
+ * Σ k · Π (a·x + b) = c2·x² + c1·x + c0, coefficient by coefficient: `terms` = 1 to 6 { k, f: [[a, b], …] } with 0 to 2
+ * factors (`f: []` is the constant k), `out` = [c2, c1, c0]. Every number an integer within the bounds above; anything
+ * else (a missing field, a string, a float, a third factor, a factor that is not a pair) is false.
+ */
+function isPoly(c) {
+  const { terms, out } = c;
+  if (!Array.isArray(terms) || terms.length < 1 || terms.length > 6) return false;
+  if (!Array.isArray(out) || out.length !== 3 || !out.every((x) => bounded(x, POLY_OUT))) return false;
+  const sum = [0, 0, 0]; // [x⁰, x¹, x²]
+  for (const t of terms) {
+    if (!t || typeof t !== 'object' || Array.isArray(t) || !bounded(t.k, POLY_COEF)) return false;
+    if (!Array.isArray(t.f) || t.f.length > 2) return false;
+    let p = [t.k];
+    for (const f of t.f) {
+      if (!Array.isArray(f) || f.length !== 2 || !f.every((x) => bounded(x, POLY_COEF))) return false;
+      const [a, b] = f;
+      const q = new Array(p.length + 1).fill(0);
+      p.forEach((v, i) => {
+        q[i] += v * b;
+        q[i + 1] += v * a;
+      });
+      p = q;
+    }
+    p.forEach((v, i) => {
+      sum[i] += v;
+    });
+  }
+  return sum[2] === out[0] && sum[1] === out[1] && sum[0] === out[2];
 }
 
 const KINDS = {
@@ -186,6 +223,13 @@ const KINDS = {
     c.from.every((x, i) => x * c.p === c.to[i] * c.q) &&
     (c.says === undefined ||
       (c.says !== null && c.says === (c.p > c.q ? 'enlargement' : c.p < c.q ? 'reduction' : null))),
+  /** A DEVELOPMENT or a FACTORIZATION written by the student (3e « Développer et factoriser »): the expression of the
+   * question as a sum of terms k · Π (a·x + b) — `terms: [{ k, f: [[a, b], …] }, …]`, 1 to 6 terms of 0 to 2 factors —
+   * equals his c2·x² + c1·x + c0, `out: [c2, c1, c0]`, as polynomials. −(3x − 5) = −3x + 5 is
+   * { terms: [{ k: -1, f: [[3, -5]] }], out: [0, -3, 5] }; a factorization he typed is the terms, the given expanded
+   * form the `out`: (x − 8)(x + 8) for x² − 64 is { terms: [{ k: 1, f: [[1, -8], [1, 8]] }], out: [1, 0, -64] }.
+   * Integers only, |k|, |a|, |b| ≤ 1000, |c| ≤ 10^9 (negatives allowed — the one kind that is not about naturals). */
+  poly: isPoly,
 };
 
 export const CLAIM_KINDS = Object.keys(KINDS);

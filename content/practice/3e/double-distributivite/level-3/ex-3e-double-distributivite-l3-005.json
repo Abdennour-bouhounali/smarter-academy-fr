@@ -1,0 +1,152 @@
+{
+  "id": "ex-3e-double-distributivite-l3-005",
+  "lessonCode": "double-distributivite",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un produit de deux sommes",
+    "estimatedMinutes": 5,
+    "tags": [
+      "double distributivité",
+      "réduire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_double-distributivite_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = (3x + 4)(x + 2)$. Une fois développée et réduite, $A$ s’écrit $ax^2 + bx + c$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$a$ est le nombre de $x^2$ dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 3$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = 3x \\times x + 3x \\times 2 + 4 \\times x + 4 \\times 2$.",
+          "$A = 3x^2 + 6x + 4x + 8$.",
+          "$A = 3x^2 + 10x + 8$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est le nombre de $x$ dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 10$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = 3x \\times x + 3x \\times 2 + 4 \\times x + 4 \\times 2$.",
+          "$A = 3x^2 + 6x + 4x + 8$.",
+          "$A = 3x^2 + 10x + 8$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$c$ est le nombre seul dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$c = 8$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = 3x \\times x + 3x \\times 2 + 4 \\times x + 4 \\times 2$.",
+          "$A = 3x^2 + 6x + 4x + 8$.",
+          "$A = 3x^2 + 10x + 8$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

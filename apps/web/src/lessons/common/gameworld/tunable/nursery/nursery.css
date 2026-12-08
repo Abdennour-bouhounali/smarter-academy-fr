@@ -1,0 +1,332 @@
+/* THE SCENE KIND `nursery` (NurseryScene.jsx): the greenhouse of a shared garden on the canvas of the kind `meter` (it
+   borrows that kind's shell classes: `.mt-root`, `.mt-canvas`, `.mt-table`, `.mt-bar`, `.mt-num`, `.mt-ask`). The
+   greenhouse is pale; colour belongs to what he counts: the trays, the pots, their leaves. */
+.ns-root {
+  --ns-wall: #f3f7f1;
+  --ns-floor: #e6ece1;
+  --ns-line: #cfd9c8;
+  --ns-wood: #ecdfc8;
+  --ns-tray: #b98a5a;
+  --ns-pot: #d9794c;
+  --ns-leaf: #2f9d5b;
+  --ns-panel: #ffffff;
+  --ns-his: #8a5cf0;
+}
+.tw-app[data-theme='dark'] .ns-root {
+  --ns-wall: #171c17;
+  --ns-floor: #1e241d;
+  --ns-line: #3a4636;
+  --ns-wood: #3a3226;
+  --ns-tray: #a57a4e;
+  --ns-pot: #c66c42;
+  --ns-leaf: #45b874;
+  --ns-panel: #222722;
+  --ns-his: #b596ff;
+}
+/* the place is the whole screen: the wall above the scene, the floor under it */
+.tw-app[data-tw-bleed='nursery'] {
+  --tw-wall: #f3f7f1;
+  --tw-floor: #e6ece1;
+}
+.tw-app[data-tw-bleed='nursery'][data-theme='dark'] {
+  --tw-wall: #171c17;
+  --tw-floor: #1e241d;
+}
+.ns-wall {
+  fill: var(--ns-wall);
+}
+.ns-floor {
+  fill: var(--ns-floor);
+}
+.ns-pane,
+.ns-skirting {
+  fill: none;
+  stroke: var(--ns-line);
+  stroke-width: 3;
+}
+.ns-pane {
+  stroke-width: 2;
+  opacity: 0.6;
+}
+.ns-bench {
+  fill: var(--ns-wood);
+  stroke: var(--ns-line);
+  stroke-width: 2;
+}
+.ns-leg {
+  fill: var(--ns-line);
+}
+.ns-tray {
+  fill: var(--ns-tray);
+  stroke: var(--tw-ink, #16203d);
+  stroke-width: 2;
+}
+.ns-root .ns-tray__x {
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 800;
+  fill: #fff;
+}
+.ns-pot {
+  fill: var(--ns-pot);
+  stroke: var(--tw-ink, #16203d);
+  stroke-width: 2;
+}
+.ns-leaf {
+  fill: none;
+  stroke: var(--ns-leaf);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+/* what is missing: an outline only */
+.ns-missing .ns-tray,
+.ns-missing .ns-pot {
+  fill: none;
+  stroke: #d4577e;
+  stroke-dasharray: 5 4;
+}
+.ns-root .ns-missing .ns-tray__x {
+  fill: #d4577e;
+}
+.ns-root .ns-count {
+  font-size: 15px;
+  font-weight: 800;
+  fill: var(--tw-ink, #16203d);
+}
+/* the slip and the card of the start */
+.ns-slip,
+.ns-stock {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 14px 8px;
+  background: var(--ns-panel);
+  border: 2px solid var(--ns-line);
+  color: var(--tw-ink, #16203d);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+.ns-slip {
+  width: 212px;
+  border-radius: 6px 6px 12px 12px;
+  border-top: 6px dashed var(--ns-line);
+}
+.ns-stock {
+  border-radius: 12px;
+}
+.ns-slip small,
+.ns-stock small {
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.7;
+}
+.ns-slip b,
+.ns-stock b {
+  font-size: 21px;
+  font-weight: 800;
+}
+.ns-stock em {
+  font-style: normal;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.ns-slip em {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  border: 2px solid var(--ns-his);
+  color: var(--ns-his);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  transform: rotate(4deg);
+}
+.ns-note {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 2px 12px;
+  border-radius: 10px;
+  background: var(--ns-panel);
+  border: 2px solid var(--ns-his);
+  color: var(--ns-his);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+/* what the mistake brought in: ringed, in the colour of what is his to do */
+.ns-extra .ns-tray,
+.ns-extra .ns-pot {
+  stroke: var(--ns-his);
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+}
+/* what the marks mean, by the slip */
+.ns-legend {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 14px 9px;
+  border-radius: 12px;
+  background: var(--ns-panel);
+  border: 2px solid var(--ns-line);
+  color: var(--tw-ink, #16203d);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+.ns-legend small {
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.7;
+}
+.ns-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ns-key {
+  width: 26px;
+  height: 16px;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.ns-key--in {
+  background: var(--ns-tray);
+  border: 3px dashed var(--ns-his);
+}
+.ns-key--out {
+  border: 2px dashed #d4577e;
+}
+/* a movement, made on the bench: one goes out, one comes in */
+.ns-move {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px;
+  border-radius: 12px;
+}
+.ns-move.is-focus {
+  outline: 2px solid var(--mt-gold, #f2b84b);
+}
+.ns-move button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid var(--ns-his);
+  background: color-mix(in srgb, var(--ns-his) 12%, var(--ns-panel));
+  color: var(--tw-ink, #16203d);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ns-move button:active {
+  transform: translateY(1px);
+}
+.ns-move b {
+  min-width: 44px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--tw-ink, #16203d);
+}
+.ns-root.is-running .ns-move button {
+  cursor: default;
+  opacity: 0.6;
+}
+.ns-table .mt-table__row {
+  font-size: 14px;
+}
+.ns-table .mt-table__row.is-off {
+  opacity: 0.7;
+}
+/* a `times` goal: HIS SLIP, the one that cancels them all — written, not moved: each line a sign he taps (+ entrer /
+   − sortir) and a number he types (`.mt-num`, its caret); the bench moves only when the launch carries it out */
+.ns-write {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 7px 14px 9px;
+  border-radius: 6px 6px 12px 12px;
+  border: 2px solid var(--ns-his);
+  border-top: 6px dashed var(--ns-his);
+  background: var(--ns-panel);
+  color: var(--tw-ink, #16203d);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+.ns-write small {
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.75;
+}
+.ns-write > b {
+  font-size: 19px;
+  font-weight: 800;
+}
+.ns-write.is-ok {
+  border-color: var(--ns-leaf);
+}
+.ns-write__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ns-write__line i {
+  font-style: normal;
+  font-size: 15px;
+}
+.ns-write .mt-num b {
+  min-width: 44px;
+  font-size: 19px;
+}
+.ns-sign {
+  min-width: 92px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 2px solid var(--ns-his);
+  background: color-mix(in srgb, var(--ns-his) 12%, var(--ns-panel));
+  color: var(--tw-ink, #16203d);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ns-sign.is-blank {
+  border-style: dashed;
+  background: var(--ns-panel);
+  opacity: 0.85;
+}
+.ns-sign.is-out {
+  border-color: #d4577e;
+  background: color-mix(in srgb, #d4577e 14%, var(--ns-panel));
+}
+.ns-sign.is-focus {
+  outline: 2px solid var(--mt-gold, #f2b84b);
+  outline-offset: 2px;
+}
+.ns-root.is-running .ns-sign {
+  cursor: default;
+  opacity: 0.6;
+}
+/* while the launch plays, his slip is paper: no caret blinks in it */
+.ns-root.is-running .ns-write .mt-num.is-focus b::after {
+  display: none;
+}

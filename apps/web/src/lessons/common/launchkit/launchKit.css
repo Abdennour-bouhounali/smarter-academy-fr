@@ -547,6 +547,57 @@
   margin-inline-start: 0.12em;
   margin-top: 0.35em;
 }
+/* a box in the exponent (« 7 × 7 × 7 = 7^▢ »): smaller than a box of the line, its label for the screen reader only */
+.lk-pow > sup .lk-slot span {
+  min-width: 2.6rem;
+  height: 2.5rem;
+  font-size: 1.7rem;
+  border-radius: 0.7rem;
+}
+.lk-pow > sup .lk-slot small {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* a graph the question is about (`q.graph`): beside its gesture, drawn in the world's palette */
+.lk-gesture--graph {
+  gap: 1.6rem;
+}
+.lk-graph {
+  flex: 0 0 auto;
+  width: 27rem;
+  height: auto;
+  max-height: 100%;
+}
+.lk-graph__grid {
+  stroke: rgb(var(--w-soft) / 0.28);
+  stroke-width: 1;
+}
+.lk-graph__axis {
+  stroke: rgb(var(--w-ink));
+  stroke-width: 2.2;
+}
+.lk-graph__num {
+  fill: rgb(var(--w-soft));
+  font-size: 15px;
+  font-weight: 800;
+}
+.lk-graph__name {
+  fill: rgb(var(--w-ink));
+  font-size: 15px;
+  font-weight: 800;
+}
+.lk-graph__line {
+  fill: none;
+  stroke: rgb(var(--w-cyan-ink));
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.lk-graph__dot {
+  fill: rgb(var(--w-cyan-ink));
+}
 .lk-pow__paren {
   font-size: 1.9em;
   font-weight: 400;

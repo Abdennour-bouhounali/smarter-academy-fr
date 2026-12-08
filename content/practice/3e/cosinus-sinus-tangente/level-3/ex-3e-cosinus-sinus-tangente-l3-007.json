@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l3-007",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une hauteur avec la tangente",
+    "estimatedMinutes": 5,
+    "tags": [
+      "tangente",
+      "cosinus",
+      "longueur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "À $8$ m du pied d’un arbre, une corde tendue relie le sol à la cime. La direction suivie fait un angle de $63^\\circ$ avec le sol horizontal."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la hauteur de l’arbre, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15.7",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $63^\\circ$, la distance au sol est le côté adjacent et la hauteur de l’arbre est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 63^\\circ = \\dfrac{h}{8}$, donc $h = 8 \\times \\tan 63^\\circ \\approx 15{,}7$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 63^\\circ = \\dfrac{h}{8}$",
+          "$h = 8 \\times \\tan 63^\\circ \\approx 15{,}7$ m"
+        ],
+        "result": "15{,}7 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur de la corde, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17.6",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $63^\\circ$, la distance au sol est le côté adjacent et la longueur de la corde est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés : la longueur cherchée est en bas du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 63^\\circ = \\dfrac{8}{L}$, donc $L = 8 \\div \\cos 63^\\circ \\approx 17{,}6$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 63^\\circ = \\dfrac{8}{L}$",
+          "$L = 8 \\div \\cos 63^\\circ \\approx 17{,}6$ m"
+        ],
+        "result": "17{,}6 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-fonction-affine-l3-005",
+  "lessonCode": "fonction-affine",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un point d’ordonnée donnée",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "représentation graphique",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On trace la droite qui représente la fonction affine $h(x) = 5x + 6$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’ordonnée à l’origine de cette droite ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est l’ordonnée du point d’abscisse 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $h(0)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(0) = 6$ : l’ordonnée à l’origine est $6$.",
+        "incorrect": "L’ordonnée à l’origine est l’image de 0."
+      },
+      "solution": {
+        "lines": [
+          "$h(0) = 6$"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’abscisse du point de cette droite d’ordonnée $41$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $h(x) = 41$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $5x + 6 = 41$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5x = 35$ donne $x = 7$ : le point $(7\\,;41)$.",
+        "incorrect": "Retire d’abord $6$, puis divise par $5$."
+      },
+      "solution": {
+        "lines": [
+          "$5x + 6 = 41$",
+          "$5x = 35$",
+          "$x = 7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

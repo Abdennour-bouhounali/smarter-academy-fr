@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l3-010",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’événement contraire",
+    "estimatedMinutes": 4,
+    "tags": [
+      "événement contraire",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "La probabilité qu’un appel pris au hasard dure plus de cinq minutes est $\\dfrac{2}{9}$. La probabilité qu’un train pris au hasard arrive à l’heure est $\\dfrac{17}{20}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité de l’événement contraire du premier événement ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7/9",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un événement et son contraire se partagent toutes les issues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $\\dfrac{2}{9}$ à $1$, écrit avec le même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{2}{9} = \\dfrac{7}{9}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre d’issues possibles."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{2}{9} = \\dfrac{9}{9} - \\dfrac{2}{9}$",
+          "$p = \\dfrac{7}{9}$"
+        ],
+        "result": "7/9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de l’événement contraire du second événement ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/20",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un événement et son contraire se partagent toutes les issues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $\\dfrac{17}{20}$ à $1$, écrit avec le même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{17}{20} = \\dfrac{3}{20}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre d’issues possibles."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{17}{20} = \\dfrac{20}{20} - \\dfrac{17}{20}$",
+          "$p = \\dfrac{3}{20}$"
+        ],
+        "result": "3/20"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

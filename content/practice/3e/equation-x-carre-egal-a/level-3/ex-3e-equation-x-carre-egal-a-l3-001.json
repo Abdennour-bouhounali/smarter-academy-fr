@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l3-001",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Isoler le carré",
+    "estimatedMinutes": 6,
+    "tags": [
+      "équation",
+      "se ramener"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre $x^2 − 49 = 0$, puis $x^2 + 13 = 0$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$x^2 − 49 = 0$ se ramène à $x^2 = a$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "49",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On isole $x^2$ : la même opération sur les deux membres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute aux deux membres ce qui est retiré à $x^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^2 = 49$.",
+        "incorrect": "Ajoute le même nombre aux deux membres pour laisser $x^2$ seul."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 − 49 + 49 = 0 + 49$.",
+          "$x^2 = 49$."
+        ],
+        "result": "49"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution NÉGATIVE de $x^2 − 49 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-7",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’équation a deux solutions opposées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre positif qui convient, puis prends son opposé."
+        }
+      ],
+      "feedback": {
+        "correct": "Les solutions sont 7 et −7.",
+        "incorrect": "Les deux solutions sont un nombre et son opposé."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 = 49$ : $x = 7$ ou $x = −7$."
+        ],
+        "result": "−7"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de solutions a l’équation $x^2 + 13 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Isole d’abord $x^2$, puis regarde le signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 13 aux deux membres."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^2 = −13$ : aucun nombre n’a un carré négatif.",
+        "incorrect": "Une fois $x^2$ isolé, le membre de droite est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 = −13$.",
+          "Un carré n’est jamais négatif : aucune solution."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

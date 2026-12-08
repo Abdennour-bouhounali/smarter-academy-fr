@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l5-010",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Factoriser pour calculer",
+    "estimatedMinutes": 8,
+    "tags": [
+      "calcul mental",
+      "factoriser"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Défi",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Sans calculatrice : factorise chaque différence de deux carrés pour la calculer de tête."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $23^2 − 17^2$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "240",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est une différence de deux carrés : elle s’écrit comme un produit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(23 + 17) \\times (23 − 17)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$23^2 − 17^2 = 240$.",
+        "incorrect": "Factorise d’abord : une somme multipliée par une différence."
+      },
+      "solution": {
+        "lines": [
+          "$23^2 − 17^2 = (23 + 17)(23 − 17)$.",
+          "$40 \\times 6 = 240$."
+        ],
+        "result": "240"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $32^2 − 28^2$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "240",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est une différence de deux carrés : elle s’écrit comme un produit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(32 + 28) \\times (32 − 28)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$32^2 − 28^2 = 240$.",
+        "incorrect": "Factorise d’abord : une somme multipliée par une différence."
+      },
+      "solution": {
+        "lines": [
+          "$32^2 − 28^2 = (32 + 28)(32 − 28)$.",
+          "$60 \\times 4 = 240$."
+        ],
+        "result": "240"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

@@ -10,7 +10,6 @@
  */
 export const LESSON_BASE_PATH = '/courses/college/3e/nombres_calculs/multiples-et-diviseurs-communs';
 
-
 export const LESSON_CONFIG = {
   id: 'multiples-et-diviseurs-communs',
   kind: 'lesson',
@@ -124,7 +123,11 @@ export const LESSON_CONFIG = {
       desc: 'Le port des navettes : trois rythmes de traversée, le jour de la fête à trouver.',
       stage: 'practice_lab',
       track: 'problem',
-      teachesLearningPointIds: ['3e_multiples-et-diviseurs-communs_P1', '3e_multiples-et-diviseurs-communs_P2', '3e_multiples-et-diviseurs-communs_P3'],
+      teachesLearningPointIds: [
+        '3e_multiples-et-diviseurs-communs_P1',
+        '3e_multiples-et-diviseurs-communs_P2',
+        '3e_multiples-et-diviseurs-communs_P3',
+      ],
       color: 'amber',
       style: 'featured',
       estimatedMin: 6,

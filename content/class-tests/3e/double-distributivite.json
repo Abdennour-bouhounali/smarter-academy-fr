@@ -1,0 +1,331 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Développer avec la double distributivité » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (la structure d’une expression, la distributivité simple, l’opposé d’une expression), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse a été RECALCULÉE (un script de génération : aucun test du dépôt ne le relit encore). Les expressions sont propres au test : ni celles du monde de l’élève, ni celles de la banque. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "double-distributivite",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "4e.m1.r09",
+      "kind": "choice",
+      "text": "L’expression $3(x + 2) + 5$ est…",
+      "options": ["un produit", "une somme"],
+      "answer": 1,
+      "check": {
+        "type": "structure",
+        "expr": "3(x + 2) + 5",
+        "is": "sum"
+      }
+    },
+    {
+      "id": "s2",
+      "item": "4e.m1.r10",
+      "kind": "choice",
+      "text": "Développe $x(x - 7)$.",
+      "options": ["$x^{2} - 7$", "$2x - 7$", "$x^{2} - 7x$"],
+      "answer": 2,
+      "check": {
+        "type": "expand",
+        "expr": "x(x - 7)"
+      }
+    },
+    {
+      "id": "s3",
+      "item": "3e.m1.r09",
+      "kind": "choice",
+      "text": "Quel est l’opposé de $2x - 7$ ?",
+      "options": ["$-2x + 7$", "$-2x - 7$", "$2x + 7$"],
+      "answer": 0,
+      "check": {
+        "type": "oppose",
+        "expr": "2x - 7"
+      }
+    },
+    {
+      "id": "s4",
+      "item": "4e.m1.r10",
+      "kind": "number",
+      "text": "Développe et réduis $-2(x - 4)$ : quel est le nombre seul ?",
+      "answer": 8,
+      "check": {
+        "type": "coef",
+        "expr": "-2(x - 4)",
+        "of": "const"
+      }
+    },
+    {
+      "id": "s5",
+      "item": "4e.m1.r09",
+      "kind": "choice",
+      "text": "L’expression $(x + 1)(x - 3)$ est…",
+      "options": ["une somme", "un produit"],
+      "answer": 1,
+      "check": {
+        "type": "structure",
+        "expr": "(x + 1)(x - 3)",
+        "is": "product"
+      }
+    },
+    {
+      "id": "s6",
+      "item": "4e.m1.r10",
+      "kind": "truefalse",
+      "text": "$2x \\times 7x = 14x$",
+      "answer": false,
+      "check": {
+        "type": "identity",
+        "lhs": "2x * 7x",
+        "rhs": "14x"
+      }
+    },
+    {
+      "id": "s7",
+      "item": "3e.m1.r09",
+      "kind": "truefalse",
+      "text": "$5 - (x - 2) = 7 - x$",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "5 - (x - 2)",
+        "rhs": "7 - x"
+      }
+    },
+    {
+      "id": "s8",
+      "item": "4e.m1.r10",
+      "kind": "number",
+      "text": "Réduis $x^{2} + 3x - 2x^{2} + x$ : quel est le coefficient de $x^{2}$ ?",
+      "answer": -1,
+      "check": {
+        "type": "coef",
+        "expr": "x^{2} + 3x - 2x^{2} + x",
+        "of": "x2"
+      }
+    },
+    {
+      "id": "s9",
+      "item": "3e.m1.r10",
+      "teaser": true,
+      "kind": "number",
+      "text": "Développe et réduis $(x + 3)(x + 6)$ : quel est le coefficient de $x$ ?",
+      "answer": 9,
+      "check": {
+        "type": "coef",
+        "expr": "(x + 3)(x + 6)",
+        "of": "x"
+      }
+    },
+    {
+      "id": "s10",
+      "item": "3e.m1.r10",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Développe et réduis $(x + 8)(x - 1)$.",
+      "options": ["$x^{2} - 8$", "$x^{2} + 7x - 8$", "$x^{2} + 9x - 8$"],
+      "answer": 1,
+      "check": {
+        "type": "expand",
+        "expr": "(x + 8)(x - 1)"
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r10",
+      "pairOf": "s9",
+      "kind": "number",
+      "text": "Développe et réduis $(x + 5)(x + 8)$ : quel est le coefficient de $x$ ?",
+      "answer": 13,
+      "check": {
+        "type": "coef",
+        "expr": "(x + 5)(x + 8)",
+        "of": "x"
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r10",
+      "pairOf": "s10",
+      "kind": "choice",
+      "text": "Développe et réduis $(x + 7)(x - 3)$.",
+      "options": ["$x^{2} - 4x - 21$", "$x^{2} - 21$", "$x^{2} + 4x - 21$"],
+      "answer": 2,
+      "check": {
+        "type": "expand",
+        "expr": "(x + 7)(x - 3)"
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r11",
+      "kind": "number",
+      "text": "Développe et réduis $(2x + 1)(x + 5)$ : quel est le coefficient de $x$ ?",
+      "answer": 11,
+      "check": {
+        "type": "coef",
+        "expr": "(2x + 1)(x + 5)",
+        "of": "x"
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r10",
+      "kind": "truefalse",
+      "text": "$(x + 4)(x + 1) = x^{2} + 4$",
+      "answer": false,
+      "check": {
+        "type": "identity",
+        "lhs": "(x + 4)(x + 1)",
+        "rhs": "x^{2} + 4"
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r11",
+      "kind": "choice",
+      "text": "Développe et réduis $(3x - 2)(x + 3)$.",
+      "options": ["$3x^{2} + 7x - 6$", "$3x^{2} - 6$", "$3x^{2} + 11x - 6$"],
+      "answer": 0,
+      "check": {
+        "type": "expand",
+        "expr": "(3x - 2)(x + 3)"
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r11",
+      "kind": "number",
+      "text": "Développe et réduis $(x - 6)(x - 5)$ : quel est le nombre seul ?",
+      "answer": 30,
+      "check": {
+        "type": "coef",
+        "expr": "(x - 6)(x - 5)",
+        "of": "const"
+      }
+    },
+    {
+      "id": "e7",
+      "item": "3e.m1.r10",
+      "kind": "choice",
+      "text": "Factorise $x(x + 3) + 2(x + 3)$.",
+      "options": ["$2x(x + 3)$", "$(x + 3)(x + 2)$", "$(x + 3)(2x + 3)$"],
+      "answer": 1,
+      "check": {
+        "type": "factor",
+        "expr": "x(x + 3) + 2(x + 3)"
+      }
+    },
+    {
+      "id": "e8",
+      "item": "3e.m1.r10",
+      "kind": "truefalse",
+      "text": "Pour tout nombre $x$, $(x - 3)(x + 8) = x^{2} + 5x - 24$.",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "(x - 3)(x + 8)",
+        "rhs": "x^{2} + 5x - 24"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m1.r11",
+      "kind": "number",
+      "text": "Développe et réduis $(x + 4)(x + 8)$ : quel est le nombre seul ?",
+      "answer": 32,
+      "check": {
+        "type": "coef",
+        "expr": "(x + 4)(x + 8)",
+        "of": "const"
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r11",
+      "kind": "truefalse",
+      "text": "$(2x + 3)(x - 1) = 2x^{2} + x - 3$",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "(2x + 3)(x - 1)",
+        "rhs": "2x^{2} + x - 3"
+      }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m1.r11",
+      "kind": "choice",
+      "text": "Développe et réduis $(x - 4)(x - 9)$.",
+      "options": ["$x^{2} - 13x - 36$", "$x^{2} + 36$", "$x^{2} - 13x + 36$"],
+      "answer": 2,
+      "check": {
+        "type": "expand",
+        "expr": "(x - 4)(x - 9)"
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r11",
+      "kind": "number",
+      "text": "Développe et réduis $(5x + 1)(3x - 2)$ : quel est le coefficient de $x$ ?",
+      "answer": -7,
+      "check": {
+        "type": "coef",
+        "expr": "(5x + 1)(3x - 2)",
+        "of": "x"
+      }
+    },
+    {
+      "id": "p5",
+      "item": "3e.m1.r10",
+      "kind": "choice",
+      "text": "Factorise $(x + 1)(x - 5) + 3(x + 1)$.",
+      "options": ["$(x + 1)(x - 8)$", "$(x + 1)(x - 2)$", "$(x + 1)(3x - 5)$"],
+      "answer": 1,
+      "check": {
+        "type": "factor",
+        "expr": "(x + 1)(x - 5) + 3(x + 1)"
+      }
+    },
+    {
+      "id": "p6",
+      "item": "3e.m1.r10",
+      "kind": "truefalse",
+      "text": "$(x + 2)(x + 3) = x^{2} + 6$",
+      "answer": false,
+      "check": {
+        "type": "identity",
+        "lhs": "(x + 2)(x + 3)",
+        "rhs": "x^{2} + 6"
+      }
+    },
+    {
+      "id": "p7",
+      "item": "3e.m1.r11",
+      "kind": "number",
+      "text": "Calcule $(x + 9)(x - 4)$ pour $x = 2$.",
+      "answer": -22,
+      "check": {
+        "type": "value",
+        "expr": "(x + 9)(x - 4)",
+        "at": 2
+      }
+    },
+    {
+      "id": "p8",
+      "item": "3e.m1.r10",
+      "kind": "choice",
+      "text": "Combien de produits écrit-on en développant $(a + b)(c + d)$ ?",
+      "options": ["2", "3", "4"],
+      "answer": 2,
+      "check": {
+        "type": "fact",
+        "answer": 2,
+        "note": "a×c, a×d, b×c, b×d"
+      }
+    }
+  ]
+}

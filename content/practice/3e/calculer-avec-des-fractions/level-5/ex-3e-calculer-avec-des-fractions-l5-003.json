@@ -1,0 +1,155 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l5-003",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un partage en trois",
+    "estimatedMinutes": 10,
+    "tags": [
+      "problème",
+      "fraction",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une somme est partagée entre trois associations. La première reçoit $\\dfrac{2}{5}$ de la somme, la deuxième $\\dfrac{1}{3}$ de ce qui reste, et la troisième reçoit le reste : 320 €."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle fraction de la somme la deuxième association reçoit-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "1/5",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sa part porte sur ce qui reste après la première."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{1}{3}$ de $1 - \\dfrac{2}{5}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{1}{3} \\times \\dfrac{3}{5} = \\dfrac{1}{5}$ de la somme.",
+        "incorrect": "« De ce qui reste » : multiplie par le reste, pas par 1."
+      },
+      "solution": {
+        "lines": [
+          "Reste après la première : $1 - \\dfrac{2}{5} = \\dfrac{3}{5}$.",
+          "$\\dfrac{1}{3} \\times \\dfrac{3}{5} = \\dfrac{1}{5}$."
+        ],
+        "result": "1/5"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle fraction de la somme la troisième association reçoit-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "2/5",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Elle reçoit ce que les deux premières n’ont pas pris."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 - \\dfrac{2}{5} - \\dfrac{1}{5}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{2}{5} - \\dfrac{1}{5} = \\dfrac{2}{5}$ de la somme.",
+        "incorrect": "Retire au tout les deux premières parts, écrites en fractions de la somme."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{2}{5} - \\dfrac{1}{5} = \\dfrac{2}{5}$."
+        ],
+        "result": "2/5"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le montant de la somme partagée, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "800",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les $\\dfrac{2}{5}$ de la somme valent 320 €."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise 320 par $\\dfrac{2}{5}$ : multiplie par son inverse."
+        }
+      ],
+      "feedback": {
+        "correct": "$320 \\div \\dfrac{2}{5} = 800$ €.",
+        "incorrect": "On connaît une fraction de la somme : on remonte au tout par une division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{2}{5} \\times S = 320$.",
+          "$S = 320 \\times \\dfrac{5}{2} = 800$."
+        ],
+        "result": "800"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

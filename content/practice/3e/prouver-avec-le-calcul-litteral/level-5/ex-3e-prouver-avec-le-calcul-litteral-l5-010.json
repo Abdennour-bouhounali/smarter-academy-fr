@@ -1,0 +1,230 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l5-010",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une propriété des entiers",
+    "estimatedMinutes": 10,
+    "tags": [
+      "entiers",
+      "prouver",
+      "multiple",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Le nombre $n$ désigne un entier. On calcule la différence entre le carré de $n + 7$ et le carré de $n$ : $(n + 7)^2 − n^2$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule cette différence pour $n = 3$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "91",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour $n = 3$, l’autre entier est 10."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $10^2 − 3^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$10^2 − 3^2 = 91$.",
+        "incorrect": "Calcule chaque carré, puis soustrais le plus petit du plus grand."
+      },
+      "solution": {
+        "lines": [
+          "$10^2 − 3^2 = 100 − 9 = 91$."
+        ],
+        "result": "91"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Développée et réduite, la différence s’écrit $an + b$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Développe le carré de la somme ; les deux $n^2$ s’annulent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre de $n$ vient du double produit."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 14$ : c’est le double produit $2 \\times n \\times 7$.",
+        "incorrect": "Le carré d’une somme a trois termes : écris-les tous avant de retirer $n^2$."
+      },
+      "solution": {
+        "lines": [
+          "$(n + 7)^2 = n^2 + 14n + 49$.",
+          "$(n + 7)^2 − n^2 = n^2 + 14n + 49 − n^2 = 14n + 49$."
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "49",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre seul est le second carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $7 \\times 7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 49$ : la différence s’écrit $14n + 49$.",
+        "incorrect": "Le dernier terme du développement est le carré du nombre ajouté à $n$."
+      },
+      "solution": {
+        "lines": [
+          "$(n + 7)^2 = n^2 + 14n + 49$.",
+          "$(n + 7)^2 − n^2 = n^2 + 14n + 49 − n^2 = 14n + 49$."
+        ],
+        "result": "49"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "La différence s’écrit aussi $k \\times (pn + q)$, où $p$ et $q$ sont des entiers. Quel est le plus grand entier $k$ possible ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche un facteur commun aux deux termes de la forme réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le plus grand facteur commun est le plus grand diviseur commun de 14 et de 49."
+        }
+      ],
+      "feedback": {
+        "correct": "$14n + 49 = 7(2n + 7)$ : la différence est toujours un multiple de 7.",
+        "incorrect": "Cherche le plus grand nombre qui divise à la fois le nombre de $n$ et le nombre seul."
+      },
+      "solution": {
+        "lines": [
+          "Le plus grand diviseur commun de 14 et de 49 est 7.",
+          "$14n + 49 = 7(2n + 7)$, et $2n + 7$ est un entier.",
+          "Pour tout entier $n$, la différence est un multiple de 7."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q5",
+      "step": "05",
+      "statement": "Pour quel entier $n$ la différence vaut-elle 161 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme réduite : elle doit valoir le nombre demandé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 49 du nombre demandé, puis divise par 14."
+        }
+      ],
+      "feedback": {
+        "correct": "$14 \\times 8 + 49 = 161$.",
+        "incorrect": "Pars de la forme réduite et remonte les opérations, de la dernière à la première."
+      },
+      "solution": {
+        "lines": [
+          "$14n + 49 = 161$.",
+          "$14n = 161 − 49 = 112$.",
+          "$n = 112 \\div 14 = 8$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l2-008",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "À partir de deux longueurs",
+    "estimatedMinutes": 6,
+    "tags": [
+      "Pythagore",
+      "angle",
+      "résoudre",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $JKL$ est rectangle en $K$, avec $KL = 10$ cm et $JK = 3$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $JL$, arrondie au dixième de centimètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10.4",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’hypoténuse : son carré est la somme des carrés des deux autres côtés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute les carrés des deux côtés de l’angle droit, puis prends la racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "$JL^2 = 10^2 + 3^2 = 109$, donc $JL = \\sqrt{109} \\approx 10{,}4$ cm.",
+        "incorrect": "On ajoute les carrés, pas les longueurs ; et l’on n’oublie pas la racine carrée à la fin."
+      },
+      "solution": {
+        "lines": [
+          "$JL^2 = 10^2 + 3^2 = 109$",
+          "$JL \\approx 10{,}4$ cm"
+        ],
+        "result": "10{,}4 cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la mesure de l’angle $\\widehat{KLJ}$, arrondie au degré.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour cet angle, $[JK]$ est le côté opposé et $[KL]$ est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec les deux longueurs de l’énoncé, puis remonte à l’angle avec la touche arctan."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan \\widehat{KLJ} = \\dfrac{3}{10}$, donc $\\widehat{KLJ} = \\arctan\\left(\\dfrac{3}{10}\\right) \\approx 17^\\circ$.",
+        "incorrect": "Vérifie les deux côtés du quotient, puis la touche : celle qui part d’un quotient. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan \\widehat{KLJ} = \\dfrac{3}{10}$",
+          "$\\widehat{KLJ} = \\arctan\\left(\\dfrac{3}{10}\\right) \\approx 17^\\circ$"
+        ],
+        "result": "$17^\\circ$"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

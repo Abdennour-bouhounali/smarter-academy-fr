@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l2-010",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une quantité qui diminue",
+    "estimatedMinutes": 4,
+    "tags": [
+      "pourcentage",
+      "diminution",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une imprimerie avait $900$ feuilles en réserve. Après une commande, sa réserve a diminué de $35\\,\\%$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre multiplie-t-on la valeur de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0,65",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur diminue : le coefficient est plus petit que 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 - \\dfrac{35}{100}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - 0{,}35 = 0{,}65$.",
+        "incorrect": "Le coefficient d’une diminution est la part qui reste."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{35}{100} = 0{,}65$"
+        ],
+        "result": "0{,}65"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la nouvelle valeur ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "585",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On multiplie la valeur de départ par le coefficient."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $900 \\times 0{,}65$."
+        }
+      ],
+      "feedback": {
+        "correct": "$900 \\times 0{,}65 = 585$ : 585 feuilles.",
+        "incorrect": "Une seule multiplication : la valeur de départ par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$900 \\times 0{,}65 = 585$"
+        ],
+        "result": "585"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

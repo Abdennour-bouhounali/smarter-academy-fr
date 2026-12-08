@@ -1,0 +1,117 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l5-002",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un calcul avec des nombres relatifs",
+    "estimatedMinutes": 10,
+    "tags": [
+      "priorités",
+      "nombres relatifs",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "On considère $D = -\\dfrac{1}{2} + \\dfrac{2}{3} \\div \\dfrac{4}{9}$ et $E = \\left(-\\dfrac{1}{2} - 1\\right) \\times \\dfrac{3}{4}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $D$. Donne le résultat sous forme irréductible.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La division est prioritaire sur l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{2}{3} \\div \\dfrac{4}{9}$ en multipliant par l’inverse, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$D = -\\dfrac{1}{2} + \\dfrac{3}{2} = 1$.",
+        "incorrect": "Diviser par une fraction, c’est multiplier par son inverse : fais-le avant l’addition."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{2}{3} \\div \\dfrac{4}{9} = \\dfrac{2}{3} \\times \\dfrac{9}{4} = \\dfrac{3}{2}$.",
+          "$D = -\\dfrac{1}{2} + \\dfrac{3}{2} = 1$."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 210
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $E$. Donne le résultat sous forme irréductible.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-9/8",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La parenthèse d’abord : son résultat est négatif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $-\\dfrac{1}{2} - 1$, puis multiplie par $\\dfrac{3}{4}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$E = -\\dfrac{3}{2} \\times \\dfrac{3}{4} = -\\dfrac{9}{8}$.",
+        "incorrect": "Un nombre négatif multiplié par un nombre positif donne un résultat négatif."
+      },
+      "solution": {
+        "lines": [
+          "$-\\dfrac{1}{2} - 1 = -\\dfrac{3}{2}$.",
+          "$E = -\\dfrac{3}{2} \\times \\dfrac{3}{4} = -\\dfrac{9}{8}$."
+        ],
+        "result": "-9/8"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

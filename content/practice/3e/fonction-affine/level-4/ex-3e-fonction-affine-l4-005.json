@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-fonction-affine-l4-005",
+  "lessonCode": "fonction-affine",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver $a$ et $b$",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction affine",
+      "deux images",
+      "calcul"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "$h$ est une fonction affine : $h(x) = ax + b$. On sait que $h(1) = 9$ et $h(4) = 24$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Quand $x$ passe de $1$ à $4$, l’image passe de $9$ à $24$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la différence des images par la différence des nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = \\dfrac{24 - 9}{4 - 1} = 5$.",
+        "incorrect": "On ne divise pas une image par son nombre : la fonction n’est pas linéaire."
+      },
+      "solution": {
+        "lines": [
+          "$a = \\dfrac{24 - 9}{4 - 1} = \\dfrac{15}{3}$",
+          "$a = 5$"
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On sait que $5 \\times 1 + b = 9$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $5 \\times 1$ de $9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 9 - 5 \\times 1 = 4$, donc $h(x) = 5x + 4$.",
+        "incorrect": "Utilise une des deux images et le coefficient que tu viens de trouver."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 1 + b = 9$",
+          "$b = 9 - 5 = 4$"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

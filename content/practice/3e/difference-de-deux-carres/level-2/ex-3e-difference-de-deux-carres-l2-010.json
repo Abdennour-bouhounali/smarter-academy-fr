@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l2-010",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le carré d’une somme, d’une différence",
+    "estimatedMinutes": 4,
+    "tags": [
+      "carré d’une somme",
+      "double produit"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = (x + 5)^2$. Une fois développée et réduite, $A$ s’écrit $x^2 + bx + c$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est le nombre de $x$ : c’est le double produit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le premier carré, le double produit avec son signe, puis le second carré."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 10$.",
+        "incorrect": "Le carré d’une somme porte un double produit : écris les quatre produits pour le retrouver."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 5)^2 = x^2 + 2 \\times x \\times 5 + 5^2$.",
+          "$(x + 5)^2 = x^2 + 10x + 25$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$c$ est le nombre seul : c’est un carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le premier carré, le double produit avec son signe, puis le second carré."
+        }
+      ],
+      "feedback": {
+        "correct": "$c = 25$.",
+        "incorrect": "Le carré d’une somme porte un double produit : écris les quatre produits pour le retrouver."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 5)^2 = x^2 + 2 \\times x \\times 5 + 5^2$.",
+          "$(x + 5)^2 = x^2 + 10x + 25$."
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

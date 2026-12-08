@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l5-003",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver un effectif",
+    "estimatedMinutes": 5,
+    "tags": [
+      "probabilité",
+      "dénombrement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un sac contient $30$ jetons indiscernables au toucher. On en tire un objet au hasard : la probabilité qu’il fasse partie des jetons verts est $\\dfrac{2}{5}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de jetons verts le sac contient-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La probabilité est le quotient des issues favorables par les issues possibles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre dont le quotient par $30$ est égal à $\\dfrac{2}{5}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{2}{5} \\times 30 = 12$ : le sac contient $12$ jetons verts.",
+        "incorrect": "Le numérateur de la probabilité n’est le nombre cherché que si son dénominateur est le nombre total."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{2}{5} = \\dfrac{12}{30}$",
+          "$12$ jetons verts"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de jetons du sac ne sont pas verts ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce sont les issues de l’événement contraire."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire au total le nombre que tu viens de trouver."
+        }
+      ],
+      "feedback": {
+        "correct": "$30 - 12 = 18$.",
+        "incorrect": "Les deux nombres, ensemble, donnent le total du sac."
+      },
+      "solution": {
+        "lines": [
+          "$30 - 12 = 18$"
+        ],
+        "result": "18"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

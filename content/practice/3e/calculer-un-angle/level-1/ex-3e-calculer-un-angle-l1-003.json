@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-calculer-un-angle-l1-003",
+  "lessonCode": "calculer-un-angle",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire un tableau à l’envers",
+    "estimatedMinutes": 3,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On donne ces valeurs approchées : $\\sin 24^\\circ \\approx 0{,}4$ ; $\\sin 37^\\circ \\approx 0{,}6$ ; $\\sin 53^\\circ \\approx 0{,}8$. Elles permettent de trouver un angle aigu sans calculatrice."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Un angle aigu a pour sinus $0{,}8$. Combien mesure-t-il environ, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "53",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le tableau se lit dans les deux sens : de l’angle vers le quotient, ou du quotient vers l’angle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche, parmi les trois valeurs données, celle qui vaut $0{,}8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 53^\\circ \\approx 0{,}8$ : l’angle mesure environ $53^\\circ$.",
+        "incorrect": "Pars de la valeur du quotient et remonte à l’angle écrit devant elle."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 53^\\circ \\approx 0{,}8$",
+          "l’angle mesure environ $53^\\circ$"
+        ],
+        "result": "$53^\\circ$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Dans un triangle rectangle, pour un angle aigu, le côté opposé mesure $3$ cm et l’hypoténuse mesure $5$ cm. Combien mesure cet angle environ, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "37",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ces deux côtés sont ceux que compare le sinus de l’angle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le quotient $3 \\div 5$, puis cherche-le parmi les valeurs données."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{5} = 0{,}6$ et $\\sin 37^\\circ \\approx 0{,}6$ : l’angle mesure environ $37^\\circ$.",
+        "incorrect": "Calcule d’abord le quotient des deux longueurs : c’est lui qu’il faut retrouver dans les valeurs données."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin = \\dfrac{3}{5} = 0{,}6$",
+          "$\\sin 37^\\circ \\approx 0{,}6$, donc environ $37^\\circ$"
+        ],
+        "result": "$37^\\circ$"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

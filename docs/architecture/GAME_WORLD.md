@@ -24,7 +24,8 @@ hovering robot. The teacher sees his card instead (`CLASS_SESSION.md` §2).
 
 - Switch: `world: { id, content }` in the lesson's PACK (`lesson.pack.js`, `LESSON_V2.md` §1). Worlds:
   `gameworld/worlds.js › WORLDS` — `divisor-isles` (`divisorIsles/`, the islands and their bridges), `mission-isle`
-  (`missionIsle/`, a unit's last lesson), `root-courts` (`rootCourts/`, square courts and their side).
+  (`missionIsle/`, a unit's last lesson), `root-courts` (`rootCourts/`, square courts and their side). A FLAT world (no three.js):
+  `slab-yard` (`slabYard/`, « Le chantier des dalles », §2ter-4).
 - Mount: `lessons/common/components/LessonIndex.jsx` renders the world for a STUDENT of any lesson whose pack names a
   world, and for the teacher's preview (`?apercu=eleve`). `gameworld/LessonGameWorld.jsx` loads the WORLD (one entry per
   world, never per lesson) and the lesson's content (its pack) together, lazily — three.js never enters the entry
@@ -602,6 +603,87 @@ world's HUD shows in the middle and marks so is never covered by the « E » bub
 `e2e/lib/lessonWalk/worlds/rootCourts.mjs` stays; the Algerian lesson walk that used it was deleted, so no walk runs it
 today); the typed radical sign the last steps need does not exist in the kit (the forges spell
 « the side of the court [ ] » (in English)); no test renders `RootCourts.jsx` (a wrong import path in it reached the browser on 2026-11-21 — see `.claude/skills/lesson-v2/defects.md`).
+
+## 2ter-4. A FLAT world: « Le chantier des dalles » (`gameworld/slabYard/`, world `slab-yard`, 2026-12-01 — NOT validated)
+
+The unit « Développer et factoriser » (3e) is played on a FLAT board: slabs of x², x and 1 the hand lays, flips, cuts,
+stamps — SVG and DOM, **no three.js anywhere in the folder**. It came from the standalone prototype
+`docs/reports/mockups/chantier/` (its README is the design); lesson 1 (`oppose-d-une-expression`) is the first lesson
+on it. The light look is the default (owner), the dark one a switch remembered in the browser (`smarter_slab_theme`).
+
+**What a flat world is.** A world of `worlds.js` like the others — `LessonGameWorld` loads it and the lesson's content
+and mounts its default export with the same props — but it does NOT use the 3D shell (`kit/LessonWorld.jsx`) nor the
+kit's screens: it has its own map, steps, reward card and fiche. `gameworld/worldKinds.js` names the flat worlds; for a
+lesson on one, the student's home (`LessonHome.jsx`) shows no « Espace d'entraînement » and no « Fiche de
+connaissances » door, and `?outil=entrainement|fiche` lands on the home (`LessonIndex.jsx`) — those tools run
+`kit/LessonTools` on a ladder, a trainer and sittings a flat world's content does not have. « Mon labo » stays.
+
+| File | What |
+|---|---|
+| `SlabYard.jsx` | the world's default export: a full-window portal (`.sy-shell`, `data-gameworld="slab-yard"`, the body's overflow hidden), the plugs of `kit/runtimeWiring.js › runtimeCallbacks` + `useRuntimeFlush`, mount and dispose of the engine. In a teacher's PREVIEW the yard starts from nothing and nothing is written or sent; « Démo ▸ » shows in development and in a preview only |
+| `SlabRound.jsx` | ONE round in a box (`<SlabRound round={() => flipper(…)} onDone={…} />`): the board, Zéro's line, the written line — no map, no save, no evidence (for a unit's last lesson) |
+| `engine/core.js` | the imperative engine: the screen, Zéro, the sound (the worlds' `smarter_world_sound`), stars / keys / gems, the map, the flow step → rounds → reward, the drawing helpers. `mountYard(host, lesson, opts)` / `mountRound(host, round, opts)` fill the module's state; `dispose()` stops every timer, listener, animation and the audio, and empties it — ONE engine is live at a time. Nothing touches `document.body`, `localStorage` or the router. `window.__chantier` (development only) is the walk's handle |
+| `engine/gestures.js`, `engine/panels.js` | the rounds: `cover` `order` `stretch` `cutter` `flipper` `subtract` `multiply` `canceller` `corner` `namer` `cheater` (+ the forge drawings `cancelTest`, `terraceTest`, `holesMsg`); `story` `quiz` `sprint` `forge` `written` `brevet` `fiche` |
+| `engine/resources.js` | the bookkeeping `dispose` relies on (timers, intervals, window listeners, clean-ups) — pure, tested |
+| `engine/rules.js` | pure: the save (`toSave`, `fromSave`), the evidence rule (`roundEvidence`), the lesson object (`slabLesson`) |
+| `engine/holes.js`, `engine/poly.js` | pure: a written answer as values (`holeValues`, `acceptHoles`, `signedTerm`); the written mathematics (`sum`, `poly`, `exprOf`, `reduce`, `expand`) |
+| `index.js` | **what a lesson imports** — from here only, never from `engine/` |
+| `slabYard.css` | the look; every rule under `.sy-root` (no `html`, `body`, `:root`) |
+
+**The warm-up and the lesson window, at the model's level (2026-12-04).** `quiz({ items, skills })` is a run
+(`arcade`): under a wrong pallet the sign says what is wrong with HIS choice (`item.no[choice]`, else « Rappel : » and
+the skill's `recall`) — never the right answer, never the right answer's `why`; after a miss the run asks ONE other
+question on the same idea next (`skills[id].more`; `arcade({ extra })` lengthens the run, and an answer whose
+`onAnswer` returns `false` is not counted in the score), and the report counts a miss it saves as « rattrapée », not
+« à revoir ». All four lessons of « Développer et factoriser » now name the idea behind each question (`SKILLS`), so all
+four show the report with its three doors. After a key's reward card, « Voir la leçon ▶ » opens THE LESSON WINDOW
+(`step.lesson: { blocks, example }`, `[data-sy-lesson]`): the same shape as the island's and the tunable world's. The
+walk plays one wrong pallet through the pilot (`window.__chantier.G.pilot.missOnce()`), and reads every window.
+
+**The lesson-side contract.** The lesson's `world/index.js` exports `lesson = slabLesson({ yard, evidence, text })`;
+`slabLesson` derives what the platform reads of any world content: `keys` (the key ids, in step order), `rules`
+(`{ [key]: { icon, title, lines } }`), `keysFromModules(done)`, plus `evidence` (the lesson's `createEvidence(…)`) and
+`text`. The YARD:
+
+```js
+{ title, tagline, world: 'Le chantier des dalles', hello, goals: ['…', …],
+  next: { title, path },                       // the next lesson's base path (« Leçon suivante »); omit on the last
+  steps: [ { id, name, icon, text, gesture: 'glisser · couper',
+             rounds: [() => flipper(…), () => written(WRITTEN.x), …],
+             key: { id: 'oppose', name: 'la clé du retour', rule: 'line 1\nline 2' },   // a key step
+             module: 1,                        // a module of lesson.config.js: marked (onModule) when the star is earned
+             bet: { q, o: ['…', '…', '…'], a: 1 }, bravo: '…', auto: true } ] }
+```
+
+A round is a function with no argument that draws on the board and calls `done()`; it MUST register `setSolver(fn)`
+(the « Démo » and the walk). A `written({ intro, prompt, template, help, bravo, evidence })` round and each part of a
+`brevet({ title, statement, parts: [{ q, template, help, ok, evidence }] })` round may declare
+`evidence: (values) => ({ key, claim })` — `values` are the template's holes in order (a number or null; a sign
+« + », « − » or ''). On the FIRST check of that question (since the world opened, on a step that had no star yet), never
+after the solver played it, never in a preview, the engine applies `counts` and `guardEvidence` (`kit/evidence.js`) and
+calls `onEvidence('trainer' | 'case', ev)` — `written` sends `trainer`, a brevet part `case`. While such a round is on
+screen the trousseau shows the keys' names, not their rules (no rule reminder before an answer that counts). The claim
+must be TRUE exactly when the round accepts the answer (`acceptHoles`); a number written after a chosen sign is read with
+`signedTerm` (« + [−5] » claims nothing true). Lesson 1's claims are of the kind `poly` (`kit/claims.js`).
+
+**The save** (`readSave(config.id)`, written through `onSave`, so `kit/storyEnd.js` and `kit/saveSync.js` apply):
+`{ v: 1, stage: <steps with a star>, keys: [<key ids earned>], keysEver: [<every key ever earned>], finished: <every step has a star>, yard: { stars: { <step id>: 1–3 }, gems: { <step id>: 1 } } }`.
+`finished` marks every module of the config (the story end). `keysEver` (`rules.js › keysEverOf`) keeps a key through
+« Recommencer »: the unit's recap (`missionIsle › Recap`) reads it.
+
+**Checks.** The engine's pure parts: `engine/*.test.js` (save shape and round trip, evidence rule, resources dispose,
+polynomials); the lesson's: `world/yard.test.js` (every number computed) and `world/evidence.test.js` (claim ⇔ accepted,
+enumerated). The walk: `E2E_BASE=http://localhost:<port> node apps/web/e2e/slab-yard.mjs <outDir> --lesson=<id>`
+(home → world → every round by its solver except the written answers its DESCRIPTOR types by hand, whose evidence must
+be sent → stars, save, modules → « Quitter » leaves nothing → reopened from the save → `?outil=` lands on the home).
+The descriptor is `apps/web/e2e/lessons/<lesson id>.yard.mjs`: `export default { byHand: [{ step, round, type, expect }], shoot? }`
+— `type` is what goes in each hole in order (a number; `'+'` / `'−'` for a sign chip), `expect` is
+`{ point: 'P2', kind: 'poly', context: 'trainer' }`; for a `brevet` round `type` is one list per question and `expect`
+one entry per question (`context: 'case'`; `null` for a question with no evidence). The values are worked out by hand
+from the statements. Without a descriptor every round is played by its solver and no evidence is expected. A lesson's
+EVERY learning point needs a written answer that proves it (lesson 1: one `written` round at the end of each key step),
+and its revision page (`revision.js`, REVISION_PAGE.md §2). NOT tested
+in vitest: the DOM engine itself (no DOM library in this tree) — the walk is its test.
 
 ## 2quater. « Brevet blanc » — the exam sitting (PROTOTYPE, 2026-11-16)
 
@@ -2298,8 +2380,18 @@ and 3; its plank 4 is played on `join` — the OPEN note under the table of kind
 **What the world does alone is HEARD** (owner, 2026-11-17: « add sound effect when completing the numbers here »): while
 the chart is filled by the world (« complete the chart », the lesson's button, then the next hundreds) each step plays `sweep` (a count that climbs),
 `spark` when a cell lights in that step (`inquiry.js › lightsIn` — a plank's own rhythm, a fact, never a verdict) and
-`gate` when the chart is full. The sounds are synthesised in `engine/audio.js` (`play(name, p)`, no sound file). An
+`gate` when the chart is full. The sounds are synthesised in `engine/audio.js` (`play(name, p)`). An
 animation of a new kind that the student only watches gets its sound the same way.
+
+**Recorded effects** (owner, 2026-12-07: « integrate sound effects in the lessons »): the sounds of MATERIALS — `jump`, `wind`,
+`hit`, `crumble`, `paper`, `pick`, and `plank` — are real recordings, CC0 from Openverse / Freesound, in
+`apps/web/public/sounds/world/` (sources and authors in its `CREDITS.md`; mono mp3, 43 KB in all). `GameAudio.unlock()` fetches and
+decodes them in the background (each file fetched once per page); `play(name)` plays the recording with a small random change
+of speed, and falls back to the synthesised sound while it is not loaded or if it fails. `plank` LAYERS its knock under its
+synthesised note: the climbing pitch that counts is kept. The musical signals (`success`, `fail`, `gate`, `key`, `star`,
+`finale`, `fall`, `sweep`, `spark`…) and the lab's instrument (`lessonlab/sound.js`: a number has a note) stay synthesised.
+A new recording: a CC0 file, trimmed and normalised with ffmpeg, a line in `RECORDED` and in `CREDITS.md`.
+The crêperie's flour is NOT a recording (owner, 2026-12-08: the recording was poured liquid — « a water sound that does not look like farine »): `sfx.pour` is a dry puff made in code (`engine.js › powder`: a muffled burst of noise that falls off fast, over a soft low thud); `pour.mp3` and its credit line are removed.
 
 **To add a kind**: its pure logic in the world's `inquiry.js` (tested apart: the experiment is true for every number it
 may show), its screen in `Inquiry.jsx`, its words in the lesson. **To use one**: the lesson's `world/inquiries.js` and
@@ -2313,7 +2405,7 @@ columns as booleans (`a`, `b`, `r`) and names its round by `gap` and `bridge` �
 `a`/`b`; (2) the statement block of `letters` puts every piece of `MathText` in its own `<span>`, or a grid lays one token
 per row. The exam sheet of « Entraîne-toi » (`kit/Trainer.jsx › Marked`) prints a prompt as plain text with its numbers
 underlined; a prompt that contains `$…$` is rendered through `MathText` instead, so a formula in a prompt is allowed.
-`rf-says`, the labels of `RuleForge` and a tablet's `notes` stay plain text: no `$` in them.
+`rf-says` and the labels of `RuleForge` stay plain text: no `$` in them. A rule's `notes` are rendered through `MathText` on every screen that shows them (the tablet, the exam sitting's notebook and help, the practice hub's map, the class board — 2026-12-03), so a note marks its formulas with `$…$`.
 
 **Lesson 4 (`qasim-mushtarak-akbar`, 2026-11-19) — two keys found on the islands, two on experiments** (an Algerian lesson, not in this repository): `qawasim-mushtaraka` on the CONVOY « twins » (the planks of island A — 7, 11,
 13, 9 — build 198 then 234, island B has none; the instruction names both gaps before he picks, the card on B recalls the
@@ -2389,7 +2481,7 @@ The code is in THREE places:
 | `KnowledgePage.jsx` | the full-page « Fiche de connaissances » | `knowledge`: `{ graph, modules, positions }` |
 | `LessonWorld.jsx` | **the shell**: the canvas, the top bar, the controls, the overlay switch; it mounts `<LessonProvider>` and creates the world's game | `world` (below) and the pack |
 | `Title.jsx`, `PracticeHub.jsx`, `Tablet.jsx`, `Result.jsx`, `End.jsx` | the title screen, the practice hub (the lesson's mind map as a level select), a rule tablet, the result of a level, the end | `ladder`, `journey`, `rules`, `keys`, `text`, `practiceMap` |
-| `claims.js` (+ test) | the kinds of claim a game answer can make and `verifyClaim` — the browser's copy of the server's `ClaimVerifier` (one fixture; the kinds are listed in `LESSON_V2.md` §1bis, the last one `scale`); `scaleClaim` builds a `scale` claim from decimal lengths | — |
+| `claims.js` (+ test) | the kinds of claim a game answer can make and `verifyClaim` — the browser's copy of the server's `ClaimVerifier` (one fixture; the kinds are listed in `LESSON_V2.md` §1bis, the last one `poly`); `scaleClaim` builds a `scale` claim from decimal lengths | — |
 | `ChoiceToken.jsx` | a CHOICE inside a written answer: a radio group of buttons (the forge's last step, the trainer's form); `choiceStep` its keys | — |
 | `exact.js` (+ test) | THE KIT'S EXACT NUMBERS (2026-11-24): `{ n, d }` of BigInt, reduced — `of`, `read` (« 77,5 », « 77.5 », `7{,}5`, « 5/6 », `\dfrac{5}{6}`, « −9 »; throws otherwise), `tryRead` (null), `compare`, `equal`, `plus`, `minus`, `times`, `over`, `square`, `magnitude`, `isInteger`, `isDecimal`, `write` (« 77,5 », or « 5/6 » when no finite decimal), `tex` (`77{,}5`, `\dfrac{5}{6}`), `fourth(a, b, c)` (the x of a/b = c/x); `approx` for DRAWING only. Nothing compares floats. A world never imports another world: what was `rootCourts/logic.js`'s own lives here | — |
 | `steer.js` (+ test) | the keys of a free view, pure: `steerAngle` (the world's clock), `onStep`, `turnStep` (his own facing, `turnKeys()`) | — |
@@ -2678,3 +2770,2517 @@ upright: the lesson's name, then the tools on one line that slides.
 **Walks.** A walk takes `E2E_TOUCH=1 E2E_SIZE=800x370` for a phone held sideways; it knows it is on a phone (`PHONE` =
 touch and at most 500 px high) and then checks the phone rules: the floors above, the boxes that may slide inside, and the
 closed message where a phone closes the page. `E2E_SOFT=1` prints a failed check and goes on. No phone walk runs here.
+
+## The island — the flat world `riddle-isle`, « L'île aux énigmes » (2026-12-02)
+
+The world of 3e unit 4 « Résoudre des équations », chosen by the OWNER on 2026-12-02 after he refused the vault below
+as a game design (« you used simply the same game design … every chapter has his own game design, but the beauty of
+games are the same »). He chose a MIX of three propositions (`docs/reports/mockups/resoudre-des-equations-form.html`),
+played first as a page (`docs/reports/mockups/resoudre-des-equations-jeu.html`): « the ground and sea …, the detective
+that extracts the equation from the data …, the balance for solving the equation ». Lesson
+`mettre-un-probleme-en-equation` was the first on it; on the owner's word the same day (« use the same image of the game not
+another one, and for all the other lessons of the chapter ») `calculer-avec-des-fractions`, `equation-produit-nul` and
+`equation-x-carre-egal-a` moved onto it too (since 2026-12-05 all three open a story road of `tunable-world` instead — « Lesson I », « Lesson J », « Lesson K » below —; the island is their kept world): their warm-up is played on the island, their story panel and their run of
+Zéro are gone (Coco's volleys take the run's questions, `yard.volley`), and their key steps are ARCHES whose rounds are
+the vault's locks laid over the island (`RiddleIsle.jsx` loads `vault/vault.css` for them). Their own island machines
+(he asked for a different play in each lesson) are still to design with him. The walk plays any of them:
+`e2e/riddle-isle.mjs <outDir> --lesson=<id>`, with `e2e/lessons/<id>.isle.mjs`.
+
+- **Its own engine**, `gameworld/riddleIsle/engine.js` (`mountIsle`, imperative SVG and DOM, all state in a closure), on
+  the slab yard's SHELL: `riddleIsle/RiddleIsle.jsx` renders `slabYard/SlabYard.jsx` with `mount={mountIsle}` — the save,
+  the modules, the evidence, a game level of the training space asked by its address are the shell's. The save is the
+  yard's (`toSave` / `fromSave`: stars per step id, keys, `finished`).
+- **No road of steps, no bet, no forge, no story panel.** Zéro walks an island with ← → ↑ (gems hang in the air). The
+  lesson is still `yard.steps`, and a step is ONE of two things (`riddleIsle/index.js`):
+  - a **station** (`step.station`): an arm of sea and a villager's statement pinned on screen. He clicks the unknown in
+    the statement; drags each useful datum onto a pan of the BRIDGE, as crates (it multiplies $x$) or weights (one datum
+    of every statement is useless); the hanging sign writes the equation; he empties the pans — one object dropped in
+    the sea tilts the bridge until the same object leaves the other pan; shares into equal parts; checks by replacing $x$
+    in the statement; the bridge is then solid. `rules.js › stationOf` reads a statement as an equation and REFUSES one
+    the balance cannot play (no whole positive solution, more than 12 weights or 6 crates a pan, not exactly one
+    unknown). The problem IS the level.
+  - **the warm-up is a ROAD** (`step.quiz: { intro, items, skills }`; owner, 2026-12-02: « the user must always click the
+    right arrow, always walking and choosing the right answer; the door of the next step does not appear until all the
+    questions are answered, after a long distance of walking »). One stretch of road per question (`rules.js › QSEG`):
+    its three boards hang ahead with the answers (dealt anew), he walks under one and JUMPS to hit it; a barrier closes
+    the stretch until the right board is hit. He NEVER walks back and NOTHING IS MOVED: if he reaches the barrier
+    without the right answer, the question counts as missed and the barrier opens on the next question. The warm-up
+    has no door of its own; the next step comes only after the last barrier. A board is as wide as its answer (a
+    formula never leaves its box), and the boards of the question before FADE away while the new ones drop in — never
+    a sudden change.
+    **At the model's level since 2026-12-04** (the tunable world's warm-up rules, kept in the island's own game):
+    THE RIGHT ANSWER IS NEVER SHOWN — a wrong board says what is wrong with HIS choice (`item.no[choice]`, one
+    sentence per answer, `null` for the right one; else « Rappel : » and the skill's `recall`), a question walked past
+    lights no board and names no answer; after a miss, ONE OTHER QUESTION ON THE SAME IDEA (`skills[id].more`, never
+    the question just asked) is dealt at the SAME place before the barrier opens — right at the first try, the miss is
+    « rattrapée »; the card at the end is THE REPORT: the score, the misses saved, and per idea still to revise its
+    name, its reminder, its example and a button to the lesson it comes from (`skills[id].lesson: { title, path }`,
+    `data-il-revise`).
+  - **THE LESSON WINDOW** (`step.lesson: { blocks: [[label, text], …], example }`, 2026-12-04; owner, 2026-12-03:
+    experience, then the word, then the window): after a key's card, « Voir la leçon ▸ » opens a big window « Ce que
+    tu viens de vivre : <the step> » — one block per `Propriété` / `Méthode` / `Vocabulaire` / `Attention` / `À
+    retenir` (three at most), then « Exemple » in the step's own numbers; `*stressed*` words and `$…$` are drawn.
+    Every key of the four equation lessons has one (`unit.test.js`). The great zoom shows the same window
+    (`riddleIsle.css › .il-lesson`).
+  - **French spacing is set at display** (`rules.js › spaced`, 2026-12-04): whatever the island or the great zoom
+    writes gets a no-break space before « : » and inside « », a narrow one before « ; ? ! »; formulas and tags are
+    left alone.
+  - an **arch** (`step.rounds`, `place?: 'lighthouse' | 'chest'`): the slab yard's own rounds (`written`, `brevet`,
+    `fiche`, a vault lock…) mounted by `mountRound` as a SHEET laid over the island (the yard's board is clear, its
+    panel centred), Zéro's words on the island's bar.
+- **NOTHING MOVES BUT ZÉRO** (owner, 2026-12-02: « the questions along the way must always have a fixed position and
+  the robot is the one who moves … the birds must be fixed … the door must be at the end of the journey »). Every board,
+  barrier, answer, perch and door has its place in `rules.js › layout`, computed once; the engine never moves one. A
+  question appears (it fades or drops in) where it stands; the camera follows Zéro. A new thing met on the road must
+  follow this: give it a place in `layout`, never a speed.
+- **Between two steps, Coco the parrot's ROAD** (owner, 2026-12-02: « between the steps … add some creativity to keep
+  the level of fun, practice math … something incredible »): after his perch (`layout`, `after` of every step but the
+  last), on a fresh path, Coco has laid three quick questions of the lesson (`yard.volley.gen`, the runs' own waves) on
+  the road, one stretch each (`layout`, `volley`): the three answers of a question STAND 300 apart — a coconut on the
+  sand or a seagull hovering, in a new order and a random kind each time. Zéro walks on and touches the right one (he
+  walks into a coconut, he jumps into a seagull), avoiding the others (he jumps over a coconut, he walks under a
+  seagull). Past the last answer the question is closed. A gem per answer caught, two more for three out of three. The
+  next step stands after Coco's last answer. Game format: never evidence, never a star.
+- **The island is the picture from the start to the end, on the whole window** (owner, 2026-12-02: « the image of the
+  game must cover all the screen … must be used from the start to the end »): the stage is as tall as the window and as
+  WIDE as it (never under 1366; `engine.js › fit`), so a wide screen shows more of the island, never a band beside it;
+  no step replaces the island by another scenery or a blank screen.
+- **What counts as evidence**: only the written answers of an arch (paper format) — never a gesture of a station.
+  `mountRound` takes `onEvidence`, `evidenceKey`, `tried`, `replay`, `preview` for that, and `onDone` gives `stars`.
+- **Known limits**: the balance shows no subtraction, no bracket and no negative solution (they are written in « Le carnet
+  du détective »); no music on the island.
+- **Checks**: `riddleIsle/rules.test.js`; the walk `apps/web/e2e/riddle-isle.mjs <outDir>` (real keyboard and mouse on
+  station 1 with five deliberate mistakes, one hand-typed written answer per savoir-faire and its evidence, the rest by
+  « Démo ▸ »). A new lesson on the island: blueprint `flat.world: 'riddle-isle'`, then `npm run lesson:build`.
+
+## The great zoom — the flat world `grand-zoom`, « Le Grand Zoom » (2026-12-02)
+
+The world of 3e unit « Puissances et racine carrée », built after the owner played its page
+(`docs/reports/mockups/puissances-et-racines-jeu.html`) and said « now build the lessons of the chapter » — with his two
+notes: Zéro must be ON TOP, the first to touch an answer (a jetpack, not a balloon), and the square-root machine had to be
+better. Lessons on it: `puissances-d-exposant-negatif` and `notation-scientifique-en-probleme` (built, walked, NOT yet
+played by him); `racine-carree-en-probleme` and the unit's « Vers le brevet » are NOT built. SINCE 2026-12-05 the chapter's three
+world lessons play in « Le monde réglable » (« Le labo de sciences », below); this climb stays at `?monde=zoom`.
+
+- **Its own engine**, `gameworld/grandZoom/engine.js` (`mountZoom`), on the slab yard's SHELL like the island
+  (`grandZoom/GrandZoom.jsx`). The chrome (sign, HUD, bubble, pad, cards, the round overlay) is the island's own look:
+  the root carries both classes (`il-root gz-root`) and `riddleIsle.css` styles it; what is this world's is
+  `grandZoom.css` (`gz-…`).
+- **The road is the ALTITUDE.** A tall column; the ruler on the left is graduated in powers of ten (600 px = × 10, from
+  10⁻⁴ m). Zéro climbs with ↑ and steers with ← →; his head leads (`rules.js › HEAD`). NOTHING MOVES BUT ZÉRO: every
+  place comes from `rules.js › layout`, computed once.
+- **A step of `yard.steps` is one of three things** (`grandZoom/index.js`):
+  - the warm-up ROAD (`step.quiz`, the island's own data): per question three portals side by side at a fixed altitude;
+    he flies under one. A wrong or missed portal is counted; he never goes back; no door of its own. Since
+    2026-12-04, at the model's level: the right portal is NEVER shown — the world says what is wrong with HIS portal
+    (`item.no[choice]`) — and ONE other question on the same idea hangs HIGHER on his way (`layout › quiz.second`,
+    half a stretch above the question’s portals, half a stretch below the next ones — the stretch grew from 760 to 1120 for it); the card is the island's report (misses saved, ideas to
+    revise with their lesson). A lantern flown past names no answer either. After a key's card, the island's LESSON
+    WINDOW (`step.lesson`);
+  - a MACHINE (`step.machine: { kind, … }`, `machines.js`), laid in the world between the sign and his bubble:
+    `winch` (wheels « × a » / « ÷ a », a pair is 1, a flag on the floor where the cabin will stop — the cabin runs the
+    wheels that remain), `counter` (the rules on exponents, when there are too many factors to draw), `beam` (a beam of
+    a × 10ⁿ on a track of powers of ten), `sci` (a product or a quotient in scientific notation: the number in front,
+    the exponent, then ONE digit in front), `cable` (the two squares to add — the length sticks are refused — then a
+    ruler that ZOOMS, numbers above and their squares below; `{ area }` instead of `{ dx, dy }`: the side of a square;
+    several situations in a row with `items: [...]`, each with its title `cap`, its sentence `intro` and the length it
+    asks for, `ask`: 'exact' | 'unit' | 'tenth' (default) | 'hundredth', worded by `askText` when the situation says it
+    its own way — « au centimètre près » — ; the three lengths offered and what is wrong with each are
+    `rules.js › cutOf`'s).
+    The mathematics is `rules.js`'s (pure, tested): `winchOf`, `ruleOf`, `beamOf`, `sciOf`, `cableOf`, `cutOf` refuse
+    data they cannot play. A machine's gestures are never evidence. WHAT HE SETS IS WHAT THE WORLD SHOWS, AND IT STAYS (owner, 2026-12-02: « when i chose a
+    wrong answer the elevator must go to that respond and remain there and give the wrong feedback, then when the user
+    chose another one it goes there too »): the winch's cabin travels to the floor HE chose and stays on it, the beam
+    keeps the length HE sent, the cable the length HE cut — a wrong one is never replaced by the right one, and the
+    words never give the answer;
+  - an ARCH of rounds (`step.rounds`): the slab yard's own rounds (`written`, `brevet`, `fiche`) over the world.
+- **After a machine, the LANTERNS** (`yard.volley.gen`, the runs' waves): three hung at fixed heights, left and right;
+  touch the right one, pass beside the others. A gem each; game format, never evidence.
+- **Checks**: `grandZoom/rules.test.js`; each lesson's `world/yard.test.js`; the walk
+  `apps/web/e2e/grand-zoom.mjs <outDir> --lesson=<id>` (real keys through the warm-up with a wrong portal, real drags
+  and a flag on the wrong side of 1 when the first machine is a winch, the first square of
+  `racine-carree-en-probleme` caught on the ruler with real clicks and two wrong lengths, the rest by « Démo ▸ »). A new lesson: blueprint
+  `flat.world: 'grand-zoom'`, then `npm run lesson:build`.
+- **Known limits**: no lab tool of its own yet (« Mon labo »), no music of its own (the worlds' shared audio), the
+  cable's two platforms are the same drawing for every situation (a zip line, a slide, a ramp), the sky above 10⁹ m
+  has few landmarks. Two defects the first lesson on the cable showed, both fixed: the ruler's own line took the click
+  meant for an interval, and a tick's style reached INSIDE its formulas (`.gz-tk span`), which broke every decimal
+  into stacked digits — a style of a box that holds a formula names its DIRECT child (`>`).
+
+## The gallery — the flat world `number-gallery`, « La galerie des nombres » (2026-12-02)
+
+The world of 3e unit « La notion de fonction », built from the page the owner judged
+(`docs/reports/mockups/la-notion-de-fonction-jeu.html`): a shopping mall of three floors, Zéro on a scooter, and the
+number on his chest screen is the number in play. Lessons on it: `notion-de-fonction`, `lire-une-fonction`,
+`antecedent-par-le-calcul` (built, walked, NOT yet played by him); the unit's « Vers le brevet » has no world.
+
+- **Its own engine**, `gameworld/numberGallery/engine.js` (`mountGallery`), on the slab yard's SHELL like the island
+  and the great zoom (`numberGallery/NumberGallery.jsx`). The chrome is the island's (`il-…`, `riddleIsle.css`); what
+  is this world's is `numberGallery.css` (the mall) and `machines.css` (the machines), classes `ng-…`.
+- **The road is x; the three floors are the choice.** `→` rolls (held), `↑` `↓` change floor (one floor per press);
+  there is no `←`: he never goes back. NOTHING MOVES BUT ZÉRO: every portal, gate, door, barrier and banner has its
+  place in `rules.js › layout`, computed once.
+- **A step of `yard.steps` is one of three things** (`numberGallery/index.js`):
+  - the warm-up ROAD (`step.quiz`): the question hangs on the sign, its three answers stand one per floor (dealt anew)
+    and he rolls through one. Each question has TWO stretches: a wrong floor is told with what is wrong with THAT
+    answer (`item.no[choice]`) and the same question hangs again on the second stretch; missed twice, it is counted
+    and named « À revoir » on the card. The right answer is never shown;
+  - a MACHINE (`step.machine: { kind, levels: [{ mode, … }] }`, `machines.js`), laid in the world between the sign and
+    his bubble (the mall steps back). Three machines, eleven modes:
+    `kiosk` « La borne de commande » — `ticket` (choose the ticket, validate: the kiosk RUNS first whatever he chose,
+    and the ticket it prints judges his — a wrong one is stamped « pas sorti », the words say what is wrong with it,
+    and the button deals « Nouvelle commande »: another x near the level's, three new tickets, until one is right at
+    the first try; owner, 2026-12-02; the two wrong tickets are computed from known mistakes), `write` (`g(□) = □` then `g : x ↦ □`, tokens dragged), `order` (the price is
+    known: set x, the kiosk runs HIS x, the history keeps every try), `words` (« l’image », « un antécédent »);
+    `battery` « La batterie », a wall that draws a curve — `trace` (hour by hour; at the hours of `ask` HE sets the
+    height of the point), `image` (raise the level line to the curve), `antecedents` (a flag at EVERY hour where the
+    line meets the curve; the door opens half with one of two), `meaning` (the reading said with its units);
+    `reverse` « Le ticket à l’envers » — `pipe` (two undoing modules dragged on the return pipe, then the result fed
+    FORWARD as the check), `product` (two factors, a « × » module: every antecedent of 0), `check` (a value read on a
+    small curve is fed to the kiosk: exact, or only approximate).
+    A function is DATA: `{ name, ops: [['times', 4], ['plus', 3]], labels?, unit? }` (two operations); a curve is
+    `{ name, tex, f, xMax, yMax, yStep, snap, … }`. The mathematics is pure and tested: `rules.js` (`layout`,
+    `gateOf`, `applyOp`, `opTex`) and `functions.js` (`fnOf`, `ticketOf`, `orderOf`, `curveOf`, `productOf`,
+    `checkOf`, and one sentence builder per kind of wrong answer); they THROW on data they cannot play.
+    WHAT HE SETS IS WHAT THE WORLD SHOWS, AND IT STAYS: a wrong ticket keeps its stamp, a wrong token stays in its
+    gap, a wrong point or flag stays where he put it, the return pipe keeps HIS values — and the words say what is
+    wrong with his choice, never the answer (the one exception is `ticket`, a PREDICTION: the machine computes, he
+    sees its result, and a new order trains him). The level's one action button (`.ng-cta`) sits by what he just set:
+    under the tickets, beside the stepper. THE DECOR IS PALE in every flat world (owner, 2026-12-02: « the background
+    image is so colorful which make the numbers and the robot hard to see »): shops, grass, sky are soft tints with
+    thin grey lines; dark outlines and saturated colour belong to Zéro, the gates, the machines and the numbers.
+    A machine's gestures are never evidence;
+  - an ARCH of rounds (`step.rounds`): the slab yard's own rounds (`written`, `brevet`, `fiche`) over the world.
+- **A stop can open a MISSION** (2026-12-03, PROTOTYPE, awaiting the owner's play): a machine step that carries
+  `machine.mission = { stops, id }` is opened by `engine.js › openMission` instead of its plain machine — the mode stays
+  `machine` for walks and « Démo ▸ », the host's phase reads `mission`. It mounts `numberGallery/missionHost.jsx`
+  (loaded on demand), which puts « L’atelier des machines » of the lab (`MachineAtelier.jsx`, prop `mission`;
+  LESSON_LAB.md §0) on the stage with the run's memory (`G.memory`, never saved), the lab's sound layer, `solve()` for
+  « Démo ▸ » and `onDone(miss)` when the key is sealed. OPT-IN from the lesson's content: today only
+  `notion-de-fonction/world/yard.js` (its three kiosk steps, `MISSIONS`, checked by `world/mission.test.js`); every
+  other machine step plays as before. The atelier is fetched when the gallery mounts; at the stop it is opened by
+  `numberGallery/missionGuard.js › openGuarded` (2026-12-03, the owner's « the robot does not move » at k3: mode
+  `machine` with the atelier not yet loaded): if it does not load within 10 s, cannot mount, or throws once mounted
+  (`missionHost.jsx › MissionBoundary`), the stop plays its OWN machine — never mode `machine` before an empty mall.
+  A stop opened on a return to the lesson has no memory of the stops before it and plays whole.
+- **After a machine, « Les portiques »** (`yard.gates: [{ start, target, banks: [[op, op, op], [op, op, op]] }]`):
+  two rows of three gates, one per floor; each gate he rolls through changes the number on his chest; the exit door
+  wants `target`. `gateOf` refuses a puzzle that does not have exactly ONE path. A wrong exit is told with HIS
+  number, never the path; the door lets him through with no gem. Game format, never evidence. OPT-IN (2026-12-03, owner:
+  « a fun game … after a while of studying »): a step of rounds with `gatesAfter: true` gets gates after it too (the
+  n-th gap with gates plays the n-th puzzle of `yard.gates`); `yard.gatesOnReturn: true` starts a returning student
+  BEFORE the gates of the gap he is in, so his next stop is reached through its game. Today only `notion-de-fonction`
+  (`carnet` → its 4th puzzle, h(3) = 20); every other lesson's road is unchanged.
+- **« Le plan de la galerie »** (« ☰ Carte », 2026-12-03, all three gallery lessons): an ADVENTURE MAP, not a list
+  (`numberGallery/map.js`, `map.test.js`): the road as one path through a pale mall, left to right, each step a place
+  (done: lit with its stars; the next: glowing, pulsing unless `prefers-reduced-motion`; the others pale and shut),
+  the gate games as arches where the layout has them, Zéro's scooter where he stands. A place opens when it is done,
+  the next one, or in a preview (the list's rule). « Recommencer la leçon » asks once in the card, then `restart()`:
+  the world's save written empty through `store()` (stars, gems, best, diamonds, slips; the atelier's memory and the
+  gates passed are cleared; `keysEver` stays; evidence and modules already sent are never touched); not offered in
+  a teacher's preview. GOING BACK REPLAYS THE ROAD (`rules.js › holds`, `gatesOpen`): after `goTo(k)` every stop from
+  k on opens again as he reaches it — machine or mission, rounds, the gates between them — until the first stop he
+  never did; stars only improve, a key held is not won again.
+- **Checks**: `numberGallery/rules.test.js`, `functions.test.js`, `machines.test.js` (every level played by « Démo »,
+  by the keys and by clicks on a small DOM of its own); each lesson's `world/yard.test.js`; the walk
+  `apps/web/e2e/number-gallery.mjs <outDir> --lesson=<id>`: the warm-up with real keys and a wrong floor first, the
+  first gates, then EVERY machine level by hand through the lesson's descriptor
+  `apps/web/e2e/lessons/<id>.gallery.mjs` (real clicks and drags, a wrong answer first, a check that nothing shows the
+  right one) — a machine step with no descriptor is played by « Démo ▸ » and the walk SAYS so; then a RETURN to the
+  lesson on a new page (a save with every step before the last machine done: → rolls, that stop is played whole). A
+  written line that is a sentence (`holes.js › isProseTemplate`) is laid as running text that wraps inside its card,
+  its spaces kept; every walk's `w.shot` checks « a written line stays inside its card » and « no word glued to a
+  formula » (`e2e/lib/walk.mjs`). A new lesson:
+  blueprint `flat.world: 'number-gallery'`, then `npm run lesson:build`.
+- **Known limits**: no lab tool (« Mon labo », the page's own machine `x ↦ ax + b`, is not built); no music of its own
+  (the worlds' shared audio); a function has exactly two operations; a curve is read at whole abscissas only; the
+  `battery` machine has no « read in the TABLE » mode (the table is filled, then readings are made on the curve).
+
+## Le monde réglable — the flat world `tunable-world` (2026-12-03, NOT played by the owner, NOT committed)
+
+`gameworld/tunable/`, on the slab yard's shell (`Tunable.jsx` → `SlabYard` with `mount={mountTunable}`; no three.js). A
+lesson's ROAD of PLACES (its own `world/places.js › ROAD`, written by hand; the compiler's `world/index.js` passes it to
+`tunableLesson`). Zéro rides a scooter from place to place, RIGHT TO LEFT (owner, 2026-12-03): he stands on the right of every scene, so he keeps his place on the screen and faces left while the street scrolls, and is handed to the scene's own Zéro (`[data-tw-zero="post"]`) without disappearing; `←` held, or the lever « Plus vite ▸ » held, rushes the ride; always forward. The formula line is empty during a ride. A place is either a
+full-stage SCENE of a registered KIND, or the kit's rounds (written answers, brevet, fiche — the yard's, unchanged),
+always the LAST places.
+
+- **The frame** (`World.jsx`, `parts.jsx`, `rules.js` — pure, tested): the HUD (« Quitter », the road map, keys, stars,
+  gems, sound, theme, full screen, « Démo ▸ » in demo mode); the FORMULA LINE on top, centred, live; the INSTRUMENTS
+  earned place after place and kept in sight on the left (`roll` the receipt roll = the table of the runs, `neon` = the
+  points, `tag` = the function's formula tag on the formula line, `strip` = the sentence strip in words), filled by
+  every launch; Zéro's bubble; the « Lancer ▸ » lever (Entrée) and its BATTERY (a few launches per goal; empty → Zéro
+  recharges, it costs a star, it never blocks); the stars of a place from its misses; the ROAD MAP (an adventure map:
+  places done lit with their stars, the next one glowing, Zéro's scooter where he is; « Recommencer la leçon » with an
+  in-card confirmation resets this lesson's road only — never the evidence, never `keysEver`). Going back to a place
+  REPLAYS THE ROAD from there, in order. A replay or a demo never posts evidence (`rules.js › countsHere`).
+- **Full screen** (the gallery's rule, `rules.js › fitOf`): the stage is scaled by the window's HEIGHT and is as wide as
+  the window, never under 1366 logical px (narrower windows scale by the width); the scene's room widens with it
+  (`.tw-scene.is-wide`, a kind registered `{ wide: true }`), the rest (HUD, dock, cards) keeps its 1366 layout centred.
+- **One book per function** (`rules.js › booksBefore`): the instruments keep a book of runs per function name (« Le
+  rouleau de g »), a function met again keeps its rows, a place replayed from the map tears off the rows from that
+  place on. THE RAIL (`World.jsx › Dock`) shows only the book of the function played in THIS place (the place whose
+  scene last called `ctx.machine` / `ctx.record`); with none, every instrument is folded to a one-line chip (its title).
+  It never clips nor scrolls: when it is taller than the rail, the oldest instrument folds, then the next. A place
+  that writes NOTHING in the instruments has no rail at all (2026-12-04): its kind says so (`registerScene(kind, mount,
+  { bookless: (spec) => … })` — a `ride` with a molette), and its scene stands in the middle of the stage
+  (`.tw-scene.is-alone`).
+- **The formula line never runs out of its frame** (2026-12-04): a line too long for the stage (a long warm-up
+  question) is written smaller (`World.jsx`, a layout effect on the line).
+- **Save** (v1): `{ v: 1, stage, keys, keysEver, finished, road: { v: 1, stars, wallet } }`, in the road's OWN SAVE
+  SLOT (`kit/saveSync.js`, 2026-12-03: one slot per world of a lesson) — the browser key `smarter_world_<id>@tunable-world`
+  and the answers store's entries `world@tunable-world:*` (the server merges key by key: its contract is unchanged).
+  The lesson's FIRST save (`smarter_world_<id>`, `world:*`) is the kept world's, exactly as before, and holds what
+  belongs to the lesson (the practice's stars, the tools' parts): the road never reads nor writes it, the kept world
+  never touches the road's slot (`saveSync.test.js` round trip; the walk seeds a kept-world save, checks it byte for
+  byte after the road, then its stars in the kept world). `anySave` / `keysEverOf` read every slot (the lesson home's
+  « started », the lab missions' keys). `SlabYard` takes `slot`; `runtimeCallbacks({ slot })` writes and pushes it.
+- **A lesson may keep its previous world** at `?monde=<word>` (`flat.keep` of the blueprint, `lesson.keep`;
+  `lessonEntry.js › worldVersion`): `notion-de-fonction` keeps `number-gallery` at `?monde=galerie`.
+- **Walk**: `apps/web/e2e/tunable-world.mjs` + the lesson's `e2e/lessons/<id>.tunable.mjs`; `window.__tunable`
+  (`state`, `places`, `demo`, `goTo`) in demo mode only.
+
+### The scene-kind interface (`tunable/scenes.js` — its README comment is the reference)
+
+`registerScene(kind, mount)` once (a kind's `index.jsx`, imported by `tunable/kinds.js`); the frame calls
+`mountScene(place.scene.kind)(el, spec, ctx) → { dispose(), solve(), onKey(key, { shift, digit }), state?() }`.
+- **No number is reached press by press (owner, 2026-12-05).** A number handle is TYPED: every director reads
+  `onKey('digit')` / `'back'` on the handle in focus, and the frame makes it visible — the number in focus carries a
+  blinking caret and its bar says « ⌨ tape le nombre » (`.mt-num` and `.mt-bar` in `meter/meter.css`; `.sc-num`,
+  `.sc-bar`, `.lk-num` in `tunable.css`). Every − / + of a scene REPEATS while it is held, faster and faster
+  (`World.jsx` attaches `lessons/common/holdRepeat.js` once, on `HELD`: `.mt-num`, `.ns-move`, `.sc-num`, `.lk-num`,
+  `.fl-stepper`); the click of the release adds nothing. A new kind wears one of these classes, or adds its own to
+  `HELD`, and reads the digits. A handle that is moved object by object (the greenhouse's « sortir / entrer ») is
+  not typed: its longest answer must stay within a few held seconds.
+- `el` the scene's area: 1080 × 478 (centred in the scene's room); a kind registered `registerScene(kind, mount,
+  { wide: true })` gets the whole room (1080 + the extra width of a wide window, still 478 high) and spreads its
+  decor over it, its play kept 1080 wide in the middle. `spec` = `place.scene` (the lesson's data); `ctx.place.art`
+  the place's picture (`flow` draws the matching real place: `menus`, `borne`, `bowling`, `parking`).
+- `ctx.say(text, mood?)` Zéro's bubble (MathText); `ctx.formula(tex)` the formula line; `ctx.sound(name, …)` the lab's
+  palette; `ctx.later / wait / frame` timers that die with the world; `ctx.motion` (prefers-reduced-motion);
+  `ctx.battery.set(cells) / spend()`; `ctx.lever.set({ ready, label, onPull })`; `ctx.ghost(ghost, real)` (rules'
+  `ghostOutcome`: where his announcement and the run part — the scene pauses a beat there, neutral words only);
+  `ctx.record({ name, x, y, words? })` feeds the instruments (`words`: TeX lines the strip shows for that run);
+  `ctx.lived(value)` what he last lived in a place whose scene prints no row (a ride's « autre jour »): the place's
+  lesson window gives it to `lesson.example`;
+  `ctx.words(lines)` the strip writes these lines now (an equation writing itself as a walker goes); `ctx.machine(name, mods, units)` the machine in play;
+  `ctx.instruments` the ones he holds; `ctx.onServed({ gem })`; `ctx.evidence({ id, build, values, ok, first })` (a
+  claim builder of `vault/rules.js` — no new claim kind); `ctx.onDone({ miss })` the place is won; `ctx.solving()`.
+- Keys: ←/→ change the handle, ↑/↓ change its value, Entrée launches (the frame), digits and ⌫ type, `,` and `.`
+  send `onKey('comma')` (a decimal comma; only `solve` takes it, the other kinds ignore it); every drag has
+  buttons; a held key is dropped on keyup/blur.
+- Kinds today (since 2026-12-06 also `stakes`, `level`, `units` and `solve`, and the names `gate` and `reading` over
+  `blackbox`'s own scenes, their own sections below): `flow` (`tunable/flow/`: people carrying a number walk through ARCHES that are the machine's modules
+  — the atelier's `machineAtelier.js` — and reach the till; goals `serve`, `build`, `fill`, `twins`, `reverse`, `once`;
+  `flow.js › checkFlow` throws on data the scene cannot play); `ride`, `rhythm` and `blackbox` (below). The people
+  of `flow` and `blackbox` are shared: `flow/crowd.js` (plain JS: walk, `pass` — the badge changes as the walker comes
+  OUT of an arch, with a pop —, `leave`, a GHOST walker carrying his announcement that `part`s from the real one where
+  the numbers differ or `melt`s into it) and `flow/Figures.jsx` (the walker, its badge); `flow/Shops.jsx` the real
+  places drawn pale in code (and `Pavement`: the floor band is the pavement, a bench and a bike on a wide window); the
+  tickets are clipped on the till's top edge, under the menu board; Zéro's card says what happened as soon as a run
+  ends (the beat after a wrong announcement comes after his words). The formula line before a launch never shows the calculation (`flow.js › preLine`:
+  « 2 menus → 15 € ? », then « g(2) = 15 ? » once the tag is held); the run writes it arch after arch (`growLine`).
+- **The hand in `flow`** (owner, 2026-12-05: « every piece related to the lesson… the interactive element must add a
+  value to the lesson, else it is not a real interactive piece » — a door or a window that answers a tap is NOT one;
+  the model is the lab's « atelier des machines », its look and its gestures). Built for `notion-de-fonction`, the only
+  lesson on this kind — NOT played by the owner; the other kinds NOT done. A gesture goes through the director's own
+  doors, so no rule changed:
+  - **the customer LED through the machine** (`director.js › lead`, `carryTo`, `release`): the head of the queue,
+    taken and pulled to the right, walks at his hand's pace — never backwards, never past the run's next stop. Brought
+    out of an arch, its number changes, the formula line writes the step, and the arch's dark STRIP (`[data-fl-out]`,
+    the lab's module strip) keeps the result: ×4 → 32, then +3 → 35. Leading a customer in IS the launch (one launch
+    of the battery, the same run as « Lancer ▸ »); let go, it finishes alone. It needs what « Lancer » needs
+    (`canLead`: a price announced, a module posed) — otherwise the customer comes back and the till says why. The
+    floor shows the way (`.fl-pipe`) and offers the gesture (`[data-fl-lead]`).
+  - the QUEUE: a waiting customer carried to another rank is served there (`reorder`): he chooses the number that
+    goes in.
+  - the ARCHES: a tap says what the module does (never a price); in a `build` goal a module is dragged from the tray,
+    SWAPPED between two arches (the order counts) or pulled off; a `fill` line tapped sends its x to the entry.
+  - the decor (`flow/Shops.jsx`) is a picture: nothing of it is a handle. No purse, no turning disc (tried and
+    removed the same day: they taught nothing of the lesson).
+  - **the roll and the neon are ONE reading** (`parts.jsx › Roll`, `Plot`, `Neon`; every kind's rail): a row under the
+    pointer lights its point; the pointer slid over the graph picks the nearest point and draws its two dashed
+    readings, its numbers written on the axes; « ⤢ » opens the graph large under the top bar (`[data-tw-neon-big]`)
+    with the sentence of the point read. The neon is drawn light, in the lab's look (named axes, blue points).
+  - the walk `e2e/lessons/notion-de-fonction.tunable.mjs` leads customers by hand (checking the number between the
+    two arches), carries one to the head, pulls one with no price announced, reads the graph small and large.
+
+### The kind `warmup` — « L’échauffement », the prerequisite test as a ride (`tunable/warmup/`, owner 2026-12-03)
+
+The FIRST place of a road. Three lanes (top, middle, bottom); the question on the formula line; three answers come to
+Zéro, one per lane, dealt anew each time; ↑ ↓ or a click choose his lane, « Foncer ▸ » or ← held brings them faster.
+`spec = { kind: 'warmup', items: [{ skill, q, o: [3], a, why, no? }], skills: { id: { name, recall, ex?, more: [item],
+lesson?: { title, path } } } }` (`warmup.js › checkWarmup` throws on data it cannot play). A lane that is not the right
+one: the world says what is wrong with HIS choice (`no[i]`, else the skill's reminder) — never the right answer —, the
+skill is marked « à revoir » and ONE other question of the same skill comes. It is NEVER evidence. Its end card is a
+REPORT (`ctx.onDone({ miss, report })`): one line per skill, « ✓ Acquis » or « À revoir » with its reminder, its example
+and the button « Revoir la leçon : … ▸ » to the lesson that teaches it. Pure rules `warmup.js` (`warmup.test.js`), view
+`WarmupScene.jsx`. With no instrument held yet the scene takes the rail's room (`.tw-scene.is-wide.is-full`). An
+answer may be a sentence with numbers (« $4$ est un antécédent de $10$ »): it is ONE item of its gate (the spaces
+between a formula and its words are kept), and the gates start far enough from the left edge for the widest one.
+Zéro's bubble FOLLOWS the question on top (2026-12-04): what the world said about a lane stays the time to read it
+(`readMs`, longer for a longer sentence), then the bubble announces the next question — the answer to the question
+before never stays under a new one.
+The three lessons of « La notion de fonction » open with it (2026-12-04); lessons B and D ask what the EARLIER
+lessons of the chapter taught and link to them. The walk plays it by hand with `e2e/lib/tunableWarmup.mjs ›
+warmupWalk` (a wrong lane first, the other question, the report and its link).
+
+### The lesson window — what he has just lived, stated as a lesson (owner 2026-12-03)
+
+His rule: every definition, word and notation of a lesson is LIVED in a place, then stated in a big window when he
+passes that place. A place may carry `lesson: { blocks: [[label, text], …] (three at most), example(x), x }`; after its
+card the frame shows the window (`World.jsx › LessonWindow`, `data-tw-card="lesson"`): the blocks (« Définition »,
+« Vocabulaire », « Notation », « Méthode », « À retenir », « À éviter »), then « Ton exemple » computed from HIS last
+launch in the place (`example(x, run)`; `x` when he launched nothing). « His last launch in the place » is the row
+launched LAST there — a row remembers the place and the moment of its last launch (`seen`, `t`), so a function met
+again in a later place (the path's `h` after the posts) gives that place its own example; a scene with no row gives
+`ctx.lived(value)`. The walk checks it (`examples: { <placeId>: RegExp }` in the lesson's descriptor). The road map shows a chip « La leçon » under each place
+passed that has one: it opens the window again. A window never uses a word or a notation a LATER place introduces
+(lesson A: no « g(6) » and no « x » before the borne; lesson B: no table, abscissa or antecedent in the bike's window,
+no curve in the posts'; lesson D: no equation in the arcade's, no « valeur approchée » before the bikes — each tested
+in its `world/places.test.js`).
+
+### Small rules of the frame added on 2026-12-04
+
+- `machine.unitX1` is the unit's singular: French writes it under 2 (« 1 partie », « 1,5 heure ») — on the badges, the
+  board, the formula line and Zéro's words (`flow/director.js › uX`; `blackbox/blackbox.js › unitXOf`, with the verb:
+  « 1 partie entre », « 3 parties entrent »).
+- A till that only shows (he announces nothing in this goal) says what its screen is for; it is never an empty card.
+- When a place is finished the formula line keeps the last run's calculation (never a question left asked) — in
+  `flow`, `ride` and `blackbox` (their `refresh()` writes no line once the place is won).
+- An instrument card of the rail never shrinks (`flex: 0 0 auto`): a rail too full folds its oldest instrument.
+- A round's panel is centred by `.tw-round > .tw-roundwrap` (stronger than the yard's `.sy-root`, whose sheet may load
+  later) with no page colour of its own; the rail is hidden during a round; a last exam part alone on its row takes
+  the sheet's whole width.
+- `lessonPack.test.js`: a lesson of `tunable-world` owes its `road` (the frame reads no `yard`, `rules`,
+  `keysFromModules`).
+
+### Lesson A: `notion-de-fonction` (« Jouer » opens it since 2026-12-03; ONE UNKNOWN PER PLACE since 2026-12-06)
+
+The owner, after playing it (2026-12-05): « all the manipulations are the same, just the subject is different ». A
+council (2026-12-06) gave the rule the lesson is now built on, NOT yet confirmed by him and NOT played: **two places
+that ask for the same unknown are the same place** — each place has its own unknown, its own gesture, on the place's
+own objects, and its own scene kind (`world/places.test.js` refuses two places of the same kind).
+
+« L’échauffement » first (kind `warmup`: priorities, a value of x, the hidden ×, a calculation programme — links to the
+5e and 4e lessons), then four places, each followed by its lesson window:
+
+| Place | The unknown | Kind | What his hand does |
+|---|---|---|---|
+| « Chez Léa » (g = 4x + 3) | the OUTPUT | `flow` | he announces the price in HIS till, then leads the customer by hand through the arches; three customers, the third asks for the first one's number AGAIN — the receipt printed « tout à l’heure » comes out again beside his, and Zéro says « le même nombre entre, le même prix sort »; a one-launch big order → 🗝 l'image; earns the roll |
+| « Le bowling » (h = 6x + 2, hidden) | the MACHINE | `mystery` | he rolls numbered balls into the hidden ball return and reads the prices on the lane's screen, builds HIS machine on two cards, then CHOOSES the test balls that roll through both — three at least: one ball that agrees proves nothing; earns the neon |
+| « La borne » (g) | the WRITING | `notate` | he carries a receipt's two numbers into the holes of g(☐) = ☐ then g : ☐ ⟼ ☐; of two receipts for the same number he throws away the one that cannot exist; customers speak « g(6) ? » and he types what follows the sign; one launch → 🗝 la notation; earns the tag |
+| « Le parking » (p = 2x + 1) | the INPUT | `park` | a lost ticket (a price) carried to the parked car that paid it; the two word tags « image » / « antécédent » laid on a receipt; drivers who ask with the words, the answer typed; one launch → 🗝 les mots; earns the strip |
+
+Then the carnet, the brevet challenge, the fiche. A one-launch goal is never guessable (`rules.js › unguessable`:
+above a floor, not a multiple of 5; tested in `world/places.test.js`). The goals `build`, `fill`, `twins` and `reverse`
+of the kind `flow` are no longer used by this lesson (they stay in the kind, tested by `flow.test.js`). Not built: an
+antecedent that is not unique — p = 2x + 1 has exactly one; it needs a non-affine tariff, whose place in the official
+scope is to check first. The walk `e2e/lessons/notion-de-fonction.tunable.mjs` plays every place by the hand AND by
+the keys, each with a wrong try first (1297 checks, 0 FAIL on 2026-12-06).
+
+### The kinds `mystery`, `park` and `notate` (`tunable/mystery/`, `tunable/park/`, `tunable/notate/`, 2026-12-06, NOT played by the owner)
+
+Three kinds made for Lesson A, each one React scene (`<Kind>Scene.jsx`) over a pure rules module tested alone
+(`mystery.js`, `park.js`, `notate.js`, each with a `check<Kind>(spec)` that THROWS on data the scene cannot play); they
+wear the shell classes of `flow` (`.fl-root`, `.fl-inner`) and take the machine as the atelier's line of modules
+(`machine: { name, mods, unitX, unitX1?, unitY }`). Shared rules: the thing in his hand carries `data-fl-held`; every
+gesture has a sound and a keyboard way; a number he sets is typed (« ⌨ tape le nombre »); a miss says what HIS choice
+gave, never the answer; nothing of the decor answers the hand.
+
+- **`mystery`** — a hidden two-module machine. One goal `find { balls, tests, need?, battery, intro }`: `balls` are
+  the numbers he may send in (a rack; each run writes a row on the lane's screen), then he builds his machine on two
+  cards (kind × / + / −, a value typed or stepped). `tests` is the tray of TEST balls (digits, none on the rack): HE
+  chooses which ones roll through both machines (a tap, or the ball's digit on the keyboard) and « Tester » waits for
+  one at least. The lamp says « = pareil » or « ≠ différent » and shows HIS price only. Balls that all agree but are
+  fewer than `need` (3 by default) leave the machine shut WITHOUT a miss — « une autre machine peut tomber juste sur
+  une boule » (× 5 then + 6 agrees with × 6 then + 2 on the ball 4); `need` balls that agree open it. An equivalent
+  build is accepted (`found`).
+- **`park`** — the input is the unknown. Goals: `match { cars, tickets, battery }` (a ticket's price carried to a
+  parked car; a wrong car pays its own price, which then stays written on it), `words { xs, battery }` (the tags
+  « image » and « antécédent » laid on the two numbers of a receipt; his sentence is run), `ask { items, battery,
+  ask(item) }` (a driver asks an image or an antecedent; he types it on the terminal) and `once { pool, ask, evidence }`.
+  « Les mots » never says « image » / « antécédent » before the `words` goal.
+- **`notate`** — the writing is the unknown. Goals: `write { xs, battery }` (the receipt's two numbers carried into the
+  two holes; the kiosk READS his line — it counts what he put in and compares with what he put out, so a line written
+  the wrong way round gives « pour 19 menus, la borne compte 79 €, pas 4 € »; the second line takes the arrow),
+  `single { pairs: [{ x, wrong }], battery }` (two receipts for the same x; the one he throws in the bin; the kiosk
+  prints the receipt of x beside the one kept), `say { xs, spare, need, battery, ask(x, i) }` and `once { pool, ask,
+  evidence }` (a spoken line, the number after the sign typed). The lines written right stay on the screen. The place
+  is Léa's take-away (`ShopBack decor="lea"`, pale, not interactive): the kiosk stands in her shop, every receipt
+  comes out of the kiosk's printer, the bin sits on her counter.
+
+In `flow`, a `serve` goal may now write a number twice in `xs`: the queue is dealt in the list's order and the second
+customer is asked through `ask(x, { again: true })`; spare customers still never repeat a number (`checkFlow`). When
+he announces that customer's price right, the till shows the machine's receipt and the earlier one side by side
+(`[data-fl-ticket="again"]`) and Zéro adds `flow.js › againWords`.
+
+### Lesson B: `lire-une-fonction` (ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
+
+Before 2026-12-06 its four places were four goals of ONE kind (`ride`): the image was a mark on the pole at « À vélo »
+AND at « Les poteaux », the antecedents were flags at « Les poteaux » AND at « Le sentier ». Rebuilt on lesson A's
+rule — four places, four unknowns, four gestures on the place's own objects, four kinds (`places.test.js › one unknown
+per place` refuses two places that share a kind, an unknown or a gesture):
+
+| Place | The unknown | Kind | What his hand does |
+|---|---|---|---|
+| « À vélo » (v, Hugo's speed) | the IMAGE, read on a curve | `ride` | unchanged: HIS mark slid on the pole, Zéro rides the strip; two asks in Hugo's words, two in the function's; one launch → 🗝 l'image; earns the roll |
+| « Les poteaux » (h(x) = 10x(10 − x)) | the POINT a column of the table is | `stakes` | he TYPES the image in an empty column of the board (the formula line shows the calculation, never its value), then CARRIES each column he filled into the meadow, to its point (x ; h(x)) — it stands where he lets it go; one launch (a column computed) → 🗝 le tableau; the world finishes the table; then he POINTS at the column that answers a reading; earns the neon |
+| « Le sentier » (the same h) | the ANTECEDENTS: how many, and where | `level` | he stretches a ROPE at the height asked (its ring slid on the pole, or the height typed) and hangs a pennant wherever it meets a stake of the table, then the path itself — as many as he thinks; one launch → 🗝 les antécédents; earns the strip |
+| « Le thermographe » (t, a day in May; id `jour`) | the MEANING of a reading | `units` | he lays the two UNIT tags (h, °C) on the numbers of « t(10) = 15 »; carries the two numbers of a spoken sentence into « t(☐) = ☐ »; then types a reading and chooses its unit; one launch → 🗝 le sens; no instrument |
+
+Keys, lesson windows and one-launch evidence are the ones the lesson had (`numbersOf('tableau' | 'antecedents' |
+'sens' | 'image')`). The goals `post`, `flags` and `tune` of the kind `ride`, and its molette, are no longer used by
+this lesson (they stay in the kind, tested by `ride.test.js`). Known repetition: 240 is asked in the table, then on
+the path (the pole has few heights with two meetings). The walk `e2e/lessons/lire-une-fonction.tunable.mjs` plays
+every place by the hand AND by the keys, each with a wrong try first (1483 checks, 0 FAIL on 2026-12-06).
+
+### The kinds `stakes`, `level` and `units` (`tunable/stakes/`, `tunable/level/`, `tunable/units/`, 2026-12-06, NOT played by the owner)
+
+Built the way `mystery`, `park` and `notate` are: a pure rules module with its tests (`stakes.js`, `level.js`,
+`units.js`, each with a `check<Kind>(spec)` that THROWS on data the scene cannot play), one React scene, registered
+in `tunable/kinds.js` (all three `wide`; `units` writes nothing in the instruments). They share the FIELD
+`stakes/Field.jsx` (the pole, the plates along the ground, a pale mountain — a picture, nothing of it answers the
+hand) and the pointer helper `tunable/hand.js › handOf` (a thing taken follows the pointer; the scene draws it with
+`data-fl-held`). A miss always says what HIS choice gave, never the answer.
+
+- **`stakes`** — a column of a table of values is a POINT. Spec `{ fn: { name, tex, f, calc }, x, y, xs, known,
+  goals }`. Goals: `fill { xs, battery, ask }` (an empty column, its image TYPED — « ⌨ tape le nombre »; a wrong
+  number leaves the column empty), `plant { battery }` (each column he filled lies under it as a chip: carried into
+  the meadow, or walked with the four arrows, ⇧ ↑ for five marks; `judgePlant` reads where HIS stake stands — « à 2 km
+  du départ : cette colonne est celle de x = 1 » — and the stake stays where he put it), `once { pool, ask, evidence }`
+  (a column in one launch; then the world writes the rest of the table and plants its stakes), `read { xs, spare,
+  need, battery, ask }` (the finished table: a column of the board or its stake tapped, ← →).
+- **`level`** — the horizontal line of the method is HIS gesture. Spec `{ fn: { name, f }, x, y, posts, goals }`.
+  Goals: `find { ground: 'posts' | 'path', items, spare, need, battery, ask }` and `once { ground, pool, ask,
+  evidence }`. `posts`: only the table's stakes exist; `path`: the curve is drawn and a pennant hangs on any mark of
+  the ground's grid. The rope: its ring dragged on the pole, the height typed (« ⌨ tape la hauteur »), ↑ ↓ (⇧: five
+  marks), « Corde − + ». A pennant: a press on the rope, « + fanion » / ↑ on the handle « add », slid along the rope
+  (mouse, ◂ ▸, ↑ ↓), taken off by carrying it away, ⌫ or « retirer »; four at most. The launch reads the ground's
+  height under each pennant; a missing meeting is told as a count (« plus d’une fois »), never located; a rope at
+  another height is told first. `checkLevel` refuses a height that is no mark of the pole, a path that crosses the
+  rope between two marks, a one launch with a single meeting.
+- **`units`** — which number is read on which ruler, with which unit. Spec `{ curve (a ride's curve, with `xUnit`
+  and `yUnit`), sentence: 'À {x} h, il faisait {y} °C.', rulers: { x: { what, where }, y }, goals }`. Goals: `tag
+  { xs, battery }` (the two unit tags laid on the numbers of the recorder's line), `write { xs, battery }` (the two
+  numbers of a spoken sentence carried into the line's holes; a chip can be taken out of a hole), `tell { items:
+  [{ x } | { y }], spare, need, battery, ask }` and `once { pool, ask, evidence }` (the number typed AND its unit
+  chosen; `checkUnits` wants both an image and an antecedent among the items, else the unit is no choice). The
+  sentence HIS slots make is written on the card and the NEEDLE goes to its hour: « À 15 h, l’aiguille n’est pas à
+  10 °C ». ← → lay the two tags (or numbers) one way, then the other; in `tell`, ← → choose the unit. The frame
+  gives a wide place without instruments the rail's room too (`tunable.css › .tw-scene.is-wide.is-alone`).
+
+### Lesson C: `antecedent-par-le-calcul` (ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
+
+Before 2026-12-06 its four places were four scenes of ONE kind (`blackbox`), and the undo pieces laid on the way back
+came three times: at the arcade, at the climbing wall, and in the bike's third goal. Rebuilt on lesson A's rule — four
+places, four unknowns, four gestures, four kinds (`places.test.js › one unknown per place` refuses two places that
+share a kind, an unknown, a gesture or a goal kind; the undo pieces are the arcade's alone):
+
+| Place | The unknown | Kind | What his hand does |
+|---|---|---|---|
+| « La salle d’arcade » (p = 6x − 4, `whole`) | the WAY BACK: which steps undo the machine, in which order | `blackbox` | unchanged: he probes the shuttered machine and twins it, lays undo pieces on the return lane, meets a ticket with no antecedent (27 €), then STAMPS « un / aucun antécédent »; earns the roll and the strip |
+| « Le mur d’escalade » (m = 6x + 5; f(x) = 3x − 5 by its formula) | THE EQUATION: looking for an antecedent of b is solving f(x) = b | `solve` | he carries two of the place's three chips — the sign's 6x + 5, the ticket's 41, the stopwatch's x — into « ☐ = ☐ » on HIS sheet, then TYPES each line undone (6x = …, x = …, a decimal comma for 2,5); ONE launch reads his whole sheet; one launch → 🗝 remonter |
+| « Les deux arrêts » (h, q, then the one-launch products) | the antecedents of 0 of a product | `gate` | unchanged: he sets the number of the pair until the gate opens (product 0); one launch → 🗝 produit |
+| « Le vélo » (v, j) | is a result EXACT (its image computed) | `reading` | he sets HIS till to the image of the number read on the curve, then of a result other pupils SOLVED (6x + 1 = b: 2,5 for 16; spares 3,4 for 22 — approchée — and 4,5 for 28), and stamps « exacte » / « approchée » (a solved result: « exact » / « approché »); one launch → 🗝 verifier; earns the neon |
+
+The bike's third goal was j's exact antecedent of 16 laid with undo pieces; it is now a judged `read` goal on j —
+`BIKE.solved` / `BIKE.solvedSpare`, one exact and one approximate among the spares, so the stamp is a choice. A result
+solved carries `solved: true` (see the stamp below): its card says « Trouvé par le calcul : pour 16 €, 2,5 litres »
+with no curve, the stamp asks « Le résultat est… » (« exact » / « approché »), and the words after a launch name the
+machine only, never a curve or a reading. The wall's bravo
+says the new gesture (« Tu as écrit l’équation f(x) = b, puis tu l’as résolue ligne après ligne… »). Keys, lesson
+windows and one-launch evidence are unchanged. The walk
+`e2e/lessons/antecedent-par-le-calcul.tunable.mjs` plays the wall by the hand AND by the keys, three wrong tries first
+(the equation x = 41, then x = 7, then a line his x contradicts), the comma typed for 2,5, and the bike's solved
+results with the other stamp first (1400 checks, 0 FAIL on 2026-12-06).
+
+### The kind `solve` — the equation written by HIS hand (`tunable/solve/`, 2026-12-06, NOT played by the owner)
+
+Built like `units`: `solve.js` (pure, `solve.test.js`; `checkSolve(spec)` THROWS on data the scene cannot play),
+`SolveScene.jsx`, `solve.css`, registered `wide` in `tunable/kinds.js`. Spec `{ kind: 'solve', machine: { name, mods:
+'times:6|plus:5', unitX, unitX1?, unitY }, goals }` (a goal may carry its own `machine`; `formula: true` on a goal: a
+function given by its formula only, no units). Goals, in order: `solve { targets, battery, intro, ask(b) }` (after a
+miss the SAME ticket stays and his sheet keeps what he wrote) and `once { pool, intro, ask(b), evidence?(b) }` (one
+launch; after a miss another ticket and a blank sheet; evidence values `[his x, or −1 when it is not whole]`).
+- THE PLACE: a climbing gym, pale (panels, holds, two ropes, the crash mats — a picture, nothing of it answers the
+  hand). Its own objects carry the three chips: the tariff SIGN the expression, the customer's TICKET the number b, a
+  STOPWATCH x (labelled with the unit, « heures »; `x` alone for a formula). The machine is its gates in a row
+  (« × 6 », « + 5 »).
+- HIS SHEET (« TA FEUILLE »): line 0 « ☐ = ☐ » takes two chips (carried with `hand.js › handOf`; a chip can be taken
+  out of a hole or moved to the other, `notate.js › dropIn`; a chip tapped goes to the first empty hole); then one
+  TYPED line per step undone, its left side given — for 6x + 5: `6x = ⌨`, then `x = ⌨` (`solve.js › leftsOf`). A
+  typed line keeps its text (digits, ONE comma, ⌫; six characters at most); the field in focus shows a caret and
+  « ⌨ tape le nombre ». The lever waits for the two chips and a number on every line.
+- Keys: ← → walk the fields (the equation, then each typed line); on the equation ↑ ↓ cycle through the six ordered
+  ways of laying two of the three chips (`PAIRS`); on a line digits, `,` or `.` (the comma), ⌫, ↑ ↓ (± 1, ⇧ ± 10).
+- THE LAUNCH reads HIS sheet (`solve.js › verdictOf`), the number sent written after each gate: an equation « x = 41 »
+  sends 41 through the gates (« Ton équation dit x = 41. Avec 41 heures, la machine imprime 251 €, pas 41 €. »); one
+  without the ticket: « Ton équation ne parle pas du ticket de 41 €. »; otherwise his x goes through — the ticket it
+  prints is not b (« Tu trouves x = 7. Avec 7 heures, la machine imprime 47 €, pas 41 €. »), or a middle line his own x
+  contradicts (« Avec x = 6, 6x vaut 36 : ta ligne dit 6x = 35. »), or served: the chain of his lines (« 6x + 5 = 41,
+  donc 6x = 36, donc x = 6 : l’antécédent de 41 par m est 6. »), `ctx.record`. The right number is never shown after a
+  miss. Before the launch the formula line asks « m( … ) = 41 ? ».
+- `checkSolve` refuses a machine without mods, a target whose antecedent or any value on its way is negative or has
+  more than two decimals, a target equal to its own antecedent, an empty goal, a battery outside 1–8.
+
+**The kinds `gate` and `reading`** (2026-12-06): two names registered by `tunable/blackbox/index.jsx` over the
+blackbox's own scenes, with NO new drawing — `gate` plays only `zero` goals (two machines whose tickets multiply),
+`reading` only `read` goals (a reading checked on a till); `blackbox.js › checkGate` / `checkReading` throw on a goal of
+another family, then call `checkBlackbox`. Nothing in the frame keys on the kind's name (CSS, bleed and options are
+the same). « Les deux arrêts » is `gate`, « Le vélo » is `reading`.
+
+### The kind `blackbox` — « La boîte noire » (`tunable/blackbox/`, 2026-12-03, NOT played by the owner)
+
+Proposition D of `docs/reports/mockups/l-atelier-dans-le-monde-propositions.html`, made of the atelier « Le ticket à
+l’envers » (`reverseAtelier.js`: exact numbers, the undo pieces, the tray, the product — imported, never copied). TWO
+LANES of arches with `flow`'s people: the top lane is the real machine, the bottom lane is HIS. Goals:
+- `box` — the SHUTTERED machine: he sends numbers (« Envoyer un nombre »; each walker vanishes behind the shutters, its
+  badge « ? », the ticket prints on the roll), builds HIS twin on the bottom lane (drag or click a chip, the plates'
+  buttons, ← → ↑ ↓), « La foule » sends 3–4 pairs through both lanes; pairs that agree leave together, a pair that
+  differs stops with its two tickets; all the same → the shutters lift.
+- `back` — the lane BACKWARDS: a person brings a ticket; he lays undo pieces right to left (the tray holds the
+  opposites AND the modules — the wrong order and the wrong opposite are possible); the ticket walks back through HIS
+  pieces, then the number found goes up and FORWARD through the real machine, beside a ghost of the ticket brought
+  (melts or parts). The strip writes the equation from HIS pieces (`blackbox.js › hisLines`: a piece that undoes the
+  last module still on the left takes it away, any other wraps the left side). `formula: true`: the function is given
+  only by its formula, written on a closed shutter. **A machine `whole: true`** (2026-12-04) counts whole things only
+  (parties) and says so at its entrance (« Entrée : nombres entiers »): a number found that is not 0, 1, 2… walks up
+  to the entrance and is STOPPED there — no run, no ticket; with the right pieces the ticket is served and Zéro names
+  it (« ici, 27 n’a pas d’antécédent »). The check uses exact numbers (31/6 is still the antecedent of 27).
+- **THE STAMP** (`judge: true`, 2026-12-04, built at the owner's word; NOT played by him) — his opinion, set BEFORE
+  the launch on two buttons dealt anew for each ticket or reading, none chosen at first (the lever waits for it; ← →
+  reach it, ↑ ↓ choose; digits typed in a reading still go to his till). On `back` (a `whole` machine): « un
+  antécédent » / « aucun antécédent » — `targets` one of each sort, `spare`, `need`; served when his pieces AND his
+  stamp are what the world shows, ANOTHER ticket after a miss, done after `need` served with one of each sort. On
+  `read`: « exacte » / « approchée » — the world then says the word only once he has it right himself. A stamp that
+  is not the world's: Zéro says what is wrong with HIS choice (`blackbox.js › stampWords`), never the other button's
+  words. `checkBlackbox` throws on a stamp that would always be the same. A stamped goal comes AFTER a goal where the
+  world itself showed and named the thing (experience, then the word, then his choice). The claim of a stamped
+  one-launch reading stays the price he announced.
+  `solved: true` (2026-12-06, `read` goals only, `checkBlackbox` refuses it elsewhere): the number was FOUND BY A
+  CALCULATION, not read on a curve. Its card says « Trouvé par le calcul : pour b, x » (no « environ », no curve drawn,
+  the ghost ticket says « cherché »), the stamp asks « Le résultat est… » with `STAMP.solved` (« exact » / « approché »,
+  the same ids), and Zéro's words are `blackbox.js › solvedWords` — his till and the machine's ticket, never « la
+  courbe » nor « la lecture »; after a wrong till they name no verdict. Without the flag nothing changes.
+- `zero` — two machines whose tickets MULTIPLY at a gate; every x that gives 0 is pinned; `once`: two pairs, two numbers,
+  one launch, both must give 0 (claim `rootsOf`).
+- `read` — a reading on a curve (« pour 19 €, environ 5 h ») checked by a calculation: he sets HIS till (to the cent),
+  the run prints the machine's ticket beside his and the price read; exact or only approached.
+- Any goal with `once: true` is one launch on a pool dealt anew; `checkBlackbox` throws on a guessable one
+  (`rules.js › unguessable`), on equal zeros, on a ticket that is the image of no number. The gate of a product keeps
+  its last product once the place is won (never « … × … » behind its card).
+- THE PLACE is drawn (`Places.jsx`, pale, from `place.art`): the arcade (cabinets, the prize counter where the tickets
+  are pinned, a mezzanine railing between the lanes, the carpet), the climbing wall (holds, ropes, crash mats), the bus
+  stops (houses, pole, shelter, the road between the two pavements), the bike rental (trees, hut, rack, lawn, gravel).
+  The band between the lanes and the floor are the place, never a void. The machine is a CABINET (marquee, lights, a
+  roller shutter with its handle, the printer whose paper comes out while a ticket is there). ZÉRO IS IN THE SCENE by
+  his lever (it tilts while a launch runs); he rides up to the shutter while it lifts and to the printer while a
+  ticket is out. A ticket a walker carries is a notched paper ticket. A parted ghost steps FORWARD (back would stand it
+  in the last arch). In a reading the three tickets (« annoncé / machine / sur la courbe ») are clipped on HIS till.
+- `blackbox.js` (pure, `blackbox.test.js`), director `director.js`, view `BlackboxScene.jsx`, `Places.jsx`,
+  `blackbox.css`.
+- Lesson C: `antecedent-par-le-calcul` (« Jouer » opens it; the gallery stays at `?monde=galerie`; brought to lesson
+  A's level on 2026-12-04, one unknown per place since 2026-12-06 — « Lesson C » above; NOT played by the
+  owner): « L’échauffement » first (kind `warmup`: an antecedent in « g(7) = 31 » → lesson A, an antecedent read from
+  a point of a curve → lesson B, a first-degree equation → the 4e lesson, the zero product → `equation-produit-nul`),
+  then four places, each followed by its lesson window. One is of this kind: « La salle d’arcade » (p = 6x − 4, a
+  `whole` machine: `box`, then two tickets `back`, then a ticket of 27 € that no number of parties gives, then
+  tickets he STAMPS « un antécédent » / « aucun antécédent »; earns the roll and the strip; window: undo the last step
+  first, and « ici x est un entier : 27 n’a pas d’antécédent » — its example is his last launch, a refused ticket
+  included, `ctx.lived({ none: y })`). « Le mur d’escalade » is the kind `solve`, « Les deux arrêts » the kind `gate`
+  (this kind's `zero` scene under its own name) and « Le vélo » the kind `reading` (this kind's `read` scene: v `read`,
+  where the world says « exacte » / « approchée »; then j `read`, results other pupils solved and the one launch, which
+  he STAMPS himself; one launch → 🗝 verifier — the claim on the tenths; earns the neon; window: exact / valeur
+  approchée). Then carnet, brevet, fiche. Walk: `e2e/lessons/antecedent-par-le-calcul.tunable.mjs`.
+
+### The kind `ride` — « Zéro dans la figure » (`tunable/ride/`, 2026-12-03, NOT played by the owner)
+
+The GROUND of the scene is the curve of a real situation (the atelier « Le studio des courbes »:
+`curveStudio.js › situationById / curveOf / levelHits / levelVocab`, imported, never copied), drawn as the PLACE it is
+(`landscapes.jsx`, `spec.land`, pale, in code): `mountain` (a height a body stands on — sky, far ridges in parallax,
+pines, rocks, the refuge at the top; the path is the curve), `strip` / `thermo` (a speed, a temperature: a RECORDING —
+the paper strip of a bike computer in a street, of a thermograph in a park whose sun follows the hour Zéro is at).
+No grid: the rulers are OBJECTS — the POLE on the left (heights, its unit, a sign with both axes' names) and the PLATES
+planted along the ground (the numbers with their unit). Zéro is the hero (≈ 115 px, his height live on his chest,
+leaning on slopes, wheels turning, dust, the tone rising with height). ONE camera (`director.js › camera`, `ZOOM`): the
+whole ground while he sets his handles, it dives in and follows Zéro at the launch, pulls back for the next ask — it
+zooms and travels, never cuts; a map of the whole ground (his flags, Zéro, the window) stays on top. Only what is in
+the window is drawn. The scene uses `el`'s size (never 1080 assumed). Loop « régler, annoncer, lancer, regarder »:
+at the launch HIS announcement waits at the asked place as a PALE DOUBLE of Zéro at HIS height (his number on its
+chest; no label on the curve), the real Zéro arrives under or over it, a beat; a wrong one never shows the right
+value, and a NEW ask replaces the verdict in Zéro's bubble. A won goal ends with a LAP (arcade, → pushes him): Zéro
+rides the whole ground and collects coins at the heights he read (never before: nothing is told).
+- `ride.js` (pure, `ride.test.js`): `groundOf` (curve, or `ground: 'posts'` = a table: stakes only, nothing between),
+  `hitsOf`, `judgeFlags` (only HIS flags are judged; a missing crossing is told as a count, « plus d’une fois », never
+  located), the words, `checkRide` (throws: inexact readings, unstandable antecedents, a guessable one-launch goal —
+  counted in marks of the pole).
+- Goals: `image` (HIS MARK slides on the pole — drag, its ±1/±5-mark helpers at the foot of the pole, ↑/↓, digits —
+  Zéro rides to x; on a table ground, after its one-launch `post` goal, it READS the finished table: the image is the
+  number on the post, Zéro hops along the posts to it — `checkRide` refuses it before the posts are built), `post`
+  (an empty stake, computed from the expression; it rises, Zéro hops onto it), `flags` (he draws as many flags as he
+  thinks from Zéro's basket onto the ground, or presses the ground; ◂ ▸ helpers on the chosen flag; Zéro rides the
+  whole ground), `tune` (THE MOLETTE, a crank `spec.molette`: it shifts the whole ground under Zéro's wheels in the
+  same frame; a person says what she measured, he sets her day); `once: true` = a one-launch goal (`evidence(item)`
+  → a claim). Handles (←/→): the mark; the basket then each flag; the molette.
+- Director `director.js` (model + `state()` with the camera's `view` for the walk), view `RideScene.jsx`,
+  `landscapes.jsx`, `ride.css` (light and dark).
+- Layout rules (2026-12-04): the ground starts 230 px from the left, so Zéro at its start never stands under the
+  mark's chip; the mark's helpers sit two by two at the foot of the pole, under the ground; on a table the person
+  who asks stands past the last post, under her own words (never in front of a post or its number); the number
+  plate of the post Zéro stands on is hidden (his chest says it); a `tune` run tells the frame what he lived
+  (`ctx.lived({ x, y })`).
+- Lesson B, `lire-une-fonction`, used this kind for its four places until 2026-12-06; it now keeps it for « À vélo »
+  alone (« Lesson B » above). The goals `post`, `flags`, `tune` and the molette stay in the kind, with their tests.
+
+### The kind `rhythm` — « Le fantôme » (`tunable/rhythm/`, 2026-12-03, NOT played by the owner)
+
+« L’atelier des rendez-vous » made a game (its `multipleAtelier.js › lcm, gcd, clockOf, durationOf, tx` and its drawings
+`multiplePictures.jsx › Glyph`, imported, never copied). Two or three RHYTHMS run across the scene as LANES on ONE clock
+line (a vehicle waits at each stop, then drives to the next, arriving exactly on the next multiple). He plants HIS FLAG
+on the clock line (drag, ◂ ▸, ↑/↓ with ⇧ for tens, digits); « Lancer » runs time, every passage ticks and is written in
+the lists; at his flag time HOLDS: the scene dims, a column of light stands on the flag and the PALE GHOSTS of his
+announcement (every vehicle at a stop) stand beside the real vehicles, a dotted thread from each ghost to where its
+vehicle really is (`ctx.ghost`), a sound. Together and first → a star. Otherwise a neutral sentence says what each lane
+was doing at HIS flag (its last stop, never its next one; « ce n’est pas leur premier » without saying when), and NEW
+numbers are dealt — the real meeting is never shown after a wrong flag.
+- `rhythm.js` (pure, `rhythm.test.js`): `posOf`, `answerOf`, `outcomeAt`, `shareAt`, the clock's words (`labelOf` —
+  `clock` « 8 h 24 », `count` « 264 s », `day` « jour 13 », a day axis being day 1 + t), the formula line (`askTex`
+  « 6 × □ = 10 × □ ≟ 24 », `atTex`), the neutral sentences, `checkRhythm` (throws: 2–3 lanes, no period dividing
+  another, a meeting on the clock, a reachable `set` target, a guessable one-launch value).
+- Goals: `meet` (the first meeting), `all` (`count` flags, ← → between them), `set` (he sets the FIRST lane's period —
+  ◂ ▸ on its sign or the grip of its first stop — so both meet first at the world's gold flag), `once` (one launch, the
+  clock JUMPS to his flag; `evidence(nums)` → the `ppcm` claim), `share` (two ribbons, scissors every d: his flag is the
+  length of a piece — the greatest common divisor, the same loop).
+- Instruments (`spec.instruments`: `lists` of multiples with the common ones gold, `bricks` = the prime factors
+  `primeAtelier.js › powersOf`, `words` = the sentence of the lesson written from his run) are drawn by the KIND in the
+  frame's dock through a React portal into `.tw-dock` (the frame's own instruments are those of functions).
+- Director `director.js` (model + `state()`), view `RhythmScene.jsx`, `rhythm.css` (light and dark, reduced motion).
+- Second pass (2026-12-03): each place is its REAL place, drawn pale in code (`Settings.jsx`; `spec.setting`: `street`
+  roads with kerbs and a shelter, `coast` at dusk with lighthouses and a boat, `station` platform and tracks,
+  `workshop` table and rolls, `park` gate and paths), the lane's actor `lane.look` (`bus` with doors and a passenger,
+  `tram`, `beam`, `keeper`), the place's own clock (a face on a pole, a calendar, a tape). Zéro rides the clock line
+  under HIS flag and pulls at each launch; the person asks in a bubble from where she stands. Each line ticks on its
+  own note (C, E, G): lines landing together sound a chord. The ghosts are full violet doubles at the kerb by the
+  flag, above the real vehicles. A day axis writes « 1 + p × □ ≟ day »; flags start on the slower line's first
+  passages. The canvas is 478 units high and as wide as the scene's element (never 1080 assumed).
+- Lesson C: `multiples-et-diviseurs-communs` (« Jouer » opens it; `divisor-isles` stays at `?monde=iles`, and opens the
+  training space's levels, `lesson.levelsIn` — its ladder is the isles'). The lesson object is the isles' content
+  (`world/index.js`, untouched) plus `world/places.js › ROAD`: « L’arrêt de bus » (`meet`, `all`, `once` → 🗝
+  pilier-commun; earns the lists), « Les deux phares » (seconds, numbers too big to watch, `once` → 🗝 ppcm-facteurs;
+  earns the bricks), « La station » (`meet`, `set`, `once` → 🗝 traduire-rendez-vous; earns the words), « L’atelier des
+  rubans » (`share`), « Les trois gardiens » (three lanes in days, `once` → 🗝 cinq-equipes), then the carnet, the
+  brevet challenge, the fiche. Walk: `e2e/lessons/multiples-et-diviseurs-communs.tunable.mjs`. The road plays from its
+  own save slot (`tunable-world`); the isles keep the lesson's first save, untouched (one slot per world).
+
+### A STORY world: Zéro travels, lands, goes on (owner, 2026-12-04 — NOT played by him, NOT committed)
+
+The owner's rule for chapters 2, 4, 8 and 9 of 3e: « imagine the robot is inside a world and faces different
+manipulations inside the game » — ONE real-life story per lesson, the places chained by HOW he travels: on water he is
+on a boat, he lands, he rides on to the next place. Each manipulation is the real thing of the place, the closest to a
+student's life. What the frame gives for it:
+
+- **`place.travel`** (`parts.jsx › Ride`): `'boat'` — the ride to that place is a CANAL (far bank, poplars, towpath,
+  water and wavelets) and Zéro stands on his barge (`parts.jsx › Barge`), smaller, the waterline under its deck; the
+  barge is a sprite of its own under him, drawn at the very size a water scene draws it (`BARGE_ZERO`: Zéro at 0.52 on
+  a barge at 1), so the hand-over to the scene's post is still one Zéro, never a cut; it fades as the scene's own barge
+  takes over. No `travel`: the street ride, unchanged. New place pictures (`ART`): `ecluse`, `marche`, `balance`.
+- The kinds below are `bookless` (they write nothing in the instruments of functions): no rail. The walk's layout
+  checks (`e2e/tunable-world.mjs › fits`) also read `.lk-root`, `.sc-root` and `.mt-root`.
+- **Zéro is drawn the way he travels — « be logical »** (owner, 2026-12-04: « when the robot uses a taxi he will not
+  use the scooter, when he enters the kitchen he also leaves it »). `ZeroRider` takes `mount` (`parts.jsx › MOUNT`):
+  `scooter` (the street, the default), `foot` (two legs; `spin` swings them: a barge's deck, a market, a kitchen, a
+  pavement), `seat` (his body only, inside a vehicle the place draws). A post says its own (`data-tw-mount`).
+  `place.travel` chooses the ride: none — the street on his scooter; `'boat'` — on his barge, ON FOOT; `'walk'` — the
+  street on foot; `'taxi'` with `place.car` (a tint) — seated in a taxi (`parts.jsx › Taxi`, the very car the `meter`
+  scenes draw). Where the post stands another way he changes at the hand-over: out of a vehicle FIRST (the taxi stays
+  at the kerb and leaves with the land, he walks to his post), into one LAST. `Ride` computes everything on his
+  origin (x, the line of his feet, scale), which no way of standing moves. In a story lesson every place after the
+  first vehicle says its `travel`: he never gets his scooter back by default.
+- **The place is the whole screen** (owner, 2026-12-04: « the whole screen must look like a road in the city », not a
+  box in the middle; « use this logic wherever possible »): `registerScene(kind, mount, { bleed: true })` — the
+  scene's element is the stage's whole width (still 478 high) and the frame's backdrop takes the kind's sky above it
+  and its ground under it (`data-tw-bleed="<kind>"` on `.tw-app`; the kind's CSS sets `--tw-wall` and `--tw-floor`
+  there, light and dark). `lock`, `scale` and `meter` bleed; a kind that bleeds draws its background across its whole
+  measured width. `bleed` may be a function of the spec that names the backdrop (`meter`: `'meter'` for a street or
+  a kitchen, `'meter-green'` for a trail or a park). `place.land: 'meadow'` makes the ride a path through a meadow
+  (`tw-ride__path`) instead of a street: a hike. The function chapter's kinds (`blackbox`, `flow`, `ride`, `rhythm`) keep their rail and their box.
+
+### The kind `lock` — « L’écluse » (`tunable/lock/`, 2026-12-04)
+
+- A canal lock seen from the side: two basins and the gate between them; each basin's level is `a·x + b` after x
+  minutes (a tap fills it, a sluice empties it); Zéro is ON HIS BARGE in the left basin, on foot, it floats on the water; the
+  keeper stands on the quay and says each basin in words. Under the basins, ONE clock line in minutes.
+- `spec = { kind: 'lock', unit?, keeper?, goals: [{ kind: 'try' | 'meet' | 'write', pool: [[a1, b1, a2, b2], …], need?,
+  battery?, once?, span?, step?, until?, intro?, again?, ask?(nums), evidence?(nums), values?(his) }] }`.
+  - `try` (2026-12-06): FREE EXPLORATION — nothing asked, nothing wrong. The plates are written; he plants his flag on
+    ANY minute (dragged, ◂ ▸, ↑ ↓, digits) and launches, `need` DIFFERENT minutes (default 3): time runs to his flag and
+    holds, the two levels become a row of HIS TABLE on the quay, under the keeper's words (minute, à gauche, à droite;
+    `lock.js › addTry`). No miss, the same lock stays (its water back at the start, his flag where he left it); a minute
+    run twice is not run again, no launch spent (`triedWords`). If his minute happens to be the meeting the gate opens
+    and the barge sails through — never required, nothing says which minute it is. `checkLock` lets it only OPEN a
+    place (goal 0), on ONE lock, with no `once` and no `evidence`, on a clock line with at least `need` minutes.
+  - `meet`: the plates are written (the two expressions). He plants HIS FLAG on the minute he announces (dragged,
+    ◂ ▸, ↑ ↓, digits); the formula line asks « 3x + 2 = x + 10 pour x = 5 ? ». Launch: time runs, the water moves; at
+    his flag time HOLDS: equal levels → a gold line, the gate sinks, the barge sails through; else each level keeps its
+    violet line, the gap is measured on the gate, which stays shut — never the minute that was right — and OTHER basins
+    are dealt.
+  - `write`: the plates are HIS (two numbers each: « dm par minute », « dm au départ »; ↓ under zero for a basin that
+    empties). The launch runs `until` minutes; a violet mark follows what his plates announce and parts from the water
+    where they do not say it (`lock.js › writeOutcome`: the first basin and minute).
+  - `once`: one launch. A `meet` meeting must be `unguessable(m, { min: 10 })`; `values` maps his four plates to what
+    the claim builder reads (`numbersOf` carries three numbers).
+- `meet` is no longer on any road (2026-12-06: the lock of lesson D asked the solution the market asks); the kind keeps
+  it, with its tests.
+- `lock.js` (pure, `lock.test.js`: `levelOf`, `meetOf`, `exprTex`, `calcTex`, `outcomeAt`, `runWords`,
+  `writeOutcome`, `writeWords`, `addTry`, `triedWords`, `checkLock`), director `director.js`, view `LockScene.jsx`, `lock.css`.
+
+### The kind `scale` — « La balance du marché » (`tunable/scale/`, 2026-12-04)
+
+- A market stall and its two-pan balance: SACKS that all weigh x (marked x) and one brass weight per pan; the balance
+  in equilibrium IS the equation `a·x + b = c·x + d`. Zéro stands at the stall ON FOOT (he has landed and walked there); what is
+  taken off a pan lies on the table under it; his handles are on the front of the table.
+- `spec = { kind: 'scale', unit?, seller?, goals: [{ kind: 'even' | 'solve' | 'check', pool, need?, battery?, once?,
+  intro?, again?, ask?(nums), evidence?(nums) }] }`.
+  - `even` (`[a, b, c, d, ds, dk]`): the seller has taken ds sacks and dk kg off the LEFT pan and holds the beam; he
+    takes what he chooses off the RIGHT pan; « Lâcher ▸ » lets the beam go: level, or it tips (any gesture of the same
+    weight keeps it level — the world decides, `scale.js › outcomeOf`).
+  - `solve` (`[a, b, c, d]`): he takes the same sacks and the same kilograms off BOTH pans (the formula line shows the
+    equation that remains, asked at HIS weight), announces what one sack weighs; « Peser ▸ » clears the pans and weighs
+    ONE sack against his kilograms.
+  - `check` (`[a, b, c, d, n]`): a customer says a sack weighs n kg; he announces what EACH pan then carries; the
+    launch marks every sack with n and each pan shows its kilograms — a solution or not is what the beam does.
+  - A wrong announcement is run, Zéro says HIS numbers only (`runWords`), other numbers are dealt.
+- `scale.js` (pure, `scale.test.js`), director `director.js`, view `ScaleScene.jsx`, `scale.css`.
+
+### Lesson D: `mettre-un-probleme-en-equation` (« Jouer » opens it since 2026-12-04, ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
+
+« Du canal au marché »: the warm-up, then « L’écluse » (`travel: 'boat'`; `try` ×3 minutes, `write` ×2, one-launch `write` →
+🗝 traduire), « Le marché » (`travel: 'walk'` from here on; `even` ×2, `solve` ×2, one-launch `solve` → 🗝 resoudre), « La pesée de contrôle »
+(`check` ×2, one-launch `check` → 🗝 verifier), each followed by its lesson window (the yard's statements, an example
+from the place), then the carnet, the brevet challenge, the fiche. `world/places.js › ROAD`; the island stays at
+`?monde=ile` (its own save slot). Walk: `e2e/lessons/mettre-un-probleme-en-equation.tunable.mjs` — the walk reads the
+keeper's words and counts what is on the pans, never the lesson's answers.
+
+Until 2026-12-06 the lock opened on `meet` ×2 — plant the flag on the minute the two levels are equal, i.e. the SOLUTION
+of `a1·x + b1 = a2·x + b2`, the very unknown the market's `solve` asks. Rebuilt on lesson A's rule **one unknown per
+place** (the owner's remark: « all the manipulations are the same, just the subject is different »):
+`places.test.js › one unknown per place` compares the goal FAMILIES (`['write']`, `['even', 'solve']`, `['check']`); a
+`try` is free exploration, no family, allowed only as goal 0.
+
+| Place | The unknown | Goals | What his hand does |
+|---|---|---|---|
+| « L’écluse » | THE EQUATION: each basin written with x, equal levels (P1) | before: `meet` ×2, `write` ×2, one-launch `write`; now: `try` ×3 (free), `write` ×2, one-launch `write` → 🗝 traduire | he runs three minutes of his choice on a written lock (flag dragged, keys, digits), his table keeps the two levels; then he writes the plates from the keeper's words |
+| « Le marché » | THE SOLUTION, the same taken off both pans (P2) | unchanged: `even` ×2, `solve` ×2, one-launch `solve` → 🗝 resoudre | he takes off the pans, then announces the weight of a sack |
+| « La pesée de contrôle » | THE CHECK of a value, each member computed (P3) | unchanged: `check` ×2, one-launch `check` → 🗝 verifier | he announces what each pan carries for the customer's value |
+
+Removed: `ECLUSE.meet` (four locks). Added: `ECLUSE.try` — ONE lock, the lesson window's example `3x + 2 = x + 10`, so
+the lock he has just explored is the one stated. The lock's bravo now ends « La porte s’ouvre quand les deux niveaux
+sont égaux : c’est l’équation »; its key, lesson window and the market and control places are unchanged.
+
+### The kind `meter` — « Le compteur » (`tunable/meter/`, 2026-12-04, NOT played by the owner)
+
+- A thing that COUNTS as he goes: a taxi's meter (kilometres → euros) or a kitchen scale under a bowl (ladles → grams).
+  Each line is `a·x + b` (b = 0: a linear one). `setting: 'taxi'`: a street, a ruler in kilometres, sign A and flag B,
+  one car per line — Zéro SITS in the car when there is ONE line (`mount="seat"`, no scooter); two lines are two cars on two lanes and he watches from the pavement, on foot. `setting:
+  'kitchen'`: a counter, the scale and its screen, the bowl, the flour and the ladle, Léa beside it, Zéro at his post on foot.
+  On the right, what he gathers: a TABLE (one row per x he tried, the last seven) and a GRAPH (one line per tariff; once
+  he has seen the two lines cross, the two zones where each is the lower are tinted).
+- `spec = { kind: 'meter', setting: 'taxi' | 'kitchen', span, host?, lines: [{ name, label, tint, a, b }] (one or
+  two), goals: [{ kind, line?, pool?, need?, battery?, once?, secret?, until?, intro?, again?, ask?(nums, T),
+  evidence?(nums, T) }] }`. The goals:
+  - `try`: he sets x and launches; the meter runs; a row is written. `need` DIFFERENT x.
+  - `write` (pool `[[a, b]]` optional): he writes the tariff's two numbers; the launch runs `until`: a violet mark
+    follows what HIS numbers announce and parts from the meter where they do not say it.
+  - `price` (`[[x]]`): he announces what the meter will read at x; `reverse` (`[[y]]`): he announces the x that gives y.
+  - `meet` (pool `[[a1, b1, a2, b2]]` optional): he announces the x where the two lines read the same; `best`
+    (`[[x]]`): he picks the lower line at x.
+  - `ratio` (2026-12-06, pool `[[a, 0]]` as `write` deals them, `at(nums) → x`): a person SAYS one pair — the
+    duration x and what the meter shows then, y = a·x (`saidOf`). The unknown is the CALCULATION « a = ☐ ÷ ☐ »:
+    the two numbers said are CHIPS in the person's bubble (`ask` carries `{x}` and `{y}` where they sit); he carries
+    each into a hole of his line on the bar (`hand.js › handOf`; a chip can be taken out or moved to the other hole,
+    `notate.js › dropIn`, holes `in` ÷ `out`; a chip tapped goes to the first empty hole); keys: ← → lay the two
+    numbers one way, then the other, ⌫ empties the line. As soon as both holes are full the line shows the quotient
+    HIS holes give (`ratioTex`: « 480 ÷ 6 = 80 », « 4 ÷ 280 ≈ 0,0143 » — four decimals at most, « ≈ » when rounded)
+    and the lever is ready. The launch walks at HIS pace (his quotient) for the duration said; the pedometer shows
+    what that pace gives (decimals on a widened screen); right → the row is written in the table; wrong → « À ce
+    pas, en 6 min, tu parcours 0,075 m, pas 480 m. » (never the right quotient), and another person comes. Evidence
+    values `[his quotient, or −1 when it is not whole]`. `checkMeter` THROWS on an empty pool, a missing `at`, a meter
+    that does not start from 0 (one pair), a pair whose quotient is not exact, a pair x = y (inverted, it would give
+    the same), a bubble without its two chips, a setting without `words.ratio` (today: `trail`). `state()` exposes
+    `said`, `holes`, `quotient`.
+  - `ratio` with `pairs: 2` (2026-12-06, « La cabine mystère » of `fonction-affine`; pool `[[a, b]]`, any whole
+    a ≠ 0 and a start b from 0 to 999, `at(nums) → [x1, x2]`): a person SAYS TWO readings — four chips `x1` `y1` `x2`
+    `y2` in the bubble (`ask` carries `{x1}` `{y1}` `{x2}` `{y2}`); `M.said` is `[x1, y1, x2, y2]`. The goal has
+    STAGES (`stageOf`, `M.stage`): **`a`** — he carries the four chips into « a = (☐ − ☐) ÷ (☐ − ☐) » (holes `n1`
+    `n2` `d1` `d2`, `layIn`: a chip laid where another sits makes the two holes swap; dragged out, a hole empties; a
+    chip tapped goes to the first empty hole); keys: ← → go from hole to hole, ↑ ↓ lay the next / previous FREE chip
+    into the hole in focus (gold), ⌫ empties it. The launch puts the cabin at the first reading and runs it at HIS
+    quotient to the second (`outcomeOf` → `{ from: x1, base: y1 − q·x1, q, ys }`); right → « À ce rythme, de 2 s à
+    5 s, l’altimètre passe de 14 m à 23 m : exactement la seconde mesure ! » and the goal goes to **`b`** on the same
+    readings (`G.then` is said); wrong → « … passe de 14 m à 15 m, pas 23 m. » (never the right a), another pair of
+    readings. **`b`**: his line stays, the bar reads « h(x) = 3x + [b] »; b is TYPED (digits, ONE decimal comma —
+    the frame's `onKey('comma')` —, two decimals at most, ⌫; − + beside the field, held they repeat; ↑ ↓ ±1). The
+    cabin starts from HIS b at the pace found; right → both readings are written in the table with the start (0 ;
+    b), a gem; wrong → « En partant de 10 m, au bout de 2 s, l’altimètre affiche 16 m, pas 14 m. », another pair.
+    A `once` goal is stage **`both`**: the four holes and b, one launch; a miss says what his numbers gave at both
+    readings. No minus key: the lesson's starts are all above the ground (`checkMeter` refuses b < 0 here). The
+    cabin is hidden and Zéro watches from the pavement until it runs (as in `signs`); the tower's meter screen widens
+    for decimals. Evidence `[his quotient or −1, his b or −1]`. `checkMeter` THROWS on an empty pool, a missing
+    `at`, readings that are not 0 < x1 < x2 ≤ span (a reading at 0 would say b), four numbers said that are not all
+    different, a coefficient no right arrangement gives, ANY other arrangement of the four chips that gives the
+    coefficient (only the two right ones: the same differences, both turned round — e.g. from 11 m, 2 m a second,
+    read at 1 s and 4 s is refused), a bubble without its four chips, a setting without `words.ratio.start` (today:
+    `lift`). `state()` exposes `stage`, `holes` (the four), `quotient`, `his.b`.
+  - `tool` (2026-12-06, « La cuisine de Léa » of `modeliser-avec-une-fonction`; ONE line; `table: [x, …]` the rows of a
+    table GIVEN, `grid` the graph's graduation of values; pool `[[y, case]]`): the formula is SAID (the formula line
+    shows it, never `secret`); the table is filled from the start (its points draw the line) and the graph carries FINE
+    gridlines — one per unit of x (`[data-mt-xgrid]`), one per `grid` of values (`[data-mt-graph]` carries
+    `data-mt-grid`). The person asks for the x that makes the meter display y. The unknown is THE TOOL, and the choice
+    is the gesture (`his = { tool, row, pt, calc }`, tool 1 the table, 2 the graph, 3 the calculation, 0 none yet): **the table** — he taps a row (`[data-mt-row]`), or ← →
+    walk the rows; **the graph** — he drags the READING POINT along the line (`[data-mt-pt-hit]`, `hand.js`, whole
+    units), or ← → move it by one graduation; a dashed guide goes to both axes; it is exact only where the line
+    crosses a gridline (`onGrid`: a whole x whose value is a multiple of `grid`), elsewhere the bar and the formula line
+    say « x ≈ 7 »; **the calculation** — he TYPES x on the bar's field (digits, one decimal comma, ⌫; a digit takes the
+    calculation in hand; « ⌨ tape le nombre »). ↑ ↓ change the tool (buttons `[data-mt-tool]`); the tool in hand
+    lights its object (gold border). Judgement (`outcomeOf`): right AND exact — a table without a row for y (« Ton
+    tableau n’a pas de ligne pour 550 g. ») and a point between two graduations (« … ton point est entre deux
+    graduations : tu lis environ 7 louches, pas une valeur exacte. ») pour NOTHING (`still`: the scale shows « – – »,
+    whatever x he chose, so a miss never tells whether his x was right); a wrong row, a wrong point on a graduation, a
+    wrong number typed are poured (« Avec 5 louches, la balance affiche 400 g, pas 460 g. »). Never the right x, never
+    which tool was right; a right answer by a slower tool is accepted. A right answer calls `ctx.lived({ x, y, tool })`
+    for the lesson window; evidence values `[his x, or −1 when his tool gave none]`. `caseOf` gives the quickest exact
+    tool (1 a row, 2 a graduation not in the table, 3 the calculation alone); « Démo ▸ » (`winOf`) answers with it.
+    `checkMeter` THROWS on two lines, a table of fewer than 2 or more than 7 rows, rows not whole or off the span, a
+    `grid` that does not divide the value axis or draws more than 20 gridlines, a graph exact at EVERY whole x, a
+    question that is not `[y, 1 | 2 | 3]`, an x that is not whole or off the span, a `case` that is not the one the
+    table and the graph give (a « table » question absent from the table, …), a pool that lacks one of the three
+    cases, a one-launch question the table or the graph holds or whose x is guessable. `state()` exposes `his`, `grid`,
+    `run.still`, `run.tool`.
+  - A wrong announcement is RUN and the host says HIS numbers only (`runWords`); a goal with a pool deals other
+    numbers, a goal without one keeps the same meter. `once`: one launch. A `reverse` whose formula is not `secret`
+    (a tariff SAID) shows the formula on the formula line, then the equation it gives.
+- `meter.js` (pure, `meter.test.js`: `priceOf`, `limitsOf`, `setHandle`, `tariffsOf`, `bestOf`, `outcomeOf`, `winOf`,
+  `askTex`, `holdTex`, `runWords`, `topOf` — the graph's top is 1, 2, 4, 6, 8 or 10 times a power of ten —, `addRow`,
+  `nextIndex`, `askedX`, `onGrid`, `caseOf`, `toolReady`, `checkMeter`), director `director.js`, view `MeterScene.jsx`, `meter.css`. Bookless. New place pictures
+  (`ART`): `taxi`, `taxis`, `cuisine`. The walk's layout checks also read `.mt-root`; a number of four digits or more
+  is grouped by thousands (`MeterScene.jsx › plain`).
+- Two more settings (2026-12-04, `meter.js › SETTINGS`: layout, units, the reader's name, the launch word):
+  `'trail'` — a hike: no car, Zéro WALKS (`mount="foot"`), his pedometer over his head (minutes → metres), the ruler in
+  minutes, and the person who speaks (`host`) walks WITH him, one step behind (`[data-mt-host]`); `'fountain'` — a
+  park's tap over his can on a gauge (seconds → centilitres), the kitchen's bench layout.
+- Three options of a goal for LINEAR functions: `linear: true` on a `write` — ONE number, the one in front of x
+  (`handlesOf`; `checkMeter` refuses it on a meter that does not start from 0 or on a test shorter than 2 units); a
+  wrong linear formula is compared with the meter at the END of the test (`outcomeOf(…, { linear })`), never after one
+  unit, where the meter would show the coefficient itself. `draw: true` on a `price` — the number he announces is a
+  POINT he places on the graph (`[data-mt-his]`), with the dashed line from the origin through it. In a scene that
+  has `draw` goals the meter's own line is NOT given by his first tries: it is drawn once he has placed, rightly, a
+  point other than the origin (`M.traced`). The test of a formula writes its row in his table: choose `until` so that
+  it is never an x a later goal asks about.
+- The walk's helpers of this kind are shared: `e2e/lib/tunableMeter.mjs` (`setHis`, `rowsSeen`, `tariffOf`, `announce`,
+  `once`, …).
+
+### Lesson E: `modeliser-avec-une-fonction` (chapter « Fonctions linéaires et affines », built 2026-12-04, ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
+
+« En route pour la fête » — the owner's own story: the warm-up, the four places below, each key place followed by its
+lesson window, then the carnet, the brevet challenge, the fiche. Until 2026-12-06 three places opened with the same
+routine and shared their goals: the blue taxi, the green taxi and the kitchen all WROTE a formula (`write`), the blue
+taxi and the kitchen both announced a value (`price`), the green taxi and the kitchen both found an x for a value
+(`reverse`) — and the kitchen's key, « la clé du bon outil » (P3), was never chosen by the hand. Rebuilt on lesson A's
+rule; `places.test.js › one unknown per place` compares the goal FAMILIES (a `try` is free exploration, allowed only as
+goal 0 — as in `pourcentage-d-evolution`): `['write']`, `['reverse']`, `['meet', 'best']`, `['tool']`.
+
+| Place | The unknown | Before → after | What his hand does |
+|---|---|---|---|
+| « Le taxi bleu » (`2x + 5`) | THE FORMULA (P1) | `try` ×3, `write`, `price` ×2, one-launch `write` → `try` ×3, `write`, one-launch `write` → 🗝 formule | he rides distances he chooses (his table fills), then types the two numbers of f(x); the night tariff from the driver's words in one launch |
+| « Le taxi vert » (`3x`) | THE DISTANCE a sum pays for, the tariff SAID | `try` ×3, `write`, `reverse` ×2 → `reverse` ×2 (no key) | the driver says « 3 € par kilomètre, sans prise en charge », the formula line shows g(x) = 3x; he types the distance, the taxi rides it |
+| « Quel taxi choisir ? » | THE COMPARISON (P2) | unchanged: `try` ×4, `meet`, `best` ×3, one-launch `meet` → 🗝 comparer | he types where the two meters agree, clicks the cheaper taxi |
+| « La cuisine de Léa » (`30x + 250`) | THE TOOL (P3) | `try` ×3, `write`, `price`, `reverse` ×2, one-launch `reverse` → `tool` ×3, one-launch `tool` → 🗝 choisir | Léa says her formula; her table (0, 2, 4, 6, 8 ladles) and her graph (gridlines 1 ladle × 50 g) are given; he answers through a row, the reading point, or the calculation typed |
+
+The kitchen's data (`CUISINE`): questions `[550, 2]`, `[460, 3]`, `[370, 1]`, `[700, 2]`, `[520, 3]`, `[430, 1]` (the
+graph is exact at 0, 5, 10, 15 ladles only) and the one launch `[610, 3]`, `[640, 3]`, `[670, 3]` (12, 13, 14 ladles:
+only the calculation). Its lesson window still states P3 (the yard's `k3`); « Ton exemple » says the tool of his last
+right answer (`ctx.lived`), e.g. « … tu as choisi le calcul : 30x + 250 = 640, donc 30x = 390 et x = 13. ». Removed:
+`TAXI.price`, `CUISINE.price`, `CUISINE.reverse`, the green taxi's `try` and `write`, the kitchen's `try`, `write`,
+`price` and `reverse`. Keys, ids, the other lesson windows, warm-up, carnet, brevet, fiche are unchanged. Built by the
+lesson compiler (`lesson.blueprint.mjs`, `bank.blueprint.mjs`: 50 sheets) plus `world/yard.js`, `world/places.js`,
+`world/waves.js`. The taxis' prices are the ONE money context of the lessons: the owner asked for it himself. NOT
+written: the class board (`board/script.js`, `board/memo.js`) — the pack has no `board`. Walk:
+`e2e/lessons/modeliser-avec-une-fonction.tunable.mjs` (`--chapter=organisation_gestion_donnees_fonctions`): it reads the
+table's rows, the host's words and the graduations of Léa's graph, never the lesson's answers. At the green taxi it
+checks the place opens on its question (empty table, g(x) on the formula line). In the kitchen: a wrong tool first (a
+row of the table, which has no row for that display: nothing poured), the reading point dragged BETWEEN two
+graduations (« environ »: nothing poured), then each tool right once — the table by ↑ ↓ ← →, the graph by the keys on
+a graduation, the calculation clicked and typed —, a dark picture, the one launch typed (a digit takes the
+calculation in hand), and « Ton exemple » says « tu as choisi le calcul ». 1395 checks, 0 FAIL at 1366×768 on 2026-12-06 (one run of three had 1 FAIL on the ride to « fiche », a frame without Zéro — a place this change does not touch). He travels as the story says: on foot to the rank (`walk`), by the blue taxi to B (`taxi`, `car:
+'blue'`), by the green one to C, then on foot to the kitchen and to the last places.
+
+### Lesson F: `fonction-lineaire` (chapter « Fonctions linéaires et affines », built 2026-12-04, ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
+
+**Since 2026-12-06 the lesson OPENS in « Ligne Express » (`ligne-express`, the section of that name); this road is kept at
+`?monde=randonnee`.**
+
+« La randonnée au lac » — ONE story, on foot from the first place to the last (`travel: 'walk'`, `land: 'meadow'`),
+every meter starting from 0. Until 2026-12-06 every place opened with the same routine (`try` → `write` the
+coefficient → `price`): the owner's remark on lesson A (« all the manipulations are the same, just the subject is
+different ») applies here too. Rebuilt on lesson A's rule — four places, four unknowns, four gestures. The four
+places stay scenes of the kind `meter` (ONE story, ONE director), so `places.test.js › one unknown per place` compares
+the goal FAMILIES they play (`price` with `draw` is the family `price:draw`), not the scene kinds:
+
+| Place | The unknown | Goals | What his hand does |
+|---|---|---|---|
+| « La fontaine » (`fountain`, `15x`) | THE FORMULA: the one number that multiplies x | `try` ×3, `write` linear, one-launch `write` on another tap → 🗝 lineaire | he fills his can for durations he chooses (his table fills), then types the coefficient of f(x) = ax; the fountain compares it with the gauge |
+| « Le sentier » (`trail`, `52x`) | THE LINE: the point he places, the line from the origin through it | `price` + `draw` ×3: the start (the origin), two points, a one-launch point → 🗝 droite | Lina SAYS his pace (« Tu avances de 52 m chaque minute », the formula line shows d(x) = 52x); he places a point by typing its ordinate, the line from the origin through it is drawn, the walk says whether the pedometer falls on it |
+| « Les marcheurs » (`trail`, `WALKERS`) | THE QUOTIENT that gives the coefficient: which number is divided by which | `ratio` ×2 (another walker after a miss), one-launch `ratio` → 🗝 coefficient | he carries the two numbers a walker says (chips in the bubble) into « a = ☐ ÷ ☐ », or lays them by ← →; he walks at HIS pace for the walker's duration |
+| « Le refuge » (`kitchen`, `40x`) | THE INPUT: how many ladles for a mass, the situation modelled in his head | `reverse` ×2, one-launch `reverse` → 🗝 modeliser — all `secret` | Inès SAYS the situation (« Chaque louche pèse 40 g, et la balance part de zéro »), never its formula; he types the number of ladles, the flour is poured |
+
+Removed: the fountain's `price` (`SOURCE.price`), the trail's `try` and `write`, the walkers' `write` ×2, the hut's
+`try`, `write` and `price` (`CREPES.price`). Keys, lesson windows, bravos, numbers and one-launch evidence are
+unchanged (the walkers' evidence is his quotient when it is whole, else −1). The trail, the walkers and the hut open
+on an EMPTY table (no try before): it fills with the points he places, the walkers' distances he matches, the
+ladles he pours. Then the carnet, the brevet challenge (a pump and its basin), the fiche. Four keys in the order of
+the story (P1, P2, P4, P3). Built by the lesson compiler (`lesson.blueprint.mjs`, `bank.blueprint.mjs`: 50 sheets)
+plus `world/yard.js`, `world/places.js`, `world/waves.js`; `world/places.test.js` recomputes every number unit after
+unit. No money context. NOT written: the class board. Walk: `e2e/lessons/fonction-lineaire.tunable.mjs` — in each
+place a wrong try first; at the walkers the two numbers inverted by the mouse first, then right by the mouse (a chip
+moved from one hole to the other, one carried out) and by the keys — 1395 checks, 0 FAIL at 1366×768 on 2026-12-06.
+
+### Lesson G: `fonction-affine` (chapter « Fonctions linéaires et affines », built 2026-12-05, ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
+
+« La tour panoramique » — ONE story, on foot from one lift of a tower to the next (`travel: 'walk'`). It brought to the
+kind `meter` (all in `tunable/meter/`):
+- **the setting `lift`** (layout `tower`, drawn by `Tower.jsx`; bleed backdrop `meter-tower`): a tower seen from the
+  side, its glass shaft, a vertical ruler of heights in metres, the ground and what is UNDER it, the keeper on the
+  pavement. The cabin's floor is at the height its altimeter displays. The cabin is as tall as a person: Zéro rides in
+  it on foot, at the size he has on the pavement (owner, 2026-12-04: « the robot is too small here »).
+- **a value axis that goes under 0**: `rangeOf(T, span) → { lo, top, ticks }` (round steps, 0 among them; the graph's
+  x axis is drawn at the value 0, `data-mt-zero`), and `towerOf(range) → { lo, top, marks }` (the tower keeps the street
+  on screen: above the ground, half as much again as what is under it). Negative numbers are written with a real minus.
+- **the goal `signs`** (`pool: [[a, b], …]`, a and b not 0, of any sign; `until`): the LINE of that cabin is given on
+  the graph and nothing else; he announces two things with two words each — where it starts (« au-dessus du sol » /
+  « sous le sol »: the sign of b) and which way it goes (« monte » / « descend »: the sign of a) — buttons
+  `[data-mt-sign]`, or ↑ ↓ to choose and ← → to change announcement. Nothing runs before both are chosen. He watches
+  from the pavement; the cabin shows only once it runs. A wrong announcement is run, and another cabin is dealt.
+- `draw` is now allowed on an affine meter: the dashed line goes from the point of the start (0 ; b) through HIS point.
+
+Its road since 2026-12-06 — rebuilt on lesson A's rule **one unknown per place** (until then the glass lift and the
+panoramic one both opened with the routine `try` → `write` → `price`, and the mystery cabin wrote a formula too).
+All four places stay scenes of the kind `meter` (ONE story, ONE director), so `places.test.js › one unknown per place`
+compares the goal FAMILIES they play (`price` with `draw` is the family `price:draw`):
+
+| Place | The unknown | Goals | What his hand does |
+|---|---|---|---|
+| « L’ascenseur de verre » (`3x + 12`) | THE FORMULA h(x) = ax + b (P1) | `try` ×3, `write` with two numbers, one-launch `write` from the keeper's words on another lift → 🗝 affine | he rides for durations he chooses (his table fills), then types the two numbers; the tower compares his formula with the altimeter |
+| « Le panoramique » (`4x + 6`) | THE LINE from two points (P2) | `price` + `draw` ×3: the start — on the axis of ordinates, NOT the origin —, two points, a one-launch point → 🗝 droite | the keeper SAYS its formula (« Celui-ci part d’un palier à 6 m et monte de 4 m chaque seconde », the formula line shows h(x) = 4x + 6); he places a point by typing its ordinate, the line from the start through it is drawn |
+| « Le parking » | THE SIGNS of a and b from the line's look (P3) | `signs` ×3 then one launch; each pool holds the four cases → 🗝 signes | he picks two words: where the cabin starts, which way it goes |
+| « La cabine mystère » (`MYSTERE`, `TIMES`) | THE EXPRESSION BY CALCULATION from two readings (P4) | two-pair `ratio` ×2 (stage a, then stage b), one-launch two-pair `ratio` (both) → 🗝 calcul | the keeper says two readings, never at 0 s (four chips); he carries them into « a = (☐ − ☐) ÷ (☐ − ☐) » (or ← → ↑ ↓), the cabin runs at HIS pace from the first reading to the second; then he TYPES b, the cabin starts from HIS b |
+
+Removed: the glass lift's `price` ×2 (`VERRE.price`), the panoramic lift's `try` ×3 and `write`, the mystery cabin's
+`write` ×2; with them the test « the test of a formula never writes in his table a row he is asked about next » (no
+place both tests a formula and asks a value any more). The readings of the cabin `[2, 11]` moved from 1 s / 4 s to
+1 s / 5 s: at 1 s and 4 s another arrangement of the four chips also gives 2. Keys, lesson windows, bravos and
+evidence are unchanged. Each key place is followed by its lesson window, then the carnet, the brevet challenge (a
+tank and its pump), the fiche. Built by the lesson compiler (`lesson.blueprint.mjs`, `bank.blueprint.mjs`: 50 sheets)
+plus `world/yard.js`, `world/places.js`, `world/waves.js`; `world/places.test.js` recomputes every number second after
+second. No money context. NOT written: the class board. Walk: `e2e/lessons/fonction-affine.tunable.mjs` (it reads the
+keeper's words for the panoramic formula, the line on the graph to announce the signs, and the keeper's two readings
+to find a and b): at the mystery cabin a wrong pace first (the seconds over the metres, by the mouse), then right by
+the mouse (a chip moved between holes, one carried out), a wrong start typed, then right by the keys with a decimal
+comma tried and taken back, and the one launch. The walk helper `tries` lives in `e2e/lib/tunableMeter.mjs`, shared
+with « Lesson F ».
+
+### The kind `percent` — « La machine à pourcentage » (`tunable/percent/`, 2026-12-05, NOT played by the owner)
+
+A PRINTING MACHINE that enlarges or reduces a poster by a percentage: a poster of x cm goes in, the machine prints it
+t % wider (t > 0) or narrower (t < 0) — which is multiplying its width by 1 + t/100. Everything is counted in
+HUNDREDTHS (`c = 100 + t` is the multiplier), so no number is rounded. Files, as for `meter`: `percent.js` (pure,
+tested), `director.js` (the state and what happens), `PercentScene.jsx` (the drawing), `percent.css`, `index.jsx`
+(`registerScene('percent', …, { bookless, bleed })`). It reuses the `meter` shell classes (`.mt-root`, `.mt-table`,
+`.mt-bar`, `.mt-num`, `.mt-choice`, `.mt-ask`).
+
+`place.scene = { kind: 'percent', machine: { t }, host?, goals: [GOAL, …] }` — `checkPercent(spec)` throws on data the
+scene cannot play (a print wider than the wall, `WALL` = 180 cm; a width fed over 150 cm; a `result` that is not a
+whole number of cm; a one-launch goal with one question).
+- `{ kind: 'try', need }` — he chooses the width he feeds (steps of 10 cm) and prints; each print is a row of his
+  table (« départ », « imprimée »). The same width twice counts once.
+- `{ kind: 'coef', at }` — « this machine multiplies the width by … »: he sets HIS multiplier; the test prints a poster
+  of `at` cm and lays HIS multiplication over the print (a dashed frame, `[data-pc-his]`). The same machine after a
+  miss. With `pool: [[t, at], …]`: another machine each time, its label on its screen; another machine after a miss.
+- `{ kind: 'result', pool: [[t, x], …] }` — he announces the width that comes out, before the print, ON THE POSTER
+  (2026-12-06): right of the machine hangs HIS OUTLINE of the poster that will come out (dashed, `[data-pc-mine]`),
+  starting as wide as the poster fed, under THE WALL'S RULER (0 to 180 cm, a tick every 10 cm `[data-pc-tick]`); he
+  pulls its right edge (the knob `[data-pc-edge]`, `data-fl-held` while held; `tunable/hand.js › handOf`, `percent.js
+  › widthAt`) or presses on the ruler; ← → move it by 1 cm (⇧ by 10), repeated while held; the number can be typed
+  (« ⌨ tape le nombre »); the bottom bar's − / + stay as a second way on the same number. Entrée prints. A right
+  announcement: the machine prints the real poster over his outline, the formula line shows HIS multiplication
+  (« − 35 % : 80 × 0,65 = 52 »). A WRONG announcement shows NO real poster (it would read the right width on the
+  ruler): the machine tries to print at HIS width — the poster that comes out is exactly as wide as his outline
+  (`percent.js › drawnOf`, `[data-pc-print]`) — and refuses it (its lamp turns rose, a short shake
+  `[data-pc-refused]`, the sound « miss »); no number of the real print is written anywhere (no row in the table,
+  nothing under the poster, the formula line keeps his question); Zéro says what HIS width means (`hisCoefOf`, exact or « environ » with four decimals): « Tu annonces 60 cm :
+  ce serait multiplier 80 cm par 0,75. La machine « − 35 % » ne multiplie pas par ce nombre. » — never the width that
+  comes out, never the machine's multiplier. Every launch gives `ctx.lived({ t, x, y })` (the machine's own print),
+  so a lesson window may take « Ton exemple » from it.
+- `{ kind: 'label', pool: [[c], …] }` — A MACHINE THAT LOST ITS LABEL: its screen only shows its multiplier
+  (« × 1,35 »); he announces whether the width « augmente » or « diminue » (`[data-pc-dir]`, or ↑ ↓) and by which
+  percentage; nothing runs before both are set; the test prints a poster of 100 cm.
+- `once: true` — ONE launch; `evidence(nums)` builds the claim from HIS values: `coef` → `[c in hundredths]`, `result`
+  → `[y]`, `label` → `[dir (1 up, 2 down), t]`.
+A MULTIPLIER IS TYPED THE WAY IT IS WRITTEN (the keyboard has no comma, `typeCoef`): « 1 », « 0 », « 8 » is 1,08;
+« 0 », « 8 » is 0,8; a fourth digit, or a launch, starts another number. The buttons move it by 0,01 and by 0,1.
+A wrong answer is RUN and never names the multiplier or the percentage he missed (`runWords`). The scene fills the
+screen (bleed `percent`): the poster fed left of the machine, the print right of it, their rulers in cm, the table
+top right, Zéro on foot by the machine at a person's size, the printer (a person) under the table. Handles for a
+walk: `[data-pc-label="percent"|"coef"]`, `[data-pc-row]`/`[data-pc-y]`, `[data-pc-num="x|c|y|t"]`, `[data-pc-dir]`,
+`[data-pc-out]`, `[data-pc-his]`, `[data-pc-mine]`, `[data-pc-edge]`, `[data-pc-tick]`, `[data-pc-ask]`,
+`[data-pc-host]`; helpers in `e2e/lib/tunablePercent.mjs` (`edgeTo` pulls the edge by the mouse, the keys or the
+digits).
+
+### Lesson H: `pourcentage-d-evolution` (chapter « Fonctions linéaires et affines », built 2026-12-05, ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
+
+« L’atelier d’affiches » — ONE story, the print workshop of the school's exhibition, on foot from one machine to the
+next (`travel: 'walk'`), no money anywhere. Its road: the warm-up (a percentage of a number, a product by a decimal, a
+linear function), the three machines below, each key place followed by its lesson window, then the carnet, the brevet
+challenge (the entries of a media library: + 15 % then − 20 % is × 0,92, 8 % less, not 5 %), the fiche.
+
+Until 2026-12-06 the enlarger and the reducer played the SAME five goals (`try`, `coef`, `coef` pooled, `result`,
+one-launch `coef`) with another label — the owner's remark on lesson A (« all the manipulations are the same, just the
+subject is different ») applies. Rebuilt on lesson A's rule — three places, three unknowns, three gestures. The three
+stay scenes of the kind `percent` (ONE story, ONE director), so `places.test.js › one unknown per place` compares the
+goal FAMILIES they ask. A `try` is free exploration (no answer to be right or wrong: `checkPercent` refuses it a pool
+or a one launch), so it is no family of the rule; the test lets it only OPEN a labelled machine (goal 0, at the
+enlarger and the reducer):
+
+| Place | The unknown | Goals | What his hand does |
+|---|---|---|---|
+| « L’agrandisseur » (« + 20 % ») | THE MULTIPLIER of an increase, 1 + t/100 (P1) | `try` ×3, `coef` (the same machine waits after a miss), `coef` pooled ×2, one-launch `coef` → 🗝 hausse | he feeds posters of the widths he chooses (his table fills), then sets the number the machine multiplies by, typed the way it is written; the test prints over HIS multiplication |
+| « Le réducteur » (« − 20 % ») | THE WIDTH THAT COMES OUT of a reducing machine, x × (1 − t/100) (P2 applied) | `try` ×3, `result` pooled ×2, one-launch `result` → 🗝 baisse | after three free prints, he ANNOUNCES each print on the poster itself: he pulls the right edge of the outgoing poster's outline along the wall's ruler (← →, or the digits); a right width is printed over HIS outline; a wrong one comes out at HIS width and the machine refuses it — the real print is never shown |
+| « Les machines sans étiquette » | THE PERCENTAGE read in a multiplier (P3) | `label` ×3, one-launch `label` → 🗝 taux | he picks « augmente » or « diminue » and types the percentage; a poster of 100 cm runs |
+
+Removed: the enlarger's `result` (`HAUSSE.result`), the reducer's `coef` ×3 (`BAISSE.at`, `BAISSE.coef`). The
+reducer's pool `BAISSE.result` changed (− 25 % of 80, − 5 % of 60, − 40 % of 50, − 15 % of 60: a percentage under 10
+among them, as every pool of the road); its one launch keeps `BAISSE.once`, now announced as widths (52, 46, 42,
+96 cm), its evidence is the width he announces (`numbersOf('baisse', [y])`). The reducer's key, its lesson window's
+blocks (« Diminuer un nombre de t %, c’est le multiplier par 1 − t/100 ») and its numbers policy are unchanged; its
+bravo and intros now tell « announce what comes out », and « Ton exemple » is HIS last print there (`ctx.lived`):
+« Diminuer de 35 %, c’est multiplier par 1 − 35/100 = 0,65. Ton affiche de 80 cm est sortie à 80 × 0,65 = 52 ». Built by the lesson compiler
+(`lesson.blueprint.mjs`, `bank.blueprint.mjs`: 50 sheets, decimal answers typed with a comma) plus `world/yard.js`,
+`world/places.js`, `world/waves.js`; `world/places.test.js` recomputes every number one percent at a time. A written
+answer that holds a multiplier makes its claim with `yard.js › countedOf` (the multiplier counted in hundredths:
+`numbersOf` only takes whole numbers). NOT written: the class board. Walk:
+`e2e/lessons/pourcentage-d-evolution.tunable.mjs` (it reads the machine's screen and his table, computes each
+multiplier itself): 1425 checks green at 1366×768.
+
+### The kind `screen` — « La salle de projection » (`tunable/screen/`, 2026-12-05, NOT played by the owner)
+
+The projection room of a film club, across the whole screen (`bleed`, bookless). On the wall THE SCREEN in its frame
+(8 m by 5 m): two curtains close it from the sides, the white canvas rolls down from the top; the IMAGE is what both
+leave, and its area is width × height — a product he can SEE become zero when ONE of its two factors is zero. Right of
+the frame the CONSOLE (what each motor reads, the area or the product), far right the table of his tries; Zéro stands
+by the screen ON FOOT (he is indoors), the projectionist under the table. In a wide window (`ScreenScene.jsx › ROOM.wide`,
+the usual 1366×768) the screen is drawn at 62 units a metre and Zéro one and a half times his size: nobody is tiny.
+
+| File | What it holds |
+|---|---|
+| `screen/screen.js` | PURE: the handles of each goal (`HANDLES`, `RANGE`), the film cards (`CARD.common` « x² − kx », `CARD.squares` « x² − k² », `platesOf`), `factorsOf`, `zerosOf`, `outcomeOf`, `winOf`, the formula line (`askTex`, `holdTex`), Zéro's words (`runWords`), `checkScreen(spec)` — `screen.test.js` |
+| `screen/director.js` | the goals played one after the other, the launch, the keys (← → between his handles, ↑ ↓, digits, ⌫), `state()` for the walks |
+| `screen/ScreenScene.jsx`, `screen.css` | the room; handles for a walk: `[data-sn-num]`, `[data-sn-dims]`, `[data-sn-image="on|turned|out|idle"]`, `[data-sn-motor]` › `[data-sn-plate]`, `[data-sn-card]`, `[data-sn-row]`, `[data-sn-found]`; a `plates` goal: `[data-sn-shape]` (the rack), `[data-sn-holder]` › `[data-sn-holds]` (« x », « minus:7 »), `[data-sn-num="k1|k2"]`, `[data-sn-mine]` |
+
+Six goals: `try` (he sets width and height, `need` DIFFERENT images), `dark` (put the image out in TWO different ways:
+curtains shut, then canvas rolled up — shutting both is told and does not count), `area` (pool `[[w, h]]`: he announces
+the area), `zero` (pool `[[a, b, c, d]]`: the motors read the plates « ax + b » and « cx + d » of ONE remote x; he
+searches both values that put the image out — a search costs no miss, a negative size turns the image over), `solve`
+(he announces both solutions; `card: true` hides the plates behind a film card, pool `[[type, k]]` — no lesson uses it
+since 2026-12-06, the kind keeps it with its tests), `plates` (pool `[[type, k]]`, k 2 … 9; since 2026-12-06: the two
+motors' plate HOLDERS on the console are empty, a RACK of three plate shapes — `x`, `x − ☐`, `x + ☐`, `screen.js ›
+SHAPES`, each taken as often as needed — is on the bar; he carries a shape onto each motor with the hand (`hand.js`; a
+plate carried onto the other motor swaps them, dropped elsewhere it leaves) or with the keys (← → the motor, ↑ ↓ its
+shape, ⌫ erases a digit then empties the motor) and TYPES the number of each ☐ (digits, « ⌨ tape le nombre », no − / +);
+his plates are `his.m1`, `his.m2`, `his.k1`, `his.k2`. With an empty motor « Tester » plays nothing and costs no cell.
+The room multiplies HIS plates, writes HIS product developed beside the card (`[data-sn-mine]`, `developed`,
+`polyTex`) and on the formula line (« x(x − 49) = x² − 49x ≠ x² − 49 »), compares card and plates for x = 1, 2, 3 and
+marks the row where they part; a miss says « Tes plaques x et x − 49 donnent x² − 49x, pas x² − 49. » — never the right
+plates nor the number missed; either order of the motors is right; after right plates the remote turns by itself and
+the image goes out at the two values (the consequence, not asked). A one-launch `plates` pool must hold both cards
+(`checkScreen`). Its claim counts each plate as one whole number — x → 0, x − n → 100 + n, x + n → 200 + n, the two in
+increasing order (`platesCodes`, `cardCodes`) — for `numbersOf`). `once` + `evidence(nums)` seal a key in one launch. After a miss the room plays HIS numbers,
+Zéro says what they did — never the value he missed — and another question is dealt. A battery has 1 to 8 cells
+(`checkScreen` refuses more).
+
+### Lesson I: `equation-produit-nul` (chapter « Résoudre des équations », built 2026-12-05, ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
+
+« Le ciné-club » — ONE story, on foot through the club's projection room (`travel: 'walk'`), no money. It replaces the
+lesson's island road (the island stays reachable at `?monde=ile`, `keep: { ile: 'riddle-isle' }`; `world/yard.js` is
+unchanged). Its road: the warm-up; « L’écran » (`try` ×3, `dark`, areas announced ×3, one launch → 🗝 produit nul, P1:
+a product is zero when one of its factors is zero, and only then); « La télécommande » (`zero` ×2, `solve` ×2, `solve`
+with a coefficient « 2x − 8 » ×2, one launch → 🗝 résoudre, P2); « La carte du film » (`plates` ×3, one-launch
+`plates` → 🗝 factoriser, P3: x² − kx = x(x − k), x² − k² = (x − k)(x + k)); each key place followed
+by its lesson window, then the carnet (the five written answers of the yard), the brevet challenge, the fiche.
+`world/places.js` holds the pools (`ECRAN`, `TELECOMMANDE`, `CARTE`), `world/places.test.js` recomputes every solution.
+Claims with no new kind: `numbersOf` for the area, `rootsOf` for the two solutions. NOT written: the class board.
+Walk: `e2e/lessons/equation-produit-nul.tunable.mjs` (it reads the console's plates and the card, finds the solutions
+by trying every value of the remote; a wrong announcement first in each place: an area by a sum, a sign copied from
+the plate; at the card, x and x − k² laid on two squares): 1351 checks green at 1366×768 (2026-12-06).
+
+Until 2026-12-06 the card ended on `solve` (`card: true`) ×2 and a one-launch `solve`: he announced the two solutions
+of the card — the very unknown, goal kind and gesture of the remote's `solve`. Rebuilt on lesson A's rule **one unknown
+per place** (« all the manipulations are the same, just the subject is different »); `places.test.js › one unknown per
+place` compares the goal FAMILIES (`['dark', 'area']`, `['solve']`, `['plates']`); `try` and `zero` are free
+exploration (no answer wrong), no family, allowed only as goal 0 (`ecran`, `telecommande`).
+
+| Place | The unknown | Goals | What his hand does |
+|---|---|---|---|
+| « L’écran » | THE PRODUCT w × h, zero with one factor zero (P1) | unchanged: `try` ×3 (free), `dark`, `area` ×3, one-launch `area` → 🗝 produit-nul | the curtains and the canvas (steppers, digits) |
+| « La télécommande » | THE SOLUTIONS of (ax + b)(cx + d) = 0 (P2) | unchanged: `zero` ×2 (free search), `solve` ×2, `solve` with a coefficient ×2, one-launch `solve` → 🗝 resoudre | the remote's x, then the two values announced |
+| « La carte du film » | THE FACTORISED FORM of x² − kx or x² − k² (P3) | before: `plates` ×3 (one stepper k, the form of the plates given), `solve` card ×2, one-launch `solve` card; now: `plates` ×3, one-launch `plates` → 🗝 factoriser | he carries plate SHAPES from the rack onto the two motors and types each number; the room multiplies HIS plates; right plates, and the remote puts the image out by itself |
+
+Removed: `CARTE.solve`. `CARTE.plates` now six cards, two squares first (so that x and x − k² can be tried), never two
+of a type in a row; `CARTE.once` unchanged, its evidence is now HIS plates (`numbersOf('factoriser', cardCodes(card))`,
+before `rootsOf` of the two solutions). The card's key and lesson blocks are unchanged; its bravo and intros tell
+« lay the plates »; « Ton exemple » is HIS last right plates there (`ctx.lived`: the card, his plates, then the two
+values that put the image out). The walk lays the plates by hand and by the keys, x and x − k² on two squares first.
+
+### The kind `screen`, SQUARE screen (2026-12-05, NOT played by the owner)
+
+The same room with a frame of 9 m by 9 m (`checkScreen` sets `spec.square`; a place is square or is not): the remote
+sets the SIDE, both motors read « x », the photo measures x × x — a negative setting turns it over and keeps its size,
+so x and −x visibly give the SAME area. The console shows the area asked (`[data-sn-target]`) or the wall's equation
+(`[data-sn-card]`); the table keeps « x, aire ». Goals: `zero` with `square: true` (pool `[[a]]`: he searches every
+setting that gives a m²), `solve` with `square: true` (he announces both), `count` (pool `[[a]]`, a negative, 0 or a
+perfect square: how many settings — the room tries every setting from −9 to 9; after a miss it shows no setting and
+says only that the count is not his), `frame` (a is no perfect square: the positive solution between two settings in a
+row; the room plays HIS two settings; the root sign is said by Zéro and the formula line, never inside the room's box —
+KaTeX draws it with a very wide clipped picture the fit check refuses), `isolate` (pool `[[k, b, c]]`, k 1 … 5,
+b ≥ 0, never k = 1 with b = 0, c ≤ 99 — `checkScreen`: k square photos and a strip of b m² cover c m², kx² + b = c;
+since 2026-12-06 ONE unknown, what x² is worth, handle `['a']`, `his.a` null until he types). For `isolate` THE WALL
+OF PHOTOS stands where the console was (`.sn-photos`, `[data-sn-wall="k,b,c"]`, `[data-sn-card]` its equation,
+`[data-sn-photo]` each photo with `data-sn-shows` = his area, `[data-sn-strip]`, `[data-sn-cover]` what his photos
+cover): he taps a photo (`director › photo(i)`, a sound) or keeps the one in focus and TYPES the area on it (digits,
+⌫ back to empty, ↑ ↓; no − / +; the bar says « ⌨ tape le nombre »); every photo shows HIS area. With no number
+« Couvrir » plays nothing and costs no cell. The launch covers the wall with HIS photos, then the strip, and writes
+`k × a + b` (`coverTex`); a miss says « Avec des photos de 20 m², ton mur couvre 3 × 20 + 5 = 65 m², pas 53 m². »
+(`wallWords` — never the right area, no setting played, the formula line keeps his number) and another wall is
+dealt; a right area: the room sets the remote by itself on the two opposite settings (rows of the table) and Zéro
+states them — the consequence, not asked. `ctx.lived({ wall })` after a right wall. `screen.js › targetOf`,
+`solutionsOf`, `eqTex`, `coverTex`. The walks of both lessons share `e2e/lib/tunableScreen.mjs`.
+
+### Lesson J: `equation-x-carre-egal-a` (chapter « Résoudre des équations », built 2026-12-05, ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
+
+« La soirée photo » — the film club shows the year's square photos on its square screen; on foot, no money. It
+replaces the lesson's island road (kept at `?monde=ile`; `world/yard.js` unchanged). Its road: the warm-up; « L’écran
+carré » (`zero` square ×2, `count` ×3, one launch → 🗝 combien, P1); « Deux réglages opposés » (`solve` square ×2,
+`frame` ×2, one launch → 🗝 racines, P2); « Le mur de photos » (`isolate` ×3 — the area of ONE photo typed on the
+wall —, one launch → 🗝 ramener, P3); each key
+place followed by its lesson window (the first one's « Attention » is rewritten without the island's word « clé »),
+then the carnet (five written answers), the brevet challenge, the fiche. Claims with no new kind: `numbersOf` (the
+count; since 2026-12-06 also the wall: HIS typed area of one photo, `numbersOf('ramener', [(c − b) / k])`),
+`squareRootsOf` (both solutions, at « Deux réglages opposés »). NOT written: the class board; a wall with NO
+solution (x² + 9 = 0) is only in the lesson window and the written answers. Walk:
+`e2e/lessons/equation-x-carre-egal-a.tunable.mjs` (a wrong announcement first: a wrong count, the positive solution
+said twice, a frame one step too high, at the wall the strip removed but not shared — typed on a tapped photo):
+1232 checks green at 1366×768 (2026-12-06).
+
+Until 2026-12-06 the wall's `isolate` asked x² AND the two solutions on the steppers s1 / s2 — the very unknown and
+gesture of « Deux réglages opposés » (`solve`). Rebuilt on lesson A's rule **one unknown per place**;
+`places.test.js › one unknown per place` compares the goal FAMILIES (`['count']`, `['solve', 'frame']`,
+`['isolate']`); `zero` is free exploration (no answer wrong), no family, goal 0 only (`carre`).
+
+| Place | The unknown | Goals | What his hand does |
+|---|---|---|---|
+| « L’écran carré » | HOW MANY solutions x² = a has, by the sign of a (P1) | unchanged: `zero` square ×2 (free search), `count` ×3, one-launch `count` → 🗝 combien | the remote's x, then the count |
+| « Deux réglages opposés » | THE TWO SOLUTIONS ±√a; √a framed between two whole numbers (P2) | unchanged: `solve` square ×2, `frame` ×2, one-launch `solve` → 🗝 racines | the two settings announced; the lower setting of the frame |
+| « Le mur de photos » | WHAT x² IS WORTH: kx² + b = c brought down to x² = a (P3) | before: `isolate` ×3 and one launch, handles a, s1, s2 (x², then both solutions); now: `isolate` ×3, one-launch `isolate` → 🗝 ramener, handle a only | he taps a photo of the wall and types its area; the room covers the wall with HIS photos; right, the remote is set on the two opposite settings by itself and Zéro states them |
+
+The wall's key, lesson blocks and pools are unchanged; its intros / again / ask say « Combien vaut x² ? » (no more
+« puis x »), its bravo « on ramène l’équation à x² = a »; « Ton exemple » is HIS last right wall (`ctx.lived`), the
+pool's wall `[2, 6, 56]` before any: the strip removed, the division, x² = a, then the two solutions and the side.
+
+### The kind `jug` — « Le bar à jus » (`tunable/jug/`, 2026-12-05, NOT played by the owner)
+
+The juice bar of a school fête, across the whole screen (`bleed`, bookless) — nothing is sold. On the counter a BIG
+graduated tank: a quantity is a LEVEL he sees, an operation on fractions is something done to the juice. Left of it
+Zéro ON FOOT (one and a half times his size), the order ticket beside it (the fractions of the question), the glasses
+a division fills, far right the table of his tries and the host (« Inès, au bar »). Exact fractions come from
+`vault/math.js` (`F`, `compute`, `legal`, `exprT`).
+
+| File | What it holds |
+|---|---|
+| `jug/jug.js` | PURE: `HANDLES`, `RANGE`, `TYPES` (which operation tells each kind of order), `leftOf` (what is left after a/b, then c/d OF THE REST), `tokensOf` / `firstOf` / `recipeBy` / `lineBy` (a recipe, which operation comes first, its value by either order, HIS next line by either order), `outcomeOf`, `winOf`, `askTex`, `holdTex`, `runWords`, `mustChoose`, `checkJug(spec)` — `jug.test.js` |
+| `jug/director.js` | the goals one after the other, the pours, the keys, `chooseSign` (a recipe's sign chosen); `state()` for the walks (`level`, `glasses`, `step`, `cursor`) |
+| `jug/JugScene.jsx`, `jug.css` | the stand; handles for a walk: `[data-jg-num]` (and `[data-jg-pick]` on the pitcher's sign buttons), `[data-jg-sign="1|2"]` (a recipe's two signs), `[data-jg-line]` (HIS next line, « 1/4 + 1/4 »), `[data-jg-ticket] b` (`data-jg-a`, `data-jg-b`, `data-jg-q`), `[data-jg-expr]`, `[data-jg-tank]` (`data-jg-level`: the value written on the juice, empty when it is not said), `[data-jg-flag]`, `[data-jg-mark]`, `.jg-cut` |
+
+Five goals. `op` (pool `[[type, a, b, c, d]]`, `type` `sum` / `left` / `of` / `times`): the host reads an order, he
+chooses the OPERATION that tells it (four sign buttons — nothing is chosen at first, a launch then asks for a choice
+and costs nothing); the bar plays HIS calculation, a division fills glasses. `serve` (pool `[[a, b, c, d]]`): the tank
+is full, he CUTS what is in it in equal parts and takes some — the second serving is cut in what is left; a wrong
+part is poured, told, poured back: an experience, no miss. `rest`: the same two servings announced as the fraction of
+the tank that is left (irreducible; his flag is set on the tank, the bar serves; after a miss the level is shown but
+its value is neither written nor said, and the tank carries no half graduation). `litres` (pool adds the tank's
+litres): what is left, in litres. `calc` (pool `[[a, b, o1, c, d, o2, e, f, brackets?]]`): a recipe with two
+operations, its written line on the ticket — since 2026-12-06 its two SIGNS are the handles: he taps the sign he does
+first (keys: ← → from one sign to the other and on to the result, Entrée or ↑ chooses — Entrée on a sign not yet
+chosen chooses it and launches nothing; the ticket shows the keys), and the bar does that operation at once and writes
+HIS next line under the recipe (`lineBy`: the two fractions it joins replaced by their result, irreducible, the other
+term untouched; the second sign of « (a o b) o c », which `vault/math.js › legal` refuses as a first step, stays
+choosable — it is HIS choice, its line drops the bracket it cuts, « a o r », and it is judged a wrong order). He can
+change his mind until the launch (the line is rewritten), then gives the result, irreducible; the pitcher is filled to
+HIS result, and the recipe's mark appears beside it. A wrong order is told by what it made: « Tu commences par
+l’addition : la recette devient 1 × 1/3, soit 1/3 L. Le pichet ne s’arrête pas au repère de la recette. » (or « …, pas
+les 1/2 L que tu annonces. » when his announcement was on the mark) — never the right sign nor the rule of the
+priorities (until 2026-12-06 it ended « Mais la multiplication et la division passent avant… »), never the value. `checkJug` refuses an order the pitcher cannot show, a recipe whose order does
+not change the result, litres that are not whole at each serving.
+
+### Lesson K: `calculer-avec-des-fractions` (chapter « Résoudre des équations », built 2026-12-05, NOT played by the owner)
+
+« Le bar à jus » — the school fête, on foot, no money (the island's club cash box of 180 € is gone from this road; the
+island itself stays at `?monde=ile`, `world/yard.js` unchanged). Its road: the warm-up; « Le pichet » (`op` ×4 — the
+four kinds of order —, one launch → 🗝 operation, P1); « La cuve » (`serve` ×2, `rest` ×2, `litres` ×2, one launch
+→ 🗝 reste, P2); « La recette » (`calc` ×3, one launch → 🗝 priorites, P3); each key place followed by its lesson
+window (the yard's blocks; examples with the bar's own numbers), then the carnet (four written answers), the brevet
+challenge, the fiche. Claims with no new kind: `numbersOf` (the operation's rank), `fractionOf` (irreducible).
+NOT written: the class board; recipes with a NEGATIVE number are only in the written answers. Limits: the yard's
+written answers and brevet sheet still speak of a flour bag, a tank and an outing's budget — the budget is a money
+context the owner's rule forbids, left as it was (it belongs to the yard, shared with the island). Walk:
+`e2e/lessons/calculer-avec-des-fractions.tunable.mjs` (it reads the order's words and the ticket; a wrong
+announcement first: another operation, the two fractions added, a reducible fraction, litres counted in the whole
+tank, the other operation first): 1252 checks green at 1366×768 (before 2026-12-06).
+
+Since 2026-12-06 rebuilt on lesson A's rule **one unknown per place**. The three unknowns already differed; the
+pitcher and the recipe shared a GESTURE — both chose an operation on a row of sign buttons of the bottom bar. Only the
+recipe changed: its order is now chosen ON the recipe (the kind `jug` above). `places.test.js › one unknown per place`
+compares the goal FAMILIES (`['op']`, `['serve', 'rest', 'litres']`, `['calc']`; no free exploration here), a
+`GESTURE` map of the goal kinds (no two places share one) and the handles (`op` is the pitcher's only, `first` the
+recipe's only); the walk checks that a recipe's bar holds no sign button (`[data-jg-pick]`) and two `[data-jg-sign]`.
+
+| Place | The unknown | Goals | What his hand does |
+|---|---|---|---|
+| « Le pichet » | WHICH OPERATION (+ − × ÷) tells an order (P1) | unchanged: `op` ×4, one-launch `op` → 🗝 operation | one of four sign buttons on the bar |
+| « La cuve » | WHAT IS LEFT after a/b, then c/d of the rest (P2) | unchanged: `serve` ×2, `rest` ×2, `litres` ×2, one-launch `rest` → 🗝 reste | cuts the tank and takes parts; then a fraction or litres typed, his flag on the tank |
+| « La recette » | WHICH OPERATION COMES FIRST, then the result, irreducible (P3) | unchanged: `calc` ×3, one-launch `calc` → 🗝 priorites | before: one of two sign buttons « Je fais d’abord » on the bar; now: he taps the sign IN the recipe's written line, the bar writes his next line under it, then the result typed |
+
+The recipe's handles stay `['first', 'p', 'q']`, its pools, key, lesson window, evidence unchanged; its intros / again /
+ask say « Touche le signe… ». The walk taps the wrong sign, the right one, the wrong one again (the line rewritten each
+time), then chooses by the keys (Entrée, ↑) and by the hand; screenshots of his line in light and in dark: 1264
+checks green at 1366×768 (2026-12-06). NOT played by the owner.
+
+### The kind `nursery` — « La serre » (`tunable/nursery/`, 2026-12-05, NOT played by the owner)
+
+The greenhouse of a shared garden, across the whole screen (`bleed`, bookless). An expression is what stands on THE
+BENCH: a tray holds x seedlings (the same number in each, never said), a pot holds one — both drawn big and counted
+under them. A SLIP (« fiche de mouvement ») says what comes in (+) and what goes out (−): « + 2 barquettes, − 3 pots »
+is 2x − 3. Cancelling a slip is doing its OPPOSITE. Left, Zéro ON FOOT (one and a half times his size); above the
+bench the slip — and, for an announce only (`after`), the card of the bench AT THE START; far right the table of his
+answers (each kept as an equality, or with ≠) and the host (« Malo, au jardin »).
+
+**A movement is made ON the bench (owner, 2026-12-05: the first mission held too many things — the card of the start,
+« entrent / sortent » — and its gesture was not clear).** A question of `undo` or `times` opens with THE MISTAKE,
+played under his eyes: the bench of before, then the slip done on it (`M.busy`; a note says « la fiche est faite, par
+erreur »). Then two gestures for each sort, « − sortir » and « + entrer » (or ↑ ↓): each press moves ONE tray or one
+pot, at once, and the bar shows his movement so far, signed (the formula line writes it: −(2x + 3) = −2x − 3 ?). The
+bench never gives what it does not hold. A launch only CHECKS that the bench is as before the mistake. A goal with
+`marks: true` (the greenhouse's first questions) draws what the mistake did on the bench itself — a place left empty
+is a dashed outline (`.ns-missing`), a thing that came in is ringed (`.ns-extra`), a small legend by the slip says
+so — and the marks go as he repairs; without it (the one-launch question) he reads the slip.
+
+**Since 2026-12-06 a `times` goal is WRITTEN, not moved** (lesson A's rule **one unknown per place**: the greenhouse's
+`undo` and the slips' `times` asked the same kind of unknown — a cancelling movement — with the same « − sortir / +
+entrer » on the same trays and pots). Its question still opens with the mistake played (the k slips, one after the
+other). Beside the pinned slip lies a BLANK SLIP (`[data-ns-write]`) headed « ta fiche, qui annule les k fiches » and
+−k × (ax + b); two lines, « barquettes » and « pots », each a SIGN he chooses (`[data-ns-sign]`, a tap: « signe ? » →
+« + entrer » → « − sortir » → « + entrer »; keys: ↑ is +, ↓ or the key − is −, ⌫ erases it) and a NUMBER he types
+(`[data-ns-num]`, `.mt-num` with its caret; digits, ⌫, ↑ ↓; a digit typed on a sign goes to the number of its line, so
+« − 6 » is typed as it is read; the key − or + on a number sets its line's sign); ← → go through the four parts; the
+slip says « ⌨ tape le nombre ». No mover, no bar; NOTHING moves on the bench while he writes. With a part missing,
+« Annuler ▸ » plays nothing and costs no cell (« Écris d’abord ta fiche : le signe et le nombre de chaque ligne. »).
+The launch: « ta fiche est faite sur l’établi » — trays and pots come in or go out as HIS slip says, animated as the
+mistake was — then the check « l’établi est-il comme avant l’erreur ? » (as for `undo`: the slips are NOT done again).
+A miss says what HIS slip did and the bench it leaves (« Ta fiche fait sortir 1 barquette et fait entrer 2 pots :
+l’établi n’est pas comme avant l’erreur. Regarde les barquettes et les pots. »; more than the bench holds: « …
+impossible, il manquerait 3 barquettes sur l’établi. »), the formula line and the row keep HIS slip with ≠ — never the
+right slip; another question is dealt. His slip is the same two signed numbers the movers gave (`moveOf`: sign ×
+number), so the judgement, the claim and the evidence are unchanged. A right slip calls `ctx.lived({ slip })` for the
+place's « Ton exemple ». The frame now forwards the keys − and + to a kind (`onKey('minus' | 'plus')`, `scenes.js`);
+the other kinds ignore them.
+
+| File | What it holds |
+|---|---|
+| `nursery/nursery.js` | PURE: `HANDLES` (a movement: `mx`, `m1`, signed; a written slip: `sx`, `nx`, `s1`, `n1`; an announce: `cx`, `c1`), `isWritten`, `PARTNER`, `slipReady`, `flipSign`, `writeSlip`, `slipWords`, `unfinishedWords`, `RANGE`, `MOST`, `linT`, `targetOf`, `beforeOf` and `mistakeOf` (the bench before the mistake, and the mistake slip after slip), `termsOf` (the question as a claim `poly`), `setHandle` (a movement stays within what the bench holds and can show), `moveOf`, `outcomeOf` (HIS bench `mine`, the check `back`, the bench of the question `stock`), `winOf`, `askTex`, `rowTex`, `holdTex`, `runWords`, `checkNursery(spec)` — `nursery.test.js` |
+| `nursery/director.js` | the goals one after the other, the mistake played first (`busy`), his movement laid on the bench at once (`undo`), his slip written then carried out at the launch (`times`: `write`, `flip`, `slipKey`), the launches, the keys; `state()` for the walks (`bench`, `before`, `note`, `his`, `handle`, `tries`) |
+| `nursery/NurseryScene.jsx`, `nursery.css` | the greenhouse; handles for a walk: `[data-ns-num]` (a movement: `data-ns-moved`, its two buttons « moins » / « plus »; a written slip: `data-ns-typed`), `[data-ns-write]` and `[data-ns-sign]` (`data-ns-value`: 1, −1 or empty), `[data-ns-slip]` (`data-ns-a`, `data-ns-b`, `data-ns-m`), `[data-ns-stock]` (`data-ns-p`, `data-ns-q`; an announce only), `[data-ns-bench]` (`data-ns-trays`, `data-ns-pots`, `data-ns-marks`), `[data-ns-legend]`, `[data-ns-row]` (`ok` / `off`), `.ns-missing`, `.ns-extra` |
+
+A question is `[p, q, a, b, m]`: the bench holds px + q, the slip is ax + b, applied m times more. Three goals.
+`undo` (m = −1): the slip was made by mistake — he makes the MOVEMENT that puts the bench back as before, −(ax + b).
+`times` (m = −2 … −5): the same slip was made several times, one after the other under his eyes — he WRITES the slip
+that cancels them all, −k(ax + b) term by term (`checkNursery` refuses `marks` on it — they would tell the answer — and
+a slip whose numbers pass what the bench can show). For these two the bench of the question (px + q) is the bench AFTER the mistake, and
+the one to find again is `beforeOf` = px + q + m(ax + b); a miss says which of the trays and the pots to look at,
+never how many, and the formula line only says that HIS movement is not the one. `after` (m = ±1): he announces what
+the bench WILL hold, px + q − (ax + b) reduced — or + (ax + b), the contrast; a launch lays the bench he announced,
+then THE CHECK: the slip is done again (or cancelled when m = 1) — he is right exactly when the bench is then as at
+the start; a miss shows what the check found (a number under 0 is drawn as dashed outlines, « il manque … »). After
+any miss another question is dealt.
+
+### Lesson L: `oppose-d-une-expression` (chapter « Développer et factoriser », built 2026-12-05, NOT played by the owner)
+
+« Le jardin partagé » — the neighbourhood's garden, on foot. The chapter's FIRST lesson on a story road; « Le chantier
+des dalles » stays at `?monde=dalles` (`world/yard.js` unchanged; `keep: { dalles: 'slab-yard' }`). This lesson has
+NO blueprint: its `world/index.js`, `lesson.pack.js` and `lesson.config.js` are written by hand. Its road: the
+warm-up; « La serre » (`undo` ×3, one launch → 🗝 oppose, P1); « L’établi » (`after` ×4 — one of them after a plus —,
+one launch → 🗝 parenthese, P2); « Les fiches en double » (`times` ×3 — the cancelling slip WRITTEN since 2026-12-06 —,
+one launch → 🗝 facteur-negatif, P3); each key
+place followed by its lesson window (the yard's blocks; examples with the place's own numbers), then the carnet (the
+yard's four written answers, their « Sans dalles » intro reworded), the brevet challenge, the fiche. Claims: the
+lesson's own `linearPlus` on `termsOf`. NOT written: the class board for this road (the lesson's board is the slab
+yard's). The slab yard's own walk (`e2e/slab-yard.mjs`) opens the lesson's default address, which is now the garden:
+it was NOT run again for this lesson. Walk: `e2e/lessons/oppose-d-une-expression.tunable.mjs` (it reads the slip, the
+bench and — in « L’établi » — the card of the start; in the greenhouse: the mistake played first, its marks, no card
+and no « entrent / sortent », a bench that cannot give what it does not hold; a wrong answer first: only the first
+sign changed, the bracket's pots forgotten, the second term not multiplied): 1188 checks green at 1366×768
+(`--chapter=nombres_calculs`), after the greenhouse's gesture was remade on 2026-12-05.
+
+Since 2026-12-06 rebuilt on lesson A's rule **one unknown per place** (« all the manipulations are the same, just the
+subject is different »). « La serre » and « Les fiches en double » asked the same kind of unknown — a cancelling signed
+movement — with the same gesture, « − sortir / + entrer » on the same trays and pots. « La serre » (remade on the
+owner's word on 2026-12-05) and « L’établi » are left exactly as they were; only the slips changed: their `times` goal
+is now WRITTEN (the kind `nursery` above). `places.test.js › one unknown per place` compares the goal FAMILIES
+(`['undo']`, `['after']`, `['times']`; no free exploration here), a `GESTURE` map of the goal kinds (no two places
+share one) and the handles (`mx`/`m1` the greenhouse's only, `cx`/`c1` the bench's, `sx`/`nx`/`s1`/`n1` the slips').
+
+| Place | The unknown | Goals | What his hand does |
+|---|---|---|---|
+| « La serre » | THE MOVEMENT that cancels one slip, −(ax + b) (P1) | unchanged: `undo` ×3 (`marks`), one-launch `undo` → 🗝 oppose | trays and pots come in / go out ON the bench, one at a time (« − sortir / + entrer », ↑ ↓) |
+| « L’établi » | WHAT THE BENCH HOLDS after px + q ∓ (ax + b), reduced (P2) | unchanged: `after` ×4, one-launch `after` → 🗝 parenthese | two numbers typed on the bar |
+| « Les fiches en double » | THE DEVELOPED SLIP −k × (ax + b), written term by term (P3) | unchanged kinds: `times` ×3, one-launch `times` → 🗝 facteur-negatif | before: THE SAME movers on the bench as `undo`; now: a blank slip « −k × (la fiche) », each line a sign tapped (or keyed) and a number typed; the gardener carries HIS slip out on the bench at the launch |
+
+The slips' pools, key, lesson blocks, judgement and evidence (`linearPlus`, key `facteur-negatif`, the same signed
+values) are unchanged; their intros / again / ask say « Écris la fiche qui les annule toutes »; « Ton exemple » is HIS
+last right slips (`ctx.lived({ slip })`), else the pool's first. The walk tries an empty slip first (no launch, no cell),
+then writes a WRONG slip by hand (the signs of ONE slip, not multiplied by k), checks the bench did not move while he
+wrote, then that it shows what HIS slip leaves, that the words name his slip and never the right one; then the right
+slips by hand and by the keys (the key −, ↑ ↓, digits typed on a sign), screenshots of the written slip and of the bench
+after it in light and in dark: 1254 checks green at 1366×768 (`--chapter=nombres_calculs`, 2026-12-06). NOT played by
+the owner.
+
+### The kind `plot` — « Le plan du jardin » (`tunable/plot/`, 2026-12-05, NOT played by the owner)
+
+The plan of a plot on the big board of a shared garden, across the whole screen; Zéro on foot, the host (Malo) under
+the table. The old plot is a square of side x that NOBODY has measured; the new one is (x + a) wide and (cx + d)
+deep. A question is `[a, c, d, X]` (X = what the tape will say); a signboard question is `[a, d, w1, w0]` = the
+claim « (x + a)(x + d) = x² + w1·x + w0 », always wrong. Five goal kinds, registered in `kinds.js`:
+
+| Goal | What he sets | What the launch does |
+|---|---|---|
+| `parts` | the area of the three new beds: `b`·x, `c`·x, `k` | the tape gives x, the plan is drawn to scale with its squares of one metre, each bed shows its count beside HIS number |
+| `sum` | the whole area, reduced: `c1`, `c0` | the whole plot is counted against his expression at that x |
+| `bands` | a string cuts the plot in two bands: `l1`, then `r1`, `r0` | each band is counted |
+| `signs` | a path takes width or depth away (hatched; the old plot dashed): a sign and a number for each term | no launch until both signs are chosen; the plot is counted |
+| `check` | a value of x and both sides computed by him: `x`, `l`, `r` | the plot is drawn for HIS x; a value for which both sides agree is `open` — said « ne prouve rien », the question stays, no miss |
+
+Rules it keeps: a miss says what the tape counted against HIS number and never writes an expansion; another plot is
+dealt after a miss; the launch word is « Mesurer ▸ » (« Tester ▸ » at the signboard); the claim of a signboard is
+drawn ON a signboard in the garden (`[data-pl-sign]`), not in the question card; formula line on top with his
+numbers. Pure part `plot.js` (`checkPlot` refuses a pool outside the handles' range, a signboard that is right, a
+`signs` plot without a minus), `director.js`, `PlotScene.jsx`, `plot.css`; DOM handles `[data-pl-num]`,
+`[data-pl-pick]`, `[data-pl-plot]` (`data-pl-a/c/d/w1/w0/x`), `[data-pl-bed]` (`data-pl-count`), `[data-pl-tape]`,
+`[data-pl-row]`, `[data-pl-table]`, `[data-pl-ask]`, `[data-pl-bar]`. Tests: `plot.test.js` (12).
+
+### Lesson M: `double-distributivite` (chapter « Développer et factoriser », built 2026-12-05, NOT played by the owner)
+
+« Le jardin partagé », the same garden as lesson L, on foot. « Le chantier des dalles » stays at `?monde=dalles`
+(`keep: { dalles: 'slab-yard' }`). NO blueprint: `world/index.js`, `lesson.pack.js`, `lesson.config.js` are written
+by hand. Its road: the warm-up; « Le plan » (`parts` ×2, `sum` ×2, one launch → 🗝 quatre-produits); « Le cordeau »
+(`bands` ×3 with a depth 2x + d among them, one launch → 🗝 preuve); « L’allée » (`signs` ×3 — a minus on one side,
+on the other, on both —, one launch → 🗝 signes, whose rule is reworded « plus par moins donne moins / moins par
+moins donne plus »); « Le panneau » (`check` ×3, one launch → 🗝 controle); each key place followed by its lesson
+window (the yard's blocks; examples with the place's own numbers), then the carnet (five written answers), the brevet
+challenge, the fiche. No product of the road is a written answer of the carnet or the brevet (tested). NOT written:
+the class board for this road. The slab yard's own walk was NOT run again for this lesson. Walk:
+`e2e/lessons/double-distributivite.tunable.mjs` (it reads the lengths on the plan and the signboard, computes every
+answer itself; a wrong answer first in each place: the corner as a sum, a band's second term not multiplied, the last
+sign reversed, a value that works then a slip in the computation): 1373 checks green at 1366×768.
+
+### The kind `plot`, a SQUARE plot of side cx (2026-12-05, NOT played by the owner)
+
+Three more goal kinds, whose question is `[b, c, X]` (`plot.js › isSide`):
+
+| Goal | What he sets | What the launch does |
+|---|---|---|
+| `swap` (c = 1) | a path takes b metres of width, b metres of depth are given back — (x − b)(x + b): how many squares the plot loses, `k` in « x² − k » | the tape gives x, the new plot is counted against his expression; once it holds, the corner b × b that the band given back does not cover is drawn (`[data-pl-corner]`) |
+| `swapx` (c = 2, 3) | the same on a side cx: `m`·x² − `k` | the same; the top side shows its c lengths x |
+| `pond` | a square pond in the corner, of which the plan writes the AREA b² (`data-pl-pond`): he orders ONE rectangle, (cx + `p`) wide and (cx − `q`) deep, drawn dashed beside the plot (`[data-pl-order]`) | both figures get their squares; the two counts and « = » or « ≠ » are written under them (`data-pl-bed="all"` / `"his"`); a rectangle with no depth left is said so |
+
+Also since that day: a goal with `square: true` writes a product of two equal factors as a square, (x + 3)²; `signs`
+accepts lengths up to 7; `nominalOf` gives the side the plan draws before the tape, long enough for what a path or a
+pond takes away (a path of 4 m no longer left a sliver); a hatched part stays inside the OLD plot. Tests:
+`plot.test.js` (16).
+
+### Lesson N: `difference-de-deux-carres` (chapter « Développer et factoriser », built 2026-12-05, NOT played by the owner)
+
+« Le jardin partagé », the garden of lessons L and M, on foot. « Le chantier des dalles » stays at `?monde=dalles`
+(`keep: { dalles: 'slab-yard' }`). Its blueprint compiles the knowledge sheets and the bank only
+(`npm run lesson:build -- difference-de-deux-carres --only knowledge,bank`): `world/index.js`, `lesson.pack.js`,
+`lesson.config.js` are written by hand. Its road: the warm-up; « L’échange » (`swap` ×3 — the same b on two
+different x, never twice in a row —, `swapx` ×2, one launch → 🗝 somme-difference, P1); « Le bassin » (`pond` ×3 with a
+side 2x among them, one launch → 🗝 factoriser, P3); « Le carré » (`sum` square ×2, `signs` square ×2, one launch →
+🗝 carres, P4 beyond the programme); each key place followed by its lesson window (the yard's blocks; examples with
+the place's own numbers), then the carnet (six of the yard's written answers — « nommer » proves P2), the brevet
+challenge, the fiche. The rules keep the yard's worked examples and BOTH its notes (`world/index.js`; the class board
+reads them). No question of the road is a written answer of the carnet or the brevet (tested). NOT written: the
+class board for this road. The slab yard's own walk was NOT run again. Walk:
+`e2e/lessons/difference-de-deux-carres.tunable.mjs` (it reads the lengths and the pond's area, finds the side by a
+square root; a wrong answer first in each place: « the same area », a side that is not the pond's, the double
+product forgotten): 1253 checks green at 1366×768. The shared warm-up walk (`e2e/lib/tunableWarmup.mjs`) now accepts
+a question of two characters (« 7² »): it asked for four.
+
+### The kind `recipe` — the planting slips of the greenhouse (2026-12-05, NOT played by the owner)
+
+`tunable/recipe/` (`recipe.js` pure, `director.js`, `RecipeScene.jsx`, `recipe.css`, `index.jsx`; registered in
+`kinds.js`; bookless, the place is the whole screen). The greenhouse is the kind `nursery`'s (its walls, bench, trays
+and pots: `.ns-*`). A SLIP is a programme of calculation played on the bench: it starts from ONE closed tray — x
+seedlings, nobody has counted them — and each step acts on everything the bench holds (`['plus' | 'minus' | 'times',
+n]`: « Ajoute 3 pots. », « Double tout. »). What the bench holds at the end is a·x + b: a trays, b pots.
+
+| Goal | Question | What he sets | What the launch plays |
+|---|---|---|---|
+| `hold` | `[STEPS, X]` | [ ] trays and [ ] pots | the slip, step after step (`playOf`: the step lit on the slip, the bench after it) |
+| `twin` | `[A, B, X]` | what each of two slips leaves, and his word « toujours pareil » / « pas toujours » (a strip above the bar; a launch without his word plays nothing) | both slips; each shows what it left (`[data-rc-chip]`) |
+| `counter` | `[A, B]`, which agree for exactly ONE tray from 0 to 9 | a tray x and what each slip gives for it | both slips on that tray. A tray for which they agree proves nothing: the launch is spent, the question STAYS (`run.open`) |
+| `rows` | `[k, X]` | the sum of k rows n, n + 1, …: [ ]n + [ ] | the rows come one after the other, then are gathered on the bench |
+| `equal` | `[k, X]`, k odd | k equal rows of n + [ ] | the rows, then the same plants in k equal rows |
+
+Whatever he announces is played. When it holds, the trays stay CLOSED (the bench shows why, for any tray). When it does
+not, a tray is OPENED (x = X), the slip is played on the plants and the count is set against what HIS announcement
+gives; the right expression is never said; another question is dealt. Two people own the slips (`WHO`: Inès, Malik —
+the people of the lesson's carnet and brevet); the host is a third. `termsOf(steps, at?)` gives a slip as the terms
+of a claim `poly`. On the formula line five rows are written « n + (n + 1) + … + (n + 4) »; the table keeps the
+reduced sum only. DOM hooks: `[data-rc-card="A"|"B"]` (`data-rc-steps="plus:3|times:2"`), `[data-rc-bench]`
+(`data-rc-trays`, `data-rc-pots`, `data-rc-opened`), `[data-rc-line]`, `[data-rc-num]`, `[data-rc-pick]`,
+`[data-rc-row]`, `[data-rc-ask]`. Tests: `recipe.test.js` (10).
+
+### Lesson O: `prouver-avec-le-calcul-litteral` (chapter « Développer et factoriser », built 2026-12-05, NOT played by the owner)
+
+« Le jardin partagé », the garden of lessons L, M and N, on foot: its greenhouse. « Le chantier des dalles » stays at
+`?monde=dalles` (`keep: { dalles: 'slab-yard' }`). Its blueprint compiles the knowledge sheets and the bank only
+(`npm run lesson:build -- prouver-avec-le-calcul-litteral --only knowledge,bank`): `world/index.js`,
+`lesson.pack.js`, `lesson.config.js` are written by hand. Its road: the warm-up; « La fiche de plantation » (`hold`
+×3 — the same two steps in both orders are the first two questions —, one launch → 🗝 machine, P1); « Les deux
+fiches » (`twin` ×3, pairs that always agree and pairs that do not, one launch → 🗝 preuve, P2); « Le
+contre-exemple » (`counter` ×3: Malik tried the one tray for which the slips agree, one launch → 🗝 contre-exemple,
+P3); « Les rangées » (`rows` ×2, `equal` ×2, one launch → 🗝 entiers, P4); each key place followed by its lesson
+window (the yard's blocks; examples with the place's own numbers), then the carnet (the yard's four written answers),
+the brevet challenge, the fiche. The slips of the road are LINEAR (a·x + b): the squares of the yard's recipes —
+x(x + 4) against (x + 2)² − 4 — are met in the carnet and the brevet only. The sum of rows never asks the carnet's
+three rows; the equal rows meet three rows once, beside five (the carnet asks it again on paper). The module titles
+changed with the story (« La fiche de plantation », « Les deux fiches », « Les rangées »); their ids, slugs and
+numbers did not. NOT written: the class board for this road. The slab yard's own walk was NOT run again. Walk:
+`e2e/lessons/prouver-avec-le-calcul-litteral.tunable.mjs` (it reads the steps on each slip and PLAYS them on numbers;
+a wrong answer first in each place: the pots not multiplied, two right forms with the wrong word, a tray that proves
+nothing then a slip miscounted, one pot per row): 1520 checks green at 1366×768.
+
+### The kind `scores` — the basket stand of the school fair (2026-12-05, NOT played by the owner)
+
+`tunable/scores/` (`scores.js` pure, `director.js`, `ScoresScene.jsx`, `scores.css`, `index.jsx`; registered in
+`kinds.js`; bookless, the place is the whole screen: a counter under a striped awning, a garland, the stand's hoop and
+a crate of balls beside the host). Each player threw twelve balls; the balls that went in stand in the player's
+COLUMN and the score is written under it. A team is a series — and its columns are already a diagram.
+
+| Goal | Question | What he sets | What the launch plays |
+|---|---|---|---|
+| `range` | `[SCORES]` | the range | a ribbon of HIS length rises from the top of the shortest column: it stops under the tallest, reaches it, or passes it. `plain: true`: the bar, the formula line and his table say « ruban » — the word « étendue » is written when he has found one |
+| `mean` | `[SCORES]`, a whole mean | the mean | every column is levelled at HIS height: the balls above the line go to the columns under it — balls are left over, places stay empty, or the columns are level |
+| `median` | `[SCORES]`, not given in order | the median | the columns line up from the shortest to the tallest, HIS line is drawn, the columns on each side are counted; when it holds they leave two by two from both ends and the middle stays |
+| `both` | `[SCORES]`, mean ≠ median | both | the mean's film, then the median's |
+| `duel` | `[A, B]`: the same whole mean, ranges that differ by 2 or more | the range of each team and his word, the more regular team (two buttons; a launch without his word plays nothing) | both ribbons |
+
+Whatever he announces is played on the columns; a miss says what the columns do with HIS number (« il manque 5
+balles », « aucune colonne sous ta ligne, 4 au-dessus »), never the right one, and another team is dealt.
+`checkScores` refuses what the scene cannot play (4 to 9 players, 7 at most for a mean, 4 or 5 in a duel; scores from
+0 to 12; a whole mean; a whole median whose two middle scores are 0 or 2 apart; a team written in order). The series
+functions (`sumOf`, `spanOf`, `meanOf`, `sortedOf`, `medianOf`) are the ones the lesson's yard uses. DOM hooks:
+`[data-sc-team]`, `[data-sc-col]` (`data-sc-score`, `data-sc-now`, `data-sc-rank`), `[data-sc-line="mean"|"median"]`
+(`data-sc-at`), `[data-sc-ribbon]` (`data-sc-from`, `data-sc-to`), `[data-sc-spare]`, `[data-sc-num]`,
+`[data-sc-pick]`, `[data-sc-row]`, `[data-sc-ask]`, `[data-sc-bar]`, `[data-sc-host]`. Tests: `scores.test.js` (13).
+
+### Lesson P: `etendue-d-une-serie` (chapter « Statistiques et probabilités », built 2026-12-05, NOT played by the owner)
+
+The first lesson of chapter 9 and of its story, « La fête du collège »: Zéro walks from one stand of the school fair to
+the next (no money, no bet: a stand is an experiment). Compiled whole by `npm run lesson:build -- etendue-d-une-serie`
+(blueprint → knowledge sheets, revision page, 50 exercises, glue); by hand: `world/yard.js`, `world/places.js`,
+`world/waves.js`. Its road: the warm-up (ranging numbers, a mean, a count — links to the 5e and 4e statistics
+lessons); « Le tir au panier » (`range` plain ×2: the length of a ribbon; `range` ×2: that length is called
+« étendue »; one launch → 🗝 etendue, P1); « Le partage des balles » (`mean` ×2, `median` ×2 with an odd and an even
+team, one launch for both → 🗝 centre, P2); « Le duel des équipes » (`duel` ×2, the more regular team is not always
+on the same side, one launch → 🗝 comparer, P3); each key place followed by its lesson window, then the carnet (three
+written answers: temperatures, marks, two students' journeys), the brevet challenge (the delays of two bus lines),
+the fiche. P1 also asks the range « in a table or a diagram »: the columns ARE a diagram; the table of counts is met
+in the exercise bank (level 4) and in the sheet's mistake, not on the road. The bank's numbers avoid the pairs that
+the figures of « Triangles semblables » and its launch kit keep for themselves (their tests refuse them). NOT
+written: the class board for this road. Walk: `e2e/lessons/etendue-d-une-serie.tunable.mjs` (it reads the score under
+each column and computes every answer; a wrong answer first in each place: the greatest score as the length, a
+height one ball too high, the score written in the middle, two right ranges with the wrong team): 1286 checks green
+at 1366×768.
+
+### The kind `bands` — a lawn cut in bands, whose piles are a histogram (2026-12-05, NOT played by the owner)
+
+`tunable/bands/` (`bands.js` pure, `director.js`, `BandsScene.jsx`, `bands.css`, `index.jsx`; registered in
+`kinds.js`; bookless, the place is the whole screen: a stand under an awning whose ground is cut in BANDS of the same
+width, `axis: { start, step, count, unit }` — a throwing lawn marked every 5 m, a race timed in slices of 5 s). Every
+value falls in its band and adds one CELL to the pile above it: the piles are a histogram — classes of the same
+width, bars that touch, the scale « effectif » on the left, the bounds written under the lawn. A value is written in
+tenths of the unit; a class holds its left bound, never its right one.
+
+| Goal | Question | What he sets | What the launch plays |
+|---|---|---|---|
+| `sort` | `[V]`: one throw | its band (←/→ or a button; a launch without a band plays nothing) | the ball flies to where it lands and adds its cell to that pile |
+| `read` | `[COUNTS, k]` | the count of ONE class | HIS number of cells is ticked on that bar: cells are left, or the bar is ticked before his number is reached |
+| `group` | `[COUNTS, lo, hi]` | the count of a GROUP of classes (« au moins », « moins de », « entre », or all of them) | the same film on the bars of the group, the others dimmed |
+| `share` | `[COUNTS, lo, hi]`, a frequency that is a whole number of percent | the count of the group and its frequency in percent | the count's film, then his percentage against the group over the total |
+| `build` | `[VALUES]`: 6 to 16 raw values on a pinned sheet, not in order, four classes at most | one bar per class | the values fall under his bars class by class; the count STOPS at his first bar that is not its pile — that bar is flagged « ta barre » with the cell that is missing (a dashed hole) or left over, the classes after it stay empty |
+
+Whatever he announces is played; a miss says what the bars do with HIS number, never the right one — a missed
+`build` never shows the heights of the classes it did not reach — and other numbers are dealt. `checkBands` refuses
+what the scene cannot play (3 to 6 classes; a bar of 0 to 9 cells; a series of four values or more; a group of two
+classes or more; a frequency that is neither 0 nor 100). DOM hooks: `[data-bd-pile]` (`data-bd-height`,
+`data-bd-lo`, `data-bd-hi`), `[data-bd-cell]`, `[data-bd-band]`, `[data-bd-his]` (`is-flag`), `[data-bd-gap]`,
+`[data-bd-sheet]` / `[data-bd-value]`, `[data-bd-ball]`, `[data-bd-num]`, `[data-bd-pick]`, `[data-bd-row]`,
+`[data-bd-bar]`, `[data-bd-ask]`, `[data-bd-host]`. Tests: `bands.test.js` (13).
+
+### Lesson Q: `histogramme` (chapter « Statistiques et probabilités », built 2026-12-05, NOT played by the owner)
+
+« Lire et tracer un histogramme », the second lesson of « La fête du collège ». Compiled whole by
+`npm run lesson:build -- histogramme`; by hand: `world/yard.js`, `world/places.js`, `world/waves.js`. Its road: the
+warm-up (framing a number, a count, a frequency); « Le lancer de balle » (`sort` ×4: each throw goes in its band —
+a throw that lands on a bound belongs to the class on its right; `read` ×2: the piles are named « histogramme »,
+« classe », « effectif »; `group`: the total; one launch → 🗝 classes, P1); « La course en sac » (`build` ×2: from a
+sheet of times he raises the four bars himself; one launch → 🗝 tracer, P2); « Le tableau des résultats » (`group`
+×3: « au moins », « moins de », « entre »; `share` ×2: the count and its frequency in percent; one launch → 🗝
+groupe, P3); each key place followed by its lesson window, then the carnet, the brevet challenge, the fiche. In the
+bank and the written answers a histogram is given as the table of its bars — no drawn figure there. The y axis is
+called « effectif » from the first throw (a word of the earlier grades). NOT written: the class board for this road.
+Walk: `e2e/lessons/histogramme.tunable.mjs` (it reads heights, bounds and values on the screen and computes every
+answer; a wrong answer first in each place — for the race, the bounds counted in the class on their left): 1386
+checks green at 1366×768.
+
+### The kind `chance` — a wheel or a pond whose equal parts are counted (2026-12-05, NOT played by the owner)
+
+`tunable/chance/` (`chance.js` pure, `director.js`, `ChanceScene.jsx`, `chance.css`, `index.jsx`; registered in
+`kinds.js`; bookless, the place is the whole screen). An experiment is DATA: the list of the colours of its equal
+parts — a wheel (`skin: 'wheel'`, 3 to 24 parts, drawn as SECTORS that merge the neighbouring parts of one colour,
+small ticks on the rim marking the equal parts, a board on an easel beside it) or a duck pond (`skin: 'pond'`, 3 to
+20 ducks under an awning). Colour 7 is a star. Nothing is won, nothing is paid: a wheel that is spun and a duck that
+is fished are experiments.
+
+| Goal | Question | What he sets | What the launch plays |
+|---|---|---|---|
+| `list` | `[PARTS]` | the number of outcomes | the colours of the wheel are flagged one by one, up to HIS number |
+| `fair` (+ `named`) | `[PARTS]` | the number of outcomes and one of two words (« autant de chances » / « pas autant de chances »; « équiprobables » once `named`; a launch without a word plays nothing) | the flags, then the wheel is CUT in its equal parts and the board writes the parts of each colour |
+| `chance` (+ `merged`: a wheel of sectors) | `[PARTS, EVENT]`, an event of one or two colours | favourable outcomes and possible outcomes | a merged wheel is cut; HIS favourable parts (or ducks) are ticked, then the parts are numbered up to his total |
+| `contrary` | `[PARTS, EVENT]`, the event's probability given | the numerator and the denominator of the CONTRARY event | one turn of the wheel laid on the board: the event's parts, then HIS parts — room is left, or they overflow |
+
+Whatever he announces is played; a miss says what the stand does with HIS numbers, never the right ones, and another
+question is dealt. A probability is entered as two counts (favourable, possible): the exact counts are asked, the
+simplified fraction is written by the stand after a right launch. `checkChance` refuses what the scene cannot play
+(a pond plays `chance` only; 2 to 6 colours; an event that is neither impossible nor certain; a merged wheel whose
+colours are not each in one piece). The table of his answers keeps six rows, tall enough for a fraction. DOM hooks:
+`[data-ch-piece]` (`data-ch-colour`, `data-ch-parts`, `data-ch-tick`), `[data-ch-stand]` (`data-ch-total`),
+`[data-ch-wheel="cut|whole"]`, `[data-ch-mark]`, `[data-ch-count]`, `[data-ch-tally]`, `[data-ch-turn]`,
+`[data-ch-cell="event|his|empty|over"]`, `[data-ch-num]`, `[data-ch-pick]`, `[data-ch-row]`, `[data-ch-bar]`,
+`[data-ch-ask]`, `[data-ch-host]`. Tests: `chance.test.js` (13).
+
+### Lesson R: `probabilite-une-epreuve` (chapter « Statistiques et probabilités », built 2026-12-05, NOT played by the owner)
+
+« Calculer une probabilité en comptant les issues », the third lesson of « La fête du collège ». Compiled whole by
+`npm run lesson:build -- probabilite-une-epreuve`; by hand: `world/yard.js`, `world/places.js`, `world/waves.js`.
+Its road: the warm-up (an outcome, a part of a whole, what is left of a whole); « La roue des couleurs » (`list` ×2:
+the outcomes of a wheel are its colours, not its parts; `fair` ×3: do they have the same chances — the wheel is cut
+and each colour's parts are counted; the word « équiprobables » comes only with the last wheel; one launch → 🗝
+issues, P1); « La pêche aux canards » (`chance` ×2 for one colour, ×2 for two colours: favourable outcomes over
+possible ones; one launch → 🗝 compter, P2); « La roue aux étoiles » (`chance` ×2 on a wheel of sectors: the equal
+parts are counted, not the colours; `contrary` ×2: the probability of NOT landing on a star; one launch → 🗝
+contraire, P3); each key place followed by its lesson window, then the carnet, the brevet challenge, the fiche. The
+bank's answers are numbers only (irreducible fractions). NOT written: the class board for this road. Walk:
+`e2e/lessons/probabilite-une-epreuve.tunable.mjs` (it reads the colour and the parts of every sector or duck and the
+event named on the formula line, and computes every answer; a wrong answer first in each place — the parts counted
+as outcomes, the other word on the chances, the other ducks as the denominator, one colour of two, the colours
+counted on a wheel of sectors, the event announced for its contrary): 1464 checks green at 1366×768.
+
+### The kind `pairs` — two experiments and their double-entry table (2026-12-05, NOT played by the owner)
+
+`tunable/pairs/` (`pairs.js` pure, `director.js`, `PairsScene.jsx`, `pairs.css`, `index.jsx`; registered in
+`kinds.js`; bookless, the place is the whole screen; it takes the colour names and the star of the kind `chance`).
+An experiment is DATA: the list of its equal parts — `wheel(parts)` (colours; colour 7 is a star), `spinner(n)`
+(numbers 1 … n), `die()`. A question is `[A, B]` or `[A, B, EVENT]`; an event is `{t:'sum'|'min'|'max', v}`,
+`{t:'same'}`, `{t:'pair', a, b}`, `{t:'both'|'none'|'one', c}`. The two experiments stand on the left, one above the
+other (ringed violet and teal, as the rows and the columns of the table); THE TABLE stands on an easel: his own
+dashed grid while he draws it, the host's table once it is drawn (`skin: 'costume'` writes a hat and a scarf in each
+cell, a goal's `show: 'sum'` writes the sum). No tree anywhere: the programme asks for double-entry tables only.
+
+| Goal | Question | What he sets | What the launch plays |
+|---|---|---|---|
+| `lines` | `[A, B]` | lines and columns (1 to 6) | the parts of the first experiment come on HIS lines, those of the second on his columns; a table that holds is filled, cell by cell |
+| `cells` | `[A, B]` | the number of outcomes | the cells are numbered, up to HIS number |
+| `table` | `[A, B]` | lines, columns and outcomes | both of the above |
+| `chance` | `[A, B, EVENT]` | favourable cells and all the cells | HIS favourable cells are ticked in order, then the cells are numbered up to his total |
+| `least` | `[A, B, {t:'one', c}]`, the probability of « never c » given on the formula line | the cells of « at least once » and all the cells | the cells of « never » are greyed, then HIS cells are ticked in what is left — room is left, or they overflow |
+
+Whatever he announces is played; a miss says what the table does with HIS numbers, never the right ones, and another
+question is dealt. A probability is two counts (favourable cells, cells); the simplified fraction is written by the
+stand after a right launch. `checkPairs` refuses what the scene cannot play. The table of his answers keeps six
+rows. DOM hooks: `[data-pa-exp]` (`data-pa-faces`), `[data-pa-face]` (`data-pa-v`), `[data-pa-grid]`
+(`data-pa-rows`, `data-pa-cols`), `[data-pa-head="row|col"]`, `[data-pa-cell]` (`data-pa-filled`, `data-pa-x`,
+`data-pa-y`, `data-pa-state="ticked|shade|his"`), `[data-pa-count]`, `[data-pa-over]`, `[data-pa-num]`,
+`[data-pa-row]`, `[data-pa-bar]`, `[data-pa-ask]`, `[data-pa-host]`, `.pa-root` (`data-pa-skin`). Tests:
+`pairs.test.js` (13).
+
+### Lesson S: `probabilite-deux-epreuves` (chapter « Statistiques et probabilités », built 2026-12-05, NOT played by the owner)
+
+« Deux tirages : le tableau à double entrée », the fourth lesson of « La fête du collège ». Compiled whole by
+`npm run lesson:build -- probabilite-deux-epreuves`; by hand: `world/yard.js`, `world/places.js`, `world/waves.js`.
+Its road: the warm-up (a probability by counting, the cells of a table, a fraction taken from 1); « Le photomaton »
+(a wheel chooses the hat, another the scarf: `lines` ×2 — the lines and columns of the table of all the costumes;
+`cells` ×2 — its outcomes; the name « tableau à double entrée » comes only with the last, one-launch `table` → 🗝
+tableau, P1); « Les dés géants » (two dice, their sum in each of the 36 cells: `chance` ×2 for one sum, ×2 for an
+event of several sums; one launch → 🗝 cases, P2); « Deux lancers de roue » (the wheel of stars spun twice: `chance`
+×2 — two stars, no star; `least` ×2 — at least one star through « no star »; one launch → 🗝 aumoins, P3); each key
+place followed by its lesson window, then the carnet, the brevet challenge (two bags of tokens), the fiche. The
+bank's answers are numbers only (irreducible fractions); its contexts are everyday ones, none of the fair. NOT
+written: the class board for this road. Walk: `e2e/lessons/probabilite-deux-epreuves.tunable.mjs` (it reads the
+equal parts of the two experiments and the event named on the formula line, and computes every answer; a wrong
+answer first in each place — lines and columns swapped, lines and columns added, one sum among eleven, the cells
+counted by adding, one cell too many, the cell of two stars forgotten): 1461 checks green at 1366×768.
+
+### The kind `trials` — an experiment repeated a great many times (2026-12-05, NOT played by the owner)
+
+`tunable/trials/` (`trials.js` pure, `director.js`, `TrialsScene.jsx`, `trials.css`, `index.jsx`; registered in
+`kinds.js`; bookless, the place is the whole screen; it stands on the canvas of the kind `meter`). An experiment is
+DATA: `die()`, `spinner(n)` (numbers 1 … n), `wheel(n, k, c)` (n equal parts, k of colour c), `coin()`. Every series
+is SEEDED (`hitsOf`, `countsOf`, `curveOf` replay it with the kit's `rng`), so a test and the walk compute what the
+scene will show. The experiment stands on the left over a machine (the spreadsheet, the launcher, the counter of
+throws); the board on the easel is a sheet of cells, the curve of the frequency over `STEPS` (10 … 1,000 throws), or
+the bars of the counts.
+
+| Goal | Question | What he sets | What the launch plays |
+|---|---|---|---|
+| `bounds` | `[X]` | the upper bound of the random whole number | ten cells are drawn with HIS bound: a part that never comes, or a number that stands for no part, shows |
+| `code` | `[X]` (option `tool: 'block'` writes a block programme instead of a formula) | the bound and « colour up to k » | ten cells are drawn and coloured by HIS rule, beside the wheel's own parts |
+| `point` | `[X, seed, n]` | the frequency after n throws, in percent | HIS point is put on the chart, then the series is thrown up to n |
+| `settle` | `[X, seed]` | the percent the frequency settles around | HIS dashed line is drawn, then the curve runs to 1,000 throws |
+| `expect` | `[X, seed, N]` | the expected count of each outcome | HIS line is drawn across the bars, then the N throws pile up |
+| `judge` | `[X, counts]` | the expected count and « le modèle tient / ne tient pas » | the band around his count is drawn: the bars stay in it or one leaves it |
+
+Whatever he announces is played; a miss says what the stand does with HIS numbers, never the right ones, and another
+question is dealt. « The model holds » is a band of ±20 % around the expected count (`NEAR`; a dealt biased count is
+beyond ±40 %, `FAR`) — a choice of presentation: collège has no fluctuation interval. The lever reads « Tirer » on the
+`bounds` and `code` goals, so the word « simuler » is not said before the experience. `checkTrials` refuses what the
+scene cannot play. DOM hooks: `[data-tr-exp]`, `[data-tr-sheet]`, `[data-tr-draw]`, `[data-tr-chart]`,
+`[data-tr-curve]`, `[data-tr-dot]`, `[data-tr-his]`, `[data-tr-band]`, `[data-tr-bar]` (`data-tr-count`,
+`data-tr-state`), `[data-tr-counter]` (`data-tr-total`, `data-tr-hits`), `[data-tr-handles]`, `[data-tr-num]`,
+`[data-tr-pick]`, `[data-tr-row]`, `[data-tr-formula]`, `[data-tr-ask]`, `[data-tr-host]`, `.tr-root`. Tests:
+`trials.test.js` (28).
+
+### Lesson T: `frequence-et-probabilite` (chapter « Statistiques et probabilités », built 2026-12-05, NOT played by the owner)
+
+« Simuler le hasard : fréquences et probabilité », the fifth lesson of « La fête du collège ». Compiled whole by
+`npm run lesson:build -- frequence-et-probabilite`; by hand: `world/yard.js`, `world/places.js`, `world/waves.js`.
+Its road: the warm-up (a frequency, a probability by counting, a share of a whole); « Le tableur du club » (the
+maths club replaces a wheel by a spreadsheet: `bounds` ×2, `code` ×2, one launch with a block programme → 🗝 simuler,
+P1 — the word « simuler » comes only there); « Le lanceur automatique » (a machine throws a coin then wheels a
+thousand times: `point` over the seven steps, `settle` ×2, one launch → 🗝 stabiliser, P2); « Le dé mystère »
+(`expect` ×2 — the count each face is expected to take; `judge` ×2 — a die whose bars stay near, a die whose face
+leaves the band; one launch → 🗝 juger, P3); each key place followed by its lesson window, then the carnet, the
+brevet challenge (« La roue du club »), the fiche. The bank's answers are numbers only. NOT written: the class board
+for this road. Walk: `e2e/lessons/frequence-et-probabilite.tunable.mjs` (it reads the experiment, the counter and the
+bars from the page and computes every answer; a wrong answer first at each goal; nothing is played without his
+word): 1462 checks green at 1366×768.
+
+### The kind `slope` — a right triangle that leans (2026-12-05)
+
+`tunable/slope/` (`slope.js` PURE rules, `director.js`, `SlopeScene.jsx`, `slope.css`, `slope.test.js`), registered in
+`tunable/kinds.js`. The scene kind of the chapter « Trigonométrie »: ONE right triangle drawn in a real place — B the
+foot (the right angle), A the anchor on the ground, C the top. Items: `d` = AB, `h` = BC, `L` = AC, `a` = the angle BAC,
+`c` = the angle ACB. `tri(data, shown?)` builds a triangle from two data (what the figure WRITES is `shown`, the two
+data by default); `beside(T0, data, shown?)` a second triangle B, C, D that shares [BC]. Skins: `zip` (a zip-line
+between a tree and the ground), `ladder`, `mast`, `slide`. A scene is
+`{ kind: 'slope', skin, host, look, goals: [{ kind, pool, need, battery, once, intro, again, ask(n), evidence(n) }] }`.
+
+| Goal | What he does | His answer |
+|---|---|---|
+| `sides` | names the three sides for the angle marked in gold | `{ d, h, L }` = 0 hypoténuse, 1 adjacent, 2 opposé |
+| `same` | a second cable k times as long: sets its height (or its ground) so that it keeps the slope | `{ n }` |
+| `ratio` | builds cos, sin or tan as a quotient of two sides | `{ top, bottom }` |
+| `step` | chooses the tool (cos, sin, tan, Pythagore, « 90° − ») and the operation; `ops: false` asks the tool alone; `ride: true` sends Zéro down the cable on success | `{ tri?, tool, op }` |
+| `seek` | turns his ray until the quotient of the two written lengths is the line of his angle | `{ deg }` |
+| `round` | rounds what the calculator shows to the unit or to the tenth | `{ u, t }` |
+
+A wrong launch says what is wrong with HIS choice (`unlinked`, `missing`, `noangle`, `kind`, `key`, `elsewhere`,
+`value`), never the right one. `checkSlope(scene)` refuses an angle outside 12°–78°, a length of 100 or more, a
+one-launch pool of fewer than two questions, a question dealt twice, a `step` whose wanted item is already written.
+Place pictures of the park: `tunable/parts.jsx › ART` (`tyrolienne`, `deuxcables`, `echellecorde`, `descente`,
+`toboggan`, `filet`, `fichesecurite`). A `step` on an angle offers the direct key or the arc key (op 0 / op 1); the
+arc of a tangent above 1 is not clamped (fixed 2026-12-05 — only a cosine or a sine is held to 1). A display is CUT
+after six decimals (`cut(v, n)`), on the calculator, on the formula line and in his table: the screen and the host's
+sentence show the same digits. A question may say `follows: true` (2026-12-05): it WRITES on the figure what the
+question before it asked — a measure found, carried to the next step — and is dealt only after a hit; after a miss
+`nextIndex(pool, i, false)` skips it, so a measure he missed is never told (`checkSlope` refuses a pool whose first
+question follows, or that has fewer than two questions that follow nothing). More place pictures: `cordes`,
+`grandmat`, `haubans`.
+
+### Lesson U: `cosinus-sinus-tangente` (chapter « Trigonométrie », built 2026-12-05, NOT played by the owner)
+
+« Cosinus, sinus et tangente d’un angle », the first lesson of the story « Le parc dans les arbres » — a treetop
+adventure park, on foot. Compiled whole by `npm run lesson:build -- cosinus-sinus-tangente`; by hand: `world/yard.js`,
+`world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (the hypotenuse, a quotient, a cross
+product); « La première tyrolienne » (`sides` ×2 then one launch, the angle in A then in C → 🗝 cotes, P1); « Les deux
+câbles » (`same` ×2 — the long cable keeps the quotient —, `ratio` ×3, one launch → 🗝 rapports, P2; the words
+cosinus, sinus, tangente come only after the two cables); « L’échelle de corde » (`step` without operation ×3, one
+launch → 🗝 choisir, P3); « La grande descente » (`step` with `ride`: the asked length on top ×2, below ×2, one launch
+→ 🗝 longueur, P4); each key place followed by its lesson window, then the carnet, the brevet challenge, the fiche. In
+a written answer and in the bank, « which quotient » is typed as a code: 1 cosinus, 2 sinus, 3 tangente. The bank
+refuses a case whose rounding to the tenth is doubtful. Oracle: `scripts/practice-oracle/cosinus-sinus-tangente.mjs`
+(105 answers recomputed from the sheets' text). Lab: `trig-atelier` (LESSON_LAB.md). NOT written: the class board.
+Walk: `e2e/lessons/cosinus-sinus-tangente.tunable.mjs` (it reads the figure and computes every answer with its own
+trigonometry; a wrong answer first at each goal): 1550 checks green at 1366×768.
+
+### Lesson V: `calculer-un-angle` (chapter « Trigonométrie », built 2026-12-05, NOT played by the owner)
+
+« Calculer un angle », the second lesson of the story « Le parc dans les arbres »: the park builds its children's
+corner, on foot. Compiled whole by `npm run lesson:build -- calculer-un-angle`; by hand: `world/yard.js`,
+`world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (writing a quotient, naming the
+sides — both linked to lesson 1 —, rounding a decimal); « Le toboggan des petits » (skin `slide`: `seek` ×2 — two
+lengths are measured, he looks for the angle by trials, the formula line compares the quotient with the line of HIS
+angle —, then `step` on the angle ×2 — the direct key or the arc key, the word « arc » comes only there —, one launch
+→ 🗝 mesure, P1); « Le filet d’escalade » (skin `ladder`: `step` without operation ×3, the angle asked at the foot or
+at the top, one launch → 🗝 ligne, P2); « La fiche de sécurité » (`round` to the degree ×2, to the tenth of a degree
+×2, one launch → 🗝 arrondir, P3); each key place followed by its lesson window, then the carnet, the brevet
+challenge (the children's slide and its rule « 25° at most »), the fiche. The bank refuses a case whose rounding to
+the degree or to the tenth is doubtful; a level-1 family reads a table of values backwards, without a calculator.
+Oracle: `scripts/practice-oracle/calculer-un-angle.mjs` (100 answers recomputed from the sheets' text). Lab: the
+chapter's `trig-atelier` (its view « angle »). NOT written: the class board. Walk:
+`e2e/lessons/calculer-un-angle.tunable.mjs` (it reads the two lengths written on the figure, the calculator's screen,
+and computes every answer with its own trigonometry; a wrong answer first at each goal): 1352 checks green at
+1366×768. The gestures shared by the chapter's walks live in `e2e/lib/tunableSlope.mjs`.
+
+### Lesson W: `resoudre-un-triangle-rectangle` (chapter « Trigonométrie », built 2026-12-05, NOT played by the owner)
+
+« Résoudre un triangle rectangle », the third lesson of the story « Le parc dans les arbres »: the park raises its
+great mast, on foot. Compiled whole by `npm run lesson:build -- resoudre-un-triangle-rectangle`; by hand:
+`world/yard.js`, `world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (Pythagoras —
+linked to the legacy 4e lesson —, choosing a quotient, finding an angle — linked to lessons 1 and 2); « L’atelier des
+cordes » (skin `zip`: `step` without operation, FOUR tools — the three lines and Pythagoras — ×4, one launch → 🗝
+outil, P1); « Le grand mât » (skin `mast`, one triangle, five tools with « 90° − »: a wire and its angle, then two
+lengths — the whole triangle one measure at a time, each measure found written on the figure for the next step
+(`follows`), ×3 and ×3, one launch → 🗝 resoudre, P2); « Les deux haubans » (skin `mast`, two triangles: he says in
+which triangle he works; the mast's height found in ABC is then written in both and an item of BCD is asked
+(`follows`), ×4, one launch → 🗝 accoles, P3); each key place followed by its lesson window, then the carnet, the
+brevet challenge (the great mast: a wire of 25 m at 62°, the other anchor 15 m away), the fiche. In a written answer
+and in the bank, « which tool » is typed as a code: 1 cosinus, 2 sinus, 3 tangente, 4 Pythagore. The bank refuses a
+case whose rounding is doubtful AND a two-step case whose second answer would change if the first result were rounded
+(`steady`). Oracle: `scripts/practice-oracle/resoudre-un-triangle-rectangle.mjs` (100 answers recomputed from the
+sheets' text). Lab: the chapter's `trig-atelier`. NOT written: the class board. Walk:
+`e2e/lessons/resoudre-un-triangle-rectangle.tunable.mjs` (it reads the items written on each triangle and the item
+named on the formula line, and computes every answer with its own trigonometry; a wrong answer first in each place —
+and it checks that no height is written after a miss): 1302 checks green at 1366×768. The walk's fit check
+(`e2e/tunable-world.mjs`) skips the SVG KaTeX draws for a root sign: it is 400 em wide and clipped by its own span.
+
+The unit's last lesson, `vers-le-brevet-trigonometrie` (built 2026-12-05, NOT played by the owner), has NO world: it is
+the rapid revision of the unit on `features/versLeBrevet` (the chapter on one screen, three lessons' cards, two solved
+exercises — a footbridge, a chairlift and its ski run, two right triangles on one height —, a quiz of nine). Its three
+boards are its own (`manips.jsx`, classes `tg-`): the two sides a line compares, touched on the triangle (the angle
+looked at changes from one round to the next); an angle turned by 5° until its line takes the quotient of two lengths;
+the calculation of a length assembled from a line and an operation (a wrong operation is refused by the SIZE of what it
+gives: a leg longer than the hypotenuse). Walk: `e2e/vers-le-brevet.mjs --lesson=vers-le-brevet-trigonometrie
+--chapter=espace_geometrie` (for this unit it also refuses a card whose text overflows). The chapter is whole.
+
+### The kind `solid` — a volume measured by the water it pushes out (2026-12-05)
+
+`tunable/solid/` (`solid.js` PURE rules, `director.js`, `SolidScene.jsx`, `solid.css`, `solid.test.js`), registered in
+`tunable/kinds.js`. The scene kind of the lesson « Volume d’une boule et de solides assemblés »: the equipment room of a
+swimming pool, where a thing is lowered on a rope into a basin full to the brim and the water it pushes out runs into a
+graduated jar. Lengths are in DECIMETRES, so a volume in dm³ is read in litres. A piece is
+`{ s, r?, h?, a?, b?, flip?, hole? }` (`s`: `ball`, `half`, `cyl`, `cone`, `box`, `pyr`); a solid is one to three pieces
+stacked from the bottom up, a `hole` being carved out of the first. A scene is
+`{ kind: 'solid', skin, host, look, goals: [{ kind, pool, need, once, intro, again, ask(n), evidence(n) }] }`.
+
+| Goal | What he does | His answer |
+|---|---|---|
+| `dip` | chooses the radius of a ball and lowers it: the jar reads its volume, a row r, V, V ÷ r³ is kept (`need` DIFFERENT radii) | `{ r }` |
+| `law` | writes the ball's formula: the number in front of π (`COEFS`) and the power of the radius (`EXPS`); `diam`: the figure gives the diameter and he also chooses the number he raises | `{ coef, base?, exp }` |
+| `exact` | one round solid: the number k of its exact volume kπ | `{ k }` |
+| `approx` | the calculator shows kπ: he rounds it to the unit or to the tenth | `{ u, t? }` |
+| `parts` | a solid of two or three pieces: he names each | `{ p0, p1, p2? }` |
+| `total` | two pieces: added or taken away, then the volume (k of kπ, or the plain number) | `{ op, k }` |
+
+Whatever he announces is PLAYED: his volume is a mark on the jar, then the solid goes down and the water says the
+volume. After a miss the scene says only « plus » or « moins » than his mark and the jar's graduation numbers are NOT
+drawn — the right volume is never readable (`.so-grad__text`, `[data-so-read]`; the lesson's walk checks both).
+`checkSolid(spec)` throws on data the scene cannot play. Place pictures: `tunable/parts.jsx › ART` (`ballons`,
+`flotteurs`, `bouees`, `balises`). A claim of the lesson holds at most three naturals under 1000 (`numbersOf`): a longer
+answer is packed (`lawOf` in the lesson's `places.js`).
+
+### Lesson X: `volume-boule-et-assemblages` (chapter « Grandeurs composées et volumes », built 2026-12-05, NOT played by the owner)
+
+« Volume d’une boule et de solides assemblés », the first lesson of the story « Le centre aquatique » — a swimming pool
+gets ready for its opening day, on foot. Compiled whole by `npm run lesson:build -- volume-boule-et-assemblages`; by
+hand: `world/yard.js`, `world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (a cube of a
+number — linked to the legacy 4e lesson —, a solid named, the volume of a block or a cylinder — NO lesson link); « Le bac
+à ballons » (`dip` ×3 — three radii, the quotient V ÷ r³ stays —, `law` ×2, one launch with a diameter → 🗝 boule, P1);
+« La réserve des flotteurs » (`exact` ×3, `approx` ×3, one launch → 🗝 exacte, P2); « L’atelier des bouées » (`parts`
+×3, one launch → 🗝 décomposer, P3); « Le quai des balises » (`total` ×4 — a dome on a tube, a cone carved out of a
+cylinder, straight pieces —, one launch → 🗝 assemblage, P4); each key place followed by its lesson window, then the
+carnet, the brevet challenge (« La grande bouée du bassin », to the litre), the fiche. Oracle:
+`scripts/practice-oracle/volume-boule-et-assemblages.mjs` (ten families, every answer recomputed from the sheets'
+text). Lab: `volume-atelier` (LESSON_LAB.md). NOT written: the class board. Walk:
+`e2e/lessons/volume-boule-et-assemblages.tunable.mjs` (it reads the measures written on the figure and computes every
+volume itself; a wrong answer first in each place, after which it checks that no volume can be read): 1556 checks green
+at 1366×768.
+
+### The kind `rate` — a compound quantity measured, used, checked by its units (2026-12-05)
+
+`tunable/rate/` (`rate.js` PURE rules, `director.js`, `RateScene.jsx`, `rate.css`, `rate.test.js`), registered in
+`tunable/kinds.js`; it wears the shell classes of `meter` (`mt-*`) and of `solid` (`so-*`). The scene kind of the lesson
+« Vitesse, débit, masse volumique »: a room of the same swimming pool where a buoy drifts down the river channel
+(`speed`), a pump fills a tank (`flow`), a block hangs over a scale (`dens`). A unit is `[tops, bottoms]`
+(`[['L'], ['min']]` is L/min); `workOf` multiplies or divides two units and strikes what stands on both sides. A scene
+is `{ kind: 'rate', host, look, goals: [{ kind, pool, need, once, intro, again, ask(n), evidence(n) }] }`.
+
+| Goal | A question | What he does | His answer |
+|---|---|---|---|
+| `find` | `{ q, uA, uB, a, b }` — two measures | writes their quotient and chooses its unit among three (`uA/uB`, `uB/uA`, `uA·uB`) | `{ v, unit }` |
+| `use` | `{ q, uA, uB, r, known: 'A' \| 'B', val }` — the quantity and one measure | chooses × or ÷, writes the result | `{ op, v }` |
+| `check` | `{ x: { v, u }, op, y: { v, u }, opts }` — a calculation with its units | chooses the unit of its result among three or four | `{ unit }` |
+
+Whatever he announces is PLAYED. `find`: the measure runs, then a ghost shows where HIS quantity would have led —
+« plus » or « moins » than the measure. `use`: a distance, a volume or a mass he announces is planted as a mark, then
+the measure runs past it or stops short, and the measure's number is NOT written (`[data-rt-read]` absent); a duration
+he announces is played for HIS duration. An operation that does not fit is refused by its units and nothing is played.
+`check`: a hit works the units on the board as fractions (written, turned over for a division, struck out —
+`[data-rt-board]` 0 → 2); after a miss the board stays unworked. A miss never tells the right answer and deals another
+question. The words of a choice (`unit`, `op`) are dealt anew at each question (`M.order`). `checkRate(spec)` throws on
+data the scene cannot play (a quotient or an answer that is not whole, a unit offered twice, no unit or two units that
+are the result's). Place pictures: `tunable/parts.jsx › ART` (`mesures`, `ouverture`, `unites`).
+
+### Lesson Y: `grandeurs-composees` (chapter « Grandeurs composées et volumes », built 2026-12-05, NOT played by the owner)
+
+« Vitesse, débit, masse volumique », the second lesson of the story « Le centre aquatique » — the day before the pool
+opens, on foot. Compiled whole by `npm run lesson:build -- grandeurs-composees`; by hand: `world/yard.js`,
+`world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (a coefficient of proportionality and
+a compound quantity read — linked to the two legacy 4e lessons —, a duration converted — NO lesson link); « La tournée
+des mesures » (`find` ×4 — the river's current, a pump, a block of foam —, one launch → 🗝 composee, P1); « Le jour
+d’ouverture » (`use` ×2 with a duration known, `use` ×3 with a distance, a volume or a mass known, one launch →
+🗝 mesure, P2); « Le tableau des unités » (`check` ×4, one launch → 🗝 unites, P3); each key place followed by its lesson
+window, then the carnet, the brevet challenge (« Le remplissage du grand bassin »: a flow from a meter, the volume of a
+box and its filling time, a calculation refused by its units, a mass), the fiche. Every answer is a whole number (the
+units g/L, kg/L, m³/h, m/min are chosen for it). Oracle: `scripts/practice-oracle/grandeurs-composees.mjs` (ten
+families; it reads every measure WITH its unit and works the units of a calculation with its own algebra). Lab:
+`rate-atelier` (LESSON_LAB.md). NOT written: the class board. Walk: `e2e/lessons/grandeurs-composees.tunable.mjs` (it
+reads the question's measures and the words on the buttons and computes every answer itself; in each place wrong
+answers first — a wrong number, a unit turned over, the other operation —, after which it checks that the right answer
+is nowhere on the screen): 1376 checks green at 1366×768.
+
+### The kind `convert` — a quantity said in another unit (2026-12-05)
+
+`tunable/convert/` (`convert.js` PURE rules, `ConvertScene.jsx`, `convert.css`, `convert.test.js`), registered in
+`tunable/kinds.js`; its director is `rate`'s (`rate/director.js`, which now takes the kind's rules module as its last
+argument — `director(S, ctx, bump, R)`). The scene kind of the lesson « Convertir des vitesses, des débits et des
+volumes »: a room of the same swimming pool with a board and, for a rate, two lanes (what passes during the old
+duration, what passes during the new one), for an area or a volume a square or a cube cut in the small unit. A scene is
+`{ kind: 'convert', host, look, goals: [{ kind, pool, need, once, intro, again, ask(n), evidence(n) }] }`.
+
+| Goal | A question | What he does | His answer |
+|---|---|---|---|
+| `chain` | `{ q: 'speed' \| 'flow', v, from: [uA, uB], to: [uA2, uB2] }` | says what the upper measure becomes (× k, ÷ k, a decoy), counts the old duration in the new one (60, 100 or 3 600), writes the result | `{ size, time, v }` |
+| `power` | `{ dim, big, small, v, dir: 'down' \| 'up', litre? }` | chooses × or ÷, writes the exponent of 10 | `{ op, n }` |
+
+Whatever he sets is PLAYED on the lanes or on the shape, and the board writes HIS calculation. When his steps hold but
+his result does not, the board is written BARE (`linesOf(G, n, his, true)`): the calculations are written, not worked,
+and closed by « ≠ » — a miss never puts the right number on the screen. A miss says only more or less and deals another
+question; the words of a choice are dealt anew at each question (`ordersOf`). `checkConvert(spec)` throws on data the
+scene cannot play (a result that is not a whole number from 1 to 999, a unit it does not know). The gem stands 300 px
+past the room's centre, so that Zéro walks on after the last question.
+
+### Lesson Z: `conversions-grandeurs-composees` (chapter « Grandeurs composées et volumes », built 2026-12-05, NOT played by the owner)
+
+« Convertir des vitesses, des débits et des volumes », the third lesson of the story « Le centre aquatique » — the
+opening day, on foot. Compiled whole by `npm run lesson:build -- conversions-grandeurs-composees`; by hand:
+`world/yard.js`, `world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (the powers of ten —
+linked to the legacy 4e lesson `puissances-4e`, asked FIRST because the warm-up's walk wants a link on its first
+question —, a duration and a length converted — NO lesson link); « Le radar du toboggan » (`chain` on speeds: km/h to
+m/s, m/s to km/h, one launch → 🗝 vitesse, P1); « La salle des pompes » (`chain` on flows: the duration alone, then the
+volume and the duration, one launch → 🗝 debit, P2); « Le carrelage et la cuve » (`power`: an area, a volume, the litre,
+one launch → 🗝 puissance, P3); each key place followed by its lesson window, then the carnet, the brevet challenge
+(« Le jour d’ouverture »: the slide's speed from a length and a time, then in km/h; a tank's flow in L/min and in L/s;
+two exponents; the number of tiles of a floor), the fiche. Every answer is a whole number under 1 000 (the evidence
+claims hold three naturals at most). Oracle: `scripts/practice-oracle/conversions-grandeurs-composees.mjs` (ten
+families; it reads every measure WITH its unit and the unit a question asks for, and converts with its own tables).
+Lab: `convert-atelier` (LESSON_LAB.md). NOT written: the class board; the three rooms share one decor. Walk:
+`e2e/lessons/conversions-grandeurs-composees.tunable.mjs` (it computes every answer itself; wrong answers first in
+each place, after which it checks « ≠ » on the board and that the right answer is nowhere on the screen): 1583 checks
+green at 1366×768.
+
+The unit's last lesson, `vers-le-brevet-grandeurs-et-volumes` (built 2026-12-05, NOT played by the owner), has NO
+world: it is the rapid revision of the unit on `features/versLeBrevet` (the chapter on one screen, three lessons' cards,
+two solved exercises — a rain tank made of a cylinder under a half-ball, emptied by a tap; a train, its speed in km/h
+and in m/s, a tunnel —, a quiz of nine). Its three boards are its own (`manips.jsx`, classes `gv-`): the volume of a
+ball assembled from HIS radius and HIS power (his radius is drawn: it sticks out of the ball or stops short of its
+edge; a square is refused as an area); a calculation with two measures, × or ÷ and their order, judged by the unit it
+gives (`unitOf` works the units as fractions; the result stays « ? » until the unit is the one asked); a rate said in
+another unit, the upper measure and the duration each set among three values (a kilometre of 100 m, an hour of 60 s
+are refused as such). Thousands in its plain texts are set apart by U+00A0: the revision's display font draws no
+U+202F. Walk: `e2e/vers-le-brevet.mjs --lesson=vers-le-brevet-grandeurs-et-volumes --chapter=grandeurs_mesures` (as
+for « Trigonométrie », it refuses a card whose text overflows). The chapter is whole.
+
+### « Le labo de sciences » — the chapter « Puissances et racine carrée » rebuilt as a story (2026-12-05, NOT played by the owner, NOT committed)
+
+The owner asked to rebuild the chapter « like the notion de fonction, horizontally, with the world of experiments ».
+Its three world lessons left the vertical climb of « Le Grand Zoom » for this frame; the climb stays playable at
+`?monde=zoom` (`flat.keep: { zoom: 'grand-zoom' }`). One story, on foot (`travel: 'walk'`): the collège's science
+club prepares its open day; the host is « Inès, du club sciences ». The three kinds below share the lab's backdrop
+(bleed `lab`, `.tw-app[data-tw-bleed='lab']` in `lens.css`, classes `ln-…`) and the director of `rate`
+(`rate/director.js`, their rules passed as `R`). « Vers le brevet » of the chapter is untouched.
+
+#### The kind `lens` — the optics bench (`tunable/lens/`)
+
+Lenses « × a » and « ÷ a » between a lamp and a screen; a pair leaves the bench without changing anything. Goals:
+`pairs` `{ a, m, n }` (handles `k`, `side`: how many lenses remain and which sort — never a negative exponent here, the
+next place names it), `under` `{ a, m, n }` (`k`, `d`: a⁻ᵏ = 1/d), `unfold` `{ a, m, n, quot? }` (`up`, `down`, `k`,
+`side`: the lenses of a written order, then what remains), `count` `{ a, m, n, op: prod | quot | pow }` (boxes; the
+exponents counted). Judged in the order `up, down, side, k, d`. `checkLens` refuses bad data and a denominator over 999
+on a goal with `evidence` (a claim holds naturals under 1 000). Data attributes `data-ln-*`.
+
+#### The kind `sci` — the lab's board and a ruler of powers of ten (`tunable/sci/`)
+
+A measure or a calculation on the board; he chooses the number in front among three (the same digits, the comma at
+three places — held in THOUSANDTHS so that a tenth stays whole), the sign of the exponent and its value; HIS writing is
+unfolded line after line and a pin lands on the ruler where HIS number is. Goals: `write` `{ a, e, unit, name, text }`,
+`calc` `{ a, m, b, n, op }`, `times` `{ a, m, b, n, text }` (first the operation, `op`: 0 a quotient, 1 a difference,
+2 a product). `why`: `op`, `value`, `form` (the same number, not ONE digit in front). After a miss the formula line
+never holds a false equality: HIS operation alone, or HIS number « ≠ » the board's. `checkSci` sets `S.rail`, the
+ruler's range. Data attributes `data-sn-*`.
+
+#### The kind `root` — the club's workshop: a length known by its square (`tunable/root/`)
+
+On the wall the plan (a square panel of known area, or a mast and its guy-wire, with the right angle) and the lines of
+the calculation, written with HIS numbers; on the table a ruler of whole numbers that ZOOMS on a launch (tenths or
+hundredths around the root) and a calculator. Goals: `frame` `{ area }` (`lo`: the side between `lo` and `lo + 1`; his
+two squares are drawn around the panel), `side` `{ area }` (`u`, `d`: to the tenth, the calculator shows √area),
+`hyp` `{ dx, dy }` (`q` the square of the length, then `u`, `d`; the calculator shows the root of HIS square), `order`
+`{ area | dx, dy, ask, want }` (`mode`: 0 exact, 1 unit, 2 tenth, 3 hundredth — the decimals follow the form —, then
+the number). Every root is computed in whole numbers (`isqrt`, `flooredOf`, `roundedOf`): no float decides a rounding.
+`why`: `frame`, `square` (the lengths added, or their sum squared, are named), `mode` (the order's own words are
+quoted), `value` (with `cut` when he cut the display instead of rounding). The − and + buttons repeat while held.
+`checkRoot` refuses a root ≥ 12, a perfect square to frame or to approach, an order without its words. Data attributes
+`data-rc-*`.
+
+#### The three lessons
+
+- `puissances-d-exposant-negatif` — the warm-up, « Le banc d’optique » (`pairs`), « L’image plus petite » (`under`),
+  « La commande » (`unfold`), « Les boîtes de lentilles » (`count`), each followed by its lesson window, then the
+  carnet, the brevet, the fiche. Walk: `e2e/lessons/puissances-d-exposant-negatif.tunable.mjs`, 1272 checks green at
+  1366×768.
+- `notation-scientifique-en-probleme` — the warm-up (with one skill more: the rules on powers of ten, linked to lesson
+  1), « Le mur des mesures » (`write`), « Le tableau de calcul » (`calc`), « Combien de fois ? » (`times`), then the
+  carnet, the brevet, the fiche. Walk: `e2e/lessons/notation-scientifique-en-probleme.tunable.mjs`, 1152 checks green.
+- `racine-carree-en-probleme` — the warm-up (with one skill more: Pythagoras, linked to the 4e lesson
+  `pythagore-4e`), « Le panneau carré » (`frame`, then `side`), « Le hauban » (`hyp`), « La commande » (`order`), then
+  the carnet, the brevet, the fiche. Walk: `e2e/lessons/racine-carree-en-probleme.tunable.mjs`, 1191 checks green.
+
+Each lesson's `world/places.js` is written by hand and `world/places.test.js` recomputes every answer by hand and
+checks that every first-try one launch is a claim the server can verify. NOT done: a lab atelier for these kinds, the
+class boards, the DZ port.
+
+## Ligne Express — the flat world `ligne-express` (2026-12-06, rounds 2 and 3 the same day; the owner's eight decisions 2026-12-07; the map, the voice's guard and the game feel of round 6 the same day; NOT played by the owner since, NOT committed)
+
+The owner's brief (2026-12-06): « without limiting yourself with the documentation or the game it is built on, build the
+ultimate best real-world GAME in 2D to live, practise, see and manipulate numbers, for generation Z and alpha … the
+student must be tested on what he needs to know before starting the lesson … you are totally free ». His lesson:
+`fonction-lineaire`. Its own engine, plugged into the slab yard's shell like every flat world (`SlabYard` with
+`mount = mountExpress`, save slot `ligne-express`). The hike it played before (« Lesson F ») stays at `?monde=randonnee`
+(`keep: { randonnee: 'tunable-world' }` — `Tunable.jsx` never re-opens itself), and the training space's levels open there.
+
+**One evening of deliveries on an electric cargo bike, always riding to the right** (`rules.js › SEGMENTS`). Round 2
+(owner, 2026-12-06, after looking at round 1): Zéro's card hid a button; the game must fill the screen's width, with a
+full-screen mode; the runs faster on → when he knows, slower on ← down to their own pace, more attractive; the lesson's
+title in the top bar; the windows that structure the lesson richer and open at any moment from the top right; more
+freedom to try cases and move the cards aside; « a game to teach real students who have exams too ». Round 3 (owner,
+2026-12-06): the end card's content overflowed; the check-up and the final test must test KNOWLEDGE, not the speed of
+the answer — unlimited time, no speed control; the check-up starts with easy questions, to motivate; fun « like a
+platform game »: obstacles to jump, enemies to stomp.
+
+| Segment | Free play first | Then the test (the verdict on a miss never gives the right answer) | Brevet copy |
+|---|---|---|---|
+| `check` — the check-up | — | a TEST RUN (below) of eight questions, the easy ones first (an abscissa read, one notebook's price, f(5) for f(x) = 2x), then a step up, the hardest last (a coefficient, a taxi that is not proportional); the report links each missed topic to its lesson | — |
+| `borne` (🗝 lineaire, module 1) | a PIT STOP (rebuilt 2026-12-07, « The station » below): ONE charger, A, 4 %/min (owner, 2026-12-06: three chargers beside the battery were « a bad idea, keep only one »); teammates ride in for a charged pack and say what they need; he drags the plug into a pack of 100 cells — a column of four lights up each minute — and pulls it out when he likes; each charge prints a ticket (minutes, % gained, « gagné ÷ x ») on a line; goals: three durations, one of 10 min or more, the full pack as a bonus | the formula of the charger's screen tested on HIS tickets (f(x) = 4x + 4 refused by his own tickets); a typed prediction — the pack charges to HIS % | f(x) = 4x is linear, f(x) computed |
+| `gps` (🗝 droite, 2) | speeds 4, 6, 8 m/s and a ride in traffic (`rideDots`), a dot every 15 s in the ride's colour; a ruler whose two ends he drags — on a steady ride it fits every dot and, stretched, meets the origin; never in traffic; goals: the ruler on two steady rides, one ride in traffic | the typed ordinate of the point of abscissa x on d(x) = 6x: HIS point and the line from the origin through it | the line passes through the origin, the point (x ; 6x) |
+| `convoi` (🗝 coefficient, 3) | a RELAY with the team (owner, 2026-12-07, decision 8: teammates, not rivals; the race mechanic stays) — the first teammate: he drags the round end of his own line (or types a) and rides as often as he likes | two relays, a typed, no line to drag; the first typed try counts; where he is at her checkpoint, « le colis ne passe pas » | a = d ÷ t, d(x) = ax, the check |
+| `crepe` (🗝 modeliser, 4) | the scale is his: ± a ladle, empty the bowl, take it off or put it back, TARE at any moment (`scaleShows`); a notebook and a live graph follow, a new set-up starts a new series | proportional? (no: the bowl); then HE sets the scale so 0 ladle shows 0 g (`scaleIsProportional` — a TARE with flour inside shows 0 and is still not, he is told why); m(x) = 40x typed; HIS number of ladles for Lou's order, poured | « Soit x… », 40x = need, the sentence |
+| `depot` — « Le dépôt » 🏭, the crossroads (the plan of 2026-12-07) | one function under four faces: he sets his line or types his coefficient | six parcels sorted, linear or not, each with its sign; a teammate's copy corrected | — (nothing new is taught) |
+| `rush` — « La dernière tournée » 🏁, the final test | — | THREE PARTS since the plan of 2026-12-07 (« The lesson's structure », below): a TEST RUN of five of the lesson's questions at the brevet's format (`world/waves.js`; eight before), then the sort, then the opening problem written; a multiplier ×1–×4 that grows one step every two right answers and NEVER comes down, a « Rebond » +50 for a right answer just after a miss (`rushGain`, decision 6); never on speed | — |
+
+**The frame** is 768 px tall and as wide as the window's shape, never under 1366 (`fit()`): it fills the width; the
+⛶ button puts it in full screen. A place is a 960 × 768 scene centred left of a 380 px side column (`places/shell.js`):
+the goals of the free play, the controls (`dock`), then Zéro's card docked under them (`data-lx-say-slot`) — it never
+covers a control (the walk checks it on every place). The scene's panels (ticket, GPS phone, rival's board, notebook,
+brevet copy) move by their grip ⠿. The top bar: the Smarter Academy mark (`/brand/mark-color.svg`, owner 2026-12-06) and the
+lesson's title, the route (icons, the step here named), ⚡, « 📘 Fiche », ⛶, 🔊, 🎵, ✕ (a pause, below).
+
+**The speed** (owner, 2026-12-06): on a ride between two places → / D or ▶ goes one step up (×1 ×1,5 ×2 ×2,5 ×3),
+← / Q or ◀ one step down, never under the ride's own pace; a dial, streaks and sparks show it; a cone takes it down; it
+shortens the trip (a progress bar). A ride is 7 000 px long — about 23 s at its own pace (owner, 2026-12-06: « double
+and a bit » the first rides' 3 000). NEVER in a test: the dial is hidden and → / ← move Zéro instead (round 3).
+
+**A test run** (`engine.js › parcelRun`, round 3 — the check-up and the last round): Zéro rides on the ground; for each
+question, first a short stretch of road — one obstacle for the first questions, up to three later (`stretchOf`): cones
+to jump, « grignoteurs » (little battery-eating bots, our own) to jump over or stomp (+1 ⚡), a ⚡ in the air; a bump costs
+NOTHING (decision 6, 2026-12-07; it cost one ⚡ before) — the fun never grades. « Tests sans obstacles » in the pause:
+the ⚡ in the air only. Then three answer parcels on balloons, A B C (shuffled, `[data-lx-parcel]`), fly in from the
+right and TRAVEL WITH HIM (owner, 2026-12-07: « the robot must be walking and the correct answers must move too with
+him until he chose the correct answer »): the road never stops (phase `choose`, the road at `CRUISE` = 170 px/s), each
+parcel eases to its place then sways beside him (`carry`: the CSS `translate`, set each frame) for as long as he needs;
+he rides under one (← →) and jumps (Space, ↑, a tap) to catch it, or clicks it (Zéro rides there and jumps), or presses
+1 2 3; a parcel still flying in cannot be caught. No clock anywhere. A right parcel turns green and the run goes on; a
+wrong one turns red — HIS parcel only, the right one is never shown —, loses its balloon and falls behind on the road
+(`is-dropped`), Zéro's card says why, and the two others keep travelling: he chooses again until he catches the right
+one (no « Continuer »). `onAnswer(i, ok, gate, tries)`: only `tries === 1` is scored — the check-up's report, the
+« Rebond », the last round's points and multiplier; a later try only says why, or « Trouvé ! ». During a test Zéro's
+card sits top left, clear of the parcels.
+
+**The brevet copy** (`engine.js › brevetCopy`, content `brevet(…)` with fresh numbers): the place's situation as an exam
+question and its model answer with holes — a number typed (`[[v]]`), a word picked (`[[right|wrong|…]]`, shuffled).
+« Vérifier ma copie » marks each hole; a wrong one turns red and keeps HIS value; all right, the window opens.
+
+**The fiche — the lesson's windows** (`fiche.js`): a window opens after its place (« J’ai compris ▶ »), then lives in
+« 📘 Fiche » (top right, any moment; the game pauses), the others locked until lived. Each: the idea, the formula, the
+method in steps, the trap, « Au brevet » — a question whose model copy shows only when he asks — and a live lab where he
+changes the numbers (`lab.kind`: `machine` — a, « + 4 » or not, x, the table and its quotient; `line` — a and x on a
+graph; `ratio` — f(x) ÷ x against the wrong ways; `situations` — four situations, proportional or not). The end card (960
+px, round 3) shows the stars, the score, the four windows as four equal cards — icon, title, the window's `short`
+formula — that reopen them, then « Refaire la tournée », the lesson's brevet training (`X.training`) and « Terminer ».
+
+**The owner's eight decisions** (2026-12-07: « apply 1 to 8 with the best recommendations » — the council's
+recommendations of `docs/reports/ligne-express-council-plan.md`, all taken):
+1. *Calculations on the rides.* Each ride stops at a red light at a third and two thirds of the way, two at most
+   (`express.rideCalcs[place]`, `[op, a, list]` → a × n or n ÷ a, `rules.js › calcOf`): one bare calculation, typed,
+   from the lesson's own computations (4x before the station, 6x and a quotient before the GPS, d ÷ t before the convoy,
+   40x and need ÷ 40 before the crêperie and the last round). A wrong result is told by HIS number (`calcVerdict`); after
+   two misses another calculation of the same kind comes — never the right result. The ride's clock stops meanwhile.
+2. *His bike.* No shop: on the title card, one free choice of colour (five) and helmet (three — `art.js › BIKE_COLORS`,
+   `HELMETS`), repainted live on the bike behind the card and in the GPS and the convoy; kept in the save (`look`).
+3. *Music.* Since 2026-12-07 (owner: « the music default would be running from the beginning to the end with the
+   ability to turn it off; when the student is in a mission stage like La borne, the music sound level goes down »): on
+   by default, the WHOLE evening — title card, check-up, rides, places, last round, end —; its own 🎵 (`music` in the
+   save); three levels (`music.level`): full on the road and in the tests, DOWN in the four mission places
+   (`music.place`), lower still under the fiche and the brevet copies (`music.duck`). It starts at his first gesture
+   (the browser's rule; a click that opened the lesson counts). It was in the places only before. 🎵 (or 🔊) off FADES
+   the loop, never stops it, so 🎵 on brings the same loop back up (owner, 2026-12-07: « when i turn the music off …
+   if then i turn it on it does not work » — `music.start()` returned early while the loop existed). Under Zéro's
+   voice it is held lower still (`music.talking`, see « Voice »). Since 2026-12-07 (owner: « integrate real sounds effect into the lesson and a real
+   music ») it is a RECORDED lo-fi loop, no longer a pad made in code — see « Sounds » below.
+
+**Sounds** (2026-12-07). Real recordings, all CC0 1.0, found through Openverse on Freesound, each licence checked on its
+Freesound page: `apps/web/public/sounds/ligne-express/` and its `CREDITS.md` (file, use, original, author, source). Twelve
+effects — a button, a ⚡, a right answer, a success, a wrong answer, a bump, a whoosh, a jump, a stomp, the bike's bell
+when a ride starts, the crêpe batter poured, the fiche's page — trimmed, faded, peak-normalised, mono 64 kb/s. The right
+answer (`good`) and the success (`great`) are a KALIMBA since 2026-12-07 (owner, on the gameshow ping: « so bad … use
+more beautiful one »): one real CC0 kalimba note, re-pitched and laid out as a rising major chord (sol → do; do mi sol
+do, then the chord), three soft echoes — a real instrument whose harmony is certain; a perfect copy plays the short one,
+so the window that follows never repeats the big one. Not heard by him yet. The music is the
+OWNER'S OWN track « Quiet Study Groove » (BeaconLaurel53; his « use this music background : Quiet Study Groove.wav »,
+2026-12-07 — it replaced a CC0 lo-fi loop the same day): 2 min 44 s, its end silence cut, faded in and out so the loop
+never clicks, 96 kb/s, 1.97 MB, looped by WebAudio; the music's gains (`music.level`) are set for its −16.6 LUFS. `engine.js › RECORDED` holds each
+effect's gain and speed jitter; the files are fetched once per page when the first sound plays (never in the entry
+bundle) and decoded; until a file is ready, or if it never loads, its old synthesised tone answers. The meters (`tick`,
+`charge`) and the lane / speed cues stay synthesised: they follow a number.
+
+**Voice** (2026-12-07; owner: « use [my Google AI Studio key] to generate speech for the lesson … stop, repeat speech,
+when it runs automatically … the music background becomes very low when the speech starts »). The voice: Google Cloud
+Text-to-Speech, `fr-FR-Chirp3-HD-Puck` (`model: 'cloud-tts'`, owner, 2026-12-07: « use Puck from google text to
+speech », chosen by ear on a page of samples beside Piper siwis, Kokoro and four other Chirp 3 HD voices), with a Cloud
+key of its own, `GOOGLE_TTS_API_KEY` in `~/.env`, restricted to that API; Chirp 3 HD is free for the first million
+characters a month (the lesson is 15 588). Before it the same day: Gemini's Puck (stopped by its daily quota at 47
+lines), then Piper's `fr_FR-siwis-medium` (owner: « the speech sounds a robot »). Zéro SPEAKS. The lines are the lesson's: `world/voice.js › voiceOf(X)` → `{ model, voice,
+style, dir, lines: { id: { say, screen? } } }`, attached as `EXPRESS.voice` — `say` is what is spoken (the maths as it is
+read aloud, no « … », no symbol), `screen` the EXACT text Zéro's card shows. 500 lines — 350 of them the last round's (below) —: every fixed sentence of the
+check-up, the rides, the four places, the copies, the last round and the end; the check-up's eight questions and the
+sixteen reasons of its wrong parcels; one line per number the lesson DRAWS (`borne-test-<x>`, `gps-line-<speed>`,
+`convoy-first-<name>`, `crepe-test-<need>` …); the four windows' idea, method, trap and brevet answer (`win-<key>-<part>`).
+A sentence built from HIS answers has no line and stays text (`voice.misses` in `__lx`). The mp3 are made OFFLINE by
+`node scripts/voice/generate-voice.mjs --script <lesson>/world/express.js --out
+apps/web/public/sounds/ligne-express/voice/<dir> [--jobs 4] [--only id,…]` — `model: 'piper'`: Piper installed in
+`~/.local/share/piper` (`speakPiper` says how), no key, no quota; `model: 'cloud-tts'`: Google Cloud
+(`speakCloud`), made then heard like Piper's; any other model is a Gemini speech model, its key read
+from `GEMINI_API_KEY` in the environment or `~/.env` (never written, logged or shipped), 100 requests a day: mono 48 kb/s, silences
+trimmed, peak −3 dB; « the ear » transcribes each clip and compares it with `say` (`judge`: numbers set aside, € and %
+spelled out; recall ≥ 0.9, length ≤ ×1.25) — with Piper it is LOCAL, Whisper through faster-whisper
+(`scripts/voice/ear.py`, run once over the whole batch, no key; Google's prepaid credits on the owner's key ran out on
+2026-12-07): a quick ear (`small`) first, then a finer one (`large-v3`, `--ear2`) over what the quick one refused only;
+the comparison folds French homophone endings (`fold`: trouvé / trouvez, « fois » / « x », « km »…), splits glued
+digits and letters (« 4x ») and allows one word of slack in the length; what the voice says wrong is respelled for it
+alone in the script's `pronounce` list, the ear still comparing with `say` (empty for Cloud Puck; Piper needed « deux
+ix », « Kènndji », « borne ha », « Essaye »). With Cloud Puck on 2026-12-07, 149 of 150 lines were heard right;
+`gps-play` is refused because the ear hears « deux bouts ronds » as « deux bourrons ». With a Gemini model it is `gemini-3.8-flash` and a refused clip is made again, three tries; `manifest.json` keeps a hash per line,
+so only a changed line is made again (its `ENCODER` version too). NO style direction: every one tried was read aloud by
+the voice. The model answers with a whole WAV whose `data` chunk is followed by a 7.7 KB `C2PA` chunk (the provenance
+label of AI-made media); read as bare samples it played as a 0.16 s burst at the end of every clip (owner, 2026-12-07:
+« at the end of each speech there is a noise »): a WAV is now read as a WAV (encoder 2, every clip made again), and
+`tailNoise` refuses a clip that ends on a short loud burst after a true silence. The SynthID watermark stays in the
+sound; the C2PA label is not carried into the mp3 — `CREDITS.md` says the voice is AI-made. In the engine
+(`engine.js › voice`): a card whose text is a line's `screen` plays it by itself (`say(text, mood, { voice, queue, mute
+})`), a text with no line stops the voice, the same sentence again while he says it does not restart it; the check-up
+reads « hello » then its introduction; each question is read when its three parcels fly in — NOT when its bar appears
+over the obstacles (owner, 2026-12-07: « speech starts talking before the question appears ») —, after « Bonne réponse ! »
+if he is still saying it (`queue`), the first time followed by how to catch a parcel; an automatic reading starts 0.45 s
+after its card (`LEAD`: cards and the question bar fade in over 0.3 s), ▶ and 🔁 at once; a line whose clip is missing
+is forgotten (no ⏸ / 🔁 for it); the last round's card is read; a window reads its idea when it shows and has a ▶ on its idea, method and trap —
+the brevet ▶ waits INSIDE the hidden model copy (its reading says the answer: he tries first) —; closing the window stops
+its reading and gives his card its own line back (`cardSeq`: 🔁 never replays a closed window). A window's ▶ is ⏸
+while its block is read (▶ again goes on where it paused, `press`), and when a block's reading ends by itself the NEXT
+visible ▶ glows (`is-next`; owner, 2026-12-07: « highlight the second button … so the student will know it is
+playable »). THE WORDS LIGHT UP one by one as he says them, everywhere in the lesson (owner, same day): the element
+that shows a line carries `data-lx-read="<id>"` (his card for the lines whose `screen` is its text, the question on top,
+each window block); its words are wrapped once in `.lx-w` (a formula is one piece, its `.katex`); `timings.json`, made
+offline by the generator's local ear (`EAR_WORDS=1`, Whisper word times matched to `say`, `timesOf`), gives each word
+of `say` its [start, end]; the shown words are matched in order to the said ones and a piece shown otherwise (a
+formula, « 15 » said « quinze ») takes the time of the words said between its matched neighbours (`follow`);
+`.lx-w.is-now` is the word being said, it stays where he paused. Zéro's card carries ⏸ / ▶ (pause, resume where he stopped) and 🔁 (from the start), mouse only (they never
+take the keyboard's focus: Space jumps); 🗣 in the top bar turns the voice off (`voice` in the save, on by default), 🔊
+off silences it too. While he speaks the music drops to 0.05 (`music.talking`), and comes back 0.6 s after he stops.
+Clips are fetched when first said (never in the entry bundle), before his first gesture a line waits (`blocked`) and plays
+at it. **The last round is read** (owner, 2026-12-07: « the questions of la dernière tournée are not being read »): its
+questions are dealt with fresh numbers, so `world/voice.js › rushLines` records a line for EVERY text the round can show
+— each question, each reason of a wrong parcel (350 lines: `rush-<kind>-<numbers>`, `rush-<kind>-why<k>-<numbers>`, one
+per distinct screen text). `world/waves.js` is their single source: `RANGES` (the numbers each kind draws), `TEXTS`,
+`allNumbers(kind)`, `shownOf(kind, numbers)`; the generators are built from the same table (`waveOf`), so a question
+dealt and its line can never differ. The round passes the question's line to the test run (`voice: BY_SCREEN.get(w.q)`).
+A lesson whose final test draws numbers must do the same. Not voiced: the brevet copies' statements (owner's choice: later).
+4. *The pause.* ✕ opens it (it quit at once before): « Reprendre », « Tests sans obstacles » (off by default, kept in the
+   save as `noFoes`), « Quitter la leçon ».
+5. *The fiche and the evidence.* The fiche stays open at any moment; an answer given after he opened it on that question
+   (`fresh()` marks a new question) is « aidée »: kept in the save (`aided`), never sent as evidence, and one kind word
+   in a toast, once in the evening.
+6. *The score only goes up.* No combo reset (the multiplier above), « Rebond » after a miss (also in the check-up,
+   +2 ⚡), a bump costs nothing, at least one star for a finished evening (`rushStars`).
+7. *A longer evening* (the depot ride, tracing, a second item per place, about 6–8 minutes) — accepted; those items are
+   Phase 1 / 2 of the plan, not built yet.
+8. *The relay* (the convoy row above).
+
+**The station** (`places/borne.js`, rebuilt 2026-12-07; owner, on a screenshot of the first station — a schematic
+battery, Zéro standing idle, a « Maintiens pour charger » button in the side column: « i did not like this one … when i
+said you are totally free i mean you could change everything »; NOT played by him since). Under the station's canopy, at
+sunset: the charger, a bench with a PACK OF 100 CELLS (25 columns of 4, one cell a percent, a ruler of minutes under
+it), Zéro beside the charger, a line where the tickets hang. ONE gesture, on the object: he drags the plug into the
+pack's socket (a click on the plug or Space do the same; a chip and a dotted path show it the first time) — one minute
+is 0,4 s of play and lights ONE COLUMN of four cells, a « +4 % » rises from it: x minutes are x columns of 4, the pack
+IS 4 × x — and pulls it out when he wants (at 100 % it comes out by itself). The charger prints a ticket (« 7 min ·
++28 % · 28 ÷ 7 = 4 ») that flies to the line (six at most, a duration once). The free play's goals are said by PEOPLE
+(`rules.js › stationWish`, `wishMet`, tested): the convoy's teammates ride in one after the other with an empty pack —
+a first charge, then 10 minutes or more, then a duration not tried yet until he has three, then the full pack, then for
+as long as he likes an EXACT percentage flagged on the pack (he stops the charge on the flag). A wish that is met is a
+« merci » and +2 ⚡; one that is not met is never a failure: its ticket is printed all the same and the next client asks
+again. The client leaves with the pack, the next one lays his own on the bench (no pack, no charge). The side column
+keeps the three goals and « J’ai fini mes essais ▶ », shown once he has three durations and a long one. The formula
+step shows on each ticket what the chosen formula says for it (« f(7) = 11 ✗ »), on the charger's screen the formula;
+the prediction's client is « une livreuse » who rides in, and the pack charges to HIS percentage while the clock says
+when. `__lx.station()` gives the walk the minutes, the wish, whether a pack is on the bench. Five of the station's voice
+lines were re-worded for it (`borne-play`, `borne-short`, `borne-more`, `borne-formula`, `borne-formula-ok`) and made
+again with the same voice (514 characters sent, free).
+
+**The lesson's structure — the plan of 2026-12-07** (`docs/reports/ligne-express-lesson-structure-plan.html`; owner:
+« execute the plan and push yourself to the limit » — taken as his go on its six recommendations, which he did not name
+one by one). Built step by step; what is NOT in this paragraph is `Planned`.
+- **What he knows** (`learning.js`, pure, `learning.test.js`; saved under `learn`): for each key of the lesson the FORMS
+  he succeeded in at his first try (`choose`, `predict`, `reverse`, `read`, `decide`, `explain`, `write`) and a level that only
+  climbs — à découvrir, découvert (he lived the place), réussi (two different forms), solide (an outing on a later day);
+  the MISTAKE FAMILIES of the lesson (`express.js › families`: additive, count, inverse, undo, grows, swap, origin),
+  each with how often it was met and repaired; the evening's day and its outings (J+1, J+3, J+7, J+21); his two
+  answers to the opening question (`opening`, `closing`). A place talks to it through `ctx.learn`: `seen(key)`, `ok(key, form)`,
+  `miss(family, numbers)`.
+- **The diagnosis: a mistake becomes a repair.** A wrong typed answer is given a family by `rules.js › familyOf` (the
+  ways one goes wrong: a + x, a·x ± a, an inverted quotient, a product not undone); a wrong CHOICE names its own
+  (`family` on the choice). The first of a family gets its reason, as before. The SECOND since the last repair opens
+  « L’atelier express » (`repairs.js`, over the evening like a window, once Zéro has finished his sentence): he slides
+  over a small pack minute after minute — a column of `a` cells each, the sum « 4 + 4 + 4 + 4 = 16 » and the product
+  « 4 minutes : 4 × 4 = 16 » write themselves —, then ONE question on HIS numbers between two WRITINGS (« 4 × 18 » or
+  « 4 + 18 »), never between two results. A wrong writing is refused and stays wrong; the right one closes the card, the
+  family's count starts again, the badge « Réparation ». Built for `additive` and `count`; the five other families keep
+  their reason only (`Planned`: their gestures).
+- **The places' kit** (`places/shell.js`): `P.reasons(list, id, onRight, nums)` — a choice between reasons dealt anew,
+  a wrong one refused with what is wrong with IT (`why`), kept wrong on the screen, its `family` counted — and
+  `P.estimate(text, [[id, label], [id, label]], data, pick)` — two answers by eye, judged later by the world. The four
+  places use them; each place gives the walk `__lx.station()` (its phase and the numbers it drew).
+- **The GPS in five beats** (`places/gps.js`): VIVRE the rides and the ruler · DIRE what his steady rides have in
+  common (« alignés ET par l’origine »; « ils montent » is refused by his own ride in traffic) · PRÉVOIR an estimate
+  against a dotted line at 480 m, the ordinate typed, « pourquoi cette ordonnée ? » · VARIER (1) the reverse question:
+  a client's distance drawn across the board, he types the ABSCISSA, his point is placed on the line (too high, too
+  low, or delivered — « antécédent »); (2) the trap: a teammate at the same speed with 120 m of head start — the world
+  drops his eight dots, HE lays the ruler on them, the line meets the axis at (0 ; 120), then « linéaire ou pas ? »;
+  (3) a teammate's point with abscissa and ordinate swapped — he says it, then DRAGS the point to its place (it snaps
+  to 5 s and 30 m; the arrows move it too) · ÉCRIRE the copy.
+- **The convoy in five beats** (`places/convoy.js`; ONE test relay now, not two): VIVRE the practice relay · DIRE how
+  he found his speed (d ÷ t; t ÷ d and d − t refused with where they would have left him) · PRÉVOIR the typed relay,
+  then « que veut dire ce nombre ? » — the distance of ONE second · VARIER (1) the point of abscissa 1 on her whole
+  line, under a loupe: its ordinate is the coefficient (the form `read`); (2) the trap: a teammate with two checkpoints
+  (20 ; 160) and (40 ; 280) — he drags his line through the first, then through the second, never both — « linéaire ou
+  pas ? »; (3) a teammate's quotient written upside down, that he names then corrects · ÉCRIRE the copy.
+- **The crêperie in five beats** (`places/crepe.js`): VIVRE Lou's bowl, then the scale he sets (its question
+  « proportionnelle ? » IS this place's non-example: a right answer at the first try is the form `decide` and the badge
+  « Œil de lynx ») · DIRE m(x) · PRÉVOIR an estimate (fewer than 14 ladles, or 14 and more), his ladles poured, « pourquoi ? »
+  (an equation, not an image) · VARIER (1) the other way round: Lou pours a number of ladles at once, he predicts the
+  MASS, the ladles are poured (« l’image »); (2) Lou's note « 9 louches → 610 g », the bowl weighed with the flour: he
+  names it, then weighs again HIMSELF — empty, TARE, pour — until the scale shows the flour alone · ÉCRIRE the copy.
+- **x and f(x) before the coefficient** (a council of 2026-12-08, on the owner's question « is it better or not to
+  explain what represent x and what represent f(x) before talking about the coefficient a = 4 »; he said « do the
+  recommendations »; NOT played by him). The letters are never explained: they sit on what he handles. (1) While he
+  charges, the two counters read « x = 7 min » and « f(7) = 28 % », and a ticket of the charger A is printed « x = 19 min
+  / f(19) = 76 % »; its last line is left open, « 76 ÷ 19 = ? ». (2) After the free play (`quotientPhase`) the quotient
+  is HIS: the two shortest tickets are asked one after the other (`[data-lx-row].is-ask`, field `borne-quot`), a wrong
+  number is multiplied back against the ticket (« 5 × 6 = 30 : le ticket dit 24. ») and never replaced; two written,
+  every ticket shows the same one and Zéro names the proportionality. (3) ONE prediction before any formula
+  (`guessPhase`): « f(10) = ? » on the first duration of `borne.guesses` he has no ticket for, typed (`borne-guess`),
+  run on the pack as every prediction; right, « le 10 devient x ». (4) Only then the formula screen — « x minutes
+  branchées, f(x) % gagnés : quelle formule ? » —, whose test writes each tile's SUBSTITUTION on each ticket
+  (`tile.sub(x)`: « 4 × 19 + 4 » then « = 80 ✗ »); the tile x⁴ left for a real mistake, x ÷ 4. (5) The right formula
+  names the coefficient (« ce que donne chaque minute »), and the window « Fonction linéaire » opens its method on
+  « f(19) se lit f de 19 : c’est l’image de 19, pas un produit ». The rule for every later lesson: a letter appears on
+  the object it names, in his hand, before any formula is chosen; a quotient the lesson rests on is computed by him.
+- **The four other stops rebuilt as places** (owner, 2026-12-08, on the plan's cards of the GPS, the convoy, the
+  crêperie and the depot: « very weak in term of user interface and even user experience … make them more
+  interesting »; NOT played by him). The phases, the learning evidence and the sentences are unchanged; the scene and
+  the gesture are new. **The GPS** (`places/gps.js`) is a LIVE ROAD beside the GPS's own screen. THE ROAD IS THE AXIS
+  OF DISTANCES (owner, the same day: « make the road vertically … so that the lines that connect the points on the
+  road and the points on the graph will be horizontal »): it stands at the left of the graph, on the same scale
+  (`RY(m) = gr.py(m)`), the bike rides it from the bottom to the top, and a pin on its edge and its dot on the graph
+  are at the same height — the beam between them is horizontal. A 3D ILLUSION (owner, the same day: « create a 3d
+  illusion, the vélo-robot must look like they are really going forward »): the road is drawn in perspective — wide
+  at the bottom, narrow and hazy at the top, dashes shorter as they go (`HW(y)`) — and Zéro is seen FROM BEHIND
+  (`art.js › zeroBikeBack`), pedalling while a ride or a glide runs, drawn smaller as he goes (`SCALE(y)`); the cars
+  of the rush hour and the teammate are seen from behind too. Only the HEIGHT of a distance is exact; the width and
+  the size are the illusion. The rule for every place: an object shown beside a
+  graph lies along the axis of its quantity, on the axis's scale. A throttle whose knob he pulls up to a notch — or clicks a notch — (`[data-lx-knob]`,
+  `[data-lx-speed="s4|s6|s8"]`), a traffic light for the rush-hour ride (`[data-lx-speed="jam"]`, cars on the road);
+  no « hold » button: a ride starts by itself, the bike really rides the 120 s in about four seconds, and every 15 s a
+  pin drops on the road's edge while a horizontal beam carries the same point onto the screen. Later the street runs HIS numbers
+  (`rideTo`): the bike rides to the distance he typed for a time, stops before, at or past the client's house for the
+  seconds he typed, and the teammate of the trap starts at the 120 m post. `station()` adds `riding`, `bike`.
+  **The convoy** (`places/convoy.js`): the same rule as the GPS — the road stands at the left of the graph on the
+  scale of its axis of distances, in perspective, the two riders seen from behind (`art.js › riderBack`,
+  `zeroBikeBack`), each at the height of the metres ridden (so two equal speeds are literally side by side), her
+  checkpoint's flag joined to her point by a horizontal line; the teammate's card stands BESIDE the graph, at its
+  right (never over it, never dragged); under it a live strip (`[data-lx-live]`) runs the relay — the stopwatch, her metres, his metres, the gap that grows
+  with time (« 98 m derrière », « côte à côte »); she carries the parcel and it passes onto his bike at the relay.
+  **The crêperie** (`places/crepe.js`): the counter fills the screen; the LADLE is dragged from the sack and let go
+  over the bowl (a click on it or on the sack pours too; the dock's buttons stay); the graph is a slate on the wall;
+  the notebook lies on the counter's front as a table of proportionality — ladles over grams, the last nine columns.
+  **The depot's sorting** (`places/depot.js › sortJob`): the six parcels come ONE AT A TIME on a conveyor belt, big
+  enough to read (`.lx-crate.is-current`), between two racks (`[data-lx-shelf]`); the others wait closed
+  (`.is-waiting`) and the next one opens only when the sign of the one before is said. An order of the first job is
+  drawn as a parcel's label.
+- **The dock is the place's console** (owner, 2026-12-08: « the ui ux of the questions that appear in all stages and
+  the button need to be enhanced and feel more integrated on the manipulation, design color are not good »): in every
+  place the question, its field and its buttons sit in ONE dark case (`.lx-dock`, ink `#16203d` — the material of the
+  GPS's case, of the scale's display, of the relay's strip); the number is typed on a bright screen edged in cyan; the
+  action button (`.lx-dock .lx-btn--go`) is the yellow of the handles he drags in the scenes, the other buttons are
+  dark keys; the choices and the estimate live in the same case. Styles only (`ligneExpress.css`, the last block) —
+  no markup, no handle changed. NOT seen by him.
+- **The crêperie's graph answers each gesture** (owner, 2026-12-08: « enhance the graph design and how it changes in
+  each manipulation »; `places/crepe.js › log`): (1) TWO SCALES of the same slope — `NEAR` (8 ladles, 400 g, a tick
+  per ladle) on the first ladles, `FAR` (16 ladles, 800 g) as soon as a point of the series or of the ghost leaves
+  the frame; the axes are redrawn (`[data-lx-axes]`) with a short fade; (2) each ladle draws its STEP (`.lx-step`:
+  one ladle to the right, so many grams up), the last one labelled « + 1 » and « + ? g » — the grams are written
+  (« + 40 g ») only once he has typed the coefficient (`perKnown`), the graph never gives the answer of « m(x) = ?x »;
+  (3) the point of now wears a ring that lands on it (`.lx-gring`), its coordinates « (3 ; 370) » and two dashed
+  guides to the axes; (4) the line of the points is carried, dashed, across the frame (`.lx-series-ext`), so one sees
+  where it meets the axis; (5) the point of 0 ladle is named — « 0 louche → 250 g » in pink off the origin,
+  « 0 louche → 0 g » in green under it; (6) a new set-up (TARE, the bowl) keeps the series before it as a grey ghost
+  (`ghost`, `.is-ghost`), so the two set-ups are compared. On the wide scale only the last step is drawn. NOT seen
+  by him.
+- **The depot's graph is the fourth face** (owner, 2026-12-08: « enhance the graph also here and move it a bit to the
+  left top to be aligned with the table, above the gray horizontal line »; `places/depot.js`): the graph stands in a
+  white card of its own (`.lx-fcard`, « Ton graphique »), level with the three other faces and wholly above the
+  floor's line (`GX 124, GY 540, GW 340, GH 340`); from his one coefficient `a` the line is drawn full, the table's
+  five columns are five points ON it (`[data-lx-fdot]`, they pop at each setting), a step says the sentence
+  (« + 1 s → + 5 m »), and the round end reads « (8 ; 40) » with two guides to the axes. A column of the table and
+  its point light up together under the pointer. NOT seen by him.
+- **The brevet copy opens by itself** (owner, 2026-12-08: « display the image automaticlly without the need to click
+  the button and it must be bigger and centered in the middle and more orgnized »): no « Rédiger ma copie » button in
+  any place — the copy comes once the sentence before it is said (`afterVoice(copyPhase, 1200)`), centred over the
+  dimmed scene (`.lx-copy--scene`, `.lx-place.is-copying`), its statement in a box (the given, then each numbered
+  question), « Ta réponse », and numbered lines that may wrap.
+- **A place in five beats — the station** (`places/borne.js`): VIVRE the free play above · DIRE the quotient he
+  writes, one prediction, then the formula tested on his tickets (the paragraph above) · PRÉVOIR an ESTIMATE first (« à moins / à plus de la moitié », judged by the pack once
+  it is charged, +1 ⚡), his number, the pack charged to HIS percentage, then « pourquoi ? » — three reasons dealt anew
+  (`reasons()`: a wrong one is refused with what is wrong with IT and stays wrong; the right one at the first try is
+  the form `explain` and the badge « Parce que ») · VARIER (1) the REVERSE question: a teammate wants a percentage
+  exactly, flagged on the pack — he types the MINUTES, the pack charges that long, and the word « antécédent » is given
+  to what he found; (2) the TRAP: « La borne Turbo », whose pack arrives at 20 % (`chargeOf` with a `start`; orange base
+  cells, the minutes ruler hidden) — he charges two packs, its two tickets show what the pack DISPLAYS and two different
+  quotients, then « linéaire ? » (badge « Œil de lynx » at the first try); (3) a TEAMMATE'S MISTAKE: Kenji rides in with
+  a ticket filled by hand (a + x) — he says what Kenji did, then types the right percentage and the ticket is corrected
+  · ÉCRIRE the brevet copy (a copy right at the first check is the form `write`), then the window. Three new badges
+  (`tracks.js`): « Réparation », « Parce que », « Œil de lynx », and « Correcteur » at the depot — twelve in all.
+- **A repair holds the place.** From the instant a second mistake of a family is made, the place is `inert` until the
+  repair opens (after Zéro's sentence): he cannot answer again and move on with the repair still to come.
+- **Mastery he can see** (`learning.js › barsOf`): three bars — découvert, réussi, solide — under each place of
+  « 🗺️ Le plan » (`map.js`, `o.levels`) and in each of the four windows of the end card; a level that climbs to
+  « réussi » or « solide » is said once in a toast. The third bar fills only in an outing.
+- **L’accroche** (`engine.js › hookScene`, `express.js › hook`): before the check-up of a first evening, the depot
+  radios one real problem (« Lou attend sa farine dans 150 secondes, à 720 m… Tu y seras à temps ? »). He answers by
+  instinct — oui, non, je ne sais pas encore; nothing is judged; `learn.opening` keeps it (the first time only).
+- **The depot** (`places/depot.js`, `express.js › depot`; the seventh stop, `rules.js › SEGMENTS`, between the crêperie
+  and the last round, with its own ride script and its own hour of the evening): the crossroads — nobody says which
+  idea to use. Three jobs: (1) ONE FUNCTION, FOUR FACES — an order shows one face (a table, a sentence, a point); he
+  sets HIS function (the round end of his line, ↑ ↓ on it, or the coefficient typed) and his formula, table, line and
+  sentence move together from one state; the order is checked when he asks, on its own face (a first-try order is the
+  form `read`); (2) LINEAR OR NOT — six parcels (two sentences, two lines, two tables) dragged onto two shelves, or
+  picked then placed by clicks; a parcel on its shelf asks for the SIGN that told him (`reasons`; shelf and sign right
+  at the first try is the form `decide`); (3) A TEAMMATE'S COPY — a brevet answer with one wrong line, taken from the
+  mistake family he met most that evening (else at random): he clicks the wrong line, then types the right result
+  (form `explain`, badge « Correcteur »). No window: the depot teaches nothing new.
+- **The last round in three parts** (`engine.js › rushScene`): (1) five orders on the road (`rush.kinds`; a first-try
+  parcel is the form `choose` of `rush.keys[kind]`); (2) THE SORT — four situations, « Linéaire » / « Pas linéaire »,
+  then why (`rush.sort`, `reasonsBox`; form `decide`); (3) THE PROBLEM OF THE EVENING — the opening question as a
+  brevet copy (`hook.problem`: the function, an image, an antecedent, the sentence; form `write`), then he answers it
+  again (`learn.closing`). The stars come from the four skills (`starsOf`: a skill counts with two different forms),
+  not from a count of right parcels. The end card adds his two answers side by side, the families he repaired as
+  wins, and ONE advice (`adviceOf`: the weakest place again, else tomorrow's outing, else the exam training).
+- **The outings** (`engine.js › outingScene`): 1, 3, 7 and 21 days after the evening, the title card shows « Une
+  tournée t’attend » and its button first; five questions on the road — one per skill, one more of the weakest —, no
+  clock. A skill whose questions are all right at the first try becomes « solide » (`outingDone`); a missed day costs
+  nothing. `__lx.day(n)` moves the day for a test. `Planned`: the same notice on the lesson's HOME page (outside the
+  world), questions that lean on the families he met, outings that mix several lessons.
+
+**The template — what a lesson DECLARES for this structure** (the plan's step 10; one content module, here
+`fonction-lineaire/world/express.js`, plus its `voice.js`). The engine (`gameworld/ligneExpress/`) names no lesson; a
+lesson generated on this structure writes these keys, and nothing else is needed for the moves above:
+
+| Key | What it holds | Read by |
+|---|---|---|
+| `windows` | the lesson's skills: one key per window (here four), with its title, idea, formula, method, trap, exam | the fiche, `learning.js` (the skills' keys), the end card |
+| `families` | the mistake families of the lesson: `{ id: { name, icon } }` | `learn.miss`, the end card; a family is REPAIRED only if `repairs.js` has its gesture |
+| `hook` | the opening question: `ask`, `answers`, `labels`, `right`, and `problem` — the same question as a brevet copy (`ask`, `lines` with `[[holes]]`) —, `closeRight` (what Zéro says once the copy is right — since 2026-12-08 the copy's own conclusion is his answer of the evening, it is NOT asked a second time: owner, « but I already answered ? ») | `hookScene`, the last round's part 3, the end card |
+| `check` | the prerequisites' questions, easy first | the check-up |
+| each place (`borne`, `gps`, `rivals`, `crepe`) | its skill `key`, its numbers, and its five beats: the choices of « dire » / « parce que » (`{ text, right? , why?, family? }`), the reverse question's targets, the trap and its choices, the teammate's mistake, the brevet copy | the place's module in `places/` |
+| `depot` | `faces` (orders: the face shown, the hidden coefficient, the skill fed), `sort` (six parcels: a sentence, a `graph` or a `table`, `linear`, its `signs`), `copies` (a teammate's copy per family: `lines`, `wrong`, `fix`, `said`) | `places/depot.js` |
+| `rush` | `kinds` and `generators` (part 1), `keys` (kind → skill), `sort` (part 2: `text`, `linear`, `key`, `reasons`), `sortHint` | `rushScene`, the outings |
+| `rideCalcs` | two bare calculations per ride, per stop — from the lesson's own computations | the rides |
+| `orders` | the slip of each place's delivery | the delivered card |
+| `voice.js` | one line per FIXED sentence (`say` as it is read aloud, `screen` the exact text shown); a sentence built from his answer has none | the engine's voice, `scripts/voice/generate-voice.mjs` |
+
+Rules a generated lesson keeps: every `why` says what is wrong with THAT choice and never the right one; a trap is a
+situation that looks like the lesson's idea and is not (here: not linear); the reverse question asks for the input that
+gives a value; a teammate's mistake carries ONE family; the opening question must be provable with the lesson's own
+tools at the end. `Planned`: a second lesson on this structure — the four places' modules (`places/borne.js`, `gps.js`,
+`convoy.js`, `crepe.js`) are still this lesson's own scenes, so a new lesson today brings its places' code with its
+content; only the depot, the opening, the last round, the outings, the map and the learning engine are content-only.
+
+**The map** (owner, 2026-12-07: « the teacher always could go to any stage he wants by navigating from the map … the
+student also could go to any stage he already did, not the one he did not do yet »). « 🗺️ Le plan » in the top bar
+(`[data-lx-map]`, it names the stop he is at) replaces the row of route icons: `map.js › openMap` shows the evening's seven (the depot since the plan of 2026-12-07; six before)
+stops; a student opens any stop he has reached (`stage`), all of them once the evening is finished, the others are
+locked; a teacher's preview opens every stop. The world waits while it is open; a stop takes him there at once and the
+save is unchanged.
+
+**Zéro is never cut by the lesson** (owner, 2026-12-07, at the station: « it starts talking then it gets interrupted …
+these kinds of problems are so bad »). A step that follows a sentence waits for its END, never for a fixed timer:
+`afterVoice(fn, min)` runs `fn` once he is silent (25 s at most). A question of a test is read WITH its parcels. The
+guard: `voice.cut(by)` records a line stopped by another line or by silence when the student made no gesture since that
+line was asked (`askedAt`; a key, a click, a typed character count as his choice to move on) — `__lx.voice().cuts`, and
+the walk fails on one. A cut is a SOUND stopped, whatever the state says (`this.src`). The words that light up are an
+extra that can never break the speech (owner, 2026-12-07, the station: « he just says: ta formule then it stops » — his
+page held word timings older than a clip made again meanwhile; the highlight threw, the line was taken for a missing
+clip and the next step came over a sentence still playing): `follow.begin` runs in its own guard and uses timings only
+when they have as many words as the sentence. `__lx.voice().heard` lists the lines said to their end: the walk checks
+the prediction comes after « Ta formule colle… » was heard whole.
+
+**The game feel — round 6** (owner, 2026-12-07: « the game lesson is likeable in general but i feel that it could be
+far more better … push yourself to the limit and enhance the lesson to be the best enjoyable game lesson ever (in 2D):
+you have the absolute freedom to update everything »; NOT played by him, NOT committed). The lesson's content — places,
+tests, copies, windows, voice lines, evidence — is unchanged; what changed is how the evening plays and looks.
+- *The evening passes.* One hour per stop (`city.js › EVENING`, six palettes in the order of `SEGMENTS`: late
+  afternoon, sunset, dusk, blue hour, early night, night): the sky's three colours, the two skylines, the road, the
+  kerb, the clouds' tint, the sun going down, the moon coming up, the stars coming out. `engine.js › eve(i, secs)`
+  slides from one hour to the next during the ride to that stop (18 s); the windows of the town light up level by
+  level (`.lx-win--1…5` under the frame's `eve-<i>`). PALE at every hour (owner, 2026-12-02): the night is lavender,
+  never navy — `tracks.test.js` refuses a sky colour under 60 % lightness. The places show the same hour behind their
+  scene (`places/shell.js › skyOf`, `townOf`).
+- *A living street.* Drawn in code (`city.js`, pure SVG strings): a row of shops with awnings between the skylines and
+  the road (`street`), walkers, trees, lamps and a letterbox on the pavement (`life`), clouds, birds, and ONE LANDMARK
+  per stop (`landmark(id)`: the depot, the charging station, the GPS gantry, the relay tent, the crêperie, the last
+  round's arch) — the place he leaves stays behind him when a ride starts, the one he rides to comes at its end.
+- *The rides are designed* (`tracks.js`, pure, `tracks.test.js`). A ride is a string of FORMATIONS, one every 600 px:
+  `row`, `zig`, `wave` (bolts), `gate` (two cones, one lane open), `hop` (a cone under an arc of bolts: Space jumps),
+  `ramp` (he flies, flips, an arc in the air, +3 ⚡ on landing), `car` (a car or a van to overtake), `bots` (two
+  grignoteurs, a stomp is +2 ⚡), `pad` (one speed step up), `jackpot` (three parcels, 3 ⚡ each). Each ride has its own
+  script (`SCRIPTS`): jumps to the station, ramps to the GPS, traffic to the convoy, grignoteurs at night to the
+  crêperie, everything on the last sprint. No formation lies across a red light (`trackOf(toId, len, stops)`); the two
+  typed calculations of decision 1 are unchanged. A bump costs nothing (decision 6): it takes one speed step.
+- *The turbo.* Every pickup fills a meter under the dial (`fill`, `TURBO_NEED` = 14); a bump leaves it as it is. Full:
+  5 s of turbo — half as fast again, the bolts fly to him, cones are knocked away. A streak of pickups plays a rising
+  scale (`sfx.bolt(step)`).
+- *Arriving.* 1 000 px before the end a sign names the stop and counts his haul (« ⚡ got / worth », « sans accroc ! »
+  with no bump); he brakes in front of the landmark; an iris closes on it and opens on the place (`iris`).
+- *Deliveries.* A place done (after its window) shows an order slip (`delivered`, content `express.js › orders[place]`:
+  title, note): the round's book with a stamp « LIVRÉ » per order, a tip of +5 ⚡ the first time, and « En route : … ▶ »
+  — HE starts the next ride. Kept in the save (`orders`).
+- *Badges* (`tracks.js › BADGES`, eight; `badges` in the save; a pop at the bottom when won, the row on the last
+  card): feats of the road and of the lesson — never a grade, never taken back. `pret` (check-up with no miss), `as` (a
+  ride with no bump), `turbo`, `figure` (a ramp's flip), `plein` (the battery at 100 % at the station), `rebond`,
+  `livreur` (four orders), `sansfaute` (the last round with no miss).
+- *Zéro reacts.* A happy and a sorry face (`cheer`), a squash on a jump and on landing, dust, a wheelie when he pulls
+  away, a shadow; what he picks flies to the ⚡ counter (`fly`); in a test each parcel caught right is stacked on his
+  cargo box (`cargoArt`); confetti on a delivery, fireworks over the night town on the last card.
+
+**Evidence.** A place's first typed answer of the test is sent as `numbersOf(key, [expected])([his])` (`rules.js ›
+evidenceOf`, context `trainer`) — numbers under 1 000, so the GPS and convoy speeds are in metres per SECOND. Never in a
+preview, never in a place already behind him (`reached`), never when it is « aidée » (decision 5); the convoy's practice
+teammate never counts. The save keeps the windows lived (`keys`), the bike (`look`), `music`, `voice`, `noFoes`, `aided`.
+
+**Files.** `gameworld/ligneExpress/`: `LigneExpress.jsx` (the shell, `?monde=`), `engine.js` (frame, runs, rides,
+check-up, rush, the copy, the modal), `places/shell.js` (a place's layout, the hold button, the grip), `places/borne.js`,
+`places/gps.js`, `places/convoy.js`, `places/crepe.js`, `fiche.js`, `rules.js` (pure: verdicts, formatting, evidence —
+`rules.test.js`), `map.js` (« Le plan »), `city.js` (the evening's hours and the street's art, pure), `tracks.js` (the rides' formations and scripts, the turbo meter, the badges — pure, `tracks.test.js`), `art.js`, `ligneExpress.css`. The lesson's content: `world/express.js › EXPRESS`, passed by the
+generated `world/index.js` (`scripts/lib/lessonGlue.mjs`). In development `window.__lx` gives the walk the scene, a jump,
+the lane, the speed, the right answer of a test, the test run's state (`run()`: phase, jumps, obstacles met), the
+copy's right fill, the result of the ride's calculation (`calc()`), the music's state (`state().musicOn`, `ducked`,
+`talking`, `musicGain`), the recordings decoded (`state().recorded`) and Zéro's voice (`voice()`: state, the lines of
+what he says, `misses`, `cuts`), and since round 6 the ride's content and what he did with it (`ride()`: planned, worth, got, bumps, meter, jumpY), the hour (`eve()`), the landmark's place (`land()`), and three shortcuts no student has (`rideTo(id)`, `deliver(id)`, `end()`).
+
+**Walk.** `E2E_BASE=http://localhost:5173 node apps/web/e2e/ligne-express.mjs <outDir>` (and `E2E_SIZE=1920x900` for a
+window wider than 16:9) — the whole evening with each free play, wrong once in each place and in each copy on purpose:
+773 ok, 0 FAIL at 1366×768 (2026-12-07, after round 6 and the rebuilt station — NOT run at 1920×900 since: each ride's
+designed road, Space jumps, the turbo meter, the sign and the landmark at the arrival, the hour of each stop, each
+delivery's slip, stamp and tip, the badges on the last card and in the save, a parcel stacked on the cargo box; at the
+station a client who rides in and asks, the hint of the first gesture, no ticket under a minute, the plug dragged into
+the socket, a column of four cells a minute, the ticket's three numbers, a wish met (+2 ⚡) and a wish not met asked
+again, the plug out by itself at 100 %, an exact charge flagged, ✗ on each ticket of a wrong formula; « Ta formule
+colle… » heard whole before the prediction, no sentence cut by the lesson; the check « the ticket moves by its grip »
+went with the ticket panel); before that 605 ok at 1366×768 (2026-12-07, with Zéro's voice: the place's first line said by itself, the music under 0.08
+while he speaks and back above 0.15 after, ⏸ / ▶ / 🔁, 🗣 off and saved, a check-up question NOT read during the
+obstacles and read with its parcels, each window's idea read and its brevet ▶ only inside the opened copy; it prints the
+card texts with no line — all built from his answers — and the lines whose clip is not made yet); before that 565 ok at
+1366×768 and at 1920×900 (after the parcels that travel with him and the real sounds: the
+road moving while he chooses, two swaying parcels never touching, a wrong parcel falling away and a second try with no
+« Continuer », the 13 recordings decoded; before that, 559 with the eight decisions: each ride's calculations — the first one wrong on purpose —, the bike's colour, the pause and its tests without obstacles for the last round, the music in the places only and lower under the fiche and the copies, an « aidée » answer with its kind word, a « Rebond », the relay, at least one star) — it also checks a test has no speed control, Space jumps, obstacles are met, the question waits for his answer (no clock), a wrong parcel never shows the right one, and nothing overflows the end card.
+
+**Not done.** Not played by the owner since round 6 (he played the rebuilt station once, 2026-12-07, and reported the cut sentence fixed above); the GPS, the convoy and the crêperie still have the first layout (a scene and its controls in the side column) — he named only the station; Nova does not ride on the convoy's road; the deliveries have no voice line; the walk was not run at 1920×900 after round 6; sounds not heard by a person; a phone (paused); the Algerian platform has no copy.
+
+## The vault — the flat world `vault`, « La chambre forte » (2026-12-01, REFUSED by the owner as a game design on 2026-12-02; no lesson plays on it any more — its locks live on as the island's rounds and the lab's tools)
+
+The world of 3e unit 4 « Résoudre des équations » (form sheet: `docs/curriculum/forms/resoudre-des-equations.md`). It is
+NOT a second engine: `gameworld/vault/Vault.jsx` mounts the slab yard's shell (`slabYard/SlabYard.jsx`: the road, the
+map, the bet, the forge, the written answers, the run of Zéro, the exam sheet, the save, the evidence) and the lesson's
+`yard.skin` dresses it. A SKIN is `{ id, scene, build, words }` (`slabYard/engine/core.js`): the scenery drawn once
+behind everything, the progress drawn in it (`build({ floors, total, done })` → SVG put in `#sy-build`), and the six
+sentences that name the place. `vault/skin.js` is the strong room: a wall of deposit boxes, two lamps, the great round
+door whose bolts slide one per key; colours under `.sy-root[data-skin='vault']` (`vault/vault.css`).
+
+| File | What it holds |
+|---|---|
+| `vault/locks.js` | the six hand rounds (same contract as `slabYard/engine/gestures.js`: one call draws one round, ends with `done()`, registers its solver): `sorter` (cards into bins), `gauge` (the gold bar: a fraction, then a fraction OF WHAT IS LEFT — choosing the whole bar shows the cut running over what is gone), `priority` (a calculation one operation at a time, refused with its reason), `balance` (crates x and weights: one gesture on ONE pan tips the beam; sealed lots k(x + b) open with a click; « Partager »), `dials` (a rectangle whose signed sides are the two factors: flat when ONE is zero; one bolt per zero), `mirror` (a key on the number line and its square: two keys, one, or « Aucune clé ») |
+| `vault/math.js` | exact fractions, the legal next operation of an expression, first-degree solutions, zeros of a product, x² = a — PURE, `math.test.js` |
+| `vault/rules.js` | the CLAIMS of unit 4 with NO new kind (`fractionOf` → `fraction`; `solutionOf`, `rootsOf`, `squareRootsOf`, `numbersOf` → `poly` on constants built from what he typed), `vaultLesson` (the lesson object), `makeWave` / `runOf` (the runs' questions) — `rules.test.js` |
+| `vault/index.js` | what a vault lesson imports: everything of `slabYard`, plus the above |
+
+A vault lesson is walked by the slab yard's walk: `node apps/web/e2e/slab-yard.mjs <outDir> --lesson=<id>` (green for the
+four lessons, 2026-12-01). `worldKinds.js` lists `vault` as a FLAT world. Limits: the balance shows no negative term
+and no negative solution (the written rounds carry them); the run of Zéro keeps the yard's canvas look; the forge panel
+still says « Ce que le plateau t’a montré ». NOT verified: that the server's evidence route accepts these `poly` claims
+for these learning points (the walks double the server in the browser).

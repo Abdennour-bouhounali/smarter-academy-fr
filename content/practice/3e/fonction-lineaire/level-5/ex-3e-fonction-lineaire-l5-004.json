@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-fonction-lineaire-l5-004",
+  "lessonCode": "fonction-lineaire",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un problème de proportionnalité",
+    "estimatedMinutes": 7,
+    "tags": [
+      "fonction linéaire",
+      "modéliser",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un funiculaire monte à vitesse constante : $28$ mètres en $4$ secondes. On note $f(x)$ la distance, en mètres, parcourue en $x$ secondes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "La fonction $f$ est linéaire : $f(x) = ax$. Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’énoncé donne $f(4) = 28$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $28$ par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 28 \\div 4 = 7$, donc $f(x) = 7x$.",
+        "incorrect": "C’est l’image qu’on divise par le nombre."
+      },
+      "solution": {
+        "lines": [
+          "$a \\times 4 = 28$",
+          "$a = 7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On trace la droite de $f$. Quelle est l’ordonnée de son point d’abscisse $15$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "105",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée est l’image de l’abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $f(15)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(15) = 7 \\times 15 = 105$ : la droite passe par l’origine et par $(15\\,;105)$.",
+        "incorrect": "Utilise le coefficient trouvé à la première question."
+      },
+      "solution": {
+        "lines": [
+          "$f(15) = 7 \\times 15 = 105$"
+        ],
+        "result": "105"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de secondes obtient-on $189$ mètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $7x = 189$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $189$ par $7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 189 \\div 7 = 27$ secondes.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$7x = 189$",
+          "$x = 27$"
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

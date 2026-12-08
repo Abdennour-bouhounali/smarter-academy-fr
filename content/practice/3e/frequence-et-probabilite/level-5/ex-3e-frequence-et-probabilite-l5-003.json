@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l5-003",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un modèle annoncé",
+    "estimatedMinutes": 7,
+    "tags": [
+      "modèle",
+      "fréquence"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une application annonce une lecture au hasard : chacun des $5$ albums d’une liste devrait revenir $20\\,\\%$ du temps. Sur $400$ titres joués, $132$ viennent du premier album."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le modèle annoncé, environ combien de titres du premier album sont attendus ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "80",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’effectif attendu est la part du total que donne la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends le pourcentage annoncé du nombre total d’essais."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{20}{100} \\times 400 = 80$ environ.",
+        "incorrect": "Multiplie la probabilité par le nombre d’essais."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{20}{100} \\times 400 = 80$"
+        ],
+        "result": "80"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la fréquence observée des titres du premier album, en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "33",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare le nombre de sorties au nombre d’essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de sorties par le nombre d’essais, puis écris le résultat sur $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{132}{400} = \\dfrac{33}{100}$, soit $33\\,\\%$.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{132}{400} = \\dfrac{33}{100}$",
+          "$33\\,\\%$"
+        ],
+        "result": "33"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

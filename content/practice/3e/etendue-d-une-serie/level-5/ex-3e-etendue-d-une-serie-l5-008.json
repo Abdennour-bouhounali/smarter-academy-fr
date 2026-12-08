@@ -1,0 +1,191 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l5-008",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "L’étude d’une série",
+    "estimatedMinutes": 8,
+    "tags": [
+      "étendue",
+      "médiane",
+      "moyenne",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les durées, en minutes, de cinq répétitions de théâtre : $30$ ; $24$ ; $36$ ; $28$ ; $32$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’étendue de cette série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche les deux valeurs extrêmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $36 - 24$."
+        }
+      ],
+      "feedback": {
+        "correct": "$36 - 24 = 12$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $36$",
+          "plus petite valeur : $24$",
+          "$36 - 24 = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est sa médiane ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Range la série dans l’ordre croissant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends la valeur du milieu des $5$ valeurs rangées."
+        }
+      ],
+      "feedback": {
+        "correct": "Série rangée : $24$ ; $28$ ; $30$ ; $32$ ; $36$. La valeur du milieu est la 3ᵉ : $30$.",
+        "incorrect": "La médiane se lit sur la série rangée."
+      },
+      "solution": {
+        "lines": [
+          "série rangée : $24$ ; $28$ ; $30$ ; $32$ ; $36$",
+          "valeur du milieu : $30$"
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est sa moyenne ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La moyenne partage la somme également."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les valeurs, puis divise par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$150 \\div 5 = 30$.",
+        "incorrect": "Additionne toutes les valeurs, puis divise par leur nombre."
+      },
+      "solution": {
+        "lines": [
+          "$30 + 24 + 36 + 28 + 32 = 150$",
+          "$150 \\div 5 = 30$"
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "On ajoute la valeur $22$ à la série. Quelle est la nouvelle médiane ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série compte maintenant $6$ valeurs : un effectif pair."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Range la nouvelle série, puis prends le nombre à égale distance des deux valeurs du milieu."
+        }
+      ],
+      "feedback": {
+        "correct": "Série rangée : $22$ ; $24$ ; $28$ ; $30$ ; $32$ ; $36$. Les deux valeurs du milieu sont $28$ et $30$ : la médiane est $29$.",
+        "incorrect": "Avec un effectif pair, la médiane est entre les deux valeurs du milieu."
+      },
+      "solution": {
+        "lines": [
+          "série rangée : $22$ ; $24$ ; $28$ ; $30$ ; $32$ ; $36$",
+          "$\\dfrac{28 + 30}{2} = 29$"
+        ],
+        "result": "29"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

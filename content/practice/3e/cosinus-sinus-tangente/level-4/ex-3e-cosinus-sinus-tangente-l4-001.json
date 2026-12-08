@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l4-001",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Choisir puis calculer",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "longueur",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un avion décolle en ligne droite en faisant un angle de $15^\\circ$ avec la piste horizontale. Il a parcouru $800$ m dans l’air."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel quotient relie l’angle, la distance parcourue dans l’air et l’altitude de l’avion ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Nomme, pour l’angle connu, le côté connu et le côté cherché."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "la distance parcourue dans l’air est l’hypoténuse ; l’altitude de l’avion est le côté opposé. Quel quotient contient ces deux côtés ?"
+        }
+      ],
+      "feedback": {
+        "correct": "L’hypoténuse et le côté opposé : c’est le sinus.",
+        "incorrect": "Le quotient à choisir contient le côté connu et le côté cherché, et aucun autre."
+      },
+      "solution": {
+        "lines": [
+          "côté connu : l’hypoténuse",
+          "côté cherché : le côté opposé",
+          "le quotient : le sinus"
+        ],
+        "result": "2 (le sinus)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle altitude a-t-il atteinte ? Réponds en mètres, arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "207.1",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $15^\\circ$, la distance parcourue dans l’air est l’hypoténuse et l’altitude de l’avion est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 15^\\circ = \\dfrac{x}{800}$, donc $x = 800 \\times \\sin 15^\\circ \\approx 207{,}1$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 15^\\circ = \\dfrac{x}{800}$",
+          "$x = 800 \\times \\sin 15^\\circ \\approx 207{,}1$ m"
+        ],
+        "result": "207{,}1 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

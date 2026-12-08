@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-notion-de-fonction-l3-002",
+  "lessonCode": "notion-de-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer, puis le dire",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "image",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $f : x \\mapsto x^2 - 3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule l’image de $4$ par $f$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$4^2 = 4 \\times 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(4) = 13$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$f(4) = 4^2 - 3 = 16 - 3 = 13$"
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Complète la phrase : « $4$ est un antécédent de … par $f$ ».",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un antécédent entre dans la fonction ; de quel nombre est-il l’antécédent ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "C’est le nombre que tu viens de calculer."
+        }
+      ],
+      "feedback": {
+        "correct": "$4$ est un antécédent de $13$ par $f$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$f(4) = 13$",
+          "$4$ est un antécédent de $13$ par $f$."
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

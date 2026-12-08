@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-fonction-affine-l2-009",
+  "lessonCode": "fonction-affine",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux points de la droite",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "représentation graphique",
+      "point"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On trace, dans un repère, la droite qui représente la fonction affine $m(x) = 6x + 4$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’ordonnée du point de cette droite d’abscisse 0 ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée d’un point de la droite est l’image de son abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $m(0)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$m(0) = 4$ : la droite coupe l’axe des ordonnées au point $(0\\,;4)$.",
+        "incorrect": "Remplace $x$ par 0 : il ne reste que le nombre ajouté."
+      },
+      "solution": {
+        "lines": [
+          "$m(0) = 6 \\times 0 + 4 = 4$",
+          "Le point $(0\\,;4)$ est sur la droite."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’ordonnée du point de cette droite d’abscisse $3$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée est l’image de l’abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $m(3)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$m(3) = 6 \\times 3 + 4 = 22$ : le point $(3\\,;22)$.",
+        "incorrect": "L’ordonnée est l’image de l’abscisse par la fonction."
+      },
+      "solution": {
+        "lines": [
+          "$m(3) = 6 \\times 3 + 4 = 22$",
+          "Les points $(0\\,;4)$ et $(3\\,;22)$ suffisent pour tracer la droite."
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

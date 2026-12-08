@@ -150,7 +150,8 @@ for (const lessonDir of findLessonDirs(lessonsRoot)) {
   // catalogue, never the net). Its code is frozen: the rules that judge how a lesson is AUTHORED today and that its old
   // config cannot meet are skipped by kind — the progressive knowledge map (KNOWLEDGE_MAP.md A.9/A.13: it runs its old
   // map), the `kind` / `unit` fields of the config (the legacy catalogue owns them) — and a boss question with several
-  // role-less points is a warning (the item registry refuses it: its evidence is not recorded). Every other rule
+  // role-less points is a warning (since 2026-12-05 the registry export takes its FIRST point as the primary and the
+  // others as secondary, so the item registry accepts it and its evidence is recorded). Every other rule
   // applies: catalogue membership, modules, stages, learning-point wiring, the boss's « Revoir le module N », the
   // assessment metadata, the answer keys and the coverage of its points.
   const legacyLesson = rel.startsWith('apps/web/src/lessons/legacy/');
@@ -554,7 +555,7 @@ for (const lessonDir of findLessonDirs(lessonsRoot)) {
         // vivante ; avertissement pour l'arbre dormant, jamais importé.
         if (q.learningPointIds.length > 1) {
           const dormant = /^apps\/web\/src\/lessons\/(college|lycee)\//.test(relative(repoRoot, q.file));
-          if (legacyLesson) warnings.push(`${where}: several learningPointIds without roles — frozen legacy code: the item registry refuses this question, its boss-final evidence is not recorded`);
+          if (legacyLesson) warnings.push(`${where}: several learningPointIds without roles — frozen legacy code: exported with the FIRST point as the primary, the others secondary (exportContentRegistry.mjs)`);
           else (dormant ? warnings : errors).push(`${where}: several learningPointIds without roles — use assessment.learningPoints: [{code, role: 'primary'}, {code, role: 'secondary'}] (exactly one primary)`);
         }
       }

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l3-008",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La formule la moins chère",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "comparer",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une salle de musique propose deux formules. A : $15$ € à chaque fois, soit $f(x) = 15x$. B : $50$ € d’abonnement, puis $9$ € à chaque fois, soit $g(x) = 9x + 50$. On compare pour $6$ répétitions."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien coûte la formule B pour $6$ répétitions ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "104",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule $g(6)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $6$ dans $9x + 50$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(6) = 9 \\times 6 + 50 = 104$.",
+        "incorrect": "L’abonnement ne se paie qu’une fois."
+      },
+      "solution": {
+        "lines": [
+          "$g(6) = 9 \\times 6 + 50 = 104$"
+        ],
+        "result": "104"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "De combien d’euros la formule la moins chère est-elle en dessous de l’autre ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule aussi $f(6)$, puis on compare."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Soustrais le plus petit prix du plus grand."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(6) = 90$ et $g(6) = 104$ : l’écart est de $14$ €, la formule A est la moins chère.",
+        "incorrect": "Calcule les deux prix avant de comparer."
+      },
+      "solution": {
+        "lines": [
+          "$f(6) = 15 \\times 6 = 90$",
+          "$g(6) = 104$",
+          "Écart : $14$ €."
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

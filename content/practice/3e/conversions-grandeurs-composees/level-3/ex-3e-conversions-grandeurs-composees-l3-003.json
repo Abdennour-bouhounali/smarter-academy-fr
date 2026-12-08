@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l3-003",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une puissance de 10",
+    "estimatedMinutes": 5,
+    "tags": [
+      "aire",
+      "volume",
+      "puissance de 10",
+      "conversion"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un aquarium a un volume de $3$ m³."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On sait que $1$ m³ $= 10^{n}$ L. Écris l’exposant $n$.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde d’abord la longueur : $1$ m $= 10$ dm, et un litre est un décimètre cube."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un volume a trois directions : compte la puissance de $10$ du côté trois fois."
+        }
+      ],
+      "feedback": {
+        "correct": "$1$ m $= 10$ dm, soit $10^{1}$ dm. Un volume a trois directions : $1$ m³ $= 10^{3}$ L.",
+        "incorrect": "Ne convertis pas comme une longueur : un volume a trois directions."
+      },
+      "solution": {
+        "lines": [
+          "$1$ m³ $= 10^{3}$ L"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Convertis ce volume en L.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Vers une unité plus petite, il en faut davantage : on multiplie."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $3$ par $10^{3}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\times 10^{3} = 3\\,000$ : $3\\,000$ L.",
+        "incorrect": "Multiplier par $10^{3}$, c’est décaler la virgule de $3$ rangs."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times 10^{3} = 3\\,000$ L"
+        ],
+        "result": "$3\\,000$ L"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

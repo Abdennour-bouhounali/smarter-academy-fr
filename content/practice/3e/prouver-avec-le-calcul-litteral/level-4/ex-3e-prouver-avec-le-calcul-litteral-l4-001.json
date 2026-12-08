@@ -1,0 +1,189 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l4-001",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux programmes, un même résultat",
+    "estimatedMinutes": 9,
+    "tags": [
+      "programme de calcul",
+      "double distributivité",
+      "prouver"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui ajouter 2 ; multiplier le résultat par la somme du nombre de départ et de 7 ; soustraire 10. Programme B : choisir un nombre ; lui ajouter 9 ; multiplier le résultat par le nombre de départ ; ajouter 4."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le programme A, quel résultat obtient-on en choisissant 3 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme A multiplie deux sommes, puis soustrait."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(3 + 2) \\times (3 + 7)$, puis retire 10."
+        }
+      ],
+      "feedback": {
+        "correct": "$(3 + 2) \\times (3 + 7) − 10 = 40$.",
+        "incorrect": "Calcule chacune des deux sommes, multiplie-les, puis soustrais."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 10 = 50$.",
+          "$50 − 10 = 40$."
+        ],
+        "result": "40"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec le programme B, quel résultat obtient-on en choisissant 3 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme B multiplie une somme par le nombre de départ, puis ajoute."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(3 + 9) \\times 3$, puis ajoute 4."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne aussi 40. Un essai ne prouve rien : il faut une lettre.",
+        "incorrect": "Fais l’addition, multiplie par le nombre choisi, puis ajoute."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\times 3 = 36$.",
+          "$36 + 4 = 40$."
+        ],
+        "result": "40"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Le programme A donne $(x + 2)(x + 7) − 10$. Développé et réduit, il s’écrit $x^2 + px + q$. Quel est le nombre $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les quatre produits de la double distributivité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Deux des quatre produits contiennent $x$ : regroupe-les."
+        }
+      ],
+      "feedback": {
+        "correct": "$7x + 2x = 9x$ : $p = 9$.",
+        "incorrect": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde."
+      },
+      "solution": {
+        "lines": [
+          "Programme A : $(x + 2)(x + 7) − 10 = x^2 + 7x + 2x + 14 − 10 = x^2 + 9x + 4$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quel est le nombre $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre seul vient du dernier produit, puis de la soustraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2 \\times 7 − 10$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A s’écrit $x^2 + 9x + 4$, comme le programme B : ils donnent le même résultat pour tout nombre.",
+        "incorrect": "Regroupe les deux nombres seuls : le dernier des quatre produits, puis ce que le programme soustrait."
+      },
+      "solution": {
+        "lines": [
+          "Programme A : $(x + 2)(x + 7) − 10 = x^2 + 7x + 2x + 14 − 10 = x^2 + 9x + 4$.",
+          "Programme B : $(x + 9) \\times x + 4 = x^2 + 9x + 4$.",
+          "La même forme réduite : les deux programmes donnent le même résultat pour tout nombre."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

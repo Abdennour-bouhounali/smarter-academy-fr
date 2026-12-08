@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l5-001",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "L’antenne sur le toit",
+    "estimatedMinutes": 8,
+    "tags": [
+      "triangles accolés",
+      "tangente",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une antenne verticale est fixée au bord du toit d’un immeuble. Jade se place sur le sol horizontal, à $30$ m du pied de l’immeuble. De là, elle voit le bord du toit sous un angle de $40^\\circ$ avec le sol, et le sommet de l’antenne sous un angle de $47^\\circ$. On néglige la taille de Jade."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la hauteur du toit, arrondie au dixième de mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25.2",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $40^\\circ$, la hauteur du toit est le côté opposé et la distance au pied de l’immeuble est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en haut du quotient, on multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 40^\\circ = \\dfrac{h_1}{30}$, donc $h_1 = 30 \\times \\tan 40^\\circ \\approx 25{,}2$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 40^\\circ = \\dfrac{h_1}{30}$",
+          "$h_1 = 30 \\times \\tan 40^\\circ \\approx 25{,}2$ m"
+        ],
+        "result": "25{,}2 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la hauteur de l’antenne, arrondie au dixième de mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le sol est le côté commun de deux triangles rectangles : l’un monte au toit, l’autre au sommet de l’antenne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule de la même façon la hauteur du sommet de l’antenne au-dessus du sol, puis retire-lui la hauteur du toit."
+        }
+      ],
+      "feedback": {
+        "correct": "Sommet de l’antenne : $h_2 = 30 \\times \\tan 47^\\circ \\approx 32{,}2$ m. Antenne : $h_2 - h_1 \\approx 32{,}2 - 25{,}2 = 7$ m.",
+        "incorrect": "L’antenne n’a pas de triangle rectangle à elle : sa hauteur est l’écart entre deux hauteurs calculées depuis le sol."
+      },
+      "solution": {
+        "lines": [
+          "$h_2 = 30 \\times \\tan 47^\\circ \\approx 32{,}2$ m",
+          "$h_2 - h_1 \\approx 32{,}2 - 25{,}2 = 7$ m"
+        ],
+        "result": "7 m"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

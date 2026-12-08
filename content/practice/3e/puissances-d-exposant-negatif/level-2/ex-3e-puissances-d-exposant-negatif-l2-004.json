@@ -1,0 +1,71 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l2-004",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un quotient de puissances",
+    "estimatedMinutes": 3,
+    "tags": [
+      "quotient",
+      "une seule puissance"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On veut écrire $\\dfrac{3^{6}}{3^{2}}$ sous la forme $3^{k}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Que vaut l’exposant $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il y a 6 facteurs en haut et 2 en bas."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Simplifie par paires : il reste 4 facteurs en haut."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = 4$.",
+        "incorrect": "Écris les facteurs si tu hésites, puis compte ceux qui restent et leur place."
+      },
+      "solution": {
+        "lines": [
+          "2 paires se simplifient.",
+          "Il reste 4 facteurs au numérateur : $k = 4$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

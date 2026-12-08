@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l1-008",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux fois la même épreuve",
+    "estimatedMinutes": 3,
+    "tags": [
+      "tableau à double entrée",
+      "issue"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On lance deux fois de suite un dé dont les six faces sont numérotées de $1$ à $6$. On range toutes les issues dans un tableau à double entrée."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de cases ce tableau a-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque épreuve a le même nombre de résultats possibles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le tableau a autant de lignes que de colonnes : multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$6$ lignes de $6$ cases : $6 \\times 6 = 36$ cases.",
+        "incorrect": "Le nombre de cases est un produit : celui des lignes par les colonnes."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 6 = 36$"
+        ],
+        "result": "36"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de cases montrent deux fois le même numéro ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ces cases croisent une ligne et une colonne de même en-tête."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche-les ligne par ligne : chaque ligne en a une seule."
+        }
+      ],
+      "feedback": {
+        "correct": "Une case par ligne, sur la diagonale du tableau : $6$ cases.",
+        "incorrect": "Reprends le tableau : une case croise un résultat de la première épreuve et un résultat de la seconde."
+      },
+      "solution": {
+        "lines": [
+          "une case par ligne : $6$ cases"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

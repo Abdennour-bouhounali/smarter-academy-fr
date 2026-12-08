@@ -1,0 +1,192 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l5-001",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un programme de calcul, type brevet",
+    "estimatedMinutes": 10,
+    "tags": [
+      "programme de calcul",
+      "double distributivité",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme : choisir un nombre ; lui ajouter 3, c’est le premier résultat ; ajouter 8 au nombre de départ, c’est le second résultat ; multiplier les deux résultats ; soustraire le carré du nombre de départ."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant 2 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "46",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule les deux résultats intermédiaires à partir du même nombre de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(2 + 3) \\times (2 + 8)$, puis retire $2^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(2 + 3) \\times (2 + 8) − 2^2 = 46$.",
+        "incorrect": "Multiplie les deux résultats intermédiaires, puis soustrais le carré du nombre de départ."
+      },
+      "solution": {
+        "lines": [
+          "$2 + 3 = 5$ et $2 + 8 = 10$.",
+          "$5 \\times 10 = 50$.",
+          "$50 − 4 = 46$."
+        ],
+        "result": "46"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat obtient-on en choisissant −5 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-31",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule les deux résultats intermédiaires à partir du même nombre de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−5 + 3) \\times (−5 + 8)$, puis retire $(−5)^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−5 + 3) \\times (−5 + 8) − (−5)^2 = −31$.",
+        "incorrect": "Multiplie les deux résultats intermédiaires, puis soustrais le carré du nombre de départ."
+      },
+      "solution": {
+        "lines": [
+          "$−5 + 3 = −2$ et $−5 + 8 = 3$.",
+          "$(−2) \\times 3 = −6$.",
+          "$−6 − 25 = −31$."
+        ],
+        "result": "−31"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Développe et réduis le résultat du programme.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "11x+24",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme donne $(x + 3)(x + 8) − x^2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits : les deux termes en $x^2$ s’annulent."
+        }
+      ],
+      "feedback": {
+        "correct": "$(x + 3)(x + 8) − x^2 = 11x + 24$.",
+        "incorrect": "Développe le produit des deux parenthèses, puis retire $x^2$."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 3)(x + 8) = x^2 + 8x + 3x + 24 = x^2 + 11x + 24$.",
+          "$x^2 + 11x + 24 − x^2 = 11x + 24$."
+        ],
+        "result": "11x + 24"
+      },
+      "timeSeconds": 240
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quel nombre faut-il choisir au départ pour obtenir 68 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme réduite : elle doit valoir le résultat demandé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 24 du résultat demandé, puis divise par 11."
+        }
+      ],
+      "feedback": {
+        "correct": "$11 \\times 4 + 24 = 68$.",
+        "incorrect": "Pars de la forme réduite et remonte les opérations, de la dernière à la première."
+      },
+      "solution": {
+        "lines": [
+          "$11x + 24 = 68$.",
+          "$11x = 68 − 24 = 44$.",
+          "$x = 44 \\div 11 = 4$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

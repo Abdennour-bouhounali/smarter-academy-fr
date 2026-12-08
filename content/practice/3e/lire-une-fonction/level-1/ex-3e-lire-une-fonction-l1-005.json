@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-lire-une-fonction-l1-005",
+  "lessonCode": "lire-une-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer pour remplir un tableau",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $f$ définie par $f(x) = x(12 - x)$. On remplit son tableau de valeurs pour placer des points de sa courbe."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "32",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $4$ dans l’expression."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord ce qui est entre parenthèses, puis les produits."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(4) = 32$ : sous $4$, le tableau porte $32$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$f(4) = 4 \\times (12 - 4)$.",
+          "$f(4) = 32$."
+        ],
+        "result": "32"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Le point de la courbe de $f$ d’abscisse $9$ a pour ordonnée un nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée d’un point de la courbe est l’image de son abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $f(9)$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le point $(9\\,;\\,27)$ est sur la courbe de $f$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "L’ordonnée est $f(9)$.",
+          "$f(9) = 27$ : on place le point $(9\\,;\\,27)$."
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

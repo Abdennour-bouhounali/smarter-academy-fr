@@ -1,0 +1,1070 @@
+/* « Le carré et sa racine » (RootAtelier.jsx) — inside the kit's frame (labKit.css): pale decor, the colour belongs to
+   what he handles (the square, its corner, the pin, the squares on the sides) and to the numbers. Nothing scrolls. */
+[data-lab-tool='root-ruler'] {
+  --ra-sq: #3b6fd4;
+  --ra-cell: #cfdcff;
+  --ra-strip: #f7c96a;
+  --ra-pin: #e0524f;
+  --ra-a: #8fb4ff;
+  --ra-b: #7fd6c7;
+  --ra-c: #f6c55e;
+}
+[data-lab-tool='root-ruler'] .lk-tabs {
+  align-self: stretch;
+  justify-content: space-between;
+}
+[data-lab-tool='root-ruler'] .lk-tab {
+  flex: 1;
+  padding: 5px 4px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+/* the rail's pictures are drawn here: they keep the size of the kit's icon box */
+[data-lab-tool='root-ruler'] .lk-card__icon svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+}
+.ra-say {
+  display: block;
+}
+[data-lab-tool='root-ruler'] .lk-side .lk-panel {
+  display: grid;
+  gap: 8px;
+}
+.ra-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ra-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: #ffffffe6;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    left 0.18s,
+    top 0.18s;
+}
+.ra-tag.is-side {
+  color: var(--lk-x2);
+  font-weight: 700;
+}
+.ra-tag.is-area {
+  font-size: 18px;
+  background: #ffffffb3;
+}
+.ra-tag.is-pin {
+  color: var(--ra-pin);
+  border: 1.5px solid var(--ra-pin);
+}
+.ra-tag.is-mini {
+  font-size: 13px;
+  padding: 0 5px;
+}
+.ra-tag.is-out {
+  color: var(--lk-soft);
+}
+.ra-tag.is-lit {
+  background: #fff3d1;
+  border: 1.5px solid var(--lk-brass);
+}
+.ra-tag.is-a {
+  background: #e6eeff;
+}
+.ra-tag.is-b {
+  background: #def6f1;
+}
+.ra-tag.is-c {
+  background: #fff1cf;
+  font-weight: 700;
+}
+.ra-grad {
+  font-size: 13.5px;
+  fill: var(--lk-soft);
+  text-anchor: middle;
+  font-family: inherit;
+}
+.ra-grad--left {
+  text-anchor: end;
+}
+.ra-grid line,
+line.ra-grid {
+  stroke: #e7ecf7;
+  stroke-width: 1;
+}
+.ra-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--lk-soft);
+  text-align: center;
+}
+.ra-big {
+  margin: 0;
+  font-size: 20px;
+}
+.ra-row {
+  display: flex;
+  gap: 6px;
+}
+.ra-row .lk-go {
+  flex: 1;
+  padding: 0 6px;
+}
+.ra-controls .lk-go {
+  min-width: 0;
+  width: 100%;
+}
+
+/* —— 1. the square —— */
+.ra-square {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.ra-board {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 1;
+  max-width: 100%;
+}
+.ra-board svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.ra-board svg.is-drag {
+  cursor: grabbing;
+}
+.ra-diag {
+  stroke: #c9d3ea;
+  stroke-dasharray: 3 6;
+}
+.ra-cell {
+  fill: var(--ra-cell);
+  animation: ra-pop 0.25s ease-out;
+}
+.ra-strip {
+  fill: var(--ra-strip);
+  opacity: 0.75;
+}
+.ra-sq {
+  fill: none;
+  stroke: var(--ra-sq);
+  stroke-width: 3.5;
+}
+.ra-snap {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: ra-bounce 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ra-corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid var(--lk-ink);
+  background: radial-gradient(circle at 35% 35%, #ffe39a, var(--lk-gold));
+  box-shadow: 0 3px 8px #16203d40;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.12s;
+}
+.ra-corner:hover,
+.ra-corner:focus-visible {
+  transform: scale(1.15);
+  outline: none;
+  box-shadow:
+    0 0 0 4px #3b6fd455,
+    0 3px 8px #16203d40;
+}
+.ra-corner.is-calling {
+  animation: ra-call 1.4s ease-in-out infinite;
+}
+.ra-said {
+  margin: 0;
+  min-height: 40px;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* —— 2. the ruler —— */
+.ra-ruler {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ra-ruler__draw {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 560 / 330;
+  max-width: 100%;
+  align-self: center;
+}
+.ra-ruler__draw svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ra-ruler__cap {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--lk-ink);
+}
+.ra-ruler__cap.is-sq {
+  color: var(--lk-x2);
+}
+.ra-rule {
+  stroke: var(--lk-ink);
+  stroke-width: 2;
+}
+.ra-rule--main {
+  stroke-width: 3;
+}
+.ra-tick {
+  stroke: var(--lk-ink);
+  stroke-width: 1.5;
+}
+.ra-grad--num {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--lk-ink);
+}
+.ra-grad--sq {
+  fill: var(--lk-x2);
+}
+.ra-band {
+  fill: var(--lk-gold);
+  opacity: 0.55;
+}
+.ra-ring {
+  fill: none;
+  stroke: var(--lk-ok);
+  stroke-width: 3;
+}
+.ra-funnel {
+  fill: #f2b84b22;
+  stroke: #f2b84b88;
+}
+.ra-bars rect {
+  fill: #e3e9f7;
+  transition: fill 0.2s;
+}
+.ra-bars rect.is-in {
+  fill: var(--ra-cell);
+  stroke: var(--ra-sq);
+}
+.ra-level {
+  stroke: var(--ra-pin);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  transition: all 0.2s;
+}
+.ra-pin {
+  fill: var(--ra-pin);
+  transition: d 0.2s;
+}
+.ra-pinline {
+  stroke: var(--ra-pin);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.ra-zoomin {
+  animation: ra-zoom 0.45s ease-out;
+}
+.ra-ruler__read {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 4px 12px;
+}
+.ra-frame {
+  display: grid;
+  gap: 2px;
+  font-size: 24px;
+  animation: ra-pop 0.3s ease-out;
+}
+.ra-frame small {
+  font-size: 15px;
+  color: var(--lk-soft);
+}
+.ra-ruler__go {
+  display: flex;
+  gap: 6px;
+}
+.ra-ruler__go .lk-go {
+  min-width: 0;
+}
+.ra-ruler__read .ra-note {
+  grid-column: 1 / -1;
+  text-align: left;
+}
+.ra-history p {
+  margin: 0;
+  display: grid;
+  font-size: 15px;
+  color: var(--lk-soft);
+}
+.ra-history p small {
+  font-size: 12px;
+}
+.ra-history p.is-on {
+  color: var(--lk-ink);
+  font-size: 17px;
+}
+
+/* —— 3. the perfect squares —— */
+.ra-tiles {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ra-wall {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 4px;
+}
+.ra-wall__slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.ra-tile {
+  padding: 0;
+  border: 2px solid var(--ra-sq);
+  border-radius: 2px;
+  background-color: #f3f6fe;
+  background-image: linear-gradient(#3b6fd433 1px, transparent 1px),
+    linear-gradient(90deg, #3b6fd433 1px, transparent 1px);
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    background-color 0.2s;
+}
+.ra-tile:hover {
+  transform: translateY(-3px);
+}
+.ra-tile.is-under {
+  background-color: var(--ra-cell);
+}
+.ra-tile.is-on {
+  background-color: var(--ra-strip);
+  box-shadow: 0 0 0 3px var(--lk-gold);
+  animation: ra-bounce 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transform-origin: 50% 100%;
+}
+.ra-wall__lab {
+  height: 20px;
+  line-height: 20px;
+  font-size: 13px;
+}
+.ra-ghost {
+  position: absolute;
+  left: calc(100% + 6px);
+  bottom: 22px;
+  border: 2px dashed var(--ra-pin);
+  background: #e0524f14;
+  pointer-events: none;
+  z-index: 1;
+  animation: ra-pop 0.3s ease-out;
+}
+.ra-ghost__lab {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--ra-pin);
+  font-size: 14px;
+  font-weight: 700;
+}
+.ra-tiles__low {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 240px;
+  gap: 14px;
+  align-items: center;
+}
+.ra-tiles__read {
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+}
+.ra-nested {
+  position: relative;
+  flex: none;
+}
+.ra-nested svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ra-nested__out {
+  fill: #f3f6fe;
+  stroke: var(--lk-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.ra-nested__a {
+  fill: #e0524f22;
+  stroke: var(--ra-pin);
+  stroke-width: 2.5;
+  transition: all 0.2s;
+}
+.ra-nested__in {
+  fill: var(--ra-cell);
+  stroke: var(--ra-sq);
+  stroke-width: 2;
+}
+
+/* —— 4. real life —— */
+.ra-life {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ra-story {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  min-height: 42px;
+}
+.ra-life__figs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.ra-life__figs.is-own .ra-fig {
+  width: 360px;
+  height: 262px;
+}
+.ra-scene,
+.ra-fig {
+  position: relative;
+  width: 260px;
+  height: 200px;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  overflow: hidden;
+}
+.ra-scene svg,
+.ra-fig svg,
+.ra-curve {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ra-fig--nested {
+  display: grid;
+  place-items: center;
+}
+.ra-on-a {
+  fill: var(--ra-a);
+  stroke: var(--lk-x2);
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+.ra-on-b {
+  fill: var(--ra-b);
+  stroke: #138086;
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+.ra-on-c {
+  fill: var(--ra-c);
+  stroke: var(--lk-brass);
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+.ra-sqgrid line {
+  stroke: #ffffffb3;
+  stroke-width: 1;
+}
+.ra-tri {
+  fill: #fff;
+  stroke: var(--lk-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.ra-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  font-size: 17px;
+  padding: 0 6px;
+}
+.ra-steps__col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ra-more {
+  color: var(--lk-x2);
+}
+.ra-result {
+  font-size: 15px;
+  overflow: hidden;
+}
+.ra-tries {
+  margin-top: auto;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+.ra-tries__cap {
+  align-self: center;
+  width: 54px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--lk-soft);
+}
+.ra-try {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  padding: 4px 2px;
+  border: 1px solid var(--lk-line);
+  border-radius: 12px;
+  background: var(--lk-tint);
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    border-color 0.15s;
+}
+.ra-try:hover {
+  transform: translateY(-2px);
+  border-color: var(--lk-x);
+}
+.ra-try.is-on {
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--lk-x);
+}
+.ra-try .ra-try__arrow {
+  font-size: 12px;
+  color: var(--lk-soft);
+  line-height: 1;
+}
+.ra-try .katex {
+  white-space: nowrap;
+}
+.ra-try > :last-child {
+  color: var(--lk-x2);
+  font-weight: 700;
+}
+.ra-param {
+  display: grid;
+  gap: 4px;
+}
+.ra-param .lk-stepper__row button {
+  width: 30px;
+  height: 30px;
+  font-size: 17px;
+}
+.ra-param .lk-stepper__row output {
+  font-size: 16px;
+  min-width: 70px;
+}
+/* the scenes' pale decor; their numbers live in the formulas */
+.ra-grass {
+  fill: #cdeec5;
+}
+.ra-flower {
+  fill: #f2b84b;
+}
+.ra-flower--b {
+  fill: #e0524f;
+}
+.ra-fence {
+  fill: none;
+  stroke: #8a5a2b;
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+.ra-post {
+  fill: #8a5a2b;
+}
+.ra-wallpaper {
+  fill: #f4efe6;
+}
+.ra-frame-wood {
+  fill: #b58a4a;
+}
+.ra-sky {
+  fill: #cfe7fb;
+}
+.ra-sun {
+  fill: #f2b84b;
+}
+.ra-hill {
+  fill: #7cc3a6;
+}
+.ra-board-edge {
+  fill: #6b4a1f;
+}
+.ra-dark {
+  fill: #9a6a35;
+}
+.ra-light {
+  fill: #f3e4c6;
+}
+.ra-floor {
+  fill: #eef1f6;
+}
+.ra-cut {
+  fill: #e0763a33;
+}
+.ra-joint line {
+  stroke: #9aa7c4;
+  stroke-width: 1;
+}
+.ra-wallline {
+  fill: none;
+  stroke: var(--lk-ink);
+  stroke-width: 3;
+}
+.ra-body {
+  fill: #16203d;
+}
+.ra-screen {
+  fill: #b9d3ff;
+}
+.ra-stand {
+  stroke: #52608a;
+  stroke-width: 4;
+  fill: none;
+}
+.ra-diagonal {
+  stroke: var(--ra-pin);
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+  animation: ra-march 1.2s linear infinite;
+}
+.ra-air {
+  fill: #eef6fd;
+}
+.ra-ground {
+  stroke: #52608a;
+  stroke-width: 3;
+}
+.ra-bricks {
+  fill: #ecd2b5;
+}
+.ra-brickline {
+  stroke: #d6b38e;
+}
+.ra-shutter {
+  fill: #7fd6c7;
+  stroke: #138086;
+}
+.ra-rail,
+.ra-rung {
+  stroke: var(--ra-sq);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.ra-rung {
+  stroke-width: 2;
+}
+.ra-string {
+  stroke: var(--lk-ink);
+  stroke-width: 1.5;
+}
+.ra-plumb,
+.ra-sight {
+  stroke: var(--lk-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.ra-kite {
+  fill: var(--ra-pin);
+  stroke: var(--lk-ink);
+  stroke-width: 1.5;
+}
+.ra-kid {
+  fill: var(--ra-sq);
+}
+.ra-kidbody {
+  stroke: var(--ra-sq);
+  stroke-width: 4;
+}
+.ra-turf {
+  fill: #8ad08a;
+}
+.ra-lawn {
+  fill: #dcf2d6;
+  stroke: #52608a;
+}
+.ra-chalk {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.ra-path {
+  stroke: #b07a3c;
+  stroke-width: 5;
+  fill: none;
+  stroke-linecap: round;
+}
+.ra-path--round {
+  stroke: #b9c2d6;
+  stroke-dasharray: 2 6;
+}
+.ra-tree {
+  fill: #5fae5a;
+}
+.ra-runner {
+  fill: var(--lk-back);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.ra-tower {
+  fill: #8a5a2b;
+}
+.ra-cable {
+  stroke: var(--lk-ink);
+  stroke-width: 2;
+}
+.ra-rider {
+  fill: var(--lk-back);
+}
+.ra-sea {
+  fill: #9fd3f0;
+}
+.ra-boat {
+  fill: #fff;
+  stroke: var(--lk-ink);
+  stroke-width: 1.5;
+}
+.ra-curve__line {
+  fill: none;
+  stroke: var(--ra-sq);
+  stroke-width: 3;
+}
+.ra-curve__dot {
+  fill: var(--ra-pin);
+  stroke: #fff;
+  stroke-width: 2;
+  transition:
+    cx 0.2s,
+    cy 0.2s;
+}
+
+/* —— 5. the snail —— */
+.ra-snail {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.ra-snail__draw {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 1;
+}
+.ra-snail__draw svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ra-snail__draw .ra-tag {
+  font-size: 13px;
+  padding: 0 4px;
+}
+.ra-shell {
+  fill: hsl(var(--h) 75% 88%);
+  stroke: hsl(var(--h) 55% 45%);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.ra-shell.is-lit {
+  fill: #ffe39a;
+  stroke: var(--lk-brass);
+  stroke-width: 2.5;
+}
+.ra-shell.is-new {
+  animation: ra-grow 0.4s ease-out;
+}
+.ra-orbit {
+  fill: none;
+  stroke: #f2b84b88;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+.ra-shell-first {
+  stroke: var(--lk-ink);
+  stroke-width: 3;
+}
+.ra-snail__line {
+  width: 420px;
+  height: 44px;
+  flex: none;
+}
+.ra-dot {
+  fill: var(--ra-sq);
+}
+.ra-dot.is-lit {
+  fill: var(--lk-gold);
+  stroke: var(--lk-brass);
+  stroke-width: 1.5;
+}
+.ra-snail__last {
+  font-size: 17px;
+}
+
+/* —— 6. true or not —— */
+.ra-tests {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+}
+.ra-test {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  min-height: 0;
+}
+.ra-test .lk-cap {
+  margin: 0;
+}
+.ra-test__lines {
+  display: grid;
+  gap: 2px;
+  font-size: 18px;
+}
+.ra-test svg {
+  display: block;
+  width: 100%;
+  min-height: 0;
+}
+.ra-test[data-lab-test='sum'] svg {
+  flex: 1;
+}
+.ra-barA,
+.ra-barB {
+  transition: width 0.25s;
+}
+.ra-barA {
+  fill: var(--ra-a);
+  stroke: var(--lk-x2);
+}
+.ra-barB {
+  fill: var(--ra-c);
+  stroke: var(--lk-brass);
+}
+.ra-test rect {
+  transition:
+    width 0.25s,
+    height 0.25s,
+    x 0.25s,
+    y 0.25s;
+}
+.ra-measure {
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ra-measure--a {
+  stroke: var(--lk-x2);
+}
+.ra-measure--c {
+  stroke: var(--lk-brass);
+}
+.ra-gap {
+  stroke: var(--ra-pin);
+  stroke-width: 4;
+  stroke-dasharray: 2 3;
+}
+
+/* —— 7. the calculator —— */
+.ra-calc {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.ra-machine {
+  padding: 14px;
+  border-radius: 22px;
+  background: linear-gradient(#3a4566, #232c47);
+  box-shadow:
+    inset 0 2px 0 #ffffff22,
+    0 6px 16px #16203d40;
+}
+.ra-screen-lcd {
+  display: grid;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #cfdcc4;
+  box-shadow: inset 0 2px 6px #0000003d;
+  font-family: 'DejaVu Sans Mono', ui-monospace, monospace;
+  color: #1d2a1a;
+}
+.ra-lcd__in {
+  font-size: 13px;
+}
+.ra-lcd__out {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: right;
+}
+.ra-lcd__back {
+  font-size: 13px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ra-lcd__back.is-near {
+  color: #8c2a20;
+}
+.ra-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.ra-key {
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: #f4f6fb;
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #9aa7c4;
+  cursor: pointer;
+}
+.ra-key.is-fn {
+  background: var(--lk-gold);
+  box-shadow: 0 3px 0 var(--lk-brass);
+}
+.ra-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #9aa7c4;
+}
+.ra-calc__read {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.ra-exact,
+.ra-approx {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+.ra-approx p {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 17px;
+}
+.ra-approx small {
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.ra-calc__read .ra-note {
+  text-align: left;
+}
+
+.ra-both p {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+.ra-both p :is(.katex) {
+  font-size: 1.15em;
+}
+
+@keyframes ra-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes ra-bounce {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+  70% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes ra-zoom {
+  from {
+    opacity: 0.2;
+    transform: scaleX(0.15);
+  }
+}
+@keyframes ra-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-18deg);
+  }
+}
+@keyframes ra-call {
+  50% {
+    box-shadow:
+      0 0 0 10px #f2b84b55,
+      0 3px 8px #16203d40;
+  }
+}
+@keyframes ra-march {
+  to {
+    stroke-dashoffset: -24;
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l5-003",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "La charpente",
+    "estimatedMinutes": 7,
+    "tags": [
+      "tangente",
+      "cosinus",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "La charpente d’une maison a la forme d’un triangle isocèle : sa base horizontale mesure $12$ m et ses deux pans font chacun un angle de $40^\\circ$ avec la base. La hauteur issue du faîtage partage ce triangle en deux triangles rectangles identiques."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est, en mètres, la longueur du côté horizontal de chacun de ces triangles rectangles ?",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La hauteur d’un triangle isocèle arrive au milieu de sa base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Partage la base en deux."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 \\div 2 = 6$ m.",
+        "incorrect": "Chaque triangle rectangle ne garde que la moitié de la base."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\div 2 = 6$ m"
+        ],
+        "result": "6 m"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la hauteur du faîtage, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $40^\\circ$, la moitié de la base est le côté adjacent et la hauteur est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 40^\\circ = \\dfrac{h}{6}$, donc $h = 6 \\times \\tan 40^\\circ \\approx 5$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 40^\\circ = \\dfrac{h}{6}$",
+          "$h = 6 \\times \\tan 40^\\circ \\approx 5$ m"
+        ],
+        "result": "5 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule la longueur d’un pan du toit, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7.8",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $40^\\circ$, la moitié de la base est le côté adjacent et le pan est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés : la longueur cherchée est en bas du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 40^\\circ = \\dfrac{6}{p}$, donc $p = 6 \\div \\cos 40^\\circ \\approx 7{,}8$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 40^\\circ = \\dfrac{6}{p}$",
+          "$p = 6 \\div \\cos 40^\\circ \\approx 7{,}8$ m"
+        ],
+        "result": "7{,}8 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

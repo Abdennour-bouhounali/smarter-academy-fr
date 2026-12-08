@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l2-008",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un essai qui trompe",
+    "estimatedMinutes": 4,
+    "tags": [
+      "contre-exemple",
+      "réfuter"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Tom affirme : « Pour tout nombre $x$, les expressions $5x$ et $x + 12$ donnent le même résultat. » Il a essayé avec 3."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour $x = 3$, les deux expressions donnent le même nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 3 dans l’une des deux expressions."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 \\times 3$, puis contrôle avec $3 + 12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5 \\times 3 = 15$ et $3 + 12 = 15$ : l’essai de Tom marche.",
+        "incorrect": "Remplace $x$ par 3 dans chaque expression : les deux calculs donnent le même nombre."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 3 = 15$.",
+          "$3 + 12 = 15$."
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $5x$ pour $x = 0$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 \\times 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5 \\times 0 = 0$.",
+        "incorrect": "$5x$ est le produit de 5 par le nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 0 = 0$."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $x + 12$ pour $x = 0$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $0 + 12$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 0$, on trouve 0 d’un côté et 12 de l’autre : 0 est un contre-exemple, l’affirmation de Tom est réfutée.",
+        "incorrect": "Ajoute 12 au nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$0 + 12 = 12$.",
+          "Les deux résultats, 0 et 12, sont différents : 0 est un contre-exemple.",
+          "Un seul contre-exemple suffit : l’affirmation de Tom ne tient pas."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

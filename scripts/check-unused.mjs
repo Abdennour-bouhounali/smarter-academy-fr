@@ -52,9 +52,11 @@ const KEY_SOURCES_PHP = 'apps/api/app';
 const BASELINE = abs('scripts/check-unused.baseline.json');
 /**
  * Files that the tools load by a path they BUILD (`import(pathToFileURL(`${dir}/lesson.config.js`))`, and a
- * lesson's `content/*.js`): the check cannot follow that, so every export of these files counts as used.
+ * lesson's `content/*.js`, and a lesson's `lesson.blueprint.mjs` / `bank.blueprint.mjs`, whose default export the
+ * lesson compiler `scripts/lesson-build.mjs` imports by its built path): the check cannot follow that, so every export
+ * of these files counts as used.
  */
-const READ_BY_PATH = /\/lessons\/.*\/(lesson\.config\.js|content\/[^/]+\.js)$/;
+const READ_BY_PATH = /\/lessons\/.*\/(lesson\.config\.js|content\/[^/]+\.js|(lesson|bank)\.blueprint\.mjs)$/;
 const isStringTable = (file) => /(^|\/)(strings|text)\.js$/.test(file);
 
 /**
@@ -68,7 +70,44 @@ const LESSON_ENGINE = 'lesson engine — no French lesson yet';
 // The pyramids world and its kit pieces (2026-11-24) are one code with Algeria, where its lesson uses these exports; the
 // French lessons on it (`thales-configuration-papillon`, …) are not built yet. Each line leaves when one imports it.
 const PYRAMIDS = 'pyramids world — read by the Algerian lesson; no French lesson on the world yet';
+const SLAB_API =
+  'the slab yard’s lesson-side API (slabYard/index.js, kept whole) re-exports it for the unit’s next lessons';
 const KEPT = {
+  // the slab yard's lesson-side API (GAME_WORLD.md « The slab yard »): lessons 2–4 of « Développer et factoriser » and
+  // the unit's last lesson (`SlabRound`) import from it — each export a lesson does not use yet stays (2026-12-01)
+  'apps/web/src/lessons/common/gameworld/slabYard/index.js':
+    'the slab yard’s lesson-side API, for the unit’s next lessons',
+  'apps/web/src/lessons/common/gameworld/slabYard/engine/gestures.js':
+    'the slab yard’s rounds with the hands: lesson 1 plays three, the unit’s next lessons the others',
+  'apps/web/src/lessons/common/gameworld/slabYard/SlabRound.jsx': 'one round in a box, for the unit’s last lesson',
+  // what that kept API re-exports from the engine and no lesson imports yet (2026-12-03)
+  'apps/web/src/lessons/common/gameworld/slabYard/engine/core.js#bench': SLAB_API,
+  'apps/web/src/lessons/common/gameworld/slabYard/engine/core.js#wallet': SLAB_API,
+  'apps/web/src/lessons/common/gameworld/slabYard/engine/holes.js#templatePlain': SLAB_API,
+  'apps/web/src/lessons/common/gameworld/slabYard/engine/panels.js#sprint': SLAB_API,
+  'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#numT': SLAB_API,
+  'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#termT': SLAB_API,
+  'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#polyT': SLAB_API,
+  'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#sideT': SLAB_API,
+  'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#exprT': SLAB_API,
+  // the vault world (GAME_WORLD.md « The vault »): its lessons now play on `riddle-isle`; its skin is read by nothing
+  'apps/web/src/lessons/common/gameworld/vault/skin.js#VAULT_SKIN':
+    'vault world refused 2026-12-02, deletion awaits the owner’s word',
+  'apps/web/src/lessons/common/gameworld/vault/index.js#VAULT_SKIN':
+    'vault world refused 2026-12-02, deletion awaits the owner’s word',
+  // pure calculations whose only readers were legacy lessons retired on 2026-12-05 (`pythagore-3e`,
+  // `fonctions-affines-3e`): tested, read by nothing
+  'packages/core/geometry.js#computeHypotenuse': 'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
+  'packages/core/geometry.js#computePythagoreanLeg':
+    'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
+  'packages/core/algebra.js#affineFromTwoPoints': 'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
+  'packages/core/algebra.js#intersectionOfAffine':
+    'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
+  // the oracle of « Vers le brevet — Développer et factoriser »: its test evaluates every expression the page writes (2026-12-01)
+  'apps/web/src/lessons/college/3e/nombres_calculs/developper-et-factoriser/vers-le-brevet-developper-et-factoriser/algebra.js#value':
+    'the test of the unit’s last lesson checks every written equality with it',
+  'apps/web/src/lessons/college/3e/nombres_calculs/developper-et-factoriser/vers-le-brevet-developper-et-factoriser/algebra.js#identical':
+    'the test of the unit’s last lesson checks every written equality with it',
   // the forge test of `triangles-semblables` reads the rounds the forges' cases are built from (2026-11-27)
   'apps/web/src/lessons/college/3e/espace_geometrie/thales-et-triangles-semblables/triangles-semblables/world/forges.js#PAIR_CASES':
     'the forge test checks every case against the design’s rounds',
@@ -112,8 +151,6 @@ const KEPT = {
   'apps/web/src/lessons/common/gameworld/rootCourts/ruleForge.js#courtPool': LESSON_ENGINE,
   'apps/web/src/lessons/common/gameworld/rootCourts/ruleForge.js#COURT_TEXT': LESSON_ENGINE,
   'apps/web/src/lessons/common/gameworld/rootCourts/ruleForge.js#evidenceOf': LESSON_ENGINE,
-  'apps/web/src/lessons/common/gameworld/kit/random.js#rng':
-    "the seeded generator: every lesson's tests replay its generated content with it (the app itself draws with Math.random)",
   'apps/web/src/lessons/common/gameworld/kit/claims.js#CLAIM_KINDS':
     "the kinds of claim the browser can verify: claims.test.js compares the list with the server's (ClaimVerifier::KINDS) — a kind known on one side only is a bug",
 };

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l5-002",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Factoriser pour calculer",
+    "estimatedMinutes": 8,
+    "tags": [
+      "calcul mental",
+      "factoriser"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Défi",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Sans calculatrice : factorise chaque différence de deux carrés pour la calculer de tête."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $13^2 − 7^2$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "120",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est une différence de deux carrés : elle s’écrit comme un produit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(13 + 7) \\times (13 − 7)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$13^2 − 7^2 = 120$.",
+        "incorrect": "Factorise d’abord : une somme multipliée par une différence."
+      },
+      "solution": {
+        "lines": [
+          "$13^2 − 7^2 = (13 + 7)(13 − 7)$.",
+          "$20 \\times 6 = 120$."
+        ],
+        "result": "120"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $26^2 − 24^2$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "100",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est une différence de deux carrés : elle s’écrit comme un produit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(26 + 24) \\times (26 − 24)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$26^2 − 24^2 = 100$.",
+        "incorrect": "Factorise d’abord : une somme multipliée par une différence."
+      },
+      "solution": {
+        "lines": [
+          "$26^2 − 24^2 = (26 + 24)(26 − 24)$.",
+          "$50 \\times 2 = 100$."
+        ],
+        "result": "100"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

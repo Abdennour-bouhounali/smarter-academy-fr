@@ -1,0 +1,158 @@
+{
+  "id": "ex-3e-notion-de-fonction-l4-002",
+  "lessonCode": "notion-de-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fonction de la vie courante",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction",
+      "image",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Pour une trottinette en libre-service, on paie $1$ € pour la déverrouiller, puis $0{,}20$ € par minute. On note $t(x)$ le prix payé, en euros, pour $x$ minutes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $t(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "0.2x+1",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour $x$ minutes, on paie $x$ fois le prix unitaire, puis on ajoute la somme fixe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le prix unitaire : $0{,}2$ € ; la somme fixe : $1$ €."
+        }
+      ],
+      "feedback": {
+        "correct": "$t(x) = 0{,}2x + 1$.",
+        "incorrect": "Sépare ce qui dépend du nombre de ce qui se paie une seule fois."
+      },
+      "solution": {
+        "lines": [
+          "$t(x) = 0{,}2x + 1$"
+        ],
+        "result": "0{,}2x + 1"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $t(15)$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $15$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$t(15) = 4$ : pour $15$ minutes, on paie $4$ €.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$t(15) = 0{,}2 \\times 15 + 1 = 4$",
+          "Pour $15$ minutes, on paie $4$ €."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Complète : « … est l’image de $30$ par $t$ ».",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’image de $30$ est le nombre que la fonction associe à $30$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $t(30)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$7$ est l’image de $30$ par $t$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$t(30) = 0{,}2 \\times 30 + 1 = 7$",
+          "$7$ est l’image de $30$ par $t$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

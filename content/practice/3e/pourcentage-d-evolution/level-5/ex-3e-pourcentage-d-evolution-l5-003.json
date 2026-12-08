@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l5-003",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une évolution, une fonction linéaire",
+    "estimatedMinutes": 6,
+    "tags": [
+      "pourcentage d’évolution",
+      "fonction linéaire",
+      "coefficient multiplicateur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une évolution en pourcentage est modélisée par la fonction linéaire $g(x) = 0{,}9x$, où $x$ est la valeur de départ."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-10",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient de la fonction est le coefficient multiplicateur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare $0{,}9$ à 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}9 - 1 = -0{,}1$ : une diminution de $10\\,\\%$.",
+        "incorrect": "Le pourcentage est l’écart du coefficient avec 1."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}9 - 1 = -0{,}1$",
+          "$-10\\,\\%$"
+        ],
+        "result": "-10"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $g(150)$.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "135",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est la valeur d’arrivée quand la valeur de départ est $150$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $150$ par $0{,}9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(150) = 0{,}9 \\times 150 = 135$.",
+        "incorrect": "L’image se calcule par une multiplication."
+      },
+      "solution": {
+        "lines": [
+          "$g(150) = 0{,}9 \\times 150 = 135$"
+        ],
+        "result": "135"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle valeur de départ donne $270$ à l’arrivée ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "300",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $0{,}9x = 270$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $270$ par $0{,}9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 270 \\div 0{,}9 = 300$.",
+        "incorrect": "Pour revenir à la valeur de départ, on divise par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}9x = 270$",
+          "$x = 270 \\div 0{,}9 = 300$"
+        ],
+        "result": "300"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

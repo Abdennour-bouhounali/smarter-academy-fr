@@ -1,0 +1,199 @@
+{
+  "id": "ex-3e-notion-de-fonction-l5-006",
+  "lessonCode": "notion-de-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux programmes de calcul",
+    "estimatedMinutes": 8,
+    "tags": [
+      "programme de calcul",
+      "fonction",
+      "image",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; multiplier par $3$ ; puis soustraire $8$. Programme B : choisir un nombre ; ajouter $5$ ; puis multiplier par $2$. On note $f$ la fonction qui, au nombre choisi $x$, associe le résultat du programme A."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat donne le programme A avec $6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes du programme A dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : multiplier par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A donne $10$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 3 = 18$",
+          "$18 - 8 = 10$"
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat donne le programme B avec $-4$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes du programme B dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : ajouter $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne $2$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$-4 + 5 = 1$",
+          "$1 \\times 2 = 2$"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Écris $f(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "3x-8",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais tourner le programme A sur la lettre $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La première étape donne $3x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(x) = 3x − 8$.",
+        "incorrect": "Suis les étapes du programme A dans l’ordre, avec la lettre $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 3 = 3x$",
+          "$f(x) = 3x − 8$"
+        ],
+        "result": "3x − 8"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Le résultat de la question 1 est l’image d’un nombre par $f$. Quel est ce nombre, un antécédent de $10$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un antécédent est le nombre qui entre dans le programme."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis la question 1 : quel nombre avais-tu choisi ?"
+        }
+      ],
+      "feedback": {
+        "correct": "$f(6) = 10$ : $6$ est un antécédent de $10$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$f(6) = 10$",
+          "$6$ est un antécédent de $10$ par $f$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

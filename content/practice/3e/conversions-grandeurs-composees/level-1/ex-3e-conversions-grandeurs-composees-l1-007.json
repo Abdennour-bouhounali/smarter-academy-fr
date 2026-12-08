@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l1-007",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des km/h aux m/s",
+    "estimatedMinutes": 3,
+    "tags": [
+      "vitesse",
+      "conversion",
+      "km/h",
+      "m/s"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un train roule à $108$ km/h."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de mètres parcourt-il en une heure ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "108000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Lis l’unité de la vitesse : des kilomètres, pour une heure de trajet."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Convertis $108$ km en mètres : un kilomètre compte $1\\,000$ mètres."
+        }
+      ],
+      "feedback": {
+        "correct": "$108 \\times 1\\,000 = 108\\,000$ : $108\\,000$ m en une heure.",
+        "incorrect": "Vers une unité plus petite, le nombre grandit : multiplie les kilomètres par $1\\,000$."
+      },
+      "solution": {
+        "lines": [
+          "$108$ km $= 108\\,000$ m en $1$ h"
+        ],
+        "result": "$108\\,000$ m"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Convertis cette vitesse en m/s.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Des mètres par seconde : il faut la distance en mètres et la durée en secondes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une heure dure $3\\,600$ secondes : divise $108\\,000$ par $3\\,600$."
+        }
+      ],
+      "feedback": {
+        "correct": "$108\\,000 \\div 3\\,600 = 30$ : $30$ mètres à chaque seconde.",
+        "incorrect": "La durée aussi change d’unité : une heure, ce sont $60 \\times 60$ secondes."
+      },
+      "solution": {
+        "lines": [
+          "$108\\,000$ m en $3\\,600$ s : $108\\,000 \\div 3\\,600 = 30$ m/s"
+        ],
+        "result": "$30$ m/s"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

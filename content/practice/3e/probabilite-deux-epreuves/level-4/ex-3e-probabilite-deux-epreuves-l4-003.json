@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l4-003",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une somme au moins, une somme au plus",
+    "estimatedMinutes": 6,
+    "tags": [
+      "tableau à double entrée",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On fait tourner deux roues identiques, partagées en $4$ parts égales numérotées de $1$ à $4$, puis on ajoute les deux nombres obtenus. Le tableau à double entrée des sommes a $16$ cases."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité que la somme soit supérieure ou égale à $6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/8",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Plusieurs sommes conviennent : toutes celles qui sont supérieures ou égales à $6$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours le tableau ligne par ligne et compte les cases qui conviennent."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{6}{16} = \\dfrac{3}{8}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "cases favorables : $1 + 2 + 3 = 6$ ; cases en tout : $16$",
+          "$p = \\dfrac{6}{16} = \\dfrac{3}{8}$"
+        ],
+        "result": "3/8"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité que la somme soit inférieure ou égale à $3$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/16",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Plusieurs sommes conviennent : toutes celles qui sont inférieures ou égales à $3$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours le tableau ligne par ligne et compte les cases qui conviennent."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{16}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "cases favorables : $2 + 1 = 3$ ; cases en tout : $16$",
+          "$p = \\dfrac{3}{16}$"
+        ],
+        "result": "3/16"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

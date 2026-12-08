@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l5-005",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver un effectif",
+    "estimatedMinutes": 5,
+    "tags": [
+      "probabilité",
+      "dénombrement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un sac contient $20$ fiches indiscernables au toucher. On en tire un objet au hasard : la probabilité qu’il fasse partie des fiches bleues est $\\dfrac{3}{4}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de fiches bleues le sac contient-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La probabilité est le quotient des issues favorables par les issues possibles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre dont le quotient par $20$ est égal à $\\dfrac{3}{4}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{4} \\times 20 = 15$ : le sac contient $15$ fiches bleues.",
+        "incorrect": "Le numérateur de la probabilité n’est le nombre cherché que si son dénominateur est le nombre total."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{3}{4} = \\dfrac{15}{20}$",
+          "$15$ fiches bleues"
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de fiches du sac ne sont pas bleues ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce sont les issues de l’événement contraire."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire au total le nombre que tu viens de trouver."
+        }
+      ],
+      "feedback": {
+        "correct": "$20 - 15 = 5$.",
+        "incorrect": "Les deux nombres, ensemble, donnent le total du sac."
+      },
+      "solution": {
+        "lines": [
+          "$20 - 15 = 5$"
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

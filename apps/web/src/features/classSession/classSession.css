@@ -1377,7 +1377,7 @@
   font-size: 2rem;
 }
 .cs-root .cs-keys__ok {
-  grid-column: span 4;
+  grid-column: span 2;
   font-size: 1.35rem;
 }
 .cs-said p {
@@ -1672,6 +1672,36 @@
   border: 1.5px solid #dbe1ee;
   animation: cs-pop 0.3s;
 }
+/* the station under its head, fitted to the space left (LessonBoard › SceneFit): `zoom` on `__in` when it is too tall */
+.cs-scene__fit {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.cs-scene__in {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.cs-scene__in[style*='zoom'] {
+  flex: none;
+}
+/* SceneFit measures the layout: an animation's move (cs-pop, a falling plank) is not a lack of room. SVG keeps its own
+   transforms (its geometry). */
+.cs-scene__in.is-measuring,
+.cs-scene__in.is-measuring *:not(svg *) {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+}
 .cs-scene__head {
   display: flex;
   align-items: center;
@@ -1759,10 +1789,17 @@
   font-weight: 900;
   color: #334155;
 }
-.cs-cue span {
+/* the cue's text line ONLY (`>`): « overflow: hidden » on KaTeX's own inner spans moved their baseline to their bottom
+   edge, so a formula sat higher (and its boxes clipped) than the bold words around it */
+.cs-cue > span {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* an oral cue's formula (`$…$`, inline only) on the text's baseline, at the size of the board's other inline math
+   beside bold text (`.cs-root .katex`, 1.05em, as the statement's); the one line keeps the footer's height */
+.cs-cue .katex {
+  font-size: 1.05em;
 }
 .cs-lesson .cs-say {
   font-size: 1.7rem;
@@ -1977,7 +2014,30 @@
 .cs-askstep.cs-askstep--figure {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--cs-fig-w);
+  grid-template-rows: minmax(0, 1fr);
   gap: 1.1rem;
+}
+/* a figure taller than the station (a long strip of slabs) is drawn shorter, never under the footer: its box takes the
+   station's height and the SVG shrinks inside it (its aspect kept, centred) */
+.cs-askstep--figure > .cs-askfig {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+.cs-askstep--figure > .cs-askfig > figure {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+}
+.cs-askstep--figure > .cs-askfig svg {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+.cs-askstep--figure > .cs-askfig figcaption {
+  flex: none;
 }
 .cs-askstep--figure .cs-askstep__body {
   display: flex;
@@ -1985,6 +2045,8 @@
   gap: 0.55rem;
   min-width: 0;
   min-height: 0;
+  /* a tall formula of the first or last line (a fraction drawn in display style) stays inside its box */
+  padding-block: 0.45rem;
 }
 .cs-askfig {
   grid-column: 2;
@@ -2008,6 +2070,55 @@
 .cs-lesson .cs-askstep--figure .cs-after {
   font-size: 1.1rem;
   line-height: 1.55;
+}
+/* a situation on its plain card (LessonBoard › PlainSituation, a world without bridges): the lesson's own words, its
+   figure at the inline end as an `ask`'s, its data as large tiles on one row, the question; what the class found is
+   shown on demand. Never a bridge. */
+.cs-sitcard .cs-askstep__body {
+  justify-content: center;
+}
+/* a fraction of the first line (display style) stays inside the card */
+.cs-askstep.cs-sitcard {
+  padding-block: 0.45rem;
+}
+.cs-sitcard .cs-say {
+  margin: 0;
+}
+.cs-sitfacts {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0.4rem 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-sitfacts li {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0.7rem 0.6rem;
+  border-radius: 1.1rem;
+  border: 3px solid #c7d2fe;
+  background: #eef2ff;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #1e1b4b;
+  text-align: center;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.cs-askstep--figure .cs-sitfacts li {
+  font-size: 1.5rem;
+}
+/* a card whose value is a formula (`$…$`, drawn by KaTeX): smaller than a lone number, never broken */
+.cs-lesson .cs-plankcard b[data-math] {
+  font-size: 2.6rem;
+  white-space: nowrap;
+}
+/* beside a figure, or five cards and more: still read from the back of the room (the station is fitted if need be) */
+.cs-planks[data-many] .cs-plankcard b[data-math],
+.cs-askstep--figure .cs-plankcard b[data-math] {
+  font-size: 2.2rem;
 }
 .cs-lab {
   flex: 1;
@@ -2595,7 +2706,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.3rem;
-  min-height: 0;
+  min-height: min-content; /* a card is never shorter than its words: the station is fitted instead (SceneFit) */
   padding: 0.6rem;
   border-radius: 1.2rem;
   border: 3px solid #c7d0e2;
@@ -2653,6 +2764,33 @@
   font-weight: 800;
   line-height: 1.6;
   animation: cs-pop 0.3s;
+}
+/* the proof of an `ask` without a bridge (a figure, or a world 'none'): the verdict and « Recommencer » on one line, the
+   proof under them across the whole width — never squeezed into a narrow column between the two */
+.cs-askstep--figure .cs-actrow,
+[data-cs-ask-proof='none'] .cs-actrow {
+  min-width: 0;
+}
+.cs-lesson .cs-askstep--figure .cs-after,
+.cs-lesson [data-cs-ask-proof='none'] .cs-after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  width: 100%;
+  min-width: 0;
+}
+.cs-askstep--figure .cs-after > span,
+[data-cs-ask-proof='none'] .cs-after > span {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+}
+/* what the class found on a situation: ONE readable column of text with its formulas */
+.cs-lesson .cs-after.cs-after--sit {
+  display: block;
+  max-width: 100%;
+  font-size: 1.3rem;
 }
 .cs-lesson .cs-after.is-right {
   background: #d1fae5;
@@ -3215,6 +3353,17 @@
 }
 .cs-fitbox__in {
   display: flow-root;
+}
+/* the class test's question (SessionPlay): its words, answers and the sentence that meets them, centred, fitted */
+.cs-question > .cs-fitbox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cs-question .cs-fitbox__in {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 .cs-exo__statement .prose p,
 .cs-exo__statement .prose {

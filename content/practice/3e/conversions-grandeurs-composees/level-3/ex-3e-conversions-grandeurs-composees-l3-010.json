@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l3-010",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Vers une unité plus grande",
+    "estimatedMinutes": 5,
+    "tags": [
+      "aire",
+      "volume",
+      "puissance de 10",
+      "conversion"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un parc a une aire de $250\\,000$ m²."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On sait que $1$ km² $= 10^{6}$ m². Pour convertir en km², que fait-on ? Écris $1$ pour « multiplier par $10^{6}$ », $2$ pour « diviser par $10^{6}$ ».",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare les deux unités : le km² est plus grand que le m²."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Avec une unité plus grande, il en faut moins pour mesurer la même chose."
+        }
+      ],
+      "feedback": {
+        "correct": "Le km² est la plus grande unité : le nombre diminue, on divise par $10^{6}$.",
+        "incorrect": "Demande-toi si le nombre doit grandir ou diminuer quand l’unité devient plus grande."
+      },
+      "solution": {
+        "lines": [
+          "vers une unité plus grande : on divise par $10^{6}$"
+        ],
+        "result": "2 (diviser par $10^{6}$)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Convertis en km².",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.25",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Diviser par $10^{6}$, c’est décaler la virgule de $6$ rangs vers la gauche."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $250\\,000$ par $10^{6}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$250\\,000 \\div 10^{6} = 0{,}25$ : $0{,}25$ km².",
+        "incorrect": "Compte bien les rangs : $6$, pas un de plus, pas un de moins."
+      },
+      "solution": {
+        "lines": [
+          "$250\\,000 \\div 10^{6} = 0{,}25$ km²"
+        ],
+        "result": "$0{,}25$ km²"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

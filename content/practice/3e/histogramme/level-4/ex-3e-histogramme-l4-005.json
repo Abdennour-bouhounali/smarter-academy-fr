@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-histogramme-l4-005",
+  "lessonCode": "histogramme",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Entre deux valeurs",
+    "estimatedMinutes": 6,
+    "tags": [
+      "histogramme",
+      "fréquence"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les tailles des élèves d’une classe sont représentées par un histogramme. Ses classes, en cm, et les hauteurs de ses barres : $\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Classe} & [140\\,;150[ & [150\\,;160[ & [160\\,;170[ & [170\\,;180[ & [180\\,;190[ \\\\ \\hline \\text{Effectif} & 2 & 9 & 7 & 5 & 2 \\\\ \\hline \\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’effectif total de la série ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque valeur est comptée dans une barre, et une seule."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les hauteurs de toutes les barres."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 + 9 + 7 + 5 + 2 = 25$.",
+        "incorrect": "Ce sont les effectifs qu’on additionne, pas les bornes des classes."
+      },
+      "solution": {
+        "lines": [
+          "$2 + 9 + 7 + 5 + 2 = 25$"
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de valeurs sont d’au moins $150$ cm et de moins de $170$ cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le groupe réunit des classes qui se suivent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les effectifs des classes de $150$ à $170$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9 + 7 = 16$.",
+        "incorrect": "La classe qui commence à $170$ ne fait pas partie du groupe."
+      },
+      "solution": {
+        "lines": [
+          "$9 + 7 = 16$"
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la fréquence, en pourcentage, de ce groupe de valeurs ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "64",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare l’effectif du groupe à l’effectif total."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $16 \\div 25$, puis écris le résultat en pourcentage."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{16}{25} = 0{,}64$, soit $64\\,\\%$.",
+        "incorrect": "L’effectif du groupe n’est pas sa fréquence : il faut le diviser par l’effectif total."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{16}{25} = 0{,}64$",
+          "fréquence : $64\\,\\%$"
+        ],
+        "result": "64\\,\\%"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

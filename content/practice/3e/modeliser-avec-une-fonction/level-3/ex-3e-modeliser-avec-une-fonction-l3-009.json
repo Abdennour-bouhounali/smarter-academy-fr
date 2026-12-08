@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l3-009",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le même prix",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "comparer",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un bowling propose deux formules. Sans carte : $7$ € à chaque fois. Avec la carte à $27$ € : $4$ € à chaque fois. Pour $x$ parties, on paie $f(x) = 7x$ sans carte et $g(x) = 4x + 27$ avec la carte."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour combien de parties les deux formules coûtent-elles le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux prix sont égaux quand $7x = 4x + 27$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $4x$ aux deux membres, puis divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 27$, donc $x = 9$.",
+        "incorrect": "Teste ta valeur dans les deux formules : les deux prix doivent être égaux."
+      },
+      "solution": {
+        "lines": [
+          "$7x = 4x + 27$",
+          "$3x = 27$",
+          "$x = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est alors ce prix, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "63",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule l’image de la valeur trouvée par l’une des deux fonctions."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $f(9)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(9) = 7 \\times 9 = 63$ et $g(9) = 4 \\times 9 + 27 = 63$.",
+        "incorrect": "Les deux formules doivent donner le même résultat."
+      },
+      "solution": {
+        "lines": [
+          "$f(9) = 63$",
+          "$g(9) = 63$"
+        ],
+        "result": "63"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l3-002",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Vers une unité plus grande",
+    "estimatedMinutes": 5,
+    "tags": [
+      "aire",
+      "volume",
+      "puissance de 10",
+      "conversion"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une feuille a une aire de $600$ cm²."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On sait que $1$ m² $= 10^{4}$ cm². Pour convertir en m², que fait-on ? Écris $1$ pour « multiplier par $10^{4}$ », $2$ pour « diviser par $10^{4}$ ».",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare les deux unités : le m² est plus grand que le cm²."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Avec une unité plus grande, il en faut moins pour mesurer la même chose."
+        }
+      ],
+      "feedback": {
+        "correct": "Le m² est la plus grande unité : le nombre diminue, on divise par $10^{4}$.",
+        "incorrect": "Demande-toi si le nombre doit grandir ou diminuer quand l’unité devient plus grande."
+      },
+      "solution": {
+        "lines": [
+          "vers une unité plus grande : on divise par $10^{4}$"
+        ],
+        "result": "2 (diviser par $10^{4}$)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Convertis en m².",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.06",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Diviser par $10^{4}$, c’est décaler la virgule de $4$ rangs vers la gauche."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $600$ par $10^{4}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$600 \\div 10^{4} = 0{,}06$ : $0{,}06$ m².",
+        "incorrect": "Compte bien les rangs : $4$, pas un de plus, pas un de moins."
+      },
+      "solution": {
+        "lines": [
+          "$600 \\div 10^{4} = 0{,}06$ m²"
+        ],
+        "result": "$0{,}06$ m²"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

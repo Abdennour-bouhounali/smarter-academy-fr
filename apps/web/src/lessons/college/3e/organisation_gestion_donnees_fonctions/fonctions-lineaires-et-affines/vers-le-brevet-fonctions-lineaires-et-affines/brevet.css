@@ -1,0 +1,198 @@
+/* « Vers le brevet — Fonctions linéaires et affines » — the look of the unit's four manipulations and of its picture
+   of two lines (`manips.jsx`), in the colours of the revision (`features/versLeBrevet/versLeBrevet.css`: --title, --ok,
+   --bad, --go, --k-c, --ink, --soft, --panel, --edge). Every board: the formula line on top, centred, never broken. */
+.fl-board {
+  gap: 8px;
+}
+.fl-sign {
+  text-align: center;
+  white-space: nowrap;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--title);
+}
+.fl-goal {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.fl-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* a graph: a grid, two axes, lines */
+.fl-graph {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  max-height: 320px;
+}
+.vb-copy .fl-graph,
+.vb-picture .fl-graph {
+  max-height: 100%;
+}
+.fl-grid {
+  stroke: color-mix(in srgb, var(--ink) 14%, transparent);
+  stroke-width: 1;
+}
+.fl-axis {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.fl-tick,
+.fl-axis__name,
+.fl-point,
+.fl-name {
+  fill: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+.fl-axis__name {
+  fill: var(--soft);
+  font-size: 16px;
+}
+.fl-point {
+  font-weight: 800;
+}
+.fl-name {
+  fill: var(--title);
+  font-size: 20px;
+  font-weight: 800;
+  font-style: italic;
+}
+.fl-name--b {
+  fill: var(--bad);
+}
+.fl-path {
+  fill: none;
+  stroke: var(--title);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: all 0.2s;
+}
+.fl-path--b {
+  stroke: var(--bad);
+}
+.fl-his {
+  fill: none;
+  stroke: var(--go);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 10 8;
+  transition: all 0.2s;
+}
+.fl-his.is-ok {
+  stroke: var(--ok);
+}
+.fl-read,
+.fl-cursor {
+  fill: none;
+  stroke: var(--go);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+  transition: all 0.2s;
+}
+.fl-dot {
+  fill: var(--title);
+  stroke: var(--edge);
+  stroke-width: 2;
+  transition: all 0.2s;
+}
+.fl-dot--b {
+  fill: var(--bad);
+}
+.fl-dot--goal {
+  fill: var(--k-c);
+}
+.fl-dot--off {
+  fill: var(--go);
+}
+.fl-dot.is-ok {
+  fill: var(--ok);
+}
+/* the printing machine: a poster goes in, the screen, what comes out */
+.fl-machine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 150px;
+}
+.fl-arrow {
+  font-size: 1.4rem;
+  color: var(--soft);
+}
+.fl-poster {
+  display: block;
+  height: 96px;
+  border-radius: 10px;
+  border: 3px solid var(--edge);
+  background: color-mix(in srgb, var(--title) 14%, var(--panel));
+  transition:
+    width 0.3s,
+    background 0.25s,
+    border-color 0.25s;
+}
+.fl-print {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 96px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fl-print small {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--soft);
+}
+.fl-poster.is-empty {
+  border-style: dashed;
+  background: transparent;
+}
+.fl-poster.is-refused {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 18%, transparent);
+}
+.fl-poster.is-ok {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 22%, transparent);
+}
+.fl-screen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  height: 120px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 3px solid var(--edge);
+  background: var(--k-c);
+  color: var(--k-ink, #16133a);
+  font-size: 1.5rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.fl-option.is-refused {
+  background: color-mix(in srgb, var(--bad) 35%, var(--panel));
+  text-decoration: line-through;
+}
+/* seven keys on one row (the lift: a, b, the test) */
+.fl-keys--row {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.fl-keys--row .vb-key--mini {
+  min-width: 64px;
+  padding: 0 10px;
+}
+.fl-keys--row .fl-count {
+  min-width: 84px;
+}

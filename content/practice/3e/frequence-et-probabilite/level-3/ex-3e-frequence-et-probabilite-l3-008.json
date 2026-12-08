@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l3-008",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Fréquence observée et probabilité",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fréquence",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une urne contient $10$ boules, dont $3$ bleues. Un programme simule $1\\,000$ tirages avec remise : le bleu sort $310$ fois."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la fréquence du bleu, en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "31",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare le nombre de sorties au nombre d’essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de sorties par le nombre d’essais, puis écris le résultat sur $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{310}{1\\,000} = \\dfrac{31}{100}$, soit $31\\,\\%$.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{310}{1\\,000} = \\dfrac{31}{100}$",
+          "$31\\,\\%$"
+        ],
+        "result": "31"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "La probabilité est $\\dfrac{3}{10}$. De combien de points de pourcentage la fréquence s’en écarte-t-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour comparer, la probabilité doit être écrite elle aussi en pourcentage."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la probabilité en pourcentage, puis calcule la différence avec la fréquence."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{10} = 30\\,\\%$ ; l’écart est de $1$ point.",
+        "incorrect": "Soustrais le plus petit des deux pourcentages du plus grand."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{3}{10} = 30\\,\\%$",
+          "$31 - 30 = 1$"
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

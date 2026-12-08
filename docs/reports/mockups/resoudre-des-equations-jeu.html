@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'île aux énigmes — Mettre un problème en équation (maquette jouable)</title>
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<script src="../../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+  :root{--ink:#16203d;--soft:#52608a;--line:#d9c9a3;--brass:#b98a2f;--brass2:#8d6a22;--x:#3b6fd4;--x2:#2a54a8;--gold:#f2b84b;
+    --red:#e0524f;--ok:#2fae6b;--cy:#19b6c9;--paper:#fff8e6}
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;height:100%;background:#0d2233;overflow:hidden;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:50%;top:50%;width:1366px;height:768px;transform-origin:center;overflow:hidden;background:#bfe3f7}
+  #world{position:absolute;inset:0;width:1366px;height:768px}
+  .hud{position:absolute;top:12px;left:16px;right:16px;display:flex;gap:10px;align-items:center;pointer-events:none;z-index:6}
+  .chip{pointer-events:auto;background:#fff;border-radius:14px;padding:8px 14px;font-weight:800;box-shadow:0 3px 0 #c9d3ea, inset 0 0 0 2px #dfe6f7;font-size:15px}
+  button.chip{border:0;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+  .grow{flex:1}
+  #sign{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none}
+  #sign i{display:block;width:4px;height:58px;background:var(--brass2);margin:0 auto;box-shadow:120px 0 0 var(--brass2), -120px 0 0 var(--brass2)}
+  #signBox{min-width:300px;background:#fff;border:4px solid var(--gold);border-radius:14px;padding:8px 22px;font-size:26px;font-weight:700;box-shadow:0 5px 0 var(--brass2)}
+  #signBox small{display:block;font-size:13px;color:var(--soft);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  /* Zéro's bubble */
+  #say{position:absolute;left:110px;right:330px;bottom:16px;background:#fff;border:3px solid var(--cy);border-radius:18px;padding:10px 16px;font-weight:700;font-size:17px;z-index:6;min-height:62px}
+  #say > b{display:block;color:#149fb5;font-size:12px;letter-spacing:.12em}
+  #say em{font-style:normal;color:var(--x)}
+  #face{position:absolute;left:22px;bottom:10px;width:78px;height:106px;z-index:6;transition:transform .2s}
+  #pad{position:absolute;right:20px;bottom:16px;display:flex;gap:8px;z-index:6}
+  #pad button{width:62px;height:62px;border-radius:16px;border:0;background:#fff;font-size:26px;font-weight:900;color:var(--ink);box-shadow:0 4px 0 #c9d3ea, inset 0 0 0 2px #dfe6f7;cursor:pointer}
+  #pad button:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #dfe6f7}
+  /* the case file */
+  #file{position:absolute;left:26px;top:86px;width:470px;background:var(--paper);border:3px solid var(--brass);border-radius:16px;box-shadow:0 6px 0 var(--brass2);padding:14px 18px 16px;z-index:4;display:none}
+  #file h3{margin:0 0 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass2)}
+  #file p{margin:0;font-size:18px;line-height:1.9;font-weight:600}
+  .pin{position:absolute;top:-10px;left:50%;width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:inset 0 -3px 0 #a82c2a}
+  .who{border-bottom:3px dashed var(--x);cursor:pointer;padding:0 2px;border-radius:4px}
+  .who:hover{background:#dfe9ff}
+  .who.is-x{background:var(--x);color:#fff;border-bottom-color:transparent;cursor:default}
+  .who.off{border-bottom-color:transparent;cursor:default;background:none}
+  .clue{display:inline-block;background:#fff;border-radius:10px;padding:0 9px;box-shadow:0 3px 0 var(--line), inset 0 0 0 2px var(--gold);cursor:grab;touch-action:none;white-space:nowrap}
+  .clue.locked{box-shadow:none;background:none;cursor:default;padding:0}
+  .clue.used{opacity:.35;text-decoration:line-through;cursor:default;box-shadow:inset 0 0 0 2px var(--line)}
+  .ghost{position:absolute;z-index:20;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);opacity:.95}
+  /* the bridge that is a balance */
+  #beam{position:absolute;left:463px;top:546px;width:440px;height:16px;border-radius:8px;background:linear-gradient(#b98a2f,#8d6a22);z-index:3;transform-origin:50% 50%;transition:transform .45s cubic-bezier(.3,1.6,.5,1);display:none}
+  #beam::before{content:"";position:absolute;inset:3px 6px;border-radius:5px;background:repeating-linear-gradient(90deg,#c99a3a 0 22px,#a87b28 22px 24px)}
+  .pan{position:absolute;bottom:16px;width:204px;display:flex;gap:6px;align-items:flex-end}
+  .pan.L{left:6px}.pan.R{right:6px}
+  .pan > b{position:absolute;bottom:-44px;left:0;right:0;text-align:center;font-size:13px;color:#fff;letter-spacing:.06em;text-shadow:0 1px 0 #0006}
+  .zone{flex:1;min-height:54px;display:flex;flex-wrap:wrap-reverse;gap:3px;align-content:flex-start;justify-content:center;padding:4px;border-radius:10px}
+  .zone > small{display:none;width:100%;text-align:center;font-size:11px;font-weight:800;color:#16203d;line-height:1.15;order:99}
+  .loading .zone{outline:2px dashed #fff;background:#ffffff55}
+  .loading .zone.hot{background:#fff9;outline-color:var(--gold)}
+  .loading .zone > small{display:block}
+  .crate{width:32px;height:32px;border-radius:7px;background:var(--x);box-shadow:inset 0 -4px 0 var(--x2);display:grid;place-items:center;color:#fff;font-size:15px;cursor:grab;touch-action:none}
+  .coin{width:21px;height:21px;border-radius:50%;background:var(--gold);box-shadow:inset 0 -3px 0 var(--brass2);cursor:grab;touch-action:none}
+  .gone{animation:gone .35s forwards}@keyframes gone{to{transform:translateY(60px) scale(.2);opacity:0}}
+  .pop{animation:pop .3s}@keyframes pop{from{transform:scale(0)}}
+  #saw{position:absolute;left:563px;top:400px;z-index:5;display:none;border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:800;font-size:17px;background:var(--gold);box-shadow:0 4px 0 var(--brass2);cursor:pointer}
+  /* the check */
+  #check{position:absolute;right:26px;top:86px;width:400px;background:#fff;border:3px solid var(--x);border-radius:16px;box-shadow:0 6px 0 var(--x2);padding:14px 18px;z-index:4;display:none}
+  #check h3{margin:0 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--x2)}
+  #check .row{display:flex;align-items:center;gap:8px;font-size:20px;margin:8px 0;font-weight:700}
+  #check .row span.lab{font-size:13px;color:var(--soft);width:104px;font-weight:800}
+  #check input{width:76px;font:inherit;font-size:22px;font-weight:800;text-align:center;border:3px solid var(--line);border-radius:10px;padding:4px;user-select:text;-webkit-user-select:text}
+  #check input.ok{border-color:var(--ok);background:#eafaf1}#check input.ko{border-color:var(--red);background:#fdeceb}
+  #check button, #end button{border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:800;background:var(--gold);box-shadow:0 4px 0 var(--brass2);cursor:pointer;margin-top:6px}
+  .stamp{position:absolute;left:560px;top:300px;z-index:7;border:6px solid var(--red);color:var(--red);font-weight:900;font-size:40px;padding:6px 22px;border-radius:12px;letter-spacing:.1em;transform:rotate(-8deg) scale(3);opacity:0;pointer-events:none;background:#fff8}
+  .stamp.on{animation:stamp .5s forwards}@keyframes stamp{to{transform:rotate(-8deg) scale(1);opacity:1}}
+  #end{position:absolute;inset:0;z-index:9;display:none;place-items:center}
+  #end > div{width:600px;background:var(--paper);border:4px solid var(--brass);border-radius:22px;box-shadow:0 8px 0 var(--brass2);padding:22px 28px;text-align:center}
+  #end h2{margin:0 0 4px;font-size:30px}#end .stars{font-size:54px;color:var(--gold);letter-spacing:6px}
+  #end ul{list-style:none;padding:0;margin:10px 0;font-size:20px}
+  .shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .float{position:absolute;z-index:8;font-weight:900;font-size:22px;color:var(--ok);pointer-events:none;animation:float 1s forwards;text-shadow:0 1px 0 #fff}
+  @keyframes float{to{transform:translateY(-60px);opacity:0}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" viewBox="0 0 1366 768">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd6f5"/><stop offset="1" stop-color="#e4f5fb"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3df"/><stop offset="1" stop-color="#1f6fa8"/></linearGradient>
+      <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dfa6"/><stop offset="1" stop-color="#d9b976"/></linearGradient>
+      <symbol id="zero" viewBox="0 0 80 110">
+        <circle cx="40" cy="6" r="5" fill="#f2b84b"/><rect x="38" y="8" width="4" height="10" fill="#16203d"/>
+        <rect x="12" y="16" width="56" height="36" rx="14" fill="#fff" stroke="#16203d" stroke-width="4"/>
+        <rect x="20" y="24" width="40" height="20" rx="9" fill="#16203d"/><rect x="27" y="29" width="8" height="10" rx="4" fill="#6ff0ff"/><rect x="45" y="29" width="8" height="10" rx="4" fill="#6ff0ff"/>
+        <ellipse cx="40" cy="78" rx="28" ry="26" fill="#fff" stroke="#16203d" stroke-width="4"/>
+        <rect x="24" y="64" width="32" height="22" rx="6" fill="#0d2233"/><rect x="10" y="88" width="60" height="6" rx="3" fill="#19b6c9"/>
+      </symbol>
+      <symbol id="palm" viewBox="0 0 120 200">
+        <path d="M56 200q-8-70 6-120h8q-10 60 0 120z" fill="#8d6a22"/>
+        <g fill="#3fa35a"><path d="M62 82q-50-40-60 0q34-22 60 0z"/><path d="M62 82q50-44 58 4q-30-26-58-4z"/><path d="M62 82q-30-70-52-44q36 0 52 44z"/><path d="M62 82q24-74 50-50q-36 4-50 50z"/></g>
+        <circle cx="58" cy="88" r="6" fill="#6b4b12"/><circle cx="68" cy="90" r="6" fill="#6b4b12"/>
+      </symbol>
+      <symbol id="hut" viewBox="0 0 140 120"><path d="M20 60h100v60H20z" fill="#e9c98a"/><path d="M4 64L70 8l66 56z" fill="#b5651d"/><rect x="58" y="80" width="26" height="40" rx="4" fill="#8d6a22"/></symbol>
+      <symbol id="gem" viewBox="0 0 30 30"><path d="M15 2l11 10-11 16L4 12z" fill="#5fd3f3" stroke="#16203d" stroke-width="2"/><path d="M15 2l-4 10h8z" fill="#c9f3ff"/></symbol>
+    </defs>
+    <rect width="1366" height="768" fill="url(#sky)"/>
+    <circle cx="1180" cy="120" r="54" fill="#ffe08a"/><circle cx="1180" cy="120" r="74" fill="#ffe08a" opacity=".3"/>
+    <g id="clouds" fill="#fff" opacity=".9"></g>
+    <g id="far"></g>
+    <rect y="596" width="1366" height="172" fill="url(#sea)"/>
+    <path id="wave" fill="#ffffff55" d=""/>
+    <g id="cam"></g>
+  </svg>
+
+  <div id="sign"><i></i><div id="signBox"><small id="signCap">L'île aux énigmes</small><span id="signEq">Mettre un problème en équation</span></div></div>
+
+  <div class="hud">
+    <span class="chip">🏝 Leçon 2</span>
+    <span class="grow"></span>
+    <span class="chip">🗝 <span id="hKeys">0</span> / 3</span>
+    <span class="chip">★ <span id="hStars">0</span></span>
+    <span class="chip">💎 <span id="hGems">0</span></span>
+    <span class="chip">gestes <span id="hMoves">0</span></span>
+    <span class="chip">ratés <span id="hMiss">0</span></span>
+    <button class="chip" id="hSound">Son : oui</button>
+    <button class="chip" id="hDemo">Démo ▸</button>
+  </div>
+
+  <div id="file"><span class="pin"></span><h3 id="fileCap"></h3><p id="fileText"></p></div>
+  <div id="beam"><div class="pan L"><b></b><div class="zone" data-zone="Lx"></div><div class="zone" data-zone="Lc"></div></div>
+    <div class="pan R"><b></b><div class="zone" data-zone="Rx"></div><div class="zone" data-zone="Rc"></div></div></div>
+  <button id="saw"></button>
+  <div id="check"><h3>Vérifie dans l'énoncé</h3><div id="checkRows"></div><button id="checkGo">Valider</button></div>
+  <div class="stamp" id="stamp">RÉSOLU</div>
+
+  <svg id="face" viewBox="0 0 80 110"><use href="#zero"/><text id="chest" x="40" y="81" text-anchor="middle" font-size="16" font-weight="900" fill="#6ff0ff">x</text></svg>
+  <div id="say"><b>ZÉRO</b><span id="sayT"></span></div>
+  <div id="pad"><button data-k="left">←</button><button data-k="up">↑</button><button data-k="right">→</button></div>
+
+  <div id="end"><div><h2>L'île est traversée !</h2><div class="stars" id="endStars"></div><ul id="endList"></ul><p id="endNote"></p><button id="endGo">Rejouer</button></div></div>
+</div>
+
+<script>
+/* ============================================================================================================
+   A PLAYABLE MOCKUP — chapter « Résoudre des équations », lesson « Mettre un problème en équation ».
+   The mix the owner asked for (2026-12-02): the island and the sea (A), the detective who pulls the equation out of the
+   statement's data (B), the balance to solve it (C). Here the BRIDGE over each arm of sea is the balance.
+   One station = who is x → pin each datum on its pan → empty the pans, the same gesture on both sides → check → cross.
+   ============================================================================================================ */
+const $ = (id) => document.getElementById(id);
+const tex = (s) => (window.katex ? katex.renderToString(s, { throwOnError: false }) : s.replace(/\\times/g, '×').replace(/[\\{};]/g, ''));
+const GY = 560;                                   // the ground Zéro walks on
+const ISLES = [[-200, 900], [1340, 2300], [2740, 3700], [4140, 5400]];   // [from, to] of each piece of land
+const GAPS = [[900, 1340], [2300, 2740], [3700, 4140]];                    // the three arms of sea (440 wide: the beam)
+const END_X = 4760;
+
+/* —— the three problems: every number shown is computed from these —— */
+const STATIONS = [
+  {
+    who: 'Awa', coat: '#e0763a', cap: 'Le marché d’Awa', each: 'panier',
+    text: ['Sur ma balance, ', { clue: 'Lx', n: 3, t: '3 paniers' }, ' de mangues et ', { clue: 'Lc', n: 2, t: '2 kg' }, ' de dattes pèsent autant que ',
+      { clue: 'Rx', n: 1, t: '1 panier' }, ' et ', { clue: 'Rc', n: 8, t: '8 kg' }, ' de dattes. Le marché ouvre à ', { clue: null, t: '7 h' }, '. Combien pèse ',
+      { who: true, t: 'un panier' }, ' ? Je connais déjà le poids de ', { who: false, t: 'mes dattes', why: 'Le poids des dattes est connu : 2 kg et 8 kg.' }, '.'],
+    pans: ['d’un côté', 'de l’autre'], unit: 'kg', xName: 'le poids d’un panier, en kg',
+    zones: { Lx: 'paniers', Lc: 'kg seuls', Rx: 'paniers', Rc: 'kg seuls' },
+    answer: (x) => `Un panier pèse ${x} kg.`,
+  },
+  {
+    who: 'Malo', coat: '#2fa36b', cap: 'La pirogue de Malo', each: 'traversée',
+    text: ['Sans carte, la traversée coûte ', { clue: 'Lx', n: 4, t: '4 €' }, '. Avec la carte à ', { clue: 'Rc', n: 12, t: '12 €' }, ', elle coûte ', { clue: 'Rx', n: 1, t: '1 €' },
+      '. La pirogue a ', { clue: null, t: '6 places' }, '. Pour ', { who: true, t: 'combien de traversées' }, ' paie-t-on le même prix ? Tu connais déjà ',
+      { who: false, t: 'le prix de la carte', why: 'Le prix de la carte est connu : 12 €.' }, '.'],
+    pans: ['sans carte', 'avec la carte'], unit: '€', xName: 'le nombre de traversées',
+    zones: { Lx: 'à chaque traversée', Lc: 'une seule fois', Rx: 'à chaque traversée', Rc: 'une seule fois' },
+    answer: (x) => `Pour ${x} traversées, les deux tarifs coûtent pareil.`,
+  },
+  {
+    who: 'Lina', coat: '#8a5cd6', cap: 'La pêche de Lina', each: 'filet',
+    text: ['J’ai ', { clue: 'Lx', n: 5, t: '5 filets' }, ' pleins et ', { clue: 'Lc', n: 3, t: '3 poissons' }, '. Sami a ', { clue: 'Rx', n: 3, t: '3 filets' }, ' pleins et ',
+      { clue: 'Rc', n: 11, t: '11 poissons' }, '. Nous sommes partis à ', { clue: null, t: '2 barques' }, ' et nous avons autant de poissons. Combien y a-t-il de poissons dans ',
+      { who: true, t: 'un filet' }, ' ? Peu importe ', { who: false, t: 'le nombre de barques', why: 'Le nombre de barques est connu, et il ne change rien au compte des poissons.' }, '.'],
+    pans: ['Lina', 'Sami'], unit: 'poissons', xName: 'le nombre de poissons d’un filet',
+    zones: { Lx: 'filets', Lc: 'poissons seuls', Rx: 'filets', Rc: 'poissons seuls' },
+    answer: (x) => `Il y a ${x} poissons dans un filet.`,
+  },
+];
+for (const s of STATIONS) {
+  s.eq = { Lx: 0, Lc: 0, Rx: 0, Rc: 0 };
+  for (const p of s.text) if (p.clue) s.eq[p.clue] = p.n;
+  s.x = (s.eq.Rc - s.eq.Lc) / (s.eq.Lx - s.eq.Rx);          // computed, never typed
+  s.value = s.eq.Lx * s.x + s.eq.Lc;
+}
+
+/* —— state —— */
+const G = { zx: 120, zy: GY, vy: 0, face: 1, keys: {}, cam: 0, mode: 'walk', st: null, solved: [false, false, false],
+  stars: 0, gems: 0, moves: 0, miss: 0, sound: true, t: 0, gemsAt: [], over: false, demo: false };
+
+/* —— sound: small beeps —— */
+let AC = null;
+function beep(f, d = 0.09, type = 'sine', v = 0.05) {
+  if (!G.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(AC.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + d); o.stop(AC.currentTime + d);
+  } catch { /* no sound on this machine */ }
+}
+const SFX = { good: () => { beep(660); setTimeout(() => beep(880), 90); }, bad: () => beep(170, 0.18, 'square', 0.04), gem: () => beep(1200, 0.06),
+  win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.14), i * 110)), step: () => beep(420, 0.04) };
+
+/* —— the world, drawn once —— */
+function buildWorld() {
+  let s = '';
+  for (let i = 0; i < 9; i++) $('clouds').innerHTML += `<g transform="translate(${i * 190 - 40 + (i % 2) * 40} ${60 + (i % 3) * 46})"><ellipse rx="60" ry="18"/><ellipse cx="30" cy="-12" rx="34" ry="16"/><ellipse cx="-28" cy="-8" rx="28" ry="12"/></g>`;
+  $('far').innerHTML = `<path d="M0 596q160-90 330-20q120-60 260 6q200-110 420-8q160-70 356 22q200-80 500 0z" fill="#8fd0b0" opacity=".55"/>`;
+  ISLES.forEach(([a, b], i) => {
+    s += `<path d="M${a} ${GY}h${b - a}q22 60-10 208H${a + 10}q-30-150-10-208z" fill="url(#sand)"/>`;
+    s += `<path d="M${a} ${GY}h${b - a}q4 12-2 22H${a + 2}q-6-10-2-22z" fill="#7cc257"/><path d="M${a} ${GY}h${b - a}v6H${a}z" fill="#5aa13c"/>`;
+    for (let k = a + 140; k < b - 360; k += 330) s += `<use href="#palm" x="${k}" y="${GY - 196}" width="120" height="200"/>`;
+    if (i > 0 && i < 3) s += `<use href="#hut" x="${a + 300}" y="${GY - 116}" width="140" height="120"/>`;
+    for (let k = a + 60; k < b - 60; k += 170) s += `<path d="M${k} ${GY}q4-14 8 0q4-18 8 0" stroke="#3f8f3a" stroke-width="3" fill="none"/>`;
+  });
+  GAPS.forEach(([a, b], i) => {
+    const c = (a + b) / 2;
+    s += `<path d="M${c - 26} ${GY + 6}h52l14 210h-80z" fill="#9aa4b4"/><path d="M${c - 26} ${GY + 6}h52l4 18h-60z" fill="#b9c2cf"/>`;
+    s += `<g id="plank${i}" style="display:none"><rect x="${a - 6}" y="${GY - 14}" width="${b - a + 12}" height="16" rx="8" fill="#8d6a22"/><rect x="${a}" y="${GY - 11}" width="${b - a}" height="10" rx="5" fill="#c99a3a"/></g>`;
+    const st = STATIONS[i], vx = a - 200;
+    s += `<g transform="translate(${vx} ${GY})"><path d="M-30 0v-66q0-32 30-32t30 32v66z" fill="${st.coat}"/><circle cy="-122" r="30" fill="#f3cfa6"/><path d="M-30 -128q4-36 30-36t30 36q-14-18-30-18t-30 18z" fill="#3a2a1a"/>
+      <circle cx="-10" cy="-122" r="4" fill="#16203d"/><circle cx="10" cy="-122" r="4" fill="#16203d"/><path d="M-10 -108q10 9 20 0" stroke="#16203d" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g id="bang${i}"><circle cx="0" cy="-186" r="18" fill="#fff" stroke="#16203d" stroke-width="3"/><text y="-178" text-anchor="middle" font-size="24" font-weight="900" fill="#e0524f">?</text></g></g>`;
+  });
+  // the lighthouse and the chest
+  s += `<g transform="translate(${END_X} ${GY})"><path d="M-34 0l12-230h44l12 230z" fill="#fff" stroke="#16203d" stroke-width="3"/><path d="M-27 -70h54M-24 -140h48" stroke="#e0524f" stroke-width="22"/>
+    <rect x="-30" y="-266" width="60" height="38" rx="6" fill="#ffe08a" stroke="#16203d" stroke-width="3"/><path d="M-40 -266L0 -306l40 40z" fill="#e0524f" stroke="#16203d" stroke-width="3"/>
+    <g transform="translate(110 0)"><rect x="-36" y="-44" width="72" height="44" rx="6" fill="#b5651d" stroke="#16203d" stroke-width="3"/><path d="M-36 -44q36-34 72 0z" fill="#d98a3a" stroke="#16203d" stroke-width="3"/><rect x="-8" y="-34" width="16" height="18" rx="3" fill="#f2b84b" stroke="#16203d" stroke-width="2"/></g></g>`;
+  // gems to jump for
+  const spots = [320, 520, 1500, 1750, 2000, 2900, 3150, 3400, 4300, 4520];
+  spots.forEach((x, i) => { const y = GY - (i % 2 ? 190 : 130); G.gemsAt.push({ x, y, got: false }); s += `<use id="gem${i}" href="#gem" x="${x - 15}" y="${y - 15}" width="30" height="30"/>`; });
+  s += `<g id="zeroG"><ellipse id="shadow" cx="0" cy="0" rx="26" ry="6" fill="#0003"/><g id="zeroB"><g id="zeroF"><use href="#zero" x="-36" y="-100" width="72" height="100"/></g><text id="chestW" x="0" y="-25" text-anchor="middle" font-size="15" font-weight="900" fill="#6ff0ff">x</text></g></g>`;
+  $('cam').innerHTML = s;
+}
+
+/* —— Zéro speaks: `$…$` is typeset, `*…*` is the word to notice —— */
+function say(t, mood) {
+  $('sayT').innerHTML = t.replace(/\$([^$]+)\$/g, (_, m) => tex(m)).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  $('face').style.transform = mood === 'sad' ? 'rotate(6deg)' : '';
+}
+const chest = (t) => { $('chest').textContent = t; $('chestW').textContent = t; };
+function hud() {
+  $('hKeys').textContent = G.solved.filter(Boolean).length; $('hStars').textContent = G.stars; $('hGems').textContent = G.gems;
+  $('hMoves').textContent = G.moves; $('hMiss').textContent = G.miss;
+}
+function miss(msg) { G.miss++; hud(); SFX.bad(); say(msg, 'sad'); $('say').classList.remove('shake'); void $('say').offsetWidth; $('say').classList.add('shake'); }
+function floatUp(txt, x, y) { const f = document.createElement('div'); f.className = 'float'; f.textContent = txt; f.style.left = x + 'px'; f.style.top = y + 'px'; $('stage').appendChild(f); setTimeout(() => f.remove(), 1000); }
+
+/* —— the equation on the hanging sign, read from what is ON the pans —— */
+const member = (x, c) => [x ? (x > 1 ? x : '') + 'x' : '', c ? String(c) : ''].filter(Boolean).join(' + ') || '0';
+function sign(cap, eq) { $('signCap').textContent = cap; $('signEq').innerHTML = eq; }
+function signEq() {
+  const s = G.st, p = s.pans, load = s.phase === 'load';
+  const side = (x, c) => (!load || x + c ? member(x, c) : '\\;?\\;');
+  sign(load ? 'L’équation se construit' : 'Garde le pont droit', tex(`${side(p.Lx, p.Lc)} = ${side(p.Rx, p.Rc)}`));
+}
+
+/* —— a station opens: the camera stops, the case file is pinned, the beam appears —— */
+function openStation(i) {
+  const d = STATIONS[i];
+  G.mode = 'station';
+  G.st = { i, d, phase: 'who', pans: { Lx: 0, Lc: 0, Rx: 0, Rc: 0 }, pending: null, placed: 0, need: d.text.filter((p) => p.clue).length, miss0: G.miss };
+  $('bang' + i).style.display = 'none';
+  $('fileCap').textContent = d.cap;
+  $('fileText').innerHTML = d.text.map((p, k) => typeof p === 'string' ? p
+    : 'who' in p ? `<span class="who" data-k="${k}">${p.t}</span>`
+    : `<span class="clue locked" data-k="${k}">${p.t}</span>`).join('');
+  $('file').style.display = 'block';
+  $('beam').style.display = 'block'; $('beam').className = ''; $('beam').style.transform = '';
+  document.querySelectorAll('#beam .zone').forEach((z) => { z.innerHTML = `<small>${d.zones[z.dataset.zone]}</small>`; });
+  const names = document.querySelectorAll('#beam .pan > b'); names[0].textContent = d.pans[0].toUpperCase(); names[1].textContent = d.pans[1].toUpperCase();
+  sign(`${d.who} a un problème`, '<span style="font-size:20px">Qui est l’inconnue ?</span>');
+  chest('?');
+  say(`${d.who} t’a donné son problème. D’abord : *quelle grandeur cherche-t-on ?* Clique-la dans l’énoncé.`);
+  document.querySelectorAll('#file .who').forEach((w) => (w.onclick = () => pickWho(w)));
+}
+function pickWho(w) {
+  const s = G.st; if (!s || s.phase !== 'who' || w.classList.contains('off')) return;
+  const p = s.d.text[+w.dataset.k];
+  if (!p.who) { w.classList.add('off'); return miss(p.why + ' L’inconnue, c’est ce qu’on ne connaît pas encore.'); }
+  SFX.good(); w.classList.add('is-x'); w.innerHTML = `${p.t} = ${tex('x')}`;
+  document.querySelectorAll('#file .who:not(.is-x)').forEach((o) => o.classList.add('off'));
+  s.phase = 'load'; chest('x');
+  $('beam').className = 'loading';
+  document.querySelectorAll('#file .clue').forEach((c) => { c.classList.remove('locked'); drag(c, dropClue); });
+  signEq();
+  say(`$x$ est ${s.d.xName}. Maintenant, enquête : glisse chaque *donnée utile* de l’énoncé sur le bon plateau du pont. Attention : une donnée ne sert à rien.`);
+}
+
+/* —— dragging: a ghost follows the pointer; `drop(el, target)` decides —— */
+function drag(el, drop) {
+  el.onpointerdown = (e) => {
+    if (el.classList.contains('used') || el.classList.contains('locked') || el.classList.contains('gone') || G.demo) return;
+    e.preventDefault();
+    const g = el.cloneNode(true); g.classList.add('ghost'); g.classList.remove('pop'); $('stage').appendChild(g);
+    const R = $('stage').getBoundingClientRect(), k = R.width / 1366;
+    const at = (ev) => { g.style.left = (ev.clientX - R.left) / k + 'px'; g.style.top = (ev.clientY - R.top) / k + 'px'; };
+    const under = (ev) => { g.style.display = 'none'; const t = document.elementFromPoint(ev.clientX, ev.clientY); g.style.display = ''; return t; };
+    at(e); el.style.opacity = .3;
+    const move = (ev) => { at(ev); document.querySelectorAll('.zone.hot').forEach((z) => z.classList.remove('hot')); under(ev)?.closest?.('.zone')?.classList.add('hot'); };
+    const up = (ev) => {
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
+      const t = under(ev); g.remove(); el.style.opacity = '';
+      document.querySelectorAll('.zone.hot').forEach((z) => z.classList.remove('hot'));
+      drop(el, t);
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+  };
+}
+
+/* —— B, the detective: a datum of the statement goes on its pan, as crates (it multiplies x) or as weights —— */
+function dropClue(el, target) {
+  const zone = target?.closest?.('.zone'); if (!zone) return;
+  placeClue(el, zone.dataset.zone);
+}
+function placeClue(el, z) {
+  const s = G.st, p = s.d.text[+el.dataset.k], d = s.d;
+  if (s.phase !== 'load' || el.classList.contains('used')) return;
+  if (!p.clue) return miss(`« ${p.t} » ne sert pas à comparer les deux côtés : un énoncé contient parfois une donnée inutile.`);
+  if (p.clue !== z) {
+    return miss(p.clue[0] !== z[0] ? `« ${p.t} » appartient à l’autre plateau : relis à qui cette donnée se rapporte (${d.pans[p.clue[0] === 'L' ? 0 : 1]}).`
+      : p.clue[1] === 'x' ? `« ${p.t} » compte pour CHAQUE ${d.each} : cette donnée multiplie $x$.`
+      : `« ${p.t} » compte une seule fois : cette donnée n’est pas multipliée par $x$.`);
+  }
+  el.classList.add('used'); s.pans[z] = p.n; s.placed++; SFX.good();
+  fill(z);
+  signEq();
+  const left = s.need - s.placed;
+  if (left) return say(`Bien : « ${p.t} » est sur le plateau « ${d.pans[z[0] === 'L' ? 0 : 1]} ». Encore ${left} donnée${left > 1 ? 's' : ''} utile${left > 1 ? 's' : ''}.`);
+  // the equation is written: the pans become the balance to empty
+  s.phase = 'solve'; $('beam').className = '';
+  G.stars++; hud(); floatUp('★ équation trouvée', 580, 380);
+  signEq(); tilt();
+  say(`L’équation est écrite, et c’est le pont lui-même. Vide les plateaux jusqu’à *une seule caisse* $x$ : glisse un objet dans la mer… puis fais pareil de l’autre côté.`);
+}
+function fill(z) {
+  const s = G.st, el = document.querySelector(`.zone[data-zone="${z}"]`), kind = z[1] === 'x' ? 'crate' : 'coin';
+  el.innerHTML = `<small>${s.d.zones[z]}</small>`;
+  for (let i = 0; i < s.pans[z]; i++) {
+    const it = document.createElement('div'); it.className = `${kind} pop`; it.dataset.z = z;
+    if (kind === 'crate') it.innerHTML = tex('x');
+    el.appendChild(it); drag(it, dropItem);
+  }
+}
+
+/* —— C, the balance: one object dropped in the sea tilts the bridge; the same object must leave the other pan —— */
+function tilt() {
+  const s = G.st, p = s.pans, x = s.d.x, L = p.Lx * x + p.Lc, R = p.Rx * x + p.Rc;
+  $('beam').style.transform = `rotate(${Math.max(-7, Math.min(7, (R - L) * 1.6))}deg)`;
+}
+function dropItem(el, target) {
+  if (target?.closest?.('#beam')) return;            // put back on the bridge: nothing happens
+  removeItem(el.dataset.z);
+}
+function removeItem(z) {
+  const s = G.st; if (!s || s.phase !== 'solve' || !s.pans[z]) return;
+  const p = s.pans, kind = z[1], other = (z[0] === 'L' ? 'R' : 'L') + kind, word = kind === 'x' ? 'caisse' : 'poids';
+  if (!s.pending) {
+    if (!p[other]) return miss(`Il n’y a pas de ${word} de l’autre côté : tu ne pourrais pas y faire le même geste, le pont pencherait pour de bon.`);
+    take(z); s.pending = { z, other }; tilt(); SFX.step();
+    return say(`Le pont penche ! Tu as retiré ${kind === 'x' ? 'une caisse' : 'un poids'} d’un seul côté. Fais *le même geste* de l’autre côté.`, 'sad');
+  }
+  if (z !== s.pending.other) {
+    // not the matching gesture: what was taken comes back
+    p[s.pending.z]++; fill(s.pending.z); s.pending = null; tilt();
+    return miss('Ce n’est pas le même geste des deux côtés : l’égalité serait perdue. L’objet retiré est remis.');
+  }
+  take(z); s.pending = null; G.moves++; hud(); tilt(); SFX.good(); signEq();
+  const next = single();
+  if (next) return next();
+  say(`Le pont est droit : tu as retiré ${kind === 'x' ? '$x$' : '$1$'} aux deux membres. Continue.`);
+}
+function take(z) {
+  const s = G.st; s.pans[z]--;
+  const el = document.querySelector(`.zone[data-zone="${z}"] .${z[1] === 'x' ? 'crate' : 'coin'}:not(.gone)`);
+  if (el) { el.classList.add('gone'); setTimeout(() => el.remove(), 340); }
+}
+/** Crates alone on one pan, weights alone on the other: what is left to do, or null. */
+function single() {
+  const p = G.st.pans;
+  const [n, m] = p.Lc === 0 && p.Rx === 0 ? [p.Lx, p.Rc] : p.Rc === 0 && p.Lx === 0 ? [p.Rx, p.Lc] : [0, 0];
+  if (!n) return null;
+  if (n === 1) return () => solved();
+  return () => {
+    $('saw').style.display = 'block'; $('saw').innerHTML = `✂ Partager en ${n} parts égales`;
+    say(`Il reste $${n}x = ${m}$ : ${n} caisses pèsent ${m}. Partage les deux plateaux en ${n} parts égales.`);
+  };
+}
+$('saw').onclick = () => {
+  const p = G.st.pans, left = p.Lx > 0, n = left ? p.Lx : p.Rx, m = left ? p.Rc : p.Lc;
+  $('saw').style.display = 'none'; G.moves++; hud(); SFX.good();
+  if (left) { p.Lx = 1; p.Rc = m / n; fill('Lx'); fill('Rc'); } else { p.Rx = 1; p.Lc = m / n; fill('Rx'); fill('Lc'); }
+  signEq(); tilt(); solved();
+};
+
+/* —— the check: x goes back into the statement —— */
+function solved() {
+  const s = G.st, d = s.d, e = d.eq, x = d.x;
+  s.phase = 'check'; chest(String(x));
+  sign('Une caisse, c’est…', tex(`x = ${x}`));
+  const calc = (a, c) => `${a ? (a > 1 ? `${a} \\times ${x}` : x) : ''}${a && c ? ' + ' : ''}${c || ''} =`;
+  const row = (lab, a, c) => `<div class="row"><span class="lab">${lab}</span>${tex(calc(a, c))}<input inputmode="numeric" maxlength="3"></div>`;
+  $('checkRows').innerHTML = row(d.pans[0], e.Lx, e.Lc) + row(d.pans[1], e.Rx, e.Rc);
+  $('check').style.display = 'block';
+  say(`$x = ${x}$. Un détective vérifie toujours : remplace $x$ par $${x}$ de chaque côté de l’énoncé, et calcule.`);
+  setTimeout(() => $('checkRows').querySelector('input')?.focus(), 50);
+}
+$('checkGo').onclick = () => {
+  const s = G.st; if (!s || s.phase !== 'check') return;
+  const ins = [...$('checkRows').querySelectorAll('input')];
+  const ok = ins.map((i) => i.value.trim() !== '' && Number(i.value.trim().replace(',', '.')) === s.d.value);
+  ins.forEach((i, k) => { i.className = ok[k] ? 'ok' : 'ko'; });
+  if (!ok.every(Boolean)) return miss(`Recalcule ${ok[0] ? 'le deuxième côté' : 'le premier côté'} : remplace $x$ par $${s.d.x}$, et fais la multiplication d’abord.`);
+  closeStation();
+};
+function closeStation() {
+  const s = G.st, i = s.i, d = s.d;
+  s.phase = 'done'; G.solved[i] = true;
+  G.stars += G.miss === s.miss0 ? 2 : 1; hud(); SFX.win();
+  $('stamp').classList.add('on');
+  say(`Les deux côtés valent ${d.value} ${d.unit} : c’est vérifié. Ta réponse à ${d.who} : « ${d.answer(d.x)} » Le pont est solide — traverse avec *→*.`);
+  sign(`${d.who} te remercie`, tex(`x = ${d.x}`));
+  setTimeout(() => {
+    $('stamp').classList.remove('on'); $('file').style.display = 'none'; $('check').style.display = 'none'; $('beam').style.display = 'none';
+    $('plank' + i).style.display = ''; G.mode = 'walk'; G.st = null;
+  }, 1700);
+}
+
+/* —— the walk: arrows, a jump, gems in the air —— */
+const down = (k, v) => { G.keys[k] = v; };
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') { if (e.key === 'Enter') $('checkGo').click(); return; }
+  if (e.key === 'ArrowRight') down('right', true); if (e.key === 'ArrowLeft') down('left', true);
+  if (e.key === 'ArrowUp' || e.key === ' ') { down('up', true); e.preventDefault(); }
+});
+window.addEventListener('keyup', (e) => { if (e.key === 'ArrowRight') down('right', false); if (e.key === 'ArrowLeft') down('left', false); if (e.key === 'ArrowUp' || e.key === ' ') down('up', false); });
+document.querySelectorAll('#pad button').forEach((b) => {
+  b.onpointerdown = () => down(b.dataset.k, true); b.onpointerup = b.onpointerleave = () => down(b.dataset.k, false);
+});
+$('hSound').onclick = () => { G.sound = !G.sound; $('hSound').textContent = `Son : ${G.sound ? 'oui' : 'non'}`; };
+
+function frame() {
+  G.t++;
+  if (G.mode === 'walk' && !G.over) {
+    const v = (G.keys.right ? 5.2 : 0) - (G.keys.left ? 5.2 : 0);
+    if (v) G.face = Math.sign(v);
+    let nx = Math.max(60, G.zx + v);
+    // an arm of sea not bridged yet stops him, and opens its station
+    GAPS.forEach(([a], i) => { if (!G.solved[i] && nx > a - 70) { nx = a - 70; if (G.zy >= GY && G.mode === 'walk') openStation(i); } });
+    G.zx = nx;
+    if (G.keys.up && G.zy >= GY) { G.vy = -15.5; SFX.step(); }
+    G.vy += 0.8; G.zy = Math.min(GY, G.zy + G.vy); if (G.zy >= GY) G.vy = 0;
+    G.gemsAt.forEach((g, i) => { if (!g.got && Math.abs(g.x - G.zx) < 34 && Math.abs(g.y - (G.zy - 60)) < 60) { g.got = true; $('gem' + i).style.display = 'none'; G.gems++; hud(); SFX.gem(); } });
+    if (G.zx > END_X + 60) finish();
+    if (G.t === 2) say('Bienvenue sur l’île aux énigmes. Avance avec *→*, saute avec *↑* : les habitants ont des problèmes, et la mer coupe le chemin.');
+  }
+  // the camera: follows Zéro; at a station it centres the arm of sea under the beam
+  const target = G.mode === 'station' ? GAPS[G.st.i][0] - 463 : Math.max(0, G.zx - 430);
+  G.cam += (target - G.cam) * 0.12;
+  $('cam').setAttribute('transform', `translate(${-G.cam.toFixed(1)} 0)`);
+  $('far').setAttribute('transform', `translate(${(-G.cam * 0.15).toFixed(1)} 0)`);
+  $('clouds').setAttribute('transform', `translate(${(-((G.cam * 0.05 + G.t * 0.08) % 190)).toFixed(1)} 0)`);
+  const moving = G.zy >= GY && (G.keys.left || G.keys.right) && G.mode === 'walk';
+  const bob = moving ? Math.sin(G.t * 0.5) * 3 : Math.sin(G.t * 0.06) * 1.5;
+  $('zeroG').setAttribute('transform', `translate(${G.zx.toFixed(1)} ${GY})`);
+  $('zeroB').setAttribute('transform', `translate(0 ${(G.zy - GY + bob).toFixed(1)})`);
+  $('zeroF').setAttribute('transform', `scale(${G.face} 1)`);
+  $('shadow').setAttribute('rx', Math.max(8, 26 - (GY - G.zy) * 0.08));
+  let w = 'M0 768V604';
+  for (let x = 0; x < 1366; x += 40) w += `Q${x + 20} ${604 + Math.sin((x + G.cam) * 0.02 + G.t * 0.05) * 7} ${x + 40} 604`;
+  $('wave').setAttribute('d', w + 'V768z');
+  requestAnimationFrame(frame);
+}
+
+function finish() {
+  G.over = true; SFX.win();
+  const st = G.miss <= 2 ? 3 : G.miss <= 6 ? 2 : 1;
+  $('endStars').textContent = '★'.repeat(st) + '☆'.repeat(3 - st);
+  $('endList').innerHTML = STATIONS.map((d) => `<li>${d.who} : ${tex(`${member(d.eq.Lx, d.eq.Lc)} = ${member(d.eq.Rx, d.eq.Rc)}`)} &nbsp;→&nbsp; ${tex(`x = ${d.x}`)}</li>`).join('');
+  $('endNote').textContent = `${G.moves} gestes · ${G.miss} raté${G.miss > 1 ? 's' : ''} · ${G.gems} gemme${G.gems > 1 ? 's' : ''}. La méthode : choisir l’inconnue, écrire l’équation, le même geste des deux côtés, vérifier, répondre.`;
+  $('end').style.display = 'grid';
+}
+$('endGo').onclick = () => location.reload();
+
+/* —— « Démo ▸ »: plays the current step by itself (for the review) —— */
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+$('hDemo').onclick = async () => {
+  if (G.demo || G.over) return; G.demo = true;
+  try {
+    if (G.mode === 'walk') { const i = G.solved.indexOf(false); G.zx = i < 0 ? END_X + 80 : GAPS[i][0] - 90; return; }
+    const s = G.st;
+    if (s.phase === 'who') { pickWho(document.querySelector(`#file .who[data-k="${s.d.text.findIndex((p) => p.who === true)}"]`)); await wait(600); }
+    if (s.phase === 'load') for (const c of [...document.querySelectorAll('#file .clue')]) { const p = s.d.text[+c.dataset.k]; if (p.clue && !c.classList.contains('used')) { placeClue(c, p.clue); await wait(450); } }
+    while (s.phase === 'solve' && $('saw').style.display !== 'block') {
+      const p = s.pans, z = p.Lc && p.Rc ? 'Lc' : p.Lx && p.Rx ? 'Lx' : null; if (!z) break;
+      removeItem(z); await wait(420); removeItem((z[0] === 'L' ? 'R' : 'L') + z[1]); await wait(460);
+    }
+    if ($('saw').style.display === 'block') { $('saw').click(); await wait(600); }
+    if (s.phase === 'check') { $('checkRows').querySelectorAll('input').forEach((i) => (i.value = s.d.value)); await wait(500); $('checkGo').click(); }
+  } finally { G.demo = false; }
+};
+
+/* —— fit the 1366 × 768 stage to the window —— */
+function fit() { const k = Math.min(innerWidth / 1366, innerHeight / 768); $('stage').style.transform = `translate(-50%,-50%) scale(${k})`; }
+window.addEventListener('resize', fit);
+buildWorld(); fit(); hud(); requestAnimationFrame(frame);
+window.__ile = { G, STATIONS };
+</script>
+</body>
+</html>

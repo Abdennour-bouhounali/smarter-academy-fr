@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l1-008",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un prix proportionnel",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "modéliser",
+      "proportionnalité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un fromager vend sa tomme $4$ € les cent grammes. On note $p(x)$ le prix, en euros, de $x$ portions de cent grammes : $p(x) = 4x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien paie-t-on, en euros, pour $6$ portions de cent grammes ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Rien n’est payé une seule fois : le prix est proportionnel."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $6$ par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p(6) = 4 \\times 6 = 24$.",
+        "incorrect": "Dans $ax$, le nombre $a$ multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$p(6) = 4 \\times 6 = 24$"
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On a payé $52$ €. Pour combien de portions de cent grammes ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $52$ : on résout $4x = 52$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $52$ par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 52 \\div 4 = 13$.",
+        "incorrect": "Vérifie en recalculant le prix avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$4x = 52$",
+          "$x = 13$"
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

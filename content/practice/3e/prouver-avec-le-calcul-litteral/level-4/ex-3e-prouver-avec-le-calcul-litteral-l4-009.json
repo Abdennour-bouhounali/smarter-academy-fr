@@ -1,0 +1,189 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l4-009",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux programmes, un même résultat",
+    "estimatedMinutes": 9,
+    "tags": [
+      "programme de calcul",
+      "double distributivité",
+      "prouver"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui ajouter 2 ; multiplier le résultat par la somme du nombre de départ et de 9 ; soustraire 11. Programme B : choisir un nombre ; lui ajouter 11 ; multiplier le résultat par le nombre de départ ; ajouter 7."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le programme A, quel résultat obtient-on en choisissant 5 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "87",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme A multiplie deux sommes, puis soustrait."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(5 + 2) \\times (5 + 9)$, puis retire 11."
+        }
+      ],
+      "feedback": {
+        "correct": "$(5 + 2) \\times (5 + 9) − 11 = 87$.",
+        "incorrect": "Calcule chacune des deux sommes, multiplie-les, puis soustrais."
+      },
+      "solution": {
+        "lines": [
+          "$7 \\times 14 = 98$.",
+          "$98 − 11 = 87$."
+        ],
+        "result": "87"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec le programme B, quel résultat obtient-on en choisissant 5 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "87",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme B multiplie une somme par le nombre de départ, puis ajoute."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(5 + 11) \\times 5$, puis ajoute 7."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne aussi 87. Un essai ne prouve rien : il faut une lettre.",
+        "incorrect": "Fais l’addition, multiplie par le nombre choisi, puis ajoute."
+      },
+      "solution": {
+        "lines": [
+          "$16 \\times 5 = 80$.",
+          "$80 + 7 = 87$."
+        ],
+        "result": "87"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Le programme A donne $(x + 2)(x + 9) − 11$. Développé et réduit, il s’écrit $x^2 + px + q$. Quel est le nombre $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les quatre produits de la double distributivité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Deux des quatre produits contiennent $x$ : regroupe-les."
+        }
+      ],
+      "feedback": {
+        "correct": "$9x + 2x = 11x$ : $p = 11$.",
+        "incorrect": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde."
+      },
+      "solution": {
+        "lines": [
+          "Programme A : $(x + 2)(x + 9) − 11 = x^2 + 9x + 2x + 18 − 11 = x^2 + 11x + 7$."
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quel est le nombre $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre seul vient du dernier produit, puis de la soustraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2 \\times 9 − 11$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A s’écrit $x^2 + 11x + 7$, comme le programme B : ils donnent le même résultat pour tout nombre.",
+        "incorrect": "Regroupe les deux nombres seuls : le dernier des quatre produits, puis ce que le programme soustrait."
+      },
+      "solution": {
+        "lines": [
+          "Programme A : $(x + 2)(x + 9) − 11 = x^2 + 9x + 2x + 18 − 11 = x^2 + 11x + 7$.",
+          "Programme B : $(x + 11) \\times x + 7 = x^2 + 11x + 7$.",
+          "La même forme réduite : les deux programmes donnent le même résultat pour tout nombre."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

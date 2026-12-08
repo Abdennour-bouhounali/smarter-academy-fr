@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l3-005",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un produit de puissances",
+    "estimatedMinutes": 4,
+    "tags": [
+      "produit",
+      "une seule puissance"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = 3^{5} \\times 3^{-2}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $A$ sous la forme $3^{k}$ : que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$3^{-2}$ met 2 facteurs au dénominateur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "5 facteurs en haut, 2 en bas : simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = 3^{3}$.",
+        "incorrect": "On ne multiplie pas les exposants : on compte les facteurs."
+      },
+      "solution": {
+        "lines": [
+          "$A = \\dfrac{3 \\times 3 \\times 3 \\times 3 \\times 3}{3 \\times 3}$.",
+          "$A = 3^{3}$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne la valeur de $A$.",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’exposant est positif : c’est un nombre entier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3^{3}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = 27$.",
+        "incorrect": "Un exposant négatif donne une fraction de numérateur $1$."
+      },
+      "solution": {
+        "lines": [
+          "$3^{3} = 27$.",
+          "$A = 27$."
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

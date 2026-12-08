@@ -177,8 +177,11 @@ Each step records its cost in tokens and its defects, as `TWO_PLATFORMS_PLAN.md`
 > which one becomes the pattern — or both — is HIS decision, not taken. The platform's « nothing scrolls » rule is
 > untouched: this is a prototype outside the lesson engine.
 
-`apps/web/src/features/versLeBrevet/` — open `http://localhost:<port>/__qa/vers-le-brevet` on a running `vite` (the route
-exists in dev builds only; `?etape=1…3` opens a part, `?lecon=dec|pgcd|ppcm|irr` a lesson). The look is « Arcade » with a
+`apps/web/src/features/versLeBrevet/` — since 2026-12-01 it names no unit: each unit's `brevet.js` brings its
+manipulations, its pictures and its map (LESSON_V2.md §2bis); the second unit, « Développer et factoriser », revises with
+the slab yard's gestures, chooses its solved lines, and has eleven quiz questions (the prototype `chantier/l5.js`'s six
+and its chest's five; its exam exercise is left out). Open a unit's lesson address on a running `vite`
+(`?etape=1…3` opens a part, `?lecon=<a lesson id of its brevet.js>` a lesson). The look is « Arcade » with a
 light twin; the switch « Sombre / Clair » is in the top bar and is remembered. ONE fixed screen at a time: nothing scrolls.
 
 | Part | What is there |

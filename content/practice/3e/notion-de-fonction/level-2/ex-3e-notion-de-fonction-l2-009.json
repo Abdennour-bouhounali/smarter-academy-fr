@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-notion-de-fonction-l2-009",
+  "lessonCode": "notion-de-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un programme de calcul",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "programme de calcul",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Voici un programme de calcul. Choisir un nombre ; ajouter $8$ ; puis multiplier par $3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant $1$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes dans l’ordre où le programme les donne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : ajouter $8$."
+        }
+      ],
+      "feedback": {
+        "correct": "Avec $1$, le programme donne $27$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$1 + 8 = 9$",
+          "$9 \\times 3 = 27$"
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat obtient-on en choisissant $-10$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-6",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes dans l’ordre où le programme les donne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : ajouter $8$."
+        }
+      ],
+      "feedback": {
+        "correct": "Avec $-10$, le programme donne $-6$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$-10 + 8 = -2$",
+          "$(-2) \\times 3 = -6$"
+        ],
+        "result": "-6"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

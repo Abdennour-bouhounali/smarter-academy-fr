@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l1-009",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une étape à défaire",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "antécédent",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $f : x \\mapsto 2x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’antécédent de $26$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche le nombre $x$ tel que $2x = 26$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La machine multiplie par $2$ : on défait en divisant par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$26 \\div 2 = 13$, et $f(13) = 26$.",
+        "incorrect": "Vérifie en calculant l’image de ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$2x = 26$",
+          "$x = 26 \\div 2 = 13$"
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’antécédent de $7$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $2x = 7$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $7$ par $2$ : le résultat n’est pas entier."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 \\div 2 = 3{,}5$.",
+        "incorrect": "Un antécédent n’est pas toujours un nombre entier : fais la division jusqu’au bout."
+      },
+      "solution": {
+        "lines": [
+          "$2x = 7$",
+          "$x = 7 \\div 2 = 3{,}5$"
+        ],
+        "result": "3{,}5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

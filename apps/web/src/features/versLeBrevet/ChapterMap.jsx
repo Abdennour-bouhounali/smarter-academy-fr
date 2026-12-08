@@ -1,25 +1,13 @@
 import { useState } from 'react';
-import { MANIPS } from './manips';
 import { Bar, Confetti, Key, Rich } from './parts';
 import { T } from './text';
 
 /**
- * « Vers le brevet » — PROTOTYPE: THE CHAPTER ON ONE SCREEN. Four tiles, one per lesson, joined by what one lesson gives
- * the next (« je relie ce que j'ai appris »). A tile shows its rule in one line and its key words; touched, it opens
- * the lesson's revision screen. Free order, nothing to pass: a rapid revision, not a lesson (owner, 2026-11-26).
+ * « Vers le brevet » — THE CHAPTER ON ONE SCREEN. One tile per lesson, joined by what one lesson gives the next
+ * (« je relie ce que j'ai appris »). A tile shows its rule in one line and its key words; touched, it opens the lesson's
+ * revision screen. Free order, nothing to pass: a rapid revision, not a lesson (owner, 2026-11-26). Where each tile
+ * stands and where each line runs is the unit's (`unit.map`); a tile's colour is its rank (`data-tone`).
  */
-const PLACE = {
-  dec: { left: '0%', top: '27%' },
-  pgcd: { left: '37%', top: '0%' },
-  ppcm: { left: '37%', top: '54%' },
-  irr: { left: '74%', top: '0%' },
-};
-const LINKS = [
-  { id: 'dec-pgcd', d: 'M260 200C315 200 315 92 370 92', left: '26.6%', top: '27%' },
-  { id: 'dec-ppcm', d: 'M260 200C315 200 315 308 370 308', left: '26.6%', top: '60%' },
-  { id: 'pgcd-irr', d: 'M630 92H740', left: '63.6%', top: '10%' },
-];
-
 export function ChapterMap({ unit, seen, onOpen, onNext }) {
   const all = seen.length === unit.lessons.length;
   return (
@@ -27,11 +15,11 @@ export function ChapterMap({ unit, seen, onOpen, onNext }) {
       <div className="vb-main vb-main--one">
         <div className="vb-map">
           <svg className="vb-map__lines" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
-            {LINKS.map((l) => (
+            {unit.map.links.map((l) => (
               <path key={l.id} d={l.d} />
             ))}
           </svg>
-          {LINKS.map((l) => (
+          {unit.map.links.map((l) => (
             <span key={l.id} className="vb-map__link" style={{ left: l.left, top: l.top }}>
               {unit.links[l.id]}
             </span>
@@ -42,7 +30,8 @@ export function ChapterMap({ unit, seen, onOpen, onNext }) {
               key={lesson.id}
               className={`vb-tile${seen.includes(lesson.id) ? ' is-seen' : ''}`}
               data-lesson={lesson.id}
-              style={PLACE[lesson.id]}
+              data-tone={i}
+              style={unit.map.tiles[lesson.id]}
               onClick={() => onOpen(lesson.id)}
             >
               <span className="vb-tile__n">{i + 1}</span>
@@ -57,13 +46,13 @@ export function ChapterMap({ unit, seen, onOpen, onNext }) {
               </span>
             </button>
           ))}
-          <div className="vb-map__then" style={{ left: '74%', top: '54%' }}>
+          <div className="vb-map__then" style={unit.map.then}>
             <b>{T.mapSeen(seen.length, unit.lessons.length)}</b>
             <span>{T.mapThen}</span>
           </div>
         </div>
       </div>
-      <Bar mood={all ? 'win' : 'idle'} say={all ? T.mapAll : T.mapIntro}>
+      <Bar mood={all ? 'win' : 'idle'} say={all ? T.mapAll(unit.lessons.length) : T.mapIntro}>
         <Key kind={all ? 'go' : 'main'} onClick={onNext}>
           {T.toSolved}
         </Key>
@@ -72,10 +61,15 @@ export function ChapterMap({ unit, seen, onOpen, onNext }) {
   );
 }
 
-/** One lesson's revision: the idea, the rule with its example, the trap, the words — and the rule done once. */
-export function LessonBody({ lesson, tell, win, note = null }) {
+/**
+ * One lesson's revision: the idea, the rule with its example, the trap, the words — and the rule done once with the
+ * unit's own manipulation (`lesson.Manip`, given `{ tell, win, theme, sound }`). A manipulation that holds an engine only
+ * one copy may hold (`lesson.oneAtATime`) waits, while `live` is false, behind a « Jouer » key (`onPlay`).
+ */
+export function LessonBody({ lesson, tell, win, look, live = true, onPlay, note = null }) {
   const [word, setWord] = useState(null);
-  const Manip = MANIPS[lesson.id];
+  const { Manip } = lesson;
+  const waits = lesson.oneAtATime && !live;
   return (
     <div className="vb-main">
       <div className="vb-col">
@@ -119,15 +113,29 @@ export function LessonBody({ lesson, tell, win, note = null }) {
       </div>
       <div className="vb-panel vb-stage">
         <h4>{T.yourTurn}</h4>
-        <Manip tell={tell} win={win} />
-        {note}
+        {waits ? (
+          <div className="vb-manip vb-manip--wait">
+            <p className="vb-wait">
+              <Rich>{lesson.manip}</Rich>
+            </p>
+            <div className="vb-keys">
+              <Key kind="go" data-vb-play={lesson.id} onClick={onPlay}>
+                {T.play}
+              </Key>
+            </div>
+            <p className="vb-wait__one">{T.playOne}</p>
+          </div>
+        ) : (
+          <Manip tell={tell} win={win} theme={look.theme} sound={look.sound} />
+        )}
+        {!waits && note}
       </div>
     </div>
   );
 }
 
 /** One lesson on ONE screen (the presentation by screens). */
-export function LessonSheet({ lesson, play, onPoints, onClose }) {
+export function LessonSheet({ lesson, look, play, onPoints, onClose }) {
   const [say, setSay] = useState(lesson.manip);
   const [mood, setMood] = useState('idle');
   const [burst, setBurst] = useState(0);
@@ -137,15 +145,16 @@ export function LessonSheet({ lesson, play, onPoints, onClose }) {
     setMood(face);
     if (sound) play(sound);
   };
-  const win = (text) => {
-    tell(text, 'win', 'win');
+  // `quiet`: the manipulation sounded its own success
+  const win = (text, { quiet = false } = {}) => {
+    tell(text, 'win', quiet ? null : 'win');
     if (!burst) onPoints(10);
     setBurst((b) => b + 1);
   };
 
   return (
     <>
-      <LessonBody lesson={lesson} tell={tell} win={win} />
+      <LessonBody lesson={lesson} tell={tell} win={win} look={look} />
       <Bar mood={mood} say={say}>
         <Key kind="go" onClick={onClose}>
           {T.backToMap}

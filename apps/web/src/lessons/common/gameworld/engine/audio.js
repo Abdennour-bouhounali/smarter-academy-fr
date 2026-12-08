@@ -7,6 +7,29 @@ const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
 /** A count that is heard: one step of the scale every two steps of the count, from `base` semitones up. */
 const CLIMB = (p, base) => NOTE(PENTA[(p >> 1) % PENTA.length] + 12 * Math.floor((p >> 1) / PENTA.length) + base);
 
+/**
+ * RECORDED effects (2026-12-07): the sounds of MATERIALS are real recordings, CC0, from Openverse / Freesound
+ * (public/sounds/world/CREDITS.md). The musical signals (success, fail, gate, key, star, finale…) stay synthesised:
+ * they are tuned to the music. `g` is the gain; `layer`: the recording plays UNDER the synthesised note
+ * (a plank keeps its climbing pitch, the count is still heard). A recording that has not loaded → the synth, as before.
+ */
+const RECORDED = {
+  jump: { g: 0.55 },
+  wind: { g: 0.8 },
+  hit: { g: 0.7 },
+  crumble: { g: 0.9 },
+  paper: { g: 0.7 },
+  pick: { g: 0.45 },
+  plank: { g: 0.3, layer: true },
+};
+const SOUND_URL = (name) => `${import.meta.env?.BASE_URL ?? '/'}sounds/world/${name}.mp3`;
+/** Each file is fetched once per page, whatever the number of worlds; each audio context decodes its own copy. */
+const fetched = {};
+const fetchSound = (name) =>
+  (fetched[name] ??= fetch(SOUND_URL(name)).then((r) =>
+    r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)),
+  ));
+
 export class GameAudio {
   constructor() {
     this.ctx = null;
@@ -33,6 +56,36 @@ export class GameAudio {
     this.sfxGain = this.ctx.createGain();
     this.sfxGain.gain.value = 0.5;
     this.sfxGain.connect(this.master);
+    this.loadSamples();
+  }
+
+  /** Decodes the recordings in the background; a sound asked before its file is ready is synthesised. */
+  loadSamples() {
+    this.samples = {};
+    const ctx = this.ctx;
+    Object.keys(RECORDED).forEach((name) => {
+      fetchSound(name)
+        .then(
+          (data) => new Promise((ok, ko) => ctx.decodeAudioData(data.slice(0), ok, ko)), // slice: decoding detaches the buffer
+        )
+        .then((buf) => {
+          if (this.ctx === ctx) this.samples[name] = buf;
+        })
+        .catch(() => {}); // offline, blocked, old browser: the synth answers
+    });
+  }
+
+  /** One recording, with a small change of speed each time so a repeated sound never sounds copied. */
+  sample(buf, g, spread = 0.06) {
+    const now = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    src.playbackRate.value = 1 + (Math.random() * 2 - 1) * spread;
+    const v = this.ctx.createGain();
+    v.gain.value = g;
+    src.connect(v);
+    v.connect(this.sfxGain);
+    src.start(now);
   }
 
   /** The paper mode: an exam has no music. The effects stay (a right answer still chimes). */
@@ -88,6 +141,16 @@ export class GameAudio {
 
   play(name, p = 0) {
     if (!this.ctx || !this.enabled) return;
+    const rec = RECORDED[name];
+    const buf = rec && this.samples?.[name];
+    if (buf) {
+      try {
+        this.sample(buf, rec.g);
+        if (!rec.layer) return;
+      } catch {
+        /* a sound never breaks the game: fall back to the synth below */
+      }
+    }
     switch (name) {
       case 'plank':
         this.tone({
@@ -96,7 +159,7 @@ export class GameAudio {
           type: 'triangle',
           g: 0.5,
         });
-        this.noise({ d: 0.05, g: 0.12, from: 3000, to: 900 });
+        if (!buf) this.noise({ d: 0.05, g: 0.12, from: 3000, to: 900 }); // the recorded knock replaces the click
         break;
       case 'success':
         [0, 4, 7, 12, 16].forEach((s, i) =>

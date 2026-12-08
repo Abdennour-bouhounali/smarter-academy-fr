@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l3-006",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Développer avec un coefficient",
+    "estimatedMinutes": 5,
+    "tags": [
+      "développer",
+      "coefficient"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $B = (5x + 1)(5x − 1)$. Une fois développée et réduite, $B$ s’écrit $px^2 − q$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$p$ vient du carré de $5x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$(5x)^2 = 5 \\times 5 \\times x^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p = 25$.",
+        "incorrect": "Le coefficient est au carré lui aussi."
+      },
+      "solution": {
+        "lines": [
+          "$(5x + 1)(5x − 1) = (5x)^2 − 1^2$.",
+          "$(5x + 1)(5x − 1) = 25x^2 − 1$."
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$q$ est le carré de 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 \\times 1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$q = 1$.",
+        "incorrect": "Le second terme est le carré de 1."
+      },
+      "solution": {
+        "lines": [
+          "$(5x + 1)(5x − 1) = (5x)^2 − 1^2$.",
+          "$(5x + 1)(5x − 1) = 25x^2 − 1$."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $B$ pour $x = 2$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "99",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme développée : elle est plus rapide à calculer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par 2 dans $25x^2 − 1$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 2$, $B = 99$.",
+        "incorrect": "Calcule d’abord le carré de $x$, puis multiplie, puis retire."
+      },
+      "solution": {
+        "lines": [
+          "$25 \\times 2^2 − 1 = 100 − 1 = 99$."
+        ],
+        "result": "99"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

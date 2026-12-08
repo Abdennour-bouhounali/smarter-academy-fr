@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-affine-l1-007",
+  "lessonCode": "fonction-affine",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une image",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction affine",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction affine $k$ est définie par $k(x) = 12x + 30$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $k(2)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$12x$ veut dire $12 \\times x$ : la multiplication se fait avant l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $2$, multiplie, puis ajoute $30$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k(2) = 12 \\times 2 + 30 = 54$.",
+        "incorrect": "Multiplie d’abord $12$ par le nombre, puis ajoute $30$."
+      },
+      "solution": {
+        "lines": [
+          "$k(2) = 12 \\times 2 + 30$",
+          "$k(2) = 24 + 30 = 54$"
+        ],
+        "result": "54"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $k(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "90",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$12x$ veut dire $12 \\times x$ : la multiplication se fait avant l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $5$, multiplie, puis ajoute $30$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k(5) = 12 \\times 5 + 30 = 90$.",
+        "incorrect": "Multiplie d’abord $12$ par le nombre, puis ajoute $30$."
+      },
+      "solution": {
+        "lines": [
+          "$k(5) = 12 \\times 5 + 30$",
+          "$k(5) = 60 + 30 = 90$"
+        ],
+        "result": "90"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

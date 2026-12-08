@@ -1,0 +1,117 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l5-010",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un membre choisi au hasard",
+    "estimatedMinutes": 6,
+    "tags": [
+      "probabilité",
+      "événement contraire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Dans un centre de loisirs, chaque membre pratique une seule activité : $18$ font voile, $12$ font kayak, $10$ font aviron. On choisit un membre au hasard."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité qu’il pratique voile ou kayak ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/4",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{30}{40} = \\dfrac{3}{4}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues possibles : $18 + 12 + 10 = 40$",
+          "issues favorables : $18 + 12 = 30$",
+          "$p = \\dfrac{30}{40} = \\dfrac{3}{4}$"
+        ],
+        "result": "3/4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité qu’il ne pratique pas voile ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11/20",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cet événement est le contraire de « il pratique cette activité »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord la probabilité qu’il la pratique, puis retire-la à $1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{18}{40} = \\dfrac{22}{40} = \\dfrac{11}{20}$.",
+        "incorrect": "Le dénominateur compte tous les membres, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "$p(\\text{voile}) = \\dfrac{18}{40}$",
+          "$1 - \\dfrac{18}{40} = \\dfrac{11}{20}$"
+        ],
+        "result": "11/20"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

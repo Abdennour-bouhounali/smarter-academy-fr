@@ -1,0 +1,106 @@
+/* « L’atelier des grandeurs composées » (RateAtelier.jsx) on the lab's kit: pale decor, colour only on what he reads —
+   the cells of the strip blue, the quotient that never moves in gold. Nothing under 12 px, nothing scrolls. */
+.ra-strip {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: block;
+}
+.ra-rule {
+  fill: none;
+  stroke: var(--lk-soft);
+  stroke-width: 2;
+}
+.ra-rule--one {
+  stroke: var(--lk-brass);
+}
+.ra-total {
+  font-size: 17px;
+  font-weight: 800;
+  fill: var(--lk-ink);
+}
+.ra-cell {
+  fill: var(--lk-cell);
+  stroke: var(--lk-x);
+  stroke-width: 2.5;
+}
+.ra-cell.is-part {
+  stroke-dasharray: 6 5;
+}
+.ra-cell.is-many {
+  stroke-dasharray: 2 6;
+}
+.ra-per {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--lk-x2);
+}
+.ra-one {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--lk-brass);
+}
+.ra-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.ra-rows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.ra-row {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lk-line);
+  background: var(--lk-tint);
+  font-size: 15px;
+}
+.ra-row small {
+  font-size: 12px;
+  color: var(--lk-soft);
+}
+.ra-row.is-kept {
+  background: #fff7e3;
+  border-color: var(--lk-gold);
+}
+.ra-result {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.ra-board {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 14px;
+  border: 2px solid var(--lk-line);
+  background: var(--lk-tint);
+  font-size: 30px;
+}
+.ra-board small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.ra-life p {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.ra-words {
+  margin: 0;
+  font-size: 14px;
+  color: var(--lk-soft);
+  text-align: center;
+}

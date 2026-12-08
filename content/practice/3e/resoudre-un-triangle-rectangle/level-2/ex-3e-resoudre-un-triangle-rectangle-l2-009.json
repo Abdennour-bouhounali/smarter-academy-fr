@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l2-009",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "À partir de l’hypoténuse et d’un angle",
+    "estimatedMinutes": 5,
+    "tags": [
+      "sinus",
+      "cosinus",
+      "résoudre",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $MNP$ est rectangle en $N$, avec $MP = 16$ cm et $\\widehat{NMP} = 33^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $NP$, arrondie au dixième de centimètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8.7",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $33^\\circ$, $[NP]$ est le côté opposé et $[MP]$ est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en haut du quotient, on multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 33^\\circ = \\dfrac{NP}{MP}$, donc $NP = 16 \\times \\sin 33^\\circ \\approx 8{,}7$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 33^\\circ = \\dfrac{NP}{MP}$",
+          "$NP = 16 \\times \\sin 33^\\circ \\approx 8{,}7$ cm"
+        ],
+        "result": "8{,}7 cm"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur $MN$, arrondie au dixième de centimètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13.4",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $33^\\circ$, $[MN]$ est le côté adjacent et $[MP]$ est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en haut du quotient, on multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 33^\\circ = \\dfrac{MN}{MP}$, donc $MN = 16 \\times \\cos 33^\\circ \\approx 13{,}4$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 33^\\circ = \\dfrac{MN}{MP}$",
+          "$MN = 16 \\times \\cos 33^\\circ \\approx 13{,}4$ cm"
+        ],
+        "result": "13{,}4 cm"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-fonction-lineaire-l2-003",
+  "lessonCode": "fonction-lineaire",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un point de la droite",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction linéaire",
+      "représentation graphique",
+      "point"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On trace, dans un repère, la droite qui représente la fonction linéaire $g(x) = 15x$. Elle passe par l’origine."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’ordonnée du point de cette droite d’abscisse $3$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "45",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée d’un point de la droite est l’image de son abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(3)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(3) = 15 \\times 3 = 45$ : le point $(3\\,;45)$.",
+        "incorrect": "L’ordonnée est l’image de l’abscisse par la fonction."
+      },
+      "solution": {
+        "lines": [
+          "$g(3) = 15 \\times 3 = 45$",
+          "Le point $(3\\,;45)$ est sur la droite."
+        ],
+        "result": "45"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’abscisse du point de cette droite d’ordonnée $120$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $15x = 120$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $120$ par $15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 120 \\div 15 = 8$ : le point $(8\\,;120)$.",
+        "incorrect": "Vérifie en calculant l’image de ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$15x = 120$",
+          "$x = 8$"
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

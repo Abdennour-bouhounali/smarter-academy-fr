@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-calculer-un-angle-l1-002",
+  "lessonCode": "calculer-un-angle",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le quotient qui donne l’angle",
+    "estimatedMinutes": 4,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente",
+      "choisir"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $ABC$ est rectangle en $B$, avec $AB = 5$ cm et $AC = 13$ cm. On cherche la mesure de l’angle $\\widehat{BAC}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel quotient les deux longueurs connues permettent-elles d’écrire ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Donne un rôle, pour l’angle cherché, à chacune des deux longueurs connues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[AB]$ est le côté adjacent ; $[AC]$ est l’hypoténuse. Un seul des trois quotients compare ces deux côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "On connaît le côté adjacent et l’hypoténuse : ce sont les deux côtés du cosinus.",
+        "incorrect": "Un quotient qui contient un côté de longueur inconnue ne donne pas l’angle."
+      },
+      "solution": {
+        "lines": [
+          "$[AB]$ : le côté adjacent",
+          "$[AC]$ : l’hypoténuse",
+          "le quotient : le cosinus"
+        ],
+        "result": "1 (le cosinus)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Écris ce quotient sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5/13",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le cosinus divise le côté adjacent par l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{BAC}$ : le côté adjacent est $[AB]$, l’hypoténuse est $[AC]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos \\widehat{BAC} = \\dfrac{AB}{AC} = \\dfrac{5}{13}$.",
+        "incorrect": "Regarde quel côté est en haut du quotient et lequel est en bas : les échanger change la valeur."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos \\widehat{BAC} = \\dfrac{AB}{AC}$",
+          "$\\cos \\widehat{BAC} = \\dfrac{5}{13}$"
+        ],
+        "result": "$\\dfrac{5}{13}$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

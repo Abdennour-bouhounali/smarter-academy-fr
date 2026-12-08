@@ -17,6 +17,8 @@
  * Usage and a skeleton of every test file: `authoring/README.md`. Proved on two real lessons: `authoring/proof.*.test.js`.
  */
 import { describe, it, expect } from 'vitest';
+import katex from 'katex';
+import { parseAffineAnswer } from '@smarter-academy/core/practice/index.js';
 import { boxName, complete, ruleKey, runOn, testsOf } from '../../forge';
 import { plus, tryRead, write } from '../../exact';
 import { verifyClaim } from '../../claims';
@@ -121,6 +123,24 @@ export const plain = (x) => {
   said(x);
   expect(String(x), String(x)).not.toMatch(/\$|\\/);
 };
+
+/**
+ * What a line written through MathText is READ as: each `$…$` replaced by the text KaTeX draws for it (`x^{2}` reads
+ * « x2 », `7 \times 7` « 7×7 »), the markup gone. A length limit on such a line (the board's oral cue) measures this,
+ * not the source; a formula KaTeX refuses throws here.
+ */
+export const readText = (s) =>
+  String(s).replace(/\$([^$]+)\$/g, (_, tex) =>
+    katex
+      .renderToString(tex, { output: 'html', throwOnError: true })
+      .replace(/<span class="[^"]*\bsqrt\b[^"]*">/g, '√') // the radical is drawn (an svg): it reads as one sign
+      .replace(/<[^>]*>/g, '')
+      .replace(
+        /&(amp|lt|gt|quot|#39|#x27);/g,
+        (e) => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"' })[e] ?? "'",
+      )
+      .replace(/[​\s]+/g, ''),
+  );
 
 /** The superscript digits a plain string writes an exponent with (« 2³ »). */
 const SUPERSCRIPTS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
@@ -1254,7 +1274,12 @@ export function describeKnowledge(opts) {
           for (const m of `${q.q} ${q.options.join(' ')}`.matchAll(/\$([^$]*)\$/g))
             expect(m[1], q.q).not.toMatch(/[\u0600-\u06ff]/);
         }
-        said(JSON.stringify(x));
+        // each sheet read as one text, its FORMULAS apart: `rule`, `example` and `chip` are drawn by KaTeX with no `$`
+        // around them, so a letter of theirs is not a variable « alone in words » (2026-12-01, the first sheets whose
+        // quiz writes the same letter between `$`)
+        const FORMULAS = ['rule', 'example', 'chip'];
+        said(JSON.stringify({ ...x, memo: { ...x.memo, ...Object.fromEntries(FORMULAS.map((f) => [f, ''])) } }));
+        for (const f of FORMULAS) said(`$${x.memo[f] ?? ''}$`);
         for (const f of ['rule', 'example', 'chip'].filter((k) => memoFields.includes(k)))
           expect(x.memo[f], `${x.id} ${f}`).not.toMatch(/[\u0600-\u06ff]/);
         for (const f of ['trap', 'exam', 'hook'].filter((k) => memoFields.includes(k)))
@@ -1374,13 +1399,20 @@ export function describeLimits(opts) {
 
 // ───────────────────────── the exam sitting: the bank as it is ─────────────────────────
 
-/** The answer the bank's own key expects, in the shape the practice widgets write. */
-const bankAnswer = (q) =>
-  q.answerType === 'choice'
-    ? { choiceId: q.bank.choices.find((c) => c.isCorrect).id }
-    : q.paper
-      ? undefined
-      : { value: String(q.bank.expectedAnswer) };
+/**
+ * The answer the bank's own key expects, in the shape the practice widgets write: a choice's id, an `affine` step's two
+ * boxes `{ a, b }` (`ExamSitting.jsx › AffineField`, read by the core's `parseAffineAnswer`), else the typed `{ value }`.
+ */
+export function bankAnswer(q) {
+  if (q.answerType === 'choice') return { choiceId: q.bank.choices.find((c) => c.isCorrect).id };
+  if (q.paper) return undefined;
+  if (q.answerType === 'affine') {
+    const f = parseAffineAnswer(String(q.bank.expectedAnswer));
+    if (!f) throw new Error(`unreadable affine answer « ${q.bank.expectedAnswer} » (${q.id})`);
+    return { a: f.a.toString(), b: f.b.toString() };
+  }
+  return { value: String(q.bank.expectedAnswer) };
+}
 /** A dinar of the Algerian banks (« 900DA », `$1500$ DA`, `11225\,DA`, `\text{ DA}`, « (DA) », its Arabic sign): never in France. */
 const MONEY_DA = /(?:\d\$?|\\,|\\text\{)\s*DA(?![A-Za-z])|\(\s*DA\s*\)|\u062f\u062c/;
 /** A euro sign glued to its number or after a plain space: French writes « 450 € » (a no-break space before the sign). */

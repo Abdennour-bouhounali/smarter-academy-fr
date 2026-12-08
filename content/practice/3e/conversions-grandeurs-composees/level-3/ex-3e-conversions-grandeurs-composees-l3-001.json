@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l3-001",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une puissance de 10",
+    "estimatedMinutes": 5,
+    "tags": [
+      "aire",
+      "volume",
+      "puissance de 10",
+      "conversion"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une nappe a une aire de $2$ m²."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On sait que $1$ m² $= 10^{n}$ cm². Écris l’exposant $n$.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde d’abord la longueur : $1$ m $= 100$ cm."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une aire a deux directions : compte la puissance de $10$ du côté deux fois."
+        }
+      ],
+      "feedback": {
+        "correct": "$1$ m $= 100$ cm, soit $10^{2}$ cm. Une aire a deux directions : $1$ m² $= 10^{4}$ cm².",
+        "incorrect": "Ne convertis pas comme une longueur : une aire a deux directions."
+      },
+      "solution": {
+        "lines": [
+          "$1$ m² $= 10^{4}$ cm²"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Convertis cette aire en cm².",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Vers une unité plus petite, il en faut davantage : on multiplie."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $2$ par $10^{4}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 10^{4} = 20\\,000$ : $20\\,000$ cm².",
+        "incorrect": "Multiplier par $10^{4}$, c’est décaler la virgule de $4$ rangs."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 10^{4} = 20\\,000$ cm²"
+        ],
+        "result": "$20\\,000$ cm²"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

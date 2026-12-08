@@ -67,10 +67,10 @@ function findLessonDirs(dir, acc = []) {
 
 /**
  * `learningPoints: [{code, role}]` — la forme canonique — ou l'héritage
- * `learningPointIds: ['…']` (tous principaux). Renvoie null quand rien n'est
+ * `learningPointIds: ['…']` (tous principaux ; dans une leçon ancienne, le premier seulement). Renvoie null quand rien n'est
  * littéral.
  */
-function readLearningPoints(assessmentNode) {
+function readLearningPoints(assessmentNode, { legacy = false } = {}) {
   const canonical = propOf(assessmentNode, 'learningPoints');
   if (canonical?.type === 'ArrayExpression') {
     const out = [];
@@ -85,7 +85,10 @@ function readLearningPoints(assessmentNode) {
   }
   const ids = literalValue(propOf(assessmentNode, 'learningPointIds'));
   if (Array.isArray(ids) && ids.every((v) => typeof v === 'string')) {
-    return ids.map((code) => ({ code, role: 'primary' }));
+    // Une leçon ANCIENNE (lessons/legacy, code gelé) ne peut pas recevoir de rôles : le registre exige exactement un
+    // principal, donc le PREMIER point listé est le principal et les suivants sont secondaires (2026-12-05). Ailleurs
+    // l'écriture héritée reste « tous principaux » : le validateur de leçons la refuse dès qu'il y a deux points.
+    return ids.map((code, i) => ({ code, role: legacy && i > 0 ? 'secondary' : 'primary' }));
   }
   return null;
 }
@@ -123,7 +126,7 @@ function extractAssessedQuestions(file) {
             : null,
         difficulty: literalValue(propOf(assessment, 'difficulty')),
         cognitiveDemand: literalValue(propOf(assessment, 'cognitiveDemand')) ?? null,
-        learningPoints: readLearningPoints(assessment),
+        learningPoints: readLearningPoints(assessment, { legacy: /[\\/]lessons[\\/]legacy[\\/]/.test(file) }),
         file,
         line: path.node.loc?.start.line,
       });

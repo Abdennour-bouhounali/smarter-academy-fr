@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-affine-l2-004",
+  "lessonCode": "fonction-affine",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le coefficient directeur et son signe",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "coefficient directeur",
+      "ordonnée à l’origine"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction affine $g$ est définie par $g(x) = 30 - 3x$. On trace sa droite dans un repère."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est son coefficient directeur ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient directeur est le nombre qui multiplie $x$, avec son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris l’expression dans l’ordre $ax + b$ : $-3x + 30$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(x) = -3x + 30$ : le coefficient directeur est $-3$. Il est négatif : la droite descend.",
+        "incorrect": "Le coefficient directeur est celui qui multiplie $x$ : garde son signe."
+      },
+      "solution": {
+        "lines": [
+          "$g(x) = 30 - 3x = -3x + 30$",
+          "$a = -3$ : la droite descend."
+        ],
+        "result": "−3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est son ordonnée à l’origine ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée à l’origine est l’image de 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(0)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(0) = 30$ : la droite coupe l’axe des ordonnées au-dessus de l’origine, au point $(0\\,;30)$.",
+        "incorrect": "L’ordonnée à l’origine est le nombre qui ne multiplie pas $x$."
+      },
+      "solution": {
+        "lines": [
+          "$g(0) = 30 - 3 \\times 0 = 30$"
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

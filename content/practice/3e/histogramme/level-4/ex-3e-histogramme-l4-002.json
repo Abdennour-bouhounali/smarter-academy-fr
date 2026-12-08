@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-histogramme-l4-002",
+  "lessonCode": "histogramme",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "De nouvelles valeurs",
+    "estimatedMinutes": 6,
+    "tags": [
+      "histogramme",
+      "tracer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les durées d’un cross sont représentées par un histogramme. Ses classes, en min, et les hauteurs de ses barres : $\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Classe} & [10\\,;12[ & [12\\,;14[ & [14\\,;16[ & [16\\,;18[ & [18\\,;20[ \\\\ \\hline \\text{Effectif} & 4 & 10 & 14 & 8 & 4 \\\\ \\hline \\end{array}$ On ajoute trois valeurs à la série : $13{,}5$ ; $16$ ; $17{,}2$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la nouvelle hauteur de la barre de la classe $[12\\,;14[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque nouvelle valeur ajoute $1$ à la barre de sa classe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche les nouvelles valeurs au moins égales à $12$ et plus petites que $14$."
+        }
+      ],
+      "feedback": {
+        "correct": "La valeur $13{,}5$ entre dans cette classe : $10 + 1 = 11$.",
+        "incorrect": "Une valeur égale à une borne appartient à la classe qu’elle ouvre."
+      },
+      "solution": {
+        "lines": [
+          "nouvelles valeurs de la classe : $13{,}5$",
+          "$10 + 1 = 11$"
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la nouvelle hauteur de la barre de la classe $[16\\,;18[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque nouvelle valeur ajoute $1$ à la barre de sa classe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche les nouvelles valeurs au moins égales à $16$ et plus petites que $18$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs $16$ ; $17{,}2$ entrent dans cette classe : $8 + 2 = 10$.",
+        "incorrect": "Une valeur égale à une borne appartient à la classe qu’elle ouvre."
+      },
+      "solution": {
+        "lines": [
+          "nouvelles valeurs de la classe : $16$ ; $17{,}2$",
+          "$8 + 2 = 10$"
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nouvel effectif total ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "43",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série compte trois valeurs de plus."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’effectif total était $40$."
+        }
+      ],
+      "feedback": {
+        "correct": "$40 + 3 = 43$.",
+        "incorrect": "Chaque nouvelle valeur est comptée une seule fois."
+      },
+      "solution": {
+        "lines": [
+          "$4 + 10 + 14 + 8 + 4 = 40$",
+          "$40 + 3 = 43$"
+        ],
+        "result": "43"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

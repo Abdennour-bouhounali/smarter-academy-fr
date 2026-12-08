@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l2-002",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une machine qui soustrait",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "antécédent",
+      "équation du premier degré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $f : x \\mapsto 4x − 7$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On cherche l’antécédent de $25$ par $f$ : on résout $4x − 7 = 25$. Combien vaut $4x$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "32",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La machine multiplie par $4$, puis soustrait $7$ : c’est cette dernière étape qu’on défait d’abord."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "On ajoute $7$ aux deux membres."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x = 25 + 7 = 32$.",
+        "incorrect": "Défais la dernière étape de la machine, et elle seule."
+      },
+      "solution": {
+        "lines": [
+          "$4x − 7 = 25$",
+          "$4x = 32$"
+        ],
+        "result": "32"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’antécédent de $25$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à défaire la multiplication par $4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $32$ par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 32 \\div 4 = 8$, et $f(8) = 25$.",
+        "incorrect": "Vérifie en calculant l’image de ta réponse : elle doit redonner le nombre de départ."
+      },
+      "solution": {
+        "lines": [
+          "$4x = 32$",
+          "$x = 8$",
+          "Vérification : $4 \\times 8 - 7 = 25$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

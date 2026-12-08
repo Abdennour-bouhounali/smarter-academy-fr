@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l3-010",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La formule la moins chère",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "comparer",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un loueur de kayaks propose deux formules. A : $14$ € à chaque fois, soit $f(x) = 14x$. B : $45$ € d’abonnement, puis $8$ € à chaque fois, soit $g(x) = 8x + 45$. On compare pour $9$ sorties."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien coûte la formule B pour $9$ sorties ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "117",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule $g(9)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $9$ dans $8x + 45$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(9) = 8 \\times 9 + 45 = 117$.",
+        "incorrect": "L’abonnement ne se paie qu’une fois."
+      },
+      "solution": {
+        "lines": [
+          "$g(9) = 8 \\times 9 + 45 = 117$"
+        ],
+        "result": "117"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "De combien d’euros la formule la moins chère est-elle en dessous de l’autre ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule aussi $f(9)$, puis on compare."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Soustrais le plus petit prix du plus grand."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(9) = 126$ et $g(9) = 117$ : l’écart est de $9$ €, la formule B est la moins chère.",
+        "incorrect": "Calcule les deux prix avant de comparer."
+      },
+      "solution": {
+        "lines": [
+          "$f(9) = 14 \\times 9 = 126$",
+          "$g(9) = 117$",
+          "Écart : $9$ €."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

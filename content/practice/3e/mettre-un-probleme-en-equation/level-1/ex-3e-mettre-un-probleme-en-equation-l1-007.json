@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l1-007",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des mots aux lettres",
+    "estimatedMinutes": 4,
+    "tags": [
+      "traduire",
+      "expression littérale"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans chaque question, $x$ désigne un nombre. On écrit la phrase avec $x$, puis on réduit."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris : « le quadruple de $x$, augmenté de 6 ».",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "4x+6",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Seul le nombre est multiplié ; on ajoute ensuite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $x$ par 4, puis ajoute 6 au résultat."
+        }
+      ],
+      "feedback": {
+        "correct": "C’est $4x + 6$ : pas de parenthèses, seul $x$ est multiplié.",
+        "incorrect": "Lis la phrase dans l’ordre : on multiplie d’abord le nombre, on ajoute après."
+      },
+      "solution": {
+        "lines": [
+          "le quadruple de $x$ : $4x$.",
+          "Augmenté de 6 : $4x + 6$."
+        ],
+        "result": "4x + 6"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Écris, puis développe : « le quadruple de la somme de $x$ et de 6 ».",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "4x+24",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toute la somme est multipliée : il faut des parenthèses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $4(x + 6)$, puis distribue 4 sur chaque terme."
+        }
+      ],
+      "feedback": {
+        "correct": "$4(x + 6) = 4x + 24$.",
+        "incorrect": "La somme entière est multipliée : place des parenthèses, puis développe."
+      },
+      "solution": {
+        "lines": [
+          "La somme de $x$ et de 6 : $x + 6$.",
+          "$4(x + 6) = 4x + 24$."
+        ],
+        "result": "4x + 24"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

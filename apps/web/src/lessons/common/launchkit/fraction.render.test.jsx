@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { renderToString } from 'react-dom/server';
-import { Write } from './gestures';
+import { Graph, Write } from './gestures';
 import { slotsOf } from './families';
 
 const noop = () => {};
@@ -50,5 +50,46 @@ describe('L’échauffement — a fraction written in its own shape', () => {
     expect(
       slotsOf([{ pow: [{ frac: ['2', '3'] }, '2'] }, '=', { frac: [{ slot: 'n' }, { slot: 'd' }] }]).map((s) => s.slot),
     ).toEqual(['n', 'd']);
+  });
+
+  it('draws a box IN the exponent when the exponent is asked (« Les puissances d’un nombre », 4e.m1.r04)', () => {
+    const tokens = ['10 × 10 × 10 =', { pow: ['10', S('e', 'exposant', 1)] }];
+    const html = draw(tokens);
+    expect(html).toContain('data-lk-pow="10^▢"');
+    expect(html.match(/data-lk-slot="e"/g)).toHaveLength(1);
+    expect(html).toMatch(/<sup>.*data-lk-slot="e".*<\/sup>/s); // the box sits in the superscript, not after the power
+    expect(slotsOf(tokens).map((s) => s.slot)).toEqual(['e']);
+  });
+});
+
+describe('L’échauffement — the graph a question is about (4e.m2.r12)', () => {
+  const g = {
+    points: [
+      [0, 0],
+      [1, 6],
+      [2, 12],
+    ],
+    xStep: 1,
+    yStep: 3,
+    xMax: 4,
+    yMax: 15,
+    xLabel: 'Temps (h)',
+    yLabel: 'Distance (km)',
+  };
+  const html = renderToString(<Graph g={g} />);
+
+  it('draws every point, joined, with no value written next to it', () => {
+    expect(html).toContain('data-lk-graph');
+    for (const [x, y] of g.points) expect(html).toContain(`data-lk-graph-point="${x};${y}"`);
+    expect(html.match(/class="lk-graph__dot"/g)).toHaveLength(3);
+    expect(html.match(/class="lk-graph__line"/g)).toHaveLength(1);
+  });
+
+  it('numbers both axes with live text, square by square, and names them', () => {
+    const nums = [...html.matchAll(/class="lk-graph__num"[^>]*>(\d+)</g)].map((m) => Number(m[1]));
+    expect(nums).toEqual([0, 1, 2, 3, 4, 0, 3, 6, 9, 12, 15]);
+    expect(html).toContain('Temps (h)');
+    expect(html).toContain('Distance (km)');
+    expect(html).not.toMatch(/<image|\$/); // drawn, never a picture or a raw formula
   });
 });

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l2-007",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux opérations",
+    "estimatedMinutes": 5,
+    "tags": [
+      "résoudre",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $7x − 9 = 26$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On ajoute 9 aux deux membres. L’équation devient $7x = k$. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La même opération se fait sur le membre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $26 + 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$7x = 35$.",
+        "incorrect": "Ce que tu fais à gauche, fais-le aussi à droite."
+      },
+      "solution": {
+        "lines": [
+          "$7x − 9 + 9 = 26 + 9$.",
+          "$7x = 35$."
+        ],
+        "result": "35"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de l’équation ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à diviser les deux membres par 7."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $35 \\div 7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 5$ : on vérifie, $7 \\times 5 − 9 = 26$.",
+        "incorrect": "Divise les deux membres par le nombre qui multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x = 35 \\div 7 = 5$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

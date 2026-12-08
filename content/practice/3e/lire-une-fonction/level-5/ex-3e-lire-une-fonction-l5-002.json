@@ -1,0 +1,195 @@
+{
+  "id": "ex-3e-lire-une-fonction-l5-002",
+  "lessonCode": "lire-une-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fonction dans un problème",
+    "estimatedMinutes": 10,
+    "tags": [
+      "problème",
+      "fonction",
+      "tableau de valeurs",
+      "antécédent",
+      "interprétation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "06"
+    }
+  },
+  "statement": {
+    "content": "On note la hauteur $h(x)$, en m, d’une balle de golf, $x$ secondes après la frappe. On a $h(x) = x(8 - x)$, et voici une partie de son tableau de valeurs. $\\begin{array}{|c|c|c|c|c|c|}\\hline x & 0 & 2 & 4 & 6 & 8 \\\\ \\hline h(x) & 0 & 12 & 16 & 12 & 0 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $h(1)$.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $1$ dans l’expression de $h$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La parenthèse d’abord, puis les produits, puis la somme."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(1) = 7$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$h(1) = 1 \\times (8 - 1)$.",
+          "$h(1) = 7$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Lis dans le tableau l’image de $2$ par $h$.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche $2$ dans la ligne des $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’image est juste en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(2) = 12$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$h(2) = 12$.",
+          "Au bout de $2$ s, on lit $12$ m."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Donne tous les antécédents de $12$ par $h$ qu’on lit dans le tableau.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "integerSet",
+      "expectedAnswer": "2,6",
+      "answerFormat": "Les nombres, séparés par des virgules",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche $12$ dans toute la seconde ligne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre peut apparaître plus d’une fois."
+        }
+      ],
+      "feedback": {
+        "correct": "Les antécédents de $12$ sont $2$ et $6$.",
+        "incorrect": "Vérifie chaque nombre de ta liste, et cherche s’il en manque."
+      },
+      "solution": {
+        "lines": [
+          "$12$ apparaît sous $2$ et $6$.",
+          "Les antécédents de $12$ sont $2$ et $6$."
+        ],
+        "result": "2 ; 6"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Au bout de combien de secondes la balle est-elle au plus haut ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche la plus grande valeur de la seconde ligne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La réponse est le nombre $x$ au-dessus de cette valeur."
+        }
+      ],
+      "feedback": {
+        "correct": "Au bout de $4$ s, on lit $16$ m : c’est le plus haut du tableau.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "La plus grande valeur du tableau est $h(4) = 16$.",
+          "La réponse est donc $4$ s."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

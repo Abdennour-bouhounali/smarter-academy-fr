@@ -70,6 +70,31 @@ class ClaimVerifierTest extends TestCase
         $this->assertFalse(ClaimVerifier::verify(['kind' => 'scale', 'from' => [7], 'to' => [7], 'p' => 2, 'q' => 2, 'says' => null]));
     }
 
+    public function test_a_poly_claim_compares_two_polynomials_and_refuses_any_other_shape(): void
+    {
+        // (x + 5)(x − 2) − x(x + 6) = −3x − 10
+        $terms = [['k' => 1, 'f' => [[1, 5], [1, -2]]], ['k' => -1, 'f' => [[1, 0], [1, 6]]]];
+        $this->assertTrue(ClaimVerifier::verify(['kind' => 'poly', 'terms' => $terms, 'out' => [0, -3, -10]]));
+        $this->assertFalse(ClaimVerifier::verify(['kind' => 'poly', 'terms' => $terms, 'out' => [0, -3, 10]]));
+        // a float, even a whole one, is not an integer here (json 2.0 arrives as a float)
+        $this->assertFalse(ClaimVerifier::verify(['kind' => 'poly', 'terms' => [['k' => 2.0, 'f' => []]], 'out' => [0, 0, 2]]));
+        $this->assertFalse(ClaimVerifier::verify(['kind' => 'poly', 'terms' => [['k' => 1, 'f' => [[1, NAN]]]], 'out' => [0, 1, 0]]));
+        $this->assertFalse(ClaimVerifier::verify(['kind' => 'poly', 'terms' => [['k' => PHP_INT_MIN, 'f' => []]], 'out' => [0, 0, 0]]));
+        // terms keyed by names are not a list of terms
+        $this->assertFalse(ClaimVerifier::verify(['kind' => 'poly', 'terms' => ['t' => ['k' => 1, 'f' => []]], 'out' => [0, 0, 1]]));
+        // a factor keyed by names is not a pair
+        $this->assertFalse(ClaimVerifier::verify(['kind' => 'poly', 'terms' => [['k' => 1, 'f' => [['a' => 1, 'b' => 0]]]], 'out' => [0, 1, 0]]));
+        // its item is the question (the terms), whatever the answer
+        $this->assertSame(
+            ClaimVerifier::itemId(['kind' => 'poly', 'terms' => $terms, 'out' => [0, -3, -10]]),
+            ClaimVerifier::itemId(['kind' => 'poly', 'terms' => $terms, 'out' => [1, 2, 3]]),
+        );
+        $this->assertNotSame(
+            ClaimVerifier::itemId(['kind' => 'poly', 'terms' => $terms, 'out' => [0, -3, -10]]),
+            ClaimVerifier::itemId(['kind' => 'poly', 'terms' => [['k' => -1, 'f' => [[3, -5]]]], 'out' => [0, -3, 5]]),
+        );
+    }
+
     public function test_the_same_division_is_the_same_item(): void
     {
         $this->assertSame('division-756x36', ClaimVerifier::itemId(['kind' => 'division', 'a' => 756, 'b' => 36, 'q' => 21, 'r' => 0]));

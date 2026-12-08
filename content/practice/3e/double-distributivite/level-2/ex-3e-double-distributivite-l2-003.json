@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-double-distributivite-l2-003",
+  "lessonCode": "double-distributivite",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Développer avec des signes",
+    "estimatedMinutes": 4,
+    "tags": [
+      "double distributivité",
+      "signes"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_double-distributivite_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = (x + 4)(x − 7)$. Une fois développée et réduite, $A$ s’écrit $x^2 + bx + c$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est le nombre de $x$ dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = −3$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = x \\times x + x \\times (−7) + 4 \\times x + 4 \\times (−7)$.",
+          "$A = x^2 − 7x + 4x − 28$.",
+          "$A = x^2 − 3x − 28$."
+        ],
+        "result": "−3"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-28",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$c$ est le nombre seul dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$c = −28$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = x \\times x + x \\times (−7) + 4 \\times x + 4 \\times (−7)$.",
+          "$A = x^2 − 7x + 4x − 28$.",
+          "$A = x^2 − 3x − 28$."
+        ],
+        "result": "−28"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l1-002",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le troisième côté et l’autre angle",
+    "estimatedMinutes": 4,
+    "tags": [
+      "Pythagore",
+      "angles aigus",
+      "résoudre"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $ABC$ est rectangle en $B$, avec $AB = 6$ cm et $BC = 8$ cm. L’angle $\\widehat{BAC}$ mesure environ $53^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $AC$, en centimètres.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’hypoténuse : son carré est la somme des carrés des deux autres côtés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute les carrés des deux côtés de l’angle droit, puis prends la racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "$AC^2 = 6^2 + 8^2 = 100$, donc $AC = \\sqrt{100} = 10$ cm.",
+        "incorrect": "On ajoute les carrés, pas les longueurs ; et l’on n’oublie pas la racine carrée à la fin."
+      },
+      "solution": {
+        "lines": [
+          "$AC^2 = 6^2 + 8^2 = 100$",
+          "$AC = 10$ cm"
+        ],
+        "result": "10 cm"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien mesure environ l’angle $\\widehat{BCA}$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "37",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans un triangle rectangle, les deux angles aigus font $90^\\circ$ à eux deux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire de $90^\\circ$ la mesure de l’angle aigu donné dans l’énoncé."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\widehat{BCA} \\approx 90^\\circ - 53^\\circ = 37^\\circ$.",
+        "incorrect": "Aucune calculatrice ici : l’angle droit prend $90^\\circ$, les deux angles aigus se partagent le reste."
+      },
+      "solution": {
+        "lines": [
+          "$\\widehat{BCA} \\approx 90^\\circ - 53^\\circ$",
+          "$\\widehat{BCA} \\approx 37^\\circ$"
+        ],
+        "result": "$37^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

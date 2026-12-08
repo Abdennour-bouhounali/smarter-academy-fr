@@ -1,0 +1,153 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l4-004",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Développer, puis réduire",
+    "estimatedMinutes": 8,
+    "tags": [
+      "carré d’une somme",
+      "réduire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On considère $C = (x + 5)^2 − x^2$ et $D = (x + 5)^2 − (x − 5)^2$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Développe et réduis $C$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "10x+25",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Développe le carré, puis retire $x^2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le double produit est $2 \\times x \\times 5$, le second carré est $5^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$C = 10x + 25$.",
+        "incorrect": "Le carré d’une somme a trois termes : n’oublie pas le double produit."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 5)^2 = x^2 + 10x + 25$.",
+          "$C = x^2 + 10x + 25 − x^2 = 10x + 25$."
+        ],
+        "result": "10x + 25"
+      },
+      "timeSeconds": 180
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $C$ pour $x = 3$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "55",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme réduite de $C$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par 3 dans $10x + 25$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 3$, $C = 55$.",
+        "incorrect": "Multiplie d’abord, ajoute ensuite."
+      },
+      "solution": {
+        "lines": [
+          "$10 \\times 3 + 25 = 30 + 25 = 55$."
+        ],
+        "result": "55"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Développe et réduis $D$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "20x",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Développe les deux carrés ; le − devant la seconde parenthèse change chaque signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$(x − 5)^2 = x^2 − 10x + 25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$D = 20x$.",
+        "incorrect": "Retire le second carré terme après terme, en changeant chaque signe."
+      },
+      "solution": {
+        "lines": [
+          "$D = (x^2 + 10x + 25) − (x^2 − 10x + 25)$.",
+          "$D = x^2 + 10x + 25 − x^2 + 10x − 25$.",
+          "$D = 20x$."
+        ],
+        "result": "20x"
+      },
+      "timeSeconds": 240
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-grandeurs-composees-l2-007",
+  "lessonCode": "grandeurs-composees",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une distance, un volume, une masse",
+    "estimatedMinutes": 4,
+    "tags": [
+      "grandeur composée",
+      "produit",
+      "distance",
+      "volume"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une fontaine a un débit de $250$ L/h."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel volume d’eau verse-t-elle en $6$ h ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1500",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité L/h dit ce qui correspond à une seule unité : $250$ L pour chaque heure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour $6$ h, c’est $6$ fois ce qui correspond à $1$ h."
+        }
+      ],
+      "feedback": {
+        "correct": "$250 \\times 6 = 1\\,500$ L.",
+        "incorrect": "La mesure connue est en h, comme le dénominateur de l’unité L/h : la grandeur composée se multiplie par elle."
+      },
+      "solution": {
+        "lines": [
+          "$250 \\times 6 = 1\\,500$ L"
+        ],
+        "result": "$1\\,500$ L"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel volume d’eau verse-t-elle en $24$ h ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité L/h dit ce qui correspond à une seule unité : $250$ L pour chaque heure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour $24$ h, c’est $24$ fois ce qui correspond à $1$ h."
+        }
+      ],
+      "feedback": {
+        "correct": "$250 \\times 24 = 6\\,000$ L.",
+        "incorrect": "La mesure connue est en h, comme le dénominateur de l’unité L/h : la grandeur composée se multiplie par elle."
+      },
+      "solution": {
+        "lines": [
+          "$250 \\times 24 = 6\\,000$ L"
+        ],
+        "result": "$6\\,000$ L"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

@@ -23,6 +23,7 @@ import MathText from '../../components/MathText';
 import ProblemTable from '../../components/ProblemTable';
 import StatementFigure from '../../components/StatementFigure';
 import ChoiceInput from '../../../../features/practice/inputs/ChoiceInput';
+import AnswerField from '../../../../features/practice/inputs/AnswerField';
 import IntegerSetInput from '../../../../features/practice/inputs/IntegerSetInput';
 import FactorizationInput from '../../../../features/practice/inputs/FactorizationInput';
 import TemplateInput from '../../../../features/practice/answerTemplates/TemplateInput';
@@ -144,6 +145,22 @@ const Paper = ({ e, marks, toggle }) => (
 );
 
 /**
+ * An EXPRESSION ax + b, typed in its own shape (owner's standard, 2026-11-09): two boxes around the letter —
+ * « [ ] x + [ ] ». The value is the pair { a, b } the practice space's evaluator reads (`affineCanonical.js`); a
+ * negative b is typed with its sign.
+ */
+function AffineField({ value, onChange }) {
+  const set = (key) => (v) => onChange({ ...(value ?? {}), [key]: v });
+  return (
+    <span className="xs-affine" data-xs-affine>
+      <AnswerField value={value?.a ?? ''} onChange={set('a')} ariaLabel="le nombre de x" width="min-w-[5rem]" />
+      <MathText>{'$x\\;+$'}</MathText>
+      <AnswerField value={value?.b ?? ''} onChange={set('b')} ariaLabel="le nombre seul" width="min-w-[5rem]" />
+    </span>
+  );
+}
+
+/**
  * The box of a step, drawn by the practice space's own widget for its answer type — the widget `QuestionRenderer.jsx`
  * mounts for it (a `factorization` step: FactorizationInput, never the number template).
  */
@@ -162,6 +179,8 @@ export function Field({ q, value, onChange }) {
         <IntegerSetInput question={q.shown} value={value} onChange={onChange} />
       ) : q.answerType === 'factorization' ? (
         <FactorizationInput question={q.shown} value={value} onChange={onChange} placeholder={false} />
+      ) : q.answerType === 'affine' ? (
+        <AffineField value={value} onChange={onChange} />
       ) : (
         <TemplateInput template={templateFor(q.shown)} question={q.shown} onChange={onChange} ariaLabel={q.text} />
       )}
@@ -174,7 +193,7 @@ export function Field({ q, value, onChange }) {
  * answer of a sheet: it is said once per leaf of the answer sheet (ExamSittingLeaves › quiet), not under each box.
  */
 export function quietKey(q) {
-  if (q.paper || ['choice', 'integerSet', 'factorization'].includes(q.answerType)) return null;
+  if (q.paper || ['choice', 'integerSet', 'factorization', 'affine'].includes(q.answerType)) return null;
   const t = templateFor(q.shown);
   return t.kind === 'fraction' ? `fraction:${t.irreducible ? 'irreducible' : 'whole'}` : null;
 }
@@ -641,7 +660,7 @@ function Sitting({ game, subject, onFinish, onQuit, onHandIn }) {
                             <ol>
                               {keys.map((k) => (
                                 <li key={k}>
-                                  <b>{rules[k].title} :</b> {rules[k].notes.at(-1)}
+                                  <b>{rules[k].title} :</b> <MathText>{rules[k].notes.at(-1) ?? ''}</MathText>
                                 </li>
                               ))}
                             </ol>
@@ -734,7 +753,9 @@ function Sitting({ game, subject, onFinish, onQuit, onHandIn }) {
                                 <MathText>{rule.lines[0]}</MathText>
                               </p>
                               <p>
-                                <b>{rule.notes.at(-1)}</b>
+                                <b>
+                                  <MathText>{rule.notes.at(-1) ?? ''}</MathText>
+                                </b>
                               </p>
                             </>
                           ) : (

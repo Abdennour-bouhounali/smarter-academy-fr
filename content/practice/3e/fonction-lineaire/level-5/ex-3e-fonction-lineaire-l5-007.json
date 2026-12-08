@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-fonction-lineaire-l5-007",
+  "lessonCode": "fonction-lineaire",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux allures régulières",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction linéaire",
+      "comparer",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Deux péniches avancent sur le canal. La première parcourt $90$ mètres par unité de temps, la seconde $75$. Au bout de $x$ minutes : $f(x) = 90x$ et $g(x) = 75x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "360",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $4$ dans $90x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $4$ par $90$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(4) = 90 \\times 4 = 360$.",
+        "incorrect": "Dans $ax$, le coefficient multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$f(4) = 90 \\times 4 = 360$"
+        ],
+        "result": "360"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Au bout de $4$ minutes, quel est l’écart, en mètres, entre les deux ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "60",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On compare $f(4)$ et $g(4)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(4)$, puis la différence."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(4) = 300$, et $360 - 300 = 60$.",
+        "incorrect": "Calcule les deux images, puis soustrais."
+      },
+      "solution": {
+        "lines": [
+          "$g(4) = 75 \\times 4 = 300$",
+          "$360 - 300 = 60$"
+        ],
+        "result": "60"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "L’écart vaut $15x$. Au bout de combien de minutes atteint-il $195$ mètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $15x = 195$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $195$ par $15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 195 \\div 15 = 13$.",
+        "incorrect": "L’écart est lui aussi proportionnel à la durée."
+      },
+      "solution": {
+        "lines": [
+          "$15x = 195$",
+          "$x = 13$"
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

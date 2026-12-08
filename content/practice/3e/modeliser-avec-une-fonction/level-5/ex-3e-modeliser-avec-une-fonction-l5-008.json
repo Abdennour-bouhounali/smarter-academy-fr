@@ -1,0 +1,156 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l5-008",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un problème de tarifs",
+    "estimatedMinutes": 7,
+    "tags": [
+      "fonction",
+      "comparer",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un parc de loisirs propose deux formules. A : $22$ € à chaque fois. B : une carte à $56$ €, puis $14$ € à chaque fois. On note $x$ le nombre de journées dans l’année."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour combien de journées les deux formules coûtent-elles le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On écrit les deux prix : $22x$ et $14x + 56$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $22x = 14x + 56$."
+        }
+      ],
+      "feedback": {
+        "correct": "$8x = 56$, donc $x = 7$.",
+        "incorrect": "Teste ta valeur dans les deux formules."
+      },
+      "solution": {
+        "lines": [
+          "$22x = 14x + 56$",
+          "$8x = 56$",
+          "$x = 7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec la formule B et un budget de $196$ €, combien de journées peut-on payer ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une valeur exacte : on choisit le calcul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $14x + 56 = 196$."
+        }
+      ],
+      "feedback": {
+        "correct": "$14x = 140$, donc $x = 10$.",
+        "incorrect": "Retire d’abord le prix de la carte."
+      },
+      "solution": {
+        "lines": [
+          "$14x + 56 = 196$",
+          "$14x = 140$",
+          "$x = 10$"
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Pour ce nombre de journées, combien d’euros la formule B fait-elle économiser par rapport à la formule A ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule le prix de la formule A pour $10$ journées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $22 \\times 10$, puis retire $196$."
+        }
+      ],
+      "feedback": {
+        "correct": "La formule A coûterait $220$ € : on économise $24$ €.",
+        "incorrect": "Compare les deux prix pour le même nombre."
+      },
+      "solution": {
+        "lines": [
+          "$22 \\times 10 = 220$",
+          "$220 - 196 = 24$"
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

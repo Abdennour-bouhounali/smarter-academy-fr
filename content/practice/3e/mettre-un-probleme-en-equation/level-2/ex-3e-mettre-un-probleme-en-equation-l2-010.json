@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l2-010",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Tester une valeur",
+    "estimatedMinutes": 5,
+    "tags": [
+      "vérifier",
+      "solution"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère l’équation $7x + 1 = 5x + 5$. Deux élèves proposent 4 et 2."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule le membre de gauche pour $x = 4$.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 4 dans $7x + 1$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $7 \\times 4$, puis ajoute 1."
+        }
+      ],
+      "feedback": {
+        "correct": "À gauche : 29.",
+        "incorrect": "Le produit d’abord, puis l’addition ou la soustraction."
+      },
+      "solution": {
+        "lines": [
+          "$7 \\times 4 + 1 = 29$."
+        ],
+        "result": "29"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le membre de droite pour $x = 4$.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 4 dans $5x + 5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 \\times 4$, puis ajoute 5."
+        }
+      ],
+      "feedback": {
+        "correct": "À droite : 25. Les deux membres sont différents : 4 n’est pas la solution.",
+        "incorrect": "Le produit d’abord, puis l’addition ou la soustraction."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 4 + 5 = 25$.",
+          "29 et 25 : l’égalité n’est pas vraie pour $x = 4$."
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Pour $x = 2$, les deux membres donnent le même nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 2 dans l’un des deux membres, puis contrôle avec l’autre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $7 \\times 2 + 1$."
+        }
+      ],
+      "feedback": {
+        "correct": "15 des deux côtés : 2 est la solution.",
+        "incorrect": "Calcule chaque membre pour cette valeur : ils doivent être égaux."
+      },
+      "solution": {
+        "lines": [
+          "À gauche : $7 \\times 2 + 1 = 15$.",
+          "À droite : $5 \\times 2 + 5 = 15$."
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -123,9 +123,12 @@ describe('la séance en classe — a figure with two states (`figureAfter`, 2026
     expect(html).not.toMatch(/>10</);
   });
   it('a station without `figureAfter` renders exactly as before: no state, the same markup', () => {
+    // the same deal for both renders: a figure station's cards are dealt anew at each display (2026-12-03)
+    const deal = vi.spyOn(Math, 'random').mockReturnValue(0.42);
     const html = board(withFig);
     expect(html).not.toContain('data-cs-figure-state');
     expect(html).toBe(board({ ...withFig, figureAfter: undefined }));
+    deal.mockRestore();
   });
 });
 

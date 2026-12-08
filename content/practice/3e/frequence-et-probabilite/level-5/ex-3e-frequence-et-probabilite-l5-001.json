@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l5-001",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un modèle annoncé",
+    "estimatedMinutes": 7,
+    "tags": [
+      "modèle",
+      "fréquence"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le fabricant d’un jeu de cartes annonce que $20\\,\\%$ de ses paquets contiennent une carte brillante. Un club ouvre $150$ paquets : $27$ contiennent une carte brillante."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le modèle annoncé, environ combien de paquets avec une carte brillante sont attendus ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’effectif attendu est la part du total que donne la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends le pourcentage annoncé du nombre total d’essais."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{20}{100} \\times 150 = 30$ environ.",
+        "incorrect": "Multiplie la probabilité par le nombre d’essais."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{20}{100} \\times 150 = 30$"
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la fréquence observée des paquets avec une carte brillante, en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare le nombre de sorties au nombre d’essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de sorties par le nombre d’essais, puis écris le résultat sur $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{27}{150} = \\dfrac{18}{100}$, soit $18\\,\\%$.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{27}{150} = \\dfrac{18}{100}$",
+          "$18\\,\\%$"
+        ],
+        "result": "18"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

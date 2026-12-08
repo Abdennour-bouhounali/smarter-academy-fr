@@ -1,0 +1,157 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l5-001",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un tarif, une courbe",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "fonction affine",
+      "lecture graphique",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un loueur de kayaks demande $5$ € pour le gilet, puis $3$ € par heure. On note $f(x)$ le prix payé, en euros, pour $x$ heures : $f(x) = 3x + 5$. Sur la courbe de $f$, Noé lit qu’avec $20$ € on a environ $5$ heures."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie par $3$, puis ajoute $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(5) = 3 \\times 5 + 5 = 20$.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(5) = 3 \\times 5 + 5 = 20$",
+          "La lecture de Noé est exacte."
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’heures a-t-on exactement avec $20$ € ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $20$ par $f$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $3x + 5 = 20$ : enlève $5$, puis divise par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 15$, donc $x = 5$.",
+        "incorrect": "Défais la dernière étape d’abord."
+      },
+      "solution": {
+        "lines": [
+          "$3x + 5 = 20$",
+          "$3x = 15$",
+          "$x = 5$"
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Une amie de Noé a payé $26$ €. Combien d’heures ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $26$ par $f$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $3x + 5 = 26$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 21$, donc $x = 7$ heures.",
+        "incorrect": "Vérifie en calculant $f$ de ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$3x + 5 = 26$",
+          "$3x = 21$",
+          "$x = 7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

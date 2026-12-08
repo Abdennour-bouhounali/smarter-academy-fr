@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-histogramme-l2-009",
+  "lessonCode": "histogramme",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La plus haute barre",
+    "estimatedMinutes": 4,
+    "tags": [
+      "histogramme",
+      "interpréter"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les longueurs des sauts d’un concours sont représentées par un histogramme. Ses classes, en cm, et les hauteurs de ses barres : $\\begin{array}{|l|c|c|c|c|}\\hline \\text{Classe} & [300\\,;320[ & [320\\,;340[ & [340\\,;360[ & [360\\,;380[ \\\\ \\hline \\text{Effectif} & 3 & 7 & 6 & 4 \\\\ \\hline \\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le plus grand effectif ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le plus grand effectif est la hauteur de la plus haute barre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les hauteurs des barres."
+        }
+      ],
+      "feedback": {
+        "correct": "La plus haute barre a pour hauteur $7$.",
+        "incorrect": "Tu as peut-être lu une borne : l’effectif est sur la ligne du bas."
+      },
+      "solution": {
+        "lines": [
+          "plus grand effectif : $7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la borne de gauche de la classe qui a cet effectif ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "320",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La classe se lit au-dessus de l’effectif, dans la même colonne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche la colonne dont l’effectif est $7$."
+        }
+      ],
+      "feedback": {
+        "correct": "C’est la classe $[320\\,;340[$ : les valeurs y sont les plus nombreuses.",
+        "incorrect": "Reste dans la colonne du plus grand effectif."
+      },
+      "solution": {
+        "lines": [
+          "classe $[320\\,;340[$"
+        ],
+        "result": "320"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

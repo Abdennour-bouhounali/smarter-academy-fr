@@ -1,0 +1,310 @@
+/* THE SCENE KIND `scale` (ScaleScene.jsx): a canvas of 478 units high, as wide as the scene's element, scaled to it.
+   The stall is pale (wall, awning, table); colour belongs to what he handles and reads: the SACKS (cloth, marked x in
+   violet), the brass WEIGHTS (gold), the beam (the brand blue). Light and dark. */
+.sc-host,
+.sc-root {
+  position: absolute;
+  inset: 0;
+}
+/* the place is the whole screen: the frame's backdrop is this wall above the scene, this ground under it */
+.tw-app[data-tw-bleed='scale'] {
+  --tw-wall: #f4f1ea;
+  --tw-floor: #e9e4d8;
+}
+.tw-app[data-tw-bleed='scale'][data-theme='dark'] {
+  --tw-wall: #1a2132;
+  --tw-floor: #151b29;
+}
+.sc-root {
+  --sc-wall: #f4f1ea;
+  --sc-ground: #e9e4d8;
+  --sc-awning: #fbf6ee;
+  --sc-stripe: #f6dccb;
+  --sc-table: #efe6d6;
+  --sc-top: #e2d5bd;
+  --sc-cloth: #f3e3c3;
+  --sc-cloth-line: #a8834a;
+  --sc-brass: #f2b84b;
+  --sc-brass-line: #a8701f;
+  --sc-steel: #b9c2d8;
+  --sc-beam: #3b6fd4;
+  --sc-x: #7a4cc2;
+  overflow: hidden;
+  user-select: none;
+}
+.tw-app[data-theme='dark'] .sc-root {
+  --sc-wall: #1a2132;
+  --sc-ground: #151b29;
+  --sc-awning: #232b40;
+  --sc-stripe: #33304a;
+  --sc-table: #2a3144;
+  --sc-top: #394158;
+  --sc-cloth: #6d6048;
+  --sc-cloth-line: #d9c08c;
+  --sc-brass: #c9963a;
+  --sc-brass-line: #f2d28a;
+  --sc-steel: #56607c;
+  --sc-beam: #7ea2ee;
+  --sc-x: #cdb6f7;
+}
+.sc-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.sc-svg {
+  display: block;
+}
+.sc-svg text {
+  font-family: inherit;
+}
+
+/* the place */
+.sc-wall {
+  fill: var(--sc-wall);
+}
+.sc-ground {
+  fill: var(--sc-ground);
+}
+.sc-pole {
+  stroke: var(--sc-steel);
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+.sc-awning {
+  fill: var(--sc-awning);
+  stroke: var(--tw-line);
+  stroke-width: 2;
+}
+.sc-awning__stripe {
+  fill: var(--sc-stripe);
+  opacity: 0.7;
+}
+.sc-crate rect {
+  fill: var(--sc-table);
+  stroke: var(--tw-line);
+  stroke-width: 2;
+}
+.sc-crate path {
+  stroke: var(--tw-line);
+  stroke-width: 2;
+}
+.sc-fruit {
+  fill: #f8d9c4;
+}
+.sc-fruit--1 {
+  fill: #d9ecd2;
+}
+.sc-fruit--2 {
+  fill: #fbe9b6;
+}
+.tw-app[data-theme='dark'] .sc-fruit {
+  opacity: 0.3;
+}
+.sc-table {
+  fill: var(--sc-table);
+}
+.sc-table__top {
+  fill: var(--sc-top);
+}
+
+/* the balance */
+.sc-foot,
+.sc-column {
+  fill: var(--sc-steel);
+}
+.sc-beam {
+  fill: var(--sc-beam);
+}
+.sc-needle {
+  stroke: var(--sc-beam);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sc-dial {
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sc-pivot {
+  fill: var(--tw-panel);
+  stroke: var(--sc-beam);
+  stroke-width: 4;
+}
+.sc-pin path {
+  fill: none;
+  stroke: var(--tw-soft);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sc-pan > path {
+  fill: none;
+  stroke: var(--sc-steel);
+  stroke-width: 2.5;
+}
+.sc-pan > .sc-plate {
+  fill: var(--tw-panel);
+  stroke: var(--sc-steel);
+  stroke-width: 3;
+}
+.sc-root.is-ok .sc-plate {
+  stroke: var(--tw-gold);
+}
+.sc-fade {
+  transition: opacity 0.3s ease;
+}
+.sc-sack path {
+  fill: var(--sc-cloth);
+  stroke: var(--sc-cloth-line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.sc-sack .sc-sack__tie {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sc-sack__x {
+  font-size: 19px;
+  font-weight: 800;
+  font-style: italic;
+  fill: var(--sc-x);
+}
+.sc-sack__kg {
+  font-size: 15px;
+  font-weight: 900;
+  fill: var(--tw-ink);
+}
+.sc-weight path,
+.sc-weight rect {
+  fill: var(--sc-brass);
+  stroke: var(--sc-brass-line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.sc-weight text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.sc-gem {
+  font-size: 34px;
+  fill: var(--tw-gold);
+}
+.sc-zero.is-pulling {
+  animation: sc-pull 0.45s ease;
+}
+@keyframes sc-pull {
+  40% {
+    transform: translateY(-7px);
+  }
+}
+
+/* what is written over the drawing */
+.sc-bar,
+.sc-read,
+.sc-ask {
+  position: absolute;
+  color: var(--tw-ink);
+}
+.sc-bar {
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 14px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  box-shadow: var(--tw-shadow);
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 700;
+}
+.sc-bar__say {
+  color: var(--tw-soft);
+}
+.sc-bar__say--mine {
+  margin-left: 10px;
+  padding-left: 16px;
+  border-left: 2px solid var(--tw-line);
+  color: var(--tw-ink);
+}
+.sc-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 18px;
+}
+.sc-num b {
+  min-width: 38px;
+  text-align: center;
+  padding: 2px 4px;
+  border-radius: 8px;
+  border: 2px solid var(--tw-line);
+  cursor: pointer;
+}
+.sc-num.is-focus b {
+  border-color: var(--tw-gold);
+  background: color-mix(in srgb, var(--tw-gold) 18%, var(--tw-panel));
+}
+.sc-num i {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tw-soft);
+  min-width: 30px;
+}
+.sc-num button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1.5px solid var(--tw-line);
+  background: var(--tw-tint);
+  color: var(--tw-ink);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.sc-num button:hover {
+  border-color: var(--tw-gold);
+}
+.sc-read {
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 9px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sc-ask {
+  padding: 8px 14px 9px;
+  border-radius: 14px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 600;
+  box-shadow: var(--tw-shadow);
+}
+.sc-ask small {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tw-teal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-root *,
+  .sc-root {
+    animation: none !important;
+    transition: none !important;
+  }
+}

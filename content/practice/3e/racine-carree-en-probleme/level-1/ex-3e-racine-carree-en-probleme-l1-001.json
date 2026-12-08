@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-racine-carree-en-probleme-l1-001",
+  "lessonCode": "racine-carree-en-probleme",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Encadrer une racine carrée",
+    "estimatedMinutes": 3,
+    "tags": [
+      "racine carrée",
+      "encadrement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_racine-carree-en-probleme_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On cherche à encadrer $\\sqrt{14}$ entre deux entiers qui se suivent. La calculatrice affiche $\\sqrt{14} \\approx 3{,}741\\,7$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le plus grand entier dont le carré est plus petit que $14$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche les deux carrés parfaits qui entourent $14$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Essaie les carrés des entiers, un par un."
+        }
+      ],
+      "feedback": {
+        "correct": "$3^{2} = 9$ et $4^{2} = 16$ entourent $14$.",
+        "incorrect": "Reprends le calcul ligne par ligne."
+      },
+      "solution": {
+        "lines": [
+          "$3^{2} = 9$ et $4^{2} = 16$.",
+          "$3 < \\sqrt{14} < 4$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne la valeur approchée de $\\sqrt{14}$ au dixième près.",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3,7",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour arrondir au dixième près, on regarde le chiffre des centièmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À partir de 5, on arrondit au-dessus ; sinon on garde le chiffre."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sqrt{14} \\approx 3{,}7$ au dixième près.",
+        "incorrect": "Regarde le chiffre qui suit celui que tu gardes."
+      },
+      "solution": {
+        "lines": [
+          "$\\sqrt{14} \\approx 3{,}741\\,7$.",
+          "Au dixième près : $3{,}7$."
+        ],
+        "result": "3{,}7"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

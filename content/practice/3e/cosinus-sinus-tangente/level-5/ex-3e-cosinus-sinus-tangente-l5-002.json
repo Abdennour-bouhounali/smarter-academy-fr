@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l5-002",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "La largeur de la rivière",
+    "estimatedMinutes": 7,
+    "tags": [
+      "tangente",
+      "cosinus",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Pour mesurer la largeur d’une rivière sans la traverser, Inès se place au point $B$, juste en face d’un saule qui se trouve au point $A$ sur l’autre rive : la droite $(AB)$ est perpendiculaire à la rive. Elle marche ensuite $50$ m le long de la rive jusqu’au point $C$, d’où elle mesure l’angle $\\widehat{BCA} = 36^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la largeur $AB$ de la rivière, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "36.3",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $36^\\circ$, $[BC]$ est le côté adjacent et $[AB]$ est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 36^\\circ = \\dfrac{AB}{50}$, donc $AB = 50 \\times \\tan 36^\\circ \\approx 36{,}3$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 36^\\circ = \\dfrac{AB}{50}$",
+          "$AB = 50 \\times \\tan 36^\\circ \\approx 36{,}3$ m"
+        ],
+        "result": "36{,}3 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la distance $AC$, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "61.8",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $36^\\circ$, $[BC]$ est le côté adjacent et $[AC]$ est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés : la longueur cherchée est en bas du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 36^\\circ = \\dfrac{50}{AC}$, donc $AC = 50 \\div \\cos 36^\\circ \\approx 61{,}8$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 36^\\circ = \\dfrac{50}{AC}$",
+          "$AC = 50 \\div \\cos 36^\\circ \\approx 61{,}8$ m"
+        ],
+        "result": "61{,}8 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

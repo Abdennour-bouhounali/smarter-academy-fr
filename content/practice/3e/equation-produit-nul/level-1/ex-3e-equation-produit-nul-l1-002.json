@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-equation-produit-nul-l1-002",
+  "lessonCode": "equation-produit-nul",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les petites équations",
+    "estimatedMinutes": 4,
+    "tags": [
+      "équation",
+      "premier degré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Chaque facteur d’un produit nul donne une petite équation comme celles-ci."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la solution de $x − 12 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On ajoute 12 aux deux membres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre auquel on retire cette valeur pour obtenir 0."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 12$.",
+        "incorrect": "Ajoute le même nombre aux deux membres."
+      },
+      "solution": {
+        "lines": [
+          "$x − 12 = 0$ donne $x = 12$."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de $x + 9 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-9",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On retire 9 aux deux membres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La solution est un nombre négatif."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = −9$.",
+        "incorrect": "Retire le même nombre aux deux membres : le résultat est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$x + 9 = 0$ donne $x = −9$."
+        ],
+        "result": "−9"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la solution de $4x − 28 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On ajoute 28 aux deux membres, puis on divise par 4."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $28 \\div 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x = 28$, donc $x = 7$.",
+        "incorrect": "Deux opérations : isoler le terme en $x$, puis diviser."
+      },
+      "solution": {
+        "lines": [
+          "$4x = 28$.",
+          "$x = 28 \\div 4 = 7$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

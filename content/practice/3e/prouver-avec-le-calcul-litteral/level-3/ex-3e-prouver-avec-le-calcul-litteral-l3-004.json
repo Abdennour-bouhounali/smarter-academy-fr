@@ -1,0 +1,188 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l3-004",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une somme d’entiers qui se suivent",
+    "estimatedMinutes": 7,
+    "tags": [
+      "entiers consécutifs",
+      "multiple",
+      "factoriser"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le nombre $n$ désigne un entier. On additionne les 4 entiers qui se suivent, de $n$ à $n + 3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour $n = 10$, combien vaut cette somme ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "46",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les entiers vont de 10 à 13."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Regroupe-les par deux : le premier avec le dernier, et ainsi de suite."
+        }
+      ],
+      "feedback": {
+        "correct": "La somme des entiers de 10 à 13 vaut 46.",
+        "incorrect": "Écris les 4 entiers, de 10 à 13, puis additionne-les."
+      },
+      "solution": {
+        "lines": [
+          "$10 + 11 + 12 + 13 = 46$."
+        ],
+        "result": "46"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec la lettre, la somme réduite s’écrit $an + b$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compte combien de fois $n$ apparaît dans la somme."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Chaque entier de la liste contient un $n$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il y a 4 entiers, donc 4 fois $n$ : $a = 4$.",
+        "incorrect": "Écris la liste des entiers avec la lettre, puis compte les $n$."
+      },
+      "solution": {
+        "lines": [
+          "La somme contient 4 fois $n$ : c’est $4n$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est la somme des nombres ajoutés à $n$ : de 1 à 3."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 + 2 + 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 + 2 + 3 = 6$ : la somme s’écrit $4n + 6$.",
+        "incorrect": "Additionne tout ce qui a été ajouté à $n$ dans la liste."
+      },
+      "solution": {
+        "lines": [
+          "$1 + 2 + 3 = 6$.",
+          "La somme réduite est $4n + 6$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "La somme s’écrit aussi $k \\times (pn + q)$, où $p$ et $q$ sont des entiers. Quel est le plus grand entier $k$ possible ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche un facteur commun aux deux termes de la somme réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le plus grand facteur commun est le plus grand diviseur commun de 4 et de 6."
+        }
+      ],
+      "feedback": {
+        "correct": "$4n + 6 = 2(2n + 3)$ : la somme est toujours un multiple de 2, mais pas toujours un multiple de 4.",
+        "incorrect": "Cherche le plus grand nombre qui divise à la fois le nombre de $n$ et le nombre seul."
+      },
+      "solution": {
+        "lines": [
+          "Le plus grand diviseur commun de 4 et de 6 est 2.",
+          "$4n + 6 = 2(2n + 3)$, et $2n + 3$ est un entier.",
+          "La somme de 4 entiers qui se suivent est toujours un multiple de 2."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

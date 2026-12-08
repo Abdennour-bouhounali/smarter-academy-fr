@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l4-002",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Combien de séances ?",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction affine",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "À la piscine, la carte coûte $12$ € et chaque entrée $3$ €. Pour $x$ entrées, on paie $f(x) = 3x + 12$ euros. Sami a payé $39$ €."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien Sami a-t-il payé pour les entrées seules, sans la carte ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $39$ par $f$ : on résout $3x + 12 = 39$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ce prix fixe est ajouté en dernier : enlève-le du total."
+        }
+      ],
+      "feedback": {
+        "correct": "$39 - 12 = 27$ : $3x = 27$.",
+        "incorrect": "Enlève le prix fixe du total."
+      },
+      "solution": {
+        "lines": [
+          "$3x + 12 = 39$",
+          "$3x = 27$"
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de entrées ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à défaire la multiplication par $3$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $27$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 27 \\div 3 = 9$ entrées.",
+        "incorrect": "Vérifie en calculant $f$ de ta réponse : il doit redonner le total payé."
+      },
+      "solution": {
+        "lines": [
+          "$x = 27 \\div 3 = 9$",
+          "Vérification : $f(9) = 3 \\times 9 + 12 = 39$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

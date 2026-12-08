@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-lire-une-fonction-l1-003",
+  "lessonCode": "lire-une-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer pour remplir un tableau",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $h$ définie par $h(x) = x^{2} + 4$. On remplit son tableau de valeurs pour placer des points de sa courbe."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $h(3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $3$ dans l’expression."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord ce qui est entre parenthèses, puis les produits."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(3) = 13$ : sous $3$, le tableau porte $13$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$h(3) = 3^{2} + 4$.",
+          "$h(3) = 13$."
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Le point de la courbe de $h$ d’abscisse $5$ a pour ordonnée un nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée d’un point de la courbe est l’image de son abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $h(5)$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le point $(5\\,;\\,29)$ est sur la courbe de $h$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "L’ordonnée est $h(5)$.",
+          "$h(5) = 29$ : on place le point $(5\\,;\\,29)$."
+        ],
+        "result": "29"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

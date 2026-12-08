@@ -1,0 +1,192 @@
+/* THE SCENE KIND `rate` (RateScene.jsx): a room of the swimming pool on the canvas of the kind `meter`, in the look
+   of the kind `solid` (its root carries `.so-root`: the wall, the water, the labels, the colours are that kind's).
+   Here: what only this kind draws — the river and its buoy, the pump, the scale and its dial, the board of units. */
+.rt-line {
+  fill: none;
+  stroke: var(--so-glass);
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+}
+.rt-flow {
+  fill: none;
+  stroke: var(--so-panel);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 26;
+  opacity: 0.8;
+  animation: rt-flow 1.4s linear infinite;
+}
+@keyframes rt-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.rt-post {
+  fill: color-mix(in srgb, var(--so-want) 30%, var(--so-panel));
+  stroke: var(--so-want);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rt-dim {
+  fill: none;
+  stroke: var(--so-ink);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+.rt-dim--dash {
+  stroke: var(--so-want);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+  opacity: 1;
+}
+.rt-his {
+  fill: color-mix(in srgb, var(--so-his) 22%, var(--so-panel));
+  stroke-linejoin: round;
+}
+.rt-his--ghost {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-dasharray: 7 6;
+}
+/* —— the buoy, the water of the tank, the block, the needle: they MOVE —— */
+.rt-buoy {
+  transition: transform 1.6s linear;
+}
+.rt-buoy__ring {
+  fill: #f6d9cf;
+  stroke: var(--so-solid);
+  stroke-width: 3;
+}
+.tw-app[data-theme='dark'] .rt-buoy__ring {
+  fill: #4a3630;
+}
+.rt-buoy__band {
+  fill: none;
+  stroke: var(--so-solid);
+  stroke-width: 4;
+}
+.rt-fill {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 1.6s linear;
+}
+.rt-pump {
+  fill: var(--so-panel);
+  stroke: var(--so-glass);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.rt-pump__wheel {
+  fill: none;
+  stroke: var(--so-solid);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.rt-stalk {
+  fill: none;
+  stroke: var(--so-glass);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rt-hook {
+  fill: none;
+  stroke: var(--so-ink);
+  stroke-width: 2;
+  opacity: 0.55;
+}
+.rt-block {
+  transition: transform 0.9s ease-in;
+}
+.rt-block__body {
+  fill: color-mix(in srgb, var(--so-solid) 20%, var(--so-panel));
+  stroke: var(--so-solid);
+  stroke-width: 3;
+}
+.rt-block__body--foam {
+  fill: color-mix(in srgb, #f4c05f 30%, var(--so-panel));
+}
+.rt-block__body--cork {
+  fill: color-mix(in srgb, #b98a56 34%, var(--so-panel));
+}
+.rt-block__body--metal {
+  fill: color-mix(in srgb, #7f8fa3 42%, var(--so-panel));
+}
+.rt-needle {
+  transition: transform 1.5s ease-out;
+}
+.rt-needle__arm {
+  fill: none;
+  stroke: var(--so-solid);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.rt-needle__hub {
+  fill: var(--so-solid);
+  stroke: var(--so-panel);
+  stroke-width: 2.5;
+}
+/* —— the counter on the wall —— */
+.rt-count__label {
+  fill: var(--so-ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.rt-count__digits {
+  fill: #9ff0c4;
+  font-size: 22px;
+  font-weight: 800;
+}
+.rt-count__digits.is-mine {
+  fill: #d9c7ff;
+}
+/* —— the board of units —— */
+.rt-board__face {
+  fill: var(--so-panel);
+  stroke: var(--so-line);
+  stroke-width: 2;
+}
+.rt-board {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--so-ink);
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+.rt-board small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.rt-board__calc {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.rt-board__units {
+  font-size: 30px;
+  font-weight: 700;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rt-buoy,
+  .rt-fill,
+  .rt-block,
+  .rt-needle {
+    transition: none;
+  }
+  .rt-flow {
+    animation: none;
+  }
+}

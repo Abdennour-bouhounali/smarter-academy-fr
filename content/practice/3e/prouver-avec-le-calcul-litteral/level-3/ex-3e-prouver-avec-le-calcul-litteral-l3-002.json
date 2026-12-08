@@ -1,0 +1,188 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l3-002",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une somme d’entiers qui se suivent",
+    "estimatedMinutes": 7,
+    "tags": [
+      "entiers consécutifs",
+      "multiple",
+      "factoriser"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le nombre $n$ désigne un entier. On additionne les 5 entiers qui se suivent, de $n$ à $n + 4$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour $n = 8$, combien vaut cette somme ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "50",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les entiers vont de 8 à 12."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Regroupe-les par deux : le premier avec le dernier, et ainsi de suite."
+        }
+      ],
+      "feedback": {
+        "correct": "La somme des entiers de 8 à 12 vaut 50.",
+        "incorrect": "Écris les 5 entiers, de 8 à 12, puis additionne-les."
+      },
+      "solution": {
+        "lines": [
+          "$8 + 9 + 10 + 11 + 12 = 50$."
+        ],
+        "result": "50"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec la lettre, la somme réduite s’écrit $an + b$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compte combien de fois $n$ apparaît dans la somme."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Chaque entier de la liste contient un $n$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il y a 5 entiers, donc 5 fois $n$ : $a = 5$.",
+        "incorrect": "Écris la liste des entiers avec la lettre, puis compte les $n$."
+      },
+      "solution": {
+        "lines": [
+          "La somme contient 5 fois $n$ : c’est $5n$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est la somme des nombres ajoutés à $n$ : de 1 à 4."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 + 2 + 3 + 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 + 2 + 3 + 4 = 10$ : la somme s’écrit $5n + 10$.",
+        "incorrect": "Additionne tout ce qui a été ajouté à $n$ dans la liste."
+      },
+      "solution": {
+        "lines": [
+          "$1 + 2 + 3 + 4 = 10$.",
+          "La somme réduite est $5n + 10$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "La somme s’écrit aussi $k \\times (pn + q)$, où $p$ et $q$ sont des entiers. Quel est le plus grand entier $k$ possible ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche un facteur commun aux deux termes de la somme réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le plus grand facteur commun est le plus grand diviseur commun de 5 et de 10."
+        }
+      ],
+      "feedback": {
+        "correct": "$5n + 10 = 5(n + 2)$ : la somme est toujours un multiple de 5.",
+        "incorrect": "Cherche le plus grand nombre qui divise à la fois le nombre de $n$ et le nombre seul."
+      },
+      "solution": {
+        "lines": [
+          "Le plus grand diviseur commun de 5 et de 10 est 5.",
+          "$5n + 10 = 5(n + 2)$, et $n + 2$ est un entier.",
+          "La somme de 5 entiers qui se suivent est toujours un multiple de 5."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

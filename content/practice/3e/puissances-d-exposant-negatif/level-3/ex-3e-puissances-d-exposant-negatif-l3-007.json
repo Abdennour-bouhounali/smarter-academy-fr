@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l3-007",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un produit de puissances",
+    "estimatedMinutes": 4,
+    "tags": [
+      "produit",
+      "une seule puissance"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = 5^{1} \\times 5^{-3}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $A$ sous la forme $5^{k}$ : que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$5^{-3}$ met 3 facteurs au dénominateur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "1 facteur en haut, 3 en bas : simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = 5^{-2}$.",
+        "incorrect": "On ne multiplie pas les exposants : on compte les facteurs."
+      },
+      "solution": {
+        "lines": [
+          "$A = \\dfrac{5}{5 \\times 5 \\times 5}$.",
+          "$A = 5^{-2}$."
+        ],
+        "result": "−2"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne la valeur de $A$.",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/25",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’exposant est négatif : c’est un inverse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5^{2}$, puis écris 1 sur ce nombre."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = \\dfrac{1}{25}$.",
+        "incorrect": "Un exposant négatif donne une fraction de numérateur $1$."
+      },
+      "solution": {
+        "lines": [
+          "$5^{2} = 25$.",
+          "$A = \\dfrac{1}{25}$."
+        ],
+        "result": "1/25"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

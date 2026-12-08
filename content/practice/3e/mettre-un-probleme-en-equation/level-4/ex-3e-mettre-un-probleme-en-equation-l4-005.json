@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l4-005",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une équation avec des parenthèses",
+    "estimatedMinutes": 8,
+    "tags": [
+      "résoudre",
+      "développer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $4(x + 3) = 2x + 8$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Développe le membre de gauche, $4(x + 3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "4x+12",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le 4 multiplie chaque terme de la parenthèse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4 \\times x$ et $4 \\times 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4(x + 3) = 4x + 12$.",
+        "incorrect": "Distribue le facteur sur les deux termes de la parenthèse."
+      },
+      "solution": {
+        "lines": [
+          "$4(x + 3) = 4 \\times x + 4 \\times 3 = 4x + 12$."
+        ],
+        "result": "4x + 12"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de l’équation ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’équation est devenue $4x + 12 = 2x + 8$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Rassemble les $x$ dans un membre, les nombres dans l’autre, puis divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = −2$.",
+        "incorrect": "Fais la même opération sur les deux membres, une ligne par opération."
+      },
+      "solution": {
+        "lines": [
+          "$4x + 12 = 2x + 8$.",
+          "$2x = −4$.",
+          "$x = −2$."
+        ],
+        "result": "−2"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

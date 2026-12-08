@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l1-008",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une fréquence",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fréquence",
+      "pourcentage"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un programme tire $500$ fois une boule dans une urne, avec remise : la boule verte sort $135$ fois."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la fréquence de la boule verte, en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare le nombre de sorties au nombre d’essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de sorties par le nombre d’essais, puis écris le résultat sur $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{135}{500} = \\dfrac{27}{100}$, soit $27\\,\\%$.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{135}{500} = \\dfrac{27}{100}$",
+          "$27\\,\\%$"
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la fréquence des autres boules, en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "73",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux fréquences se partagent tous les essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire la première fréquence à $100\\,\\%$, ou compte les autres essais."
+        }
+      ],
+      "feedback": {
+        "correct": "$500 - 135 = 365$ essais : $\\dfrac{365}{500}$, soit $73\\,\\%$.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$500 - 135 = 365$",
+          "$\\dfrac{365}{500} = 73\\,\\%$"
+        ],
+        "result": "73"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

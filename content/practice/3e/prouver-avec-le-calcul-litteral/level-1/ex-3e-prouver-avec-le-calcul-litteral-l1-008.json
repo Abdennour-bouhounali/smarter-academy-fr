@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l1-008",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les entiers voisins",
+    "estimatedMinutes": 4,
+    "tags": [
+      "entiers consécutifs",
+      "lettre"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le nombre $n$ désigne un entier."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "L’entier qui suit $n + 4$ s’écrit $n + c$. Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour passer d’un entier au suivant, on ajoute 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute 1 à $n + 4$, puis réduis."
+        }
+      ],
+      "feedback": {
+        "correct": "L’entier qui suit $n + 4$ est $n + 5$.",
+        "incorrect": "L’entier suivant n’est pas le double : on ajoute seulement 1."
+      },
+      "solution": {
+        "lines": [
+          "$n + 4 + 1 = n + 5$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’entier qui précède $n + 4$ s’écrit $n + d$. Quel est le nombre $d$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour passer d’un entier au précédent, on retire 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 1 à $n + 4$, puis réduis."
+        }
+      ],
+      "feedback": {
+        "correct": "L’entier qui précède $n + 4$ est $n + 3$.",
+        "incorrect": "L’entier précédent s’obtient en retirant 1, sans toucher à $n$."
+      },
+      "solution": {
+        "lines": [
+          "$n + 4 − 1 = n + 3$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Pour $n = 14$, combien vaut la somme $n + (n + 1) + (n + 2)$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "45",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce sont trois entiers qui se suivent, en partant de $n$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne 14, 15 et 16."
+        }
+      ],
+      "feedback": {
+        "correct": "$14 + 15 + 16 = 45$, soit $3 \\times 15$.",
+        "incorrect": "Écris les trois entiers avec leur valeur, puis additionne-les."
+      },
+      "solution": {
+        "lines": [
+          "$14 + 15 + 16 = 45$.",
+          "Avec la lettre : $n + (n + 1) + (n + 2) = 3n + 3$, et $3 \\times 14 + 3 = 45$."
+        ],
+        "result": "45"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

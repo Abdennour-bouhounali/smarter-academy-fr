@@ -1,0 +1,158 @@
+{
+  "id": "ex-3e-notion-de-fonction-l4-006",
+  "lessonCode": "notion-de-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fonction de la vie courante",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction",
+      "image",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une imprimerie compte $3$ € de frais, puis $0{,}15$ € par page imprimée. On note $i(x)$ le prix payé, en euros, pour $x$ pages."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $i(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "0.15x+3",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour $x$ pages, on paie $x$ fois le prix unitaire, puis on ajoute la somme fixe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le prix unitaire : $0{,}15$ € ; la somme fixe : $3$ €."
+        }
+      ],
+      "feedback": {
+        "correct": "$i(x) = 0{,}15x + 3$.",
+        "incorrect": "Sépare ce qui dépend du nombre de ce qui se paie une seule fois."
+      },
+      "solution": {
+        "lines": [
+          "$i(x) = 0{,}15x + 3$"
+        ],
+        "result": "0{,}15x + 3"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $i(40)$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $40$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$i(40) = 9$ : pour $40$ pages, on paie $9$ €.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$i(40) = 0{,}15 \\times 40 + 3 = 9$",
+          "Pour $40$ pages, on paie $9$ €."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Complète : « … est l’image de $100$ par $i$ ».",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "18",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’image de $100$ est le nombre que la fonction associe à $100$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $i(100)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$18$ est l’image de $100$ par $i$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$i(100) = 0{,}15 \\times 100 + 3 = 18$",
+          "$18$ est l’image de $100$ par $i$."
+        ],
+        "result": "18"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

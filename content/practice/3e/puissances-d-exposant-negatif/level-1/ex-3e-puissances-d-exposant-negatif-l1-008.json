@@ -1,0 +1,71 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l1-008",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’inverse d’une puissance",
+    "estimatedMinutes": 3,
+    "tags": [
+      "exposant négatif",
+      "inverse"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un exposant négatif désigne un inverse."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $4^{-3}$ sous la forme d’une fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/64",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$4^{-3}$ est l’inverse de $4^{3}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4^{3}$, puis écris 1 sur ce nombre."
+        }
+      ],
+      "feedback": {
+        "correct": "$4^{-3} = \\dfrac{1}{64}$.",
+        "incorrect": "Ce n’est pas un nombre négatif : c’est l’inverse d’une puissance."
+      },
+      "solution": {
+        "lines": [
+          "$4^{-3} = \\dfrac{1}{4^{3}}$.",
+          "$4^{3} = 64$, donc $4^{-3} = \\dfrac{1}{64}$."
+        ],
+        "result": "1/64"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

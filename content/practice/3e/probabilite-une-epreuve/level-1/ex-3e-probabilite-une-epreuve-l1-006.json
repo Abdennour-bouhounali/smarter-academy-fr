@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l1-006",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Couleurs ou parts égales",
+    "estimatedMinutes": 3,
+    "tags": [
+      "issue",
+      "équiprobabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une roue est partagée en parts égales : $5$ bleues, $3$ blanches, $2$ noires. On la fait tourner une fois."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Si on note seulement la couleur obtenue, combien d’issues l’expérience a-t-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ici, une issue est une couleur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les couleurs différentes de la roue."
+        }
+      ],
+      "feedback": {
+        "correct": "La roue a $3$ couleurs : $3$ issues. Elles ne sont pas équiprobables, car les couleurs n’occupent pas le même nombre de parts.",
+        "incorrect": "Une couleur qui occupe plusieurs parts reste une seule issue."
+      },
+      "solution": {
+        "lines": [
+          "$3$ couleurs : $3$ issues"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Si on note la part où la roue s’arrête, combien d’issues équiprobables l’expérience a-t-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Des parts égales ont toutes autant de chances."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les parts de toutes les couleurs."
+        }
+      ],
+      "feedback": {
+        "correct": "$5 + 3 + 2 = 10$ parts égales : $10$ issues équiprobables.",
+        "incorrect": "Ce sont les parts qu’on compte ici, pas les couleurs."
+      },
+      "solution": {
+        "lines": [
+          "$5 + 3 + 2 = 10$"
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

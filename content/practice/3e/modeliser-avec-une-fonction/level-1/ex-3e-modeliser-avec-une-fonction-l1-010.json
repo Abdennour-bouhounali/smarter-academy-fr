@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l1-010",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un prix proportionnel",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "modéliser",
+      "proportionnalité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un forain vend le tour de manège $5$ €. On note $p(x)$ le prix, en euros, de $x$ tours : $p(x) = 5x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien paie-t-on, en euros, pour $7$ tours ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Rien n’est payé une seule fois : le prix est proportionnel."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $7$ par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p(7) = 5 \\times 7 = 35$.",
+        "incorrect": "Dans $ax$, le nombre $a$ multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$p(7) = 5 \\times 7 = 35$"
+        ],
+        "result": "35"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On a payé $60$ €. Pour combien de tours ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $60$ : on résout $5x = 60$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $60$ par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 60 \\div 5 = 12$.",
+        "incorrect": "Vérifie en recalculant le prix avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$5x = 60$",
+          "$x = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "ex-3e-notion-de-fonction-l5-009",
+  "lessonCode": "notion-de-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux programmes de calcul",
+    "estimatedMinutes": 8,
+    "tags": [
+      "programme de calcul",
+      "fonction",
+      "image",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; multiplier par $2$ ; puis ajouter $9$. Programme B : choisir un nombre ; soustraire $2$ ; puis multiplier par $7$. On note $f$ la fonction qui, au nombre choisi $x$, associe le résultat du programme A."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat donne le programme A avec $8$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes du programme A dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : multiplier par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A donne $25$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$8 \\times 2 = 16$",
+          "$16 + 9 = 25$"
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat donne le programme B avec $5$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes du programme B dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : soustraire $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne $21$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$5 - 2 = 3$",
+          "$3 \\times 7 = 21$"
+        ],
+        "result": "21"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Écris $f(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "2x+9",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais tourner le programme A sur la lettre $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La première étape donne $2x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(x) = 2x + 9$.",
+        "incorrect": "Suis les étapes du programme A dans l’ordre, avec la lettre $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 2 = 2x$",
+          "$f(x) = 2x + 9$"
+        ],
+        "result": "2x + 9"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Le résultat de la question 1 est l’image d’un nombre par $f$. Quel est ce nombre, un antécédent de $25$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un antécédent est le nombre qui entre dans le programme."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis la question 1 : quel nombre avais-tu choisi ?"
+        }
+      ],
+      "feedback": {
+        "correct": "$f(8) = 25$ : $8$ est un antécédent de $25$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$f(8) = 25$",
+          "$8$ est un antécédent de $25$ par $f$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

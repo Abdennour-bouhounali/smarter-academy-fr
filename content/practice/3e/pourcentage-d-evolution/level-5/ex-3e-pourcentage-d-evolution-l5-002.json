@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l5-002",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un bilan sur trois mois",
+    "estimatedMinutes": 8,
+    "tags": [
+      "pourcentage d’évolution",
+      "coefficient multiplicateur",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une piscine a reçu $1500$ nageurs en avril. En mai, ce nombre augmente de $20\\,\\%$. En juin, il diminue de $10\\,\\%$ par rapport à mai."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de nageurs en mai ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1800",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Écris d’abord le coefficient de la première évolution."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $1500$ par $1{,}2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1500 \\times 1{,}2 = 1800$ nageurs en mai.",
+        "incorrect": "Une seule multiplication : la valeur de départ par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "coefficient : $1{,}2$",
+          "$1500 \\times 1{,}2 = 1800$"
+        ],
+        "result": "1800"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de nageurs en juin ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1620",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La seconde évolution part de la valeur de mai."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $1800$ par $0{,}9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1800 \\times 0{,}9 = 1620$ nageurs en juin.",
+        "incorrect": "Le pourcentage s’applique à la valeur de mai, pas à celle de avril."
+      },
+      "solution": {
+        "lines": [
+          "coefficient : $0{,}9$",
+          "$1800 \\times 0{,}9 = 1620$"
+        ],
+        "result": "1620"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Entre avril et juin, quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De avril à juin, le nombre passe de $1500$ à $1620$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1620 \\div 1500$, puis compare à 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$1620 \\div 1500 = 1{,}08$, et $1{,}08 - 1 = 0{,}08$ : une augmentation de $8\\,\\%$.",
+        "incorrect": "Les deux pourcentages ne s’ajoutent pas : cherche le coefficient du total."
+      },
+      "solution": {
+        "lines": [
+          "$1620 \\div 1500 = 1{,}08$",
+          "$1{,}08 - 1 = 0{,}08$",
+          "$+8\\,\\%$"
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

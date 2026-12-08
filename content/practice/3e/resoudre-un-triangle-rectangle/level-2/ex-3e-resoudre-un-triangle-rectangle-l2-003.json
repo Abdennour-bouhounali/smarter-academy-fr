@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l2-003",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "À partir de l’hypoténuse et d’un angle",
+    "estimatedMinutes": 5,
+    "tags": [
+      "sinus",
+      "cosinus",
+      "résoudre",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $DEF$ est rectangle en $E$, avec $DF = 14$ cm et $\\widehat{EDF} = 36^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $EF$, arrondie au dixième de centimètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8.2",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $36^\\circ$, $[EF]$ est le côté opposé et $[DF]$ est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en haut du quotient, on multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 36^\\circ = \\dfrac{EF}{DF}$, donc $EF = 14 \\times \\sin 36^\\circ \\approx 8{,}2$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 36^\\circ = \\dfrac{EF}{DF}$",
+          "$EF = 14 \\times \\sin 36^\\circ \\approx 8{,}2$ cm"
+        ],
+        "result": "8{,}2 cm"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur $DE$, arrondie au dixième de centimètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11.3",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $36^\\circ$, $[DE]$ est le côté adjacent et $[DF]$ est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en haut du quotient, on multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 36^\\circ = \\dfrac{DE}{DF}$, donc $DE = 14 \\times \\cos 36^\\circ \\approx 11{,}3$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 36^\\circ = \\dfrac{DE}{DF}$",
+          "$DE = 14 \\times \\cos 36^\\circ \\approx 11{,}3$ cm"
+        ],
+        "result": "11{,}3 cm"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

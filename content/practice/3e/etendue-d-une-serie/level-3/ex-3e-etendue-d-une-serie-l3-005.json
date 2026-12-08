@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l3-005",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La médiane, un effectif pair",
+    "estimatedMinutes": 5,
+    "tags": [
+      "médiane",
+      "moyenne",
+      "effectif pair"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On donne la série : $21$ ; $16$ ; $30$ ; $19$ ; $24$ ; $22$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la médiane de cette série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série compte $6$ valeurs : il y a deux valeurs du milieu."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Range la série, puis prends le nombre à égale distance des deux valeurs du milieu."
+        }
+      ],
+      "feedback": {
+        "correct": "Série rangée : $16$ ; $19$ ; $21$ ; $22$ ; $24$ ; $30$. Les deux valeurs du milieu sont $21$ et $22$ : la médiane est $21{,}5$.",
+        "incorrect": "Avec un effectif pair, la médiane est entre les deux valeurs du milieu de la série rangée."
+      },
+      "solution": {
+        "lines": [
+          "série rangée : $16$ ; $19$ ; $21$ ; $22$ ; $24$ ; $30$",
+          "$\\dfrac{21 + 22}{2} = 21{,}5$"
+        ],
+        "result": "21{,}5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la moyenne de cette série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La moyenne et la médiane ne se calculent pas de la même façon."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les valeurs, puis divise par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$132 \\div 6 = 22$.",
+        "incorrect": "Additionne toutes les valeurs, puis divise par leur nombre."
+      },
+      "solution": {
+        "lines": [
+          "$21 + 16 + 30 + 19 + 24 + 22 = 132$",
+          "$132 \\div 6 = 22$"
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

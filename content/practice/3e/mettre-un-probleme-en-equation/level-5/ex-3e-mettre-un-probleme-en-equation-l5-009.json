@@ -1,0 +1,191 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l5-009",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux formules de prix",
+    "estimatedMinutes": 10,
+    "tags": [
+      "problème",
+      "tarifs",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Dans une médiathèque, on peut payer 4 € par emprunt. On peut aussi acheter une carte à 27 €, puis payer 1 € par emprunt. On appelle $x$ le nombre de emprunts."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris, avec $x$, le prix payé avec la carte.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "x+27",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La carte est payée une seule fois."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Chaque emprunt coûte 1 € : ajoute le prix de la carte."
+        }
+      ],
+      "feedback": {
+        "correct": "Avec la carte : $x + 27$.",
+        "incorrect": "La carte ne se paie qu’une fois ; chaque emprunt coûte ensuite 1 €."
+      },
+      "solution": {
+        "lines": [
+          "$x$ emprunts à 1 € : $1x$.",
+          "Avec la carte : $x + 27$."
+        ],
+        "result": "x + 27"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour combien de emprunts les deux formules coûtent-elles le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sans carte, le prix est $4x$ : écris que les deux prix sont égaux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $4x = x + 27$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 27$, donc $x = 9$.",
+        "incorrect": "Retire $1x$ aux deux membres, puis divise."
+      },
+      "solution": {
+        "lines": [
+          "$4x = x + 27$.",
+          "$3x = 27$.",
+          "$x = 9$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est alors ce prix, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par la solution dans l’une des deux formules."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4 \\times 9$, puis contrôle avec l’autre formule."
+        }
+      ],
+      "feedback": {
+        "correct": "36 € avec chaque formule : la solution est vérifiée.",
+        "incorrect": "Les deux formules doivent donner le même prix pour la solution trouvée."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 9 = 36$.",
+          "$1 \\times 9 + 27 = 36$."
+        ],
+        "result": "36"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Pour 14 emprunts, combien d’euros économise-t-on en choisissant la formule la moins chère ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule le prix de 14 emprunts avec chaque formule."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux prix, puis calcule leur différence."
+        }
+      ],
+      "feedback": {
+        "correct": "56 € sans carte, 41 € avec : avec la carte, on économise 15 €.",
+        "incorrect": "Calcule les deux prix séparément, puis soustrais le plus petit du plus grand."
+      },
+      "solution": {
+        "lines": [
+          "Sans carte : $4 \\times 14 = 56$ €.",
+          "Avec la carte : $1 \\times 14 + 27 = 41$ €.",
+          "Différence : 15 €."
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

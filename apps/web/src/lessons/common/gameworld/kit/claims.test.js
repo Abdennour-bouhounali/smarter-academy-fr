@@ -107,6 +107,57 @@ describe('the claims of a game answer — one rule for the browser and for the s
     expect(verifyClaim({ kind: 'ppcm', a: 999983, b: 999979, m: 999983 * 999979 })).toBe(false);
   });
 
+  it('a `poly` claim: a development or a factorization, true exactly when the two polynomials are equal', () => {
+    const poly = (terms, out) => verifyClaim({ kind: 'poly', terms, out });
+    // −(3x − 5) = −3x + 5; the sign error −3x − 5 is false
+    expect(poly([{ k: -1, f: [[3, -5]] }], [0, -3, 5])).toBe(true);
+    expect(poly([{ k: -1, f: [[3, -5]] }], [0, -3, -5])).toBe(false);
+    // (x + 3)² = x² + 6x + 9; the forgotten middle term is false
+    const square = [
+      {
+        k: 1,
+        f: [
+          [1, 3],
+          [1, 3],
+        ],
+      },
+    ];
+    expect(poly(square, [1, 6, 9])).toBe(true);
+    expect(poly(square, [1, 0, 9])).toBe(false);
+    // against a brute evaluation at five points, for random products of two factors minus a constant
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 48271) % 2147483647) % 41) - 20;
+    for (let i = 0; i < 300; i += 1) {
+      const [k, a, b, c, d, e] = [rnd(), rnd(), rnd(), rnd(), rnd(), rnd()];
+      const terms = [
+        {
+          k,
+          f: [
+            [a, b],
+            [c, d],
+          ],
+        },
+        { k: e, f: [] },
+      ];
+      const out = [k * a * c, k * (a * d + b * c), k * b * d + e];
+      expect(poly(terms, out)).toBe(true);
+      expect(poly(terms, [out[0], out[1], out[2] + 1])).toBe(false);
+      for (const x of [-2, -1, 0, 1, 2])
+        expect(k * (a * x + b) * (c * x + d) + e).toBe(out[0] * x * x + out[1] * x + out[2]);
+    }
+    // what is not the shape is false, never an exception
+    for (const bad of [
+      { terms: [{ k: 1, f: [[1, 0]] }] },
+      { terms: [{ k: 1, f: [[1, 0]] }], out: '0,1,0' },
+      { terms: { 0: { k: 1, f: [[1, 0]] }, length: 1 }, out: [0, 1, 0] },
+      { terms: [{ k: 1, f: [[1, 0]], 0: 1 }, null], out: [0, 1, 0] },
+      { terms: [{ k: 1, f: [[1, Number.NaN]] }], out: [0, 1, 0] },
+      { terms: [{ k: 1, f: [[1, Infinity]] }], out: [0, 1, 0] },
+      { terms: [{ k: 1n, f: [] }], out: [0, 0, 1] },
+    ])
+      expect(verifyClaim({ kind: 'poly', ...bad })).toBe(false);
+  });
+
   it('never trusts a claim it does not understand', () => {
     expect(verifyClaim(null)).toBe(false);
     expect(verifyClaim({})).toBe(false);

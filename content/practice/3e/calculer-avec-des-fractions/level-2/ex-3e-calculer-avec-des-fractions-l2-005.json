@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l2-005",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Somme ou produit",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir l’opération",
+      "fraction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Deux situations, deux opérations différentes : lis bien les mots."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Lina boit $\\dfrac{1}{6}$ de litre d’eau le matin et $\\dfrac{3}{4}$ de litre l’après-midi. Combien de litres boit-elle en tout ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11/12",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« En tout » : on réunit les deux quantités."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Mets les deux fractions au même dénominateur, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{1}{6} + \\dfrac{3}{4} = \\dfrac{11}{12}$ de litre.",
+        "incorrect": "C’est une somme : les deux quantités sont bues l’une après l’autre."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{1}{6} + \\dfrac{3}{4} = \\dfrac{4}{24} + \\dfrac{18}{24} = \\dfrac{11}{12}$."
+        ],
+        "result": "11/12"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Un pot contient $\\dfrac{2}{3}$ de kg de miel. On en utilise les $\\dfrac{9}{14}$. Quelle masse de miel utilise-t-on, en kg ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/7",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Les … DE » : on prend une partie du pot."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie les deux fractions, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{9}{14} \\times \\dfrac{2}{3} = \\dfrac{3}{7}$ de kg.",
+        "incorrect": "C’est un produit : la masse utilisée est plus petite que celle du pot."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{9}{14} \\times \\dfrac{2}{3} = \\dfrac{18}{42} = \\dfrac{3}{7}$."
+        ],
+        "result": "3/7"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

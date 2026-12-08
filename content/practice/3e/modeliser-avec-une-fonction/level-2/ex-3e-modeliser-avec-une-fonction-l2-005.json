@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l2-005",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer avec la formule",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "affine",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction $h$ donne la hauteur, en centimètres, d’une pile de $x$ chaises : $h(x) = 8x + 90$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $h(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "130",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord, puis l’addition."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(5) = 8 \\times 5 + 90 = 130$.",
+        "incorrect": "Dans $8x + 90$, seul $x$ est multiplié par $8$."
+      },
+      "solution": {
+        "lines": [
+          "$h(5) = 8 \\times 5 + 90$",
+          "$h(5) = 130$"
+        ],
+        "result": "130"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $h(12)$.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "186",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $12$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord, puis l’addition."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(12) = 8 \\times 12 + 90 = 186$.",
+        "incorrect": "Dans $8x + 90$, seul $x$ est multiplié par $8$."
+      },
+      "solution": {
+        "lines": [
+          "$h(12) = 8 \\times 12 + 90$",
+          "$h(12) = 186$"
+        ],
+        "result": "186"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

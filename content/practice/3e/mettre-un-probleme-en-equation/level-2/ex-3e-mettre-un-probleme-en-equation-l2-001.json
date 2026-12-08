@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l2-001",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux opérations",
+    "estimatedMinutes": 5,
+    "tags": [
+      "résoudre",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $3x + 7 = 34$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On retire 7 aux deux membres. L’équation devient $3x = k$. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La même opération se fait sur le membre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $34 − 7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 27$.",
+        "incorrect": "Ce que tu fais à gauche, fais-le aussi à droite."
+      },
+      "solution": {
+        "lines": [
+          "$3x + 7 − 7 = 34 − 7$.",
+          "$3x = 27$."
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de l’équation ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à diviser les deux membres par 3."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $27 \\div 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 9$ : on vérifie, $3 \\times 9 + 7 = 34$.",
+        "incorrect": "Divise les deux membres par le nombre qui multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x = 27 \\div 3 = 9$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l4-009",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Vérifier une lecture graphique",
+    "estimatedMinutes": 6,
+    "tags": [
+      "lecture graphique",
+      "antécédent",
+      "vérification"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On a tracé la courbe de la fonction $f : x \\mapsto 3x + 7$. On y lit qu’un antécédent de $22$ est environ $5$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie par $3$, puis ajoute $7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(5) = 3 \\times 5 + 7 = 22$ : la lecture est exacte.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(5) = 3 \\times 5 + 7 = 22$",
+          "La lecture est exacte."
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’antécédent exact de $22$ par $f$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $3x + 7 = 22$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Enlève $7$, puis divise par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 15$, donc $x = 5$.",
+        "incorrect": "Défais la dernière étape d’abord, puis vérifie avec l’image."
+      },
+      "solution": {
+        "lines": [
+          "$3x + 7 = 22$",
+          "$3x = 15$",
+          "$x = 5$"
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

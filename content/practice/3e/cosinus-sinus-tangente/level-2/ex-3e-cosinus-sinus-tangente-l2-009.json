@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l2-009",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Choisir le quotient",
+    "estimatedMinutes": 4,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente",
+      "choisir"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans le triangle $MNP$ rectangle en $N$, l’angle $\\widehat{NMP}$ mesure $41^\\circ$ et $MP = 20$ cm. On cherche la longueur $MN$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel quotient relie l’angle connu, la longueur connue et la longueur cherchée ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Nomme, pour l’angle connu, le côté connu et le côté cherché."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[MP]$ est l’hypoténuse ; $[MN]$ est le côté adjacent. Quel quotient contient ces deux côtés ?"
+        }
+      ],
+      "feedback": {
+        "correct": "L’hypoténuse et le côté adjacent : c’est le cosinus.",
+        "incorrect": "Le quotient à choisir contient le côté connu et le côté cherché, et aucun autre."
+      },
+      "solution": {
+        "lines": [
+          "côté connu : l’hypoténuse",
+          "côté cherché : le côté adjacent",
+          "le quotient : le cosinus"
+        ],
+        "result": "1 (le cosinus)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $MN$, en centimètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15.1",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $41^\\circ$, $[MP]$ est l’hypoténuse et $[MN]$ est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 41^\\circ = \\dfrac{MN}{20}$, donc $MN = 20 \\times \\cos 41^\\circ \\approx 15{,}1$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 41^\\circ = \\dfrac{MN}{20}$",
+          "$MN = 20 \\times \\cos 41^\\circ \\approx 15{,}1$ cm"
+        ],
+        "result": "15{,}1 cm"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

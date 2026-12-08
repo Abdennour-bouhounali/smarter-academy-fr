@@ -1,0 +1,326 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Factoriser une différence de deux carrés » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (la double distributivité, la factorisation par un facteur apparent), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse a été RECALCULÉE (un script de génération : aucun test du dépôt ne le relit encore). Les expressions sont propres au test : ni celles du monde de l’élève, ni celles de la banque. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "difference-de-deux-carres",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "3e.m1.r10",
+      "kind": "choice",
+      "text": "Développe et réduis $(x + 1)(x + 8)$.",
+      "options": ["$x^{2} + 9x + 8$", "$x^{2} + 8$", "$x^{2} + 8x + 9$"],
+      "answer": 0,
+      "check": {
+        "type": "expand",
+        "expr": "(x + 1)(x + 8)"
+      }
+    },
+    {
+      "id": "s2",
+      "item": "3e.m1.r10",
+      "kind": "number",
+      "text": "Développe et réduis $(x - 3)(x + 7)$ : quel est le coefficient de $x$ ?",
+      "answer": 4,
+      "check": {
+        "type": "coef",
+        "expr": "(x - 3)(x + 7)",
+        "of": "x"
+      }
+    },
+    {
+      "id": "s3",
+      "item": "3e.m1.r10",
+      "kind": "truefalse",
+      "text": "$(x + 6)(x - 4) = x^{2} + 2x - 24$",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "(x + 6)(x - 4)",
+        "rhs": "x^{2} + 2x - 24"
+      }
+    },
+    {
+      "id": "s4",
+      "item": "3e.m1.r10",
+      "kind": "number",
+      "text": "Développe et réduis $(2x + 3)(x - 1)$ : quel est le nombre seul ?",
+      "answer": -3,
+      "check": {
+        "type": "coef",
+        "expr": "(2x + 3)(x - 1)",
+        "of": "const"
+      }
+    },
+    {
+      "id": "s5",
+      "item": "3e.m1.r10",
+      "kind": "choice",
+      "text": "Développe et réduis $(3x + 1)(x + 2)$.",
+      "options": ["$3x^{2} + 2$", "$3x^{2} + 7x + 2$", "$4x^{2} + 7x + 2$"],
+      "answer": 1,
+      "check": {
+        "type": "expand",
+        "expr": "(3x + 1)(x + 2)"
+      }
+    },
+    {
+      "id": "s6",
+      "item": "3e.m1.r10",
+      "kind": "number",
+      "text": "Développe et réduis $(x - 7)(x - 2)$ : quel est le nombre seul ?",
+      "answer": 14,
+      "check": {
+        "type": "coef",
+        "expr": "(x - 7)(x - 2)",
+        "of": "const"
+      }
+    },
+    {
+      "id": "s7",
+      "item": "3e.m1.r10",
+      "kind": "truefalse",
+      "text": "$(x - 2)(x + 8) = x^{2} + 6x - 16$",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "(x - 2)(x + 8)",
+        "rhs": "x^{2} + 6x - 16"
+      }
+    },
+    {
+      "id": "s8",
+      "item": "3e.m1.r10",
+      "kind": "choice",
+      "text": "Factorise $x(x - 4) + 5(x - 4)$.",
+      "options": ["$5x(x - 4)$", "$(x + 5)(x + 4)$", "$(x - 4)(x + 5)$"],
+      "answer": 2,
+      "check": {
+        "type": "factor",
+        "expr": "x(x - 4) + 5(x - 4)"
+      }
+    },
+    {
+      "id": "s9",
+      "item": "3e.m1.r12",
+      "teaser": true,
+      "kind": "number",
+      "text": "Développe et réduis $(x + 16)(x - 16)$ : quel est le nombre seul ?",
+      "answer": -256,
+      "check": {
+        "type": "coef",
+        "expr": "(x + 16)(x - 16)",
+        "of": "const"
+      }
+    },
+    {
+      "id": "s10",
+      "item": "3e.m1.r12",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Factorise $x^{2} - 49$.",
+      "options": ["$(x - 7)^{2}$", "$(x + 7)(x - 7)$", "$(x + 49)(x - 49)$"],
+      "answer": 1,
+      "check": {
+        "type": "factor",
+        "expr": "x^{2} - 49"
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r12",
+      "pairOf": "s9",
+      "kind": "number",
+      "text": "Développe et réduis $(x + 14)(x - 14)$ : quel est le nombre seul ?",
+      "answer": -196,
+      "check": {
+        "type": "coef",
+        "expr": "(x + 14)(x - 14)",
+        "of": "const"
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r12",
+      "pairOf": "s10",
+      "kind": "choice",
+      "text": "Factorise $x^{2} - 16$.",
+      "options": ["$(x + 4)(x - 4)$", "$(x - 4)^{2}$", "$(x + 16)(x - 16)$"],
+      "answer": 0,
+      "check": {
+        "type": "factor",
+        "expr": "x^{2} - 16"
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r12",
+      "kind": "truefalse",
+      "text": "$(x + 5)^{2} = x^{2} + 25$",
+      "answer": false,
+      "check": {
+        "type": "identity",
+        "lhs": "(x + 5)^{2}",
+        "rhs": "x^{2} + 25"
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r12",
+      "kind": "number",
+      "text": "Développe et réduis $(x + 9)^{2}$ : quel est le coefficient de $x$ ?",
+      "answer": 18,
+      "check": {
+        "type": "coef",
+        "expr": "(x + 9)^{2}",
+        "of": "x"
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r12",
+      "kind": "choice",
+      "text": "Factorise $9x^{2} - 4$.",
+      "options": ["$(9x + 2)(9x - 2)$", "$(3x + 2)(3x - 2)$", "$(3x - 2)^{2}$"],
+      "answer": 1,
+      "check": {
+        "type": "factor",
+        "expr": "9x^{2} - 4"
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r12",
+      "kind": "number",
+      "text": "Calcule de tête $61 \\times 59$, en l’écrivant $(60 + 1)(60 - 1)$.",
+      "answer": 3599,
+      "check": {
+        "type": "mental",
+        "expr": "(60 + 1)(60 - 1)"
+      }
+    },
+    {
+      "id": "e7",
+      "item": "3e.m1.r12",
+      "kind": "choice",
+      "text": "Développe et réduis $(2x - 1)^{2}$.",
+      "options": ["$4x^{2} + 1$", "$4x^{2} - 4x - 1$", "$4x^{2} - 4x + 1$"],
+      "answer": 2,
+      "check": {
+        "type": "expand",
+        "expr": "(2x - 1)^{2}"
+      }
+    },
+    {
+      "id": "e8",
+      "item": "3e.m1.r12",
+      "kind": "truefalse",
+      "text": "$x^{2} + 25 = (x + 5)(x - 5)$",
+      "answer": false,
+      "check": {
+        "type": "identity",
+        "lhs": "x^{2} + 25",
+        "rhs": "(x + 5)(x - 5)"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m1.r12",
+      "kind": "number",
+      "text": "Développe et réduis $(5x + 3)(5x - 3)$ : quel est le coefficient de $x^{2}$ ?",
+      "answer": 25,
+      "check": {
+        "type": "coef",
+        "expr": "(5x + 3)(5x - 3)",
+        "of": "x2"
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r12",
+      "kind": "truefalse",
+      "text": "$(x - 13)^{2} = x^{2} - 26x + 169$",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "(x - 13)^{2}",
+        "rhs": "x^{2} - 26x + 169"
+      }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m1.r12",
+      "kind": "choice",
+      "text": "Factorise $25x^{2} - 1$.",
+      "options": ["$(5x - 1)^{2}$", "$(25x + 1)(25x - 1)$", "$(5x + 1)(5x - 1)$"],
+      "answer": 2,
+      "check": {
+        "type": "factor",
+        "expr": "25x^{2} - 1"
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r12",
+      "kind": "number",
+      "text": "Développe et réduis $(x + 9)^{2}$ : quel est le nombre seul ?",
+      "answer": 81,
+      "check": {
+        "type": "coef",
+        "expr": "(x + 9)^{2}",
+        "of": "const"
+      }
+    },
+    {
+      "id": "p5",
+      "item": "3e.m1.r12",
+      "kind": "choice",
+      "text": "Laquelle de ces expressions se factorise en $(x + 17)(x - 17)$ ?",
+      "options": ["$x^{2} + 289$", "$x^{2} - 289$", "$x^{2} - 34x$"],
+      "answer": 1,
+      "check": {
+        "type": "expand",
+        "expr": "(x + 17)(x - 17)"
+      }
+    },
+    {
+      "id": "p6",
+      "item": "3e.m1.r12",
+      "kind": "truefalse",
+      "text": "$(6x + 5)(6x - 5) = 36x^{2} - 25$",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "(6x + 5)(6x - 5)",
+        "rhs": "36x^{2} - 25"
+      }
+    },
+    {
+      "id": "p7",
+      "item": "3e.m1.r12",
+      "kind": "number",
+      "text": "Calcule de tête $53^{2} - 47^{2}$, en l’écrivant $(53 + 47)(53 - 47)$.",
+      "answer": 600,
+      "check": {
+        "type": "mental",
+        "expr": "(53 + 47)(53 - 47)"
+      }
+    },
+    {
+      "id": "p8",
+      "item": "3e.m1.r12",
+      "kind": "choice",
+      "text": "Développe et réduis $(x + 8)^{2}$.",
+      "options": ["$x^{2} + 64$", "$x^{2} + 16x + 64$", "$x^{2} + 8x + 64$"],
+      "answer": 1,
+      "check": {
+        "type": "expand",
+        "expr": "(x + 8)^{2}"
+      }
+    }
+  ]
+}

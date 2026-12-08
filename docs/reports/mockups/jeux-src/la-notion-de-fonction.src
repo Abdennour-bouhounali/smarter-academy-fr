@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La galerie des nombres — La notion de fonction (le jeu du chapitre, maquette jouable)</title>
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<script src="../../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+/*KIT_CSS*/
+/* —— chapter 2: « La galerie des nombres » — a shopping mall; Zéro carries a number; every gate he rolls through changes it —— */
+:root{--edge:#3a2a1a}
+#stage{--wall:#f4f1ea;--wall2:#dcd6c8;--floor:#bdb5a4;--win:#cdeaf8;--pipe:#19a3a8;--rail:#6b7387}
+#stage.night{--wall:#252a45;--wall2:#1b1f36;--floor:#12152a;--win:#ffe9a8;--pipe:#0f6f73;--rail:#9aa4c4}
+.gearbox{border-color:var(--x);box-shadow:0 4px 0 var(--x2);background:#eef3ff;border-radius:10px;font-size:22px}
+.gearbox.right{background:#eafaf1}
+.lock{border-color:#16203d;box-shadow:0 4px 0 #000;font-size:20px}
+.cap{font-size:14px;font-weight:800;color:#16203d;background:#ffffffc0;border-radius:8px;padding:1px 8px}
+.mod{width:150px;height:110px;border-radius:16px;background:var(--x);box-shadow:inset 0 -8px 0 var(--x2),0 5px 0 #16203d33;color:#fff;display:grid;place-items:center;font-size:30px}
+.mod small{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:13px;font-weight:800;color:var(--ink)}
+.bulb{width:86px;height:64px;border-radius:14px;background:#0d2233;color:#6ff0ff;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 0 #000;transition:background .3s}
+.bulb.lit{background:#124a5c}
+.pipe{height:8px;background:var(--pipe);border-radius:4px}
+.door{width:200px;height:86px;border-radius:6px;background:#fff;box-shadow:0 5px 0 #c9d3ea, inset 0 0 0 3px #c9d3ea;color:var(--ink);display:grid;place-items:center;font-size:30px;cursor:pointer;transition:background .4s,transform .4s,outline-color .2s;outline:5px solid transparent}
+.door.sel{outline-color:var(--gold)}
+.door.open{background:#bfeccf;box-shadow:0 5px 0 #1f7d4b, inset 0 0 0 3px var(--ok)}
+.door.shut{animation:shake .35s}
+.slot{width:150px;height:110px;border-radius:16px;border:4px dashed var(--x);display:grid;place-items:center;font-size:30px;background:#ffffff90}
+.slot.hot{background:#f2b84b55}
+.tok{display:inline-grid;place-items:center;min-width:96px;height:64px;border-radius:14px;background:#e0763a;box-shadow:inset 0 -6px 0 #a8501f;color:#fff;font-size:26px;padding:0 12px}
+.word{display:inline-block;background:var(--gold);box-shadow:0 4px 0 var(--brass);border-radius:12px;padding:6px 16px;font-size:20px;font-weight:800}
+.gap{display:inline-block;min-width:150px;height:44px;border-bottom:4px dashed var(--x);vertical-align:middle;text-align:center;border-radius:8px}
+.gap.hot{background:#f2b84b55}
+.gap.full{border-bottom-style:solid;color:var(--x2)}
+table.carnet{border-collapse:collapse;font-size:19px}
+table.carnet td,table.carnet th{border:2px solid #c9d3ea;padding:2px 12px;min-width:46px;text-align:center}
+table.carnet th{background:#eef3ff;font-size:15px}
+#gsvg text{font-size:15px;font-weight:800;fill:#16203d}
+</style>
+</head>
+<body>
+<!--KIT_DEFS-->
+<div id="game"><div id="stage">
+  <svg id="world"><g id="cam"></g></svg>
+  <div id="things"></div>
+<!--KIT_HTML-->
+</div></div>
+
+<div id="doc">
+  <button class="btn back">← Retour au jeu</button>
+  <h1>« La galerie des nombres » — the game of the chapter « La notion de fonction »</h1>
+  <p class="lead">Zéro rides a scooter through a shopping mall — three floors, shop fronts, things a pupil of that age meets every week: the order kiosk of a fast-food counter, his phone's battery, a receipt. The number on his chest is the number in play: when he rolls through a gate, it really changes. A function is the kiosk: a number goes in, one number comes out. (Second version, 2026-12-02: the first was a factory with a bottling machine and a tank — the founder asked for something the pupil sees more often.)</p>
+  <h2>1 · The image, the journey, the rewards</h2>
+  <figure data-fig="road"></figure>
+  <h2>2 · The prerequisite road and the game between the steps</h2>
+  <figure data-fig="roads"></figure>
+  <h2>3 · One machine per lesson</h2>
+  <figure data-fig="m1"></figure>
+  <figure data-fig="m2"></figure>
+  <figure data-fig="m3"></figure>
+  <table>
+    <tr><th>Lesson</th><th>Learning points (the net)</th><th>Machine</th><th>The gesture</th><th>The known mistake it makes visible</th><th>The real situation</th></tr>
+    <tr><td>1 · Qu’est-ce qu’une fonction ? Image et antécédent</td><td>P1 notations <span data-tex="f(x)"></span> and <span data-tex="x \mapsto f(x)"></span>, one number gives one number · P2 compute an image · P3 say an equality with « image » and « antécédent »</td><td>« La borne de commande » <span data-tex="g : x \mapsto 4x + 3"></span>: 4 € a menu, 3 € of delivery — two steps in a row, three receipts</td><td>Choose the receipt before validating (level 1); set the number of menus until the kiosk shows the 31 € he has (level 2); pin the two words on the equality (level 3)</td><td>43 given for <span data-tex="g(3)"></span> (4 next to 3), or <span data-tex="4 \times (3 + 3)"></span> computed: his receipt is not the one that comes out, the kiosk shows the result of each step; « image » and « antécédent » swapped</td><td>The order kiosk of a fast-food counter: 4 € a menu, plus 3 € of delivery</td></tr>
+    <tr><td>2 · Lire une fonction dans un tableau ou sur une courbe</td><td>P1 table of values, then the points · P2 read an image · P3 read one or several antecedents · P4 say it with the units</td><td>« La batterie » — a wall that draws his phone's battery over a day out</td><td>Walk the cursor through the hours (each hour drops a point, the table fills); raise the level line to read an image; plant a flag at EVERY hour where the line meets the curve</td><td>Giving one antecedent when there are two: the door opens only half; reading the image on the wrong axis</td><td>The battery of a phone (%) over 8 hours: it charges on a power bank, then runs down</td></tr>
+    <tr><td>3 · Trouver un antécédent par le calcul</td><td>P1 antecedent by an affine function = an equation · P2 antecedents of 0 by a product · P3 check a reading by calculation</td><td>« Le ticket à l’envers » — the same kiosk, run backwards</td><td>Drag the two opposite modules into the return pipe, in the right order; the result is sent forward again to check</td><td>Undoing in the wrong order (÷ 4 then − 3): the check does not give the order back, the door stays shut</td><td>A receipt of 31 €: how many menus?</td></tr>
+    <tr><td>4 · Vers le brevet</td><td>the chapter's rapid revision</td><td colspan="4">The welcome desk at the end of the mall: one sheet over the world — a rule and a trap per lesson, flash questions, then two solved exercises (not built here).</td></tr>
+  </table>
+  <h2>4 · The lab, the written moment, the landmarks</h2>
+  <figure data-fig="lab"></figure>
+  <h2>5 · The council, and what was decided</h2>
+  <div class="council">
+    <p><b>Game designer.</b> Loop: « roll – change floor – use a kiosk ». The hook: your own number changes when you pass through things. Between lessons the floors become a small routing puzzle at speed.</p>
+    <p><b>3e maths teacher.</b> What must be SEEN: a function gives ONE output for each input (one pipe out); the image is the output, the antecedent the input, and a number may have several antecedents (the curve met twice). The brevet reads images and antecedents on a curve and a table, and asks an antecedent by an equation.</p>
+    <p><b>14-year-old.</b> « <span data-tex="g(3)"></span> looks like g times 3. » → the notation is only ever shown ON a run: 3 goes in, the sign writes <span data-tex="g(3) = 15"></span>. « Why two answers? » → the flags.</p>
+    <p><b>UI/UX.</b> One number to follow: Zéro's chest. In a machine, each module shows what it outputs — no hidden step.</p>
+    <p><b>Sound.</b> A soft mechanical loop; a « clac » per module; the door's chime rises with the number.</p>
+    <p><b>Severe critic.</b> Refused: a curve lesson where the student only clicks values (he must travel the x-axis himself). Refused: ↑↓ meaning two things — they only ever change floor. Refused after the founder's note: the factory (a bottling machine and a tank are not in a pupil's life).</p>
+    <p><b>Decision.</b> The mall, the chest as the number in play, three machines that are three faces of one idea (forward, drawn, backward).</p>
+  </div>
+  <h2>6 · New to build, reusable, cost</h2>
+  <div class="two">
+    <div><h3>New</h3><ul><li>The three-floor mall and the scooter (a flat engine; the island's camera and stops can be copied).</li><li>Three machines: module line with doors, the drawing wall, the return pipe.</li><li>Road things: answer portals, routing machines that transform the chest number.</li></ul></div>
+    <div><h3>Reused</h3><ul><li>The slab yard's shell, written rounds, « Défi brevet », revision page, « Vers le brevet », the lab workbench.</li><li>The lab's existing grapher can host « Ma machine » later.</li></ul></div>
+  </div>
+  <p class="warn"><b>Honest cost guess:</b> engine and mall ≈ 3 days; three machines with all levels ≈ 5 days (the drawing wall is the long one); content of three lessons ≈ 2 days; walks and fixes ≈ 2 days. About two weeks of sessions. Uncertain: whether the routing game is too hard at speed for weak pupils (it may need a slower cart).</p>
+  <h2>7 · Two other designs I considered</h2>
+  <div class="two"><figure data-fig="altA"></figure><figure data-fig="altB"></figure></div>
+  <h2>8 · What this page does not show</h2>
+  <ul><li>Lessons 2 and 3 have one level each; lesson 1 has three.</li><li>The antecedents of 0 by a product (lesson 3, P2) are not built: planned as two modules that multiply, with two inputs that stop the line.</li><li>One written answer (lesson 1). « Défi brevet », the revision sheet, the solved exercises are places and labels.</li></ul>
+</div>
+
+<script>
+/*KIT_JS*/
+</script>
+<script>
+/* ============================================================================================================
+   CHAPTER 2 — « La galerie des nombres ». The road is x; three floors; → rolls, ↑ ↓ change floor. Nothing else moves.
+   ============================================================================================================ */
+const RY = [612, 492, 372], Zc = { rail: 0, y: RY[0] }, C = { x: 0 };
+const g = (x) => 4 * x + 3;
+const STOPS = { pre: 3700, L0: 4200, L1: 8500, L2: 11000, end: 11700 }, WORLD_END = 13400;
+const PRE = [
+  { t: '$3 \\times 4 + 2 = $ …', a: ['14', '18', '9'], ok: 0, skill: 'Les priorités : la multiplication d’abord', no: 'La multiplication d’abord : $12 + 2$.' },
+  { t: 'Pour $x = 5$, l’expression $2x - 3$ vaut…', a: ['7', '22', '4'], ok: 0, chest: 5, skill: 'Calculer une expression pour une valeur de $x$', no: '$2x$ veut dire $2 \\times x$ : $2 \\times 5 - 3$.' },
+  { t: '$x + 7 = 12$, donc $x = $ …', a: ['5', '19', '84'], ok: 0, chest: 'x', skill: 'Résoudre une équation simple', no: 'Quel nombre, plus $7$, donne $12$ ?' },
+];
+const op = (t, f) => ({ t, f });
+const VOL = [
+  { at0: 4500, start: 2, target: 7, banks: [[op('\\times 3', (v) => v * 3), op('+ 3', (v) => v + 3), op('\\times 2', (v) => v * 2)], [op('+ 1', (v) => v + 1), op('- 1', (v) => v - 1), op('\\times 2', (v) => v * 2)]] },
+  { at0: 6300, start: 5, target: 11, banks: [[op('- 2', (v) => v - 2), op('\\times 2', (v) => v * 2), op('+ 4', (v) => v + 4)], [op('\\times 3', (v) => v * 3), op('+ 1', (v) => v + 1), op('- 4', (v) => v - 4)]] },
+  { at0: 8800, start: 3, target: 10, banks: [[op('\\times 2', (v) => v * 2), op('+ 5', (v) => v + 5), op('\\times 3', (v) => v * 3)], [op('- 4', (v) => v - 4), op('+ 2', (v) => v + 2), op('\\times 2', (v) => v * 2)]] },
+];
+for (const v of VOL) {   // the one path that gives the target, computed
+  v.path = null; v.banks[0].forEach((a, i) => v.banks[1].forEach((b, j) => { if (b.f(a.f(v.start)) === v.target) v.path = [i, j]; }));
+}
+
+const CH = {
+  title: 'La galerie des nombres', motto: 'Un nombre entre, un seul nombre sort', pad: ['down', 'up', 'right'],
+  hello: 'Bienvenue dans la galerie marchande. Roule avec *→*, change d’étage avec *↑ ↓*. Regarde mon écran : c’est *le nombre que je transporte*.',
+  bye: 'Tu sais nourrir une machine, lire ce qu’elle dessine, et la faire tourner à l’envers.',
+  tempo: 400, lead: 'triangle', moveSound: { type: 'bandpass', f: 950, q: 1.6, v: 0.04 }, music: [196, 247, 294, 247, 220, 262, 330, 262, 196, 247, 294, 392, 330, 262, 247, 220],
+  places: { brevet: 'au point information', revision: 'au plan de la galerie', vlb: 'l’accueil, au bout de la galerie' },
+  lessons: [
+    { short: 'image et antécédent', title: 'Qu’est-ce qu’une fonction ? Image et antécédent',
+      learnt: ['Une fonction est comme la borne : à chaque nombre qui entre, *un seul* nombre sort.', '$g(3) = 15$ : $15$ est l’image de $3$ ; $3$ est un antécédent de $15$.', '$g : x \\mapsto 4x + 3$ se lit « à $x$, $g$ associe $4x + 3$ ».'],
+      written: { statement: 'Par la fonction $g : x \\mapsto 4x + 3$, quelle est l’image de $6$ ?', pre: 'g(6) =', answer: g(6),
+        good: `Oui : $g(6) = 4 \\times 6 + 3 = ${g(6)}$.`, hint: 'Commande $6$ menus sur la borne : d’abord $\\times 4$, puis $+ 3$.' } },
+    { short: 'tableau et courbe', title: 'Lire une fonction dans un tableau ou sur une courbe',
+      learnt: ['Un tableau de valeurs donne des points ; les points dessinent la courbe.', 'L’image se lit en montant jusqu’à la courbe ; les antécédents en suivant une ligne de niveau.', 'Un nombre peut avoir *plusieurs* antécédents.'] },
+    { short: 'antécédent par le calcul', title: 'Trouver un antécédent par le calcul',
+      learnt: ['Chercher l’antécédent de $31$ par $g$, c’est résoudre $4x + 3 = 31$.', 'On défait d’abord la *dernière* opération, puis on vérifie.'] },
+  ],
+  plan: [{ n: 'Échauffement', stop: 'pre', k: 'pre' }, { n: 'La borne de commande', stop: 'L0', k: 'les', i: 0 }, { n: 'La batterie', stop: 'L1', k: 'les', i: 1 },
+    { n: 'Le ticket à l’envers', stop: 'L2', k: 'les', i: 2 }, { n: 'L’accueil', stop: 'end', k: 'end' }],
+  mapBack: '<rect x="20" y="96" width="680" height="12" rx="6" fill="#19a3a8" opacity=".5"/><rect x="20" y="190" width="680" height="12" rx="6" fill="#19a3a8" opacity=".5"/>',
+  vlb: {
+    tiles: [{ n: 'Image, antécédent', rule: '$g(3) = 15$ : image $15$, antécédent $3$', trap: '$g(3)$ n’est pas $g \\times 3$.' },
+      { n: 'Tableau, courbe', rule: 'image : je monte à la courbe ; antécédents : je suis la ligne', trap: 'un seul antécédent donné quand il y en a deux.' },
+      { n: 'Par le calcul', rule: 'antécédent de $31$ : résoudre $4x + 3 = 31$', trap: 'défaire dans le mauvais ordre.' }],
+    quiz: [{ t: 'Si $f(2) = 9$, alors…', a: ['9\\text{ est l’image de }2', '2\\text{ est l’image de }9', '9\\text{ est un antécédent de }2'], ok: 0, no: 'Ce que la fonction donne, c’est l’image.' },
+      { t: 'L’antécédent de $11$ par $x \\mapsto 2x + 1$ est…', a: ['5', '23', '6'], ok: 0, no: 'Résous $2x + 1 = 11$ : défais le $+ 1$ d’abord.' }],
+  },
+  figs: {},
+};
+
+const SHOP = ['#e0524f', '#3b6fd4', '#2fae6b', '#f2b84b', '#8a5cd6'];
+CH.build = () => {
+  const L = -2000, Wd = WORLD_END + 4000;
+  let s = `<rect x="${L}" y="0" width="${Wd}" height="768" style="fill:var(--wall)"/><rect x="${L}" y="138" width="${Wd}" height="30" style="fill:var(--win)"/>`;
+  for (let x = L + 100; x < L + Wd; x += 130) s += `<path d="M${x} 138v30" style="stroke:var(--wall2)" stroke-width="6"/>`;      // the glass roof
+  for (let x = -1800, i = 0; x < WORLD_END + 1800; x += 520, i++) {
+    s += `<rect x="${x + 432}" y="168" width="24" height="472" style="fill:var(--wall2)"/>`;                                      // a pillar
+    RY.forEach((y, f) => {                                                                                                      // a shop front on each floor
+      const c = SHOP[(i + f * 2) % SHOP.length];
+      s += `<rect x="${x}" y="${y - 104}" width="340" height="100" rx="6" style="fill:var(--win)" stroke="#16203d" stroke-width="4"/><rect x="${x}" y="${y - 104}" width="340" height="24" rx="6" fill="${c}" stroke="#16203d" stroke-width="4"/>
+        <rect x="${x + 262}" y="${y - 70}" width="58" height="66" style="fill:var(--wall)" stroke="#16203d" stroke-width="3"/><rect x="${x + 24}" y="${y - 62}" width="${70 + (i % 3) * 30}" height="40" rx="6" fill="${c}" opacity=".35"/>`;
+    });
+    if (i % 2) [0, 1].forEach((f) => { s += `<path d="M${x + 350} ${RY[f]}L${x + 424} ${RY[f + 1]}" style="stroke:var(--rail)" stroke-width="12" stroke-linecap="round"/><path d="M${x + 350} ${RY[f] - 30}L${x + 424} ${RY[f + 1] - 30}" stroke="#16203d" stroke-width="4" stroke-linecap="round"/>`; });
+  }
+  RY.forEach((y) => { s += `<rect x="${L}" y="${y}" width="${Wd}" height="10" rx="3" style="fill:var(--rail)"/><rect x="${L}" y="${y + 10}" width="${Wd}" height="5" style="fill:var(--wall2)"/>`; });
+  s += `<rect x="${L}" y="640" width="${Wd}" height="128" style="fill:var(--floor)"/>`;
+  for (let x = L; x < L + Wd; x += 120) s += `<path d="M${x} 640v128" style="stroke:var(--wall2)" stroke-width="3" opacity=".6"/>`;
+  // landmarks on the wall
+  const board = (x, c, label) => { s += `<g transform="translate(${x} 250)"><rect x="-70" y="-46" width="140" height="92" rx="10" fill="#fff" stroke="#16203d" stroke-width="4"/><rect x="-70" y="-46" width="140" height="22" rx="8" fill="${c}"/></g>`; thing(x, 258, label, 'cap'); };
+  board(3950, '#19b6c9', '🔬 Mon labo'); board(6250, '#2fae6b', '📘 Fiche de révision'); board(8150, '#e0524f', '📄 Défi brevet'); board(STOPS.end + 1080, '#f2b84b', 'ℹ️ L’accueil');
+  // the prerequisite road: a portal on each rail, at three fixed places
+  PRE.forEach((q, i) => {
+    const X = 1200 + i * 1100;
+    RY.forEach((y) => { s += `<path data-fixed="portal" d="M${X - 54} ${y}v-104h108v104" fill="none" stroke="#8d6a22" stroke-width="9" stroke-linejoin="round"/>`; });
+    addStretch({ kind: 'pre', cap: `Échauffement ${i + 1} / ${PRE.length} — prends l’étage de la bonne réponse`, at0: X - 900, end: X + 130, q, X });
+  });
+  // the game between the steps: two banks of small machines, then a door that wants a number
+  VOL.forEach((v, i) => {
+    const bx = [v.at0 + 700, v.at0 + 1200], door = v.at0 + 1600;
+    s += `<path data-fixed="door" d="M${door} 640V230h60v410" fill="#8d6a22" stroke="#16203d" stroke-width="4" opacity=".9"/>`;
+    addStretch({ kind: 'vol', cap: `Les portiques ${i + 1} / ${VOL.length} — choisis ton étage à chaque rangée`, at0: v.at0, end: door + 110, bx, door, v,
+      q: { t: `Entre avec $${v.start}$, sors avec $${v.target}$`, a: ['0'], ok: 0, chest: v.start } });
+  });
+  s += `<g id="zeroG"><g id="zeroB"><use href="#zero" x="-33" y="-96" width="58" height="80"/><text id="chestW" x="-4" y="-36" text-anchor="middle" font-size="13" font-weight="900" fill="#6ff0ff">x</text>
+    <path d="M-36 -12h64" stroke="#16203d" stroke-width="8" stroke-linecap="round"/><path d="M28 -12L38 -78h-16" fill="none" stroke="#16203d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-32" cy="-7" r="8" fill="#19a3a8" stroke="#16203d" stroke-width="3"/><circle cx="32" cy="-7" r="8" fill="#19a3a8" stroke="#16203d" stroke-width="3"/></g></g>`;
+  $('cam').innerHTML = s;
+  G.s = 120; chest('x');
+  addStop(STOPS.pre, 'pre', (done) => preResult(done));
+  lessonStop(STOPS.L0, 0, runL1); lessonStop(STOPS.L1, 1, runL2); lessonStop(STOPS.L2, 2, runL3);
+  addStop(STOPS.end, 'end', (done) => versLeBrevet(() => { done(); finish(); }));
+};
+
+CH.showChoices = (st) => {
+  if (st.kind === 'pre') {
+    st.els = st.order.map((a, i) => thing(st.X, RY[i] - 78, tex(st.q.a[a]), 'choice box'));
+    if (st === G.stretches[0]) say('Une question est affichée. Ses trois réponses t’attendent plus loin, *une par étage* : monte ou descends avant d’y arriver.');
+    return;
+  }
+  st.perm = st.v.banks.map(() => shuffle([0, 1, 2])); st.val = st.v.start; st.took = [];
+  st.els = []; st.grid = st.v.banks.map((b, k) => st.perm[k].map((o, r) => { const e = thing(st.bx[k], RY[r] - 50, tex(b[o].t), 'choice box gearbox'); st.els.push(e); return e; }));
+  st.extra = [thing(st.door + 30, 204, `sortie : ${tex(String(st.v.target))}`, 'choice box lock')];
+  if (st.v === VOL[0]) say(`Mon écran affiche $${st.v.start}$. Chaque portique *change mon nombre* quand je le traverse. Il faut sortir avec $${st.v.target}$ : choisis bien ton étage, deux fois.`);
+};
+const railNow = () => RY.reduce((b, y, i) => (Math.abs(y - Zc.y) < Math.abs(RY[b] - Zc.y) ? i : b), 0);
+function autoRail() {
+  const st = G.live; if (!st || st.answered) return Zc.rail;
+  if (st.kind === 'pre') return rightSlot(st);
+  const k = st.bx.findIndex((x) => x > G.s - 10); return k < 0 ? Zc.rail : st.perm[k].indexOf(st.v.path[k]);
+}
+
+CH.frame = (dt) => {
+  if (G.mode === 'move' && !G.over) {
+    if (tap('up')) { Zc.rail = Math.min(2, Zc.rail + 1); SFX.step(); } if (tap('down')) { Zc.rail = Math.max(0, Zc.rail - 1); SFX.step(); }
+    if (G.auto) Zc.rail = autoRail();
+    if (G.keys.right || G.auto) {
+      const s0 = G.s; advance(340 * dt);
+      const st = G.live;
+      if (st && !st.answered) {
+        if (st.kind === 'pre') { if (s0 < st.X && G.s >= st.X) answer(st, railNow()); }
+        else {
+          st.bx.forEach((x, k) => { if (s0 < x && G.s >= x) { const r = railNow(), o = st.v.banks[k][st.perm[k][r]]; st.took.push(st.perm[k][r]); st.val = o.f(st.val); chest(st.val); SFX.tick(); st.grid[k][r].classList.add('good'); } });
+          if (s0 < st.door && G.s >= st.door) {
+            const ok = st.val === st.v.target, p = st.v.path;
+            st.q.yes = `$${st.v.start}$ est devenu $${st.v.target}$ : la porte s’ouvre.`;
+            st.q.no = `Tu sors avec $${st.val}$, pas $${st.v.target}$. Le bon chemin : $${st.v.banks[0][p[0]].t}$ puis $${st.v.banks[1][p[1]].t}$.`;
+            if (!ok) p.forEach((o, k) => st.grid[k][st.perm[k].indexOf(o)].classList.add('right'));
+            answer(st, null, ok);
+          }
+        }
+      }
+    }
+    if (!G.live) chest('x');
+  } else if ($('mach').classList.contains('on')) Zc.rail = 0;
+  Zc.y += (RY[Zc.rail] - Zc.y) * Math.min(1, 10 * dt);
+  const off = (G.W - 1366) / 2 + (G.mode === 'busy' ? 170 : 300);
+  C.x += (G.s - off - C.x) * Math.min(1, 5 * dt);
+  cam(C.x, 0);
+  $('zeroG').setAttribute('transform', `translate(${G.s.toFixed(1)} ${Zc.y.toFixed(1)})`);
+};
+
+/* —— LESSON 1 — « La borne de commande » g : x ↦ 4x + 3 (4 € a menu, 3 € of delivery) —— */
+function line(x, mid, out, door) {     // the machine's row: the entry, two modules, each with the bulb that shows what it outputs
+  return `<div class="bulb box" id="bIn" style="left:330px;top:${door ? 404 : 250}px">${x}</div>
+    <div class="pipe" style="left:420px;top:${door ? 432 : 278}px;width:60px"></div>
+    <div class="mod" style="left:484px;top:${door ? 380 : 226}px">${tex('\\times 4')}<small>4 € par menu</small></div>
+    <div class="pipe" style="left:638px;top:${door ? 432 : 278}px;width:34px"></div>
+    <div class="bulb box" id="bMid" style="left:676px;top:${door ? 404 : 250}px">${mid}</div>
+    <div class="pipe" style="left:766px;top:${door ? 432 : 278}px;width:34px"></div>
+    <div class="mod" style="left:804px;top:${door ? 380 : 226}px">${tex('+ 3')}<small>3 € de livraison</small></div>
+    <div class="pipe" style="left:958px;top:${door ? 432 : 278}px;width:34px"></div>
+    <div class="bulb box" id="bOut" style="left:996px;top:${door ? 404 : 250}px">${out}</div>`;
+}
+function runL1(done) {
+  const tries = [3, 5, 2]; let lv = 0, t1 = 0; const log = [];
+  const carnet = () => `<div class="plate act panel" style="left:330px;top:172px;width:${log.length ? 150 + log.length * 74 : 430}px"><h4>L’historique de la borne</h4>
+    ${log.length ? `<table class="carnet box"><tr><th>${tex('x')}</th>${log.map((r) => `<td>${tex(num(r[0]))}</td>`).join('')}</tr><tr><th>${tex('g(x)')}</th>${log.map((r) => `<td>${tex(num(r[1]))}</td>`).join('')}</tr></table>` : '<span style="font-size:15px">Chaque passage s’y inscrit : ce qui entre, ce qui sort.</span>'}</div>`;
+  const run = async (x) => {     // the number goes through: each module shows what it outputs
+    $('bIn').innerHTML = tex(num(x)); $('bMid').textContent = '…'; $('bOut').textContent = '…';
+    await wait(420); $('bMid').innerHTML = tex(num(4 * x)); $('bMid').classList.add('lit'); SFX.tick();
+    await wait(520); $('bOut').innerHTML = tex(num(g(x))); $('bOut').classList.add('lit'); SFX.tick(); chest(g(x));
+    log.push([x, g(x)]); if (log.length > 6) log.shift();
+    sign('La borne a calculé', tex(`g(${num(x)}) = 4 \\times ${x < 0 ? `(${num(x)})` : num(x)} + 3 = ${num(g(x))}`)); await wait(350);
+  };
+  const level1 = () => {
+    const x = tries[t1 % tries.length], S = { sel: null, busy: false, over: false };
+    const doors = shuffle([[g(x), null], [4 * (x + 3), 'La borne multiplie *d’abord* par $4$, puis ajoute $3$ — pas l’inverse.'], [40 + x, `$4x$ veut dire $4 \\times x$, pas le chiffre $4$ suivi de $${x}$.`]]);
+    machOn(carnet() + line(tex(num(x)), '?', '?', true)
+      + doors.map((d, i) => `<div class="door act box" data-v="${d[0]}" style="left:1110px;top:${290 + i * 104}px">${tex(num(d[0]))}</div>`).join('')
+      + `<button class="btn act" id="goL" style="left:484px;top:560px" disabled>Valider la commande ▸</button>`);
+    sign('La borne de commande', tex('g : x \\mapsto 4x + 3')); chest(x);
+    say(`La borne de commande : tu prends $${x}$ menus. Elle compte $4$ € par menu, puis ajoute $3$ € de livraison. *Quel ticket va sortir ?* Choisis-le, puis valide.`);
+    const pick = (el) => { if (S.busy || S.over) return; document.querySelectorAll('.door').forEach((d) => d.classList.toggle('sel', d === el)); S.sel = +el.dataset.v; $('goL').disabled = false; SFX.step(); };
+    const go = async () => {
+      if (S.busy || S.over || S.sel == null) return; S.busy = true; await run(x);
+      const right = document.querySelector(`.door[data-v="${g(x)}"]`); right.classList.add('open');
+      if (S.sel === g(x)) { S.over = true; key(); say(`Oui : $g(${x}) = ${g(x)}$. On dit que $${g(x)}$ est *l’image* de $${x}$ par $g$.`, 'happy'); await wait(2400); next(); }
+      else { document.querySelector('.door.sel').classList.add('shut'); miss(doors.find((d) => d[0] === S.sel)[1] + ` C’est le ticket de $${g(x)}$ € qui sort.`); S.over = true; t1++; await wait(3200); machOff(); await wait(560); level1(); }
+    };
+    document.querySelectorAll('.door').forEach((d) => (d.onclick = () => pick(d))); $('goL').onclick = go;
+    G.demo = async () => { pick(document.querySelector(`.door[data-v="${g(x)}"]`)); await wait(500); go(); await until(() => S.over, 6000); await wait(3200); };
+  };
+  const level2 = () => {
+    const target = g(7), S = { x: 0, busy: false, over: false };
+    machOn(carnet() + line('', '?', '?', true)
+      + `<div class="plate act panel" style="left:306px;top:486px;width:150px;text-align:center"><h4>${tex('x')}, ce qui entre</h4><button class="btn quiet" id="xm">−</button> <button class="btn quiet" id="xp">+</button></div>
+        <div class="door act box" id="dT" style="left:1110px;top:392px">${tex(String(target))}</div>
+        <button class="btn act" id="goL" style="left:484px;top:560px">Valider la commande ▸</button>`);
+    const draw = () => { $('bIn').innerHTML = tex(num(S.x)); $('bMid').textContent = '?'; $('bOut').textContent = '?'; $('bMid').classList.remove('lit'); $('bOut').classList.remove('lit'); chest(S.x); sign('Une commande à honorer', tex(`g(x) = ${target} \\qquad x = \\;?`)); };
+    const turn = (k) => { if (S.busy || S.over) return; S.x = clamp(S.x + k, -3, 12); SFX.tick(); draw(); };
+    const go = async () => {
+      if (S.busy || S.over) return; S.busy = true; const x = S.x; await run(x);
+      const c = document.querySelector('#mach .plate'); c.outerHTML = carnet();
+      if (g(x) === target) { S.over = true; $('dT').classList.add('open'); key(); say(`Le ticket affiche $${target}$ € : il fallait commander $${x}$ menus. On dit que $${x}$ est *un antécédent* de $${target}$ par $g$.`, 'happy'); await wait(2600); next(); }
+      else { $('dT').classList.remove('shut'); void $('dT').offsetWidth; $('dT').classList.add('shut'); miss(`Avec $${num(x)}$ menus, la borne affiche $${num(g(x))}$ €, pas $${target}$ €. Sers-toi de l’historique : faut-il entrer un nombre plus ${g(x) < target ? 'grand' : 'petit'} ?`); S.busy = false; }
+    };
+    $('xp').onclick = () => turn(1); $('xm').onclick = () => turn(-1); $('goL').onclick = go;
+    G.onKey = (k) => { if (k === 'up') turn(1); if (k === 'down') turn(-1); };
+    draw(); say(`Cette fois tu connais le *prix* : tu as exactement $${target}$ € sur ta carte. Combien de menus peux-tu commander ? Règle le nombre, et valide. L’historique garde tes essais.`);
+    G.demo = async () => { while (S.x < 7) { turn(1); await wait(160); } go(); await until(() => S.over, 6000); await wait(3400); };
+  };
+  const level3 = () => {
+    const x = 7, S = { n: 0, over: false }, words = shuffle([['l’image', 'img'], ['un antécédent', 'ant']]);
+    machOn(carnet() + `<div class="plate act panel" style="left:330px;top:300px;width:900px;font-size:24px;line-height:2.4">
+        <h4>Dis-le avec les mots des fonctions</h4>
+        ${tex(String(g(x)))} est <span class="gap box" data-drop="img"></span> de ${tex(String(x))} par ${tex('g')}.<br>
+        ${tex(String(x))} est <span class="gap box" data-drop="ant"></span> de ${tex(String(g(x)))} par ${tex('g')}.
+        <div id="tray" style="margin-top:6px">${words.map((w) => `<span class="word" data-w="${w[1]}" style="margin-right:16px">${w[0]}</span>`).join('')}</div></div>`);
+    sign('Ce que la borne vient de calculer', tex(`g(${x}) = ${g(x)}`)); chest(g(x));
+    say('Deux mots à ranger. Souviens-toi : *l’image* est ce que la borne affiche, *l’antécédent* ce que tu lui as donné.');
+    const put = (w, gap) => {
+      if (S.over || !gap || gap.classList.contains('full')) return;
+      if (gap.dataset.drop !== w.dataset.w) return miss(w.dataset.w === 'img' ? `L’image, c’est ce qui *sort* : ici $${g(x)}$.` : `L’antécédent, c’est ce qui *entre* : ici $${x}$.`);
+      gap.textContent = w.textContent; gap.classList.add('full'); w.remove(); SFX.good(); S.n++;
+      if (S.n === 2) { S.over = true; key(); say('Voilà. Une fonction, c’est comme cette borne : à chaque nombre qui entre, *un seul* nombre sort.', 'happy'); setTimeout(done, 2600); }
+    };
+    document.querySelectorAll('.word').forEach((w) => drag(w, (n, tg) => put(n, tg?.closest?.('.gap'))));
+    G.demo = async () => { for (const w of [...document.querySelectorAll('.word')]) { put(w, document.querySelector(`.gap[data-drop="${w.dataset.w}"]`)); await wait(600); } await wait(2800); };
+  };
+  const next = async () => { lv++; machOff(); await wait(560); (lv === 1 ? level2 : level3)(); };
+  level1();
+}
+
+/* —— LESSON 2 — « La batterie »: the phone's battery over a day out; read images, plant antecedents —— */
+const f2 = (x) => 5 * x * (8 - x);        // the battery, in %, x hours after he plugged the power bank
+function runL2(done) {
+  const ox = 400, oy = 610, ux = 76, uy = 44, S = { x: 0, seen: new Set([0]), phase: 'trace', ly: 0, flags: new Set(), over: false };
+  const PX = (x) => ox + x * ux, PY = (y) => oy - (y / 10) * uy, askX = 2, askY = f2(askX);
+  let grid = '';
+  for (let i = 0; i <= 8; i++) grid += `<path d="M${PX(i)} ${oy}V${PY(90)}" stroke="#c9d3ea" stroke-width="2"/><text x="${PX(i)}" y="${oy + 20}" text-anchor="middle">${i}</text>`;
+  for (let j = 0; j <= 9; j++) grid += `<path d="M${ox} ${PY(j * 10)}H${PX(8)}" stroke="#c9d3ea" stroke-width="2"/><text x="${ox - 12}" y="${PY(j * 10) + 5}" text-anchor="end">${j * 10}</text>`;
+  machOn(`<svg id="gsvg" class="act" width="1366" height="768" style="left:0;top:0"><rect x="${ox - 44}" y="${PY(90) - 16}" width="${8 * ux + 70}" height="${9 * uy + 46}" rx="14" fill="#fff" stroke="#3b6fd4" stroke-width="3"/>${grid}
+      <path d="M${ox} ${oy}H${PX(8) + 14}M${ox} ${oy}V${PY(90) - 8}" stroke="#16203d" stroke-width="3"/><text x="${PX(8) + 8}" y="${oy - 8}" text-anchor="end">heures</text><text x="${ox + 8}" y="${PY(90) - 2}">batterie (%)</text>
+      <path id="curve" fill="none" stroke="#3b6fd4" stroke-width="4" opacity="0" style="transition:opacity .8s"/><g id="pts"></g>
+      <path id="lv" stroke="#e0524f" stroke-width="3" stroke-dasharray="8 6" opacity="0" style="transition:opacity .5s"/><g id="flags"></g>
+      <g id="cur"><path d="M0 ${oy}V${PY(90)}" stroke="#f2b84b" stroke-width="4"/><circle cy="${oy}" r="9" fill="#f2b84b" stroke="#8d6a22" stroke-width="3"/></g></svg>
+    <div class="plate act panel" style="left:1060px;top:190px;width:250px"><h4>Le tableau de valeurs</h4><table class="carnet box" id="tab" style="font-size:16px"></table></div>
+    <div class="act" style="left:1060px;top:440px;width:250px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn quiet" id="cl">◀</button><button class="btn quiet" id="cr">▶</button><button class="btn quiet" id="lu">▲</button><button class="btn quiet" id="ld">▼</button>
+      <button class="btn quiet" id="plant" style="width:100%">Planter / enlever un drapeau</button><button class="btn" id="act" style="width:100%"></button></div>`);
+  let d = `M${PX(0)} ${PY(f2(0))}`; for (let x = 0.25; x <= 8; x += 0.25) d += `L${PX(x)} ${PY(f2(x))}`; $('curve').setAttribute('d', d);
+  const draw = () => {
+    $('cur').setAttribute('transform', `translate(${PX(S.x)} 0)`); $('cur').style.transition = 'transform .18s';
+    const xs = [...S.seen].sort((a, b) => a - b);
+    $('pts').innerHTML = xs.map((x) => `<circle cx="${PX(x)}" cy="${PY(f2(x))}" r="7" fill="#3b6fd4"/>`).join('');
+    const half = Math.ceil(xs.length / 2) || 1, part = (a) => `<tr><th>${tex('x')}</th>${a.map((x) => `<td>${tex(num(x))}</td>`).join('')}</tr><tr><th>${tex('f(x)')}</th>${a.map((x) => `<td>${tex(num(f2(x)))}</td>`).join('')}</tr>`;
+    $('tab').innerHTML = xs.length > 5 ? part(xs.slice(0, 5)) + part(xs.slice(5)) : part(xs);
+    $('lv').setAttribute('d', `M${ox} ${PY(S.ly)}H${PX(8)}`);
+    $('flags').innerHTML = [...S.flags].map((x) => `<path d="M${PX(x)} ${oy}v-40l22 9-22 9" fill="#e0524f" stroke="#16203d" stroke-width="2"/>`).join('');
+    $('act').textContent = S.phase === 'trace' ? `Encore ${9 - S.seen.size} heure${9 - S.seen.size > 1 ? 's' : ''} à visiter` : S.phase === 'img' ? 'Valider le niveau ▸' : 'Valider mes drapeaux ▸';
+    $('act').disabled = S.phase === 'trace'; $('lu').style.visibility = $('ld').style.visibility = S.phase === 'img' ? '' : 'hidden'; $('plant').style.visibility = S.phase === 'ant' ? '' : 'hidden';
+    const cap = S.phase === 'trace' ? 'La batterie de ton téléphone au fil des heures' : S.phase === 'img' ? `Quelle est la batterie à ${askX} h ?` : `À quelles heures la batterie est-elle à ${askY} % ?`;
+    sign(cap, tex(S.phase === 'trace' ? `f(x) = 5x(8 - x) \\qquad f(${S.x}) = ${num(f2(S.x))}` : S.phase === 'img' ? `f(${askX}) = \\;?` : `f(x) = ${askY} \\qquad x = \\;?`));
+    chest(S.phase === 'ant' ? S.x : numT(f2(S.x)));
+  };
+  const moveX = (k) => {
+    if (S.over || S.phase === 'img') return; S.x = clamp(S.x + k, 0, 8); SFX.tick();
+    if (S.phase === 'trace' && !S.seen.has(S.x)) { S.seen.add(S.x); if (S.seen.size === 9) { $('curve').style.opacity = 1; S.phase = 'img'; S.x = askX; S.ly = 0; $('lv').style.opacity = 1; SFX.good();
+      say(`Neuf points : la courbe passe par eux. Maintenant lis-la : le curseur est sur $${askX}$ h. *Monte la ligne rouge* (▲ ou ↑) jusqu’au point de la courbe, puis valide.`); } }
+    draw();
+  };
+  const moveY = (k) => { if (S.over || S.phase !== 'img') return; S.ly = clamp(S.ly + k * 5, 0, 90); SFX.tick(); draw(); };
+  const act = () => {
+    if (S.over) return;
+    if (S.phase === 'img') {
+      if (S.ly !== askY) return miss(`À $${askX}$ h, le point de la courbe n’est pas à la hauteur $${num(S.ly)}$. Monte *depuis* $${askX}$ jusqu’à la courbe, puis lis à gauche.`);
+      S.phase = 'ant'; SFX.good(); S.x = 0; draw();
+      return say(`$f(${askX}) = ${askY}$ : à $${askX}$ h, la batterie est à $${askY}\\,\\%$. La ligne reste à $${askY}$. *À quelles heures* la courbe la touche-t-elle ? Va à chaque heure (◀ ▶), plante un drapeau (↑), puis valide.`);
+    }
+  };
+  const plant = () => { if (S.phase !== 'ant' || S.over) return; S.flags.has(S.x) ? S.flags.delete(S.x) : S.flags.add(S.x); SFX.step(); draw(); };
+  const valid = () => {
+    if (S.phase !== 'ant' || S.over) return;
+    const good = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((x) => f2(x) === askY), mine = [...S.flags], bad = mine.filter((x) => !good.includes(x));
+    if (bad.length) { bad.forEach((x) => S.flags.delete(x)); draw(); return miss(`À $${bad[0]}$ h, la batterie est à $${num(f2(bad[0]))}\\,\\%$, pas $${askY}\\,\\%$ : ce drapeau s’en va.`); }
+    if (mine.length < good.length) return miss(mine.length ? `Il y a *une autre heure* : la ligne rouge touche la courbe deux fois.` : 'Plante d’abord un drapeau là où la ligne rouge touche la courbe.');
+    S.over = true; key(); sign('Deux antécédents', tex(`f(${good[0]}) = ${askY} \\quad\\text{et}\\quad f(${good[1]}) = ${askY}`));
+    say(`$${askY}$ a *deux antécédents* : $${good[0]}$ et $${good[1]}$. La batterie est à $${askY}\\,\\%$ à $${good[0]}$ h, et de nouveau à $${good[1]}$ h.`, 'happy'); setTimeout(done, 3200);
+  };
+  $('cl').onclick = () => moveX(-1); $('cr').onclick = () => moveX(1); $('lu').onclick = () => moveY(1); $('ld').onclick = () => moveY(-1);
+  $('act').onclick = () => (S.phase === 'ant' ? valid() : act()); $('plant').onclick = plant;
+  G.onKey = (k) => { if (k === 'right') moveX(1); if (k === 'left') moveX(-1); if (k === 'up') (S.phase === 'ant' ? plant() : moveY(1)); if (k === 'down' && S.phase !== 'ant') moveY(-1); };
+  G.onEnter = () => (S.phase === 'ant' ? valid() : act());
+  draw(); say('Ton téléphone, une journée de sortie : il se recharge sur la batterie externe, puis elle est vide et il se décharge. *Avance dans la journée* (→ ou ▶) : à chaque heure, un point se pose et le tableau se remplit.');
+  G.demo = async () => {
+    while (S.phase === 'trace') { moveX(1); await wait(260); } await wait(900);
+    while (S.ly < askY) { moveY(1); await wait(110); } act(); await wait(900);
+    for (let x = 0; x <= 8; x++) { if (f2(S.x) === askY) { plant(); await wait(300); } moveX(1); await wait(160); }
+    valid(); await wait(3600);
+  };
+}
+
+/* —— LESSON 3 — « La marche arrière »: undo the last operation first, then check forward —— */
+function runL3(done) {
+  const target = g(7), S = { a: null, b: null, busy: false, over: false };
+  const OPS = { m3: ['- 3', (v) => v - 3], d4: ['\\div 4', (v) => v / 4], p3: ['+ 3', (v) => v + 3], t4: ['\\times 4', (v) => v * 4] };
+  machOn(line(tex('x'), tex('4x'), tex(String(target)), false)
+    + `<div class="bulb box" id="rOut" style="left:330px;top:446px">?</div><div class="pipe" style="left:420px;top:474px;width:60px;background:#e0763a"></div>
+      <div class="slot act box" id="sB" data-drop="b" style="left:484px;top:422px"></div><div class="pipe" style="left:638px;top:474px;width:34px;background:#e0763a"></div>
+      <div class="bulb box" id="rMid" style="left:676px;top:446px">?</div><div class="pipe" style="left:766px;top:474px;width:34px;background:#e0763a"></div>
+      <div class="slot act box" id="sA" data-drop="a" style="left:804px;top:422px"></div><div class="pipe" style="left:958px;top:474px;width:34px;background:#e0763a"></div>
+      <div class="bulb box lit" style="left:996px;top:446px">${tex(String(target))}</div>
+      <div class="act" style="left:1100px;top:262px;font-size:15px;font-weight:800;width:200px">▶ la borne, dans le bon sens</div>
+      <div class="act" style="left:1100px;top:458px;font-size:15px;font-weight:800;width:200px;color:#a8501f">◀ le chemin du retour : à toi de le monter</div>
+      <div class="act" id="tray3" style="left:330px;top:566px;display:flex;gap:14px;align-items:center">${shuffle(Object.keys(OPS)).map((k) => `<span class="tok box" data-o="${k}">${tex(OPS[k][0])}</span>`).join('')}
+        <button class="btn" id="goB" style="margin-left:30px" disabled>Remonter ▸</button></div>`);
+  sign('Combien de menus sur ce ticket ?', tex(`4x + 3 = ${target}`)); chest('x');
+  say(`Un ticket traîne sur la table : total $${target}$ €. Combien de menus ? Fais tourner la borne *à l’envers* : glisse sur le chemin du retour ce qui *défait* chaque étape.`);
+  const put = (tok, slot) => {
+    if (S.busy || S.over || !slot) return; const w = slot.dataset.drop; S[w] = tok.dataset.o; slot.innerHTML = tex(OPS[S[w]][0]); SFX.step();
+    $('goB').disabled = !(S.a && S.b);
+  };
+  const go = async () => {
+    if (S.busy || S.over || !S.a || !S.b) return; S.busy = true;
+    const m = OPS[S.a][1](target), r = OPS[S.b][1](m);
+    await wait(300); $('rMid').innerHTML = tex(num(m)); $('rMid').classList.add('lit'); SFX.tick(); await wait(500); $('rOut').innerHTML = tex(num(r)); $('rOut').classList.add('lit'); SFX.tick(); chest(numT(r));
+    await wait(600); say(`En remontant, tu trouves $${num(r)}$. Vérifions : on le redonne à la borne, dans le bon sens…`);
+    $('bIn').innerHTML = tex(num(r)); await wait(700); $('bMid').innerHTML = tex(num(4 * r)); $('bMid').classList.add('lit'); SFX.tick(); await wait(600);
+    $('bOut').innerHTML = tex(num(g(r))); $('bOut').classList.add('lit'); SFX.tick(); await wait(500);
+    if (g(r) === target) {
+      S.over = true; key(); sign('L’équation, défaite pas à pas', tex(`4x + 3 = ${target} \\qquad 4x = ${target - 3} \\qquad x = ${r}`));
+      say(`$g(${r}) = ${target}$ : c’est vérifié : $${r}$ menus. Tu as défait d’abord le $+3$ (la *dernière* étape), puis le $\\times 4$.`, 'happy'); setTimeout(done, 3400);
+    } else {
+      miss(`Avec $${num(r)}$, la borne affiche $${num(g(r))}$ €, pas $${target}$ €. On défait d’abord la *dernière* opération : celle qui est juste avant la sortie.`);
+      await wait(1600); S.a = S.b = null; ['sA', 'sB'].forEach((i) => ($(i).innerHTML = '')); ['rMid', 'rOut'].forEach((i) => { $(i).textContent = '?'; $(i).classList.remove('lit'); });
+      $('bIn').innerHTML = tex('x'); $('bMid').innerHTML = tex('4x'); $('bOut').innerHTML = tex(String(target)); $('goB').disabled = true; S.busy = false;
+    }
+  };
+  document.querySelectorAll('.tok').forEach((t) => drag(t, (n, tg) => put(n, tg?.closest?.('.slot')))); $('goB').onclick = go;
+  G.demo = async () => { put(document.querySelector('.tok[data-o="m3"]'), $('sA')); await wait(500); put(document.querySelector('.tok[data-o="d4"]'), $('sB')); await wait(500); go(); await until(() => S.over, 9000); await wait(3800); };
+}
+
+/* —— « Mon labo » — his own machine x ↦ ax + b —— */
+CH.lab = (close) => {
+  const S = { a: 2, b: 1, x: 3 };
+  const row = (k, lab) => `<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:150px">${lab}</span><button class="btn quiet" data-k="${k}" data-d="-1">−</button><b id="v${k}" style="width:34px;text-align:center;font-size:20px"></b><button class="btn quiet" data-k="${k}" data-d="1">+</button></div>`;
+  machOn(`<div class="plate act panel" style="left:300px;top:176px;width:1000px"><h4>Mon labo — ma machine</h4>
+    <div style="display:flex;gap:30px"><div>${row('a', 'je multiplie par')}${row('b', 'puis j’ajoute')}${row('x', 'le nombre qui entre')}<button class="btn" id="labQ" style="margin-top:16px">Quitter le labo</button></div>
+    <div style="flex:1"><div id="labL" style="position:relative;height:150px"></div><table class="carnet box" id="labT" style="margin-top:20px"></table></div></div></div>`);
+  const draw = () => {
+    const f = (x) => S.a * x + S.b; ['a', 'b', 'x'].forEach((k) => ($('v' + k).textContent = S[k]));
+    const sg = S.b < 0 ? `- ${-S.b}` : `+ ${S.b}`;
+    $('labL').innerHTML = `<div class="bulb box" style="position:absolute;left:0;top:30px">${tex(num(S.x))}</div><div class="mod" style="position:absolute;left:110px;top:8px">${tex(`\\times ${S.a < 0 ? `(${S.a})` : S.a}`)}</div>
+      <div class="bulb box lit" style="position:absolute;left:284px;top:30px">${tex(num(S.a * S.x))}</div><div class="mod" style="position:absolute;left:394px;top:8px">${tex(sg)}</div><div class="bulb box lit" style="position:absolute;left:568px;top:30px">${tex(num(f(S.x)))}</div>`;
+    const xs = [-2, -1, 0, 1, 2, 3, 4];
+    $('labT').innerHTML = `<tr><th>${tex('x')}</th>${xs.map((x) => `<td>${tex(num(x))}</td>`).join('')}</tr><tr><th>${tex('f(x)')}</th>${xs.map((x) => `<td>${tex(num(f(x)))}</td>`).join('')}</tr>`;
+    sign('Mon labo — ma machine', tex(`f : x \\mapsto ${S.a}x ${sg} \\qquad f(${num(S.x)}) = ${num(f(S.x))}`)); chest(f(S.x));
+  };
+  document.querySelectorAll('#mach [data-k]').forEach((b) => (b.onclick = () => { const k = b.dataset.k; S[k] = clamp(S[k] + +b.dataset.d, -9, 9); SFX.tick(); draw(); }));
+  $('labQ').onclick = close; draw();
+  say('Ta machine à toi : choisis par quoi elle multiplie, ce qu’elle ajoute, et ce que tu y fais entrer. Rien n’est noté.');
+  G.demo = async () => { for (const [k, dd] of [['a', 1], ['b', -1], ['b', -1], ['x', 1]]) { document.querySelector(`#mach [data-k="${k}"][data-d="${dd}"]`).click(); await wait(500); } await wait(600); close(); };
+};
+
+/* —— the pictures of « Comment ça marche » —— */
+const zf = (x, y, s = 1) => `<use href="#zero" x="${x}" y="${y}" width="${40 * s}" height="${55 * s}"/>`;
+const lbl = (x, y, t, c = '#16203d', sz = 14) => `<text x="${x}" y="${y}" font-size="${sz}" font-weight="800" fill="${c}">${t}</text>`;
+const boxS = (x, y, w, h, c = '#fff', st = '#3b6fd4') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" stroke="${st}" stroke-width="3"/>`;
+const hall = (h) => `<rect width="720" height="${h}" fill="#f4f1ea"/><rect y="${h - 26}" width="720" height="26" fill="#bdb5a4"/><rect y="10" width="720" height="12" fill="#cdeaf8"/>`;
+const rails = (ys) => ys.map((y) => `<rect x="0" y="${y}" width="720" height="5" fill="#5b6577"/>`).join('');
+const cart = (x, y, n) => `${zf(x, y - 62)}<rect x="${x - 4}" y="${y - 12}" width="48" height="12" fill="#19a3a8" stroke="#16203d" stroke-width="2"/><text x="${x + 20}" y="${y - 22}" text-anchor="middle" font-size="12" font-weight="900" fill="#6ff0ff">${n}</text>`;
+const modS = (x, y, t) => `<rect x="${x}" y="${y}" width="80" height="54" rx="10" fill="#3b6fd4"/>${lbl(x + 18, y + 33, t, '#fff', 18)}`;
+const bulbS = (x, y, t) => `<rect x="${x}" y="${y}" width="48" height="36" rx="8" fill="#0d2233"/>${lbl(x + 10, y + 24, t, '#6ff0ff', 16)}`;
+CH.figs = {
+  road: { t: 'The one image: a shopping mall with three floors, from the first second to the last', h: 260, svg: hall(260) + rails([228, 170, 112]) + `
+    ${[80, 280, 480, 640].map((x) => `<path d="M${x} 96v-24q0-24 24-24t24 24v24z" fill="#bfe6f7" stroke="#16203d" stroke-width="3"/>`).join('')}
+    ${cart(40, 228, 'x')}<path d="M100 250H700" stroke="#8d6a22" stroke-width="4" stroke-dasharray="3 10"/>
+    ${[[170, 'portails'], [290, 'L1'], [390, 'aiguillage'], [490, 'L2'], [580, 'L3'], [670, '★']].map(([x, t], i) => `<circle cx="${x}" cy="250" r="${i % 2 ? 12 : 7}" fill="${i % 2 ? '#f2b84b' : '#fff'}" stroke="#8d6a22" stroke-width="3"/>${lbl(x - 20, 212, t, '#16203d', 12)}`).join('')}`,
+    notes: [[60, 150, 'Zéro on his scooter is the only thing that moves: → rolls, ↑ ↓ change floor. The number on his chest is the number in play — it changes when he passes through a gate.'],
+      [290, 250, 'The whole chapter is one mall. Each lesson is a stand at a fixed place; the next one appears only after a stretch of floor.'],
+      [640, 70, 'Stars per lesson, three keys per lesson, gems on the way. « Carte » shows the mall as a line of stops; the welcome desk at the end is « Vers le brevet ».']] },
+  roads: { t: 'Left: the prerequisite road — a portal per floor. Right: the game between the steps — the gates', h: 250, svg: hall(250) + rails([220, 150, 80]) + `<path d="M360 0v250" stroke="#fff" stroke-width="4"/>
+    ${[220, 150, 80].map((y, i) => `<path d="M230 ${y}v-50h50v50" fill="none" stroke="#8d6a22" stroke-width="5"/>${boxS(236, y - 44, 38, 24, '#fff', '#f2b84b')}${lbl(244, y - 27, ['7', '22', '4'][i], '#16203d', 13)}`).join('')}
+    ${cart(60, 150, '5')}
+    ${[[450, 220, '× 3'], [450, 150, '+ 3'], [450, 80, '× 2'], [560, 220, '+ 1'], [560, 150, '− 1'], [560, 80, '× 2']].map(([x, y, t]) => `${boxS(x, y - 34, 56, 28, '#eef3ff')}${lbl(x + 12, y - 14, t, '#16203d', 13)}`).join('')}
+    <rect x="660" y="40" width="26" height="184" fill="#8d6a22" stroke="#16203d" stroke-width="3"/>${boxS(632, 14, 82, 26, '#fff', '#16203d')}${lbl(640, 32, 'sortie : 7', '#16203d', 12)}${cart(380, 220, '2')}`,
+    notes: [[150, 60, 'The question is on the sign (« Pour $x = 5$, $2x - 3$ vaut… », his chest shows $5$). The three answers stand on three portals, one per floor, dealt anew each time. He answers by being on a rail when he gets there.'],
+      [505, 40, 'Between two lessons: he enters with a number and must leave with another. Each gate he rolls through really changes his chest number. Two rows, two choices of floor, at speed.'],
+      [690, 130, 'The door shows what it wants. A wrong number: the right path lights up, it is counted, the road goes on — he never rolls back.']] },
+  m1: { t: 'Lesson 1 — « La borne de commande »', h: 230, svg: `<rect width="720" height="230" fill="#f6e3bd"/>${bulbS(40, 100, '3')}${modS(120, 90, '× 4')}${bulbS(230, 100, '12')}${modS(310, 90, '+ 3')}${bulbS(420, 100, '15')}
+    <path d="M90 118h28M202 118h26M280 118h28M392 118h26" stroke="#19a3a8" stroke-width="6"/>
+    ${[[30, '43'], [92, '15'], [154, '24']].map(([y, t]) => `<rect x="540" y="${y}" width="120" height="50" rx="8" fill="${t === '15' ? '#2fae6b' : '#8d6a22'}"/>${lbl(584, y + 32, t, '#fff', 20)}`).join('')}
+    ${boxS(40, 14, 220, 50)}${lbl(52, 34, 'x', '#16203d', 13)}${lbl(52, 54, 'g(x)', '#16203d', 13)}${lbl(110, 34, '3    5    4')}${lbl(110, 54, '15  23  19')}`,
+    notes: [[160, 76, 'Two modules in a row, and after each one a screen that shows what comes out: no hidden step. The sign writes $g(3) = 4 \\times 3 + 3 = 15$ once the number has gone through.'],
+      [600, 18, 'Level 1: he chooses the door BEFORE the run. $43$ and $24$ are the two known mistakes; his door stays shut while the right one opens. Level 2: one door ($31$), and the dial of $x$ — he looks for the antecedent. Level 3: the words « image » and « antécédent » to pin on the equality.'],
+      [150, 40, 'The kiosk\'s history keeps every order — a table of values that builds itself, ready for lesson 2.']] },
+  m2: { t: 'Lesson 2 — « La batterie »', h: 240, svg: `<rect width="720" height="240" fill="#f6e3bd"/>${boxS(30, 14, 440, 212)}
+    ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<path d="M${60 + i * 48} 200V30" stroke="#c9d3ea"/>`).join('')}<path d="M60 200h400M60 200V26" stroke="#16203d" stroke-width="3"/>
+    <path d="M60 200Q252 -110 444 200" fill="none" stroke="#3b6fd4" stroke-width="4"/><path d="M60 84h390" stroke="#e0524f" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="M156 200V40" stroke="#f2b84b" stroke-width="4"/><path d="M156 200v-30l16 7-16 7M348 200v-30l16 7-16 7" fill="#e0524f" stroke="#16203d" stroke-width="2"/>
+    ${boxS(500, 30, 200, 70)}${lbl(512, 56, 'x     0   1    2   3')}${lbl(512, 84, 'f(x)  0  3,5  6  7,5')}`,
+    notes: [[156, 120, 'He walks the yellow cursor through the hours. At each hour the battery level is computed, a point drops and the table fills. Nine points: the curve appears.'],
+      [300, 84, 'To read an image he raises the red level line up to the curve at $2$ h. Then the line stays at $60\\,\\%$…'],
+      [348, 190, '…and he plants a flag at EVERY hour where the line meets the curve. One flag only: « there is another hour ». Two antecedents, said with the units.']] },
+  m3: { t: 'Lesson 3 — « Le ticket à l’envers »', h: 230, svg: `<rect width="720" height="230" fill="#f6e3bd"/>${bulbS(60, 40, 'x')}${modS(150, 30, '× 4')}${bulbS(270, 40, '4x')}${modS(360, 30, '+ 3')}${bulbS(480, 40, '31')}
+    ${bulbS(60, 130, '?')}<rect x="150" y="120" width="80" height="54" rx="10" fill="none" stroke="#3b6fd4" stroke-width="3" stroke-dasharray="7 5"/>${bulbS(270, 130, '?')}<rect x="360" y="120" width="80" height="54" rx="10" fill="none" stroke="#3b6fd4" stroke-width="3" stroke-dasharray="7 5"/>${bulbS(480, 130, '31')}
+    ${[['− 3', 150], ['÷ 4', 250], ['+ 3', 350], ['× 4', 450]].map(([t, x]) => `<rect x="${x}" y="190" width="70" height="30" rx="8" fill="#e0763a"/>${lbl(x + 18, 211, t, '#fff')}`).join('')}
+    <path d="M478 148h-36M358 148h-38M268 148h-36M148 148h-38" stroke="#e0763a" stroke-width="6"/>`,
+    notes: [[400, 104, 'Under each module of the machine, an empty socket of the return pipe. He drags there what UNDOES the module: the last operation is undone first.'],
+      [84, 122, 'The result comes out on the left, and is at once sent FORWARD through the machine to check. Wrong order: $31 \\to 7{,}75 \\to 4{,}75$, and forward it gives $22$ — the door stays shut.'],
+      [500, 22, 'The sign carries the equation $4x + 3 = 31$, then its two steps once he has it.']] },
+  lab: { t: 'The lab, the written moment and the landmarks — all inside the mall', h: 220, svg: hall(220) + `
+    ${[[60, '#19b6c9', '🔬 Mon labo'], [190, '#2fae6b', '📘 révision'], [320, '#e0524f', '📄 Défi brevet']].map(([x, c, t]) => `<rect x="${x - 50}" y="50" width="100" height="70" rx="8" fill="#fff" stroke="#16203d" stroke-width="3"/><rect x="${x - 50}" y="50" width="100" height="18" rx="6" fill="${c}"/>${lbl(x - 44, 98, t, '#16203d', 12)}`).join('')}
+    <rect x="410" y="40" width="290" height="150" rx="8" fill="#fff8e6" stroke="#d9c9a3" stroke-width="3"/>${lbl(424, 64, 'SUR TA COPIE', '#8d6a22', 12)}${lbl(424, 96, 'Par g : x ↦ 4x + 3, image de 6 ?')}${lbl(424, 140, 'g(6) =', '#16203d', 20)}<rect x="500" y="118" width="80" height="34" rx="8" fill="#fff" stroke="#d9c9a3" stroke-width="3"/>`,
+    notes: [[60, 136, '« Mon labo » is a panel on the mall\'s wall (and a button between two steps): his own machine $x \\mapsto ax + b$ — he chooses $a$, $b$ and what goes in; the table follows. The formula is on the hanging sign, on top, centred. Nothing is kept.'],
+      [255, 136, 'The revision sheet lives on the mall\'s map, the exam sheet at the information point: fixed panels on the wall, named again on every end card.'],
+      [600, 136, 'The answer that counts is written on paper laid over the mall. « Vers le brevet » is the welcome desk at the end.']] },
+  altA: { t: 'Not chosen A — « La vallée-courbe »', w: 360, h: 190, svg: `<rect width="360" height="190" fill="#bfe6f7"/><path d="M0 190V150Q90 20 180 110T360 60V190z" fill="#7cc257" stroke="#16203d" stroke-width="3"/>${zf(150, 50)}<path d="M0 100h360" stroke="#e0524f" stroke-width="2" stroke-dasharray="6 5"/>`,
+    notes: [[180, 100, 'The ground itself is the curve: the image of $x$ is the altitude under your feet, the antecedents of $y$ are the places at that altitude. Beautiful for lesson 2; not chosen as the world because « a machine you feed » (lesson 1) and « run it backwards » (lesson 3) have no body there. Its idea lives in « La cuve ».']] },
+  altB: { t: 'Not chosen B — « Le distributeur »', w: 360, h: 190, svg: `<rect width="360" height="190" fill="#2a2f4d"/><rect x="120" y="20" width="120" height="150" rx="10" fill="#e0524f" stroke="#16203d" stroke-width="3"/><rect x="136" y="36" width="60" height="80" fill="#bfe6f7"/><rect x="206" y="40" width="22" height="50" fill="#16203d"/><rect x="136" y="130" width="88" height="24" fill="#16203d"/>${zf(40, 110)}`,
+    notes: [[180, 100, 'A street of vending machines: a code in, one product out; two codes may give the same product, one code never gives two. Very clear for « one input, one output »; not chosen because it has nothing to compute and no curve to draw.']] },
+};
+boot();
+</script>
+</body>
+</html>

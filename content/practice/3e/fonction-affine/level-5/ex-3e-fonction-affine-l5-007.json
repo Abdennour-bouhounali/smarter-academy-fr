@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-fonction-affine-l5-007",
+  "lessonCode": "fonction-affine",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une quantité qui diminue",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "coefficient négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une cuve contient $150$ litres de fioul. La chaudière en brûle $6$ litres chaque jour. On note $f(x)$ le volume restant, en litres, au bout de $x$ jours, et on l’écrit $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-6",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La quantité diminue : son coefficient est négatif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $a$ est ce qui change à chaque fois, avec son signe."
+        }
+      ],
+      "feedback": {
+        "correct": "Chaque fois, il y a $6$ de moins : $a = -6$ et $f(x) = -6x + 150$.",
+        "incorrect": "Quand la quantité diminue, la droite descend : $a$ est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$b = 150$ : ce qu’il y a au départ.",
+          "$a = -6$ : ce qui s’en va à chaque fois."
+        ],
+        "result": "−6"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(9)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "96",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $9$ dans $-6x + 150$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $150 - 6 \\times 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(9) = -6 \\times 9 + 150 = 96$.",
+        "incorrect": "Le produit est négatif : on le retire de ce qu’il y avait au départ."
+      },
+      "solution": {
+        "lines": [
+          "$f(9) = -6 \\times 9 + 150$",
+          "$f(9) = -54 + 150 = 96$"
+        ],
+        "result": "96"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de jours peut-on dire : « elle est vide » ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $f(x) = 0$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $-6x + 150 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6x = 150$ donne $x = 25$ : la droite coupe l’axe des abscisses en $25$.",
+        "incorrect": "Vérifie en recalculant $f$ avec ta réponse : on doit trouver 0."
+      },
+      "solution": {
+        "lines": [
+          "$-6x + 150 = 0$",
+          "$6x = 150$",
+          "$x = 25$"
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l5-006",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un bilan sur trois mois",
+    "estimatedMinutes": 8,
+    "tags": [
+      "pourcentage d’évolution",
+      "coefficient multiplicateur",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une cantine a servi $5000$ repas en septembre. En octobre, ce nombre diminue de $10\\,\\%$. En novembre, il augmente de $30\\,\\%$ par rapport à octobre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de repas en octobre ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4500",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Écris d’abord le coefficient de la première évolution."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $5000$ par $0{,}9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5000 \\times 0{,}9 = 4500$ repas en octobre.",
+        "incorrect": "Une seule multiplication : la valeur de départ par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "coefficient : $0{,}9$",
+          "$5000 \\times 0{,}9 = 4500$"
+        ],
+        "result": "4500"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de repas en novembre ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5850",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La seconde évolution part de la valeur de octobre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $4500$ par $1{,}3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4500 \\times 1{,}3 = 5850$ repas en novembre.",
+        "incorrect": "Le pourcentage s’applique à la valeur de octobre, pas à celle de septembre."
+      },
+      "solution": {
+        "lines": [
+          "coefficient : $1{,}3$",
+          "$4500 \\times 1{,}3 = 5850$"
+        ],
+        "result": "5850"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Entre septembre et novembre, quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De septembre à novembre, le nombre passe de $5000$ à $5850$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5850 \\div 5000$, puis compare à 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$5850 \\div 5000 = 1{,}17$, et $1{,}17 - 1 = 0{,}17$ : une augmentation de $17\\,\\%$.",
+        "incorrect": "Les deux pourcentages ne s’ajoutent pas : cherche le coefficient du total."
+      },
+      "solution": {
+        "lines": [
+          "$5850 \\div 5000 = 1{,}17$",
+          "$1{,}17 - 1 = 0{,}17$",
+          "$+17\\,\\%$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

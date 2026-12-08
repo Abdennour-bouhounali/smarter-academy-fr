@@ -27,6 +27,7 @@ import {
 } from '../../lessons/common/gameworld/rootCourts/logic';
 import { layPlank } from '../../lessons/common/gameworld/divisorIsles/factorLadder';
 import { sheetOf, zerosOf } from '../../lessons/common/gameworld/divisorIsles/sheet';
+import { shuffle } from '../../lessons/common/gameworld/kit/random';
 import { formatFr, texFr } from '@smarter-academy/core';
 import { counted, PLANKS } from '../../lessons/common/gameworld/kit/authoring/numbers';
 
@@ -79,7 +80,10 @@ export function missingEvidence(log) {
 
 /**
  * The script of a lesson: its STEPS. Kinds:
- *   situation   the problem that opens the lesson, with a bridge the class looks at;
+ *   situation   the problem that opens the lesson: a bridge the class looks at (`bridge`, only in the bridge's world), or
+ *               the lesson's own real situation on a plain card — `text`, `question`, optional `figure` (a plane figure,
+ *               drawn as an `ask`'s), `facts` (at most four formulas or numbers, large) and `after` (what the class finds,
+ *               shown when the teacher asks) — `situationProof`;
  *   bridges     the class experiments: it chooses a gap and a plank, predicts, the board builds — `suggest` proposes bridges
  *               that lead somewhere, the class is free to try others;
  *   forge       the class writes its rule with two tiles; the board runs it on the class's bridges, then attacks it;
@@ -133,6 +137,33 @@ export const askWords = (step) => ({ ...ASK_WORDS, ...step.words });
  */
 const ASK_PROOFS = Object.freeze(['bridge', 'none']);
 export const askProof = (step, world) => (step.figure ? 'none' : ASK_PROOFS.includes(world) ? world : 'bridge');
+/**
+ * The drawing of a lesson's board, from its world (2026-12-03): the world content's own `boardAsk` when it says one,
+ * otherwise the plank bridge ONLY in the world it belongs to (`divisor-isles`, « L’archipel des diviseurs ») — every other
+ * world (the flat ones: `slab-yard`, `grand-zoom`, `riddle-isle`, `number-gallery`; `nile-pyramids`, whose stations all
+ * carry their figure) draws no bridge. `content` = the pack's world content, `worldId` = the pack's world id
+ * (`registry.js › lessonPackFlags(lesson).world`). Read by `ClassSessionPage` and handed to the board as `askWorld`.
+ */
+export const BRIDGE_WORLD = 'divisor-isles';
+export const boardAskOf = (content, worldId) =>
+  ASK_PROOFS.includes(content?.boardAsk) ? content.boardAsk : worldId === BRIDGE_WORLD ? 'bridge' : 'none';
+/**
+ * What a `situation` step shows: the bridge it builds (`bridge`), only when it has one AND its world draws bridges; else
+ * the lesson's own situation on a plain card — its words, its `figure` (a plane figure, drawn like an `ask`'s), its
+ * `facts` (the data, large), and its `after` shown when the teacher asks. Never another world's bridge.
+ */
+export const situationProof = (step, world) => (step.bridge && askProof({}, world) === 'bridge' ? 'bridge' : 'none');
+/**
+ * The order the cards of an `ask` are shown in: dealt anew at each display (the owner's rule, 2026-12-02: every choice
+ * list is dealt anew) — a figure station too (2026-12-03): its cards are values (a length, a pillar's place, a number),
+ * none is drawn at a place of the figure, so their order means nothing. Kept in the script's order: a bridge's planks
+ * (the board builds them side by side under the gap, the reference board: the PGCD lesson of `divisor-isles`), and a step that says
+ * `keepOrder: true` (a station whose cards ARE read in a place of its figure — none today). `rand` returns a number in
+ * [0, 1). A card's value may be a formula (`$…$`): drawn by KaTeX.
+ */
+export function askDealt(step, proof, rand = Math.random) {
+  return proof === 'bridge' || step.keepOrder ? step.options : shuffle(rand, step.options);
+}
 /** Does a card agree? Over a bridge: its plank fills the gap `a` (`ruleForge.js › outcome`); otherwise: it is in `answer`. */
 export const askHeld = (step, option, proof = askProof(step)) =>
   proof === 'bridge' ? outcome(step.a, option).held : step.answer.includes(option);
@@ -263,16 +294,45 @@ export const denseTablet = (t) => {
 };
 
 /**
- * « Qui s’en souvient ? »: a line of a rule cut into parts, the `words` to recall hidden — never inside a formula.
+ * « Qui s’en souvient ? »: a line of a rule cut into parts, the `words` to recall hidden. Inside a formula a word is
+ * written in TeX (`'-a - b'`, `'-\\sqrt{a}'`) and is hidden only when it is a WHOLE side of an equality or a WHOLE term of
+ * a sum (`$-(a + b) = -a - b$`, `$a^2 + 2ab + b^2$`) — a formula is never cut elsewhere; the hidden part keeps its `$…$`.
  * Parts: { t: 'text' | 'math' | 'blank', v }. The class says the hidden word; a tap shows it.
  */
+function mathBlanks(seg, list) {
+  const inner = seg.slice(1, -1);
+  let at = -1;
+  let w = null;
+  for (const x of list) {
+    for (let i = inner.indexOf(x); i >= 0; i = inner.indexOf(x, i + 1)) {
+      const left = i === 0 || /[=+-]\s$/.test(inner.slice(0, i));
+      const after = inner.slice(i + x.length);
+      const right = after === '' || /^\s[=+-]/.test(after);
+      if (left && right) {
+        if (at < 0 || i < at) {
+          at = i;
+          w = x;
+        }
+        break;
+      }
+    }
+  }
+  if (at < 0) return [{ t: 'math', v: seg }];
+  const out = [];
+  const before = inner.slice(0, at).trim();
+  const after = inner.slice(at + w.length).trim();
+  if (before) out.push({ t: 'math', v: `$${before}$` }, { t: 'text', v: ' ' });
+  out.push({ t: 'blank', v: `$${w}$` });
+  if (after) out.push({ t: 'text', v: ' ' }, ...mathBlanks(`$${after}$`, list));
+  return out;
+}
 export function blanks(text, words = []) {
   const out = [];
   const list = [...words].sort((x, y) => y.length - x.length);
   text.split(/(\$[^$]+\$)/).forEach((seg) => {
     if (!seg) return;
     if (seg.startsWith('$')) {
-      out.push({ t: 'math', v: seg });
+      out.push(...mathBlanks(seg, list));
       return;
     }
     let rest = seg;
@@ -297,6 +357,16 @@ export function blanks(text, words = []) {
   });
   return out;
 }
+
+/**
+ * A line of the naming card starts with a capital: a rule's line may be written to be read inside a sentence (« pour
+ * l’image de $5$ par $g$ : … », after « Clé gagnée : » in a world); the card shows it as a sentence of its own. The data
+ * is left as it is. A line that opens with a formula or a hidden word is left as it is too.
+ */
+export const capFirst = (parts) =>
+  parts[0]?.t === 'text'
+    ? [{ ...parts[0], v: parts[0].v.replace(/^(\s*)(\p{Ll})/u, (_, sp, c) => sp + c.toUpperCase()) }, ...parts.slice(1)]
+    : parts;
 
 // ───────────────────────── the station `ladder`: a factor ladder on the board ─────────────────────────
 

@@ -1,0 +1,298 @@
+/* THE SCENE KIND `jug` (JugScene.jsx): the juice bar of a school fête on the canvas of the kind `meter` (it borrows
+   that kind's shell classes: `.mt-root`, `.mt-canvas`, `.mt-table`, `.mt-bar`, `.mt-num`, `.mt-ask`). The stand is
+   pale; colour belongs to what he reads and handles: the juice, the parts he cuts, his flag. */
+.jg-root {
+  --jg-wall: #f6f3ee;
+  --jg-floor: #ebe5db;
+  --jg-line: #d6cdbd;
+  --jg-wood: #efe6d6;
+  --jg-awning: #f3e3d3;
+  --jg-glass: #8fa3b8;
+  --jg-juice: #f2a53a;
+  --jg-cut: #16203d;
+  --jg-panel: #ffffff;
+  --jg-his: #8a5cf0;
+}
+.tw-app[data-theme='dark'] .jg-root {
+  --jg-wall: #1c1a17;
+  --jg-floor: #24211c;
+  --jg-line: #4a4234;
+  --jg-wood: #2e2921;
+  --jg-awning: #3a2f26;
+  --jg-glass: #7f93a8;
+  --jg-juice: #e0932a;
+  --jg-cut: #f4f1ea;
+  --jg-panel: #262320;
+  --jg-his: #b596ff;
+}
+/* the place is the whole screen: the wall above the scene, the floor under it */
+.tw-app[data-tw-bleed='jug'] {
+  --tw-wall: #f6f3ee;
+  --tw-floor: #ebe5db;
+}
+.tw-app[data-tw-bleed='jug'][data-theme='dark'] {
+  --tw-wall: #1c1a17;
+  --tw-floor: #24211c;
+}
+.jg-wall {
+  fill: var(--jg-wall);
+}
+.jg-floor {
+  fill: var(--jg-floor);
+}
+.jg-skirting {
+  fill: none;
+  stroke: var(--jg-line);
+  stroke-width: 3;
+}
+.jg-awning {
+  fill: var(--jg-awning);
+  stroke: var(--jg-line);
+  stroke-width: 2;
+}
+.jg-counter {
+  fill: var(--jg-wood);
+  stroke: var(--jg-line);
+  stroke-width: 2;
+}
+.jg-counter__top {
+  fill: var(--jg-line);
+}
+.jg-juice {
+  fill: var(--jg-juice);
+}
+.jg-glass {
+  fill: color-mix(in srgb, var(--jg-glass) 10%, transparent);
+  stroke: var(--jg-glass);
+  stroke-width: 4;
+}
+.jg-lid,
+.jg-tap {
+  fill: var(--jg-glass);
+}
+.jg-grad {
+  fill: none;
+  stroke: var(--tw-ink, #16203d);
+  stroke-width: 2;
+  opacity: 0.55;
+}
+.jg-root .jg-grad__text {
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--tw-ink, #16203d);
+  opacity: 0.8;
+}
+.jg-cut {
+  fill: none;
+  stroke: var(--jg-cut);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+.jg-hatch__back {
+  fill: color-mix(in srgb, var(--jg-his) 38%, var(--jg-juice));
+}
+.jg-hatch__line {
+  stroke: var(--jg-his);
+  stroke-width: 4;
+}
+.jg-mark {
+  fill: none;
+  stroke: var(--mt-green, #1f9d6b);
+  stroke-width: 3.5;
+  stroke-dasharray: 9 6;
+}
+.jg-root .jg-mark__text {
+  font-size: 13px;
+  font-weight: 800;
+  fill: var(--mt-green, #1f9d6b);
+}
+.jg-flag {
+  fill: var(--jg-his);
+}
+.jg-flag.is-over {
+  opacity: 0.35;
+}
+.jg-root .jg-flag__text {
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--jg-his);
+}
+.jg-cup {
+  fill: color-mix(in srgb, var(--jg-glass) 12%, transparent);
+  stroke: var(--jg-glass);
+  stroke-width: 2.5;
+  opacity: 0.45;
+}
+.jg-cup.is-full {
+  opacity: 1;
+}
+/* what the level is worth: a label on the juice */
+.jg-level {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: var(--jg-panel);
+  border: 2px solid var(--jg-line);
+  color: var(--tw-ink, #16203d);
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.jg-level i {
+  font-style: normal;
+  font-size: 15px;
+}
+/* the ticket: the numbers of the question */
+.jg-ticket {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 14px 10px;
+  border-radius: 6px 6px 12px 12px;
+  background: var(--jg-panel);
+  border: 2px solid var(--jg-line);
+  border-top: 6px dashed var(--jg-line);
+  color: var(--tw-ink, #16203d);
+  transition: opacity 0.3s;
+}
+.jg-ticket small {
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.7;
+}
+.jg-ticket b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.jg-ticket b em {
+  font-style: normal;
+  font-size: 14px;
+  opacity: 0.75;
+}
+/* a choice among signs */
+.jg-choice {
+  display: inline-flex;
+  gap: 5px;
+  padding: 1px;
+  border-radius: 11px;
+}
+.jg-choice.is-focus {
+  outline: 2px solid var(--mt-gold, #f2b84b);
+}
+.jg-choice button {
+  min-width: 36px;
+  height: 28px;
+  border-radius: 9px;
+  border: 2px solid var(--jg-line);
+  background: var(--jg-panel);
+  color: var(--tw-ink, #16203d);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 800;
+  cursor: pointer;
+}
+.jg-choice button.is-on {
+  border-color: var(--jg-his);
+  background: color-mix(in srgb, var(--jg-his) 22%, var(--jg-panel));
+}
+/* a fraction he writes: its numerator over its denominator */
+.jg-frac {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.jg-frac > .mt-num:first-child {
+  padding-bottom: 3px;
+  border-bottom: 3px solid var(--tw-ink, #16203d);
+}
+/* a bar that holds a fraction is two lines high: it sits on the counter's front */
+.jg-root .mt-bar:has(.jg-frac) {
+  top: 392px !important;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.jg-frac .mt-num {
+  font-size: 16px;
+}
+.jg-frac .mt-num b {
+  padding: 0 4px;
+}
+.jg-table .mt-table__head {
+  font-size: 12px;
+}
+/* a row holds fractions: it is as high as they are */
+.jg-table .mt-table__row {
+  height: auto;
+  min-height: 40px;
+  font-size: 14px;
+}
+/* a recipe's written line: its two signs are what he taps to say which operation he does first */
+.jg-ticket .jg-recipe {
+  gap: 6px;
+}
+.jg-paren {
+  font-size: 44px;
+  font-weight: 300;
+  line-height: 1;
+  margin-top: -6px;
+}
+.jg-sign {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 12px;
+  border: 2px dashed var(--jg-his);
+  background: color-mix(in srgb, var(--jg-his) 8%, var(--jg-panel));
+  color: var(--tw-ink, #16203d);
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.jg-sign:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.jg-sign.is-cursor {
+  outline: 3px solid var(--mt-gold, #f2b84b);
+  outline-offset: 2px;
+}
+.jg-sign.is-on {
+  border-style: solid;
+  background: color-mix(in srgb, var(--jg-his) 30%, var(--jg-panel));
+}
+.jg-sign:disabled {
+  cursor: default;
+}
+/* HIS next line, under the recipe: what his order makes of it */
+.jg-line {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--jg-his);
+}
+.jg-line.is-empty {
+  color: var(--tw-ink, #16203d);
+}
+.jg-ticket .jg-keys {
+  font-weight: 700;
+}

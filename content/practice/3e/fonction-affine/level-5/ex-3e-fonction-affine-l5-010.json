@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-fonction-affine-l5-010",
+  "lessonCode": "fonction-affine",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un problème à deux mesures",
+    "estimatedMinutes": 8,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une réserve de papier est livrée régulièrement : elle compte $135$ ramettes au bout de $3$ semaines et $215$ ramettes au bout de $7$ semaines. On note $f(x)$ le nombre de ramettes au bout de $x$ semaines. La fonction $f$ est affine : $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’énoncé donne $f(3) = 135$ et $f(7) = 215$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la différence des images par la différence des nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = \\dfrac{215 - 135}{7 - 3} = 20$.",
+        "incorrect": "On ne divise pas une image par son nombre : il y avait déjà quelque chose au départ."
+      },
+      "solution": {
+        "lines": [
+          "$a = \\dfrac{80}{4} = 20$"
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "75",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On sait que $20 \\times 3 + b = 135$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $20 \\times 3$ de $135$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 135 - 60 = 75$ : au départ, il y avait $75$ ramettes. La droite de $f$ coupe l’axe des ordonnées en $(0\\,;75)$.",
+        "incorrect": "Utilise une des deux mesures et le coefficient trouvé à la première question."
+      },
+      "solution": {
+        "lines": [
+          "$b = 135 - 20 \\times 3$",
+          "$b = 75$, donc $f(x) = 20x + 75$"
+        ],
+        "result": "75"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de semaines atteint-on $395$ ramettes ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $20x + 75 = 395$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $75$, puis divise par $20$."
+        }
+      ],
+      "feedback": {
+        "correct": "$20x = 320$ donne $x = 16$ semaines.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$20x + 75 = 395$",
+          "$20x = 320$",
+          "$x = 16$"
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l1-008",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’image du nombre lu",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "image",
+      "lecture graphique"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Sur la courbe de la fonction $f : x \\mapsto 4x + 9$, Léna lit qu’un antécédent de $22$ est $3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $3$ dans $4x + 9$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie d’abord par $4$, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(3) = 4 \\times 3 + 9 = 21$.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(3) = 4 \\times 3 + 9 = 21$"
+        ],
+        "result": "21"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $22 - f(3)$. Si la lecture de Léna est exacte, tu trouves $0$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare $f(3)$ avec $22$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais la soustraction ; le résultat peut être négatif."
+        }
+      ],
+      "feedback": {
+        "correct": "$22 - 21 = 1$ : $f(3)$ n’est pas $22$, la lecture n’est qu’approchée.",
+        "incorrect": "Reprends l’image que tu as calculée et retranche-la du nombre visé."
+      },
+      "solution": {
+        "lines": [
+          "$22 - 21 = 1$",
+          "La lecture est approchée."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

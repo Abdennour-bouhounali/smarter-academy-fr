@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l2-001",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Factoriser une différence de deux carrés",
+    "estimatedMinutes": 4,
+    "tags": [
+      "factoriser",
+      "différence de deux carrés"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On factorise chaque expression en un produit d’une somme par une différence."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$x^2 − 81 = (x + k)(x − k)$, avec $k$ positif. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "81 est le carré d’un nombre entier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris l’expression comme $x^2 − k^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^2 − 81 = (x + 9)(x − 9)$.",
+        "incorrect": "Cherche le nombre dont le carré est 81."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 − 81 = x^2 − 9^2$.",
+          "$x^2 − 81 = (x + 9)(x − 9)$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "$4x^2 − 9 = (kx + 3)(kx − 3)$, avec $k$ positif. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$4x^2$ est le carré de $kx$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre positif dont le carré est 4."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x^2 − 9 = (2x + 3)(2x − 3)$.",
+        "incorrect": "Le coefficient de $x^2$ est un carré : prends sa racine."
+      },
+      "solution": {
+        "lines": [
+          "$4x^2 − 9 = (2x)^2 − 3^2$.",
+          "$4x^2 − 9 = (2x + 3)(2x − 3)$."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

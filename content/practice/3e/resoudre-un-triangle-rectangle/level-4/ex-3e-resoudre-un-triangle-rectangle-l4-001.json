@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l4-001",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un poteau et deux câbles",
+    "estimatedMinutes": 7,
+    "tags": [
+      "triangles accolés",
+      "tangente",
+      "sinus",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un poteau vertical $[BC]$ est planté en $B$ sur un sol horizontal. Un câble $[AC]$ est ancré au sol en $A$, à $4$ m du pied du poteau, et fait avec le sol un angle $\\widehat{BAC} = 62^\\circ$. De l’autre côté, un second câble $[DC]$ fait avec le sol un angle $\\widehat{BDC} = 35^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Dans le triangle $ABC$, calcule la hauteur $BC$ du poteau, arrondie au dixième de mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7.5",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $62^\\circ$, $[BC]$ est le côté opposé et $[AB]$ est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en haut du quotient, on multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 62^\\circ = \\dfrac{BC}{AB}$, donc $BC = 4 \\times \\tan 62^\\circ \\approx 7{,}5$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 62^\\circ = \\dfrac{BC}{AB}$",
+          "$BC = 4 \\times \\tan 62^\\circ \\approx 7{,}5$ m"
+        ],
+        "result": "7{,}5 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Dans le triangle $BCD$, calcule la longueur $CD$ du second câble, arrondie au dixième de mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13.1",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le poteau $[BC]$ appartient aux deux triangles : dans $BCD$, il est le côté opposé à l’angle de $35^\\circ$, et $[CD]$ est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en bas du quotient, on divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 35^\\circ = \\dfrac{BC}{CD}$, donc $CD = BC \\div \\sin 35^\\circ \\approx 13{,}1$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 35^\\circ = \\dfrac{BC}{CD}$",
+          "$CD = BC \\div \\sin 35^\\circ \\approx 13{,}1$ m"
+        ],
+        "result": "13{,}1 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

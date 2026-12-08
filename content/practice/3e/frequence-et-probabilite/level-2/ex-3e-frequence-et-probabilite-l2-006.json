@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l2-006",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Là où la fréquence se pose",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fréquence",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une roue est partagée en $10$ parts égales, dont $3$ jaunes. Un tableur simule $5\\,000$ tirages."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Autour de quel pourcentage la fréquence du jaune se stabilise-t-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sur un très grand nombre d’essais, la fréquence se rapproche de la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule la probabilité en comptant, puis écris-la en pourcentage."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{10} = \\dfrac{30}{100}$, soit $30\\,\\%$.",
+        "incorrect": "La fréquence se stabilise autour de la probabilité : les cas favorables sur tous les cas."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{3}{10} = \\dfrac{30}{100}$",
+          "$30\\,\\%$"
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Environ combien de fois le jaune est-il attendu sur ces $5\\,000$ tirages ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1500",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’effectif attendu est la part des tirages que donne la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends $\\dfrac{3}{10}$ de $5\\,000$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{10} \\times 5\\,000 = 1\\,500$ fois environ.",
+        "incorrect": "Multiplie la probabilité par le nombre de tirages."
+      },
+      "solution": {
+        "lines": [
+          "$5\\,000 \\div 10 = 500$",
+          "$3 \\times 500 = 1\\,500$"
+        ],
+        "result": "1500"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

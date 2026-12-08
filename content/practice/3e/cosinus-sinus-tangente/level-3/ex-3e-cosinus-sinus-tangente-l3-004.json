@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l3-004",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "La longueur cherchée est en bas",
+    "estimatedMinutes": 5,
+    "tags": [
+      "sinus",
+      "tangente",
+      "longueur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un escalator relie deux étages séparés de $4{,}5$ m de hauteur, avec un angle de $30^\\circ$ par rapport au sol horizontal."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur de l’escalator, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $30^\\circ$, la hauteur est le côté opposé et la longueur de l’escalator est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés : la longueur cherchée est en bas du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 30^\\circ = \\dfrac{4{,}5}{L}$, donc $L = 4{,}5 \\div \\sin 30^\\circ \\approx 9$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 30^\\circ = \\dfrac{4{,}5}{L}$",
+          "$L = 4{,}5 \\div \\sin 30^\\circ \\approx 9$ m"
+        ],
+        "result": "9 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur qu’il occupe au sol, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7.8",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $30^\\circ$, la hauteur est le côté opposé et la longueur qu’il occupe au sol est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés : la longueur cherchée est en bas du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 30^\\circ = \\dfrac{4{,}5}{d}$, donc $d = 4{,}5 \\div \\tan 30^\\circ \\approx 7{,}8$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 30^\\circ = \\dfrac{4{,}5}{d}$",
+          "$d = 4{,}5 \\div \\tan 30^\\circ \\approx 7{,}8$ m"
+        ],
+        "result": "7{,}8 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

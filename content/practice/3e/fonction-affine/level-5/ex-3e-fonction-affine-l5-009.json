@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-fonction-affine-l5-009",
+  "lessonCode": "fonction-affine",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une quantité qui diminue",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "coefficient négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un sac contient $26$ kg de croquettes. Un chien en mange $2$ kg chaque semaine. On note $f(x)$ la masse restante, en kg, au bout de $x$ semaines, et on l’écrit $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La quantité diminue : son coefficient est négatif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $a$ est ce qui change à chaque fois, avec son signe."
+        }
+      ],
+      "feedback": {
+        "correct": "Chaque fois, il y a $2$ de moins : $a = -2$ et $f(x) = -2x + 26$.",
+        "incorrect": "Quand la quantité diminue, la droite descend : $a$ est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$b = 26$ : ce qu’il y a au départ.",
+          "$a = -2$ : ce qui s’en va à chaque fois."
+        ],
+        "result": "−2"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(6)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $6$ dans $-2x + 26$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $26 - 2 \\times 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(6) = -2 \\times 6 + 26 = 14$.",
+        "incorrect": "Le produit est négatif : on le retire de ce qu’il y avait au départ."
+      },
+      "solution": {
+        "lines": [
+          "$f(6) = -2 \\times 6 + 26$",
+          "$f(6) = -12 + 26 = 14$"
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de semaines peut-on dire : « il est vide » ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $f(x) = 0$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $-2x + 26 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2x = 26$ donne $x = 13$ : la droite coupe l’axe des abscisses en $13$.",
+        "incorrect": "Vérifie en recalculant $f$ avec ta réponse : on doit trouver 0."
+      },
+      "solution": {
+        "lines": [
+          "$-2x + 26 = 0$",
+          "$2x = 26$",
+          "$x = 13$"
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

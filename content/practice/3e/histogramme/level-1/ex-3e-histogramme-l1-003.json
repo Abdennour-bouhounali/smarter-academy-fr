@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-histogramme-l1-003",
+  "lessonCode": "histogramme",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La classe d’une valeur",
+    "estimatedMinutes": 3,
+    "tags": [
+      "classe",
+      "histogramme"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Des durées de trajet, en min, sont regroupées en classes d’amplitude $10$ à partir de $0$ : $[0\\,;10[$, $[10\\,;20[$, et ainsi de suite."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la borne de gauche de la classe qui contient la valeur $34$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les bornes des classes avancent de la même amplitude."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche les deux bornes qui se suivent et qui encadrent $34$."
+        }
+      ],
+      "feedback": {
+        "correct": "$30 \\leqslant 34 < 40$ : la valeur est dans la classe $[30\\,;40[$.",
+        "incorrect": "La valeur doit être au moins égale à la borne de gauche et plus petite que la borne de droite."
+      },
+      "solution": {
+        "lines": [
+          "$30 \\leqslant 34 < 40$",
+          "classe $[30\\,;40[$"
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Et la borne de gauche de la classe qui contient la valeur $20$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cette valeur est une borne : elle n’appartient qu’à une seule classe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La borne de gauche est dans la classe ; la borne de droite n’y est pas."
+        }
+      ],
+      "feedback": {
+        "correct": "$20$ ouvre la classe $[20\\,;30[$ : c’est là qu’on la range.",
+        "incorrect": "Le crochet tourné vers l’extérieur, à droite, exclut la borne de droite."
+      },
+      "solution": {
+        "lines": [
+          "$20 \\leqslant 20 < 30$",
+          "classe $[20\\,;30[$"
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

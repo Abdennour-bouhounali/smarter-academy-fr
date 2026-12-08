@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-lineaire-l3-009",
+  "lessonCode": "fonction-lineaire",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La bonne quantité",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction linéaire",
+      "proportionnalité",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un jardinier plante $32$ bulbes par rangée. On note $f(x)$ le nombre de bulbes plantés dans $x$ rangées : $f(x) = 32x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "160",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La situation est une situation de proportionnalité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $5$ par $32$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(5) = 32 \\times 5 = 160$ bulbes.",
+        "incorrect": "Dans $ax$, le coefficient multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$f(5) = 32 \\times 5 = 160$"
+        ],
+        "result": "160"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quel nombre de rangées obtient-on $416$ bulbes ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $416$ : on résout $32x = 416$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $416$ par $32$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 416 \\div 32 = 13$.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$32x = 416$",
+          "$x = 13$"
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-calculer-un-angle-l4-001",
+  "lessonCode": "calculer-un-angle",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "La pente d’un chemin",
+    "estimatedMinutes": 5,
+    "tags": [
+      "tangente",
+      "angle",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une route rectiligne monte de $12$ m pendant qu’on avance de $150$ m à l’horizontale."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la tangente de l’angle que fait ce chemin avec l’horizontale. Donne sa valeur décimale exacte.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.08",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La montée est en face de l’angle ; la distance horizontale le touche."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la montée par la distance horizontale : $12 \\div 150$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan \\alpha = \\dfrac{12}{150} = 0{,}08$.",
+        "incorrect": "La tangente divise le côté en face de l’angle par le côté qui le touche — ici, la montée par l’avancée."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan \\alpha = \\dfrac{12}{150}$",
+          "$\\tan \\alpha = 0{,}08$"
+        ],
+        "result": "$0{,}08$"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule cet angle, arrondi au dixième de degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4.6",
+      "answerFormat": "Un nombre décimal de degrés, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On connaît la tangente, on cherche l’angle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Tape $\\arctan(0{,}08)$, puis regarde le chiffre des centièmes pour arrondir."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\alpha = \\arctan(0{,}08) \\approx 4{,}6^\\circ$.",
+        "incorrect": "Vérifie la touche utilisée, le réglage en degrés, puis l’arrondi au dixième."
+      },
+      "solution": {
+        "lines": [
+          "$\\alpha = \\arctan(0{,}08)$",
+          "$\\alpha \\approx 4{,}6^\\circ$"
+        ],
+        "result": "$4{,}6^\\circ$"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

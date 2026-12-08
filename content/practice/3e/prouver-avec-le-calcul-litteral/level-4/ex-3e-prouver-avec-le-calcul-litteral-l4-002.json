@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l4-002",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une affirmation à réfuter",
+    "estimatedMinutes": 8,
+    "tags": [
+      "contre-exemple",
+      "réfuter",
+      "carré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Léa affirme : « Pour tout nombre $x$, les expressions $x^2 + 4$ et $5x$ donnent le même résultat. » Elle a essayé avec 1 et avec 4 : à chaque fois, les deux résultats étaient égaux."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $x^2 + 4$ pour $x = 2$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 2 ; le carré se calcule en premier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2^2$, puis ajoute 4."
+        }
+      ],
+      "feedback": {
+        "correct": "$2^2 + 4 = 8$.",
+        "incorrect": "Élève d’abord le nombre choisi au carré, puis ajoute."
+      },
+      "solution": {
+        "lines": [
+          "$2^2 + 4 = 4 + 4 = 8$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $5x$ pour $x = 2$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 2."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 \\times 2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 2$, on trouve 8 d’un côté et 10 de l’autre : 2 est un contre-exemple.",
+        "incorrect": "$5x$ est le produit de 5 par le nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 2 = 10$.",
+          "Les deux résultats, 8 et 10, sont différents : l’affirmation de Léa est réfutée."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Parmi les nombres 1, 3 et 4, un seul est un contre-exemple. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un contre-exemple est un nombre pour lequel les deux résultats sont différents."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Teste chacun des trois nombres dans les deux expressions."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 3$, on trouve 13 et 15 : deux résultats différents.",
+        "incorrect": "Pour deux de ces nombres, les deux résultats sont égaux : cherche celui pour lequel ils diffèrent."
+      },
+      "solution": {
+        "lines": [
+          "Pour $x = 1$ : $1^2 + 4 = 5$ et $5 \\times 1 = 5$, deux résultats égaux.",
+          "Pour $x = 3$ : $3^2 + 4 = 13$ et $5 \\times 3 = 15$, deux résultats différents.",
+          "Pour $x = 4$ : $4^2 + 4 = 20$ et $5 \\times 4 = 20$, deux résultats égaux."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

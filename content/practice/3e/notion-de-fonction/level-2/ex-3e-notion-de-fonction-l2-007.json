@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-notion-de-fonction-l2-007",
+  "lessonCode": "notion-de-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un programme de calcul",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "programme de calcul",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Voici un programme de calcul. Choisir un nombre ; multiplier par $6$ ; puis soustraire $9$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant $2$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes dans l’ordre où le programme les donne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : multiplier par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Avec $2$, le programme donne $3$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 6 = 12$",
+          "$12 - 9 = 3$"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat obtient-on en choisissant $0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-9",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes dans l’ordre où le programme les donne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : multiplier par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Avec $0$, le programme donne $-9$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$0 \\times 6 = 0$",
+          "$0 - 9 = -9$"
+        ],
+        "result": "-9"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

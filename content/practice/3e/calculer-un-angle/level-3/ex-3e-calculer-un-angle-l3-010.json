@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-calculer-un-angle-l3-010",
+  "lessonCode": "calculer-un-angle",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un angle dans une situation",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "angle",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un poteau vertical de $3$ m projette sur le sol horizontal une ombre de $4{,}6$ m. On cherche l’angle que les rayons du soleil font avec le sol."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel quotient de cet angle les deux longueurs connues donnent-elles ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Donne un rôle, pour l’angle cherché, à chacune des deux longueurs connues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "le poteau est le côté opposé ; l’ombre est le côté adjacent. Un seul des trois quotients compare ces deux côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "On connaît le côté opposé et le côté adjacent : ce sont les deux côtés de la tangente.",
+        "incorrect": "Un quotient qui contient un côté de longueur inconnue ne donne pas l’angle."
+      },
+      "solution": {
+        "lines": [
+          "le poteau : le côté opposé",
+          "l’ombre : le côté adjacent",
+          "le quotient : la tangente"
+        ],
+        "result": "3 (la tangente)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’angle que les rayons du soleil font avec le sol, arrondi au degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "33",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour cet angle, le poteau est le côté opposé et l’ombre est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux longueurs, puis remonte à l’angle avec la touche arctan."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan \\alpha = \\dfrac{3}{4{,}6}$, donc $\\alpha = \\arctan\\left(\\dfrac{3}{4{,}6}\\right) \\approx 33^\\circ$.",
+        "incorrect": "Vérifie les deux côtés du quotient, puis la touche : celle qui part d’un quotient. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan \\alpha = \\dfrac{3}{4{,}6}$",
+          "$\\alpha = \\arctan\\left(\\dfrac{3}{4{,}6}\\right) \\approx 33^\\circ$"
+        ],
+        "result": "$33^\\circ$"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

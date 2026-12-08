@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-fonction-affine-l3-003",
+  "lessonCode": "fonction-affine",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un point d’ordonnée donnée",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "représentation graphique",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On trace la droite qui représente la fonction affine $g(x) = 2x + 9$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’ordonnée à l’origine de cette droite ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est l’ordonnée du point d’abscisse 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(0)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(0) = 9$ : l’ordonnée à l’origine est $9$.",
+        "incorrect": "L’ordonnée à l’origine est l’image de 0."
+      },
+      "solution": {
+        "lines": [
+          "$g(0) = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’abscisse du point de cette droite d’ordonnée $31$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $g(x) = 31$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $2x + 9 = 31$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2x = 22$ donne $x = 11$ : le point $(11\\,;31)$.",
+        "incorrect": "Retire d’abord $9$, puis divise par $2$."
+      },
+      "solution": {
+        "lines": [
+          "$2x + 9 = 31$",
+          "$2x = 22$",
+          "$x = 11$"
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+/* « L’échauffement » — the scene kind `warmup` of « Le monde réglable »: a pale road of three lanes. */
+.wu-host,
+.wu-root {
+  position: absolute;
+  inset: 0;
+}
+.wu-root {
+  overflow: hidden;
+  border-radius: 18px;
+}
+.wu-land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wu-sky {
+  fill: var(--tw-wall);
+}
+.wu-trunk {
+  fill: #cdb89a;
+}
+.wu-tree {
+  fill: #d3e8cf;
+}
+.wu-bench {
+  fill: #d9c7a8;
+}
+.wu-benchleg {
+  stroke: #cdb89a;
+  stroke-width: 4;
+}
+.wu-kerb {
+  fill: var(--tw-line);
+}
+.wu-lane {
+  fill: var(--tw-floor);
+  cursor: pointer;
+  transition: fill 0.18s;
+}
+.wu-lane.is-his {
+  fill: #f6ecd2;
+}
+.wu-dash {
+  fill: var(--tw-panel);
+  opacity: 0.85;
+}
+.wu-zero {
+  transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.tw-app[data-theme='dark'] .wu-lane.is-his {
+  fill: #3a3524;
+}
+.tw-app[data-theme='dark'] .wu-tree,
+.tw-app[data-theme='dark'] .wu-trunk,
+.tw-app[data-theme='dark'] .wu-bench {
+  opacity: 0.35;
+}
+
+.wu-count {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--tw-ink);
+  white-space: nowrap;
+}
+.wu-count__again {
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+.wu-keys {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+.wu-keys kbd {
+  font: inherit;
+  font-weight: 900;
+  color: var(--tw-ink);
+  padding: 0 7px;
+  border: 2px solid var(--tw-line);
+  border-radius: 7px;
+}
+
+/* an answer: a gate of light across its lane */
+.wu-gate {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 150px;
+  max-width: 420px;
+  height: 84px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  border: 3px solid var(--tw-x);
+  background: var(--tw-panel);
+  color: var(--tw-ink);
+  font: inherit;
+  font-size: 26px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(22, 32, 61, 0.12);
+  transition:
+    box-shadow 0.18s,
+    border-color 0.18s,
+    opacity 0.3s;
+}
+.wu-gate .katex {
+  font-size: 1.15em;
+}
+.wu-gate.is-aimed {
+  border-color: var(--tw-gold);
+  box-shadow:
+    0 6px 0 rgba(22, 32, 61, 0.12),
+    0 0 0 6px rgba(242, 184, 75, 0.35);
+}
+.wu-gate.is-gone {
+  opacity: 0;
+}
+.wu-gate.is-ok {
+  border-color: var(--tw-ok);
+  background: #e6f6ec;
+  animation: wu-pop 0.5s ease-out;
+}
+.wu-gate.is-no {
+  border-color: var(--tw-soft);
+  opacity: 0.7;
+  animation: wu-shake 0.45s ease-in-out;
+}
+.tw-app[data-theme='dark'] .wu-gate.is-ok {
+  background: #1d3a2a;
+}
+@keyframes wu-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  40% {
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes wu-shake {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  25% {
+    transform: translate(calc(-50% - 8px), -50%);
+  }
+  75% {
+    transform: translate(calc(-50% + 8px), -50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wu-gate,
+  .wu-zero {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notation-scientifique-en-probleme-l4-006",
+  "lessonCode": "notation-scientifique-en-probleme",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un quotient",
+    "estimatedMinutes": 6,
+    "tags": [
+      "quotient",
+      "notation scientifique"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notation-scientifique-en-probleme_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On calcule $B = \\dfrac{2 \\times 10^{6}}{8 \\times 10^{2}}$ et on donne le résultat en notation scientifique $a \\times 10^{n}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $a$ placé devant ?",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les nombres : calcule $2 \\div 8$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ce quotient est plus petit que 1 : déplace la virgule d’un rang."
+        }
+      ],
+      "feedback": {
+        "correct": "Le nombre placé devant est $2{,}5$.",
+        "incorrect": "Un seul chiffre non nul avant la virgule."
+      },
+      "solution": {
+        "lines": [
+          "Le nombre placé devant : $2{,}5$."
+        ],
+        "result": "2{,}5"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’exposant $n$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les puissances : $10^{6} \\div 10^{2} = 10^{4}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La virgule a avancé d’un rang : l’exposant perd 1."
+        }
+      ],
+      "feedback": {
+        "correct": "L’exposant est $3$.",
+        "incorrect": "Compte les rangs un par un ; un nombre plus petit que 1 a un exposant négatif."
+      },
+      "solution": {
+        "lines": [
+          "$B = 0{,}25 \\times 10^{4}$.",
+          "$B = 2{,}5 \\times 10^{3}$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

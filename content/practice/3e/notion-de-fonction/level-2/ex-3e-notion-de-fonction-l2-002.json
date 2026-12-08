@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-notion-de-fonction-l2-002",
+  "lessonCode": "notion-de-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Du programme à l’expression",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "programme de calcul",
+      "notation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Choisir un nombre ; multiplier par $5$ ; puis soustraire $3$. On appelle $f$ la fonction qui, au nombre choisi $x$, associe le résultat du programme."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $f(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "5x-3",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais tourner le programme sur la lettre $x$ au lieu d’un nombre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La première étape donne $5 \\times x$, qu’on écrit $5x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f : x \\mapsto 5x − 3$.",
+        "incorrect": "Suis les étapes du programme dans l’ordre, avec la lettre $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 5 = 5x$",
+          "$f(x) = 5x − 3$"
+        ],
+        "result": "5x − 3"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $4$ dans ton expression."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(4) = 17$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$f(4) = 5 \\times 4 - 3 = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

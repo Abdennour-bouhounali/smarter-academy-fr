@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l3-004",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La formule la moins chère",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "comparer",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une ludothèque propose deux formules. A : $4$ € à chaque fois, soit $f(x) = 4x$. B : $21$ € d’abonnement, puis $1$ € à chaque fois, soit $g(x) = x + 21$. On compare pour $10$ jeux empruntés."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien coûte la formule B pour $10$ jeux empruntés ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "31",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule $g(10)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $10$ dans $x + 21$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(10) = 1 \\times 10 + 21 = 31$.",
+        "incorrect": "L’abonnement ne se paie qu’une fois."
+      },
+      "solution": {
+        "lines": [
+          "$g(10) = 1 \\times 10 + 21 = 31$"
+        ],
+        "result": "31"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "De combien d’euros la formule la moins chère est-elle en dessous de l’autre ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule aussi $f(10)$, puis on compare."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Soustrais le plus petit prix du plus grand."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(10) = 40$ et $g(10) = 31$ : l’écart est de $9$ €, la formule B est la moins chère.",
+        "incorrect": "Calcule les deux prix avant de comparer."
+      },
+      "solution": {
+        "lines": [
+          "$f(10) = 4 \\times 10 = 40$",
+          "$g(10) = 31$",
+          "Écart : $9$ €."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

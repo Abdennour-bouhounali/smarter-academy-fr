@@ -1,0 +1,199 @@
+/* « Mon labo », the workbench: a rail of tools, one large surface. Light, in the platform's look. */
+.wb-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #f4f6fb;
+  color: #16203d;
+  font-size: 16px;
+}
+.wb-root--inline {
+  position: absolute;
+}
+.wb-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: #fff;
+  border-bottom: 2px solid #dbe2f3;
+}
+.wb-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wb-brand i {
+  font-style: normal;
+  font-size: 1.8rem;
+}
+.wb-brand h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.wb-brand p {
+  margin: 0;
+  color: #52608a;
+  font-size: 0.9rem;
+}
+.wb-note {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  color: #52608a;
+  font-weight: 600;
+}
+.wb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px solid #cdd6ee;
+  background: #fff;
+  color: #16203d;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.wb-btn--close {
+  width: 44px;
+  justify-content: center;
+  padding: 0;
+}
+.wb-body {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 0;
+}
+/* the rail folded away: the open tool takes the whole width */
+.wb-body--wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+.wb-rail[hidden] {
+  display: none;
+}
+.wb-rail {
+  background: #fff;
+  border-right: 2px solid #dbe2f3;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+.wb-rail h3 {
+  margin: 8px 8px 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8793b5;
+}
+.wb-tool {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: #f4f6fb;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.wb-tool i {
+  font-style: normal;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.wb-tool b {
+  display: block;
+  font-size: 1rem;
+}
+.wb-tool small {
+  display: block;
+  color: #52608a;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.wb-tool.is-on {
+  border-color: #3b6fd4;
+  background: #e8effd;
+}
+.wb-surface {
+  min-width: 0;
+  min-height: 0;
+  padding: 20px;
+}
+.wb-wait {
+  color: #52608a;
+}
+
+/* « Tout le labo »: the cabinet, by domain */
+.wb-btn.is-on {
+  border-color: #3b6fd4;
+  background: #e8effd;
+}
+.wb-cabinet {
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.wb-cabinet h3 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  padding-left: 12px;
+  border-left: 5px solid #3b6fd4;
+}
+.wb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+.wb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 16px;
+  border-radius: 16px;
+  border: 2px solid #dbe2f3;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    border-color 0.12s;
+}
+.wb-card:hover {
+  transform: translateY(-2px);
+  border-color: #3b6fd4;
+}
+.wb-card i {
+  font-style: normal;
+  font-size: 1.9rem;
+}
+.wb-card b {
+  font-size: 1.02rem;
+}
+.wb-card small {
+  color: #52608a;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  flex: 1;
+}
+.wb-card em {
+  font-style: normal;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #3b6fd4;
+}

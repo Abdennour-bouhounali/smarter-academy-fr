@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l4-006",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Combien de séances ?",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction affine",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "À la salle d’escalade, la location du baudrier coûte $8$ € et chaque heure $6$ €. Pour $x$ heures, on paie $f(x) = 6x + 8$ euros. Sami a payé $47$ €."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien Sami a-t-il payé pour les heures seules, sans la location du baudrier ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "39",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $47$ par $f$ : on résout $6x + 8 = 47$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ce prix fixe est ajouté en dernier : enlève-le du total."
+        }
+      ],
+      "feedback": {
+        "correct": "$47 - 8 = 39$ : $6x = 39$.",
+        "incorrect": "Enlève le prix fixe du total."
+      },
+      "solution": {
+        "lines": [
+          "$6x + 8 = 47$",
+          "$6x = 39$"
+        ],
+        "result": "39"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de heures ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à défaire la multiplication par $6$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $39$ par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 39 \\div 6 = 6{,}5$ heures.",
+        "incorrect": "Vérifie en calculant $f$ de ta réponse : il doit redonner le total payé."
+      },
+      "solution": {
+        "lines": [
+          "$x = 39 \\div 6 = 6{,}5$",
+          "Vérification : $f(6{,}5) = 6 \\times 6{,}5 + 8 = 47$."
+        ],
+        "result": "6{,}5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

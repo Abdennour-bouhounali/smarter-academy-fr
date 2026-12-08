@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-lire-une-fonction-l3-005",
+  "lessonCode": "lire-une-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Tous les antécédents dans un tableau",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Voici un tableau de valeurs de la fonction $m$. $\\begin{array}{|c|c|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3 & 4 & 5 \\\\ \\hline m(x) & 0 & 16 & 24 & 24 & 16 & 0 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Donne tous les antécédents de $16$ par $m$ qu’on lit dans ce tableau.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "integerSet",
+      "expectedAnswer": "1,4",
+      "answerFormat": "Les nombres, séparés par des virgules",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche $16$ dans la seconde ligne, sur toute sa longueur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Chaque case où il apparaît donne un antécédent : le nombre au-dessus."
+        }
+      ],
+      "feedback": {
+        "correct": "$1$ et $4$ : tous les antécédents de $16$ dans ce tableau.",
+        "incorrect": "Vérifie chaque nombre de ta liste, et cherche s’il en manque."
+      },
+      "solution": {
+        "lines": [
+          "$16$ apparaît sous $1$ et $4$.",
+          "Les antécédents de $16$ lus dans le tableau : $1$ et $4$."
+        ],
+        "result": "1 ; 4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’antécédents de $24$ lit-on dans ce tableau ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compte les cases de la seconde ligne qui contiennent $24$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours la ligne jusqu’au bout."
+        }
+      ],
+      "feedback": {
+        "correct": "$24$ a $2$ antécédents dans ce tableau.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$24$ apparaît sous $2$ et $3$.",
+          "On lit $2$ antécédents."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

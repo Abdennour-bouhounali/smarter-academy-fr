@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l3-005",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux dépenses",
+    "estimatedMinutes": 7,
+    "tags": [
+      "problème",
+      "fraction",
+      "reste"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Élio a économisé 210 €. Avec $\\dfrac{2}{7}$ de cette somme, on achète un jeu ; puis, avec $\\dfrac{3}{5}$ de ce qui reste, un casque."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le prix du jeu, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "60",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le jeu coûte une fraction de la somme de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les $\\dfrac{2}{7}$ de 210."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{2}{7} \\times 210 = 60$ €.",
+        "incorrect": "Divise la somme par le dénominateur, puis multiplie par le numérateur."
+      },
+      "solution": {
+        "lines": [
+          "$210 \\div 7 = 30$, puis $2 \\times 30 = 60$."
+        ],
+        "result": "60"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le prix du casque, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "90",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le casque coûte une fraction de CE QUI RESTE après le jeu."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord ce qui reste, puis prends-en les $\\dfrac{3}{5}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il restait 150 € : $\\dfrac{3}{5} \\times 150 = 90$ €.",
+        "incorrect": "La seconde fraction ne porte pas sur la somme de départ."
+      },
+      "solution": {
+        "lines": [
+          "Reste après le jeu : $210 - 60 = 150$ €.",
+          "$\\dfrac{3}{5} \\times 150 = 90$ €."
+        ],
+        "result": "90"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien d’euros reste-t-il après les deux achats ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "60",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Retire les deux achats de la somme de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pars de ce qui restait après le jeu, et retire le prix du casque."
+        }
+      ],
+      "feedback": {
+        "correct": "$150 - 90 = 60$ €.",
+        "incorrect": "Calcule ce qui reste après chaque achat, l’un après l’autre."
+      },
+      "solution": {
+        "lines": [
+          "$150 - 90 = 60$."
+        ],
+        "result": "60"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

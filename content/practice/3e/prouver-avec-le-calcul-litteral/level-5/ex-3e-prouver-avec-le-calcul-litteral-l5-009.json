@@ -1,0 +1,192 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l5-009",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un programme de calcul, type brevet",
+    "estimatedMinutes": 10,
+    "tags": [
+      "programme de calcul",
+      "double distributivité",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme : choisir un nombre ; lui ajouter 2, c’est le premier résultat ; ajouter 6 au nombre de départ, c’est le second résultat ; multiplier les deux résultats ; soustraire le carré du nombre de départ."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant 5 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "52",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule les deux résultats intermédiaires à partir du même nombre de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(5 + 2) \\times (5 + 6)$, puis retire $5^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(5 + 2) \\times (5 + 6) − 5^2 = 52$.",
+        "incorrect": "Multiplie les deux résultats intermédiaires, puis soustrais le carré du nombre de départ."
+      },
+      "solution": {
+        "lines": [
+          "$5 + 2 = 7$ et $5 + 6 = 11$.",
+          "$7 \\times 11 = 77$.",
+          "$77 − 25 = 52$."
+        ],
+        "result": "52"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat obtient-on en choisissant −2 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule les deux résultats intermédiaires à partir du même nombre de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−2 + 2) \\times (−2 + 6)$, puis retire $(−2)^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−2 + 2) \\times (−2 + 6) − (−2)^2 = −4$.",
+        "incorrect": "Multiplie les deux résultats intermédiaires, puis soustrais le carré du nombre de départ."
+      },
+      "solution": {
+        "lines": [
+          "$−2 + 2 = 0$ et $−2 + 6 = 4$.",
+          "$0 \\times 4 = 0$.",
+          "$0 − 4 = −4$."
+        ],
+        "result": "−4"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Développe et réduis le résultat du programme.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "8x+12",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme donne $(x + 2)(x + 6) − x^2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits : les deux termes en $x^2$ s’annulent."
+        }
+      ],
+      "feedback": {
+        "correct": "$(x + 2)(x + 6) − x^2 = 8x + 12$.",
+        "incorrect": "Développe le produit des deux parenthèses, puis retire $x^2$."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 2)(x + 6) = x^2 + 6x + 2x + 12 = x^2 + 8x + 12$.",
+          "$x^2 + 8x + 12 − x^2 = 8x + 12$."
+        ],
+        "result": "8x + 12"
+      },
+      "timeSeconds": 240
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quel nombre faut-il choisir au départ pour obtenir 92 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme réduite : elle doit valoir le résultat demandé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 12 du résultat demandé, puis divise par 8."
+        }
+      ],
+      "feedback": {
+        "correct": "$8 \\times 10 + 12 = 92$.",
+        "incorrect": "Pars de la forme réduite et remonte les opérations, de la dernière à la première."
+      },
+      "solution": {
+        "lines": [
+          "$8x + 12 = 92$.",
+          "$8x = 92 − 12 = 80$.",
+          "$x = 80 \\div 8 = 10$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l1-005",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Nommer les côtés",
+    "estimatedMinutes": 3,
+    "tags": [
+      "triangle rectangle",
+      "vocabulaire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $KLM$ est rectangle en $L$, avec $KL = 15$ cm, $LM = 8$ cm et $KM = 17$ cm. On regarde l’angle $\\widehat{LKM}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la longueur de l’hypoténuse, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Repère d’abord l’angle droit : l’hypoténuse lui fait face."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’angle droit est en $L$ : quel côté ne touche pas ce sommet ?"
+        }
+      ],
+      "feedback": {
+        "correct": "L’hypoténuse est $[KM]$, en face de l’angle droit : $17$ cm.",
+        "incorrect": "L’hypoténuse ne touche pas le sommet de l’angle droit ; c’est le plus long côté."
+      },
+      "solution": {
+        "lines": [
+          "angle droit en $L$",
+          "hypoténuse : $[KM]$, soit $17$ cm"
+        ],
+        "result": "17 cm"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la longueur du côté opposé à l’angle $\\widehat{LKM}$, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le côté opposé à un angle est en face de lui : il ne touche pas son sommet."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le sommet de l’angle est $K$ : cherche le côté de l’angle droit qui ne le touche pas."
+        }
+      ],
+      "feedback": {
+        "correct": "Le côté opposé à l’angle $\\widehat{LKM}$ est $[LM]$ : $8$ cm.",
+        "incorrect": "Adjacent : il touche le sommet de l’angle. Opposé : il est en face."
+      },
+      "solution": {
+        "lines": [
+          "sommet de l’angle : $K$",
+          "côté opposé : $[LM]$, soit $8$ cm"
+        ],
+        "result": "8 cm"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

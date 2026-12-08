@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-fonction-affine-l5-005",
+  "lessonCode": "fonction-affine",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une quantité qui diminue",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "coefficient négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un rouleau contient $60$ m de câble. Un électricien en coupe $4$ m pour chaque prise. On note $f(x)$ la longueur restante, en mètres, après $x$ prises, et on l’écrit $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La quantité diminue : son coefficient est négatif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $a$ est ce qui change à chaque fois, avec son signe."
+        }
+      ],
+      "feedback": {
+        "correct": "Chaque fois, il y a $4$ de moins : $a = -4$ et $f(x) = -4x + 60$.",
+        "incorrect": "Quand la quantité diminue, la droite descend : $a$ est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$b = 60$ : ce qu’il y a au départ.",
+          "$a = -4$ : ce qui s’en va à chaque fois."
+        ],
+        "result": "−4"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(8)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "28",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $8$ dans $-4x + 60$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $60 - 4 \\times 8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(8) = -4 \\times 8 + 60 = 28$.",
+        "incorrect": "Le produit est négatif : on le retire de ce qu’il y avait au départ."
+      },
+      "solution": {
+        "lines": [
+          "$f(8) = -4 \\times 8 + 60$",
+          "$f(8) = -32 + 60 = 28$"
+        ],
+        "result": "28"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de prises peut-on dire : « le rouleau est vide » ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $f(x) = 0$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $-4x + 60 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x = 60$ donne $x = 15$ : la droite coupe l’axe des abscisses en $15$.",
+        "incorrect": "Vérifie en recalculant $f$ avec ta réponse : on doit trouver 0."
+      },
+      "solution": {
+        "lines": [
+          "$-4x + 60 = 0$",
+          "$4x = 60$",
+          "$x = 15$"
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

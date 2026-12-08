@@ -51,7 +51,7 @@ import {
 } from './engine';
 import { loadKit, saveKit } from './store';
 import { LaunchSound } from './sound';
-import { Write, Sort, Place } from './gestures';
+import { Write, Sort, Place, Graph } from './gestures';
 import './launchKit.css';
 
 const LessonLab = lazy(() => import('../lessonlab/LessonLab'));
@@ -548,7 +548,8 @@ export default function LaunchKit({ lessonCode, lessonTitle, onDone, onClose, in
       <p className="lk-prompt" data-lk-prompt>
         <MathText>{cur.q.prompt}</MathText>
       </p>
-      <div className="lk-gesture">
+      <div className={`lk-gesture ${cur.q.graph ? 'lk-gesture--graph' : ''}`}>
+        {cur.q.graph && <Graph g={cur.q.graph} />}
         <G q={cur.q} value={value} onChange={setValue} locked={Boolean(signal)} play={play} />
       </div>
       <footer className="lk-qfoot">

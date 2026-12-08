@@ -1,0 +1,69 @@
+/* THE SCENE KIND `convert` (ConvertScene.jsx): the room of the kind `rate` (its root carries `.so-root .rt-root`).
+   Here: what only this kind draws — the board's lines, the two lanes, the square and the cube. */
+.cv-board {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--so-ink);
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+.cv-board__start {
+  font-size: 19px;
+  font-weight: 800;
+  padding-bottom: 4px;
+  border-bottom: 2px dashed var(--so-line);
+}
+.cv-board__line {
+  font-size: 17px;
+  font-weight: 700;
+  animation: cv-in 0.35s ease-out;
+}
+.cv-board__line.is-his {
+  color: var(--so-his);
+}
+@keyframes cv-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.cv-fill {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transition: transform 1.6s linear;
+}
+.cv-mine {
+  stroke: var(--so-his);
+}
+.cv-fill.cv-mine {
+  stroke-width: 2.5;
+}
+.cv-shape {
+  fill: color-mix(in srgb, var(--so-solid) 14%, var(--so-panel));
+  stroke: var(--so-solid);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.cv-shape--side {
+  fill: none;
+}
+.cv-grid {
+  fill: none;
+  stroke: var(--so-solid);
+  stroke-width: 0.7;
+  opacity: 0.45;
+}
+.cv-bar {
+  gap: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-fill {
+    transition: none;
+  }
+  .cv-board__line {
+    animation: none;
+  }
+}

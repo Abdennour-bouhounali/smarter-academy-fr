@@ -19,7 +19,6 @@ import { tex, tryRead, write } from '../../../../../../common/gameworld/kit/exac
 export {
   compare,
   equal,
-  isInteger,
   minus,
   over,
   plus,

@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l2-004",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des jetons numérotés",
+    "estimatedMinutes": 4,
+    "tags": [
+      "probabilité",
+      "événement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un sac contient $10$ jetons numérotés de $1$ à $10$, indiscernables au toucher. On tire un jeton au hasard."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien d’issues réalisent l’événement « tirer un nombre plus grand que $7$ » ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues favorables sont celles qui réalisent l’événement."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Liste les nombres de $1$ à $10$ qui conviennent."
+        }
+      ],
+      "feedback": {
+        "correct": "Les issues favorables : $8$, $9$, $10$.",
+        "incorrect": "Passe en revue tous les nombres du sac."
+      },
+      "solution": {
+        "lines": [
+          "$8$, $9$, $10$",
+          "$3$ issues favorables"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de tirer un nombre plus grand que $7$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/10",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{10}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues favorables : $3$ ; issues possibles : $10$",
+          "$p = \\dfrac{3}{10}$"
+        ],
+        "result": "3/10"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

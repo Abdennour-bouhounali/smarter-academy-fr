@@ -7,6 +7,9 @@ import {
   teamOfStudent,
   nextStudent,
   gradeAnswer,
+  keyTyped,
+  numberShown,
+  KEYPAD_DIGITS,
   praise,
   callName,
   summarise,
@@ -106,6 +109,47 @@ describe('séance en classe — the answer and the sentence that meets it', () =
     expect(gradeAnswer({ kind: 'number', answer: 7 }, '7')).toBe(true);
     expect(gradeAnswer({ kind: 'number', answer: 2.5 }, '2,5')).toBe(true);
     expect(gradeAnswer({ kind: 'number', answer: 7 }, '')).toBe(false);
+  });
+  it('grades a signed or decimal number typed on the keypad, whatever the way it is written', () => {
+    const typeAll = (keys) => keys.reduce(keyTyped, '');
+    const cases = [
+      [-15, ['1', '5', '-']],
+      [-256, ['-', '2', '5', '6']],
+      [0.004, [',', '0', '0', '4']],
+      [1.69, ['1', ',', '6', '9']],
+      [9.7, ['9', ',', '7']],
+      [40000000, ['4', '0', '0', '0', '0', '0', '0', '0']],
+    ];
+    for (const [answer, keys] of cases) {
+      expect(gradeAnswer({ kind: 'number', answer }, typeAll(keys))).toBe(true);
+      expect(gradeAnswer({ kind: 'number', answer: -answer || 1 }, typeAll(keys))).toBe(false);
+    }
+    expect(gradeAnswer({ kind: 'number', answer: '0,7' }, '0,7')).toBe(true); // a teacher's answer written with a comma
+    expect(gradeAnswer({ kind: 'number', answer: 0.7 }, '−0,7')).toBe(false);
+    expect(gradeAnswer({ kind: 'number', answer: 0 }, '-')).toBe(false); // a sign alone is no number
+    expect(gradeAnswer({ kind: 'number', answer: 12 }, '12')).toBe(true); // the old tests: whole positive answers, as before
+  });
+  it('the keypad: one comma, a sign that toggles, no leading zero, at most KEYPAD_DIGITS digits', () => {
+    expect(keyTyped('', ',')).toBe('0,');
+    expect(keyTyped('3,1', ',')).toBe('3,1');
+    expect(keyTyped('3', '-')).toBe('-3');
+    expect(keyTyped('-3', '-')).toBe('3');
+    expect(keyTyped('0', '7')).toBe('7');
+    expect(keyTyped('-0', '7')).toBe('-7');
+    expect(keyTyped('0,', '0')).toBe('0,0');
+    expect(keyTyped('-3', 'back')).toBe('-');
+    const full = '9'.repeat(KEYPAD_DIGITS);
+    expect(keyTyped(full, '1')).toBe(full);
+    expect(keyTyped(`-${full},`, '1')).toBe(`-${full},`);
+  });
+  it('writes a number the French way: comma, true minus, thousands spaced', () => {
+    expect(numberShown(0.7)).toBe('0,7');
+    expect(numberShown('0,7')).toBe('0,7');
+    expect(numberShown(-15)).toBe('−15');
+    expect(numberShown('-')).toBe('−');
+    expect(numberShown(40000000)).toBe('40\u202f000\u202f000');
+    expect(numberShown(12)).toBe('12');
+    expect(numberShown('12,')).toBe('12,');
   });
   it('always says the name, never « faux » as a verdict, and agrees with the student', () => {
     expect(praise(true, 'Lucas')).toBe('Bien vu, Lucas.');

@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l2-007",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La borne et le seuil",
+    "estimatedMinutes": 4,
+    "tags": [
+      "simulation",
+      "programme"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une liste de lecture contient $20$ titres, dont $6$ de rap. Pour simuler un tirage au hasard, un programme tire un nombre entier au hasard entre $1$ et une borne, puis affiche « rap » quand le nombre tiré est inférieur ou égal à un seuil."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle borne faut-il choisir ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Tous les titres ont autant de chances d’être tirés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte tous les titres : le programme tire autant de nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "Un nombre pour chacun : le programme tire entre $1$ et $20$.",
+        "incorrect": "La borne compte tous les titres, pas seulement ceux qui affichent « rap »."
+      },
+      "solution": {
+        "lines": [
+          "un nombre entre $1$ et $20$"
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel seuil faut-il choisir ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme doit afficher « rap » avec les mêmes chances que le tirage."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les titres qui donnent « rap » : il faut autant de nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$6$ nombres sur $20$ affichent « rap » : ceux de $1$ à $6$.",
+        "incorrect": "Le seuil compte seulement les titres qui donnent « rap »."
+      },
+      "solution": {
+        "lines": [
+          "« rap » si le nombre tiré est $\\leqslant 6$"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-lire-une-fonction-l2-010",
+  "lessonCode": "lire-une-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire une image sur une courbe",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "courbe",
+      "image",
+      "lecture"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La courbe de la fonction $g$ passe par les points $U(0\\,;\\,9)$, $V(2\\,;\\,4)$, $W(4\\,;\\,1)$, $Z(9\\,;\\,0)$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $g(9)$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le point de la courbe dont l’abscisse est $9$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’abscisse est la première coordonnée ; l’image est la seconde."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(9) = 0$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "Le point d’abscisse $9$ est $Z$.",
+          "Son ordonnée : $g(9) = 0$."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’image de $2$ par $g$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pars de $2$ sur l’axe des abscisses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un point dont la seconde coordonnée est ce nombre donne un antécédent, pas une image."
+        }
+      ],
+      "feedback": {
+        "correct": "L’image de $2$ par $g$ est $4$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "Le point d’abscisse $2$ est $V$.",
+          "L’image de $2$ par $g$ est $4$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

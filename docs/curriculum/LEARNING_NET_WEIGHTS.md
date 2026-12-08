@@ -54,21 +54,21 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Il utilise la propriété de distributivité simple pour développer un produit, factoriser une somme ou réduire une expression littérale. (`4e.m1.r10`) | Somme ou produit ? La structure d’une expression — Quatrième _(not published)_ |  |
-| 2 | support | Il détermine l’opposé d’une expression littérale. (`3e.m1.r09`) | L’opposé d’une expression et les parenthèses — Troisième _(not published)_ | Many expansions carry a minus before a bracket, but simple expansions and factorings succeed without it. |
+| 2 | support | Il détermine l’opposé d’une expression littérale. (`3e.m1.r09`) | L’opposé d’une expression et les parenthèses — Troisième | Many expansions carry a minus before a bracket, but simple expansions and factorings succeed without it. |
 | 3 | support | Il identifie la structure d’une expression littérale (somme, produit). (`4e.m1.r09`) | Somme ou produit ? La structure d’une expression — Quatrième _(not published)_ | Seeing whether an expression is a sum or a product guides the choice to factor, but each expansion can be done without naming it. |
 
 ### Factoriser une différence de deux carrés — `difference-de-deux-carres`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | La double distributivité est abordée. Le lien est fait avec la simple distributivité. (`3e.m1.r10`) | Développer un produit de deux sommes — Troisième _(not published)_ |  |
+| 1 | **core** | La double distributivité est abordée. Le lien est fait avec la simple distributivité. (`3e.m1.r10`) | Développer un produit de deux sommes — Troisième |  |
 
 ### Prouver avec des lettres : programmes de calcul — `prouver-avec-le-calcul-litteral`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Il démontre l’équivalence de deux programmes de calcul. (`4e.m1.r11`) | Prouver que deux programmes de calcul sont équivalents — Quatrième _(not published)_ |  |
-| 2 | support | La double distributivité est abordée. Le lien est fait avec la simple distributivité. (`3e.m1.r10`) | Développer un produit de deux sommes — Troisième _(not published)_ | Some 3e proofs need a double expansion, many need only the simple one. |
+| 2 | support | La double distributivité est abordée. Le lien est fait avec la simple distributivité. (`3e.m1.r10`) | Développer un produit de deux sommes — Troisième | Some 3e proofs need a double expansion, many need only the simple one. |
 
 ## Thalès et triangles semblables
 
@@ -111,22 +111,22 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 |---|---|---|---|---|
 | 1 | **core** | Il introduit une lettre pour désigner une valeur inconnue et met un problème en équation. (`4e.m1.r12`) | Choisir une inconnue et écrire l’équation — Quatrième _(not published)_ |  |
 | 2 | **core** | Il résout algébriquement une équation du premier degré. (`4e.m1.r13`) | Résoudre une équation du premier degré — Quatrième _(not published)_ |  |
-| 3 | support | Il développe (par simple et double distributivités), factorise, réduit des expressions algébriques simples. (`3e.m1.r11`) | Développer un produit de deux sommes — Troisième _(not published)_ | Equations with brackets need an expansion first, but many first-degree equations have none. |
+| 3 | support | Il développe (par simple et double distributivités), factorise, réduit des expressions algébriques simples. (`3e.m1.r11`) | Développer un produit de deux sommes — Troisième | Equations with brackets need an expansion first, but many first-degree equations have none. |
 
 ### Résoudre une équation produit nul — `equation-produit-nul`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il résout algébriquement différents types d’équations : équation du premier degré. (`3e.m1.r13`) | Mettre un problème en équation — Troisième _(not published)_ |  |
-| 2 | support | Il développe (par simple et double distributivités), factorise, réduit des expressions algébriques simples. (`3e.m1.r11`) | Développer un produit de deux sommes — Troisième _(not published)_ | Factoring by a common factor turns some equations into products; equations already given as products need no factoring. |
-| 3 | support | Il factorise une expression du type a² - b² et développe des expression du type (a + b)(a - b). (`3e.m1.r12`) | Factoriser une différence de deux carrés — Troisième _(not published)_ | Factoring a² − b² turns some equations into products; equations already given as products need no factoring. |
+| 1 | **core** | Il résout algébriquement différents types d’équations : équation du premier degré. (`3e.m1.r13`) | Mettre un problème en équation — Troisième |  |
+| 2 | support | Il développe (par simple et double distributivités), factorise, réduit des expressions algébriques simples. (`3e.m1.r11`) | Développer un produit de deux sommes — Troisième | Factoring by a common factor turns some equations into products; equations already given as products need no factoring. |
+| 3 | support | Il factorise une expression du type a² - b² et développe des expression du type (a + b)(a - b). (`3e.m1.r12`) | Factoriser une différence de deux carrés — Troisième | Factoring a² − b² turns some equations into products; equations already given as products need no factoring. |
 
 ### Résoudre l’équation x² = a — `equation-x-carre-egal-a`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Il connaît la définition de la racine carrée d’un nombre positif. (`4e.m1.r05`) | La racine carrée d’un nombre — Quatrième _(not published)_ |  |
-| 2 | support | Annulation d’un produit (démonstration possible par disjonction de cas). (`3e.m1.r14`) | Résoudre une équation produit nul — Troisième _(not published)_ | x² = a can be solved through (x − √a)(x + √a) = 0, but the definition of the square root alone gives both solutions. |
+| 2 | support | Annulation d’un produit (démonstration possible par disjonction de cas). (`3e.m1.r14`) | Résoudre une équation produit nul — Troisième | x² = a can be solved through (x − √a)(x + √a) = 0, but the definition of the square root alone gives both solutions. |
 
 ## La notion de fonction
 
@@ -141,7 +141,7 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il utilise les notations et le vocabulaire fonctionnels. (`3e.m2.r10`) | Qu’est-ce qu’une fonction ? Image et antécédent — Troisième _(not published)_ |  |
+| 1 | **core** | Il utilise les notations et le vocabulaire fonctionnels. (`3e.m2.r10`) | Qu’est-ce qu’une fonction ? Image et antécédent — Troisième |  |
 | 2 | **core** | Il représente la dépendance de deux grandeurs par un graphique. (`4e.m2.r11`) | Tracer le graphique d’une dépendance — Quatrième _(not published)_ |  |
 | 3 | **core** | Il utilise un graphique représentant la dépendance de deux grandeurs pour lire et interpréter différentes valeurs sur l’axe des abscisses ou l’axe des ordonnées. (`4e.m2.r12`) | Lire un graphique dans les deux sens — Quatrième _(not published)_ |  |
 | 4 | **core** | Calculer la valeur d’une expression littérale par substitution. (`5e.m1.r01`) | Remplacer la lettre : la valeur d’une expression — Cinquième _(not published)_ |  |
@@ -151,9 +151,9 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il résout algébriquement différents types d’équations : équation du premier degré. (`3e.m1.r13`) | Mettre un problème en équation — Troisième _(not published)_ |  |
-| 2 | **core** | Il utilise les notations et le vocabulaire fonctionnels. (`3e.m2.r10`) | Qu’est-ce qu’une fonction ? Image et antécédent — Troisième _(not published)_ |  |
-| 3 | support | Annulation d’un produit (démonstration possible par disjonction de cas). (`3e.m1.r14`) | Résoudre une équation produit nul — Troisième _(not published)_ | Only the antecedents of 0 by a function given as a product need the zero-product rule. |
+| 1 | **core** | Il résout algébriquement différents types d’équations : équation du premier degré. (`3e.m1.r13`) | Mettre un problème en équation — Troisième |  |
+| 2 | **core** | Il utilise les notations et le vocabulaire fonctionnels. (`3e.m2.r10`) | Qu’est-ce qu’une fonction ? Image et antécédent — Troisième |  |
+| 3 | support | Annulation d’un produit (démonstration possible par disjonction de cas). (`3e.m1.r14`) | Résoudre une équation produit nul — Troisième | Only the antecedents of 0 by a function given as a product need the zero-product rule. |
 
 ## Puissances et racine carrée
 
@@ -169,7 +169,7 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
 | 1 | **core** | Il associe, dans le cas des nombres décimaux, écriture décimale, écriture fractionnaire et notation scientifique. (`4e.m1.r03`) | Écrire et comparer en notation scientifique — Quatrième _(not published)_ |  |
-| 2 | support | Les puissances de base quelconque d’exposants négatifs sont introduites et utilisées pour simplifier des quotients. (`3e.m1.r02`) | Les puissances d’exposant négatif — Troisième _(not published)_ | Problems in scientific notation use powers of ten, known since 4e; negative exponents of any other base are rarely needed there. |
+| 2 | support | Les puissances de base quelconque d’exposants négatifs sont introduites et utilisées pour simplifier des quotients. (`3e.m1.r02`) | Les puissances d’exposant négatif — Troisième | Problems in scientific notation use powers of ten, known since 4e; negative exponents of any other base are rarely needed there. |
 
 ### Utiliser la racine carrée pour calculer une longueur — `racine-carree-en-probleme`
 
@@ -207,7 +207,7 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il utilise les notations et le vocabulaire fonctionnels. (`3e.m2.r10`) | Qu’est-ce qu’une fonction ? Image et antécédent — Troisième _(not published)_ |  |
+| 1 | **core** | Il utilise les notations et le vocabulaire fonctionnels. (`3e.m2.r10`) | Qu’est-ce qu’une fonction ? Image et antécédent — Troisième |  |
 | 2 | **core** | Il utilise une formule liant deux grandeurs dans une situation de proportionnalité. (`4e.m2.r08`) | Utiliser une formule de proportionnalité — Quatrième _(not published)_ |  |
 | 3 | **core** | Sur une droite graduée : […] Dans le plan muni d’un repère orthogonal : […] (`5e.m4.r01`) | Se repérer dans le plan et placer des points — Cinquième _(not published)_ |  |
 | 4 | support | Il reconnaît sur un graphique une situation de proportionnalité ou de non proportionnalité. (`4e.m2.r06`) | Reconnaître la proportionnalité sur un graphique — Quatrième _(not published)_ | Seeing proportionality as points aligned with the origin prepares the line of a linear function, but the line can be drawn from two points alone. |
@@ -216,7 +216,7 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il représente graphiquement une fonction linéaire […]. (`3e.m2.r15`) | Fonction linéaire et proportionnalité — Troisième _(not published)_ |  |
+| 1 | **core** | Il représente graphiquement une fonction linéaire […]. (`3e.m2.r15`) | Fonction linéaire et proportionnalité — Troisième |  |
 
 ### Augmenter ou baisser d’un pourcentage — `pourcentage-d-evolution`
 
@@ -229,11 +229,11 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il détermine, à partir de tous les modes de représentation, l’image d’un nombre. (`3e.m2.r11`) | Qu’est-ce qu’une fonction ? Image et antécédent — Troisième _(not published)_ |  |
-| 2 | **core** | Il passe d’un mode de représentation d’une fonction à un autre. (`3e.m2.r12`) | Lire une fonction dans un tableau ou sur une courbe — Troisième _(not published)_ |  |
-| 3 | **core** | Il détermine un antécédent à partir d’une représentation graphique ou d’un tableau de valeurs d’une fonction. (`3e.m2.r13`) | Lire une fonction dans un tableau ou sur une courbe — Troisième _(not published)_ |  |
-| 4 | support | Il détermine de manière algébrique l’antécédent par une fonction, dans des cas se ramenant à la résolution d’une équation du premier degré. (`3e.m2.r14`) | Trouver un antécédent par le calcul — Troisième _(not published)_ | An antecedent can also be read graphically, so the algebraic route is one way among others. |
-| 5 _(after the cut)_ | support | Il représente graphiquement […] une fonction affine. (`3e.m2.r16`) | Fonction affine et sa droite — Troisième _(not published)_ | Many problems are modelled by affine functions, but some use other functions given by a graph or a table. |
+| 1 | **core** | Il détermine, à partir de tous les modes de représentation, l’image d’un nombre. (`3e.m2.r11`) | Qu’est-ce qu’une fonction ? Image et antécédent — Troisième |  |
+| 2 | **core** | Il passe d’un mode de représentation d’une fonction à un autre. (`3e.m2.r12`) | Lire une fonction dans un tableau ou sur une courbe — Troisième |  |
+| 3 | **core** | Il détermine un antécédent à partir d’une représentation graphique ou d’un tableau de valeurs d’une fonction. (`3e.m2.r13`) | Lire une fonction dans un tableau ou sur une courbe — Troisième |  |
+| 4 | support | Il détermine de manière algébrique l’antécédent par une fonction, dans des cas se ramenant à la résolution d’une équation du premier degré. (`3e.m2.r14`) | Trouver un antécédent par le calcul — Troisième | An antecedent can also be read graphically, so the algebraic route is one way among others. |
+| 5 _(after the cut)_ | support | Il représente graphiquement […] une fonction affine. (`3e.m2.r16`) | Fonction affine et sa droite — Troisième | Many problems are modelled by affine functions, but some use other functions given by a graph or a table. |
 | 6 _(after the cut)_ | support | Il produit une formule littérale représentant la dépendance de deux grandeurs. (`4e.m2.r10`) | Exprimer une grandeur par une formule — Quatrième _(not published)_ | Writing a formula for a dependence is the 4e step, but in 3e the model may come from a table or a graph. |
 
 ## Statistiques et probabilités
@@ -268,15 +268,15 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | À partir de dénombrements, il calcule des probabilités pour des expériences aléatoires simples à une ou deux épreuves. (`3e.m2.r04`) | Calculer une probabilité en comptant les issues — Troisième _(not published)_ |  |
+| 1 | **core** | À partir de dénombrements, il calcule des probabilités pour des expériences aléatoires simples à une ou deux épreuves. (`3e.m2.r04`) | Calculer une probabilité en comptant les issues — Troisième |  |
 | 2 | support | Il reconnaît des événements contraires et s’en sert pour calculer des probabilités. (`4e.m2.r04`) | L’événement contraire — Quatrième _(not published)_ | The complementary event shortens « at least one » questions, but every two-stage question can be counted directly in the table. |
 
 ### Simuler le hasard : fréquences et probabilité — `frequence-et-probabilite`
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Le travail sur les représentations graphiques, le calcul, en particulier celui des effectifs et des fréquences, et l’interprétation des indicateurs de position est consolidé. (`3e.m2.r03`) | Comparer des séries : moyenne, médiane, étendue — Troisième _(not published)_ |  |
-| 2 | **core** | À partir de dénombrements, il calcule des probabilités pour des expériences aléatoires simples à une ou deux épreuves. (`3e.m2.r04`) | Calculer une probabilité en comptant les issues — Troisième _(not published)_ |  |
+| 1 | **core** | Le travail sur les représentations graphiques, le calcul, en particulier celui des effectifs et des fréquences, et l’interprétation des indicateurs de position est consolidé. (`3e.m2.r03`) | Comparer des séries : moyenne, médiane, étendue — Troisième |  |
+| 2 | **core** | À partir de dénombrements, il calcule des probabilités pour des expériences aléatoires simples à une ou deux épreuves. (`3e.m2.r04`) | Calculer une probabilité en comptant les issues — Troisième |  |
 
 ## Programmer : blocs, boucles et scripts
 
@@ -292,7 +292,7 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 |---|---|---|---|---|
 | 1 | **core** | Il écrit une séquence d’instructions (condition « si … alors » et boucle « répéter … fois »). (`4e.m5.r02`) | Si … alors : un script qui décide — Quatrième _(not published)_ |  |
 | 2 | **core** | Il intègre une variable dans un programme de déplacement, de construction géométrique ou de calcul. (`4e.m5.r03`) | Une variable dans un programme — Quatrième _(not published)_ |  |
-| 3 | support | Il fait le lien entre stabilisation des fréquences et probabilités. (`3e.m2.r06`) | Simuler le hasard : fréquences et probabilité — Troisième _(not published)_ | Simulating a random experiment is one use of the loops, not a condition for writing them. |
+| 3 | support | Il fait le lien entre stabilisation des fréquences et probabilités. (`3e.m2.r06`) | Simuler le hasard : fréquences et probabilité — Troisième | Simulating a random experiment is one use of the loops, not a condition for writing them. |
 
 ### Faire interagir des lutins — `scripts-en-parallele`
 

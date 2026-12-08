@@ -169,7 +169,7 @@ describe('the 3e catalogue', () => {
     expect(lessons3e.lessons.find((l) => l.code === 'trouver-le-pgcd').programmeItems).toEqual(['3e.m1.r07']);
   });
 
-  it('marks the four « very common » / « common » extras of R3, by the owner’s decision of 2026-11-30, as the LAST point of a lesson still to build', () => {
+  it('marks the four « very common » / « common » extras of R3, by the owner’s decision of 2026-11-30, as the LAST point of their lesson (three of them built since, 2026-12-05)', () => {
     const beyond = Object.fromEntries(lessons3e.lessons.filter((l) => l.beyondProgramme).map((l) => [l.code, l.beyondProgramme.points]));
     expect(beyond).toEqual({
       'trouver-le-pgcd': ['P1', 'P2', 'P3'],
@@ -181,7 +181,8 @@ describe('the 3e catalogue', () => {
     });
     for (const code of ['difference-de-deux-carres', 'reciproque-de-thales', 'puissances-d-exposant-negatif', 'fonction-affine']) {
       const l = lessons3e.lessons.find((x) => x.code === code);
-      expect(l.status, code).toBe('coming_soon');
+      // `reciproque-de-thales` is the only one of the four still to build
+      expect(l.status, code).toBe(code === 'reciproque-de-thales' ? 'coming_soon' : 'available');
       expect(l.beyondProgramme.decidedOn, code).toBe('2026-11-30');
       expect(l.beyondProgramme.points, code).toEqual([`P${l.pointsToLearn.length}`]);
       expect(l.beyondProgramme.note, code).toMatch(/R3/);

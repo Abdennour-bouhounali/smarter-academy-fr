@@ -84,9 +84,14 @@ export function Write({ q, value, onChange, locked, play }) {
       {term(t.frac[1], 'bottom')}
     </span>
   );
-  // a power: its base (a number, « (−8) », or a fraction in tall brackets) and its exponent as a REAL superscript
+  // a power: its base (a number, « (−8) », or a fraction in tall brackets) and its exponent as a REAL superscript — the
+  // exponent may be a box (« 7 × 7 × 7 = 7^▢ »), smaller, raised like any exponent
   const pow = ([base, exp], key) => (
-    <span key={key} className="lk-pow" data-lk-pow={`${typeof base === 'string' ? base : base.frac.join('/')}^${exp}`}>
+    <span
+      key={key}
+      className="lk-pow"
+      data-lk-pow={`${typeof base === 'string' ? base : base.frac.join('/')}^${typeof exp === 'string' ? exp : '▢'}`}
+    >
       {typeof base === 'string' ? (
         <b>{base}</b>
       ) : (
@@ -100,7 +105,7 @@ export function Write({ q, value, onChange, locked, play }) {
           </span>
         </>
       )}
-      <sup>{exp}</sup>
+      <sup>{typeof exp === 'string' ? exp : box(exp, 'exp')}</sup>
     </span>
   );
   return (
@@ -274,6 +279,81 @@ export function Sort({ q, value, onChange, locked, play }) {
       </div>
       {box(q.bins[1])}
     </div>
+  );
+}
+
+/**
+ * A GRAPH the question is about (`q.graph`, `familiesFunctions.js`): not a gesture — it is only looked at, the answer is
+ * still written or sorted. Points [x, y] joined by segments on a grid whose squares are worth `xStep` and `yStep`; every
+ * number of the axes is live text, a value is never written next to a point (it is read on the axes).
+ */
+const GW = 520;
+const GH = 300;
+const GL = 62;
+const GR = 26;
+const GT = 34;
+const GB = 52;
+export function Graph({ g }) {
+  const cols = g.xMax / g.xStep;
+  const rows = g.yMax / g.yStep;
+  const px = (x) => GL + (x / g.xMax) * (GW - GL - GR);
+  const py = (y) => GH - GB - (y / g.yMax) * (GH - GB - GT);
+  // a number on every line of the grid, or on every other one when the rows are many
+  const every = rows > 8 ? 2 : 1;
+  return (
+    <svg className="lk-graph" viewBox={`0 0 ${GW} ${GH}`} data-lk-graph dir="ltr" role="img" aria-label="Graphique">
+      {Array.from({ length: cols + 1 }, (_, i) => (
+        <line
+          key={`c${i}`}
+          className="lk-graph__grid"
+          x1={px(i * g.xStep)}
+          y1={py(0)}
+          x2={px(i * g.xStep)}
+          y2={py(g.yMax)}
+        />
+      ))}
+      {Array.from({ length: rows + 1 }, (_, j) => (
+        <line
+          key={`r${j}`}
+          className="lk-graph__grid"
+          x1={px(0)}
+          y1={py(j * g.yStep)}
+          x2={px(g.xMax)}
+          y2={py(j * g.yStep)}
+        />
+      ))}
+      <line className="lk-graph__axis" x1={px(0)} y1={py(0)} x2={px(g.xMax) + 14} y2={py(0)} />
+      <line className="lk-graph__axis" x1={px(0)} y1={py(0)} x2={px(0)} y2={py(g.yMax) - 14} />
+      {Array.from({ length: cols + 1 }, (_, i) => (
+        <text key={`x${i}`} className="lk-graph__num" x={px(i * g.xStep)} y={py(0) + 22} textAnchor="middle">
+          {i * g.xStep}
+        </text>
+      ))}
+      {Array.from({ length: rows + 1 }, (_, j) => j)
+        .filter((j) => j % every === 0)
+        .map((j) => (
+          <text key={`y${j}`} className="lk-graph__num" x={px(0) - 9} y={py(j * g.yStep) + 6} textAnchor="end">
+            {j * g.yStep}
+          </text>
+        ))}
+      <text className="lk-graph__name" x={px(g.xMax) + 14} y={py(0) + 44} textAnchor="end">
+        {g.xLabel}
+      </text>
+      <text className="lk-graph__name" x={px(0) - 4} y={GT - 14} textAnchor="start">
+        {g.yLabel}
+      </text>
+      <polyline className="lk-graph__line" points={g.points.map(([x, y]) => `${px(x)},${py(y)}`).join(' ')} />
+      {g.points.map(([x, y]) => (
+        <circle
+          key={`p${x}`}
+          className="lk-graph__dot"
+          cx={px(x)}
+          cy={py(y)}
+          r="4.5"
+          data-lk-graph-point={`${x};${y}`}
+        />
+      ))}
+    </svg>
   );
 }
 

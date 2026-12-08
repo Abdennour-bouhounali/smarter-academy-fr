@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l2-008",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux tirages avec remise",
+    "estimatedMinutes": 4,
+    "tags": [
+      "tableau à double entrée",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une urne contient $1$ boule rose et $4$ boules vertes, indiscernables au toucher. On tire une boule, on note sa couleur, on la remet, puis on tire de nouveau. Dans le tableau à double entrée, chaque boule a sa ligne et sa colonne : il a $25$ cases."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Dans combien de cases les deux boules tirées sont-elles roses ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ces cases croisent les lignes et les colonnes de cette couleur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie le nombre de lignes de cette couleur par le nombre de colonnes de cette couleur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1$ lignes et $1$ colonnes de cette couleur : $1 \\times 1 = 1$ case.",
+        "incorrect": "Reprends le tableau : une case croise un résultat de la première épreuve et un résultat de la seconde."
+      },
+      "solution": {
+        "lines": [
+          "$1 \\times 1 = 1$"
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de tirer deux boules de la même couleur ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17/25",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Deux boules de la même couleur : deux de la première couleur, ou deux de la seconde."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les cases de chaque couleur, ajoute-les, puis divise par le nombre de cases du tableau."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{17}{25}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "cases favorables : $1 + 16 = 17$ ; cases en tout : $25$",
+          "$p = \\dfrac{17}{25}$"
+        ],
+        "result": "17/25"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

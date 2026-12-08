@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l4-001",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux opérations pour isoler",
+    "estimatedMinutes": 8,
+    "tags": [
+      "équation",
+      "se ramener"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $3x^2 + 5 = 53$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "L’équation se ramène à $x^2 = a$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Isole d’abord $3x^2$, puis divise."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 5 aux deux membres, puis divise par 3."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x^2 = 48$, donc $x^2 = 16$.",
+        "incorrect": "Deux opérations sur les deux membres : la première laisse le terme en $x^2$ seul."
+      },
+      "solution": {
+        "lines": [
+          "$3x^2 = 53 − 5 = 48$.",
+          "$x^2 = 48 \\div 3 = 16$."
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution positive de l’équation ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 16."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre positif dont le carré est 16."
+        }
+      ],
+      "feedback": {
+        "correct": "$4^2 = 16$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 16."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 4 = 16$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’autre solution ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un nombre et son opposé ont le même carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends l’opposé de la solution positive."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−4)^2 = 16$ aussi : les solutions sont 4 et −4.",
+        "incorrect": "L’autre solution est l’opposé de la première."
+      },
+      "solution": {
+        "lines": [
+          "$(−4) \\times (−4) = 16$.",
+          "Les solutions sont 4 et −4."
+        ],
+        "result": "−4"
+      },
+      "timeSeconds": 30
+    }
+  ]
+}

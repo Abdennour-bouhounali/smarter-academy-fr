@@ -87,10 +87,12 @@ not a delete. **This is the only acceptable behaviour in production.**
 
 ### Reconciling a LOCAL database with the catalogue
 
-A row left behind still counts for `smarter:registry-health --gate`, which
-checks every lesson of an active grade whatever its publication status. On a
-development database, where that history belongs to test accounts, the gate
-therefore fails until the row is gone. That is what the prune command is for:
+Since 2026-12-05 an ARCHIVED row left behind no longer counts for
+`smarter:registry-health --gate`: archived is the state of a retired lesson,
+so the gate only flags a catalogue-absent lesson of an active grade that is
+still `draft`, `published` or `hidden`. A row that is NOT archived still fails
+the gate until it is archived or gone. On a development database, the prune
+command removes such rows:
 
 ```bash
 node packages/core/curriculum/exportCurriculum.mjs          # refresh the export

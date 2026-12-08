@@ -1,0 +1,157 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l5-009",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un tarif, une courbe",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "fonction affine",
+      "lecture graphique",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un loueur de vélos demande $2$ € pour le casque, puis $5$ € par heure. On note $f(x)$ le prix payé, en euros, pour $x$ heures : $f(x) = 5x + 2$. Sur la courbe de $f$, Noé lit qu’avec $18$ € on a environ $3$ heures."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $3$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie par $5$, puis ajoute $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(3) = 5 \\times 3 + 2 = 17$.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(3) = 5 \\times 3 + 2 = 17$",
+          "$17 \\neq 18$ : la lecture de Noé est approchée."
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’heures a-t-on exactement avec $18$ € ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3,2",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $18$ par $f$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $5x + 2 = 18$ : enlève $2$, puis divise par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5x = 16$, donc $x = 3{,}2$.",
+        "incorrect": "Défais la dernière étape d’abord."
+      },
+      "solution": {
+        "lines": [
+          "$5x + 2 = 18$",
+          "$5x = 16$",
+          "$x = 3{,}2$"
+        ],
+        "result": "3{,}2"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Une amie de Noé a payé $29$ €. Combien d’heures ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5,4",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $29$ par $f$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $5x + 2 = 29$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5x = 27$, donc $x = 5{,}4$ heures.",
+        "incorrect": "Vérifie en calculant $f$ de ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$5x + 2 = 29$",
+          "$5x = 27$",
+          "$x = 5{,}4$"
+        ],
+        "result": "5{,}4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

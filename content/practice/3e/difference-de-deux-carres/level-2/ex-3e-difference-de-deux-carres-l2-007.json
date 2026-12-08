@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l2-007",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Factoriser une différence de deux carrés",
+    "estimatedMinutes": 4,
+    "tags": [
+      "factoriser",
+      "différence de deux carrés"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On factorise chaque expression en un produit d’une somme par une différence."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$x^2 − 64 = (x + k)(x − k)$, avec $k$ positif. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "64 est le carré d’un nombre entier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris l’expression comme $x^2 − k^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^2 − 64 = (x + 8)(x − 8)$.",
+        "incorrect": "Cherche le nombre dont le carré est 64."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 − 64 = x^2 − 8^2$.",
+          "$x^2 − 64 = (x + 8)(x − 8)$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "$16x^2 − 9 = (kx + 3)(kx − 3)$, avec $k$ positif. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$16x^2$ est le carré de $kx$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre positif dont le carré est 16."
+        }
+      ],
+      "feedback": {
+        "correct": "$16x^2 − 9 = (4x + 3)(4x − 3)$.",
+        "incorrect": "Le coefficient de $x^2$ est un carré : prends sa racine."
+      },
+      "solution": {
+        "lines": [
+          "$16x^2 − 9 = (4x)^2 − 3^2$.",
+          "$16x^2 − 9 = (4x + 3)(4x − 3)$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

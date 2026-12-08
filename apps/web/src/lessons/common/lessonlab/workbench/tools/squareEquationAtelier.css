@@ -1,0 +1,861 @@
+/* « Les nombres qui ont le même carré » (SquareEquationAtelier.jsx), inside the lab's kit (labKit.css, its --lk-*
+   colours). Pale decor; colour for what he handles: the point in blue, its mirror twin in orange, a in gold, the
+   count of solutions in its own colour (two teal, one gold, none violet — a colour, never a verdict). Nothing under
+   12 px; every SVG is drawn at its real size (no viewBox scaling), so its graduations keep their 12 px. */
+.lk-root[data-lab-tool='square-equation-atelier'] {
+  --xq-main: #3b6fd4;
+  --xq-twin: #e0763a;
+  --xq-a: #f2b84b;
+  --xq-a-ink: #8d6a22;
+  --xq-two: #19a3a8;
+  --xq-one: #d99a1e;
+  --xq-none: #7b5bd6;
+}
+
+/* KaTeX draws an exponent at 0.7 of its formula: never under 12 px here (an x² in a 15 px cell stays readable) */
+.lk-root[data-lab-tool='square-equation-atelier'] .katex :is(.katex-sizing, .sizing).mtight {
+  font-size: max(12px, 0.7em);
+}
+
+/* —— the formula line —— */
+.xq-formula {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.xq-formula.is-long {
+  font-size: 18px;
+  gap: 8px;
+}
+.xq-formula__bit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.xq-formula em {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--lk-soft);
+}
+.xq-formula__here {
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: #e2f6f6;
+  border: 2px solid var(--xq-two);
+}
+
+/* —— the stage —— */
+.xq-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.xq-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.xq-top__sit {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lk-soft);
+}
+.xq-top .lk-tab {
+  padding: 5px 11px;
+}
+.xq-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: xq-in 0.28s ease-out;
+}
+@keyframes xq-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.xq-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+}
+.xq-controls__slide {
+  min-width: 0;
+}
+.xq-controls .lk-chips {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 4px 5px;
+}
+.xq-controls .lk-chips__label {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.xq-controls .lk-chip {
+  grid-row: 2;
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.xq-controls .lk-stepper__row output {
+  min-width: 74px;
+  font-size: 17px;
+}
+.xq-soft {
+  margin: 0;
+  font-size: 13px;
+  color: var(--lk-soft);
+  line-height: 1.3;
+}
+.xq-btn {
+  height: 32px;
+  min-width: 36px;
+  padding: 0 10px;
+  border: 2px solid var(--lk-x);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--lk-x2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.xq-btn:hover:not(:disabled) {
+  background: var(--lk-cell);
+}
+.xq-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* —— a drawing at its real size, with its labels laid over it —— */
+.xq-plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.xq-plot > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.xq-num {
+  font-size: 12px;
+  fill: var(--lk-soft);
+}
+.xq-line {
+  stroke: var(--lk-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.xq-tick {
+  stroke: var(--lk-ink);
+  stroke-width: 1.5;
+}
+.xq-grid {
+  stroke: var(--lk-line);
+  stroke-width: 1;
+}
+.xq-axis {
+  stroke: #9aa6c4;
+  stroke-width: 1.8;
+}
+.xq-axis-mirror {
+  stroke: #9aa6c4;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.xq-nozone {
+  fill: #f0ebff;
+  stroke: #cfc3f3;
+  stroke-dasharray: 4 3;
+}
+.xq-tag {
+  position: absolute;
+  z-index: 1;
+  padding: 1px 7px;
+  border-radius: 8px;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+  background: #ffffffe6;
+  transition:
+    left 0.12s,
+    top 0.12s;
+}
+.xq-tag--soft {
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+  background: transparent;
+}
+.xq-tag--a {
+  border: 2px solid var(--xq-a);
+  color: var(--xq-a-ink);
+  font-weight: 700;
+}
+.xq-tag--sq {
+  border: 1px solid var(--lk-line);
+}
+.xq-tag--sq.is-land {
+  border: 2px solid var(--xq-two);
+  background: #e2f6f6;
+}
+.xq-tag--main {
+  color: var(--lk-x2);
+  border: 2px solid var(--xq-main);
+}
+.xq-tag--twin {
+  color: #a8501f;
+  border: 2px solid var(--xq-twin);
+}
+.xq-tag--root {
+  border: 2px solid var(--xq-two);
+  color: #0f6e72;
+}
+.xq-tag--root.is-out,
+.xq-tag.is-out {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+/* —— Miroir —— */
+.xq-mirror {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.xq-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.xq-row .lk-go--quiet {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.xq-arrow {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: d 0.12s;
+}
+.xq-arrow.is-main {
+  stroke: var(--xq-main);
+}
+.xq-arrow.is-twin {
+  stroke: var(--xq-twin);
+  stroke-dasharray: 7 5;
+}
+.xq-head.is-main {
+  fill: var(--xq-main);
+}
+.xq-head.is-twin {
+  fill: var(--xq-twin);
+}
+.xq-flag path:first-child {
+  stroke: var(--xq-a-ink);
+  stroke-width: 2.5;
+}
+.xq-flag path:last-child {
+  fill: var(--xq-a);
+  stroke: var(--xq-a-ink);
+  stroke-width: 1.5;
+}
+.xq-hit {
+  fill: #fff;
+  stroke: var(--lk-ink);
+  stroke-width: 2.5;
+}
+.xq-hit.is-land {
+  fill: var(--xq-two);
+  stroke: #0f6e72;
+  animation: xq-pulse 1s ease-in-out infinite;
+}
+@keyframes xq-pulse {
+  50% {
+    stroke-width: 6;
+  }
+}
+.xq-pt {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.xq-pt.is-drag {
+  cursor: grabbing;
+}
+.xq-pt__hit {
+  fill: transparent;
+}
+.xq-pt circle:last-child {
+  stroke-width: 3;
+  transition: r 0.12s;
+}
+.xq-pt.is-main circle:last-child {
+  fill: var(--xq-main);
+  stroke: #1d3f86;
+}
+.xq-pt.is-twin circle:last-child {
+  fill: var(--xq-twin);
+  stroke: #a8501f;
+}
+.xq-pt:hover circle:last-child,
+.xq-pt:focus-visible circle:last-child,
+.xq-pt.is-drag circle:last-child {
+  r: 14px;
+}
+.xq-pt:focus-visible .xq-pt__hit {
+  stroke: var(--lk-x);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.xq-pt.is-land circle:last-child {
+  stroke: var(--xq-two);
+  stroke-width: 5;
+}
+.xq-pt.is-out circle:last-child {
+  opacity: 0.35;
+}
+
+/* —— Parabole —— */
+.xq-plot--tall {
+  flex: 1;
+}
+.xq-curve {
+  fill: none;
+  stroke: var(--lk-x);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.xq-level {
+  cursor: ns-resize;
+  touch-action: none;
+}
+.xq-level__hit {
+  stroke: transparent;
+  stroke-width: 22;
+}
+.xq-level__line {
+  stroke: var(--xq-a);
+  stroke-width: 3.5;
+  transition: stroke 0.2s;
+}
+.xq-level.xq-none .xq-level__line {
+  stroke: var(--xq-none);
+  stroke-dasharray: 9 6;
+}
+.xq-level__knob {
+  outline: none;
+}
+.xq-level__knob circle {
+  fill: #fff;
+  stroke: var(--xq-a-ink);
+  stroke-width: 3;
+}
+.xq-level__knob path {
+  fill: none;
+  stroke: var(--xq-a-ink);
+  stroke-width: 2;
+}
+.xq-level__knob:focus-visible circle,
+.xq-level.is-drag .xq-level__knob circle {
+  stroke: var(--lk-x);
+  stroke-width: 4;
+}
+.xq-cross line {
+  stroke: var(--xq-two);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.xq-cross circle {
+  fill: var(--xq-two);
+  stroke: #fff;
+  stroke-width: 2.5;
+  animation: xq-pop 0.3s ease-out;
+}
+.xq-cross.is-out {
+  opacity: 0.35;
+}
+@keyframes xq-pop {
+  from {
+    r: 2px;
+  }
+}
+.xq-badge {
+  position: absolute;
+  left: 60px;
+  top: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 6px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--xq-c);
+  transition: border-color 0.2s;
+}
+.xq-badge b {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--xq-c);
+  color: #fff;
+  font-size: 22px;
+}
+.xq-badge small {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lk-soft);
+}
+.xq-two {
+  --xq-c: var(--xq-two);
+}
+.xq-one {
+  --xq-c: var(--xq-one);
+}
+.xq-none {
+  --xq-c: var(--xq-none);
+}
+
+/* —— Tableau —— */
+.xq-tableview {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.xq-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 14px;
+}
+.xq-table th {
+  width: 62px;
+  font-weight: 700;
+  color: var(--lk-soft);
+  text-align: left;
+  font-size: 14px;
+}
+.xq-table th small {
+  display: block;
+  font-size: 12px;
+}
+.xq-table td {
+  height: 36px;
+  padding: 0;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--lk-tint);
+  border: 2px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.xq-table td.is-p0 {
+  background: #e9ecf3;
+}
+.xq-table td.is-p1 {
+  background: #eaf0ff;
+}
+.xq-table td.is-p2 {
+  background: #e2f6f6;
+}
+.xq-table td.is-p3 {
+  background: #fdeee4;
+}
+.xq-table td.is-p4 {
+  background: #f0ebff;
+}
+.xq-table td.is-hot {
+  border-color: var(--lk-x);
+  background: #fff;
+}
+.xq-table td.is-eq {
+  border-color: var(--xq-a);
+  background: #fff6dc;
+  font-weight: 800;
+}
+.xq-table td.is-out {
+  opacity: 0.4;
+}
+.xq-vs td {
+  height: 28px;
+  background: #fff;
+  color: var(--lk-soft);
+}
+.xq-loupe {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--lk-line);
+  background: var(--lk-tint);
+}
+.xq-loupe__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.xq-loupe__head .lk-cap {
+  margin: 0;
+}
+.xq-loupe__head .lk-chip {
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.xq-loupe__row {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fff;
+  border-left: 5px solid var(--xq-main);
+  font-size: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: xq-in 0.25s ease-out;
+}
+.xq-loupe__row.is-twin {
+  border-left-color: var(--xq-twin);
+}
+.xq-loupe__row.is-eq {
+  border-left-color: var(--xq-two);
+}
+.xq-loupe__then {
+  margin: 0;
+  font-size: 16px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xq-loupe__zoom {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+
+/* —— Facteurs —— */
+.xq-factors {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.xq-factors__bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.xq-factors__bar .lk-chip {
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.xq-factors__calc .lk-go--quiet {
+  flex: none;
+  height: 34px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+.xq-factors__body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: 10px;
+}
+.xq-factors__pic {
+  border-radius: 14px;
+  background: var(--lk-tint);
+}
+.xq-piece {
+  stroke-width: 2.5;
+  transition: opacity 0.4s;
+}
+.xq-piece.is-top {
+  fill: #dfe8ff;
+  stroke: var(--xq-main);
+}
+.xq-piece.is-moved {
+  fill: #ffe6d4;
+  stroke: var(--xq-twin);
+}
+.xq-piece.is-hole {
+  fill: #fff6dc;
+  stroke: var(--xq-a-ink);
+  stroke-dasharray: 6 4;
+}
+.xq-piece.is-hole.is-gone {
+  opacity: 0.25;
+}
+.xq-cell {
+  stroke: #3b6fd433;
+  stroke-width: 1;
+}
+.xq-moved {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 0.7s ease-in-out;
+}
+.xq-factors__calc {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  font-size: 14px;
+}
+.xq-factors__calc p {
+  margin: 0;
+  padding: 3px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.xq-factors__calc p.is-on {
+  background: #fdeee4;
+}
+.xq-factors__calc hr {
+  width: 100%;
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--lk-line);
+}
+
+/* —— Vraie vie —— */
+.xq-life {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 12px;
+}
+.xq-life__art {
+  align-self: start;
+  border-radius: 14px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  overflow: hidden;
+}
+.xq-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.xq-scene__grow {
+  animation: xq-in 0.3s ease-out;
+}
+.xq-scene__car {
+  transition: transform 0.4s ease-out;
+}
+.xq-scene__needle {
+  transition: transform 0.5s ease-out;
+}
+.xq-life__text {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  font-size: 14px;
+}
+.xq-life__story {
+  margin: 0;
+  line-height: 1.35;
+}
+.xq-life__steps {
+  display: grid;
+  gap: 2px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  font-size: 15px;
+}
+.xq-life__steps p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xq-life__roots {
+  display: flex;
+  gap: 8px;
+}
+.xq-rootcard {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #e2f6f6;
+  border: 2px solid var(--xq-two);
+  font-size: 16px;
+  white-space: nowrap;
+  transition:
+    opacity 0.25s,
+    filter 0.25s;
+}
+.xq-rootcard small {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--lk-soft);
+}
+.xq-rootcard.is-neg {
+  background: #fdeee4;
+  border-color: var(--xq-twin);
+}
+.xq-rootcard.is-out {
+  opacity: 0.45;
+  filter: grayscale(1);
+  border-style: dashed;
+}
+.xq-life__say {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #fff6dc;
+  border: 1px solid var(--xq-a);
+  font-weight: 700;
+}
+
+/* —— the side panel —— */
+.xq-count {
+  border-width: 2px;
+  border-color: var(--xq-c);
+  transition: border-color 0.2s;
+}
+.xq-count p,
+.xq-exact p,
+.xq-says p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.xq-count__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.xq-count__n {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--xq-c);
+  color: #fff;
+  font-size: 28px;
+  animation: xq-flip 0.35s ease-out;
+}
+@keyframes xq-flip {
+  from {
+    transform: rotateY(90deg);
+  }
+}
+.xq-count__top span {
+  font-size: 15px;
+  font-weight: 800;
+}
+.xq-signs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin: 6px 0;
+}
+.xq-sign {
+  padding: 2px 0;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  background: var(--lk-tint);
+  color: var(--lk-soft);
+  border: 2px solid transparent;
+}
+.xq-sign.is-on {
+  background: #fff;
+  color: var(--lk-ink);
+  border-color: var(--xq-c);
+}
+.xq-exact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.xq-exact .lk-cap {
+  margin: 0;
+}
+.xq-exact .lk-chips {
+  gap: 3px;
+}
+.xq-exact .lk-chip {
+  padding: 3px 7px;
+  font-size: 12px;
+}
+.xq-exact__big {
+  font-size: 17px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xq-exact__check {
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: var(--lk-tint);
+  text-align: center;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xq-exact .xq-exact__check {
+  font-size: 15px;
+}
+.xq-exact__check.is-eq {
+  background: #e2f6f6;
+}
+.xq-says {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+.xq-says .lk-cap {
+  margin: 0;
+}

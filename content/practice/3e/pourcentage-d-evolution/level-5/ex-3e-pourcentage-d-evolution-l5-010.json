@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l5-010",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un bilan sur trois mois",
+    "estimatedMinutes": 8,
+    "tags": [
+      "pourcentage d’évolution",
+      "coefficient multiplicateur",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une ludothèque a prêté $600$ jeux en octobre. En novembre, ce nombre augmente de $15\\,\\%$. En décembre, il diminue de $20\\,\\%$ par rapport à novembre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de jeux en novembre ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "690",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Écris d’abord le coefficient de la première évolution."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $600$ par $1{,}15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$600 \\times 1{,}15 = 690$ jeux en novembre.",
+        "incorrect": "Une seule multiplication : la valeur de départ par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "coefficient : $1{,}15$",
+          "$600 \\times 1{,}15 = 690$"
+        ],
+        "result": "690"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de jeux en décembre ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "552",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La seconde évolution part de la valeur de novembre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $690$ par $0{,}8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$690 \\times 0{,}8 = 552$ jeux en décembre.",
+        "incorrect": "Le pourcentage s’applique à la valeur de novembre, pas à celle de octobre."
+      },
+      "solution": {
+        "lines": [
+          "coefficient : $0{,}8$",
+          "$690 \\times 0{,}8 = 552$"
+        ],
+        "result": "552"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Entre octobre et décembre, quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-8",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De octobre à décembre, le nombre passe de $600$ à $552$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $552 \\div 600$, puis compare à 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$552 \\div 600 = 0{,}92$, et $0{,}92 - 1 = -0{,}08$ : une diminution de $8\\,\\%$.",
+        "incorrect": "Les deux pourcentages ne s’ajoutent pas : cherche le coefficient du total."
+      },
+      "solution": {
+        "lines": [
+          "$552 \\div 600 = 0{,}92$",
+          "$0{,}92 - 1 = -0{,}08$",
+          "$-8\\,\\%$"
+        ],
+        "result": "-8"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

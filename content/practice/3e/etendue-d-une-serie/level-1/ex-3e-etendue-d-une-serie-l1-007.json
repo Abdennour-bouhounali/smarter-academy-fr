@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l1-007",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’étendue d’une série",
+    "estimatedMinutes": 3,
+    "tags": [
+      "étendue",
+      "série statistique"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On donne la série : $31$ ; $22$ ; $37$ ; $29$ ; $41$ ; $34$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la plus grande valeur de la série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "41",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Parcours toute la série : la plus grande valeur n’est pas toujours la dernière."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les valeurs une à une."
+        }
+      ],
+      "feedback": {
+        "correct": "La plus grande valeur est $41$.",
+        "incorrect": "Relis chaque valeur : une autre est plus grande."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $41$"
+        ],
+        "result": "41"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’étendue de la série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "19",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’étendue est l’écart entre les deux valeurs extrêmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire la plus petite valeur, $22$, à la plus grande."
+        }
+      ],
+      "feedback": {
+        "correct": "$41 - 22 = 19$ : l’étendue est $19$.",
+        "incorrect": "L’étendue est une différence : la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $41$",
+          "plus petite valeur : $22$",
+          "$41 - 22 = 19$"
+        ],
+        "result": "19"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

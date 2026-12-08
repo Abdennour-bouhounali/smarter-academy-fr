@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-affine-l1-003",
+  "lessonCode": "fonction-affine",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une image",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction affine",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction affine $g$ est définie par $g(x) = 5x + 2$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $g(6)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "32",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$5x$ veut dire $5 \\times x$ : la multiplication se fait avant l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $6$, multiplie, puis ajoute $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(6) = 5 \\times 6 + 2 = 32$.",
+        "incorrect": "Multiplie d’abord $5$ par le nombre, puis ajoute $2$."
+      },
+      "solution": {
+        "lines": [
+          "$g(6) = 5 \\times 6 + 2$",
+          "$g(6) = 30 + 2 = 32$"
+        ],
+        "result": "32"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $g(10)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "52",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$5x$ veut dire $5 \\times x$ : la multiplication se fait avant l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $10$, multiplie, puis ajoute $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(10) = 5 \\times 10 + 2 = 52$.",
+        "incorrect": "Multiplie d’abord $5$ par le nombre, puis ajoute $2$."
+      },
+      "solution": {
+        "lines": [
+          "$g(10) = 5 \\times 10 + 2$",
+          "$g(10) = 50 + 2 = 52$"
+        ],
+        "result": "52"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

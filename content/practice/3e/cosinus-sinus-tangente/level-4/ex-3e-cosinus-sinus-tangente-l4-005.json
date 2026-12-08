@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l4-005",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Choisir puis calculer",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "longueur",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le soleil éclaire un poteau vertical ; ses rayons font un angle de $44^\\circ$ avec le sol horizontal. L’ombre du poteau mesure $6{,}5$ m."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel quotient relie l’angle, la longueur de l’ombre et la hauteur du poteau ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Nomme, pour l’angle connu, le côté connu et le côté cherché."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "la longueur de l’ombre est le côté adjacent ; la hauteur du poteau est le côté opposé. Quel quotient contient ces deux côtés ?"
+        }
+      ],
+      "feedback": {
+        "correct": "Le côté adjacent et le côté opposé : c’est la tangente.",
+        "incorrect": "Le quotient à choisir contient le côté connu et le côté cherché, et aucun autre."
+      },
+      "solution": {
+        "lines": [
+          "côté connu : le côté adjacent",
+          "côté cherché : le côté opposé",
+          "le quotient : la tangente"
+        ],
+        "result": "3 (la tangente)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la hauteur du poteau ? Réponds en mètres, arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6.3",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $44^\\circ$, la longueur de l’ombre est le côté adjacent et la hauteur du poteau est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 44^\\circ = \\dfrac{x}{6{,}5}$, donc $x = 6{,}5 \\times \\tan 44^\\circ \\approx 6{,}3$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 44^\\circ = \\dfrac{x}{6{,}5}$",
+          "$x = 6{,}5 \\times \\tan 44^\\circ \\approx 6{,}3$ m"
+        ],
+        "result": "6{,}3 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

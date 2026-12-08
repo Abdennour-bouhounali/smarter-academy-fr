@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-calculer-un-angle-l1-005",
+  "lessonCode": "calculer-un-angle",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire un tableau à l’envers",
+    "estimatedMinutes": 3,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On donne ces valeurs approchées : $\\tan 27^\\circ \\approx 0{,}5$ ; $\\tan 35^\\circ \\approx 0{,}7$ ; $\\tan 42^\\circ \\approx 0{,}9$. Elles permettent de trouver un angle aigu sans calculatrice."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Un angle aigu a pour tangente $0{,}7$. Combien mesure-t-il environ, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le tableau se lit dans les deux sens : de l’angle vers le quotient, ou du quotient vers l’angle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche, parmi les trois valeurs données, celle qui vaut $0{,}7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 35^\\circ \\approx 0{,}7$ : l’angle mesure environ $35^\\circ$.",
+        "incorrect": "Pars de la valeur du quotient et remonte à l’angle écrit devant elle."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 35^\\circ \\approx 0{,}7$",
+          "l’angle mesure environ $35^\\circ$"
+        ],
+        "result": "$35^\\circ$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Dans un triangle rectangle, pour un angle aigu, le côté opposé mesure $9$ cm et le côté adjacent mesure $10$ cm. Combien mesure cet angle environ, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "42",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ces deux côtés sont ceux que compare la tangente de l’angle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le quotient $9 \\div 10$, puis cherche-le parmi les valeurs données."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{9}{10} = 0{,}9$ et $\\tan 42^\\circ \\approx 0{,}9$ : l’angle mesure environ $42^\\circ$.",
+        "incorrect": "Calcule d’abord le quotient des deux longueurs : c’est lui qu’il faut retrouver dans les valeurs données."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan = \\dfrac{9}{10} = 0{,}9$",
+          "$\\tan 42^\\circ \\approx 0{,}9$, donc environ $42^\\circ$"
+        ],
+        "result": "$42^\\circ$"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chapitres 2, 4, 8 et 9 — un jeu par chapitre, sur le principe de « notion de fonction »</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f6fb; color: #16203d; font: 17px/1.6 system-ui, 'Segoe UI', Arial, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 1.5rem; line-height: 1.2; margin: 56px 0 6px; padding-top: 18px; border-top: 3px solid #dbe2f3; }
+  h3 { font-size: 1.15rem; margin: 0 0 6px; }
+  p, li { max-width: 78ch; }
+  .why { background: #fff; border-left: 6px solid #3b6fd4; padding: 14px 18px; margin: 20px 0 8px; max-width: 86ch; border-radius: 0 12px 12px 0; }
+  .laws { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+  .laws div { background: #fff; border: 1px solid #dbe2f3; border-radius: 14px; padding: 12px 14px; font-size: 0.95rem; }
+  .laws b { display: block; color: #2a54a8; }
+  figure { margin: 12px 0; }
+  figure svg { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #dbe2f3; background: #fff; }
+  figcaption { font-size: 0.93rem; color: #52608a; margin-top: 8px; max-width: 90ch; }
+  .prop { background: #fff; border: 1px solid #dbe2f3; border-radius: 16px; padding: 22px; margin: 18px 0 26px; }
+  .prop.best { border: 2px solid #2fae6b; }
+  .tag { display: inline-block; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; padding: 5px 12px; border-radius: 99px; background: #52608a; color: #fff; margin-bottom: 8px; }
+  .tag.r { background: #2fae6b; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  dl { margin: 6px 0 0; } dt { font-weight: 800; margin-top: 10px; } dd { margin: 0; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin: 10px 0; }
+  th, td { border: 1px solid #dbe2f3; padding: 9px 11px; text-align: left; vertical-align: top; font-size: 0.94rem; }
+  th { background: #eef3ff; }
+  .ask { background: #fff8e6; border: 1px solid #f2d48a; border-radius: 14px; padding: 16px 20px; margin-top: 30px; }
+  nav a { display: inline-block; margin: 4px 10px 4px 0; padding: 6px 14px; background: #fff; border: 1px solid #dbe2f3; border-radius: 99px; color: #2a54a8; text-decoration: none; font-weight: 700; }
+  svg text { font-family: system-ui, 'Segoe UI', Arial, sans-serif; fill: #16203d; }
+  .t { font-size: 15px; font-weight: 700; } .s { font-size: 12.5px; } .f { font-size: 19px; font-weight: 800; }
+  .gh { fill: #7a4cc2 !important; } .go { fill: #8d6a22 !important; } .bl { fill: #2a54a8 !important; } .wh { fill: #fff !important; }
+  @media (max-width: 900px) { .laws, .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- drawings shared by every picture -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="zero">
+      <ellipse cx="0" cy="34" rx="20" ry="4" fill="#16203d" opacity=".12" />
+      <rect x="-15" y="-34" width="30" height="20" rx="8" fill="#fff" stroke="#16203d" stroke-width="2.5" />
+      <rect x="-10" y="-29" width="20" height="10" rx="5" fill="#16203d" />
+      <circle cx="-4" cy="-24" r="2.4" fill="#19b6c9" /><circle cx="4" cy="-24" r="2.4" fill="#19b6c9" />
+      <line x1="0" y1="-34" x2="0" y2="-41" stroke="#16203d" stroke-width="2.5" /><circle cx="0" cy="-43" r="3" fill="#f2b84b" />
+      <rect x="-17" y="-12" width="34" height="32" rx="14" fill="#fff" stroke="#16203d" stroke-width="2.5" />
+      <rect x="-9" y="-4" width="18" height="12" rx="4" fill="#16203d" />
+      <circle cx="-9" cy="27" r="6" fill="#16203d" /><circle cx="9" cy="27" r="6" fill="#16203d" />
+      <rect x="-22" y="19" width="44" height="5" rx="2.5" fill="#19b6c9" />
+    </g>
+    <g id="person">
+      <circle cx="0" cy="-30" r="8" fill="#f1c9a5" stroke="#16203d" stroke-width="2" />
+      <path d="M-9 0 Q-9 -20 0 -20 Q9 -20 9 0 Z" fill="currentColor" stroke="#16203d" stroke-width="2" />
+      <line x1="-4" y1="0" x2="-4" y2="14" stroke="#16203d" stroke-width="3" /><line x1="4" y1="0" x2="4" y2="14" stroke="#16203d" stroke-width="3" />
+    </g>
+    <g id="lever">
+      <rect x="-62" y="-19" width="124" height="38" rx="12" fill="#f2b84b" stroke="#8d6a22" stroke-width="2.5" />
+      <text x="0" y="6" text-anchor="middle" class="t">Lancer ▸</text>
+    </g>
+    <g id="flag">
+      <line x1="0" y1="0" x2="0" y2="-46" stroke="#8d6a22" stroke-width="3" />
+      <path d="M0 -46 L30 -38 L0 -30 Z" fill="#f2b84b" stroke="#8d6a22" stroke-width="2" />
+    </g>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#efe7fb" /><line x1="0" y1="0" x2="0" y2="8" stroke="#7a4cc2" stroke-width="3" />
+    </pattern>
+    <pattern id="tiles" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="#fdebc4" stroke="#d9a53c" stroke-width="1.5" />
+    </pattern>
+  </defs>
+</svg>
+
+<main>
+<h1>Chapitres 2, 4, 8 et 9 — un jeu par chapitre, sur le principe de « notion de fonction »</h1>
+<p><em>4 décembre 2026. Rien de ce qui est ici n'est codé. Les leçons 3D ne sont pas touchées. Tu choisis une proposition par chapitre (ou tu en refuses), puis je code.</em></p>
+<nav><a href="#c2">Chapitre 2</a><a href="#c4">Chapitre 4</a><a href="#c8">Chapitre 8</a><a href="#c9">Chapitre 9</a><a href="#q">Mes questions</a></nav>
+
+<div class="why">
+<strong>Ce que j'ai compris de ta réponse.</strong> « Chaque chapitre a son jeu, mais avec le même principe de jeu que notion de fonction. »
+Ce que j'ai fait ce matin sur les chapitres 2 et 4 (échauffement sans bonne réponse montrée, fenêtres de leçon) ne suffit donc pas : l'île et le chantier restent des jeux où il <b>répond à des questions</b>. Dans « notion de fonction », il ne répond jamais : il <b>règle</b> le monde, il <b>annonce</b>, il <b>lance</b>, il <b>regarde</b>.
+</div>
+
+<h2 style="border-top:0;margin-top:30px">Le principe, tel que je vais le garder dans les quatre chapitres</h2>
+<div class="laws">
+  <div><b>Régler</b>Il change le monde avec sa main, sur les objets du lieu. Tout ce qui en dépend bouge en même temps.</div>
+  <div><b>Annoncer</b>Sa prévision est un objet du monde : un prix sur la caisse, un drapeau, un bon de commande. Pas une réponse dans une case.</div>
+  <div><b>Lancer</b>Le monde joue ce que SES nombres donnent, avec des gens dedans.</div>
+  <div><b>Regarder</b>Sa prévision reste à côté de ce qui arrive (le « fantôme », en violet). Jamais « faux », jamais la bonne réponse donnée : un nouveau but arrive.</div>
+</div>
+<div class="why" style="border-left-color:#2fae6b">
+<strong>Ta remarque du 4 décembre, ajoutée au principe : Zéro VIT dans le monde.</strong>
+Il n'est pas à côté de la scène avec un levier. Si l'activité est sur l'eau, il est sur le bateau. Si l'activité suivante est au supermarché, le bateau accoste, il descend et il marche jusqu'au supermarché. Une leçon est UN monde qu'il traverse, et les manipulations sont ce qu'il rencontre dedans.
+</div>
+<figure>
+  <svg viewBox="0 0 900 250">
+    <rect width="900" height="250" fill="#eef6fa" />
+    <path d="M0 150 H380 V250 H0 Z" fill="#9fd3ee" /><path d="M380 150 H900 V250 H380 Z" fill="#efe6d2" />
+    <path d="M0 150 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t20 0" fill="none" stroke="#fff" stroke-width="3" />
+    <!-- 1 the barge on the canal -->
+    <path d="M40 146 h120 l-14 18 h-92 z" fill="#e0524f" stroke="#16203d" stroke-width="2" /><g transform="translate(92 122) scale(.62)"><use href="#zero" /></g>
+    <text x="100" y="40" text-anchor="middle" class="t">1 · sur l'eau</text><text x="100" y="58" text-anchor="middle" class="s">il navigue vers l'écluse</text>
+    <!-- 2 the lock -->
+    <rect x="232" y="86" width="12" height="90" fill="#8d6a22" /><rect x="312" y="86" width="12" height="90" fill="#8d6a22" /><rect x="244" y="126" width="68" height="50" fill="#7fc3e6" />
+    <text x="278" y="40" text-anchor="middle" class="t bl">2 · l'écluse</text><text x="278" y="58" text-anchor="middle" class="s">manipulation : les deux niveaux</text>
+    <!-- 3 he lands and walks -->
+    <path d="M380 150 v-14 h30 v14" fill="#d9c9a3" stroke="#b9925a" stroke-width="2" />
+    <g transform="translate(430 118) scale(.62)" opacity=".35"><use href="#zero" /></g><g transform="translate(486 118) scale(.62)" opacity=".6"><use href="#zero" /></g><g transform="translate(542 118) scale(.62)"><use href="#zero" /></g>
+    <path d="M420 172 H580" stroke="#52608a" stroke-width="2" stroke-dasharray="5 6" /><path d="M580 172 l-10 -6 v12 z" fill="#52608a" />
+    <text x="490" y="40" text-anchor="middle" class="t">3 · il accoste</text><text x="490" y="58" text-anchor="middle" class="s">il descend et marche sur le quai</text>
+    <!-- 4 the supermarket -->
+    <rect x="640" y="76" width="210" height="74" fill="#fff" stroke="#52608a" stroke-width="3" /><path d="M632 76 H858 L842 56 H648 Z" fill="#f6dcdc" stroke="#e0a5a5" stroke-width="2" />
+    <rect x="662" y="100" width="46" height="50" fill="#cfe0fb" stroke="#3b6fd4" stroke-width="2" /><text x="775" y="118" text-anchor="middle" class="t">SUPERMARCHÉ</text><text x="775" y="138" text-anchor="middle" class="s">2 offres : laquelle ?</text>
+    <text x="745" y="40" text-anchor="middle" class="t bl">4 · le supermarché</text>
+    <text x="745" y="196" text-anchor="middle" class="s">manipulation : comparer deux offres</text>
+    <text x="450" y="232" text-anchor="middle" class="s">une seule leçon, un seul monde : il change de moyen de transport quand le lieu change, sans coupure</text>
+  </svg>
+  <figcaption><b>Ce que cela change dans mes propositions.</b> Dans chaque dessin plus bas, imagine Zéro DANS la scène : sur la péniche, dans la cabine du téléphérique, avec la brouette du jardinier, au milieu des stands. Et une leçon n'est plus enfermée dans un seul décor : la balance du marché (proposition A du chapitre 4) peut être un lieu de la ville où la péniche accoste (proposition B). Les deux propositions s'additionnent.</figcaption>
+</figure>
+<table>
+  <tr><th>Chapitre (ma préférée)</th><th>Comment Zéro s'y déplace</th><th>Où il est pendant la manipulation</th></tr>
+  <tr><td>2 · Les jardins</td><td>À pied entre les jardins du quartier, dans le camion du dépôt pour les livraisons</td><td>Sur le terrain, avec les ouvriers ; c'est lui qui tend le bon au chauffeur</td></tr>
+  <tr><td>4 · Le canal des écluses</td><td>En péniche sur le canal ; à pied sur les quais, jusqu'au marché ou au supermarché</td><td>À bord, devant la porte de l'écluse ; au marché, devant la balance</td></tr>
+  <tr><td>8 · La vallée des pentes</td><td>En trottinette dans le village, puis dans la cabine du téléphérique</td><td>DANS la cabine qui roule sur le câble qu'il a tendu ; à la caisse des forfaits</td></tr>
+  <tr><td>9 · La fête du collège</td><td>À pied d'un stand à l'autre, dans la file avec les autres</td><td>Au stand : c'est lui qui lance la roue, lui qui se range dans la file de la toise</td></tr>
+</table>
+
+<p><b>Ce qui est pareil dans tous les chapitres</b> (le cadre de la leçon modèle, déjà construit, je n'y touche pas) : l'échauffement en course sur trois voies avec son bilan et ses liens ; une route de lieux réels que Zéro parcourt avec le moyen de transport du lieu (voir ci-dessus) ; une clé gagnée sur un but à <b>un seul lancer</b>, impossible à deviner ; la fenêtre de leçon après chaque lieu ; la ligne de formule en haut ; les instruments gagnés lieu après lieu ; puis le carnet, le défi brevet et la fiche.</p>
+<p><b>Ce qui est propre à chaque chapitre</b> : la scène elle-même — ce qu'il règle, ce qu'il annonce, ce que le monde joue. C'est cela que je te propose ci-dessous, trois fois par chapitre. Ma préférée est encadrée en vert.</p>
+
+<!-- ══════════════════════ CHAPITRE 2 ══════════════════════ -->
+<h2 id="c2">Chapitre 2 — Développer et factoriser</h2>
+<p>Leçons : l'opposé d'une expression · la double distributivité · la différence de deux carrés · prouver avec le calcul littéral. Aujourd'hui : « Le chantier des dalles », où il répond à des manches.</p>
+
+<div class="prop best">
+  <span class="tag r">A · MA PRÉFÉRÉE</span>
+  <h3>« Les jardins » — il passe la commande, les ouvriers posent SA commande</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#f1f7ee" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">(x + 3)(x + 2) = x² + 4x + 6 ?</text>
+      <!-- the garden -->
+      <rect x="90" y="86" width="258" height="222" fill="#fff" stroke="#3b6fd4" stroke-width="4" />
+      <rect x="90" y="86" width="150" height="150" fill="#cfe0fb" stroke="#3b6fd4" stroke-width="2" />
+      <text x="165" y="168" text-anchor="middle" class="f bl">x²</text>
+      <rect x="240" y="86" width="36" height="150" fill="#bfe8cf" stroke="#2fae6b" stroke-width="2" />
+      <rect x="276" y="86" width="36" height="150" fill="#bfe8cf" stroke="#2fae6b" stroke-width="2" />
+      <rect x="312" y="86" width="36" height="150" fill="url(#hatch)" stroke="#7a4cc2" stroke-width="2" stroke-dasharray="6 4" />
+      <rect x="90" y="236" width="150" height="36" fill="#bfe8cf" stroke="#2fae6b" stroke-width="2" />
+      <rect x="90" y="272" width="150" height="36" fill="#bfe8cf" stroke="#2fae6b" stroke-width="2" />
+      <rect x="240" y="236" width="108" height="72" fill="url(#tiles)" />
+      <text x="165" y="80" text-anchor="middle" class="t bl">x</text><text x="294" y="80" text-anchor="middle" class="t bl">3</text>
+      <text x="76" y="166" text-anchor="end" class="t bl">x</text><text x="76" y="278" text-anchor="end" class="t bl">2</text>
+      <circle cx="348" cy="308" r="11" fill="#3b6fd4" stroke="#fff" stroke-width="3" />
+      <text x="362" y="120" class="s gh">une bande reste nue :</text><text x="362" y="136" class="s gh">il manque une planche</text>
+      <!-- client -->
+      <g transform="translate(420 300)" color="#e0524f"><use href="#person" /></g>
+      <rect x="380" y="196" width="170" height="52" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="465" y="218" text-anchor="middle" class="s">« Ma terrasse :</text><text x="465" y="236" text-anchor="middle" class="s">(x + 3) sur (x + 2). »</text>
+      <!-- the order -->
+      <rect x="590" y="78" width="250" height="176" rx="14" fill="#fff8e6" stroke="#f2b84b" stroke-width="3" />
+      <text x="715" y="104" text-anchor="middle" class="t go">TON BON DE COMMANDE</text>
+      <g class="t">
+        <rect x="606" y="118" width="26" height="26" fill="#cfe0fb" stroke="#3b6fd4" stroke-width="2" /><text x="644" y="137">grande dalle x²</text><text x="822" y="137" text-anchor="end">1</text>
+        <rect x="606" y="160" width="26" height="12" fill="#bfe8cf" stroke="#2fae6b" stroke-width="2" /><text x="644" y="172">planche x</text><text x="822" y="172" text-anchor="end">− 4 +</text>
+        <rect x="612" y="193" width="14" height="14" fill="#fdebc4" stroke="#d9a53c" stroke-width="2" /><text x="644" y="206">carreau 1</text><text x="822" y="206" text-anchor="end">− 6 +</text>
+      </g>
+      <text x="715" y="240" text-anchor="middle" class="s">le camion ne vient qu'une fois</text>
+      <rect x="610" y="280" width="92" height="44" rx="6" fill="#e9eef8" stroke="#52608a" stroke-width="2" /><rect x="702" y="294" width="40" height="30" rx="6" fill="#e9eef8" stroke="#52608a" stroke-width="2" />
+      <circle cx="634" cy="328" r="9" fill="#52608a" /><circle cx="724" cy="328" r="9" fill="#52608a" />
+      <g transform="translate(800 300)"><use href="#zero" /></g>
+      <g transform="translate(800 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption><b>Leçon « double distributivité », premier lieu.</b> La cliente veut une terrasse de (x + 3) sur (x + 2). Il tire le coin bleu pour régler le plan, puis remplit SON bon de commande : dalles x², planches x, carreaux. Il lance : le camion livre, les ouvriers posent exactement ce qu'il a commandé. Ici il a commandé 4 planches : une bande reste nue, hachurée en violet. Personne ne dit le bon nombre.</figcaption>
+  </figure>
+  <div class="cols">
+    <dl>
+      <dt>Pourquoi x est une lettre</dt><dd>La planche x n'a pas la même longueur chez chaque client. Après la pose, le monde change x sous ses yeux : une bonne commande couvre encore tout, une commande fausse laisse un trou ou déborde.</dd>
+      <dt>La clé (un seul lancer)</dt><dd>Un plan trop grand pour être compté à l'œil, par exemple (2x + 7)(x + 9) : le camion ne vient qu'une fois.</dd>
+    </dl>
+    <dl>
+      <dt>Ce qui est réutilisé</dt><dd>Les dalles et le rectangle coupé en quatre de « L'atelier des parenthèses », le coin coupé de « L'atelier des deux carrés », les nombres testés de « L'atelier des preuves ».</dd>
+      <dt>Sa limite</dt><dd>Une aire négative ne se dessine pas : pour « − (x − 2) » le lieu est un bon de RETOUR (on reprend du matériel), pas un terrain.</dd>
+    </dl>
+  </div>
+  <table>
+    <tr><th>Leçon</th><th>Les lieux de sa route</th><th>Ce qu'il annonce</th></tr>
+    <tr><td>L'opposé d'une expression</td><td>Le dépôt : un client rend « (x + 2) planches… sauf 2 » ; la remise ; le bon de retour</td><td>Ce qui revient au dépôt : − (x − 2) = − x + 2</td></tr>
+    <tr><td>La double distributivité</td><td>La terrasse, le potager, la piscine et sa margelle, le parking</td><td>Le bon de commande : les quatre zones</td></tr>
+    <tr><td>La différence de deux carrés</td><td>La pelouse carrée et son bassin carré : il coupe, glisse, tourne la bande ; la clôture ; le carreleur qui calcule 103 × 97 de tête</td><td>Les deux côtés du rectangle : (a + b)(a − b)</td></tr>
+    <tr><td>Prouver avec le calcul littéral</td><td>Deux jardiniers et deux plans « toujours de même aire » : une file de clients (x différents) passe sur les deux ; un contre-exemple arrête la file</td><td>« Toujours » ou « pas toujours », puis la preuve par la lettre</td></tr>
+  </table>
+</div>
+
+<div class="prop">
+  <span class="tag">B</span>
+  <h3>« Les machines jumelles » — il construit une machine qui rend toujours le même ticket</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#f3f1fa" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">(x + 3)(x + 2) = x² + 4x + 6 ?</text>
+      <rect x="0" y="176" width="900" height="14" fill="#e3def2" /><rect x="0" y="330" width="900" height="14" fill="#e3def2" />
+      <text x="40" y="84" class="t">La machine du magasin</text><text x="40" y="238" class="t go">TA machine</text>
+      <g fill="#fff" stroke="#52608a" stroke-width="3">
+        <path d="M250 176 V104 Q250 84 290 84 Q330 84 330 104 V176" /><path d="M400 176 V104 Q400 84 440 84 Q480 84 480 104 V176" />
+      </g>
+      <text x="290" y="122" text-anchor="middle" class="t">x + 3</text><text x="440" y="122" text-anchor="middle" class="t">x + 2</text>
+      <circle cx="560" cy="130" r="26" fill="#fff" stroke="#52608a" stroke-width="3" /><text x="560" y="138" text-anchor="middle" class="f">×</text>
+      <g fill="#fff8e6" stroke="#f2b84b" stroke-width="3">
+        <path d="M230 330 V258 Q230 238 270 238 Q310 238 310 258 V330" /><path d="M360 330 V258 Q360 238 400 238 Q440 238 440 258 V330" /><path d="M490 330 V258 Q490 238 530 238 Q570 238 570 258 V330" />
+      </g>
+      <text x="270" y="276" text-anchor="middle" class="t">x²</text><text x="400" y="276" text-anchor="middle" class="t">+ 4x</text><text x="530" y="276" text-anchor="middle" class="t">+ 6</text>
+      <g transform="translate(120 160)" color="#3b6fd4"><use href="#person" /></g><circle cx="120" cy="104" r="14" fill="#fff" stroke="#3b6fd4" stroke-width="2" /><text x="120" y="109" text-anchor="middle" class="t">2</text>
+      <g transform="translate(120 314)" color="#3b6fd4" opacity=".55"><use href="#person" /></g>
+      <g transform="translate(680 160)" color="#e0524f"><use href="#person" /></g><rect x="656" y="88" width="48" height="26" rx="5" fill="#fff" stroke="#16203d" stroke-width="2" /><text x="680" y="107" text-anchor="middle" class="t">20</text>
+      <g transform="translate(680 314)" color="#7a4cc2"><use href="#person" /></g><rect x="656" y="242" width="48" height="26" rx="5" fill="#efe7fb" stroke="#7a4cc2" stroke-width="2" stroke-dasharray="5 3" /><text x="680" y="261" text-anchor="middle" class="t gh">18</text>
+      <line x1="680" y1="118" x2="680" y2="238" stroke="#7a4cc2" stroke-width="2" stroke-dasharray="5 5" />
+      <text x="718" y="200" class="s gh">cette paire s'arrête :</text><text x="718" y="216" class="s gh">deux tickets différents</text>
+      <g transform="translate(830 290)"><use href="#zero" /></g><g transform="translate(800 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption>En haut, la machine du magasin calcule (x + 3)(x + 2). En bas, il pose SES arches : x², + 4x, + 6. Une foule passe par les deux à la fois. Les paires d'accord sortent ensemble ; une paire qui diffère s'arrête avec ses deux tickets (ici le client « 2 » : 20 en haut, 18 en bas).</figcaption>
+  </figure>
+  <p><b>Pour :</b> se construit vite (c'est « La boîte noire » de la leçon « antécédent »), et « deux expressions égales pour TOUS les nombres » est exactement ce que veut dire développer. <b>Contre :</b> c'est presque le jeu du chapitre 5, donc pas vraiment « son » jeu ; et on ne voit pas POURQUOI ça marche (pas d'aire).</p>
+</div>
+
+<div class="prop">
+  <span class="tag">C</span>
+  <h3>« Le grand magicien » — il prédit le résultat de toute la salle</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#fbf1f1" />
+      <path d="M0 0 H900 V60 Q450 110 0 60 Z" fill="#f0c9c9" /><rect x="0" y="0" width="46" height="330" fill="#eab4b4" /><rect x="854" y="0" width="46" height="330" fill="#eab4b4" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">(n + 1)² − n²  =  2n + 1 ?</text>
+      <rect x="0" y="330" width="900" height="70" fill="#ead9c2" />
+      <g transform="translate(130 316)" color="#16203d"><use href="#person" /></g><rect x="112" y="270" width="36" height="6" fill="#16203d" /><rect x="120" y="252" width="20" height="20" fill="#16203d" />
+      <rect x="70" y="120" width="210" height="84" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="175" y="146" text-anchor="middle" class="s">« Choisis un nombre. Mets le suivant</text><text x="175" y="164" text-anchor="middle" class="s">au carré, enlève le carré du tien.</text><text x="175" y="182" text-anchor="middle" class="s">Je connais déjà ton résultat. »</text>
+      <rect x="330" y="110" width="210" height="64" rx="12" fill="#fff8e6" stroke="#f2b84b" stroke-width="3" />
+      <text x="435" y="134" text-anchor="middle" class="s go">TON ARDOISE</text><text x="435" y="160" text-anchor="middle" class="f">2n + 1</text>
+      <g class="t">
+        <g transform="translate(360 316)" color="#3b6fd4"><use href="#person" /></g><text x="360" y="352" text-anchor="middle">3</text><rect x="338" y="236" width="44" height="24" rx="5" fill="#fff" stroke="#16203d" stroke-width="2" /><text x="360" y="254" text-anchor="middle">7</text><text x="360" y="226" text-anchor="middle" class="gh">7</text>
+        <g transform="translate(450 316)" color="#2fae6b"><use href="#person" /></g><text x="450" y="352" text-anchor="middle">10</text><rect x="428" y="236" width="44" height="24" rx="5" fill="#fff" stroke="#16203d" stroke-width="2" /><text x="450" y="254" text-anchor="middle">21</text><text x="450" y="226" text-anchor="middle" class="gh">21</text>
+        <g transform="translate(540 316)" color="#e0524f"><use href="#person" /></g><text x="540" y="352" text-anchor="middle">− 4</text><rect x="518" y="236" width="44" height="24" rx="5" fill="#fff" stroke="#16203d" stroke-width="2" /><text x="540" y="254" text-anchor="middle">− 7</text><text x="540" y="226" text-anchor="middle" class="gh">− 7</text>
+        <g transform="translate(630 316)" color="#8d6a22"><use href="#person" /></g><text x="630" y="352" text-anchor="middle">2,5</text><rect x="608" y="236" width="44" height="24" rx="5" fill="#fff" stroke="#16203d" stroke-width="2" /><text x="630" y="254" text-anchor="middle">6</text><text x="630" y="226" text-anchor="middle" class="gh">6</text>
+      </g>
+      <text x="680" y="212" class="s gh">en violet : ce que</text><text x="680" y="228" class="s gh">ton ardoise prédit</text>
+      <g transform="translate(800 290)"><use href="#zero" /></g><g transform="translate(790 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption>Le magicien fait calculer toute la salle. Il écrit sur SON ardoise l'expression qui prédit le résultat de chacun. Il lance : chaque spectateur calcule, sa prévision s'allume en violet au-dessus de chaque tête.</figcaption>
+  </figure>
+  <p><b>Pour :</b> parfait pour la leçon 4 (prouver), drôle, des nombres négatifs et décimaux sans problème. <b>Contre :</b> pour les leçons 1 à 3 il écrit surtout une expression : le geste est pauvre, et l'on ne voit pas la distributivité.</p>
+</div>
+
+<!-- ══════════════════════ CHAPITRE 4 ══════════════════════ -->
+<h2 id="c4">Chapitre 4 — Résoudre des équations</h2>
+<p>Leçons : calculer avec des fractions · mettre un problème en équation · équation produit nul · équation x² = a. Aujourd'hui : « L'île aux énigmes », où il choisit un panneau.</p>
+
+<div class="prop best">
+  <span class="tag r">B · MA PRÉFÉRÉE</span>
+  <h3>« Le canal des écluses » — la porte ne s'ouvre que quand les deux niveaux sont ÉGAUX</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#eef6fa" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">3x + 2 = x + 10   pour x = 3 ?</text>
+      <!-- basins -->
+      <rect x="110" y="90" width="230" height="200" fill="#fff" stroke="#52608a" stroke-width="4" />
+      <rect x="112" y="180" width="226" height="108" fill="#9fd3ee" />
+      <rect x="352" y="90" width="230" height="200" fill="#fff" stroke="#52608a" stroke-width="4" />
+      <rect x="354" y="158" width="226" height="130" fill="#9fd3ee" />
+      <rect x="338" y="80" width="16" height="212" fill="#8d6a22" />
+      <text x="270" y="84" text-anchor="middle" class="t">3x + 2</text><text x="512" y="84" text-anchor="middle" class="t">x + 10</text>
+      <text x="225" y="250" text-anchor="middle" class="f bl">11 dm</text><text x="467" y="240" text-anchor="middle" class="f bl">13 dm</text>
+      <line x1="112" y1="180" x2="336" y2="180" stroke="#7a4cc2" stroke-width="3" stroke-dasharray="6 5" /><line x1="354" y1="158" x2="600" y2="158" stroke="#7a4cc2" stroke-width="3" stroke-dasharray="6 5" />
+      <text x="606" y="162" class="s gh">à TA minute, les niveaux</text><text x="606" y="178" class="s gh">ne sont pas les mêmes :</text><text x="606" y="194" class="s gh">la porte reste fermée</text>
+      <!-- taps -->
+      <path d="M130 66 H170 V90" fill="none" stroke="#52608a" stroke-width="6" /><text x="112" y="58" class="s">3 dm par minute</text>
+      <path d="M372 66 H412 V90" fill="none" stroke="#52608a" stroke-width="6" /><text x="354" y="58" class="s">1 dm par minute</text>
+      <!-- boat -->
+      <path d="M150 176 h130 l-16 18 h-98 z" fill="#e0524f" stroke="#16203d" stroke-width="2" /><rect x="236" y="158" width="30" height="18" rx="3" fill="#fff" stroke="#16203d" stroke-width="2" />
+      <g transform="translate(196 150) scale(.72)"><use href="#zero" /></g>
+      <text x="150" y="212" class="s wh">Zéro est sur la péniche</text>
+      <!-- time line -->
+      <line x1="110" y1="340" x2="600" y2="340" stroke="#16203d" stroke-width="3" />
+      <g class="s" text-anchor="middle">
+        <line x1="110" y1="334" x2="110" y2="346" stroke="#16203d" stroke-width="2" /><text x="110" y="364">0</text>
+        <line x1="180" y1="334" x2="180" y2="346" stroke="#16203d" stroke-width="2" /><text x="180" y="364">1</text>
+        <line x1="250" y1="334" x2="250" y2="346" stroke="#16203d" stroke-width="2" /><text x="250" y="364">2</text>
+        <line x1="320" y1="334" x2="320" y2="346" stroke="#16203d" stroke-width="2" /><text x="320" y="364">3</text>
+        <line x1="390" y1="334" x2="390" y2="346" stroke="#16203d" stroke-width="2" /><text x="390" y="364">4</text>
+        <line x1="460" y1="334" x2="460" y2="346" stroke="#16203d" stroke-width="2" /><text x="460" y="364">5</text>
+        <line x1="530" y1="334" x2="530" y2="346" stroke="#16203d" stroke-width="2" /><text x="530" y="364">6</text>
+        <text x="620" y="345" text-anchor="start">minutes (x)</text>
+      </g>
+      <g transform="translate(320 340)"><use href="#flag" /></g><text x="356" y="316" class="t go">ton drapeau : x = 3</text>
+      <g transform="translate(800 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption><b>Leçon « mettre un problème en équation ».</b> Deux bassins se remplissent, l'un part de 2 dm et monte de 3 dm par minute, l'autre part de 10 dm et monte de 1 dm par minute. Zéro est à bord de la péniche, qui attend devant la porte. Il plante SON drapeau sur la minute où il pense que les niveaux seront égaux, puis il lance : l'eau monte. À sa minute le temps s'arrête : 11 dm et 13 dm, la porte reste fermée. Un nouveau problème arrive.</figcaption>
+  </figure>
+  <div class="cols">
+    <dl>
+      <dt>Pourquoi c'est le bon monde</dt><dd>Une vraie écluse ne s'ouvre que lorsque l'eau est au même niveau des deux côtés. « Résoudre l'équation », c'est trouver le moment de l'égalité : il le VOIT arriver.</dd>
+      <dt>La clé (un seul lancer)</dt><dd>Des débits et des départs où l'égalité tombe sur une fraction (x = 7/2) : impossible à trouver en essayant les minutes entières.</dd>
+    </dl>
+    <dl>
+      <dt>Ce qui est réutilisé</dt><dd>La balance et les deux offres de « L'atelier des équations », les versements de « L'atelier des parts », les deux facteurs du « Produit nul », la droite de « Les nombres qui ont le même carré ».</dd>
+      <dt>Sa limite</dt><dd>Un temps négatif n'existe pas : pour x² = a, les deux solutions sont deux PLACES sur le canal (3 km en amont, 3 km en aval de l'écluse), pas deux moments.</dd>
+    </dl>
+  </div>
+  <table>
+    <tr><th>Leçon</th><th>Les lieux de sa route</th><th>Ce qu'il annonce</th></tr>
+    <tr><td>Calculer avec des fractions</td><td>Le bassin de partage : on verse 2/3 du réservoir, puis 1/4 du reste ; les deux pompes ; la citerne</td><td>La marque du niveau sur la règle du bassin (une fraction)</td></tr>
+    <tr><td>Mettre un problème en équation</td><td>Les deux bassins ; les deux loueurs de bateaux (deux tarifs) ; le remorqueur qui rattrape la péniche</td><td>Le drapeau du moment où tout est égal</td></tr>
+    <tr><td>Équation produit nul</td><td>Deux écluses à la suite : la péniche passe dès qu'UNE des deux portes est à niveau ; la vanne rectangulaire qui se ferme quand un de ses côtés vaut 0</td><td>Tous les drapeaux : (x − 2)(x − 5) = 0</td></tr>
+    <tr><td>Équation x² = a</td><td>Le bassin carré d'aire a ; les deux pontons à la même distance de l'écluse ; le bassin d'aire 7 (pas de côté entier)</td><td>Deux drapeaux, un seul, ou aucun</td></tr>
+  </table>
+</div>
+
+<div class="prop">
+  <span class="tag">A</span>
+  <h3>« Le marché » — la balance du marchand</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#fbf6ec" />
+      <path d="M60 60 H560 L530 96 H90 Z" fill="#f6dcdc" stroke="#e0a5a5" stroke-width="2" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">3x + 2 = x + 10</text>
+      <rect x="300" y="160" width="14" height="140" fill="#52608a" /><rect x="250" y="300" width="114" height="14" rx="6" fill="#52608a" />
+      <line x1="130" y1="160" x2="484" y2="160" stroke="#52608a" stroke-width="8" stroke-linecap="round" />
+      <path d="M70 246 Q130 276 190 246 Z" fill="#e9eef8" stroke="#52608a" stroke-width="3" /><line x1="130" y1="160" x2="76" y2="246" stroke="#52608a" stroke-width="2" /><line x1="130" y1="160" x2="184" y2="246" stroke="#52608a" stroke-width="2" />
+      <path d="M424 246 Q484 276 544 246 Z" fill="#e9eef8" stroke="#52608a" stroke-width="3" /><line x1="484" y1="160" x2="430" y2="246" stroke="#52608a" stroke-width="2" /><line x1="484" y1="160" x2="538" y2="246" stroke="#52608a" stroke-width="2" />
+      <g fill="#cfe0fb" stroke="#3b6fd4" stroke-width="2.5"><path d="M84 244 q-6 -34 14 -34 q20 0 14 34 z" /><path d="M114 244 q-6 -34 14 -34 q20 0 14 34 z" /><path d="M144 244 q-6 -34 14 -34 q20 0 14 34 z" /><path d="M440 244 q-6 -34 14 -34 q20 0 14 34 z" /></g>
+      <text x="98" y="234" text-anchor="middle" class="s">x</text><text x="128" y="234" text-anchor="middle" class="s">x</text><text x="158" y="234" text-anchor="middle" class="s">x</text><text x="454" y="234" text-anchor="middle" class="s">x</text>
+      <rect x="112" y="190" width="34" height="18" fill="#fdebc4" stroke="#d9a53c" stroke-width="2" /><text x="129" y="204" text-anchor="middle" class="s">2 kg</text>
+      <rect x="478" y="218" width="50" height="26" fill="#fdebc4" stroke="#d9a53c" stroke-width="2" /><text x="503" y="236" text-anchor="middle" class="s">10 kg</text>
+      <rect x="600" y="110" width="230" height="120" rx="14" fill="#fff8e6" stroke="#f2b84b" stroke-width="3" />
+      <text x="715" y="138" text-anchor="middle" class="t go">TON ÉTIQUETTE</text><text x="715" y="178" text-anchor="middle" class="f">un sac : − 4 + kg</text><text x="715" y="212" text-anchor="middle" class="s">puis on ouvre le sac sur la bascule</text>
+      <g transform="translate(240 380)" color="#2fae6b"><use href="#person" /></g>
+      <g transform="translate(830 290)"><use href="#zero" /></g><g transform="translate(800 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption>Des sacs de poids inconnu x et des poids marqués. Il retire la même chose des deux plateaux, écrit SON étiquette sur le sac, puis lance : le sac est ouvert et pesé à côté de son étiquette.</figcaption>
+  </figure>
+  <p><b>Pour :</b> l'image la plus connue de l'équation, « faire la même chose des deux côtés » se vit dans la main. <b>Contre :</b> un poids ne peut pas être négatif (« x − 3 » ne se pose pas sur un plateau) ; le produit nul et x² = a n'ont pas leur place sur une balance ; déjà vu dans tous les manuels.</p>
+</div>
+
+<div class="prop">
+  <span class="tag">C</span>
+  <h3>« L'île aux énigmes », gardée — même décor, mais chaque énigme devient un mécanisme qu'il règle</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#eaf6f4" />
+      <path d="M0 300 Q200 250 450 280 Q700 310 900 270 V400 H0 Z" fill="#f6ecc9" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">2x + 3 = x + 7</text>
+      <path d="M90 290 q6 -90 -6 -150" fill="none" stroke="#b9925a" stroke-width="9" /><path d="M84 140 q-50 -10 -64 26 M84 140 q40 -34 78 -6 M84 140 q-10 -44 -50 -46 M84 140 q20 -40 62 -36" fill="none" stroke="#7fc79b" stroke-width="7" stroke-linecap="round" />
+      <rect x="250" y="130" width="330" height="160" rx="14" fill="#efe2c6" stroke="#b9925a" stroke-width="4" />
+      <circle cx="340" cy="218" r="48" fill="#fff" stroke="#3b6fd4" stroke-width="4" /><text x="340" y="212" text-anchor="middle" class="t">2x + 3</text><text x="340" y="236" text-anchor="middle" class="f bl">11</text>
+      <circle cx="490" cy="218" r="48" fill="#fff" stroke="#3b6fd4" stroke-width="4" /><text x="490" y="212" text-anchor="middle" class="t">x + 7</text><text x="490" y="236" text-anchor="middle" class="f bl">11</text>
+      <rect x="380" y="138" width="70" height="30" rx="6" fill="#fff8e6" stroke="#f2b84b" stroke-width="3" /><text x="415" y="159" text-anchor="middle" class="t">x = 4</text>
+      <text x="415" y="312" text-anchor="middle" class="s">il tourne la molette x : les deux cadrans tournent ensemble</text>
+      <path d="M660 150 q20 -26 44 -8 q10 -22 30 -6 l-14 22 q-30 26 -60 -8 z" fill="#e0524f" stroke="#16203d" stroke-width="2" /><circle cx="716" cy="146" r="3" fill="#16203d" />
+      <text x="640" y="120" class="s">Coco</text>
+      <g transform="translate(830 290)"><use href="#zero" /></g><g transform="translate(800 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption>L'île, Coco et les coffres restent. Mais plus de panneaux à choisir : chaque coffre a deux cadrans (les deux membres) et une molette x. Il règle x, annonce, lance : le mécanisme tourne et le coffre s'ouvre si les deux cadrans s'arrêtent sur le même nombre.</figcaption>
+  </figure>
+  <p><b>Pour :</b> garde ce qui est construit et le décor qu'il connaît ; le moins cher. <b>Contre :</b> un coffre à cadrans n'est pas une situation de la vraie vie — c'est ce que tu aimes dans le labo et dans « notion de fonction » ; l'équation reste un casse-tête, pas un problème.</p>
+</div>
+
+<!-- ══════════════════════ CHAPITRE 8 ══════════════════════ -->
+<h2 id="c8">Chapitre 8 — Fonctions linéaires et affines</h2>
+<p>Leçons à construire : fonction linéaire et proportionnalité · fonction affine et sa droite · augmenter ou baisser d'un pourcentage · choisir une fonction pour résoudre un problème. Aujourd'hui : seulement les anciennes leçons. Une maquette jouable existe déjà (« La vallée des pentes », du 2 décembre, d'avant le modèle).</p>
+
+<div class="prop best">
+  <span class="tag r">A · MA PRÉFÉRÉE</span>
+  <h3>« La vallée des pentes » — il tend le câble, la cabine roule sur SA droite</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#eef5fc" />
+      <path d="M0 330 L160 200 L280 280 L430 150 L600 260 L740 170 L900 250 V400 H0 Z" fill="#e1ebf6" />
+      <path d="M0 350 Q300 340 900 350 V400 H0 Z" fill="#edf5e6" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">f(x) = 0,5x + 2 ; f(6) = 6 ?</text>
+      <!-- the pole: heights; one unit = 40 px, y(h) = 350 − 40h; x(km) = 110 + 50 km -->
+      <line x1="110" y1="90" x2="110" y2="350" stroke="#16203d" stroke-width="4" />
+      <g class="s" text-anchor="end"><text x="100" y="354">0</text><text x="100" y="314">1</text><text x="100" y="274">2</text><text x="100" y="234">3</text><text x="100" y="194">4</text><text x="100" y="154">5</text><text x="100" y="114">6</text></g>
+      <text x="60" y="80" class="s">hauteur (centaines de m)</text>
+      <g class="s" text-anchor="middle"><text x="210" y="372">2</text><text x="310" y="372">4</text><text x="410" y="372">6</text><text x="510" y="372">8</text><text x="610" y="372">10 km</text></g>
+      <!-- the cable: from (0, 2) to (10, 7) -->
+      <line x1="110" y1="270" x2="610" y2="70" stroke="#3b6fd4" stroke-width="4" />
+      <rect x="102" y="270" width="16" height="80" fill="#52608a" />
+      <circle cx="110" cy="270" r="11" fill="#3b6fd4" stroke="#fff" stroke-width="3" /><text x="128" y="296" class="t bl">départ : 2</text>
+      <circle cx="560" cy="90" r="11" fill="#3b6fd4" stroke="#fff" stroke-width="3" /><text x="580" y="96" class="t bl">pente : 0,5</text>
+      <path d="M210 230 H260 V210" fill="none" stroke="#3b6fd4" stroke-width="2" stroke-dasharray="4 4" /><text x="226" y="246" class="s bl">+ 1</text><text x="266" y="226" class="s bl">+ 0,5</text>
+      <!-- the station at km 6: real height 5 (y 150); his platform at 6 (y 110) -->
+      <rect x="402" y="110" width="16" height="240" fill="#c9d3ea" />
+      <rect x="380" y="104" width="60" height="12" rx="4" fill="#f2b84b" stroke="#8d6a22" stroke-width="2" /><text x="300" y="100" class="t go">ton quai : 6</text>
+      <rect x="393" y="134" width="34" height="26" rx="6" fill="#e0524f" stroke="#16203d" stroke-width="2" /><line x1="410" y1="134" x2="410" y2="150" stroke="#16203d" stroke-width="2" />
+      <text x="440" y="176" class="s gh">la cabine s'arrête ici,</text><text x="440" y="192" class="s gh">sous ton quai</text>
+      <g transform="translate(830 290)"><use href="#zero" /></g><g transform="translate(800 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption><b>Leçon « fonction affine ».</b> Il règle le câble avec deux poignées : la hauteur du départ (b) et la pente (a : « + 0,5 quand on avance de 1 »). Il pose SON quai doré à la hauteur où il attend la cabine au kilomètre 6, puis lance : la cabine roule sur le câble. Ici son quai est trop haut ; la cabine s'arrête en dessous.</figcaption>
+  </figure>
+  <div class="cols">
+    <dl>
+      <dt>Pourquoi c'est le bon monde</dt><dd>La pente se sent avec le corps : a positif monte, a négatif descend, a = 0 est plat. Une fonction linéaire est un câble qui part du sol de la vallée (l'origine).</dd>
+      <dt>La clé (un seul lancer)</dt><dd>Deux pylônes connus (f(1) = 5 et f(3) = 11) : il doit régler le câble qui passe par les deux, puis poser le quai au kilomètre 20, hors de l'écran.</dd>
+    </dl>
+    <dl>
+      <dt>Ce qui est réutilisé</dt><dd>La maquette « La vallée des pentes » ; Zéro qui roule sur la courbe, le poteau gradué et les plaques de la leçon « lire une fonction ».</dd>
+      <dt>Sa limite</dt><dd>Un pourcentage n'est pas une pente de montagne : la leçon 3 se joue à la caisse des forfaits de la station (« + 20 % en haute saison » est le câble x ↦ 1,2x, tracé sur le tableau des prix).</dd>
+    </dl>
+  </div>
+  <table>
+    <tr><th>Leçon</th><th>Les lieux de sa route</th><th>Ce qu'il annonce</th></tr>
+    <tr><td>Fonction linéaire</td><td>Le téléski qui part du sol ; le prix au kilo de la fromagerie d'alpage ; le coefficient retrouvé d'après un seul pylône</td><td>Le quai : f(x) = ax</td></tr>
+    <tr><td>Fonction affine</td><td>La télécabine qui part d'un pylône ; la piste qui descend (a négatif) ; le câble par deux pylônes</td><td>Le quai, puis les deux poignées a et b</td></tr>
+    <tr><td>Pourcentage d'évolution</td><td>La caisse : haute saison + 20 %, soldes − 30 % ; « de 40 € à 46 € : quel pourcentage ? »</td><td>Le nouveau prix, puis le coefficient</td></tr>
+    <tr><td>Choisir une fonction</td><td>Deux câbles qui se croisent : forfait journée ou ticket à la montée ; le refuge qui choisit son tarif</td><td>Le drapeau du croisement : « à partir de combien de montées ? »</td></tr>
+  </table>
+</div>
+
+<div class="prop">
+  <span class="tag">B</span>
+  <h3>« La course en ville » — le compteur de la trottinette</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#f4f3ee" />
+      <g fill="#e6e4dc"><rect x="40" y="110" width="120" height="170" /><rect x="180" y="80" width="100" height="200" /><rect x="300" y="130" width="140" height="150" /><rect x="460" y="96" width="110" height="184" /><rect x="590" y="140" width="120" height="140" /></g>
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">prix = 1,20 × x + 2,50</text>
+      <rect x="0" y="280" width="900" height="60" fill="#dcdad2" /><line x1="0" y1="310" x2="900" y2="310" stroke="#fff" stroke-width="3" stroke-dasharray="26 18" />
+      <g class="s" text-anchor="middle"><rect x="88" y="250" width="44" height="22" rx="4" fill="#fff" stroke="#52608a" stroke-width="2" /><text x="110" y="266">0 km</text><rect x="268" y="250" width="44" height="22" rx="4" fill="#fff" stroke="#52608a" stroke-width="2" /><text x="290" y="266">2 km</text><rect x="448" y="250" width="44" height="22" rx="4" fill="#fff" stroke="#52608a" stroke-width="2" /><text x="470" y="266">4 km</text><rect x="628" y="250" width="44" height="22" rx="4" fill="#fff" stroke="#52608a" stroke-width="2" /><text x="650" y="266">6 km</text></g>
+      <rect x="318" y="150" width="104" height="60" fill="#fff" stroke="#e0524f" stroke-width="3" /><text x="370" y="188" text-anchor="middle" class="f">− 20 %</text>
+      <rect x="40" y="56" width="170" height="60" rx="10" fill="#16203d" /><text x="125" y="80" text-anchor="middle" class="s wh">COMPTEUR, à 2 km</text><text x="125" y="104" text-anchor="middle" class="f wh">4,90 €</text>
+      <g transform="translate(690 250)"><use href="#flag" /></g><rect x="724" y="196" width="96" height="28" rx="6" fill="#fff8e6" stroke="#f2b84b" stroke-width="3" /><text x="772" y="216" text-anchor="middle" class="t">9,70 € ?</text>
+      <text x="724" y="186" class="s go">ton étiquette, à l'arrivée</text>
+      <g transform="translate(205 296)"><use href="#zero" /></g>
+      <g transform="translate(800 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption>Zéro fait des courses en ville : prise en charge 2,50 €, puis 1,20 € par kilomètre. Il annonce le prix à l'arrivée sur une étiquette, lance, et le compteur tourne pendant le trajet. Les vitrines donnent les pourcentages.</figcaption>
+  </figure>
+  <p><b>Pour :</b> très vrai (tarifs, soldes), les pourcentages y sont chez eux. <b>Contre :</b> la droite ne se voit pas : la route est plate, la pente n'est qu'un nombre sur un compteur. La leçon 2 (lire a et b sur la droite) y serait faible.</p>
+</div>
+
+<div class="prop">
+  <span class="tag">C</span>
+  <h3>« La cuisine de Léa » — la balance et son bol</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#fbf4ee" />
+      <rect x="0" y="300" width="900" height="100" fill="#ecdcc8" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">m(x) = 30x + 150</text>
+      <rect x="130" y="262" width="220" height="38" rx="10" fill="#e9eef8" stroke="#52608a" stroke-width="3" /><rect x="196" y="270" width="88" height="24" rx="4" fill="#16203d" /><text x="240" y="288" text-anchor="middle" class="t wh">240 g</text>
+      <path d="M160 200 Q240 290 320 200 Z" fill="#fff" stroke="#3b6fd4" stroke-width="4" /><path d="M186 214 Q240 250 294 214 Z" fill="#fdebc4" />
+      <text x="130" y="186" class="s bl">le bol vide pèse 150 g</text>
+      <path d="M300 110 q30 -10 44 10 q-26 16 -44 -10 z" fill="#fdebc4" stroke="#8d6a22" stroke-width="2" /><line x1="342" y1="116" x2="400" y2="92" stroke="#8d6a22" stroke-width="5" stroke-linecap="round" />
+      <text x="330" y="150" class="s">une cuillère : 30 g</text>
+      <circle cx="300" cy="140" r="3" fill="#d9a53c" /><circle cx="290" cy="162" r="3" fill="#d9a53c" /><circle cx="280" cy="184" r="3" fill="#d9a53c" />
+      <rect x="520" y="80" width="300" height="200" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <line x1="550" y1="250" x2="800" y2="250" stroke="#16203d" stroke-width="2" /><line x1="550" y1="250" x2="550" y2="100" stroke="#16203d" stroke-width="2" />
+      <g fill="#3b6fd4"><circle cx="550" cy="205" r="6" /><circle cx="590" cy="187" r="6" /><circle cx="630" cy="169" r="6" /><circle cx="670" cy="151" r="6" /></g>
+      <circle cx="750" cy="130" r="8" fill="#f2b84b" stroke="#8d6a22" stroke-width="2" /><text x="640" y="112" class="s go">ta prévision pour 5 cuillères</text>
+      <text x="556" y="96" class="s">g</text><text x="750" y="268" class="s">cuillères</text>
+      <g transform="translate(450 280)" color="#e0524f"><use href="#person" /></g>
+      <g transform="translate(850 250)"><use href="#zero" /></g><g transform="translate(800 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption>Le bol vide pèse 150 g (b), chaque cuillère ajoute 30 g (a). Il annonce ce que la balance affichera après 5 cuillères ; il lance, les cuillères tombent, les points s'alignent sur l'ardoise.</figcaption>
+  </figure>
+  <p><b>Pour :</b> l'ordonnée à l'origine a un sens que tout le monde a vécu (le poids du bol) ; une recette pour plus de monde est la proportionnalité même. <b>Contre :</b> une pente négative n'existe pas en cuisine ; peu de mouvement, donc moins « jeu ».</p>
+</div>
+
+<!-- ══════════════════════ CHAPITRE 9 ══════════════════════ -->
+<h2 id="c9">Chapitre 9 — Statistiques et probabilités</h2>
+<p>Leçons à construire : comparer des séries (moyenne, médiane, étendue) · lire et tracer un histogramme · probabilité en comptant les issues · deux tirages, le tableau à double entrée · simuler le hasard, fréquences et probabilité. Aujourd'hui : seulement les anciennes leçons. Une maquette jouable existe déjà (« La fête des hasards », du 2 décembre). Règle gardée : jamais d'argent ni de pari ; une roue ou une urne est une expérience.</p>
+
+<div class="prop best">
+  <span class="tag r">A · MA PRÉFÉRÉE</span>
+  <h3>« La fête du collège » — il compose la roue, puis mille tours tombent</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#fdf6ec" />
+      <path d="M0 70 L40 96 L80 70 L120 96 L160 70 L200 96 L240 70 L240 60 H0 Z" fill="#f6dcdc" />
+      <path d="M660 70 L700 96 L740 70 L780 96 L820 70 L860 96 L900 70 V60 H660 Z" fill="#d9e8fb" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">P(bleu) = 3/8 = 0,375 ?</text>
+      <!-- the wheel: 8 sectors, 3 blue -->
+      <g transform="translate(190 216)" stroke="#16203d" stroke-width="2">
+        <path d="M0 0 L0 -100 A100 100 0 0 1 70.7 -70.7 Z" fill="#9cc1f7" /><path d="M0 0 L70.7 -70.7 A100 100 0 0 1 100 0 Z" fill="#9cc1f7" /><path d="M0 0 L100 0 A100 100 0 0 1 70.7 70.7 Z" fill="#fff" />
+        <path d="M0 0 L70.7 70.7 A100 100 0 0 1 0 100 Z" fill="#9cc1f7" /><path d="M0 0 L0 100 A100 100 0 0 1 -70.7 70.7 Z" fill="#fff" /><path d="M0 0 L-70.7 70.7 A100 100 0 0 1 -100 0 Z" fill="#fff" />
+        <path d="M0 0 L-100 0 A100 100 0 0 1 -70.7 -70.7 Z" fill="#fff" /><path d="M0 0 L-70.7 -70.7 A100 100 0 0 1 0 -100 Z" fill="#fff" />
+        <circle r="10" fill="#16203d" />
+      </g>
+      <path d="M190 124 l-10 -18 h20 z" fill="#e0524f" stroke="#16203d" stroke-width="2" />
+      <text x="190" y="346" text-anchor="middle" class="s bl">il touche un secteur pour le colorier</text>
+      <!-- frequency bar: 0 at y 310, 1 at y 110 -->
+      <rect x="380" y="110" width="60" height="200" fill="#fff" stroke="#52608a" stroke-width="3" />
+      <rect x="382" y="236" width="56" height="72" fill="#9cc1f7" />
+      <g class="s"><text x="372" y="314" text-anchor="end">0</text><text x="372" y="214" text-anchor="end">0,5</text><text x="372" y="116" text-anchor="end">1</text></g>
+      <line x1="376" y1="235" x2="470" y2="235" stroke="#8d6a22" stroke-width="3" /><path d="M444 235 l22 -9 v18 z" fill="#f2b84b" stroke="#8d6a22" stroke-width="2" />
+      <text x="410" y="336" text-anchor="middle" class="t go">ton repère : 0,375</text>
+      <text x="410" y="100" text-anchor="middle" class="s">fréquence du bleu</text>
+      <!-- the running line -->
+      <rect x="520" y="110" width="330" height="170" rx="10" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <line x1="540" y1="190" x2="836" y2="190" stroke="#8d6a22" stroke-width="2" stroke-dasharray="6 5" />
+      <polyline points="540,150 556,240 572,160 588,216 604,178 620,206 640,182 664,198 690,186 720,193 760,189 800,191 836,190" fill="none" stroke="#3b6fd4" stroke-width="3" />
+      <text x="540" y="270" class="s">10 tours</text><text x="660" y="270" class="s">100 tours</text><text x="770" y="270" class="s">1 000 tours</text>
+      <text x="685" y="132" text-anchor="middle" class="s">la fréquence s'approche de ton repère</text>
+      <g transform="translate(560 350)" color="#2fae6b"><use href="#person" /></g><g transform="translate(600 350)" color="#e0524f"><use href="#person" /></g><g transform="translate(640 350)" color="#8d6a22"><use href="#person" /></g>
+      <g transform="translate(850 330)"><use href="#zero" /></g><g transform="translate(730 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption><b>Leçon « probabilité en comptant les issues ».</b> Le stand a une roue de 8 secteurs égaux. Il colorie des secteurs en bleu (régler), pose SON repère doré sur la barre des fréquences (annoncer), puis lance : dix tours, cent, mille. La barre bleue saute, puis se pose. Si son repère est mal placé, la barre se pose ailleurs, et rien ne dit où « il fallait ».</figcaption>
+  </figure>
+  <div class="cols">
+    <dl>
+      <dt>Pourquoi c'est le bon monde</dt><dd>Le hasard ne se croit que lorsqu'on le voit répété. Dans une fête, tout se répète et tout se mesure : les roues, les urnes, les tailles, les scores des stands.</dd>
+      <dt>La clé (un seul lancer)</dt><dd>Un but donné à l'envers : « compose une roue où le bleu sort 3 fois sur 5 » avec 10 secteurs, puis un repère à poser pour « pas bleu » (l'événement contraire).</dd>
+    </dl>
+    <dl>
+      <dt>Les statistiques dans la même fête</dt><dd>Les gens sont les données : au stand de la toise ils se rangent du plus petit au plus grand, celui du milieu sort du rang (médiane), une planche à bascule trouve la moyenne, un ruban mesure l'étendue ; ils s'empilent par classes : l'histogramme.</dd>
+      <dt>Sa limite</dt><dd>Aucun atelier du labo n'existe encore pour ce chapitre : tout est à dessiner. Et mille tours doivent rester lisibles : c'est le point le plus délicat à animer.</dd>
+    </dl>
+  </div>
+  <table>
+    <tr><th>Leçon</th><th>Les lieux de sa route</th><th>Ce qu'il annonce</th></tr>
+    <tr><td>Moyenne, médiane, étendue</td><td>La toise ; le lancer d'anneaux de deux équipes ; la course en sac</td><td>Le drapeau de la médiane, le pivot de la planche (moyenne), le ruban (étendue)</td></tr>
+    <tr><td>L'histogramme</td><td>Le stand du saut : les sauteurs s'empilent par classes de 20 cm ; « au moins 3 m »</td><td>Les barres qu'il dresse avant que la foule s'empile</td></tr>
+    <tr><td>Probabilité, une épreuve</td><td>La roue ; l'urne de jetons ; « pas rouge »</td><td>Le repère sur la barre des fréquences</td></tr>
+    <tr><td>Deux épreuves</td><td>Les deux roues : un carrelage de 4 × 6 cases où chaque paire a sa case ; « au moins un bleu »</td><td>Les cases qu'il allume, puis le repère</td></tr>
+    <tr><td>Fréquences et probabilité</td><td>Le dé du stand est-il équilibré ? Il lance mille fois et compare ; la roue truquée</td><td>« Équilibré » ou « pas équilibré », après avoir vu</td></tr>
+  </table>
+</div>
+
+<div class="prop">
+  <span class="tag">B</span>
+  <h3>« Le stade » — les performances d'une rencontre d'athlétisme</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#f0f7ee" />
+      <path d="M0 110 Q450 60 900 110 V140 Q450 90 0 140 Z" fill="#e3ecdf" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">médiane = 4,10 m ?</text>
+      <rect x="90" y="250" width="700" height="50" fill="#f6ecc9" stroke="#d9c9a3" stroke-width="2" />
+      <line x1="90" y1="320" x2="790" y2="320" stroke="#16203d" stroke-width="3" />
+      <g class="s" text-anchor="middle"><text x="90" y="340">3,00</text><text x="265" y="340">3,50</text><text x="440" y="340">4,00</text><text x="615" y="340">4,50</text><text x="790" y="340">5,00 m</text></g>
+      <g><g transform="translate(150 250)" color="#3b6fd4"><use href="#person" /></g><g transform="translate(240 250)" color="#e0524f"><use href="#person" /></g><g transform="translate(330 250)" color="#2fae6b"><use href="#person" /></g><g transform="translate(410 250)" color="#8d6a22"><use href="#person" /></g><g transform="translate(540 250)" color="#7a4cc2"><use href="#person" /></g><g transform="translate(600 250)" color="#3b6fd4"><use href="#person" /></g><g transform="translate(730 250)" color="#e0524f"><use href="#person" /></g></g>
+      <g transform="translate(475 320)"><use href="#flag" /></g><text x="514" y="312" class="t go">ton drapeau</text>
+      <line x1="150" y1="170" x2="730" y2="170" stroke="#3b6fd4" stroke-width="4" /><line x1="150" y1="160" x2="150" y2="180" stroke="#3b6fd4" stroke-width="4" /><line x1="730" y1="160" x2="730" y2="180" stroke="#3b6fd4" stroke-width="4" />
+      <text x="440" y="160" text-anchor="middle" class="t bl">le ruban : l'étendue</text>
+      <path d="M416 376 l14 -22 l14 22 z" fill="#52608a" /><text x="452" y="374" class="s">le pivot : la moyenne</text>
+      <g transform="translate(850 290)"><use href="#zero" /></g><g transform="translate(790 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption>Sept sauteurs se tiennent là où ils ont atterri. Il plante le drapeau de la médiane ; il lance : les sauteurs sortent un à un par les deux bouts, et l'on voit qui reste au milieu.</figcaption>
+  </figure>
+  <p><b>Pour :</b> de vraies données de sport, les statistiques y sont superbes. <b>Contre :</b> le hasard n'a pas sa place dans un stade (un tirage au sort des couloirs, guère plus) : trois leçons sur cinq seraient à l'étroit.</p>
+</div>
+
+<div class="prop">
+  <span class="tag">C</span>
+  <h3>« La fabrique de billes » — les billes tombent et l'histogramme se construit seul</h3>
+  <figure>
+    <svg viewBox="0 0 900 400">
+      <rect width="900" height="400" fill="#f1f3f8" />
+      <rect x="250" y="10" width="400" height="38" rx="12" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <text x="450" y="36" text-anchor="middle" class="f">200 billes : combien dans chaque bac ?</text>
+      <path d="M260 60 H420 L360 100 H320 Z" fill="#e9eef8" stroke="#52608a" stroke-width="3" />
+      <path d="M340 100 L300 150 M340 100 L380 150" stroke="#3b6fd4" stroke-width="6" stroke-linecap="round" /><circle cx="340" cy="104" r="9" fill="#3b6fd4" stroke="#fff" stroke-width="3" />
+      <path d="M300 150 L260 200 M300 150 L340 200 M380 150 L340 200 M380 150 L420 200" stroke="#3b6fd4" stroke-width="6" stroke-linecap="round" /><circle cx="300" cy="154" r="9" fill="#3b6fd4" stroke="#fff" stroke-width="3" /><circle cx="380" cy="154" r="9" fill="#3b6fd4" stroke="#fff" stroke-width="3" />
+      <text x="440" y="110" class="s bl">chaque aiguillage : 1 chance sur 2</text>
+      <g stroke="#52608a" stroke-width="3" fill="#fff"><rect x="225" y="210" width="70" height="130" /><rect x="305" y="210" width="70" height="130" /><rect x="385" y="210" width="70" height="130" /></g>
+      <rect x="227" y="290" width="66" height="48" fill="#9cc1f7" /><rect x="307" y="244" width="66" height="94" fill="#9cc1f7" /><rect x="387" y="286" width="66" height="52" fill="#9cc1f7" />
+      <g fill="url(#hatch)" stroke="#7a4cc2" stroke-width="2" stroke-dasharray="5 3"><rect x="233" y="270" width="54" height="6" /><rect x="313" y="270" width="54" height="6" /><rect x="393" y="270" width="54" height="6" /></g>
+      <text x="470" y="278" class="s gh">tes barres : « autant partout »</text>
+      <circle cx="322" cy="124" r="6" fill="#e0524f" /><circle cx="318" cy="178" r="6" fill="#e0524f" /><circle cx="402" cy="180" r="6" fill="#e0524f" />
+      <rect x="560" y="120" width="250" height="120" rx="10" fill="#fff" stroke="#dbe2f3" stroke-width="2" />
+      <g class="s"><text x="640" y="146">G</text><text x="720" y="146">D</text><text x="580" y="176">G</text><text x="580" y="212">D</text></g>
+      <g stroke="#52608a" stroke-width="2" fill="#fff"><rect x="610" y="156" width="70" height="30" /><rect x="690" y="156" width="70" height="30" /><rect x="610" y="192" width="70" height="30" /><rect x="690" y="192" width="70" height="30" /></g>
+      <rect x="690" y="156" width="70" height="30" fill="#9cc1f7" stroke="#52608a" stroke-width="2" /><rect x="610" y="192" width="70" height="30" fill="#9cc1f7" stroke="#52608a" stroke-width="2" />
+      <text x="685" y="258" text-anchor="middle" class="s">le tableau des deux aiguillages</text>
+      <g transform="translate(850 290)"><use href="#zero" /></g><g transform="translate(800 372)"><use href="#lever" /></g>
+    </svg>
+    <figcaption>Des billes tombent par deux aiguillages et finissent dans trois bacs. Il dresse SES barres (en violet) avant le lancer ; puis 200 billes tombent et les vrais tas montent à côté. Le tableau à double entrée explique pourquoi le bac du milieu reçoit deux fois plus.</figcaption>
+  </figure>
+  <p><b>Pour :</b> le plus beau à regarder ; histogramme, fréquence et deux épreuves dans une seule machine. <b>Contre :</b> une usine à billes n'est pas la vie d'un élève ; moyenne et médiane y sont forcées ; les bacs ne sont pas équiprobables, ce qui complique la première leçon de probabilité.</p>
+</div>
+
+<!-- ══════════════════════ QUESTIONS ══════════════════════ -->
+<div class="ask" id="q">
+<h3>Ce que j'attends de toi</h3>
+<ol>
+  <li><b>Une lettre par chapitre</b> (ou « aucune » avec ce qui te manque). Mes préférées : chapitre 2 → A « Les jardins » ; chapitre 4 → B « Le canal des écluses » ; chapitre 8 → A « La vallée des pentes » ; chapitre 9 → A « La fête du collège ».</li>
+  <li><b>L'ordre.</b> Je propose : chapitre 2, puis 4 (leurs leçons, leurs exercices et leurs ateliers existent : seul le jeu change), puis 8, puis 9 (tout est à écrire : leçon, exercices, atelier du labo, « Vers le brevet »).</li>
+  <li><b>Un prototype d'abord.</b> Pour chaque jeu, je construis UNE leçon entière, tu la joues, puis je fais les autres du chapitre — comme pour « notion de fonction ».</li>
+  <li><b>L'île et le chantier.</b> Quand le nouveau jeu d'un chapitre est prêt, l'ancien reste-t-il jouable à part (comme la galerie pour « notion de fonction ») ou est-il retiré ?</li>
+</ol>
+</div>
+
+</main>
+</body>
+</html>

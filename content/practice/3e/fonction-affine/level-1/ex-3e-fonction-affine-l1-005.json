@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-affine-l1-005",
+  "lessonCode": "fonction-affine",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une image",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction affine",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction affine $h$ est définie par $h(x) = 8x + 15$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $h(3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "39",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$8x$ veut dire $8 \\times x$ : la multiplication se fait avant l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $3$, multiplie, puis ajoute $15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(3) = 8 \\times 3 + 15 = 39$.",
+        "incorrect": "Multiplie d’abord $8$ par le nombre, puis ajoute $15$."
+      },
+      "solution": {
+        "lines": [
+          "$h(3) = 8 \\times 3 + 15$",
+          "$h(3) = 24 + 15 = 39$"
+        ],
+        "result": "39"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $h(7)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "71",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$8x$ veut dire $8 \\times x$ : la multiplication se fait avant l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $7$, multiplie, puis ajoute $15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(7) = 8 \\times 7 + 15 = 71$.",
+        "incorrect": "Multiplie d’abord $8$ par le nombre, puis ajoute $15$."
+      },
+      "solution": {
+        "lines": [
+          "$h(7) = 8 \\times 7 + 15$",
+          "$h(7) = 56 + 15 = 71$"
+        ],
+        "result": "71"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

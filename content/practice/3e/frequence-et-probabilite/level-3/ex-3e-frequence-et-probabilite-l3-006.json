@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l3-006",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Fréquence observée et probabilité",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fréquence",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une roue a $5$ parts égales, dont $2$ vertes. On la lance $50$ fois : le vert sort $24$ fois."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la fréquence du vert, en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "48",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare le nombre de sorties au nombre d’essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de sorties par le nombre d’essais, puis écris le résultat sur $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{24}{50} = \\dfrac{48}{100}$, soit $48\\,\\%$.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{24}{50} = \\dfrac{48}{100}$",
+          "$48\\,\\%$"
+        ],
+        "result": "48"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "La probabilité est $\\dfrac{2}{5}$. De combien de points de pourcentage la fréquence s’en écarte-t-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour comparer, la probabilité doit être écrite elle aussi en pourcentage."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la probabilité en pourcentage, puis calcule la différence avec la fréquence."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{2}{5} = 40\\,\\%$ ; l’écart est de $8$ points.",
+        "incorrect": "Soustrais le plus petit des deux pourcentages du plus grand."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{2}{5} = 40\\,\\%$",
+          "$48 - 40 = 8$"
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

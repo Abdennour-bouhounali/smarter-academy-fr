@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-oppose-d-une-expression-l5-001",
+  "lessonCode": "oppose-d-une-expression",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Ce qui reste, avec des lettres",
+    "estimatedMinutes": 8,
+    "tags": [
+      "mise en expression",
+      "parenthèses",
+      "facteur négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_oppose-d-une-expression_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une salle de spectacle compte $14x + 40$ places. On en retire $3x + 5$ pour installer la régie, puis $2$ rangées de $x + 1$ places pour agrandir la scène. Le nombre $x$ est un entier positif."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris le nombre de places qui restent sous la forme d’une seule expression, puis réduis-la.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_oppose-d-une-expression_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "9x+33",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce qu’on retire se soustrait : chaque quantité retirée s’écrit entre parenthèses, précédée du signe $-$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Supprime les parenthèses une par une, puis regroupe les termes en $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il reste $9x + 33$ places.",
+        "incorrect": "Écris d’abord l’expression avec ses parenthèses ; chaque terme retiré change de signe."
+      },
+      "solution": {
+        "lines": [
+          "Il reste $14x + 40 − (3x + 5) − 2(x + 1)$.",
+          "$= 14x + 40 − 3x − 5 − 2x − 2$.",
+          "$= 9x + 33$."
+        ],
+        "result": "9x + 33"
+      },
+      "timeSeconds": 240
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de places reste-t-il pour $x = 6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "87",
+      "answerFormat": "Un nombre entier de places",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $6$ dans l’expression réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le produit, puis termine le calcul."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 6$, il reste $87$ places.",
+        "incorrect": "Reprends l’expression réduite et remplace $x$ par la valeur donnée."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\times 6 + 33 = 87$.",
+          "Il reste $87$ places."
+        ],
+        "result": "87"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

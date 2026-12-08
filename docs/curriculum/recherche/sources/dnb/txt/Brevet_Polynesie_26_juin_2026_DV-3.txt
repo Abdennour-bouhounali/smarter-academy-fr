@@ -1,0 +1,274 @@
+                                    P Brevet des collèges O
+                                                      Sujet
+
+
+
+
+                                                                                                    A. P. M. E. P.
+                       Série générale – Polynésie – 26 juin 2026
+
+
+                    PREMIÈRE PARTIE : AUTOMATISMES (6 pts)
+Pour cette première partie, aucune justification n’est demandée et une seule réponse est possible
+par question. Pour chaque question, reportez son numéro sur votre copie et indiquez votre ré-
+ponse.
+Une réponse fausse ou l’absence de réponse n’enlève aucun point.
+
+Question 1
+Déterminer la médiane de la série : 12 ; 9 ; 7 ; 23 ; 9 ; 25 ; 7.
+
+Question 2
+Donner la notation scientifique de 0,000 457.
+                                                                                    B
+
+Question 3                                                               8 cm
+                                                                                        6 cm
+                        2
+Calculer l’aire, en cm , du triangle ci-contre.                     A
+                                                                            10 cm
+                                                                                             C
+
+Question 4
+Une boîte opaque contient des beignets tous identiques, garnis de confitures différentes :
+• 6 beignets sont à l’abricot ;
+• 5 beignets sont à la pomme ;
+• 4 beignets sont à la framboise.
+Déterminer la probabilité de piocher au hasard un beignet à la framboise.
+
+Question 5
+Un article coûte 800 e. Son prix baisse de 10 %.
+Calculer le prix, en euro, de l’article après réduction.
+Sujet                                                                                         A. P. M. E. P.
+
+
+Question 6
+Développer et réduire l’expression 𝐵 = 4𝑦(3𝑦 − 1).
+
+Question 7
+Recopier la réponse permettant de compléter l’égalité 3,57 L = …cm3 .
+
+Question 8
+Recopier sur la copie l’image de 4 par la fonction affine 𝑓 définie par 𝑓(𝑥) = 3𝑥 − 5.
+         A. 3                       B. 7                      C. 12                        D. 29
+                                                                                                C
+                                                                           D
+Question 9
+Le quadrilatère ABCD ci-contre est tracé à main levée.
+À partir des codages donnés, en déduire sa nature parmi les quatre
+réponses proposées et la recopier sur la copie.
+                                                                                                  B
+                                                                           A
+                 A.     Un losange.                                   B.   Un rectangle.
+                   C.    Un carré.                               D.   Un parallélogramme.
+
+
+
+
+Polynésie                                            2                                        26 juin 2026
+Sujet                                                                                     A. P. M. E. P.
+
+
+                                 DEUXIÈME PARTIE (14 pts)
+
+Exercice 1                                                                                4 points
+Dans cet exercice. 𝑥 représente un nombre supérieur ou égal à 5.
+Voici, ci-dessous, deux figures géométriques : un rectangle ABCD et un triangle isocèle IJK.
+
+                            3𝑥 + 1                                        K
+         A                                     B
+                                                              2𝑥
+                                                                   ||             ||
+   𝑥−2
+
+                                                       I                                   J
+        D                                      C                        2𝑥 + 9
+
+Partie A
+1. Calculer la longueur AB pour 𝑥 = 10.
+   Justifier que le périmètre du rectangle ABCD vaut 78 pour 𝑥 = 10.
+2. Montrer que le périmètre du rectangle ABCD, en fonction de 𝑥, est 8𝑥 − 2.
+
+Partie B
+Nour a exprimé, en fonction de 𝑥, le périmètre du triangle isocèle IJK et a obtenu 6𝑥 + 9.
+Nour souhaite trouver pour quelle valeur de 𝑥 le périmètre du rectangle ABCD et le périmètre du tri-
+angle IJK sont égaux.
+Pour cela, Nour a créé le programme Scratch ci-contre qui permet de tester, pour une valeur donnée
+de 𝑥, si les périmètres sont égaux :
+
+
+                    quand        est cliqué
+
+                    demander Combien vaut 𝑥 ? et attendre
+
+                    mettre Périmètre ABCD      à 8 * x - 2
+
+                    mettre Périmètre IJK      à 6 * x + 9
+
+                    Si Périmètre ABCD = Périmètre IJK alors
+
+                       dire Les deux périmètres sont égaux pendant 2 secondes
+                    sinon
+
+                       dire Les deux périmètres ne sont pas égaux pendant 2 secondes
+
+
+
+
+Polynésie                                          3                                       26 juin 2026
+Sujet                                                                                          A. P. M. E. P.
+
+
+1. Question algorithmique
+   Que renvoie le programme si Nour saisit 7 ?
+2. Avec le programme précédent, Nour n’a pas réussi à trouver une valeur exacte de 𝑥 pour laquelle le
+   périmètre du rectangle et le périmètre du triangle sont égaux.
+   Nour décide d’utiliser un tableur et les formules trouvées précédemment :
+   • 8𝑥 − 2 pour le périmètre du rectangle ABCD ;
+   • 6𝑥 + 9 pour le périmètre du triangle isocèle IJK.
+   Voici ci-dessous un extrait de la feuille de calcul dans laquelle Nour a fait afficher le périmètre du
+   rectangle et le périmètre du triangle pour différentes valeurs de 𝑥.
+
+                               A                B                          C
+                       1       𝑥       Périmètre de ABCD           Périmètre de IJK
+                       2       5                38                         39
+                       3       6                46                         45
+                       4       7                54                         51
+                       5       8                62                         57
+                       6       9                70                         63
+                       7       10               78                         69
+                       8       11               86                         75
+                       9       12               94                         81
+                       10      13               102                        87
+
+   a. Recopier sur la copie la formule que Nour a saisie dans la cellule B2 avant de l’étirer vers le bas
+      pour obtenir les résultats affichés.
+
+            =8*5-2                   = 8 * A2 - 2             = 8 * B2 - 2              = 8 * A1 - 2
+
+   b. En observant sa feuille de calcul, Nour affirme : « S’il existe une valeur de 𝑥 pour laquelle le péri-
+      mètre du rectangle ABCD et le périmètre du triangle IJK sont égaux, elle est comprise entre 5 et
+      6. »
+      Expliquer le raisonnement de Nour.
+      Argumenter la réponse en précisant la démarche.
+3. Comme elle n’a pas obtenu la solution exacte avec les méthodes précédentes, Nour propose de
+   résoudre algébriquement l’équation 8𝑥 − 2 = 6𝑥 + 9.
+   Résoudre cette équation afin de déterminer la valeur exacte de 𝑥 pour laquelle le périmètre du rec-
+   tangle et le périmètre du triangle sont égaux.
+
+
+
+
+Polynésie                                             4                                         26 juin 2026
+Sujet                                                                                                  A. P. M. E. P.
+
+
+Exercice 2                                                                                         4 points
+On donne la figure ci-contre.                                                    C
+BGF est un triangle rectangle en G.                                                                F
+Voici les informations dont on dispose :                                             74 °
+AC = 5 cm BC= 4 cm
+AB = 3 cm BG = 2 cm                                            5 cm
+̂ = 74°
+
+
+
+
+                                                                             ||
+BCF                                                                       4 cm
+
+
+
+
+                                                                                       ||
+                                                                                            4 cm
+
+                                                          A
+                                                                                     B 2 cm        G
+                                                                   3 cm
+Le but de cet exercice est de déterminer si les points A, B et G sont alignés ou non.
+1. On se place dans le triangle CBF.
+                            ̂ mesure 74°.
+   a. Justifier que l’angle CFB
+                                    ̂
+   b. Calculer la mesure de l’angle CBF.
+2. Démontrer que le triangle ABC est un triangle rectangle.
+                                                                 ̂
+3. Dans le triangle rectangle BGF, calculer la mesure de l’angle FBG.
+4. Les points A, B et G sont-ils alignés ? Justifier la réponse. Argumenter la réponse en précisant la
+   démarche.
+
+
+
+
+Polynésie                                          5                                                   26 juin 2026
+Sujet                                                                                             A. P. M. E. P.
+
+
+Exercice 3                                                                                        4 points
+Les Jeux Olympiques d’été 2024 se sont déroulés en France. Toutes les épreuves ont eu lieu en métro-
+pole sauf l’épreuve de surf qui a eu lieu à Tahiti, en Polynésie française. Camille, qui aime le surf, a eu la
+chance de se rendre à Tahiti pour assister aux épreuves. L’organisation du voyage lui a permis de mieux
+connaître les caractéristiques de cette destination lointaine.
+1. Sur la carte ci-dessous, les coordonnées géographiques approximatives de Los Angeles sont (118°O ;
+   35°N).
+   Écrire sur la copie, de la même façon et avec la précision permise par la carte, les coordonnées
+   géographiques approximatives de Tahiti.
+                          180   150 120 90 60 30 0 30 60 90 120 150      180                       N
+                  90                                                            90
+
+            60                                                                         60 O                 E
+                                            Paris
+            Los Angeles                                                                             S
+    30                                                                                      30
+
+
+   0                                                                                          0
+                 Tahiti
+
+    30                                                                                      30
+
+
+            60                                                                         60
+
+                  90                                                            90
+                          180   150 120 90 60 30 0 30 60 90 120 150      180
+
+2. Camille s’est rendu à Tahiti en avion. Son trajet s’est déroulé en trois étapes :
+   • Vol no 1 : Paris – Los Angeles.
+   • Un temps d’attente dans l’aéroport.
+   • Vol no 2 : Los Angeles – Tahiti.
+   La totalité du trajet a duré 22 h 10 min en comptant le temps d’attente de 2 h 20 min à Los Angeles.
+   Calculer la durée, en heure et minute, nécessaire pour effectuer les deux vols, sans prendre en
+   compte le temps d’attente à Los Angeles.
+
+
+
+
+Polynésie                                             6                                           26 juin 2026
+Sujet                                                                                     A. P. M. E. P.
+
+
+3. Le surfeur australien Jack ROBINSON a gagné la médaille d’argent aux Jeux Olympiques de 2024.
+   Camille s’interroge sur la masse d’argent contenue dans la médaille.
+   Voici, ci-dessous, des informations récoltées au sujet de la conception des médailles olympiques.
+
+    Document 1 :
+    Une médaille olympique peut être modélisée
+    par un cylindre de hauteur 0,92 cm et de dia-                                          0,92 cm
+    mètre 8,5 cm.
+
+                                                                    8,5 cm
+    Document 2 :                                     Document 3
+    L’argent est un métal qui a une masse volu-      Volume d’un cylindre : 𝜋 × 𝑅2 × ℎ
+    mique de 10,5 g/cm3 .                            où 𝑅 est le rayon du cylindre et ℎ est la hauteur
+                                                     du cylindre.
+
+   a. Montrer que le volume de la médaille, arrondi au dixième, est d’environ 52,2 cm3 .
+   b. Calculer la masse d’argent, en gramme (g), de la médaille de Jack ROBINSON aux Jeux Olym-
+      piques 2024. Donner l’arrondi à l’unité.
+
+
+
+
+Polynésie                                        7                                         26 juin 2026
+

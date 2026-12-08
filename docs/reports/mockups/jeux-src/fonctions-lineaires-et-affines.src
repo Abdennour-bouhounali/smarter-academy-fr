@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La vallée des pentes — Fonctions linéaires et affines (le jeu du chapitre, maquette jouable)</title>
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<script src="../../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+/*KIT_CSS*/
+/* —— chapter 3: « La vallée des pentes » — Zéro flies; his chest is the slope; a straight flight is a line —— */
+:root{--edge:#24406b}
+#stage{--sk1:#8fc8f2;--sk2:#eaf6ff;--mt:#b7c6dd;--mt2:#93a7c6;--snow:#fff;--pine:#2f7d54;--grid:#16203d}
+#stage.night{--sk1:#0f1c40;--sk2:#2a3b70;--mt:#2c3a63;--mt2:#222e52;--snow:#c9d6f2;--pine:#17402e;--grid:#e8eefc}
+.ringlab{font-size:22px}
+.cap{font-size:14px;font-weight:800;color:#16203d;background:#ffffffc8;border-radius:8px;padding:1px 8px}
+.step{font-size:20px;font-weight:800;color:#16203d;background:#fff;border-radius:8px;padding:0 8px;box-shadow:inset 0 0 0 2px var(--gold);animation:fadein .6s both;transition:opacity .7s}
+#gsvg text{font-size:15px;font-weight:800;fill:#16203d}
+#cabin{width:38px;height:30px;border-radius:8px;background:var(--red);box-shadow:inset 0 -5px 0 #a8322f;margin:-15px 0 0 -19px;transition:left 1.3s linear,top 1.3s linear}
+table.carnet{border-collapse:collapse;font-size:17px}
+table.carnet td,table.carnet th{border:2px solid #c9d3ea;padding:2px 9px;min-width:38px;text-align:center}
+table.carnet th{background:#eef3ff;font-size:14px}
+.big{font-size:26px;margin:6px 0}
+.pbar{height:34px;border-radius:8px;background:#c9d3ea;position:relative}
+.pbar > i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--x);transition:width .2s}
+.pbar > b{position:absolute;top:38px;transform:translateX(-50%);font-size:14px}
+.ticket{font-size:18px;padding:10px 14px}
+.ticket.ok{background:#bfeccf}.ticket.ko{background:#f6c4c2}
+</style>
+</head>
+<body>
+<!--KIT_DEFS-->
+<div id="game"><div id="stage">
+  <svg id="world">
+    <defs>
+      <linearGradient id="vsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sk1)"/><stop offset="1" style="stop-color:var(--sk2)"/></linearGradient>
+      <pattern id="vgrid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M0 0H64M0 0V64" style="stroke:var(--grid)" stroke-width="1.5" opacity=".16" fill="none"/></pattern>
+    </defs>
+    <g id="cam"></g>
+  </svg>
+  <div id="things"></div>
+<!--KIT_HTML-->
+</div></div>
+
+<div id="doc">
+  <button class="btn back">← Retour au jeu</button>
+  <h1>« La vallée des pentes » — the game of the chapter « Fonctions linéaires et affines »</h1>
+  <p class="lead">Zéro flies over an alpine valley whose sky is squared. The number on his chest is his slope: +1 and he climbs one square per square, −2 and he dives. A straight flight draws a straight line — the chapter's object is the trace he leaves behind him.</p>
+  <h2>1 · The image, the journey, the rewards</h2>
+  <figure data-fig="road"></figure>
+  <h2>2 · The prerequisite road and the game between the steps</h2>
+  <figure data-fig="roads"></figure>
+  <h2>3 · One machine per lesson</h2>
+  <figure data-fig="m1"></figure>
+  <figure data-fig="m2"></figure>
+  <figure data-fig="m3"></figure>
+  <figure data-fig="m4"></figure>
+  <table>
+    <tr><th>Lesson</th><th>Learning points (the net)</th><th>Machine</th><th>The gesture</th><th>The known mistake it makes visible</th><th>The real situation</th></tr>
+    <tr><td>1 · Fonction linéaire et proportionnalité</td><td>P1 recognise <span data-tex="f(x) = ax"></span> · P2 a line through the origin · P3 model a proportional situation · P4 find the coefficient from a number and its image</td><td>« Le funiculaire » — a track that turns around the origin</td><td>Turn the coefficient (the track tilts, the table follows), then send the cabin</td><td>The coefficient computed as <span data-tex="6 - 4"></span> or <span data-tex="4 \div 6"></span>: the cabin passes above or below the station, and the sign says how high it is at that moment</td><td>A funicular that climbs the same height every second</td></tr>
+    <tr><td>2 · Fonction affine et sa droite</td><td>P1 recognise <span data-tex="f(x) = ax + b"></span> · P2 a line from two points · P3 signs of <span data-tex="a"></span> and <span data-tex="b"></span> from the look of the line · P4 the expression from two numbers and their images (beyond the programme, last)</td><td>« La tyrolienne » — a tower whose height is <span data-tex="b"></span>, a cable whose slope is <span data-tex="a"></span>, two rings to thread</td><td>Raise or lower the tower, tilt the cable, launch</td><td>Changing <span data-tex="a"></span> to move the line up (it tilts instead); a positive <span data-tex="a"></span> for a line that goes down</td><td>A zip-line from a tower through two hoops</td></tr>
+    <tr><td>3 · Augmenter ou baisser d’un pourcentage</td><td>P1 +t % is × (1 + t/100) · P2 −t % is × (1 − t/100) · P3 the percentage back from the coefficient</td><td>« La caisse des forfaits » — one lever: the multiplier; two bars: the price before, the price after</td><td>Push the lever, watch the second bar and the price, pay</td><td>× 0,25 for « −25 % » (he would pay the discount), × 1,25 (he raised the price)</td><td>A ski pass on sale; ski hire in high season</td></tr>
+    <tr><td>4 · Choisir une fonction pour résoudre un problème</td><td>P1 one quantity as a function of another · P2 compare two affine situations by graph or equation · P3 choose between table, graph, calculation</td><td>« Les deux tarifs » — two lines on one wall, one cursor</td><td>Walk the cursor to where both prices are equal; then hand the right ticket to a skier</td><td>Choosing the tariff with the smaller price per run without looking at the card's price</td><td>6 € a run, or a 20 € card then 2 € a run</td></tr>
+    <tr><td>5 · Vers le brevet</td><td>the chapter's rapid revision</td><td colspan="4">The orientation table on the summit, at the end of the valley: one sheet over the world.</td></tr>
+  </table>
+  <h2>4 · The lab, the written moment, the landmarks</h2>
+  <figure data-fig="lab"></figure>
+  <h2>5 · The council, and what was decided</h2>
+  <div class="council">
+    <p><b>Game designer.</b> Loop: « fly – set your slope – land on a station ». A flight game where the only control IS the lesson's number. The trace behind Zéro is a small pleasure of its own: you draw as you fly.</p>
+    <p><b>3e maths teacher.</b> What must be SEEN: <span data-tex="a"></span> is « how much I climb for one step forward » and <span data-tex="b"></span> is « where I start »; proportionality is the line through the origin; a percentage change is ONE multiplication. The brevet asks to read and compare two tariffs on a graph, and to find a coefficient.</p>
+    <p><b>14-year-old.</b> « What is a negative slope? » → I press ↓ and I go down: no sentence needed. « Why does −25 % mean × 0,75? » → the second bar keeps 75 of the 100.</p>
+    <p><b>UI/UX.</b> One number to look at: the chest (the slope). In every machine the line reacts live to the hands, and the sign writes the expression of exactly that line.</p>
+    <p><b>Sound.</b> Wind and a light tune in a major scale; a rising or falling note for each tap of slope.</p>
+    <p><b>Severe critic.</b> Refused: a top-down slalom for the road (it would be a second image). Refused: a slope given as a typed number with no flight to test it. The percentages lesson fits the valley only through its ticket office — it is the weakest link with the world, said plainly below.</p>
+    <p><b>Decision.</b> The squared sky and the slope on the chest; four machines that are four uses of a line.</p>
+  </div>
+  <h2>6 · New to build, reusable, cost</h2>
+  <div class="two">
+    <div><h3>New</h3><ul><li>The flight engine (slope taps, corridor, the trace, the pylons that lock the slope).</li><li>Four machines: funicular, zip-line, the multiplier lever, the two tariffs.</li></ul></div>
+    <div><h3>Reused</h3><ul><li>The slab yard's shell, written rounds, « Défi brevet », revision page, « Vers le brevet », the lab workbench.</li><li>One graph component serves three of the four machines and the lab.</li></ul></div>
+  </div>
+  <p class="warn"><b>Honest cost guess:</b> engine and valley ≈ 3 days; four machines with all levels ≈ 5–6 days (they share the graph); content of four lessons ≈ 3 days; walks and fixes ≈ 2 days. About two and a half weeks of sessions. Uncertain: steering by slope may be hard for some pupils at first — the corridor is forgiving, but it must be played by a real 3e.</p>
+  <h2>7 · Two other designs I considered</h2>
+  <div class="two"><figure data-fig="altA"></figure><figure data-fig="altB"></figure></div>
+  <h2>8 · What this page does not show</h2>
+  <ul><li>Lesson 1 has three levels; lessons 2, 3 and 4 one each.</li><li>Lesson 2's P4 (the expression from two numbers and their images, by calculation) and lesson 4's « aire d’un rectangle de périmètre fixé » are not built.</li><li>Coefficients like 1,5 exist in the machines but not in the flight (slopes there are whole numbers from −2 to 2).</li></ul>
+</div>
+
+<script>
+/*KIT_JS*/
+</script>
+<script>
+/* ============================================================================================================
+   CHAPTER 3 — « La vallée des pentes ». The road is x; one square = 64 px; → flies, ↑ ↓ change the slope.
+   ============================================================================================================ */
+const U = 64, Y0 = 640, F = { alt: 3, a: 0, verts: [], lock: null }, C = { x: 0 };
+const yOf = (alt) => Y0 - U * alt;
+const STOPS = { pre: 3500, L0: 3950, L1: 6400, L2: 7900, L3: 9450, end: 10150 }, WORLD_END = 11800, ALTS = [2, 3.5, 5];
+const PRE = [
+  { t: '$4$ kg de pommes coûtent $12$ €. $1$ kg coûte…', a: ['3\\ \\text{€}', '8\\ \\text{€}', '48\\ \\text{€}'], ok: 0, skill: 'La proportionnalité : revenir à l’unité', no: 'Quatre fois moins de pommes, quatre fois moins cher : $12 \\div 4$.' },
+  { t: 'Pour $x = -2$, l’expression $3x + 5$ vaut…', a: ['-1', '11', '6'], ok: 0, skill: 'Calculer une expression avec un nombre négatif', no: '$3 \\times (-2) = -6$, puis $-6 + 5$.' },
+  { t: '$20\\,\\%$ de $50$, c’est…', a: ['10', '20', '2{,}5'], ok: 0, skill: 'Prendre un pourcentage d’une quantité', no: '$20\\,\\%$, c’est $\\dfrac{20}{100}$ : un cinquième de $50$.' },
+];
+const VOL = [{ at0: 4250, pa: 1.5, dx: 2, dy: 4 }, { at0: 5100, pa: 5.5, dx: 4, dy: -4 }, { at0: 6700, pa: 5.5, dx: 2, dy: -4 }, { at0: 8200, pa: 2, dx: 3, dy: 3 }];
+const affTex = (a, b) => { const ax = a === 0 ? '' : a === 1 ? 'x' : a === -1 ? '-x' : `${num(a)}x`; return !ax ? num(b) : b === 0 ? ax : `${ax} ${b < 0 ? '-' : '+'} ${num(Math.abs(b))}`; };
+
+const CH = {
+  title: 'La vallée des pentes', motto: 'Tout droit, c’est une droite', pad: ['down', 'up', 'right'],
+  hello: 'On survole la vallée. *→* pour avancer ; *↑ ↓* règlent ma pente : c’est le nombre sur mon écran. $1$ : je monte d’un carreau par carreau.',
+  bye: 'Une pente, un départ : tu sais lire une droite, et la choisir.',
+  tempo: 430, lead: 'sine', moveSound: { type: 'bandpass', f: 520, q: 0.6, v: 0.07 }, music: [330, 392, 494, 392, 440, 523, 659, 523, 349, 440, 523, 440, 392, 494, 587, 494],
+  places: { brevet: 'au poste de secours', revision: 'au refuge', vlb: 'la table d’orientation du sommet' },
+  lessons: [
+    { short: 'fonction linéaire', title: 'Fonction linéaire et proportionnalité',
+      learnt: ['Une situation de proportionnalité s’écrit $f(x) = ax$.', 'Sa droite passe par l’origine du repère.', 'Le coefficient : l’image *divisée* par le nombre, $a = \\dfrac{f(x)}{x}$.'],
+      written: { statement: 'Une fonction linéaire $f$ vérifie $f(4) = 10$. Quel est son coefficient $a$ ?', pre: 'a =', answer: 2.5,
+        good: 'Oui : $a = 10 \\div 4 = 2{,}5$.', hint: '$f(4) = a \\times 4$ : divise l’image par le nombre.' } },
+    { short: 'fonction affine', title: 'Fonction affine et sa droite',
+      learnt: ['$f(x) = ax + b$ : $b$ est la hauteur de départ, $a$ la pente.', '$a < 0$ : la droite descend. Deux points suffisent pour la tracer.'] },
+    { short: 'pourcentages', title: 'Augmenter ou baisser d’un pourcentage',
+      learnt: ['Baisser de $25\\,\\%$, c’est multiplier par $1 - \\dfrac{25}{100} = 0{,}75$.', 'Augmenter de $20\\,\\%$, c’est multiplier par $1{,}2$.'] },
+    { short: 'choisir une fonction', title: 'Choisir une fonction pour résoudre un problème',
+      learnt: ['Chaque tarif est une fonction du nombre de descentes.', 'Là où les droites se coupent, les prix sont égaux : c’est aussi la solution de $6x = 2x + 20$.'] },
+  ],
+  plan: [{ n: 'Échauffement', stop: 'pre', k: 'pre', dx: -40, dy: 30 }, { n: 'Le funiculaire', stop: 'L0', k: 'les', i: 0, dx: -44, dy: 40 }, { n: 'La tyrolienne', stop: 'L1', k: 'les', i: 1, dx: -40, dy: 40 },
+    { n: 'La caisse', stop: 'L2', k: 'les', i: 2, dx: -30, dy: 40 }, { n: 'Deux tarifs', stop: 'L3', k: 'les', i: 3, dx: -36, dy: 40 }, { n: 'Le sommet', stop: 'end', k: 'end', dx: -36, dy: 40 }],
+  mapPt: (i, n) => [70 + i * (560 / (n - 1)), 220 - i * 30 - (i % 2) * 16], mapH: 290,
+  mapBack: '<path d="M0 290L160 150l80 60 150-140 120 110 90-70 120 180z" fill="#b7c6dd" opacity=".5"/>',
+  vlb: {
+    tiles: [{ n: 'Linéaire', rule: '$f(x) = ax$ ; droite par l’origine', trap: '$a$ n’est pas une différence : c’est un quotient.' },
+      { n: 'Affine', rule: '$f(x) = ax + b$ ; $b$ : départ, $a$ : pente', trap: '$a < 0$ quand la droite descend.' },
+      { n: 'Pourcentages', rule: '$-25\\,\\%$ : $\\times 0{,}75$ ; $+20\\,\\%$ : $\\times 1{,}2$', trap: '$\\times 0{,}25$ donne la remise, pas le prix.' },
+      { n: 'Deux tarifs', rule: 'même prix : les droites se coupent', trap: 'comparer sans regarder la carte.' }],
+    quiz: [{ t: 'La droite de $f(x) = -2x + 3$…', a: ['\\text{descend}', '\\text{monte}', '\\text{passe par l’origine}'], ok: 0, no: 'La pente est $-2$ : négative.' },
+      { t: 'Augmenter de $10\\,\\%$, c’est multiplier par…', a: ['1{,}1', '0{,}1', '10'], ok: 0, no: 'On garde les $100\\,\\%$ et on ajoute $10\\,\\%$ : $1 + 0{,}1$.' }],
+  },
+  figs: {},
+};
+
+CH.build = () => {
+  let s = `<rect x="-2000" y="0" width="${WORLD_END + 4000}" height="768" fill="url(#vsky)"/>`;
+  for (let x = -1800, i = 0; x < WORLD_END + 1800; x += 430, i++) {
+    const h = 250 + (i % 3) * 60, w = 300 + (i % 2) * 90;
+    s += `<path d="M${x - w} 660L${x} ${660 - h}L${x + w} 660z" style="fill:var(--mt${i % 2 ? '2' : ''})"/><path d="M${x} ${660 - h}l-${w * 0.2} ${h * 0.2}l${w * 0.12} -10l${w * 0.1} 22l${w * 0.14} -20l${w * 0.06} 8z" style="fill:var(--snow)"/>`;
+  }
+  s += `<rect x="-2000" y="0" width="${WORLD_END + 4000}" height="640" fill="url(#vgrid)"/><rect x="-2000" y="640" width="${WORLD_END + 4000}" height="128" style="fill:var(--snow)"/>`;
+  for (let x = -1900, i = 0; x < WORLD_END + 1900; x += 150 + (i % 3) * 50, i++) s += `<path d="M${x} 656l-16 0 16-34 16 34zM${x} 640l-13 0 13-28 13 28z" style="fill:var(--pine)"/>`;
+  const hut = (x, c, label) => { s += `<g transform="translate(${x} 640)"><path d="M-40 0v-36h80v36z" fill="#e9c98a" stroke="#16203d" stroke-width="3"/><path d="M-50 -36L0 -72l50 36z" fill="${c}" stroke="#16203d" stroke-width="3"/><rect x="-9" y="-24" width="18" height="24" fill="#8d6a22"/></g>`; thing(x, 668, label, 'cap'); };
+  hut(3700, '#19b6c9', '🔬 Mon labo'); hut(6150, '#2fae6b', '📘 Fiche de révision'); hut(7650, '#e0524f', '📄 Défi brevet'); hut(STOPS.end + 900, '#f2b84b', '🧭 Table d’orientation');
+  Object.entries(STOPS).forEach(([k, x]) => { if (k !== 'pre') s += `<path d="M${x - 76} ${yOf(1.4) + 42}h152v10h-152zM${x - 60} ${yOf(1.4) + 52}V640M${x + 60} ${yOf(1.4) + 52}V640" fill="#8d6a22" stroke="#8d6a22" stroke-width="8"/>`; });
+  // the prerequisite road: three rings at three fixed heights
+  PRE.forEach((q, i) => {
+    const X = 1132 + i * 1050;
+    ALTS.forEach((al) => { s += `<ellipse data-fixed="ring" cx="${X}" cy="${yOf(al)}" rx="20" ry="46" fill="none" stroke="#f2b84b" stroke-width="9"/><ellipse cx="${X}" cy="${yOf(al)}" rx="20" ry="46" fill="none" stroke="#8d6a22" stroke-width="2"/>`; });
+    addStretch({ kind: 'pre', cap: `Échauffement ${i + 1} / ${PRE.length} — vole dans l’anneau de la bonne réponse`, at0: X - 832, end: X + 110, q, X });
+  });
+  // the game between the steps: a pylon locks the slope; one ring to thread
+  VOL.forEach((v, i) => {
+    const P = v.at0 + 512, R = P + v.dx * U, ra = v.pa + v.dy; v.a = v.dy / v.dx;
+    s += `<path d="M${P} 640V${yOf(v.pa) + 44}" stroke="#5b6577" stroke-width="12"/><path data-fixed="pylon" d="M${P - 26} ${yOf(v.pa) + 44}h52" stroke="#5b6577" stroke-width="10" stroke-linecap="round"/>
+      <path d="M${P} ${yOf(v.pa)}H${R}V${yOf(ra)}" fill="none" stroke="#16203d" stroke-width="3" stroke-dasharray="6 7" opacity=".7"/>
+      <ellipse data-fixed="ring" cx="${R}" cy="${yOf(ra)}" rx="18" ry="34" fill="none" stroke="#f2b84b" stroke-width="9"/>`;
+    addStretch({ kind: 'vol', cap: `Le pylône ${i + 1} / ${VOL.length} — règle ta pente AVANT le pylône`, at0: v.at0, end: R + 120, P, R, ra, v,
+      q: { t: 'Quelle pente mène à l’anneau ?', a: ['0'], ok: 0 } });
+  });
+  s += `<path id="trail" fill="none" stroke="#e0524f" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <g id="zeroG"><g id="tilt"><g id="zeroB"><path d="M-62 -52L0 -78l62 26q-62-18-124 0z" fill="#e0524f" stroke="#16203d" stroke-width="3"/><path d="M-40 -56L-14 -30M40 -56L14 -30" stroke="#16203d" stroke-width="2"/>
+      <use href="#zero" x="-29" y="-40" width="58" height="80"/><text id="chestW" x="0" y="20" text-anchor="middle" font-size="14" font-weight="900" fill="#6ff0ff">0</text></g></g></g>`;
+  $('cam').innerHTML = s;
+  G.s = 120; chest(0);
+  addStop(STOPS.pre, 'pre', (done) => preResult(done));
+  lessonStop(STOPS.L0, 0, runL1); lessonStop(STOPS.L1, 1, runL2); lessonStop(STOPS.L2, 2, runL3); lessonStop(STOPS.L3, 3, runL4);
+  addStop(STOPS.end, 'end', (done) => versLeBrevet(() => { done(); finish(); }));
+};
+
+CH.showChoices = (st) => {
+  if (st.kind === 'pre') {
+    st.els = st.order.map((a, i) => thing(st.X + 92, yOf(ALTS[i]), tex(st.q.a[a]), 'choice box ringlab'));
+    if (st === G.stretches[0]) say('Trois anneaux plus loin, à trois hauteurs. Règle ma pente avec *↑ ↓* pour passer dans celui de la bonne réponse — puis remets-la à $0$ pour voler droit.');
+    return;
+  }
+  const v = st.v;
+  st.els = []; st.extra = [thing((st.P + st.R) / 2, yOf(v.pa) + (v.dy > 0 ? 22 : -22), tex(`${v.dx}`), 'step'), thing(st.R + 34, yOf(v.pa + v.dy / 2), tex(`${v.dy > 0 ? '+' : '-'}${Math.abs(v.dy)}`), 'step')];
+  if (v === VOL[0]) say('Un pylône ! Il va *verrouiller ma pente* jusqu’à l’anneau. Lis les carreaux : combien j’avance, combien je monte. Règle la pente avant d’y arriver.');
+};
+function autoSlope() {
+  const st = G.live; if (!st || st.answered) return Math.abs(F.alt - 3) < 0.2 ? 0 : F.alt < 3 ? 1 : -1;
+  if (st.kind === 'vol') return st.v.a;
+  const d = ALTS[rightSlot(st)] - F.alt; return Math.abs(d) < 0.12 ? 0 : d > 0 ? 1 : -1;
+}
+
+CH.frame = (dt) => {
+  if (G.mode === 'move' && !G.over) {
+    const locked = F.lock != null;
+    if (tap('up') && !locked) { F.a = Math.min(2, F.a + 1); beep(520 + F.a * 60, 0.05); } if (tap('down') && !locked) { F.a = Math.max(-2, F.a - 1); beep(520 + F.a * 60, 0.05); }
+    if (G.auto && !locked) F.a = autoSlope();
+    if (G.keys.right || G.auto) {
+      const s0 = G.s, a0 = F.a; advance(256 * dt);
+      const du = (G.s - s0) / U, st = G.live;
+      if (st && st.kind === 'vol' && !st.answered) {
+        if (G.s < st.P) F.alt += (st.v.pa - F.alt) * Math.min(1, 4 * dt);              // he glides to the pylon's height
+        else {
+          if (F.lock == null) { F.lock = F.a; F.alt = st.v.pa + (F.lock * (G.s - st.P)) / U; F.verts.push([st.P, st.v.pa]); SFX.tick(); }
+          else F.alt += F.lock * du;
+          if (G.s >= st.R) {
+            const ok = Math.abs(F.alt - st.ra) < 0.45, v = st.v;
+            st.q.yes = `$${v.dy > 0 ? '' : '-'}${Math.abs(v.dy)} \\div ${v.dx} = ${num(v.a)}$ : pile dans l’anneau.`;
+            st.q.no = `Avec la pente $${F.lock}$, tu passes ${F.alt > st.ra ? 'au-dessus' : 'en dessous'}. Pour avancer de $${v.dx}$ et ${v.dy > 0 ? 'monter' : 'descendre'} de $${Math.abs(v.dy)}$ : $${v.dy} \\div ${v.dx} = ${num(v.a)}$.`;
+            answer(st, null, ok); F.lock = null; F.a = 0; F.verts.push([G.s, F.alt]);
+          }
+        }
+      } else {
+        if (F.lock != null) { F.lock = null; F.a = 0; }
+        const na = F.alt + F.a * du; F.alt = clamp(na, 1.2, 5.8); if (na !== F.alt) F.a = 0;
+        if (st && st.kind === 'pre' && !st.answered && s0 < st.X && G.s >= st.X) { const i = ALTS.findIndex((al) => Math.abs(F.alt - al) < 0.72); answer(st, i < 0 ? null : i); }
+      }
+      if (F.a !== a0 || !F.verts.length) F.verts.push([s0, F.alt]);
+      if (F.verts.length > 60) F.verts.shift();
+    }
+    chest(F.lock != null ? F.lock : F.a);
+  } else { F.alt += (1.4 - F.alt) * Math.min(1, 4 * dt); F.a = 0; F.lock = null; }
+  const off = (G.W - 1366) / 2 + (G.mode === 'busy' ? 150 : 300);
+  C.x += (G.s - off - C.x) * Math.min(1, 5 * dt); cam(C.x, 0);
+  const a = F.lock != null ? F.lock : G.mode === 'move' ? F.a : 0;
+  $('zeroG').setAttribute('transform', `translate(${G.s.toFixed(1)} ${yOf(F.alt).toFixed(1)})`);
+  $('tilt').setAttribute('transform', `rotate(${(-a * 11).toFixed(1)})`);
+  $('trail').setAttribute('d', F.verts.length ? 'M' + F.verts.concat([[G.s, F.alt]]).map((p) => `${p[0].toFixed(0)} ${yOf(p[1]).toFixed(0)}`).join('L') : '');
+};
+
+/** A squared wall: PX, PY and its drawing. `yk` = the value of one row. */
+function graph(o) {
+  const PX = (x) => o.ox + x * o.ux, PY = (y) => o.oy - (y / (o.yk || 1)) * o.uy;
+  let s = `<rect x="${o.ox - 50}" y="${PY(o.ny * (o.yk || 1)) - 24}" width="${o.nx * o.ux + 84}" height="${o.ny * o.uy + 58}" rx="14" fill="#fff" stroke="#3b6fd4" stroke-width="3"/>`;
+  for (let i = 0; i <= o.nx; i++) s += `<path d="M${PX(i)} ${o.oy}V${o.oy - o.ny * o.uy}" stroke="#c9d3ea" stroke-width="2"/><text x="${PX(i)}" y="${o.oy + 20}" text-anchor="middle">${i}</text>`;
+  for (let j = 0; j <= o.ny; j++) s += `<path d="M${o.ox} ${o.oy - j * o.uy}H${PX(o.nx)}" stroke="#c9d3ea" stroke-width="2"/><text x="${o.ox - 10}" y="${o.oy - j * o.uy + 5}" text-anchor="end">${j * (o.yk || 1)}</text>`;
+  s += `<path d="M${o.ox} ${o.oy}H${PX(o.nx) + 16}M${o.ox} ${o.oy}V${o.oy - o.ny * o.uy - 12}" stroke="#16203d" stroke-width="3"/><text x="${PX(o.nx) + 26}" y="${o.oy - 10}" text-anchor="end">${o.xl}</text><text x="${o.ox + 10}" y="${o.oy - o.ny * o.uy - 6}">${o.yl}</text>`;
+  return { PX, PY, svg: s, ymax: o.ny * (o.yk || 1), nx: o.nx };
+}
+const lineD = (gr, a, b) => {      // the part of y = ax + b that is on the wall
+  const pts = []; for (let x = 0; x <= gr.nx + 1e-9; x += 0.05) { const y = a * x + b; if (y >= -1e-9 && y <= gr.ymax + 1e-9) pts.push(`${gr.PX(x).toFixed(1)} ${gr.PY(y).toFixed(1)}`); }
+  return pts.length ? 'M' + pts.join('L') : '';
+};
+const stepper = (id, lab) => `<div style="display:flex;align-items:center;gap:6px;margin:5px 0"><span style="flex:1;font-size:15px">${lab}</span><button class="btn quiet" data-s="${id}" data-d="-1">−</button><button class="btn quiet" data-s="${id}" data-d="1">+</button></div>`;
+
+/* —— LESSON 1 — « Le funiculaire »: a track through the origin; its coefficient under his hands —— */
+const L1 = [{ t: (d, y) => `Le funiculaire monte de $${num(d.a)}$ m à chaque seconde. La gare est à $${d.x}$ s du départ.`, x: 3, a: 2 },
+  { t: (d, y) => `La gare du col est à $${num(y)}$ m de haut, à $${d.x}$ s du départ. *Quel coefficient* y mène ?`, x: 4, a: 1.5 },
+  { t: (d, y) => `La gare du lac : $${num(y)}$ m de haut seulement, à $${d.x}$ s du départ.`, x: 5, a: 0.4 }];
+function runL1(done) {
+  let lv = 0;
+  const gr = graph({ ox: 400, oy: 600, ux: 66, uy: 40, nx: 8, ny: 10, xl: 'durée (s)', yl: 'hauteur (m)' });
+  const start = () => {
+    const d = L1[lv], ty = rnd(d.a * d.x), S = { a: 1, busy: false, over: false };
+    machOn(`<svg id="gsvg" class="act" width="1366" height="768" style="left:0;top:0">${gr.svg}<path id="ln" fill="none" stroke="#3b6fd4" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(${gr.PX(d.x)} ${gr.PY(ty)})"><path d="M-22 0h44v-22l-22-16-22 16z" fill="#f2b84b" stroke="#16203d" stroke-width="3"/><circle r="6" fill="#16203d"/></g>
+        <circle cx="${gr.PX(0)}" cy="${gr.PY(0)}" r="8" fill="#16203d"/></svg>
+      <div id="cabin" class="act" style="left:${gr.PX(0)}px;top:${gr.PY(0)}px"></div>
+      <div class="plate act panel" style="left:1010px;top:176px;width:310px"><h4>Le funiculaire — niveau ${lv + 1} / ${L1.length}</h4>
+        <p style="margin:2px 0 4px;font-size:15px">${mt(d.t(d, ty))}</p><div class="big box" id="fx"></div>
+        ${stepper('big', 'coefficient, par pas de 0,5')}${stepper('small', 'par pas de 0,1')}
+        <table class="carnet box" id="tab" style="margin:8px 0"></table><button class="btn" id="go">Départ ▸</button></div>`);
+    const draw = () => {
+      $('ln').setAttribute('d', lineD(gr, S.a, 0)); $('fx').innerHTML = tex(`f(x) = ${num(S.a)}x`);
+      $('tab').innerHTML = `<tr><th>${tex('x')}</th>${[1, 2, 3, 4, 5].map((x) => `<td>${x}</td>`).join('')}</tr><tr><th>${tex('f(x)')}</th>${[1, 2, 3, 4, 5].map((x) => `<td>${numT(rnd(S.a * x))}</td>`).join('')}</tr>`;
+      sign('Hauteur = coefficient × durée', tex(`f(x) = ${num(S.a)}x \\qquad f(${d.x}) = ${num(S.a)} \\times ${d.x} = ${num(rnd(S.a * d.x))}`)); chest(numT(S.a));
+    };
+    const turn = (k) => { if (S.busy || S.over) return; S.a = rnd(clamp(S.a + k, 0, 3), 1); SFX.tick(); $('cabin').style.transition = 'none'; $('cabin').style.left = gr.PX(0) + 'px'; $('cabin').style.top = gr.PY(0) + 'px'; draw(); };
+    const go = async () => {
+      if (S.busy || S.over) return; S.busy = true; const ok = Math.abs(S.a - d.a) < 1e-9, xe = ok ? d.x : Math.min(8, S.a ? 10 / S.a : 8);
+      const c = $('cabin'); c.style.transition = ''; void c.offsetWidth; c.style.left = gr.PX(xe) + 'px'; c.style.top = gr.PY(S.a * xe) + 'px'; SFX.step(); await wait(1400);
+      if (!ok) { S.busy = false; const h = rnd(S.a * d.x); return miss(`À $${d.x}$ s, ta cabine est à $${num(S.a)} \\times ${d.x} = ${num(h)}$ m ; la gare est à $${num(ty)}$ m : elle passe ${h > ty ? 'au-dessus' : 'en dessous'}.`
+        + (lv > 0 && S.a === ty - d.x ? ' Le coefficient n’est pas une différence.' : lv > 0 ? ' Le coefficient, c’est l’image *divisée* par le nombre.' : '')); }
+      S.over = true; key(); say(lv === 0 ? `Arrivée ! La hauteur est *proportionnelle* à la durée : $f(x) = ${num(d.a)}x$. Et la voie part de l’origine.` : `En gare ! $a = ${num(ty)} \\div ${d.x} = ${num(d.a)}$ : l’image divisée par le nombre.`, 'happy');
+      await wait(2500); lv++; if (lv < L1.length) { machOff(); await wait(560); start(); } else done();
+    };
+    document.querySelectorAll('#mach [data-s]').forEach((b) => (b.onclick = () => turn(+b.dataset.d * (b.dataset.s === 'big' ? 0.5 : 0.1))));
+    $('go').onclick = go; G.onKey = (k) => { if (k === 'up') turn(0.1); if (k === 'down') turn(-0.1); };
+    draw(); if (lv === 0) say('Une voie de funiculaire : elle part de l’origine, et tu règles *de combien elle monte à chaque seconde*. Fais-la passer par la gare, puis envoie la cabine.');
+    G.demo = async () => { while (Math.abs(S.a - d.a) > 1e-9) { const k = d.a - S.a; turn(Math.abs(k) >= 0.5 - 1e-9 ? Math.sign(k) * 0.5 : Math.sign(k) * 0.1); await wait(260); } go(); await until(() => S.over, 5000); await wait(3300); };
+  };
+  start();
+}
+
+/* —— LESSON 2 — « La tyrolienne »: b is the tower, a is the cable; two rings to thread —— */
+function runL2(done) {
+  const d = { p: [1, 5], q: [3, 3] }, A = (d.q[1] - d.p[1]) / (d.q[0] - d.p[0]), B = d.p[1] - A * d.p[0], S = { a: 1, b: 2, busy: false, over: false };
+  const gr = graph({ ox: 400, oy: 600, ux: 66, uy: 40, nx: 8, ny: 10, xl: 'distance (m)', yl: 'hauteur (m)' });
+  machOn(`<svg id="gsvg" class="act" width="1366" height="768" style="left:0;top:0">${gr.svg}<rect id="tow" x="${gr.PX(0) - 12}" width="24" fill="#8d6a22"/><path id="ln" fill="none" stroke="#3b6fd4" stroke-width="5" stroke-linecap="round"/>
+      ${[d.p, d.q].map((p) => `<ellipse cx="${gr.PX(p[0])}" cy="${gr.PY(p[1])}" rx="9" ry="22" fill="none" stroke="#f2b84b" stroke-width="7"/>`).join('')}</svg>
+    <div id="cabin" class="act" style="border-radius:50%;width:26px;height:26px;margin:-13px 0 0 -13px"></div>
+    <div class="plate act panel" style="left:1010px;top:176px;width:310px"><h4>La tyrolienne</h4>
+      <p style="margin:2px 0 4px;font-size:15px">Le câble doit passer dans les deux anneaux. Règle la tour et la pente.</p><div class="big box" id="fx"></div>
+      ${stepper('b', `${tex('b')} : hauteur de la tour`)}${stepper('a', `${tex('a')} : pente du câble`)}
+      <button class="btn" id="go" style="margin-top:8px">Départ ▸</button></div>`);
+  const home = () => { const c = $('cabin'); c.style.transition = 'none'; c.style.left = gr.PX(0) + 'px'; c.style.top = gr.PY(S.b) + 'px'; };
+  const draw = () => {
+    $('ln').setAttribute('d', lineD(gr, S.a, S.b)); $('tow').setAttribute('y', gr.PY(S.b)); $('tow').setAttribute('height', gr.PY(0) - gr.PY(S.b));
+    $('fx').innerHTML = tex(`f(x) = ${affTex(S.a, S.b)}`); home();
+    sign('Une tour, une pente', tex(`f(x) = ax + b \\qquad a = ${num(S.a)} \\quad b = ${num(S.b)}`)); chest(numT(S.a));
+  };
+  const turn = (k, d2) => { if (S.busy || S.over) return; if (k === 'a') S.a = clamp(S.a + d2 * 0.5, -2, 2); else S.b = clamp(S.b + d2, 0, 10); SFX.tick(); draw(); };
+  const go = async () => {
+    if (S.busy || S.over) return; S.busy = true;
+    const f = (x) => S.a * x + S.b, hit = [d.p, d.q].map((p) => Math.abs(f(p[0]) - p[1]) < 1e-9), ok = hit[0] && hit[1];
+    let xe = 8; for (let x = 0; x <= 8; x += 0.05) if (f(x) < 0 || f(x) > 10) { xe = x; break; }
+    const c = $('cabin'); c.style.transition = ''; void c.offsetWidth; c.style.left = gr.PX(xe) + 'px'; c.style.top = gr.PY(clamp(f(xe), 0, 10)) + 'px'; SFX.step(); await wait(1400);
+    if (!ok) { S.busy = false; const w = hit[0] ? d.q : d.p; return miss(hit[0] || hit[1] ? `Un anneau sur deux. À $x = ${w[0]}$, tu es à $${num(f(w[0]))}$ m ; l’anneau est à $${w[1]}$ m. La tour règle le départ, *la pente* règle l’inclinaison.`
+      : `Aucun anneau. À $x = ${d.p[0]}$, tu es à $${num(f(d.p[0]))}$ m ; l’anneau est à $${d.p[1]}$ m.` + (S.a > 0 ? ' Regarde : d’un anneau à l’autre, ça *descend*.' : '')); }
+    S.over = true; key(); sign('La droite qui passe par les deux anneaux', tex(`f(x) = ${affTex(A, B)}`));
+    say(`Les deux anneaux ! $b = ${B}$ : tu pars à $${B}$ m. $a = ${num(A)}$ : la pente est *négative*, le câble descend de $${-A}$ m à chaque mètre.`, 'happy'); await wait(3300); done();
+  };
+  document.querySelectorAll('#mach [data-s]').forEach((b) => (b.onclick = () => turn(b.dataset.s, +b.dataset.d))); $('go').onclick = go;
+  draw(); say('Une tyrolienne : la *tour* fixe la hauteur de départ, le *câble* a une pente. Deux anneaux à traverser — deux points suffisent pour une droite.');
+  G.demo = async () => { while (S.b !== B) { turn('b', Math.sign(B - S.b)); await wait(200); } while (S.a !== A) { turn('a', Math.sign(A - S.a)); await wait(240); } go(); await until(() => S.over, 5000); await wait(3800); };
+}
+
+/* —— LESSON 3 — « La caisse des forfaits »: one lever, the multiplier —— */
+const L3 = [{ what: 'Forfait journée', when: 'Aujourd’hui', p: 40, pc: -25 }, { what: 'Location des skis', when: 'Haute saison', p: 30, pc: 20 }];
+const pcTex = (pc) => `${pc > 0 ? '+' : '-'}${Math.abs(pc)}\\,\\%`;
+function runL3(done) {
+  let lv = 0;
+  const start = () => {
+    const d = L3[lv], K = rnd(1 + d.pc / 100, 4), S = { k: 1, over: false };
+    machOn(`<div class="plate act panel" style="left:330px;top:210px;width:900px"><h4>La caisse des forfaits — ${lv + 1} / ${L3.length}</h4>
+      <p style="margin:2px 0 14px;font-size:18px">${mt(`${d.what} : $${d.p}$ €. ${d.when} : $${pcTex(d.pc)}$.`)} Par combien multiplier le prix ?</p>
+      <div style="width:660px;margin-bottom:46px"><div class="pbar" style="width:${(1 / 1.5) * 660}px"><i style="width:100%;background:#93a7c6"></i><b class="box" style="left:50%">${tex(`${d.p}\\ \\text{€} \\;:\\; 100\\,\\%`)}</b></div></div>
+      <div style="width:660px;margin-bottom:46px"><div class="pbar"><i id="pb"></i>${[0, 0.5, 1, 1.5].map((k) => `<b style="left:${(k / 1.5) * 100}%">${tex(`\\times ${num(k)}`)}</b>`).join('')}</div></div>
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn quiet" id="km">−</button><button class="btn quiet" id="kp">+</button><div class="big box" id="kv" style="flex:1;margin:0 10px"></div><button class="btn" id="pay">Payer ▸</button></div></div>`);
+    const draw = () => { $('pb').style.width = (S.k / 1.5) * 100 + '%'; $('kv').innerHTML = tex(`${d.p} \\times ${num(S.k)} = ${num(rnd(d.p * S.k))}\\ \\text{€}`); sign(`${d.pc > 0 ? 'Augmenter' : 'Baisser'} de ${Math.abs(d.pc)} %, c’est multiplier par…`, tex(`${d.p} \\times ${num(S.k)} = ${num(rnd(d.p * S.k))}`)); chest(numT(S.k)); };
+    const turn = (s) => { if (S.over) return; S.k = rnd(clamp(S.k + s * 0.05, 0, 1.5), 2); SFX.tick(); draw(); };
+    const pay = async () => {
+      if (S.over) return;
+      if (S.k !== K) return miss(S.k === rnd(Math.abs(d.pc) / 100, 2) ? `$\\times ${num(S.k)}$ : tu paierais $${num(rnd(d.p * S.k))}$ €, c’est seulement *la part* de $${Math.abs(d.pc)}\\,\\%$. Le prix de départ, lui, vaut $100\\,\\%$.`
+        : (S.k > 1) !== (K > 1) ? `$\\times ${num(S.k)}$ : le prix ${S.k > 1 ? 'monte' : S.k < 1 ? 'baisse' : 'ne change pas'} ($${num(rnd(d.p * S.k))}$ €). Or il doit ${K > 1 ? 'monter' : 'baisser'}.`
+          : `$${d.p} \\times ${num(S.k)} = ${num(rnd(d.p * S.k))}$ €. Pars de $100\\,\\%$ et ${d.pc > 0 ? 'ajoute' : 'enlève'} $${Math.abs(d.pc)}\\,\\%$ : que reste-t-il, pour cent ?`);
+      S.over = true; SFX.win(); sign('Une seule multiplication', tex(`1 ${d.pc > 0 ? '+' : '-'} \\dfrac{${Math.abs(d.pc)}}{100} = ${num(K)} \\qquad ${d.p} \\times ${num(K)} = ${num(rnd(d.p * K))}`));
+      say(`Le portillon s’ouvre : $${num(rnd(d.p * K))}$ €. ${d.pc > 0 ? 'Augmenter' : 'Baisser'} de $${Math.abs(d.pc)}\\,\\%$, c’est multiplier par $${num(K)}$.`, 'happy');
+      await wait(2600); lv++; if (lv < L3.length) { machOff(); await wait(560); start(); } else { key(); await wait(900); done(); }
+    };
+    $('kp').onclick = () => turn(1); $('km').onclick = () => turn(-1); $('pay').onclick = pay; G.onKey = (k) => { if (k === 'up') turn(1); if (k === 'down') turn(-1); };
+    draw(); say(lv === 0 ? 'La caisse de la station. Un seul levier : *le nombre par lequel on multiplie le prix*. La barre du bas montre ce qu’il devient.' : 'Et une hausse, maintenant : le prix doit dépasser les $100\\,\\%$.');
+    G.demo = async () => { while (S.k !== K) { turn(Math.sign(K - S.k)); await wait(170); } pay(); await until(() => S.over, 3000); await wait(lv === L3.length - 1 ? 4200 : 3400); };
+  };
+  start();
+}
+
+/* —— LESSON 4 — « Les deux tarifs »: two lines, one cursor —— */
+function runL4(done) {
+  const TA = 6, TB = 2, CARD = 20, fA = (x) => TA * x, fB = (x) => TB * x + CARD, ask = 8, S = { x: 1, phase: 'eq', over: false };
+  const gr = graph({ ox: 400, oy: 600, ux: 54, uy: 62, nx: 10, ny: 6, yk: 10, xl: 'descentes', yl: 'prix (€)' });
+  let same = null; for (let x = 0; x <= 10; x++) if (fA(x) === fB(x)) same = x;
+  machOn(`<svg id="gsvg" class="act" width="1366" height="768" style="left:0;top:0">${gr.svg}<path d="${lineD(gr, TA, 0)}" fill="none" stroke="#e0763a" stroke-width="5"/><path d="${lineD(gr, TB, CARD)}" fill="none" stroke="#3b6fd4" stroke-width="5"/>
+      <g id="cur"><path d="M0 ${gr.PY(0)}V${gr.PY(60)}" stroke="#f2b84b" stroke-width="4"/><circle id="dA" r="8" fill="#e0763a" stroke="#16203d" stroke-width="2"/><circle id="dB" r="8" fill="#3b6fd4" stroke="#16203d" stroke-width="2"/></g></svg>
+    <div class="plate act panel" style="left:1010px;top:176px;width:310px"><h4>Les deux tarifs</h4>
+      <p style="margin:2px 0;font-size:15px;color:#a8501f">Tarif A : $${TA}$ € la descente.</p><div class="big box" id="vA" style="font-size:21px"></div>
+      <p style="margin:2px 0;font-size:15px;color:var(--x2)">Tarif B : carte à $${CARD}$ €, puis $${TB}$ € la descente.</p><div class="big box" id="vB" style="font-size:21px"></div>
+      <div id="ctl" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div>`);
+  document.querySelectorAll('#mach .plate p').forEach((p) => (p.innerHTML = mt(p.innerHTML)));
+  const draw = () => {
+    $('cur').setAttribute('transform', `translate(${gr.PX(S.x)} 0)`); $('dA').setAttribute('cy', gr.PY(fA(S.x))); $('dB').setAttribute('cy', gr.PY(fB(S.x)));
+    $('vA').innerHTML = tex(`${TA} \\times ${S.x} = ${fA(S.x)}\\ \\text{€}`); $('vB').innerHTML = tex(`${TB} \\times ${S.x} + ${CARD} = ${fB(S.x)}\\ \\text{€}`);
+    sign(S.phase === 'eq' ? 'Pour combien de descentes le même prix ?' : `Lina prévoit ${ask} descentes`, tex(S.phase === 'eq' ? `${TA}x = ${TB}x + ${CARD} \\qquad x = \\;?` : `${TA} \\times ${ask} = ${fA(ask)} \\qquad ${TB} \\times ${ask} + ${CARD} = ${fB(ask)}`)); chest(S.x);
+  };
+  const ctl = () => {
+    $('ctl').innerHTML = S.phase === 'eq' ? '<button class="btn quiet" id="cl">◀</button><button class="btn quiet" id="cr">▶</button><button class="btn" id="ok">C’est ici ▸</button>'
+      : shuffle([['A', 'Le tarif A'], ['B', 'Le tarif B']]).map((t) => `<button class="btn quiet ticket" data-t="${t[0]}">🎟 ${t[1]}</button>`).join('');
+    if (S.phase === 'eq') { $('cl').onclick = () => move(-1); $('cr').onclick = () => move(1); $('ok').onclick = valid; }
+    else document.querySelectorAll('.ticket').forEach((b) => (b.onclick = () => choose(b)));
+  };
+  const move = (k) => { if (S.over || S.phase !== 'eq') return; S.x = clamp(S.x + k, 0, 10); SFX.tick(); draw(); };
+  const valid = () => {
+    if (S.phase !== 'eq') return;
+    if (S.x !== same) return miss(`Pour $${S.x}$ descente${S.x > 1 ? 's' : ''} : A coûte $${fA(S.x)}$ €, B coûte $${fB(S.x)}$ €. Pas le même prix : cherche où les deux droites *se coupent*.`);
+    S.phase = 'pick'; S.x = ask; SFX.good(); ctl(); draw();
+    say(`Oui : pour $${same}$ descentes, $${fA(same)}$ € des deux côtés — c’est la solution de $${TA}x = ${TB}x + ${CARD}$. Maintenant, Lina veut faire $${ask}$ descentes : *donne-lui le bon billet*.`);
+  };
+  const choose = (b) => {
+    if (S.over) return; const best = fA(ask) < fB(ask) ? 'A' : 'B';
+    if (b.dataset.t !== best) { b.classList.add('ko'); b.disabled = true; return miss(`Pour $${ask}$ descentes, ce tarif coûte $${b.dataset.t === 'A' ? fA(ask) : fB(ask)}$ € : c’est le plus cher. Après le croisement, la droite du dessous change.`); }
+    b.classList.add('ok'); S.over = true; key(); say(`Tarif ${best} : $${Math.min(fA(ask), fB(ask))}$ € au lieu de $${Math.max(fA(ask), fB(ask))}$ €. Avant $${same}$ descentes A est moins cher, après c’est B : le graphique le montre d’un coup d’œil.`, 'happy'); setTimeout(done, 3400);
+  };
+  G.onKey = (k) => { if (k === 'right') move(1); if (k === 'left') move(-1); }; G.onEnter = valid;
+  ctl(); draw(); say('Deux tarifs, deux droites. *Déplace le curseur* (◀ ▶ ou ← →) : les deux prix s’affichent. Arrête-toi là où ils sont égaux.');
+  G.demo = async () => { while (S.x !== same) { move(Math.sign(same - S.x)); await wait(240); } valid(); await wait(1200); choose(document.querySelector(`.ticket[data-t="${fA(ask) < fB(ask) ? 'A' : 'B'}"]`)); await wait(3800); };
+}
+
+/* —— « Mon labo » — his own line —— */
+CH.lab = (close) => {
+  const S = { a: 1, b: 2 }, gr = graph({ ox: 400, oy: 600, ux: 66, uy: 40, nx: 8, ny: 10, xl: 'x', yl: 'f(x)' });
+  machOn(`<svg id="gsvg" class="act" width="1366" height="768" style="left:0;top:0">${gr.svg}<path id="ln" fill="none" stroke="#3b6fd4" stroke-width="5" stroke-linecap="round"/><circle id="lb" cx="${gr.PX(0)}" r="8" fill="#16203d"/></svg>
+    <div class="plate act panel" style="left:1010px;top:176px;width:310px"><h4>Mon labo — ma droite</h4>${stepper('a', `${tex('a')} : la pente`)}${stepper('b', `${tex('b')} : le départ`)}
+      <table class="carnet box" id="tab" style="margin:8px 0"></table><button class="btn" id="labQ">Quitter le labo</button></div>`);
+  const draw = () => {
+    $('ln').setAttribute('d', lineD(gr, S.a, S.b)); $('lb').setAttribute('cy', gr.PY(S.b));
+    $('tab').innerHTML = `<tr><th>${tex('x')}</th>${[0, 1, 2, 3, 4].map((x) => `<td>${x}</td>`).join('')}</tr><tr><th>${tex('f(x)')}</th>${[0, 1, 2, 3, 4].map((x) => `<td>${numT(rnd(S.a * x + S.b))}</td>`).join('')}</tr>`;
+    sign('Mon labo — ma droite', tex(`f(x) = ${affTex(S.a, S.b)}`)); chest(numT(S.a));
+  };
+  document.querySelectorAll('#mach [data-s]').forEach((b) => (b.onclick = () => { if (b.dataset.s === 'a') S.a = clamp(S.a + +b.dataset.d * 0.5, -3, 3); else S.b = clamp(S.b + +b.dataset.d, 0, 10); SFX.tick(); draw(); }));
+  $('labQ').onclick = close; draw(); say('Ta droite à toi : change la pente, change le départ, regarde le tableau et la formule suivre.');
+  G.demo = async () => { for (const [k, dd] of [['a', 1], ['b', 1], ['a', -1], ['a', -1], ['a', -1]]) { document.querySelector(`#mach [data-s="${k}"][data-d="${dd}"]`).click(); await wait(450); } await wait(600); close(); };
+};
+
+/* —— the pictures of « Comment ça marche » —— */
+const zf = (x, y, s = 1) => `<use href="#zero" x="${x}" y="${y}" width="${40 * s}" height="${55 * s}"/>`;
+const lbl = (x, y, t, c = '#16203d', sz = 14) => `<text x="${x}" y="${y}" font-size="${sz}" font-weight="800" fill="${c}">${t}</text>`;
+const boxS = (x, y, w, h, c = '#fff', st = '#3b6fd4') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" stroke="${st}" stroke-width="3"/>`;
+const val = (h) => `<rect width="720" height="${h}" fill="#bfe0f7"/><path d="M0 ${h}L120 ${h - 130}l90 80 110-150 130 170 90-110 180 140z" fill="#b7c6dd"/><rect y="${h - 22}" width="720" height="22" fill="#fff"/>
+  ${Array.from({ length: 19 }, (_, i) => `<path d="M${i * 40} 0V${h - 22}" stroke="#16203d" opacity=".12"/>`).join('')}${Array.from({ length: Math.floor(h / 40) }, (_, i) => `<path d="M0 ${h - 22 - i * 40}H720" stroke="#16203d" opacity=".12"/>`).join('')}`;
+const fly = (x, y, n) => `<path d="M${x - 24} ${y - 8}L${x + 20} ${y - 26}l44 18q-44-12-88 0z" fill="#e0524f" stroke="#16203d" stroke-width="2"/>${zf(x, y)}<text x="${x + 20}" y="${y + 41}" text-anchor="middle" font-size="12" font-weight="900" fill="#6ff0ff">${n}</text>`;
+const wall = (x, y, w, h) => `${boxS(x, y, w, h)}${Array.from({ length: Math.floor(w / 36) }, (_, i) => `<path d="M${x + 30 + i * 36} ${y + 8}V${y + h - 22}" stroke="#c9d3ea"/>`).join('')}<path d="M${x + 30} ${y + h - 22}H${x + w - 8}M${x + 30} ${y + h - 22}V${y + 8}" stroke="#16203d" stroke-width="3"/>`;
+CH.figs = {
+  road: { t: 'The one image: an alpine valley under a squared sky', h: 260, svg: val(260) + `${fly(60, 120, '+1')}<path d="M40 190L80 150" stroke="#e0524f" stroke-width="3" stroke-dasharray="2 7"/>
+    <path d="M110 250H700" stroke="#8d6a22" stroke-width="4" stroke-dasharray="3 10"/>${[[170, 'anneaux'], [270, 'L1'], [350, 'pylônes'], [430, 'L2'], [510, 'L3'], [590, 'L4'], [680, '★']].map(([x, t], i) => `<circle cx="${x}" cy="250" r="${i % 2 || i > 3 ? 11 : 7}" fill="${i % 2 || i > 3 ? '#f2b84b' : '#fff'}" stroke="#8d6a22" stroke-width="3"/>${lbl(x - 20, 232, t, '#16203d', 12)}`).join('')}`,
+    notes: [[130, 110, 'Zéro flies. → moves him forward; ↑ ↓ change his slope by 1; the chest shows it. He leaves a dotted trace: a straight flight is a straight line on the squared sky.'],
+      [270, 206, 'One valley for the whole chapter. Each lesson is a station on stilts where he lands; the next one comes only after a stretch of sky.'],
+      [680, 206, 'Stars per lesson, three keys per lesson, gems in the air. « Carte » is the valley as a trail climbing to the summit; the orientation table up there is « Vers le brevet ».']] },
+  roads: { t: 'Left: the prerequisite road — three rings. Right: the game between the steps — the pylon', h: 250, svg: val(250) + `<path d="M360 0v250" stroke="#fff" stroke-width="4"/>
+    ${[[180, '3 €'], [120, '8 €'], [60, '48 €']].map(([y, t]) => `<ellipse cx="250" cy="${y}" rx="10" ry="24" fill="none" stroke="#f2b84b" stroke-width="6"/>${boxS(270, y - 14, 56, 28, '#fff', '#f2b84b')}${lbl(280, y + 6, t, '#16203d', 13)}`).join('')}${fly(40, 130, '−1')}
+    <path d="M440 228V178" stroke="#5b6577" stroke-width="8"/><path d="M440 168H520V88" fill="none" stroke="#16203d" stroke-width="2" stroke-dasharray="5 5"/><ellipse cx="520" cy="88" rx="9" ry="20" fill="none" stroke="#f2b84b" stroke-width="6"/>
+    ${lbl(474, 186, '2')}${lbl(530, 134, '+4')}<path d="M440 168L520 88" stroke="#e0524f" stroke-width="3" stroke-dasharray="2 7"/>${fly(380, 140, '2')}`,
+    notes: [[200, 220, 'The question is on the sign; three answers stand beside three fixed rings at three heights, dealt anew each time. He answers by steering his slope to fly through one.'],
+      [440, 60, 'Between two lessons: a pylon will LOCK his slope until the ring. He reads the squares — 2 forward, 4 up — and sets the chest to $4 \\div 2 = 2$ before he reaches it.'],
+      [600, 70, 'Locked on a wrong slope, he passes above or below the ring and sees by how much. It is counted, the flight goes on.']] },
+  m1: { t: 'Lesson 1 — « Le funiculaire »', h: 230, svg: `<rect width="720" height="230" fill="#eaf6ff"/>${wall(20, 14, 420, 202)}<path d="M50 194L330 34" stroke="#3b6fd4" stroke-width="4"/><path d="M238 86h28v-14l-14-10-14 10z" fill="#f2b84b" stroke="#16203d" stroke-width="2"/>
+    <rect x="130" y="138" width="22" height="16" rx="4" fill="#e0524f"/>${boxS(470, 20, 230, 190)}${lbl(486, 52, 'f(x) = 1,5x', '#16203d', 18)}${lbl(486, 90, 'x      1    2    3    4')}${lbl(486, 114, 'f(x)  1,5   3   4,5   6')}<rect x="486" y="150" width="90" height="34" rx="8" fill="#f2b84b"/>${lbl(498, 172, 'Départ ▸')}`,
+    notes: [[70, 170, 'The track always starts at the origin: a linear function is a line through the origin, and the table under it is a table of proportionality.'],
+      [640, 46, 'He turns the coefficient (steps of 0,5 and 0,1): the track tilts and the table follows, live.'],
+      [290, 80, 'The cabin runs on HIS track. With a coefficient computed as $6 - 4$ or $4 \\div 6$ it passes above or below the station, and Zéro says how high it is at that moment.']] },
+  m2: { t: 'Lesson 2 — « La tyrolienne »', h: 230, svg: `<rect width="720" height="230" fill="#eaf6ff"/>${wall(20, 14, 420, 202)}<rect x="44" y="74" width="12" height="120" fill="#8d6a22"/><path d="M50 74L290 194" stroke="#3b6fd4" stroke-width="4"/>
+    <ellipse cx="90" cy="94" rx="6" ry="14" fill="none" stroke="#f2b84b" stroke-width="5"/><ellipse cx="170" cy="134" rx="6" ry="14" fill="none" stroke="#f2b84b" stroke-width="5"/>
+    ${boxS(470, 40, 230, 150)}${lbl(486, 74, 'f(x) = −x + 6', '#16203d', 18)}${lbl(486, 112, 'b : hauteur de la tour  − +')}${lbl(486, 146, 'a : pente du câble  − +')}`,
+    notes: [[50, 50, '$b$ is a thing: the height of the tower. Raising it moves the whole cable up without tilting it.'],
+      [260, 164, '$a$ is the slope of the cable. The two rings go DOWN from left to right: only a negative $a$ threads them.'],
+      [150, 90, 'Two rings, two points: one line. The sign writes $f(x) = ax + b$ with his two numbers, then the expression once both rings are threaded.']] },
+  m3: { t: 'Lesson 3 — « La caisse des forfaits »', h: 200, svg: `<rect width="720" height="200" fill="#eaf6ff"/>${boxS(20, 14, 680, 172)}<rect x="40" y="46" width="400" height="26" rx="6" fill="#93a7c6"/>${lbl(190, 92, '40 € : 100 %')}
+    <rect x="40" y="110" width="600" height="26" rx="6" fill="#c9d3ea"/><rect x="40" y="110" width="300" height="26" rx="6" fill="#3b6fd4"/>${lbl(36, 156, '× 0')}${lbl(226, 156, '× 0,5')}${lbl(430, 156, '× 1')}${lbl(620, 156, '× 1,5')}${lbl(470, 64, '40 × 0,75 = 30 €', '#16203d', 18)}`,
+    notes: [[60, 59, 'The price before: one bar, worth 100 %.'],
+      [340, 123, 'The price after: the same bar multiplied by the lever. At $\\times 0{,}75$ it keeps 75 of the 100; at $\\times 0{,}25$ he would pay only the discount — he sees it.'],
+      [660, 58, 'One multiplication, written as it is. Second order of the level: ski hire, +20 % → $\\times 1{,}2$.']] },
+  m4: { t: 'Lesson 4 — « Les deux tarifs »', h: 230, svg: `<rect width="720" height="230" fill="#eaf6ff"/>${wall(20, 14, 420, 202)}<path d="M50 194L410 14" stroke="#e0763a" stroke-width="4"/><path d="M50 134L410 74" stroke="#3b6fd4" stroke-width="4"/><path d="M230 194V20" stroke="#f2b84b" stroke-width="4"/>
+    <circle cx="230" cy="104" r="7" fill="#16203d"/>${boxS(470, 30, 230, 170)}${lbl(486, 60, 'A : 6 × 5 = 30 €', '#a8501f')}${lbl(486, 96, 'B : 2 × 5 + 20 = 30 €', '#2a54a8')}<rect x="486" y="130" width="96" height="40" rx="8" fill="#fff" stroke="#c9d3ea" stroke-width="3"/><rect x="592" y="130" width="96" height="40" rx="8" fill="#fff" stroke="#c9d3ea" stroke-width="3"/>${lbl(496, 156, '🎟 tarif A')}${lbl(602, 156, '🎟 tarif B')}`,
+    notes: [[230, 180, 'He walks the cursor along the number of runs; the two prices are computed and shown for that number.'],
+      [262, 96, 'He stops where the two lines cross: same price. It is also the solution of $6x = 2x + 20$, written on the sign.'],
+      [590, 190, 'Then a skier wants 8 runs: he hands her the right ticket. The graph shows which line is under the other after the crossing.']] },
+  lab: { t: 'The lab, the written moment and the landmarks — all in the valley', h: 220, svg: val(220) + `
+    ${[[70, '#19b6c9', '🔬 Mon labo'], [200, '#2fae6b', '📘 révision'], [330, '#e0524f', '📄 Défi brevet']].map(([x, c, t]) => `<path d="M${x - 30} 198v-28h60v28z" fill="#e9c98a" stroke="#16203d" stroke-width="3"/><path d="M${x - 38} 170l38-26 38 26z" fill="${c}" stroke="#16203d" stroke-width="3"/>${lbl(x - 40, 214, t, '#16203d', 12)}`).join('')}
+    <rect x="410" y="30" width="290" height="150" rx="8" fill="#fff8e6" stroke="#d9c9a3" stroke-width="3"/>${lbl(424, 54, 'SUR TA COPIE', '#8d6a22', 12)}${lbl(424, 86, 'f linéaire, f(4) = 10. Coefficient ?')}${lbl(424, 130, 'a =', '#16203d', 20)}<rect x="470" y="108" width="80" height="34" rx="8" fill="#fff" stroke="#d9c9a3" stroke-width="3"/>`,
+    notes: [[70, 126, '« Mon labo » is the ski patroller\'s hut (and a button between two steps): his own line — slope and start — with its table. The formula is on the hanging sign, on top, centred. Nothing is kept.'],
+      [265, 126, 'The revision sheet lives at the refuge, the exam sheet at the rescue post: fixed huts on the valley floor.'],
+      [640, 130, 'The answer that counts is written on paper laid over the valley. « Vers le brevet » is the orientation table on the summit.']] },
+  altA: { t: 'Not chosen A — « Le marché aux tarifs »', w: 360, h: 190, svg: `<rect width="360" height="190" fill="#f4dfa6"/>${[40, 150, 260].map((x, i) => `<path d="M${x} 150v-70h70v70z" fill="#fff" stroke="#16203d" stroke-width="3"/><path d="M${x - 8} 80h86l-12-26h-62z" fill="${['#e0524f', '#3b6fd4', '#2fae6b'][i]}" stroke="#16203d" stroke-width="3"/>`).join('')}${zf(110, 110)}`,
+    notes: [[180, 30, 'A market street: every stall is a tariff (so much a kilo; a fee plus so much each), receipts print as lines. Excellent for percentages and for comparing tariffs; not chosen because slope and intercept have no body there — a line stays a drawing on paper.']] },
+  altB: { t: 'Not chosen B — « Le chantier des rampes »', w: 360, h: 190, svg: `<rect width="360" height="190" fill="#bfe3f7"/><rect y="160" width="360" height="30" fill="#8d6a22"/><path d="M40 160L220 70v90z" fill="#b9c2cf" stroke="#16203d" stroke-width="3"/><rect x="220" y="70" width="90" height="90" fill="#e9c98a" stroke="#16203d" stroke-width="3"/>${zf(100, 76)}`,
+    notes: [[180, 30, 'A building site: Zéro builds ramps (rise over run) to roll crates up to floors; the starting height is the floor he leaves from. Clear for $a$ and $b$; not chosen because every level would be the same ramp, and there is no journey — you stay on one site.']] },
+};
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l4-001",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le silo à grains",
+    "estimatedMinutes": 7,
+    "tags": [
+      "assemblage",
+      "cylindre",
+      "demi-boule",
+      "valeur exacte",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un silo à grains est formé d’un cylindre de rayon $3$ m et de hauteur $10$ m, surmonté d’un toit en forme de demi-boule de même rayon."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le volume exact du silo s’écrit $k \\times \\pi$ m³. Calcule le nombre $k$.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "108",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le silo a deux parties pleines : calcule le volume exact de chacune, en gardant $\\pi$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cylindre : $\\pi \\times r^2 \\times h$. Demi-boule : la moitié de $\\dfrac{4}{3} \\times \\pi \\times r^3$. Ajoute ensuite les deux nombres placés devant $\\pi$."
+        }
+      ],
+      "feedback": {
+        "correct": "Cylindre : $\\pi \\times 3^2 \\times 10 = 90\\pi$. Demi-boule : $\\dfrac{2}{3} \\times \\pi \\times 3^3 = 18\\pi$. Silo : $90\\pi + 18\\pi = 108\\pi$ m³.",
+        "incorrect": "Vérifie chaque partie : le rayon au carré pour le cylindre, au cube pour la demi-boule, qui est la moitié d’une boule. Les deux parties sont pleines : on ajoute."
+      },
+      "solution": {
+        "lines": [
+          "cylindre : $\\pi \\times 3^2 \\times 10 = 90\\pi$",
+          "demi-boule : $\\dfrac{2}{3} \\times \\pi \\times 3^3 = 18\\pi$",
+          "silo : $90\\pi + 18\\pi = 108\\pi$ m³"
+        ],
+        "result": "$108$ (le silo : $108\\pi$ m³)"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le volume du silo, arrondi au m³.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "339",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pars de la valeur exacte : la touche $\\pi$ de la calculatrice donne la valeur approchée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Garde la partie entière, puis regarde le chiffre qui suit : à partir de $5$, on arrondit au-dessus."
+        }
+      ],
+      "feedback": {
+        "correct": "La calculatrice affiche $108\\pi = 339{,}292\\ldots$, soit $339$ m³ à l’unité.",
+        "incorrect": "Un arrondi n’est pas une coupure : le chiffre qui suit celui que tu gardes décide. Vérifie aussi que tu as bien utilisé la touche $\\pi$."
+      },
+      "solution": {
+        "lines": [
+          "$108\\pi = 339{,}292\\ldots$",
+          "$V \\approx 339$ m³"
+        ],
+        "result": "$339$ m³"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

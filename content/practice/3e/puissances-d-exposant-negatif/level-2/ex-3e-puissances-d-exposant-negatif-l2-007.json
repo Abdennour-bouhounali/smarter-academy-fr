@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l2-007",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les puissances de dix sous 1",
+    "estimatedMinutes": 3,
+    "tags": [
+      "puissance de 10",
+      "écriture décimale"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On passe d’une puissance de $10$ à son écriture décimale."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Donne l’écriture décimale de $10^{-4}$.",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0,0001",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On part de $1$ et on divise 4 fois par $10$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le chiffre 1 arrive au 4e rang après la virgule."
+        }
+      ],
+      "feedback": {
+        "correct": "$10^{-4} = 0{,}0001$.",
+        "incorrect": "Compte les rangs après la virgule : il y en a autant que l’exposant sans son signe."
+      },
+      "solution": {
+        "lines": [
+          "$10^{-4} = \\dfrac{1}{10^{4}}$.",
+          "$= 0{,}0001$."
+        ],
+        "result": "0{,}0001"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Complète : $0{,}00001 = 10^{n}$. Que vaut $n$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre est plus petit que $1$ : l’exposant est négatif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les rangs après la virgule jusqu’au chiffre 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$n = -5$.",
+        "incorrect": "Autant de rangs après la virgule que de divisions par $10$."
+      },
+      "solution": {
+        "lines": [
+          "Le chiffre 1 est au 5e rang après la virgule.",
+          "$n = -5$."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

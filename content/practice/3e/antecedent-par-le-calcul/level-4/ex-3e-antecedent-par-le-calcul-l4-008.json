@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l4-008",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Combien de séances ?",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction affine",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Au karting, le casque coûte $9$ € et chaque tour $2$ €. Pour $x$ tours, on paie $f(x) = 2x + 9$ euros. Sami a payé $33$ €."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien Sami a-t-il payé pour les tours seules, sans le casque ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $33$ par $f$ : on résout $2x + 9 = 33$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ce prix fixe est ajouté en dernier : enlève-le du total."
+        }
+      ],
+      "feedback": {
+        "correct": "$33 - 9 = 24$ : $2x = 24$.",
+        "incorrect": "Enlève le prix fixe du total."
+      },
+      "solution": {
+        "lines": [
+          "$2x + 9 = 33$",
+          "$2x = 24$"
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de tours ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à défaire la multiplication par $2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $24$ par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 24 \\div 2 = 12$ tours.",
+        "incorrect": "Vérifie en calculant $f$ de ta réponse : il doit redonner le total payé."
+      },
+      "solution": {
+        "lines": [
+          "$x = 24 \\div 2 = 12$",
+          "Vérification : $f(12) = 2 \\times 12 + 9 = 33$."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

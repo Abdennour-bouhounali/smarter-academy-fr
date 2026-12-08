@@ -4,6 +4,14 @@
 > 3e `multiples-diviseurs`, was retired before porting: its lessons were already available). The two pilots (6e
 > `fractions`, 3e `thales-3e`) were played in a browser; all 81 were opened page by page by `apps/web/e2e/legacy-smoke.mjs`
 > (§6bis). No seam had to be added and no old file was edited by hand (§8). Nothing here is validated by the owner.
+>
+> **Update (2026-12-05).** 66 legacy lessons are LIVE — 6e 24, 5e 16, 4e 19, 3e 7. Sixteen 3e chapters are in `retired`
+> (their folders deleted, their server rows archived): the eleven retired on 2026-12-05, asked by the owner, are
+> `fonctions-3e`, `representation-graphique-3e`, `lecture-graphique-3e`, `puissances-3e`, `racines-carrees-3e`,
+> `pythagore-3e`, `fonctions-lineaires-3e`, `fonctions-affines-3e`, `modelisation-3e`, `statistiques-3e`,
+> `probabilites-3e` — every point they covered is taught by a built lesson. « 81 » below is the count of 2026-11-30.
+> In the content registry a legacy lesson's FIRST learning point is exported as `primary`, the others as `secondary`
+> (`packages/core/curriculum/exportContentRegistry.mjs`).
 
 ## 1. The decision
 
@@ -126,6 +134,7 @@ evidence and attempts stay readable. `legacy/common` goes as a whole with the la
 | `validate:lessons` | applies to a legacy lesson everything but, by kind: the progressive-knowledge-map rules (KNOWLEDGE_MAP A.9/A.13), the config's `kind`/`unit` fields; a boss question with several role-less points is a WARNING (109), and so is a computed `correct` (1, `graphiques` `gr-e7`: exported `evaluation: client`, its evidence refused too) |
 | `check:lesson-index`, `check:routes` (Control 1: `buildLegacyLessonRoutes(` only under `lessons/legacy/`, `"legacy": true`, its own glob), `registry.test.js` (indexed = available, legacy included; home + every module a real page in the frame, no redirect), `noArabic`, the entry graph / `check:entry-budget` | apply unchanged |
 | `lessonPack.test.js` | a legacy lesson has no pack (the generator refuses one) |
+| `unbreakableCounters.test.js` | skips `lessons/legacy/college/**` and `lessons/legacy/common/**` (frozen: ≈ 100 old « a / b » counters with ordinary spaces, an old fault kept, §7, since `95e027be`); the seams are judged |
 
 ## 6bis. The smoke walk
 

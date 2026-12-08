@@ -1,0 +1,409 @@
+          0 Brevet des collèges Amérique du Nord 4 juin 2019 /
+                             Indication portant sur l’ensemble du sujet
+Toutes les réponses doivent être justiﬁées, sauf si une indication contraire est donnée.
+Pour chaque question, si le travail n’est pas terminé, laisser tout de même une trace de la re-
+cherche ; elle sera prise en compte dans la notation.
+
+E XERCICE 1                                                                                    14 POINTS
+On considère la ﬁgure ci-contre, réalisée à main levée et qui
+n’est pas à l’échelle.                                                                     R
+                                                                                   E
+On donne les informations suivantes :
+                                                                         A
+  — les droites (ER) et (FT) sont sécantes en A ;
+  — AE = 8cm, AF = 10cm, EF = 6cm ;
+                                                                                       F
+  — AR = 12cm, AT = 14cm                                                                       T
+
+   1. Démontrer que le triangle AEF est rectangle en E.
+                                        d au degré près.
+   2. En déduire une mesure de l’angle EAF
+   3. Les droites (EF) et (RT) sont-elles parallèles ?
+
+
+E XERCICE 2                                                                                    17 POINTS
+Voici quatre afﬁrmations. Pour chacune d’entre elles, dire si elle est vraie ou fausse. On rappelle que
+la réponse doit être justiﬁée.
+
+                       3 1 3+1
+   1. Afﬁrmation 1 :    + =    .
+                       5 2 5+2
+
+   2. On considère la fonction f : x 7−→ 5 − 3x.
+      Afﬁrmation 2 : l’image de −1 par f est −2.
+
+
+   3. On considère deux expériences aléatoires :
+        — expérience no 1 : choisir au hasard un nombre entier compris entre 1 et 11 (1 et 11 inclus).
+        — expérience no 2 : lancer un dé équilibré à six faces numérotées de 1 à 6 et annoncer le
+          nombre qui apparait sur la face du dessus.
+      Afﬁrmation 3 : il est plus probable de choisir un nombre premier dans l’expérience no 1 que
+      d’obtenir un nombre pair dans l’expérience no 2.
+
+
+   4. Afﬁrmation 4 : pour tout nombre x,       (2x + 1)2 − 4 = (2x + 3)(2x − 1).
+Brevet des collèges                                                                                 A. P. M. E. P.
+
+
+
+E XERCICE 3                                                                                            12 POINTS
+Le diagramme ci-dessous représente, pour six pays, la quantité de nourriture gaspillée (en kg) par
+habitant en 2010.
+
+                            Quantité de nourriture gaspillée en kg par habitant en 2010
+
+
+
+                500
+
+
+                400
+
+
+                300
+
+
+                200
+
+
+                100
+
+
+                  0
+                            A
+
+
+
+                                         B
+
+
+
+                                                      C
+
+
+
+                                                                   D
+
+
+
+
+                                                                                  E
+
+
+
+                                                                                          F s
+                                                                                    s
+                              s
+
+
+
+                                          s
+
+
+
+                                                        s
+
+
+
+                                                                     s
+
+
+
+
+                                                                                        Pay
+                                                                                Pay
+                          Pay
+
+
+
+                                      Pay
+
+
+
+                                                    Pay
+
+
+
+                                                                 Pay
+
+
+
+
+   1. Donner approximativement la quantité de nourriture gaspillée par un habitant du pays D en
+      2010.
+   2. Peut-on afﬁrmer que le gaspillage de nourriture d’un habitant du pays F représente environ un
+      cinquième du gaspillage de nourriture d’un habitant du pays A ?
+   3. On veut rendre compte de la quantité de nourriture gaspillée pour d’autres pays. On réalise
+      alors le tableau ci-dessous à l’aide d’un tableur.              Rappel : 1 tonne = 1 000kg.
+
+                      A                       B                           C                        D
+
+                                  Quantité de nourri-                                   Quantité totale de
+                                                                Nombre d’habitants
+          1                       ture gaspillée par ha-                                nourriture gaspillée
+                                                                en 2010 (en millions)
+                                  bitant en 2010 (en kg)                                (en tonnes)
+
+          2      Pays X                       345                        10,9                   3 760 500
+
+          3      Pays Y                       212                        9,4
+
+          4      Pays Z                       135                        46,6
+
+         a. Quelle est la quantité totale de nourriture gaspillée par les habitants du pays X en 2010 ?
+         b. Voici trois propositions de formule, recopier sur votre copie celle qu’on a saisie dans la
+            cellule D2 avant de l’étirer jusqu’en D4.
+                       Proposition 1                        Proposition 2                 Proposition 3
+
+                      =B2*C2*1 000 000                          =B2*C2                     =B2*C2*1 000
+
+
+Amérique du Nord                                            2                                          4 juin 2019
+Brevet des collèges                                                                                A. P. M. E. P.
+
+
+
+E XERCICE 4                                                                                           10 POINTS
+
+
+
+
+On a programmé un jeu. Le but du
+jeu est de sortir du labyrinthe. Au
+début du jeu, le lutin se place au
+point de départ. Lorsque le lutin                                         O
+touche un mur, représenté par un
+trait noir épais, il revient au point
+de départ.
+
+
+
+
+                                               point de départ                         point de sortie
+L’arrière-plan est constitué d’un repère d’origine O avec des points espacés de 30 unités verticalement
+et horizontalement.
+Dans cet exercice, on considèrera que seuls les murs du labyrinthe sont noirs.
+Voici le programme :
+
+                                                                              quand ﬂèche haut     est pressé
+
+   quand        est cliqué
+                                                                              ajouter 30 à y
+
+   aller à x: -180 y: -120
+                                                                              attendre 0.1 secondes
+                                   Couleur : noir
+   répéter indéﬁniment
+                                                                              quand ﬂèche bas      est pressé
+      si    couleur          touchée ?       alors
+                                                                              ajouter -30 à y
+           dire perdu pendant            2    secondes
+                                                                              attendre 0.1 secondes
+           aller à x:        y:
+
+      sinon                                                                   quand ﬂèche droite    est pressé
+
+           Réussite                                                           ajouter 30 à x
+
+                                                                              attendre 0.1 secondes
+
+
+
+                                                                              quand ﬂèche gauche      est pressé
+ Le bloc Réussite correspond à un sous-programme qui fait dire
+                                                                              ajouter -30 à x
+ « Gagné ! » au lutin lorsqu’il est situé au point de sortie ; le jeu
+ s’arrête alors.                                                              attendre 0.1 secondes
+
+
+
+   1. Recopier et compléter l’instruction aller à x:         y:   du programme pour ramener le lutin au
+       point de départ si la couleur noire est touchée.
+   2. Quelle est la distance minimale parcourue par le lutin entre le point de départ et le point de
+      sortie ?
+   3. On lance le programme en cliquant sur le drapeau. Le lutin est au point de départ. On appuie
+      brièvement sur la touche ↑ (« ﬂèche haut ») puis sur la touche → (« ﬂèche droite »). Quelles sont
+      toutes les actions effectuées par le lutin ?
+
+
+Amérique du Nord                                         3                                            4 juin 2019
+Brevet des collèges                                                                                         A. P. M. E. P.
+
+
+
+E XERCICE 5                                                                                                      10 POINTS
+                                                                               A                                B
+                                                                                              ||
+Dans cet exercice, aucune justiﬁcation n’est attendue
+
+On considère l’hexagone ABCDEF de centre O repré-
+
+
+
+
+                                                                                        ||
+
+
+
+
+                                                                                                                  ||
+                                                                         ||
+
+
+
+
+                                                                                                       ||
+senté ci-contre.
+                                                                F                  ||                       ||           C
+                                                                                              O
+
+
+
+
+                                                                         ||
+
+
+
+
+                                                                                                       ||
+                                                                                        ||
+
+
+
+
+                                                                                                                  ||
+                                                                                              ||
+                                                                               E                             D
+   1. Parmi les propositions suivantes, recopier celle qui correspond à l’image du quadrilatère CDEO
+      par la symétrie de centre O.
+                Proposition 1                  Proposition 2                                 Proposition 3
+
+                      FABO                         ABCO                                            FODE
+   2. Quelle est l’image du segment [AO] par la symétrie d’axe (CF) ?
+   3. On considère la rotation de centre O qui transforme le triangle OAB en le triangle OCD.
+      Quelle est l’image du triangle BOC par cette rotation ?
+
+
+                                                                              1                    2                3
+La ﬁgure ci-contre représente un pavage dont le motif               4                   6                   8
+de base a la même forme que l’hexagone ci-dessus. On
+                                                                              5                    7                9
+a numéroté certains de ces hexagones.
+                                                                    10                  12                  14
+   4. Quelle est l’image de l’hexagone 14 par la trans-
+      lation qui transforme l’hexagone 2 en l’hexagone                        11                   13              15
+      12 ?                                                          16                  18                  20
+                                                                              17                   19              21
+                                                                    22                  23                  24
+
+
+
+
+Amérique du Nord                                  4                                                              4 juin 2019
+Brevet des collèges                                                                       A. P. M. E. P.
+
+
+
+E XERCICE 6                                                                                 12 POINTS
+Les deux parties A et B sont indépendantes.
+Partie A : absorption du principe actif d’un médicament
+Lorsqu’on absorbe un médicament, que ce soit par voie orale ou non, la quantité de principe actif de
+ce médicament dans le sang évolue en fonction du temps. Cette quantité se mesure en milligrammes
+par litre de sang.
+Le graphique ci-dessous représente la quantité de principe actif d’un médicament dans le sang, en
+fonction du temps écoulé, depuis la prise de ce médicament.
+
+          Quantité de principe actif (en mg/L)
+30
+
+
+
+
+20
+
+
+
+
+10
+
+
+
+
+                                                                       Temps écoulé (en h) après
+                                                                       la prise du médicament
+
+  0
+      0            1              2           3          4            5             6            7
+
+   1. Quelle est la quantité de principe actif dans le sang, trente minutes après la prise de ce médi-
+      cament ?
+   2. Combien de temps après la prise de ce médicament, la quantité de principe actif est-elle la plus
+      élevée ?
+Partie B : comparaison de masses d’alcool dans deux boissons
+On fournit les données suivantes :
+
+ Formule permettant de calculer la masse d’al-        Deux exemples de boissons alcoolisées :
+ cool en g dans une boisson alcoolisée :
+                                                          Boisson 1               Boisson 2
+                      m = V × d × 7, 9                 Degré d’alcool : 5 %   Degré d’alcool : 12 %
+ V : volume de la boisson alcoolisée en cL
+                                                       Contenance : 33 cL     Contenance 125 mL
+ d : degré d’alcool de la boisson
+ (exemple, un degré d’alcool de 2 % signiﬁe que
+ d est égal à 0,02)
+
+Question : la boisson 1 contient-elle une masse d’alcool supérieure à celle de la boisson 2 ?
+
+
+
+Amérique du Nord                                  5                                          4 juin 2019
+   Brevet des collèges                                                                          A. P. M. E. P.
+
+
+
+   E XERCICE 7                                                                                    15 POINTS
+   Pour ranger les boulets de canon, les soldats du XVIe siècle utilisaient souvent un type d’empilement
+   pyramidal à base carrée, comme le montrent les dessins suivants :
+
+
+
+
+Empilement        Empilement à 3 niveaux         Empilement à 4 niveaux                  Empilement à 5 niveaux
+à 2 niveaux
+      1. Combien de boulets contient l’empilement à 2 niveaux ?
+      2. Expliquer pourquoi l’empilement à 3 niveaux contient 14 boulets.
+      3. On range 55 boulets de canon selon cette méthode. Combien de niveaux comporte alors l’em-
+         pilement obtenu ?
+      4. Ces boulets sont en fonte ; la masse volumique de cette fonte est de 7 300kg/m3 .
+         On modélise un boulet de canon par une boule de rayon 6cm.
+         Montrer que l’empilement à 3 niveaux de ces boulets pèse 92kg, au kg près.
+         Rappels :
+                                  4
+          — volume d’une boule = × π × rayon × rayon × rayon.
+                                  3
+          — une masse volumique de 7 300kg/m3 signiﬁe que 1m3 pèse 7 300kg.
+
+
+   E XERCICE 8                                                                                    10 POINTS
+   Dans une classe de terminale, huit élèves passent un concours d’entrée dans une école d’enseigne-
+   ment supérieur.
+   Pour être admis, il faut obtenir une note supérieure ou égale à 10.
+   Une note est attribuée avec une précision d’un demi-point (par exemple : 10 ; 10,5 ; 11 ; . . .) On dispose
+   des informations suivantes :
+                                               Information 1
+                    Notes attribuées aux 8 élèves de la classe qui ont passé le concours :
+                                  10 ; 13 ; 15 ; 14,5 ; 6 ; 7,5 ;       ;
+                                                Information 2
+    La série constituée des huit notes :
+       — a pour étendue 9 ;                                75 % des élèves de la classe qui ont passé le
+       — a pour moyenne 11,5 ;                             concours ont été reçus.
+       — a pour médiane 12.
+
+      1. Expliquer pourquoi il est impossible que l’une des deux notes désignées par ou soit 16.
+      2. Est-il possible que les deux notes désignées par et soient 12,5 et 13,5 ?
+
+
+
+
+   Amérique du Nord                                    6                                           4 juin 2019
+

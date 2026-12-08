@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l2-001",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des m/s aux km/h",
+    "estimatedMinutes": 4,
+    "tags": [
+      "vitesse",
+      "conversion",
+      "m/s",
+      "km/h"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un guépard court à $30$ m/s."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À cette vitesse, combien de mètres parcourt-il en une heure ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "108000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une vitesse en m/s donne les mètres parcourus à chaque seconde."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une heure dure $3\\,600$ secondes : multiplie $30$ par $3\\,600$."
+        }
+      ],
+      "feedback": {
+        "correct": "$30 \\times 3\\,600 = 108\\,000$ : $108\\,000$ m en une heure.",
+        "incorrect": "Une heure, ce sont $60$ minutes de $60$ secondes : $3\\,600$ secondes."
+      },
+      "solution": {
+        "lines": [
+          "en $1$ h : $30 \\times 3\\,600 = 108\\,000$ m"
+        ],
+        "result": "$108\\,000$ m"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Convertis cette vitesse en km/h.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "108",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Des kilomètres par heure : écris en kilomètres la distance parcourue en une heure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Convertis en kilomètres la distance trouvée à la première question."
+        }
+      ],
+      "feedback": {
+        "correct": "$108\\,000$ m $= 108$ km : la vitesse est de $108$ km/h.",
+        "incorrect": "Vers une unité plus grande, le nombre diminue : divise les mètres par $1\\,000$."
+      },
+      "solution": {
+        "lines": [
+          "$108\\,000$ m $= 108$ km : $108$ km/h"
+        ],
+        "result": "$108$ km/h"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

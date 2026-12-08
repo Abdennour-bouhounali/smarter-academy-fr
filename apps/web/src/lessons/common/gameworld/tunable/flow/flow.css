@@ -1,0 +1,1078 @@
+/* THE SCENE KIND `flow` (FlowScene.jsx): 1080 × 478, the ground at y 410. Pale lane and arches' frames; the colour is
+   the modules' (the atelier's: × blue, + green, − orange), the numbers', the till's screen and Zéro's. */
+.fl-host,
+.fl-root {
+  position: absolute;
+  inset: 0;
+}
+.fl-root {
+  --fl-times: #3b6fd4;
+  --fl-times-t: #eaf0ff;
+  --fl-plus: #2fae6b;
+  --fl-plus-t: #e7f7ee;
+  --fl-minus: #e0763a;
+  --fl-minus-t: #fdeee4;
+  overflow: hidden;
+}
+.fl-inner {
+  position: absolute;
+  top: 0;
+  width: 1080px;
+  height: 478px;
+}
+.fl-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fl-floor {
+  fill: var(--tw-floor);
+}
+.fl-groundline {
+  stroke: var(--tw-line);
+  stroke-width: 2;
+}
+.fl-arch {
+  fill: none;
+  stroke-width: 9;
+  stroke-linejoin: round;
+  transition: stroke 0.2s;
+}
+.fl-arch--times {
+  stroke: var(--fl-times);
+}
+.fl-arch--plus {
+  stroke: var(--fl-plus);
+}
+.fl-arch--minus {
+  stroke: var(--fl-minus);
+}
+.fl-arch--empty {
+  stroke: var(--tw-ghost);
+  stroke-dasharray: 14 10;
+  stroke-width: 5;
+}
+.fl-arch.is-lit {
+  filter: drop-shadow(0 0 10px rgba(242, 184, 75, 0.9));
+  stroke-width: 12;
+}
+.fl-till-body {
+  fill: var(--tw-panel);
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+}
+.fl-till-slot {
+  fill: var(--tw-ink);
+}
+.fl-car {
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.fl-car--orange {
+  fill: #f76707;
+}
+.fl-car--violet {
+  fill: #7950f2;
+}
+.fl-car--green {
+  fill: #12b886;
+}
+.fl-car--pink {
+  fill: #f06595;
+}
+.fl-car--teal {
+  fill: #1098ad;
+}
+.fl-car--red {
+  fill: #e03131;
+}
+.fl-car--blue {
+  fill: #3b5bdb;
+}
+.fl-car-glass {
+  fill: #dff4ff;
+}
+.fl-wheel {
+  fill: #16203d;
+  stroke: #dbe2f3;
+  stroke-width: 3;
+}
+
+/* —— the wall: the shop's sign or the goal's board —— */
+.fl-board {
+  position: absolute;
+  left: 300px;
+  top: 6px;
+  width: 470px;
+  min-height: 0;
+  max-height: 140px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  border-radius: 14px;
+  padding: 6px 14px;
+  box-shadow: var(--tw-shadow);
+}
+.fl-board:empty {
+  display: none;
+}
+.fl-board__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+.fl-board__title--sign {
+  margin: 0;
+  font-size: 17px;
+  color: var(--tw-ink);
+  text-align: center;
+}
+.fl-board__rows,
+.fl-board__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fl-board__lines {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+.fl-row__arrow {
+  color: var(--tw-soft);
+}
+.fl-row.is-ok {
+  background: #e7f7ee;
+}
+.fl-row.is-off {
+  background: #fdeee4;
+}
+.tw-app[data-theme='dark'] .fl-row.is-ok {
+  background: #173a2a;
+}
+.tw-app[data-theme='dark'] .fl-row.is-off {
+  background: #3d2718;
+}
+.fl-row__his {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+.fl-row__his.is-ok {
+  color: var(--tw-ok);
+  font-size: 18px;
+}
+.fl-line {
+  font-size: 21px;
+  padding: 3px 12px;
+  border-radius: 10px;
+  border: 2px dashed var(--tw-line);
+  color: var(--tw-soft);
+}
+.fl-line.is-written {
+  border-style: solid;
+  border-color: var(--tw-ok);
+  color: var(--tw-ink);
+  animation: fl-pop 0.4s ease-out;
+}
+
+/* —— the plates of the arches —— */
+.fl-plate {
+  position: absolute;
+  top: 150px;
+  transform: translateX(-50%);
+  min-width: 96px;
+  height: 48px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 3px solid var(--tw-ink);
+  background: var(--tw-panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 rgba(22, 32, 61, 0.2);
+  white-space: nowrap;
+  z-index: 2;
+}
+.fl-plate--times {
+  background: var(--fl-times-t);
+  border-color: var(--fl-times);
+  color: #16203d;
+}
+.fl-plate--plus {
+  background: var(--fl-plus-t);
+  border-color: var(--fl-plus);
+  color: #16203d;
+}
+.fl-plate--minus {
+  background: var(--fl-minus-t);
+  border-color: var(--fl-minus);
+  color: #16203d;
+}
+.fl-plate--empty {
+  border-style: dashed;
+  border-color: var(--tw-ghost);
+  color: var(--tw-soft);
+}
+.fl-plate.is-target {
+  box-shadow: 0 0 0 6px rgba(242, 184, 75, 0.45);
+}
+.fl-plate.is-lit {
+  transform: translateX(-50%) scale(1.08);
+  box-shadow: 0 0 18px rgba(242, 184, 75, 0.9);
+}
+.fl-plate__build {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.fl-plate__build button {
+  font: inherit;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.fl-plate__kind {
+  font-size: 24px !important;
+  padding: 0 6px;
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+.fl-plate__n {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 8px;
+}
+.fl-plate__n button {
+  width: 26px;
+  height: 30px;
+  font-size: 22px !important;
+  font-weight: 900;
+}
+.fl-plate__n output {
+  min-width: 26px;
+  text-align: center;
+  font-size: 24px;
+}
+.fl-plate__x {
+  font-size: 15px !important;
+  color: var(--tw-soft) !important;
+  width: 24px;
+  height: 28px;
+}
+.fl-root .is-focus {
+  outline: 3px solid var(--tw-gold);
+  outline-offset: 2px;
+}
+/* the till's ring is its screen's (rounded): the till's box itself takes none */
+.fl-root .fl-till.is-focus {
+  outline: none;
+}
+.fs-seam {
+  stroke: var(--fs-line);
+  stroke-width: 1.5;
+  opacity: 0.55;
+  fill: none;
+}
+.fs-bike {
+  stroke: var(--fs-line);
+  stroke-width: 3.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* —— the badges the people carry —— */
+.fl-badge {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-width: 56px;
+  padding: 3px 9px 2px;
+  border-radius: 12px;
+  border: 3px solid var(--tw-ink);
+  background: #fffdf5;
+  color: #16203d;
+  z-index: 3;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.fl-badge b {
+  font-size: 22px;
+  line-height: 1.1;
+}
+.fl-badge small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #52608a;
+}
+.fl-badge--times {
+  background: var(--fl-times-t);
+  border-color: var(--fl-times);
+}
+.fl-badge--plus {
+  background: var(--fl-plus-t);
+  border-color: var(--fl-plus);
+}
+.fl-badge--minus {
+  background: var(--fl-minus-t);
+  border-color: var(--fl-minus);
+}
+.fl-badge.is-input {
+  border-color: var(--tw-gold);
+  background: #fff3d6;
+  padding: 2px 4px;
+}
+.fl-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  cursor: ns-resize;
+}
+.fl-stepper button {
+  width: 30px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tw-gold);
+  color: #16203d;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.fl-stepper output {
+  min-width: 46px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+}
+.fl-ghost-tag {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tw-soft);
+  background: var(--tw-tint);
+  border: 2px dashed var(--tw-ghost);
+  border-radius: 10px;
+  padding: 1px 8px;
+  opacity: 0.92;
+}
+
+/* —— the head of the queue asks —— */
+.fl-ask {
+  position: absolute;
+  width: max-content;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--tw-panel);
+  border: 2.5px solid var(--tw-ink);
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: var(--tw-shadow);
+  z-index: 4;
+  animation: fl-pop 0.35s ease-out;
+}
+.fl-ask::after {
+  content: '';
+  position: absolute;
+  right: var(--fl-tail, 46px);
+  bottom: -12px;
+  border: 10px solid transparent;
+  border-top-color: var(--tw-ink);
+  border-bottom: 0;
+}
+
+/* —— the till —— */
+.fl-till {
+  position: absolute;
+  left: 800px;
+  top: 230px;
+  width: 166px;
+  height: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 6px;
+  z-index: 2;
+}
+.fl-till > small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--tw-soft);
+}
+.fl-till__ctl {
+  display: grid;
+  grid-template-columns: repeat(4, 34px);
+  gap: 4px;
+}
+.fl-till__screen {
+  grid-column: 1 / -1;
+  height: 56px;
+  border-radius: 10px;
+  background: #0d2233;
+  color: #ffd166;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 30px;
+  font-weight: 900;
+}
+.fl-till.is-his .fl-till__screen {
+  box-shadow: 0 0 0 3px var(--tw-gold);
+}
+.fl-till.is-focus .fl-till__screen {
+  outline: 3px solid var(--tw-gold);
+  outline-offset: 3px;
+}
+.fl-till__ctl button {
+  height: 34px;
+  border-radius: 9px;
+  border: 2px solid var(--tw-ink);
+  background: var(--tw-tint);
+  color: var(--tw-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 0;
+}
+.fl-till__ctl button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.fl-dial {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.fl-dial i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #ffe7a8, var(--tw-gold));
+  border: 3px solid var(--tw-ink);
+  position: relative;
+}
+.fl-dial i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 4px;
+  height: 11px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--tw-ink);
+}
+.fl-dial span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+
+/* —— the tickets, above the till's slot —— */
+.fl-tickets {
+  position: absolute;
+  left: 772px;
+  top: 176px;
+  width: 230px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 3;
+}
+.fl-ticket {
+  min-width: 78px;
+  padding: 3px 8px 5px;
+  border-radius: 6px 6px 2px 2px;
+  border: 2.5px solid var(--tw-ink);
+  background: #fff;
+  color: #16203d;
+  text-align: center;
+  animation: fl-print 0.45s ease-out;
+  box-shadow: 0 3px 0 rgba(22, 32, 61, 0.15);
+}
+.fl-ticket small {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #52608a;
+}
+.fl-ticket b {
+  font-size: 20px;
+}
+.fl-ticket.is-again {
+  background: #fff4d6;
+  border-color: var(--tw-gold);
+}
+.fl-ticket.is-ghost {
+  background: rgba(255, 255, 255, 0.55);
+  border-style: dashed;
+  border-color: var(--tw-ghost);
+  color: #52608a;
+  animation: none;
+}
+
+/* —— the tray of modules (a `build` goal) —— */
+.fl-tray {
+  position: absolute;
+  left: 300px;
+  top: 420px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+}
+.fl-tray small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+.fl-chip {
+  min-width: 64px;
+  height: 40px;
+  border-radius: 10px;
+  border: 3px solid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: grab;
+  touch-action: none;
+  color: #16203d;
+}
+.fl-chip--times {
+  border-color: var(--fl-times);
+  background: var(--fl-times-t);
+}
+.fl-chip--plus {
+  border-color: var(--fl-plus);
+  background: var(--fl-plus-t);
+}
+.fl-chip--minus {
+  border-color: var(--fl-minus);
+  background: var(--fl-minus-t);
+}
+.fl-chip.is-held {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  pointer-events: none;
+  z-index: 9;
+  cursor: grabbing;
+  box-shadow: 0 8px 18px rgba(22, 32, 61, 0.3);
+}
+.fl-gem {
+  position: absolute;
+  font-size: 28px;
+  pointer-events: none;
+  z-index: 6;
+}
+@keyframes fl-pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+@keyframes fl-print {
+  from {
+    transform: translateY(26px);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-ticket,
+  .fl-ask,
+  .fl-line.is-written {
+    animation: none;
+  }
+}
+
+/* —— the ghost: HIS announcement, a pale walker beside the real one; where they part it rises and stays seen —— */
+.fl-badge.is-ghost {
+  background: rgba(255, 255, 255, 0.6);
+  border: 2.5px dashed var(--tw-ghost);
+  color: #52608a;
+  z-index: 2;
+}
+.fl-badge.is-ghost.is-parted {
+  border-color: var(--tw-gold);
+  box-shadow: 0 0 0 4px rgba(242, 184, 75, 0.25);
+}
+.tw-app[data-theme='dark'] .fl-badge.is-ghost {
+  background: rgba(30, 40, 70, 0.7);
+  color: #c9d3ee;
+}
+/* a number that changes as the walker comes out of an arch: the atelier's little pop */
+.fl-pop {
+  display: inline-block;
+  animation: fl-out 0.42s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes fl-out {
+  0% {
+    transform: scale(0.6) translateX(-10px);
+    opacity: 0.3;
+  }
+  60% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-pop {
+    animation: none;
+  }
+}
+
+/* —— the real places behind the lane (Shops.jsx): pale, light and dark —— */
+.fl-root {
+  --fs-wall: #f1ece2;
+  --fs-house: #ebe5d8;
+  --fs-win: #e3e8f0;
+  --fs-front: #f7f2e9;
+  --fs-front-dark: #ece6f2;
+  --fs-awn-a: #f4dcc8;
+  --fs-awn-b: #fbf3ea;
+  --fs-glass: #e4edf4;
+  --fs-wood: #e9dcc8;
+  --fs-wood-top: #dccbb0;
+  --fs-board: #dfe8dc;
+  --fs-line: #b9c4b4;
+  --fs-ink: #c9c2b4;
+  --fs-fascia: #8a5a3c;
+  --fs-fascia-ink: #fff8ee;
+}
+.tw-app[data-theme='dark'] .fl-root {
+  --fs-wall: #161c2a;
+  --fs-house: #1a2131;
+  --fs-win: #222b3e;
+  --fs-front: #1c2333;
+  --fs-front-dark: #1f2236;
+  --fs-awn-a: #3a2d2a;
+  --fs-awn-b: #262532;
+  --fs-glass: #222c40;
+  --fs-wood: #2b2a33;
+  --fs-wood-top: #383542;
+  --fs-board: #1f2b27;
+  --fs-line: #3f5148;
+  --fs-ink: #3a4256;
+  --fs-fascia: #5a3c2c;
+  --fs-fascia-ink: #fbeedd;
+}
+.fs-wall {
+  fill: var(--fs-wall);
+}
+.fs-wall--park {
+  fill: var(--fs-house);
+}
+.fs-house {
+  fill: var(--fs-house);
+}
+.fs-win {
+  fill: var(--fs-win);
+}
+.fs-front {
+  fill: var(--fs-front);
+}
+.fs-front--dark {
+  fill: var(--fs-front-dark);
+}
+.fs-awn {
+  fill: var(--fs-awn-a);
+}
+.fs-awn--b {
+  fill: var(--fs-awn-b);
+}
+.fs-glass {
+  fill: var(--fs-glass);
+}
+.fs-shine {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 10;
+  stroke-linecap: round;
+  fill: none;
+}
+.tw-app[data-theme='dark'] .fs-shine {
+  stroke: rgba(255, 255, 255, 0.05);
+}
+.fs-door {
+  fill: var(--fs-wood);
+}
+.fs-knob {
+  fill: var(--fs-ink);
+}
+.fs-board {
+  fill: var(--fs-board);
+  stroke: var(--fs-wood-top);
+  stroke-width: 6;
+}
+.fs-bun {
+  fill: #ecd2a6;
+}
+.fs-patty {
+  fill: #c9a587;
+}
+.tw-app[data-theme='dark'] .fs-bun {
+  fill: #5a4a35;
+}
+.tw-app[data-theme='dark'] .fs-patty {
+  fill: #4a3a30;
+}
+.fs-line {
+  fill: var(--fs-line);
+}
+.fs-line--soft {
+  opacity: 0.6;
+}
+.fs-counter {
+  fill: var(--fs-wood);
+}
+.fs-counter-top {
+  fill: var(--fs-wood-top);
+}
+.fs-bag {
+  fill: #e6cfa8;
+  stroke: #c8ab7c;
+  stroke-width: 1.5;
+}
+.fs-bag-handle {
+  fill: none;
+  stroke: #c8ab7c;
+  stroke-width: 2;
+}
+.tw-app[data-theme='dark'] .fs-bag {
+  fill: #6b5636;
+  stroke: #8b7250;
+}
+.fs-kiosk {
+  fill: var(--fs-wood-top);
+}
+.fs-kiosk-screen {
+  fill: #cfe6ea;
+}
+.tw-app[data-theme='dark'] .fs-kiosk-screen {
+  fill: #23414a;
+}
+.fs-lane {
+  fill: var(--fs-wood);
+  stroke: var(--fs-wood-top);
+  stroke-width: 3;
+}
+.fs-pin {
+  fill: #fbfbf8;
+  stroke: var(--fs-ink);
+  stroke-width: 1.5;
+}
+.tw-app[data-theme='dark'] .fs-pin {
+  fill: #3a4256;
+}
+.fs-screen {
+  fill: var(--fs-glass);
+  stroke: var(--fs-ink);
+  stroke-width: 2;
+}
+.fs-rack {
+  fill: var(--fs-wood);
+}
+.fs-shoe {
+  stroke: var(--fs-ink);
+  stroke-width: 1.5;
+}
+.fs-shoe--0 {
+  fill: #e9d3d3;
+}
+.fs-shoe--1 {
+  fill: #d6e2ee;
+}
+.fs-shoe--2 {
+  fill: #dfe9d6;
+}
+.tw-app[data-theme='dark'] .fs-shoe {
+  fill: #2c3346;
+}
+.fs-beam,
+.fs-pillar,
+.fs-post {
+  fill: var(--fs-wood-top);
+}
+.fs-parked {
+  fill: var(--fs-win);
+  stroke: var(--fs-ink);
+  stroke-width: 1.5;
+}
+.fs-bay {
+  fill: var(--fs-ink);
+  stroke: none;
+  font-size: 18px;
+  font-weight: 800;
+}
+.fs-p {
+  fill: #c9d6ee;
+}
+.tw-app[data-theme='dark'] .fs-p {
+  fill: #2a3a5c;
+}
+.fs-p-letter {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.fs-arm {
+  fill: #f1d9d6;
+  stroke: #d9a7a1;
+  stroke-width: 2;
+  transition: transform 0.6s ease;
+}
+.fs-bayline {
+  stroke: var(--fs-ink);
+  stroke-width: 4;
+}
+/* the shop's sign: its fascia, set on the awning (not a floating label) */
+.fl-board.is-sign {
+  left: 252px;
+  top: 4px;
+  width: 586px;
+  min-height: 46px;
+  background: var(--fs-fascia);
+  border: 0;
+  border-radius: 10px 10px 2px 2px;
+  box-shadow: 0 3px 0 rgba(22, 32, 61, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fl-board.is-sign .fl-board__title--sign {
+  color: var(--fs-fascia-ink);
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+/* the people live a little while they wait */
+.fl-idle {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fl-sway 2.6s ease-in-out infinite;
+}
+@keyframes fl-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-idle {
+    animation: none;
+  }
+  .fs-arm {
+    transition: none;
+  }
+}
+/* the till when it only shows (he announces nothing here): what its screen is for */
+.fl-till__note {
+  margin: 10px 14px 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--tw-soft);
+}
+.fl-till__wait {
+  color: #7f8cad;
+  font-size: 26px;
+}
+
+/* —— THE HAND (FlowScene.jsx « what the lesson handles answers the hand »): hit areas, the tooltip, the person led,
+   the strips of the arches. Every animation is skipped under prefers-reduced-motion. —— */
+.fl-hit,
+.fl-arch-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.fl-who {
+  cursor: pointer;
+}
+.fl-who.is-grab {
+  cursor: grab;
+}
+.fl-who.is-held {
+  cursor: grabbing;
+  filter: drop-shadow(0 10px 6px rgba(22, 32, 61, 0.28));
+}
+.fl-till__screen {
+  cursor: pointer;
+}
+.fl-line.is-pick:hover {
+  box-shadow: 0 0 0 3px var(--tw-gold);
+}
+.fl-plate__build {
+  cursor: grab;
+}
+.fl-scrub {
+  cursor: ns-resize;
+  touch-action: none;
+}
+/* a tooltip: what a piece is, said when he taps it */
+.fl-tip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  z-index: 8;
+  pointer-events: none;
+  max-width: 320px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #16203d;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  animation: fl-tip 2.4s ease-out forwards;
+}
+@keyframes fl-tip {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -90%);
+  }
+  8%,
+  85% {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* the head of the queue led by his hand through the machine */
+.fl-who.is-grab {
+  cursor: grab;
+}
+.fl-who.is-led {
+  cursor: grabbing;
+  filter: drop-shadow(0 6px 6px rgba(22, 32, 61, 0.28));
+}
+.fl-lead {
+  position: absolute;
+  z-index: 3;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--tw-panel);
+  border: 2px dashed var(--tw-accent, #3a6fd8);
+  color: var(--tw-ink);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.fl-lead i {
+  display: inline-block;
+  font-style: normal;
+  color: var(--tw-accent, #3a6fd8);
+  animation: fl-lead 1.1s ease-in-out infinite;
+}
+@keyframes fl-lead {
+  50% {
+    transform: translateX(6px);
+  }
+}
+/* like the lab's modules: the dark strip under an arch's lintel keeps what came out of it */
+.fl-out {
+  position: absolute;
+  top: 203px;
+  transform: translateX(-50%);
+  min-width: 84px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #16203d;
+  color: #ffd166;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  z-index: 2;
+  animation: fl-out 0.35s ease-out;
+  pointer-events: none;
+}
+.fl-out--times {
+  box-shadow: 0 0 0 2.5px var(--fl-times);
+}
+.fl-out--plus {
+  box-shadow: 0 0 0 2.5px var(--fl-plus);
+}
+.fl-out--minus {
+  box-shadow: 0 0 0 2.5px var(--fl-minus);
+}
+@keyframes fl-out {
+  from {
+    transform: translateX(-50%) scale(0.6);
+    opacity: 0;
+  }
+}
+.fl-line.is-picked {
+  box-shadow: 0 0 0 3px var(--tw-gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-lead i,
+  .fl-out {
+    animation: none;
+  }
+}
+
+.fl-pipe {
+  stroke: var(--tw-teal);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 12;
+  fill: none;
+  opacity: 0.75;
+}
+.fl-pipe-end {
+  fill: var(--tw-panel);
+  stroke: var(--tw-teal);
+  stroke-width: 3;
+}
+.fl-pipe-end.is-out {
+  fill: var(--tw-gold);
+}

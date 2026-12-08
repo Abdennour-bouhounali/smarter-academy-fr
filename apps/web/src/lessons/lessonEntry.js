@@ -7,8 +7,17 @@ const WORLD_PARAM = 'monde';
 
 export const worldPath = (basePath) => `${basePath}?${WORLD_PARAM}=1`;
 
+/**
+ * A WORLD A LESSON KEPT (2026-12-03): a lesson that moved to a new world may keep its previous one playable at
+ * `?monde=<word>` (`gameworld/tunable/Tunable.jsx › lesson.keep`, e.g. `?monde=galerie`). The word, or null.
+ */
+export const worldVersion = (params) => {
+  const v = params.get(WORLD_PARAM);
+  return v && v !== '1' && /^[a-z]{3,16}$/.test(v) ? v : null;
+};
+
 /** Is this address the world itself? `params` is a URLSearchParams (the router's, or the window's). */
-export const opensWorldNow = (params) => params.get(WORLD_PARAM) === '1';
+export const opensWorldNow = (params) => params.get(WORLD_PARAM) === '1' || worldVersion(params) !== null;
 
 /**
  * THE LESSON'S TOOLS, OPENED WITH NO WORLD (owner, 2026-11-26): « Espace d'entraînement », « Fiche de connaissances » and

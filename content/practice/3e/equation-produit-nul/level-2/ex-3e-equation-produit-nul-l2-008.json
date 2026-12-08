@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-equation-produit-nul-l2-008",
+  "lessonCode": "equation-produit-nul",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La valeur qui annule",
+    "estimatedMinutes": 5,
+    "tags": [
+      "produit nul",
+      "tester"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère le produit $B = (x − 7)(x + 4)$ et les nombres 4, 7, 11."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Parmi ces trois nombres, lequel annule $B$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre pour lequel un des deux facteurs vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Teste chaque nombre dans le premier facteur."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 7$, le facteur $x − 7$ vaut 0.",
+        "incorrect": "Un seul des trois nombres rend un facteur égal à 0."
+      },
+      "solution": {
+        "lines": [
+          "$x − 7 = 0$ pour $x = 7$.",
+          "Le facteur $x + 4$ vaut 0 pour $x = −4$, qui n’est pas dans la liste."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $B$ pour $x = 4$.",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-24",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Attention : 4 n’annule aucun facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les facteurs valent $4 − 7$ et $4 + 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−3) \\times 8 = −24$ : le signe + du second facteur compte.",
+        "incorrect": "$x + 4$ vaut 0 pour l’opposé de 4, pas pour 4."
+      },
+      "solution": {
+        "lines": [
+          "$(4 − 7)(4 + 4) = (−3) \\times 8 = −24$."
+        ],
+        "result": "−24"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

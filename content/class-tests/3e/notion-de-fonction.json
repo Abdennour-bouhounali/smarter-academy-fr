@@ -1,0 +1,386 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Qu’est-ce qu’une fonction ? Image et antécédent » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (calculer une expression pour une valeur de la lettre, écrire une formule), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse est RECALCULÉE par le test du tableau de la leçon (board/board.test.js). Les nombres et les fonctions sont propres au test : ni ceux du monde de l’élève, ni ceux de la banque. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "notion-de-fonction",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "5e.m1.r01",
+      "kind": "number",
+      "text": "Calcule $4x - 7$ pour $x = 6$.",
+      "answer": 17,
+      "check": {
+        "type": "value",
+        "a": 4,
+        "b": -7,
+        "x": 6
+      }
+    },
+    {
+      "id": "s2",
+      "item": "5e.m1.r01",
+      "kind": "choice",
+      "text": "Pour $x = 3$, l’expression $6x + 1$ vaut :",
+      "options": ["$19$", "$64$", "$10$"],
+      "answer": 0,
+      "check": {
+        "type": "value",
+        "a": 6,
+        "b": 1,
+        "x": 3,
+        "wrong": {
+          "64": "the 6 glued to the 3",
+          "10": "a sum, not a product"
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "item": "5e.m1.r01",
+      "kind": "truefalse",
+      "text": "$2 + 3 \\times 4 = 20$",
+      "answer": false,
+      "check": {
+        "type": "priority",
+        "sum": 2,
+        "k": 3,
+        "times": 4,
+        "value": 20
+      }
+    },
+    {
+      "id": "s4",
+      "item": "5e.m1.r01",
+      "kind": "number",
+      "text": "Calcule $3 \\times (x + 5)$ pour $x = 2$.",
+      "answer": 21,
+      "check": {
+        "type": "programme",
+        "steps": [
+          ["plus", 5],
+          ["times", 3]
+        ],
+        "x": 2
+      }
+    },
+    {
+      "id": "s5",
+      "item": "4e.m2.r10",
+      "kind": "choice",
+      "text": "Un cinéma fait payer $8$ € la place. Quelle formule donne le prix $P$, en euros, de $n$ places ?",
+      "options": ["$P = n + 8$", "$P = 8n$", "$P = 8$"],
+      "answer": 1,
+      "check": {
+        "type": "formula",
+        "perUnit": 8,
+        "fixed": 0
+      }
+    },
+    {
+      "id": "s6",
+      "item": "4e.m2.r10",
+      "kind": "choice",
+      "text": "Une salle de sport demande $20$ € d’inscription, puis $5$ € par séance. Quelle formule donne le prix $P$, en euros, de $n$ séances ?",
+      "options": ["$P = 5n + 20$", "$P = 20n + 5$", "$P = 25n$"],
+      "answer": 0,
+      "check": {
+        "type": "formula",
+        "perUnit": 5,
+        "fixed": 20
+      }
+    },
+    {
+      "id": "s7",
+      "item": "5e.m1.r01",
+      "kind": "truefalse",
+      "text": "Pour $x = 4$, on a $2x^{2} = 64$.",
+      "answer": false,
+      "check": {
+        "type": "square",
+        "k": 2,
+        "x": 4,
+        "value": 64,
+        "trap": "(2x)²"
+      }
+    },
+    {
+      "id": "s8",
+      "item": "4e.m2.r10",
+      "kind": "number",
+      "text": "Un taxi demande $3$ € de prise en charge, puis $2$ € par kilomètre. Combien coûte, en euros, un trajet de $9$ kilomètres ?",
+      "answer": 21,
+      "check": {
+        "type": "value",
+        "a": 2,
+        "b": 3,
+        "x": 9
+      }
+    },
+    {
+      "id": "s9",
+      "item": "3e.m2.r11",
+      "teaser": true,
+      "kind": "number",
+      "text": "La fonction $f$ est définie par $f(x) = 5x - 4$. Calcule $f(6)$.",
+      "answer": 26,
+      "check": {
+        "type": "value",
+        "a": 5,
+        "b": -4,
+        "x": 6
+      }
+    },
+    {
+      "id": "s10",
+      "item": "3e.m2.r10",
+      "teaser": true,
+      "kind": "choice",
+      "text": "La fonction $g$ associe le nombre $15$ au nombre $2$. On écrit :",
+      "options": ["$g(2) = 15$", "$g(15) = 2$", "$g = 15$"],
+      "answer": 0,
+      "check": {
+        "type": "notation",
+        "x": 2,
+        "y": 15
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m2.r11",
+      "pairOf": "s9",
+      "kind": "number",
+      "text": "La fonction $f$ est définie par $f(x) = 4x - 9$. Calcule $f(5)$.",
+      "answer": 11,
+      "check": {
+        "type": "value",
+        "a": 4,
+        "b": -9,
+        "x": 5
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m2.r10",
+      "pairOf": "s10",
+      "kind": "choice",
+      "text": "La fonction $h$ associe le nombre $21$ au nombre $4$. On écrit :",
+      "options": ["$h(21) = 4$", "$h(4) = 21$", "$h = 21$"],
+      "answer": 1,
+      "check": {
+        "type": "notation",
+        "x": 4,
+        "y": 21
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m2.r11",
+      "kind": "number",
+      "text": "Choisir un nombre ; ajouter $2$ ; multiplier le résultat par $6$. Quel résultat obtient-on en choisissant $5$ ?",
+      "answer": 42,
+      "check": {
+        "type": "programme",
+        "steps": [
+          ["plus", 2],
+          ["times", 6]
+        ],
+        "x": 5
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m2.r10",
+      "kind": "choice",
+      "text": "On sait que $k(3) = 11$. Alors :",
+      "options": [
+        "$3$ est l’image de $11$ par $k$",
+        "$11$ est un antécédent de $3$ par $k$",
+        "$11$ est l’image de $3$ par $k$"
+      ],
+      "answer": 2,
+      "check": {
+        "type": "words",
+        "x": 3,
+        "y": 11,
+        "right": "image"
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m2.r10",
+      "kind": "truefalse",
+      "text": "On sait que $m(7) = 2$. Alors $7$ est un antécédent de $2$ par $m$.",
+      "answer": true,
+      "check": {
+        "type": "words",
+        "x": 7,
+        "y": 2,
+        "says": "antecedent",
+        "of": 2,
+        "is": 7
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m2.r11",
+      "kind": "number",
+      "text": "Soit $f : x \\mapsto 3x^{2} - 5$. Calcule $f(2)$.",
+      "answer": 7,
+      "check": {
+        "type": "square",
+        "k": 3,
+        "c": -5,
+        "x": 2
+      }
+    },
+    {
+      "id": "e7",
+      "item": "3e.m2.r10",
+      "kind": "choice",
+      "text": "Le programme « multiplier par $4$, puis ajouter $9$ » s’écrit :",
+      "options": ["$x \\mapsto 4x + 9$", "$x \\mapsto 4(x + 9)$", "$x \\mapsto 9x + 4$"],
+      "answer": 0,
+      "check": {
+        "type": "programmeExpr",
+        "steps": [
+          ["times", 4],
+          ["plus", 9]
+        ]
+      }
+    },
+    {
+      "id": "e8",
+      "item": "3e.m2.r11",
+      "kind": "truefalse",
+      "text": "Pour la fonction $g : x \\mapsto 6x + 3$, l’image de $-2$ est $-9$.",
+      "answer": true,
+      "check": {
+        "type": "value",
+        "a": 6,
+        "b": 3,
+        "x": -2,
+        "value": -9
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m2.r11",
+      "kind": "number",
+      "text": "Soit $f(x) = 8x + 5$. Calcule l’image de $0$ par $f$.",
+      "answer": 5,
+      "check": {
+        "type": "value",
+        "a": 8,
+        "b": 5,
+        "x": 0
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m2.r11",
+      "kind": "number",
+      "text": "Choisir un nombre ; le multiplier par $5$ ; soustraire $8$. Quel résultat obtient-on en choisissant $4$ ?",
+      "answer": 12,
+      "check": {
+        "type": "programme",
+        "steps": [
+          ["times", 5],
+          ["minus", 8]
+        ],
+        "x": 4
+      }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m2.r10",
+      "kind": "choice",
+      "text": "On sait que $t(5) = 0$. Quelle phrase dit cette égalité ?",
+      "options": [
+        "$0$ est l’image de $5$ par $t$",
+        "$5$ est l’image de $0$ par $t$",
+        "$0$ est un antécédent de $5$ par $t$"
+      ],
+      "answer": 0,
+      "check": {
+        "type": "words",
+        "x": 5,
+        "y": 0,
+        "right": "image"
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m2.r10",
+      "kind": "truefalse",
+      "text": "Par une fonction, un même nombre peut avoir deux images différentes.",
+      "answer": false,
+      "check": {
+        "type": "definition",
+        "images": 1
+      }
+    },
+    {
+      "id": "p5",
+      "item": "3e.m2.r11",
+      "kind": "number",
+      "text": "Soit $g(x) = -2x + 15$. Calcule $g(4)$.",
+      "answer": 7,
+      "check": {
+        "type": "value",
+        "a": -2,
+        "b": 15,
+        "x": 4
+      }
+    },
+    {
+      "id": "p6",
+      "item": "3e.m2.r10",
+      "kind": "number",
+      "text": "On sait que $r(9) = 50$. Quel nombre est un antécédent de $50$ par $r$ ?",
+      "answer": 9,
+      "check": {
+        "type": "words",
+        "x": 9,
+        "y": 50,
+        "ask": "antecedent"
+      }
+    },
+    {
+      "id": "p7",
+      "item": "3e.m2.r11",
+      "kind": "choice",
+      "text": "Soit $f(x) = 5 - 3x$. L’image de $2$ par $f$ est :",
+      "options": ["$-1$", "$4$", "$11$"],
+      "answer": 0,
+      "check": {
+        "type": "value",
+        "a": -3,
+        "b": 5,
+        "x": 2,
+        "wrong": {
+          "4": "(5 − 3) × 2",
+          "11": "5 + 3 × 2"
+        }
+      }
+    },
+    {
+      "id": "p8",
+      "item": "3e.m2.r11",
+      "kind": "truefalse",
+      "text": "L’image de $1{,}5$ par la fonction $x \\mapsto 4x + 1$ est $7$.",
+      "answer": true,
+      "check": {
+        "type": "value",
+        "a": 4,
+        "b": 1,
+        "x": 1.5,
+        "value": 7
+      }
+    }
+  ]
+}

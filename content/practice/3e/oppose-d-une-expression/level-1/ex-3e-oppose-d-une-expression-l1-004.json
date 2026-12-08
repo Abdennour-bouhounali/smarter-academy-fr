@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-oppose-d-une-expression-l1-004",
+  "lessonCode": "oppose-d-une-expression",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’opposé de $6x + 1$",
+    "estimatedMinutes": 3,
+    "tags": [
+      "opposé",
+      "parenthèses"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_oppose-d-une-expression_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère l’expression $A = 6x + 1$, où $x$ est un nombre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris l’opposé de $A$, sans parenthèse.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "-6x-1",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$A$ a deux termes : $6x$ et $1$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’opposé d’une somme est la somme des opposés : chaque terme change de signe."
+        }
+      ],
+      "feedback": {
+        "correct": "$-A = −6x − 1$ : les deux termes ont changé de signe.",
+        "incorrect": "Un terme a gardé son signe : dans l’opposé, chaque terme change de signe."
+      },
+      "solution": {
+        "lines": [
+          "$-A = -(6x + 1)$.",
+          "L’opposé de $6x$ est $−6x$ ; l’opposé de $1$ est $−1$.",
+          "Donc $-A = −6x − 1$."
+        ],
+        "result": "−6x − 1"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Supprime les parenthèses : $-(−4x − 5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "4x+5",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le signe $-$ devant la parenthèse demande l’opposé de $−4x − 5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Change le signe de chacun des deux termes de la parenthèse."
+        }
+      ],
+      "feedback": {
+        "correct": "$-(−4x − 5) = 4x + 5$.",
+        "incorrect": "Regarde le second terme : lui aussi doit changer de signe."
+      },
+      "solution": {
+        "lines": [
+          "$-(−4x − 5)$ est l’opposé de $−4x − 5$.",
+          "Chaque terme change de signe : $-(−4x − 5) = 4x + 5$."
+        ],
+        "result": "4x + 5"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

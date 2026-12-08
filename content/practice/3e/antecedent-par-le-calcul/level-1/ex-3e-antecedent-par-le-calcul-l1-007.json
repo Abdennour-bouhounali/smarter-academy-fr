@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l1-007",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une étape à défaire",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "antécédent",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $f : x \\mapsto 4x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’antécédent de $44$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche le nombre $x$ tel que $4x = 44$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La machine multiplie par $4$ : on défait en divisant par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$44 \\div 4 = 11$, et $f(11) = 44$.",
+        "incorrect": "Vérifie en calculant l’image de ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$4x = 44$",
+          "$x = 44 \\div 4 = 11$"
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’antécédent de $18$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $4x = 18$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $18$ par $4$ : le résultat n’est pas entier."
+        }
+      ],
+      "feedback": {
+        "correct": "$18 \\div 4 = 4{,}5$.",
+        "incorrect": "Un antécédent n’est pas toujours un nombre entier : fais la division jusqu’au bout."
+      },
+      "solution": {
+        "lines": [
+          "$4x = 18$",
+          "$x = 18 \\div 4 = 4{,}5$"
+        ],
+        "result": "4{,}5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

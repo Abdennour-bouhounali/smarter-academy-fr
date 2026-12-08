@@ -123,7 +123,11 @@ One entry in `FAMILIES`, keyed by the item id of the net:
 - **The shapes a family may use, without touching the gestures**: *write* with boxes inside an equality; a fraction token
   `{ frac: [top, bottom] }` drawn with a real bar (`.lk-frac`), its terms strings or ONE box; a power token
   `{ pow: [base, exponent] }` drawn with a real superscript (`.lk-pow`, `data-lk-pow`), graded by `calc: { op: 'pow' }` or
-  `gradePower`. **The keypad has no minus sign and three characters a box: a typed value is never negative** — a negative
+  `gradePower`; **its exponent may be the answer box** (2026-12-03: « 7 × 7 × 7 = 7^▢ », `4e.m1.r04`) — the box is drawn
+  smaller and raised like any exponent, and `data-lk-pow` reads `7^▢`. **A GRAPH the question is about** (`q.graph`:
+  `{ points: [[x, y], …], xStep, yStep, xMax, yMax, xLabel, yLabel }`, every point on a node of the grid) is drawn ABOVE the
+  gesture by `gestures.jsx › Graph` (`.lk-graph`, `data-lk-graph`, each point `data-lk-graph-point="x;y"`): it is only
+  looked at — never dragged, never an answer — and only `4e.m2.r12` shows one today. **The keypad has no minus sign and three characters a box: a typed value is never negative** — a negative
   result is only ever a *sort* card. A *sort* card is a number, a LaTeX equality (`text` starting with `$`), or a
   sentence (`say: true`, two lines at most); a sentence that carries a LIST (`card.list`, « Diviseurs de 54 : 1, 2, 3,
   6, 9, 18, 27 et 54 ») is written by `listFr` of the kit's `gameworld/kit/authoring/numbers.js` and drawn smaller
@@ -148,7 +152,38 @@ definition of done (`status:lesson-v2`, part S1). Today the two 3e lessons of «
 | `3e.m1.r05` (3e: « décompose un nombre entier en produit de facteurs premiers ») — the first core tool of `trouver-le-pgcd` (home lesson `decomposer-en-facteurs-premiers`) | « Produits de nombres premiers » | `write` « 252 = 2 × 2 × 3 × 3 × ▢ » (24 … 99; the first question 24 = 2 × 2 × 2 × ▢), `sort` (a product of primes or not: a factor that is not prime, a product that is not n) · `sort`, `write` (132 … 300) | lesson 1's skill on numbers up to 300, products written factor after factor (the launch walk reads no power card); never two numbers side by side, « commun », « PGCD », « exposant » (tested) | `factor` — the instrument of its home lesson, in the lab opened before `trouver-le-pgcd` |
 | `4e.m1.r08` (4e: « problèmes simples de divisibilité ») — the second core tool of `trouver-le-pgcd` (no French 4e lesson) | « Les diviseurs d’un nombre » | `write` « 20 = 4 × ▢ » (the partner of a divisor), `sort` (« Diviseurs de 52 : 1, 2, 4, 13, 26 et 52 »: whole, or a partner forgotten, 1 or n left out, an intruder) · `sort` (the search stopped too early too), `write` (11 … 19 × 3 … 9) — ported from the Algerian `4am.m1.r02` | the WHOLE list of ONE number's divisors, by pairs, up to the square; never two lists side by side, « commun », « le plus grand » (tested) | `null` — no French lesson owns the item |
 
-Its named mistakes (`MISTAKES`): `one-not-prime`, `odd-not-prime`, `two-is-prime`, `not-all-prime` (new), and
+**The fifteen families of 2026-12-03** — the earlier savoir-faire the 3e chapters « Développer et factoriser »,
+« Puissances et racine carrée », « Résoudre des équations » (`familiesAlgebra.js`) and « La notion de fonction »
+(`familiesFunctions.js`) stand on; registered in `FAMILIES` (`families.js`), their named mistakes in `ALGEBRA_MISTAKES`
+and `FUNCTION_MISTAKES`, their « write » questions graded by re-computing (`ALGEBRA_OPS`, `FUNCTION_OPS`). Each warms up
+its item, never the lesson it opens. ALL say `labTool: null`: the capsule's lab opens the FIRST lab
+(`LessonLab.jsx › ClassicLab`, `initialTool` = an id of `lessonlab/registry.js`, and `launchkit.test.js` asks that id be in
+`registry.js › toolsFor(code, { earlierOnly: true })`); it cannot open an atelier of the workbench (`workbench/tools.js`),
+and no instrument of `registry.js` serves these items. Planned: a capsule that opens a workbench atelier — then
+`expand-atelier` (`4e.m1.r10`, `3e.m1.r10`), `proof-atelier` (`4e.m1.r11`), `power-winch` / `sci-notation` (`4e.m1.r04`,
+`4e.m1.r03`), `root-ruler` (`4e.m1.r05`), `equation-atelier` (`4e.m1.r12`, `4e.m1.r13`, `3e.m1.r13`), `free-kiosk` /
+`curve-wall` (`5e.m1.r01`, `3e.m2.r10`, `4e.m2.r11`, `4e.m2.r12`) are the candidates, each to be checked against the rule
+above (never an atelier of a lesson whose kit shows the family).
+
+| Item (the official text) | Family (export) | Name | Its forms (level 1 · level 2) |
+|---|---|---|---|
+| `4e.m1.r10` distributivité simple : développer, factoriser, réduire | `DISTRIBUTIVITY` | « La distributivité simple » | `expand`, `factor` · `sort`, `reduce` |
+| `3e.m1.r10` la double distributivité | `DOUBLE_DISTRIBUTIVITY` | « Le produit de deux sommes » | `write`, `sort` · `sort`, `write` |
+| `4e.m1.r11` l’équivalence de deux programmes de calcul | `EQUIVALENT_PROGRAMS` | « Deux programmes de calcul » | `run`, `twin` · `sort`, `back` |
+| `4e.m1.r04` les puissances d’exposant positif pour écrire un produit | `POWERS_OF_A_NUMBER` | « Un produit écrit avec une puissance » | `count` (the box in the exponent), `value` · `sort`, `mixed` |
+| `4e.m1.r03` écriture décimale, fractionnaire, notation scientifique | `DECIMAL_WRITINGS` | « Trois écritures d’un nombre » | `decimal`, `notation` · `sort`, `fraction` |
+| `4e.m1.r05` la définition de la racine carrée | `SQUARE_ROOT` | « Carrés parfaits et racine carrée » | `root`, `square` · `sort`, `root` |
+| `4e.m1.r01` calculer avec les rationnels (+, −, ×, ÷) | `FRACTION_OPERATIONS` | « Les opérations sur les fractions » | `add`, `times` · `sort`, `divide` |
+| `4e.m1.r12` une lettre pour l’inconnue, mettre en équation | `UNKNOWN_LETTER` | « Une lettre pour l’inconnue » | `write`, `sort` · `sort`, `write` |
+| `4e.m1.r13` résoudre une équation du premier degré | `SIMPLE_EQUATIONS` | « Résoudre une équation simple » | `write`, `check` · `sort`, `write` |
+| `3e.m1.r13` équations du premier degré (l’inconnue des deux côtés) | `FIRST_DEGREE` | « L’inconnue dans les deux membres » | `both`, `fraction` · `sort`, `both` |
+| `4e.m2.r10` une formule pour la dépendance de deux grandeurs | `DEPENDENCY_FORMULA` | « Une formule pour une grandeur » | `formula`, `perimeter` · `sort`, `drain` |
+| `5e.m1.r01` la valeur d’une expression littérale par substitution | `EXPRESSION_VALUE` | « Remplacer la lettre par un nombre » | `value`, `square` · `sort`, `value` |
+| `3e.m2.r10` les notations et le vocabulaire fonctionnels | `FUNCTION_WORDS` | « Image et antécédent » | `image`, `words` · `sort`, `image` |
+| `4e.m2.r11` représenter une dépendance par un graphique | `GRAPH_POINTS` | « Les points d’un graphique » | `point`, `table` · `sort`, `point` |
+| `4e.m2.r12` lire un graphique sur ses deux axes | `GRAPH_READING` | « Lire un graphique » (the read-only `Graph` above the gesture) | `read`, `when` · `sort`, `read` |
+
+The named mistakes of the first families above (`MISTAKES`): `one-not-prime`, `odd-not-prime`, `two-is-prime`, `not-all-prime` (new), and
 `product-false`, `power-times`, `digit-anywhere`, `last-digit`. Its four rule cards are the board's moment ② (`CLASS_SESSION.md`
 §5bis). A question « 30 = 2 × ▢ × 5 » carries `calc: { op: 'factor', n, known }` and is graded by re-computing n ÷ (the
 known factors).
@@ -171,7 +206,8 @@ at }`, `lessons[<code>] = { first, last, tries }`, the sound switch.
 - the gate (§3bis) lives in the browser like the rest: a teacher does not see who needed a capsule;
 - no picture of a learning point with its sources (measured / deduced), no automatic update from a later success, no
   « prerequisite or new idea? » diagnosis, no class grid;
-- seven families only (§4bis): every other French item has none.
+- twenty-two families only (§4bis: seven, then fifteen on 2026-12-03): every other French item has none; none of the
+  fifteen opens a lab step (`labTool: null`, §4bis).
 
 ## 7. Check
 

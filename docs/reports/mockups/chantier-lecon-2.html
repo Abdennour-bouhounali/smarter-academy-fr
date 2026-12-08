@@ -1,0 +1,2469 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon 2 · Développer un produit de deux sommes</title>
+<style>:root { --bg:#0e1426; --panel:#182039; --panel2:#212b4b; --ink:#f4f6ff; --soft:#a9b6e0; --line:#2f3b66;
+        --sq:#3b6fd4; --strip:#19a38a; --unit:#f2b84b; --red:#e0524f; --hot:#f59e0b; --ok:#3ddc84; --board:#121a31; --bed:#2a3355; --blk:#7a5ad6; --water:#4aa8e8; }
+[data-theme="light"] { --bg:#eef2fb; --panel:#ffffff; --panel2:#e6ecfb; --ink:#16203d; --soft:#52608a; --line:#cdd6ee; --board:#f7f9ff; --bed:#dfe6f7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Tahoma, Arial, sans-serif; overflow: hidden; user-select: none; }
+.app { width: 1366px; height: 768px; margin: 0 auto; display: grid; grid-template-rows: 54px 1fr 62px; gap: 8px; padding: 8px 12px; }
+.top { display: flex; align-items: center; gap: 10px; }
+.top h1 { margin: 0; font-size: 1.08rem; white-space: nowrap; }
+.pips { display: flex; gap: 6px; flex: 1; }
+.pips i { width: 30px; height: 10px; border-radius: 6px; background: var(--line); }
+.pips i.on { background: var(--hot); } .pips i.done { background: var(--ok); }
+.hud { display: flex; gap: 6px; align-items: center; font-weight: 800; }
+.hud span { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 6px 10px; white-space: nowrap; }
+#hcombo { border-color: var(--hot); color: var(--hot); visibility: hidden; }
+.ghost { font: inherit; font-weight: 800; font-size: .85rem; padding: 8px 11px; border-radius: 10px; border: 2px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.mid { display: grid; grid-template-columns: 1fr 350px; gap: 10px; min-height: 0; }
+.board { background: var(--board); border: 2px solid var(--line); border-radius: 18px; position: relative; overflow: hidden; touch-action: none; }
+.board.shake { animation: bshake .3s ease; }
+@keyframes bshake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.board svg { width: 100%; height: 100%; display: block; }
+#html { position: absolute; inset: 0; pointer-events: none; }
+#html > * { pointer-events: auto; }
+.side { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-height: 0; }
+.zero { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border: 3px solid #19b6c9; border-radius: 18px; padding: 10px 12px; min-height: 124px; }
+.zero svg { flex: 0 0 76px; }
+.zero b { display: block; color: #19b6c9; font-size: .76rem; letter-spacing: .06em; }
+#say { font-size: .98rem; line-height: 1.36; font-weight: 600; }
+.zero.cheer svg { animation: hop .5s ease 3; } .zero.sad svg { animation: zshake .35s ease; }
+@keyframes hop { 50% { transform: translateY(-12px) rotate(8deg); } }
+@keyframes zshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.card { background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+.card h2 { margin: 0; font-size: 1.05rem; }
+.card p, .card li { margin: 0; line-height: 1.4; color: var(--soft); font-size: .92rem; }
+.card ul { margin: 0; padding-left: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: var(--panel2); border-radius: 99px; padding: 4px 10px; font-weight: 800; font-size: .84rem; }
+.keys { display: flex; flex-direction: column; gap: 5px; margin-top: auto; }
+.key { display: flex; gap: 8px; align-items: center; background: var(--panel2); border-radius: 10px; padding: 5px 9px; font-size: .8rem; font-weight: 700; opacity: .38; }
+.key.won { opacity: 1; outline: 2px solid var(--unit); }
+.bottom { display: grid; grid-template-columns: 210px 1fr 110px 200px; gap: 10px; align-items: center; }
+#line { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; white-space: pre-wrap; text-align: center; padding: 0 10px; }
+#line.flash { animation: lflash .4s ease; }
+@keyframes lflash { 30% { border-color: var(--hot); transform: scale(1.02); } }
+.nav { font: inherit; font-weight: 800; font-size: 1rem; height: 100%; border: 0; border-radius: 16px; cursor: pointer; background: var(--panel2); color: var(--ink); }
+.nav.next { background: var(--ok); color: #06261a; }
+.nav.demo { background: transparent; border: 2px dashed var(--line); color: var(--soft); font-size: .85rem; }
+.nav:disabled { opacity: .35; cursor: default; }
+.toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: #0e1426ee; color: #fff; border: 2px solid var(--hot); border-radius: 14px; padding: 8px 16px; font-weight: 800; pointer-events: none; opacity: 0; transition: opacity .2s; max-width: 90%; text-align: center; z-index: 5; }
+.toast.show { opacity: 1; }
+.over { position: absolute; inset: 0; background: #0b1020e0; display: none; align-items: center; justify-content: center; z-index: 6; }
+.over.show { display: flex; }
+.over > div { background: var(--panel); border: 3px solid var(--unit); border-radius: 22px; padding: 20px 28px; text-align: center; max-width: 620px; animation: rise .35s ease; }
+@keyframes rise { from { transform: translateY(30px) scale(.92); opacity: 0; } }
+.over .stars { font-size: 2.6rem; letter-spacing: 8px; color: var(--unit); }
+.over h3 { margin: 6px 0; font-size: 1.3rem; }
+.over .rule { background: linear-gradient(135deg, #f2b84b, #f59e0b); color: #2b1d00; border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 1.15rem; margin: 10px 0; white-space: pre-wrap; }
+.over p { margin: 6px 0; color: var(--soft); }
+.big { font: inherit; font-weight: 800; font-size: 1.1rem; border: 0; border-radius: 14px; padding: 12px 20px; margin: 6px; background: var(--sq); color: #fff; cursor: pointer; box-shadow: 0 4px 0 #24468c; }
+.big:active { transform: translateY(3px); box-shadow: 0 1px 0 #24468c; }
+.big.alt { background: var(--panel2); color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+.big.go { background: var(--unit); color: #2b1d00; box-shadow: 0 4px 0 #a9781f; }
+.big:disabled { opacity: .4; cursor: default; }
+.big.wrong { background: var(--red); box-shadow: 0 4px 0 #8f2a28; opacity: .55; }
+.big.right { background: var(--ok); color: #06261a; box-shadow: 0 4px 0 #1f8a52; }
+svg text { font-family: inherit; font-weight: 800; fill: var(--ink); pointer-events: none; }
+svg text.soft { fill: var(--soft); }
+.pc { cursor: grab; } .pc:active { cursor: grabbing; }
+.pc rect, .cell { transform-box: fill-box; transform-origin: center; }
+.hotslot { fill: none; stroke: var(--hot); stroke-width: 4; stroke-dasharray: 8 6; pointer-events: none; }
+.btn { cursor: pointer; } .btn:hover > rect, .btn:hover > circle { filter: brightness(1.3); }
+.cutline { stroke: var(--hot); stroke-width: 4; stroke-dasharray: 10 7; pointer-events: none; }
+.node { cursor: pointer; } .node:hover circle { stroke: var(--hot); }
+
+/* —— panels drawn in HTML over the board —— */
+.panel { position: absolute; background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.panel h3 { margin: 0; font-size: 1.15rem; }
+.panel p { margin: 0; color: var(--soft); line-height: 1.45; font-size: .98rem; }
+.panel.center { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 700px; text-align: center; align-items: center; }
+.panel.right { right: 16px; top: 16px; bottom: 16px; width: 400px; }
+.panel.full { inset: 14px; }
+.caption { position: absolute; left: 16px; right: 16px; bottom: 14px; background: var(--panel); border: 3px solid #19b6c9; border-radius: 18px; padding: 12px 16px; display: flex; gap: 14px; align-items: center; }
+.caption b { color: #19b6c9; font-size: .8rem; letter-spacing: .06em; display: block; }
+.caption span { font-size: 1.08rem; font-weight: 600; line-height: 1.4; flex: 1; }
+.qbig { font-size: 2.3rem; font-weight: 800; margin: 6px 0 12px; }
+.qsmall { font-size: 1.05rem; color: var(--soft); font-weight: 700; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.opts .big { font-size: 1.35rem; min-width: 150px; padding: 14px 22px; }
+.timer { width: 100%; height: 14px; background: var(--panel2); border-radius: 8px; overflow: hidden; }
+.timer i { display: block; height: 100%; background: var(--hot); width: 100%; }
+.score { font-size: 1.3rem; font-weight: 800; }
+table.ev { border-collapse: collapse; width: 100%; font-size: .95rem; }
+table.ev td, table.ev th { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; }
+table.ev th { color: var(--soft); font-weight: 700; font-size: .82rem; }
+.sentence { font-size: 1.05rem; font-weight: 700; line-height: 2.3; }
+.pick { display: inline-flex; gap: 4px; vertical-align: middle; flex-wrap: wrap; }
+.chip { font: inherit; font-weight: 800; font-size: .98rem; border: 2px solid var(--line); border-radius: 12px; padding: 5px 10px; background: var(--panel2); color: var(--ink); cursor: pointer; }
+.chip.on { background: var(--sq); border-color: var(--sq); color: #fff; }
+.seal { background: linear-gradient(135deg, #f2b84b, #f59e0b); color: #2b1d00; border-radius: 14px; padding: 10px 14px; font-weight: 800; white-space: pre-wrap; }
+.expr { font-size: 1.5rem; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: center; }
+input.num { width: 70px; font: inherit; font-weight: 800; font-size: 1.4rem; text-align: center; border: 3px solid var(--sq); border-radius: 12px; padding: 5px; background: var(--panel2); color: var(--ink); }
+input.num.bad { border-color: var(--red); } input.num.good { border-color: var(--ok); }
+.sheet { text-align: left; }
+.sheet .part { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.sheet .part.locked { opacity: .35; pointer-events: none; }
+.sheet .part.won .big { display: none; }
+.sheet .expr { justify-content: flex-start; font-size: 1.25rem; }
+.sheet .tag { font-size: .78rem; color: var(--hot); font-weight: 800; letter-spacing: .05em; }
+.helpt { color: var(--hot) !important; font-weight: 700; }
+.fiche { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; height: 100%; }
+.fiche section { background: var(--panel2); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+.fiche h4 { margin: 0; font-size: .82rem; color: var(--hot); letter-spacing: .06em; text-transform: uppercase; }
+.fiche .r { background: var(--panel); border-left: 5px solid var(--unit); border-radius: 10px; padding: 7px 10px; }
+.fiche .r b { font-size: 1.08rem; display: block; }
+.fiche .r small { color: var(--soft); font-size: .88rem; }
+.fiche p, .fiche li { margin: 0; font-size: .93rem; line-height: 1.4; color: var(--ink); }
+.fiche ul { margin: 0; padding-left: 18px; }
+.fiche .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+.mt { color: var(--soft); font-size: .92rem; line-height: 1.4; }
+.mt ul { margin: 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<script>(() => {
+  // docs/reports/mockups/chantier/core.js
+  var NS = "http://www.w3.org/2000/svg";
+  var U = 44;
+  var X = 150;
+  var FILL = { sq: "var(--sq)", strip: "var(--strip)", unit: "var(--unit)" };
+  var NEG = "url(#neg)";
+  var fillOf = (k, neg) => neg ? NEG : FILL[k];
+  var $ = (id) => document.getElementById(id);
+  var G = {
+    lesson: null,
+    view: "map",
+    step: 0,
+    round: 0,
+    moves: 0,
+    miss: 0,
+    combo: 0,
+    busy: false,
+    bet: null,
+    sound: true,
+    tk: 0,
+    solver: null,
+    starOverride: null,
+    save: { stars: {}, gems: {} }
+  };
+  var svg;
+  var stage;
+  var fx;
+  var hintG;
+  var htmlL;
+  var el = (tag, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || stage).appendChild(e);
+    return e;
+  };
+  var text = (t, x, y, size = 20, cls = "", parent) => {
+    const e = el("text", { x, y, "font-size": size, "text-anchor": "middle", class: cls }, parent);
+    e.textContent = t;
+    return e;
+  };
+  var html = (markup) => {
+    htmlL.innerHTML = markup;
+    return htmlL;
+  };
+  var clearStage = () => stage.innerHTML = "";
+  var wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  var sgn = (n) => n < 0 ? "\u2212" : "+";
+  var num = (n) => String(n).replace("-", "\u2212").replace(".", ",");
+  var term = (c, s, first) => {
+    if (c === 0) return "";
+    const n = Math.abs(c);
+    const b = s === "" ? String(n) : (n === 1 ? "" : n) + s;
+    return first ? (c < 0 ? "\u2212" : "") + b : ` ${sgn(c)} ${b}`;
+  };
+  var sum = (parts) => {
+    let o = "";
+    parts.forEach(([c, s]) => o += term(c, s, o === ""));
+    return o || "0";
+  };
+  var poly = (c2, c1, c0) => sum([
+    [c2, "x\xB2"],
+    [c1, "x"],
+    [c0, ""]
+  ]);
+  var side = (n) => n < 0 ? `x \u2212 ${-n}` : `x + ${n}`;
+  var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  var pt = (e) => {
+    const p = svg.createSVGPoint();
+    p.x = e.clientX;
+    p.y = e.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  };
+  function line(t) {
+    const l = $("line");
+    if (l.textContent === t) return;
+    l.textContent = t;
+    l.classList.remove("flash");
+    void l.offsetWidth;
+    l.classList.add("flash");
+  }
+  var ac = null;
+  function tone(freqs, dur = 0.09, type = "triangle") {
+    if (!G.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const up = 1 + Math.min(G.combo, 10) * 0.04;
+      freqs.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = type;
+        o.frequency.value = f * up;
+        o.connect(g);
+        g.connect(ac.destination);
+        const t = ac.currentTime + i * dur;
+        g.gain.setValueAtTime(1e-4, t);
+        g.gain.exponentialRampToValueAtTime(0.15, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(1e-4, t + dur * 1.6);
+        o.start(t);
+        o.stop(t + dur * 1.7);
+      });
+    } catch {
+    }
+  }
+  var SFX = {
+    snap: () => tone([520]),
+    pop: () => tone([660, 880], 0.06),
+    bad: () => tone([170, 130], 0.11, "sawtooth"),
+    cut: () => tone([900, 500], 0.05, "square"),
+    flip: () => tone([440, 620], 0.05),
+    tick: () => tone([760], 0.04),
+    wave: () => tone([523, 784], 0.1),
+    win: () => tone([523, 659, 784, 1047], 0.12)
+  };
+  function zero(msg, chestText = null, mood = "") {
+    $("say").textContent = msg;
+    if (chestText !== null) $("zchest").textContent = chestText;
+    $("zchest").style.fill = mood === "sad" ? "#ff7a7a" : mood === "ok" ? "#8dffb0" : "#7dfcff";
+    $("zscreen").setAttribute("fill", mood === "sad" ? "#2b0b10" : mood === "ok" ? "#06261a" : "#06202b");
+    document.querySelectorAll(".eye").forEach((e) => {
+      e.setAttribute("height", mood === "sad" ? 5 : 10);
+      e.setAttribute("y", mood === "sad" ? 31 : 27);
+    });
+    $("zhead").setAttribute("transform", mood === "sad" ? "rotate(8 42 32)" : "");
+    const z = $("zero");
+    z.classList.remove("cheer", "sad");
+    void z.offsetWidth;
+    if (mood === "ok") z.classList.add("cheer");
+    if (mood === "sad") z.classList.add("sad");
+  }
+  var chest = (v) => $("zchest").textContent = v;
+  var toastT = 0;
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.remove("show"), 2100);
+  }
+  function burst(x, y, color = "var(--unit)", n = 10) {
+    for (let i = 0; i < n; i++) {
+      const c = el("circle", { cx: x, cy: y, r: 3 + Math.random() * 4, fill: color }, fx), a = Math.random() * 6.28, d = 30 + Math.random() * 60;
+      c.animate(
+        [
+          { transform: "translate(0,0)", opacity: 1 },
+          { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`, opacity: 0 }
+        ],
+        { duration: 560, easing: "ease-out" }
+      ).onfinish = () => c.remove();
+    }
+  }
+  function floatText(t, x, y, color = "var(--ok)") {
+    const e = text(t, x, y, 22, "", fx);
+    e.style.fill = color;
+    e.animate(
+      [
+        { transform: "translateY(0)", opacity: 1 },
+        { transform: "translateY(-44px)", opacity: 0 }
+      ],
+      { duration: 1100 }
+    ).onfinish = () => e.remove();
+  }
+  function stats() {
+    $("mmoves").textContent = `gestes : ${G.moves}`;
+    $("mmiss").textContent = `rat\xE9s : ${G.miss}`;
+    $("hcombo").textContent = `\xD7${G.combo}`;
+    $("hcombo").style.visibility = G.combo >= 3 ? "visible" : "hidden";
+  }
+  var good = () => {
+    G.moves++;
+    G.combo++;
+    stats();
+  };
+  function bad(msg, quiet = false) {
+    G.miss++;
+    G.combo = 0;
+    stats();
+    toast(msg);
+    zero(msg, null, "sad");
+    if (!quiet) SFX.bad();
+    const b = $("board");
+    b.classList.remove("shake");
+    void b.offsetWidth;
+    b.classList.add("shake");
+  }
+  var penalty = (n) => {
+    G.miss += n;
+    stats();
+  };
+  var hintT = 0;
+  var clearHint = () => {
+    clearTimeout(hintT);
+    if (hintG) hintG.innerHTML = "";
+  };
+  function hint(from, to = null) {
+    clearHint();
+    hintT = setTimeout(() => {
+      if (G.busy) return;
+      const g = el("g", {}, hintG);
+      el("circle", { r: 17, fill: "none", stroke: "#fff", "stroke-width": 4 }, g);
+      text("\u261D", 0, 9, 26, "", g).style.fill = "#fff";
+      const at = (p, s = 1) => ({ transform: `translate(${p[0]}px,${p[1]}px) scale(${s})` });
+      g.animate(to ? [at(from), at(to)] : [at(from), at(from, 1.5), at(from)], {
+        duration: 1300,
+        iterations: 3,
+        easing: "ease-in-out"
+      }).onfinish = () => hintG.innerHTML = "";
+    }, 6e3);
+  }
+  function drag(node, { start, move, end }) {
+    node.addEventListener("pointerdown", (e) => {
+      if (G.busy) return;
+      e.preventDefault();
+      const s = pt(e);
+      let moved = false;
+      start?.(s);
+      const mv = (ev) => {
+        const q = pt(ev);
+        if (Math.hypot(q.x - s.x, q.y - s.y) > 5) moved = true;
+        move?.(q, q.x - s.x, q.y - s.y);
+      };
+      const up = (ev) => {
+        window.removeEventListener("pointermove", mv);
+        window.removeEventListener("pointerup", up);
+        end?.(pt(ev), moved);
+      };
+      window.addEventListener("pointermove", mv);
+      window.addEventListener("pointerup", up);
+    });
+  }
+  var piece = (x, y, w, h, fill, cls = "pc", parent) => {
+    const g = el("g", { class: cls, transform: `translate(${x},${y})` }, parent);
+    g.r = el("rect", { x: 2, y: 2, width: w - 4, height: h - 4, rx: 7, fill }, g);
+    Object.assign(g, { px: x, py: y, pw: w, ph: h });
+    return g;
+  };
+  var moveTo = (g, x, y) => {
+    g.px = x;
+    g.py = y;
+    g.setAttribute("transform", `translate(${x},${y})`);
+  };
+  var inside = (p, r, pad = 0) => p.x > r.px - pad && p.x < r.px + r.pw + pad && p.y > r.py - pad && p.y < r.py + r.ph + pad;
+  var dropIn = (g) => g.r.animate(
+    [
+      { transform: "translateY(-22px)", opacity: 0 },
+      { transform: "translateY(0)", opacity: 1 }
+    ],
+    { duration: 260, easing: "ease-out" }
+  );
+  function popOut(g) {
+    g.style.pointerEvents = "none";
+    g.gone = true;
+    g.r.animate(
+      [
+        { transform: "scale(1)", opacity: 1 },
+        { transform: "scale(1.25)", opacity: 1 },
+        { transform: "scale(.1)", opacity: 0 }
+      ],
+      { duration: 380 }
+    ).onfinish = () => g.remove();
+  }
+  function button(label, x, y, w, onClick, fill = "var(--ok)") {
+    const g = el("g", { class: "btn", transform: `translate(${x},${y})` });
+    el("rect", { width: w, height: 52, rx: 16, fill }, g);
+    text(label, w / 2, 33, 19, "", g).style.fill = "#06261a";
+    g.addEventListener("click", () => !G.busy && onClick());
+    return g;
+  }
+  function sides(parent, ox, oy, a, b, x = X) {
+    text("x", ox + x / 2, oy - 20, 22, "", parent);
+    text(`+ ${a}`, ox + x + a * U / 2, oy - 20, 22, "", parent);
+    text("x", ox - 28, oy + x / 2 + 8, 22, "", parent);
+    text(`+ ${b}`, ox - 34, oy + x + b * U / 2 + 8, 22, "", parent);
+    el(
+      "path",
+      {
+        d: `M${ox} ${oy - 10}h${x}M${ox + x + 4} ${oy - 10}h${a * U - 4}M${ox - 10} ${oy}v${x}M${ox - 10} ${oy + x + 4}v${b * U - 4}`,
+        stroke: "var(--soft)",
+        "stroke-width": 3,
+        "stroke-linecap": "round",
+        fill: "none"
+      },
+      parent
+    );
+  }
+  var terraceSlots = (ox, oy, a, b, x = X) => {
+    const s = [{ k: "sq", x: ox, y: oy, w: x, h: x }];
+    for (let i = 0; i < a; i++) s.push({ k: "strip", x: ox + x + i * U, y: oy, w: U, h: x });
+    for (let j = 0; j < b; j++) s.push({ k: "strip", x: ox, y: oy + x + j * U, w: x, h: U });
+    for (let j = 0; j < b; j++)
+      for (let i = 0; i < a; i++) s.push({ k: "unit", x: ox + x + i * U, y: oy + x + j * U, w: U, h: U });
+    return s;
+  };
+  function backdrop(parent) {
+    const g = el("g", {}, parent);
+    const d = el("defs", {}, g), lg = el("linearGradient", { id: "sky", x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+    el("stop", { offset: 0, "stop-color": "#1b2a5c" }, lg);
+    el("stop", { offset: 0.7, "stop-color": "#5a4a8a" }, lg);
+    el("stop", { offset: 1, "stop-color": "#e58a5a" }, lg);
+    el("rect", { width: 960, height: 400, fill: "url(#sky)" }, g);
+    el("circle", { cx: 790, cy: 300, r: 60, fill: "#ffd27a", opacity: 0.9 }, g);
+    [
+      [60, 250, 150, 150],
+      [230, 290, 90, 110],
+      [620, 270, 120, 130]
+    ].forEach(([x, y, w, h]) => el("rect", { x, y, width: w, height: h, fill: "#232c55", opacity: 0.75 }, g));
+    el("path", { d: "M40 250l95-60 95 60z", fill: "#1b2347", opacity: 0.8 }, g);
+    for (let x = 0; x < 960; x += 48) el("rect", { x, y: 352, width: 8, height: 48, fill: "#3a4474" }, g);
+    el("rect", { x: 0, y: 366, width: 960, height: 8, fill: "#3a4474" }, g);
+    el("rect", { x: 0, y: 400, width: 960, height: 160, fill: "#2a3355" }, g);
+    for (let x = -20; x < 960; x += 120) el("rect", { x, y: 430, width: 80, height: 6, rx: 3, fill: "#343f6b" }, g);
+    return g;
+  }
+  function person(parent, x, y, { shirt = "#e07a3f", hair = "#3b2a1a", skin = "#f1c9a5", s = 1 } = {}) {
+    const g = el("g", { transform: `translate(${x},${y}) scale(${s})` }, parent);
+    el("rect", { x: -34, y: 40, width: 68, height: 90, rx: 26, fill: shirt }, g);
+    el("circle", { cx: 0, cy: 8, r: 30, fill: skin }, g);
+    el("path", { d: "M-31 4a31 31 0 0 1 62 0c-10-16-22-20-31-20s-21 4-31 20z", fill: hair }, g);
+    el("circle", { cx: -10, cy: 10, r: 3.5, fill: "#1c2540" }, g);
+    el("circle", { cx: 10, cy: 10, r: 3.5, fill: "#1c2540" }, g);
+    el(
+      "path",
+      { d: "M-8 22q8 7 16 0", stroke: "#1c2540", "stroke-width": 3, fill: "none", "stroke-linecap": "round" },
+      g
+    );
+    return g;
+  }
+  function zeroArt(parent, x, y, s = 1, chestText = "?") {
+    const g = el("g", { transform: `translate(${x},${y}) scale(${s})` }, parent);
+    el("line", { x1: 0, y1: -62, x2: 0, y2: -48, stroke: "#1c2540", "stroke-width": 3 }, g);
+    el("circle", { cx: 0, cy: -62, r: 5, fill: "#ffd34d" }, g);
+    el(
+      "rect",
+      { x: -26, y: -50, width: 52, height: 32, rx: 14, fill: "#f3f6fb", stroke: "#1c2540", "stroke-width": 3 },
+      g
+    );
+    el("rect", { x: -20, y: -44, width: 40, height: 20, rx: 8, fill: "#1c2540" }, g);
+    el("rect", { x: -13, y: -39, width: 8, height: 10, rx: 4, fill: "#7dfcff" }, g);
+    el("rect", { x: 5, y: -39, width: 8, height: 10, rx: 4, fill: "#7dfcff" }, g);
+    el("ellipse", { cx: 0, cy: 6, rx: 28, ry: 25, fill: "#f3f6fb", stroke: "#1c2540", "stroke-width": 3 }, g);
+    el("path", { d: "M-27 16h54", stroke: "#19b6c9", "stroke-width": 6, "stroke-linecap": "round" }, g);
+    el("rect", { x: -17, y: -10, width: 34, height: 24, rx: 5, fill: "#06202b" }, g);
+    text(chestText, 0, 8, 18, "", g).style.fill = "#7dfcff";
+    el("ellipse", { cx: 0, cy: 36, rx: 12, ry: 3, fill: "#19b6c9", opacity: 0.7 }, g);
+    g.animate(
+      [
+        { transform: `translate(${x}px,${y}px) scale(${s})` },
+        { transform: `translate(${x}px,${y - 8}px) scale(${s})` },
+        { transform: `translate(${x}px,${y}px) scale(${s})` }
+      ],
+      { duration: 1800, iterations: Infinity, easing: "ease-in-out" }
+    );
+    return g;
+  }
+  var cur = () => G.lesson.steps[G.step];
+  var key = () => `chantier:${G.lesson.id}`;
+  function load() {
+    try {
+      Object.assign(G.save, JSON.parse(localStorage.getItem(key()) || "{}"));
+    } catch {
+    }
+    G.save.stars ||= {};
+    G.save.gems ||= {};
+  }
+  function store() {
+    try {
+      localStorage.setItem(key(), JSON.stringify(G.save));
+    } catch {
+    }
+  }
+  var starsOf = (s) => G.save.stars[s.id] || 0;
+  var setStars = (n) => G.starOverride = n;
+  var setSolver = (fn) => G.solver = fn;
+  function hud() {
+    const steps = G.lesson.steps, keys = steps.filter((s2) => s2.key), gems = steps.filter((s2) => s2.bet);
+    $("hstars").textContent = `\u2605 ${steps.reduce((t, s2) => t + starsOf(s2), 0)} / ${steps.length * 3}`;
+    $("hkeys").textContent = `\u{1F5DD} ${keys.filter(starsOf).length} / ${keys.length}`;
+    $("hgems").textContent = `\u{1F48E} ${gems.filter((s2) => G.save.gems[s2.id]).length} / ${gems.length}`;
+    $("keys").innerHTML = keys.map(
+      (s2) => `<div class="key${starsOf(s2) ? " won" : ""}"><span>\u{1F5DD}</span><span>${starsOf(s2) ? s2.key.rule.replace(/\n/g, " \xB7 ") : "???"}</span></div>`
+    ).join("");
+    const play = G.view === "play", s = cur();
+    $("ltitle").textContent = play ? `${s.icon} ${s.name}` : `Le\xE7on ${G.lesson.n} \xB7 ${G.lesson.title}`;
+    $("pips").innerHTML = play && s.rounds.length > 1 ? s.rounds.map((_, i) => `<i class="${i < G.round ? "done" : i === G.round ? "on" : ""}"></i>`).join("") : "";
+    $("again").disabled = !play;
+    $("demo").disabled = !play;
+    $("next").disabled = !play || G.step === steps.length - 1 || !starsOf(s);
+    stats();
+  }
+  function reset() {
+    G.tk++;
+    G.onLeave?.();
+    G.onLeave = null;
+    stage.innerHTML = "";
+    fx.innerHTML = "";
+    htmlL.innerHTML = "";
+    clearHint();
+    $("win").classList.remove("show");
+    $("bet").classList.remove("show");
+  }
+  function showMap() {
+    G.view = "map";
+    G.busy = false;
+    G.solver = null;
+    reset();
+    const L = G.lesson, n = L.steps.length;
+    const P = L.steps.map((_, i) => [100 + i * 760 / (n - 1), 320 + (i % 2 ? -62 : 46)]);
+    el("path", {
+      d: "M" + P.map((p) => p.join(" ")).join(" L"),
+      fill: "none",
+      stroke: "var(--line)",
+      "stroke-width": 10,
+      "stroke-linecap": "round",
+      "stroke-dasharray": "2 22"
+    });
+    text(L.title, 480, 84, 32);
+    text(L.tagline, 480, 120, 18, "soft");
+    L.steps.forEach((s, i) => {
+      const g = el("g", { class: "node", transform: `translate(${P[i][0]},${P[i][1]})` });
+      el(
+        "circle",
+        {
+          r: s.key ? 40 : 33,
+          fill: starsOf(s) ? "var(--strip)" : s.key ? "var(--sq)" : "var(--panel2)",
+          stroke: "var(--line)",
+          "stroke-width": 5
+        },
+        g
+      );
+      text(s.icon, 0, 10, 28, "", g);
+      text(s.name, 0, s.key ? 68 : 60, 16, "", g);
+      text("\u2605".repeat(starsOf(s)) + "\u2606".repeat(3 - starsOf(s)), 0, s.key ? 88 : 80, 15, "", g).style.fill = "var(--unit)";
+      g.addEventListener("click", () => startStep(i));
+    });
+    const all = L.steps.every(starsOf);
+    if (all) text("Le\xE7on termin\xE9e : toutes les \xE9tapes sont r\xE9ussies \u2714", 480, 478, 19).style.fill = "var(--ok)";
+    if (L.next) {
+      const t = button(
+        `Le\xE7on suivante \u2192 ${L.next.title}`,
+        160,
+        500,
+        640,
+        () => location.href = L.next.href,
+        all ? "var(--ok)" : "var(--panel2)"
+      ).querySelector("text");
+      t.style.fill = all ? "#06261a" : "var(--soft)";
+      t.setAttribute("font-size", 17);
+    }
+    $("mtitle").textContent = "Ce que tu sauras faire";
+    $("mtext").innerHTML = `<ul>${L.goals.map((g) => `<li>${g}</li>`).join("")}</ul>`;
+    $("mchips").innerHTML = "";
+    line(L.world);
+    zero(L.hello, "?");
+    hud();
+  }
+  function startStep(i) {
+    Object.assign(G, {
+      view: "play",
+      step: i,
+      round: 0,
+      moves: 0,
+      miss: 0,
+      combo: 0,
+      bet: null,
+      busy: true,
+      starOverride: null
+    });
+    const s = cur();
+    reset();
+    $("mtitle").textContent = s.key ? "Une cl\xE9 \xE0 forger" : s.name;
+    $("mtext").textContent = s.text || "";
+    $("mchips").innerHTML = (s.gesture || "").split(" \xB7 ").filter(Boolean).map((g) => `<span>\u{1F5B1} ${g}</span>`).join("");
+    hud();
+    line("\u2026");
+    if (!s.bet) return startRound(0);
+    zero("Avant de toucher au plateau : ton pari ?", "?");
+    $("bq").textContent = s.bet.q;
+    $("bopts").innerHTML = s.bet.o.map((o, k) => `<button class="big" data-bet="${k}">${o}</button>`).join("");
+    document.querySelectorAll("[data-bet]").forEach(
+      (b) => b.onclick = () => {
+        G.bet = +b.dataset.bet;
+        SFX.flip();
+        startRound(0);
+      }
+    );
+    $("bet").classList.add("show");
+  }
+  function startRound(r) {
+    reset();
+    G.round = r;
+    G.busy = false;
+    G.combo = 0;
+    G.solver = null;
+    G.starOverride = null;
+    cur().rounds[r]();
+    hud();
+  }
+  function done(msg, { quiet = false, chestText = "0" } = {}) {
+    if (G.busy) return;
+    G.busy = true;
+    clearHint();
+    if (msg) zero(msg, chestText, "ok");
+    if (!quiet) burst(480, 260, "var(--ok)", 22);
+    const s = cur(), last = G.round === s.rounds.length - 1, tk = G.tk;
+    if (!last) {
+      if (!quiet) {
+        SFX.wave();
+        toast(`Manche ${G.round + 1} sur ${s.rounds.length} r\xE9ussie`);
+      }
+      return setTimeout(() => G.tk === tk && startRound(G.round + 1), quiet ? 250 : 1900);
+    }
+    const stars = G.starOverride ?? (G.miss === 0 ? 3 : G.miss <= 2 ? 2 : 1);
+    G.save.stars[s.id] = Math.max(starsOf(s), stars);
+    const betOk = s.bet && G.bet === s.bet.a;
+    if (betOk) G.save.gems[s.id] = 1;
+    store();
+    hud();
+    const lastStep = G.step === G.lesson.steps.length - 1;
+    if (s.auto)
+      return setTimeout(() => G.tk === tk && (lastStep ? showMap() : startStep(G.step + 1)), quiet ? 300 : 1500);
+    $("wstars").textContent = "\u2605".repeat(stars) + "\u2606".repeat(3 - stars);
+    $("wtitle").textContent = s.key ? `Cl\xE9 gagn\xE9e : ${s.key.name}` : `${s.name} : r\xE9ussi`;
+    $("wkey").style.display = s.key ? "" : "none";
+    if (s.key) $("wrule").textContent = s.key.rule;
+    $("wbet").textContent = !s.bet ? s.bravo || "" : betOk ? `Ton pari \xAB ${s.bet.o[G.bet]} \xBB \xE9tait le bon : \u{1F48E} gemme gagn\xE9e.` : `Ton pari : \xAB ${s.bet.o[G.bet]} \xBB. Le plateau a montr\xE9 \xAB ${s.bet.o[s.bet.a]} \xBB.`;
+    $("wnext").style.display = lastStep ? "none" : "";
+    SFX.win();
+    setTimeout(() => G.tk === tk && $("win").classList.add("show"), quiet ? 200 : 1400);
+  }
+  var ZERO_SVG = `<svg viewBox="0 0 84 104" width="76" height="94" aria-hidden="true">
+  <line x1="42" y1="5" x2="42" y2="18" stroke="#1c2540" stroke-width="3"/><circle cx="42" cy="6" r="5" fill="#ffd34d"/>
+  <g id="zhead"><rect x="16" y="16" width="52" height="32" rx="14" fill="#f3f6fb" stroke="#1c2540" stroke-width="3"/>
+  <rect x="22" y="22" width="40" height="20" rx="8" fill="#1c2540"/>
+  <rect class="eye" x="29" y="27" width="8" height="10" rx="4" fill="#7dfcff"/><rect class="eye" x="47" y="27" width="8" height="10" rx="4" fill="#7dfcff"/></g>
+  <ellipse cx="42" cy="72" rx="28" ry="25" fill="#f3f6fb" stroke="#1c2540" stroke-width="3"/>
+  <path d="M15 82h54" stroke="#19b6c9" stroke-width="6" stroke-linecap="round"/>
+  <rect id="zscreen" x="25" y="56" width="34" height="24" rx="5" fill="#06202b"/>
+  <text id="zchest" x="42" y="74" font-size="18" text-anchor="middle" style="fill:#7dfcff">?</text>
+  <ellipse cx="42" cy="101" rx="12" ry="3" fill="#19b6c9" opacity=".7"/></svg>`;
+  function mount(lesson) {
+    G.lesson = lesson;
+    document.title = `Le\xE7on ${lesson.n} \xB7 ${lesson.title} \u2014 Le chantier des dalles`;
+    document.body.innerHTML = `<div class="app">
+  <div class="top">
+    <a class="ghost" href="chantier.html">\u2302 Unit\xE9</a><button class="ghost" id="map">\u2630 Carte</button>
+    <h1 id="ltitle"></h1><div class="pips" id="pips"></div>
+    <div class="hud"><span id="hcombo">\xD73</span><span id="hstars"></span><span id="hkeys"></span><span id="hgems"></span></div>
+    <button class="ghost" id="snd">Son : oui</button><button class="ghost" id="theme">Clair / Sombre</button>
+  </div>
+  <div class="mid">
+    <div class="board" id="board">
+      <svg id="svg" viewBox="0 0 960 560" role="img" aria-label="Le plateau">
+        <defs><pattern id="neg" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#e0524f"/><rect width="5" height="12" fill="#a82c2a"/></pattern></defs>
+        <g id="stage"></g><g id="fx"></g><g id="hint" pointer-events="none"></g>
+      </svg>
+      <div id="html"></div>
+      <div class="toast" id="toast"></div>
+      <div class="over" id="bet"><div><h3 id="bq"></h3><p>Parie avant de jouer : un bon pari gagne une gemme \u{1F48E}.</p><div id="bopts"></div></div></div>
+      <div class="over" id="win"><div>
+        <div class="stars" id="wstars"></div><h3 id="wtitle"></h3>
+        <div id="wkey"><p>Nouvelle r\xE8gle dans ton trousseau :</p><div class="rule" id="wrule"></div></div><p id="wbet"></p>
+        <button class="big alt" id="wmap">\u2630 Carte</button><button class="big" id="wnext">\xC9tape suivante \u2192</button>
+      </div></div>
+    </div>
+    <div class="side">
+      <div class="zero" id="zero">${ZERO_SVG}<div><b>Z\xC9RO</b><span id="say"></span></div></div>
+      <div class="card"><h2 id="mtitle"></h2><div id="mtext" class="mt"></div><div class="chips" id="mchips"></div>
+        <div class="chips"><span id="mmoves"></span><span id="mmiss"></span></div><div class="keys" id="keys"></div></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <button class="nav" id="again">\u21BA Recommencer la manche</button><div id="line"></div>
+    <button class="nav demo" id="demo" title="Pour la relecture : joue la solution de la manche">D\xE9mo \u25B8</button>
+    <button class="nav next" id="next">\xC9tape suivante \u2192</button>
+  </div></div>`;
+    svg = $("svg");
+    stage = $("stage");
+    fx = $("fx");
+    hintG = $("hint");
+    htmlL = $("html");
+    $("board").addEventListener("pointerdown", clearHint, true);
+    $("again").onclick = () => G.view === "play" && startRound(G.round);
+    $("next").onclick = $("wnext").onclick = () => startStep(G.step + 1);
+    $("wmap").onclick = $("map").onclick = showMap;
+    $("demo").onclick = async () => {
+      if (G.busy || G.view !== "play") return;
+      if (G.solver) await G.solver();
+      else done("Manche pass\xE9e.", { quiet: true });
+    };
+    $("snd").onclick = () => {
+      G.sound = !G.sound;
+      $("snd").textContent = `Son : ${G.sound ? "oui" : "non"}`;
+    };
+    $("theme").onclick = () => {
+      const r = document.documentElement;
+      r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+    };
+    document.documentElement.dataset.theme ||= "dark";
+    load();
+    showMap();
+    window.__chantier = {
+      G,
+      startStep,
+      startRound,
+      showMap,
+      solve: async () => G.solver && G.solver(),
+      reset: () => {
+        localStorage.removeItem(key());
+        G.save = { stars: {}, gems: {} };
+        showMap();
+      }
+    };
+  }
+
+  // docs/reports/mockups/chantier/gestures.js
+  var KINDS = ["sq", "strip", "unit"];
+  function cover(a, b, intro) {
+    const [ox, oy] = [90, 96];
+    zero(intro, "?");
+    el("rect", { x: ox - 6, y: oy - 6, width: X + a * U + 12, height: X + b * U + 12, rx: 10, fill: "var(--bed)" });
+    sides(null, ox, oy, a, b);
+    const slots = terraceSlots(ox, oy, a, b);
+    const hot = el("rect", { class: "hotslot", rx: 7, visibility: "hidden" });
+    const refresh = () => {
+      const n = KINDS.map((k) => slots.filter((s) => s.k === k && s.p).length), left = slots.filter((s) => !s.p).length;
+      line(`(x + ${a})(x + ${b}) = ${n.some(Boolean) ? poly(...n) : "?"}${left && n.some(Boolean) ? " + \u2026" : ""}`);
+      chest(left);
+      if (!left) done("Couverte, sans trou ni reste. Lis la ligne du bas : c\u2019est la commande.");
+    };
+    const place = (s) => {
+      const p = piece(s.x, s.y, s.w, s.h, FILL[s.k]);
+      dropIn(p);
+      s.p = p;
+      good();
+      SFX.snap();
+      p.addEventListener("click", () => {
+        if (G.busy) return;
+        p.remove();
+        s.p = null;
+        refresh();
+      });
+      refresh();
+    };
+    const nearest = (k, p) => slots.filter((s) => s.k === k && !s.p).map((s) => ({ s, d: Math.hypot(p.x - s.x - s.w / 2, p.y - s.y - s.h / 2) })).sort((u, v) => u.d - v.d)[0];
+    text("le d\xE9p\xF4t", 780, 64, 18, "soft");
+    el("rect", { x: 630, y: 76, width: 300, height: 290, rx: 14, fill: "var(--bed)" });
+    [
+      ["sq", 646, 96, X, X],
+      ["strip", 812, 96, U, X],
+      ["unit", 868, 96, U, U]
+    ].forEach(([k, x, y, w, h]) => {
+      const src = piece(x, y, w, h, FILL[k]);
+      text({ sq: "x sur x", strip: "x sur 1", unit: "1 sur 1" }[k], x + w / 2, y + h + 24, 15, "soft");
+      let ghost = null, target = null, laid = 0;
+      drag(src, {
+        start: () => {
+          laid = 0;
+          target = null;
+          ghost = piece(x, y, w, h, FILL[k]);
+          ghost.style.opacity = 0.85;
+          ghost.style.pointerEvents = "none";
+        },
+        move: (q) => {
+          const c = nearest(k, q);
+          target = c && c.d < 110 ? c.s : null;
+          if (target && k !== "sq" && q.x > target.x && q.x < target.x + target.w && q.y > target.y && q.y < target.y + target.h) {
+            place(target);
+            laid++;
+            target = null;
+          }
+          const [gw, gh] = target ? [target.w, target.h] : [w, h];
+          ghost.r.setAttribute("width", gw - 4);
+          ghost.r.setAttribute("height", gh - 4);
+          moveTo(ghost, q.x - gw / 2, q.y - gh / 2);
+          hot.setAttribute("visibility", target ? "visible" : "hidden");
+          if (target) {
+            hot.setAttribute("x", target.x + 2);
+            hot.setAttribute("y", target.y + 2);
+            hot.setAttribute("width", target.w - 4);
+            hot.setAttribute("height", target.h - 4);
+          }
+        },
+        end: (q, moved) => {
+          ghost.remove();
+          hot.setAttribute("visibility", "hidden");
+          if (!moved || G.busy) return;
+          if (target) place(target);
+          else if (!laid) bad("Cette dalle ne tient pas ici : regarde sa taille.");
+        }
+      });
+    });
+    setSolver(async () => {
+      for (const s of slots)
+        if (!s.p) {
+          place(s);
+          await wait(70);
+        }
+    });
+    hint([890, 118], [ox + X + 22, oy + X + 22]);
+    refresh();
+  }
+  function terraceTest(a, b, n, { ox = 90, oy = 96 } = {}) {
+    document.getElementById("ttest")?.remove();
+    const g = el("g", { id: "ttest" });
+    el("rect", { x: ox - 6, y: oy - 6, width: X + a * U + 12, height: X + b * U + 12, rx: 10, fill: "var(--bed)" }, g);
+    sides(g, ox, oy, a, b);
+    const sl = terraceSlots(ox, oy, a, b);
+    let empty = 0, over = 0, i = 0;
+    KINDS.forEach((k, ki) => {
+      const mine = sl.filter((s) => s.k === k);
+      mine.forEach((s, j) => {
+        if (j < n[ki])
+          el(
+            "rect",
+            { class: "cell", x: s.x + 2, y: s.y + 2, width: s.w - 4, height: s.h - 4, rx: 7, fill: FILL[k] },
+            g
+          ).animate(
+            [
+              { opacity: 0, transform: "translateY(-20px)" },
+              { opacity: 1, transform: "translateY(0)" }
+            ],
+            { duration: 260, delay: i++ * 40, fill: "backwards" }
+          );
+        else {
+          el(
+            "rect",
+            {
+              x: s.x + 3,
+              y: s.y + 3,
+              width: s.w - 6,
+              height: s.h - 6,
+              rx: 7,
+              fill: "none",
+              stroke: "var(--hot)",
+              "stroke-width": 3,
+              "stroke-dasharray": "7 6"
+            },
+            g
+          ).animate([{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }], { duration: 1e3, iterations: Infinity });
+          empty++;
+        }
+      });
+      const extra = Math.max(0, n[ki] - mine.length);
+      over += extra;
+      for (let e = 0; e < Math.min(extra, 8); e++)
+        el(
+          "rect",
+          {
+            x: 440 + ki * 40,
+            y: 380 - e * 16,
+            width: k === "sq" ? 34 : k === "strip" ? 14 : 14,
+            height: k === "unit" ? 12 : 12,
+            rx: 3,
+            fill: FILL[k]
+          },
+          g
+        );
+    });
+    if (over) text("ce qui reste", 480, 410, 15, "soft", g);
+    return { empty, over, need: [1, a + b, a * b] };
+  }
+  var holesMsg = (r) => [
+    r.empty ? `Il reste ${r.empty} emplacement${r.empty > 1 ? "s" : ""} vide${r.empty > 1 ? "s" : ""} : regarde o\xF9.` : "",
+    r.over ? `${r.over} dalle${r.over > 1 ? "s sont rest\xE9es" : " est rest\xE9e"} en trop.` : ""
+  ].filter(Boolean).join(" ");
+  function order(a, b, intro) {
+    zero(intro, "?");
+    const n = [1, 0, 0];
+    terraceTest(a, b, [0, 0, 0]);
+    const names = ["dalles x\xB2", "bandes x", "dalles 1"];
+    const L = html(`<div class="panel right" style="width:330px;top:auto;bottom:16px"><h3>Ta commande</h3><p>Combien de dalles de chaque sorte, quelle que soit x ?</p>
+    ${names.map((t, i) => `<div style="display:flex;align-items:center;gap:8px;font-weight:800"><span style="flex:1">${t}</span><button class="chip" data-m="${i}">\u2212</button><span id="on${i}" style="min-width:2rem;text-align:center;font-size:1.25rem">${n[i]}</span><button class="chip" data-p="${i}">+</button></div>`).join("")}
+    <button class="big go" id="olay">Poser les dalles</button></div>`);
+    const set = (i, v) => {
+      n[i] = clamp(v, 0, 30);
+      $(`on${i}`).textContent = n[i];
+      SFX.tick();
+    };
+    L.querySelectorAll("[data-m]").forEach((b2) => b2.onclick = () => set(+b2.dataset.m, n[+b2.dataset.m] - 1));
+    L.querySelectorAll("[data-p]").forEach((b2) => b2.onclick = () => set(+b2.dataset.p, n[+b2.dataset.p] + 1));
+    const lay = () => {
+      if (G.busy) return;
+      const r = terraceTest(a, b, n);
+      good();
+      SFX.snap();
+      if (!r.empty && !r.over) {
+        line(`(x + ${a})(x + ${b}) = ${poly(...r.need)}`);
+        return done("Pile ce qu\u2019il faut : ni trou, ni reste.");
+      }
+      line(`(x + ${a})(x + ${b}) = ?     ta commande : ${poly(...n)}`);
+      bad(holesMsg(r));
+      chest(r.empty + r.over);
+    };
+    $("olay").onclick = lay;
+    setSolver(async () => {
+      [1, a + b, a * b].forEach((v, i) => set(i, v));
+      await wait(250);
+      lay();
+    });
+    line(`(x + ${a})(x + ${b}) = ?`);
+  }
+  function stretch(a, b, intro) {
+    const [ox, oy] = [90, 110];
+    zero(intro, "x");
+    const g = el("g");
+    let x = X, lo = X, hi = X;
+    const draw = () => {
+      g.innerHTML = "";
+      el("rect", { x: ox - 6, y: oy - 6, width: x + a * U + 12, height: x + b * U + 12, rx: 10, fill: "var(--bed)" }, g);
+      terraceSlots(ox, oy, a, b, x).forEach(
+        (s) => el("rect", { x: s.x + 2, y: s.y + 2, width: s.w - 4, height: s.h - 4, rx: 7, fill: FILL[s.k] }, g)
+      );
+      sides(g, ox, oy, a, b, x);
+      text(`x = ${(x / U).toFixed(1).replace(".", ",")} m`, 780, 150, 30, "", g);
+      text(`commande : ${poly(1, a + b, a * b)}`, 780, 200, 20, "soft", g);
+      text(
+        lo > 100 ? "\u2190 tire x jusqu\u2019\xE0 le rendre petit" : hi < 220 ? "tire x jusqu\u2019\xE0 le rendre grand \u2192" : "",
+        780,
+        250,
+        17,
+        "soft",
+        g
+      );
+    };
+    draw();
+    const h = el("g", { class: "pc", transform: `translate(${ox + x},${oy - 52})` });
+    el("circle", { r: 18, fill: "var(--hot)" }, h);
+    text("\u2194", 0, 7, 20, "", h).style.fill = "#2b1d00";
+    const setX = (v) => {
+      x = clamp(v, 84, 236);
+      lo = Math.min(lo, x);
+      hi = Math.max(hi, x);
+      h.setAttribute("transform", `translate(${ox + x},${oy - 52})`);
+      draw();
+    };
+    const check = () => {
+      good();
+      if (lo <= 100 && hi >= 220)
+        done("x a chang\xE9 du simple au double, la commande n\u2019a pas boug\xE9 : elle est vraie pour TOUT x.");
+    };
+    drag(h, { move: (q) => setX(q.x - ox), end: check });
+    setSolver(async () => {
+      for (const v of [120, 84, 160, 236]) {
+        setX(v);
+        await wait(180);
+      }
+      check();
+    });
+    line(`(x + ${a})(x + ${b}) = ${poly(1, a + b, a * b)}`);
+    hint([ox + x, oy - 52], [ox + 90, oy - 52]);
+  }
+  function cutter(cols, rows, par, intro) {
+    const [ox, oy] = [170, 104], size = (t) => t === "x" ? X : U;
+    zero(intro, "?");
+    const edges = (atoms) => atoms.reduce((e, t) => [...e, e[e.length - 1] + size(t)], [0]);
+    const bx = edges(cols), by = edges(rows), W = bx[bx.length - 1], D = by[by.length - 1];
+    const V = /* @__PURE__ */ new Set(), H = /* @__PURE__ */ new Set(), layer = el("g");
+    const seg = (atoms, i0, i1) => ({
+      x: atoms.slice(i0, i1).filter((t) => t === "x").length,
+      c: atoms.slice(i0, i1).filter((t) => t === 1).length
+    });
+    const nm = (s) => sum([
+      [s.x, "x"],
+      [s.c, ""]
+    ]);
+    const single = (s) => !(s.x && s.c);
+    const pow = (A, B) => (A.x ? 1 : 0) + (B.x ? 1 : 0), coef = (A, B) => (A.x || A.c) * (B.x || B.c);
+    const label = (A, B) => {
+      if (single(A) && single(B)) return (coef(A, B) === 1 && pow(A, B) ? "" : coef(A, B)) + ["", "x", "x\xB2"][pow(A, B)];
+      if (single(A)) return `${nm(A)}(${nm(B)})`;
+      if (single(B)) return `${nm(B)}(${nm(A)})`;
+      return `(${nm(A)})(${nm(B)})`;
+    };
+    const whole = `(${nm(seg(cols, 0, cols.length))})(${nm(seg(rows, 0, rows.length))})`;
+    const runs = (atoms, e, put) => {
+      let i = 0;
+      while (i < atoms.length) {
+        let j = i;
+        if (atoms[i] === 1) while (j + 1 < atoms.length && atoms[j + 1] === 1) j++;
+        put(atoms[i] === "x" ? "x" : `${j - i + 1}`, (e[i] + e[j + 1]) / 2);
+        i = j + 1;
+      }
+    };
+    runs(cols, bx, (t, m) => text(t, ox + m, oy - 76, 22));
+    runs(rows, by, (t, m) => text(t, ox - 104, oy + m + 8, 22));
+    const render = () => {
+      layer.innerHTML = "";
+      const xs = [0, ...[...V].sort((m, n) => m - n), cols.length], ys = [0, ...[...H].sort((m, n) => m - n), rows.length];
+      const names = [], tot = [0, 0, 0];
+      let blocks = 0;
+      for (let j = 0; j < ys.length - 1; j++)
+        for (let i = 0; i < xs.length - 1; i++) {
+          const A = seg(cols, xs[i], xs[i + 1]), B = seg(rows, ys[j], ys[j + 1]), ok = single(A) && single(B);
+          const k = !ok ? "blk" : ["unit", "strip", "sq"][pow(A, B)];
+          if (ok) tot[2 - pow(A, B)] += coef(A, B);
+          else blocks++;
+          const x0 = bx[xs[i]], y0 = by[ys[j]], w = bx[xs[i + 1]] - x0, h = by[ys[j + 1]] - y0;
+          el(
+            "rect",
+            { class: "cell", x: ox + x0 + 3, y: oy + y0 + 3, width: w - 6, height: h - 6, rx: 8, fill: `var(--${k})` },
+            layer
+          ).animate([{ transform: "scale(.92)" }, { transform: "scale(1)" }], { duration: 180 });
+          if (w > 40 && h > 26)
+            text(label(A, B), ox + x0 + w / 2, oy + y0 + h / 2 + 7, w > 100 ? 20 : 15, "", layer).style.fill = "#fff";
+          names.push(label(A, B));
+        }
+      V.forEach(
+        (i) => el("line", { class: "cutline", x1: ox + bx[i], y1: oy - 6, x2: ox + bx[i], y2: oy + D + 6 }, layer)
+      );
+      H.forEach(
+        (i) => el("line", { class: "cutline", x1: ox - 6, y1: oy + by[i], x2: ox + W + 6, y2: oy + by[i] }, layer)
+      );
+      const cuts = V.size + H.size;
+      line(`${whole} = ${cuts ? names.join(" + ") : "?"}`);
+      chest(cuts ? blocks : "?");
+      if (!blocks && cuts) {
+        const extra = Math.max(0, cuts - par);
+        if (extra) penalty(extra);
+        line(`${whole} = ${poly(...tot)}`);
+        done(
+          extra ? `R\xE9ussi en ${cuts} coupes ; ${par} suffisaient. R\xE9duit : ${poly(...tot)}.` : `${par} coupes, pas une de plus : chaque terme multiplie chaque terme. R\xE9duit : ${poly(...tot)}.`
+        );
+      } else if (cuts === 1)
+        zero(`Deux bandes : ${names.join(" et ")}. C\u2019est la distributivit\xE9 simple. Coupe encore.`, null);
+      else if (cuts) zero("Un morceau violet garde une parenth\xE8se : il n\u2019a pas encore de nom simple.", null);
+    };
+    const toggle = (set, i) => {
+      if (G.busy) return;
+      set.has(i) ? set.delete(i) : set.add(i);
+      good();
+      SFX.cut();
+      render();
+    };
+    const scissor = (set, i, cx, cy) => {
+      const g = el("g", { class: "btn", transform: `translate(${cx},${cy})` });
+      el("circle", { r: 16, fill: "var(--panel2)", stroke: "var(--hot)", "stroke-width": 3 }, g);
+      text("\u2702", 0, 6, 17, "", g);
+      g.addEventListener("click", () => toggle(set, i));
+    };
+    for (let i = 1; i < cols.length; i++) scissor(V, i, ox + bx[i], oy - 40);
+    for (let j = 1; j < rows.length; j++) scissor(H, j, ox - 54, oy + by[j]);
+    text(`objectif : ${par} coupes`, 780, 130, 20, "soft");
+    const change = (atoms) => atoms.map((t, i) => i && atoms[i - 1] !== t ? i : 0).filter(Boolean);
+    setSolver(async () => {
+      [...V].forEach((i) => V.delete(i));
+      [...H].forEach((i) => H.delete(i));
+      for (const i of change(cols)) {
+        toggle(V, i);
+        await wait(350);
+      }
+      for (const j of change(rows)) {
+        toggle(H, j);
+        await wait(350);
+      }
+    });
+    hint([ox + bx[change(cols)[0] || 1], oy - 40]);
+    render();
+  }
+  function canceller(a, b, intro) {
+    const [ox, oy] = [90, 96];
+    zero(intro, "?");
+    text(`(${side(a)})(${side(b)})`, ox + 160, oy - 34, 22, "soft");
+    piece(ox, oy, X, X, FILL.sq, "");
+    const strips = [];
+    for (let i = 0; i < Math.abs(a); i++)
+      strips.push(Object.assign(piece(ox + X + 16 + i * U, oy, U, X, fillOf("strip", a < 0)), { neg: a < 0 }));
+    for (let j = 0; j < Math.abs(b); j++)
+      strips.push(Object.assign(piece(ox, oy + X + 16 + j * U, X, U, fillOf("strip", b < 0)), { neg: b < 0 }));
+    const units = [];
+    for (let j = 0; j < Math.abs(b); j++)
+      for (let i = 0; i < Math.abs(a); i++)
+        units.push(piece(ox + X + 16 + i * U, oy + X + 16 + j * U, U, U, fillOf("unit", a * b < 0), ""));
+    const live = (neg) => strips.filter((s) => !s.gone && s.neg === neg);
+    const refresh = () => {
+      line(
+        sum([
+          [1, "x\xB2"],
+          [live(false).length, "x"],
+          [-live(true).length, "x"],
+          [a * b, ""]
+        ])
+      );
+      chest(Math.min(live(false).length, live(true).length));
+    };
+    const cancel = (p, other) => {
+      good();
+      SFX.pop();
+      burst(other.hx + other.pw / 2, other.hy + other.ph / 2);
+      floatText("x \u2212 x = 0", other.hx + other.pw / 2, other.hy - 4);
+      popOut(p);
+      popOut(other);
+      zero("Une bande \xE0 poser, une bande \xE0 retirer : z\xE9ro.", null);
+      refresh();
+    };
+    strips.forEach((p) => {
+      p.hx = p.px;
+      p.hy = p.py;
+      drag(p, {
+        move: (q, dx, dy) => moveTo(p, p.hx + dx, p.hy + dy),
+        end: (q, moved) => {
+          const other = strips.find(
+            (s) => s !== p && !s.gone && inside(q, { px: s.hx, py: s.hy, pw: s.pw, ph: s.ph }, 8)
+          );
+          if (moved && other && other.neg !== p.neg) return cancel(p, other);
+          moveTo(p, p.hx, p.hy);
+          if (moved && other) bad("Deux bandes de m\xEAme signe ne s\u2019annulent pas : elles s\u2019ajoutent.");
+          else if (moved && units.some((u) => inside(q, u, 4)))
+            bad("Une bande x et une dalle 1 ne sont pas de la m\xEAme sorte.");
+        }
+      });
+    });
+    const check = () => {
+      if (live(false).length && live(true).length)
+        return bad("Il reste une bande \xE0 poser et une bande \xE0 retirer : elles s\u2019annulent.");
+      good();
+      line(`(${side(a)})(${side(b)}) = ${poly(1, a + b, a * b)}`);
+      done(
+        a < 0 && b < 0 ? "Rien \xE0 annuler : les bandes \xE0 retirer s\u2019ajoutent, et moins par moins donne des dalles \xE0 poser." : `R\xE9duite : ${poly(1, a + b, a * b)}.`
+      );
+    };
+    button("\u2713 Commande r\xE9duite", 640, 400, 270, check);
+    text("Glisse une bande sur une bande", 775, 140, 16, "soft");
+    text("de signe contraire.", 775, 162, 16, "soft");
+    text("Quand tout est r\xE9duit, valide.", 775, 196, 16, "soft");
+    setSolver(async () => {
+      while (live(false).length && live(true).length) {
+        cancel(live(false)[0], live(true)[0]);
+        await wait(420);
+      }
+      check();
+    });
+    const from = live(false)[0], to = live(true)[0];
+    if (from && to) hint([from.hx + from.pw / 2, from.hy + from.ph / 2], [to.hx + to.pw / 2, to.hy + to.ph / 2]);
+    refresh();
+  }
+  function cheater(s) {
+    zero(s.intro, "?");
+    text(s.who || "Un camarade affirme :", 480, 110, 20, "soft");
+    text(`${s.fl} = ${s.gl}`, 480, 160, 34);
+    text("Choisis une valeur de x", 480, 230, 18, "soft");
+    const out = el("g"), xs = s.xs || [0, 1, 2, 3, 4];
+    const pick = (x) => {
+      if (G.busy) return;
+      const [f, h] = [s.f(x), s.g(x)];
+      out.innerHTML = "";
+      text(`${s.fl} = ${String(f).replace("-", "\u2212")}`, 320, 420, 28, "", out);
+      text(`${s.gl} = ${String(h).replace("-", "\u2212")}`, 660, 420, 28, "", out).style.fill = f === h ? "" : "var(--red)";
+      text(f === h ? "\xE9gaux pour cette valeur" : "diff\xE9rents !", 480, 470, 20, "soft", out);
+      good();
+      if (f === h) {
+        SFX.flip();
+        zero(
+          `Pour x = ${x}, les deux donnent ${String(f).replace("-", "\u2212")}. Une valeur qui marche ne prouve rien : cherche encore.`,
+          "?"
+        );
+      } else {
+        burst(660, 410, "var(--red)", 16);
+        done(
+          `Pour x = ${x} : ${String(f).replace("-", "\u2212")} d\u2019un c\xF4t\xE9, ${String(h).replace("-", "\u2212")} de l\u2019autre. Un seul contre-exemple suffit.`
+        );
+      }
+    };
+    xs.forEach((x, i) => {
+      const g = el("g", { class: "btn", transform: `translate(${480 - (xs.length - 1) * 45 + i * 90},280)` });
+      el("circle", { r: 30, fill: "var(--panel2)", stroke: "var(--sq)", "stroke-width": 3 }, g);
+      text(String(x).replace("-", "\u2212"), 0, 9, 26, "", g);
+      g.addEventListener("click", () => pick(x));
+    });
+    setSolver(async () => {
+      const agree = xs.find((x) => s.f(x) === s.g(x));
+      if (agree !== void 0) {
+        pick(agree);
+        await wait(700);
+      }
+      pick(xs.find((x) => s.f(x) !== s.g(x)));
+    });
+    hint([480 - (xs.length - 1) * 45, 280]);
+    line(`${s.fl} = ${s.gl} ?`);
+  }
+
+  // docs/reports/mockups/chantier/panels.js
+  var shuffle = (a) => a.map((v) => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  var minus = (s) => String(s).trim().replace(/−/g, "-").replace(/\s+/g, "").replace(",", ".");
+  function story(panels) {
+    let i = 0;
+    const next = () => {
+      if (G.busy) return;
+      SFX.tick();
+      if (++i >= panels.length) return done("", { quiet: true });
+      show();
+    };
+    const show = () => {
+      const p = panels[i];
+      clearStage();
+      p.art?.();
+      if (p.zero) zero(p.zero, p.chest ?? "?");
+      line(p.line || "\u2026");
+      html(
+        `<div class="caption"><div><b>${p.who || "Z\xC9RO"}</b></div><span>${p.say}</span><button class="big go" id="snext">${i === panels.length - 1 ? "C\u2019est parti \u25B8" : "Continuer \u25B8"}</button></div>`
+      );
+      $("snext").onclick = next;
+    };
+    setSolver(async () => {
+      while (!G.busy) {
+        next();
+        await wait(120);
+      }
+    });
+    show();
+  }
+  function quiz({ title = "\xC9chauffement", intro, items, bravo = "Tout est en place pour la suite." }) {
+    let i = 0;
+    zero(intro, items.length);
+    const show = () => {
+      const it = items[i], opts = shuffle(it.o.map((t, k) => ({ t, ok: k === it.a })));
+      line(it.line || title);
+      const L = html(
+        `<div class="panel center"><div class="qsmall">${title} \xB7 ${i + 1} / ${items.length}</div><div class="qbig">${it.q}</div><div class="opts">${opts.map((o) => `<button class="big" data-ok="${o.ok ? 1 : 0}">${o.t}</button>`).join("")}</div></div>`
+      );
+      L.querySelectorAll(".opts .big").forEach(
+        (b) => b.onclick = () => {
+          if (G.busy || b.disabled) return;
+          if (b.dataset.ok === "1") {
+            good();
+            SFX.pop();
+            b.classList.add("right");
+            L.querySelectorAll(".opts .big").forEach((o) => o.disabled = true);
+            chest(items.length - i - 1);
+            if (it.yes) zero(it.yes, null);
+            setTimeout(() => {
+              if (++i >= items.length) done(bravo);
+              else show();
+            }, 520);
+          } else {
+            b.classList.add("wrong");
+            b.disabled = true;
+            bad(it.why || "Regarde encore : ce n\u2019est pas ce que donne le calcul.");
+          }
+        }
+      );
+    };
+    setSolver(async () => {
+      while (!G.busy) {
+        document.querySelector('#html [data-ok="1"]:not(:disabled)')?.click();
+        await wait(650);
+      }
+    });
+    show();
+  }
+  function sprint({ title = "Le sprint", intro, seconds = 60, gen: gen2, goals = [6, 9, 12] }) {
+    let score = 0, left = seconds, timer = 0, running = false;
+    zero(intro, "0");
+    line(`${title} : ${seconds} secondes`);
+    const finish = () => {
+      clearInterval(timer);
+      running = false;
+      const stars = score >= goals[2] ? 3 : score >= goals[1] ? 2 : score >= goals[0] ? 1 : 0;
+      if (!stars) {
+        html(
+          `<div class="panel center"><div class="qbig">${score} bonne${score > 1 ? "s" : ""} r\xE9ponse${score > 1 ? "s" : ""}</div><p>Il en faut ${goals[0]} pour passer. Les m\xEAmes calculs reviennent : tu vas plus vite \xE0 chaque essai.</p><button class="big go" id="sgo">Rejouer</button></div>`
+        );
+        $("sgo").onclick = start;
+        return zero(`Presque : ${score}. Encore un essai ?`, score, "sad");
+      }
+      setStars(stars);
+      html(
+        `<div class="panel center"><div class="qsmall">${title}</div><div class="qbig">${score} bonnes r\xE9ponses</div><p>${goals[0]} : \u2605 \xB7 ${goals[1]} : \u2605\u2605 \xB7 ${goals[2]} : \u2605\u2605\u2605</p></div>`
+      );
+      done(`${score} calculs justes en ${seconds} secondes.`, { chestText: String(score) });
+    };
+    const ask = () => {
+      const it = gen2(), opts = shuffle(it.o.map((t, k) => ({ t, ok: k === it.a })));
+      const L = html(
+        `<div class="panel center"><div class="timer"><i id="tbar" style="width:${left / seconds * 100}%"></i></div><div class="score">\u2605 ${score}</div><div class="qbig">${it.q}</div><div class="opts">${opts.map((o) => `<button class="big" data-ok="${o.ok ? 1 : 0}">${o.t}</button>`).join("")}</div></div>`
+      );
+      L.querySelectorAll(".opts .big").forEach(
+        (b) => b.onclick = () => {
+          if (!running) return;
+          if (b.dataset.ok === "1") {
+            score++;
+            G.combo++;
+            SFX.pop();
+            chest(score);
+          } else {
+            G.combo = 0;
+            SFX.bad();
+            left = Math.max(0, left - 2);
+            toast("\u22122 secondes");
+          }
+          ask();
+        }
+      );
+    };
+    const start = () => {
+      score = 0;
+      left = seconds;
+      running = true;
+      chest(0);
+      ask();
+      timer = setInterval(() => {
+        left -= 0.1;
+        const b = $("tbar");
+        if (b) b.style.width = `${Math.max(0, left / seconds * 100)}%`;
+        if (left <= 0) finish();
+      }, 100);
+    };
+    html(
+      `<div class="panel center"><div class="qsmall">${title}</div><div class="qbig">${seconds} secondes, un calcul \xE0 la fois</div><p>Une bonne r\xE9ponse : +1. Une erreur : \u22122 secondes. ${goals[0]} pour passer, ${goals[2]} pour les trois \xE9toiles.</p><button class="big go" id="sgo">Partir</button></div>`
+    );
+    $("sgo").onclick = start;
+    setSolver(async () => {
+      if (!running) start();
+      score = goals[2];
+      chest(score);
+      await wait(200);
+      finish();
+    });
+    G.onLeave = () => clearInterval(timer);
+  }
+  function forge({
+    title = "\xC9cris ta r\xE8gle",
+    intro,
+    evidence,
+    sentence,
+    test,
+    seal,
+    idle,
+    lineText = "ta r\xE8gle = ?"
+  }) {
+    const pick = {};
+    zero(intro, "?");
+    idle?.();
+    line(lineText);
+    const render = () => {
+      const rows = evidence ? `<table class="ev"><tr>${evidence.head.map((h) => `<th>${h}</th>`).join("")}</tr>${evidence.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>` : "";
+      const words = sentence.map(
+        (p) => typeof p === "string" ? p : `<span class="pick">${p.o.map((o) => `<button class="chip${pick[p.id] === o ? " on" : ""}" data-id="${p.id}" data-o="${o}">${o}</button>`).join("")}</span>`
+      ).join("");
+      const L = html(
+        `<div class="panel right"><h3>${title}</h3>${evidence ? "<p>Ce que le plateau t\u2019a montr\xE9 :</p>" : ""}${rows}<div class="sentence">${words}</div><button class="big go" id="ftest">Tester ma r\xE8gle</button><div id="fseal"></div></div>`
+      );
+      L.querySelectorAll(".chip").forEach(
+        (c) => c.onclick = () => {
+          if (G.busy) return;
+          pick[c.dataset.id] = c.dataset.o;
+          SFX.tick();
+          render();
+        }
+      );
+      $("ftest").onclick = run;
+    };
+    const run = () => {
+      if (G.busy) return;
+      const holes = sentence.filter((p) => typeof p !== "string");
+      if (holes.some((p) => !pick[p.id]))
+        return zero("Ta r\xE8gle a encore un trou : choisis un mot pour chaque case.", null);
+      const r = test ? test(pick) : { ok: holes.every((p) => pick[p.id] === p.a) };
+      if (r.line) line(r.line);
+      if (!r.ok) return bad(r.msg || "Sur ce cas, ta r\xE8gle ne donne pas ce que montre le plateau.");
+      good();
+      SFX.win();
+      burst(300, 260, "var(--unit)", 20);
+      $("fseal").innerHTML = `<div class="seal">R\xE8gle scell\xE9e : ${seal.name}
+${seal.rule}</div>`;
+      done(r.msg || `Ta r\xE8gle tient sur un cas que tu n\u2019avais jamais vu. Elle a un nom : ${seal.name}.`);
+    };
+    setSolver(async () => {
+      sentence.filter((p) => typeof p !== "string").forEach((p) => pick[p.id] = p.a);
+      render();
+      await wait(300);
+      run();
+    });
+    render();
+  }
+  function fields(template, id) {
+    let n = 0;
+    const markup = template.map((p) => {
+      if (typeof p === "string") return `<span>${p}</span>`;
+      const k = `${id}_${n++}`;
+      return p.o ? `<button class="chip" id="${k}" data-v="">?</button>` : `<input class="num" id="${k}" inputmode="numeric" autocomplete="off" style="width:${p.w || 70}px">`;
+    }).join("");
+    const holes = template.filter((p) => typeof p !== "string");
+    const node = (i) => $(`${id}_${i}`);
+    const wire = () => holes.forEach((p, i) => {
+      if (p.o)
+        node(i).onclick = () => {
+          const e = node(i), at = p.o.indexOf(e.dataset.v);
+          e.dataset.v = p.o[(at + 1) % p.o.length];
+          e.textContent = e.dataset.v;
+          e.classList.add("on");
+          SFX.tick();
+        };
+    });
+    const read = (i) => holes[i].o ? node(i).dataset.v : minus(node(i).value);
+    const right = (i) => holes[i].o ? read(i) === holes[i].a : read(i) !== "" && Number(read(i)) === holes[i].a;
+    const check = () => {
+      let ok = true;
+      holes.forEach((p, i) => {
+        const good1 = right(i);
+        ok = ok && good1;
+        if (!p.o) {
+          node(i).classList.toggle("bad", !good1);
+          node(i).classList.toggle("good", good1);
+        }
+      });
+      return ok;
+    };
+    const solve = () => holes.forEach((p, i) => {
+      if (p.o) {
+        node(i).dataset.v = p.a;
+        node(i).textContent = p.a;
+      } else node(i).value = String(p.a);
+    });
+    return { markup, wire, check, solve };
+  }
+  function written({ title = "\xC0 toi, par \xE9crit", intro, prompt, template, help, bravo, lineText }) {
+    zero(intro, "?");
+    const f = fields(template, "w");
+    html(
+      `<div class="panel center"><div class="qsmall">${title}</div><p>${prompt}</p><div class="expr">${f.markup}</div><button class="big go" id="wok">Valider</button><p id="whelp" class="helpt"></p></div>`
+    );
+    f.wire();
+    const check = () => {
+      if (G.busy) return;
+      if (f.check()) {
+        good();
+        return done(bravo || "Exact, et sans plateau.");
+      }
+      $("whelp").textContent = help || "";
+      bad(help || "Une case ne va pas : refais le calcul terme par terme.");
+    };
+    $("wok").onclick = check;
+    setSolver(async () => {
+      f.solve();
+      await wait(300);
+      check();
+    });
+    line(lineText || prompt.replace(/<[^>]+>/g, ""));
+  }
+  function brevet({ title, source = "D\xE9fi brevet", statement, parts, bravo }) {
+    zero("Comme au brevet : tout est dans l\u2019\xE9nonc\xE9. R\xE9ponds question par question.", parts.length);
+    const fs = parts.map((p, i) => fields(p.template, `b${i}`));
+    html(`<div class="panel full sheet"><div class="tag">${source.toUpperCase()}</div><h3>${title}</h3><p>${statement}</p>
+    ${parts.map((p, i) => `<div class="part${i ? " locked" : ""}" id="part${i}"><p><b>${i + 1}.</b> ${p.q}</p><div class="expr">${fs[i].markup}<button class="big go" id="bok${i}" style="font-size:.95rem;padding:8px 14px">Valider</button></div><p class="helpt" id="bh${i}"></p></div>`).join("")}</div>`);
+    let at = 0;
+    const check = (i) => {
+      if (G.busy || i !== at) return;
+      if (!fs[i].check()) {
+        $(`bh${i}`).textContent = parts[i].help || "";
+        return bad(parts[i].help || "Une case ne va pas : reprends ce calcul.");
+      }
+      good();
+      SFX.pop();
+      $(`part${i}`).classList.add("won");
+      $(`bh${i}`).textContent = parts[i].ok || "\u2714";
+      $(`bh${i}`).style.color = "var(--ok)";
+      at++;
+      chest(parts.length - at);
+      if (at === parts.length) return done(bravo || "Exercice complet : chaque r\xE9ponse est juste.");
+      $(`part${at}`).classList.remove("locked");
+    };
+    fs.forEach((f, i) => {
+      f.wire();
+      $(`bok${i}`).onclick = () => check(i);
+    });
+    setSolver(async () => {
+      while (at < parts.length && !G.busy) {
+        fs[at].solve();
+        await wait(250);
+        check(at);
+        await wait(250);
+      }
+    });
+    line(title);
+  }
+  function fiche({ rules, example, traps, words }) {
+    zero("Ta fiche : tout ce que tu as forg\xE9 dans cette le\xE7on, sur un seul \xE9cran.", "\u2713");
+    html(`<div class="panel full"><div class="fiche">
+    <div class="col"><section style="flex:1"><h4>Les r\xE8gles forg\xE9es</h4>${rules.map((r) => `<div class="r"><b>${r.rule}</b><small>${r.name} \u2014 ex. ${r.ex}</small></div>`).join("")}</section>
+      <section><h4>Un exemple pas \xE0 pas</h4>${example.map((l) => `<p>${l}</p>`).join("")}</section></div>
+    <div class="col"><section><h4>Les pi\xE8ges</h4><ul>${traps.map((t) => `<li>${t}</li>`).join("")}</ul></section>
+      <section style="flex:1"><h4>Les mots</h4>${words.map(([w, d]) => `<p><b>${w}</b> : ${d}</p>`).join("")}</section>
+      <button class="big go" id="fok">J\u2019ai tout relu \u2714</button></div></div></div>`);
+    const ok = () => !G.busy && done("Le\xE7on boucl\xE9e. La fiche reste ouverte depuis la carte.", { quiet: true, chestText: "\u2713" });
+    $("fok").onclick = ok;
+    setSolver(async () => ok());
+    line("La fiche de la le\xE7on");
+  }
+
+  // docs/reports/mockups/chantier/l2.js
+  var rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  var pickOne = (a) => a[rnd(0, a.length - 1)];
+  var de = (w) => /^[AEIOUÉÈÂÎ]/.test(w) ? `d\u2019${w}` : `de ${w}`;
+  var shuffle2 = (a) => a.map((v) => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  var O = ["+", "\u2212"];
+  var dark = (x, y, w, h) => el("rect", { x, y, width: w, height: h, rx: 14, fill: "#0e1426", opacity: 0.85 });
+  var white = (t, x, y, s = 20) => {
+    const e = text(t, x, y, s);
+    e.style.fill = "#fff";
+    return e;
+  };
+  function plan(x0, y0, inside2 = "x = ?") {
+    el("rect", {
+      x: x0 - 40,
+      y: y0 - 56,
+      width: 330,
+      height: 290,
+      rx: 12,
+      fill: "#f4f6ff",
+      transform: `rotate(-2 ${x0 + 125} ${y0 + 90})`
+    });
+    el("rect", {
+      x: x0 + 20,
+      y: y0,
+      width: 210,
+      height: 180,
+      fill: "#dfe6f7",
+      stroke: "#16203d",
+      "stroke-width": 4,
+      "stroke-dasharray": "12 7"
+    });
+    text("x + 3", x0 + 125, y0 - 16, 22).style.fill = "#16203d";
+    text("x + 2", x0 - 12, y0 + 96, 22).style.fill = "#16203d";
+    text(inside2, x0 + 125, y0 + 100, 30).style.fill = "#3b6fd4";
+  }
+  var art = {
+    ask() {
+      backdrop();
+      person(null, 170, 222, { shirt: "#e07a3f", s: 1.35 });
+      zeroArt(null, 830, 300, 1.7, "?");
+      plan(380, 120);
+    },
+    slabs() {
+      backdrop();
+      zeroArt(null, 150, 290, 1.9, "3");
+      dark(300, 110, 600, 260);
+      el("rect", { x: 330, y: 140, width: 120, height: 120, rx: 8, fill: FILL.sq });
+      white("x sur x", 390, 296, 18);
+      white("x\xB2", 390, 208, 26);
+      el("rect", { x: 490, y: 140, width: 40, height: 120, rx: 6, fill: FILL.strip });
+      white("bande x", 510, 296, 18);
+      el("rect", { x: 600, y: 220, width: 40, height: 40, rx: 6, fill: FILL.unit });
+      white("dalle 1", 620, 296, 18);
+      el("rect", { x: 740, y: 140, width: 40, height: 120, rx: 6, fill: NEG });
+      white("\xE0 retirer", 760, 296, 18);
+      white("le c\xF4t\xE9 x d\u2019une bande = le c\xF4t\xE9 du grand carr\xE9", 600, 348, 16);
+    },
+    question() {
+      backdrop();
+      zeroArt(null, 180, 290, 2.1, "?");
+      plan(470, 120, "? ? ?");
+    }
+  };
+  var RULE = { "a + b": 7, "a \xD7 b": 10, a: 2, b: 5 };
+  function testOrder(pk) {
+    const s = RULE[pk.s], u = RULE[pk.u], r = terraceTest(2, 5, [1, s, u]);
+    if (!r.empty && !r.over)
+      return {
+        ok: true,
+        line: "(x + 2)(x + 5) = x\xB2 + 7x + 10",
+        msg: "Ta r\xE8gle commande 7 bandes et 10 dalles 1 : la terrasse est couverte, rien en trop."
+      };
+    return {
+      ok: false,
+      line: `(x + 2)(x + 5) = x\xB2 + ${s}x + ${u} ?`,
+      msg: `Ta r\xE8gle commande ${s} bandes et ${u} dalles 1. ${holesMsg(r)}`
+    };
+  }
+  function blade(x1, y1, x2, y2, onCut) {
+    const g = el("g");
+    el("line", { x1, y1, x2, y2, stroke: "var(--hot)", "stroke-width": 3, "stroke-dasharray": "3 9", opacity: 0.75 }, g);
+    const trail = el("line", { class: "cutline", x1, y1, x2: x1, y2: y1 }, g);
+    const h = el("g", { class: "pc", transform: `translate(${x1},${y1})` }, g);
+    el("circle", { r: 19, fill: "var(--panel2)", stroke: "var(--hot)", "stroke-width": 3 }, h);
+    text("\u2702", 0, 7, 20, "", h);
+    const L2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+    let t = 0, cut = false;
+    const at = (v) => {
+      const x = x1 + (x2 - x1) * v, y = y1 + (y2 - y1) * v;
+      h.setAttribute("transform", `translate(${x},${y})`);
+      trail.setAttribute("x2", x);
+      trail.setAttribute("y2", y);
+    };
+    const finish = () => {
+      if (cut) return;
+      cut = true;
+      g.remove();
+      SFX.cut();
+      good();
+      onCut();
+    };
+    drag(h, {
+      move: (q) => {
+        if (cut) return;
+        t = clamp(((q.x - x1) * (x2 - x1) + (q.y - y1) * (y2 - y1)) / L2, 0, 1);
+        at(t);
+        if (t > 0.96) finish();
+      },
+      end: (q, moved) => {
+        if (cut) return;
+        if (!moved) return zero("Glisse les ciseaux le long des pointill\xE9s, jusqu\u2019au bout.", null);
+        t = 0;
+        at(0);
+        bad("La coupe s\u2019est arr\xEAt\xE9e en route : le morceau tient encore. Va jusqu\u2019au bout des pointill\xE9s.");
+      }
+    });
+    return { finish, from: [x1, y1], to: [x2, y2] };
+  }
+  function card(v, x, y, w, h, size, onDrop, stroke = "var(--sq)") {
+    const c = piece(x, y, w, h, "var(--panel2)");
+    c.r.setAttribute("stroke", stroke);
+    c.r.setAttribute("stroke-width", 3);
+    text(v, w / 2, h / 2 + size / 3 + 1, size, "", c);
+    Object.assign(c, { v, hx: x, hy: y });
+    c.home = () => moveTo(c, c.hx, c.hy);
+    drag(c, {
+      start: () => c.parentNode.appendChild(c),
+      move: (q, dx, dy) => moveTo(c, c.hx + dx, c.hy + dy),
+      end: (q, moved) => {
+        if (!moved) return c.home();
+        onDrop(c, q);
+      }
+    });
+    return c;
+  }
+  function bands(phase, intro) {
+    const [ox, oy, GAP, W2, D5] = [130, 112, 18, 2 * U, 5 * U];
+    zero(intro, phase === 1 ? "\u2702" : "6");
+    const BAND = { L: "x(x + 5)", R: "2(x + 5)" }, PIECE = { TL: "x\xB2", BL: "5x", TR: "2x", BR: "10" };
+    const st = {
+      v: phase === 2,
+      h: { L: false, R: false },
+      name: phase === 2 ? { ...BAND } : { L: null, R: null },
+      four: { TL: null, BL: null, TR: null, BR: null }
+    };
+    const layer = el("g");
+    const geo = () => {
+      if (!st.v)
+        return [
+          {
+            id: "all",
+            x: ox,
+            y: oy,
+            w: X + W2,
+            h: X + D5,
+            fill: "blk",
+            name: "(x + 2)(x + 5)",
+            dims: ["x + 2", "x + 5"]
+          }
+        ];
+      const out = [];
+      for (const [s, x, w, wl] of [
+        ["L", ox, X, "x"],
+        ["R", ox + X + GAP, W2, "2"]
+      ]) {
+        if (phase === 1 || !st.h[s]) {
+          out.push({
+            id: s,
+            x,
+            y: oy,
+            w,
+            h: X + D5,
+            fill: "blk",
+            name: st.name[s],
+            want: BAND[s],
+            dims: [wl, "x + 5"],
+            open: phase === 1
+          });
+          continue;
+        }
+        out.push({
+          id: `T${s}`,
+          x,
+          y: oy,
+          w,
+          h: X,
+          fill: s === "L" ? "sq" : "strip",
+          name: st.four[`T${s}`],
+          want: PIECE[`T${s}`],
+          dims: [wl, "x"],
+          open: true
+        });
+        out.push({
+          id: `B${s}`,
+          x,
+          y: oy + X + GAP,
+          w,
+          h: D5,
+          fill: s === "L" ? "strip" : "unit",
+          name: st.four[`B${s}`],
+          want: PIECE[`B${s}`],
+          dims: [wl, "5"],
+          open: true
+        });
+      }
+      return out;
+    };
+    const render = () => {
+      layer.innerHTML = "";
+      for (const p of geo()) {
+        el(
+          "rect",
+          { class: "cell", x: p.x + 3, y: p.y + 3, width: p.w - 6, height: p.h - 6, rx: 8, fill: `var(--${p.fill})` },
+          layer
+        );
+        if (p.name) text(p.name, p.x + p.w / 2, p.y + p.h / 2 + 7, p.w > 100 ? 20 : 16, "", layer).style.fill = "#fff";
+        else if (p.open) {
+          el(
+            "rect",
+            {
+              x: p.x + p.w / 2 - 32,
+              y: p.y + p.h / 2 - 20,
+              width: 64,
+              height: 40,
+              rx: 10,
+              fill: "none",
+              stroke: "#fff",
+              "stroke-width": 3,
+              "stroke-dasharray": "7 5"
+            },
+            layer
+          );
+          text("?", p.x + p.w / 2, p.y + p.h / 2 + 8, 22, "", layer).style.fill = "#fff";
+        }
+      }
+      const rx = ox + X + (st.v ? GAP : 0);
+      text("x", ox + X / 2, oy - 14, 22, "", layer);
+      text("2", rx + W2 / 2, oy - 14, 22, "", layer);
+      if (phase === 2 && st.h.L) {
+        text("x", ox - 26, oy + X / 2 + 8, 22, "", layer);
+        text("5", ox - 26, oy + X + GAP + D5 / 2 + 8, 22, "", layer);
+      } else text("x + 5", ox - 52, oy + (X + D5) / 2 + 8, 22, "", layer);
+      if (phase === 2 && st.h.R) {
+        text("x", rx + W2 + 22, oy + X / 2 + 8, 22, "", layer);
+        text("5", rx + W2 + 22, oy + X + GAP + D5 / 2 + 8, 22, "", layer);
+      }
+    };
+    const left = () => phase === 1 ? (st.v ? 0 : 1) + Object.values(st.name).filter((n) => !n).length : Object.values(st.h).filter((c) => !c).length + Object.values(st.four).filter((n) => !n).length;
+    const refresh = () => {
+      render();
+      chest(left());
+      if (phase === 1) {
+        line(st.v ? `(x + 2)(x + 5) = ${st.name.L || "\u2026"} + ${st.name.R || "\u2026"}` : "(x + 2)(x + 5) = ?");
+        if (st.name.L && st.name.R)
+          done(
+            "Deux bandes, deux produits : x + 2 s\u2019est ouvert, (x + 5) est rest\xE9 en bloc. C\u2019est la distributivit\xE9 simple.",
+            { chestText: "\u2713" }
+          );
+        return;
+      }
+      const f = st.four;
+      line(`x(x + 5) + 2(x + 5) = ${[f.TL, f.BL, f.TR, f.BR].map((n) => n || "\u2026").join(" + ")}`);
+      if (Object.values(f).every(Boolean)) {
+        line("x(x + 5) + 2(x + 5) = x\xB2 + 5x + 2x + 10 = x\xB2 + 7x + 10");
+        done(
+          "Chaque bande s\u2019est ouverte \xE0 son tour : deux distributivit\xE9s simples, quatre produits. R\xE9duit : x\xB2 + 7x + 10.",
+          { chestText: "\u2713" }
+        );
+      }
+    };
+    const chips = [];
+    const drop = (c, q) => {
+      if (G.busy) return c.home();
+      const p = geo().find((g) => q.x > g.x && q.x < g.x + g.w && q.y > g.y && q.y < g.y + g.h);
+      if (!p) return c.home();
+      c.home();
+      if (p.id === "all") return bad("Le bloc est encore entier : il garde ses deux parenth\xE8ses. Coupe-le d\u2019abord.");
+      if (!p.open) return bad(`Cette bande n\u2019est pas encore coup\xE9e : ${p.name} garde sa parenth\xE8se. Coupe-la d\u2019abord.`);
+      if (p.name) return zero("Ce morceau a d\xE9j\xE0 son \xE9tiquette.", null);
+      if (c.v !== p.want)
+        return bad(`Ce morceau mesure ${p.dims[0]} de large sur ${p.dims[1]} de haut : ${c.v} n\u2019est pas son aire.`);
+      name(c, p.id);
+    };
+    const name = (c, id) => {
+      if (phase === 1) st.name[id] = c.v;
+      else st.four[id] = c.v;
+      c.remove();
+      good();
+      SFX.snap();
+      const p = geo().find((g) => g.id === id);
+      burst(p.x + p.w / 2, p.y + p.h / 2, "var(--unit)", 12);
+      refresh();
+    };
+    const showChips = (list, w, cols) => {
+      text("Les \xE9tiquettes", 720, 160, 18, "soft");
+      text("une aire = largeur \xD7 hauteur", 720, 440, 16, "soft");
+      shuffle2(list).forEach(
+        (v, i) => chips.push(card(v, 540 + i % cols * (w + 14), 186 + Math.floor(i / cols) * 70, w, 54, 21, drop))
+      );
+    };
+    render();
+    let cuts = [];
+    if (phase === 1) {
+      const tip = text("Coupe le bloc : fais glisser les ciseaux", 720, 120, 17, "soft");
+      const b = blade(ox + X, oy - 44, ox + X, oy + X + D5 + 16, () => {
+        st.v = true;
+        tip.textContent = "Nomme chaque bande : glisse son \xE9tiquette";
+        zero("Deux bandes. Glisse sur chacune l\u2019\xE9tiquette de son aire.", null);
+        showChips([BAND.L, BAND.R, "x(x + 2)", "2x + 5", "5(x + 2)"], 180, 2);
+        refresh();
+        hint([540 + 90, 213], [ox + X / 2, oy + 200]);
+      });
+      cuts = [b];
+      hint(b.from, [ox + X, oy + 200]);
+    } else {
+      text("Coupe chaque bande, puis nomme les morceaux", 720, 120, 17, "soft");
+      const rx = ox + X + GAP;
+      cuts = [
+        ["L", ox - 44, ox + X + 10],
+        ["R", rx + W2 + 44, rx - 10]
+      ].map(
+        ([s, a, b]) => blade(a, oy + X, b, oy + X, () => {
+          st.h[s] = true;
+          zero(`La bande ${BAND[s]} est coup\xE9e : deux morceaux simples \xE0 nommer.`, null);
+          refresh();
+        })
+      );
+      showChips(["x\xB2", "5x", "2x", "10", "7x", "7"], 110, 3);
+      hint(cuts[0].from, cuts[0].to);
+    }
+    setSolver(async () => {
+      for (const b of cuts) {
+        b.finish();
+        await wait(350);
+      }
+      for (const p of geo()) {
+        if (p.name || !p.open) continue;
+        const c = chips.find((k) => k.v === p.want && k.isConnected);
+        name(c, p.id);
+        await wait(350);
+      }
+    });
+    refresh();
+  }
+  function proof(intro) {
+    zero(intro, "6");
+    text("Prouve-le pour TOUS les nombres a, b, c, d :  (a + b)(c + d) = ac + ad + bc + bd", 480, 52, 18, "soft");
+    const LINES = [
+      "(a + b)(c + d) = a(c + d) + b(c + d)",
+      "a(c + d) = ac + ad   et   b(c + d) = bc + bd",
+      "donc (a + b)(c + d) = ac + ad + bc + bd"
+    ];
+    const WHY = [
+      "distributivit\xE9 sur a + b",
+      "distributivit\xE9 sur c + d",
+      "on remplace dans la ligne 1",
+      "a par c, b par d, c\u2019est tout"
+    ];
+    const ROWS = [0, 1, 2].map((r) => ({ y: 76 + r * 70, line: null, why: null }));
+    const [LX, LW, JX, JW, RH] = [30, 520, 570, 360, 54];
+    ROWS.forEach((r, i) => {
+      el("rect", {
+        x: LX,
+        y: r.y,
+        width: LW,
+        height: RH,
+        rx: 12,
+        fill: "none",
+        stroke: "var(--line)",
+        "stroke-width": 3,
+        "stroke-dasharray": "8 6"
+      });
+      r.t1 = text(`ligne ${i + 1}`, LX + LW / 2, r.y + 34, 17, "soft");
+      el("rect", {
+        x: JX,
+        y: r.y,
+        width: JW,
+        height: RH,
+        rx: 12,
+        fill: "none",
+        stroke: "var(--hot)",
+        "stroke-width": 3,
+        "stroke-dasharray": "8 6"
+      });
+      r.t2 = text("pourquoi ?", JX + JW / 2, r.y + 34, 17, "soft");
+    });
+    text("Glisse chaque ligne \xE0 sa place, puis sa raison \xE0 c\xF4t\xE9.", 480, 306, 16, "soft");
+    const filled = () => ROWS.reduce((n, r) => n + !!r.line + !!r.why, 0);
+    const refresh = () => {
+      chest(6 - filled());
+      const a = ROWS[0].line ? "a(c + d) + b(c + d)" : "\u2026", c = ROWS[2].line ? "ac + ad + bc + bd" : "\u2026";
+      line(`(a + b)(c + d) = ${a} = ${c}`);
+      if (filled() === 6)
+        done("Prouv\xE9 pour tous les nombres : la distributivit\xE9 simple, deux fois. Plus besoin de terrasse.", {
+          chestText: "\u2713"
+        });
+    };
+    const LINE_WHY = (i, r) => i === 2 ? "Ce \xAB donc \xBB conclut : il vient en dernier." : i === 0 ? "Cette ligne part du produit (a + b)(c + d) : c\u2019est le point de d\xE9part." : r === 0 ? "Cette ligne ouvre a(c + d) et b(c + d) : il faut d\u2019abord les avoir \xE9crits." : "Avant de conclure, il faut ouvrir a(c + d) et b(c + d).";
+    const JUST_WHY = [
+      "Dans cette ligne, c + d reste en bloc : c\u2019est a + b qu\u2019on ouvre.",
+      "Dans cette ligne, c\u2019est c + d qu\u2019on ouvre : a et b restent devant.",
+      "Cette ligne ne distribue rien : elle remet dans la ligne 1 ce que dit la ligne 2."
+    ];
+    const rowAt = (q, x0, w) => ROWS.findIndex((r) => q.x > x0 && q.x < x0 + w && q.y > r.y - 8 && q.y < r.y + RH + 8);
+    const putLine = (c, r) => {
+      ROWS[r].line = c;
+      ROWS[r].t1.remove();
+      moveTo(c, LX, ROWS[r].y + 2);
+      c.style.pointerEvents = "none";
+      c.r.setAttribute("stroke", "var(--ok)");
+      good();
+      SFX.snap();
+      refresh();
+    };
+    const putWhy = (c, r) => {
+      ROWS[r].why = c;
+      ROWS[r].t2.remove();
+      moveTo(c, JX, ROWS[r].y + 2);
+      c.style.pointerEvents = "none";
+      c.r.setAttribute("stroke", "var(--ok)");
+      good();
+      SFX.snap();
+      burst(JX + JW / 2, ROWS[r].y + 26, "var(--unit)", 10);
+      refresh();
+    };
+    const lineCards = shuffle2([0, 1, 2]).map(
+      (i, k) => Object.assign(
+        card(LINES[i], LX, 326 + k * 64, LW, 50, 19, (c, q) => {
+          const r = rowAt(q, LX - 10, LW + 20);
+          if (r < 0) return c.home();
+          if (ROWS[r].line) return c.home();
+          if (r !== c.i) {
+            c.home();
+            return bad(LINE_WHY(c.i, r));
+          }
+          putLine(c, r);
+        }),
+        { i }
+      )
+    );
+    const whyCards = shuffle2([0, 1, 2, 3]).map(
+      (i, k) => Object.assign(
+        card(
+          WHY[i],
+          JX,
+          322 + k * 54,
+          JW,
+          46,
+          17,
+          (c, q) => {
+            const r = rowAt(q, JX - 10, JW + 20);
+            if (r < 0) return c.home();
+            if (ROWS[r].why) return c.home();
+            if (!ROWS[r].line) {
+              c.home();
+              return zero("Pose d\u2019abord la ligne, puis sa raison.", null);
+            }
+            if (c.i === 3) {
+              c.home();
+              return bad("a \xD7 c et b \xD7 d seulement : sur la terrasse, ad et bc resteraient deux trous.");
+            }
+            if (r !== c.i) {
+              c.home();
+              return bad(JUST_WHY[r]);
+            }
+            putWhy(c, r);
+          },
+          "var(--hot)"
+        ),
+        { i }
+      )
+    );
+    setSolver(async () => {
+      for (let r = 0; r < 3; r++) {
+        if (!ROWS[r].line) {
+          putLine(
+            lineCards.find((c) => c.i === r),
+            r
+          );
+          await wait(300);
+        }
+        if (!ROWS[r].why) {
+          putWhy(
+            whyCards.find((c) => c.i === r),
+            r
+          );
+          await wait(300);
+        }
+      }
+    });
+    const first = lineCards.find((c) => c.i === 0);
+    hint([first.hx + LW / 2, first.hy + 25], [LX + LW / 2, ROWS[0].y + 27]);
+    refresh();
+  }
+  function copies(intro) {
+    const P = (x) => (x + 5) * (x - 3);
+    const C = shuffle2([
+      { who: "In\xE8s", t: "x\xB2 + 2x \u2212 15", f: (x) => x * x + 2 * x - 15, ok: true },
+      { who: "L\xE9o", t: "x\xB2 \u2212 15", f: (x) => x * x - 15 },
+      { who: "Sami", t: "x\xB2 + 2x + 15", f: (x) => x * x + 2 * x + 15 }
+    ]);
+    zero(intro, "2");
+    const [BX, BY, BW, BH] = [320, 52, 320, 70];
+    el("rect", {
+      x: BX,
+      y: BY,
+      width: BW,
+      height: BH,
+      rx: 16,
+      fill: "var(--bed)",
+      stroke: "var(--sq)",
+      "stroke-width": 4
+    });
+    text("(x + 5)(x \u2212 3)", 480, 98, 30);
+    const said = text("le produit \xE0 d\xE9velopper", 480, 152, 18, "soft");
+    const tried = [];
+    const alive = () => C.filter((c) => !c.struck);
+    C.forEach((c, i) => {
+      const x0 = 40 + i * 300;
+      c.node = card("", x0, 180, 280, 124, 16, (n, q) => dropCopy(c, q));
+      c.node.querySelector("text").remove();
+      text(`copie ${de(c.who)}`, 140, 28, 16, "soft", c.node);
+      text(c.t, 140, 70, 27, "", c.node);
+      c.val = text("", 140, 106, 19, "", c.node);
+    });
+    text("Choisis une valeur de x", 480, 352, 18, "soft");
+    const xs = [-1, 0, 1, 2, 3];
+    const pick = (x) => {
+      if (G.busy) return;
+      const v = P(x), hit = [];
+      tried.push(x);
+      said.textContent = `pour x = ${num(x)} : ${num(x + 5)} \xD7 (${num(x - 3)}) = ${num(v)}`;
+      said.setAttribute("class", "");
+      line(`x = ${num(x)} : (x + 5)(x \u2212 3) = ${num(x + 5)} \xD7 (${num(x - 3)}) = ${num(v)}`);
+      C.forEach((c) => {
+        const w = c.f(x);
+        c.val.textContent = `pour x = ${num(x)} : ${num(w)}`;
+        c.val.style.fill = w === v ? "var(--ok)" : "var(--red)";
+        if (w !== v && !c.struck) {
+          c.struck = { x, w };
+          hit.push(c.who);
+          el(
+            "line",
+            { x1: 14, y1: 62, x2: 266, y2: 62, stroke: "var(--red)", "stroke-width": 5, "stroke-linecap": "round" },
+            c.node
+          );
+          c.node.r.setAttribute("stroke", "var(--red)");
+          c.node.style.opacity = 0.55;
+          burst(c.node.px + 140, c.node.py + 62, "var(--red)", 12);
+        }
+      });
+      good();
+      SFX.flip();
+      chest(alive().length - 1);
+      if (alive().length === 1)
+        zero(`Une seule copie r\xE9siste : celle ${de(alive()[0].who)}. Glisse-la sur le produit.`, null);
+      else if (hit.length)
+        zero(
+          `Pour x = ${num(x)}, la copie ${de(hit[0])} ne donne pas ${num(v)} : barr\xE9e. Mais deux copies donnent encore ${num(v)}\u2026`,
+          null
+        );
+      else
+        zero(
+          `Pour x = ${num(x)}, les copies restantes donnent toutes ${num(v)}. \xC7a ne d\xE9partage rien : essaie une autre valeur.`,
+          null
+        );
+    };
+    xs.forEach((x, i) => {
+      const g = el("g", { class: "btn", transform: `translate(${480 - 2 * 90 + i * 90},404)` });
+      el("circle", { r: 30, fill: "var(--panel2)", stroke: "var(--sq)", "stroke-width": 3 }, g);
+      text(num(x), 0, 9, 26, "", g);
+      g.addEventListener("click", () => pick(x));
+    });
+    text("Puis glisse la seule copie qui reste sur le produit.", 480, 476, 16, "soft");
+    function dropCopy(c, q) {
+      const n = c.node;
+      n.home();
+      if (G.busy || !(q.x > BX - 20 && q.x < BX + BW + 20 && q.y > BY - 20 && q.y < BY + BH + 30)) return;
+      if (c.struck)
+        return bad(
+          `Cette copie est barr\xE9e : pour x = ${num(c.struck.x)}, elle donne ${num(c.struck.w)}, le produit donne ${num(P(c.struck.x))}.`
+        );
+      if (alive().length > 1)
+        return bad(
+          `${["", "Une", "Deux", "Trois"][alive().length]} copies donnent encore le m\xEAme nombre que le produit${tried.length ? ". Choisis une autre valeur de x." : " : tu n\u2019as essay\xE9 aucune valeur. Choisis-en une."}`
+        );
+      good();
+      SFX.win();
+      moveTo(n, BX + 20, BY + BH + 10);
+      line("(x + 5)(x \u2212 3) = x\xB2 \u2212 3x + 5x \u2212 15 = x\xB2 + 2x \u2212 15");
+      done(
+        `La copie ${de(c.who)} r\xE9siste. Les valeurs ont barr\xE9 les autres ; c\u2019est le d\xE9veloppement, lui, qui prouve la sienne.`,
+        { chestText: "\u2713" }
+      );
+    }
+    setSolver(async () => {
+      pick(0);
+      await wait(500);
+      if (alive().length > 1) {
+        pick(1);
+        await wait(500);
+      }
+      dropCopy(
+        C.find((c) => c.ok),
+        { x: 480, y: 90 }
+      );
+    });
+    hint([480 - 90, 404]);
+    line("(x + 5)(x \u2212 3) = ?");
+  }
+  function gen() {
+    const nz = () => pickOne([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]);
+    const a = nz(), b = nz(), s = a + b, p = a * b;
+    const o = [poly(1, s, p)];
+    const add = (list) => {
+      for (const t of list)
+        if (!o.includes(t)) {
+          o.push(t);
+          return;
+        }
+    };
+    add([...shuffle2([poly(1, 0, p), poly(1, -s, p)]), poly(1, -s, -p)]);
+    add([poly(1, s, s), poly(1, s, -p), poly(1, s, p + 1)]);
+    return { q: `(${side(a)})(${side(b)})`, o, a: 0 };
+  }
+  var LESSON = {
+    id: "l2",
+    n: 2,
+    title: "D\xE9velopper un produit de deux sommes",
+    tagline: "la double distributivit\xE9",
+    world: "Le chantier des dalles",
+    hello: "Un client veut une terrasse\u2026 mais il n\u2019a pas encore choisi sa taille. On commande quand m\xEAme ! Clique la premi\xE8re \xE9tape.",
+    goals: [
+      "d\xE9velopper (a + b)(c + d) : chaque terme par chaque terme",
+      "prouver cette r\xE8gle avec deux distributivit\xE9s simples",
+      "d\xE9velopper et r\xE9duire avec des moins et des termes isol\xE9s",
+      "contr\xF4ler un d\xE9veloppement en rempla\xE7ant x par une valeur"
+    ],
+    next: { title: "Factoriser une diff\xE9rence de deux carr\xE9s", href: "chantier-lecon-3.html" },
+    steps: [
+      {
+        id: "warm",
+        name: "\xC9chauffement",
+        icon: "\u26A1",
+        gesture: "toucher",
+        text: "Six calculs rapides sur ce que tu sais d\xE9j\xE0 : distribuer, r\xE9duire, multiplier des x, une aire.",
+        bravo: "Tes outils sont pr\xEAts. La suite : multiplier deux sommes entre elles.",
+        rounds: [
+          () => quiz({
+            intro: "Six calculs \xE9clair pour r\xE9veiller les outils de cette le\xE7on.",
+            items: [
+              {
+                q: "3(x + 4)",
+                o: ["3x + 12", "3x + 4", "3x + 7"],
+                a: 0,
+                why: "Le 3 multiplie chaque terme : 3 \xD7 x et 3 \xD7 4."
+              },
+              { q: "3x + 2x", o: ["5x", "6x", "5x\xB2"], a: 0, why: "Trois bandes x et deux bandes x : cinq bandes x." },
+              { q: "x \xD7 x", o: ["x\xB2", "2x", "x"], a: 0, why: "x \xD7 x, c\u2019est x au carr\xE9. 2x, c\u2019est x + x." },
+              { q: "x \xD7 3", o: ["3x", "x + 3", "x\xB3"], a: 0, why: "x \xD7 3 = 3 \xD7 x = 3x : trois fois x." },
+              {
+                q: "L\u2019aire d\u2019un rectangle de 5 m sur 3 m",
+                o: ["15 m\xB2", "8 m\xB2", "16 m\xB2"],
+                a: 0,
+                why: "Une aire, c\u2019est longueur \xD7 largeur : 5 \xD7 3."
+              },
+              {
+                q: "2(x + 5)",
+                o: ["2x + 10", "2x + 5", "2x + 7"],
+                a: 0,
+                why: "Le 2 multiplie les deux termes : 2 \xD7 x et 2 \xD7 5."
+              }
+            ]
+          })
+        ]
+      },
+      {
+        id: "story",
+        name: "La terrasse",
+        icon: "\u{1F4AC}",
+        auto: true,
+        text: "Un client, une terrasse\u2026 et une taille inconnue.",
+        rounds: [
+          () => story([
+            {
+              art: art.ask,
+              who: "LE CLIENT",
+              say: "Ma terrasse fera x + 3 m\xE8tres sur x + 2 m\xE8tres. Le x ? Je le choisirai plus tard !",
+              zero: "Une terrasse dont on ne conna\xEEt pas la taille\u2026",
+              line: "la terrasse : (x + 3) sur (x + 2)"
+            },
+            {
+              art: art.slabs,
+              who: "Z\xC9RO",
+              say: "Au d\xE9p\xF4t, trois sortes de dalles : x sur x, la bande x (x sur 1) et la dalle 1. Hachur\xE9e rouge : une dalle \xE0 retirer.",
+              zero: "Trois sortes de dalles, et une dalle \xE0 retirer.",
+              chest: "3",
+              line: "x\xB2   \xB7   x   \xB7   1"
+            },
+            {
+              art: art.question,
+              who: "Z\xC9RO",
+              say: "Je dois commander MAINTENANT. Combien de dalles de chaque sorte, quel que soit x ?",
+              line: "(x + 3)(x + 2) = ?"
+            }
+          ])
+        ]
+      },
+      {
+        id: "k1",
+        name: "Quatre produits",
+        icon: "\u{1F5DD}",
+        gesture: "glisser \xB7 commander \xB7 tirer \xB7 couper \xB7 \xE9crire sa r\xE8gle",
+        key: { name: "la cl\xE9 des quatre produits", rule: "(a + b)(c + d) = ac + ad + bc + bd" },
+        text: "Couvre la terrasse, commande avant de poser, puis d\xE9coupe : chaque morceau doit avoir un nom simple.",
+        bet: { q: "Pour couvrir x + 3 sur x + 2, combien de bandes x ?", o: ["3", "5", "6"], a: 1 },
+        rounds: [
+          () => cover(3, 2, "La terrasse x + 3 sur x + 2. Glisse les dalles du d\xE9p\xF4t jusqu\u2019\xE0 la couvrir, sans trou."),
+          () => order(1, 4, "Terrasse x + 1 sur x + 4. Cette fois, commande AVANT de poser : combien de chaque sorte ?"),
+          () => stretch(1, 4, "Le client h\xE9site sur x. Tire la poign\xE9e : la terrasse change\u2026 et ta commande ?"),
+          () => cutter(
+            ["x", 1, 1, 1],
+            ["x", 1, 1, 1, 1],
+            2,
+            "Un bloc (x + 3)(x + 4). Coupe-le pour que chaque morceau ait un nom simple."
+          ),
+          () => forge({
+            intro: "Trois terrasses r\xE9ussies. \xC9cris TA r\xE8gle ; je la teste sur une terrasse jamais vue : (x + 2)(x + 5).",
+            evidence: {
+              head: ["la terrasse", "bandes x", "dalles 1"],
+              rows: [
+                ["(x + 3)(x + 2)", "5", "6"],
+                ["(x + 1)(x + 4)", "5", "4"],
+                ["(x + 3)(x + 4)", "7", "12"]
+              ]
+            },
+            sentence: [
+              "Pour (x + a)(x + b) : bandes x = ",
+              { id: "s", o: ["a + b", "a \xD7 b", "a", "b"], a: "a + b" },
+              " ; dalles 1 = ",
+              { id: "u", o: ["a + b", "a \xD7 b", "a", "b"], a: "a \xD7 b" },
+              "."
+            ],
+            idle: () => terraceTest(2, 5, [0, 0, 0]),
+            lineText: "(x + 2)(x + 5) = x\xB2 + ?x + ?",
+            test: testOrder,
+            seal: { name: "la double distributivit\xE9", rule: "(a + b)(c + d) = ac + ad + bc + bd" }
+          })
+        ]
+      },
+      {
+        id: "k2",
+        name: "En deux temps",
+        icon: "\u{1F5DD}",
+        gesture: "couper \xB7 glisser \xB7 ranger",
+        key: { name: "la cl\xE9 de la preuve", rule: "(a + b)(c + d) = a(c + d) + b(c + d)" },
+        text: "Pourquoi quatre produits ? Coupe en deux temps : d\u2019abord une somme, puis l\u2019autre. Chaque coupe est une distributivit\xE9 simple.",
+        rounds: [
+          () => bands(1, "Le bloc (x + 2)(x + 5). Une seule coupe, verticale : fais glisser les ciseaux de haut en bas."),
+          () => bands(2, "Chaque bande est encore un produit. Coupe-les en travers, puis nomme les quatre morceaux."),
+          () => proof("M\xEAme chose avec des lettres : range les trois lignes de la preuve, et donne la raison de chacune."),
+          () => cutter(["x", 1, 1, 1], ["x", "x", 1], 2, "(x + 3)(2x + 1) : deux x c\xF4te \xE0 c\xF4te. Faut-il couper entre eux ?")
+        ]
+      },
+      {
+        id: "k3",
+        name: "Avec des moins",
+        icon: "\u{1F5DD}",
+        gesture: "glisser \xB7 valider \xB7 \xE9crire",
+        key: { name: "la cl\xE9 des signes", rule: "poser et retirer s\u2019annulent\nmoins par moins donne plus" },
+        text: "Des bandes \xE0 retirer (hachur\xE9es) arrivent. Glisse une bande sur une bande de signe contraire : elles s\u2019annulent.",
+        bet: {
+          q: "(x \u2212 3)(x + 2) : apr\xE8s avoir annul\xE9 les paires, il restera\u2026",
+          o: ["+ x", "\u2212 x", "aucune bande"],
+          a: 1
+        },
+        rounds: [
+          () => canceller(-3, 2, "(x \u2212 3)(x + 2) : 3 bandes \xE0 retirer, 2 \xE0 poser. Annule les paires, puis valide."),
+          () => canceller(4, -1, "(x + 4)(x \u2212 1) : regarde les 4 dalles 1. Pourquoi sont-elles \xE0 retirer ?"),
+          () => canceller(-2, -3, "(x \u2212 2)(x \u2212 3) : que des bandes \xE0 retirer. Et les dalles 1 ?"),
+          () => written({
+            intro: "Sans dalles, comme sur ta copie : d\xE9veloppe et r\xE9duis.",
+            prompt: "D\xE9veloppe et r\xE9duis.",
+            template: ["(x \u2212 4)(x + 6) = x\xB2 ", { a: "+", o: O }, " ", { a: 2 }, "x ", { a: "\u2212", o: O }, " ", { a: 24 }],
+            help: "x\xB2 + 6x \u2212 4x \u2212 24 : les bandes donnent 6x \u2212 4x, les dalles \u22124 \xD7 6.",
+            bravo: "x\xB2 + 2x \u2212 24 : 6 bandes pos\xE9es, 4 retir\xE9es, et \u22124 \xD7 6 = \u221224."
+          }),
+          () => written({
+            intro: "Un produit, puis un moins devant une parenth\xE8se : deux le\xE7ons d\u2019un coup.",
+            prompt: "D\xE9veloppe, puis r\xE9duis.",
+            template: ["(x + 3)(x \u2212 2) \u2212 (x\xB2 \u2212 5) = ", { a: 1 }, "x ", { a: "\u2212", o: O }, " ", { a: 1 }],
+            help: "x\xB2 \u2212 2x + 3x \u2212 6 \u2212 x\xB2 + 5 : le moins change le signe de x\xB2 ET de \u22125.",
+            bravo: "x\xB2 + x \u2212 6 \u2212 x\xB2 + 5 = x \u2212 1 : les x\xB2 s\u2019annulent."
+          })
+        ]
+      },
+      {
+        id: "k4",
+        name: "Le contr\xF4le",
+        icon: "\u{1F5DD}",
+        gesture: "choisir une valeur \xB7 glisser \xB7 \xE9crire",
+        key: {
+          name: "la cl\xE9 du contr\xF4le",
+          rule: "une valeur qui ne marche pas suffit \xE0 r\xE9futer\nune valeur qui marche ne prouve rien"
+        },
+        text: "Remplace x par un nombre : si les deux c\xF4t\xE9s diff\xE8rent, le d\xE9veloppement a une erreur.",
+        rounds: [
+          () => cheater({
+            intro: "Un camarade a \xE9crit (x \u2212 3)(x + 2) = x\xB2 \u2212 6. Teste-le avec des valeurs de x.",
+            who: "Un camarade a d\xE9velopp\xE9 :",
+            fl: "(x \u2212 3)(x + 2)",
+            gl: "x\xB2 \u2212 6",
+            f: (x) => (x - 3) * (x + 2),
+            g: (x) => x * x - 6
+          }),
+          () => copies("Trois copies de (x + 5)(x \u2212 3), une seule est juste. D\xE9masque les autres avec des valeurs de x."),
+          () => written({
+            intro: "Ton tour de contr\xF4ler : calcule les deux c\xF4t\xE9s pour x = 2.",
+            prompt: "On a d\xE9velopp\xE9 : (2x \u2212 1)(x + 3) = 2x\xB2 + 5x \u2212 3. Contr\xF4le avec x = 2.",
+            template: [
+              "(2x \u2212 1)(x + 3) = ",
+              { a: 3, w: 50 },
+              " \xD7 ",
+              { a: 5, w: 50 },
+              " = ",
+              { a: 15, w: 56 },
+              " ; 2x\xB2 + 5x \u2212 3 = ",
+              { a: 15, w: 56 }
+            ],
+            help: "2 \xD7 2 \u2212 1 = 3 et 2 + 3 = 5. Puis 2 \xD7 2\xB2 = 2 \xD7 4 = 8 (pas 16), 5 \xD7 2 = 10, et 8 + 10 \u2212 3.",
+            bravo: "Les deux c\xF4t\xE9s valent 15 : le contr\xF4le passe. Il ne prouve rien, mais il aurait attrap\xE9 une erreur.",
+            lineText: "x = 2 : (2x \u2212 1)(x + 3) = ?   2x\xB2 + 5x \u2212 3 = ?"
+          })
+        ]
+      },
+      {
+        id: "sprint",
+        name: "Le sprint",
+        icon: "\u{1F3C1}",
+        gesture: "toucher vite",
+        text: "Soixante secondes. Un produit, trois d\xE9veloppements, tu touches le bon.",
+        bravo: "Quatre produits et leurs signes, m\xEAme \xE0 toute vitesse.",
+        rounds: [
+          () => sprint({
+            intro: "Soixante secondes de produits (x + a)(x + b). Attention aux signes. Pr\xEAt ?",
+            gen,
+            goals: [5, 8, 11]
+          })
+        ]
+      },
+      {
+        id: "brevet",
+        name: "D\xE9fi brevet",
+        icon: "\u{1F393}",
+        gesture: "\xE9crire",
+        text: "Un exercice comme sur le sujet : quatre questions qui s\u2019encha\xEEnent.",
+        bravo: "Quatre r\xE9ponses justes : c\u2019est exactement ce qu\u2019on te demandera.",
+        rounds: [
+          () => brevet({
+            title: "Une expression \xE0 r\xE9duire",
+            statement: "On donne <b>A = (x + 5)(x \u2212 2) \u2212 x(x + 6)</b>.",
+            parts: [
+              {
+                q: "D\xE9veloppe (x + 5)(x \u2212 2).",
+                template: [
+                  "(x + 5)(x \u2212 2) = x\xB2 ",
+                  { a: "+", o: O },
+                  " ",
+                  { a: 3 },
+                  "x ",
+                  { a: "\u2212", o: O },
+                  " ",
+                  { a: 10 }
+                ],
+                help: "x \xD7 x, x \xD7 (\u22122), 5 \xD7 x, 5 \xD7 (\u22122) : x\xB2 \u2212 2x + 5x \u2212 10.",
+                ok: "(x + 5)(x \u2212 2) = x\xB2 + 3x \u2212 10"
+              },
+              {
+                q: "D\xE9veloppe x(x + 6).",
+                template: ["x(x + 6) = x\xB2 + ", { a: 6 }, "x"],
+                help: "x \xD7 x = x\xB2 et x \xD7 6 = 6x.",
+                ok: "x(x + 6) = x\xB2 + 6x"
+              },
+              {
+                q: "D\xE9duis-en la forme r\xE9duite de A.",
+                template: ["A = ", { a: -3 }, "x ", { a: "\u2212", o: O }, " ", { a: 10 }],
+                help: "A = x\xB2 + 3x \u2212 10 \u2212 (x\xB2 + 6x) = x\xB2 + 3x \u2212 10 \u2212 x\xB2 \u2212 6x.",
+                ok: "A = \u22123x \u2212 10"
+              },
+              {
+                q: "Calcule A pour x = \u22124.",
+                template: ["A = ", { a: 2 }],
+                help: "Dans \u22123x \u2212 10 : \u22123 \xD7 (\u22124) = 12, puis 12 \u2212 10.",
+                ok: "\u22123 \xD7 (\u22124) \u2212 10 = 2"
+              }
+            ]
+          })
+        ]
+      },
+      {
+        id: "fiche",
+        name: "La fiche",
+        icon: "\u{1F4C4}",
+        auto: true,
+        text: "Ta page de r\xE9vision : les r\xE8gles, un exemple, les pi\xE8ges.",
+        rounds: [
+          () => fiche({
+            rules: [
+              {
+                rule: "(a + b)(c + d) = ac + ad + bc + bd",
+                name: "la double distributivit\xE9",
+                ex: "(x + 3)(x + 2) = x\xB2 + 5x + 6"
+              },
+              {
+                rule: "(a + b)(c + d) = a(c + d) + b(c + d)",
+                name: "la preuve : la distributivit\xE9 simple, deux fois",
+                ex: "(x + 2)(x + 5) = x(x + 5) + 2(x + 5)"
+              },
+              {
+                rule: "moins par plus donne moins, moins par moins donne plus",
+                name: "les signes",
+                ex: "(x \u2212 3)(x + 2) = x\xB2 + 2x \u2212 3x \u2212 6 = x\xB2 \u2212 x \u2212 6"
+              },
+              {
+                rule: "une valeur qui ne marche pas suffit \xE0 r\xE9futer",
+                name: "le contr\xF4le",
+                ex: "x = 1 : (x \u2212 3)(x + 2) = \u22126 mais x\xB2 \u2212 6 = \u22125"
+              }
+            ],
+            example: ["A = (x + 5)(x \u2212 2) \u2212 x(x + 6)", "= x\xB2 \u2212 2x + 5x \u2212 10 \u2212 x\xB2 \u2212 6x", "= \u22123x \u2212 10"],
+            traps: [
+              "(a + b)(c + d) n\u2019est pas ac + bd : il manque ad et bc, deux trous sur la terrasse.",
+              "Les signes : dans (x \u2212 3)(x + 2), \u22123 \xD7 2 = \u22126 et \u22123x + 2x = \u2212x.",
+              "Une valeur qui marche ne prouve rien : x = 0 ne voit pas qu\u2019un terme en x manque."
+            ],
+            words: [
+              ["d\xE9velopper", "transformer un produit en somme"],
+              ["r\xE9duire", "regrouper les termes de m\xEAme sorte"],
+              ["terme", "ce qu\u2019on additionne ou soustrait dans une somme"],
+              ["facteur", "ce qu\u2019on multiplie dans un produit"]
+            ]
+          })
+        ]
+      }
+    ]
+  };
+  mount(LESSON);
+})();
+</script>
+</body>
+</html>

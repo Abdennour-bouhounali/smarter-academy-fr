@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-oppose-d-une-expression-l1-007",
+  "lessonCode": "oppose-d-une-expression",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’opposé de $8x + 3$",
+    "estimatedMinutes": 3,
+    "tags": [
+      "opposé",
+      "parenthèses"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_oppose-d-une-expression_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère l’expression $A = 8x + 3$, où $x$ est un nombre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris l’opposé de $A$, sans parenthèse.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "-8x-3",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$A$ a deux termes : $8x$ et $3$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’opposé d’une somme est la somme des opposés : chaque terme change de signe."
+        }
+      ],
+      "feedback": {
+        "correct": "$-A = −8x − 3$ : les deux termes ont changé de signe.",
+        "incorrect": "Un terme a gardé son signe : dans l’opposé, chaque terme change de signe."
+      },
+      "solution": {
+        "lines": [
+          "$-A = -(8x + 3)$.",
+          "L’opposé de $8x$ est $−8x$ ; l’opposé de $3$ est $−3$.",
+          "Donc $-A = −8x − 3$."
+        ],
+        "result": "−8x − 3"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Supprime les parenthèses : $-(−x − 9)$.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "x+9",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le signe $-$ devant la parenthèse demande l’opposé de $−x − 9$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Change le signe de chacun des deux termes de la parenthèse."
+        }
+      ],
+      "feedback": {
+        "correct": "$-(−x − 9) = x + 9$.",
+        "incorrect": "Regarde le second terme : lui aussi doit changer de signe."
+      },
+      "solution": {
+        "lines": [
+          "$-(−x − 9)$ est l’opposé de $−x − 9$.",
+          "Chaque terme change de signe : $-(−x − 9) = x + 9$."
+        ],
+        "result": "x + 9"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-racine-carree-en-probleme-l5-009",
+  "lessonCode": "racine-carree-en-probleme",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La précision demandée",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "Pythagore",
+      "arrondi"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_racine-carree-en-probleme_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un filet est tendu d’un piquet planté à $4$ m d’un arbre jusqu’à une branche à $7$ m de haut. On cherche la longueur $x$ de ce filet, en mètres. La calculatrice affiche $\\sqrt{65} \\approx 8{,}062\\,3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $x^{2}$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "65",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’horizontale et la verticale forment un angle droit : la longueur cherchée est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4^{2}$ et $7^{2}$, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^{2} = 16 + 49 = 65$.",
+        "incorrect": "Reprends le calcul ligne par ligne."
+      },
+      "solution": {
+        "lines": [
+          "$x^{2} = 4^{2} + 7^{2}$.",
+          "$x^{2} = 16 + 49 = 65$."
+        ],
+        "result": "65"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne la valeur approchée de $x$ à l’unité près, en mètres.",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour arrondir à l’unité près, on regarde le chiffre des dixièmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À partir de 5, on arrondit au-dessus ; sinon on garde le chiffre."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sqrt{65} \\approx 8$ m à l’unité près.",
+        "incorrect": "Regarde le chiffre qui suit celui que tu gardes."
+      },
+      "solution": {
+        "lines": [
+          "$\\sqrt{65} \\approx 8{,}062\\,3$.",
+          "À l’unité près : $8$ m."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On veut maintenant cette longueur au centimètre près. Donne-la en mètres.",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8,06",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cent centimètres font un mètre : la précision demandée est le centième de mètre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À partir de 5, on arrondit au-dessus ; sinon on garde le chiffre."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sqrt{65} \\approx 8{,}06$ m au centième près.",
+        "incorrect": "Regarde le chiffre qui suit celui que tu gardes."
+      },
+      "solution": {
+        "lines": [
+          "$\\sqrt{65} \\approx 8{,}062\\,3$.",
+          "Au centième près : $8{,}06$ m."
+        ],
+        "result": "8{,}06"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

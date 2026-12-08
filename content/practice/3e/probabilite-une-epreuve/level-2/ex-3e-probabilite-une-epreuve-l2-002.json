@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l2-002",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des jetons numérotés",
+    "estimatedMinutes": 4,
+    "tags": [
+      "probabilité",
+      "événement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un sac contient $12$ jetons numérotés de $1$ à $12$, indiscernables au toucher. On tire un jeton au hasard."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien d’issues réalisent l’événement « tirer un multiple de $4$ » ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues favorables sont celles qui réalisent l’événement."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Liste les nombres de $1$ à $12$ qui conviennent."
+        }
+      ],
+      "feedback": {
+        "correct": "Les issues favorables : $4$, $8$, $12$.",
+        "incorrect": "Passe en revue tous les nombres du sac."
+      },
+      "solution": {
+        "lines": [
+          "$4$, $8$, $12$",
+          "$3$ issues favorables"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de tirer un multiple de $4$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/4",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{12} = \\dfrac{1}{4}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues favorables : $3$ ; issues possibles : $12$",
+          "$p = \\dfrac{3}{12} = \\dfrac{1}{4}$"
+        ],
+        "result": "1/4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

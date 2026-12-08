@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l1-004",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un prix proportionnel",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "modéliser",
+      "proportionnalité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une imprimerie demande $3$ € par affiche. On note $p(x)$ le prix, en euros, de $x$ affiches : $p(x) = 3x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien paie-t-on, en euros, pour $15$ affiches ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "45",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Rien n’est payé une seule fois : le prix est proportionnel."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $15$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p(15) = 3 \\times 15 = 45$.",
+        "incorrect": "Dans $ax$, le nombre $a$ multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$p(15) = 3 \\times 15 = 45$"
+        ],
+        "result": "45"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On a payé $72$ €. Pour combien de affiches ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $72$ : on résout $3x = 72$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $72$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 72 \\div 3 = 24$.",
+        "incorrect": "Vérifie en recalculant le prix avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$3x = 72$",
+          "$x = 24$"
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

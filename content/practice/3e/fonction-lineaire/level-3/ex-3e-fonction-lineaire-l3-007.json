@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-lineaire-l3-007",
+  "lessonCode": "fonction-lineaire",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La bonne quantité",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction linéaire",
+      "proportionnalité",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un cycliste roule à allure régulière : $6$ mètres chaque seconde. On note $f(x)$ la distance, en mètres, parcourue en $x$ secondes : $f(x) = 6x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(40)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "240",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La situation est une situation de proportionnalité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $40$ par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(40) = 6 \\times 40 = 240$ mètres.",
+        "incorrect": "Dans $ax$, le coefficient multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$f(40) = 6 \\times 40 = 240$"
+        ],
+        "result": "240"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quel nombre de secondes obtient-on $444$ mètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "74",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $444$ : on résout $6x = 444$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $444$ par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 444 \\div 6 = 74$.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$6x = 444$",
+          "$x = 74$"
+        ],
+        "result": "74"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

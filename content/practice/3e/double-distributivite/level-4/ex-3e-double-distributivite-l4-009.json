@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-double-distributivite-l4-009",
+  "lessonCode": "double-distributivite",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Développer, puis contrôler",
+    "estimatedMinutes": 9,
+    "tags": [
+      "double distributivité",
+      "contrôle par une valeur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_double-distributivite_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = (x + 2)(x − 6) − x(x + 1)$, où $x$ est un nombre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Développe et réduis $A$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "affine",
+      "expectedAnswer": "-5x-12",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Développe chacun des deux produits avant de soustraire."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le signe $-$ devant le second produit change le signe de chacun de ses termes."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = −5x − 12$.",
+        "incorrect": "Reprends le second produit : après le signe $-$, ses deux termes changent de signe."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 2)(x − 6) = x^2 − 4x − 12$.",
+          "$x(x + 1) = x^2 + x$.",
+          "$A = x^2 − 4x − 12 − x^2 − x$.",
+          "$A = −5x − 12$."
+        ],
+        "result": "−5x − 12"
+      },
+      "timeSeconds": 200
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Contrôle : calcule l’expression de départ, $(x + 2)(x − 6) − x(x + 1)$, pour $x = 5$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-37",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$ dans chaque parenthèse, sans développer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les deux produits, puis leur différence."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 5$, l’expression de départ vaut $−37$.",
+        "incorrect": "Calcule chaque parenthèse d’abord, puis les produits : attention aux signes."
+      },
+      "solution": {
+        "lines": [
+          "$7 \\times (−1) − 5 \\times 6 = −7 − 30 = −37$."
+        ],
+        "result": "−37"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule maintenant l’expression réduite pour $x = 5$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-37",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise l’expression réduite que tu as trouvée à la première question."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Si les deux valeurs sont égales, le développement est cohérent pour cette valeur."
+        }
+      ],
+      "feedback": {
+        "correct": "On trouve aussi $−37$ : les deux écritures donnent la même valeur.",
+        "incorrect": "Les deux valeurs doivent être égales : sinon, reprends le développement."
+      },
+      "solution": {
+        "lines": [
+          "$(−5) \\times 5 − 12 = −37$.",
+          "Les deux valeurs sont égales."
+        ],
+        "result": "−37"
+      },
+      "timeSeconds": 100
+    }
+  ]
+}

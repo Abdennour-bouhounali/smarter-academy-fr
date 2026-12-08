@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l4-009",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux abonnements",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction",
+      "comparer",
+      "équation",
+      "affine"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Deux loueurs de bateaux. Le premier demande $f(x) = 12x + 15$ euros pour $x$ heures ; le second, $g(x) = 9x + 42$ euros."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour combien de heures paie-t-on le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $12x + 15 = 9x + 42$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $9x$, puis $15$, aux deux membres."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 27$, donc $x = 9$.",
+        "incorrect": "La même opération sur les deux membres, à chaque ligne."
+      },
+      "solution": {
+        "lines": [
+          "$12x + 15 = 9x + 42$",
+          "$3x = 27$",
+          "$x = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien coûte le second pour $13$ heures ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "159",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Au-delà de $9$ heures, le second est le moins cher : sa droite est en dessous."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(13)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(13) = 9 \\times 13 + 42 = 159$, contre $171$ pour le premier.",
+        "incorrect": "Remplace $x$ dans la formule du second."
+      },
+      "solution": {
+        "lines": [
+          "$g(13) = 159$",
+          "$f(13) = 171$"
+        ],
+        "result": "159"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-lire-une-fonction-l2-001",
+  "lessonCode": "lire-une-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire une image dans un tableau",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "image",
+      "lecture"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le tableau donne la température $t(x)$, en °C, de l’eau de la piscine $x$ heures après l’ouverture. $\\begin{array}{|c|c|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3 & 4 & 5 \\\\ \\hline t(x) & 20 & 24 & 26 & 26 & 24 & 20 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Lis $t(1)$ dans le tableau.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche $1$ dans la ligne des $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’image se lit juste en dessous du nombre."
+        }
+      ],
+      "feedback": {
+        "correct": "$t(1) = 24$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "Dans la ligne des $x$, on repère $1$.",
+          "En dessous : $t(1) = 24$."
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’image de $3$ par $t$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "26",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’image d’un nombre est dans la seconde ligne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pars de $3$ dans la première ligne."
+        }
+      ],
+      "feedback": {
+        "correct": "L’image de $3$ est $26$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "Sous $3$, on lit $26$.",
+          "L’image de $3$ par $t$ est $26$."
+        ],
+        "result": "26"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

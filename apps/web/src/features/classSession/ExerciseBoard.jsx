@@ -53,7 +53,9 @@ export function Fit({ children, className = '', watch }) {
         if (need <= have + 1 || z <= 0.45) break;
         z = Math.max(0.45, z * Math.min(0.95, have / need));
         n.style.zoom = z;
-        n.style.width = `${100 / z}%`;
+        // the standard `zoom` (Chrome ≥ 128) keeps a percentage unscaled: `100%` fills the box; an older one scales it
+        n.style.width = '100%';
+        if (n.getBoundingClientRect().width < b.getBoundingClientRect().width * 0.98) n.style.width = `${100 / z}%`;
       }
       b.dataset.csFit = z.toFixed(2);
     };

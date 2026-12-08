@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-grandeurs-composees-l3-001",
+  "lessonCode": "grandeurs-composees",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Multiplier ou diviser",
+    "estimatedMinutes": 5,
+    "tags": [
+      "grandeur composée",
+      "durée",
+      "distance",
+      "volume",
+      "choisir l’opération"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un train roule à $120$ km/h. Combien de temps met-il pour parcourir $360$ km ?"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour répondre, faut-il multiplier ou diviser les deux nombres de l’énoncé ? Écris $1$ pour « multiplier », $2$ pour « diviser ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde l’unité de la grandeur composée, km/h, et l’unité de l’autre nombre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’autre nombre est en km, comme le numérateur de km/h."
+        }
+      ],
+      "feedback": {
+        "correct": "Des km divisés par des km/h : les km se simplifient, il reste des h.",
+        "incorrect": "Contrôle par les unités : l’opération choisie doit donner l’unité de ce que l’on cherche."
+      },
+      "solution": {
+        "lines": [
+          "km ÷ km/h : des h"
+        ],
+        "result": "2 (diviser)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la réponse, en h.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’opération est choisie : il reste à la poser avec les deux nombres de l’énoncé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la mesure en km par la grandeur composée."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 120 = 3$ h.",
+        "incorrect": "Vérifie l’opération choisie, puis l’ordre des deux nombres si c’est une division."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 120 = 3$ h"
+        ],
+        "result": "$3$ h"
+      },
+      "timeSeconds": 70
+    }
+  ]
+}

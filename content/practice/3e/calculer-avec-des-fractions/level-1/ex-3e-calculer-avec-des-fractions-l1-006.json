@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l1-006",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Ce qui reste",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fraction",
+      "reste"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On a vendu les $\\dfrac{5}{8}$ d’un stock de 48 cahiers."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle fraction du stock reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/8",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le stock entier vaut $\\dfrac{8}{8}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 5 parts aux 8 parts du tout."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{5}{8} = \\dfrac{3}{8}$.",
+        "incorrect": "Le reste est le tout moins la part vendue."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{8}{8} - \\dfrac{5}{8} = \\dfrac{3}{8}$."
+        ],
+        "result": "3/8"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de cahiers reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Prends la fraction restante du stock."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les $\\dfrac{3}{8}$ de 48."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{8} \\times 48 = 18$ cahiers.",
+        "incorrect": "Multiplie le stock par la fraction qui reste."
+      },
+      "solution": {
+        "lines": [
+          "$48 \\div 8 = 6$, puis $3 \\times 6 = 18$."
+        ],
+        "result": "18"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

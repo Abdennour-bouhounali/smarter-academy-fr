@@ -1,0 +1,1128 @@
+/* THE SCENE KIND `rhythm` (RhythmScene.jsx, Settings.jsx): a canvas of 478 units high, as wide as the scene's element,
+   scaled to it. Each place is drawn pale (its own tints, light and dark); colour belongs to the rhythms (the atelier's:
+   the first BLUE, the second ORANGE, a third GREEN), to HIS flag and to Zéro (violet), and to the meetings (gold). */
+.rh-host,
+.rh-root {
+  position: absolute;
+  inset: 0;
+}
+.rh-root {
+  --rh-a: #3b6fd4;
+  --rh-at: #eaf0ff;
+  --rh-b: #e0763a;
+  --rh-bt: #fdeee4;
+  --rh-c: #2fae6b;
+  --rh-ct: #e7f7ee;
+  --rh-flag: #7a4cc2;
+  --rh-flag-t: #e6dcf7;
+  --rh-gold: #f2b84b;
+  /* the places' pale tints */
+  --rh-sky: #eaf1fa;
+  --rh-sky2: #f6f3ec;
+  --rh-far: #e3e8f1;
+  --rh-house: #eee7dc;
+  --rh-window: #dfe7f2;
+  --rh-pave: #e6e1d8;
+  --rh-road: #e3e5ea;
+  --rh-kerb: #c9ccd4;
+  --rh-sea: #dbe7f3;
+  --rh-sea-far: #cfdeef;
+  --rh-dusk: #e4e3f1;
+  --rh-rock: #d9d3c8;
+  --rh-grass: #e5f0dc;
+  --rh-tree: #d3e6c7;
+  --rh-path: #efe8da;
+  --rh-table: #f2e6d2;
+  --rh-grain: #e7d7bc;
+  --rh-wall: #f3efe8;
+  overflow: hidden;
+  user-select: none;
+}
+.tw-app[data-theme='dark'] .rh-root,
+.tw-app[data-theme='dark'] .rh-inst {
+  --rh-a: #7aa2ff;
+  --rh-at: #22304f;
+  --rh-b: #f39a62;
+  --rh-bt: #3a2a22;
+  --rh-c: #5fd39a;
+  --rh-ct: #1d3a2c;
+  --rh-flag: #b89af0;
+  --rh-flag-t: #352a4d;
+  --rh-sky: #18203a;
+  --rh-sky2: #1a2033;
+  --rh-far: #1f2840;
+  --rh-house: #232b40;
+  --rh-window: #2f3a57;
+  --rh-pave: #262c3c;
+  --rh-road: #20263a;
+  --rh-kerb: #3a4462;
+  --rh-sea: #1e365c;
+  --rh-sea-far: #243f68;
+  --rh-dusk: #111630;
+  --rh-rock: #2a2f3e;
+  --rh-grass: #1b2a22;
+  --rh-tree: #23392b;
+  --rh-path: #2a2a2c;
+  --rh-table: #2b2620;
+  --rh-grain: #3a3128;
+  --rh-wall: #1f2230;
+}
+.rh-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.rh-svg {
+  position: absolute;
+  inset: 0;
+}
+.rh-root .is-a,
+.rh-inst .is-a {
+  --rh-k: var(--rh-a);
+  --rh-kt: var(--rh-at);
+}
+.rh-root .is-b,
+.rh-inst .is-b {
+  --rh-k: var(--rh-b);
+  --rh-kt: var(--rh-bt);
+}
+.rh-root .is-c,
+.rh-inst .is-c {
+  --rh-k: var(--rh-c);
+  --rh-kt: var(--rh-ct);
+}
+/* the flow kind's unscoped `.is-focus` outline (flow.css) is not this kind's focus */
+.rh-root .is-focus,
+.rh-inst .is-focus {
+  outline: none;
+}
+
+/* —— the places —— */
+.rh-sky {
+  fill: var(--rh-sky);
+}
+.rh-sky--dusk {
+  fill: var(--rh-dusk);
+}
+.rh-star {
+  fill: #fff;
+  opacity: 0.55;
+}
+.rh-moon {
+  fill: #fff6dc;
+  opacity: 0.8;
+}
+.rh-cloud ellipse {
+  fill: #fff;
+  opacity: 0.75;
+}
+.tw-app[data-theme='dark'] .rh-cloud ellipse {
+  opacity: 0.08;
+}
+.rh-cloud {
+  animation: rh-drift 60s linear infinite;
+}
+@keyframes rh-drift {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(60px);
+  }
+}
+.rh-house--far {
+  fill: var(--rh-far);
+}
+.rh-house > rect:first-child {
+  fill: var(--rh-house);
+}
+.rh-window {
+  fill: var(--rh-window);
+}
+.rh-pave {
+  fill: var(--rh-pave);
+}
+.rh-shelter rect {
+  fill: #b9c3d6;
+}
+.rh-shelter__glass {
+  fill: #dbe8f6 !important;
+  opacity: 0.6;
+}
+.tw-app[data-theme='dark'] .rh-shelter rect {
+  fill: #3a4560;
+}
+.rh-road {
+  fill: var(--rh-road);
+}
+.rh-kerb {
+  stroke: var(--rh-kerb);
+  stroke-width: 4;
+}
+.rh-dash {
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-dasharray: 18 14;
+  opacity: 0.85;
+}
+.tw-app[data-theme='dark'] .rh-dash {
+  stroke: #4a5675;
+}
+.rh-sea {
+  fill: var(--rh-sea);
+}
+.rh-sea--far {
+  fill: var(--rh-sea-far);
+}
+.rh-wave {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  opacity: 0.55;
+}
+.rh-wave--long {
+  stroke-dasharray: 10 22;
+  animation: rh-waves 4s linear infinite;
+}
+.tw-app[data-theme='dark'] .rh-wave {
+  stroke: #3a4c74;
+}
+@keyframes rh-waves {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+.rh-rock {
+  fill: var(--rh-rock);
+}
+.rh-boat {
+  animation: rh-sail 48s linear infinite;
+}
+@keyframes rh-sail {
+  /* from the left edge to the right edge of the scene (`--rh-sail`, set by the scene), never out of it */
+  from {
+    transform: translate(10px, 118px);
+  }
+  to {
+    transform: translate(var(--rh-sail, 900px), 118px);
+  }
+}
+.rh-boat__hull {
+  fill: #b8a48a;
+}
+.rh-boat__sail {
+  fill: #fff;
+  opacity: 0.85;
+}
+.rh-canopy,
+.rh-pillar {
+  fill: #c7cfdd;
+}
+.tw-app[data-theme='dark'] .rh-canopy,
+.tw-app[data-theme='dark'] .rh-pillar {
+  fill: #364160;
+}
+.rh-platform {
+  fill: var(--rh-pave);
+}
+.rh-platform__edge {
+  stroke: #f2d27a;
+  stroke-width: 4;
+  stroke-dasharray: 14 8;
+}
+.rh-ballast {
+  fill: var(--rh-path);
+}
+.rh-rail {
+  stroke: #9aa3b5;
+  stroke-width: 4;
+}
+.rh-wall {
+  fill: var(--rh-wall);
+}
+.rh-peg {
+  fill: var(--rh-grain);
+}
+.rh-shelf {
+  fill: #d8c4a3;
+}
+.rh-roll rect {
+  fill: #e9dcf5;
+}
+.rh-roll--1 rect {
+  fill: #fde4d4;
+}
+.rh-roll--2 rect {
+  fill: #dbeee2;
+}
+.rh-roll--3 rect {
+  fill: #dfe8fb;
+}
+.rh-roll ellipse {
+  fill: #fff;
+  opacity: 0.7;
+}
+.tw-app[data-theme='dark'] .rh-roll rect {
+  opacity: 0.25;
+}
+.rh-table {
+  fill: var(--rh-table);
+}
+.rh-grain {
+  fill: none;
+  stroke: var(--rh-grain);
+  stroke-width: 2;
+}
+.rh-grass {
+  fill: var(--rh-grass);
+}
+.rh-tree rect {
+  fill: #c9b79a;
+}
+.rh-tree circle {
+  fill: var(--rh-tree);
+}
+.rh-gate rect {
+  fill: #ddd4c4;
+}
+.rh-gate path {
+  fill: none;
+  stroke: #b7a98f;
+  stroke-width: 6;
+}
+.rh-gate text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #9c8c70;
+  letter-spacing: 0.2em;
+}
+.tw-app[data-theme='dark'] .rh-gate rect {
+  fill: #3a3a40;
+}
+.rh-path {
+  fill: var(--rh-path);
+  stroke: #e0d6c2;
+  stroke-width: 2;
+}
+.tw-app[data-theme='dark'] .rh-path {
+  stroke: #3a3a3e;
+}
+
+/* —— the stops —— */
+.rh-stop__pole {
+  stroke: var(--rh-k);
+  stroke-width: 2.5;
+  opacity: 0.35;
+}
+.rh-stop__sign {
+  fill: var(--tw-panel);
+  stroke: var(--rh-k);
+  stroke-width: 2.5;
+  opacity: 0.5;
+}
+.rh-stop.is-passed .rh-stop__pole,
+.rh-stop.is-passed .rh-stop__sign {
+  opacity: 1;
+}
+.rh-stop.is-passed .rh-stop__sign {
+  fill: var(--rh-k);
+}
+.rh-stop.is-lit .rh-stop__sign {
+  filter: drop-shadow(0 0 6px var(--rh-k));
+}
+
+/* —— the actors —— */
+.rh-veh__body {
+  fill: var(--rh-k);
+  stroke: rgba(22, 32, 61, 0.35);
+  stroke-width: 1.5;
+}
+.rh-veh__windows {
+  fill: #eef4ff;
+  opacity: 0.92;
+}
+.rh-veh__door {
+  fill: #fff;
+  opacity: 1;
+  transition: opacity 0.15s;
+}
+.rh-veh__wheel {
+  fill: #2b3142;
+}
+.rh-veh__spoke {
+  stroke: #c7ccd8;
+  stroke-width: 2;
+}
+.rh-veh__panto {
+  fill: none;
+  stroke: #6b7385;
+  stroke-width: 2.5;
+}
+.rh-passenger circle,
+.rh-passenger rect {
+  fill: #5a6683;
+}
+.rh-car.is-moving .rh-veh,
+.rh-car.is-moving .rh-keeper {
+  animation: rh-bob 0.32s ease-in-out infinite alternate;
+}
+@keyframes rh-bob {
+  to {
+    transform: translateY(-2px);
+  }
+}
+.rh-root.is-jump .rh-car {
+  filter: blur(1.2px);
+}
+.rh-spot__halo {
+  fill: var(--rh-k);
+  opacity: 0.35;
+}
+.rh-spot__core {
+  fill: #fffbe8;
+}
+.rh-spot.is-flash .rh-spot__halo {
+  opacity: 0.7;
+}
+.rh-beam-ray {
+  fill: #fff4c4;
+  opacity: 0.32;
+}
+.rh-tower.is-flash .rh-beam-ray {
+  opacity: 0.75;
+}
+/* before the launch the beams sweep the sea slowly, alive */
+.rh-cone.is-idle {
+  animation: rh-sweep 5.2s ease-in-out infinite alternate;
+}
+@keyframes rh-sweep {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+/* both lighthouses flash together: the whole bay lit for a beat */
+.rh-sea-flash {
+  fill: #fff6cf;
+  opacity: 0;
+  animation: rh-seaflash 0.9s ease-out;
+  pointer-events: none;
+}
+@keyframes rh-seaflash {
+  25% {
+    opacity: 0.55;
+  }
+}
+.rh-boat.is-lit .rh-boat__sail {
+  fill: #fff3b8;
+  opacity: 1;
+  filter: drop-shadow(0 0 6px #ffe27a);
+}
+.rh-boat.is-lit .rh-boat__hull {
+  fill: #e0c48e;
+}
+.tw-app[data-theme='dark'] .rh-beam-ray {
+  fill: #ffe9a0;
+  opacity: 0.42;
+}
+.tw-app[data-theme='dark'] .rh-tower.is-flash .rh-beam-ray {
+  opacity: 0.85;
+}
+.rh-tower__body {
+  fill: #f3f0ea;
+  stroke: #a9a29a;
+  stroke-width: 1.5;
+}
+.rh-tower__band {
+  stroke: var(--rh-k);
+  stroke-width: 5;
+  opacity: 0.55;
+}
+.rh-tower__lamp {
+  fill: var(--rh-k);
+}
+.rh-tower.is-flash .rh-tower__lamp {
+  fill: #fff2b0;
+  filter: drop-shadow(0 0 8px #ffe27a);
+}
+.rh-keeper__legs {
+  stroke: #4a5068;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.rh-keeper__coat {
+  fill: var(--rh-k);
+}
+.rh-keeper__face {
+  fill: #f1c9a5;
+}
+.rh-keeper__cap {
+  fill: var(--rh-k);
+  stroke: rgba(22, 32, 61, 0.4);
+}
+.rh-keeper__arm {
+  stroke: var(--rh-k);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.rh-keeper__lantern {
+  fill: #f6dd8c;
+  stroke: #8d6a22;
+  stroke-width: 1.5;
+}
+.rh-keeper.is-duty .rh-keeper__lantern {
+  fill: #fff2b0;
+  filter: drop-shadow(0 0 6px #ffd86a);
+}
+
+/* —— the ghost moment: the place dims, a column of light, the violet doubles; a beat; they fade —— */
+.rh-veil {
+  fill: var(--tw-wall);
+  opacity: 0;
+  animation: rh-veil 0.5s ease-out forwards;
+}
+@keyframes rh-veil {
+  to {
+    opacity: 0.45;
+  }
+}
+.rh-beam {
+  fill: var(--rh-flag-t);
+  opacity: 0;
+  animation: rh-beam 0.6s ease-out forwards;
+}
+.is-together .rh-beam {
+  fill: #fff3d6;
+}
+.tw-app[data-theme='dark'] .is-together .rh-beam {
+  fill: #3a2f17;
+}
+@keyframes rh-beam {
+  to {
+    opacity: 0.85;
+  }
+}
+.rh-ghost {
+  opacity: 0;
+  animation: rh-ghost 3.6s 0.2s ease-out forwards;
+}
+@keyframes rh-ghost {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  72% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.rh-car.is-ghost {
+  --rh-k: var(--rh-flag);
+}
+.rh-car.is-ghost .rh-veh__body,
+.rh-car.is-ghost .rh-keeper__coat {
+  /* a clear violet double, paler than the real one but never white */
+  fill: color-mix(in srgb, var(--rh-flag) 45%, var(--rh-flag-t));
+  stroke: var(--rh-flag);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+.rh-car.is-ghost .rh-veh__wheel {
+  fill: var(--rh-flag);
+  opacity: 0.5;
+}
+.rh-thread {
+  fill: none;
+  stroke: var(--rh-flag);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+.rh-halo {
+  fill: none;
+  stroke: var(--rh-gold);
+  stroke-width: 4;
+  opacity: 0;
+  animation: rh-halo 0.9s ease-out forwards;
+}
+@keyframes rh-halo {
+  0% {
+    opacity: 0;
+    r: 16;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.85;
+    r: 34;
+  }
+}
+.rh-ghost-label {
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--rh-flag);
+  letter-spacing: 0.04em;
+}
+.is-quick .rh-beam {
+  animation-duration: 0.25s;
+}
+
+/* —— the clock line, his flags, Zéro —— */
+.rh-line {
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+}
+.rh-line__run {
+  stroke: var(--rh-flag);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.rh-line__tick {
+  stroke: var(--tw-ink);
+  stroke-width: 2;
+}
+.rh-line__n {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--tw-soft);
+}
+.rh-tape {
+  fill: #f7d66b;
+  stroke: #c9a53d;
+  stroke-width: 1.5;
+}
+.rh-flag {
+  cursor: ew-resize;
+}
+.rh-flag__pole {
+  stroke: var(--rh-flag);
+  stroke-width: 3.5;
+  stroke-dasharray: 9 7;
+}
+.rh-flag__cloth {
+  fill: var(--rh-flag-t);
+  stroke: var(--rh-flag);
+  stroke-width: 3;
+}
+.rh-flag__n {
+  font-size: 17px;
+  font-weight: 800;
+  fill: var(--tw-ink);
+}
+.rh-flag__foot {
+  fill: var(--rh-flag);
+}
+.rh-flag.is-hot .rh-flag__cloth {
+  stroke-width: 4.5;
+  filter: drop-shadow(0 0 6px var(--rh-flag));
+}
+.rh-flag.is-met .rh-flag__cloth,
+.rh-flag--world .rh-flag__cloth {
+  fill: #fff3d6;
+  stroke: var(--rh-gold);
+}
+.rh-flag--world .rh-flag__pole {
+  stroke: var(--rh-gold);
+  stroke-dasharray: none;
+}
+.tw-app[data-theme='dark'] .rh-flag.is-met .rh-flag__cloth,
+.tw-app[data-theme='dark'] .rh-flag--world .rh-flag__cloth {
+  fill: #3a2f17;
+}
+.rh-zero {
+  transition: transform 0.25s ease-out;
+  pointer-events: none;
+}
+.rh-zero__scooter {
+  fill: none;
+  stroke: #6b5bd0;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.rh-zero__wheel {
+  fill: #2b3142;
+}
+.rh-zero__body {
+  fill: #f2f4fa;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.rh-zero__head {
+  fill: #16203d;
+  stroke: #f2f4fa;
+  stroke-width: 1.5;
+}
+.rh-zero__eye {
+  fill: #5ee0e6;
+}
+.rh-zero__antenna {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.tw-app[data-theme='dark'] .rh-zero__antenna {
+  stroke: #e9eefa;
+}
+.rh-zero__tip {
+  fill: var(--rh-gold);
+}
+.rh-zero__arm {
+  stroke: #16203d;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.tw-app[data-theme='dark'] .rh-zero__arm {
+  stroke: #e9eefa;
+}
+/* the launch: he leans back and the lever swings down under his hand */
+.rh-zero__pull {
+  animation: rh-pull 0.7s ease-in-out;
+  transform-origin: 0 0;
+}
+@keyframes rh-pull {
+  45% {
+    transform: rotate(-12deg) translateX(-4px);
+  }
+}
+.rh-zero__stick {
+  stroke: #8a91a3;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.rh-zero__knob {
+  fill: #e0563f;
+}
+.rh-zero__lever {
+  transform-origin: -30px 0;
+  transform-box: view-box;
+}
+.rh-zero__lever.is-pulled {
+  animation: rh-lever 0.7s ease-in-out;
+}
+@keyframes rh-lever {
+  45% {
+    transform: rotate(-50deg);
+  }
+}
+/* planting: the arm dips the pole into the clock line at each new place */
+.rh-zero__plant {
+  animation: rh-plant 0.35s ease-out;
+  transform-origin: 2px -24px;
+  transform-box: view-box;
+}
+@keyframes rh-plant {
+  40% {
+    transform: rotate(22deg) translateY(4px);
+  }
+}
+
+/* —— the share: ribbons, rolls, cuts, rests, scissors —— */
+.rh-ribbon__band {
+  fill: var(--rh-kt);
+  stroke: var(--rh-k);
+  stroke-width: 2.5;
+}
+.rh-ribbon__roll circle {
+  fill: var(--rh-k);
+  opacity: 0.8;
+}
+.rh-ribbon__roll .rh-ribbon__core {
+  fill: #fff;
+  opacity: 1;
+}
+.rh-ribbon__n {
+  font-size: 16px;
+  font-weight: 800;
+  fill: var(--tw-ink);
+}
+.rh-cut {
+  stroke: var(--tw-ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 3;
+}
+.rh-cut.is-lit {
+  stroke: var(--rh-flag);
+  stroke-width: 4;
+}
+.rh-rest {
+  fill: #f3d2cc;
+  stroke: #c0503f;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.tw-app[data-theme='dark'] .rh-rest {
+  fill: #4a2a26;
+}
+.rh-rest__n {
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--tw-soft);
+}
+.rh-scissors__blade {
+  stroke: #6b7385;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.rh-scissors circle {
+  fill: none;
+  stroke: var(--rh-flag);
+  stroke-width: 4;
+}
+
+/* —— the place's clock —— */
+.rh-pclock__pole {
+  stroke: #9aa3b5;
+  stroke-width: 5;
+}
+.rh-pclock__face {
+  fill: #fff;
+  stroke: #2b3142;
+  stroke-width: 4;
+}
+.rh-pclock__mark {
+  stroke: #2b3142;
+  stroke-width: 2;
+}
+.rh-pclock__hour {
+  stroke: #2b3142;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.rh-pclock__min {
+  stroke: var(--rh-flag);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.rh-pclock__hub {
+  fill: #2b3142;
+}
+.rh-pclock__plate {
+  fill: #16203d;
+}
+.rh-pclock__read {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #ffd27a;
+}
+.rh-pclock--tape .rh-pclock__read,
+.rh-pclock--cal .rh-pclock__small {
+  fill: var(--tw-ink);
+}
+.rh-pclock__case {
+  fill: #f7d66b;
+  stroke: #c9a53d;
+  stroke-width: 3;
+}
+.rh-pclock__page {
+  fill: #fff;
+  stroke: #c9ccd4;
+  stroke-width: 2;
+}
+.rh-pclock__band {
+  fill: #e87a6a;
+}
+.rh-pclock__small {
+  font-size: 12px;
+  font-weight: 800;
+  fill: #fff !important;
+  text-transform: uppercase;
+}
+.rh-pclock__big {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* —— the signs of the lanes —— */
+.rh-sign {
+  position: absolute;
+  left: 8px;
+  width: 150px;
+  min-height: 48px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--tw-panel);
+  border: 2.5px solid var(--rh-k);
+  box-shadow: var(--tw-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 3;
+}
+.rh-sign b {
+  font-size: 15px;
+  color: var(--tw-ink);
+}
+.rh-sign small {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--rh-k);
+}
+.rh-sign.is-hot {
+  box-shadow:
+    0 0 0 4px var(--rh-kt),
+    var(--tw-shadow);
+}
+.rh-sign__set {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rh-sign__set button {
+  width: 32px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--rh-k);
+  background: var(--rh-kt);
+  color: var(--tw-ink);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.rh-sign__set output {
+  min-width: 34px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--rh-k);
+}
+.rh-grip {
+  position: absolute;
+  width: 34px;
+  height: 24px;
+  border-radius: 10px;
+  border: 2px solid var(--rh-a);
+  background: var(--tw-panel);
+  color: var(--rh-a);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: ew-resize;
+  z-index: 3;
+  padding: 0;
+}
+.rh-grip.is-hot {
+  box-shadow: 0 0 0 4px var(--rh-at);
+}
+
+/* —— the person's words, said from where she stands —— */
+.rh-ask {
+  position: absolute;
+  top: 8px;
+  padding: 7px 14px;
+  border-radius: 16px;
+  background: var(--tw-panel);
+  border: 2.5px solid var(--tw-ink);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tw-ink);
+  box-shadow: var(--tw-shadow);
+  z-index: 4;
+  animation: rh-pop 0.35s ease-out;
+}
+.rh-ask::after {
+  content: '';
+  position: absolute;
+  left: var(--rh-tail, 40px);
+  bottom: -12px;
+  width: 16px;
+  height: 16px;
+  background: var(--tw-panel);
+  border-right: 2.5px solid var(--tw-ink);
+  border-bottom: 2.5px solid var(--tw-ink);
+  transform: rotate(45deg);
+}
+.rh-ask b {
+  color: var(--tw-soft);
+  margin-right: 8px;
+}
+@keyframes rh-pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+}
+
+/* —— his flag by the buttons —— */
+.rh-panel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: 16px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  box-shadow: var(--tw-shadow);
+  z-index: 4;
+}
+.rh-panel > small {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tw-soft);
+}
+.rh-panel__flag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 12px;
+  border: 2px solid var(--rh-flag-t);
+}
+.rh-panel__flag.is-hot {
+  border-color: var(--rh-flag);
+}
+.rh-panel__flag.is-world {
+  border-color: var(--rh-gold);
+}
+.rh-panel__flag button {
+  width: 32px;
+  height: 30px;
+  border-radius: 9px;
+  border: 2px solid var(--rh-flag);
+  background: var(--rh-flag-t);
+  color: var(--tw-ink);
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.rh-panel__flag button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.rh-panel__flag output {
+  min-width: 86px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--tw-ink);
+  cursor: pointer;
+}
+.rh-gem {
+  position: absolute;
+  font-size: 30px;
+  color: var(--rh-gold);
+  text-shadow: 0 0 8px rgba(242, 184, 75, 0.8);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* —— the instruments in the frame's dock —— */
+.rh-inst {
+  --rh-a: #3b6fd4;
+  --rh-b: #e0763a;
+  --rh-c: #2fae6b;
+  --rh-at: #eaf0ff;
+  --rh-bt: #fdeee4;
+  --rh-ct: #e7f7ee;
+}
+.rh-list {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+}
+.rh-list > b {
+  color: var(--rh-k);
+  font-size: 16px;
+}
+.rh-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+}
+.rh-list__row i {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 7px;
+  background: var(--rh-kt);
+  color: var(--tw-ink);
+  border: 1.5px solid var(--rh-k);
+}
+.rh-list__row i.is-common {
+  background: #fff3d6;
+  border-color: var(--rh-gold, #f2b84b);
+}
+.tw-app[data-theme='dark'] .rh-list__row i.is-common {
+  background: #3a2f17;
+}
+.rh-list__row em,
+.rh-list__row small {
+  font-size: 13px;
+  color: var(--tw-soft);
+}
+.rh-brickrow {
+  margin: 3px 0;
+}
+.rh-brickrow__n {
+  display: block;
+  font-size: 15px;
+  color: var(--rh-k);
+}
+.rh-brickrow__b {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.rh-brick {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 800;
+  min-width: 22px;
+  text-align: center;
+  padding: 1px 4px;
+  border-radius: 4px;
+  border: 1.5px solid var(--rh-k);
+  background: var(--rh-kt);
+  color: var(--tw-ink);
+}
+.rh-brick--2 {
+  background: #e3ecff;
+}
+.rh-brick--3 {
+  background: #e3f6ea;
+}
+.rh-brick--5 {
+  background: #fde9d9;
+}
+.rh-brick--7 {
+  background: #f0e6fb;
+}
+.rh-brick--big {
+  background: #fff3d6;
+}
+.tw-app[data-theme='dark'] .rh-brick {
+  background: var(--rh-kt);
+}
+.rh-words p {
+  margin: 3px 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-root *,
+  .rh-inst * {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition: none !important;
+  }
+  /* the ghosts stay visible for the beat instead of fading in and out */
+  .rh-ghost {
+    opacity: 0.85;
+  }
+}

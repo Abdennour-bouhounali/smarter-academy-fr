@@ -1,0 +1,191 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l5-005",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Comparer deux séries",
+    "estimatedMinutes": 7,
+    "tags": [
+      "comparaison",
+      "moyenne",
+      "étendue"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le nombre de livres empruntés chaque mois. Pour Maya : $7$ ; $8$ ; $6$ ; $7$ ; $7$. Pour Rayan : $3$ ; $11$ ; $5$ ; $10$ ; $6$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la moyenne de la série de Maya ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une comparaison commence par un indicateur de position."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les $5$ valeurs, puis divise par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$35 \\div 5 = 7$. Pour Rayan : $35 \\div 5 = 7$. Les deux moyennes sont égales.",
+        "incorrect": "Additionne toutes les valeurs, puis divise par leur nombre."
+      },
+      "solution": {
+        "lines": [
+          "$7 + 8 + 6 + 7 + 7 = 35$",
+          "$35 \\div 5 = 7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’étendue de la série de Maya ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La moyenne ne dit pas si les valeurs sont resserrées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $8 - 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$8 - 6 = 2$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $8$",
+          "plus petite valeur : $6$",
+          "$8 - 6 = 2$"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’étendue de la série de Rayan ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le même calcul, sur l’autre série."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $11 - 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$11 - 3 = 8$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $11$",
+          "plus petite valeur : $3$",
+          "$11 - 3 = 8$"
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quelle est l’étendue de la série la plus régulière ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série la plus régulière a les valeurs les plus resserrées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux étendues."
+        }
+      ],
+      "feedback": {
+        "correct": "Même moyenne, $7$, mais des étendues de $2$ et de $8$ : la série de Maya est la plus régulière.",
+        "incorrect": "Une série régulière a une petite étendue."
+      },
+      "solution": {
+        "lines": [
+          "$2 < 8$",
+          "la plus régulière : Maya"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

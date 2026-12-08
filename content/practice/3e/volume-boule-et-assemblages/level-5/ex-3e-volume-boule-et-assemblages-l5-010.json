@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l5-010",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Trois balles dans un tube",
+    "estimatedMinutes": 8,
+    "tags": [
+      "boule",
+      "cylindre",
+      "différence",
+      "valeur exacte",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Trois balles identiques, de rayon $6$ cm, sont rangées dans un tube en forme de cylindre. Le tube a le même rayon que les balles, et sa hauteur est celle des trois balles empilées."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le volume exact des trois balles réunies s’écrit $k \\times \\pi$ cm³. Calcule le nombre $k$.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "864",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque balle est une boule de rayon connu : écris son volume exact, puis celui de trois balles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une balle : $\\dfrac{4}{3} \\times \\pi \\times r^3$. Trois balles : trois fois ce volume, et les tiers se simplifient."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\times \\dfrac{4}{3} \\times \\pi \\times 6^3 = 4 \\times \\pi \\times 216 = 864\\pi$ cm³.",
+        "incorrect": "Vérifie le cube du rayon, puis multiplie par $3$ le volume d’une balle : $3 \\times \\dfrac{4}{3} = 4$."
+      },
+      "solution": {
+        "lines": [
+          "une balle : $\\dfrac{4}{3} \\times \\pi \\times 6^3$",
+          "trois balles : $4 \\times \\pi \\times 216 = 864\\pi$ cm³"
+        ],
+        "result": "$864$ (les trois balles : $864\\pi$ cm³)"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le volume de l’espace vide qui reste dans le tube, arrondi au cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1357",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’espace vide est ce qui reste du tube une fois les balles retirées : une différence de volumes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La hauteur du tube est celle de trois balles, donc de trois diamètres. Calcule le volume exact du tube, retire celui des trois balles, puis arrondis."
+        }
+      ],
+      "feedback": {
+        "correct": "Hauteur du tube : $3 \\times 12 = 36$ cm. Tube : $\\pi \\times 6^2 \\times 36 = 1\\,296\\pi$. Vide : $1\\,296\\pi - 864\\pi = 432\\pi = 1\\,357{,}168\\ldots$, soit $1\\,357$ cm³ à l’unité.",
+        "incorrect": "Une balle occupe un diamètre de hauteur, pas un rayon. Garde $\\pi$ dans les deux volumes, retranche, et arrondis à la fin."
+      },
+      "solution": {
+        "lines": [
+          "tube : $\\pi \\times 6^2 \\times 36 = 1\\,296\\pi$",
+          "vide : $1\\,296\\pi - 864\\pi = 432\\pi$",
+          "$V \\approx 1\\,357$ cm³"
+        ],
+        "result": "$1\\,357$ cm³"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

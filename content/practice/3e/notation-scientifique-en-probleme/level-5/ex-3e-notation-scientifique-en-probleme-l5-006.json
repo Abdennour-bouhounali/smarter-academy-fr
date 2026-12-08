@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notation-scientifique-en-probleme-l5-006",
+  "lessonCode": "notation-scientifique-en-probleme",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Combien de fois ?",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "ordre de grandeur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notation-scientifique-en-probleme_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une forêt compte $4{,}5 \\times 10^{7}$ arbres. Pour un hectare, il en faut $9 \\times 10^{2}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de fois faut-il un hectare ? Écris le résultat en notation scientifique et donne le nombre placé devant.",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Combien de fois » : on divise la grande quantité par la petite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4{,}5 \\div 9$, puis remets en forme si besoin."
+        }
+      ],
+      "feedback": {
+        "correct": "Le nombre placé devant est $5$.",
+        "incorrect": "Un seul chiffre non nul avant la virgule."
+      },
+      "solution": {
+        "lines": [
+          "Le nombre placé devant : $5$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’exposant de dix de ce résultat ?",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les puissances : $10^{7} \\div 10^{2}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le quotient des nombres est plus petit que 1 : l’exposant perd 1."
+        }
+      ],
+      "feedback": {
+        "correct": "L’exposant est $4$.",
+        "incorrect": "Compte les rangs un par un ; un nombre plus petit que 1 a un exposant négatif."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{4{,}5 \\times 10^{7}}{9 \\times 10^{2}} = 0{,}5 \\times 10^{5}$.",
+          "Soit $5 \\times 10^{4}$ : environ $10^{5}$ fois."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-lire-une-fonction-l2-004",
+  "lessonCode": "lire-une-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire une image sur une courbe",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "courbe",
+      "image",
+      "lecture"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La courbe de la fonction $g$ passe par les points $E(0\\,;\\,3)$, $F(3\\,;\\,8)$, $G(5\\,;\\,0)$, $H(8\\,;\\,5)$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $g(3)$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le point de la courbe dont l’abscisse est $3$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’abscisse est la première coordonnée ; l’image est la seconde."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(3) = 8$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "Le point d’abscisse $3$ est $F$.",
+          "Son ordonnée : $g(3) = 8$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’image de $5$ par $g$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pars de $5$ sur l’axe des abscisses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un point dont la seconde coordonnée est ce nombre donne un antécédent, pas une image."
+        }
+      ],
+      "feedback": {
+        "correct": "L’image de $5$ par $g$ est $0$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "Le point d’abscisse $5$ est $G$.",
+          "L’image de $5$ par $g$ est $0$."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

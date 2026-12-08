@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l4-003",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Vérifier une lecture graphique",
+    "estimatedMinutes": 6,
+    "tags": [
+      "lecture graphique",
+      "antécédent",
+      "vérification"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On a tracé la courbe de la fonction $f : x \\mapsto 5x + 2$. On y lit qu’un antécédent de $24$ est environ $4$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie par $5$, puis ajoute $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(4) = 5 \\times 4 + 2 = 22$ : ce n’est pas $24$, la lecture n’est qu’approchée.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(4) = 5 \\times 4 + 2 = 22$",
+          "$22 \\neq 24$ : la lecture est approchée."
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’antécédent exact de $24$ par $f$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4,4",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $5x + 2 = 24$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Enlève $2$, puis divise par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5x = 22$, donc $x = 4{,}4$.",
+        "incorrect": "Défais la dernière étape d’abord, puis vérifie avec l’image."
+      },
+      "solution": {
+        "lines": [
+          "$5x + 2 = 24$",
+          "$5x = 22$",
+          "$x = 4{,}4$"
+        ],
+        "result": "4{,}4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

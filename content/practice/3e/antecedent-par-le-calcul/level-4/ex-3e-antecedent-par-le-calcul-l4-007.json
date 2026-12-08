@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l4-007",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Vérifier une lecture graphique",
+    "estimatedMinutes": 6,
+    "tags": [
+      "lecture graphique",
+      "antécédent",
+      "vérification"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On a tracé la courbe de la fonction $f : x \\mapsto 6x + 2$. On y lit qu’un antécédent de $29$ est environ $4{,}5$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(4{,}5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $4{,}5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie par $6$, puis ajoute $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(4{,}5) = 6 \\times 4{,}5 + 2 = 29$ : la lecture est exacte.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(4{,}5) = 6 \\times 4{,}5 + 2 = 29$",
+          "La lecture est exacte."
+        ],
+        "result": "29"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’antécédent exact de $29$ par $f$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $6x + 2 = 29$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Enlève $2$, puis divise par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6x = 27$, donc $x = 4{,}5$.",
+        "incorrect": "Défais la dernière étape d’abord, puis vérifie avec l’image."
+      },
+      "solution": {
+        "lines": [
+          "$6x + 2 = 29$",
+          "$6x = 27$",
+          "$x = 4{,}5$"
+        ],
+        "result": "4{,}5"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

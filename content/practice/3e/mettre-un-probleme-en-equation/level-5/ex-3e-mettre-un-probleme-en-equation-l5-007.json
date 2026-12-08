@@ -1,0 +1,191 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l5-007",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux formules de prix",
+    "estimatedMinutes": 10,
+    "tags": [
+      "problème",
+      "tarifs",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Dans un bowling, on peut payer 9 € par partie. On peut aussi acheter une carte à 42 €, puis payer 2 € par partie. On appelle $x$ le nombre de parties."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris, avec $x$, le prix payé avec la carte.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "2x+42",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La carte est payée une seule fois."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Chaque partie coûte 2 € : ajoute le prix de la carte."
+        }
+      ],
+      "feedback": {
+        "correct": "Avec la carte : $2x + 42$.",
+        "incorrect": "La carte ne se paie qu’une fois ; chaque partie coûte ensuite 2 €."
+      },
+      "solution": {
+        "lines": [
+          "$x$ parties à 2 € : $2x$.",
+          "Avec la carte : $2x + 42$."
+        ],
+        "result": "2x + 42"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour combien de parties les deux formules coûtent-elles le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sans carte, le prix est $9x$ : écris que les deux prix sont égaux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $9x = 2x + 42$."
+        }
+      ],
+      "feedback": {
+        "correct": "$7x = 42$, donc $x = 6$.",
+        "incorrect": "Retire $2x$ aux deux membres, puis divise."
+      },
+      "solution": {
+        "lines": [
+          "$9x = 2x + 42$.",
+          "$7x = 42$.",
+          "$x = 6$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est alors ce prix, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par la solution dans l’une des deux formules."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $9 \\times 6$, puis contrôle avec l’autre formule."
+        }
+      ],
+      "feedback": {
+        "correct": "54 € avec chaque formule : la solution est vérifiée.",
+        "incorrect": "Les deux formules doivent donner le même prix pour la solution trouvée."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\times 6 = 54$.",
+          "$2 \\times 6 + 42 = 54$."
+        ],
+        "result": "54"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Pour 10 parties, combien d’euros économise-t-on en choisissant la formule la moins chère ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "28",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule le prix de 10 parties avec chaque formule."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux prix, puis calcule leur différence."
+        }
+      ],
+      "feedback": {
+        "correct": "90 € sans carte, 62 € avec : avec la carte, on économise 28 €.",
+        "incorrect": "Calcule les deux prix séparément, puis soustrais le plus petit du plus grand."
+      },
+      "solution": {
+        "lines": [
+          "Sans carte : $9 \\times 10 = 90$ €.",
+          "Avec la carte : $2 \\times 10 + 42 = 62$ €.",
+          "Différence : 28 €."
+        ],
+        "result": "28"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

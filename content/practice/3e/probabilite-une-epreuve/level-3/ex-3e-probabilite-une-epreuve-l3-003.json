@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l3-003",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un événement, deux couleurs",
+    "estimatedMinutes": 5,
+    "tags": [
+      "probabilité",
+      "dénombrement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un sachet contient $6$ perles jaunes, $5$ perles roses, $4$ perles blanches. On en prend un objet au hasard, sans regarder."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien d’issues réalisent l’événement « prendre un objet parmi les jaunes ou les blanches » ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toutes les issues de l’une ou de l’autre couleur sont favorables."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les objets de ces deux couleurs."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 + 4 = 10$ issues favorables.",
+        "incorrect": "Les deux couleurs comptent : il faut les additionner."
+      },
+      "solution": {
+        "lines": [
+          "$6 + 4 = 10$"
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de cet événement ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2/3",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{10}{15} = \\dfrac{2}{3}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues possibles : $6 + 5 + 4 = 15$",
+          "$p = \\dfrac{10}{15} = \\dfrac{2}{3}$"
+        ],
+        "result": "2/3"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-double-distributivite-l5-009",
+  "lessonCode": "double-distributivite",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une aire avec des lettres",
+    "estimatedMinutes": 9,
+    "tags": [
+      "aire",
+      "double distributivité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_double-distributivite_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Défi",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un tapis carré a pour côté $x$ décimètres. Il est posé dans une pièce de $x + 4$ décimètres sur $x + 9$ décimètres. Le nombre $x$ est positif."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Exprime l’aire de la partie du sol non couverte en fonction de $x$, puis réduis.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "13x+36",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’aire cherchée est l’aire du grand rectangle moins l’aire du carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Développe le produit des deux dimensions, puis retire $x^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’aire de la partie du sol non couverte vaut $13x + 36$ décimètres carrés.",
+        "incorrect": "Écris l’aire du rectangle comme un produit de deux sommes, développe-le, puis retire l’aire du carré."
+      },
+      "solution": {
+        "lines": [
+          "Aire du rectangle : $(x + 4)(x + 9) = x^2 + 13x + 36$.",
+          "Aire du carré : $x^2$.",
+          "Différence : $x^2 + 13x + 36 − x^2 = 13x + 36$."
+        ],
+        "result": "13x + 36"
+      },
+      "timeSeconds": 260
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule cette aire pour $x = 5$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "101",
+      "answerFormat": "Un nombre entier de décimètres carrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$ dans l’expression réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le produit, puis ajoute le nombre."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 5$, l’aire vaut $101$ décimètres carrés.",
+        "incorrect": "Reprends l’expression réduite et remplace $x$ par la valeur donnée."
+      },
+      "solution": {
+        "lines": [
+          "$13 \\times 5 + 36 = 101$."
+        ],
+        "result": "101"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

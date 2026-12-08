@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notion-de-fonction-l3-009",
+  "lessonCode": "notion-de-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Image et antécédent",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "image",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On sait que $c(0) = -6$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’image de $0$ par $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "-6",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre que la fonction fournit : ce qui sort."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans $c(0) = -6$, ce qui sort est après le signe égal."
+        }
+      ],
+      "feedback": {
+        "correct": "L’image de $0$ par $c$ est $-6$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$c(0) = -6$ : l’image de $0$ par $c$ est $-6$."
+        ],
+        "result": "-6"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne un antécédent de $-6$ par $c$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un antécédent est un nombre qui entre dans la fonction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans $c(0) = -6$, ce qui entre est entre les parenthèses."
+        }
+      ],
+      "feedback": {
+        "correct": "$0$ est un antécédent de $-6$ par $c$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$c(0) = -6$ : $0$ est un antécédent de $-6$ par $c$."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

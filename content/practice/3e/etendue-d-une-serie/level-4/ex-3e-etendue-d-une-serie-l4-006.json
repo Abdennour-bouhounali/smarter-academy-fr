@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l4-006",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La valeur manquante",
+    "estimatedMinutes": 5,
+    "tags": [
+      "moyenne",
+      "somme",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La moyenne d’une série de $6$ temps de trajet est $8$. On connaît $5$ de ses valeurs : $5$ ; $9$ ; $7$ ; $10$ ; $6$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la somme des $6$ valeurs ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "48",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La moyenne est la somme divisée par le nombre de valeurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie la moyenne par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\times 8 = 48$.",
+        "incorrect": "La somme de toutes les valeurs est la moyenne multipliée par leur nombre."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{\\text{somme}}{6} = 8$",
+          "$6 \\times 8 = 48$"
+        ],
+        "result": "48"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la valeur manquante ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La somme totale est connue, celle des valeurs données aussi."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire à $48$ la somme des valeurs connues."
+        }
+      ],
+      "feedback": {
+        "correct": "$5 + 9 + 7 + 10 + 6 = 37$ et $48 - 37 = 11$.",
+        "incorrect": "La valeur manquante n’est pas la moyenne : elle complète la somme."
+      },
+      "solution": {
+        "lines": [
+          "$5 + 9 + 7 + 10 + 6 = 37$",
+          "$48 - 37 = 11$"
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

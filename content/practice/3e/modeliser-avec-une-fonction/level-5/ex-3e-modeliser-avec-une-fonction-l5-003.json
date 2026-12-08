@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l5-003",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rectangle de périmètre fixé",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction",
+      "modéliser",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un rectangle a pour périmètre $24$ cm. On note $x$ sa largeur, en centimètres, et $A(x)$ son aire, en cm²."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est sa longueur, en centimètres, quand $x = 5$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Largeur et longueur font ensemble la moitié du périmètre : $12$ cm."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $5$ à $12$."
+        }
+      ],
+      "feedback": {
+        "correct": "La longueur mesure $12 - 5 = 7$ cm : en général, $12 - x$.",
+        "incorrect": "Le périmètre compte deux largeurs et deux longueurs."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times (\\text{largeur} + \\text{longueur}) = 24$",
+          "longueur $= 12 - x$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On a donc $A(x) = x(12 - x)$. Calcule $A(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’aire d’un rectangle est le produit de sa largeur par sa longueur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La parenthèse d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$A(5) = 5 \\times 7 = 35$.",
+        "incorrect": "Calcule d’abord la parenthèse, puis multiplie."
+      },
+      "solution": {
+        "lines": [
+          "$A(5) = 5 \\times (12 - 5)$",
+          "$A(5) = 35$"
+        ],
+        "result": "35"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l3-003",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un calcul malin",
+    "estimatedMinutes": 5,
+    "tags": [
+      "calcul mental",
+      "différence de deux carrés"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On calcule $32 \\times 28$ de tête, en l’écrivant $(a + b)(a − b)$ avec $a$ et $b$ entiers positifs."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "32 et 28 sont à la même distance d’un nombre rond."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$a$ est le nombre au milieu des deux facteurs."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 30$.",
+        "incorrect": "Cherche le nombre placé juste au milieu des deux facteurs."
+      },
+      "solution": {
+        "lines": [
+          "$32 = 30 + 2$ et $28 = 30 − 2$."
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est l’écart entre $a$ et chacun des deux facteurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $32 − 30$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 2$.",
+        "incorrect": "Retire $a$ du plus grand des deux facteurs."
+      },
+      "solution": {
+        "lines": [
+          "$32 − 30 = 2$."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien vaut $32 \\times 28$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "896",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le produit vaut $a^2 − b^2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $30^2$, puis retire $2^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$32 \\times 28 = 896$.",
+        "incorrect": "Calcule le carré de $a$, puis retire le carré de $b$."
+      },
+      "solution": {
+        "lines": [
+          "$32 \\times 28 = 30^2 − 2^2$.",
+          "$30^2 − 2^2 = 900 − 4 = 896$."
+        ],
+        "result": "896"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

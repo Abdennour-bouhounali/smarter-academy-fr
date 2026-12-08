@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-racine-carree-en-probleme-l2-003",
+  "lessonCode": "racine-carree-en-probleme",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le côté d’un carré",
+    "estimatedMinutes": 4,
+    "tags": [
+      "racine carrée",
+      "aire",
+      "carré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_racine-carree-en-probleme_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une cour carrée a une aire de $85$ m². La calculatrice affiche $\\sqrt{85} \\approx 9{,}219\\,5$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "La valeur exacte de son côté s’écrit $\\sqrt{n}$ m. Quel est le nombre $n$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "85",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le côté d’un carré est le nombre dont le carré est l’aire."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "On ne divise pas l’aire : on en prend la racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "Le côté mesure $\\sqrt{85}$ m.",
+        "incorrect": "Reprends le calcul ligne par ligne."
+      },
+      "solution": {
+        "lines": [
+          "Côté $\\times$ côté $= 85$.",
+          "Le côté mesure $\\sqrt{85}$ m."
+        ],
+        "result": "85"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne la valeur approchée de ce côté au dixième près, en m.",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9,2",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour arrondir au dixième près, on regarde le chiffre des centièmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À partir de 5, on arrondit au-dessus ; sinon on garde le chiffre."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sqrt{85} \\approx 9{,}2$ m au dixième près.",
+        "incorrect": "Regarde le chiffre qui suit celui que tu gardes."
+      },
+      "solution": {
+        "lines": [
+          "$\\sqrt{85} \\approx 9{,}219\\,5$.",
+          "Au dixième près : $9{,}2$ m."
+        ],
+        "result": "9{,}2"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l3-004",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "À partir d’un côté et d’un angle",
+    "estimatedMinutes": 6,
+    "tags": [
+      "tangente",
+      "cosinus",
+      "sinus",
+      "résoudre",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $DEF$ est rectangle en $E$, avec $EF = 6$ cm et $\\widehat{EDF} = 48^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $DE$, arrondie au dixième de centimètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5.4",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $48^\\circ$, $[DE]$ est le côté adjacent et $[EF]$ est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en bas du quotient, on divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 48^\\circ = \\dfrac{EF}{DE}$, donc $DE = 6 \\div \\tan 48^\\circ \\approx 5{,}4$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 48^\\circ = \\dfrac{EF}{DE}$",
+          "$DE = 6 \\div \\tan 48^\\circ \\approx 5{,}4$ cm"
+        ],
+        "result": "5{,}4 cm"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur $DF$, arrondie au dixième de centimètre. Pars des données de l’énoncé.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8.1",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $48^\\circ$, $[DF]$ est l’hypoténuse et $[EF]$ est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en bas du quotient, on divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 48^\\circ = \\dfrac{EF}{DF}$, donc $DF = 6 \\div \\sin 48^\\circ \\approx 8{,}1$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 48^\\circ = \\dfrac{EF}{DF}$",
+          "$DF = 6 \\div \\sin 48^\\circ \\approx 8{,}1$ cm"
+        ],
+        "result": "8{,}1 cm"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

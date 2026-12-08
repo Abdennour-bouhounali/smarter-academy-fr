@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l4-002",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un carré de même aire",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un rectangle mesure 27 cm sur 3 cm. Un carré de côté $x$ cm a la même aire que ce rectangle."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "L’équation du problème s’écrit $x^2 = a$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "81",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’aire du carré est $x^2$ ; elle est égale à celle du rectangle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $27 \\times 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’aire du rectangle est 81 cm² : $x^2 = 81$.",
+        "incorrect": "Calcule l’aire du rectangle : c’est aussi celle du carré."
+      },
+      "solution": {
+        "lines": [
+          "$27 \\times 3 = 81$.",
+          "$x^2 = 81$."
+        ],
+        "result": "81"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le côté du carré, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Des deux solutions de l’équation, une seule est une longueur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre positif dont le carré est 81."
+        }
+      ],
+      "feedback": {
+        "correct": "Le carré a pour côté 9 cm.",
+        "incorrect": "Une longueur est positive : garde la solution positive."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 = 81$ : $x = 9$ ou $x = −9$.",
+          "Le côté mesure 9 cm."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "De combien de centimètres le périmètre du rectangle dépasse-t-il celui du carré ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule les deux périmètres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le rectangle : $2 \\times (27 + 3)$. Le carré : quatre fois son côté."
+        }
+      ],
+      "feedback": {
+        "correct": "60 cm pour le rectangle, 36 cm pour le carré : 24 cm de plus.",
+        "incorrect": "Même aire ne veut pas dire même périmètre : calcule chacun."
+      },
+      "solution": {
+        "lines": [
+          "Rectangle : $2 \\times 30 = 60$.",
+          "Carré : $4 \\times 9 = 36$.",
+          "Écart : 24."
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

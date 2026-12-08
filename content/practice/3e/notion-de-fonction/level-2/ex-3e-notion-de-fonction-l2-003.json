@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-notion-de-fonction-l2-003",
+  "lessonCode": "notion-de-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un programme de calcul",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "programme de calcul",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Voici un programme de calcul. Choisir un nombre ; ajouter $2$ ; puis multiplier par $5$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant $4$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes dans l’ordre où le programme les donne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : ajouter $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Avec $4$, le programme donne $30$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$4 + 2 = 6$",
+          "$6 \\times 5 = 30$"
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat obtient-on en choisissant $-6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-20",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes dans l’ordre où le programme les donne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : ajouter $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Avec $-6$, le programme donne $-20$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$-6 + 2 = -4$",
+          "$(-4) \\times 5 = -20$"
+        ],
+        "result": "-20"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

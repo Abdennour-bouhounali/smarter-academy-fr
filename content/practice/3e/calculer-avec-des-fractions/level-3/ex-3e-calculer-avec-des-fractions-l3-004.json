@@ -1,0 +1,115 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l3-004",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le produit d’abord",
+    "estimatedMinutes": 6,
+    "tags": [
+      "priorités",
+      "fraction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = \\dfrac{3}{10} + \\dfrac{1}{2} \\times \\dfrac{3}{5}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la valeur du produit que l’on calcule en premier ? Donne-la sous forme irréductible.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/10",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La multiplication est prioritaire sur l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{1}{2} \\times \\dfrac{3}{5}$, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{1}{2} \\times \\dfrac{3}{5} = \\dfrac{3}{10}$.",
+        "incorrect": "On ne commence pas par l’addition : le produit passe d’abord."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{1}{2} \\times \\dfrac{3}{5} = \\dfrac{3}{10} = \\dfrac{3}{10}$."
+        ],
+        "result": "3/10"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $A$. Donne le résultat sous forme irréductible.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/5",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste une addition de deux fractions."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Mets $\\dfrac{3}{10}$ et $\\dfrac{3}{10}$ au même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = \\dfrac{3}{10} + \\dfrac{3}{10} = \\dfrac{3}{5}$.",
+        "incorrect": "Même dénominateur d’abord, puis on ajoute les numérateurs et on simplifie."
+      },
+      "solution": {
+        "lines": [
+          "$A = \\dfrac{3}{10} + \\dfrac{3}{10}$.",
+          "$A = \\dfrac{3}{5}$."
+        ],
+        "result": "3/5"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

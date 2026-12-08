@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-notion-de-fonction-l2-010",
+  "lessonCode": "notion-de-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Du programme à l’expression",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "programme de calcul",
+      "notation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Choisir un nombre ; multiplier par $8$ ; puis soustraire $5$. On appelle $w$ la fonction qui, au nombre choisi $x$, associe le résultat du programme."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $w(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "8x-5",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais tourner le programme sur la lettre $x$ au lieu d’un nombre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La première étape donne $8 \\times x$, qu’on écrit $8x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$w : x \\mapsto 8x − 5$.",
+        "incorrect": "Suis les étapes du programme dans l’ordre, avec la lettre $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 8 = 8x$",
+          "$w(x) = 8x − 5$"
+        ],
+        "result": "8x − 5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $w(3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "19",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $3$ dans ton expression."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$w(3) = 19$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$w(3) = 8 \\times 3 - 5 = 19$"
+        ],
+        "result": "19"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

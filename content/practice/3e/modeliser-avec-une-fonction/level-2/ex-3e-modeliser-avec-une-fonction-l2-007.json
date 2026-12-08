@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l2-007",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer avec la formule",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "affine",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction $d$ donne la durée, en minutes, d’un trajet avec $x$ arrêts : $d(x) = 3x + 14$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $d(7)$.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $7$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord, puis l’addition."
+        }
+      ],
+      "feedback": {
+        "correct": "$d(7) = 3 \\times 7 + 14 = 35$.",
+        "incorrect": "Dans $3x + 14$, seul $x$ est multiplié par $3$."
+      },
+      "solution": {
+        "lines": [
+          "$d(7) = 3 \\times 7 + 14$",
+          "$d(7) = 35$"
+        ],
+        "result": "35"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $d(11)$.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "47",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $11$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord, puis l’addition."
+        }
+      ],
+      "feedback": {
+        "correct": "$d(11) = 3 \\times 11 + 14 = 47$.",
+        "incorrect": "Dans $3x + 14$, seul $x$ est multiplié par $3$."
+      },
+      "solution": {
+        "lines": [
+          "$d(11) = 3 \\times 11 + 14$",
+          "$d(11) = 47$"
+        ],
+        "result": "47"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

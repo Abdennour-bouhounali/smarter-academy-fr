@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-lineaire-l1-005",
+  "lessonCode": "fonction-lineaire",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une image",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction linéaire",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction $h$ est définie par $h(x) = 25x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $h(3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "75",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$25x$ veut dire $25 \\times x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $3$, puis multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(3) = 25 \\times 3 = 75$.",
+        "incorrect": "Entre $25$ et $x$, il y a une multiplication."
+      },
+      "solution": {
+        "lines": [
+          "$h(3) = 25 \\times 3$",
+          "$h(3) = 75$"
+        ],
+        "result": "75"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $h(8)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "200",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$25x$ veut dire $25 \\times x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $8$, puis multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(8) = 25 \\times 8 = 200$.",
+        "incorrect": "Entre $25$ et $x$, il y a une multiplication."
+      },
+      "solution": {
+        "lines": [
+          "$h(8) = 25 \\times 8$",
+          "$h(8) = 200$"
+        ],
+        "result": "200"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

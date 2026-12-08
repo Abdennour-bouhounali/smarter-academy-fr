@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l3-006",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un partage inégal",
+    "estimatedMinutes": 7,
+    "tags": [
+      "problème",
+      "mise en équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Tim et Eva se partagent 78 cartes. Eva en reçoit 2 fois plus que Tim. On appelle $x$ le nombre de cartes de Tim."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le nombre de cartes de Eva s’écrit $kx$. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Eva en a 2 fois plus que Tim."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "« 2 fois plus » : on multiplie le nombre de cartes de Tim."
+        }
+      ],
+      "feedback": {
+        "correct": "Eva a $2x$ cartes.",
+        "incorrect": "Relis : combien de fois le nombre de cartes de Tim ?"
+      },
+      "solution": {
+        "lines": [
+          "Tim : $x$ cartes. Eva : $2x$ cartes."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’équation du problème s’écrit $ax = 78$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "À eux deux, ils ont toutes les cartes : on ajoute les deux parts."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Réduis $x + 2x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x + 2x = 3x$ : l’équation est $3x = 78$.",
+        "incorrect": "N’oublie pas la part de Tim : elle vaut une fois $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x + 2x = 78$.",
+          "$3x = 78$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de cartes reçoit Eva ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "52",
+      "answerFormat": "Un nombre entier de cartes, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Résous l’équation, puis reviens à la question : on demande la part de Eva."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Trouve $x$, puis multiplie-le par 2."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 26$ : Tim a 26 cartes et Eva en a 52.",
+        "incorrect": "$x$ est la part de Tim : la question porte sur celle de Eva."
+      },
+      "solution": {
+        "lines": [
+          "$x = 78 \\div 3 = 26$.",
+          "Eva : $2 \\times 26 = 52$ cartes.",
+          "Vérification : $26 + 52 = 78$."
+        ],
+        "result": "52"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

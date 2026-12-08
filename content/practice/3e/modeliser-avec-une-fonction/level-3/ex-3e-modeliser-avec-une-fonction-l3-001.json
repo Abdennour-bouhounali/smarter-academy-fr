@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l3-001",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le même prix",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "comparer",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une piscine propose deux formules. Sans carte : $6$ € à chaque fois. Avec la carte à $28$ € : $2$ € à chaque fois. Pour $x$ entrées, on paie $f(x) = 6x$ sans carte et $g(x) = 2x + 28$ avec la carte."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour combien de entrées les deux formules coûtent-elles le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux prix sont égaux quand $6x = 2x + 28$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $2x$ aux deux membres, puis divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x = 28$, donc $x = 7$.",
+        "incorrect": "Teste ta valeur dans les deux formules : les deux prix doivent être égaux."
+      },
+      "solution": {
+        "lines": [
+          "$6x = 2x + 28$",
+          "$4x = 28$",
+          "$x = 7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est alors ce prix, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "42",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule l’image de la valeur trouvée par l’une des deux fonctions."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $f(7)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(7) = 6 \\times 7 = 42$ et $g(7) = 2 \\times 7 + 28 = 42$.",
+        "incorrect": "Les deux formules doivent donner le même résultat."
+      },
+      "solution": {
+        "lines": [
+          "$f(7) = 42$",
+          "$g(7) = 42$"
+        ],
+        "result": "42"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

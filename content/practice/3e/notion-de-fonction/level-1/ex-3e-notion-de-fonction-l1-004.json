@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notion-de-fonction-l1-004",
+  "lessonCode": "notion-de-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire la notation des fonctions",
+    "estimatedMinutes": 2,
+    "tags": [
+      "fonction",
+      "notation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction $m$ associe au nombre $3$ le nombre $11$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec la notation des fonctions, on écrit $m(\\ldots) = 11$. Quel nombre s’écrit entre les parenthèses ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "recall",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les parenthèses accueillent le nombre que la fonction reçoit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La fonction $m$ reçoit un nombre et en donne un autre : lequel reçoit-elle ?"
+        }
+      ],
+      "feedback": {
+        "correct": "On écrit $m(3) = 11$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$m$ reçoit $3$ et donne $11$.",
+          "$m(3) = 11$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $m(3)$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "recall",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$m(3)$ est le nombre que $m$ associe à $3$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis la phrase de l’énoncé."
+        }
+      ],
+      "feedback": {
+        "correct": "$m(3) = 11$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$m(3) = 11$."
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

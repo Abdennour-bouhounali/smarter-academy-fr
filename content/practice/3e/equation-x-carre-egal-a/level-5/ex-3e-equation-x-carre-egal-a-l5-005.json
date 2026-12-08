@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l5-005",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le carré d’une parenthèse",
+    "estimatedMinutes": 10,
+    "tags": [
+      "équation",
+      "carré",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $(x − 1)^2 = 100$. On pose $X = x − 1$ : l’équation devient $X^2 = 100$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la solution positive de $X^2 = 100$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 100."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés des nombres entiers."
+        }
+      ],
+      "feedback": {
+        "correct": "$X = 10$ ou $X = −10$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 100."
+      },
+      "solution": {
+        "lines": [
+          "$X^2 = 100$ : $X = 10$ ou $X = −10$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la plus grande solution $x$ de l’équation de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$X = x − 1$ : pour retrouver $x$, on ajoute 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x − 1 = 10$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 1 + 10 = 11$.",
+        "incorrect": "Reviens à $x$ : chaque valeur de $X$ donne une valeur de $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x − 1 = 10$ donne $x = 11$."
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la plus petite solution ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-9",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’autre valeur de $X$ est −10."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x − 1 = −10$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 1 − 10 = −9$. Vérification : $(−9 − 1)^2 = (−10)^2 = 100$.",
+        "incorrect": "N’oublie pas la valeur négative de $X$."
+      },
+      "solution": {
+        "lines": [
+          "$x − 1 = −10$ donne $x = −9$.",
+          "Les solutions sont −9 et 11."
+        ],
+        "result": "−9"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

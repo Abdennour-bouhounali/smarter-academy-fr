@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l4-007",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Peu d’essais, beaucoup d’essais",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fréquence",
+      "stabilisation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une urne contient $10$ boules, dont $3$ jaunes ; chaque boule tirée est remise. Un programme simule l’expérience : sur les $20$ premiers essais, le jaune sort $9$ fois ; sur $2\\,000$ essais, le jaune sort $580$ fois. La probabilité est $\\dfrac{3}{10}$, soit $30\\,\\%$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la fréquence observée sur les $2\\,000$ essais, en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare le nombre de sorties au nombre d’essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de sorties par le nombre d’essais, puis écris le résultat sur $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{580}{2\\,000} = \\dfrac{29}{100}$, soit $29\\,\\%$.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{580}{2\\,000} = \\dfrac{29}{100}$",
+          "$29\\,\\%$"
+        ],
+        "result": "29"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Sur les $20$ premiers essais, de combien de points de pourcentage la fréquence s’écarte-t-elle de la probabilité ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sur peu d’essais, la fréquence peut être loin de la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule la fréquence sur les $20$ premiers essais, en pourcentage, puis sa différence avec $30\\,\\%$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{9}{20} = 45\\,\\%$ ; l’écart est de $15$ points, bien plus que sur la longue série.",
+        "incorrect": "Calcule d’abord la fréquence de la courte série, puis compare-la à la probabilité."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{9}{20} = 45\\,\\%$",
+          "$45 - 30 = 15$"
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

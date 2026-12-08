@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-grandeurs-composees-l1-004",
+  "lessonCode": "grandeurs-composees",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un débit, une masse volumique",
+    "estimatedMinutes": 3,
+    "tags": [
+      "débit",
+      "masse volumique",
+      "quotient",
+      "unité composée"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un pot contient $2$ L de miel ; ce miel a une masse de $2\\,800$ g."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec ces deux mesures, dans quelle unité exprime-t-on la masse volumique ? Écris $1$ pour « g/L », $2$ pour « L/g », $3$ pour « g·L ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité d’une grandeur composée se construit comme son calcul : repère la mesure que l’on divise par l’autre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La masse est en g, le volume en L : on divise la masse par le volume."
+        }
+      ],
+      "feedback": {
+        "correct": "Des g divisés par des L : la masse volumique s’exprime en g/L.",
+        "incorrect": "L’unité suit le calcul : d’abord celle de la mesure que l’on divise, puis la barre, qui se lit « par », puis celle de la mesure qui divise."
+      },
+      "solution": {
+        "lines": [
+          "la masse volumique : des g divisés par des L, des g/L"
+        ],
+        "result": "1 (g/L)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la masse volumique.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1400",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La masse volumique est un quotient : la masse divisée par le volume."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $2\\,800$ par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2\\,800 \\div 2 = 1\\,400$ : $1\\,400$ g pour chaque litre.",
+        "incorrect": "Vérifie le sens de la division, puis le calcul posé : le résultat dit ce qui correspond à une seule unité."
+      },
+      "solution": {
+        "lines": [
+          "$2\\,800 \\div 2 = 1\\,400$ g/L"
+        ],
+        "result": "$1\\,400$ g/L"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

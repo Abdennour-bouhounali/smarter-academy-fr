@@ -1,0 +1,117 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l4-007",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Avec ou sans parenthèses",
+    "estimatedMinutes": 8,
+    "tags": [
+      "priorités",
+      "parenthèses",
+      "fraction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On considère $B = \\left(\\dfrac{2}{3} - \\dfrac{1}{6}\\right) \\times \\dfrac{4}{5}$ et $C = \\dfrac{2}{3} - \\dfrac{1}{6} \\times \\dfrac{4}{5}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $B$. Donne le résultat sous forme irréductible.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2/5",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La parenthèse se calcule en premier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{2}{3} - \\dfrac{1}{6}$, puis multiplie par $\\dfrac{4}{5}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$B = \\dfrac{1}{2} \\times \\dfrac{4}{5} = \\dfrac{2}{5}$.",
+        "incorrect": "Commence par la parenthèse : une différence de deux fractions."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{2}{3} - \\dfrac{1}{6} = \\dfrac{1}{2}$.",
+          "$B = \\dfrac{1}{2} \\times \\dfrac{4}{5} = \\dfrac{2}{5}$."
+        ],
+        "result": "2/5"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $C$. Donne le résultat sous forme irréductible.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8/15",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sans parenthèses, la multiplication passe avant la soustraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{1}{6} \\times \\dfrac{4}{5}$, puis retire le résultat à $\\dfrac{2}{3}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$C = \\dfrac{2}{3} - \\dfrac{2}{15} = \\dfrac{8}{15}$ : les parenthèses changent le résultat.",
+        "incorrect": "Le produit d’abord, la soustraction ensuite."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{1}{6} \\times \\dfrac{4}{5} = \\dfrac{2}{15}$.",
+          "$C = \\dfrac{2}{3} - \\dfrac{2}{15} = \\dfrac{8}{15}$."
+        ],
+        "result": "8/15"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

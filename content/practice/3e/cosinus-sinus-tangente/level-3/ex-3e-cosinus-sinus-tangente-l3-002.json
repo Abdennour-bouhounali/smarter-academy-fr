@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l3-002",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "La longueur cherchée est en bas",
+    "estimatedMinutes": 5,
+    "tags": [
+      "sinus",
+      "tangente",
+      "longueur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une rampe doit permettre de monter de $1{,}2$ m, avec un angle de $10^\\circ$ par rapport au sol horizontal."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur de la rampe, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6.9",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $10^\\circ$, la hauteur est le côté opposé et la longueur de la rampe est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés : la longueur cherchée est en bas du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 10^\\circ = \\dfrac{1{,}2}{L}$, donc $L = 1{,}2 \\div \\sin 10^\\circ \\approx 6{,}9$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 10^\\circ = \\dfrac{1{,}2}{L}$",
+          "$L = 1{,}2 \\div \\sin 10^\\circ \\approx 6{,}9$ m"
+        ],
+        "result": "6{,}9 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur qu’elle occupe au sol, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6.8",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $10^\\circ$, la hauteur est le côté opposé et la longueur qu’elle occupe au sol est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés : la longueur cherchée est en bas du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 10^\\circ = \\dfrac{1{,}2}{d}$, donc $d = 1{,}2 \\div \\tan 10^\\circ \\approx 6{,}8$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 10^\\circ = \\dfrac{1{,}2}{d}$",
+          "$d = 1{,}2 \\div \\tan 10^\\circ \\approx 6{,}8$ m"
+        ],
+        "result": "6{,}8 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

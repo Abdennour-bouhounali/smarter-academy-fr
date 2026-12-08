@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l3-002",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "À partir d’un côté et d’un angle",
+    "estimatedMinutes": 6,
+    "tags": [
+      "tangente",
+      "cosinus",
+      "sinus",
+      "résoudre",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $ABC$ est rectangle en $B$, avec $AB = 5$ cm et $\\widehat{BAC} = 32^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $BC$, arrondie au dixième de centimètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3.1",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $32^\\circ$, $[BC]$ est le côté opposé et $[AB]$ est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en haut du quotient, on multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 32^\\circ = \\dfrac{BC}{AB}$, donc $BC = 5 \\times \\tan 32^\\circ \\approx 3{,}1$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 32^\\circ = \\dfrac{BC}{AB}$",
+          "$BC = 5 \\times \\tan 32^\\circ \\approx 3{,}1$ cm"
+        ],
+        "result": "3{,}1 cm"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur $AC$, arrondie au dixième de centimètre. Pars des données de l’énoncé.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5.9",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $32^\\circ$, $[AC]$ est l’hypoténuse et $[AB]$ est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en bas du quotient, on divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 32^\\circ = \\dfrac{AB}{AC}$, donc $AC = 5 \\div \\cos 32^\\circ \\approx 5{,}9$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 32^\\circ = \\dfrac{AB}{AC}$",
+          "$AC = 5 \\div \\cos 32^\\circ \\approx 5{,}9$ cm"
+        ],
+        "result": "5{,}9 cm"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

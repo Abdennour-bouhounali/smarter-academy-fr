@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l5-009",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une évolution, une fonction linéaire",
+    "estimatedMinutes": 6,
+    "tags": [
+      "pourcentage d’évolution",
+      "fonction linéaire",
+      "coefficient multiplicateur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une évolution en pourcentage est modélisée par la fonction linéaire $m(x) = 1{,}08x$, où $x$ est la valeur de départ."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient de la fonction est le coefficient multiplicateur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare $1{,}08$ à 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$1{,}08 - 1 = 0{,}08$ : une augmentation de $8\\,\\%$.",
+        "incorrect": "Le pourcentage est l’écart du coefficient avec 1."
+      },
+      "solution": {
+        "lines": [
+          "$1{,}08 - 1 = 0{,}08$",
+          "$+8\\,\\%$"
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $m(50)$.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est la valeur d’arrivée quand la valeur de départ est $50$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $50$ par $1{,}08$."
+        }
+      ],
+      "feedback": {
+        "correct": "$m(50) = 1{,}08 \\times 50 = 54$.",
+        "incorrect": "L’image se calcule par une multiplication."
+      },
+      "solution": {
+        "lines": [
+          "$m(50) = 1{,}08 \\times 50 = 54$"
+        ],
+        "result": "54"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle valeur de départ donne $270$ à l’arrivée ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "250",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $1{,}08x = 270$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $270$ par $1{,}08$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 270 \\div 1{,}08 = 250$.",
+        "incorrect": "Pour revenir à la valeur de départ, on divise par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$1{,}08x = 270$",
+          "$x = 270 \\div 1{,}08 = 250$"
+        ],
+        "result": "250"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

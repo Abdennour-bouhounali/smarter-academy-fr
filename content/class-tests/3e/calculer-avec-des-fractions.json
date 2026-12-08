@@ -1,0 +1,261 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Résoudre des problèmes avec des fractions » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (les quatre opérations sur les fractions, la fraction irréductible), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse est RECALCULÉE par board/board.test.js de la leçon. Une réponse `number` est un entier positif : le pavé du tableau ne tape que des chiffres. Les nombres sont propres au test. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "calculer-avec-des-fractions",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "4e.m1.r01",
+      "kind": "choice",
+      "text": "Combien vaut $\\dfrac{2}{5} + \\dfrac{1}{3}$\u202f?",
+      "options": ["$\\dfrac{11}{15}$", "$\\dfrac{3}{8}$", "$\\dfrac{2}{15}$"],
+      "answer": 0,
+      "check": {
+        "type": "operation",
+        "op": "+",
+        "a": "2/5",
+        "b": "1/3"
+      }
+    },
+    {
+      "id": "s2",
+      "item": "4e.m1.r01",
+      "kind": "choice",
+      "text": "Combien vaut $\\dfrac{3}{4} \\times \\dfrac{2}{7}$\u202f?",
+      "options": ["$\\dfrac{3}{14}$", "$\\dfrac{5}{11}$", "$\\dfrac{21}{8}$"],
+      "answer": 0,
+      "check": {
+        "type": "operation",
+        "op": "×",
+        "a": "3/4",
+        "b": "2/7"
+      }
+    },
+    {
+      "id": "s3",
+      "item": "4e.m1.r01",
+      "kind": "choice",
+      "text": "Combien vaut $\\dfrac{5}{6} \\div \\dfrac{5}{3}$\u202f?",
+      "options": ["$\\dfrac{1}{2}$", "$\\dfrac{25}{18}$", "$2$"],
+      "answer": 0,
+      "check": {
+        "type": "operation",
+        "op": "÷",
+        "a": "5/6",
+        "b": "5/3"
+      }
+    },
+    {
+      "id": "s4",
+      "item": "3e.m1.r06",
+      "kind": "choice",
+      "text": "Quelle est la forme irréductible de $\\dfrac{24}{36}$\u202f?",
+      "options": ["$\\dfrac{2}{3}$", "$\\dfrac{12}{18}$", "$\\dfrac{4}{6}$"],
+      "answer": 0,
+      "check": {
+        "type": "irreducible",
+        "frac": "24/36"
+      }
+    },
+    {
+      "id": "s5",
+      "item": "4e.m1.r01",
+      "kind": "number",
+      "text": "Combien d’euros font les $\\dfrac{3}{4}$ de 32\u00a0€\u202f?",
+      "answer": 24,
+      "check": {
+        "type": "ofQuantity",
+        "frac": "3/4",
+        "of": 32
+      }
+    },
+    {
+      "id": "s6",
+      "item": "4e.m1.r01",
+      "kind": "truefalse",
+      "text": "$\\dfrac{1}{2} + \\dfrac{1}{4} = \\dfrac{2}{6}$",
+      "answer": false,
+      "check": {
+        "type": "equals",
+        "expr": ["1/2", "+", "1/4"],
+        "value": "2/6",
+        "trap": "tops and bottoms added"
+      }
+    },
+    {
+      "id": "s7",
+      "item": "3e.m1.r01",
+      "teaser": true,
+      "kind": "number",
+      "text": "Un sac de 24\u00a0kg de terreau\u00a0: on en utilise $\\dfrac{1}{4}$, puis la moitié du reste. Combien de kilos reste-t-il\u202f?",
+      "answer": 9,
+      "check": {
+        "type": "restOfRest",
+        "total": 24,
+        "first": "1/4",
+        "then": "1/2",
+        "ask": "left"
+      }
+    },
+    {
+      "id": "s8",
+      "item": "3e.m1.r01",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Combien vaut $\\dfrac{1}{3} + \\dfrac{2}{3} \\times \\dfrac{1}{2}$\u202f?",
+      "options": ["$\\dfrac{2}{3}$", "$\\dfrac{1}{2}$", "$\\dfrac{3}{8}$"],
+      "answer": 0,
+      "check": {
+        "type": "priorities",
+        "expr": ["1/3", "+", "2/3", "×", "1/2"],
+        "wrong": {
+          "1": "left to right"
+        }
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r01",
+      "pairOf": "s7",
+      "kind": "number",
+      "text": "Une bouteille de 30\u00a0cL de sirop\u00a0: on en verse $\\dfrac{1}{3}$, puis les $\\dfrac{3}{4}$ du reste. Combien de centilitres reste-t-il\u202f?",
+      "answer": 5,
+      "check": {
+        "type": "restOfRest",
+        "total": 30,
+        "first": "1/3",
+        "then": "3/4",
+        "ask": "left"
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r01",
+      "pairOf": "s8",
+      "kind": "choice",
+      "text": "Combien vaut $\\dfrac{1}{4} + \\dfrac{3}{4} \\times \\dfrac{2}{9}$\u202f?",
+      "options": ["$\\dfrac{5}{12}$", "$\\dfrac{2}{9}$", "$\\dfrac{4}{13}$"],
+      "answer": 0,
+      "check": {
+        "type": "priorities",
+        "expr": ["1/4", "+", "3/4", "×", "2/9"],
+        "wrong": {
+          "1": "left to right"
+        }
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r01",
+      "kind": "choice",
+      "text": "On partage $\\dfrac{3}{2}$\u00a0L de jus en verres de $\\dfrac{1}{4}$\u00a0L. Quelle opération donne le nombre de verres\u202f?",
+      "options": ["Une somme", "Une différence", "Un produit", "Un quotient"],
+      "answer": 3,
+      "check": {
+        "type": "pickOperation",
+        "op": "Un quotient"
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r01",
+      "kind": "number",
+      "text": "Combien de verres de $\\dfrac{1}{4}$\u00a0L remplit-on avec $\\dfrac{3}{2}$\u00a0L de jus\u202f?",
+      "answer": 6,
+      "check": {
+        "type": "operation",
+        "op": "÷",
+        "a": "3/2",
+        "b": "1/4"
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r01",
+      "kind": "choice",
+      "text": "On dépense $\\dfrac{1}{6}$ d’une somme, puis les $\\dfrac{3}{5}$ du reste. Quelle part de la somme fait la seconde dépense\u202f?",
+      "options": ["$\\dfrac{1}{2}$", "$\\dfrac{3}{5}$", "$\\dfrac{23}{30}$"],
+      "answer": 0,
+      "check": {
+        "type": "restShare",
+        "first": "1/6",
+        "then": "3/5",
+        "wrong": {
+          "1": "of the whole",
+          "2": "the two added"
+        }
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r01",
+      "kind": "choice",
+      "text": "Combien vaut $-\\dfrac{1}{3} + \\dfrac{5}{6} \\div \\dfrac{5}{4}$\u202f?",
+      "options": ["$\\dfrac{1}{3}$", "$\\dfrac{2}{5}$", "$-1$"],
+      "answer": 0,
+      "check": {
+        "type": "priorities",
+        "expr": ["-1/3", "+", "5/6", "÷", "5/4"],
+        "wrong": {
+          "1": "left to right"
+        }
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m1.r01",
+      "kind": "number",
+      "text": "Combien d’euros font les $\\dfrac{5}{8}$ de 64\u00a0€\u202f?",
+      "answer": 40,
+      "check": {
+        "type": "ofQuantity",
+        "frac": "5/8",
+        "of": 64
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r01",
+      "kind": "choice",
+      "text": "On a lu les $\\dfrac{4}{9}$ d’un livre. Quelle fraction du livre reste-t-il à lire\u202f?",
+      "options": ["$\\dfrac{5}{9}$", "$\\dfrac{4}{5}$", "$\\dfrac{9}{4}$"],
+      "answer": 0,
+      "check": {
+        "type": "rest",
+        "frac": "4/9"
+      }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m1.r01",
+      "kind": "truefalse",
+      "text": "$\\dfrac{1}{2} - \\dfrac{1}{2} \\times \\dfrac{1}{2} = 0$",
+      "answer": false,
+      "check": {
+        "type": "equals",
+        "expr": ["1/2", "-", "1/2", "×", "1/2"],
+        "value": "0",
+        "trap": "left to right"
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r01",
+      "kind": "number",
+      "text": "Une réserve de 90\u00a0L d’eau\u00a0: on en utilise les $\\dfrac{2}{5}$, puis $\\dfrac{1}{3}$ du reste. Combien de litres la seconde fois\u202f?",
+      "answer": 18,
+      "check": {
+        "type": "restOfRest",
+        "total": 90,
+        "first": "2/5",
+        "then": "1/3",
+        "ask": "second"
+      }
+    }
+  ]
+}

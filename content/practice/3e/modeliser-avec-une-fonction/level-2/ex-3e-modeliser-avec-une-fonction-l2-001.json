@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l2-001",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer avec la formule",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "affine",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction $c$ donne le coût, en euros, de $x$ heures de cours de guitare : $c(x) = 18x + 25$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $c(4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "97",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord, puis l’addition."
+        }
+      ],
+      "feedback": {
+        "correct": "$c(4) = 18 \\times 4 + 25 = 97$.",
+        "incorrect": "Dans $18x + 25$, seul $x$ est multiplié par $18$."
+      },
+      "solution": {
+        "lines": [
+          "$c(4) = 18 \\times 4 + 25$",
+          "$c(4) = 97$"
+        ],
+        "result": "97"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $c(10)$.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "205",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $10$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord, puis l’addition."
+        }
+      ],
+      "feedback": {
+        "correct": "$c(10) = 18 \\times 10 + 25 = 205$.",
+        "incorrect": "Dans $18x + 25$, seul $x$ est multiplié par $18$."
+      },
+      "solution": {
+        "lines": [
+          "$c(10) = 18 \\times 10 + 25$",
+          "$c(10) = 205$"
+        ],
+        "result": "205"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

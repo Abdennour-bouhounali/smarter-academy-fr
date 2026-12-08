@@ -1,0 +1,162 @@
+/* « L’atelier du triangle rectangle » (TrigAtelier.jsx) on the lab's kit: pale decor, colour only on what he reads —
+   the hypotenuse red, the adjacent side blue, the opposite side green. Nothing under 12 px, nothing scrolls. */
+.tg-figure {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: block;
+}
+.tg-ground {
+  stroke: var(--lk-line);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+.tg-face {
+  fill: var(--lk-cell);
+  stroke: none;
+}
+.tg-square {
+  fill: none;
+  stroke: var(--lk-soft);
+  stroke-width: 1.5;
+}
+.tg-side {
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.tg-side--hyp {
+  stroke: var(--lk-red);
+}
+.tg-side--adj {
+  stroke: var(--lk-x);
+}
+.tg-side--opp {
+  stroke: var(--lk-ok);
+}
+.tg-side.is-asked {
+  stroke-dasharray: 3 9;
+}
+.tg-len {
+  font-size: 15px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.tg-len--hyp {
+  fill: #b63633;
+}
+.tg-len--adj {
+  fill: var(--lk-x2);
+}
+.tg-len--opp {
+  fill: #1c7d4a;
+}
+.tg-arc {
+  fill: none;
+  stroke: var(--lk-soft);
+  stroke-width: 1.5;
+}
+.tg-arc.is-on {
+  stroke: var(--lk-gold);
+  stroke-width: 4;
+}
+.tg-deg {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--lk-brass);
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.tg-letter {
+  font-size: 16px;
+  font-weight: 700;
+  font-style: italic;
+  fill: var(--lk-ink);
+}
+.tg-legend,
+.tg-rows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.tg-tag,
+.tg-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--lk-line);
+  background: var(--lk-tint);
+  font-size: 14px;
+}
+.tg-tag--hyp {
+  border-color: var(--lk-red);
+}
+.tg-tag--adj {
+  border-color: var(--lk-x);
+}
+.tg-tag--opp {
+  border-color: var(--lk-ok);
+}
+.tg-row {
+  flex-direction: column;
+  gap: 0;
+  font-size: 15px;
+}
+.tg-row small {
+  font-size: 12px;
+  color: var(--lk-soft);
+}
+.tg-row.is-given {
+  background: var(--lk-cell);
+  border-color: var(--lk-x);
+}
+.tg-ratio,
+.tg-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tg-bars {
+  display: grid;
+  gap: 4px;
+}
+.tg-bar {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 84px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.tg-bar__track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--lk-cell);
+  overflow: hidden;
+}
+.tg-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--lk-teal);
+  transition: width 0.25s ease;
+}
+.tg-result {
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+}
+.tg-words {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.tg-life p {
+  margin: 0 0 4px;
+  font-size: 13px;
+}

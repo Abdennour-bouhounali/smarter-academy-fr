@@ -1,0 +1,192 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l5-003",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un programme de calcul, type brevet",
+    "estimatedMinutes": 10,
+    "tags": [
+      "programme de calcul",
+      "double distributivité",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme : choisir un nombre ; lui ajouter 1, c’est le premier résultat ; ajouter 6 au nombre de départ, c’est le second résultat ; multiplier les deux résultats ; soustraire le carré du nombre de départ."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant 4 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "34",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule les deux résultats intermédiaires à partir du même nombre de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(4 + 1) \\times (4 + 6)$, puis retire $4^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(4 + 1) \\times (4 + 6) − 4^2 = 34$.",
+        "incorrect": "Multiplie les deux résultats intermédiaires, puis soustrais le carré du nombre de départ."
+      },
+      "solution": {
+        "lines": [
+          "$4 + 1 = 5$ et $4 + 6 = 10$.",
+          "$5 \\times 10 = 50$.",
+          "$50 − 16 = 34$."
+        ],
+        "result": "34"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat obtient-on en choisissant −3 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-15",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule les deux résultats intermédiaires à partir du même nombre de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−3 + 1) \\times (−3 + 6)$, puis retire $(−3)^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−3 + 1) \\times (−3 + 6) − (−3)^2 = −15$.",
+        "incorrect": "Multiplie les deux résultats intermédiaires, puis soustrais le carré du nombre de départ."
+      },
+      "solution": {
+        "lines": [
+          "$−3 + 1 = −2$ et $−3 + 6 = 3$.",
+          "$(−2) \\times 3 = −6$.",
+          "$−6 − 9 = −15$."
+        ],
+        "result": "−15"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Développe et réduis le résultat du programme.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "7x+6",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme donne $(x + 1)(x + 6) − x^2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits : les deux termes en $x^2$ s’annulent."
+        }
+      ],
+      "feedback": {
+        "correct": "$(x + 1)(x + 6) − x^2 = 7x + 6$.",
+        "incorrect": "Développe le produit des deux parenthèses, puis retire $x^2$."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 1)(x + 6) = x^2 + 6x + x + 6 = x^2 + 7x + 6$.",
+          "$x^2 + 7x + 6 − x^2 = 7x + 6$."
+        ],
+        "result": "7x + 6"
+      },
+      "timeSeconds": 240
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quel nombre faut-il choisir au départ pour obtenir 69 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme réduite : elle doit valoir le résultat demandé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 6 du résultat demandé, puis divise par 7."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 \\times 9 + 6 = 69$.",
+        "incorrect": "Pars de la forme réduite et remonte les opérations, de la dernière à la première."
+      },
+      "solution": {
+        "lines": [
+          "$7x + 6 = 69$.",
+          "$7x = 69 − 6 = 63$.",
+          "$x = 63 \\div 7 = 9$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

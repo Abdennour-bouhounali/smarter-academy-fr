@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l1-009",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des mots aux lettres",
+    "estimatedMinutes": 4,
+    "tags": [
+      "traduire",
+      "expression littérale"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans chaque question, $x$ désigne un nombre. On écrit la phrase avec $x$, puis on réduit."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris : « six fois $x$, augmenté de 3 ».",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "6x+3",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Seul le nombre est multiplié ; on ajoute ensuite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $x$ par 6, puis ajoute 3 au résultat."
+        }
+      ],
+      "feedback": {
+        "correct": "C’est $6x + 3$ : pas de parenthèses, seul $x$ est multiplié.",
+        "incorrect": "Lis la phrase dans l’ordre : on multiplie d’abord le nombre, on ajoute après."
+      },
+      "solution": {
+        "lines": [
+          "six fois $x$ : $6x$.",
+          "Augmenté de 3 : $6x + 3$."
+        ],
+        "result": "6x + 3"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Écris, puis développe : « six fois la somme de $x$ et de 3 ».",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "6x+18",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toute la somme est multipliée : il faut des parenthèses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $6(x + 3)$, puis distribue 6 sur chaque terme."
+        }
+      ],
+      "feedback": {
+        "correct": "$6(x + 3) = 6x + 18$.",
+        "incorrect": "La somme entière est multipliée : place des parenthèses, puis développe."
+      },
+      "solution": {
+        "lines": [
+          "La somme de $x$ et de 3 : $x + 3$.",
+          "$6(x + 3) = 6x + 18$."
+        ],
+        "result": "6x + 18"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

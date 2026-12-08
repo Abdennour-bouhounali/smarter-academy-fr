@@ -1,0 +1,183 @@
+/* THE SCENE KIND `level` (LevelScene.jsx): the mountain path, the rope he stretches between the pole and the mast,
+   the pennants he hangs on it. The field (pole, plates, stakes, the walker's bubble) is `stakes/stakes.css`'s. */
+.lv-slope {
+  fill: color-mix(in srgb, var(--tw-x) 10%, var(--tw-wall));
+}
+.lv-path {
+  fill: none;
+  stroke: var(--tw-x);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lv-mast {
+  stroke: var(--tw-ghost);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.lv-rope {
+  stroke: var(--tw-gold);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.lv-ropehit {
+  fill: transparent;
+  cursor: copy;
+  touch-action: none;
+}
+.lv-ring {
+  fill: var(--tw-panel);
+  stroke: var(--tw-gold);
+  stroke-width: 6;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.lv-ring.is-on {
+  stroke: var(--tw-ink);
+}
+.lv-plumb {
+  stroke: var(--tw-gold);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 6;
+}
+.lv-flag {
+  fill: var(--tw-gold);
+  stroke: var(--tw-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  cursor: grab;
+  touch-action: none;
+}
+.lv-peg.is-on .lv-flag {
+  stroke-width: 4;
+}
+.lv-peg.is-met .lv-plumb {
+  stroke: var(--tw-ok);
+  stroke-dasharray: none;
+  stroke-width: 3.5;
+}
+.lv-peg.is-met .lv-flag {
+  fill: var(--tw-ok);
+}
+.lv-peg.is-off .lv-plumb,
+.lv-peg.is-off .lv-flag {
+  stroke: var(--tw-ghost);
+}
+.lv-peg.is-off .lv-flag {
+  fill: var(--tw-tint);
+}
+.lv-under {
+  fill: var(--tw-panel);
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+}
+.lv-under__t {
+  fill: var(--tw-ink);
+  font-size: 14px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--tw-wall);
+  stroke-width: 4;
+}
+.st-plate.is-lit text {
+  fill: var(--tw-ok);
+  font-size: 19px;
+}
+.lv-tag {
+  position: absolute;
+  left: 164px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 11px;
+  border: 2.5px solid var(--tw-gold);
+  background: var(--tw-panel);
+  font-size: 14px;
+  font-weight: 800;
+  z-index: 3;
+}
+.lv-tag small {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--tw-soft);
+}
+.lv-tag output {
+  font-size: 19px;
+}
+.lv-tag.is-focus {
+  border-color: var(--tw-ink);
+  box-shadow: 0 0 0 3px var(--tw-gold);
+}
+.lv-tag.is-focus output::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 18px;
+  margin-left: 2px;
+  vertical-align: -3px;
+  background: var(--tw-ink);
+  animation: st-caret 1s steps(2) infinite;
+}
+.lv-hint {
+  position: absolute;
+  left: 164px;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 9px;
+  background: #16203d;
+  color: #ffd166;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  z-index: 3;
+}
+.lv-bar {
+  position: absolute;
+  left: 150px;
+  top: 434px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  z-index: 3;
+}
+.lv-bar em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+.lv-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.lv-bar button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 2px solid var(--tw-ink);
+  background: var(--tw-panel);
+  color: var(--tw-ink);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lv-bar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lv-held {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-tag.is-focus output::after {
+    animation: none;
+  }
+}

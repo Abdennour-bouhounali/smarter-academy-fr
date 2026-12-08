@@ -1,0 +1,117 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l5-008",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un membre choisi au hasard",
+    "estimatedMinutes": 6,
+    "tags": [
+      "probabilité",
+      "événement contraire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Dans une association, chaque membre pratique une seule activité : $15$ font théâtre, $12$ font danse, $9$ font chant. On choisit un membre au hasard."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité qu’il pratique théâtre ou danse ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/4",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{27}{36} = \\dfrac{3}{4}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues possibles : $15 + 12 + 9 = 36$",
+          "issues favorables : $15 + 12 = 27$",
+          "$p = \\dfrac{27}{36} = \\dfrac{3}{4}$"
+        ],
+        "result": "3/4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité qu’il ne pratique pas théâtre ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7/12",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cet événement est le contraire de « il pratique cette activité »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord la probabilité qu’il la pratique, puis retire-la à $1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{15}{36} = \\dfrac{21}{36} = \\dfrac{7}{12}$.",
+        "incorrect": "Le dénominateur compte tous les membres, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "$p(\\text{théâtre}) = \\dfrac{15}{36}$",
+          "$1 - \\dfrac{15}{36} = \\dfrac{7}{12}$"
+        ],
+        "result": "7/12"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

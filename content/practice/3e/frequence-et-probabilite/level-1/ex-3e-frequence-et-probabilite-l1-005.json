@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l1-005",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les bornes de la formule",
+    "estimatedMinutes": 3,
+    "tags": [
+      "simulation",
+      "tableur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une application choisit au hasard un jour du mois de juin, du $1$ au $30$. Pour simuler ce tirage, un tableur tire un nombre entier au hasard entre deux bornes ; la plus petite est $1$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la plus grande borne à écrire dans la formule ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque issue doit avoir son nombre, et aucun nombre ne doit rester sans issue."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les issues du tirage : la formule tire autant de nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "Le tirage a $30$ issues : la formule tire un nombre entre $1$ et $30$.",
+        "incorrect": "La formule doit pouvoir donner chaque issue, et rien d’autre."
+      },
+      "solution": {
+        "lines": [
+          "$30$ issues : un nombre entre $1$ et $30$"
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Par erreur, on écrit les bornes $0$ et $30$. Combien de nombres différents la formule peut-elle alors afficher ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "31",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une formule de ce genre peut afficher ses deux bornes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte tous les nombres entiers de $0$ à $30$, bornes comprises."
+        }
+      ],
+      "feedback": {
+        "correct": "De $0$ à $30$, il y a $31$ nombres : un de trop, le $0$ ne correspond à aucune issue.",
+        "incorrect": "Les deux bornes comptent parmi les nombres possibles."
+      },
+      "solution": {
+        "lines": [
+          "de $0$ à $30$ : $30 + 1 = 31$ nombres"
+        ],
+        "result": "31"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

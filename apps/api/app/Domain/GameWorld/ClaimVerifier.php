@@ -24,6 +24,7 @@ final class ClaimVerifier
     public const KINDS = [
         'division', 'product', 'phrase', 'sure', 'containers', 'pair', 'divisors', 'stop', 'divisible',
         'bracket', 'fullNeeded', 'pgcd', 'ppcm', 'coprime', 'commonDivisor', 'fraction', 'factorization', 'prime', 'scale',
+        'poly',
     ];
 
     /** Les genres qui portent sur UN nombre `a`, sans `b` (GameEvidenceController ne l'exige pas pour eux). */
@@ -31,6 +32,14 @@ final class ClaimVerifier
 
     /** Les nombres admis : des entiers naturels de taille scolaire. */
     public const MAX = 1000000;
+
+    /**
+     * Les bornes d'une affirmation `poly` (entiers relatifs) : |k|, |a|, |b| ≤ 1000 et |c| ≤ 10^9. Le coefficient d'un
+     * terme reste ≤ 2 × 10^9, six termes ≤ 1,2 × 10^10 : exact dans un int PHP comme dans un double du navigateur.
+     */
+    public const POLY_COEF = 1000;
+
+    public const POLY_OUT = 1000000000;
 
     public static function verify(array $c): bool
     {
@@ -267,9 +276,63 @@ final class ClaimVerifier
                 }
 
                 return $c['says'] === ($p > $q ? 'enlargement' : ($p < $q ? 'reduction' : null)) && $c['says'] !== null;
+            case 'poly':
+                // un DÉVELOPPEMENT ou une FACTORISATION (3e « Développer et factoriser ») : Σ k · Π (a·x + b) des termes
+                // `terms` (1 à 6, chacun de 0 à 2 facteurs [a, b]) vaut c2·x² + c1·x + c0, `out` = [c2, c1, c0],
+                // coefficient par coefficient. Des entiers relatifs bornés (POLY_COEF, POLY_OUT) ; tout le reste est faux.
+                return self::isPoly($c);
             default:
                 return false;
         }
+    }
+
+    /** Σ k · Π (a·x + b) = c2·x² + c1·x + c0 — la même lecture stricte que `isPoly` de kit/claims.js. */
+    private static function isPoly(array $c): bool
+    {
+        $int = static fn ($x, int $max): bool => is_int($x) && abs($x) <= $max;
+        $terms = $c['terms'] ?? null;
+        $out = $c['out'] ?? null;
+        if (! is_array($terms) || ! array_is_list($terms) || count($terms) < 1 || count($terms) > 6) {
+            return false;
+        }
+        if (! is_array($out) || ! array_is_list($out) || count($out) !== 3) {
+            return false;
+        }
+        foreach ($out as $x) {
+            if (! $int($x, self::POLY_OUT)) {
+                return false;
+            }
+        }
+        $sum = [0, 0, 0]; // [x⁰, x¹, x²]
+        foreach ($terms as $t) {
+            // un terme est un objet { k, f } : une liste n'a pas de clé 'k'
+            if (! is_array($t) || ! array_key_exists('k', $t) || ! $int($t['k'], self::POLY_COEF)) {
+                return false;
+            }
+            $f = $t['f'] ?? null;
+            if (! is_array($f) || ! array_is_list($f) || count($f) > 2) {
+                return false;
+            }
+            $p = [$t['k']];
+            foreach ($f as $factor) {
+                if (! is_array($factor) || ! array_is_list($factor) || count($factor) !== 2
+                    || ! $int($factor[0], self::POLY_COEF) || ! $int($factor[1], self::POLY_COEF)) {
+                    return false;
+                }
+                [$a, $b] = $factor;
+                $q = array_fill(0, count($p) + 1, 0);
+                foreach ($p as $i => $v) {
+                    $q[$i] += $v * $b;
+                    $q[$i + 1] += $v * $a;
+                }
+                $p = $q;
+            }
+            foreach ($p as $i => $v) {
+                $sum[$i] += $v;
+            }
+        }
+
+        return $sum[2] === $out[0] && $sum[1] === $out[1] && $sum[0] === $out[2];
     }
 
     /** a est premier : exactement deux diviseurs (0 et 1 ne le sont pas). */
@@ -325,6 +388,9 @@ final class ClaimVerifier
     {
         if (($c['kind'] ?? null) === 'scale') { // its item is its first pair of partner lengths
             $c = ['kind' => 'scale', 'a' => $c['from'][0] ?? null, 'b' => $c['to'][0] ?? null];
+        }
+        if (($c['kind'] ?? null) === 'poly') { // its item is the expression of the question (its terms), not the answer
+            return 'poly-'.substr(sha1((string) json_encode($c['terms'] ?? null)), 0, 16);
         }
         $parts = array_map(static fn ($k) => isset($c[$k]) && is_int($c[$k]) ? (string) $c[$k] : '-', ['a', 'b']);
 

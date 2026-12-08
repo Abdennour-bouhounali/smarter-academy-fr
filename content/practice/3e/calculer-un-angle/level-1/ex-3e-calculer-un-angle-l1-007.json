@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-calculer-un-angle-l1-007",
+  "lessonCode": "calculer-un-angle",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire un tableau à l’envers",
+    "estimatedMinutes": 3,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On donne ces valeurs approchées : $\\cos 26^\\circ \\approx 0{,}9$ ; $\\cos 46^\\circ \\approx 0{,}7$ ; $\\cos 73^\\circ \\approx 0{,}3$. Elles permettent de trouver un angle aigu sans calculatrice."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Un angle aigu a pour cosinus $0{,}3$. Combien mesure-t-il environ, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "73",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le tableau se lit dans les deux sens : de l’angle vers le quotient, ou du quotient vers l’angle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche, parmi les trois valeurs données, celle qui vaut $0{,}3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 73^\\circ \\approx 0{,}3$ : l’angle mesure environ $73^\\circ$.",
+        "incorrect": "Pars de la valeur du quotient et remonte à l’angle écrit devant elle."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 73^\\circ \\approx 0{,}3$",
+          "l’angle mesure environ $73^\\circ$"
+        ],
+        "result": "$73^\\circ$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Dans un triangle rectangle, pour un angle aigu, le côté adjacent mesure $7$ cm et l’hypoténuse mesure $10$ cm. Combien mesure cet angle environ, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "46",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ces deux côtés sont ceux que compare le cosinus de l’angle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le quotient $7 \\div 10$, puis cherche-le parmi les valeurs données."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{7}{10} = 0{,}7$ et $\\cos 46^\\circ \\approx 0{,}7$ : l’angle mesure environ $46^\\circ$.",
+        "incorrect": "Calcule d’abord le quotient des deux longueurs : c’est lui qu’il faut retrouver dans les valeurs données."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos = \\dfrac{7}{10} = 0{,}7$",
+          "$\\cos 46^\\circ \\approx 0{,}7$, donc environ $46^\\circ$"
+        ],
+        "result": "$46^\\circ$"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

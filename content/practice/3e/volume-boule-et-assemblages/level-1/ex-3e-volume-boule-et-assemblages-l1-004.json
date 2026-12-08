@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l1-004",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les solides d’un objet",
+    "estimatedMinutes": 3,
+    "tags": [
+      "décomposer",
+      "solides",
+      "assemblage"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une maison de poupée : des murs qui forment une boîte à six faces rectangulaires, sous un toit à quatre faces triangulaires qui se rejoignent en une pointe."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel solide reconnaît-on dans les murs ? Écris $1$ pour une boule, $2$ pour une demi-boule, $3$ pour un cylindre, $4$ pour un cône, $5$ pour un pavé droit, $6$ pour une pyramide.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre : 1, 2, 3, 4, 5 ou 6",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche les faces planes de cette partie : combien y en a-t-il, et quelle est leur forme ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cette partie a six faces planes, toutes rectangulaires."
+        }
+      ],
+      "feedback": {
+        "correct": "Six faces rectangulaires : c’est un pavé droit.",
+        "incorrect": "Compte les faces planes et regarde leur forme : deux disques, un seul disque, des rectangles, des triangles, ou aucune face plane."
+      },
+      "solution": {
+        "lines": [
+          "les murs : un pavé droit"
+        ],
+        "result": "5 (un pavé droit)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel solide reconnaît-on dans le toit ? Écris $1$ pour une boule, $2$ pour une demi-boule, $3$ pour un cylindre, $4$ pour un cône, $5$ pour un pavé droit, $6$ pour une pyramide.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre : 1, 2, 3, 4, 5 ou 6",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche les faces planes de cette partie : combien y en a-t-il, et quelle est leur forme ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cette partie a une base aux côtés droits et des faces triangulaires qui se rejoignent en une pointe."
+        }
+      ],
+      "feedback": {
+        "correct": "Des faces triangulaires qui se rejoignent en une pointe : c’est une pyramide.",
+        "incorrect": "Compte les faces planes et regarde leur forme : deux disques, un seul disque, des rectangles, des triangles, ou aucune face plane."
+      },
+      "solution": {
+        "lines": [
+          "le toit : une pyramide"
+        ],
+        "result": "6 (une pyramide)"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

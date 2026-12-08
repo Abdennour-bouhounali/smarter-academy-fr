@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l2-005",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les deux solutions",
+    "estimatedMinutes": 5,
+    "tags": [
+      "équation",
+      "carré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $x^2 = 36$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de solutions a l’équation $x^2 = 36$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde seulement le signe du nombre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un carré peut-il être positif ? nul ? négatif ?"
+        }
+      ],
+      "feedback": {
+        "correct": "36 est positif : deux solutions.",
+        "incorrect": "Le carré d’un nombre n’est jamais négatif, et seul 0 a pour carré 0."
+      },
+      "solution": {
+        "lines": [
+          "36 est positif : deux solutions."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution positive de $x^2 = 36$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 36."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés des nombres entiers."
+        }
+      ],
+      "feedback": {
+        "correct": "$6^2 = 36$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 36."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 6 = 36$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’autre solution ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-6",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un nombre et son opposé ont le même carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends l’opposé de la solution positive."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−6)^2 = 36$ aussi : les solutions sont 6 et −6.",
+        "incorrect": "L’autre solution est l’opposé de la première."
+      },
+      "solution": {
+        "lines": [
+          "$(−6) \\times (−6) = 36$.",
+          "Les solutions sont 6 et −6."
+        ],
+        "result": "−6"
+      },
+      "timeSeconds": 30
+    }
+  ]
+}

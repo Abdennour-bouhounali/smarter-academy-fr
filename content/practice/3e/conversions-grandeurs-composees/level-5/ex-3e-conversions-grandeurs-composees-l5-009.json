@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l5-009",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fuite d’eau",
+    "estimatedMinutes": 8,
+    "tags": [
+      "débit",
+      "volume",
+      "puissance de 10",
+      "conversion"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un joint de lavabo fuit : il s’en échappe $4$ cm³ d’eau à chaque seconde."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel volume d’eau est perdu en une heure, en cm³ ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14400",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le débit de la fuite est en cm³ par seconde."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une heure dure $3\\,600$ secondes : multiplie $4$ par $3\\,600$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 3\\,600 = 14\\,400$ : $14\\,400$ cm³ en une heure.",
+        "incorrect": "Une heure, ce sont $60$ minutes de $60$ secondes."
+      },
+      "solution": {
+        "lines": [
+          "en $1$ h : $4 \\times 3\\,600 = 14\\,400$ cm³"
+        ],
+        "result": "$14\\,400$ cm³"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Convertis ce volume en litres.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14.4",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un litre est un décimètre cube : $1$ L $= 10^3$ cm³."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $14\\,400$ par $1\\,000$."
+        }
+      ],
+      "feedback": {
+        "correct": "$14\\,400 \\div 1\\,000 = 14{,}4$ : $14{,}4$ L perdus en une heure.",
+        "incorrect": "Dans un décimètre, il y a $10$ centimètres ; un volume a trois directions : $10^3$."
+      },
+      "solution": {
+        "lines": [
+          "$1$ L $= 10^3$ cm³ : $14\\,400$ cm³ $= 14{,}4$ L"
+        ],
+        "result": "$14{,}4$ L"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel volume d’eau est perdu en une journée de $24$ heures, en litres ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "345.6",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La fuite perd le même volume à chaque heure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $14{,}4$ par $24$."
+        }
+      ],
+      "feedback": {
+        "correct": "$14{,}4 \\times 24 = 345{,}6$ : $345{,}6$ L perdus en une journée.",
+        "incorrect": "Reprends le volume perdu en une heure, en litres, et multiplie-le par $24$."
+      },
+      "solution": {
+        "lines": [
+          "$14{,}4 \\times 24 = 345{,}6$ L"
+        ],
+        "result": "$345{,}6$ L"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

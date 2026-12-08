@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-equation-produit-nul-l2-004",
+  "lessonCode": "equation-produit-nul",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La valeur qui annule",
+    "estimatedMinutes": 5,
+    "tags": [
+      "produit nul",
+      "tester"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère le produit $B = (x − 3)(x + 10)$ et les nombres 3, 10, 30."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Parmi ces trois nombres, lequel annule $B$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre pour lequel un des deux facteurs vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Teste chaque nombre dans le premier facteur."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 3$, le facteur $x − 3$ vaut 0.",
+        "incorrect": "Un seul des trois nombres rend un facteur égal à 0."
+      },
+      "solution": {
+        "lines": [
+          "$x − 3 = 0$ pour $x = 3$.",
+          "Le facteur $x + 10$ vaut 0 pour $x = −10$, qui n’est pas dans la liste."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $B$ pour $x = 10$.",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "140",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Attention : 10 n’annule aucun facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les facteurs valent $10 − 3$ et $10 + 10$."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 \\times 20 = 140$ : le signe + du second facteur compte.",
+        "incorrect": "$x + 10$ vaut 0 pour l’opposé de 10, pas pour 10."
+      },
+      "solution": {
+        "lines": [
+          "$(10 − 3)(10 + 10) = 7 \\times 20 = 140$."
+        ],
+        "result": "140"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

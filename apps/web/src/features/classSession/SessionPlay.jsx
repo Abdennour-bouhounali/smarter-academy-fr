@@ -12,12 +12,15 @@ import KidFigure from '../../lessons/common/components/KidFigure';
 import { kidLook } from '../../lessons/common/components/kidFigure';
 import { playSfx } from '../../lessons/common/utils/playEffect';
 import { ClassWindow, Speaker, BoardTools, BoardLayers, useBoardTools } from './board';
+import { Fit } from './ExerciseBoard';
 import {
   turnOrder,
   teamsOf,
   teamOfStudent,
   nextStudent,
   gradeAnswer,
+  keyTyped,
+  numberShown,
   praise,
   callName,
   summarise,
@@ -36,6 +39,8 @@ const L = {
   true: 'Vrai',
   false: 'Faux',
   confirm: 'Valider',
+  sign: 'Changer le signe',
+  comma: 'Virgule',
   reveal: 'Montrer la réponse',
   answer: 'La réponse',
   next: 'Question suivante',
@@ -212,114 +217,118 @@ export function Player({ students, seating, questions, moment, turns, onFinish, 
 
       <main className="cs-play__body">
         <section className="cs-question" data-cs-question={q.id} data-cs-kind={q.kind}>
-          <p className="cs-question__text">
-            <MathText>{q.text}</MathText>
-          </p>
-          {q.kind === 'choice' && (
-            <div className={`cs-options ${q.options.every((o) => o.length <= 12) ? 'cs-options--short' : ''}`}>
-              {q.options.map((o, k) => (
-                <button
-                  key={o}
-                  type="button"
-                  className={mark(k)}
-                  onClick={() => give(k)}
-                  disabled={Boolean(said) || current == null}
-                  data-cs-option={k}
-                >
-                  <b>{LETTERS[k]}</b>
-                  <span>
-                    <MathText>{o}</MathText>
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-          {q.kind === 'truefalse' && (
-            <div className="cs-options cs-options--tf">
-              {[true, false].map((v) => (
-                <button
-                  key={String(v)}
-                  type="button"
-                  className={mark(v)}
-                  onClick={() => give(v)}
-                  disabled={Boolean(said) || current == null}
-                  data-cs-option={String(v)}
-                >
-                  <span>{v ? L.true : L.false}</span>
-                </button>
-              ))}
-            </div>
-          )}
-          {q.kind === 'number' && (
-            <div className="cs-number">
-              <div className="cs-number__out">
-                <output className={said ? (said.correct ? 'is-right' : 'is-given') : ''} dir="ltr" data-cs-typed>
-                  {typed || ' '}
-                </output>
-                {said && !said.correct && shown && (
-                  <output className="is-right" dir="ltr" data-cs-right-number>
-                    {q.answer}
-                  </output>
-                )}
-              </div>
-              <div className="cs-keys" dir="ltr">
-                {['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map((d) => (
+          {/* the question, its answers and the sentence that meets them fit the board: drawn smaller, never cut */}
+          <Fit watch={`${q.id}:${said ? 1 : 0}:${shown ? 1 : 0}`}>
+            <p className="cs-question__text">
+              <MathText>{q.text}</MathText>
+            </p>
+            {q.kind === 'choice' && (
+              <div className={`cs-options ${q.options.every((o) => o.length <= 12) ? 'cs-options--short' : ''}`}>
+                {q.options.map((o, k) => (
                   <button
-                    key={d}
+                    key={o}
                     type="button"
-                    onClick={() => setTyped((t) => (t.length < 6 ? t + d : t))}
+                    className={mark(k)}
+                    onClick={() => give(k)}
                     disabled={Boolean(said) || current == null}
-                    data-cs-key={d}
+                    data-cs-option={k}
                   >
-                    {d}
+                    <b>{LETTERS[k]}</b>
+                    <span>
+                      <MathText>{o}</MathText>
+                    </span>
                   </button>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => setTyped((t) => t.slice(0, -1))}
-                  disabled={Boolean(said)}
-                  aria-label="⌫"
-                  data-cs-key="back"
-                >
-                  <Delete size={26} />
-                </button>
-                <button
-                  type="button"
-                  className="cs-keys__ok"
-                  onClick={() => give(typed)}
-                  disabled={Boolean(said) || typed === '' || current == null}
-                  data-cs-key="ok"
-                >
-                  <Check size={24} strokeWidth={3} /> {L.confirm}
-                </button>
               </div>
-            </div>
-          )}
-          {said && (
-            <div
-              className={`cs-said ${said.correct ? 'is-right' : 'is-miss'}`}
-              role="status"
-              data-cs-said={said.correct ? 'right' : 'miss'}
-            >
-              <p>
-                {praise(said.correct, callName(byId[said.student]), {
-                  gender: g,
-                  n: answers.filter((x) => x.correct === said.correct).length - 1,
-                })}
-              </p>
-              {/* the owner's own sentence comes first, for a right answer and for a miss */}
-              <span>
-                {!said.correct && !shown && (
-                  <button type="button" className="cs-btn" onClick={() => setShown(true)} data-cs-reveal>
-                    <Eye size={18} /> {L.reveal}
+            )}
+            {q.kind === 'truefalse' && (
+              <div className="cs-options cs-options--tf">
+                {[true, false].map((v) => (
+                  <button
+                    key={String(v)}
+                    type="button"
+                    className={mark(v)}
+                    onClick={() => give(v)}
+                    disabled={Boolean(said) || current == null}
+                    data-cs-option={String(v)}
+                  >
+                    <span>{v ? L.true : L.false}</span>
                   </button>
-                )}
-                <button type="button" className="cs-btn cs-btn--main" onClick={next} autoFocus data-cs-next>
-                  {i + 1 >= questions.length ? L.toResult : L.next} <ArrowForward size={18} />
-                </button>
-              </span>
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+            {q.kind === 'number' && (
+              <div className="cs-number">
+                <div className="cs-number__out">
+                  <output className={said ? (said.correct ? 'is-right' : 'is-given') : ''} dir="ltr" data-cs-typed>
+                    {typed ? numberShown(typed) : ' '}
+                  </output>
+                  {said && !said.correct && shown && (
+                    <output className="is-right" dir="ltr" data-cs-right-number>
+                      {numberShown(q.answer)}
+                    </output>
+                  )}
+                </div>
+                <div className="cs-keys" dir="ltr">
+                  {['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', ','].map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => setTyped((t) => keyTyped(t, d))}
+                      disabled={Boolean(said) || current == null}
+                      aria-label={d === '-' ? L.sign : d === ',' ? L.comma : undefined}
+                      data-cs-key={d}
+                    >
+                      {d === '-' ? '±' : d}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => setTyped((t) => keyTyped(t, 'back'))}
+                    disabled={Boolean(said)}
+                    aria-label="⌫"
+                    data-cs-key="back"
+                  >
+                    <Delete size={26} />
+                  </button>
+                  <button
+                    type="button"
+                    className="cs-keys__ok"
+                    onClick={() => give(typed)}
+                    disabled={Boolean(said) || !/\d/.test(typed) || current == null}
+                    data-cs-key="ok"
+                  >
+                    <Check size={24} strokeWidth={3} /> {L.confirm}
+                  </button>
+                </div>
+              </div>
+            )}
+            {said && (
+              <div
+                className={`cs-said ${said.correct ? 'is-right' : 'is-miss'}`}
+                role="status"
+                data-cs-said={said.correct ? 'right' : 'miss'}
+              >
+                <p>
+                  {praise(said.correct, callName(byId[said.student]), {
+                    gender: g,
+                    n: answers.filter((x) => x.correct === said.correct).length - 1,
+                  })}
+                </p>
+                {/* the owner's own sentence comes first, for a right answer and for a miss */}
+                <span>
+                  {!said.correct && !shown && (
+                    <button type="button" className="cs-btn" onClick={() => setShown(true)} data-cs-reveal>
+                      <Eye size={18} /> {L.reveal}
+                    </button>
+                  )}
+                  <button type="button" className="cs-btn cs-btn--main" onClick={next} autoFocus data-cs-next>
+                    {i + 1 >= questions.length ? L.toResult : L.next} <ArrowForward size={18} />
+                  </button>
+                </span>
+              </div>
+            )}
+          </Fit>
         </section>
       </main>
       {classOpen && (

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l3-002",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La formule la moins chère",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "comparer",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un club de tennis propose deux formules. A : $12$ € à chaque fois, soit $f(x) = 12x$. B : $40$ € d’abonnement, puis $7$ € à chaque fois, soit $g(x) = 7x + 40$. On compare pour $5$ heures."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien coûte la formule B pour $5$ heures ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "75",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule $g(5)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $5$ dans $7x + 40$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(5) = 7 \\times 5 + 40 = 75$.",
+        "incorrect": "L’abonnement ne se paie qu’une fois."
+      },
+      "solution": {
+        "lines": [
+          "$g(5) = 7 \\times 5 + 40 = 75$"
+        ],
+        "result": "75"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "De combien d’euros la formule la moins chère est-elle en dessous de l’autre ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule aussi $f(5)$, puis on compare."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Soustrais le plus petit prix du plus grand."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(5) = 60$ et $g(5) = 75$ : l’écart est de $15$ €, la formule A est la moins chère.",
+        "incorrect": "Calcule les deux prix avant de comparer."
+      },
+      "solution": {
+        "lines": [
+          "$f(5) = 12 \\times 5 = 60$",
+          "$g(5) = 75$",
+          "Écart : $15$ €."
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

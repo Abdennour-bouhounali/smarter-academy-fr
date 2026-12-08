@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l4-006",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le tableau, puis le calcul",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "La fonction $t$ donne la température, en °C, d’un four au bout de $x$ minutes : $t(x) = 15x + 20$. $\\begin{array}{|c|c|c|c|c|c|}\\hline x & 0 & 2 & 4 & 6 & 8 \\\\ \\hline t(x) & 20 & 50 & 80 & 110 & 140 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Lis $t(8)$ dans le tableau.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "140",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur est déjà dans le tableau : inutile de calculer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $8$ dans la première ligne, et lis en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$t(8) = 140$.",
+        "incorrect": "L’image s’écrit sous le nombre."
+      },
+      "solution": {
+        "lines": [
+          "Sous $8$, on lit $140$."
+        ],
+        "result": "140"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quelle valeur de $x$ a-t-on $t(x) = 230$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$230$ n’est pas dans le tableau : on passe au calcul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $15x + 20 = 230$."
+        }
+      ],
+      "feedback": {
+        "correct": "$15x = 210$, donc $x = 14$.",
+        "incorrect": "Retire d’abord le nombre seul aux deux membres, puis divise."
+      },
+      "solution": {
+        "lines": [
+          "$15x + 20 = 230$",
+          "$15x = 210$",
+          "$x = 14$"
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

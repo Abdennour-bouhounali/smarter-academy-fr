@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l2-006",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une moyenne et une étendue",
+    "estimatedMinutes": 4,
+    "tags": [
+      "moyenne",
+      "étendue",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La pluie tombée six jours de suite, en mm : $0$ ; $12$ ; $5$ ; $3$ ; $8$ ; $2$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la moyenne de cette série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La moyenne est la part de chacun dans un partage égal."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les $6$ valeurs, puis divise par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$30 \\div 6 = 5$.",
+        "incorrect": "Additionne toutes les valeurs, puis divise par leur nombre."
+      },
+      "solution": {
+        "lines": [
+          "$0 + 12 + 5 + 3 + 8 + 2 = 30$",
+          "$30 \\div 6 = 5$"
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’étendue de cette série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche la plus grande et la plus petite valeur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $12 - 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 - 0 = 12$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $12$",
+          "plus petite valeur : $0$",
+          "$12 - 0 = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

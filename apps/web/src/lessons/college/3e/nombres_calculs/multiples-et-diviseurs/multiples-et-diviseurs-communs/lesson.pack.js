@@ -8,8 +8,11 @@ export const LESSON_PACK = {
   id: 'multiples-et-diviseurs-communs',
   // PAUSED (owner, 2026-11-18): phones are not built for now — the lesson is for the laptop and the tablet.
   phone: false,
-  // the student's game world: the unit's world, played with this lesson's story and content
-  world: { id: 'divisor-isles', content: () => import('./world').then((m) => m.lesson) },
+  // the student's game world (2026-12-03, NOT validated by the owner): the flat world « Le monde réglable », its road of
+  // rhythms (`world/places.js`, kind `rhythm`); the isles world (`divisor-isles`) stays playable at `?monde=iles`
+  world: { id: 'tunable-world', content: () => import('./world/places.js').then((m) => m.lesson) },
+  // a flat world's content carries the kit's « Espace d’entraînement »: the door stays on its home
+  training: true,
   // the lesson's knowledge sheets — the board's knowledge card, the rule the exam coach reminds (LESSON_V2.md §2)
   knowledge: () => import('./world/knowledge.js').then((m) => m.LESSON_KNOWLEDGE),
   // the exam coach: the knowledge sheet behind each learning point (savoir-faire) of the lesson (world/evidence.js ›

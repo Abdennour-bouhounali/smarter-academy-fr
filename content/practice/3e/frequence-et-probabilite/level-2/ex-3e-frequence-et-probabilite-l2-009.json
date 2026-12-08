@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l2-009",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La borne et le seuil",
+    "estimatedMinutes": 4,
+    "tags": [
+      "simulation",
+      "programme"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Dans une classe de $25$ élèves, $9$ sont demi-pensionnaires ; on tire un élève au sort. Pour simuler un tirage au hasard, un programme tire un nombre entier au hasard entre $1$ et une borne, puis affiche « demi-pensionnaire » quand le nombre tiré est inférieur ou égal à un seuil."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle borne faut-il choisir ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Tous les élèves ont autant de chances d’être tirés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte tous les élèves : le programme tire autant de nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "Un nombre pour chacun : le programme tire entre $1$ et $25$.",
+        "incorrect": "La borne compte tous les élèves, pas seulement ceux qui affichent « demi-pensionnaire »."
+      },
+      "solution": {
+        "lines": [
+          "un nombre entre $1$ et $25$"
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel seuil faut-il choisir ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme doit afficher « demi-pensionnaire » avec les mêmes chances que le tirage."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les élèves qui donnent « demi-pensionnaire » : il faut autant de nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$9$ nombres sur $25$ affichent « demi-pensionnaire » : ceux de $1$ à $9$.",
+        "incorrect": "Le seuil compte seulement les élèves qui donnent « demi-pensionnaire »."
+      },
+      "solution": {
+        "lines": [
+          "« demi-pensionnaire » si le nombre tiré est $\\leqslant 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

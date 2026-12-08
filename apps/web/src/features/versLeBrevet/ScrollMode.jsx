@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Picture, QuizEnd } from './After';
+import { CopyLines, Picture, QuizEnd, useCopy } from './After';
 import { LessonBody } from './ChapterMap';
 import { Confetti, Key, Rich, Statement } from './parts';
 import { useScrollParts } from './prefs';
@@ -15,12 +15,7 @@ import { T } from './text';
 
 /** One solved exercise: the copy appears line by line, under the student's finger. */
 function SolvedFlow({ ex, play }) {
-  const [shown, setShown] = useState(0);
-  const full = shown === ex.lines.length;
-  const next = () => {
-    play('good');
-    setShown(shown + 1);
-  };
+  const copy = useCopy(ex, play);
   return (
     <div className="vb-main">
       <div className="vb-col">
@@ -29,30 +24,25 @@ function SolvedFlow({ ex, play }) {
         </div>
         <div className="vb-panel vb-copy">
           <h4>{T.copy}</h4>
-          {ex.lines.slice(0, shown).map((l, k) => (
-            <p className={`vb-ln${k === ex.lines.length - 1 ? ' vb-ln--say' : ''}`} key={k}>
-              <span className="vb-tag">{l.tag}</span>
-              {l.t}
-            </p>
-          ))}
-          <p className="vb-note" key={shown}>
-            <Rich>{shown ? ex.lines[shown - 1].why : T.solvedIntro}</Rich>
+          <CopyLines ex={ex} copy={copy} />
+          <p className="vb-note" data-face={copy.said ? 'oops' : undefined} key={copy.say}>
+            <Rich>{copy.say}</Rich>
           </p>
-          {!full && (
-            <Key kind="mini" onClick={next}>
+          {!copy.full && !copy.asking && (
+            <Key kind="mini" onClick={copy.reveal}>
               {T.nextLine}
             </Key>
           )}
         </div>
       </div>
       <div className="vb-panel vb-stage vb-stage--center">
-        <Picture picture={ex.picture} shown={shown} />
+        <Picture picture={ex.picture} shown={copy.shown} />
       </div>
     </div>
   );
 }
 
-/** The six questions, one under the other; the end appears once the last one is answered. */
+/** The questions, one under the other; the end appears once the last one is answered. */
 function QuizFlow({ unit, play, onPoints, onEnd }) {
   const [picked, setPicked] = useState(() => unit.quiz.map(() => null));
   const [round, setRound] = useState(0);
@@ -120,14 +110,14 @@ function QuizFlow({ unit, play, onPoints, onEnd }) {
 }
 
 /** One lesson of the page: what its manipulation answers is written under it. */
-function LessonFlow({ lesson, play, onWin }) {
+function LessonFlow({ lesson, look, live, onPlay, play, onWin }) {
   const [note, setNote] = useState({ text: lesson.manip, face: 'idle' });
   const tell = (text, face = 'idle', sound = null) => {
     setNote({ text, face });
     if (sound) play(sound);
   };
-  const win = (text) => {
-    tell(text, 'win', 'win');
+  const win = (text, { quiet = false } = {}) => {
+    tell(text, 'win', quiet ? null : 'win');
     onWin();
   };
   return (
@@ -135,6 +125,9 @@ function LessonFlow({ lesson, play, onWin }) {
       lesson={lesson}
       tell={tell}
       win={win}
+      look={look}
+      live={live}
+      onPlay={onPlay}
       note={
         <p className="vb-note" data-face={note.face} key={note.text} aria-live="polite">
           <Rich>{note.text}</Rich>
@@ -144,9 +137,11 @@ function LessonFlow({ lesson, play, onWin }) {
   );
 }
 
-export function ScrollMode({ unit, start, play, onPoints, onWhere }) {
+export function ScrollMode({ unit, look, start, play, onPoints, onWhere }) {
   const [burst, setBurst] = useState(0);
   const [won, setWon] = useState([]);
+  // the ONE manipulation of the page that holds its engine (`lesson.oneAtATime`); opening another closes it
+  const [live, setLive] = useState(null);
   const parts = useScrollParts({ start, onWhere });
   const { box, watch } = parts;
 
@@ -177,6 +172,7 @@ export function ScrollMode({ unit, start, play, onPoints, onWhere }) {
                 key={lesson.id}
                 className={`vb-tile vb-tile--flow${won.includes(lesson.id) ? ' is-seen' : ''}`}
                 data-lesson={lesson.id}
+                data-tone={i}
                 onClick={() => jump(lesson.id)}
               >
                 <span className="vb-tile__n">{i + 1}</span>
@@ -199,7 +195,7 @@ export function ScrollMode({ unit, start, play, onPoints, onWhere }) {
         </section>
 
         {unit.lessons.map((lesson, i) => (
-          <section className="vb-sec" key={lesson.id} data-sec={lesson.id} data-lesson={lesson.id}>
+          <section className="vb-sec" key={lesson.id} data-sec={lesson.id} data-lesson={lesson.id} data-tone={i}>
             <div className="vb-sec__head">
               <span className="vb-tile__n">{i + 1}</span>
               <h2>{lesson.title}</h2>
@@ -209,7 +205,17 @@ export function ScrollMode({ unit, start, play, onPoints, onWhere }) {
                 </span>
               ))}
             </div>
-            <LessonFlow lesson={lesson} play={play} onWin={winOf(lesson.id)} />
+            <LessonFlow
+              lesson={lesson}
+              look={look}
+              live={live === lesson.id}
+              onPlay={() => {
+                setLive(lesson.id);
+                play('tap');
+              }}
+              play={play}
+              onWin={winOf(lesson.id)}
+            />
           </section>
         ))}
 

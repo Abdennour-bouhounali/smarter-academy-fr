@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-grandeurs-composees-l3-003",
+  "lessonCode": "grandeurs-composees",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Multiplier ou diviser",
+    "estimatedMinutes": 5,
+    "tags": [
+      "grandeur composée",
+      "durée",
+      "distance",
+      "volume",
+      "choisir l’opération"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un robinet a un débit de $12$ L/min. Quel volume d’eau verse-t-il en $15$ min ?"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour répondre, faut-il multiplier ou diviser les deux nombres de l’énoncé ? Écris $1$ pour « multiplier », $2$ pour « diviser ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde l’unité de la grandeur composée, L/min, et l’unité de l’autre nombre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’autre nombre est en min, comme le dénominateur de L/min."
+        }
+      ],
+      "feedback": {
+        "correct": "Des L/min multipliés par des min : les min se simplifient, il reste des L.",
+        "incorrect": "Contrôle par les unités : l’opération choisie doit donner l’unité de ce que l’on cherche."
+      },
+      "solution": {
+        "lines": [
+          "L/min × min : des L"
+        ],
+        "result": "1 (multiplier)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la réponse, en L.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "180",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’opération est choisie : il reste à la poser avec les deux nombres de l’énoncé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie la grandeur composée par la mesure en min."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 \\times 15 = 180$ L.",
+        "incorrect": "Vérifie l’opération choisie, puis l’ordre des deux nombres si c’est une division."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\times 15 = 180$ L"
+        ],
+        "result": "$180$ L"
+      },
+      "timeSeconds": 70
+    }
+  ]
+}

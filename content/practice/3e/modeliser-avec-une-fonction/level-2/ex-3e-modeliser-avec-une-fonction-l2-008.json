@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l2-008",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver la valeur de départ",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "affine",
+      "antécédent",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un électricien demande $20$ € de déplacement, puis $35$ € par heure. Le prix pour $x$ heures est $p(x) = 35x + 20$. On a payé $160$ €."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On résout $35x + 20 = 160$. Combien vaut $35x$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "140",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On défait d’abord la dernière opération : l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $20$ aux deux membres."
+        }
+      ],
+      "feedback": {
+        "correct": "$35x = 160 - 20 = 140$.",
+        "incorrect": "Retire aux deux membres ce qui est payé une seule fois."
+      },
+      "solution": {
+        "lines": [
+          "$35x + 20 = 160$",
+          "$35x = 140$"
+        ],
+        "result": "140"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour combien de heures a-t-on payé $160$ € ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à défaire la multiplication par $35$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $140$ par $35$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 140 \\div 35 = 4$, et $p(4) = 160$.",
+        "incorrect": "Vérifie en calculant le prix avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$35x = 140$",
+          "$x = 4$",
+          "Vérification : $35 \\times 4 + 20 = 160$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

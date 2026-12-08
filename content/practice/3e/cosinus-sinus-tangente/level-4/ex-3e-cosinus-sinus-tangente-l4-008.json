@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l4-008",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Viser un sommet",
+    "estimatedMinutes": 6,
+    "tags": [
+      "tangente",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Nolan se tient à $60$ m du pied d’un château d’eau, sur un sol horizontal. Ses yeux sont à $1{,}8$ m du sol. Pour regarder le sommet, son regard fait un angle de $26^\\circ$ avec l’horizontale."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De combien le sommet dépasse-t-il la hauteur de ses yeux ? Réponds en mètres, arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29.3",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $26^\\circ$, la distance au pied est le côté adjacent et la hauteur au-dessus des yeux est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 26^\\circ = \\dfrac{h}{60}$, donc $h = 60 \\times \\tan 26^\\circ \\approx 29{,}3$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 26^\\circ = \\dfrac{h}{60}$",
+          "$h = 60 \\times \\tan 26^\\circ \\approx 29{,}3$ m"
+        ],
+        "result": "29{,}3 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la hauteur totale, en mètres ? Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "31.1",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le triangle rectangle commence à la hauteur des yeux, pas au sol."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute la hauteur des yeux à la hauteur calculée avec la tangente."
+        }
+      ],
+      "feedback": {
+        "correct": "$60 \\times \\tan 26^\\circ + 1{,}8 \\approx 31{,}1$ m.",
+        "incorrect": "La hauteur trouvée avec la tangente se compte à partir des yeux : il reste à ajouter leur hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$60 \\times \\tan 26^\\circ \\approx 29{,}3$ m",
+          "$29{,}3 + 1{,}8 = 31{,}1$ m"
+        ],
+        "result": "31{,}1 m"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

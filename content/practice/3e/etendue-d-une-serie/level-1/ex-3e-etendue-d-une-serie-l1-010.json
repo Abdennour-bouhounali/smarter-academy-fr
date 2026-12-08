@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l1-010",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La moyenne d’une série",
+    "estimatedMinutes": 3,
+    "tags": [
+      "moyenne",
+      "série statistique"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On donne la série : $3$ ; $6$ ; $2$ ; $8$ ; $5$ ; $6$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la somme des valeurs ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La moyenne commence par une addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 + 6 + 2 + 8 + 5 + 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 + 6 + 2 + 8 + 5 + 6 = 30$.",
+        "incorrect": "Additionne toutes les valeurs, sans en oublier."
+      },
+      "solution": {
+        "lines": [
+          "$3 + 6 + 2 + 8 + 5 + 6 = 30$"
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la moyenne de la série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série compte $6$ valeurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la somme par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$30 \\div 6 = 5$ : la moyenne est $5$.",
+        "incorrect": "On divise la somme par le nombre de valeurs."
+      },
+      "solution": {
+        "lines": [
+          "$3 + 6 + 2 + 8 + 5 + 6 = 30$",
+          "$30 \\div 6 = 5$"
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

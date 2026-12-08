@@ -1,0 +1,86 @@
+/* « Vers le brevet — Puissances et racine carrée » — the look of the unit's three manipulations (`manips.jsx`), in the
+   colours of the revision (`features/versLeBrevet/versLeBrevet.css`: --title, --ok, --k-c, --ink). */
+
+/* the lift: seven floors, the cabin is the lit one */
+.pr-goal {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.pr-shaft {
+  display: grid;
+  gap: 4px;
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+.pr-floor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  font-size: 1.15rem;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.pr-floor.is-one {
+  border-style: dashed;
+  border-color: var(--title);
+}
+.pr-floor.is-here {
+  background: var(--title);
+  color: var(--k-ink, #16133a);
+  border-color: var(--title);
+  transform: scale(1.04);
+  font-weight: 700;
+}
+.pr-floor__val {
+  text-align: end;
+}
+.pr-floor .katex {
+  font-size: 1.1em;
+}
+
+/* the comma: one long equality, never on two lines */
+.pr-sci {
+  white-space: nowrap;
+  font-size: 2.3rem;
+}
+
+/* the square: his side grows inside the square to reach */
+.pr-square__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  min-height: 0;
+}
+.pr-square__pic {
+  width: 210px;
+  height: 210px;
+  flex: none;
+}
+.pr-square__goal {
+  fill: none;
+  stroke: var(--title);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+.pr-square__mine {
+  fill: color-mix(in srgb, var(--go) 45%, transparent);
+  stroke: var(--go);
+  stroke-width: 3;
+  transition: all 0.2s;
+}
+.pr-square__num {
+  margin-top: 0 !important;
+  font-size: 2.2rem;
+  text-align: start;
+}
+.pr-square__num small {
+  font-size: 1.05rem;
+  opacity: 0.8;
+}

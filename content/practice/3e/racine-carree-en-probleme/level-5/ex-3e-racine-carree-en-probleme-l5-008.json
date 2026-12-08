@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-racine-carree-en-probleme-l5-008",
+  "lessonCode": "racine-carree-en-probleme",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La précision demandée",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "Pythagore",
+      "arrondi"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_racine-carree-en-probleme_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un escalator avance de $10$ m au sol et monte de $4$ m. On cherche la longueur $x$ de l’escalator, en mètres. La calculatrice affiche $\\sqrt{116} \\approx 10{,}770\\,3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $x^{2}$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "116",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’horizontale et la verticale forment un angle droit : la longueur cherchée est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $10^{2}$ et $4^{2}$, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^{2} = 100 + 16 = 116$.",
+        "incorrect": "Reprends le calcul ligne par ligne."
+      },
+      "solution": {
+        "lines": [
+          "$x^{2} = 10^{2} + 4^{2}$.",
+          "$x^{2} = 100 + 16 = 116$."
+        ],
+        "result": "116"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne la valeur approchée de $x$ à l’unité près, en mètres.",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour arrondir à l’unité près, on regarde le chiffre des dixièmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À partir de 5, on arrondit au-dessus ; sinon on garde le chiffre."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sqrt{116} \\approx 11$ m à l’unité près.",
+        "incorrect": "Regarde le chiffre qui suit celui que tu gardes."
+      },
+      "solution": {
+        "lines": [
+          "$\\sqrt{116} \\approx 10{,}770\\,3$.",
+          "À l’unité près : $11$ m."
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On veut maintenant cette longueur au centimètre près. Donne-la en mètres.",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10,77",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cent centimètres font un mètre : la précision demandée est le centième de mètre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À partir de 5, on arrondit au-dessus ; sinon on garde le chiffre."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sqrt{116} \\approx 10{,}77$ m au centième près.",
+        "incorrect": "Regarde le chiffre qui suit celui que tu gardes."
+      },
+      "solution": {
+        "lines": [
+          "$\\sqrt{116} \\approx 10{,}770\\,3$.",
+          "Au centième près : $10{,}77$ m."
+        ],
+        "result": "10{,}77"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

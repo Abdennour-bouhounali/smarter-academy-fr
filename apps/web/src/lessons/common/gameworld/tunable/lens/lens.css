@@ -1,0 +1,175 @@
+/* THE SCENE KIND `lens` (LensScene.jsx): a school's science lab on the canvas of the kind `meter` (its shell classes
+   `.mt-…`) with the small parts of the kind `solid` (`.so-tag`, `.so-choice`; its root carries `.so-root`). The room
+   is pale; colour belongs to the lenses (the brand blue enlarges, violet reduces), to the light and to the image. */
+.ln-root {
+  --ln-wall: #f6f3ec;
+  --ln-floor: #e9e3d6;
+  --ln-line: #d8cfbd;
+  --ln-wood: #e6d7bb;
+  --ln-wood-edge: #c5b08a;
+  --ln-steel: #9aa7b4;
+  --ln-light: #ffd95e;
+}
+.tw-app[data-theme='dark'] .ln-root {
+  --ln-wall: #1f1d19;
+  --ln-floor: #262219;
+  --ln-line: #3d382c;
+  --ln-wood: #3d3526;
+  --ln-wood-edge: #5e5137;
+  --ln-steel: #70808f;
+  --ln-light: #f4c64a;
+}
+/* the place is the whole screen: the wall above the scene, the floor under it */
+.tw-app[data-tw-bleed='lab'] {
+  --tw-wall: #f6f3ec;
+  --tw-floor: #e9e3d6;
+}
+.tw-app[data-tw-bleed='lab'][data-theme='dark'] {
+  --tw-wall: #1f1d19;
+  --tw-floor: #262219;
+}
+.ln-wall {
+  fill: var(--ln-wall);
+}
+.ln-floor {
+  fill: var(--ln-floor);
+}
+.ln-skirt,
+.ln-edge {
+  fill: none;
+  stroke: var(--ln-line);
+  stroke-width: 2;
+}
+.ln-decor {
+  fill: none;
+  stroke: var(--ln-line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ln-table {
+  fill: var(--ln-wood);
+  stroke: var(--ln-wood-edge);
+  stroke-width: 2;
+}
+.ln-leg {
+  fill: none;
+  stroke: var(--ln-wood-edge);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.ln-rail {
+  fill: var(--ln-steel);
+}
+.ln-stand {
+  fill: none;
+  stroke: var(--ln-steel);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+/* —— the lenses —— */
+.ln-lens {
+  transition: opacity 0.5s ease;
+}
+.ln-glass {
+  fill: color-mix(in srgb, var(--so-solid) 22%, var(--so-panel));
+  stroke: var(--so-solid);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.ln-lens--div .ln-glass {
+  fill: color-mix(in srgb, var(--so-his) 22%, var(--so-panel));
+  stroke: var(--so-his);
+}
+.ln-mark {
+  fill: var(--so-solid);
+  font-size: 15px;
+  font-weight: 800;
+}
+.ln-lens--div .ln-mark {
+  fill: var(--so-his);
+}
+.ln-lens.is-gone {
+  opacity: 0.16;
+}
+.ln-pair {
+  fill: none;
+  stroke: var(--so-want);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+}
+/* —— the boxes of lenses —— */
+.ln-box {
+  fill: color-mix(in srgb, var(--so-solid) 12%, var(--so-panel));
+  stroke: var(--so-solid);
+  stroke-width: 2.5;
+}
+.ln-lot--div .ln-box {
+  fill: color-mix(in srgb, var(--so-his) 12%, var(--so-panel));
+  stroke: var(--so-his);
+}
+/* —— the lamp, the slide, the screen, the image —— */
+.ln-lamp__box {
+  fill: var(--so-panel);
+  stroke: var(--ln-steel);
+  stroke-width: 3;
+}
+.ln-lamp__bulb {
+  fill: var(--ln-line);
+  stroke: var(--ln-steel);
+  stroke-width: 2;
+  transition: fill 0.3s ease;
+}
+.ln-lamp.is-lit .ln-lamp__bulb {
+  fill: var(--ln-light);
+}
+.ln-beam {
+  fill: var(--ln-light);
+  opacity: 0.32;
+}
+.ln-slide,
+.ln-screen {
+  fill: var(--so-panel);
+  stroke: var(--ln-steel);
+  stroke-width: 2.5;
+}
+.ln-arrow {
+  fill: none;
+  stroke: var(--so-ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ln-arrow--image {
+  stroke: var(--so-want);
+  stroke-width: 5;
+}
+.ln-root.is-ok .ln-arrow--image {
+  stroke: var(--so-ok);
+}
+/* —— the written order, above the bench —— */
+.ln-order {
+  position: absolute;
+  padding: 4px 14px;
+  border-radius: 12px;
+  background: var(--tw-panel);
+  border: 2px dashed var(--tw-line);
+  color: var(--tw-ink);
+  font-size: 19px;
+  font-weight: 800;
+  transition: opacity 0.3s ease;
+}
+/* a row holds a quotient of factors: taller than the shared row */
+.ln-root .so-table .mt-table__row {
+  height: 42px;
+}
+.ln-bar {
+  gap: 7px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-lens,
+  .ln-lamp__bulb {
+    transition: none;
+  }
+}

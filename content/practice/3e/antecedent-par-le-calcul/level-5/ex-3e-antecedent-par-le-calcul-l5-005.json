@@ -1,0 +1,157 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l5-005",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un tarif, une courbe",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "fonction affine",
+      "lecture graphique",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une salle de réalité virtuelle demande $4$ € d’entrée, puis $6$ € par heure de jeu. On note $f(x)$ le prix payé, en euros, pour $x$ heures : $f(x) = 6x + 4$. Sur la courbe de $f$, Noé lit qu’avec $19$ € on a environ $3$ heures."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $3$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie par $6$, puis ajoute $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(3) = 6 \\times 3 + 4 = 22$.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(3) = 6 \\times 3 + 4 = 22$",
+          "$22 \\neq 19$ : la lecture de Noé est approchée."
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’heures a-t-on exactement avec $19$ € ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $19$ par $f$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $6x + 4 = 19$ : enlève $4$, puis divise par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6x = 15$, donc $x = 2{,}5$.",
+        "incorrect": "Défais la dernière étape d’abord."
+      },
+      "solution": {
+        "lines": [
+          "$6x + 4 = 19$",
+          "$6x = 15$",
+          "$x = 2{,}5$"
+        ],
+        "result": "2{,}5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Une amie de Noé a payé $37$ €. Combien d’heures ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $37$ par $f$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $6x + 4 = 37$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6x = 33$, donc $x = 5{,}5$ heures.",
+        "incorrect": "Vérifie en calculant $f$ de ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$6x + 4 = 37$",
+          "$6x = 33$",
+          "$x = 5{,}5$"
+        ],
+        "result": "5{,}5"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

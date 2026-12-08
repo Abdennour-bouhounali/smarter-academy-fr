@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-oppose-d-une-expression-l5-010",
+  "lessonCode": "oppose-d-une-expression",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Ce qui reste, avec des lettres",
+    "estimatedMinutes": 8,
+    "tags": [
+      "mise en expression",
+      "parenthèses",
+      "facteur négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_oppose-d-une-expression_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Défi",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un club a $14x + 90$ ballons. Il en donne $3x + 11$ aux débutants, puis $5$ sacs de $x + 2$ ballons aux équipes. Le nombre $x$ est un entier positif."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris le nombre de ballons qui restent sous la forme d’une seule expression, puis réduis-la.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_oppose-d-une-expression_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "6x+69",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce qu’on retire se soustrait : chaque quantité retirée s’écrit entre parenthèses, précédée du signe $-$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Supprime les parenthèses une par une, puis regroupe les termes en $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il reste $6x + 69$ ballons.",
+        "incorrect": "Écris d’abord l’expression avec ses parenthèses ; chaque terme retiré change de signe."
+      },
+      "solution": {
+        "lines": [
+          "Il reste $14x + 90 − (3x + 11) − 5(x + 2)$.",
+          "$= 14x + 90 − 3x − 11 − 5x − 10$.",
+          "$= 6x + 69$."
+        ],
+        "result": "6x + 69"
+      },
+      "timeSeconds": 240
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de ballons reste-t-il pour $x = 6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "105",
+      "answerFormat": "Un nombre entier de ballons",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $6$ dans l’expression réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le produit, puis termine le calcul."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 6$, il reste $105$ ballons.",
+        "incorrect": "Reprends l’expression réduite et remplace $x$ par la valeur donnée."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 6 + 69 = 105$.",
+          "Il reste $105$ ballons."
+        ],
+        "result": "105"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "ex-3e-lire-une-fonction-l4-003",
+  "lessonCode": "lire-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire et interpréter dans la situation",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction",
+      "lecture",
+      "interprétation",
+      "unités"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le tableau donne l’altitude $a(x)$, en m, d’un parapente, $x$ minutes après son décollage. $\\begin{array}{|c|c|c|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline a(x) & 900 & 850 & 820 & 760 & 700 & 640 & 500 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À quelle altitude le parapente vole-t-il au bout de $3$ min ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "760",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’image de $3$ par $a$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $3$ dans la ligne des $x$, puis lis en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$a(3) = 760$ : $760$ m.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$a(3) = 760$.",
+          "Réponse : $760$ m."
+        ],
+        "result": "760"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Au bout de combien de minutes est-il à $700$ m ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche un antécédent de $700$ par $a$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $700$ dans la seconde ligne, puis lis au-dessus."
+        }
+      ],
+      "feedback": {
+        "correct": "$a(4) = 700$ : $4$ min.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$a(4) = 700$.",
+          "Réponse : $4$ min."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "De combien de mètres est-il descendu pendant ces $6$ minutes ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "400",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Traduis la question en deux lectures du tableau."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Lis les deux valeurs utiles, puis calcule leur écart."
+        }
+      ],
+      "feedback": {
+        "correct": "$400$ m.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "On calcule $a(0) - a(6)$.",
+          "$a(0) - a(6) = 400$ : $400$ m."
+        ],
+        "result": "400"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

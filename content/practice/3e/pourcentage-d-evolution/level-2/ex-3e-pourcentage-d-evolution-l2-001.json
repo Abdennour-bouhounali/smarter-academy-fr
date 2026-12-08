@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l2-001",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une quantité qui augmente",
+    "estimatedMinutes": 4,
+    "tags": [
+      "pourcentage",
+      "augmentation",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un club de sport compte $240$ adhérents. L’an prochain, leur nombre augmente de $15\\,\\%$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre multiplie-t-on la valeur de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1,15",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur augmente : le coefficient est plus grand que 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 + \\dfrac{15}{100}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 + 0{,}15 = 1{,}15$.",
+        "incorrect": "Le coefficient d’une augmentation dépasse 1."
+      },
+      "solution": {
+        "lines": [
+          "$1 + \\dfrac{15}{100} = 1{,}15$"
+        ],
+        "result": "1{,}15"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la nouvelle valeur ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "276",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On multiplie la valeur de départ par le coefficient."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $240 \\times 1{,}15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$240 \\times 1{,}15 = 276$ : 276 adhérents.",
+        "incorrect": "Une seule multiplication : la valeur de départ par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$240 \\times 1{,}15 = 276$"
+        ],
+        "result": "276"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

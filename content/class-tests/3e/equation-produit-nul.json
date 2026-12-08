@@ -1,0 +1,184 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Résoudre une équation produit nul » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (résoudre une équation du premier degré, factoriser par un facteur commun ou par a² − b²), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse est RECALCULÉE par board/board.test.js de la leçon (un facteur [a, b] est a·x + b ; les solutions sont cherchées par essais). Une réponse `number` est un entier positif : le pavé du tableau ne tape que des chiffres ; une solution négative se choisit. Les nombres sont propres au test. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "equation-produit-nul",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "3e.m1.r13",
+      "kind": "number",
+      "text": "Quelle est la solution de l’équation $x - 13 = 0$ ?",
+      "answer": 13,
+      "check": { "type": "linear", "a": 1, "b": -13 }
+    },
+    {
+      "id": "s2",
+      "item": "3e.m1.r13",
+      "kind": "choice",
+      "text": "Quelle est la solution de l’équation $x + 8 = 0$ ?",
+      "options": ["$-8$", "$8$", "$0$"],
+      "answer": 0,
+      "check": { "type": "linear", "a": 1, "b": 8 }
+    },
+    {
+      "id": "s3",
+      "item": "3e.m1.r13",
+      "kind": "number",
+      "text": "Quelle est la solution de l’équation $5x - 35 = 0$ ?",
+      "answer": 7,
+      "check": { "type": "linear", "a": 5, "b": -35 }
+    },
+    {
+      "id": "s4",
+      "item": "3e.m1.r11",
+      "kind": "choice",
+      "text": "Quelle est la forme factorisée de $x^2 + 10x$ ?",
+      "options": ["$x(x + 10)$", "$10x(x + 1)$", "$x(10x)$"],
+      "answer": 0,
+      "check": { "type": "factorCommon", "a1": 10 }
+    },
+    {
+      "id": "s5",
+      "item": "3e.m1.r12",
+      "kind": "choice",
+      "text": "Quelle est la forme factorisée de $x^2 - 256$ ?",
+      "options": ["$(x - 16)(x + 16)$", "$(x - 16)^2$", "$(x - 128)(x + 128)$"],
+      "answer": 0,
+      "check": { "type": "factorSquares", "r": 16 }
+    },
+    {
+      "id": "s6",
+      "item": "3e.m1.r13",
+      "kind": "truefalse",
+      "text": "Le nombre $-3$ est la solution de l’équation $2x + 6 = 0$.",
+      "answer": true,
+      "check": { "type": "linear", "a": 2, "b": 6, "claimed": -3 }
+    },
+    {
+      "id": "s7",
+      "item": "3e.m1.r14",
+      "teaser": true,
+      "kind": "truefalse",
+      "text": "Le produit $(x - 9)(x + 4)$ vaut 0 pour $x = 9$.",
+      "answer": true,
+      "check": { "type": "productAt", "f1": [1, -9], "f2": [1, 4], "x": 9 }
+    },
+    {
+      "id": "s8",
+      "item": "3e.m1.r14",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $(x - 2)(x + 6) = 0$ ?",
+      "options": ["$-6$ et $2$", "$-2$ et $6$", "$2$ seulement"],
+      "answer": 0,
+      "check": {
+        "type": "roots",
+        "f1": [1, -2],
+        "f2": [1, 6],
+        "wrong": { "1": "the signs copied", "2": "one factor only" }
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r14",
+      "pairOf": "s7",
+      "kind": "truefalse",
+      "text": "Le produit $(x + 7)(x - 1)$ vaut 0 pour $x = 7$.",
+      "answer": false,
+      "check": { "type": "productAt", "f1": [1, 7], "f2": [1, -1], "x": 7, "trap": "the sign of 7 read off the factor" }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r14",
+      "pairOf": "s8",
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $(x + 3)(x - 10) = 0$ ?",
+      "options": ["$-3$ et $10$", "$-10$ et $3$", "$3$ et $10$"],
+      "answer": 0,
+      "check": {
+        "type": "roots",
+        "f1": [1, 3],
+        "f2": [1, -10],
+        "wrong": { "1": "the signs copied", "2": "the signs dropped" }
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r14",
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $(3x - 21)(x + 1) = 0$ ?",
+      "options": ["$-1$ et $7$", "$-1$ et $21$", "$-7$ et $1$"],
+      "answer": 0,
+      "check": {
+        "type": "roots",
+        "f1": [3, -21],
+        "f2": [1, 1],
+        "wrong": { "1": "21 read off the factor", "2": "the signs copied" }
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r14",
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $x^2 = 17x$ ?",
+      "options": ["$0$ et $17$", "$17$ seulement", "$-17$ et $17$"],
+      "answer": 0,
+      "check": { "type": "quadratic", "a2": 1, "a1": -17, "a0": 0, "wrong": { "1": "divided by x" } }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r14",
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $x^2 - 225 = 0$ ?",
+      "options": ["$-15$ et $15$", "$15$ seulement", "$-225$ et $225$"],
+      "answer": 0,
+      "check": { "type": "quadratic", "a2": 1, "a1": 0, "a0": -225 }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r14",
+      "kind": "truefalse",
+      "text": "Si $(x - 1)(x + 2) = 10$, alors $x - 1 = 10$ ou $x + 2 = 10$.",
+      "answer": false,
+      "check": { "type": "notZeroRule", "f1": [1, -1], "f2": [1, 2], "value": 10 }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m1.r14",
+      "kind": "number",
+      "text": "Quelle est la plus grande solution de l’équation $(x - 12)(x + 5) = 0$ ?",
+      "answer": 12,
+      "check": { "type": "roots", "f1": [1, -12], "f2": [1, 5], "ask": "largest" }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r14",
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $x^2 + 3x = 0$ ?",
+      "options": ["$-3$ et $0$", "$0$ et $3$", "$-3$ seulement"],
+      "answer": 0,
+      "check": { "type": "quadratic", "a2": 1, "a1": 3, "a0": 0 }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m1.r14",
+      "kind": "truefalse",
+      "text": "Le produit $(2x - 10)(x + 9)$ vaut 0 pour $x = 5$.",
+      "answer": true,
+      "check": { "type": "productAt", "f1": [2, -10], "f2": [1, 9], "x": 5 }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r14",
+      "kind": "number",
+      "text": "Combien de solutions l’équation $(x - 4)(x - 4) = 0$ a-t-elle ?",
+      "answer": 1,
+      "check": { "type": "roots", "f1": [1, -4], "f2": [1, -4], "ask": "count" }
+    }
+  ]
+}

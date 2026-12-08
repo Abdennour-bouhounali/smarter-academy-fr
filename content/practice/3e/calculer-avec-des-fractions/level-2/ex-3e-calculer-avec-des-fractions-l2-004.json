@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l2-004",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Puis une fraction du reste",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fraction",
+      "reste"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On lit $\\dfrac{2}{5}$ d’un livre le premier jour, puis $\\dfrac{1}{6}$ de ce qui reste le deuxième jour."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle fraction du livre reste-t-il à lire après le premier jour ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/5",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le livre entier vaut 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 - \\dfrac{2}{5}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il reste $\\dfrac{3}{5}$ du livre.",
+        "incorrect": "Le reste est le tout moins ce qui est lu."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{2}{5} = \\dfrac{3}{5}$."
+        ],
+        "result": "3/5"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle fraction du livre ENTIER lit-on le deuxième jour ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/10",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La seconde fraction porte sur ce qui reste, pas sur le livre entier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{1}{6}$ de $\\dfrac{3}{5}$ : un produit."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{1}{6} \\times \\dfrac{3}{5} = \\dfrac{1}{10}$ du livre.",
+        "incorrect": "« De ce qui reste » : multiplie la fraction par le reste."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{1}{6} \\times \\dfrac{3}{5} = \\dfrac{3}{30} = \\dfrac{1}{10}$."
+        ],
+        "result": "1/10"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

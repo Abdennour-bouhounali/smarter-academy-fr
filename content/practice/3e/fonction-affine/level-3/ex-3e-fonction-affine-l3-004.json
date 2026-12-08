@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-fonction-affine-l3-004",
+  "lessonCode": "fonction-affine",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire $a$ et $b$ sur la droite",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction affine",
+      "coefficient directeur",
+      "signe"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Dans un repère, une droite coupe l’axe des ordonnées au point $(0\\,;12)$ et l’axe des abscisses au point $(4\\,;0)$. Elle représente une fonction affine $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre $b$ est l’ordonnée à l’origine."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Lis l’ordonnée du point où la droite coupe l’axe des ordonnées."
+        }
+      ],
+      "feedback": {
+        "correct": "La droite coupe l’axe des ordonnées en $12$ : $b = 12$, il est positif.",
+        "incorrect": "Le nombre $b$ est l’image de 0 : il se lit sur l’axe des ordonnées."
+      },
+      "solution": {
+        "lines": [
+          "$f(0) = 12$",
+          "$b = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De l’abscisse 0 à l’abscisse $4$, l’ordonnée passe de $12$ à 0 : la droite descend."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise ce que l’ordonnée gagne ou perd par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’ordonnée varie de $-12$ quand l’abscisse augmente de $4$ : $a = -3$. La droite descend.",
+        "incorrect": "Regarde d’abord si la droite monte ou descend : cela donne le signe de $a$."
+      },
+      "solution": {
+        "lines": [
+          "$a = \\dfrac{0 - (12)}{4 - 0} = \\dfrac{-12}{4}$",
+          "$a = -3$ et $f(x) = -3x + 12$"
+        ],
+        "result": "−3"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

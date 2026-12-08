@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-notion-de-fonction-l2-006",
+  "lessonCode": "notion-de-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Du programme à l’expression",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "programme de calcul",
+      "notation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Choisir un nombre ; multiplier par $2$ ; puis soustraire $8$. On appelle $h$ la fonction qui, au nombre choisi $x$, associe le résultat du programme."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $h(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "2x-8",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais tourner le programme sur la lettre $x$ au lieu d’un nombre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La première étape donne $2 \\times x$, qu’on écrit $2x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$h : x \\mapsto 2x − 8$.",
+        "incorrect": "Suis les étapes du programme dans l’ordre, avec la lettre $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 2 = 2x$",
+          "$h(x) = 2x − 8$"
+        ],
+        "result": "2x − 8"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $h(7)$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $7$ dans ton expression."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(7) = 6$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$h(7) = 2 \\times 7 - 8 = 6$"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

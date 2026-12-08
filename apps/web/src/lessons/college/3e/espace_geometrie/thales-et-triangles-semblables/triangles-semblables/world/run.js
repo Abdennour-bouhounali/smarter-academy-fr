@@ -78,7 +78,7 @@ export const THINK = {
 export const SPARE = 5;
 
 /** The numbers of ten and more a calculation writes (« 1{,}5 » is read 1,5), as the pairs it shows. */
-export const pairsOf = (texText) => {
+const pairsOf = (texText) => {
   const big = [...String(texText).matchAll(/\d+(?:\{,\}\d+)?/g)]
     .map((m) => Number(m[0].replace('{,}', '.')))
     .filter((x) => x >= 10);

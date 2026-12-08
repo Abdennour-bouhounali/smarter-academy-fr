@@ -1,0 +1,115 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l3-002",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le produit d’abord",
+    "estimatedMinutes": 6,
+    "tags": [
+      "priorités",
+      "fraction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = \\dfrac{1}{6} + \\dfrac{2}{3} \\times \\dfrac{5}{4}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la valeur du produit que l’on calcule en premier ? Donne-la sous forme irréductible.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5/6",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La multiplication est prioritaire sur l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{2}{3} \\times \\dfrac{5}{4}$, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{2}{3} \\times \\dfrac{5}{4} = \\dfrac{5}{6}$.",
+        "incorrect": "On ne commence pas par l’addition : le produit passe d’abord."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{2}{3} \\times \\dfrac{5}{4} = \\dfrac{10}{12} = \\dfrac{5}{6}$."
+        ],
+        "result": "5/6"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $A$. Donne le résultat sous forme irréductible.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste une addition de deux fractions."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Mets $\\dfrac{1}{6}$ et $\\dfrac{5}{6}$ au même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = \\dfrac{1}{6} + \\dfrac{5}{6} = 1$.",
+        "incorrect": "Même dénominateur d’abord, puis on ajoute les numérateurs et on simplifie."
+      },
+      "solution": {
+        "lines": [
+          "$A = \\dfrac{1}{6} + \\dfrac{5}{6}$.",
+          "$A = 1$."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

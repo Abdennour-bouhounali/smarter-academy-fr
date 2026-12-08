@@ -47,7 +47,9 @@ export function oracleProblems({ key, q }, oracle) {
   if (!isSuccessOutcome(verdict.outcome)) problems.push(`${key}: l'évaluateur refuse la réponse juste ${JSON.stringify(expected)} (${verdict.outcome})`);
   const same = (ok) => { if (!ok) problems.push(`${key}: la clé du contenu n'est pas la réponse juste ${JSON.stringify(expected)}`); };
   if (q.answerType === 'rational') same(evaluateAnswer({ value: String(q.expectedAnswer) }, { ...q, expectedAnswer: expected.value }).isCorrect);
-  if (q.answerType === 'integerSet') same([...q.expectedAnswer].sort((a, b) => a - b).join(',') === expected.value.split(', ').join(','));
+  // the key is a list ([1, 5]) in a hand-written sheet, a string (« 1,5 ») in a compiled one: the same numbers either way
+  const setOf = (v) => (Array.isArray(v) ? v : String(v).split(/[,;]/)).map((x) => Number(String(x).trim())).sort((a, b) => a - b).join(',');
+  if (q.answerType === 'integerSet') same(setOf(q.expectedAnswer) === setOf(expected.value));
   if (q.answerType === 'point') same(evaluateAnswer({ x: String(q.expectedAnswer.x), y: String(q.expectedAnswer.y) }, { ...q, expectedAnswer: expected }).isCorrect);
   if (q.answerType === 'choice') {
     for (const c of q.choices) {

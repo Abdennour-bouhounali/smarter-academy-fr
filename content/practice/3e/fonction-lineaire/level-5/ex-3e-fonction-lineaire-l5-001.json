@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-fonction-lineaire-l5-001",
+  "lessonCode": "fonction-lineaire",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux allures régulières",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction linéaire",
+      "comparer",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Deux robinets remplissent chacun une cuve. Le premier verse $12$ litres par unité de temps, le second $9$. Au bout de $x$ minutes : $f(x) = 12x$ et $g(x) = 9x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(8)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "96",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $8$ dans $12x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $8$ par $12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(8) = 12 \\times 8 = 96$.",
+        "incorrect": "Dans $ax$, le coefficient multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$f(8) = 12 \\times 8 = 96$"
+        ],
+        "result": "96"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Au bout de $8$ minutes, quel est l’écart, en litres, entre les deux ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On compare $f(8)$ et $g(8)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(8)$, puis la différence."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(8) = 72$, et $96 - 72 = 24$.",
+        "incorrect": "Calcule les deux images, puis soustrais."
+      },
+      "solution": {
+        "lines": [
+          "$g(8) = 9 \\times 8 = 72$",
+          "$96 - 72 = 24$"
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "L’écart vaut $3x$. Au bout de combien de minutes atteint-il $51$ litres ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $3x = 51$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $51$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 51 \\div 3 = 17$.",
+        "incorrect": "L’écart est lui aussi proportionnel à la durée."
+      },
+      "solution": {
+        "lines": [
+          "$3x = 51$",
+          "$x = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

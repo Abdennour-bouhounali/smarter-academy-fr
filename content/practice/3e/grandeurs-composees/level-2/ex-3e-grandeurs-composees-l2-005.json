@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-grandeurs-composees-l2-005",
+  "lessonCode": "grandeurs-composees",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une distance, un volume, une masse",
+    "estimatedMinutes": 4,
+    "tags": [
+      "grandeur composée",
+      "produit",
+      "distance",
+      "volume"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un tuyau d’arrosage a un débit de $15$ L/min."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel volume d’eau verse-t-il en $12$ min ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "180",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité L/min dit ce qui correspond à une seule unité : $15$ L pour chaque minute."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour $12$ min, c’est $12$ fois ce qui correspond à $1$ min."
+        }
+      ],
+      "feedback": {
+        "correct": "$15 \\times 12 = 180$ L.",
+        "incorrect": "La mesure connue est en min, comme le dénominateur de l’unité L/min : la grandeur composée se multiplie par elle."
+      },
+      "solution": {
+        "lines": [
+          "$15 \\times 12 = 180$ L"
+        ],
+        "result": "$180$ L"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel volume d’eau verse-t-il en $20$ min ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "300",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité L/min dit ce qui correspond à une seule unité : $15$ L pour chaque minute."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour $20$ min, c’est $20$ fois ce qui correspond à $1$ min."
+        }
+      ],
+      "feedback": {
+        "correct": "$15 \\times 20 = 300$ L.",
+        "incorrect": "La mesure connue est en min, comme le dénominateur de l’unité L/min : la grandeur composée se multiplie par elle."
+      },
+      "solution": {
+        "lines": [
+          "$15 \\times 20 = 300$ L"
+        ],
+        "result": "$300$ L"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

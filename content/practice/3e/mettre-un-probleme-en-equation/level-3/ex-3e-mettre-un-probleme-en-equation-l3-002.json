@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l3-002",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un partage inégal",
+    "estimatedMinutes": 7,
+    "tags": [
+      "problème",
+      "mise en équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Lou et Aya se partagent 52 cartes. Aya en reçoit 3 fois plus que Lou. On appelle $x$ le nombre de cartes de Lou."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le nombre de cartes de Aya s’écrit $kx$. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Aya en a 3 fois plus que Lou."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "« 3 fois plus » : on multiplie le nombre de cartes de Lou."
+        }
+      ],
+      "feedback": {
+        "correct": "Aya a $3x$ cartes.",
+        "incorrect": "Relis : combien de fois le nombre de cartes de Lou ?"
+      },
+      "solution": {
+        "lines": [
+          "Lou : $x$ cartes. Aya : $3x$ cartes."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’équation du problème s’écrit $ax = 52$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "À eux deux, ils ont toutes les cartes : on ajoute les deux parts."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Réduis $x + 3x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x + 3x = 4x$ : l’équation est $4x = 52$.",
+        "incorrect": "N’oublie pas la part de Lou : elle vaut une fois $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x + 3x = 52$.",
+          "$4x = 52$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de cartes reçoit Aya ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "39",
+      "answerFormat": "Un nombre entier de cartes, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Résous l’équation, puis reviens à la question : on demande la part de Aya."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Trouve $x$, puis multiplie-le par 3."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 13$ : Lou a 13 cartes et Aya en a 39.",
+        "incorrect": "$x$ est la part de Lou : la question porte sur celle de Aya."
+      },
+      "solution": {
+        "lines": [
+          "$x = 52 \\div 4 = 13$.",
+          "Aya : $3 \\times 13 = 39$ cartes.",
+          "Vérification : $13 + 39 = 52$."
+        ],
+        "result": "39"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

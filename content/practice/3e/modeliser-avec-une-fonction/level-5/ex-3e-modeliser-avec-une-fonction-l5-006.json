@@ -1,0 +1,156 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l5-006",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un problème de tarifs",
+    "estimatedMinutes": 7,
+    "tags": [
+      "fonction",
+      "comparer",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une patinoire propose deux formules. A : $8$ € à chaque fois. B : une carte à $27$ €, puis $5$ € à chaque fois. On note $x$ le nombre de entrées dans l’année."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour combien de entrées les deux formules coûtent-elles le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On écrit les deux prix : $8x$ et $5x + 27$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $8x = 5x + 27$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 27$, donc $x = 9$.",
+        "incorrect": "Teste ta valeur dans les deux formules."
+      },
+      "solution": {
+        "lines": [
+          "$8x = 5x + 27$",
+          "$3x = 27$",
+          "$x = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec la formule B et un budget de $87$ €, combien de entrées peut-on payer ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une valeur exacte : on choisit le calcul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $5x + 27 = 87$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5x = 60$, donc $x = 12$.",
+        "incorrect": "Retire d’abord le prix de la carte."
+      },
+      "solution": {
+        "lines": [
+          "$5x + 27 = 87$",
+          "$5x = 60$",
+          "$x = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Pour ce nombre de entrées, combien d’euros la formule B fait-elle économiser par rapport à la formule A ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule le prix de la formule A pour $12$ entrées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $8 \\times 12$, puis retire $87$."
+        }
+      ],
+      "feedback": {
+        "correct": "La formule A coûterait $96$ € : on économise $9$ €.",
+        "incorrect": "Compare les deux prix pour le même nombre."
+      },
+      "solution": {
+        "lines": [
+          "$8 \\times 12 = 96$",
+          "$96 - 87 = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

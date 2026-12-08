@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l3-007",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire un coefficient multiplicateur",
+    "estimatedMinutes": 4,
+    "tags": [
+      "pourcentage",
+      "coefficient multiplicateur",
+      "pourcentage d’évolution"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une quantité est multipliée par $0{,}55$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-45",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare le coefficient à 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule l’écart entre $0{,}55$ et 1, puis écris-le en centièmes."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}55 - 1 = -0{,}45$ : c’est une diminution de $45\\,\\%$.",
+        "incorrect": "Le pourcentage est l’écart avec 1, pas le coefficient lui-même."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}55 - 1 = -0{,}45$",
+          "$-45\\,\\%$"
+        ],
+        "result": "-45"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "La quantité valait $200$. Combien vaut-elle maintenant ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "110",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient fait tout le travail."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $200 \\times 0{,}55$."
+        }
+      ],
+      "feedback": {
+        "correct": "$200 \\times 0{,}55 = 110$.",
+        "incorrect": "Multiplie la valeur de départ par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$200 \\times 0{,}55 = 110$"
+        ],
+        "result": "110"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l1-006",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les entiers voisins",
+    "estimatedMinutes": 4,
+    "tags": [
+      "entiers consécutifs",
+      "lettre"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le nombre $n$ désigne un entier."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "L’entier qui suit $n + 12$ s’écrit $n + c$. Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour passer d’un entier au suivant, on ajoute 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute 1 à $n + 12$, puis réduis."
+        }
+      ],
+      "feedback": {
+        "correct": "L’entier qui suit $n + 12$ est $n + 13$.",
+        "incorrect": "L’entier suivant n’est pas le double : on ajoute seulement 1."
+      },
+      "solution": {
+        "lines": [
+          "$n + 12 + 1 = n + 13$."
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’entier qui précède $n + 12$ s’écrit $n + d$. Quel est le nombre $d$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour passer d’un entier au précédent, on retire 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 1 à $n + 12$, puis réduis."
+        }
+      ],
+      "feedback": {
+        "correct": "L’entier qui précède $n + 12$ est $n + 11$.",
+        "incorrect": "L’entier précédent s’obtient en retirant 1, sans toucher à $n$."
+      },
+      "solution": {
+        "lines": [
+          "$n + 12 − 1 = n + 11$."
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Pour $n = 20$, combien vaut la somme $n + (n + 1) + (n + 2)$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "63",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce sont trois entiers qui se suivent, en partant de $n$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne 20, 21 et 22."
+        }
+      ],
+      "feedback": {
+        "correct": "$20 + 21 + 22 = 63$, soit $3 \\times 21$.",
+        "incorrect": "Écris les trois entiers avec leur valeur, puis additionne-les."
+      },
+      "solution": {
+        "lines": [
+          "$20 + 21 + 22 = 63$.",
+          "Avec la lettre : $n + (n + 1) + (n + 2) = 3n + 3$, et $3 \\times 20 + 3 = 63$."
+        ],
+        "result": "63"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

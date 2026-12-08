@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-double-distributivite-l1-003",
+  "lessonCode": "double-distributivite",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Développer $(x + 1)(x + 6)$",
+    "estimatedMinutes": 5,
+    "tags": [
+      "double distributivité",
+      "développer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_double-distributivite_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = (x + 1)(x + 6)$. Une fois développée et réduite, $A$ s’écrit $x^2 + bx + c$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Dans $A$, on distribue d’abord : $A = x(x + 6) + 1(x + 6)$. Développe $1(x + 6)$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "x+6",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre $1$ multiplie chacun des deux termes de la parenthèse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les deux produits, puis écris leur somme."
+        }
+      ],
+      "feedback": {
+        "correct": "$1(x + 6) = x + 6$.",
+        "incorrect": "Le facteur multiplie les deux termes de la parenthèse, pas seulement le premier."
+      },
+      "solution": {
+        "lines": [
+          "$1 \\times x = 1x$ et $1 \\times 6 = 6$.",
+          "Donc $1(x + 6) = x + 6$."
+        ],
+        "result": "x + 6"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est le nombre de $x$ dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 7$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = x \\times x + x \\times 6 + 1 \\times x + 1 \\times 6$.",
+          "$A = x^2 + 6x + 1x + 6$.",
+          "$A = x^2 + 7x + 6$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$c$ est le nombre seul dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$c = 6$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = x \\times x + x \\times 6 + 1 \\times x + 1 \\times 6$.",
+          "$A = x^2 + 6x + 1x + 6$.",
+          "$A = x^2 + 7x + 6$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

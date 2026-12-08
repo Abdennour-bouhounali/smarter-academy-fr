@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l2-010",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux longueurs à partir de l’hypoténuse",
+    "estimatedMinutes": 5,
+    "tags": [
+      "sinus",
+      "cosinus",
+      "longueur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une passerelle de $9$ m relie un quai horizontal à un bateau. Avec le sol horizontal, la passerelle fait un angle de $21^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De quelle hauteur la passerelle monte-t-elle ? Réponds en mètres, arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3.2",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $21^\\circ$, la passerelle est l’hypoténuse et la hauteur est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 21^\\circ = \\dfrac{h}{9}$, donc $h = 9 \\times \\sin 21^\\circ \\approx 3{,}2$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 21^\\circ = \\dfrac{h}{9}$",
+          "$h = 9 \\times \\sin 21^\\circ \\approx 3{,}2$ m"
+        ],
+        "result": "3{,}2 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle longueur horizontale couvre-t-elle ? Réponds en mètres, arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8.4",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $21^\\circ$, la passerelle est l’hypoténuse et la longueur au sol est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 21^\\circ = \\dfrac{d}{9}$, donc $d = 9 \\times \\cos 21^\\circ \\approx 8{,}4$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 21^\\circ = \\dfrac{d}{9}$",
+          "$d = 9 \\times \\cos 21^\\circ \\approx 8{,}4$ m"
+        ],
+        "result": "8{,}4 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

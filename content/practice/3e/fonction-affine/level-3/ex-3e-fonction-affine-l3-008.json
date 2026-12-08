@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-fonction-affine-l3-008",
+  "lessonCode": "fonction-affine",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire $a$ et $b$ sur la droite",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction affine",
+      "coefficient directeur",
+      "signe"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Dans un repère, une droite coupe l’axe des ordonnées au point $(0\\,;15)$ et l’axe des abscisses au point $(3\\,;0)$. Elle représente une fonction affine $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre $b$ est l’ordonnée à l’origine."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Lis l’ordonnée du point où la droite coupe l’axe des ordonnées."
+        }
+      ],
+      "feedback": {
+        "correct": "La droite coupe l’axe des ordonnées en $15$ : $b = 15$, il est positif.",
+        "incorrect": "Le nombre $b$ est l’image de 0 : il se lit sur l’axe des ordonnées."
+      },
+      "solution": {
+        "lines": [
+          "$f(0) = 15$",
+          "$b = 15$"
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De l’abscisse 0 à l’abscisse $3$, l’ordonnée passe de $15$ à 0 : la droite descend."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise ce que l’ordonnée gagne ou perd par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’ordonnée varie de $-15$ quand l’abscisse augmente de $3$ : $a = -5$. La droite descend.",
+        "incorrect": "Regarde d’abord si la droite monte ou descend : cela donne le signe de $a$."
+      },
+      "solution": {
+        "lines": [
+          "$a = \\dfrac{0 - (15)}{3 - 0} = \\dfrac{-15}{3}$",
+          "$a = -5$ et $f(x) = -5x + 15$"
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

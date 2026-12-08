@@ -1,0 +1,191 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l5-003",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux formules de prix",
+    "estimatedMinutes": 10,
+    "tags": [
+      "problème",
+      "tarifs",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Dans une patinoire, on peut payer 7 € par entrée. On peut aussi acheter une carte à 36 €, puis payer 3 € par entrée. On appelle $x$ le nombre de entrées."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris, avec $x$, le prix payé avec la carte.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "3x+36",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La carte est payée une seule fois."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Chaque entrée coûte 3 € : ajoute le prix de la carte."
+        }
+      ],
+      "feedback": {
+        "correct": "Avec la carte : $3x + 36$.",
+        "incorrect": "La carte ne se paie qu’une fois ; chaque entrée coûte ensuite 3 €."
+      },
+      "solution": {
+        "lines": [
+          "$x$ entrées à 3 € : $3x$.",
+          "Avec la carte : $3x + 36$."
+        ],
+        "result": "3x + 36"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour combien de entrées les deux formules coûtent-elles le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sans carte, le prix est $7x$ : écris que les deux prix sont égaux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $7x = 3x + 36$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x = 36$, donc $x = 9$.",
+        "incorrect": "Retire $3x$ aux deux membres, puis divise."
+      },
+      "solution": {
+        "lines": [
+          "$7x = 3x + 36$.",
+          "$4x = 36$.",
+          "$x = 9$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est alors ce prix, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "63",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par la solution dans l’une des deux formules."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $7 \\times 9$, puis contrôle avec l’autre formule."
+        }
+      ],
+      "feedback": {
+        "correct": "63 € avec chaque formule : la solution est vérifiée.",
+        "incorrect": "Les deux formules doivent donner le même prix pour la solution trouvée."
+      },
+      "solution": {
+        "lines": [
+          "$7 \\times 9 = 63$.",
+          "$3 \\times 9 + 36 = 63$."
+        ],
+        "result": "63"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Pour 12 entrées, combien d’euros économise-t-on en choisissant la formule la moins chère ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule le prix de 12 entrées avec chaque formule."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux prix, puis calcule leur différence."
+        }
+      ],
+      "feedback": {
+        "correct": "84 € sans carte, 72 € avec : avec la carte, on économise 12 €.",
+        "incorrect": "Calcule les deux prix séparément, puis soustrais le plus petit du plus grand."
+      },
+      "solution": {
+        "lines": [
+          "Sans carte : $7 \\times 12 = 84$ €.",
+          "Avec la carte : $3 \\times 12 + 36 = 72$ €.",
+          "Différence : 12 €."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

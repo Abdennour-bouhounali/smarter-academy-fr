@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l1-009",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les cases du tableau",
+    "estimatedMinutes": 3,
+    "tags": [
+      "tableau à double entrée",
+      "issue"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une professeure tire au sort une rangée parmi $5$, puis un exercice parmi $7$. On range toutes les issues dans un tableau à double entrée : une ligne par résultat de la première épreuve, une colonne par résultat de la seconde."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de cases une ligne de ce tableau a-t-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sur une ligne, le résultat de la première épreuve est fixé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les résultats possibles de la seconde épreuve : il y a une colonne pour chacun."
+        }
+      ],
+      "feedback": {
+        "correct": "La seconde épreuve a $7$ résultats possibles : une ligne a $7$ cases.",
+        "incorrect": "Reprends le tableau : une case croise un résultat de la première épreuve et un résultat de la seconde."
+      },
+      "solution": {
+        "lines": [
+          "$7$ colonnes : $7$ cases par ligne"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’issues cette expérience à deux épreuves a-t-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une issue est une case du tableau."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie le nombre de lignes par le nombre de colonnes."
+        }
+      ],
+      "feedback": {
+        "correct": "$5$ lignes de $7$ cases : $5 \\times 7 = 35$ issues.",
+        "incorrect": "Les lignes et les colonnes ne s’ajoutent pas : chaque ligne a autant de cases qu’il y a de colonnes."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 7 = 35$"
+        ],
+        "result": "35"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

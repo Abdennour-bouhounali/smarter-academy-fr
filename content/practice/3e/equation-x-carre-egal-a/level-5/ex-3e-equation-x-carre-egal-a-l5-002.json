@@ -1,0 +1,189 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l5-002",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un programme à l’envers",
+    "estimatedMinutes": 10,
+    "tags": [
+      "programme de calcul",
+      "équation",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme : choisir un nombre ; l’élever au carré ; multiplier le résultat par 2 ; soustraire 7."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant −3 ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le carré d’un nombre négatif est positif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−3)^2$, multiplie par 2, puis retire 7."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 9 − 7 = 11$.",
+        "incorrect": "Commence par le carré : il est positif."
+      },
+      "solution": {
+        "lines": [
+          "$(−3)^2 = 9$.",
+          "$2 \\times 9 − 7 = 11$."
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On veut obtenir 43. Cela revient à résoudre $x^2 = a$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Avec $x$ au départ, le programme donne $2x^2 − 7$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $2x^2 − 7 = 43$ : ajoute 7, puis divise par 2."
+        }
+      ],
+      "feedback": {
+        "correct": "$2x^2 = 50$, donc $x^2 = 25$.",
+        "incorrect": "Remonte le programme : défais la soustraction, puis la multiplication."
+      },
+      "solution": {
+        "lines": [
+          "$2x^2 − 7 = 43$.",
+          "$2x^2 = 50$.",
+          "$x^2 = 25$."
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel nombre NÉGATIF faut-il choisir pour obtenir 43 ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Deux nombres opposés donnent ce résultat."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche les nombres dont le carré est 25."
+        }
+      ],
+      "feedback": {
+        "correct": "5 et −5 donnent tous les deux 43.",
+        "incorrect": "L’équation a deux solutions : on demande la négative."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 = 25$ : $x = 5$ ou $x = −5$."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Combien de nombres donnent le résultat −9 ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Isole $x^2$, puis regarde le signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $2x^2 − 7 = −9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2x^2 = −2$, donc $x^2 = −1$ : aucun nombre ne convient.",
+        "incorrect": "Une fois $x^2$ isolé, le membre de droite est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$2x^2 = −9 + 7 = −2$.",
+          "$x^2 = −1$ : un carré n’est jamais négatif."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

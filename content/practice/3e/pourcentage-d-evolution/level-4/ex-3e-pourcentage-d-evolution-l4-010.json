@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l4-010",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux évolutions à la suite",
+    "estimatedMinutes": 6,
+    "tags": [
+      "pourcentage d’évolution",
+      "coefficient multiplicateur",
+      "produit"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une quantité augmente de $30\\,\\%$, puis diminue de $10\\,\\%$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Au total, par quel nombre a-t-elle été multipliée ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1,17",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque évolution est une multiplication : deux évolutions, deux multiplications."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $1{,}3$ par $0{,}9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1{,}3 \\times 0{,}9 = 1{,}17$.",
+        "incorrect": "Les pourcentages ne s’ajoutent pas : ce sont les coefficients qui se multiplient."
+      },
+      "solution": {
+        "lines": [
+          "première évolution : $\\times 1{,}3$",
+          "seconde évolution : $\\times 0{,}9$",
+          "$1{,}3 \\times 0{,}9 = 1{,}17$"
+        ],
+        "result": "1{,}17"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le pourcentage d’évolution au total ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare le coefficient total à 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule l’écart entre $1{,}17$ et 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$1{,}17 - 1 = 0{,}17$ : au total, une augmentation de $17\\,\\%$.",
+        "incorrect": "Lis le pourcentage dans le coefficient total, pas dans la somme des deux pourcentages."
+      },
+      "solution": {
+        "lines": [
+          "$1{,}17 - 1 = 0{,}17$",
+          "$+17\\,\\%$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

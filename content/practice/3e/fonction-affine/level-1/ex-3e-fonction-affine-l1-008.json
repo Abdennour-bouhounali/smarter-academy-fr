@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-fonction-affine-l1-008",
+  "lessonCode": "fonction-affine",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des mots à la fonction",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "expression"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un bambou mesure $40$ cm. Il grandit de $6$ cm chaque jour. On note $f(x)$ sa hauteur, en cm, au bout de $x$ jours, et on l’écrit $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche ce qui est déjà là au départ, quand $x$ vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $b$ est l’image de 0."
+        }
+      ],
+      "feedback": {
+        "correct": "Au départ, il y a $40$ cm : $b = 40$.",
+        "incorrect": "Le nombre $b$ ne se répète pas : il est là dès le départ."
+      },
+      "solution": {
+        "lines": [
+          "Pour $x = 0$ : $40$ cm.",
+          "$b = 40$"
+        ],
+        "result": "40"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche ce qui s’ajoute à chaque fois, pour une seule des jours."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $a$ est ce qui se répète."
+        }
+      ],
+      "feedback": {
+        "correct": "Chaque fois, $6$ cm de plus : $a = 6$, et $f(x) = 6x + 40$.",
+        "incorrect": "Le nombre $a$ est la quantité ajoutée pour une unité."
+      },
+      "solution": {
+        "lines": [
+          "Pour 1 de plus : $6$ cm.",
+          "$f(x) = 6x + 40$"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $f(9)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "94",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $9$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $9$ par $6$, puis ajoute $40$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(9) = 6 \\times 9 + 40 = 94$ : $94$ cm au bout de $9$ jours.",
+        "incorrect": "La multiplication se fait avant l’addition."
+      },
+      "solution": {
+        "lines": [
+          "$f(9) = 6 \\times 9 + 40$",
+          "$f(9) = 94$"
+        ],
+        "result": "94"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

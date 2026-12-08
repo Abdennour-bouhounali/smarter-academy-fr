@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l4-006",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Combien de fois",
+    "estimatedMinutes": 7,
+    "tags": [
+      "quotient",
+      "problème",
+      "fraction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Avec une carafe de $\\dfrac{5}{4}$ de litre, on remplit des tasses de $\\dfrac{1}{8}$ de litre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de tasses peut-on remplir ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche combien de fois $\\dfrac{1}{8}$ tient dans $\\dfrac{5}{4}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{5}{4} \\div \\dfrac{1}{8}$ : diviser, c’est multiplier par l’inverse."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{5}{4} \\div \\dfrac{1}{8} = 10$ tasses.",
+        "incorrect": "« Combien de fois » : c’est un quotient, pas un produit."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{5}{4} \\div \\dfrac{1}{8} = \\dfrac{5}{4} \\times 8 = 10$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On n’en remplit que 7. Combien de litres reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3/8",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule d’abord le volume versé dans 7 tasses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $7 \\times \\dfrac{1}{8}$ au volume de départ."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{5}{4} - \\dfrac{7}{8} = \\dfrac{3}{8}$ de litre.",
+        "incorrect": "Un produit pour le volume versé, puis une différence."
+      },
+      "solution": {
+        "lines": [
+          "Versé : $7 \\times \\dfrac{1}{8} = \\dfrac{7}{8}$.",
+          "Reste : $\\dfrac{5}{4} - \\dfrac{7}{8} = \\dfrac{3}{8}$."
+        ],
+        "result": "3/8"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

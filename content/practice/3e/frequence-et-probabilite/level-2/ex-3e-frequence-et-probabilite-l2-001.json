@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l2-001",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La borne et le seuil",
+    "estimatedMinutes": 4,
+    "tags": [
+      "simulation",
+      "programme"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une roue est partagée en $8$ parts égales, dont $3$ bleues. Pour simuler un tirage au hasard, un programme tire un nombre entier au hasard entre $1$ et une borne, puis affiche « bleu » quand le nombre tiré est inférieur ou égal à un seuil."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle borne faut-il choisir ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Tous les parts ont autant de chances d’être tirés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte tous les parts : le programme tire autant de nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "Un nombre pour chacun : le programme tire entre $1$ et $8$.",
+        "incorrect": "La borne compte tous les parts, pas seulement ceux qui affichent « bleu »."
+      },
+      "solution": {
+        "lines": [
+          "un nombre entre $1$ et $8$"
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel seuil faut-il choisir ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme doit afficher « bleu » avec les mêmes chances que le tirage."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les parts qui donnent « bleu » : il faut autant de nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$3$ nombres sur $8$ affichent « bleu » : ceux de $1$ à $3$.",
+        "incorrect": "Le seuil compte seulement les parts qui donnent « bleu »."
+      },
+      "solution": {
+        "lines": [
+          "« bleu » si le nombre tiré est $\\leqslant 3$"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

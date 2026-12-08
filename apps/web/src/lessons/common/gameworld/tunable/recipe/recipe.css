@@ -1,0 +1,106 @@
+/* THE SCENE KIND `recipe` (RecipeScene.jsx): the greenhouse of the kind `nursery` (its walls, bench, trays and pots:
+   `.ns-*`, `nursery.css`) with the slips of a programme above the bench. */
+.tw-app[data-tw-bleed='recipe'] {
+  --tw-wall: #f3f7f1;
+  --tw-floor: #e6ece1;
+}
+.tw-app[data-tw-bleed='recipe'][data-theme='dark'] {
+  --tw-wall: #171c17;
+  --tw-floor: #1e241d;
+}
+.rc-card {
+  position: absolute;
+  width: 252px;
+  padding: 8px 12px 10px;
+  border: 2px solid var(--ns-line);
+  border-radius: 10px;
+  background: var(--ns-panel);
+  color: var(--tw-ink, #16203d);
+  font-size: 14px;
+  line-height: 1.3;
+  transition: border-color 0.2s;
+}
+.rc-card.is-live {
+  border-color: var(--ns-his);
+}
+.rc-card small {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.rc-card ol {
+  margin: 4px 0 0;
+  padding-left: 22px;
+  font-weight: 700;
+}
+.rc-card li {
+  padding: 1px 4px;
+  border-radius: 6px;
+}
+.rc-card li.is-on {
+  background: color-mix(in srgb, var(--ns-his) 22%, transparent);
+}
+.rc-chip {
+  display: inline-flex;
+  align-items: baseline;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ns-leaf) 18%, transparent);
+  font-size: 16px;
+}
+.rc-chip em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rc-choice {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 10px;
+}
+.rc-choice.is-focus {
+  outline: 2px solid #f2b84b;
+}
+.rc-choice button {
+  padding: 4px 9px;
+  border: 2px solid var(--ns-line);
+  border-radius: 8px;
+  background: var(--ns-panel);
+  color: var(--tw-ink, #16203d);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.rc-choice button.is-on {
+  border-color: var(--ns-his);
+  background: color-mix(in srgb, var(--ns-his) 22%, var(--ns-panel));
+}
+.rc-table .mt-table__row {
+  font-size: 13px;
+}
+.rc-table .mt-table__row.is-off {
+  opacity: 0.7;
+}
+.rc-word {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 2px solid var(--ns-line);
+  border-radius: 12px;
+  background: var(--ns-panel);
+  color: var(--tw-ink, #16203d);
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+}
+.rc-word em {
+  font-style: normal;
+}

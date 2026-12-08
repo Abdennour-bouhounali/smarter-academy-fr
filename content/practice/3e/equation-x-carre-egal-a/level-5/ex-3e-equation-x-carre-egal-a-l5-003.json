@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l5-003",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le carré d’une parenthèse",
+    "estimatedMinutes": 10,
+    "tags": [
+      "équation",
+      "carré",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $(x − 5)^2 = 4$. On pose $X = x − 5$ : l’équation devient $X^2 = 4$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la solution positive de $X^2 = 4$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 4."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés des nombres entiers."
+        }
+      ],
+      "feedback": {
+        "correct": "$X = 2$ ou $X = −2$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 4."
+      },
+      "solution": {
+        "lines": [
+          "$X^2 = 4$ : $X = 2$ ou $X = −2$."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la plus grande solution $x$ de l’équation de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$X = x − 5$ : pour retrouver $x$, on ajoute 5."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x − 5 = 2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 5 + 2 = 7$.",
+        "incorrect": "Reviens à $x$ : chaque valeur de $X$ donne une valeur de $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x − 5 = 2$ donne $x = 7$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la plus petite solution ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’autre valeur de $X$ est −2."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x − 5 = −2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 5 − 2 = 3$. Vérification : $(3 − 5)^2 = (−2)^2 = 4$.",
+        "incorrect": "N’oublie pas la valeur négative de $X$."
+      },
+      "solution": {
+        "lines": [
+          "$x − 5 = −2$ donne $x = 3$.",
+          "Les solutions sont 3 et 7."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

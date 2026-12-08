@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l1-010",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’image du nombre lu",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "image",
+      "lecture graphique"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Sur la courbe de la fonction $f : x \\mapsto 6x + 5$, Léna lit qu’un antécédent de $28$ est $4$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $4$ dans $6x + 5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie d’abord par $6$, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(4) = 6 \\times 4 + 5 = 29$.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(4) = 6 \\times 4 + 5 = 29$"
+        ],
+        "result": "29"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $28 - f(4)$. Si la lecture de Léna est exacte, tu trouves $0$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-1",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare $f(4)$ avec $28$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais la soustraction ; le résultat peut être négatif."
+        }
+      ],
+      "feedback": {
+        "correct": "$28 - 29 = −1$ : $f(4)$ n’est pas $28$, la lecture n’est qu’approchée.",
+        "incorrect": "Reprends l’image que tu as calculée et retranche-la du nombre visé."
+      },
+      "solution": {
+        "lines": [
+          "$28 - 29 = −1$",
+          "La lecture est approchée."
+        ],
+        "result": "−1"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

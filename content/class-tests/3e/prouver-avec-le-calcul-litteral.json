@@ -1,0 +1,337 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Prouver avec des lettres : programmes de calcul » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (les programmes de calcul, la double distributivité), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse a été RECALCULÉE (un script de génération : aucun test du dépôt ne le relit encore). Les expressions sont propres au test : ni celles du monde de l’élève, ni celles de la banque. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "prouver-avec-le-calcul-litteral",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "4e.m1.r11",
+      "kind": "number",
+      "text": "Programme : choisir un nombre, lui ajouter 2, multiplier le résultat par 5. Quel résultat obtient-on avec 3 ?",
+      "answer": 25,
+      "check": {
+        "type": "value",
+        "expr": "5(x + 2)",
+        "at": 3
+      }
+    },
+    {
+      "id": "s2",
+      "item": "4e.m1.r11",
+      "kind": "choice",
+      "text": "Quelle expression traduit : « choisir $x$, lui soustraire 4, multiplier le résultat par 6 » ?",
+      "options": ["$6x - 4$", "$6(x - 4)$", "$x - 24$"],
+      "answer": 1,
+      "check": {
+        "type": "fact",
+        "answer": 1,
+        "program": ["-4", "×6"],
+        "right": "6(x - 4)"
+      }
+    },
+    {
+      "id": "s3",
+      "item": "3e.m1.r10",
+      "kind": "choice",
+      "text": "Développe et réduis $(x + 4)(x + 9)$.",
+      "options": ["$x^{2} + 13x + 36$", "$x^{2} + 36$", "$x^{2} + 13x + 13$"],
+      "answer": 0,
+      "check": {
+        "type": "expand",
+        "expr": "(x + 4)(x + 9)"
+      }
+    },
+    {
+      "id": "s4",
+      "item": "4e.m1.r11",
+      "kind": "truefalse",
+      "text": "Les programmes $4(x + 2)$ et $4x + 8$ donnent toujours le même résultat.",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "4(x + 2)",
+        "rhs": "4x + 8"
+      }
+    },
+    {
+      "id": "s5",
+      "item": "3e.m1.r10",
+      "kind": "number",
+      "text": "Développe et réduis $(x - 1)(x + 6)$ : quel est le coefficient de $x$ ?",
+      "answer": 5,
+      "check": {
+        "type": "coef",
+        "expr": "(x - 1)(x + 6)",
+        "of": "x"
+      }
+    },
+    {
+      "id": "s6",
+      "item": "4e.m1.r11",
+      "kind": "number",
+      "text": "Réduis $3(x + 7) - 3x$ : quel nombre reste-t-il ?",
+      "answer": 21,
+      "check": {
+        "type": "coef",
+        "expr": "3(x + 7) - 3x",
+        "of": "const"
+      }
+    },
+    {
+      "id": "s7",
+      "item": "4e.m1.r11",
+      "kind": "choice",
+      "text": "Programme A : $x + 9$. Programme B : $2(x + 4) - x + 1$. Pour tout nombre $x$…",
+      "options": ["ils donnent le même résultat", "ils donnent des résultats différents"],
+      "answer": 0,
+      "check": {
+        "type": "programmes",
+        "a": "x + 9",
+        "b": "2(x + 4) - x + 1",
+        "options": ["same", "differ"]
+      }
+    },
+    {
+      "id": "s8",
+      "item": "3e.m1.r10",
+      "kind": "truefalse",
+      "text": "$(x + 1)(x + 7) = x^{2} + 8x + 7$",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "(x + 1)(x + 7)",
+        "rhs": "x^{2} + 8x + 7"
+      }
+    },
+    {
+      "id": "s9",
+      "item": "3e.m1.r08",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Avec $n$ un entier, comment écrit-on un nombre pair quelconque ?",
+      "options": ["$n + 2$", "$2n$", "$2n + 1$"],
+      "answer": 1,
+      "check": {
+        "type": "form",
+        "is": "even"
+      }
+    },
+    {
+      "id": "s10",
+      "item": "3e.m1.r08",
+      "teaser": true,
+      "kind": "choice",
+      "text": "On affirme : « pour tout nombre $x$, $x^{2} \\geq x$ ». Lequel de ces nombres la fait tomber ?",
+      "options": ["$3$", "$\\frac{1}{2}$", "$-2$"],
+      "answer": 1,
+      "check": {
+        "type": "counter",
+        "lhs": "x^{2}",
+        "op": ">=",
+        "rhs": "x"
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r08",
+      "pairOf": "s9",
+      "kind": "choice",
+      "text": "Avec $n$ un entier, comment écrit-on un nombre impair quelconque ?",
+      "options": ["$2n$", "$n + 1$", "$2n + 1$"],
+      "answer": 2,
+      "check": {
+        "type": "form",
+        "is": "odd"
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r08",
+      "pairOf": "s10",
+      "kind": "choice",
+      "text": "On affirme : « pour tout nombre $x$, $x + 3 < 4x$ ». Lequel de ces nombres la fait tomber ?",
+      "options": ["$2$", "$1$", "$7$"],
+      "answer": 1,
+      "check": {
+        "type": "counter",
+        "lhs": "x + 3",
+        "op": "<",
+        "rhs": "4x"
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r08",
+      "kind": "number",
+      "text": "La somme de trois entiers qui se suivent s’écrit $n + (n + 1) + (n + 2)$. Par quel entier, plus grand que 1, est-elle toujours divisible ?",
+      "answer": 3,
+      "check": {
+        "type": "sumDivides",
+        "expr": "n + (n + 1) + (n + 2)"
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r08",
+      "kind": "truefalse",
+      "text": "Le programme « choisir $x$, lui ajouter 7, multiplier le résultat par 2, soustraire $2x$ » donne toujours 14.",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "2(x + 7) - 2x",
+        "rhs": "14"
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r08",
+      "kind": "choice",
+      "text": "Pour prouver qu’une égalité est vraie pour tous les nombres, il faut…",
+      "options": ["trois exemples qui marchent", "un calcul avec une lettre", "un seul exemple qui marche"],
+      "answer": 1,
+      "check": {
+        "type": "fact",
+        "answer": 1,
+        "note": "des essais ne prouvent pas"
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r08",
+      "kind": "number",
+      "text": "Avec $n = 6$, que vaut la somme des deux impairs $2n + 1$ et $2n + 3$ ?",
+      "answer": 28,
+      "check": {
+        "type": "value",
+        "expr": "(2n + 1) + (2n + 3)",
+        "at": 6
+      }
+    },
+    {
+      "id": "e7",
+      "item": "3e.m1.r08",
+      "kind": "choice",
+      "text": "La somme de deux entiers qui se suivent, $n + (n + 1)$, est toujours…",
+      "options": ["paire", "impaire"],
+      "answer": 1,
+      "check": {
+        "type": "parityOf",
+        "expr": "n + (n + 1)"
+      }
+    },
+    {
+      "id": "e8",
+      "item": "3e.m1.r08",
+      "kind": "truefalse",
+      "text": "Pour tout nombre $x$, $x^{2} + 1 > 0$.",
+      "answer": true,
+      "check": {
+        "type": "fact",
+        "answer": true,
+        "note": "x² ≥ 0 pour tout x"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "4e.m1.r11",
+      "kind": "number",
+      "text": "Programme : choisir un nombre, le multiplier par 4, ajouter 3, multiplier le résultat par 2. Quel résultat obtient-on avec $-2$ ?",
+      "answer": -10,
+      "check": {
+        "type": "value",
+        "expr": "2(4x + 3)",
+        "at": -2
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r08",
+      "kind": "truefalse",
+      "text": "Pour tout entier $n$, $2n + 2$ est pair.",
+      "answer": true,
+      "check": {
+        "type": "parityOf",
+        "expr": "2n + 2"
+      }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m1.r08",
+      "kind": "choice",
+      "text": "Réduis $(n - 1) + n + (n + 1)$.",
+      "options": ["$3n + 1$", "$n^{3}$", "$3n$"],
+      "answer": 2,
+      "check": {
+        "type": "expand",
+        "expr": "(n - 1) + n + (n + 1)"
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r08",
+      "kind": "number",
+      "text": "Avec $n = 7$, que vaut le produit $n(n + 1)$ de deux entiers qui se suivent ?",
+      "answer": 56,
+      "check": {
+        "type": "value",
+        "expr": "n(n + 1)",
+        "at": 7
+      }
+    },
+    {
+      "id": "p5",
+      "item": "3e.m1.r08",
+      "kind": "choice",
+      "text": "Les programmes $(x + 7)^{2} - 49$ et $x(x + 14)$…",
+      "options": ["donnent des résultats différents", "donnent toujours le même résultat"],
+      "answer": 1,
+      "check": {
+        "type": "programmes",
+        "a": "(x + 7)^{2} - 49",
+        "b": "x(x + 14)",
+        "options": ["differ", "same"]
+      }
+    },
+    {
+      "id": "p6",
+      "item": "3e.m1.r08",
+      "kind": "truefalse",
+      "text": "Trois essais qui marchent suffisent à prouver qu’une égalité est vraie pour tous les nombres.",
+      "answer": false,
+      "check": {
+        "type": "fact",
+        "answer": false,
+        "note": "des essais ne prouvent pas"
+      }
+    },
+    {
+      "id": "p7",
+      "item": "3e.m1.r08",
+      "kind": "number",
+      "text": "Le produit de deux nombres pairs $2n$ et $2m$ s’écrit $k \\times nm$. Que vaut $k$ ?",
+      "answer": 4,
+      "check": {
+        "type": "fact",
+        "answer": 4,
+        "note": "2n × 2m = 4nm"
+      }
+    },
+    {
+      "id": "p8",
+      "item": "3e.m1.r08",
+      "kind": "choice",
+      "text": "On affirme : « pour tout entier $n$, $3n + 1$ est pair ». Lequel de ces entiers la fait tomber ?",
+      "options": ["$1$", "$2$", "$3$"],
+      "answer": 1,
+      "check": {
+        "type": "parityBreak",
+        "expr": "3n + 1"
+      }
+    }
+  ]
+}

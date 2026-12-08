@@ -1,0 +1,130 @@
+/* « L’atelier des conversions » (ConvertAtelier.jsx) on the lab's kit: pale decor, colour only on what he reads — the
+   bar and the faces blue, the slice of the shorter duration and the small piece in brass, the result in gold. Nothing
+   under 12 px, nothing scrolls. */
+.ca-bars {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: block;
+}
+.ca-bar {
+  fill: var(--lk-cell);
+  stroke: var(--lk-x);
+  stroke-width: 2.5;
+}
+.ca-time {
+  fill: var(--lk-tint);
+  stroke: var(--lk-soft);
+  stroke-width: 1.5;
+}
+.ca-bar.is-slice,
+.ca-time.is-slice {
+  fill: #fff1cc;
+  stroke: var(--lk-brass);
+}
+.ca-total {
+  font-size: 17px;
+  font-weight: 800;
+  fill: var(--lk-ink);
+}
+.ca-long,
+.ca-times {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--lk-soft);
+}
+.ca-rule {
+  fill: none;
+  stroke: var(--lk-brass);
+  stroke-width: 2;
+}
+.ca-one {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--lk-brass);
+}
+.ca-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.ca-shape {
+  height: 100%;
+  max-height: 250px;
+  width: auto;
+  display: block;
+}
+.ca-face {
+  fill: var(--lk-cell);
+  stroke: var(--lk-x);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.ca-face.is-top {
+  fill: #eef4ff;
+}
+.ca-face.is-side {
+  fill: #dfe9fb;
+}
+.ca-grid {
+  fill: none;
+  stroke: var(--lk-x);
+  stroke-width: 0.8;
+  opacity: 0.55;
+}
+.ca-grid.is-many {
+  stroke-width: 0.5;
+  stroke-dasharray: 2 2;
+}
+.ca-piece {
+  fill: #ffd87a;
+  stroke: var(--lk-brass);
+  stroke-width: 1.5;
+}
+.ca-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.ca-rows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.ca-rows.is-column {
+  flex-direction: column;
+  align-items: stretch;
+}
+.ca-row {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lk-line);
+  background: var(--lk-tint);
+  font-size: 15px;
+}
+.ca-row small {
+  font-size: 12px;
+  color: var(--lk-soft);
+}
+.ca-row.is-kept {
+  background: #fff7e3;
+  border-color: var(--lk-gold);
+}
+.ca-life p {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.ca-words {
+  margin: 0;
+  font-size: 14px;
+  color: var(--lk-soft);
+  text-align: center;
+}

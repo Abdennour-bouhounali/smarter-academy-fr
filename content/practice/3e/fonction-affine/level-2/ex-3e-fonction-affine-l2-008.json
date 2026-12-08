@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-affine-l2-008",
+  "lessonCode": "fonction-affine",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le coefficient directeur et son signe",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction affine",
+      "coefficient directeur",
+      "ordonnée à l’origine"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction affine $k$ est définie par $k(x) = 26 - 4x$. On trace sa droite dans un repère."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est son coefficient directeur ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient directeur est le nombre qui multiplie $x$, avec son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris l’expression dans l’ordre $ax + b$ : $-4x + 26$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k(x) = -4x + 26$ : le coefficient directeur est $-4$. Il est négatif : la droite descend.",
+        "incorrect": "Le coefficient directeur est celui qui multiplie $x$ : garde son signe."
+      },
+      "solution": {
+        "lines": [
+          "$k(x) = 26 - 4x = -4x + 26$",
+          "$a = -4$ : la droite descend."
+        ],
+        "result": "−4"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est son ordonnée à l’origine ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "26",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée à l’origine est l’image de 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $k(0)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k(0) = 26$ : la droite coupe l’axe des ordonnées au-dessus de l’origine, au point $(0\\,;26)$.",
+        "incorrect": "L’ordonnée à l’origine est le nombre qui ne multiplie pas $x$."
+      },
+      "solution": {
+        "lines": [
+          "$k(0) = 26 - 4 \\times 0 = 26$"
+        ],
+        "result": "26"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-equation-produit-nul-l4-009",
+  "lessonCode": "equation-produit-nul",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une différence de deux carrés",
+    "estimatedMinutes": 8,
+    "tags": [
+      "factoriser",
+      "identité",
+      "équation produit nul"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre $x^2 − 144 = 0$, puis $16x^2 − 400 = 0$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$x^2 − 144 = (x + k)(x − k)$, avec $k$ positif. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "144 est le carré d’un nombre entier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris l’expression comme $x^2 − k^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^2 − 144 = (x + 12)(x − 12)$.",
+        "incorrect": "Cherche le nombre dont le carré est 144."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 − 144 = x^2 − 12^2 = (x + 12)(x − 12)$."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution NÉGATIVE de $x^2 − 144 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-12",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un produit vaut 0 exactement quand l’un de ses facteurs vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous le facteur qui porte le signe +."
+        }
+      ],
+      "feedback": {
+        "correct": "Les solutions sont −12 et 12.",
+        "incorrect": "Chaque facteur égal à 0 donne une solution : l’une est négative."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 12)(x − 12) = 0$.",
+          "$x = −12$ ou $x = 12$."
+        ],
+        "result": "−12"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la solution POSITIVE de $16x^2 − 400 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$16x^2$ est le carré de $4x$, et 400 celui de 20."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Factorise en $(4x + 20)(4x − 20)$, puis résous $4x − 20 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x = 20$, donc $x = 5$ ; l’autre solution est −5.",
+        "incorrect": "Le coefficient est au carré lui aussi : factorise avant de résoudre."
+      },
+      "solution": {
+        "lines": [
+          "$16x^2 − 400 = (4x + 20)(4x − 20)$.",
+          "$4x − 20 = 0$ donne $x = 5$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

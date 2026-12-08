@@ -18,6 +18,9 @@ import { scopedStorage } from '../../../utils/storage';
 import { LabSound } from './sound';
 import { getLessonById } from '@smarter-academy/core';
 import { toolsFor, toolById, clampFor } from './registry';
+import { hasBench } from './workbench/tools';
+
+const Workbench = lazy(() => import('./workbench/Workbench'));
 import { QUESTS, observe, luckyPair } from './logic';
 import './lessonLab.css';
 
@@ -218,14 +221,27 @@ function Cabinet({ cabinet, onPick, onClose, play }) {
  * The lesson's own instruments (« Les outils de cette leçon ») are not listed and not reachable — they would name what the student
  * has not discovered yet — and an `initialTool` that is one of them is ignored.
  */
-export default function LessonLab({
-  lessonCode,
-  lessonTitle,
-  onClose,
-  inline = false,
-  initialTool = null,
-  earlierOnly = false,
-}) {
+/**
+ * « Mon labo » of a lesson: THE WORKBENCH when the lesson has tools of the workbench (`workbench/tools.js` — owner,
+ * 2026-12-01: a place to work in, where tools are added over time); otherwise the first lab of instruments, below.
+ */
+export default function LessonLab(props) {
+  // a caller that asks for ONE instrument (`initialTool`) or only earlier ones keeps the first lab
+  if (hasBench(props.lessonCode) && !props.earlierOnly && !props.initialTool)
+    return (
+      <Suspense fallback={null}>
+        <Workbench
+          lessonCode={props.lessonCode}
+          lessonTitle={props.lessonTitle}
+          onClose={props.onClose}
+          inline={props.inline}
+        />
+      </Suspense>
+    );
+  return <ClassicLab {...props} />;
+}
+
+function ClassicLab({ lessonCode, lessonTitle, onClose, inline = false, initialTool = null, earlierOnly = false }) {
   const lab = useMemo(() => toolsFor(lessonCode, { earlierOnly }), [lessonCode, earlierOnly]);
   const saved = useRef(load()).current;
   const [nums, setNums] = useState({ a: saved.a ?? 42, b: saved.b ?? 5 });

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-histogramme-l2-008",
+  "lessonCode": "histogramme",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Ranger des valeurs en classes",
+    "estimatedMinutes": 4,
+    "tags": [
+      "classe",
+      "effectif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les durées, en min, de huit appels : $1$ ; $4$ ; $3$ ; $2$ ; $5$ ; $1$ ; $6$ ; $3$. On les regroupe en classes d’amplitude $2$ à partir de $0$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’effectif de la classe $[0\\,;2[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une valeur est dans cette classe si elle est au moins égale à $0$ et plus petite que $2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours la liste et coche les valeurs de la classe."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs de la classe : $1$ ; $1$. Son effectif est $2$.",
+        "incorrect": "Attention aux bornes : $0$ est dans la classe, $2$ n’y est pas."
+      },
+      "solution": {
+        "lines": [
+          "valeurs : $1$ ; $1$",
+          "effectif : $2$"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’effectif de la classe $[2\\,;4[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une valeur est dans cette classe si elle est au moins égale à $2$ et plus petite que $4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours la liste et coche les valeurs de la classe."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs de la classe : $3$ ; $2$ ; $3$. Son effectif est $3$.",
+        "incorrect": "Attention aux bornes : $2$ est dans la classe, $4$ n’y est pas."
+      },
+      "solution": {
+        "lines": [
+          "valeurs : $3$ ; $2$ ; $3$",
+          "effectif : $3$"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "ex-3e-notion-de-fonction-l4-009",
+  "lessonCode": "notion-de-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fonction de la vie courante",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction",
+      "image",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un club de badminton demande $30$ € d’adhésion, puis $2$ € par tube de volants. On note $b(x)$ le prix payé, en euros, pour $x$ tubes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $b(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "2x+30",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour $x$ tubes, on paie $x$ fois le prix unitaire, puis on ajoute la somme fixe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le prix unitaire : $2$ € ; la somme fixe : $30$ €."
+        }
+      ],
+      "feedback": {
+        "correct": "$b(x) = 2x + 30$.",
+        "incorrect": "Sépare ce qui dépend du nombre de ce qui se paie une seule fois."
+      },
+      "solution": {
+        "lines": [
+          "$b(x) = 2x + 30$"
+        ],
+        "result": "2x + 30"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $b(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$b(5) = 40$ : pour $5$ tubes, on paie $40$ €.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$b(5) = 2 \\times 5 + 30 = 40$",
+          "Pour $5$ tubes, on paie $40$ €."
+        ],
+        "result": "40"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Complète : « … est l’image de $12$ par $b$ ».",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’image de $12$ est le nombre que la fonction associe à $12$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $b(12)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$54$ est l’image de $12$ par $b$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$b(12) = 2 \\times 12 + 30 = 54$",
+          "$54$ est l’image de $12$ par $b$."
+        ],
+        "result": "54"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

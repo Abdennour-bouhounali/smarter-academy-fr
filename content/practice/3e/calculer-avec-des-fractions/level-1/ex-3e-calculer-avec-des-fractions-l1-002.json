@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l1-002",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Ce qui reste",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fraction",
+      "reste"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On a vendu les $\\dfrac{3}{7}$ d’un stock de 21 cahiers."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle fraction du stock reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4/7",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le stock entier vaut $\\dfrac{7}{7}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 3 parts aux 7 parts du tout."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{3}{7} = \\dfrac{4}{7}$.",
+        "incorrect": "Le reste est le tout moins la part vendue."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{7}{7} - \\dfrac{3}{7} = \\dfrac{4}{7}$."
+        ],
+        "result": "4/7"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de cahiers reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Prends la fraction restante du stock."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les $\\dfrac{4}{7}$ de 21."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{4}{7} \\times 21 = 12$ cahiers.",
+        "incorrect": "Multiplie le stock par la fraction qui reste."
+      },
+      "solution": {
+        "lines": [
+          "$21 \\div 7 = 3$, puis $4 \\times 3 = 12$."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

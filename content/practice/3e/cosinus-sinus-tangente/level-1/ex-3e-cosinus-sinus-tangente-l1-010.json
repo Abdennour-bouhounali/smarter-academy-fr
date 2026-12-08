@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l1-010",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Écrire les quotients",
+    "estimatedMinutes": 4,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $MNO$ est rectangle en $O$, avec $MO = 20$ cm, $NO = 21$ cm et $MN = 29$ cm. On regarde l’angle $\\widehat{OMN}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $\\sin \\widehat{OMN}$ sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21/29",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le sinus d’un angle aigu divise le côté opposé par l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{OMN}$ : le côté opposé est $[NO]$, l’hypoténuse est $[MN]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin \\widehat{OMN} = \\dfrac{NO}{MN} = \\dfrac{21}{29}$.",
+        "incorrect": "Nomme d’abord les trois côtés pour cet angle, puis choisis les deux que ce quotient compare."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin \\widehat{OMN} = \\dfrac{NO}{MN}$",
+          "$\\sin \\widehat{OMN} = \\dfrac{21}{29}$"
+        ],
+        "result": "$\\dfrac{21}{29}$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Écris $\\cos \\widehat{OMN}$ sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20/29",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le cosinus d’un angle aigu divise le côté adjacent par l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{OMN}$ : le côté adjacent est $[MO]$, l’hypoténuse est $[MN]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos \\widehat{OMN} = \\dfrac{MO}{MN} = \\dfrac{20}{29}$.",
+        "incorrect": "Nomme d’abord les trois côtés pour cet angle, puis choisis les deux que ce quotient compare."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos \\widehat{OMN} = \\dfrac{MO}{MN}$",
+          "$\\cos \\widehat{OMN} = \\dfrac{20}{29}$"
+        ],
+        "result": "$\\dfrac{20}{29}$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

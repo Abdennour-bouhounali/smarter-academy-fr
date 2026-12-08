@@ -1,0 +1,730 @@
+/* « L’atelier du PGCD » (GcdAtelier.jsx), inside the lab's kit (labKit.css, its --lk-* colours). The decor is pale;
+   colour belongs to what he handles: the divisors (green when in both lists, gold for the greatest), the prime balls
+   (one colour per prime), the tiles, the squares, the things shared. Nothing under 12 px; the stage never scrolls.
+   A box that holds a formula styles ITSELF, never `… span` (KaTeX). */
+
+/* —— the formula line —— */
+.ga-formula {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+}
+.ga-formula__aside {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.ga-formula__sep {
+  width: 2px;
+  height: 28px;
+  background: var(--lk-line);
+}
+
+/* —— the stage —— */
+.ga-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ga-stage .lk-tab {
+  padding: 5px 11px;
+}
+.ga-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.ga-try {
+  margin-left: auto;
+  display: grid;
+  justify-items: center;
+  min-width: 132px;
+  padding: 3px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--lk-line);
+  background: var(--lk-tint);
+  line-height: 1.15;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.ga-try small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.ga-try b {
+  font-size: 20px;
+}
+.ga-try.is-fit {
+  border-color: var(--lk-ok);
+  background: #e7f7ee;
+}
+.ga-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ga-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ga-tools .lk-go {
+  min-width: 0;
+}
+.ga-tools--top {
+  align-items: flex-end;
+  flex-wrap: nowrap;
+}
+.ga-soft {
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.ga-badge {
+  margin-left: auto;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 2px dashed #e7a7a5;
+  background: #fff6f5;
+  font-size: 14px;
+  font-weight: 700;
+  color: #a83a37;
+  white-space: nowrap;
+}
+.ga-badge.is-fit {
+  border: 2px solid var(--lk-ok);
+  background: #e7f7ee;
+  color: #1f7d4c;
+}
+@keyframes ga-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* —— view 1: the two lists, by pairs —— */
+.ga-lists {
+  justify-content: space-evenly;
+}
+.ga-list {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.ga-list__n {
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+}
+.ga-list__n small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.ga-list__n b {
+  font-size: 22px;
+  color: var(--lk-x2);
+}
+.ga-dominoes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 86px;
+}
+.ga-dominoes__more {
+  font-size: 24px;
+  color: var(--lk-soft);
+  padding: 0 6px;
+}
+.ga-domino {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 3px 2px;
+  border-radius: 10px;
+  border: 1px solid var(--lk-line);
+  background: var(--lk-tint);
+  animation: ga-pop 0.35s both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.ga-domino__x {
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--lk-soft);
+}
+.ga-domino__x--sq {
+  font-size: 12px;
+  padding: 3px 0;
+}
+.ga-cell {
+  position: relative;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 2px;
+  border-radius: 8px;
+  border: 2px solid #9fb3df;
+  background: #fff;
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.12s;
+}
+.ga-cell:hover {
+  transform: translateY(-1px);
+}
+.ga-cell.is-both {
+  background: #e7f7ee;
+  border-color: var(--lk-ok);
+}
+.ga-cell.is-top {
+  background: #ffe7a6;
+  border-color: var(--lk-brass);
+}
+.ga-cell.is-sel {
+  box-shadow: 0 0 0 3px var(--lk-ink);
+}
+.ga-cell__crown {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 0;
+}
+.ga-shared {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 2px dashed var(--lk-line);
+}
+.ga-shared.is-done {
+  border-style: solid;
+  border-color: var(--lk-ok);
+  background: #f3fbf6;
+}
+.ga-shared__cap {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lk-soft);
+}
+
+/* —— chips of common divisors (lists, side panel) —— */
+.ga-cchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 2px solid var(--lk-ok);
+  background: #fff;
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ga-cchip.is-top {
+  background: #ffe7a6;
+  border-color: var(--lk-brass);
+}
+.ga-cchip.is-sel {
+  box-shadow: 0 0 0 3px var(--lk-ink);
+}
+
+/* —— view 2: the basket of prime factors —— */
+.ga-primes {
+  align-items: center;
+  justify-content: space-between;
+}
+.ga-frow {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  font-size: 18px;
+}
+.ga-frow__n {
+  min-width: 72px;
+  text-align: right;
+  margin-right: 4px;
+}
+.ga-frow__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ga-frow__x {
+  font-style: normal;
+  font-size: 15px;
+  color: var(--lk-soft);
+}
+.ga-ball {
+  --c: #3b6fd4;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  background: radial-gradient(circle at 35% 30%, #fff 0 18%, color-mix(in srgb, var(--c) 22%, #fff) 60%);
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+}
+.ga-ball--p0 {
+  --c: #19a3a8;
+}
+.ga-ball--p2 {
+  --c: #3b6fd4;
+}
+.ga-ball--p3 {
+  --c: #2fae6b;
+}
+.ga-ball--p4 {
+  --c: #7b5bd6;
+}
+.ga-ball--p5 {
+  --c: #e0763a;
+}
+.ga-ball--p6 {
+  --c: #e0524f;
+}
+.ga-ball--p1 {
+  --c: #8d6a22;
+}
+.ga-ball.is-shared {
+  box-shadow: 0 0 0 3px #f2b84b;
+}
+button.ga-ball {
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+button.ga-ball:hover {
+  transform: translateY(-2px);
+}
+.ga-ball.is-taken {
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, #f2b84b 62%);
+  border-color: var(--lk-brass);
+  box-shadow: 0 0 0 3px var(--lk-ink);
+}
+.ga-drop {
+  animation: ga-fall 0.6s both;
+  animation-delay: calc(var(--i, 0) * 140ms + 120ms);
+}
+@keyframes ga-fall {
+  from {
+    opacity: 0;
+    transform: translateY(-150px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+  to {
+    transform: none;
+  }
+}
+.ga-venn {
+  position: relative;
+  width: 350px;
+  height: 254px;
+  flex: none;
+}
+.ga-venn__c {
+  position: absolute;
+  top: 0;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 2px solid;
+}
+.ga-venn__c--a {
+  left: 0;
+  border-color: #9fb3df;
+  background: #3b6fd40d;
+}
+.ga-venn__c--b {
+  left: 120px;
+  border-color: #e7b98f;
+  background: #e0763a0d;
+}
+.ga-zone {
+  position: absolute;
+  top: 40px;
+  height: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 4px;
+}
+.ga-zone--a {
+  left: 20px;
+  width: 92px;
+}
+.ga-zone--both {
+  left: 124px;
+  width: 102px;
+  border-radius: 40px;
+  background: #fff5d6;
+  box-shadow: inset 0 0 0 2px #f2b84b;
+}
+.ga-zone--b {
+  left: 238px;
+  width: 92px;
+}
+.ga-venn__cap {
+  position: absolute;
+  top: 234px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.ga-venn__cap--a {
+  left: 66px;
+}
+.ga-venn__cap--both {
+  left: 175px;
+  color: var(--lk-brass);
+}
+.ga-venn__cap--b {
+  left: 284px;
+}
+.ga-readout {
+  font-size: 15px;
+  font-weight: 700;
+  margin-right: auto;
+}
+.ga-primes .ga-tools {
+  align-self: stretch;
+}
+
+/* —— view 3: the rectangle paved with square tiles —— */
+.ga-room {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    '. w'
+    'h pic';
+  align-content: center;
+  justify-content: center;
+  gap: 4px 8px;
+}
+.ga-room__w {
+  grid-area: w;
+  justify-self: center;
+  font-size: 16px;
+}
+.ga-room__h {
+  grid-area: h;
+  align-self: center;
+  font-size: 16px;
+}
+.ga-room__svg {
+  grid-area: pic;
+  display: block;
+  overflow: hidden;
+}
+.ga-floor {
+  fill: #f6f8fd;
+}
+.ga-wall {
+  fill: none;
+  stroke: var(--lk-soft);
+  stroke-width: 2.5;
+}
+.ga-tile {
+  fill: #cfe0ff;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.ga-tile__shine {
+  fill: #fff;
+  opacity: 0.6;
+}
+.ga-covered {
+  animation: ga-sweep 0.5s both;
+}
+.ga-covered.is-solid {
+  fill: #cfe0ff;
+}
+@keyframes ga-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.ga-gap {
+  fill: #fff0ef;
+}
+.ga-gap__line {
+  stroke: #e0524f;
+  stroke-width: 2.5;
+  opacity: 0.55;
+}
+.ga-ghost {
+  fill: #3b6fd41f;
+  stroke: var(--lk-x);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.ga-handle {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.ga-handle__halo {
+  fill: #f2b84b55;
+}
+.ga-handle__dot {
+  fill: #f2b84b;
+  stroke: var(--lk-brass);
+  stroke-width: 2.5;
+}
+.ga-handle:focus-visible .ga-handle__halo {
+  fill: #16203d33;
+}
+.ga-tiles__note {
+  margin: 0;
+  text-align: center;
+}
+
+/* —— view 4: the biggest squares, in turn —— */
+.ga-cut__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.ga-cut__pic {
+  position: relative;
+  flex: none;
+}
+.ga-cut__pic svg {
+  display: block;
+}
+.ga-sq {
+  fill: var(--c);
+  fill-opacity: 0.3;
+  stroke: var(--c);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ga-pop 0.4s both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.ga-cut__lab {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.ga-cut__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  min-width: 170px;
+  max-height: 100%;
+  overflow: hidden;
+}
+.ga-cut__lines li {
+  padding: 2px 8px;
+  border-left: 5px solid var(--lk-line);
+  border-radius: 4px;
+  font-size: 15px;
+  color: var(--lk-soft);
+}
+.ga-cut__lines li.is-on {
+  border-left-color: var(--c);
+  background: var(--lk-tint);
+  color: var(--lk-ink);
+  animation: ga-pop 0.3s both;
+}
+
+/* —— view 5: the sharing bench —— */
+.ga-lots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 80px;
+  gap: 8px;
+}
+.ga-lot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 12px;
+  border: 2px solid #c9d3ea;
+  background: #fff;
+  box-shadow: 0 3px 0 #dfe6f7;
+  animation: ga-pop 0.35s both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+.ga-lot--more {
+  padding: 4px 8px;
+  text-align: center;
+  font-size: 13px;
+  border-style: dashed;
+  box-shadow: none;
+  color: var(--lk-soft);
+}
+.ga-lot__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  min-height: 12px;
+  font-size: 14px;
+}
+.ga-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 -2px 0 #0002;
+}
+.ga-rest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 2px dashed #e7a7a5;
+  background: #fff6f5;
+}
+.ga-rest.is-empty {
+  border-color: var(--lk-ok);
+  background: #f3fbf6;
+}
+.ga-rest__cap {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lk-soft);
+}
+.ga-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+}
+.ga-bar {
+  display: grid;
+  gap: 4px;
+}
+.ga-bar__cap {
+  font-size: 15px;
+  font-weight: 700;
+}
+.ga-bar__track {
+  display: flex;
+  height: 46px;
+  max-width: 100%;
+}
+.ga-piece {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--c) 30%, #fff);
+  border: 2px solid var(--c);
+  border-left-width: 1px;
+  border-right-width: 1px;
+  box-sizing: border-box;
+  animation: ga-pop 0.3s both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.ga-piece:nth-child(even) {
+  background: color-mix(in srgb, var(--c) 16%, #fff);
+}
+.ga-piece.is-fence {
+  border-left: 4px solid #6b4a12;
+}
+.ga-piece.is-solid {
+  border-width: 2px;
+}
+.ga-piece.is-rest {
+  border: 2px dashed #e0524f;
+  background: repeating-linear-gradient(45deg, #fff0ef 0 5px, #f8c9c7 5px 8px);
+  color: #a83a37;
+}
+
+/* —— the side panel —— */
+.ga-story p,
+.ga-words p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.ga-story__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+.ga-story .lk-go {
+  width: 100%;
+  height: 34px;
+}
+.ga-common__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ga-words {
+  flex: 1;
+  overflow: hidden;
+}

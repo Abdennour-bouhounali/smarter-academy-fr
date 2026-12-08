@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l5-006",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux programmes, un même résultat",
+    "estimatedMinutes": 10,
+    "tags": [
+      "programme de calcul",
+      "équation",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui ajouter 2 ; multiplier le résultat par 7. Programme B : choisir un nombre ; le multiplier par 3 ; soustraire 6."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On choisit $x$. Écris le résultat du programme A, développé et réduit.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "7x+14",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La première opération porte sur $x$ ; son résultat entier est multiplié."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $7(x + 2)$, puis développe."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A donne $7x + 14$.",
+        "incorrect": "Place des parenthèses autour du premier résultat avant de multiplier."
+      },
+      "solution": {
+        "lines": [
+          "$7(x + 2) = 7x + 14$."
+        ],
+        "result": "7x + 14"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quel nombre de départ les deux programmes donnent-ils le même résultat ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme B donne $3x − 6$ : écris que les deux résultats sont égaux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $7x + 14 = 3x − 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = −5$.",
+        "incorrect": "Rassemble les $x$ dans un membre et les nombres dans l’autre."
+      },
+      "solution": {
+        "lines": [
+          "$7x + 14 = 3x − 6$.",
+          "$4x = −20$.",
+          "$x = −5$."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 210
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est ce résultat commun ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-21",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par la solution dans l’un des deux programmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 \\times (−5) − 6$, puis contrôle avec le programme A."
+        }
+      ],
+      "feedback": {
+        "correct": "Les deux programmes donnent −21.",
+        "incorrect": "Fais passer la solution dans chaque programme : les deux résultats doivent être égaux."
+      },
+      "solution": {
+        "lines": [
+          "Programme B : $3 \\times (−5) − 6 = −21$.",
+          "Programme A : $7 \\times (−3) = −21$."
+        ],
+        "result": "−21"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-lineaire-l3-008",
+  "lessonCode": "fonction-lineaire",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "De la droite à la fonction",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction linéaire",
+      "représentation graphique",
+      "coefficient"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Dans un repère, une droite passe par l’origine et par le point $(6\\,;54)$. Elle représente une fonction linéaire $k$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient de $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le point $(6\\,;54)$ dit que $k(6) = 54$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise l’ordonnée $54$ par l’abscisse $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 54 \\div 6 = 9$ : $k(x) = 9x$.",
+        "incorrect": "L’ordonnée est l’image de l’abscisse : divise l’ordonnée par l’abscisse."
+      },
+      "solution": {
+        "lines": [
+          "$k(6) = 54$",
+          "$a = 54 \\div 6 = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’ordonnée du point de cette droite d’abscisse $11$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "99",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule $k(11)$ avec $k(x) = 9x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $11$ par $9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k(11) = 9 \\times 11 = 99$ : le point $(11\\,;99)$.",
+        "incorrect": "Utilise le coefficient que tu viens de trouver."
+      },
+      "solution": {
+        "lines": [
+          "$k(11) = 9 \\times 11 = 99$"
+        ],
+        "result": "99"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

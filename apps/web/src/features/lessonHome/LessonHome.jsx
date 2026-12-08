@@ -22,9 +22,11 @@ import {
 } from 'lucide-react';
 import { getLessonById, getUnitOfLesson } from '@smarter-academy/core';
 import MathLabel from '../../lessons/common/components/MathLabel';
-import { readSave } from '../../lessons/common/gameworld/kit/saveSync';
+import { anySave } from '../../lessons/common/gameworld/kit/saveSync';
 import { toolPath, worldPath } from '../../lessons/lessonEntry';
 import { hasPackPart } from '../../lessons/lessonPack';
+import { lessonPackFlags } from '../../lessons/registry';
+import { lessonHasTraining } from '../../lessons/common/gameworld/worldKinds';
 import { useCatalogueHref } from '../../components/student/catalogueLink';
 import { hasRevision, revisionPath } from '../classSession/boardLessons';
 import { summaryLessons, unitSummaryPath } from '../revision/unitSummary';
@@ -62,7 +64,7 @@ export default function LessonHome({
   masteryStatusById = {},
 }) {
   const catalogueHref = useCatalogueHref();
-  const started = Boolean(readSave(config.id)) || completedModules.length > 0;
+  const started = anySave(config.id) || completedModules.length > 0;
   const steps = config.modules?.length ?? 0;
   const points = getLessonById(config.id)?.learningPoints ?? [];
   const mastered = points.filter((lp) => masteryStatusById[lp.id] === 'mastered').length;
@@ -70,10 +72,13 @@ export default function LessonHome({
   const chapterTo = config.unit
     ? `/courses/${config.level}/${config.grade}/${config.chapter}/units/${config.unit}`
     : catalogueHref({ level: config.level, grade: config.grade, chapter: config.chapter });
+  // the doors of the kit's tools open only where the lesson has their content: a training space (`pack.training` on a
+  // flat world), knowledge sheets (`pack.knowledge`)
+  const training = lessonHasTraining(lessonPackFlags(config.id));
   const doors = [
     // three doors of the WORLD are here too (owner, 2026-11-26: « they will exist in both »): from here each one opens
     // WITH NO WORLD loaded (`?outil=…`); all three are open to a student who never played
-    {
+    training && {
       id: 'entrainement',
       to: toolPath(basePath, 'entrainement'),
       Icon: FileText,

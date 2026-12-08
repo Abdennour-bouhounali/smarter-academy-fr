@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-histogramme-l2-006",
+  "lessonCode": "histogramme",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Ranger des valeurs en classes",
+    "estimatedMinutes": 4,
+    "tags": [
+      "classe",
+      "effectif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les tailles, en cm, de huit plants : $8$ ; $21$ ; $14$ ; $20$ ; $5$ ; $17$ ; $29$ ; $10$. On les regroupe en classes d’amplitude $10$ à partir de $0$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’effectif de la classe $[0\\,;10[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une valeur est dans cette classe si elle est au moins égale à $0$ et plus petite que $10$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours la liste et coche les valeurs de la classe."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs de la classe : $8$ ; $5$. Son effectif est $2$.",
+        "incorrect": "Attention aux bornes : $0$ est dans la classe, $10$ n’y est pas."
+      },
+      "solution": {
+        "lines": [
+          "valeurs : $8$ ; $5$",
+          "effectif : $2$"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’effectif de la classe $[10\\,;20[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une valeur est dans cette classe si elle est au moins égale à $10$ et plus petite que $20$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours la liste et coche les valeurs de la classe."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs de la classe : $14$ ; $17$ ; $10$. Son effectif est $3$.",
+        "incorrect": "Attention aux bornes : $10$ est dans la classe, $20$ n’y est pas."
+      },
+      "solution": {
+        "lines": [
+          "valeurs : $14$ ; $17$ ; $10$",
+          "effectif : $3$"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

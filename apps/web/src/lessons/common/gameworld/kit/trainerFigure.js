@@ -61,8 +61,8 @@ export function trainerFigure(fig) {
  * order with its formula) — never over the order, its fact, the hearts, the buoys in mid-river or the two arrows at the
  * bottom corners (1366 × 768; gateRun.css › .gr-figure). RUN_FIGURE.room is the DRAWING's room in px (the panel adds `pad`
  * on each side: at most 306 × 360). A GeoFigure's longer side is 368 units and a length is written at 13: at its 12 px
- * floor a figure is 340 px along its longer side, so the room is a PORTRAIT one (a figure wider than high is turned,
- * `nilePyramids/figure.js › buoyFigure`). Drawn at the room's width, or narrower when it would stand taller than the
+ * floor a figure is 340 px along its longer side, so the room is a PORTRAIT one (a figure wider than high is to be
+ * turned). Drawn at the room's width, or narrower when it would stand taller than the
  * room, never under its floor (`sheetFigure.js › k`, as the trainer). `fits`: its floor stands in the room — the lessons'
  * `run.test.js` assert it for every figure they give. → { k, width, height, label, fits }, or null (no plane figure).
  */

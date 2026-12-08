@@ -1,0 +1,159 @@
+{
+  "id": "ex-3e-lire-une-fonction-l4-002",
+  "lessonCode": "lire-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire et interpréter dans la situation",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction",
+      "lecture",
+      "interprétation",
+      "unités"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le tableau donne la température $t(x)$, en °C, d’un gâteau, $x$ minutes après sa sortie du four. $\\begin{array}{|c|c|c|c|c|c|c|}\\hline x & 0 & 5 & 10 & 15 & 20 & 25 \\\\ \\hline t(x) & 180 & 120 & 80 & 55 & 40 & 30 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la température du gâteau $10$ min après sa sortie ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "80",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’image de $10$ par $t$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $10$ dans la ligne des $x$, puis lis en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$t(10) = 80$ : $80$ °C.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$t(10) = 80$.",
+          "Réponse : $80$ °C."
+        ],
+        "result": "80"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Au bout de combien de minutes le gâteau est-il à $40$ °C ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche un antécédent de $40$ par $t$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $40$ dans la seconde ligne, puis lis au-dessus."
+        }
+      ],
+      "feedback": {
+        "correct": "$t(20) = 40$ : $20$ min.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$t(20) = 40$.",
+          "Réponse : $20$ min."
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "De combien de degrés le gâteau refroidit-il pendant les $5$ premières minutes ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "60",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Traduis la question en deux lectures du tableau."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Lis les deux valeurs utiles, puis calcule leur écart."
+        }
+      ],
+      "feedback": {
+        "correct": "$60$ °C.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "On calcule $t(0) - t(5)$.",
+          "$t(0) - t(5) = 60$ : $60$ °C."
+        ],
+        "result": "60"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

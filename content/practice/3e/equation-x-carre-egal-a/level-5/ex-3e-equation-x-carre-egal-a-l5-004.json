@@ -1,0 +1,189 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l5-004",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un programme à l’envers",
+    "estimatedMinutes": 10,
+    "tags": [
+      "programme de calcul",
+      "équation",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme : choisir un nombre ; l’élever au carré ; multiplier le résultat par 3 ; soustraire 4."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant −2 ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le carré d’un nombre négatif est positif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−2)^2$, multiplie par 3, puis retire 4."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\times 4 − 4 = 8$.",
+        "incorrect": "Commence par le carré : il est positif."
+      },
+      "solution": {
+        "lines": [
+          "$(−2)^2 = 4$.",
+          "$3 \\times 4 − 4 = 8$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On veut obtenir 44. Cela revient à résoudre $x^2 = a$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Avec $x$ au départ, le programme donne $3x^2 − 4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $3x^2 − 4 = 44$ : ajoute 4, puis divise par 3."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x^2 = 48$, donc $x^2 = 16$.",
+        "incorrect": "Remonte le programme : défais la soustraction, puis la multiplication."
+      },
+      "solution": {
+        "lines": [
+          "$3x^2 − 4 = 44$.",
+          "$3x^2 = 48$.",
+          "$x^2 = 16$."
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel nombre NÉGATIF faut-il choisir pour obtenir 44 ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Deux nombres opposés donnent ce résultat."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche les nombres dont le carré est 16."
+        }
+      ],
+      "feedback": {
+        "correct": "4 et −4 donnent tous les deux 44.",
+        "incorrect": "L’équation a deux solutions : on demande la négative."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 = 16$ : $x = 4$ ou $x = −4$."
+        ],
+        "result": "−4"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Combien de nombres donnent le résultat −7 ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Isole $x^2$, puis regarde le signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $3x^2 − 4 = −7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x^2 = −3$, donc $x^2 = −1$ : aucun nombre ne convient.",
+        "incorrect": "Une fois $x^2$ isolé, le membre de droite est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$3x^2 = −7 + 4 = −3$.",
+          "$x^2 = −1$ : un carré n’est jamais négatif."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

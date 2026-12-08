@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l3-002",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Aucune fois, au moins une fois",
+    "estimatedMinutes": 5,
+    "tags": [
+      "événement contraire",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La liste de lecture de Maël contient $3$ titres, dont $1$ de rock. Deux fois de suite, son téléphone en joue un au hasard : le même titre peut revenir. Le tableau à double entrée des issues a $3 \\times 3 = 9$ cases."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité de n’entendre aucun titre de rock ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4/9",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les cases qui conviennent croisent les lignes et les colonnes des autres résultats."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les résultats qui restent à chaque épreuve, multiplie, puis divise par le nombre de cases."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{4}{9}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "cases favorables : $2 \\times 2 = 4$ ; cases en tout : $9$",
+          "$p = \\dfrac{4}{9}$"
+        ],
+        "result": "4/9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité d’entendre au moins un titre de rock ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5/9",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Au moins une fois » est le contraire de « aucune fois »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $\\dfrac{4}{9}$ à $1$, écrit avec le même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{4}{9} = \\dfrac{5}{9}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre de cases du tableau."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{4}{9} = \\dfrac{9}{9} - \\dfrac{4}{9}$",
+          "$p = \\dfrac{5}{9}$"
+        ],
+        "result": "5/9"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

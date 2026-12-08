@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l3-008",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "À partir d’un côté et d’un angle",
+    "estimatedMinutes": 6,
+    "tags": [
+      "tangente",
+      "cosinus",
+      "sinus",
+      "résoudre",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $JKL$ est rectangle en $K$, avec $JK = 4$ cm et $\\widehat{KLJ} = 25^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $KL$, arrondie au dixième de centimètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8.6",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $25^\\circ$, $[KL]$ est le côté adjacent et $[JK]$ est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en bas du quotient, on divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 25^\\circ = \\dfrac{JK}{KL}$, donc $KL = 4 \\div \\tan 25^\\circ \\approx 8{,}6$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 25^\\circ = \\dfrac{JK}{KL}$",
+          "$KL = 4 \\div \\tan 25^\\circ \\approx 8{,}6$ cm"
+        ],
+        "result": "8{,}6 cm"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur $JL$, arrondie au dixième de centimètre. Pars des données de l’énoncé.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9.5",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $25^\\circ$, $[JL]$ est l’hypoténuse et $[JK]$ est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en bas du quotient, on divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 25^\\circ = \\dfrac{JK}{JL}$, donc $JL = 4 \\div \\sin 25^\\circ \\approx 9{,}5$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 25^\\circ = \\dfrac{JK}{JL}$",
+          "$JL = 4 \\div \\sin 25^\\circ \\approx 9{,}5$ cm"
+        ],
+        "result": "9{,}5 cm"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

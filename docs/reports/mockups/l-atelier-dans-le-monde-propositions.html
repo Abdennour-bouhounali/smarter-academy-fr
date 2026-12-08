@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The atelier inside the world — he never leaves the game</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f6fb; color: #16203d; font: 17px/1.6 system-ui, 'Segoe UI', Arial, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 1.45rem; line-height: 1.2; margin: 44px 0 10px; }
+  h3 { font-size: 1.15rem; margin: 0 0 6px; }
+  p, li { max-width: 76ch; }
+  .lead { font-size: 1.1rem; }
+  .why { background: #fff; border-left: 6px solid #d4553b; padding: 14px 18px; margin: 20px 0 8px; max-width: 82ch; border-radius: 0 12px 12px 0; }
+  .laws { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 14px 0; }
+  .laws div { background: #fff; border: 1px solid #dbe2f3; border-radius: 14px; padding: 12px 14px; font-size: 0.95rem; }
+  .laws b { display: block; color: #2a54a8; }
+  figure { margin: 14px 0; background: #fff; border: 1px solid #dbe2f3; border-radius: 14px; padding: 12px; }
+  figure svg { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #e6ebf7; }
+  figcaption { font-size: 0.93rem; color: #52608a; margin-top: 8px; }
+  .prop { background: #fff; border: 1px solid #dbe2f3; border-radius: 16px; padding: 22px; margin: 0 0 26px; }
+  .tag { display: inline-block; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; padding: 5px 12px; border-radius: 99px; background: #3b6fd4; color: #fff; margin-bottom: 8px; }
+  .tag.b { background: #19a3a8; } .tag.c { background: #8d6a22; } .tag.d { background: #7a4cc2; } .tag.e { background: #c2478a; } .tag.r { background: #2fae6b; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  dl { margin: 6px 0 0; } dt { font-weight: 800; margin-top: 10px; } dd { margin: 0; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; }
+  th, td { border: 1px solid #dbe2f3; padding: 9px 11px; text-align: left; vertical-align: top; font-size: 0.94rem; }
+  th { background: #eef3ff; }
+  .ask { background: #fff8e6; border: 1px solid #f2d48a; border-radius: 14px; padding: 16px 20px; }
+  svg text { font-family: system-ui, 'Segoe UI', Arial, sans-serif; }
+  @media (max-width: 900px) { .laws, .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- the pale mall: three floors, pillars, shops -->
+    <symbol id="mall" viewBox="0 0 1366 768">
+      <rect width="1366" height="768" fill="#f4f0e8" />
+      <rect width="1366" height="26" fill="#cfe8f5" />
+      <g fill="#ded6c6"><rect x="270" y="26" width="26" height="680" /><rect x="1070" y="26" width="26" height="680" /></g>
+      <g fill="#6f778c"><rect y="250" width="1366" height="12" /><rect y="450" width="1366" height="12" /><rect y="650" width="1366" height="12" /></g>
+      <g stroke="#bcc4d6" stroke-width="3" fill="#eaf0f5">
+        <rect x="40" y="90" width="200" height="160" rx="8" /><rect x="330" y="90" width="300" height="160" rx="8" /><rect x="700" y="90" width="330" height="160" rx="8" /><rect x="1130" y="90" width="200" height="160" rx="8" />
+        <rect x="40" y="290" width="200" height="160" rx="8" /><rect x="330" y="290" width="300" height="160" rx="8" /><rect x="700" y="290" width="330" height="160" rx="8" /><rect x="1130" y="290" width="200" height="160" rx="8" />
+        <rect x="40" y="490" width="200" height="160" rx="8" /><rect x="330" y="490" width="300" height="160" rx="8" /><rect x="700" y="490" width="330" height="160" rx="8" /><rect x="1130" y="490" width="200" height="160" rx="8" />
+      </g>
+      <g opacity="0.75">
+        <rect x="40" y="90" width="200" height="26" rx="8" fill="#eadcc0" /><rect x="330" y="90" width="300" height="26" rx="8" fill="#cbc3e8" /><rect x="700" y="90" width="330" height="26" rx="8" fill="#b4c8e8" /><rect x="1130" y="90" width="200" height="26" rx="8" fill="#b0dccb" />
+        <rect x="40" y="290" width="200" height="26" rx="8" fill="#b4c8e8" /><rect x="330" y="290" width="300" height="26" rx="8" fill="#b0dccb" /><rect x="700" y="290" width="330" height="26" rx="8" fill="#e8c4c4" /><rect x="1130" y="290" width="200" height="26" rx="8" fill="#eadcc0" />
+        <rect x="40" y="490" width="200" height="26" rx="8" fill="#cbc3e8" /><rect x="330" y="490" width="300" height="26" rx="8" fill="#e8c4c4" /><rect x="700" y="490" width="330" height="26" rx="8" fill="#eadcc0" /><rect x="1130" y="490" width="200" height="26" rx="8" fill="#b4c8e8" />
+      </g>
+      <rect y="662" width="1366" height="106" fill="#bfb6a4" />
+      <g stroke="#d2cabb" stroke-width="3"><path d="M0 700H1366M150 662v106M420 662v106M690 662v106M960 662v106M1230 662v106" /></g>
+    </symbol>
+    <!-- Zéro on his scooter, about 110 × 130, feet at (55,130) -->
+    <symbol id="zero" viewBox="0 0 110 130">
+      <path d="M8 118H92M92 118L100 30h-18" fill="none" stroke="#16203d" stroke-width="7" stroke-linecap="round" />
+      <circle cx="16" cy="120" r="10" fill="#19a3a8" stroke="#16203d" stroke-width="4" /><circle cx="92" cy="120" r="10" fill="#19a3a8" stroke="#16203d" stroke-width="4" />
+      <circle cx="48" cy="72" r="24" fill="#fff" stroke="#16203d" stroke-width="5" />
+      <rect x="32" y="62" width="32" height="22" rx="6" fill="#0e2233" />
+      <rect x="24" y="14" width="48" height="34" rx="14" fill="#fff" stroke="#16203d" stroke-width="5" />
+      <rect x="31" y="22" width="34" height="18" rx="8" fill="#0e2233" /><circle cx="41" cy="31" r="4.5" fill="#4fe3f0" /><circle cx="55" cy="31" r="4.5" fill="#4fe3f0" />
+      <path d="M48 14V6" stroke="#16203d" stroke-width="3" /><circle cx="48" cy="5" r="4" fill="#f2b547" />
+    </symbol>
+    <!-- a customer -->
+    <symbol id="kid" viewBox="0 0 60 130">
+      <circle cx="30" cy="22" r="18" fill="#f1cfae" stroke="#16203d" stroke-width="3" />
+      <path d="M12 20c2-18 34-18 36 0c-10-8-26-8-36 0z" fill="#3a2a22" />
+      <rect x="10" y="44" width="40" height="52" rx="14" stroke="#16203d" stroke-width="3" />
+      <path d="M20 96v30M40 96v30" stroke="#16203d" stroke-width="7" stroke-linecap="round" />
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+<h1>The atelier inside the world — he never leaves the game</h1>
+<p><em>2026-12-03, after you played the prototype. Nothing here is coded. The lesson is still <code>notion-de-fonction</code> only. Version 2 is first; version 1 follows.</em></p>
+
+<!-- ═════════════ VERSION 2 ═════════════ -->
+<div class="why" style="border-left-color:#2fae6b">
+<strong>Version 2 — after your answer: « analyse the lab tools then think deeper, none of the ideas I find wow ».</strong>
+You are right, and I now see why. My five ideas (kept below) all did the same thing: they <b>redecorated the stop</b>. The loop stayed « ride → stop → answer what Zéro asks ». A shop instead of a panel is still a stop where he answers. The wow of the lab is not its look, so moving its look into the mall could not carry it.
+</div>
+
+<h2>What a lab tool really is</h2>
+<div class="cols">
+  <figure><img src="l-atelier-dans-le-monde/atelier-rendez-vous.png" alt="L’atelier des rendez-vous" style="width:100%;border-radius:8px;border:1px solid #e6ebf7" /><figcaption><b>« L’atelier des rendez-vous ».</b> Two rhythms (12 and 18). He changes one number: the jumps, the meeting points, the formula on top and the sentence on the right all change together. « Lancer » makes time run and the two jumpers really meet at 36.</figcaption></figure>
+  <figure><img src="l-atelier-dans-le-monde/prototype-mission.png" alt="The prototype you played" style="width:100%;border-radius:8px;border:1px solid #e6ebf7" /><figcaption><b>The prototype you played.</b> The same machine, but now Zéro asks, he answers, the band says what came out. The real-life scene is a small strip at the bottom. I took a toy and turned it into a form.</figcaption></figure>
+</div>
+<p>Looked at as a game designer, every one of the nineteen ateliers is made of the same five things:</p>
+<div class="laws">
+  <div><b>1 · One living model</b>A small simulation of one idea (two rhythms, a machine, a rectangle). Not a picture: something that runs.</div>
+  <div><b>2 · Handles</b>He changes the numbers with his hand, continuously. There is nothing to « answer ».</div>
+  <div><b>3 · Everything answers at once</b>Four to six views move together under his finger. THIS is the wow: « I touch one thing and the whole screen obeys ».</div>
+  <div><b>4 · Time</b>« Lancer » plays what his numbers do. He watches a consequence, he is not told a verdict.</div>
+  <div><b>5 · Eight real situations</b>Bus lines, lighthouses, a running track, hot-dogs: the same model in eight costumes.</div>
+</div>
+<p><b>So an atelier is a TOY</b> (in the game designers' sense: a thing that reacts, with no winning and no losing). The lesson game is a <b>quiz with a road</b>. You prefer the toy, and each time I tried to join them I put the toy inside the quiz. The deep answer is the other way round:</p>
+<div class="why" style="border-left-color:#3b6fd4">
+<strong>Do not put the tool in the game. Make the game OUT OF the tool.</strong><br />
+A toy becomes a game the day it gets three things it does not have: <b>a goal</b> (someone in the world needs something), <b>a hero</b> (Zéro is in the simulation, not beside it), and <b>a cost</b> (a launch is precious, so thinking beats trying). Nothing else. No question, no card, no « Valider », no stop. And the atelier already holds its own levels: <b>its eight real situations are eight places of the road</b>.
+</div>
+
+<h2>The new form: « Régler, annoncer, lancer »</h2>
+<p>One loop for a whole lesson, the atelier's own, made into play:</p>
+<div class="laws" style="grid-template-columns:repeat(4,1fr)">
+  <div><b>Régler</b>He sets the world with his hand, on the world's own objects (the bus stop, the arch of the machine, the corner of the garden). Everything re-flows live, as in the lab.</div>
+  <div><b>Annoncer</b>He plants his prediction IN the world: a flag where the buses will meet, a price on the till. It is a thing, not an answer.</div>
+  <div><b>Lancer</b>Time runs. The whole scene plays what HIS numbers do, with people in it.</div>
+  <div><b>Regarder</b>The world shows the gap between his flag and what happened. Never « faux », never the right answer given: he sees, sets again, launches again.</div>
+</div>
+<p><b>Where the learning is forced, without a question:</b> launches are few (Zéro's battery), and some levels cannot be won by trying — the numbers are too big, or the world launches only once (« le bus ne part qu’une fois »). Then the only way is to compute before launching. That moment IS the lesson's skill, and a key is won there: a first-launch success on a level he could not have guessed.</p>
+
+<!-- ───────────── A ───────────── -->
+<div class="prop" style="border-color:#2fae6b">
+  <span class="tag r">THE FORM</span>
+  <h3>A · « Le monde réglable » — the scene is the atelier's simulation, life-size, with Zéro and people in it</h3>
+  <figure>
+    <svg viewBox="0 0 1366 768" role="img" aria-label="The adjustable world: the function lesson as a scene to set and launch">
+      <use href="#mall" />
+      <rect width="1366" height="650" fill="#f4f0e8" opacity="0.55" />
+      <!-- the shop sign and its price tag (formula line on top) -->
+      <g transform="translate(463 34)"><rect width="440" height="64" rx="16" fill="#fff" stroke="#16203d" stroke-width="5" /><text x="220" y="42" text-anchor="middle" font-size="26" font-weight="800">CHEZ LÉA · g(3) = 4 × 3 + 3 = ?</text></g>
+      <!-- the lane -->
+      <rect x="0" y="560" width="1366" height="90" fill="#e9e2d2" />
+      <path d="M0 560H1366" stroke="#16203d" stroke-width="4" />
+      <!-- queue -->
+      <use href="#kid" x="40" y="430" width="60" height="130" fill="#9fc8ff" /><use href="#kid" x="120" y="430" width="60" height="130" fill="#ff9fb0" /><use href="#kid" x="200" y="430" width="60" height="130" fill="#ffd27a" />
+      <g font-size="22" font-weight="800" text-anchor="middle"><g transform="translate(46 380)"><rect width="48" height="40" rx="10" fill="#fff" stroke="#16203d" stroke-width="3" /><text x="24" y="28">5</text></g><g transform="translate(126 380)"><rect width="48" height="40" rx="10" fill="#fff" stroke="#16203d" stroke-width="3" /><text x="24" y="28">2</text></g><g transform="translate(206 380)"><rect width="48" height="40" rx="10" fill="#fff8d6" stroke="#16203d" stroke-width="4" /><text x="24" y="28">3</text></g></g>
+      <text x="150" y="360" text-anchor="middle" font-size="17" font-weight="800" fill="#52608a">ils portent leur nombre de menus</text>
+      <!-- arches -->
+      <g stroke="#16203d" stroke-width="6">
+        <path d="M420 560V330q0-50 70-50t70 50V560" fill="none" /><rect x="430" y="250" width="120" height="64" rx="16" fill="#8ec5ff" />
+        <path d="M700 560V330q0-50 70-50t70 50V560" fill="none" /><rect x="710" y="250" width="120" height="64" rx="16" fill="#ffc98e" />
+      </g>
+      <text x="490" y="295" text-anchor="middle" font-size="38" font-weight="800">× 4</text><text x="770" y="295" text-anchor="middle" font-size="38" font-weight="800">+ 3</text>
+      <g fill="#16203d" font-size="15" font-weight="800" text-anchor="middle"><text x="490" y="236">⠿ il peut les déplacer</text></g>
+      <!-- the till with his announced price -->
+      <g transform="translate(980 380)">
+        <rect width="190" height="180" rx="16" fill="#fff" stroke="#16203d" stroke-width="6" />
+        <text x="95" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#52608a">TA CAISSE</text>
+        <rect x="24" y="52" width="142" height="70" rx="12" fill="#0e2233" /><text x="95" y="102" text-anchor="middle" font-size="42" font-weight="800" fill="#ffd27a">15 €</text>
+        <g font-size="24" font-weight="800" text-anchor="middle"><g transform="translate(34 132)"><rect width="52" height="36" rx="10" fill="#eef3ff" stroke="#16203d" stroke-width="3" /><text x="26" y="26">−</text></g><g transform="translate(104 132)"><rect width="52" height="36" rx="10" fill="#eef3ff" stroke="#16203d" stroke-width="3" /><text x="26" y="26">+</text></g></g>
+      </g>
+      <!-- Zéro and the lever -->
+      <use href="#zero" x="1200" y="430" width="110" height="130" />
+      <g transform="translate(1130 250)"><rect width="200" height="70" rx="20" fill="#f2b547" stroke="#16203d" stroke-width="5" /><text x="100" y="46" text-anchor="middle" font-size="30" font-weight="800">Lancer ▸</text></g>
+      <g transform="translate(1150 336)" font-size="17" font-weight="800"><text>🔋🔋🔋 trois lancers</text></g>
+      <!-- the instruments he has earned -->
+      <g transform="translate(40 110)"><rect width="200" height="150" rx="10" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="100" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#52608a">LE ROULEAU DE TICKETS</text><g font-size="20" font-weight="700"><text x="24" y="66">5 menus</text><text x="176" y="66" text-anchor="end">23 €</text><text x="24" y="100">2 menus</text><text x="176" y="100" text-anchor="end">11 €</text><text x="24" y="134" fill="#9aa3ba">3 menus</text><text x="176" y="134" text-anchor="end" fill="#9aa3ba">…</text></g></g>
+    </svg>
+    <figcaption><b>The function lesson, first place of the road.</b> No panel anywhere. The machine is two arches the customers walk through; their badge changes as they pass, with the atelier's animation. He sets HIS till to the price he expects for the next customer, then pulls « Lancer »: the customer walks, 3 becomes 12, then 15, and reaches the till. The receipt roll on the wall is the atelier's table: it fills by itself.</figcaption>
+  </figure>
+  <div class="cols">
+    <dl>
+      <dt>The wow moment</dt><dd>He drags the « × 4 » arch after the « + 3 » arch and, before any launch, every badge in the queue shows a new ghost price above the till. The whole mall obeys his hand, as the lab does.</dd>
+      <dt>The road</dt><dd>The atelier's wall of situations becomes the places he rides through: Léa's menus, the bowling, the car park, the taxi… Each place is the same form with another model setting and another goal.</dd>
+    </dl>
+    <dl>
+      <dt>What the keys become</dt><dd>« L’image » : serve a customer right on the first launch. « La notation » : the shop's board must be written, he launches to fill it. « Les mots » : a customer comes back with a ticket (place D below).</dd>
+      <dt>What is reused</dt><dd>Each atelier's logic file, its pictures, its eight situations and its sounds. What is new is one scene frame (set / announce / launch / watch) and the goals.</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ───────────── B ───────────── -->
+<div class="prop">
+  <span class="tag b">ITS FEEDBACK</span>
+  <h3>B · « Le fantôme » — his prediction is a ghost that plays beside what really happens</h3>
+  <figure>
+    <svg viewBox="0 0 1366 768" role="img" aria-label="The ghost: his announcement is a flag in the world, the buses meet further">
+      <rect width="1366" height="768" fill="#eef4f1" />
+      <rect y="0" width="1366" height="300" fill="#dcebf5" />
+      <g fill="#cfd9d2"><rect x="60" y="150" width="120" height="150" /><rect x="220" y="100" width="90" height="200" /><rect x="520" y="130" width="150" height="170" /><rect x="900" y="90" width="110" height="210" /><rect x="1150" y="140" width="140" height="160" /></g>
+      <!-- two roads -->
+      <rect y="330" width="1366" height="90" fill="#c9d3ea" /><rect y="520" width="1366" height="90" fill="#f0d5c2" />
+      <g stroke="#fff" stroke-width="4" stroke-dasharray="26 22"><path d="M0 375H1366M0 565H1366" /></g>
+      <!-- number line -->
+      <g font-size="20" font-weight="800" fill="#52608a" text-anchor="middle"><text x="80" y="680">8 h 00</text><text x="440" y="680">8 h 12</text><text x="620" y="680">8 h 18</text><text x="800" y="680">8 h 24</text><text x="980" y="680">8 h 30</text><text x="1160" y="680">8 h 36</text></g>
+      <path d="M80 650H1300" stroke="#16203d" stroke-width="4" />
+      <!-- stops: every 12 on blue, every 18 on orange -->
+      <g fill="#3b6fd4"><circle cx="80" cy="330" r="12" /><circle cx="440" cy="330" r="12" /><circle cx="800" cy="330" r="12" /><circle cx="1160" cy="330" r="12" /></g>
+      <g fill="#d4783b"><circle cx="80" cy="610" r="12" /><circle cx="620" cy="610" r="12" /><circle cx="1160" cy="610" r="12" /></g>
+      <!-- his flag at 8 h 24, the ghost buses there are not together -->
+      <path d="M800 300V650" stroke="#7a4cc2" stroke-width="5" stroke-dasharray="10 8" />
+      <g transform="translate(800 250)"><path d="M0 0V60" stroke="#16203d" stroke-width="5" /><path d="M0 0h170l-22 22 22 22H0z" fill="#cbb6f0" stroke="#16203d" stroke-width="4" /><text x="74" y="29" text-anchor="middle" font-size="18" font-weight="800">mon annonce</text></g>
+      <g opacity="0.45"><rect x="750" y="345" width="100" height="56" rx="12" fill="#3b6fd4" stroke="#16203d" stroke-width="4" /><rect x="880" y="535" width="100" height="56" rx="12" fill="#d4783b" stroke="#16203d" stroke-width="4" /></g>
+      <text x="930" y="520" text-anchor="middle" font-size="16" font-weight="800" fill="#7a4cc2">à 8 h 24, la ligne 2 roule encore</text>
+      <!-- the real meeting at 8 h 36 -->
+      <rect x="1110" y="345" width="100" height="56" rx="12" fill="#3b6fd4" stroke="#16203d" stroke-width="4" /><rect x="1110" y="535" width="100" height="56" rx="12" fill="#d4783b" stroke="#16203d" stroke-width="4" />
+      <path d="M1160 300V650" stroke="#f2b547" stroke-width="6" />
+      <g fill="#f2b547" stroke="#16203d" stroke-width="2"><path d="M1160 440l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z" /></g>
+      <!-- the handles on the world -->
+      <g transform="translate(200 438)"><rect width="340" height="64" rx="18" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="170" y="41" text-anchor="middle" font-size="20" font-weight="800">◂ un bus toutes les 12 min ▸</text></g>
+      <use href="#zero" x="200" y="690" width="64" height="76" />
+    </svg>
+    <figcaption><b>« L’atelier des rendez-vous » as a place of the road.</b> A girl must change bus: where and when do the two lines meet? He plants his flag at 8 h 24 and launches. Time runs across the whole city. At his flag the pale ghost buses are not together; the real ones go on and meet at 8 h 36, under a star. Nobody says a word. He saw.</figcaption>
+  </figure>
+  <p>The ghost replaces every « ton ticket disait 24 € : c’est un autre ticket ». It works in any atelier: a ghost customer at the till, a ghost corner of the garden, a ghost point on the curve. It keeps your rule exactly: a wrong prediction is run, and nothing gives the right one away before the world itself reaches it.</p>
+</div>
+
+<!-- ───────────── C ───────────── -->
+<div class="prop">
+  <span class="tag c">ITS RIDE</span>
+  <h3>C · « Zéro dans la figure » — between two places, the ground he rides on IS the mathematics</h3>
+  <figure>
+    <svg viewBox="0 0 1366 768" role="img" aria-label="Zéro rides on the curve; the level line and the antecedents">
+      <rect width="1366" height="768" fill="#f4f0e8" />
+      <rect width="1366" height="26" fill="#cfe8f5" />
+      <g stroke="#e2dccd" stroke-width="2"><path d="M0 150H1366M0 270H1366M0 390H1366M0 510H1366M0 630H1366" /></g>
+      <g font-size="18" font-weight="800" fill="#9a927f"><text x="16" y="144">4</text><text x="16" y="264">3</text><text x="16" y="384">2</text><text x="16" y="504">1</text><text x="16" y="624">0</text></g>
+      <!-- the track -->
+      <path d="M0 560C150 560 220 200 400 200S600 520 760 520S960 270 1100 270S1260 420 1366 440V768H0z" fill="#e6efe6" />
+      <path d="M0 560C150 560 220 200 400 200S600 520 760 520S960 270 1100 270S1260 420 1366 440" fill="none" stroke="#16203d" stroke-width="7" />
+      <!-- the level line y = 3 and the antecedents -->
+      <path d="M0 270H1366" stroke="#7a4cc2" stroke-width="4" stroke-dasharray="12 10" />
+      <g fill="#ffd27a" stroke="#16203d" stroke-width="4"><circle cx="268" cy="270" r="18" /><circle cx="528" cy="270" r="18" /><circle cx="1100" cy="270" r="18" /></g>
+      <g transform="translate(560 60)"><rect width="520" height="64" rx="18" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="260" y="41" text-anchor="middle" font-size="21" font-weight="800">Ramasse TOUTES les pièces à la hauteur 3</text></g>
+      <!-- Zéro on the slope -->
+      <g transform="rotate(-38 300 300)"><use href="#zero" x="170" y="205" width="110" height="130" /></g>
+      <!-- the dial that reshapes the ground -->
+      <g transform="translate(1150 560)"><circle cx="80" cy="80" r="74" fill="#fff" stroke="#16203d" stroke-width="6" /><path d="M80 80L120 30" stroke="#d4553b" stroke-width="8" stroke-linecap="round" /><text x="80" y="128" text-anchor="middle" font-size="18" font-weight="800">la molette</text></g>
+      <text x="1230" y="545" text-anchor="middle" font-size="17" font-weight="800" fill="#52608a">elle déforme le sol sous lui</text>
+    </svg>
+    <figcaption><b>« Le studio des courbes » as a ride (lesson 2 of the chapter).</b> The floor of the mall is the curve. His height is the image, where he stands is the number. Coins float at height 3: to take them all he must find every place where the ground is at 3 — all the antecedents — and he feels with the scooter that one height can have several. A dial bends the ground live, under his wheels.</figcaption>
+  </figure>
+  <p>The same idea for each atelier: on the number line he IS one of the two jumpers of « rendez-vous »; in the rectangle of « parenthèses » he rides round the garden he has just enlarged and the four areas light as he crosses them. This is the « fun game after a while of studying », and it needs no gate and no question.</p>
+</div>
+
+<!-- ───────────── D ───────────── -->
+<div class="prop">
+  <span class="tag d">ITS BEST LEVEL</span>
+  <h3>D · « La boîte noire » — he chooses the experiments, then proves it with a crowd</h3>
+  <figure>
+    <svg viewBox="0 0 1366 768" role="img" aria-label="The black box: a shuttered machine above, his own machine below, pairs of customers compare tickets">
+      <use href="#mall" />
+      <rect width="1366" height="768" fill="#f4f0e8" opacity="0.6" />
+      <rect x="0" y="300" width="1366" height="70" fill="#e9e2d2" /><rect x="0" y="590" width="1366" height="70" fill="#e9e2d2" />
+      <g font-size="18" font-weight="800" fill="#52608a"><text x="30" y="130">LA MACHINE DU PARKING — en panne d’affichage</text><text x="30" y="420">TA MACHINE</text></g>
+      <!-- the shuttered machine -->
+      <g stroke="#16203d" stroke-width="6"><rect x="470" y="150" width="140" height="150" rx="14" fill="#8b93a8" /><rect x="660" y="150" width="140" height="150" rx="14" fill="#8b93a8" /><path d="M470 190h140M470 230h140M470 270h140M660 190h140M660 230h140M660 270h140" stroke-width="3" /></g>
+      <text x="540" y="140" text-anchor="middle" font-size="26" font-weight="800">?</text><text x="730" y="140" text-anchor="middle" font-size="26" font-weight="800">?</text>
+      <!-- his machine -->
+      <g stroke="#16203d" stroke-width="6"><rect x="470" y="440" width="140" height="150" rx="14" fill="#8ec5ff" /><rect x="660" y="440" width="140" height="150" rx="14" fill="#ffc98e" /></g>
+      <text x="540" y="530" text-anchor="middle" font-size="40" font-weight="800">× 2</text><text x="730" y="530" text-anchor="middle" font-size="40" font-weight="800">+ 1</text>
+      <!-- the probe -->
+      <g transform="translate(40 160)"><rect width="330" height="120" rx="16" fill="#fff" stroke="#16203d" stroke-width="5" /><text x="165" y="36" text-anchor="middle" font-size="17" font-weight="800" fill="#52608a">J’ENVOIE UNE VOITURE POUR…</text><text x="165" y="92" text-anchor="middle" font-size="40" font-weight="800">◂ 4 h ▸</text></g>
+      <!-- pairs at the exit -->
+      <g font-size="24" font-weight="800" text-anchor="middle">
+        <g transform="translate(900 220)"><rect width="90" height="56" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="45" y="38">9 €</text></g>
+        <g transform="translate(900 510)"><rect width="90" height="56" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="45" y="38">9 €</text></g>
+        <g transform="translate(1040 220)"><rect width="90" height="56" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="45" y="38">5 €</text></g>
+        <g transform="translate(1040 510)"><rect width="90" height="56" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="45" y="38">5 €</text></g>
+        <g transform="translate(1180 220)"><rect width="90" height="56" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="45" y="38">15 €</text></g>
+        <g transform="translate(1180 510)"><rect width="90" height="56" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="45" y="38">15 €</text></g>
+      </g>
+      <g stroke="#2fae6b" stroke-width="6" stroke-dasharray="6 8"><path d="M945 280V506M1085 280V506M1225 280V506" /></g>
+      <rect x="880" y="378" width="410" height="42" rx="12" fill="#fff" stroke="#2fae6b" stroke-width="3" /><text x="1085" y="406" text-anchor="middle" font-size="20" font-weight="800" fill="#2fae6b">les mêmes tickets, pour tout le monde</text>
+      <use href="#zero" x="330" y="458" width="110" height="130" />
+    </svg>
+    <figcaption><b>The car park's machine has lost its display.</b> He decides which cars to send (1 h? 4 h? 0 h?) and reads the tickets that come out: he is the one who experiments. When he thinks he knows, he builds his own machine on the lane below, and a whole crowd goes through both at once. If every pair leaves with the same ticket, the shutters lift. If one pair differs, that pair stops and shows its two tickets.</figcaption>
+  </figure>
+  <p>This is « discover, do not be told » at full strength, and it is what a laboratory is for. It also carries the idea of the lesson better than any sentence: the same number in always gives the same ticket out. The reverse level (a customer returns with a ticket: how many hours?) is « Le ticket à l’envers », the chapter's third atelier, played in the same scene with the lane running backwards.</p>
+</div>
+
+<h2>What I recommend now</h2>
+<div class="prop" style="border-color:#2fae6b">
+  <span class="tag r">MY CHOICE</span>
+  <h3>One form for the lesson: A, with B as its feedback, C as its rides and D as its summit</h3>
+  <ol>
+    <li><b>The lesson is five or six places</b> taken from the atelier's situations. In each he sets, announces, launches, watches (A).</li>
+    <li><b>His prediction is always a ghost in the world</b> (B). No verdict text.</li>
+    <li><b>Between two places he rides inside the figure</b> (C), a short arcade stretch.</li>
+    <li><b>The key places are black boxes</b> (D): he experiments, builds, and a crowd proves it.</li>
+    <li><b>The lab keeps its place</b> on the lesson's home as the free version of the same world: no goal, no battery, everything open.</li>
+  </ol>
+  <p><b>What this costs, honestly.</b> It is not a skin on the prototype: it is a new game form, and the mall with stops, gates and cards would be replaced on this lesson. I would build ONE place first (Léa's menus, picture A, with the ghost) so that you can judge the feeling with your hands before the rest exists. The pieces I am finishing today on the gallery (the map, « Recommencer », the game between steps) stay useful for the two other gallery lessons.</p>
+  <p><b>What I do not know.</b> Whether a 3e student computes before launching or just tries three times: the battery and the one-launch levels are my answer, and only play will tell. And the written part of the brevet still needs a place; I would keep it as the last place of the road, on paper, as today.</p>
+</div>
+
+<div class="ask">
+<strong>What I need from you.</strong>
+<ol>
+  <li>Is this the direction — the game made out of the tool, « régler, annoncer, lancer » — or is the wow still missing? If it is missing, tell me which of A, B, C, D comes closest.</li>
+  <li>If yes: may I build one place (picture A, with the ghost of B) on <code>notion-de-fonction</code> for you to play, before anything else?</li>
+</ol>
+</div>
+
+<h2 style="margin-top:70px;color:#52608a">Version 1 — the five ideas you did not find wow (kept for the record)</h2>
+
+<div class="why">
+<strong>Your words.</strong> « I am still not satisfied with the idea of getting the student, each time, outside the game (new window): it gives the feeling of “it is time for study”. Is there a better tradeoff where the student keeps playing in the same environment and the tools go inside the game environment? »
+<br /><br />
+<strong>Why A gives that feeling — four causes, and each one can be removed.</strong>
+<ol>
+  <li><b>The camera cuts.</b> The mall slides away and another place arrives. A cut says « a different activity starts ».</li>
+  <li><b>The look changes language.</b> The world is a place (floors, shops, a scooter). The atelier is an interface (a band, tabs, panels, « Valider »). Interfaces are what school software looks like.</li>
+  <li><b>Zéro leaves.</b> In the world the student IS Zéro. In the atelier he is a mouse pointer. His body is gone, so the play is gone.</li>
+  <li><b>The journey stops.</b> Your own rule: a learning game is a journey, always moving forward. A full-screen tool is a room with no road in it.</li>
+</ol>
+What must NOT be lost is what you liked in the lab: the colours and animation under the hand, and the real-life situations.
+</div>
+
+<h2>Five laws every idea below obeys</h2>
+<div class="laws">
+  <div><b>1 · One camera</b>It may zoom and travel. It never cuts, nothing slides over the world.</div>
+  <div><b>2 · Things, not panels</b>A table is a receipt roll. A graph is balloons or a neon sign. A formula is a price tag. No tabs, no bands.</div>
+  <div><b>3 · Zéro does it</b>He is on screen at every moment and the gesture passes through him: his arm, his chest screen, his scooter.</div>
+  <div><b>4 · Someone asks</b>A question comes from a person of the mall with a need, never from a card.</div>
+  <div><b>5 · The road goes on</b>The mall stays alive around the tool and the next stretch is always in sight.</div>
+</div>
+
+<h2>The ideas</h2>
+
+<!-- ───────────── 1 ───────────── -->
+<div class="prop">
+  <span class="tag">IDEA 1</span>
+  <h3>« La vitrine » — the camera enters the shop, and the shop IS the atelier</h3>
+  <figure>
+    <svg viewBox="0 0 1366 768" role="img" aria-label="Idea 1: the camera zooms into the shop">
+      <use href="#mall" />
+      <rect width="1366" height="768" fill="#f4f0e8" opacity="0.45" />
+      <!-- the open shop, cross-section -->
+      <rect x="250" y="70" width="930" height="592" rx="18" fill="#fffaf0" stroke="#16203d" stroke-width="6" />
+      <rect x="250" y="70" width="930" height="62" rx="18" fill="#cbc3e8" stroke="#16203d" stroke-width="6" />
+      <text x="715" y="113" text-anchor="middle" font-size="30" font-weight="800" fill="#16203d">CHEZ LÉA · menus à emporter</text>
+      <!-- the counter and the machine -->
+      <rect x="250" y="540" width="930" height="122" fill="#e6d3ae" stroke="#16203d" stroke-width="6" />
+      <g stroke="#16203d" stroke-width="5">
+        <rect x="560" y="390" width="150" height="150" rx="16" fill="#8ec5ff" /><rect x="740" y="390" width="150" height="150" rx="16" fill="#ffc98e" />
+        <path d="M470 465h90M710 465h30M890 465h80" stroke-width="10" stroke-linecap="round" />
+      </g>
+      <text x="635" y="482" text-anchor="middle" font-size="46" font-weight="800" fill="#16203d">× 4</text>
+      <text x="815" y="482" text-anchor="middle" font-size="46" font-weight="800" fill="#16203d">+ 3</text>
+      <rect x="400" y="430" width="70" height="70" rx="14" fill="#fff" stroke="#16203d" stroke-width="5" /><text x="435" y="480" text-anchor="middle" font-size="40" font-weight="800">3</text>
+      <rect x="970" y="415" width="110" height="100" rx="8" fill="#fff" stroke="#16203d" stroke-width="5" stroke-dasharray="10 8" /><text x="1025" y="482" text-anchor="middle" font-size="44" font-weight="800" fill="#9aa3ba">?</text>
+      <!-- the receipt roll = the table -->
+      <g transform="translate(290 160)">
+        <rect width="210" height="230" rx="6" fill="#fff" stroke="#16203d" stroke-width="4" />
+        <text x="105" y="30" text-anchor="middle" font-size="17" font-weight="800" fill="#52608a">LES TICKETS</text>
+        <g font-size="22" font-weight="700"><text x="20" y="70">1 menu</text><text x="190" y="70" text-anchor="end">7 €</text><text x="20" y="108">2 menus</text><text x="190" y="108" text-anchor="end">11 €</text><text x="20" y="146" fill="#9aa3ba">3 menus</text><text x="190" y="146" text-anchor="end" fill="#9aa3ba">…</text></g>
+        <path d="M0 230l15-12 15 12 15-12 15 12 15-12 15 12 15-12 15 12 15-12 15 12 15-12 15 12 15-12 15 12" fill="#fff" stroke="#16203d" stroke-width="4" />
+      </g>
+      <!-- the neon = the graph -->
+      <g transform="translate(560 150)">
+        <rect width="270" height="200" rx="14" fill="#1c2340" stroke="#16203d" stroke-width="4" />
+        <path d="M30 170H250M30 170V20" stroke="#6f7cb0" stroke-width="3" />
+        <circle cx="75" cy="135" r="9" fill="#4fe3f0" /><circle cx="120" cy="108" r="9" fill="#4fe3f0" /><circle cx="165" cy="81" r="9" fill="none" stroke="#4fe3f0" stroke-width="3" stroke-dasharray="5 5" />
+        <text x="135" y="194" text-anchor="middle" font-size="15" fill="#aab4dc">le néon : menus → prix</text>
+      </g>
+      <!-- the customer -->
+      <use href="#kid" x="1060" y="420" width="60" height="130" fill="#b0dccb" />
+      <g transform="translate(880 290)"><rect width="280" height="64" rx="18" fill="#fff" stroke="#16203d" stroke-width="4" /><path d="M200 64l10 26 14-26z" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="140" y="42" text-anchor="middle" font-size="24" font-weight="800">3 menus, s’il te plaît</text></g>
+      <!-- Zéro, in the shop, his arm on the ticket -->
+      <use href="#zero" x="270" y="420" width="120" height="142" />
+      <path d="M350 500q30-30 52-22" fill="none" stroke="#16203d" stroke-width="7" stroke-linecap="round" />
+      <!-- the road is still there -->
+      <g transform="translate(1190 690)"><rect width="166" height="44" rx="22" fill="#fff" stroke="#16203d" stroke-width="3" /><text x="83" y="29" text-anchor="middle" font-size="15" font-weight="700">la galerie continue →</text></g>
+    </svg>
+    <figcaption><b>The same screen as the ride, zoomed.</b> Zéro rolls up to the shop, the shutter lifts and the camera pushes in. The machine stands on the counter, the receipts roll down the wall (the table), the neon sign lights one dot per order (the graph). The mall is still visible left and right, people walk past.</figcaption>
+  </figure>
+  <div class="cols">
+    <dl>
+      <dt>What he does</dt><dd>A customer asks « 3 menus ». He drags the price he expects onto the dotted ticket, pulls the lever, the machine runs with the atelier's own animation. Then the next customer. When he has the rule, he swaps the two modules himself.</dd>
+      <dt>Where the atelier goes</dt><dd>The SAME atelier component, with its chrome removed (no band, no tabs), mounted as an object of the mall at the shop's place. Its views are the shop's furniture.</dd>
+    </dl>
+    <dl>
+      <dt>What it gains</dt><dd>Causes 1, 2 and 3 are gone: no cut, a place instead of an interface, Zéro present. The lab's colours and animation are kept as they are.</dd>
+      <dt>What it costs</dt><dd>The smallest of the five: one engine feature (zoom + mounting in the world) and a « shop skin » per atelier. Cause 4 is only softened: he still stands still while he thinks.</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ───────────── 2 ───────────── -->
+<div class="prop">
+  <span class="tag b">IDEA 2</span>
+  <h3>« Zéro est le nombre » — he rides through the machine himself</h3>
+  <figure>
+    <svg viewBox="0 0 1366 768" role="img" aria-label="Idea 2: Zéro is the number and rides through the operations">
+      <use href="#mall" />
+      <!-- the conveyor ×4 : an escalator from floor 0 to floor 1 -->
+      <path d="M430 650L650 450" stroke="#8ec5ff" stroke-width="34" stroke-linecap="round" /><path d="M430 650L650 450" stroke="#16203d" stroke-width="4" stroke-dasharray="14 12" />
+      <g transform="translate(470 500)"><rect width="110" height="56" rx="14" fill="#8ec5ff" stroke="#16203d" stroke-width="4" /><text x="55" y="40" text-anchor="middle" font-size="34" font-weight="800">× 4</text></g>
+      <!-- the travelator +3 on floor 1 -->
+      <rect x="660" y="428" width="300" height="22" rx="11" fill="#ffc98e" stroke="#16203d" stroke-width="4" />
+      <g transform="translate(755 362)"><rect width="110" height="56" rx="14" fill="#ffc98e" stroke="#16203d" stroke-width="4" /><text x="55" y="40" text-anchor="middle" font-size="34" font-weight="800">+ 3</text></g>
+      <!-- three exits -->
+      <g font-size="34" font-weight="800" text-anchor="middle">
+        <g transform="translate(1110 120)"><rect width="110" height="130" rx="12" fill="#fff" stroke="#16203d" stroke-width="5" /><text x="55" y="80">19</text></g>
+        <g transform="translate(1110 320)"><rect width="110" height="130" rx="12" fill="#fff" stroke="#16203d" stroke-width="5" /><text x="55" y="80">15</text></g>
+        <g transform="translate(1110 520)"><rect width="110" height="130" rx="12" fill="#fff" stroke="#16203d" stroke-width="5" /><text x="55" y="80">12</text></g>
+      </g>
+      <text x="1165" y="80" text-anchor="middle" font-size="20" font-weight="800" fill="#52608a">Choisis ta sortie AVANT d’entrer</text>
+      <!-- Zéro with 3 on his chest -->
+      <use href="#zero" x="250" y="508" width="120" height="142" />
+      <text x="302" y="596" text-anchor="middle" font-size="22" font-weight="800" fill="#4fe3f0">3</text>
+      <!-- ghost of him half way -->
+      <g opacity="0.45"><use href="#zero" x="640" y="308" width="120" height="142" /><text x="692" y="396" text-anchor="middle" font-size="20" font-weight="800" fill="#4fe3f0">12</text></g>
+      <g transform="translate(120 400)"><rect width="330" height="64" rx="18" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="165" y="41" text-anchor="middle" font-size="22" font-weight="800">Je suis le 3. Où vais-je sortir ?</text></g>
+    </svg>
+    <figcaption><b>The machine is the building.</b> His chest screen shows the number he carries (it already does). The escalator is « × 4 », the moving walkway is « + 3 ». He picks his exit floor before entering (↑ ↓, the keys he already uses), then rides: his number changes on his chest at each ride. If he reaches a door that is not his number, it lets him through without the gem, as the gates do today.</figcaption>
+  </figure>
+  <div class="cols">
+    <dl>
+      <dt>What he does</dt><dd>He never stops. Predicting is choosing a floor. Running the machine is riding it. « Écris ta règle » is laying the two rides in the right order before a group of numbers goes through.</dd>
+      <dt>Where the atelier goes</dt><dd>Its modules become the mall's own escalators, lifts and walkways. Its table is the list of who went in and who came out, printed above the entrance.</dd>
+    </dl>
+    <dl>
+      <dt>What it gains</dt><dd>All four causes are gone. The idea of a function is lived with the body: one number goes in, one comes out. It is also the « fun game between two steps » you asked for today.</dd>
+      <dt>What it costs</dt><dd>It grows from the gates you already have, so it is not a wholly new mechanic. But the graph and the words « image / antécédent » do not fit a ride well: alone, it is thin for stops 2 and 3.</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ───────────── 3 ───────────── -->
+<div class="prop">
+  <span class="tag c">IDEA 3</span>
+  <h3>« La route est l’axe » — the mall itself becomes the table and the curve</h3>
+  <figure>
+    <svg viewBox="0 0 1366 768" role="img" aria-label="Idea 3: the road is the axis, balloons draw the curve">
+      <use href="#mall" />
+      <rect width="1366" height="662" fill="#f4f0e8" opacity="0.5" />
+      <!-- doors numbered along the ground floor -->
+      <g font-size="26" font-weight="800" text-anchor="middle">
+        <g transform="translate(120 590)"><rect x="-32" y="0" width="64" height="60" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text y="42">0</text></g>
+        <g transform="translate(300 590)"><rect x="-32" y="0" width="64" height="60" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text y="42">1</text></g>
+        <g transform="translate(480 590)"><rect x="-32" y="0" width="64" height="60" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text y="42">2</text></g>
+        <g transform="translate(660 590)"><rect x="-32" y="0" width="64" height="60" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text y="42">3</text></g>
+        <g transform="translate(840 590)"><rect x="-32" y="0" width="64" height="60" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text y="42">4</text></g>
+        <g transform="translate(1020 590)"><rect x="-32" y="0" width="64" height="60" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text y="42">5</text></g>
+        <g transform="translate(1200 590)"><rect x="-32" y="0" width="64" height="60" rx="8" fill="#fff" stroke="#16203d" stroke-width="4" /><text y="42">6</text></g>
+      </g>
+      <!-- balloons already released: p(x) = 2x + 1, scaled -->
+      <g stroke="#16203d" stroke-width="3">
+        <path d="M120 590V540M300 590V470M480 590V400M660 590V330" stroke="#9aa3ba" stroke-dasharray="4 6" />
+        <g font-size="20" font-weight="800" text-anchor="middle">
+          <circle cx="120" cy="515" r="26" fill="#ff9fb0" /><text x="120" y="522" stroke="none">1</text>
+          <circle cx="300" cy="445" r="26" fill="#ffd27a" /><text x="300" y="452" stroke="none">3</text>
+          <circle cx="480" cy="375" r="26" fill="#9fe0b8" /><text x="480" y="382" stroke="none">5</text>
+          <circle cx="660" cy="305" r="26" fill="#9fc8ff" /><text x="660" y="312" stroke="none">7</text>
+        </g>
+      </g>
+      <!-- the choice above door 4 -->
+      <g fill="none" stroke="#7a4cc2" stroke-width="4" stroke-dasharray="8 7"><circle cx="840" cy="165" r="28" /><circle cx="840" cy="235" r="28" /><circle cx="840" cy="305" r="28" /></g>
+      <g font-size="20" font-weight="800" text-anchor="middle" fill="#7a4cc2"><text x="840" y="172">11</text><text x="840" y="242">9</text><text x="840" y="312">7</text></g>
+      <g transform="translate(890 190)"><rect width="430" height="64" rx="18" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="215" y="41" text-anchor="middle" font-size="21" font-weight="800">Porte 4 : jusqu’où monte le ballon ?</text></g>
+      <!-- Zéro with his sidecar machine and the ribbon of receipts -->
+      <use href="#zero" x="776" y="646" width="100" height="118" />
+      <g transform="translate(680 680)"><rect width="92" height="64" rx="12" fill="#cbc3e8" stroke="#16203d" stroke-width="5" /><text x="46" y="42" text-anchor="middle" font-size="20" font-weight="800">2x + 1</text><circle cx="24" cy="70" r="9" fill="#19a3a8" stroke="#16203d" stroke-width="4" /><circle cx="70" cy="70" r="9" fill="#19a3a8" stroke="#16203d" stroke-width="4" /></g>
+      <path d="M680 712C580 730 470 704 360 724S170 716 60 730" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" />
+      <g font-size="17" font-weight="800" fill="#52608a"><text x="540" y="724">3 → 7</text><text x="390" y="727">2 → 5</text><text x="240" y="728">1 → 3</text><text x="90" y="734">0 → 1</text></g>
+    </svg>
+    <figcaption><b>The world is the tool.</b> Every door of the ground floor has a number. Zéro tows his machine in a sidecar. At each door a balloon rises to the height the machine gives and stays there: by the end of the stretch the balloons have drawn the curve over the whole mall, and the ribbon of receipts behind him is the table. To predict, he picks the height before the balloon goes up.</figcaption>
+  </figure>
+  <div class="cols">
+    <dl>
+      <dt>What he does</dt><dd>Rolls, predicts a height at each door, watches his own journey turn into a curve. Later stretches reverse it: a balloon is already up, which door released it? That is « antécédent », met on the road.</dd>
+      <dt>Where the atelier goes</dt><dd>Nowhere: its three views (machine, table, graph) are the sidecar, the ribbon and the sky of the mall.</dd>
+    </dl>
+    <dl>
+      <dt>What it gains</dt><dd>All four causes are gone, and the graph stops being a picture to read: it is the trace of what he did. This is the strongest picture of « a function » I can think of for a 3e student.</dd>
+      <dt>What it costs</dt><dd>The most: a new stretch of world and a new mechanic, and it is made for functions. Other chapters would each need their own « the world is the tool » idea. A new mechanic needs your word first.</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ───────────── 4 ───────────── -->
+<div class="prop">
+  <span class="tag d">IDEA 4</span>
+  <h3>« Le coup de feu » — the stop is a shop to run, with a queue of customers</h3>
+  <figure>
+    <svg viewBox="0 0 1366 768" role="img" aria-label="Idea 4: serving a queue of customers">
+      <use href="#mall" />
+      <rect x="250" y="250" width="560" height="412" rx="16" fill="#fffaf0" stroke="#16203d" stroke-width="6" />
+      <rect x="250" y="250" width="560" height="56" rx="16" fill="#b0dccb" stroke="#16203d" stroke-width="6" />
+      <text x="530" y="289" text-anchor="middle" font-size="26" font-weight="800">BOWLING · 5 € la paire + 2 € par partie</text>
+      <rect x="250" y="560" width="560" height="102" fill="#e6d3ae" stroke="#16203d" stroke-width="6" />
+      <use href="#zero" x="300" y="430" width="120" height="142" />
+      <!-- pinned receipts -->
+      <g font-size="17" font-weight="800" text-anchor="middle">
+        <g transform="translate(470 330) rotate(-4)"><rect width="90" height="70" fill="#fff" stroke="#16203d" stroke-width="3" /><text x="45" y="30">2 parties</text><text x="45" y="55">9 €</text></g>
+        <g transform="translate(580 326) rotate(3)"><rect width="90" height="70" fill="#fff" stroke="#16203d" stroke-width="3" /><text x="45" y="30">4 parties</text><text x="45" y="55">13 €</text></g>
+        <g transform="translate(690 332) rotate(-2)"><rect width="90" height="70" fill="#fff" stroke="#16203d" stroke-width="3" stroke-dasharray="7 6" /><text x="45" y="30">3 parties</text><text x="45" y="55" fill="#9aa3ba">?</text></g>
+      </g>
+      <!-- price chips he can hand over -->
+      <g font-size="26" font-weight="800" text-anchor="middle">
+        <g transform="translate(470 470)"><rect width="90" height="60" rx="14" fill="#ffd27a" stroke="#16203d" stroke-width="4" /><text x="45" y="41">11 €</text></g>
+        <g transform="translate(580 470)"><rect width="90" height="60" rx="14" fill="#ffd27a" stroke="#16203d" stroke-width="4" /><text x="45" y="41">15 €</text></g>
+        <g transform="translate(690 470)"><rect width="90" height="60" rx="14" fill="#ffd27a" stroke="#16203d" stroke-width="4" /><text x="45" y="41">10 €</text></g>
+      </g>
+      <!-- the queue -->
+      <use href="#kid" x="850" y="520" width="60" height="130" fill="#ffc98e" />
+      <use href="#kid" x="950" y="520" width="60" height="130" fill="#9fc8ff" />
+      <use href="#kid" x="1050" y="520" width="60" height="130" fill="#ff9fb0" />
+      <g transform="translate(830 430)"><rect width="150" height="56" rx="16" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="75" y="37" text-anchor="middle" font-size="22" font-weight="800">3 parties</text></g>
+      <g transform="translate(1000 462)" opacity="0.6"><rect width="110" height="44" rx="14" fill="#fff" stroke="#16203d" stroke-width="3" /><text x="55" y="29" text-anchor="middle" font-size="18" font-weight="800">6 parties</text></g>
+      <g transform="translate(1180 560)"><rect width="150" height="80" rx="16" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="75" y="34" text-anchor="middle" font-size="18" font-weight="800">pourboires</text><text x="75" y="64" text-anchor="middle" font-size="24">💎 💎 💎</text></g>
+    </svg>
+    <figcaption><b>Real life at its strongest.</b> The shop's machine is slow; customers queue in the mall. Zéro hands each one the price before the machine prints it. A right price: the customer leaves smiling and drops a gem. Another price: the machine's ticket arrives beside his, the customer waits, no word « faux ». No clock: the queue is patient, the rhythm comes from the people.</figcaption>
+  </figure>
+  <div class="cols">
+    <dl>
+      <dt>What he does</dt><dd>Serves. The receipts pinned on the wall are his table. After a few customers, the owner asks him to set the machine himself (the rule), then a customer with a big number tests it.</dd>
+      <dt>Where the atelier goes</dt><dd>Its wall of real situations becomes the shops of the mall: menus, bowling, parking, each a stop with its own people.</dd>
+    </dl>
+    <dl>
+      <dt>What it gains</dt><dd>Cause 2 and cause 4 answered by people: a face, a need, a small reward. It makes any tool feel like a job in a game, not an exercise.</dd>
+      <dt>What it costs</dt><dd>Characters to draw and animate (the platform has <code>KidFigure</code> already). It is a frame, not a tool: it needs idea 1 behind the counter to carry the manipulation.</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ───────────── 5 ───────────── -->
+<div class="prop">
+  <span class="tag e">IDEA 5</span>
+  <h3>« Le carnet de Zéro » — the tool is something he carries, always open</h3>
+  <figure>
+    <svg viewBox="0 0 1366 768" role="img" aria-label="Idea 5: a hologram Zéro projects while he rolls">
+      <use href="#mall" />
+      <use href="#zero" x="380" y="508" width="120" height="142" />
+      <path d="M432 512L470 250M432 512L900 250" stroke="#4fe3f0" stroke-width="3" opacity="0.6" />
+      <g opacity="0.92">
+        <rect x="470" y="70" width="430" height="180" rx="18" fill="#e9fbfd" stroke="#19a3a8" stroke-width="4" />
+        <g font-size="20" font-weight="800">
+          <text x="496" y="108" fill="#19a3a8">MON CARNET · g</text>
+          <text x="496" y="146">1 → 7</text><text x="496" y="178">2 → 11</text><text x="496" y="210" fill="#9aa3ba">3 → …</text>
+        </g>
+        <path d="M670 220H880M670 220V124" stroke="#19a3a8" stroke-width="3" />
+        <circle cx="700" cy="196" r="8" fill="#19a3a8" /><circle cx="745" cy="170" r="8" fill="#19a3a8" /><circle cx="790" cy="144" r="8" fill="none" stroke="#19a3a8" stroke-width="3" stroke-dasharray="5 5" />
+      </g>
+      <g transform="translate(925 110)"><rect width="410" height="64" rx="18" fill="#fff" stroke="#16203d" stroke-width="4" /><text x="205" y="41" text-anchor="middle" font-size="20" font-weight="800">Il grandit à chaque halte, il te suit</text></g>
+    </svg>
+    <figcaption><b>The lab in his backpack.</b> Zéro projects a small hologram above his head: his table and his curve, filled by everything he has done since the first stop. It rolls with him. At a stop it grows (no cut) and he works in it; on the road it shrinks back and stays readable.</figcaption>
+  </figure>
+  <div class="cols">
+    <dl>
+      <dt>What it gains</dt><dd>This is your « some from C » done right: the memory of his runs is visible during the whole lesson, not hidden inside a tool. The cheapest way to make the lab belong to the adventure.</dd>
+    </dl>
+    <dl>
+      <dt>What it costs</dt><dd>Little. But alone it is still a panel over the world (cause 2 softened, not removed). It is a companion for another idea, not a stop.</dd>
+    </dl>
+  </div>
+</div>
+
+<h2>Side by side</h2>
+<table>
+  <tr><th></th><th>1 · La vitrine</th><th>2 · Zéro est le nombre</th><th>3 · La route est l’axe</th><th>4 · Le coup de feu</th><th>5 · Le carnet</th></tr>
+  <tr><th>Feeling of « time to study »</th><td>Much weaker: no cut, a place, Zéro there</td><td>Gone</td><td>Gone</td><td>Weaker: people, not cards</td><td>A little weaker</td></tr>
+  <tr><th>Colours and animation under the hand</th><td>The lab's own, kept</td><td>The ride is the animation; less fine manipulation</td><td>Balloons and ribbon: new, to be made as good as the lab</td><td>Depends on idea 1 behind it</td><td>The lab's own, small</td></tr>
+  <tr><th>Real-life examples</th><td>Each shop is a situation</td><td>Weak (a building, not a need)</td><td>Medium (the sidecar's shop)</td><td>The strongest</td><td>Neutral</td></tr>
+  <tr><th>Carries the whole lesson (image, notation, words)</th><td>Yes</td><td>Stop 1 well, 2 and 3 thinly</td><td>Yes, and « antécédent » best of all</td><td>With idea 1, yes</td><td>No, a companion</td></tr>
+  <tr><th>Works for the other 18 lessons</th><td>Yes: a shop skin per atelier</td><td>Only where a number is transformed</td><td>Functions only; each chapter needs its own idea</td><td>Yes</td><td>Yes</td></tr>
+  <tr><th>Size of the work</th><td>Small</td><td>Medium (grows from the gates)</td><td>Large, a new mechanic</td><td>Medium (characters)</td><td>Small</td></tr>
+</table>
+
+<h2>What I recommend</h2>
+<div class="prop" style="border-color:#2fae6b">
+  <span class="tag r">MY CHOICE</span>
+  <h3>« La galerie est l’atelier » — 1 for the stops, 4 for who asks, 2 for the road between, 5 as the thread</h3>
+  <ol>
+    <li><b>A stop is a shop the camera enters (idea 1).</b> The atelier loses its band and its tabs and becomes the shop's furniture. Zéro stands at the counter. Nothing slides over the mall.</li>
+    <li><b>The questions come from customers (idea 4),</b> a short queue of three or four, no clock. Each of the lesson's three stops is another shop: menus, bowling, parking.</li>
+    <li><b>Between two shops he rides through the machine he has just understood (idea 2).</b> This replaces the present gates on this lesson and is the « fun game after a while of studying » you asked for today.</li>
+    <li><b>His carnet floats above him all along (idea 5)</b> and holds every run: the memory you wanted from C, always in sight.</li>
+  </ol>
+  <p><b>Why not idea 3, which I find the most beautiful?</b> It is the largest and it only fits functions. I would keep it for the chapter's LAST lesson or its « Vers le brevet », as one stretch where the whole mall becomes the curve. If you would rather have the boldest thing now, say so and I build the prototype on idea 3 instead.</p>
+  <p><b>What stays unknown until you play it:</b> whether a zoomed shop still feels like the game once the lab's views are in it, and whether the ride between stops is fun or only pretty. Both can only be judged with the hands.</p>
+</div>
+
+<div class="ask">
+<strong>What I need from you.</strong>
+<ol>
+  <li>Which one: my mix (1 + 4 + 2 + 5), a single idea, another mix, or none.</li>
+  <li>If idea 2 or 3 is in your choice: they change how he moves between stops. Do you accept that as the new ride game of this lesson, in place of the gates?</li>
+  <li>The prototype you played (the atelier full screen) stays in the lesson until the new one is ready, unless you prefer the old kiosk back in the meantime.</li>
+</ol>
+</div>
+</main>
+</body>
+</html>

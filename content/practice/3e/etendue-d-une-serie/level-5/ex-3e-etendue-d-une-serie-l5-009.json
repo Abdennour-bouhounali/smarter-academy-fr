@@ -1,0 +1,191 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l5-009",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Comparer deux séries",
+    "estimatedMinutes": 7,
+    "tags": [
+      "comparaison",
+      "moyenne",
+      "étendue"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les durées, en minutes, de quatre soirées de devoirs. Pour Sacha : $31$ ; $34$ ; $32$ ; $35$. Pour Elio : $22$ ; $43$ ; $26$ ; $41$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la moyenne de la série de Sacha ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "33",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une comparaison commence par un indicateur de position."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les $4$ valeurs, puis divise par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$132 \\div 4 = 33$. Pour Elio : $132 \\div 4 = 33$. Les deux moyennes sont égales.",
+        "incorrect": "Additionne toutes les valeurs, puis divise par leur nombre."
+      },
+      "solution": {
+        "lines": [
+          "$31 + 34 + 32 + 35 = 132$",
+          "$132 \\div 4 = 33$"
+        ],
+        "result": "33"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’étendue de la série de Sacha ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La moyenne ne dit pas si les valeurs sont resserrées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $35 - 31$."
+        }
+      ],
+      "feedback": {
+        "correct": "$35 - 31 = 4$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $35$",
+          "plus petite valeur : $31$",
+          "$35 - 31 = 4$"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’étendue de la série de Elio ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le même calcul, sur l’autre série."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $43 - 22$."
+        }
+      ],
+      "feedback": {
+        "correct": "$43 - 22 = 21$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $43$",
+          "plus petite valeur : $22$",
+          "$43 - 22 = 21$"
+        ],
+        "result": "21"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quelle est l’étendue de la série la plus régulière ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série la plus régulière a les valeurs les plus resserrées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux étendues."
+        }
+      ],
+      "feedback": {
+        "correct": "Même moyenne, $33$, mais des étendues de $4$ et de $21$ : la série de Sacha est la plus régulière.",
+        "incorrect": "Une série régulière a une petite étendue."
+      },
+      "solution": {
+        "lines": [
+          "$4 < 21$",
+          "la plus régulière : Sacha"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

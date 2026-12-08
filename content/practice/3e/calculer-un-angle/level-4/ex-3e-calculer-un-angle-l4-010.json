@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-calculer-un-angle-l4-010",
+  "lessonCode": "calculer-un-angle",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "La règle de sécurité",
+    "estimatedMinutes": 6,
+    "tags": [
+      "cosinus",
+      "angle",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une notice de sécurité demande qu’une échelle fasse avec le sol un angle compris entre $65^\\circ$ et $75^\\circ$. Une échelle de $4$ m est appuyée contre un mur vertical ; son pied est à $1{,}1$ m du mur, sur un sol horizontal."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule l’angle que cette échelle fait avec le sol, arrondi au degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "74",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour cet angle, la distance entre le pied et le mur est le côté adjacent et l’échelle est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux longueurs, puis remonte à l’angle avec la touche arccos."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos \\alpha = \\dfrac{1{,}1}{4}$, donc $\\alpha = \\arccos\\left(\\dfrac{1{,}1}{4}\\right) \\approx 74^\\circ$.",
+        "incorrect": "Vérifie les deux côtés du quotient, puis la touche : celle qui part d’un quotient. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos \\alpha = \\dfrac{1{,}1}{4}$",
+          "$\\alpha = \\arccos\\left(\\dfrac{1{,}1}{4}\\right) \\approx 74^\\circ$"
+        ],
+        "result": "$74^\\circ$"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’échelle respecte-t-elle la notice ? Écris $1$ pour oui, $2$ pour non.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare l’angle trouvé aux deux bornes de la notice."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’angle mesure environ $74^\\circ$ : est-il entre $65^\\circ$ et $75^\\circ$ ?"
+        }
+      ],
+      "feedback": {
+        "correct": "$65 \\leqslant 74 \\leqslant 75$ : la notice est respectée.",
+        "incorrect": "Place l’angle trouvé par rapport à $65^\\circ$ et à $75^\\circ$."
+      },
+      "solution": {
+        "lines": [
+          "angle : environ $74^\\circ$",
+          "entre les deux bornes : oui"
+        ],
+        "result": "1 (oui)"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

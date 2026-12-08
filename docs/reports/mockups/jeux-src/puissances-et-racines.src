@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Grand Zoom — Puissances et racine carrée (le jeu du chapitre, maquette jouable)</title>
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<script src="../../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+/*KIT_CSS*/
+/* —— chapter 1: « Le Grand Zoom » — a climb through the scales, one notch = × 10 —— */
+:root{--edge:#3d2f6b}
+#stage{--z0:#3f8f4a;--z1:#9bd67c;--z2:#bfe6f7;--z3:#8fc4f0;--z4:#b9a6ea;--z5:#5a4a9c;--rule:#16203d}
+#stage.night{--z0:#123a2a;--z1:#2c5e46;--z2:#274a78;--z3:#1b2f5e;--z4:#2a2060;--z5:#0c0a2a;--rule:#e8eefc}
+.flame{transform-box:fill-box;transform-origin:50% 0;animation:flame .18s infinite alternate}
+@keyframes flame{to{transform:scaleY(.7)}}
+#decor,.deco{transition:opacity .6s}
+.busyM #decor,.busyM .deco{opacity:.12}
+.tick{font-size:19px;font-weight:800;color:var(--rule);text-align:right}
+.cap{font-size:14px;font-weight:800;color:var(--rule);background:#ffffffb0;border-radius:8px;padding:1px 8px}
+.night .cap{background:#0d153080}
+.lantern{border-radius:30px;background:#fff6d6;box-shadow:0 0 0 6px #f2b84b55,0 4px 0 var(--brass)}
+#frac{font-size:22px;padding:6px 2px;min-height:118px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rowT,.rowB{display:flex;gap:6px;min-height:44px;min-width:120px;justify-content:center;align-items:center;border-radius:12px;padding:2px 8px}
+.rowT.hot,.rowB.hot{background:#f2b84b44}
+.bar{height:4px;background:var(--ink);border-radius:2px;align-self:stretch;margin:0 30px}
+.wh{display:inline-grid;place-items:center;width:62px;height:40px;border-radius:20px;font-size:17px;color:#fff;transition:opacity .3s,transform .3s}
+.wh.up{background:var(--x);box-shadow:inset 0 -4px 0 var(--x2)}.wh.dn{background:#e0763a;box-shadow:inset 0 -4px 0 #a8501f}
+.wh.gone{opacity:0;transform:scale(.3)}
+#floors{position:relative}
+.fl{display:flex;align-items:center;gap:8px;height:57px;border-top:2px dashed #c9d3ea;cursor:pointer;font-size:19px;padding-left:44px;border-radius:8px}
+.fl:hover{background:#eef3ff}.fl.zero{background:#fff6d6}
+.fl.flag::before{content:"⚑";position:absolute;left:8px;font-size:26px;color:var(--red)}
+#cab{position:absolute;right:6px;width:46px;height:46px;border-radius:10px;background:var(--gold);box-shadow:inset 0 -5px 0 var(--brass);transition:top .33s linear;display:grid;place-items:center;font-size:22px}
+.big{font-size:27px;margin:8px 0}
+.axis{height:6px;background:var(--ink);border-radius:3px}
+.notch{position:absolute;top:-34px;transform:translateX(-50%);font-size:17px;font-weight:800;text-align:center;white-space:nowrap;width:max-content;padding:3px 4px 0;line-height:1.5;top:-44px}
+.notch::after{content:"";display:block;width:3px;height:16px;background:var(--ink);margin:4px auto 0}
+#beam{position:absolute;left:0;top:-14px;height:12px;border-radius:6px;background:linear-gradient(90deg,#ffe08a,#f2b84b);box-shadow:0 0 12px #f2b84b;width:0;transition:width 1.1s cubic-bezier(.2,.7,.3,1)}
+#goal{position:absolute;top:-92px;transform:translateX(-50%);text-align:center;font-size:14px;font-weight:800}
+#sq{position:absolute;left:0;bottom:0;background:#3b6fd455;border:3px solid var(--x);display:grid;place-items:center;font-size:19px;font-weight:800;transition:width .15s,height .15s}
+#sqT{position:absolute;left:0;bottom:0;border:3px dashed var(--red)}
+.pc{display:inline-grid;place-items:center;font-size:15px;font-weight:800;border-radius:6px}
+.pc.sq{background:#3b6fd455;border:3px solid var(--x)}
+.pc.len{height:26px;background:#e0763a55;border:3px solid #e0763a;font-size:13px}
+#sumBox.hot{background:#f2b84b44}
+.tk3{position:absolute;top:0;width:0;display:flex;flex-direction:column;align-items:center;font-size:13px}
+.tk3 b,.tk3 span{white-space:nowrap;padding:0 2px}
+.tk3 b{font-size:14px;height:30px;display:grid;place-items:center}
+.tk3 i{display:block;width:3px;height:26px;background:var(--ink);margin:2px 0}
+.tk3 span{color:var(--x2);height:30px;display:grid;place-items:center}
+.rl{position:absolute;left:0;top:44px;width:570px;height:4px;background:var(--ink);border-radius:2px}
+.gap3{position:absolute;top:30px;width:53px;height:32px;border:0;border-radius:8px;background:#f2b84b33;cursor:pointer}
+.gap3:hover{background:#f2b84baa}
+</style>
+</head>
+<body>
+<!--KIT_DEFS-->
+<div id="game"><div id="stage">
+  <svg id="world">
+    <defs>
+      <linearGradient id="zoomSky" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="-9400">
+        <stop offset="0" style="stop-color:var(--z0)"/><stop offset=".2" style="stop-color:var(--z1)"/><stop offset=".42" style="stop-color:var(--z2)"/>
+        <stop offset=".6" style="stop-color:var(--z3)"/><stop offset=".8" style="stop-color:var(--z4)"/><stop offset="1" style="stop-color:var(--z5)"/>
+      </linearGradient>
+    </defs>
+    <g id="cam"></g>
+  </svg>
+  <div id="things"></div>
+<!--KIT_HTML-->
+</div></div>
+
+<div id="doc">
+  <button class="btn back">← Retour au jeu</button>
+  <h1>« Le Grand Zoom » — the game of the chapter « Puissances et racine carrée »</h1>
+  <p class="lead">One world, one road: Zéro climbs on a jetpack — he is on top, the first to touch an answer — from a grain of pollen to the Sun. The altitude ruler is written in powers of ten — one notch up is « × 10 », one notch down is « ÷ 10 ». The chapter's maths is the physics of the climb.</p>
+
+  <h2>1 · The image, the journey, the rewards</h2>
+  <figure data-fig="road"></figure>
+  <h2>2 · The prerequisite road and the game between the steps</h2>
+  <figure data-fig="roads"></figure>
+  <h2>3 · One machine per lesson</h2>
+  <figure data-fig="m1"></figure>
+  <figure data-fig="m2"></figure>
+  <figure data-fig="m3"></figure>
+  <table>
+    <tr><th>Lesson</th><th>Learning points (the net)</th><th>Machine</th><th>The gesture</th><th>The known mistake it makes visible</th><th>The real situation</th></tr>
+    <tr><td>1 · Les puissances d’exposant négatif</td><td>P1 simplify a quotient of equal factors · P2 <span data-tex="a^{-n}"></span> is the inverse of <span data-tex="a^{n}"></span> · P3 one power, back to the definition · P4 the three rules (beyond the programme, last)</td><td>« Le treuil » — wheels × a and ÷ a, and a cabin on a ruler of floors</td><td>Drag a × wheel onto a ÷ wheel (the pair is 1); plant a flag on the floor where the cabin will stop; the cabin then runs wheel by wheel</td><td><span data-tex="-8"></span> or <span data-tex="-6"></span> given for <span data-tex="2^{-3}"></span>: his flag stands above 1 (or nowhere): the cabin goes to HIS floor and stays there; the words say the wheels push DOWN — the answer is never shown</td><td>A winch with gears that multiply and divide; a lens that enlarges or reduces</td></tr>
+    <tr><td>2 · La notation scientifique</td><td>P1 write a number in scientific notation · P2 product and quotient · P3 order of magnitude in a problem</td><td>« Le phare » — a beam of <span data-tex="a \times 10^{n}"></span> on a track graduated in powers of ten</td><td>Raise or lower the exponent (the comma hops live), then fire the beam</td><td>Counting the zeros (exponent 3 for <span data-tex="384\,000"></span>): the beam stops a hundred times too short, far from the Moon</td><td>Earth–Moon distance; the size of a bacterium</td></tr>
+    <tr><td>3 · La racine carrée pour une longueur</td><td>P1 exact value <span data-tex="\sqrt{a}"></span>, then approximate · P2 Pythagoras and the root · P3 exact or approximate, rounding</td><td>« Le câble » — the two squares to add, then a ruler that ZOOMS (numbers above, their squares below)</td><td>Drag the two squares into the frame; click the interval where the square passes through 20 — the ruler zooms ten times, twice; choose the length to the tenth and the cable is launched</td><td>Adding the two lengths (the 4 m and 2 m sticks are refused, with what the cable would be); 4,4 instead of 4,5: the cable stops short of the hook; 4,47 when the tenth is asked</td><td>A cable between two platforms of the observatory, 4 m across and 2 m up</td></tr>
+    <tr><td>4 · Vers le brevet</td><td>the chapter's rapid revision</td><td colspan="4">At the top of the climb (« l’observatoire »): one sheet over the world — a rule and a trap per lesson, flash questions, then two solved exercises (not built here).</td></tr>
+  </table>
+  <h2>4 · The lab, the written moment, the landmarks</h2>
+  <figure data-fig="lab"></figure>
+
+  <h2>5 · The council, and what was decided</h2>
+  <div class="council">
+    <p><b>Game designer.</b> The loop is « climb – steer – set a machine – climb ». It holds ten minutes because the scenery changes at every decade (pollen, ant, house, mountain, Earth, Moon) and the climb never stops. Zéro leads: nothing is above him but the answers. Fun = seeing a new scale appear.</p>
+    <p><b>3e maths teacher.</b> What must be SEEN: a negative exponent is not a negative number — it lives UNDER 1 on the ruler, never under 0. The brevet asks scientific notation and orders of magnitude without a calculator, and a length by Pythagoras with « valeur exacte puis arrondie ». The official text wants the definition, not the formulas: so the wheels (factors) come first, the rules last.</p>
+    <p><b>14-year-old.</b> « I'm bored if I read. Let me fly. » → no story panel; the machine is in front of me when I arrive. « I don't get log scales » → never named: the ruler only says × 10 per notch.</p>
+    <p><b>UI/UX.</b> One thing to look at (the formula on the hanging sign, fed live by the hands), one thing to do (the wheels, or the exponent, or the square). Scenery fades while a machine is open.</p>
+    <p><b>Sound.</b> A slow rising arpeggio (the tune climbs like the balloon), a tick per floor of the cabin, a chime when the beam touches the Moon.</p>
+    <p><b>Severe critic.</b> Refused in a first draft: a zoom that redraws the scene (it would move the world: only the robot may move) → replaced by a fixed tall world the camera follows. Refused: asking the exponent in a typed box with nothing to see → the beam shows it.</p>
+    <p><b>Decision.</b> The climb, with the ruler as the only « metaphor », and three machines that all write their operation as it is.</p>
+  </div>
+
+  <h2>6 · New to build, reusable, cost</h2>
+  <div class="two">
+    <div><h3>New</h3><ul><li>The vertical world (camera on y, lanes on x) — a new flat engine, sister of <code>riddleIsle/engine.js</code>.</li><li>Three machines: winch, beam, the two squares + the zooming ruler + cable.</li><li>Gates and lanterns (the two road games), the decade scenery.</li></ul></div>
+    <div><h3>Reused from the platform</h3><ul><li>The slab yard's shell (save, evidence, modules, training space), as the island does.</li><li>Written rounds, « Défi brevet », the revision page, « Vers le brevet », the lab workbench (one line in <code>tools.js</code>).</li><li>Zéro, the sign, stars / keys / gems, the sound switch.</li></ul></div>
+  </div>
+  <p class="warn"><b>Honest cost guess:</b> engine and world ≈ 3 days; three machines with all their levels ≈ 4–5 days; content of three lessons (blueprints, 150 exercises, revision pages) through the lesson compiler ≈ 2 days; walks and fixes ≈ 2 days. About two weeks of sessions, the first lesson playable after one. Uncertain: how the climb feels on a slow machine, and whether three lanes are enough once answers are long.</p>
+
+  <h2>7 · Two other designs I considered</h2>
+  <div class="two">
+    <figure data-fig="altA"></figure>
+    <figure data-fig="altB"></figure>
+  </div>
+  <p>Tell me « mix this with that » if a piece of them is better than mine — for example the shrinking robot of B inside the climb of the chosen design.</p>
+  <h2>8 · What this page does not show</h2>
+  <ul><li>Lessons 2 and 3 have one level each (one key out of three); lesson 1 has its three levels.</li><li>One written answer only (lesson 1); « Défi brevet », the revision sheet and the two solved exercises of « Vers le brevet » are places and labels, not content.</li><li>The lesson's rule forge (predict → write the rule → seal) is not shown: this page is about the look and the play.</li></ul>
+</div>
+
+<script>
+/*KIT_JS*/
+</script>
+<script>
+/* ============================================================================================================
+   CHAPTER 1 — « Le Grand Zoom ». The world is a tall column; altitude h (px) is the road, 600 px = one power of ten.
+   Zéro rises with ↑ and steers with ← →. Nothing else moves.
+   ============================================================================================================ */
+const DEC = 600, E0 = -4, LANES = [-300, 0, 300], HEAD = 104;       // his head is HEAD above the altitude s: it leads
+const hOf = (e) => (e - E0) * DEC;
+const Z = { x: 0, park: -468 };
+const SCALE = [   // [exponent, caption, drawing]
+  [-4, 'un grain de pollen', '<circle r="34" fill="#f2c94b" stroke="#16203d" stroke-width="3"/><g stroke="#16203d" stroke-width="3">' + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M0 -34v-12" transform="rotate(${a})"/>`).join('') + '</g>'],
+  [-3, 'un grain de sable', '<path d="M-30 14l10-34 30-8 22 22-8 28-34 8z" fill="#e3c58c" stroke="#16203d" stroke-width="3"/>'],
+  [-2, 'une coccinelle', '<ellipse rx="34" ry="28" fill="#e0524f" stroke="#16203d" stroke-width="3"/><path d="M0 -28v56" stroke="#16203d" stroke-width="3"/><circle cx="-14" cy="-6" r="6"/><circle cx="14" cy="8" r="6"/><circle cx="34" cy="0" r="12"/>'],
+  [-1, 'une main', '<path d="M-22 34v-40l-12-20 8-6 14 16v-30h10v28-34h10v34-28h10v30-18h9v44q0 24-22 24z" fill="#f3cfa6" stroke="#16203d" stroke-width="3"/>'],
+  [0, 'un grand pas', '<path d="M-40 30h34l-8-60M40 30H10l8-60" fill="none" stroke="#16203d" stroke-width="8" stroke-linecap="round"/><path d="M-44 44h88" stroke="#e0524f" stroke-width="4" stroke-dasharray="6 6"/>'],
+  [1, 'une maison', '<path d="M-36 40v-44h72v44z" fill="#fff" stroke="#16203d" stroke-width="3"/><path d="M-46 -4L0 -44l46 40z" fill="#e0524f" stroke="#16203d" stroke-width="3"/><rect x="-8" y="10" width="16" height="30" fill="#8d6a22"/>'],
+  [2, 'un stade', '<ellipse rx="52" ry="26" fill="#7cc257" stroke="#16203d" stroke-width="3"/><ellipse rx="34" ry="14" fill="none" stroke="#fff" stroke-width="3"/>'],
+  [3, 'une montagne', '<path d="M-56 36L-8 -44l24 36 14-18 30 62z" fill="#9aa4b4" stroke="#16203d" stroke-width="3"/><path d="M-8 -44l-12 20 12 6 12-8z" fill="#fff"/>'],
+  [4, 'un avion de ligne', '<path d="M-50 6h70l26-10-26-10h-30l-16-22h-10l8 22h-22z" fill="#fff" stroke="#16203d" stroke-width="3"/>'],
+  [5, 'le bord de l’espace', '<path d="M-56 30q56-60 112 0" fill="none" stroke="#5fd3f3" stroke-width="8"/><path d="M-40 34q40-40 80 0" fill="none" stroke="#2fae6b" stroke-width="6"/>'],
+  [6, 'la France vue d’en haut', '<path d="M-30 -30l34-10 26 16 8 30-20 30-34 4-24-26z" fill="#7cc257" stroke="#16203d" stroke-width="3"/>'],
+  [7, 'la Terre', '<circle r="40" fill="#4fb3df" stroke="#16203d" stroke-width="3"/><path d="M-22 -18q16-14 26 2t-10 22-22-6zM10 12q14-4 18 8t-12 12z" fill="#7cc257"/>'],
+  [8, 'de la Terre à la Lune', '<circle cx="-40" cy="14" r="18" fill="#4fb3df" stroke="#16203d" stroke-width="3"/><circle cx="44" cy="-18" r="9" fill="#e8e8f0" stroke="#16203d" stroke-width="3"/><path d="M-20 6L34 -14" stroke="#16203d" stroke-width="2" stroke-dasharray="5 5"/>'],
+  [9, 'le Soleil', '<circle r="40" fill="#ffd34d" stroke="#16203d" stroke-width="3"/><g stroke="#f2b84b" stroke-width="6">' + [0, 60, 120, 180, 240, 300].map((a) => `<path d="M0 -50v-14" transform="rotate(${a})"/>`).join('') + '</g>'],
+];
+const sizeOf = (e) => (e < 0 ? `\\dfrac{1}{${num(10 ** -e)}}\\ \\text{m}` : e >= 3 ? `${num(10 ** (e - 3))}\\ \\text{km}` : `${num(10 ** e)}\\ \\text{m}`);
+
+const CH = {
+  title: 'Le Grand Zoom', motto: 'Un cran plus haut : dix fois plus grand', pad: ['left', 'up', 'right'],
+  hello: 'Réacteurs allumés ! Tiens *↑* pour t’élever, *← →* pour te diriger. Chaque cran de la règle, c’est *dix fois plus grand*.',
+  bye: 'Du grain de pollen au Soleil : tu as traversé quatorze puissances de dix.',
+  tempo: 520, lead: 'sine', moveSound: { type: 'lowpass', f: 240, v: 0.11 }, music: [262, 330, 392, 494, 523, 494, 392, 330, 294, 370, 440, 554, 587, 554, 440, 370],
+  places: { brevet: 'à la station météo', revision: 'au refuge du premier kilomètre', vlb: 'l’observatoire, tout en haut' },
+  lessons: [
+    { short: 'exposants négatifs', title: 'Les puissances d’exposant négatif',
+      learnt: ['Une roue $\\times a$ et une roue $\\div a$ ensemble valent $1$ : on simplifie par paires.', '$a^{-n}$, c’est $\\dfrac{1}{a^{n}}$ : sous $1$, jamais sous $0$.', 'Pour une seule puissance, tu comptes les facteurs qui restent.'],
+      written: { statement: 'Écris $\\dfrac{10^{2}}{10^{6}}$ sous la forme d’une seule puissance de $10$. Quel est son exposant ?', pre: '\\text{exposant} =', answer: -4,
+        good: 'Oui : $4$ facteurs restent en bas, donc $10^{-4}$.', hint: 'Compte : $2$ facteurs en haut, $6$ en bas. Combien en reste-t-il, et de quel côté ?' } },
+    { short: 'notation scientifique', title: 'Très grand, très petit : la notation scientifique',
+      learnt: ['Un nombre en notation scientifique : $a \\times 10^{n}$ avec un seul chiffre non nul avant la virgule.', 'À chaque cran de l’exposant, la virgule saute d’un rang.'] },
+    { short: 'racine carrée', title: 'Utiliser la racine carrée pour calculer une longueur',
+      learnt: ['Le côté d’un carré d’aire $20$ est $\\sqrt{20}$ : c’est la valeur exacte.', '$\\sqrt{20} \\approx 4{,}47$ : une valeur approchée, à arrondir comme on te le demande.'] },
+  ],
+  plan: [{ n: 'Échauffement : les portiques', stop: 'pre', k: 'pre' }, { n: 'Leçon 1 — le treuil', stop: 'L0', k: 'les', i: 0 }, { n: 'Leçon 2 — le phare', stop: 'L1', k: 'les', i: 1 },
+    { n: 'Leçon 3 — le câble', stop: 'L2', k: 'les', i: 2 }, { n: 'Vers le brevet — l’observatoire', stop: 'end', k: 'end' }],
+  mapPt: (i, n) => [150 + (i % 2) * 40, 262 - i * (220 / (n - 1))], mapH: 300,
+  mapBack: '<rect x="96" y="14" width="10" height="272" rx="5" fill="#8d6a22"/>' + [0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M90 ${30 + i * 40}h22" stroke="#8d6a22" stroke-width="4"/>`).join('')
+    + '<text x="30" y="34" font-size="13" font-weight="800" fill="#8d6a22">le Soleil</text><text x="30" y="282" font-size="13" font-weight="800" fill="#8d6a22">le pollen</text>',
+  vlb: {
+    tiles: [{ n: 'Exposant négatif', rule: '$a^{-n} = \\dfrac{1}{a^{n}}$', trap: '$2^{-3}$ n’est pas un nombre négatif.' },
+      { n: 'Notation scientifique', rule: '$a \\times 10^{n}$, avec $1 \\leq a < 10$', trap: 'l’exposant ne compte pas les zéros, il compte les rangs.' },
+      { n: 'Racine carrée', rule: '$x^{2} = 20$ donne $x = \\sqrt{20}$', trap: '$\\sqrt{20}$ n’est pas la moitié de $20$.' }],
+    quiz: [{ t: '$10^{-3}$, c’est…', a: ['0{,}001', '-1\\,000', '-30'], ok: 0, no: 'Sur la règle, $10^{-3}$ est trois crans sous $1$ : il reste positif.' },
+      { t: 'Le côté d’un carré d’aire $36$ mesure…', a: ['6', '18', '9'], ok: 0, no: 'Cherche le nombre dont le carré est $36$.' }],
+  },
+  figs: {},
+};
+
+/* —— the road, every place fixed once —— */
+const PRE = [
+  { t: '$10^{2}$, c’est…', a: ['100', '20', '12'], ok: 0, skill: 'Les puissances de $10$ d’exposant positif', no: '$10^{2} = 10 \\times 10$ : deux facteurs.' },
+  { t: '$2^{4}$, c’est…', a: ['16', '8', '6'], ok: 0, skill: 'Une puissance est un produit de facteurs égaux', no: '$2^{4} = 2 \\times 2 \\times 2 \\times 2$.' },
+  { t: '$\\dfrac{1}{100}$ s’écrit aussi…', a: ['0{,}01', '0{,}1', '100'], ok: 0, skill: 'Passer d’une fraction décimale à l’écriture à virgule', no: 'Un centième : deux rangs après la virgule.' },
+];
+const VOL = [
+  [3250, { t: '$10^{5} \\times 10^{-2} = $ …', a: ['10^{3}', '10^{7}', '10^{-10}'], ok: 0, no: 'Cinq roues qui montent, deux qui descendent : il en reste trois qui montent.' }, [-300, 300, -300]],
+  [4250, { t: '$2^{-3} = $ …', a: ['\\dfrac{1}{8}', '-8', '-6'], ok: 0, no: 'Trois crans sous $1$ : $\\dfrac{1}{2 \\times 2 \\times 2}$.' }, [300, -300, 300]],
+  [5800, { t: '$4{,}5 \\times 10^{3} = $ …', a: ['4\\,500', '450', '45\\,000'], ok: 0, no: 'Trois crans : la virgule saute de trois rangs.' }, [-300, 300, 0]],
+  [6800, { t: '$0{,}03 = 3 \\times $ …', a: ['10^{-2}', '10^{2}', '10^{-3}'], ok: 0, no: '$0{,}03$, c’est $3$ centièmes : deux rangs sous l’unité.' }, [300, 0, -300]],
+];
+const STOPS = { pre: 2500, L0: 2900, L1: 5500, L2: 8050, end: 8500 }, LAB_H = 3120;
+
+CH.build = () => {
+  let s = `<rect x="-3000" y="-9600" width="6000" height="10400" fill="url(#zoomSky)"/>`;
+  // giant grass at the bottom, clouds in the middle, stars at the top — all fixed
+  for (let i = 0; i < 16; i++) s += `<path d="M${-900 + i * 120} 300q${20 + (i % 3) * 14} -${500 + (i % 4) * 160} ${50 - (i % 2) * 90} -${900 + (i % 5) * 120}q-10 500 ${-20 + (i % 2) * 10} 900z" fill="#2f7d3c" opacity=".35"/>`;
+  for (let i = 0; i < 14; i++) { const x = -820 + (i * 397) % 1640, y = -(4000 + i * 150); s += `<g transform="translate(${x} ${y})" fill="#fff" opacity=".8"><ellipse rx="70" ry="20"/><ellipse cx="34" cy="-14" rx="40" ry="18"/><ellipse cx="-30" cy="-9" rx="32" ry="14"/></g>`; }
+  for (let i = 0; i < 90; i++) { const x = -900 + (i * 733) % 1800, y = -(6200 + (i * 211) % 3300); s += `<circle cx="${x}" cy="${y}" r="${1.5 + (i % 3)}" fill="#fff" class="tw" style="animation-delay:${(i % 7) * 0.3}s"/>`; }
+  // the ruler of the scales
+  s += `<rect x="-664" y="-9400" width="8" height="9800" rx="4" style="fill:var(--rule)"/>`;
+  let d = '';
+  for (let e = E0; e <= 10; e++) {
+    const y = -hOf(e);
+    s += `<rect x="-664" y="${y - 3}" width="46" height="6" rx="3" style="fill:var(--rule)"/>`;
+    for (let k = 1; k < 5; k++) s += `<rect x="-664" y="${y - k * DEC / 5 - 2}" width="22" height="4" rx="2" style="fill:var(--rule)" opacity=".5"/>`;
+    thing(-588, y - 22, tex(`10^{${e}}\\ \\text{m}`), "tick");
+    const sc = SCALE.find((q) => q[0] === e);
+    if (sc) { d += `<g transform="translate(520 ${y - 10})">${sc[2]}</g>`; thing(520, y + 62, `${sc[1]} · ${tex(sizeOf(e))}`, 'cap deco'); }
+  }
+  // the landmarks: the lab's basket, the refuge (revision sheet), the weather station (exam sheet)
+  const hut = (x, h, c, label) => { d += `<g transform="translate(${x} ${-h})"><path d="M-44 30v-40h88v40z" fill="#fff" stroke="#16203d" stroke-width="3"/><path d="M-54 -10L0 -48l54 38z" fill="${c}" stroke="#16203d" stroke-width="3"/><rect x="-10" y="0" width="20" height="30" fill="#8d6a22"/><path d="M-70 30h140" stroke="#16203d" stroke-width="5"/></g>`; thing(x, -h + 54, label, 'cap deco'); };
+  hut(-430, LAB_H, '#19b6c9', '🔬 Mon labo'); hut(430, 3700, '#2fae6b', '📘 Fiche de révision'); hut(-430, 6300, '#e0524f', '📄 Défi brevet');
+  d += `<g transform="translate(0 ${-STOPS.end - 330})"><path d="M-90 60v-70q0-70 90-70t90 70v70z" fill="#fff" stroke="#16203d" stroke-width="4"/><path d="M-10 -80L70 -150" stroke="#16203d" stroke-width="14" stroke-linecap="round"/><rect x="-18" y="10" width="36" height="50" fill="#8d6a22"/></g>`;
+  thing(0, -STOPS.end - 240, '🔭 L’observatoire — Vers le brevet', 'cap deco');
+  s += `<g id="decor">${d}</g>`;
+  // the prerequisite road: three portals side by side, at three fixed altitudes
+  PRE.forEach((q, i) => {
+    const h = 800 + i * 750;
+    LANES.forEach((x) => { s += `<g data-fixed="gate" transform="translate(${x} ${-h})"><path d="M-112 0v-96M112 0v-96" stroke="#8d6a22" stroke-width="10" stroke-linecap="round"/><rect x="-118" y="-8" width="236" height="12" rx="6" fill="#f2b84b" stroke="#8d6a22" stroke-width="3"/></g>`; });
+    addStretch({ kind: 'pre', cap: `Échauffement ${i + 1} / ${PRE.length} — passe sous le bon portique`, at0: h - 600, end: h + 100, q, h });
+  });
+  // the game between the steps: lanterns hung one above the other, left and right
+  VOL.forEach(([at0, q, xs], i) => {
+    const hs = [at0 + 380, at0 + 620, at0 + 860];
+    xs.forEach((x, k) => { s += `<path data-fixed="hook" d="M${x} ${-hs[k] - 66}v34" stroke="#8d6a22" stroke-width="5"/><circle data-fixed="hook" cx="${x}" cy="${-hs[k] - 70}" r="7" fill="#8d6a22"/>`; });
+    addStretch({ kind: 'vol', cap: `Les lanternes ${(i % 2) + 1} / 2 — touche la bonne, évite les autres`, at0, end: at0 + 950, q, hs, xs });
+  });
+  s += `<g id="zeroG"><g id="zeroB"><rect x="-44" y="-74" width="16" height="50" rx="7" fill="#9aa4b4" stroke="#16203d" stroke-width="3"/><rect x="28" y="-74" width="16" height="50" rx="7" fill="#9aa4b4" stroke="#16203d" stroke-width="3"/>
+    <path class="flame" d="M-44 -24h16l-8 40z" fill="#f2b84b" stroke="#e0763a" stroke-width="3"/><path class="flame" d="M28 -24h16l-8 40z" fill="#f2b84b" stroke="#e0763a" stroke-width="3"/>
+    <use href="#zero" x="-36" y="-104" width="72" height="100"/><text id="chestW" x="0" y="-29" text-anchor="middle" font-size="16" font-weight="900" fill="#6ff0ff"></text></g></g>`;
+  $('cam').innerHTML = s;
+  // the stops
+  addStop(STOPS.pre, 'pre', (done) => preResult(done));
+  lessonStop(STOPS.L0, 0, runL1); lessonStop(STOPS.L1, 1, runL2); lessonStop(STOPS.L2, 2, runL3);
+  addStop(STOPS.end, 'end', (done) => versLeBrevet(() => { done(); finish(); }));
+};
+
+CH.showChoices = (st) => {
+  st.els = st.order.map((a, i) => (st.kind === 'pre' ? thing(LANES[i], -st.h - 52, tex(st.q.a[a]), 'choice box') : thing(st.xs[i], -st.hs[i], tex(st.q.a[a]), 'choice box lantern')));
+  if (st === G.stretches[0]) say('Trois portiques t’attendent plus haut. Monte, et passe *sous la bonne réponse*.');
+  if (st.kind === 'vol' && st.at0 === VOL[0][0]) say('Des lanternes ! Touche celle qui porte la bonne réponse, *évite les autres* en passant de l’autre côté.');
+};
+
+/** Where « Démo ▸ » steers: under the right portal; onto the right lantern and away from the others. */
+function autoX() {
+  const st = G.live; if (!st || st.answered) return 0;
+  const r = rightSlot(st);
+  if (st.kind === 'pre') return LANES[r];
+  const up = st.hs.findIndex((h) => h > G.s);
+  return up === r ? st.xs[r] : (st.xs[up] > 0 ? -300 : st.xs[up] < 0 ? 300 : st.xs[r] || 300);
+}
+
+CH.frame = (dt) => {
+  if (G.mode === 'move' && !G.over) {
+    let dx = (G.keys.right ? 1 : 0) - (G.keys.left ? 1 : 0);
+    if (G.auto) { const tx = autoX(); dx = Math.abs(tx - Z.x) < 10 ? 0 : Math.sign(tx - Z.x); }
+    Z.x = clamp(Z.x + dx * 430 * dt, -480, 480);
+    if (G.keys.up || G.auto) {
+      const s0 = G.s; advance(300 * dt);
+      const st = G.live;
+      if (st && !st.answered) {
+        if (st.kind === 'pre') { if (s0 + HEAD < st.h && G.s + HEAD >= st.h) { const i = LANES.findIndex((x) => Math.abs(Z.x - x) < 112); answer(st, i < 0 ? null : i); } }
+        else st.hs.forEach((h, i) => { if (!st.answered && h - G.s > 0 && h - G.s < HEAD + 30 && Math.abs(Z.x - st.xs[i]) < 92) answer(st, i); });
+      }
+      if (s0 < LAB_H && G.s >= LAB_H) { $('hLab').classList.add('pulse'); say('La cabane du labo est là. Ouvre *Mon labo* quand tu veux : rien n’y est noté.'); }
+    }
+    if (!G.live && G.mode === 'move') chest(Math.floor(E0 + G.s / DEC));
+  } else Z.x += (Z.park - Z.x) * Math.min(1, 5 * dt);
+  $('stage').classList.toggle('busyM', $('mach').classList.contains('on') || $('sheet').classList.contains('on'));
+  cam(-G.W / 2, -G.s - 620);
+  const bob = Math.sin(performance.now() / 500) * 3;
+  $('zeroG').setAttribute('transform', `translate(${Z.x.toFixed(1)} ${(-G.s + bob).toFixed(1)})`);
+};
+
+/* —— LESSON 1 — « Le treuil »: wheels × a and ÷ a; a pair is 1; the cabin runs the wheels that remain —— */
+const L1 = [{ a: 10, m: 3, n: 5 }, { a: 2, m: 2, n: 5 }, { a: 10, m: 2, n: 4, prod: true }];
+const prodOf = (a, k) => Array(k).fill(a).join(' \\times ');
+const exprOf = (a, t, b) => (t && b ? `\\dfrac{${prodOf(a, t)}}{${prodOf(a, b)}}` : b ? `\\dfrac{1}{${prodOf(a, b)}}` : t ? prodOf(a, t) : '1');
+const valOf = (a, e) => (e >= 0 ? num(a ** e) : `\\dfrac{1}{${num(a ** -e)}}` + (a === 10 ? ` = ${num(10 ** e)}` : ''));
+function runL1(done) {
+  let lv = 0;
+  const start = () => {
+    const d = L1[lv], S = { t: d.m, b: d.n, folded: !!d.prod, over: false, pos: 0 };
+    const e = d.m - d.n, floors = [2, 1, 0, -1, -2, -3].filter((k) => k >= Math.min(-2, e)), first = d.prod ? `${d.a}^{${d.m}} \\times ${d.a}^{-${d.n}}` : exprOf(d.a, d.m, d.n);
+    machOn(`<div class="plate act panel" style="left:300px;top:166px;width:590px"><h4>Le treuil — niveau ${lv + 1} / ${L1.length}</h4>
+        <p style="margin:2px 0;font-size:15px">Une roue ${tex(`\\times ${d.a}`)} monte la cabine d’un étage. Une roue ${tex(`\\div ${d.a}`)} la redescend d’un étage.</p>
+        <div id="frac" class="box"></div><p id="hint" style="margin:2px 0;font-size:15px;color:var(--soft)"></p></div>
+      <div class="plate act panel" style="left:930px;top:160px;width:372px"><h4>La cabine part de 1 — où s’arrêtera-t-elle ?</h4><div id="floors">
+        ${floors.map((k) => `<div class="fl${k ? '' : ' zero'}" data-e="${k}"><span class="box">${tex(`${d.a}^{${k}} = ${valOf(d.a, k)}`)}</span></div>`).join('')}
+        <div id="cab">🛗</div></div></div>`);
+    const top = (k) => (2 - k) * 57 + 6;
+    $('cab').style.top = top(0) + 'px';
+    const draw = () => {
+      const f = $('frac');
+      if (S.folded) { f.innerHTML = `<div class="big">${tex(first)}</div><button class="btn" id="unf">Déplier les puissances en roues</button>`; $('unf').onclick = unfold; }
+      else {
+        const row = (n, c, sym) => Array.from({ length: n }, () => `<span class="wh ${c}">${tex(`${sym} ${d.a}`)}</span>`).join('') || (c === 'up' ? tex('1') : '');
+        f.innerHTML = `<div class="rowT" data-drop="t">${row(S.t, 'up', '\\times')}</div><div class="bar"></div><div class="rowB" data-drop="b">${row(S.b, 'dn', '\\div')}</div>`;
+        f.querySelectorAll('.wh').forEach((w) => drag(w, (n, tg) => {
+          const z = tg?.closest?.('[data-drop]'); if (!z) return;
+          if (z.dataset.drop === (n.classList.contains('up') ? 'b' : 't')) cancel(); else say(`Glisse une roue $\\times ${d.a}$ *sur* une roue $\\div ${d.a}$ : ensemble, elles valent $1$.`);
+        }));
+      }
+      $('hint').innerHTML = S.folded ? '' : S.t && S.b ? 'Glisse une roue bleue sur une roue orange : la paire disparaît.' : mt(`Il reste *${S.t + S.b} roue${S.t + S.b > 1 ? 's' : ''}* $${S.t ? '\\times' : '\\div'} ${d.a}$. Clique l’étage d’arrivée.`);
+      sign(d.prod ? 'Un produit de puissances, déplié' : 'Un quotient de facteurs égaux', tex(S.folded ? first : `${first} = ${exprOf(d.a, S.t, S.b)}`));
+      chest(S.t && S.b ? '?' : S.t - S.b);
+    };
+    const unfold = () => { S.folded = false; SFX.step(); draw(); say(`$${d.a}^{${d.m}}$ : ${d.m} roue${d.m > 1 ? 's' : ''} qui monte${d.m > 1 ? 'nt' : ''}. $${d.a}^{-${d.n}}$ : ${d.n} roues qui *descendent*. Simplifie les paires.`); };
+    const cancel = () => {
+      if (!S.t || !S.b || S.over) return;
+      const u = document.querySelector('.wh.up:not(.gone)'), w = document.querySelector('.wh.dn:not(.gone)'); u?.classList.add('gone'); w?.classList.add('gone');
+      S.t--; S.b--; SFX.good(); setTimeout(draw, 300);
+      say(`$${d.a} \\div ${d.a} = 1$ : monter d’un étage puis redescendre d’un étage, ça ne change rien.`);
+    };
+    const pick = async (k) => {
+      if (S.over || S.run) return;
+      if (S.folded) return say('Déplie d’abord les puissances : tu verras les roues.');
+      if (S.t && S.b) return say('Simplifie d’abord : il reste des paires à faire disparaître.');
+      S.run = true; document.querySelectorAll('.fl').forEach((f) => f.classList.toggle('flag', +f.dataset.e === k));
+      const way = Math.sign(e);
+      // the cabin goes to the floor HE chose and stays there; a wrong one is never replaced by the right one
+      say('Ton drapeau est planté. La cabine y va…');
+      while (S.pos !== k) { S.pos += Math.sign(k - S.pos); $('cab').style.top = top(S.pos) + 'px'; SFX.tick(); await wait(300); }
+      S.run = false;
+      if (k !== e) return miss(k === 0 ? 'La cabine reste à $1$. Mais il reste des roues à tourner : elle ne peut pas s’arrêter là.'
+        : Math.sign(k) !== way ? `La cabine est à ton étage, $${d.a}^{${k}}$. Mais les roues qui restent sont des roues $${way < 0 ? '\\div' : '\\times'} ${d.a}$ : elles la font *${way < 0 ? 'descendre' : 'monter'}*. Choisis un autre étage.`
+          : `La cabine est à ton étage, $${d.a}^{${k}}$ : le bon côté de $1$, mais pas le bon étage. Une roue, un étage : *compte les roues* qui restent, puis choisis un autre étage.`);
+      S.over = true; key();
+      sign('Une seule puissance', tex(`${first} = ${d.a}^{${e}} = ${valOf(d.a, e)}`));
+      say(e < 0 ? `Oui ! $${d.a}^{${e}}$ : ${-e} étages *sous* $1$. C’est $\\dfrac{1}{${d.a}^{${-e}}}$ — tout petit, mais jamais négatif.` : `Oui ! Il reste ${e} roues qui montent : $${d.a}^{${e}}$.`, 'happy');
+      await wait(2300); lv++;
+      if (lv < L1.length) { machOff(); await wait(560); start(); } else done();
+    };
+    document.querySelectorAll('.fl').forEach((f) => (f.onclick = () => pick(+f.dataset.e)));
+    draw();
+    if (lv === 0) say('Le treuil du ballon : trois roues qui montent, cinq qui redescendent. *Fais disparaître les paires*, puis dis où la cabine s’arrête.');
+    G.demo = async () => { if (S.folded) { unfold(); await wait(700); } while (S.t && S.b) { cancel(); await wait(520); } await wait(300); pick(e); await until(() => S.over, 9000); await wait(3100); };
+  };
+  start();
+}
+
+/* —— LESSON 2 — « Le phare »: a beam of a × 10ⁿ on a track of powers of ten —— */
+const L2 = [{ cap: 'Le phare vise la Lune', a: 3.84, e: 5, unit: 'km', lo: 2, hi: 8, from: '🗼', to: '🌙', what: 'La Lune est à', name: 'la Lune' },
+  { cap: 'Le microscope vise une bactérie', a: 2, e: -6, unit: 'm', lo: -9, hi: -3, from: '🔬', to: '🦠', what: 'Une bactérie mesure', name: 'la bactérie' }];
+function runL2(done) {
+  let lv = 0;
+  const start = () => {
+    const d = L2[lv], T = rnd(d.a * 10 ** d.e, 9), S = { n: d.e < 0 ? -3 : 2, over: false, fired: false };
+    const X = (v) => ((Math.log10(v) - d.lo) / (d.hi - d.lo)) * 940;
+    machOn(`<div class="plate act panel" style="left:300px;top:166px;width:640px"><h4>${d.cap} — ${lv + 1} / ${L2.length}</h4>
+        <p style="margin:2px 0">${d.what} ${tex(`${num(T)}\\ \\text{${d.unit}}`)}. Règle l’exposant, puis envoie.</p>
+        <div class="big box" id="live"></div>
+        <div style="display:flex;gap:10px"><button class="btn quiet" id="dn">− un cran</button><button class="btn quiet" id="up">+ un cran</button><span class="grow"></span><button class="btn" id="fire">Envoyer ▸</button></div></div>
+      <div class="act" style="left:330px;top:560px;width:940px"><div class="axis"></div><div id="beam"></div>
+        ${Array.from({ length: d.hi - d.lo + 1 }, (_, i) => `<div class="notch box" style="left:${(i / (d.hi - d.lo)) * 940}px">${tex(`10^{${d.lo + i}}`)}</div>`).join('')}
+        <div id="goal" style="left:${X(T)}px"><span style="font-size:44px">${d.to}</span></div><div style="position:absolute;left:-84px;top:-34px;font-size:40px">${d.from}</div></div>`);
+    const draw = () => {
+      $('live').innerHTML = tex(`${num(d.a)} \\times 10^{${S.n}} = ${num(rnd(d.a * 10 ** S.n, 12))}\\ \\text{${d.unit}}`);
+      sign(d.cap, tex(`${num(T)} = ${num(d.a)} \\times 10^{\\,?}`)); chest(S.n);
+    };
+    const turn = (k) => { if (S.over) return; S.n = clamp(S.n + k, d.lo, d.hi); SFX.tick(); draw(); };
+    const fire = async () => {
+      if (S.over) return; S.fired = true; $('beam').style.width = clamp(X(d.a * 10 ** S.n), 0, 960) + 'px'; SFX.step(); await wait(1150);
+      if (S.n !== d.e) return miss(`$${num(d.a)} \\times 10^{${S.n}} = ${num(rnd(d.a * 10 ** S.n, 12))}$ ${d.unit} : le faisceau s’arrête ${S.n < d.e ? 'bien avant' : 'bien après'} ${d.name}. À chaque cran, *la virgule saute d’un rang*.`);
+      S.over = true; SFX.win(); sign(d.cap, tex(`${num(T)} = ${num(d.a)} \\times 10^{${d.e}}`));
+      say(`Touché ! $${num(T)} = ${num(d.a)} \\times 10^{${d.e}}$ : la virgule a sauté de ${Math.abs(d.e)} rangs vers la ${d.e > 0 ? 'droite' : 'gauche'}.`, 'happy');
+      await wait(2200); lv++;
+      if (lv < L2.length) { machOff(); await wait(560); start(); } else { key(); await wait(900); done(); }
+    };
+    $('up').onclick = () => turn(1); $('dn').onclick = () => turn(-1); $('fire').onclick = fire;
+    G.onKey = (k) => { if (k === 'up') turn(1); if (k === 'down') turn(-1); };
+    draw();
+    say(lv === 0 ? `Tu es assez haut pour viser la Lune. Le phare envoie $${num(d.a)} \\times 10^{\\,?}$ km : *choisis l’exposant*, regarde le nombre changer, et envoie.` : 'Et maintenant, tout en bas de la règle : très petit, c’est un exposant *négatif*.');
+    G.demo = async () => { while (S.n !== d.e) { turn(Math.sign(d.e - S.n)); await wait(330); } await wait(300); fire(); await until(() => S.over, 5000); await wait(lv === L2.length - 1 ? 3400 : 3000); };
+  };
+  start();
+}
+
+/* —— LESSON 3 — « Le câble »: add the two squares, then ZOOM on the ruler to catch the side of a square of area 20 —— */
+const L3 = { dx: 4, dy: 2 };
+function runL3(done) {
+  const d = L3, A2 = d.dx ** 2 + d.dy ** 2, root = Math.sqrt(A2), u = 56, S = { phase: 'sum', got: new Set(), lo: 0, step: 1, over: false, busy: false };
+  const ax = 340, ay = 600, bx = ax + d.dx * u, by = ay - d.dy * u, sq = (t) => rnd(t * t, 4);
+  machOn(`<svg class="act" width="1366" height="768" style="left:0;top:0;pointer-events:none"><g stroke="#16203d" stroke-width="3">
+        <path d="M${ax - 60} ${ay}h76v44h-76z" fill="#b9c2cf"/><path d="M${bx - 16} ${by}h90v${d.dy * u + 44}h-90z" fill="#b9c2cf"/>
+        <path d="M${ax} ${ay}H${bx}V${by}" fill="none" stroke-dasharray="7 7" stroke="#3b6fd4"/><path d="M${bx - 16} ${ay}h16v-16" fill="none" stroke="#3b6fd4"/></g>
+        <path d="M${ax} ${ay}L${bx} ${by}" stroke="#e0524f" stroke-width="2" stroke-dasharray="3 7" opacity=".6"/><path id="cable" fill="none" stroke="#e0524f" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="${ax}" cy="${ay}" r="8" fill="#16203d"/><circle cx="${bx}" cy="${by}" r="8" fill="#16203d"/></svg>
+      <div class="box" style="left:${ax + (d.dx * u) / 2 - 26}px;top:${ay + 6}px;font-size:20px;font-weight:800">${tex(`${d.dx}\\ \\text{m}`)}</div>
+      <div class="box" style="left:${bx + 10}px;top:${(ay + by) / 2 - 16}px;font-size:20px;font-weight:800">${tex(`${d.dy}\\ \\text{m}`)}</div>
+      <div class="box" style="left:${(ax + bx) / 2 - 36}px;top:${(ay + by) / 2 - 52}px;font-size:24px;font-weight:800;color:var(--red)">${tex('x')}</div>
+      <div class="plate act panel" id="p3" style="left:680px;top:176px;width:640px;min-height:300px"></div>`);
+  const pieces = shuffle([['sq', d.dx, `${d.dx}^{2} = ${d.dx ** 2}`], ['sq', d.dy, `${d.dy}^{2} = ${d.dy ** 2}`], ['len', d.dx, `${d.dx}`], ['len', d.dy, `${d.dy}`]]);
+  const ticks = () => Array.from({ length: 11 }, (_, i) => rnd(S.lo + i * S.step, 2));
+  const draw = () => {
+    if (S.phase === 'sum') {
+      $('p3').innerHTML = `<h4>1 · Le carré du câble</h4><p style="margin:2px 0 8px;font-size:16px">Le triangle est rectangle. Glisse dans le cadre <em>ce que Pythagore additionne</em>.</p>
+        <div id="sumBox" data-drop="1" class="box" style="min-height:92px;border:4px dashed var(--red);border-radius:14px;display:flex;gap:14px;align-items:center;padding:8px 14px;font-size:24px">${tex('x^{2} =')}
+          ${[...S.got].map((k) => `<span class="pc sq" style="width:${30 + pieces[k][1] * 12}px;height:${30 + pieces[k][1] * 12}px">${tex(String(pieces[k][1] ** 2))}</span>`).join(tex('+'))}</div>
+        <div style="display:flex;gap:16px;align-items:flex-end;margin-top:14px;min-height:92px">${pieces.map((q, k) => (S.got.has(k) ? '' : q[0] === 'sq'
+          ? `<span class="pc sq box" data-k="${k}" style="width:${30 + q[1] * 12}px;height:${30 + q[1] * 12}px">${tex(q[2])}</span>` : `<span class="pc len box" data-k="${k}" style="width:${q[1] * 34}px">${tex(q[2] + '\\ \\text{m}')}</span>`)).join('')}</div>`;
+      document.querySelectorAll('#p3 .pc[data-k]').forEach((e) => drag(e, (n, tg) => { if (tg?.closest?.('#sumBox')) put(+n.dataset.k); }));
+      sign('Le câble est l’hypoténuse', tex(S.got.size === 2 ? `x^{2} = ${d.dx}^{2} + ${d.dy}^{2} = ${A2}` : 'x^{2} = \\;?\\; + \\;?')); chest('x');
+    } else {
+      const ts = ticks(), hi = ts[10];
+      $('p3').innerHTML = `<h4>2 · Zoome sur la règle : quel nombre a pour carré ${A2} ?</h4>
+        <p id="zt" style="margin:2px 0;font-size:16px"></p>
+        <div id="rule" class="fade" style="position:relative;height:118px;margin:14px 20px 4px 26px">${ts.map((t, i) => `<div class="tk3" style="left:${i * 57}px"><b class="box">${tex(num(t))}</b><i></i><span class="box">${tex(num(sq(t)))}</span></div>`).join('')}
+          ${S.phase === 'zoom' ? ts.slice(0, 10).map((t, i) => `<button class="gap3" data-i="${i}" style="left:${i * 57 + 2}px" aria-label="entre ${numT(t)} et ${numT(ts[i + 1])}"></button>`).join('') : ''}<div class="rl"></div></div>
+        <div id="cut" style="display:flex;gap:10px;align-items:center;min-height:50px"></div>`;
+      $('zt').innerHTML = mt(S.phase === 'zoom' ? `En haut : un nombre. En bas : *son carré*. Clique l’intervalle où le carré passe par $${A2}$.` : `Tu le tiens entre $${num(S.lo)}$ et $${num(hi)}$. Le câble se coupe *au dixième près* : quelle longueur ?`);
+      if (S.phase === 'zoom') document.querySelectorAll('.gap3').forEach((b) => (b.onclick = () => zoom(+b.dataset.i)));
+      else {
+        const opts = shuffle([rnd(Math.floor(root * 10) / 10, 1), rnd(Math.ceil(root * 10) / 10, 1), rnd(Math.floor(root * 100) / 100, 2)]);
+        $('cut').innerHTML = opts.map((o) => `<button class="btn quiet box" data-o="${o}" style="font-size:20px">${tex(`${num(o)}\\ \\text{m}`)}</button>`).join('') + '<span style="font-size:15px;color:var(--soft)">puis le câble part.</span>';
+        document.querySelectorAll('#cut [data-o]').forEach((b) => (b.onclick = () => cut(+b.dataset.o, b)));
+      }
+      sign('Valeur exacte, puis encadrement', tex(`x = \\sqrt{${A2}} \\qquad ${num(S.lo)} < \\sqrt{${A2}} < ${num(hi)}`)); chest(numT(S.lo));
+    }
+  };
+  const put = (k) => {
+    if (S.phase !== 'sum' || S.got.has(k)) return;
+    if (pieces[k][0] === 'len') return miss(`$${pieces[k][1]}$ m est une *longueur*. Pythagore n’additionne pas les longueurs, il additionne leurs *carrés* : sinon le câble ferait $${d.dx} + ${d.dy}$ m, bien trop long.`);
+    S.got.add(k); SFX.good(); draw();
+    if (S.got.size === 2) { say(`$x^{2} = ${d.dx ** 2} + ${d.dy ** 2} = ${A2}$. Le câble mesure donc *le nombre dont le carré est $${A2}$* : on l’écrit $\\sqrt{${A2}}$. Cherchons combien ça fait.`, 'happy'); setTimeout(() => { S.phase = 'zoom'; draw(); }, 2200); }
+  };
+  const zoom = (i) => {
+    if (S.phase !== 'zoom') return; const ts = ticks(), a = ts[i], b = ts[i + 1];
+    if (!(sq(a) < A2 && A2 < sq(b))) return miss(`Entre $${num(a)}$ et $${num(b)}$, les carrés vont de $${num(sq(a))}$ à $${num(sq(b))}$ : $${A2}$ n’est pas dedans.`);
+    SFX.good();
+    say(S.step === 1 ? `Oui : $${num(a)}^{2} = ${num(sq(a))}$ et $${num(b)}^{2} = ${num(sq(b))}$. On zoome : *dix fois plus fin*.` : `Encore plus près : entre $${num(a)}$ et $${num(b)}$. Regarde les carrés : aucun nombre à virgule ne tombe juste sur $${A2}$ — c’est pour ça qu’on garde $\\sqrt{${A2}}$.`);
+    S.lo = a; if (S.step === 1) S.step = 0.1; else { S.step = 0.01; S.phase = 'cut'; }
+    draw();
+  };
+  const cut = async (o, b) => {
+    if (S.over || S.busy) return; S.busy = true;
+    const ux = (d.dx / root) * u, uy = (-d.dy / root) * u, len = Math.min(o, root);
+    $('cable').setAttribute('d', `M${ax} ${ay}L${ax + ux * len} ${ay + uy * len}`); SFX.step(); await wait(600); S.busy = false;
+    const best = rnd(Math.round(root * 10) / 10, 1);
+    if (o !== best) { b.disabled = true; return miss(rnd(o, 1) === o ? `$${num(o)}^{2} = ${num(sq(o))}$ : trop court, le câble n’atteint pas le crochet. Regarde sur la règle de quel côté le carré est le plus près de $${A2}$.`
+      : `$${num(o)}$ m tient, mais c’est une valeur *au centième*. On te demande le dixième : un seul chiffre après la virgule.`); }
+    S.over = true; key(); sign('Exacte, puis approchée', tex(`x = \\sqrt{${A2}} \\approx ${num(best)}`));
+    say(`Le câble tient ! Valeur exacte : $\\sqrt{${A2}}$ m. Valeur approchée au dixième : $${num(best)}$ m, parce que $\\sqrt{${A2}} \\approx ${num(rnd(root, 2))}$ est plus près de $${num(best)}$ que de $${num(rnd(best - 0.1, 1))}$.`, 'happy');
+    await wait(3600); done();
+  };
+  draw();
+  say(`Il faut un câble entre les deux plates-formes : $${d.dx}$ m en largeur, $${d.dy}$ m en hauteur. D’abord son *carré* : glisse les bons morceaux dans le cadre.`);
+  G.demo = async () => {
+    for (const [k, q] of pieces.entries()) if (q[0] === 'sq') { put(k); await wait(600); }
+    await until(() => S.phase === 'zoom', 4000); await wait(700);
+    while (S.phase === 'zoom') { const ts = ticks(); zoom(ts.findIndex((t, i) => i < 10 && sq(t) < A2 && A2 < sq(ts[i + 1]))); await wait(1500); }
+    await wait(500); const b = document.querySelector(`#cut [data-o="${rnd(Math.round(root * 10) / 10, 1)}"]`); cut(+b.dataset.o, b); await until(() => S.over, 4000); await wait(4200);
+  };
+}
+
+/* —— « Mon labo » — the winch with his own numbers; nothing is scored, nothing is kept —— */
+CH.lab = (close) => {
+  const S = { a: 10, m: 2, n: 5 }, bases = [2, 3, 5, 10];
+  const row = (k, lab) => `<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:190px">${lab}</span><button class="btn quiet" data-k="${k}" data-d="-1">−</button><b id="v${k}" style="width:34px;text-align:center;font-size:20px"></b><button class="btn quiet" data-k="${k}" data-d="1">+</button></div>`;
+  machOn(`<div class="plate act panel" style="left:300px;top:176px;width:1000px"><h4>Mon labo — le treuil libre</h4>
+    <div style="display:flex;gap:30px"><div>${row('a', 'le nombre de la roue')}${row('m', 'roues qui montent')}${row('n', 'roues qui descendent')}
+      <button class="btn" id="labQ" style="margin-top:16px">Quitter le labo</button></div>
+    <div style="flex:1"><div id="labW" class="box" style="font-size:22px;min-height:150px"></div><p id="labT" style="font-size:16px"></p></div></div></div>`);
+  const draw = () => {
+    const e = S.m - S.n, c = Math.min(S.m, S.n);
+    ['a', 'm', 'n'].forEach((k) => ($('v' + k).textContent = S[k]));
+    const wheels = (n, cls, sym) => Array.from({ length: n }, (_, i) => `<span class="wh ${cls}" style="${i < c ? 'opacity:.25' : ''}">${tex(`${sym} ${S.a}`)}</span>`).join('') || tex('1');
+    $('labW').innerHTML = `<div id="frac"><div class="rowT">${wheels(S.m, 'up', '\\times')}</div><div class="bar"></div><div class="rowB">${wheels(S.n, 'dn', '\\div')}</div></div>`;
+    $('labT').innerHTML = mt(`${c} paire${c > 1 ? 's' : ''} s’efface${c > 1 ? 'nt' : ''} (en clair). Il reste ${Math.abs(e)} roue${Math.abs(e) > 1 ? 's' : ''} ${e >= 0 ? 'qui monte' : 'qui descend'}${Math.abs(e) > 1 ? 'nt' : ''}.`);
+    sign('Mon labo — le treuil libre', tex(`\\dfrac{${S.a}^{${S.m}}}{${S.a}^{${S.n}}} = ${S.a}^{${e}} = ${e >= 0 ? num(S.a ** e) : `\\dfrac{1}{${num(S.a ** -e)}}`}`)); chest(e);
+  };
+  document.querySelectorAll('#mach [data-k]').forEach((b) => (b.onclick = () => {
+    const k = b.dataset.k, dd = +b.dataset.d;
+    if (k === 'a') S.a = bases[clamp(bases.indexOf(S.a) + dd, 0, 3)]; else S[k] = clamp(S[k] + dd, 0, 6);
+    SFX.tick(); draw();
+  }));
+  $('labQ').onclick = close; draw();
+  say('Ton atelier : choisis le nombre, le nombre de roues qui montent et qui descendent. Regarde la formule, en haut, suivre tes mains.');
+  G.demo = async () => { for (const [k, dd] of [['m', 1], ['n', -1], ['n', -1], ['a', -1]]) { document.querySelector(`#mach [data-k="${k}"][data-d="${dd}"]`).click(); await wait(500); } await wait(600); close(); };
+};
+
+/* —— the pictures of « Comment ça marche » —— */
+const zf = (x, y, s = 1) => `<use href="#zero" x="${x}" y="${y}" width="${40 * s}" height="${55 * s}"/>`;
+const lbl = (x, y, t, c = '#16203d', sz = 14) => `<text x="${x}" y="${y}" font-size="${sz}" font-weight="800" fill="${c}">${t}</text>`;
+const boxS = (x, y, w, h, c = '#fff', st = '#3b6fd4') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" stroke="${st}" stroke-width="3"/>`;
+const skyS = '<defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9bd67c"/><stop offset=".5" stop-color="#bfe6f7"/><stop offset="1" stop-color="#8f7fd0"/></linearGradient></defs>';
+CH.figs = {
+  road: { t: 'The one image: a tall column of scales, the same from the first second to the last', h: 330, svg: skyS + `<rect width="720" height="330" fill="url(#fg)"/>
+    <rect x="60" y="14" width="8" height="302" rx="4" fill="#16203d"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="60" y="${40 + i * 52}" width="30" height="5" fill="#16203d"/>`).join('')}
+    ${lbl(100, 306, '10⁻⁴ m · pollen')}${lbl(100, 202, '1 m')}${lbl(100, 98, '10⁴ m · avion')}${lbl(100, 46, '10⁹ m · Soleil')}
+    <path d="M360 310V30" stroke="#8d6a22" stroke-width="4" stroke-dasharray="3 10"/>
+    ${[[290, 'portiques'], [232, 'L1 treuil'], [190, 'lanternes'], [150, 'L2 phare'], [112, 'lanternes'], [76, 'L3 câble'], [36, 'observatoire']].map(([y, t], i) => `<circle cx="360" cy="${y}" r="${i % 2 ? 13 : 8}" fill="${i % 2 ? '#f2b84b' : '#fff'}" stroke="#8d6a22" stroke-width="3"/>${lbl(384, y + 5, t)}`).join('')}
+    ${zf(540, 150)}<path d="M544 196l6 22 6-22zM568 196l6 22 6-22z" fill="#f2b84b" stroke="#e0763a" stroke-width="2"/>${lbl(520, 276, '↑ monter · ← → se diriger')}`,
+    notes: [[64, 170, 'The ruler is fixed in the world. One notch = × 10. Below « 1 m » the exponents are negative: the lesson is already in the scenery.'],
+      [360, 232, 'The road IS the altitude. Each lesson is a machine met at a fixed height; the door of a stretch is the next landmark, reached only after real distance.'],
+      [560, 150, 'Zéro on his jetpack is the only thing that moves, and he is on top: his head is the first thing to touch an answer. His chest shows the exponent of the altitude, then the number in play.'],
+      [540, 36, 'Stars per lesson (by misses), three keys per lesson (one per level of its machine), gems on the road. « Carte » shows this column with the stops gilded.']] },
+  roads: { t: 'Left: the prerequisite road — three portals. Right: the game between the steps — the lanterns', h: 250, svg: skyS + `<rect width="720" height="250" fill="url(#fg)"/><path d="M360 0v250" stroke="#fff" stroke-width="4"/>
+    ${[70, 180, 290].map((x, i) => `<path d="M${x - 44} 120v-40M${x + 44} 120v-40" stroke="#8d6a22" stroke-width="6"/><rect x="${x - 48}" y="116" width="96" height="8" rx="4" fill="#f2b84b"/>${boxS(x - 34, 64, 68, 30, '#fff', '#f2b84b')}${lbl(x - 20, 85, ['30', '1 000', '10 000'][i])}`).join('')}
+    ${zf(160, 180)}<path d="M180 176V130" stroke="#16203d" stroke-width="3" stroke-dasharray="5 5"/>
+    ${[[440, 190, '10⁷'], [640, 120, '10³'], [440, 50, '10⁻¹⁰']].map(([x, y, t]) => `<rect x="${x - 40}" y="${y - 18}" width="80" height="36" rx="18" fill="#fff6d6" stroke="#f2b84b" stroke-width="3"/>${lbl(x - 22, y + 5, t)}`).join('')}
+    <path d="M600 230q60-60 40-100" fill="none" stroke="#16203d" stroke-width="3" stroke-dasharray="5 5"/>${zf(580, 190)}`,
+    notes: [[180, 110, 'The question hangs on the sign; its three answers stand on three fixed portals higher up, dealt anew each time. He answers by steering under one while climbing. A miss is shown where it stands; he never goes back.'],
+      [694, 96, 'Between two lessons: quick calculations of the chapter on lanterns hung at three fixed heights, left and right. Touch the right one, pass on the other side of the others. A gem each; never a star, never evidence.']] },
+  m1: { t: 'Lesson 1 — « Le treuil »', h: 250, svg: `<rect width="720" height="250" fill="#eef6ff"/>${boxS(20, 30, 400, 190)}
+    ${[0, 1, 2].map((i) => `<rect x="${130 + i * 62}" y="56" width="54" height="34" rx="17" fill="#3b6fd4"/>${lbl(140 + i * 62, 79, '× 10', '#fff')}`).join('')}<rect x="70" y="102" width="300" height="4" fill="#16203d"/>
+    ${[0, 1, 2, 3, 4].map((i) => `<rect x="${68 + i * 62}" y="118" width="54" height="34" rx="17" fill="#e0763a"/>${lbl(78 + i * 62, 141, '÷ 10', '#fff')}`).join('')}
+    <path d="M157 92q-30 12-50 26" fill="none" stroke="#16203d" stroke-width="3" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+    ${boxS(470, 14, 230, 226)}${['10² = 100', '10¹ = 10', '10⁰ = 1', '10⁻¹ = 1/10', '10⁻² = 1/100'].map((t, i) => `<path d="M480 ${56 + i * 40}h210" stroke="#c9d3ea" stroke-dasharray="5 5"/>${lbl(500, 48 + i * 40, t)}`).join('')}
+    <rect x="656" y="184" width="30" height="30" rx="6" fill="#f2b84b"/>${lbl(478, 208, '⚑', '#e0524f', 20)}`,
+    notes: [[120, 100, 'The order is a fraction of wheels. Dragging a blue wheel onto an orange one makes the pair vanish: $10 \\div 10 = 1$. The sign writes the quotient and what remains, live.'],
+      [585, 30, 'The floors are powers of the wheel: each floor up is $\\times 10$, each floor down is $\\div 10$. He plants a flag where he thinks the cabin stops.'],
+      [670, 170, 'A right flag: the cabin runs the wheels that remain and stops on it. A wrong flag: the cabin goes to the floor HE chose and stays there, with the reason; he chooses another floor and it goes there too. The right answer is never shown in his place.']] },
+  m2: { t: 'Lesson 2 — « Le phare »', h: 220, svg: `<rect width="720" height="220" fill="#eef6ff"/>${boxS(20, 16, 380, 96)}${lbl(36, 44, 'La Lune est à 384 000 km')}${lbl(36, 80, '3,84 × 10³ = 3 840 km', '#3b6fd4', 20)}
+    <rect x="250" y="88" width="60" height="18" rx="6" fill="#fff" stroke="#c9d3ea"/><rect x="318" y="88" width="60" height="18" rx="6" fill="#fff" stroke="#c9d3ea"/>
+    <rect x="50" y="176" width="640" height="5" fill="#16203d"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => `<rect x="${50 + i * 106}" y="164" width="3" height="14" fill="#16203d"/>${lbl(38 + i * 106, 158, '10' + '²³⁴⁵⁶⁷⁸'[i])}`).join('')}
+    <rect x="50" y="164" width="170" height="10" rx="5" fill="#f2b84b"/><circle cx="430" cy="130" r="16" fill="#e8e8f0" stroke="#16203d" stroke-width="3"/>`,
+    notes: [[384, 30, 'He raises or lowers the exponent; the decimal writing changes live — the comma hops one rank per notch.'],
+      [220, 169, 'The beam is as long as HIS number, on a track of powers of ten. With $10^{3}$ (he counted the zeros) it stops a hundred times too short.'],
+      [466, 112, 'The Moon stands at $3{,}84 \\times 10^{5}$. Second target of the same level: a bacterium, $2 \\times 10^{-6}$ m, on the low end of the ruler.']] },
+  m3: { t: 'Lesson 3 — « Le câble »', h: 240, svg: `<rect width="720" height="240" fill="#eef6ff"/><rect x="30" y="190" width="50" height="34" fill="#b9c2cf" stroke="#16203d" stroke-width="3"/><rect x="200" y="120" width="60" height="104" fill="#b9c2cf" stroke="#16203d" stroke-width="3"/>
+    <path d="M70 190H210V120" fill="none" stroke="#3b6fd4" stroke-width="3" stroke-dasharray="6 6"/><path d="M70 190L198 126" stroke="#e0524f" stroke-width="5"/>${lbl(126, 210, '4 m')}${lbl(218, 164, '2 m')}
+    ${boxS(290, 14, 410, 212)}<rect x="306" y="34" width="250" height="60" rx="10" fill="none" stroke="#e0524f" stroke-width="3" stroke-dasharray="6 6"/>${lbl(316, 70, 'x² =')}<rect x="370" y="40" width="48" height="48" fill="#3b6fd455" stroke="#3b6fd4" stroke-width="3"/>${lbl(384, 70, '16')}<rect x="440" y="54" width="34" height="34" fill="#3b6fd455" stroke="#3b6fd4" stroke-width="3"/>${lbl(452, 76, '4')}
+    <rect x="580" y="62" width="90" height="16" fill="#e0763a55" stroke="#e0763a" stroke-width="3"/>${lbl(606, 56, '4 m', '#a8501f', 12)}
+    <path d="M310 160h370" stroke="#16203d" stroke-width="3"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => `<path d="M${310 + i * 37} 152v16" stroke="#16203d" stroke-width="2"/>`).join('')}
+    ${lbl(302, 144, '4,4', '#16203d', 12)}${lbl(338, 144, '4,5', '#16203d', 12)}${lbl(296, 190, '19,36', '#2a54a8', 12)}${lbl(334, 190, '20,25', '#2a54a8', 12)}<rect x="311" y="150" width="35" height="20" rx="5" fill="#f2b84b88"/>`,
+    notes: [[130, 150, 'The situation is the level: two platforms, $4$ m across and $2$ m up. The cable is the hypotenuse.'],
+      [430, 26, 'First the SQUARE of the cable: he drags the two squares ($16$ and $4$) into the frame. The two length sticks ($4$ m, $2$ m) are there too — dropped, they are refused: Pythagoras adds squares, not lengths.'],
+      [328, 216, 'Then the ruler: numbers above, their squares below. He clicks the interval where the square passes through $20$ — the ruler zooms ten times finer, twice ($4$–$5$, then $4{,}4$–$4{,}5$). He sees that no decimal lands exactly: $\\sqrt{20}$ is the exact value.'],
+      [620, 130, 'Last, the length « au dixième près »: the cable is launched with his choice. $4{,}4$ stops short of the hook; $4{,}47$ is refused as not what was asked; $4{,}5$ holds.']] },
+  lab: { t: 'The lab, the written moment and the landmarks — all inside the same world', h: 230, svg: skyS + `<rect width="720" height="230" fill="url(#fg)"/>
+    <path d="M40 120v-34h70v34z" fill="#fff" stroke="#16203d" stroke-width="3"/><path d="M32 86l43-30 43 30z" fill="#19b6c9" stroke="#16203d" stroke-width="3"/>${lbl(36, 146, '🔬 Mon labo')}
+    <path d="M40 210v-34h70v34z" fill="#fff" stroke="#16203d" stroke-width="3"/><path d="M32 176l43-30 43 30z" fill="#2fae6b" stroke="#16203d" stroke-width="3"/>${lbl(120, 200, '📘 révision')}
+    <path d="M150 60v-34h70v34z" fill="#fff" stroke="#16203d" stroke-width="3"/><path d="M142 26l43-24 43 24z" fill="#e0524f" stroke="#16203d" stroke-width="3"/>${lbl(230, 50, '📄 Défi brevet')}
+    <rect x="330" y="40" width="360" height="170" rx="8" fill="#fff8e6" stroke="#d9c9a3" stroke-width="3"/><path d="M352 40v170" stroke="#e0524f" opacity=".4" stroke-width="2"/>
+    ${lbl(366, 68, 'SUR TA COPIE', '#8d6a22', 12)}${lbl(366, 100, 'Écris 10² / 10⁶ sous la forme 10ⁿ.')}${lbl(366, 140, 'n =', '#16203d', 20)}<rect x="410" y="118" width="80" height="34" rx="8" fill="#fff" stroke="#d9c9a3" stroke-width="3"/>`,
+    notes: [[75, 100, '« Mon labo » is a hut on the road, and a button at any time between two steps: the winch with HIS numbers (the wheel, how many go up, how many go down). Its formula is on the hanging sign, on top, centred. Nothing is scored or kept.'],
+      [185, 40, 'The exam sheet (« Défi brevet ») lives at the weather station, the revision sheet at the refuge: fixed huts on the climb, named again on each lesson\'s end card.'],
+      [510, 130, 'The answers that count are written on a sheet of paper laid over the world (the world stays behind, the scenery fades). « Vers le brevet » is the observatory at the top: a rule and a trap per lesson, flash questions, two solved exercises.']] },
+  altA: { t: 'Not chosen A — « Le sous-marin des échelles »', w: 360, h: 190, svg: `<rect width="360" height="190" fill="#1f6fa8"/><rect width="360" height="40" fill="#bfe3f7"/>
+    <ellipse cx="170" cy="110" rx="60" ry="26" fill="#f2b84b" stroke="#16203d" stroke-width="3"/><circle cx="190" cy="106" r="10" fill="#bfe3f7" stroke="#16203d" stroke-width="3"/>
+    ${[60, 100, 140].map((y, i) => `<path d="M300 ${y}h40" stroke="#fff" stroke-width="3"/>${lbl(304, y - 5, '10' + '⁰¹²'[i], '#fff')}`).join('')}`,
+    notes: [[170, 110, 'A submarine dives: depth in powers of ten, pressure gauges. Not chosen: going DOWN for bigger numbers reads backwards, and nothing in the sea is very small or very large for a pupil.']] },
+  altB: { t: 'Not chosen B — « Zéro rétrécit »', w: 360, h: 190, svg: `<rect width="360" height="190" fill="#f4dfa6"/><rect y="150" width="360" height="40" fill="#b5651d"/>
+    ${zf(40, 60, 1.6)}${zf(150, 105, 0.8)}${zf(220, 128, 0.4)}<path d="M110 110h30M196 128h18" stroke="#16203d" stroke-width="3" marker-end="url(#ar)"/>${lbl(108, 100, '÷ 10')}${lbl(190, 118, '÷ 10')}`,
+    notes: [[150, 120, 'On a desk, Zéro shrinks ten times at each door (pencil → ant → dust) and grows back. Very clear for negative exponents; not chosen as the WORLD because the scenery would have to be redrawn at each size (the image would change) and square roots have no place in it. A piece worth mixing in.']] },
+};
+boot();
+</script>
+</body>
+</html>

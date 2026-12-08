@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-fonction-lineaire-l4-008",
+  "lessonCode": "fonction-lineaire",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Modéliser une situation",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction linéaire",
+      "modéliser",
+      "proportionnalité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une couturière coud à rythme régulier : $54$ boutons en $6$ minutes. On note $f(x)$ le nombre de boutons cousus en $x$ minutes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "La situation est une situation de proportionnalité : $f(x) = ax$. Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On sait que $f(6) = 54$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $54$ par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 54 \\div 6 = 9$ : $f(x) = 9x$.",
+        "incorrect": "Le coefficient est ce qui correspond à une seule unité."
+      },
+      "solution": {
+        "lines": [
+          "$a \\times 6 = 54$",
+          "$a = 9$",
+          "$f(x) = 9x$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(11)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "99",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $11$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $11$ par $9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(11) = 9 \\times 11 = 99$ boutons.",
+        "incorrect": "Utilise le coefficient trouvé."
+      },
+      "solution": {
+        "lines": [
+          "$f(11) = 9 \\times 11 = 99$"
+        ],
+        "result": "99"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de minutes compte-t-on $153$ boutons ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $9x = 153$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $153$ par $9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 153 \\div 9 = 17$.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$9x = 153$",
+          "$x = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

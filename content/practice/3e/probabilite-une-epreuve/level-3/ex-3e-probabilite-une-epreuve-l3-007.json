@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l3-007",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un événement, deux couleurs",
+    "estimatedMinutes": 5,
+    "tags": [
+      "probabilité",
+      "dénombrement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une boîte contient $7$ cubes rouges, $9$ cubes jaunes, $4$ cubes bleus. On en prend un objet au hasard, sans regarder."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien d’issues réalisent l’événement « prendre un objet parmi les rouges ou les bleus » ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toutes les issues de l’une ou de l’autre couleur sont favorables."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les objets de ces deux couleurs."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 + 4 = 11$ issues favorables.",
+        "incorrect": "Les deux couleurs comptent : il faut les additionner."
+      },
+      "solution": {
+        "lines": [
+          "$7 + 4 = 11$"
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de cet événement ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11/20",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{11}{20}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues possibles : $7 + 9 + 4 = 20$",
+          "$p = \\dfrac{11}{20}$"
+        ],
+        "result": "11/20"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

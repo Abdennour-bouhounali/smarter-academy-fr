@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-grandeurs-composees-l4-010",
+  "lessonCode": "grandeurs-composees",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Remplir un récipient",
+    "estimatedMinutes": 7,
+    "tags": [
+      "débit",
+      "durée",
+      "volume",
+      "pavé droit",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un évier a la forme d’un pavé droit long de $5$ dm, large de $4$ dm et haut de $2$ dm. Pour remplir ce récipient, on ouvre un robinet dont le débit est de $8$ L/min. On rappelle qu’un décimètre cube contient un litre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le volume de ce récipient, en litres ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le volume d’un pavé droit : longueur × largeur × hauteur. Avec des décimètres, il est en dm³."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie les trois dimensions ; chaque dm³ contient un litre."
+        }
+      ],
+      "feedback": {
+        "correct": "$5 \\times 4 \\times 2 = 40$ dm³, soit $40$ L.",
+        "incorrect": "Multiplie les trois dimensions, sans en oublier une et sans les ajouter."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 4 \\times 2 = 40$ dm³",
+          "$40$ L"
+        ],
+        "result": "$40$ L"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de minutes faut-il pour le remplir entièrement ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le robinet verse $8$ litres à chaque minute : combien de fois $8$ litres dans le volume à remplir ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le volume du récipient par le débit du robinet."
+        }
+      ],
+      "feedback": {
+        "correct": "$40 \\div 8 = 5$ min. Les unités : des L divisés par des L/min donnent des min.",
+        "incorrect": "Une durée : le volume divisé par le débit. Contrôle par les unités : le résultat doit être en minutes."
+      },
+      "solution": {
+        "lines": [
+          "$40 \\div 8 = 5$ min"
+        ],
+        "result": "$5$ min"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

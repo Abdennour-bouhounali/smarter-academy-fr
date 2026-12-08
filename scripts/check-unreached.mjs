@@ -44,7 +44,9 @@ const KEPT = {
 const FROZEN = ['lessons/legacy/'];
 
 const isCode = (file) => /\.(jsx?|mjs)$/.test(file);
-const isTest = (file) => /\.test\.|__tests__|\/test\/|setupTests/.test(file);
+// a lesson's `*.blueprint.mjs` is the SOURCE that `npm run lesson:build` compiles (scripts/lesson-build.mjs): the app
+// never imports it, and it is not dead
+const isTest = (file) => /\.test\.|__tests__|\/test\/|setupTests|\.blueprint\.mjs$/.test(file);
 
 function listFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

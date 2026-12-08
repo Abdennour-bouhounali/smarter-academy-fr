@@ -114,7 +114,7 @@ async function packFlags(dir, lessonId, rel) {
   const { LESSON_PACK: p } = await import(pathToFileURL(file).href);
   if (!p) { problems.push(`${where} : no LESSON_PACK export`); return null; }
   if (p.id !== lessonId) problems.push(`${where} : id « ${p.id} » ≠ the lesson « ${lessonId} »`);
-  const KNOWN = ['id', 'phone', 'world', 'knowledge', 'coach', 'board', 'revision'];
+  const KNOWN = ['id', 'phone', 'world', 'knowledge', 'coach', 'board', 'revision', 'training'];
   for (const k of Object.keys(p)) if (!KNOWN.includes(k)) problems.push(`${where} : unknown key « ${k} » (known: ${KNOWN.join(', ')})`);
   const fn = (v) => typeof v === 'function';
   if (p.world && !(typeof p.world.id === 'string' && fn(p.world.content))) problems.push(`${where} : world = { id, content: () => import() }`);
@@ -130,6 +130,8 @@ async function packFlags(dir, lessonId, rel) {
   if (p.coach) flags.coach = true;
   if (p.board) flags.board = true;
   if (p.revision) flags.revision = true;
+  // a FLAT world whose lesson declares the kit's training space (a 3D world always has it)
+  if (p.training === true) flags.training = true;
   return flags;
 }
 

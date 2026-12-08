@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-double-distributivite-l1-002",
+  "lessonCode": "double-distributivite",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Développer $(x + 3)(x + 4)$",
+    "estimatedMinutes": 5,
+    "tags": [
+      "double distributivité",
+      "développer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_double-distributivite_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = (x + 3)(x + 4)$. Une fois développée et réduite, $A$ s’écrit $x^2 + bx + c$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Dans $A$, on distribue d’abord : $A = x(x + 4) + 3(x + 4)$. Développe $3(x + 4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "3x+12",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre $3$ multiplie chacun des deux termes de la parenthèse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les deux produits, puis écris leur somme."
+        }
+      ],
+      "feedback": {
+        "correct": "$3(x + 4) = 3x + 12$.",
+        "incorrect": "Le facteur multiplie les deux termes de la parenthèse, pas seulement le premier."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times x = 3x$ et $3 \\times 4 = 12$.",
+          "Donc $3(x + 4) = 3x + 12$."
+        ],
+        "result": "3x + 12"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est le nombre de $x$ dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 7$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = x \\times x + x \\times 4 + 3 \\times x + 3 \\times 4$.",
+          "$A = x^2 + 4x + 3x + 12$.",
+          "$A = x^2 + 7x + 12$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$c$ est le nombre seul dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$c = 12$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = x \\times x + x \\times 4 + 3 \\times x + 3 \\times 4$.",
+          "$A = x^2 + 4x + 3x + 12$.",
+          "$A = x^2 + 7x + 12$."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-lire-une-fonction-l1-010",
+  "lessonCode": "lire-une-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer pour remplir un tableau",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $g$ définie par $g(x) = (x + 1)(x + 3)$. On remplit son tableau de valeurs pour placer des points de sa courbe."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $g(2)$.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $2$ dans l’expression."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord ce qui est entre parenthèses, puis les produits."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(2) = 15$ : sous $2$, le tableau porte $15$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$g(2) = (2 + 1) \\times (2 + 3)$.",
+          "$g(2) = 15$."
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Le point de la courbe de $g$ d’abscisse $4$ a pour ordonnée un nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée d’un point de la courbe est l’image de son abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(4)$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le point $(4\\,;\\,35)$ est sur la courbe de $g$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "L’ordonnée est $g(4)$.",
+          "$g(4) = 35$ : on place le point $(4\\,;\\,35)$."
+        ],
+        "result": "35"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

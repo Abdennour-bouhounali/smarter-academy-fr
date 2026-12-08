@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l5-004",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux programmes, un même résultat",
+    "estimatedMinutes": 10,
+    "tags": [
+      "programme de calcul",
+      "équation",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui soustraire 7 ; multiplier le résultat par 4. Programme B : choisir un nombre ; le multiplier par 6 ; soustraire 34."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On choisit $x$. Écris le résultat du programme A, développé et réduit.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "4x-28",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La première opération porte sur $x$ ; son résultat entier est multiplié."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $4(x − 7)$, puis développe."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A donne $4x − 28$.",
+        "incorrect": "Place des parenthèses autour du premier résultat avant de multiplier."
+      },
+      "solution": {
+        "lines": [
+          "$4(x − 7) = 4x − 28$."
+        ],
+        "result": "4x − 28"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quel nombre de départ les deux programmes donnent-ils le même résultat ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme B donne $6x − 34$ : écris que les deux résultats sont égaux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $4x − 28 = 6x − 34$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 3$.",
+        "incorrect": "Rassemble les $x$ dans un membre et les nombres dans l’autre."
+      },
+      "solution": {
+        "lines": [
+          "$4x − 28 = 6x − 34$.",
+          "$−2x = −6$.",
+          "$x = 3$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 210
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est ce résultat commun ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-16",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par la solution dans l’un des deux programmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $6 \\times 3 − 34$, puis contrôle avec le programme A."
+        }
+      ],
+      "feedback": {
+        "correct": "Les deux programmes donnent −16.",
+        "incorrect": "Fais passer la solution dans chaque programme : les deux résultats doivent être égaux."
+      },
+      "solution": {
+        "lines": [
+          "Programme B : $6 \\times 3 − 34 = −16$.",
+          "Programme A : $4 \\times (−4) = −16$."
+        ],
+        "result": "−16"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

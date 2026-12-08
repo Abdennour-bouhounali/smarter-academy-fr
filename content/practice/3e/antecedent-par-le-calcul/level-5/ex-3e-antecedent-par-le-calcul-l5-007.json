@@ -1,0 +1,157 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l5-007",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un tarif, une courbe",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "fonction affine",
+      "lecture graphique",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une laverie demande $3$ € pour la lessive, puis $2$ € par heure de machine. On note $f(x)$ le prix payé, en euros, pour $x$ heures : $f(x) = 2x + 3$. Sur la courbe de $f$, Noé lit qu’avec $16$ € on a environ $6$ heures."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(6)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $6$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie par $2$, puis ajoute $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(6) = 2 \\times 6 + 3 = 15$.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(6) = 2 \\times 6 + 3 = 15$",
+          "$15 \\neq 16$ : la lecture de Noé est approchée."
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’heures a-t-on exactement avec $16$ € ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $16$ par $f$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $2x + 3 = 16$ : enlève $3$, puis divise par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2x = 13$, donc $x = 6{,}5$.",
+        "incorrect": "Défais la dernière étape d’abord."
+      },
+      "solution": {
+        "lines": [
+          "$2x + 3 = 16$",
+          "$2x = 13$",
+          "$x = 6{,}5$"
+        ],
+        "result": "6{,}5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Une amie de Noé a payé $12$ €. Combien d’heures ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $12$ par $f$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $2x + 3 = 12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2x = 9$, donc $x = 4{,}5$ heures.",
+        "incorrect": "Vérifie en calculant $f$ de ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$2x + 3 = 12$",
+          "$2x = 9$",
+          "$x = 4{,}5$"
+        ],
+        "result": "4{,}5"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

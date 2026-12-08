@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notion-de-fonction-l1-010",
+  "lessonCode": "notion-de-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire la notation des fonctions",
+    "estimatedMinutes": 2,
+    "tags": [
+      "fonction",
+      "notation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction $s$ associe au nombre $8$ le nombre $-3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec la notation des fonctions, on écrit $s(\\ldots) = -3$. Quel nombre s’écrit entre les parenthèses ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "recall",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les parenthèses accueillent le nombre que la fonction reçoit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La fonction $s$ reçoit un nombre et en donne un autre : lequel reçoit-elle ?"
+        }
+      ],
+      "feedback": {
+        "correct": "On écrit $s(8) = -3$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$s$ reçoit $8$ et donne $-3$.",
+          "$s(8) = -3$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $s(8)$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "recall",
+      "answerType": "rational",
+      "expectedAnswer": "-3",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$s(8)$ est le nombre que $s$ associe à $8$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis la phrase de l’énoncé."
+        }
+      ],
+      "feedback": {
+        "correct": "$s(8) = -3$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$s(8) = -3$."
+        ],
+        "result": "-3"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

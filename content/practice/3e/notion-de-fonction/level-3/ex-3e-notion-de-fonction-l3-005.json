@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notion-de-fonction-l3-005",
+  "lessonCode": "notion-de-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Image et antécédent",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "image",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On sait que $q(-3) = 8$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’image de $-3$ par $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre que la fonction fournit : ce qui sort."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans $q(-3) = 8$, ce qui sort est après le signe égal."
+        }
+      ],
+      "feedback": {
+        "correct": "L’image de $-3$ par $q$ est $8$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$q(-3) = 8$ : l’image de $-3$ par $q$ est $8$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne un antécédent de $8$ par $q$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "-3",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un antécédent est un nombre qui entre dans la fonction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans $q(-3) = 8$, ce qui entre est entre les parenthèses."
+        }
+      ],
+      "feedback": {
+        "correct": "$-3$ est un antécédent de $8$ par $q$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$q(-3) = 8$ : $-3$ est un antécédent de $8$ par $q$."
+        ],
+        "result": "-3"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

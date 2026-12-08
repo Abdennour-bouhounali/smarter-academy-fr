@@ -1,0 +1,191 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l5-003",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Comparer deux séries",
+    "estimatedMinutes": 7,
+    "tags": [
+      "comparaison",
+      "moyenne",
+      "étendue"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le nombre de visiteurs d’une bibliothèque, heure par heure. Pour le lundi : $30$ ; $34$ ; $32$ ; $36$. Pour le samedi : $18$ ; $46$ ; $24$ ; $44$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la moyenne de la série de le lundi ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "33",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une comparaison commence par un indicateur de position."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les $4$ valeurs, puis divise par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$132 \\div 4 = 33$. Pour le samedi : $132 \\div 4 = 33$. Les deux moyennes sont égales.",
+        "incorrect": "Additionne toutes les valeurs, puis divise par leur nombre."
+      },
+      "solution": {
+        "lines": [
+          "$30 + 34 + 32 + 36 = 132$",
+          "$132 \\div 4 = 33$"
+        ],
+        "result": "33"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’étendue de la série de le lundi ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La moyenne ne dit pas si les valeurs sont resserrées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $36 - 30$."
+        }
+      ],
+      "feedback": {
+        "correct": "$36 - 30 = 6$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $36$",
+          "plus petite valeur : $30$",
+          "$36 - 30 = 6$"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’étendue de la série de le samedi ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "28",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le même calcul, sur l’autre série."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $46 - 18$."
+        }
+      ],
+      "feedback": {
+        "correct": "$46 - 18 = 28$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $46$",
+          "plus petite valeur : $18$",
+          "$46 - 18 = 28$"
+        ],
+        "result": "28"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quelle est l’étendue de la série la plus régulière ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série la plus régulière a les valeurs les plus resserrées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux étendues."
+        }
+      ],
+      "feedback": {
+        "correct": "Même moyenne, $33$, mais des étendues de $6$ et de $28$ : la série de le lundi est la plus régulière.",
+        "incorrect": "Une série régulière a une petite étendue."
+      },
+      "solution": {
+        "lines": [
+          "$6 < 28$",
+          "la plus régulière : le lundi"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

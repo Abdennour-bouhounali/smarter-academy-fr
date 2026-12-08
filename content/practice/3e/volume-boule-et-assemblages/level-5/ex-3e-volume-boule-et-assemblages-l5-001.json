@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l5-001",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le cube percé",
+    "estimatedMinutes": 8,
+    "tags": [
+      "solide évidé",
+      "cube",
+      "cylindre",
+      "différence",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un cube en bois d’arête $10$ cm est percé de part en part, d’une face à la face opposée, par un trou en forme de cylindre de rayon $3$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule le volume du cube avant le perçage, en cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le volume d’un cube est le cube de son arête."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie l’arête par elle-même, puis encore une fois par l’arête."
+        }
+      ],
+      "feedback": {
+        "correct": "$10^3 = 10 \\times 10 \\times 10 = 1\\,000$ cm³.",
+        "incorrect": "Le volume d’un cube n’est pas le triple de l’arête : l’arête est trois fois facteur."
+      },
+      "solution": {
+        "lines": [
+          "$10^3 = 1\\,000$ cm³"
+        ],
+        "result": "$1\\,000$ cm³"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le volume de bois qui reste, arrondi au cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "717",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le trou traverse tout le cube : c’est un cylindre dont la hauteur est l’arête du cube."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le volume exact du trou, $\\pi \\times r^2 \\times h$, puis retire-le du volume du cube. Arrondis une seule fois, à la fin."
+        }
+      ],
+      "feedback": {
+        "correct": "Trou : $\\pi \\times 3^2 \\times 10 = 90\\pi$ cm³. Bois : $1\\,000 - 90\\pi = 717{,}256\\ldots$, soit $717$ cm³ à l’unité.",
+        "incorrect": "Le trou est un vide : son volume se retranche. Sa hauteur est l’arête du cube, et son rayon est au carré."
+      },
+      "solution": {
+        "lines": [
+          "trou : $\\pi \\times 3^2 \\times 10 = 90\\pi$ cm³",
+          "bois : $1\\,000 - 90\\pi \\approx 717$ cm³"
+        ],
+        "result": "$717$ cm³"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

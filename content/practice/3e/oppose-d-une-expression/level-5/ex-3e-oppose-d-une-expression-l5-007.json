@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-oppose-d-une-expression-l5-007",
+  "lessonCode": "oppose-d-une-expression",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Ce qui reste, avec des lettres",
+    "estimatedMinutes": 8,
+    "tags": [
+      "mise en expression",
+      "parenthèses",
+      "facteur négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_oppose-d-une-expression_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un magasin a $18x + 80$ boîtes de clous en stock. Il en vend $5x + 12$ le matin, puis $4$ lots de $x + 2$ boîtes l’après-midi. Le nombre $x$ est un entier positif."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris le nombre de boîtes qui restent sous la forme d’une seule expression, puis réduis-la.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_oppose-d-une-expression_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "9x+60",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce qu’on retire se soustrait : chaque quantité retirée s’écrit entre parenthèses, précédée du signe $-$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Supprime les parenthèses une par une, puis regroupe les termes en $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il reste $9x + 60$ boîtes.",
+        "incorrect": "Écris d’abord l’expression avec ses parenthèses ; chaque terme retiré change de signe."
+      },
+      "solution": {
+        "lines": [
+          "Il reste $18x + 80 − (5x + 12) − 4(x + 2)$.",
+          "$= 18x + 80 − 5x − 12 − 4x − 8$.",
+          "$= 9x + 60$."
+        ],
+        "result": "9x + 60"
+      },
+      "timeSeconds": 240
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de boîtes reste-t-il pour $x = 8$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "132",
+      "answerFormat": "Un nombre entier de boîtes",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $8$ dans l’expression réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le produit, puis termine le calcul."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 8$, il reste $132$ boîtes.",
+        "incorrect": "Reprends l’expression réduite et remplace $x$ par la valeur donnée."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\times 8 + 60 = 132$.",
+          "Il reste $132$ boîtes."
+        ],
+        "result": "132"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

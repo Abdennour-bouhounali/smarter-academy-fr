@@ -72,6 +72,7 @@ function useFit() {
 }
 
 export default function KnowledgePage({ s, game, sel }) {
+  const hasHub = Boolean(useLesson().ladder);
   const { NODES, EDGES, ITEMS, POS, byId } = useKnowledge();
   const { read, sealed, trained = {} } = s.know;
   // every card is open from the start, even before the story (owner, 2026-11-26 — a card used to wait for its key)
@@ -163,9 +164,12 @@ export default function KnowledgePage({ s, game, sel }) {
               </>
             )}
           </button>
-          <button type="button" className="di-btn di-btn--map" onClick={() => game.openMap()} data-di-know-hub>
-            <Gamepad2 size={17} /> {TX.hub.open}
-          </button>
+          {/* the door to « Espace d’entraînement »: only for a lesson that has its practice ladder */}
+          {hasHub && (
+            <button type="button" className="di-btn di-btn--map" onClick={() => game.openMap()} data-di-know-hub>
+              <Gamepad2 size={17} /> {TX.hub.open}
+            </button>
+          )}
           <SoundToggle game={game} />
           <button
             type="button"
@@ -409,6 +413,8 @@ function Journey({ node, found, isOpen, setId, onFull, game, ...body }) {
 
 /** A card's content — the same in the journey (`big`) and in the map's side panel: head, tabs, then the tab's body. */
 function CardBody({ node, open, item, tab, setTab, id, read, sealed, trained, game, big = false }) {
+  // « Entraîne-toi » needs the lesson's trainer (`useLesson().trainer`): a lesson whose trainer is not written has no such tab
+  const canTrain = Boolean(useLesson().trainer);
   const [kIcon, kLabel] = kindOf(node);
   if (!open) {
     return (
@@ -446,21 +452,23 @@ function CardBody({ node, open, item, tab, setTab, id, read, sealed, trained, ga
         )}
       </div>
       <div className="di-tabs" role="tablist">
-        {(item ? ['card', 'memo', 'quiz', 'train'] : ['card', 'train']).map((t) => (
-          <button
-            key={t}
-            type="button"
-            role="tab"
-            aria-selected={tab === t}
-            className={tab === t ? 'is-on' : ''}
-            onClick={() => setTab(t)}
-            data-di-tab={t}
-          >
-            {TX.know.tabs[t]}
-            {t === 'quiz' && sealed.includes(item.id) ? ' ★' : ''}
-            {t === 'train' && trained[id] > 0 ? ` ${'★'.repeat(trained[id])}` : ''}
-          </button>
-        ))}
+        {(item ? ['card', 'memo', 'quiz', 'train'] : ['card', 'train'])
+          .filter((t) => t !== 'train' || canTrain)
+          .map((t) => (
+            <button
+              key={t}
+              type="button"
+              role="tab"
+              aria-selected={tab === t}
+              className={tab === t ? 'is-on' : ''}
+              onClick={() => setTab(t)}
+              data-di-tab={t}
+            >
+              {TX.know.tabs[t]}
+              {t === 'quiz' && sealed.includes(item.id) ? ' ★' : ''}
+              {t === 'train' && trained[id] > 0 ? ` ${'★'.repeat(trained[id])}` : ''}
+            </button>
+          ))}
       </div>
       {/* floor: the panel's box shrinks a long card (a mistake once uncovered: four parts), its labels stay at 12 px */}
       <Fit className="di-kpanel__body" floor={12} data-di-kbody>
@@ -482,7 +490,7 @@ function CardBody({ node, open, item, tab, setTab, id, read, sealed, trained, ga
           />
         )}
       </Fit>
-      {tab !== 'train' && (
+      {canTrain && tab !== 'train' && (
         <button type="button" className="di-btn di-btn--primary" onClick={() => setTab('train')} data-di-know-train>
           <Gamepad2 size={17} /> {TX.know.practise}
         </button>
@@ -601,6 +609,16 @@ function Quiz({ item, sealed, onSeal }) {
   const [picked, setPicked] = useState(() => qs.map(() => null));
   const [state, setState] = useState(null);
   const all = useMemo(() => picked.every((p) => p !== null), [picked]);
+  // The options are dealt anew each time the test opens (owner, 2026-12-02: the right answer must never sit at a place
+  // he can learn): `k` stays the option's index in the lesson's data, only the order on the screen changes.
+  const [order] = useState(() =>
+    qs.map((q) =>
+      q.options
+        .map((_, k) => [Math.random(), k])
+        .sort((u, w) => u[0] - w[0])
+        .map((p) => p[1]),
+    ),
+  );
   const check = () => {
     const ok = qs.every((q, i) => picked[i] === q.correct);
     setState(ok ? 'ok' : 'ko');
@@ -614,20 +632,22 @@ function Quiz({ item, sealed, onSeal }) {
             <MathText>{q.q}</MathText>
           </p>
           <div>
-            {q.options.map((op, k) => (
-              <button
-                key={op}
-                type="button"
-                className={`${picked[i] === k ? 'is-on' : ''} ${state && picked[i] === k ? (k === q.correct ? 'is-ok' : 'is-ko') : ''}`}
-                onClick={() => {
-                  setState(null);
-                  setPicked((p) => p.map((v, j) => (j === i ? k : v)));
-                }}
-                data-di-quiz={`${i}-${k}`}
-              >
-                <MathText>{op}</MathText>
-              </button>
-            ))}
+            {order[i]
+              .map((k) => [q.options[k], k])
+              .map(([op, k]) => (
+                <button
+                  key={op}
+                  type="button"
+                  className={`${picked[i] === k ? 'is-on' : ''} ${state && picked[i] === k ? (k === q.correct ? 'is-ok' : 'is-ko') : ''}`}
+                  onClick={() => {
+                    setState(null);
+                    setPicked((p) => p.map((v, j) => (j === i ? k : v)));
+                  }}
+                  data-di-quiz={`${i}-${k}`}
+                >
+                  <MathText>{op}</MathText>
+                </button>
+              ))}
           </div>
         </div>
       ))}

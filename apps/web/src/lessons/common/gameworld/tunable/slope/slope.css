@@ -1,0 +1,365 @@
+/* THE SCENE KIND `slope` (SlopeScene.jsx): a treetop adventure park on the canvas of the kind `meter` (it borrows that
+   kind's shell classes: `.mt-root`, `.mt-canvas`, `.mt-table`, `.mt-bar`, `.mt-num`, `.mt-ask`). The park is pale;
+   colour belongs to the triangle he works on: its sides in the brand blue, what he looks for in gold, what HIS
+   answer draws in violet. Light and dark. */
+.sl-root {
+  --sl-sky: #f1f6f4;
+  --sl-ground: #e6ecdd;
+  --sl-far: #dfeadb;
+  --sl-line: #cfd8c4;
+  --sl-wood: #e3d6c0;
+  --sl-wood-edge: #c9b99c;
+  --sl-leaf: #d3e6c8;
+  --sl-side: #3b6fd4;
+  --sl-his: #8a5cf0;
+  --sl-want: #d98a00;
+  --sl-ok: #1f9a6c;
+  --sl-ink: #16203d;
+  --sl-panel: #ffffff;
+}
+.tw-app[data-theme='dark'] .sl-root {
+  --sl-sky: #17201f;
+  --sl-ground: #1c2620;
+  --sl-far: #1f2b25;
+  --sl-line: #3a4a40;
+  --sl-wood: #3a3327;
+  --sl-wood-edge: #5a4f3c;
+  --sl-leaf: #26382c;
+  --sl-side: #7ea2ee;
+  --sl-his: #b596ff;
+  --sl-want: #f4c05f;
+  --sl-ok: #5fd0a2;
+  --sl-ink: #f1ede2;
+  --sl-panel: #232a2a;
+}
+/* the place is the whole screen: the sky above the scene, the grass under it */
+.tw-app[data-tw-bleed='slope'] {
+  --tw-wall: #f1f6f4;
+  --tw-floor: #e6ecdd;
+}
+.tw-app[data-tw-bleed='slope'][data-theme='dark'] {
+  --tw-wall: #17201f;
+  --tw-floor: #1c2620;
+}
+.sl-sky {
+  fill: var(--sl-sky);
+}
+.sl-ground {
+  fill: var(--sl-ground);
+}
+.sl-edge {
+  fill: none;
+  stroke: var(--sl-line);
+  stroke-width: 2;
+}
+.sl-far {
+  fill: var(--sl-far);
+}
+.sl-bridge {
+  fill: none;
+  stroke: var(--sl-line);
+  stroke-width: 3;
+  stroke-dasharray: 3 6;
+}
+/* —— what stands —— */
+.sl-trunk,
+.sl-deck {
+  fill: var(--sl-wood);
+  stroke: var(--sl-wood-edge);
+  stroke-width: 2;
+}
+.sl-crown {
+  fill: var(--sl-leaf);
+  opacity: 0.85;
+}
+.sl-rail,
+.sl-sill {
+  fill: none;
+  stroke: var(--sl-wood-edge);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sl-hut,
+.sl-tower {
+  fill: var(--sl-wood);
+  stroke: var(--sl-wood-edge);
+  stroke-width: 2;
+}
+.sl-roof {
+  fill: #ecd3c4;
+  stroke: var(--sl-wood-edge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.tw-app[data-theme='dark'] .sl-roof {
+  fill: #4a3630;
+}
+.sl-window {
+  fill: var(--sl-sky);
+  stroke: var(--sl-wood-edge);
+  stroke-width: 2;
+}
+.sl-pole {
+  fill: var(--sl-wood);
+  stroke: var(--sl-wood-edge);
+  stroke-width: 2;
+}
+.sl-flag {
+  fill: #f3c9a6;
+  stroke: var(--sl-wood-edge);
+  stroke-width: 1.5;
+}
+.tw-app[data-theme='dark'] .sl-flag {
+  fill: #5a4330;
+}
+.sl-ring {
+  fill: var(--sl-panel);
+  stroke: var(--sl-ink);
+  stroke-width: 2;
+}
+.sl-stake {
+  fill: var(--sl-wood-edge);
+}
+.sl-rack {
+  fill: none;
+  stroke: var(--sl-wood-edge);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sl-helmet {
+  fill: #f3c9a6;
+  stroke: var(--sl-wood-edge);
+  stroke-width: 1.5;
+}
+.sl-helmet--b {
+  fill: #bcd6f2;
+}
+.tw-app[data-theme='dark'] .sl-helmet {
+  fill: #5a4330;
+}
+.tw-app[data-theme='dark'] .sl-helmet--b {
+  fill: #2c435e;
+}
+/* —— the triangle —— */
+.sl-side {
+  fill: none;
+  stroke: var(--sl-side);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition:
+    stroke 0.25s ease,
+    stroke-width 0.25s ease;
+}
+.sl-side--L.sl-side--ladder,
+.sl-side--L.sl-side--slide {
+  stroke-width: 7;
+}
+.sl-side.is-lit {
+  stroke: var(--tw-gold);
+  stroke-width: 8;
+}
+.sl-side.is-pass {
+  stroke: var(--sl-ok);
+  stroke-width: 8;
+}
+.sl-side.is-fail {
+  stroke: var(--sl-his);
+  stroke-width: 8;
+  stroke-dasharray: 10 8;
+}
+.sl-rung {
+  fill: none;
+  stroke: var(--sl-side);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sl-square {
+  fill: none;
+  stroke: var(--sl-side);
+  stroke-width: 2.5;
+}
+.sl-arc {
+  fill: none;
+  stroke: var(--sl-side);
+  stroke-width: 3;
+}
+.sl-arc.is-want {
+  stroke: var(--sl-want);
+  stroke-width: 5;
+}
+.sl-letter {
+  fill: var(--sl-ink);
+  font-size: 16px;
+  font-weight: 800;
+  font-style: italic;
+}
+.sl-tag rect {
+  fill: var(--sl-panel);
+  stroke: var(--sl-side);
+  stroke-width: 1.8;
+}
+.sl-tag text {
+  fill: var(--sl-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+.sl-tag--angle rect {
+  stroke: var(--sl-line);
+}
+.sl-tag--want rect {
+  stroke: var(--sl-want);
+  fill: color-mix(in srgb, var(--sl-want) 16%, var(--sl-panel));
+}
+.sl-tag--his rect {
+  stroke: var(--sl-his);
+  fill: color-mix(in srgb, var(--sl-his) 14%, var(--sl-panel));
+}
+/* —— what HIS answer draws —— */
+.sl-his {
+  fill: none;
+  stroke: var(--sl-his);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 12 7;
+}
+.sl-root.is-ok .sl-his {
+  stroke: var(--sl-ok);
+  stroke-dasharray: none;
+}
+.sl-his--arrow {
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+}
+.sl-his__dot {
+  fill: var(--sl-his);
+  stroke: var(--sl-panel);
+  stroke-width: 2.5;
+}
+.sl-root.is-ok .sl-his__dot {
+  fill: var(--sl-ok);
+}
+.sl-pulley {
+  stroke: var(--sl-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+/* —— the calculator —— */
+.sl-screen {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 4px 16px 6px;
+  border-radius: 12px;
+  background: #16203d;
+  color: #9ff0c4;
+  border: 2px solid #2b3a63;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--tw-shadow);
+  text-align: center;
+}
+.sl-screen small {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a8b4d2;
+}
+.sl-calc {
+  fill: var(--sl-panel);
+  stroke: var(--sl-ink);
+  stroke-width: 2.5;
+}
+.sl-calc__screen {
+  fill: #16203d;
+}
+.sl-calc__digits {
+  fill: #9ff0c4;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.sl-calc__key {
+  fill: var(--sl-line);
+}
+.sl-bench {
+  fill: var(--sl-wood);
+  stroke: var(--sl-wood-edge);
+  stroke-width: 2;
+}
+.sl-bench__leg {
+  fill: none;
+  stroke: var(--sl-wood-edge);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.sl-rule {
+  fill: none;
+  stroke: var(--sl-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.sl-rule--value {
+  stroke: var(--sl-want);
+  stroke-dasharray: 4 4;
+}
+.sl-rule__value {
+  fill: var(--sl-want);
+  stroke: var(--sl-panel);
+  stroke-width: 2.5;
+}
+/* —— his words —— */
+.sl-bar {
+  gap: 8px;
+}
+.sl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.sl-group + .sl-group {
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 2px solid var(--tw-line);
+}
+.sl-choice {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 10px;
+}
+.sl-choice.is-focus {
+  outline: 2px solid var(--tw-gold);
+}
+.sl-choice button {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 9px;
+  border: 2px solid var(--tw-line);
+  border-radius: 8px;
+  background: var(--tw-panel);
+  color: var(--tw-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sl-choice button.is-on {
+  border-color: var(--sl-his);
+  background: color-mix(in srgb, var(--sl-his) 22%, var(--tw-panel));
+}
+.sl-comma {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 -4px;
+}
+/* a row holds a formula: taller than the shared row */
+.sl-table .mt-table__row {
+  height: 34px;
+  font-size: 13px;
+}
+.sl-table .mt-table__row.is-off {
+  opacity: 0.7;
+}

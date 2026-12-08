@@ -1,0 +1,191 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l5-002",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "L’étude d’une série",
+    "estimatedMinutes": 8,
+    "tags": [
+      "étendue",
+      "médiane",
+      "moyenne",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le nombre de séances suivies en un mois par les neuf membres d’un club : $4$ ; $8$ ; $6$ ; $10$ ; $7$ ; $3$ ; $9$ ; $5$ ; $11$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’étendue de cette série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche les deux valeurs extrêmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $11 - 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$11 - 3 = 8$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $11$",
+          "plus petite valeur : $3$",
+          "$11 - 3 = 8$"
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est sa médiane ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Range la série dans l’ordre croissant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends la valeur du milieu des $9$ valeurs rangées."
+        }
+      ],
+      "feedback": {
+        "correct": "Série rangée : $3$ ; $4$ ; $5$ ; $6$ ; $7$ ; $8$ ; $9$ ; $10$ ; $11$. La valeur du milieu est la 5ᵉ : $7$.",
+        "incorrect": "La médiane se lit sur la série rangée."
+      },
+      "solution": {
+        "lines": [
+          "série rangée : $3$ ; $4$ ; $5$ ; $6$ ; $7$ ; $8$ ; $9$ ; $10$ ; $11$",
+          "valeur du milieu : $7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est sa moyenne ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La moyenne partage la somme également."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les valeurs, puis divise par $9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$63 \\div 9 = 7$.",
+        "incorrect": "Additionne toutes les valeurs, puis divise par leur nombre."
+      },
+      "solution": {
+        "lines": [
+          "$4 + 8 + 6 + 10 + 7 + 3 + 9 + 5 + 11 = 63$",
+          "$63 \\div 9 = 7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "On ajoute la valeur $12$ à la série. Quelle est la nouvelle médiane ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série compte maintenant $10$ valeurs : un effectif pair."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Range la nouvelle série, puis prends le nombre à égale distance des deux valeurs du milieu."
+        }
+      ],
+      "feedback": {
+        "correct": "Série rangée : $3$ ; $4$ ; $5$ ; $6$ ; $7$ ; $8$ ; $9$ ; $10$ ; $11$ ; $12$. Les deux valeurs du milieu sont $7$ et $8$ : la médiane est $7{,}5$.",
+        "incorrect": "Avec un effectif pair, la médiane est entre les deux valeurs du milieu."
+      },
+      "solution": {
+        "lines": [
+          "série rangée : $3$ ; $4$ ; $5$ ; $6$ ; $7$ ; $8$ ; $9$ ; $10$ ; $11$ ; $12$",
+          "$\\dfrac{7 + 8}{2} = 7{,}5$"
+        ],
+        "result": "7{,}5"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l4-008",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le tableau, puis le calcul",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "La fonction $h$ donne la hauteur, en centimètres, d’un plant au bout de $x$ semaines : $h(x) = 4x + 12$. $\\begin{array}{|c|c|c|c|c|c|}\\hline x & 0 & 2 & 4 & 6 & 8 \\\\ \\hline h(x) & 12 & 20 & 28 & 36 & 44 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Lis $h(2)$ dans le tableau.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur est déjà dans le tableau : inutile de calculer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $2$ dans la première ligne, et lis en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(2) = 20$.",
+        "incorrect": "L’image s’écrit sous le nombre."
+      },
+      "solution": {
+        "lines": [
+          "Sous $2$, on lit $20$."
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quelle valeur de $x$ a-t-on $h(x) = 80$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$80$ n’est pas dans le tableau : on passe au calcul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $4x + 12 = 80$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x = 68$, donc $x = 17$.",
+        "incorrect": "Retire d’abord le nombre seul aux deux membres, puis divise."
+      },
+      "solution": {
+        "lines": [
+          "$4x + 12 = 80$",
+          "$4x = 68$",
+          "$x = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

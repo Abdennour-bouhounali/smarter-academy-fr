@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-calculer-un-angle-l5-003",
+  "lessonCode": "calculer-un-angle",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le pignon de la cabane",
+    "estimatedMinutes": 7,
+    "tags": [
+      "tangente",
+      "angle",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Le pignon d’une cabane a la forme d’un triangle isocèle : sa base horizontale mesure $12$ m et son sommet est à $5$ m au-dessus de la base. La hauteur issue du sommet le partage en deux triangles rectangles identiques."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est, en mètres, la longueur du côté horizontal de chacun de ces deux triangles rectangles ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans un triangle isocèle, la hauteur issue du sommet arrive au milieu de la base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends la moitié de la base."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 \\div 2 = 6$ m.",
+        "incorrect": "Un seul des deux triangles rectangles ne garde qu’une moitié de la base."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\div 2 = 6$ m"
+        ],
+        "result": "6 m"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’angle qu’un pan du toit fait avec la base, arrondi au dixième de degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "39.8",
+      "answerFormat": "Un nombre décimal de degrés, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour cet angle, la hauteur du pignon est le côté opposé et la moitié de la base est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux longueurs, puis remonte à l’angle avec la touche arctan."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan \\alpha = \\dfrac{5}{6}$, donc $\\alpha = \\arctan\\left(\\dfrac{5}{6}\\right) \\approx 39{,}8^\\circ$.",
+        "incorrect": "Vérifie les deux côtés du quotient, puis la touche : celle qui part d’un quotient. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan \\alpha = \\dfrac{5}{6}$",
+          "$\\alpha = \\arctan\\left(\\dfrac{5}{6}\\right) \\approx 39{,}8^\\circ$"
+        ],
+        "result": "$39{,}8^\\circ$"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

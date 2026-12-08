@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-histogramme-l1-008",
+  "lessonCode": "histogramme",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire les barres",
+    "estimatedMinutes": 3,
+    "tags": [
+      "histogramme",
+      "effectif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les masses des cartables d’une classe sont représentées par un histogramme. Ses classes, en kg, et les hauteurs de ses barres : $\\begin{array}{|l|c|c|c|c|}\\hline \\text{Classe} & [2\\,;4[ & [4\\,;6[ & [6\\,;8[ & [8\\,;10[ \\\\ \\hline \\text{Effectif} & 4 & 11 & 8 & 2 \\\\ \\hline \\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’effectif de la classe $[4\\,;6[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’effectif d’une classe se lit à la hauteur de sa barre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Repère la colonne de cette classe."
+        }
+      ],
+      "feedback": {
+        "correct": "La barre de la classe $[4\\,;6[$ a pour hauteur $11$.",
+        "incorrect": "Vérifie les bornes de la classe : tu as lu une autre barre."
+      },
+      "solution": {
+        "lines": [
+          "classe $[4\\,;6[$ : effectif $11$"
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’effectif total de la série ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque valeur est comptée dans une barre, et une seule."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les hauteurs de toutes les barres."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 + 11 + 8 + 2 = 25$.",
+        "incorrect": "Ce sont les effectifs qu’on additionne, pas les bornes des classes."
+      },
+      "solution": {
+        "lines": [
+          "$4 + 11 + 8 + 2 = 25$"
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

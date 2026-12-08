@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-affine-l1-001",
+  "lessonCode": "fonction-affine",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une image",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction affine",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction affine $f$ est définie par $f(x) = 3x + 7$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "19",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$3x$ veut dire $3 \\times x$ : la multiplication se fait avant l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $4$, multiplie, puis ajoute $7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(4) = 3 \\times 4 + 7 = 19$.",
+        "incorrect": "Multiplie d’abord $3$ par le nombre, puis ajoute $7$."
+      },
+      "solution": {
+        "lines": [
+          "$f(4) = 3 \\times 4 + 7$",
+          "$f(4) = 12 + 7 = 19$"
+        ],
+        "result": "19"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(9)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "34",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$3x$ veut dire $3 \\times x$ : la multiplication se fait avant l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $9$, multiplie, puis ajoute $7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(9) = 3 \\times 9 + 7 = 34$.",
+        "incorrect": "Multiplie d’abord $3$ par le nombre, puis ajoute $7$."
+      },
+      "solution": {
+        "lines": [
+          "$f(9) = 3 \\times 9 + 7$",
+          "$f(9) = 27 + 7 = 34$"
+        ],
+        "result": "34"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

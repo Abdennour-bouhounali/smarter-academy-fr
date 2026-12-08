@@ -437,6 +437,9 @@ class RegistryHealthService
             ->join('chapters', 'chapters.id', '=', 'lessons.chapter_id')
             ->join('grades', 'grades.id', '=', 'chapters.grade_id')
             ->where('grades.is_active', true)
+            // Une leçon RETIRÉE reste en base, archivée, pour l'historique des élèves (LEARNING_ARCHITECTURE.md :
+            // « archived, not a delete ») : ce n'est pas une dérive. Seule une leçon encore servie compte.
+            ->where('lessons.publication_status', '!=', 'archived')
             ->pluck('lessons.code')
             ->reject(fn (string $code) => isset($known[$code]))
             ->unique()

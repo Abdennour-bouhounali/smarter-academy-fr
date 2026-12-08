@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-lineaire-l1-008",
+  "lessonCode": "fonction-lineaire",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des mots à la fonction",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction linéaire",
+      "proportionnalité",
+      "coefficient"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un ascenseur monte de $3$ mètres chaque seconde. On note $f(x)$ la hauteur, en mètres, gagnée en $x$ secondes, et on l’écrit $f(x) = ax$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient $a$ de cette fonction linéaire ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche ce qui correspond à une seule des secondes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le coefficient est ce qui s’ajoute à chaque unité."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour 1, on compte $3$ mètres : $f(x) = 3x$.",
+        "incorrect": "Le coefficient est la quantité pour une unité."
+      },
+      "solution": {
+        "lines": [
+          "Pour 1 : $3$ mètres.",
+          "$f(x) = 3x$"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(14)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "42",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $14$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $14$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(14) = 3 \\times 14 = 42$ : $42$ mètres en $14$ secondes.",
+        "incorrect": "Dans $ax$, le coefficient multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$f(14) = 3 \\times 14 = 42$"
+        ],
+        "result": "42"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

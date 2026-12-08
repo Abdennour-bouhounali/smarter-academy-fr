@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-grandeurs-composees-l3-006",
+  "lessonCode": "grandeurs-composees",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un calcul à contrôler",
+    "estimatedMinutes": 5,
+    "tags": [
+      "unités",
+      "cohérence",
+      "contrôler un résultat"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un ruisseau a un débit de $50$ L/s. Pour calculer la durée nécessaire au passage de $2\\,000$ L, Malo écrit : $2\\,000$ L $\\div$ $50$ L/s."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’unité du calcul écrit par Malo ? Écris $1$ pour « L/s », $2$ pour « s », $3$ pour « L²/s ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Laisse les nombres de côté : écris seulement les unités, chacune comme une fraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Diviser par une fraction, c’est multiplier par son inverse. Regarde ensuite ce qui se simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\text{L} \\div \\dfrac{\\text{L}}{\\text{s}} = \\text{L} \\times \\dfrac{\\text{s}}{\\text{L}} = \\text{s}$.",
+        "incorrect": "Une unité se simplifie seulement si elle est présente au numérateur et au dénominateur."
+      },
+      "solution": {
+        "lines": [
+          "$\\text{L} \\div \\dfrac{\\text{L}}{\\text{s}} = \\text{L} \\times \\dfrac{\\text{s}}{\\text{L}} = \\text{s}$"
+        ],
+        "result": "2 (s)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Ce calcul peut-il donner la durée nécessaire ? Écris $1$ pour « oui », $2$ pour « non ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Demande-toi dans quelle unité se mesure la grandeur cherchée, puis compare avec l’unité du calcul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’unité du calcul est s."
+        }
+      ],
+      "feedback": {
+        "correct": "L’unité du calcul, s, est bien celle de la grandeur cherchée : le calcul est cohérent.",
+        "incorrect": "Un calcul convient seulement si son unité est celle de la grandeur cherchée."
+      },
+      "solution": {
+        "lines": [
+          "s : l’unité cherchée, le calcul est cohérent"
+        ],
+        "result": "1 (oui)"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

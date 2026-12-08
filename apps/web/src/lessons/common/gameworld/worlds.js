@@ -7,5 +7,12 @@ export const WORLDS = {
   'divisor-isles': () => import('./divisorIsles/DivisorIsles'),
   'mission-isle': () => import('./missionIsle/MissionIsle'),
   'root-courts': () => import('./rootCourts/RootCourts'),
+  'slab-yard': () => import('./slabYard/SlabYard'),
+  vault: () => import('./vault/Vault'),
+  'riddle-isle': () => import('./riddleIsle/RiddleIsle'),
+  'grand-zoom': () => import('./grandZoom/GrandZoom'),
+  'number-gallery': () => import('./numberGallery/NumberGallery'),
+  'tunable-world': () => import('./tunable/Tunable'),
+  'ligne-express': () => import('./ligneExpress/LigneExpress'),
   'nile-pyramids': () => import('./nilePyramids/NilePyramids'),
 };

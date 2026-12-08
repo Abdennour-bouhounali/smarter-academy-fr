@@ -1,0 +1,2168 @@
+/*
+ * « Le chantier des dalles » — the look of the flat world `slab-yard`. EVERY rule is scoped under `.sy-root` (the engine's
+ * root, `engine/core.js`): nothing here reaches the platform. The LIGHT look is the default (owner); `data-theme="dark"`
+ * on the root is the switch, remembered by `SlabYard.jsx`.
+ * ONE DESIGN of 1366×768 (`.app`), scaled whole to a larger window or a fullscreen (core.js › fitApp); nothing scrolls.
+ * SPACING: one scale, 4 · 8 · 12 · 16 · 24 · 32 px — 12 between the blocks of the screen, 16 inside a card, 24 inside a
+ * panel over the board, 8 between the items of a row. TYPE: 17 px body; what a round asks about is the biggest thing on
+ * its screen; nothing under 12 px on screen.
+ */
+.sy-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+}
+.sy-root {
+  --bg: #eef2fb;
+  --panel: #ffffff;
+  --panel2: #e6ecfb;
+  --ink: #16203d;
+  --soft: #52608a;
+  --line: #cdd6ee;
+  --board: #f7f9ff;
+  --bed: #dfe6f7;
+  --sq: #3b6fd4;
+  --strip: #19a38a;
+  --unit: #f2b84b;
+  --red: #e0524f;
+  --hot: #f59e0b;
+  --ok: #3ddc84;
+  --okInk: #13824a;
+  --blk: #7a5ad6;
+  --water: #4aa8e8;
+  --zero: #19b6c9;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  user-select: none;
+}
+.sy-root[data-theme='dark'] {
+  --bg: #0e1426;
+  --panel: #182039;
+  --panel2: #212b4b;
+  --ink: #f4f6ff;
+  --soft: #a9b6e0;
+  --line: #2f3b66;
+  --board: #121a31;
+  --bed: #2a3355;
+  --okInk: #3ddc84;
+}
+.sy-root * {
+  box-sizing: border-box;
+}
+.sy-root button {
+  font-family: inherit;
+}
+.sy-root h1,
+.sy-root h2,
+.sy-root h3,
+.sy-root h4 {
+  font-weight: 800;
+  color: inherit;
+  margin: 0;
+}
+/* the platform's reset removes the bullets of a list: the yard's lists (the goals, the traps) keep theirs */
+.sy-root ul {
+  list-style: disc;
+}
+
+/* —— mathematics: a formula is one unbreakable island (HTML) or KaTeX's fonts on the board (SVG) —— */
+.sy-root .sy-m {
+  white-space: nowrap;
+  display: inline-block;
+}
+.sy-root .sy-m.sy-m--table {
+  display: block;
+  margin: 10px auto 12px;
+  text-align: center;
+}
+.sy-root .sy-m .katex {
+  font-size: 1.12em;
+}
+.sy-root svg text .sy-tx {
+  font-family: KaTeX_Main, 'Times New Roman', serif;
+  font-weight: 700;
+}
+.sy-root svg text .sy-tx-i {
+  font-family: KaTeX_Math, 'Times New Roman', serif;
+  font-style: italic;
+}
+
+/* —— THE GAME'S SCREEN (1366×768, scaled whole): one scene — the yard — and everything else drawn over it —— */
+.sy-root {
+  --sky1: #bfe0fb;
+  --sky2: #fdeed8;
+  --sun: #ffd98a;
+  --town: #c9d9f2;
+  --crane: #e2a43c;
+  --ground: #dcc7a0;
+  --groundEdge: #b8935c;
+  --road: #b8935c;
+  --post: #8a6a3f;
+  --wood: #b98a4a;
+  --woodDark: #8a6230;
+  --bench: #fbf6ea;
+  --halo: #f3f7fdcc;
+}
+.sy-root[data-theme='dark'] {
+  --sky1: #131a33;
+  --sky2: #3b2f57;
+  --sun: #f0c97a;
+  --town: #232c55;
+  --crane: #b8862f;
+  --ground: #2a3355;
+  --groundEdge: #3a4474;
+  --road: #4a568a;
+  --post: #6b77ad;
+  --wood: #6a4f2a;
+  --woodDark: #4a3518;
+  --bench: #182039;
+  --halo: #131a33cc;
+}
+.sy-root .app {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1366px;
+  height: 768px;
+  transform-origin: 0 0;
+}
+/* the yard runs past the design's edges: a wider or a taller window sees more sky, more town, more ground */
+.sy-root .scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sy-root .scene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+/* the map's words are read over the town: a halo of sky behind each letter */
+/* on the map the bar keeps only what matters there, and Zéro is the one who stands on the road */
+.sy-root .app[data-view='map'] .hud .st,
+.sy-root .app[data-view='map'] .zero > svg {
+  display: none;
+}
+.sy-root .app[data-view='map'] .bubble {
+  border-radius: 18px;
+  margin-bottom: 14px;
+}
+/* the board IS the screen: the rounds draw over the yard */
+.sy-root .app .board {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.sy-root .board.shake {
+  animation: sy-bshake 0.3s ease;
+}
+@keyframes sy-bshake {
+  25% {
+    transform: translateX(-7px);
+  }
+  75% {
+    transform: translateX(7px);
+  }
+}
+.sy-root .board svg#svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* THE WORKBENCH: where a round's slabs lie — a table of the yard, with its wooden frame (not on the map, a story, the run) */
+.sy-root .app[data-view='play'] .board::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 116px;
+  bottom: 100px;
+  background: var(--bench);
+  border: 6px solid var(--wood);
+  border-radius: 22px;
+  box-shadow:
+    0 10px 0 var(--woodDark),
+    0 22px 30px #0b10202e;
+}
+.sy-root .app .board:has(.caption)::before,
+.sy-root .app .board:has(.arc)::before {
+  display: none;
+}
+.sy-root .app #html {
+  position: absolute;
+  left: 36px;
+  right: 36px;
+  top: 128px;
+  bottom: 112px;
+  pointer-events: none;
+}
+.sy-root .app #html:has(.arc) {
+  inset: 0;
+}
+.sy-root #html > * {
+  pointer-events: auto;
+}
+
+/* the bar: small pills over the sky */
+.sy-root .top {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 12px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: none;
+}
+.sy-root .top > * {
+  pointer-events: auto;
+}
+.sy-root .top h1 {
+  font-size: 1.15rem;
+  white-space: nowrap;
+  margin: 0 4px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sy-root .pips {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.sy-root .pips i {
+  width: 28px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+}
+.sy-root .pips i.on {
+  background: var(--hot);
+  border-color: var(--hot);
+}
+.sy-root .pips i.done {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+.sy-root .keys {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  height: 44px;
+  padding: 0 10px;
+}
+.sy-root .keys:empty {
+  display: none;
+}
+.sy-root .keys .kk {
+  font-size: 1.15rem;
+  filter: grayscale(1);
+  opacity: 0.3;
+}
+.sy-root .keys .kk.won {
+  filter: none;
+  opacity: 1;
+}
+.sy-root .hud {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 800;
+}
+.sy-root .hud span {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.sy-root .hud .st {
+  font-size: 0.82rem;
+  color: var(--soft);
+}
+.sy-root #hcombo {
+  border-color: var(--hot);
+  color: var(--hot);
+  visibility: hidden;
+}
+.sy-root .ghost {
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.9rem;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sy-root .ghost.icon {
+  width: 44px;
+  justify-content: center;
+  padding: 0;
+}
+.sy-root .preview {
+  background: var(--hot);
+  color: #2b1d00;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/* THE SIGN: the written line (what the hand did, as mathematics) hangs from two ropes, as the run's question does */
+.sy-root .hang {
+  position: absolute;
+  left: 50%;
+  top: 56px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+.sy-root .hang > i {
+  position: absolute;
+  top: -44px;
+  width: 3px;
+  height: 46px;
+  background: var(--woodDark);
+  left: 22%;
+}
+.sy-root .hang > i + i {
+  left: 78%;
+}
+.sy-root #line {
+  position: relative;
+  min-width: 300px;
+  max-width: 900px;
+  height: 52px;
+  padding: 0 28px;
+  background: var(--panel);
+  border: 4px solid var(--unit);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--woodDark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.35rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sy-root #line .katex {
+  font-size: 1.12em;
+}
+.sy-root #line.flash {
+  animation: sy-lflash 0.5s ease;
+}
+@keyframes sy-lflash {
+  0% {
+    transform: scale(1.06) rotate(-1deg);
+  }
+}
+.sy-root .app:has(.arc) .hang,
+.sy-root .app:has(.arc) .zero {
+  display: none;
+}
+
+/* ZÉRO stands in the yard, bottom left, and speaks in a bubble */
+.sy-root .app .zero {
+  position: absolute;
+  left: 20px;
+  bottom: 10px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 820px;
+  pointer-events: none;
+  z-index: 3;
+}
+.sy-root .app .zero > svg {
+  flex: 0 0 74px;
+  width: 74px;
+  height: 92px;
+  filter: drop-shadow(0 4px 3px #0b102033);
+}
+.sy-root .bubble {
+  position: relative;
+  background: var(--panel);
+  border: 3px solid var(--zero);
+  border-radius: 18px 18px 18px 4px;
+  padding: 8px 16px 10px;
+  margin-bottom: 26px;
+  box-shadow: 0 4px 0 #0b10201f;
+  min-width: 0;
+}
+.sy-root .bubble b {
+  display: block;
+  color: var(--zero);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+.sy-root .app #say {
+  font-size: 1.08rem;
+  line-height: 1.3;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sy-root .zero.cheer svg {
+  animation: sy-hop 0.5s ease 3;
+}
+.sy-root .zero.sad svg {
+  animation: sy-zshake 0.35s ease;
+}
+@keyframes sy-hop {
+  50% {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+@keyframes sy-zshake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+/* the map's card: what he will know, and the way to the next lesson */
+.sy-root .goals {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 316px;
+  background: var(--panel);
+  border: 5px solid var(--wood);
+  border-radius: 18px;
+  box-shadow: 0 8px 0 var(--woodDark);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.sy-root .goals h3 {
+  font-size: 1.15rem;
+}
+.sy-root .goals ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sy-root .goals li {
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.sy-root .goals .alldone {
+  margin: 0;
+  color: var(--okInk);
+  font-weight: 800;
+}
+.sy-root .goals .big {
+  font-size: 0.95rem;
+  padding: 12px;
+  white-space: normal;
+}
+.sy-root .walker {
+  pointer-events: none;
+}
+
+/* the game's buttons, bottom right */
+.sy-root .bottom {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  z-index: 3;
+}
+.sy-root .nav {
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  height: 56px;
+  border-radius: 16px;
+  border: 0;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 5px 0 #0b102030;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0 18px;
+}
+.sy-root .nav:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0b102030;
+}
+.sy-root .nav.next {
+  background: var(--ok);
+  color: #06261a;
+  box-shadow: 0 5px 0 #1f9a57;
+}
+.sy-root .nav.demo {
+  background: #ffffffaa;
+  border: 2px dashed var(--line);
+  color: var(--soft);
+  font-size: 0.85rem;
+  box-shadow: none;
+}
+.sy-root #demo[hidden],
+.sy-root .nav:disabled {
+  display: none;
+}
+
+/* —— messages over the board —— */
+.sy-root .toast {
+  position: absolute;
+  left: 50%;
+  bottom: 124px;
+  transform: translateX(-50%);
+  background: #0e1426ee;
+  color: #fff;
+  border: 2px solid var(--hot);
+  border-radius: 14px;
+  padding: 8px 16px;
+  font-weight: 800;
+  font-size: 1.02rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  max-width: 88%;
+  text-align: center;
+  z-index: 7;
+}
+.sy-root .toast.show {
+  opacity: 1;
+}
+.sy-root .over {
+  position: absolute;
+  inset: 0;
+  /* no dark veil (owner, 2026-12-01): the card stands in the scene, which stays in its colours */
+  background: transparent;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+}
+.sy-root .over.show {
+  display: flex;
+}
+.sy-root .over > div {
+  background: var(--panel);
+  border: 3px solid var(--unit);
+  border-radius: 24px;
+  padding: 32px 40px;
+  text-align: center;
+  width: min(760px, 86%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: sy-rise 0.35s ease;
+}
+@keyframes sy-rise {
+  from {
+    transform: translateY(30px) scale(0.92);
+    opacity: 0;
+  }
+}
+.sy-root .over .stars {
+  font-size: 3rem;
+  letter-spacing: 8px;
+  color: var(--unit);
+  line-height: 1;
+}
+.sy-root .over h3 {
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+.sy-root .over .rule {
+  background: linear-gradient(135deg, #f2b84b, #f59e0b);
+  color: #2b1d00;
+  border-radius: 16px;
+  padding: 12px 24px;
+  font-weight: 800;
+  font-size: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.sy-root .over p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 1.08rem;
+}
+.sy-root .over .row,
+.sy-root .over .bopts {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.sy-root #bet h3 {
+  font-size: 1.7rem;
+}
+.sy-root #bet .bopts .big {
+  font-size: 1.35rem;
+  min-width: 200px;
+}
+
+/* —— buttons —— */
+.sy-root .big {
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.15rem;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 24px;
+  background: var(--sq);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #24468c;
+}
+.sy-root .big:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #24468c;
+}
+.sy-root .big.alt {
+  background: var(--panel2);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--line);
+}
+.sy-root .big.go {
+  background: var(--unit);
+  color: #2b1d00;
+  box-shadow: 0 4px 0 #a9781f;
+}
+.sy-root .big.small {
+  font-size: 1rem;
+  padding: 8px 16px;
+}
+.sy-root .big:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sy-root .big.wrong {
+  background: var(--red);
+  box-shadow: 0 4px 0 #8f2a28;
+  opacity: 0.55;
+}
+.sy-root .big.right {
+  background: var(--ok);
+  color: #06261a;
+  box-shadow: 0 4px 0 #1f8a52;
+}
+
+/* —— the board's SVG —— */
+.sy-root svg text {
+  font-family: inherit;
+  font-weight: 800;
+  fill: var(--ink);
+  pointer-events: none;
+}
+.sy-root svg text.soft {
+  fill: var(--soft);
+}
+.sy-root .pc {
+  cursor: grab;
+}
+.sy-root .pc:active {
+  cursor: grabbing;
+}
+.sy-root .pc rect,
+.sy-root .cell {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sy-root .hotslot {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 4;
+  stroke-dasharray: 8 6;
+  pointer-events: none;
+}
+.sy-root .btn {
+  cursor: pointer;
+}
+.sy-root .btn:hover > rect,
+.sy-root .btn:hover > circle {
+  filter: brightness(1.3);
+}
+.sy-root .cutline {
+  stroke: var(--hot);
+  stroke-width: 4;
+  stroke-dasharray: 10 7;
+  pointer-events: none;
+}
+.sy-root .node {
+  cursor: pointer;
+}
+.sy-root .node:hover circle {
+  stroke: var(--hot);
+}
+
+/* —— panels drawn in HTML over the board: each FILLS the board —— */
+.sy-root .panel {
+  position: absolute;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sy-root .panel h3 {
+  font-size: 1.3rem;
+}
+.sy-root .panel p {
+  margin: 0;
+  color: var(--soft);
+  line-height: 1.5;
+  font-size: 1.08rem;
+}
+/* a question asked on the whole board (the quiz, the sprint, the written answer) */
+.sy-root .panel.ask,
+.sy-root .panel.written {
+  inset: 24px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
+}
+.sy-root .panel.right {
+  right: 16px;
+  top: 16px;
+  bottom: 16px;
+  width: 47%;
+}
+.sy-root .panel.right.order {
+  top: auto;
+  width: 380px;
+  gap: 12px;
+}
+.sy-root .order .count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+.sy-root .order .cn {
+  flex: 1;
+}
+.sy-root .order .cv {
+  min-width: 2.4rem;
+  text-align: center;
+  font-size: 1.35rem;
+}
+.sy-root .panel.full {
+  inset: 16px;
+}
+.sy-root .caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  background: var(--panel);
+  border: 3px solid var(--zero);
+  border-radius: 18px;
+  padding: 16px 24px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.sy-root .caption .who {
+  color: var(--zero);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  flex: 0 0 auto;
+}
+.sy-root .caption p {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.45;
+  flex: 1;
+}
+.sy-root .qbig {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.sy-root .qsmall {
+  font-size: 1.2rem;
+  color: var(--soft);
+  font-weight: 700;
+}
+.sy-root .ask p {
+  font-size: 1.2rem;
+  max-width: 760px;
+}
+.sy-root .opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+.sy-root .opts .big {
+  font-size: 1.9rem;
+  min-width: 220px;
+  padding: 16px 32px;
+}
+.sy-root .timer {
+  width: 70%;
+  height: 16px;
+  background: var(--panel2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.sy-root .timer i {
+  display: block;
+  height: 100%;
+  background: var(--hot);
+  width: 100%;
+}
+.sy-root .score {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+/* the written answer: the formula and its boxes, the biggest thing on the screen */
+.sy-root .written .prompt {
+  font-size: 1.35rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.sy-root .expr {
+  font-size: 2.6rem;
+  font-weight: 800;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  white-space: nowrap;
+}
+/* a piece is ONE box whose own text flows inline: its spaces between words and formulas stay (an inline-flex piece made
+   each text run and each formula a separate flex item and ate the spaces between them: « 25est », « parp ») */
+.sy-root .expr .tp {
+  display: inline-block;
+  white-space: nowrap;
+}
+/* a SENTENCE with boxes (`isProseTemplate`): running text that wraps between words inside its card, its boxes in the
+   line, each held to the word before it by a no-break space (panels.js › fields) */
+.sy-root .expr.prose {
+  display: block;
+  max-width: 100%;
+  font-size: 2rem;
+  line-height: 1.75;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+.sy-root .expr.prose .tp {
+  display: inline;
+  white-space: normal;
+}
+.sy-root .expr.prose input.num,
+.sy-root .expr.prose .chip.sign {
+  vertical-align: middle;
+}
+.sy-root input.num {
+  width: calc(var(--w, 92px) * 1.3);
+  height: 1.6em;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.92em;
+  text-align: center;
+  border: 3px solid var(--sq);
+  border-radius: 14px;
+  padding: 0 8px;
+  background: var(--panel2);
+  color: var(--ink);
+  user-select: text;
+}
+.sy-root input.num.bad {
+  border-color: var(--red);
+}
+.sy-root input.num.good {
+  border-color: var(--ok);
+}
+.sy-root .chip {
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 12px;
+  background: var(--panel2);
+  color: var(--ink);
+  cursor: pointer;
+}
+.sy-root .chip.on {
+  background: var(--sq);
+  border-color: var(--sq);
+  color: #fff;
+}
+.sy-root .expr .chip.sign {
+  font-size: 0.8em;
+  min-width: 1.6em;
+  height: 1.6em;
+  padding: 0 8px;
+  border-width: 3px;
+}
+.sy-root .written .big.go {
+  font-size: 1.35rem;
+  padding: 14px 40px;
+}
+.sy-root .helpt {
+  color: var(--hot) !important;
+  font-weight: 700;
+  min-height: 1.5em;
+}
+.sy-root .helpt.okt {
+  color: var(--okInk) !important;
+}
+
+/* the rule forge */
+.sy-root table.ev {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1.05rem;
+}
+.sy-root table.ev td,
+.sy-root table.ev th {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+}
+.sy-root table.ev th {
+  color: var(--soft);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.sy-root .sentence {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 2.5;
+}
+.sy-root .pick {
+  display: inline-flex;
+  gap: 8px;
+  vertical-align: middle;
+  flex-wrap: wrap;
+  margin: 0 4px;
+}
+.sy-root .pick .chip {
+  font-size: 1.1rem;
+}
+.sy-root .seal {
+  background: linear-gradient(135deg, #f2b84b, #f59e0b);
+  color: #2b1d00;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* the exam sheet */
+.sy-root .sheet {
+  text-align: left;
+  padding: 16px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-auto-rows: min-content;
+  align-content: start;
+  gap: 12px 40px;
+}
+.sy-root .sheet > .tag,
+.sy-root .sheet > h3,
+.sy-root .sheet > .stmt {
+  grid-column: 1 / -1;
+}
+.sy-root .sheet h3 {
+  font-size: 1.45rem;
+}
+.sy-root .sheet .stmt {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.sy-root .sheet .part {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sy-root .sheet .pq {
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.sy-root .sheet .part.locked {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.sy-root .sheet .part.won .big {
+  display: none;
+}
+.sy-root .sheet .expr {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: 1.6rem;
+}
+.sy-root .sheet .expr .helpt {
+  font-size: 1.05rem;
+  flex: 0 0 100%;
+  min-height: 1.5em;
+  text-align: left;
+}
+.sy-root .sheet .tag {
+  font-size: 0.85rem;
+  color: var(--hot);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* the revision page */
+.sy-root .fiche {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  height: 100%;
+}
+.sy-root .fiche section {
+  background: var(--panel2);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+.sy-root .fiche section.grow {
+  flex: 1;
+}
+/* the rules: two columns of cards, so that four to six rules fit the screen */
+.sy-root .fiche .col:first-child section.grow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-auto-rows: min-content;
+  align-content: start;
+  gap: 8px 12px;
+}
+.sy-root .fiche .col:first-child section.grow h4 {
+  grid-column: 1 / -1;
+}
+.sy-root .fiche h4 {
+  font-size: 0.85rem;
+  color: var(--hot);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sy-root .fiche .r {
+  background: var(--panel);
+  border-left: 5px solid var(--unit);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.sy-root .fiche .r b {
+  font-size: 1.08rem;
+  display: block;
+  white-space: nowrap;
+}
+.sy-root .fiche .r small {
+  color: var(--soft);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  display: block;
+}
+.sy-root .fiche p,
+.sy-root .fiche li {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.sy-root .fiche p.ex {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.sy-root .fiche ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sy-root .fiche .col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+/* —— « La course de Zéro » (engine/arcade.js): the canvas, the answers on their pallets, the sign, the pads —— */
+.sy-root .arc {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.sy-root .arc-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sy-root .arc-cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sy-root .arc-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.55rem;
+  text-shadow: 0 2px 0 #0006;
+  transform-origin: 50% 50%;
+  border-radius: 10px;
+  will-change: transform;
+}
+.sy-root .arc-card.good {
+  box-shadow:
+    0 0 0 4px var(--ok),
+    0 0 24px var(--ok);
+}
+.sy-root .arc-card.bad {
+  box-shadow: 0 0 0 4px var(--red);
+}
+.sy-root .arc-hud {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  pointer-events: none;
+}
+.sy-root .arc-hud button {
+  pointer-events: auto;
+}
+.sy-root .arc-left,
+.sy-root .arc-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sy-root .arc-right {
+  justify-content: flex-end;
+}
+.sy-root .arc-hearts {
+  display: inline-flex;
+  gap: 4px;
+  font-size: 1.9rem;
+  line-height: 1;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 99px;
+  padding: 4px 12px;
+}
+.sy-root .arc-hearts i {
+  font-style: normal;
+  color: var(--line);
+}
+.sy-root .arc-hearts i.on {
+  color: var(--red);
+}
+.sy-root .arc-pill {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 16px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.sy-root .arc-pill.soft {
+  color: var(--soft);
+}
+.sy-root .arc-sign {
+  background: var(--panel);
+  border: 4px solid var(--unit);
+  border-radius: 18px;
+  padding: 8px 32px;
+  text-align: center;
+  box-shadow: 0 6px 0 #a9781f55;
+  min-width: 360px;
+  max-width: 640px;
+}
+.sy-root .arc-q {
+  font-size: 2.3rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sy-root .arc-why {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--hot);
+  line-height: 1.4;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s;
+}
+.sy-root .arc-why.show {
+  max-height: 4.4em;
+  padding-bottom: 4px;
+}
+.sy-root .arc-why.ok {
+  color: var(--okInk);
+}
+.sy-root .arc-pad {
+  position: absolute;
+  bottom: 16px;
+  display: flex;
+  gap: 12px;
+}
+.sy-root .arc-pad.left {
+  left: 16px;
+}
+.sy-root .arc-pad.right {
+  right: 16px;
+}
+.sy-root .arc-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  border: 3px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  color: var(--ink);
+  font-size: 2rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  box-shadow: 0 4px 0 var(--line);
+}
+.sy-root .arc-btn.jump {
+  width: 96px;
+  background: color-mix(in srgb, var(--unit) 85%, transparent);
+  color: #2b1d00;
+  border-color: #a9781f;
+  box-shadow: 0 4px 0 #a9781f;
+}
+.sy-root .arc-btn.on {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.sy-root .arc-btn.small {
+  width: 48px;
+  height: 44px;
+  font-size: 1rem;
+  border-radius: 12px;
+}
+.sy-root .arc-over {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #0b102066;
+}
+.sy-root .arc-over.show {
+  display: flex;
+}
+.sy-root .arc-card-over {
+  background: var(--panel);
+  border: 3px solid var(--unit);
+  border-radius: 24px;
+  padding: 32px 40px;
+  width: min(680px, 80%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: sy-rise 0.35s ease;
+}
+.sy-root .arc-card-over h3 {
+  font-size: 1.9rem;
+}
+.sy-root .arc-card-over p {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+.sy-root .arc-card-over p.soft {
+  color: var(--soft);
+}
+.sy-root .arc-keys {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--soft);
+}
+.sy-root kbd {
+  display: inline-block;
+  min-width: 2em;
+  padding: 2px 8px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 8px;
+  background: var(--panel2);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 800;
+  text-align: center;
+}
+.sy-root .arc-stars {
+  font-size: 3rem;
+  color: var(--unit);
+  letter-spacing: 8px;
+  line-height: 1;
+}
+
+/* —— one round in a box (SlabRound.jsx): Zéro's line, the board, the written line —— */
+.sy-root.sy-root--round {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+}
+.sy-root .round {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 52px;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+}
+.sy-root.sy-root--quiet .round {
+  grid-template-rows: minmax(0, 1fr) 52px;
+}
+.sy-root.sy-root--quiet .zero--strip {
+  display: none;
+}
+.sy-root .zero--strip {
+  min-height: 0;
+  padding: 8px 12px;
+  display: block;
+}
+.sy-root .zero--strip b {
+  display: inline;
+  margin-right: 8px;
+}
+.sy-root.sy-root--round #line {
+  font-size: 1.2rem;
+}
+/* A BOARD MOUNTED ALONE (the lab, « Vers le brevet », the revision lesson): the formula that translates the situation is
+   read FIRST — at the top, centred, never at the bottom left (owner, 2026-12-02) */
+.sy-root.sy-root--round .round {
+  grid-template-rows: 52px auto minmax(0, 1fr);
+}
+.sy-root.sy-root--round.sy-root--quiet .round {
+  grid-template-rows: 52px minmax(0, 1fr);
+}
+.sy-root.sy-root--round #line {
+  order: -1;
+  justify-self: center;
+  width: auto;
+  max-width: min(900px, 100%);
+}
+.sy-root.sy-root--round .zero--strip {
+  order: 0;
+}
+/* the board is what its panels are placed in: a panel never lies over the formula line above it (owner, 2026-12-02:
+   « two windows are overlapping ») */
+.sy-root.sy-root--round #board {
+  order: 1;
+  position: relative;
+}
+/* a round that writes no formula (yet) shows no empty plate */
+.sy-root.sy-root--round #line:empty {
+  visibility: hidden;
+}
+
+/* « La course de Zéro » inside the game's screen: it takes the whole scene; its own HUD sits under the bar, its jump key
+   above the game's buttons */
+.sy-root .app .arc {
+  border-radius: 0;
+}
+.sy-root .app .arc-hud {
+  top: 68px;
+}
+.sy-root .app .arc-pad.right {
+  bottom: 92px;
+}
+
+/* what bleeds to the window's edges (core.js › fitApp gives --bx / --by): a story's picture, the run's whole scene */
+.sy-root .app .board svg#svg {
+  overflow: visible;
+}
+.sy-root .app #html:has(.arc) {
+  inset: calc(-1 * var(--by, 0px)) calc(-1 * var(--bx, 0px));
+}
+.sy-root .app .arc-hud {
+  top: calc(68px + var(--by, 0px));
+  left: calc(16px + var(--bx, 0px));
+  right: calc(16px + var(--bx, 0px));
+}
+.sy-root .app .arc-pad.left {
+  left: calc(16px + var(--bx, 0px));
+  bottom: calc(16px + var(--by, 0px));
+}
+.sy-root .app .arc-pad.right {
+  right: calc(16px + var(--bx, 0px));
+  bottom: calc(92px + var(--by, 0px));
+}
+/* two formulas on the sign stand apart; a formula after a word keeps its space */
+.sy-root #line .sy-m {
+  margin: 0 0.22em;
+}
+.sy-root #line .sy-m + .sy-m {
+  margin-left: 1.4em;
+}
+
+/* the bar stays in reach over a card that covers the scene (the bet, the reward): the way out is never hidden */
+.sy-root .app .top {
+  z-index: 8;
+}
+
+/* the map, quiet: nothing but the road — and, once the lesson is finished, the way to the next one */
+.sy-root .nextlesson {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  font-size: 1.05rem;
+  padding: 14px 24px;
+}
+
+/* a card over the scene (the bet, the reward): no veil, so it carries its own frame and shadow */
+.sy-root .app .over > div {
+  border: 5px solid var(--wood);
+  box-shadow:
+    0 8px 0 var(--woodDark),
+    0 24px 40px #0b102040;
+}
+
+/* —— the lesson window: what he has just lived, stated (same shape as the tunable world's) —— */
+.sy-root .app .over > div.lesson {
+  width: 1000px;
+  max-width: 94%;
+  padding: 20px 28px 18px;
+  text-align: left;
+  align-items: stretch;
+  gap: 12px;
+}
+.sy-root .lesson .lhead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+}
+.sy-root .lesson .lhead > span {
+  font-size: 44px;
+  line-height: 1;
+}
+.sy-root .lesson .lhead small {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.sy-root .lesson .lhead h3 {
+  margin: 2px 0 0;
+  font-size: 26px;
+}
+.sy-root .lesson .lblocks {
+  display: grid;
+  gap: 9px;
+}
+.sy-root .lesson .lblock {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding: 9px 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  border-left: 8px solid var(--soft);
+}
+.sy-root .lesson .lblock > b {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--soft);
+}
+.sy-root .over .lesson .lblock p {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.sy-root .lesson .lblock em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--sq);
+}
+.sy-root .lesson .lblock.is-def {
+  border-left-color: var(--sq);
+}
+.sy-root .lesson .lblock.is-def > b {
+  color: var(--sq);
+}
+.sy-root .lesson .lblock.is-met {
+  border-left-color: var(--strip);
+}
+.sy-root .lesson .lblock.is-met > b {
+  color: var(--strip);
+}
+.sy-root .lesson .lblock.is-warn {
+  border-left-color: var(--red);
+}
+.sy-root .lesson .lblock.is-warn > b {
+  color: var(--red);
+}
+.sy-root .lesson .lblock.is-ex {
+  border: 2px dashed var(--unit);
+  border-left: 8px solid var(--unit);
+}
+.sy-root .lesson .row {
+  justify-content: center;
+}
+
+/* the road: the two arrows that walk Zéro, bottom right (the game's buttons are not shown there) */
+.sy-root .walkpad {
+  position: absolute;
+  right: 0;
+  bottom: -84px;
+  display: flex;
+  gap: 12px;
+}
+
+/* A STORY IS A DIALOGUE IN THE YARD: who speaks, what Zéro answers, one button — Zéro's own bubble keeps quiet */
+.sy-root .app:has(.caption) .zero {
+  display: none;
+}
+.sy-root .app #html:has(.caption) {
+  bottom: 20px;
+}
+.sy-root .app .caption {
+  left: 0;
+  right: 300px;
+  bottom: 0;
+  border: 4px solid var(--wood);
+  box-shadow: 0 6px 0 var(--woodDark);
+  padding: 14px 20px;
+  gap: 20px;
+}
+.sy-root .caption .turns {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sy-root .caption .turn {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+}
+.sy-root .caption .turn .who {
+  flex: 0 0 96px;
+  text-align: right;
+  color: var(--hot);
+}
+.sy-root .caption .turn .who.z {
+  color: var(--zero);
+}
+.sy-root .caption .turn p {
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+/* « Carte »: a window in the game */
+.sy-root .carte {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 7;
+  pointer-events: none;
+}
+.sy-root .carte.show {
+  display: flex;
+}
+.sy-root .carte > div {
+  pointer-events: auto;
+  width: 560px;
+  background: var(--panel);
+  border: 5px solid var(--wood);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 0 var(--woodDark),
+    0 24px 40px #0b102040;
+  padding: 16px 20px 20px;
+  animation: sy-rise 0.25s ease;
+}
+.sy-root .carte header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.sy-root .carte h3 {
+  font-size: 1.2rem;
+}
+.sy-root .carte .steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sy-root .cstep {
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--panel2);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+.sy-root .cstep.here {
+  border-color: var(--hot);
+}
+.sy-root .cstep .ci {
+  font-size: 1.3rem;
+}
+.sy-root .cstep .cn {
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+.sy-root .cstep .cs {
+  color: var(--unit);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* the run's cards (ready, pause, end): no dark veil either — the scene keeps its colours behind them */
+.sy-root .app .arc-over {
+  background: transparent;
+}
+.sy-root .app .arc-card-over {
+  border: 5px solid var(--wood);
+  box-shadow:
+    0 8px 0 var(--woodDark),
+    0 24px 40px #0b102040;
+}
+
+/* a word the board says over its drawing (a result, « ça fait 2, pas 0 ») is read over whatever lies under it */
+.sy-root .app #fx text {
+  paint-order: stroke;
+  stroke: var(--bench);
+  stroke-width: 9px;
+  stroke-linejoin: round;
+}
+.sy-root .app .toast {
+  background: #0e1426;
+  z-index: 9;
+}
+/* sentences get the width they can have: one line when one line fits */
+.sy-root .app .zero {
+  max-width: 1000px;
+}
+.sy-root .app .ask p {
+  max-width: 1040px;
+}
+/* a story has one button, its own: the round's buttons keep out of its way, and the dialogue takes the width */
+.sy-root .app:has(.caption) .bottom {
+  display: none;
+}
+.sy-root .app .caption {
+  right: 0;
+}
+
+/* the rule forge in the game: its panel takes the workbench's height and is compact — the evidence, HIS sentence (up to
+   three lines of choices), the test button and the seal all fit; once the rule is sealed the evidence steps aside */
+.sy-root .app .panel.right {
+  top: 0;
+  bottom: 0;
+  padding: 14px 20px;
+  gap: 8px;
+}
+.sy-root .app .panel.right > p {
+  font-size: 0.95rem;
+}
+.sy-root .app table.ev td,
+.sy-root .app table.ev th {
+  padding: 4px 8px;
+}
+.sy-root .app .sentence {
+  line-height: 1.2;
+}
+.sy-root .app .sentence .chip {
+  padding: 6px 10px;
+  margin: 2px 3px;
+}
+.sy-root .app .panel.right:has(#fseal:not(:empty)) table.ev,
+.sy-root .app .panel.right:has(#fseal:not(:empty)) > p {
+  display: none;
+}
+
+/* THE BET: a card of the game — what the question is about, shown; each choice a tile with its picture; no verdict */
+.sy-root .app .betcard {
+  width: 900px;
+  padding: 20px 32px 24px;
+  gap: 14px;
+}
+.sy-root .bethead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hot);
+}
+.sy-root .bethead .bgem {
+  font-size: 1.5rem;
+  animation: sy-hop 1.6s ease infinite;
+}
+.sy-root .bshow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--bench);
+  border: 3px solid var(--wood);
+  border-radius: 16px;
+  padding: 12px 28px;
+}
+.sy-root .bshow .cap {
+  font-weight: 800;
+  color: var(--soft);
+  font-size: 1.05rem;
+}
+.sy-root svg.slabs {
+  display: block;
+  filter: drop-shadow(0 2px 1.5px #0b102040);
+}
+.sy-root #bet h3 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+.sy-root #bet .bopts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+.sy-root .tile {
+  font: inherit;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 132px;
+  padding: 16px 12px 14px;
+  background: var(--panel2);
+  color: var(--ink);
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--line);
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    border-color 0.12s;
+}
+.sy-root .tile:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--sq);
+}
+.sy-root .tile .tl {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: grid;
+  place-items: center;
+}
+.sy-root .tile .tp {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.sy-root .tile .tp .none {
+  font-style: normal;
+  font-size: 2rem;
+  color: var(--soft);
+}
+.sy-root .tile .tt {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.sy-root .tile.on {
+  background: var(--sq);
+  color: #fff;
+  border-color: var(--sq);
+  box-shadow: 0 5px 0 #2a4f9c;
+  transform: translateY(-3px);
+}
+.sy-root .tile:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.sy-root #bnote {
+  margin: 0;
+  color: var(--soft);
+  font-size: 1rem;
+  min-height: 1.5em;
+}
+.sy-root .tile.on .tl {
+  color: var(--ink);
+}
+
+/* « Carte »: A TREASURE MAP — a parchment in a wooden frame, a dotted trail, numbered stops */
+.sy-root .carte > div.tmap {
+  width: 940px;
+  padding: 14px 22px 18px;
+  background: radial-gradient(ellipse at 20% 15%, #fff6dc 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 90%, #e2c690 0%, transparent 50%), #f1dcab;
+  border: 6px solid var(--wood);
+  color: #4a2f14;
+}
+.sy-root .tmap header {
+  margin-bottom: 0;
+}
+.sy-root .tmap h3 {
+  color: #4a2f14;
+  font-size: 1.25rem;
+}
+.sy-root .tsvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sy-root .tsvg text {
+  fill: #4a2f14;
+  font-weight: 800;
+}
+.sy-root .tsvg .tname {
+  paint-order: stroke;
+  stroke: #f1dcab;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.sy-root .tstop {
+  cursor: pointer;
+}
+.sy-root .tstop:hover > circle:not(.pulse) {
+  filter: brightness(1.08);
+}
+.sy-root .tstop.ahead {
+  opacity: 0.6;
+}
+.sy-root .tstop .pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sy-pulse 1.4s ease-out infinite;
+}
+@keyframes sy-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* THE REPORT of a warm-up: the score, each skill, and three optional doors for one that is not solid yet */
+.sy-root .app .report {
+  width: 860px;
+  max-width: none;
+  padding: 18px 28px 20px;
+  gap: 10px;
+  text-align: left;
+  align-items: stretch;
+}
+.sy-root .report h3 {
+  text-align: center;
+  font-size: 1.35rem;
+}
+.sy-root .rscore {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 800;
+}
+.sy-root .rscore b {
+  font-size: 2.6rem;
+  color: var(--sq);
+  line-height: 1;
+}
+.sy-root .rscore span {
+  font-size: 1.5rem;
+}
+.sy-root .rscore small {
+  margin-left: 12px;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+.sy-root .rskills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sy-root .rsk {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--panel2);
+}
+.sy-root .rsk .ri {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  background: var(--ok);
+  color: #06261a;
+}
+.sy-root .rsk.weak {
+  border-color: var(--hot);
+}
+.sy-root .rsk.weak .ri {
+  background: var(--hot);
+  color: #2b1d00;
+}
+.sy-root .rsk.revised .ri {
+  background: var(--ok);
+  color: #06261a;
+}
+.sy-root .rsk .rn b {
+  display: block;
+  font-size: 1.02rem;
+}
+.sy-root .rsk .rn small {
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+.sy-root .ract {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.sy-root .rbtn {
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.86rem;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sy-root .rbtn.link {
+  color: var(--sq);
+}
+.sy-root .rbtn:disabled {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: default;
+}
+.sy-root .rbox {
+  grid-column: 1 / -1;
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.sy-root .rbox[hidden] {
+  display: none;
+}
+.sy-root .rbox p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.sy-root .rbox .rex {
+  color: var(--soft);
+  font-weight: 700;
+}
+.sy-root .rbox .rq {
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.sy-root .rbox .ropts {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 2px;
+}
+.sy-root .rbox .rwhy {
+  color: var(--hot);
+  font-weight: 700;
+  min-height: 1.3em;
+}
+.sy-root .report .rnote {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+  text-align: center;
+}
+.sy-root .report .big.go {
+  align-self: center;
+}
+
+/* the hint button, and the mark of a question that comes back */
+.sy-root .nav.help {
+  background: #fff7dc;
+  border: 2px solid var(--unit);
+  font-size: 0.92rem;
+}
+.sy-root .arc-sign.back::before {
+  content: '↩ tu l’as déjà rencontrée';
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--hot);
+  letter-spacing: 0.04em;
+}
+
+/* THE SLABS FADE: outlines that carry their written term — between the coloured slabs and the copy */
+.sy-root g.ghost > rect:first-of-type {
+  fill-opacity: 0.13;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 5;
+  filter: none;
+}
+.sy-root g.ghost > .hl {
+  display: none;
+}
+.sy-root g.ghost > text {
+  fill: var(--ink) !important;
+}
+
+/* the lesson's report after the exam sheet: the same lines as the warm-up's, inside the sheet's panel */
+.sy-root .panel.center {
+  align-items: center;
+  justify-content: center;
+}
+.sy-root .report.inpanel {
+  width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ONE LEVEL of the training space, played alone: the run takes the whole window (no strip, no written line) */
+.sy-root.sy-root--level .round {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+}
+.sy-root.sy-root--level .zero--strip,
+.sy-root.sy-root--level #line {
+  display: none;
+}
+.sy-root.sy-root--level .board {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+}
+.sy-root.sy-root--level .arc-card-over .row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+/* « Quitter » sits on the run's own row, at the right, beside the pause (owner, 2026-12-01) */
+.sy-root .sy-level-quit {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 9;
+}
+.sy-root.sy-root--level .arc-hud {
+  top: 16px;
+  right: 118px;
+}

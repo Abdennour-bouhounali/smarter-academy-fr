@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l1-001",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des mots aux lettres",
+    "estimatedMinutes": 4,
+    "tags": [
+      "traduire",
+      "expression littérale"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans chaque question, $x$ désigne un nombre. On écrit la phrase avec $x$, puis on réduit."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris : « le triple de $x$, augmenté de 4 ».",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "3x+4",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Seul le nombre est multiplié ; on ajoute ensuite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $x$ par 3, puis ajoute 4 au résultat."
+        }
+      ],
+      "feedback": {
+        "correct": "C’est $3x + 4$ : pas de parenthèses, seul $x$ est multiplié.",
+        "incorrect": "Lis la phrase dans l’ordre : on multiplie d’abord le nombre, on ajoute après."
+      },
+      "solution": {
+        "lines": [
+          "le triple de $x$ : $3x$.",
+          "Augmenté de 4 : $3x + 4$."
+        ],
+        "result": "3x + 4"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Écris, puis développe : « le triple de la somme de $x$ et de 4 ».",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "3x+12",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toute la somme est multipliée : il faut des parenthèses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $3(x + 4)$, puis distribue 3 sur chaque terme."
+        }
+      ],
+      "feedback": {
+        "correct": "$3(x + 4) = 3x + 12$.",
+        "incorrect": "La somme entière est multipliée : place des parenthèses, puis développe."
+      },
+      "solution": {
+        "lines": [
+          "La somme de $x$ et de 4 : $x + 4$.",
+          "$3(x + 4) = 3x + 12$."
+        ],
+        "result": "3x + 12"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

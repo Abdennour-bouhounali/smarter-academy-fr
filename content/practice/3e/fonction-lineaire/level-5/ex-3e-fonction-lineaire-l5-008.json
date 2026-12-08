@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-fonction-lineaire-l5-008",
+  "lessonCode": "fonction-lineaire",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un problème de proportionnalité",
+    "estimatedMinutes": 7,
+    "tags": [
+      "fonction linéaire",
+      "modéliser",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un pétrin mélange à cadence régulière : $26$ kg de pâte en $2$ minutes. On note $f(x)$ la masse, en kg, mélangée en $x$ minutes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "La fonction $f$ est linéaire : $f(x) = ax$. Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’énoncé donne $f(2) = 26$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $26$ par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 26 \\div 2 = 13$, donc $f(x) = 13x$.",
+        "incorrect": "C’est l’image qu’on divise par le nombre."
+      },
+      "solution": {
+        "lines": [
+          "$a \\times 2 = 26$",
+          "$a = 13$"
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On trace la droite de $f$. Quelle est l’ordonnée de son point d’abscisse $9$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "117",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée est l’image de l’abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $f(9)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(9) = 13 \\times 9 = 117$ : la droite passe par l’origine et par $(9\\,;117)$.",
+        "incorrect": "Utilise le coefficient trouvé à la première question."
+      },
+      "solution": {
+        "lines": [
+          "$f(9) = 13 \\times 9 = 117$"
+        ],
+        "result": "117"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de minutes obtient-on $221$ kg ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $13x = 221$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $221$ par $13$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 221 \\div 13 = 17$ minutes.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$13x = 221$",
+          "$x = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

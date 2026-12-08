@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-grandeurs-composees-l4-001",
+  "lessonCode": "grandeurs-composees",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un trajet en deux parties",
+    "estimatedMinutes": 7,
+    "tags": [
+      "vitesse moyenne",
+      "distance",
+      "durée",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une cycliste roule $2$ h à $18$ km/h, puis $1$ h à $12$ km/h."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle distance est parcourue pendant la première partie du trajet, en kilomètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pendant la première partie, la vitesse et la durée sont connues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À $18$ km/h, $18$ km sont parcourus à chaque heure, pendant $2$ h."
+        }
+      ],
+      "feedback": {
+        "correct": "$18 \\times 2 = 36$ km.",
+        "incorrect": "Une distance : la vitesse multipliée par la durée, avec les nombres de la première partie."
+      },
+      "solution": {
+        "lines": [
+          "$18 \\times 2 = 36$ km"
+        ],
+        "result": "$36$ km"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la distance totale du trajet, en kilomètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "48",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il manque la distance de la seconde partie : elle se calcule comme la première."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule la distance de la seconde partie, puis ajoute les deux distances."
+        }
+      ],
+      "feedback": {
+        "correct": "Seconde partie : $12 \\times 1 = 12$ km. En tout : $36 + 12 = 48$ km.",
+        "incorrect": "Chaque partie a sa vitesse et sa durée : calcule les deux distances avant de les ajouter."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\times 1 = 12$ km",
+          "$36 + 12 = 48$ km"
+        ],
+        "result": "$48$ km"
+      },
+      "timeSeconds": 80
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule la vitesse moyenne sur l’ensemble du trajet, en km/h.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La vitesse moyenne du trajet : la distance totale divisée par la durée totale."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le trajet dure $2 + 1 = 3$ h en tout."
+        }
+      ],
+      "feedback": {
+        "correct": "$48 \\div 3 = 16$ km/h.",
+        "incorrect": "La vitesse moyenne n’est pas la moyenne des deux vitesses : la partie qui dure le plus longtemps compte davantage."
+      },
+      "solution": {
+        "lines": [
+          "durée : $2 + 1 = 3$ h",
+          "$48 \\div 3 = 16$ km/h"
+        ],
+        "result": "$16$ km/h"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

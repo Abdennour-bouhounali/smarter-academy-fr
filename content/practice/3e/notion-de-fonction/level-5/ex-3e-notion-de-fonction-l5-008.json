@@ -1,0 +1,199 @@
+{
+  "id": "ex-3e-notion-de-fonction-l5-008",
+  "lessonCode": "notion-de-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux programmes de calcul",
+    "estimatedMinutes": 8,
+    "tags": [
+      "programme de calcul",
+      "fonction",
+      "image",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; multiplier par $6$ ; puis soustraire $1$. Programme B : choisir un nombre ; ajouter $3$ ; puis multiplier par $4$. On note $f$ la fonction qui, au nombre choisi $x$, associe le résultat du programme A."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat donne le programme A avec $4$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "23",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes du programme A dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : multiplier par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A donne $23$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 6 = 24$",
+          "$24 - 1 = 23$"
+        ],
+        "result": "23"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat donne le programme B avec $-2$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes du programme B dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : ajouter $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne $4$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$-2 + 3 = 1$",
+          "$1 \\times 4 = 4$"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Écris $f(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "6x-1",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais tourner le programme A sur la lettre $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La première étape donne $6x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(x) = 6x − 1$.",
+        "incorrect": "Suis les étapes du programme A dans l’ordre, avec la lettre $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 6 = 6x$",
+          "$f(x) = 6x − 1$"
+        ],
+        "result": "6x − 1"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Le résultat de la question 1 est l’image d’un nombre par $f$. Quel est ce nombre, un antécédent de $23$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un antécédent est le nombre qui entre dans le programme."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis la question 1 : quel nombre avais-tu choisi ?"
+        }
+      ],
+      "feedback": {
+        "correct": "$f(4) = 23$ : $4$ est un antécédent de $23$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$f(4) = 23$",
+          "$4$ est un antécédent de $23$ par $f$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

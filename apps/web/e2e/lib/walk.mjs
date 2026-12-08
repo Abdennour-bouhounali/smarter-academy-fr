@@ -333,7 +333,7 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
           // digits is a number written without its space — except a year after its word (« brevet 2024 », « en 2026 »)
           // and what is typed into a machine (`code`, `pre`, KaTeX's `\texttt`: a spreadsheet's cell, a program's line);
           // a decimal's digits after a comma drawn in its own node (KaTeX's `{,}`) are not a thousand
-          if (!p.closest('code, pre, .texttt, [data-machine-text]')) {
+          if (!p.closest('code, pre, .texttt, [data-machine-text], [data-raw-digits]')) {
             for (const m of v.matchAll(/(?<![\d.,])\d{4,}(?!\d)/g)) {
               const before = (v.slice(0, m.index) || prevText).trimEnd();
               const year = m[0].length === 4 && +m[0] >= 1900 && +m[0] <= 2099 && /(brevet|en|année|session|depuis|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)$/i.test(before);
@@ -354,7 +354,14 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
         for (const k of document.querySelectorAll('.katex-html')) {
           const r0 = k.getBoundingClientRect();
           if (r0.width < 2 || r0.bottom < 0 || r0.top > window.innerHeight) continue;
-          const leaves = [...k.querySelectorAll('.mord, .mrel, .mbin, .mpunct')].filter((a) => !a.querySelector('.mord, .mrel, .mbin, .mpunct'));
+          // The NOTE of a brace (`\underbrace{…}_{\text{d’abord}}`) is not a line: KaTeX lays it in an outer `.munder`/`.mover`
+          // around the braced body's own, and for an underbrace writes it BEFORE that body (its vlist lists the bottom first),
+          // so it always stands below the atom before it (measured 2026-12-03, share-atelier « Priorités »). Its atoms are left out.
+          const isNote = (a) => {
+            const m = a.closest('.munder, .mover');
+            return Boolean(m && k.contains(m) && [...m.querySelectorAll('.munder, .mover')].some((inner) => !inner.contains(a)));
+          };
+          const leaves = [...k.querySelectorAll('.mord, .mrel, .mbin, .mpunct')].filter((a) => !a.querySelector('.mord, .mrel, .mbin, .mpunct') && !isNote(a));
           // A formula laid in ROWS by its author (`\begin{array}` … `\\`, KaTeX's `.mtable`: a memo rule written as two
           // sentences, one under the other) is not a formula broken by the width: each row (the cell of a column) is checked
           // as one line of its own. Anything else is ONE group: the whole formula on one line.
@@ -457,6 +464,51 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
         .map((el) => (el.textContent.trim() || el.getAttribute('aria-label') || el.className).slice(0, 20));
     });
     check(covered.length === 0, `${where}: the paper mode's chip covers nothing of the top bar${covered.length ? ' — ' + covered.join(' | ') : ''}`);
+    // A WRITTEN LINE (the flat worlds' `written` / `brevet` rounds, slabYard/engine/panels.js › fields — owner's report,
+    // 2026-12-03): it stays inside its card, and no word is glued to a formula — a space of the text must be SEEN
+    // (« 25est », « parp » came from a layout that ate the spaces the text had), and no letter touches a formula.
+    const lines = await page.evaluate(() => {
+      const out = { outside: [], glued: [] };
+      for (const ex of document.querySelectorAll('.expr')) {
+        if (!ex.offsetParent) continue;
+        const card = ex.closest('.panel') ?? ex.parentElement;
+        const c = card.getBoundingClientRect();
+        for (const el of [ex, ...ex.children]) {
+          const r = el.getBoundingClientRect();
+          if (r.width && (r.left < c.left - 1 || r.right > c.right + 1))
+            out.outside.push(`${(el.textContent || el.tagName).trim().slice(0, 30)} (${Math.round(r.left)}–${Math.round(r.right)} in ${Math.round(c.left)}–${Math.round(c.right)})`);
+        }
+        const fs = parseFloat(getComputedStyle(ex).fontSize);
+        for (const m of ex.querySelectorAll('.sy-m, .katex')) {
+          if (m.parentElement.closest('.sy-m, .katex') !== null && m.classList.contains('katex')) continue;
+          const mr = m.getBoundingClientRect();
+          const near = (node, last) => {
+            if (!node || node.nodeType !== 3 || !node.data.length) return;
+            const s = node.data;
+            const i = last ? s.trimEnd().length - 1 : s.length - s.trimStart().length;
+            if (i < 0 || i >= s.length) return;
+            const spaced = last ? /\s$/.test(s) : /^\s/.test(s);
+            const ch = s[i];
+            if (!spaced) {
+              if (/[A-Za-zÀ-ÿ0-9]/.test(ch)) out.glued.push(last ? `${s.slice(-12)}|math` : `math|${s.slice(0, 12)}`);
+              return;
+            }
+            const rg = document.createRange();
+            rg.setStart(node, i);
+            rg.setEnd(node, i + 1);
+            const cr = rg.getBoundingClientRect();
+            if (!cr.width || Math.abs(cr.top - mr.top) > mr.height) return; // on another line: the break is the space
+            const gap = last ? mr.left - cr.right : cr.left - mr.right;
+            if (gap < fs * 0.12) out.glued.push(last ? `${s.trim().slice(-12)}|${m.textContent.slice(0, 8)}` : `${m.textContent.slice(0, 8)}|${s.trim().slice(0, 12)}`);
+          };
+          near(m.nextSibling, false);
+          near(m.previousSibling, true);
+        }
+      }
+      return out;
+    });
+    check(lines.outside.length === 0, `${where}: a written line stays inside its card${lines.outside.length ? ' — ' + lines.outside.slice(0, 4).join(' | ') : ''}`);
+    check(lines.glued.length === 0, `${where}: no word glued to a formula in a written line${lines.glued.length ? ' — ' + [...new Set(lines.glued)].slice(0, 6).join(' | ') : ''}`);
     const tiny = t.tiny;
     if (PHONE || fontFloor !== false) check(tiny.length === 0, `${where}: ${PHONE ? 'on the phone ' : ''}no visible text under 12 px${tiny.length ? ' — ' + tiny.slice(0, 8).join(' | ') + (tiny.length > 8 ? ` (+${tiny.length - 8})` : '') : ''}`);
     if (exit) {

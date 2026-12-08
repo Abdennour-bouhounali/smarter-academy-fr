@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-grandeurs-composees-l1-009",
+  "lessonCode": "grandeurs-composees",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une vitesse moyenne",
+    "estimatedMinutes": 3,
+    "tags": [
+      "vitesse",
+      "quotient",
+      "unité composée"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un marcheur parcourt $600$ m en $8$ min."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec ces deux mesures, dans quelle unité exprime-t-on la vitesse moyenne ? Écris $1$ pour « m/min », $2$ pour « m·min », $3$ pour « min/m ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité d’une grandeur composée se construit comme son calcul : repère la mesure que l’on divise par l’autre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La distance est en m, la durée en min : on divise la distance par la durée."
+        }
+      ],
+      "feedback": {
+        "correct": "Des m divisés par des min : la vitesse moyenne s’exprime en m/min.",
+        "incorrect": "L’unité suit le calcul : d’abord celle de la mesure que l’on divise, puis la barre, qui se lit « par », puis celle de la mesure qui divise."
+      },
+      "solution": {
+        "lines": [
+          "la vitesse moyenne : des m divisés par des min, des m/min"
+        ],
+        "result": "1 (m/min)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la vitesse moyenne.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "75",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La vitesse moyenne est un quotient : la distance divisée par la durée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $600$ par $8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$600 \\div 8 = 75$ : $75$ m pour chaque minute.",
+        "incorrect": "Vérifie le sens de la division, puis le calcul posé : le résultat dit ce qui correspond à une seule unité."
+      },
+      "solution": {
+        "lines": [
+          "$600 \\div 8 = 75$ m/min"
+        ],
+        "result": "$75$ m/min"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

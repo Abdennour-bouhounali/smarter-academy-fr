@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l3-008",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un partage inégal",
+    "estimatedMinutes": 7,
+    "tags": [
+      "problème",
+      "mise en équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Sam et Zoé se partagent 72 cartes. Zoé en reçoit 5 fois plus que Sam. On appelle $x$ le nombre de cartes de Sam."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le nombre de cartes de Zoé s’écrit $kx$. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Zoé en a 5 fois plus que Sam."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "« 5 fois plus » : on multiplie le nombre de cartes de Sam."
+        }
+      ],
+      "feedback": {
+        "correct": "Zoé a $5x$ cartes.",
+        "incorrect": "Relis : combien de fois le nombre de cartes de Sam ?"
+      },
+      "solution": {
+        "lines": [
+          "Sam : $x$ cartes. Zoé : $5x$ cartes."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’équation du problème s’écrit $ax = 72$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "À eux deux, ils ont toutes les cartes : on ajoute les deux parts."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Réduis $x + 5x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x + 5x = 6x$ : l’équation est $6x = 72$.",
+        "incorrect": "N’oublie pas la part de Sam : elle vaut une fois $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x + 5x = 72$.",
+          "$6x = 72$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de cartes reçoit Zoé ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "60",
+      "answerFormat": "Un nombre entier de cartes, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Résous l’équation, puis reviens à la question : on demande la part de Zoé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Trouve $x$, puis multiplie-le par 5."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 12$ : Sam a 12 cartes et Zoé en a 60.",
+        "incorrect": "$x$ est la part de Sam : la question porte sur celle de Zoé."
+      },
+      "solution": {
+        "lines": [
+          "$x = 72 \\div 6 = 12$.",
+          "Zoé : $5 \\times 12 = 60$ cartes.",
+          "Vérification : $12 + 60 = 72$."
+        ],
+        "result": "60"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

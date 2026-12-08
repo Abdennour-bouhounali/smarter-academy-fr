@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l1-007",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le coefficient d’une augmentation",
+    "estimatedMinutes": 3,
+    "tags": [
+      "pourcentage",
+      "coefficient multiplicateur",
+      "augmentation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On augmente le nombre $64$ de $50\\,\\%$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre multiplie-t-on $64$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On garde le nombre entier, et on lui ajoute $50\\,\\%$ de lui-même."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 + \\dfrac{50}{100}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 + \\dfrac{50}{100} = 1{,}5$ : augmenter de $50\\,\\%$ revient à multiplier par $1{,}5$.",
+        "incorrect": "$\\dfrac{50}{100}$ s’écrit avec deux chiffres après la virgule : place-les bien."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{50}{100} = 0{,}5$",
+          "$1 + 0{,}5 = 1{,}5$"
+        ],
+        "result": "1{,}5"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel nombre obtient-on ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "96",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une seule multiplication suffit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $64$ par le coefficient."
+        }
+      ],
+      "feedback": {
+        "correct": "$64 \\times 1{,}5 = 96$.",
+        "incorrect": "Multiplie le nombre de départ par le coefficient que tu viens d’écrire."
+      },
+      "solution": {
+        "lines": [
+          "$64 \\times 1{,}5 = 96$"
+        ],
+        "result": "96"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

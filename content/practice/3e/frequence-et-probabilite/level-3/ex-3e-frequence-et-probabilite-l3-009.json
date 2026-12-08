@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l3-009",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’effectif attendu",
+    "estimatedMinutes": 5,
+    "tags": [
+      "modèle",
+      "effectif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On lance $600$ fois une roue équilibrée de cinq parts égales numérotées."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Environ combien de fois chaque part est-elle attendue ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "120",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les parts ont toutes les mêmes chances : les lancers se partagent également."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de lancers par le nombre de parts."
+        }
+      ],
+      "feedback": {
+        "correct": "$600 \\div 5 = 120$ fois environ.",
+        "incorrect": "Les lancers se partagent également entre les parts."
+      },
+      "solution": {
+        "lines": [
+          "$600 \\div 5 = 120$"
+        ],
+        "result": "120"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Le $1$ sort $131$ fois. De combien cet effectif s’écarte-t-il de l’effectif attendu ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un écart est une différence : il se compte en nombre de fois."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule la différence entre l’effectif observé et l’effectif attendu."
+        }
+      ],
+      "feedback": {
+        "correct": "L’écart est de $11$ : un petit écart, que le hasard suffit à expliquer.",
+        "incorrect": "Soustrais le plus petit des deux effectifs du plus grand."
+      },
+      "solution": {
+        "lines": [
+          "$131 - 120 = 11$"
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

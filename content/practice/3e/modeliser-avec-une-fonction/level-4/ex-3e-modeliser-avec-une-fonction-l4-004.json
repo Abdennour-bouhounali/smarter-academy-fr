@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l4-004",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le tableau, puis le calcul",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "La fonction $m$ donne la masse, en grammes, d’un colis contenant $x$ livres : $m(x) = 300x + 200$. $\\begin{array}{|c|c|c|c|c|c|}\\hline x & 0 & 2 & 4 & 6 & 8 \\\\ \\hline m(x) & 200 & 800 & 1400 & 2000 & 2600 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Lis $m(4)$ dans le tableau.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1400",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur est déjà dans le tableau : inutile de calculer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $4$ dans la première ligne, et lis en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$m(4) = 1400$.",
+        "incorrect": "L’image s’écrit sous le nombre."
+      },
+      "solution": {
+        "lines": [
+          "Sous $4$, on lit $1400$."
+        ],
+        "result": "1400"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quelle valeur de $x$ a-t-on $m(x) = 3500$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$3500$ n’est pas dans le tableau : on passe au calcul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $300x + 200 = 3500$."
+        }
+      ],
+      "feedback": {
+        "correct": "$300x = 3300$, donc $x = 11$.",
+        "incorrect": "Retire d’abord le nombre seul aux deux membres, puis divise."
+      },
+      "solution": {
+        "lines": [
+          "$300x + 200 = 3500$",
+          "$300x = 3300$",
+          "$x = 11$"
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

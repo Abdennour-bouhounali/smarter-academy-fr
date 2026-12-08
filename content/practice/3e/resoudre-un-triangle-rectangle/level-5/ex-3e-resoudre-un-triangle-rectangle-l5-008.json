@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l5-008",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le terrain en deux parcelles",
+    "estimatedMinutes": 8,
+    "tags": [
+      "triangles accolés",
+      "Pythagore",
+      "tangente",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un terrain $ABCD$ est partagé en deux parcelles par une clôture rectiligne $[AC]$. La parcelle $ABC$ est un triangle rectangle en $B$, avec $AB = 80$ m et $BC = 150$ m. La parcelle $ACD$ est un triangle rectangle en $C$, avec $\\widehat{CAD} = 22^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $AC$ de la clôture, en mètres.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "170",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’hypoténuse : son carré est la somme des carrés des deux autres côtés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute les carrés des deux côtés de l’angle droit, puis prends la racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "$AC^2 = 80^2 + 150^2 = 28900$, donc $AC = \\sqrt{28900} = 170$ m.",
+        "incorrect": "On ajoute les carrés, pas les longueurs ; et l’on n’oublie pas la racine carrée à la fin."
+      },
+      "solution": {
+        "lines": [
+          "$AC^2 = 80^2 + 150^2 = 28900$",
+          "$AC = 170$ m"
+        ],
+        "result": "170 m"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Dans la parcelle $ACD$, calcule la longueur $CD$, arrondie au dixième de mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "68.7",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La clôture $[AC]$ appartient aux deux parcelles : dans $ACD$, elle est le côté adjacent à l’angle de $22^\\circ$, et $[CD]$ est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en haut du quotient, on multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 22^\\circ = \\dfrac{CD}{AC}$, donc $CD = 170 \\times \\tan 22^\\circ \\approx 68{,}7$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 22^\\circ = \\dfrac{CD}{AC}$",
+          "$CD = 170 \\times \\tan 22^\\circ \\approx 68{,}7$ m"
+        ],
+        "result": "68{,}7 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

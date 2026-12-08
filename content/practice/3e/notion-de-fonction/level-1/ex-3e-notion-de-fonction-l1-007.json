@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notion-de-fonction-l1-007",
+  "lessonCode": "notion-de-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une image",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "image",
+      "expression"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $k$ définie par $k(x) = 7x − 4$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule l’image de $2$ par $k$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $2$ dans $7x − 4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$7x$ veut dire $7 \\times x$ : la multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$k(2) = 10$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$k(2) = 7 \\times 2 - 4 = 10$"
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’image de $5$ par $k$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "31",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$ dans $7x − 4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$7x$ veut dire $7 \\times x$ : la multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$k(5) = 31$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$k(5) = 7 \\times 5 - 4 = 31$"
+        ],
+        "result": "31"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

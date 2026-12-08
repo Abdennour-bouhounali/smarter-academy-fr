@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l3-008",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un cran de plus, un cran de moins",
+    "estimatedMinutes": 4,
+    "tags": [
+      "puissance de 10",
+      "ordre de grandeur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On part de $10^{-3}$ et on multiplie 4 fois de suite par $10$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le résultat s’écrit $10^{n}$. Que vaut $n$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque multiplication par $10$ fait monter l’exposant d’un cran."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pars de $-3$ et monte de 4 crans."
+        }
+      ],
+      "feedback": {
+        "correct": "$n = 1$.",
+        "incorrect": "Avance cran par cran sur la règle des puissances de dix, en passant par $10^{0} = 1$."
+      },
+      "solution": {
+        "lines": [
+          "$-3 + 4 = 1$.",
+          "Le résultat est $10^{1}$."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne ce résultat en écriture décimale.",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’exposant n’est plus négatif : le nombre est au moins égal à $1$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris 1 suivi de 1 zéro."
+        }
+      ],
+      "feedback": {
+        "correct": "$10^{1} = 10$.",
+        "incorrect": "Relis l’exposant trouvé : positif, des zéros ; négatif, des rangs après la virgule."
+      },
+      "solution": {
+        "lines": [
+          "$10^{1} = 10$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

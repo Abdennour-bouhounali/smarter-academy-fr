@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-fonction-affine-l4-007",
+  "lessonCode": "fonction-affine",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver $a$ et $b$",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction affine",
+      "deux images",
+      "calcul"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "$k$ est une fonction affine : $k(x) = ax + b$. On sait que $k(3) = 10$ et $k(5) = 14$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Quand $x$ passe de $3$ à $5$, l’image passe de $10$ à $14$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la différence des images par la différence des nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = \\dfrac{14 - 10}{5 - 3} = 2$.",
+        "incorrect": "On ne divise pas une image par son nombre : la fonction n’est pas linéaire."
+      },
+      "solution": {
+        "lines": [
+          "$a = \\dfrac{14 - 10}{5 - 3} = \\dfrac{4}{2}$",
+          "$a = 2$"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On sait que $2 \\times 3 + b = 10$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $2 \\times 3$ de $10$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 10 - 2 \\times 3 = 4$, donc $k(x) = 2x + 4$.",
+        "incorrect": "Utilise une des deux images et le coefficient que tu viens de trouver."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 3 + b = 10$",
+          "$b = 10 - 6 = 4$"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-oppose-d-une-expression-l5-003",
+  "lessonCode": "oppose-d-une-expression",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Ce qui reste, avec des lettres",
+    "estimatedMinutes": 8,
+    "tags": [
+      "mise en expression",
+      "parenthèses",
+      "facteur négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_oppose-d-une-expression_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un jardinier dispose de $15x + 50$ mètres de clôture. Il en utilise $5x + 6$ pour le potager, puis $2$ morceaux de $x + 3$ mètres pour les massifs. Le nombre $x$ est un entier positif."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris le nombre de mètres qui restent sous la forme d’une seule expression, puis réduis-la.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_oppose-d-une-expression_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "8x+38",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce qu’on retire se soustrait : chaque quantité retirée s’écrit entre parenthèses, précédée du signe $-$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Supprime les parenthèses une par une, puis regroupe les termes en $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il reste $8x + 38$ mètres.",
+        "incorrect": "Écris d’abord l’expression avec ses parenthèses ; chaque terme retiré change de signe."
+      },
+      "solution": {
+        "lines": [
+          "Il reste $15x + 50 − (5x + 6) − 2(x + 3)$.",
+          "$= 15x + 50 − 5x − 6 − 2x − 6$.",
+          "$= 8x + 38$."
+        ],
+        "result": "8x + 38"
+      },
+      "timeSeconds": 240
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de mètres reste-t-il pour $x = 4$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "70",
+      "answerFormat": "Un nombre entier de mètres",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $4$ dans l’expression réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le produit, puis termine le calcul."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 4$, il reste $70$ mètres.",
+        "incorrect": "Reprends l’expression réduite et remplace $x$ par la valeur donnée."
+      },
+      "solution": {
+        "lines": [
+          "$8 \\times 4 + 38 = 70$.",
+          "Il reste $70$ mètres."
+        ],
+        "result": "70"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

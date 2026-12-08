@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l4-005",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver la valeur de départ",
+    "estimatedMinutes": 5,
+    "tags": [
+      "pourcentage",
+      "coefficient multiplicateur",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Après une augmentation de $25\\,\\%$, un verger compte $150$ arbres."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre la valeur de départ a-t-elle été multipliée ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1,25",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une augmentation : le coefficient dépasse 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 + \\dfrac{25}{100}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le coefficient est $1{,}25$.",
+        "incorrect": "Écris d’abord le coefficient de cette évolution."
+      },
+      "solution": {
+        "lines": [
+          "$1 + 0{,}25 = 1{,}25$"
+        ],
+        "result": "1{,}25"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle était la valeur de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "120",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur de départ multipliée par $1{,}25$ donne $150$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $150$ par $1{,}25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$150 \\div 1{,}25 = 120$ : 120 arbres au départ. Vérification : $120 \\times 1{,}25 = 150$.",
+        "incorrect": "On ne retire pas le pourcentage à la valeur d’arrivée : on divise par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 1{,}25 = 150$",
+          "$x = 150 \\div 1{,}25 = 120$"
+        ],
+        "result": "120"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

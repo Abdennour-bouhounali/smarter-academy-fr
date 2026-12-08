@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l3-005",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le bon outil dans une situation",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "problème",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une rampe d’accès rectiligne permet de monter de $1{,}2$ m ; elle fait un angle de $8^\\circ$ avec le sol horizontal."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On cherche la longueur que la rampe occupe au sol. Quel outil utilise-t-on ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente, $4$ pour le théorème de Pythagore.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre : 1, 2, 3 ou 4",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un angle aigu est en jeu : donne un rôle, pour cet angle, aux deux côtés en jeu."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "la longueur au sol est le côté adjacent ; la hauteur montée est le côté opposé. Un seul des trois quotients compare ces deux côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "Sont en jeu le côté adjacent et le côté opposé : ce sont les deux côtés de la tangente.",
+        "incorrect": "Le bon quotient contient les deux côtés en jeu : celui qui est connu et celui qui est cherché ou connu."
+      },
+      "solution": {
+        "lines": [
+          "la longueur au sol : le côté adjacent",
+          "la hauteur montée : le côté opposé",
+          "outil : la tangente"
+        ],
+        "result": "3 (la tangente)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur que la rampe occupe au sol, arrondie au dixième de mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8.5",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $8^\\circ$, la longueur au sol est le côté adjacent et la hauteur montée est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en bas du quotient, on divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 8^\\circ = \\dfrac{1{,}2}{d}$, donc $d = 1{,}2 \\div \\tan 8^\\circ \\approx 8{,}5$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 8^\\circ = \\dfrac{1{,}2}{d}$",
+          "$d = 1{,}2 \\div \\tan 8^\\circ \\approx 8{,}5$ m"
+        ],
+        "result": "8{,}5 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

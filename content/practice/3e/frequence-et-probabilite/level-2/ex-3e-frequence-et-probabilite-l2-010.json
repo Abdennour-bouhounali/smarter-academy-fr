@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l2-010",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Là où la fréquence se pose",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fréquence",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une roue est partagée en $25$ parts égales, dont $6$ bleues. Un tableur simule $1\\,000$ tirages."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Autour de quel pourcentage la fréquence du bleu se stabilise-t-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sur un très grand nombre d’essais, la fréquence se rapproche de la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule la probabilité en comptant, puis écris-la en pourcentage."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{6}{25} = \\dfrac{24}{100}$, soit $24\\,\\%$.",
+        "incorrect": "La fréquence se stabilise autour de la probabilité : les cas favorables sur tous les cas."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{6}{25} = \\dfrac{24}{100}$",
+          "$24\\,\\%$"
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Environ combien de fois le bleu est-il attendu sur ces $1\\,000$ tirages ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "240",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’effectif attendu est la part des tirages que donne la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends $\\dfrac{6}{25}$ de $1\\,000$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{6}{25} \\times 1\\,000 = 240$ fois environ.",
+        "incorrect": "Multiplie la probabilité par le nombre de tirages."
+      },
+      "solution": {
+        "lines": [
+          "$1\\,000 \\div 25 = 40$",
+          "$6 \\times 40 = 240$"
+        ],
+        "result": "240"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

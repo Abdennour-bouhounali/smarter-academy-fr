@@ -3,9 +3,11 @@
  * A RAPID REVISION of the unit (owner, 2026-11-26): for each of its four lessons the idea, the rule, the trap and the
  * words; then two solved exercises; then a quick quiz. Own contexts and numbers; the rules are those of the four
  * lessons' knowledge sheets, said in one sentence. `[d:…]` marks a number given, `[c:…]` a condition, `[g:…]` what is
- * asked; `$…$` is LaTeX. Every number is checked by `logic.test.js`.
+ * asked; `$…$` is LaTeX. Every number is checked by `logic.test.js`. What the unit draws — a lesson's manipulation
+ * (`Manip`), a solved exercise's picture (`picture.draw`) — is `manips.jsx`; where the map puts each tile is `map`.
  */
 import { fr } from '../../../../../../features/versLeBrevet/text';
+import { DecManip, IrrManip, LotsPicture, PgcdManip, PpcmManip, RdvPicture } from './manips';
 
 const lesson = (o) => ({
   ...o,
@@ -26,6 +28,7 @@ export const UNIT = {
   lessons: [
     lesson({
       id: 'dec',
+      Manip: DecManip,
       title: 'Décomposer en facteurs premiers',
       short: '$60 = 2^2 \\times 3 \\times 5$',
       idea: 'Tout nombre entier plus grand que 1 s’écrit comme un produit de nombres premiers, d’une seule façon.',
@@ -45,6 +48,7 @@ export const UNIT = {
     }),
     lesson({
       id: 'pgcd',
+      Manip: PgcdManip,
       title: 'Le plus grand diviseur commun',
       short: '$\\mathrm{PGCD}(126 ; 90) = 18$',
       idea: 'Un diviseur commun divise les deux nombres. Le plus grand s’appelle le PGCD : il sert à partager en parts identiques.',
@@ -62,6 +66,7 @@ export const UNIT = {
     }),
     lesson({
       id: 'ppcm',
+      Manip: PpcmManip,
       title: 'Le plus petit multiple commun',
       short: '12 et 18 se retrouvent à 36',
       idea: 'Un multiple commun est dans la table des deux nombres. Le plus petit, sans compter 0, dit quand deux rythmes se retrouvent.',
@@ -80,6 +85,7 @@ export const UNIT = {
     }),
     lesson({
       id: 'irr',
+      Manip: IrrManip,
       title: 'Rendre une fraction irréductible',
       short: '$\\dfrac{42}{70} = \\dfrac{3}{5}$',
       idea: 'Une fraction est irréductible quand son numérateur et son dénominateur n’ont plus aucun diviseur commun, à part 1.',
@@ -98,6 +104,21 @@ export const UNIT = {
   ],
   // what one lesson gives the next, written on the lines of the map
   links: { 'dec-pgcd': 'les facteurs communs', 'dec-ppcm': 'tous les facteurs', 'pgcd-irr': 'diviser par le PGCD' },
+  // the map on one screen: where each tile stands, each line runs (a 1000 × 400 box) and its words sit
+  map: {
+    tiles: {
+      dec: { left: '0%', top: '27%' },
+      pgcd: { left: '37%', top: '0%' },
+      ppcm: { left: '37%', top: '54%' },
+      irr: { left: '74%', top: '0%' },
+    },
+    links: [
+      { id: 'dec-pgcd', d: 'M260 200C315 200 315 92 370 92', left: '26.6%', top: '27%' },
+      { id: 'dec-ppcm', d: 'M260 200C315 200 315 308 370 308', left: '26.6%', top: '60%' },
+      { id: 'pgcd-irr', d: 'M630 92H740', left: '63.6%', top: '10%' },
+    ],
+    then: { left: '74%', top: '54%' },
+  },
 
   // ── two solved exercises: each line says which lesson it uses
   solved: [
@@ -106,7 +127,7 @@ export const UNIT = {
       text: fr(
         'Un pâtissier a préparé [d:126 macarons] et [d:90 financiers]. Il veut faire des [c:lots identiques] en utilisant [c:tous les gâteaux]. Quel est [g:le plus grand nombre de lots] ? Que contient chaque lot ?',
       ),
-      picture: { kind: 'lots', a: 126, b: 90, A: 'macarons', B: 'financiers', n: 18, from: 3 },
+      picture: { draw: LotsPicture, a: 126, b: 90, A: 'macarons', B: 'financiers', n: 18, from: 3 },
       lines: [
         [
           'La phrase',
@@ -136,7 +157,7 @@ export const UNIT = {
       text: fr(
         'Dans une gare, un train pour Lyon part [d:toutes les 45 minutes] et un train pour Lille [d:toutes les 60 minutes]. Les deux partent [c:ensemble à 6 h 00]. À quelle heure partent-ils [g:de nouveau ensemble] ?',
       ),
-      picture: { kind: 'rdv', a: 45, b: 60, unit: 'min', at: 180, from: 3 },
+      picture: { draw: RdvPicture, a: 45, b: 60, unit: 'min', at: 180, from: 3 },
       lines: [
         [
           'La phrase',

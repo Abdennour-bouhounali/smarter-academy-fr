@@ -1,0 +1,328 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Prendre l’opposé d’une expression » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (la distributivité simple, la réduction, le calcul d’une expression), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse a été RECALCULÉE (un script de génération : aucun test du dépôt ne le relit encore). Les expressions sont propres au test : ni celles du monde de l’élève, ni celles de la banque. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "oppose-d-une-expression",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "4e.m1.r10",
+      "kind": "choice",
+      "text": "Développe $7(x - 2)$.",
+      "options": ["$7x - 14$", "$7x - 2$", "$7x + 14$"],
+      "answer": 0,
+      "check": {
+        "type": "expand",
+        "expr": "7(x - 2)"
+      }
+    },
+    {
+      "id": "s2",
+      "item": "4e.m1.r10",
+      "kind": "number",
+      "text": "Réduis $5x + 3 - 2x + 4$ : quel est le coefficient de $x$ ?",
+      "answer": 3,
+      "check": {
+        "type": "coef",
+        "expr": "5x + 3 - 2x + 4",
+        "of": "x"
+      }
+    },
+    {
+      "id": "s3",
+      "item": "4e.m1.r10",
+      "kind": "truefalse",
+      "text": "$6(x + 2) = 6x + 2$",
+      "answer": false,
+      "check": {
+        "type": "identity",
+        "lhs": "6(x + 2)",
+        "rhs": "6x + 2"
+      }
+    },
+    {
+      "id": "s4",
+      "item": "4e.m1.r10",
+      "kind": "choice",
+      "text": "Factorise $7x + 14$.",
+      "options": ["$7(x + 2)$", "$7(x + 14)$", "$x(7 + 14)$"],
+      "answer": 0,
+      "check": {
+        "type": "factor",
+        "expr": "7x + 14"
+      }
+    },
+    {
+      "id": "s5",
+      "item": "4e.m1.r10",
+      "kind": "number",
+      "text": "Calcule $2x - 9$ pour $x = -3$.",
+      "answer": -15,
+      "check": {
+        "type": "value",
+        "expr": "2x - 9",
+        "at": -3
+      }
+    },
+    {
+      "id": "s6",
+      "item": "4e.m1.r10",
+      "kind": "truefalse",
+      "text": "$-3(x - 2) = -3x + 6$",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "-3(x - 2)",
+        "rhs": "-3x + 6"
+      }
+    },
+    {
+      "id": "s7",
+      "item": "4e.m1.r10",
+      "kind": "choice",
+      "text": "Quelle expression est égale à $3x - 6 + x$ ?",
+      "options": ["$-2x$", "$4x - 6$", "$3x - 5$"],
+      "answer": 1,
+      "check": {
+        "type": "expand",
+        "expr": "3x - 6 + x"
+      }
+    },
+    {
+      "id": "s8",
+      "item": "4e.m1.r10",
+      "kind": "number",
+      "text": "Développe et réduis $5(2x + 1) - 3$ : quel est le nombre seul ?",
+      "answer": 2,
+      "check": {
+        "type": "coef",
+        "expr": "5(2x + 1) - 3",
+        "of": "const"
+      }
+    },
+    {
+      "id": "s9",
+      "item": "3e.m1.r09",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Quel est l’opposé de $3x - 8$ ?",
+      "options": ["$-3x + 8$", "$-3x - 8$", "$3x + 8$"],
+      "answer": 0,
+      "check": {
+        "type": "oppose",
+        "expr": "3x - 8"
+      }
+    },
+    {
+      "id": "s10",
+      "item": "3e.m1.r09",
+      "teaser": true,
+      "kind": "number",
+      "text": "On supprime les parenthèses dans $9 - (4x - 5)$, puis on réduit. Quel est le nombre seul ?",
+      "answer": 14,
+      "check": {
+        "type": "coef",
+        "expr": "9 - (4x - 5)",
+        "of": "const"
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r09",
+      "pairOf": "s9",
+      "kind": "choice",
+      "text": "Quel est l’opposé de $-6x + 11$ ?",
+      "options": ["$6x + 11$", "$6x - 11$", "$-6x - 11$"],
+      "answer": 1,
+      "check": {
+        "type": "oppose",
+        "expr": "-6x + 11"
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r09",
+      "pairOf": "s10",
+      "kind": "number",
+      "text": "On supprime les parenthèses dans $13 - (7x - 4)$, puis on réduit. Quel est le nombre seul ?",
+      "answer": 17,
+      "check": {
+        "type": "coef",
+        "expr": "13 - (7x - 4)",
+        "of": "const"
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r09",
+      "kind": "truefalse",
+      "text": "$-(2x - 9) = -2x - 9$",
+      "answer": false,
+      "check": {
+        "type": "identity",
+        "lhs": "-(2x - 9)",
+        "rhs": "-2x - 9"
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r09",
+      "kind": "number",
+      "text": "Réduis $8x - (3x + 6)$ : quel est le coefficient de $x$ ?",
+      "answer": 5,
+      "check": {
+        "type": "coef",
+        "expr": "8x - (3x + 6)",
+        "of": "x"
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r09",
+      "kind": "choice",
+      "text": "Quelle expression est l’opposé de $x^{2} - 4x + 1$ ?",
+      "options": ["$-x^{2} - 4x + 1$", "$x^{2} + 4x - 1$", "$-x^{2} + 4x - 1$"],
+      "answer": 2,
+      "check": {
+        "type": "oppose",
+        "expr": "x^{2} - 4x + 1"
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r09",
+      "kind": "number",
+      "text": "Développe et réduis $-3(2x - 7)$ : quel est le nombre seul ?",
+      "answer": 21,
+      "check": {
+        "type": "coef",
+        "expr": "-3(2x - 7)",
+        "of": "const"
+      }
+    },
+    {
+      "id": "e7",
+      "item": "3e.m1.r09",
+      "kind": "choice",
+      "text": "Développe et réduis $(5x + 2) - (x - 7)$.",
+      "options": ["$4x - 5$", "$4x + 9$", "$6x + 9$"],
+      "answer": 1,
+      "check": {
+        "type": "expand",
+        "expr": "(5x + 2) - (x - 7)"
+      }
+    },
+    {
+      "id": "e8",
+      "item": "3e.m1.r09",
+      "kind": "truefalse",
+      "text": "$2x - (x + 3) = x - 3$",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "2x - (x + 3)",
+        "rhs": "x - 3"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m1.r09",
+      "kind": "number",
+      "text": "Quel est le nombre seul de l’opposé de $4x - 13$ ?",
+      "answer": 13,
+      "check": {
+        "type": "coef",
+        "expr": "-(4x - 13)",
+        "of": "const"
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r09",
+      "kind": "truefalse",
+      "text": "L’opposé de $-5x + 2$ est $5x - 2$.",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "-(-5x + 2)",
+        "rhs": "5x - 2"
+      }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m1.r09",
+      "kind": "choice",
+      "text": "Développe et réduis $-7(2x - 3)$.",
+      "options": ["$-14x + 21$", "$-14x - 21$", "$14x - 21$"],
+      "answer": 0,
+      "check": {
+        "type": "expand",
+        "expr": "-7(2x - 3)"
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r09",
+      "kind": "number",
+      "text": "Réduis $11 - (3 - 2x)$ : quel est le coefficient de $x$ ?",
+      "answer": 2,
+      "check": {
+        "type": "coef",
+        "expr": "11 - (3 - 2x)",
+        "of": "x"
+      }
+    },
+    {
+      "id": "p5",
+      "item": "3e.m1.r09",
+      "kind": "choice",
+      "text": "Quelle expression est égale à $6x - (2x - 1) - (x + 4)$ ?",
+      "options": ["$3x - 5$", "$5x - 3$", "$3x - 3$"],
+      "answer": 2,
+      "check": {
+        "type": "expand",
+        "expr": "6x - (2x - 1) - (x + 4)"
+      }
+    },
+    {
+      "id": "p6",
+      "item": "3e.m1.r09",
+      "kind": "truefalse",
+      "text": "$-(3 - x) = x - 3$",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "-(3 - x)",
+        "rhs": "x - 3"
+      }
+    },
+    {
+      "id": "p7",
+      "item": "3e.m1.r09",
+      "kind": "number",
+      "text": "Calcule $-(2x - 5)$ pour $x = 4$.",
+      "answer": -3,
+      "check": {
+        "type": "value",
+        "expr": "-(2x - 5)",
+        "at": 4
+      }
+    },
+    {
+      "id": "p8",
+      "item": "3e.m1.r09",
+      "kind": "truefalse",
+      "text": "L’opposé d’une expression, c’est cette expression multipliée par $-1$.",
+      "answer": true,
+      "check": {
+        "type": "identity",
+        "lhs": "-(4x - 9)",
+        "rhs": "-1 * (4x - 9)"
+      }
+    }
+  ]
+}

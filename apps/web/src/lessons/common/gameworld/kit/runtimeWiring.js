@@ -32,9 +32,10 @@ export function useRuntimeFlush(tokenRef, lessonId) {
 
 /**
  * The callbacks a runtime is built with. `previewRef` (a teacher looking at what the student sees): nothing is sent.
- * `storyEnd` is returned too: the caller runs it once on the save it starts from.
+ * `storyEnd` is returned too: the caller runs it once on the save it starts from. `slot`: the save slot of a world that
+ * is not the lesson's first (`saveSync.js` — one slot per world); `onSave` writes and pushes THAT slot only.
  */
-export function runtimeCallbacks({ config, lesson, tokenRef, previewRef, onModuleRef }) {
+export function runtimeCallbacks({ config, lesson, tokenRef, previewRef, onModuleRef, slot = null }) {
   // the end of the story completes the lesson: every module of the config is marked (storyEnd.js, LESSON_V2.md §1ter);
   // a save already finished repairs the progress of a student who ended the story before that rule
   const storyEnd = storyEndMarker(config, (n) => {
@@ -43,10 +44,10 @@ export function runtimeCallbacks({ config, lesson, tokenRef, previewRef, onModul
   return {
     storyEnd,
     onSave: (data) => {
-      writeSave(config.id, data);
+      writeSave(config.id, data, Date.now(), slot);
       storyEnd(data);
       // his journey follows him to his other devices (saveSync.js) — never from a teacher's preview
-      if (!previewRef.current) schedulePush(tokenRef.current, config.id);
+      if (!previewRef.current) schedulePush(tokenRef.current, config.id, slot);
     },
     onModule: (n) => onModuleRef.current?.(n),
     onEvidence: (context, ev) => {

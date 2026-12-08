@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l3-002",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux facteurs à annuler",
+    "estimatedMinutes": 5,
+    "tags": [
+      "produit nul",
+      "antécédent",
+      "équation du premier degré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $h : x \\mapsto (2x − 10)(3x + 12)$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On cherche les antécédents de $0$ par $h : x \\mapsto (2x − 10)(3x + 12)$. Quel est le plus petit ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "−4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le produit vaut $0$ dès qu’un des deux facteurs vaut $0$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$2x − 10 = 0$ donne $2x = 10$, soit $x = 5$ ; $3x + 12 = 0$ donne $3x = −12$, soit $x = −4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les antécédents de $0$ sont $−4$ et $5$ : le plus petit est $−4$.",
+        "incorrect": "Écris chaque facteur égal à $0$ et résous chacune des deux petites équations."
+      },
+      "solution": {
+        "lines": [
+          "Le produit vaut $0$ dès qu’un des deux facteurs vaut $0$.",
+          "$2x − 10 = 0$ donne $2x = 10$, soit $x = 5$ ; $3x + 12 = 0$ donne $3x = −12$, soit $x = −4$.",
+          "Les antécédents de $0$ par $h$ sont $−4$ et $5$."
+        ],
+        "result": "−4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le plus grand ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est l’antécédent que donne l’autre facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux antécédents trouvés."
+        }
+      ],
+      "feedback": {
+        "correct": "Le plus grand antécédent de $0$ est $5$.",
+        "incorrect": "Le nombre $0$ a deux antécédents par $h$ : un par facteur."
+      },
+      "solution": {
+        "lines": [
+          "Les antécédents de $0$ par $h$ sont $−4$ et $5$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l5-007",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Comparer deux séries",
+    "estimatedMinutes": 7,
+    "tags": [
+      "comparaison",
+      "moyenne",
+      "étendue"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les températures, en °C, relevées cinq jours de suite. Pour le capteur du nord : $18$ ; $19$ ; $21$ ; $20$ ; $22$. Pour le capteur du sud : $12$ ; $26$ ; $15$ ; $25$ ; $22$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la moyenne de la série de le capteur du nord ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une comparaison commence par un indicateur de position."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les $5$ valeurs, puis divise par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$100 \\div 5 = 20$. Pour le capteur du sud : $100 \\div 5 = 20$. Les deux moyennes sont égales.",
+        "incorrect": "Additionne toutes les valeurs, puis divise par leur nombre."
+      },
+      "solution": {
+        "lines": [
+          "$18 + 19 + 21 + 20 + 22 = 100$",
+          "$100 \\div 5 = 20$"
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’étendue de la série de le capteur du nord ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La moyenne ne dit pas si les valeurs sont resserrées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $22 - 18$."
+        }
+      ],
+      "feedback": {
+        "correct": "$22 - 18 = 4$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $22$",
+          "plus petite valeur : $18$",
+          "$22 - 18 = 4$"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’étendue de la série de le capteur du sud ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le même calcul, sur l’autre série."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $26 - 12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$26 - 12 = 14$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $26$",
+          "plus petite valeur : $12$",
+          "$26 - 12 = 14$"
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quelle est l’étendue de la série la plus régulière ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série la plus régulière a les valeurs les plus resserrées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux étendues."
+        }
+      ],
+      "feedback": {
+        "correct": "Même moyenne, $20$, mais des étendues de $4$ et de $14$ : la série de le capteur du nord est la plus régulière.",
+        "incorrect": "Une série régulière a une petite étendue."
+      },
+      "solution": {
+        "lines": [
+          "$4 < 14$",
+          "la plus régulière : le capteur du nord"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

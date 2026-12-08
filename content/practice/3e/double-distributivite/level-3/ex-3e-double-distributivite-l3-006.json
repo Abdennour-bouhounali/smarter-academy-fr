@@ -1,0 +1,152 @@
+{
+  "id": "ex-3e-double-distributivite-l3-006",
+  "lessonCode": "double-distributivite",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un produit de deux sommes",
+    "estimatedMinutes": 5,
+    "tags": [
+      "double distributivité",
+      "réduire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_double-distributivite_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = (2x − 7)(x + 3)$. Une fois développée et réduite, $A$ s’écrit $ax^2 + bx + c$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$a$ est le nombre de $x^2$ dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 2$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = 2x \\times x + 2x \\times 3 + (−7) \\times x + (−7) \\times 3$.",
+          "$A = 2x^2 + 6x − 7x − 21$.",
+          "$A = 2x^2 − x − 21$."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est le nombre de $x$ dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = −1$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = 2x \\times x + 2x \\times 3 + (−7) \\times x + (−7) \\times 3$.",
+          "$A = 2x^2 + 6x − 7x − 21$.",
+          "$A = 2x^2 − x − 21$."
+        ],
+        "result": "−1"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-21",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$c$ est le nombre seul dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$c = −21$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = 2x \\times x + 2x \\times 3 + (−7) \\times x + (−7) \\times 3$.",
+          "$A = 2x^2 + 6x − 7x − 21$.",
+          "$A = 2x^2 − x − 21$."
+        ],
+        "result": "−21"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

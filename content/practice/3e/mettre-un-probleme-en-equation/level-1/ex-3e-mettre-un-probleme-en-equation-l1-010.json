@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l1-010",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une seule opération",
+    "estimatedMinutes": 4,
+    "tags": [
+      "résoudre",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On résout chaque équation en faisant UNE opération sur les deux membres."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la solution de $x + 38 = 75$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "37",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour faire disparaître $+ 38$, on retire 38 aux deux membres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $75 − 38$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 37$, car $37 + 38 = 75$.",
+        "incorrect": "Retire le même nombre aux deux membres : à gauche il ne reste que $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x + 38 − 38 = 75 − 38$.",
+          "$x = 37$."
+        ],
+        "result": "37"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de $3x = 51$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$3x$ est le produit de 3 par $x$ : on divise les deux membres par 3."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $51 \\div 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 17$, car $3 \\times 17 = 51$.",
+        "incorrect": "Divise les deux membres par le nombre qui multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$3x \\div 3 = 51 \\div 3$.",
+          "$x = 17$."
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

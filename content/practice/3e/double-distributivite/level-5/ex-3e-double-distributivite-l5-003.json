@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-double-distributivite-l5-003",
+  "lessonCode": "double-distributivite",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une aire avec des lettres",
+    "estimatedMinutes": 9,
+    "tags": [
+      "aire",
+      "double distributivité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_double-distributivite_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une dalle carrée a pour côté $x$ mètres. On coule autour d’elle une terrasse de $x + 4$ mètres sur $x + 6$ mètres. Le nombre $x$ est positif."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Exprime l’aire de la partie de la terrasse hors de la dalle en fonction de $x$, puis réduis.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "10x+24",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’aire cherchée est l’aire du grand rectangle moins l’aire du carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Développe le produit des deux dimensions, puis retire $x^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’aire de la partie de la terrasse hors de la dalle vaut $10x + 24$ mètres carrés.",
+        "incorrect": "Écris l’aire du rectangle comme un produit de deux sommes, développe-le, puis retire l’aire du carré."
+      },
+      "solution": {
+        "lines": [
+          "Aire du rectangle : $(x + 4)(x + 6) = x^2 + 10x + 24$.",
+          "Aire du carré : $x^2$.",
+          "Différence : $x^2 + 10x + 24 − x^2 = 10x + 24$."
+        ],
+        "result": "10x + 24"
+      },
+      "timeSeconds": 260
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule cette aire pour $x = 5$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "74",
+      "answerFormat": "Un nombre entier de mètres carrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$ dans l’expression réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le produit, puis ajoute le nombre."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 5$, l’aire vaut $74$ mètres carrés.",
+        "incorrect": "Reprends l’expression réduite et remplace $x$ par la valeur donnée."
+      },
+      "solution": {
+        "lines": [
+          "$10 \\times 5 + 24 = 74$."
+        ],
+        "result": "74"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

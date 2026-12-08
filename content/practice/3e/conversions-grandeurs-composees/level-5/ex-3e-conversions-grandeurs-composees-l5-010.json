@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l5-010",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Paver une terrasse",
+    "estimatedMinutes": 8,
+    "tags": [
+      "aire",
+      "puissance de 10",
+      "conversion",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une terrasse rectangulaire mesure $3$ m de long et $2$ m de large. On la couvre de dalles carrées de $10$ cm de côté."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’aire de la terrasse, en m² ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’aire d’un rectangle : la longueur multipliée par la largeur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $3$ par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\times 2 = 6$ : la terrasse mesure $6$ m².",
+        "incorrect": "Une aire se calcule avec une multiplication, pas avec une addition."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times 2 = 6$ m²"
+        ],
+        "result": "$6$ m²"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire d’une dalle, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "100",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une dalle est un carré : son aire est le côté multiplié par le côté."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $10$ par $10$."
+        }
+      ],
+      "feedback": {
+        "correct": "$10 \\times 10 = 100$ : une dalle mesure $100$ cm².",
+        "incorrect": "Le côté multiplié par lui-même, pas par $2$."
+      },
+      "solution": {
+        "lines": [
+          "$10 \\times 10 = 100$ cm²"
+        ],
+        "result": "$100$ cm²"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de dalles faut-il pour couvrir toute la terrasse ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "600",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux aires doivent être dans la même unité : $1$ m² $= 10^4$ cm²."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Convertis $6$ m² en cm², puis divise par $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6$ m² $= 60\\,000$ cm². $60\\,000 \\div 100 = 600$ dalles.",
+        "incorrect": "Un mètre carré ne vaut pas $100$ cm² : une aire a deux directions."
+      },
+      "solution": {
+        "lines": [
+          "$6$ m² $= 60\\,000$ cm²",
+          "$60\\,000 \\div 100 = 600$"
+        ],
+        "result": "$600$ dalles"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

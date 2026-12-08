@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l1-005",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le coefficient d’une augmentation",
+    "estimatedMinutes": 3,
+    "tags": [
+      "pourcentage",
+      "coefficient multiplicateur",
+      "augmentation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On augmente le nombre $250$ de $8\\,\\%$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre multiplie-t-on $250$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1,08",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On garde le nombre entier, et on lui ajoute $8\\,\\%$ de lui-même."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 + \\dfrac{8}{100}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 + \\dfrac{8}{100} = 1{,}08$ : augmenter de $8\\,\\%$ revient à multiplier par $1{,}08$.",
+        "incorrect": "$\\dfrac{8}{100}$ s’écrit avec deux chiffres après la virgule : place-les bien."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{8}{100} = 0{,}08$",
+          "$1 + 0{,}08 = 1{,}08$"
+        ],
+        "result": "1{,}08"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel nombre obtient-on ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "270",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une seule multiplication suffit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $250$ par le coefficient."
+        }
+      ],
+      "feedback": {
+        "correct": "$250 \\times 1{,}08 = 270$.",
+        "incorrect": "Multiplie le nombre de départ par le coefficient que tu viens d’écrire."
+      },
+      "solution": {
+        "lines": [
+          "$250 \\times 1{,}08 = 270$"
+        ],
+        "result": "270"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

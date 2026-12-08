@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l2-002",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un essai qui trompe",
+    "estimatedMinutes": 4,
+    "tags": [
+      "contre-exemple",
+      "réfuter"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Tom affirme : « Pour tout nombre $x$, les expressions $3x$ et $x + 8$ donnent le même résultat. » Il a essayé avec 4."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour $x = 4$, les deux expressions donnent le même nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 4 dans l’une des deux expressions."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 \\times 4$, puis contrôle avec $4 + 8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\times 4 = 12$ et $4 + 8 = 12$ : l’essai de Tom marche.",
+        "incorrect": "Remplace $x$ par 4 dans chaque expression : les deux calculs donnent le même nombre."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times 4 = 12$.",
+          "$4 + 8 = 12$."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $3x$ pour $x = 1$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 \\times 1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\times 1 = 3$.",
+        "incorrect": "$3x$ est le produit de 3 par le nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times 1 = 3$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $x + 8$ pour $x = 1$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 + 8$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 1$, on trouve 3 d’un côté et 9 de l’autre : 1 est un contre-exemple, l’affirmation de Tom est réfutée.",
+        "incorrect": "Ajoute 8 au nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$1 + 8 = 9$.",
+          "Les deux résultats, 3 et 9, sont différents : 1 est un contre-exemple.",
+          "Un seul contre-exemple suffit : l’affirmation de Tom ne tient pas."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

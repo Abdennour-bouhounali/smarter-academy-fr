@@ -32,7 +32,9 @@ function TabletBody({ id, mine = null }) {
       {t.list && (
         <ul className="di-tablet__list">
           {t.list.map((l) => (
-            <li key={l}>{l}</li>
+            <li key={l}>
+              <MathText>{l}</MathText>
+            </li>
           ))}
         </ul>
       )}
@@ -43,7 +45,7 @@ function TabletBody({ id, mine = null }) {
       </div>
       {t.notes.map((n) => (
         <p key={n} className="di-tablet__note">
-          {n}
+          <MathText>{n}</MathText>
         </p>
       ))}
     </>

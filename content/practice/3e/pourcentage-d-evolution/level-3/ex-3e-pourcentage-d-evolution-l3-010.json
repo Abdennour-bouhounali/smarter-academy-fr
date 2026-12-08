@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l3-010",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "D’une valeur à l’autre",
+    "estimatedMinutes": 5,
+    "tags": [
+      "pourcentage d’évolution",
+      "coefficient multiplicateur",
+      "quotient"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le nombre de places d’une salle passe de $250$ à $260$ places."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre la valeur de départ a-t-elle été multipliée ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1,04",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient est la valeur d’arrivée divisée par la valeur de départ."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $260 \\div 250$."
+        }
+      ],
+      "feedback": {
+        "correct": "$260 \\div 250 = 1{,}04$.",
+        "incorrect": "Divise la valeur d’arrivée par la valeur de départ, pas l’inverse."
+      },
+      "solution": {
+        "lines": [
+          "$250 \\times k = 260$",
+          "$k = 260 \\div 250 = 1{,}04$"
+        ],
+        "result": "1{,}04"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare le coefficient à 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule l’écart entre $1{,}04$ et 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$1{,}04 - 1 = 0{,}04$ : une augmentation de $4\\,\\%$.",
+        "incorrect": "Le pourcentage est l’écart du coefficient avec 1."
+      },
+      "solution": {
+        "lines": [
+          "$1{,}04 - 1 = 0{,}04$",
+          "$+4\\,\\%$"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-lire-une-fonction-l1-002",
+  "lessonCode": "lire-une-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer pour remplir un tableau",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $g$ définie par $g(x) = 2x(9 - x)$. On remplit son tableau de valeurs pour placer des points de sa courbe."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $g(3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $3$ dans l’expression."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord ce qui est entre parenthèses, puis les produits."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(3) = 36$ : sous $3$, le tableau porte $36$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$g(3) = 2 \\times 3 \\times (9 - 3)$.",
+          "$g(3) = 36$."
+        ],
+        "result": "36"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Le point de la courbe de $g$ d’abscisse $7$ a pour ordonnée un nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "28",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée d’un point de la courbe est l’image de son abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(7)$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le point $(7\\,;\\,28)$ est sur la courbe de $g$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "L’ordonnée est $g(7)$.",
+          "$g(7) = 28$ : on place le point $(7\\,;\\,28)$."
+        ],
+        "result": "28"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

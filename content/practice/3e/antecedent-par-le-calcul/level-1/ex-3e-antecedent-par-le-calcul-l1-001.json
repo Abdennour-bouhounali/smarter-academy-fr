@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l1-001",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une étape à défaire",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "antécédent",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $f : x \\mapsto 6x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’antécédent de $42$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche le nombre $x$ tel que $6x = 42$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La machine multiplie par $6$ : on défait en divisant par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$42 \\div 6 = 7$, et $f(7) = 42$.",
+        "incorrect": "Vérifie en calculant l’image de ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$6x = 42$",
+          "$x = 42 \\div 6 = 7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’antécédent de $15$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $6x = 15$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $15$ par $6$ : le résultat n’est pas entier."
+        }
+      ],
+      "feedback": {
+        "correct": "$15 \\div 6 = 2{,}5$.",
+        "incorrect": "Un antécédent n’est pas toujours un nombre entier : fais la division jusqu’au bout."
+      },
+      "solution": {
+        "lines": [
+          "$6x = 15$",
+          "$x = 15 \\div 6 = 2{,}5$"
+        ],
+        "result": "2{,}5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

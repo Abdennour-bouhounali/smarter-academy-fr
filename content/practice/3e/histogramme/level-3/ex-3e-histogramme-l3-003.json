@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-histogramme-l3-003",
+  "lessonCode": "histogramme",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les hauteurs des barres",
+    "estimatedMinutes": 6,
+    "tags": [
+      "histogramme",
+      "tracer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les tailles, en cm, de dix semis : $3$ ; $7$ ; $12$ ; $5$ ; $9$ ; $14$ ; $2$ ; $10$ ; $6$ ; $8$. On trace leur histogramme avec trois classes d’amplitude $5$ : $[0\\,;5[$, $[5\\,;10[$ et $[10\\,;15[$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la hauteur de la barre de la classe $[0\\,;5[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La hauteur d’une barre est le nombre de valeurs de sa classe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les valeurs au moins égales à $0$ et plus petites que $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs de la classe : $3$ ; $2$. La barre a pour hauteur $2$.",
+        "incorrect": "Une valeur égale à une borne appartient à la classe qu’elle ouvre."
+      },
+      "solution": {
+        "lines": [
+          "valeurs : $3$ ; $2$",
+          "hauteur : $2$"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la hauteur de la barre de la classe $[5\\,;10[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La hauteur d’une barre est le nombre de valeurs de sa classe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les valeurs au moins égales à $5$ et plus petites que $10$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs de la classe : $7$ ; $5$ ; $9$ ; $6$ ; $8$. La barre a pour hauteur $5$.",
+        "incorrect": "Une valeur égale à une borne appartient à la classe qu’elle ouvre."
+      },
+      "solution": {
+        "lines": [
+          "valeurs : $7$ ; $5$ ; $9$ ; $6$ ; $8$",
+          "hauteur : $5$"
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la hauteur de la barre de la classe $[10\\,;15[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La hauteur d’une barre est le nombre de valeurs de sa classe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les valeurs au moins égales à $10$ et plus petites que $15$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs de la classe : $12$ ; $14$ ; $10$. La barre a pour hauteur $3$.",
+        "incorrect": "Une valeur égale à une borne appartient à la classe qu’elle ouvre."
+      },
+      "solution": {
+        "lines": [
+          "valeurs : $12$ ; $14$ ; $10$",
+          "hauteur : $3$"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

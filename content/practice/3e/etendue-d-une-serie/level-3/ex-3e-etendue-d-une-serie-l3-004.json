@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l3-004",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’étendue et ses bornes",
+    "estimatedMinutes": 4,
+    "tags": [
+      "étendue",
+      "valeurs extrêmes"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La plus petite valeur d’une série est $12$ et son étendue est $15$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la plus grande valeur de la série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’étendue est l’écart entre la plus petite et la plus grande valeur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute l’étendue à la plus petite valeur."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 + 15 = 27$ : la plus grande valeur est $27$.",
+        "incorrect": "L’étendue n’est pas la plus grande valeur : elle s’ajoute à la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "$\\text{plus grande valeur} - 12 = 15$",
+          "$12 + 15 = 27$"
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On ajoute la valeur $5$ à la série. Quelle est sa nouvelle étendue ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare $5$ aux deux valeurs extrêmes, $12$ et $27$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$5$ devient la plus petite valeur."
+        }
+      ],
+      "feedback": {
+        "correct": "$5$ est la nouvelle plus petite valeur : $27 - 5 = 22$.",
+        "incorrect": "L’étendue ne change que si la nouvelle valeur dépasse l’une des deux valeurs extrêmes."
+      },
+      "solution": {
+        "lines": [
+          "valeurs extrêmes : $5$ et $27$",
+          "$27 - 5 = 22$"
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

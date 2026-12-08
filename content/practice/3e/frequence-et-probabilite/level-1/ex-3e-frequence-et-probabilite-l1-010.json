@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l1-010",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une fréquence",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fréquence",
+      "pourcentage"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Inès lance $20$ fois une punaise : elle retombe $13$ fois la pointe en l’air."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la fréquence de « pointe en l’air », en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "65",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare le nombre de sorties au nombre d’essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de sorties par le nombre d’essais, puis écris le résultat sur $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{13}{20} = \\dfrac{65}{100}$, soit $65\\,\\%$.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{13}{20} = \\dfrac{65}{100}$",
+          "$65\\,\\%$"
+        ],
+        "result": "65"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la fréquence de « pointe en bas », en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux fréquences se partagent tous les essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire la première fréquence à $100\\,\\%$, ou compte les autres essais."
+        }
+      ],
+      "feedback": {
+        "correct": "$20 - 13 = 7$ essais : $\\dfrac{7}{20}$, soit $35\\,\\%$.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$20 - 13 = 7$",
+          "$\\dfrac{7}{20} = 35\\,\\%$"
+        ],
+        "result": "35"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

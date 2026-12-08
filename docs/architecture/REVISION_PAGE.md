@@ -73,7 +73,7 @@ sheet: two columns, small text, NO exercise and no quiz, only the first two work
 ## 5. « Résumé de l'unité »
 `/espace/revision/unite/:unitId` and `/enseignant/revision/unite/:unitId`. Door: the unit page. One table per lesson,
 READ from the knowledge sheets (`unitSummary.js`). **A unit has it only once EVERY lesson of it, the synthesis apart, is
-complete (game world + sheets)**; it then appears by itself. Today: no French unit is complete.
+complete (game world + sheets)**; it then appears by itself. Today (2026-12-01): two 3e units have it — « Multiples et diviseurs » and « Développer et factoriser » (its four lessons on the flat world `slab-yard` got their sheets that day, `world/knowledge.js`).
 
 ## 6. The unit page (2026-11-26)
 French units show `pages/UnitPage.jsx` (no unit uses `UnitMissionView`). Its plain version, the same as the Algerian

@@ -1,0 +1,344 @@
+/* THE LAB'S KIT (labKit.jsx): one look for every atelier of « Mon labo ». The decor is PALE — white cards, thin grey
+   lines, soft tints; saturated colour and dark outlines belong to what the student handles and to the numbers.
+   The lab is never a night screen (LESSON_LAB.md §5): one theme. Nothing under 12 px. An atelier fills the workbench's
+   surface (about 1026 × 655 at 1366 × 768) and never scrolls. */
+.lk-root {
+  --lk-ink: #16203d;
+  --lk-soft: #52608a;
+  --lk-line: #dbe2f3;
+  --lk-tint: #f6f8fd;
+  --lk-cell: #eef3ff;
+  --lk-panel: #ffffff;
+  --lk-x: #3b6fd4;
+  --lk-x2: #2a54a8;
+  --lk-gold: #f2b84b;
+  --lk-brass: #8d6a22;
+  --lk-red: #e0524f;
+  --lk-ok: #2fae6b;
+  --lk-back: #e0763a;
+  --lk-teal: #19a3a8;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  color: var(--lk-ink);
+  font-size: 15px;
+  user-select: none;
+}
+.lk-formula {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 6px 18px;
+  background: var(--lk-panel);
+  border: 1px solid var(--lk-line);
+  border-radius: 16px;
+  font-size: 24px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lk-body {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr) 232px;
+  gap: 10px;
+}
+.lk-body--wide {
+  grid-template-columns: minmax(0, 1fr) 232px;
+}
+.lk-body--noside {
+  grid-template-columns: 196px minmax(0, 1fr);
+}
+.lk-body--wide.lk-body--noside {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lk-stage,
+.lk-side,
+.lk-rail {
+  min-width: 0;
+  min-height: 0;
+}
+.lk-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--lk-panel);
+  border: 1px solid var(--lk-line);
+  border-radius: 16px;
+  padding: 12px;
+  overflow: hidden;
+}
+.lk-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+.lk-cap {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lk-soft);
+}
+.lk-panel {
+  background: var(--lk-panel);
+  border: 1px solid var(--lk-line);
+  border-radius: 16px;
+  padding: 10px 12px;
+  min-height: 0;
+}
+
+/* —— the wall of situations —— */
+.lk-rail {
+  display: flex;
+  flex-direction: column;
+  background: var(--lk-panel);
+  border: 1px solid var(--lk-line);
+  border-radius: 16px;
+  padding: 10px 8px 8px;
+  overflow: hidden;
+}
+.lk-rail > .lk-cap {
+  padding: 0 4px;
+}
+.lk-cards {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 2px;
+}
+.lk-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--lk-line);
+  border-radius: 12px;
+  background: var(--lk-tint);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.lk-card:hover {
+  transform: translateX(2px);
+  border-color: var(--lk-x);
+}
+.lk-card.is-on {
+  background: #fff;
+  border-color: var(--lk-x);
+  box-shadow:
+    0 0 0 2px var(--lk-x),
+    0 6px 14px #3b6fd422;
+}
+.lk-card__icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--lk-line);
+}
+.lk-card__text {
+  min-width: 0;
+  display: grid;
+  line-height: 1.2;
+}
+.lk-card__text b {
+  font-size: 13px;
+}
+.lk-card__text small {
+  font-size: 12px;
+  color: var(--lk-soft);
+}
+
+/* —— controls —— */
+.lk-stepper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.lk-stepper__label,
+.lk-slider__label,
+.lk-chips__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.lk-stepper__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lk-stepper__row button {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 2px solid var(--lk-x);
+  background: #fff;
+  color: var(--lk-x2);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.lk-stepper__row button:hover:not(:disabled) {
+  background: var(--lk-cell);
+}
+.lk-stepper__row button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lk-stepper__row output {
+  min-width: 52px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+/* a wide stepper is typed: its value reads as a field (owner, 2026-12-05) */
+.lk-stepper__row output.is-typable {
+  padding: 3px 6px;
+  border-radius: 9px;
+  border: 2px dashed var(--lk-x);
+  background: #fff;
+  cursor: text;
+}
+.lk-stepper__row output.is-typable:hover {
+  border-style: solid;
+}
+.lk-stepper__row output input {
+  width: 64px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+.lk-slider {
+  display: grid;
+  gap: 2px;
+}
+.lk-slider__label output {
+  color: var(--lk-ink);
+  font-weight: 800;
+}
+.lk-slider input {
+  width: 100%;
+  accent-color: var(--lk-x);
+  cursor: grab;
+}
+.lk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.lk-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--lk-line);
+  background: var(--lk-tint);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lk-chip.is-on {
+  background: #fff;
+  border-color: var(--lk-x);
+  box-shadow: 0 0 0 2px var(--lk-x);
+  color: var(--lk-x2);
+}
+.lk-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  align-self: flex-start;
+}
+.lk-tab {
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--lk-soft);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lk-tab.is-on {
+  background: #fff;
+  color: var(--lk-x2);
+  box-shadow: 0 2px 6px #16203d1f;
+}
+.lk-go {
+  min-width: 190px;
+  height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  color: #16203d;
+  background: linear-gradient(#ffd774, #f2b84b);
+  box-shadow: 0 4px 0 var(--lk-brass);
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    filter 0.15s;
+}
+.lk-go:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.lk-go:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lk-brass);
+}
+.lk-go:disabled {
+  background: var(--lk-cell);
+  color: var(--lk-soft);
+  box-shadow: inset 0 0 0 2px var(--lk-line);
+  cursor: default;
+}
+.lk-go--quiet {
+  min-width: 0;
+  height: 38px;
+  font-size: 14px;
+  background: #fff;
+  box-shadow:
+    0 3px 0 #c9d3ea,
+    inset 0 0 0 2px #dfe6f7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

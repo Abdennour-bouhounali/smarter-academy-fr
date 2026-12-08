@@ -75,6 +75,12 @@ the interface is French and reads left to right (since 2026-11-22), and no real 
 Mockups kept beside the plans they illustrate: `reports/mockups/` (`navigation-look.html`, the `roots-world-*` trials
 of `rootCourts`, `oasis-world.html`).
 
+The look of a chapter's game, as one playable page each (2026-12-02, NOT validated by the owner; the prompt:
+[`prompts/chapter-game-look.md`](./prompts/chapter-game-look.md)): `reports/mockups/puissances-et-racines-jeu.html`
+(« Le Grand Zoom »), `la-notion-de-fonction-jeu.html` (« La galerie des nombres », built in the app on 2026-12-02: world `number-gallery`), `fonctions-lineaires-et-affines-jeu.html`
+(« La vallée des pentes »), `statistiques-et-probabilites-jeu.html` (« La fête des hasards »). They are BUILT, never
+edited by hand: sources and the shared kit in `reports/mockups/jeux-src/`, then `node docs/reports/mockups/jeux-src/build.mjs`.
+
 ## The curriculum
 
 - **Official French sources**: [`curriculum/officiel/`](./curriculum/officiel/) — its `README.md` says which text

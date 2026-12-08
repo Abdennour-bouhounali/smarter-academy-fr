@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l4-002",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le tableau, puis le calcul",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "La fonction $v$ donne le volume, en litres, d’une cuve au bout de $x$ minutes : $v(x) = 25x + 150$. $\\begin{array}{|c|c|c|c|c|c|}\\hline x & 0 & 2 & 4 & 6 & 8 \\\\ \\hline v(x) & 150 & 200 & 250 & 300 & 350 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Lis $v(6)$ dans le tableau.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "300",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur est déjà dans le tableau : inutile de calculer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $6$ dans la première ligne, et lis en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$v(6) = 300$.",
+        "incorrect": "L’image s’écrit sous le nombre."
+      },
+      "solution": {
+        "lines": [
+          "Sous $6$, on lit $300$."
+        ],
+        "result": "300"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quelle valeur de $x$ a-t-on $v(x) = 550$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$550$ n’est pas dans le tableau : on passe au calcul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $25x + 150 = 550$."
+        }
+      ],
+      "feedback": {
+        "correct": "$25x = 400$, donc $x = 16$.",
+        "incorrect": "Retire d’abord le nombre seul aux deux membres, puis divise."
+      },
+      "solution": {
+        "lines": [
+          "$25x + 150 = 550$",
+          "$25x = 400$",
+          "$x = 16$"
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l1-006",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les solides d’un objet",
+    "estimatedMinutes": 3,
+    "tags": [
+      "décomposer",
+      "solides",
+      "assemblage"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une sucette : un bonbon tout rond, sans aucune face plane, piqué sur un bâton droit dont les deux bouts sont des disques."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel solide reconnaît-on dans le bonbon ? Écris $1$ pour une boule, $2$ pour une demi-boule, $3$ pour un cylindre, $4$ pour un cône, $5$ pour un pavé droit, $6$ pour une pyramide.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1, 2, 3, 4, 5 ou 6",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche les faces planes de cette partie : combien y en a-t-il, et quelle est leur forme ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cette partie n’a aucune face plane : elle est ronde de tous les côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "Aucune face plane : c’est une boule.",
+        "incorrect": "Compte les faces planes et regarde leur forme : deux disques, un seul disque, des rectangles, des triangles, ou aucune face plane."
+      },
+      "solution": {
+        "lines": [
+          "le bonbon : une boule"
+        ],
+        "result": "1 (une boule)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel solide reconnaît-on dans le bâton ? Écris $1$ pour une boule, $2$ pour une demi-boule, $3$ pour un cylindre, $4$ pour un cône, $5$ pour un pavé droit, $6$ pour une pyramide.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre : 1, 2, 3, 4, 5 ou 6",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche les faces planes de cette partie : combien y en a-t-il, et quelle est leur forme ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cette partie a deux faces planes : deux disques face à face, de même rayon."
+        }
+      ],
+      "feedback": {
+        "correct": "Deux disques de même rayon, l’un en face de l’autre : c’est un cylindre.",
+        "incorrect": "Compte les faces planes et regarde leur forme : deux disques, un seul disque, des rectangles, des triangles, ou aucune face plane."
+      },
+      "solution": {
+        "lines": [
+          "le bâton : un cylindre"
+        ],
+        "result": "3 (un cylindre)"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

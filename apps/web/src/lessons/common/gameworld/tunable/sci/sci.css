@@ -1,0 +1,47 @@
+/* THE SCENE KIND `sci` (SciScene.jsx): the science lab of the kind `lens` (its root carries `.ln-root .so-root`) with
+   the board of the kind `convert` (`.cv-board`). Here: what only this kind draws — the ruler of powers of ten and
+   the pins that land on it. */
+.sn-ruler {
+  fill: color-mix(in srgb, var(--ln-light) 30%, var(--so-panel));
+  stroke: var(--ln-wood-edge);
+  stroke-width: 2;
+}
+.sn-tick {
+  fill: none;
+  stroke: var(--so-ink);
+  stroke-width: 1.6;
+}
+.sn-mark {
+  fill: var(--so-ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+.sn-sup {
+  font-size: 12px;
+}
+.sn-mark--one {
+  fill: var(--so-solid);
+  font-size: 15px;
+}
+.sn-stem {
+  fill: none;
+  stroke: var(--so-solid);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sn-stem--his {
+  stroke: var(--so-his);
+}
+.sn-root.is-ok .sn-stem {
+  stroke: var(--so-ok);
+}
+.sn-board .cv-board__start {
+  font-size: 24px;
+}
+.sn-board .cv-board__line {
+  font-size: 21px;
+  line-height: 1.75;
+}
+.sn-root .so-table .mt-table__row {
+  height: 42px;
+}

@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l4-005",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une somme au moins, une somme au plus",
+    "estimatedMinutes": 6,
+    "tags": [
+      "tableau à double entrée",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On fait tourner deux roues identiques, partagées en $6$ parts égales numérotées de $1$ à $6$, puis on ajoute les deux nombres obtenus. Le tableau à double entrée des sommes a $36$ cases."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité que la somme soit supérieure ou égale à $9$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5/18",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Plusieurs sommes conviennent : toutes celles qui sont supérieures ou égales à $9$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours le tableau ligne par ligne et compte les cases qui conviennent."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{10}{36} = \\dfrac{5}{18}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "cases favorables : $1 + 2 + 3 + 4 = 10$ ; cases en tout : $36$",
+          "$p = \\dfrac{10}{36} = \\dfrac{5}{18}$"
+        ],
+        "result": "5/18"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité que la somme soit inférieure ou égale à $5$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5/18",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Plusieurs sommes conviennent : toutes celles qui sont inférieures ou égales à $5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours le tableau ligne par ligne et compte les cases qui conviennent."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{10}{36} = \\dfrac{5}{18}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "cases favorables : $4 + 3 + 2 + 1 = 10$ ; cases en tout : $36$",
+          "$p = \\dfrac{10}{36} = \\dfrac{5}{18}$"
+        ],
+        "result": "5/18"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

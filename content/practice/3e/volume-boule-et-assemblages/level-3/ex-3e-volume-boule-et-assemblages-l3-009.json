@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l3-009",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le volume d’une boule à la calculatrice",
+    "estimatedMinutes": 5,
+    "tags": [
+      "boule",
+      "diamètre",
+      "valeur approchée",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un ballon de plage a la forme d’une boule de diamètre $24$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rayon de cette boule, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La formule du volume d’une boule demande le rayon, pas le diamètre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le rayon est la moitié du diamètre."
+        }
+      ],
+      "feedback": {
+        "correct": "$r = 24 \\div 2 = 12$ cm.",
+        "incorrect": "Le rayon va du centre à la surface : c’est la moitié du diamètre."
+      },
+      "solution": {
+        "lines": [
+          "$r = 24 \\div 2 = 12$ cm"
+        ],
+        "result": "$12$ cm"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le volume de cette boule, arrondi au cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7238",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le volume d’une boule de rayon $r$ : $\\dfrac{4}{3} \\times \\pi \\times r^3$, avec le rayon trouvé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Tape le calcul en une seule fois, avec la touche $\\pi$ et le cube du rayon, puis arrondis l’affichage à l’unité."
+        }
+      ],
+      "feedback": {
+        "correct": "$V = \\dfrac{4}{3} \\times \\pi \\times 12^3 = 7\\,238{,}229\\ldots$, soit $7\\,238$ cm³ à l’unité.",
+        "incorrect": "Vérifie trois choses : le rayon et non le diamètre, la puissance $3$ et non $2$, puis le chiffre qui suit l’unité pour arrondir."
+      },
+      "solution": {
+        "lines": [
+          "$V = \\dfrac{4}{3} \\times \\pi \\times 12^3$",
+          "$V \\approx 7\\,238$ cm³"
+        ],
+        "result": "$7\\,238$ cm³"
+      },
+      "timeSeconds": 100
+    }
+  ]
+}

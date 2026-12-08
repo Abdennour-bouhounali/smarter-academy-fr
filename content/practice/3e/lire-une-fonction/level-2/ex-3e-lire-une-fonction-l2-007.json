@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-lire-une-fonction-l2-007",
+  "lessonCode": "lire-une-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire une image dans un tableau",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "image",
+      "lecture"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le tableau donne le prix $p(x)$, en euros, de $x$ places de cinéma avec la carte du club. $\\begin{array}{|c|c|c|c|c|c|}\\hline x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline p(x) & 10 & 16 & 22 & 28 & 34 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Lis $p(3)$ dans le tableau.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche $3$ dans la ligne des $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’image se lit juste en dessous du nombre."
+        }
+      ],
+      "feedback": {
+        "correct": "$p(3) = 22$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "Dans la ligne des $x$, on repère $3$.",
+          "En dessous : $p(3) = 22$."
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’image de $5$ par $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "34",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’image d’un nombre est dans la seconde ligne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pars de $5$ dans la première ligne."
+        }
+      ],
+      "feedback": {
+        "correct": "L’image de $5$ est $34$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "Sous $5$, on lit $34$.",
+          "L’image de $5$ par $p$ est $34$."
+        ],
+        "result": "34"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

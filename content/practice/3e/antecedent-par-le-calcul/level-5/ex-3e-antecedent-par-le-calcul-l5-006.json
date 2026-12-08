@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l5-006",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un programme de calcul",
+    "estimatedMinutes": 8,
+    "tags": [
+      "programme de calcul",
+      "produit nul",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Chloé a écrit un programme de calcul : « Choisir un nombre. Le multiplier par $5$. Soustraire $10$. Multiplier le résultat par le nombre de départ augmenté de $7$. » Pour un nombre de départ $x$, le programme donne $P(x) = (5x − 10)(x + 7)$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quels nombres de départ donnent $0$ ? Donne d’abord le plus petit.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "−7",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le produit vaut $0$ dès qu’un des deux facteurs vaut $0$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$5x − 10 = 0$ donne $x = 2$ ; $x + 7 = 0$ donne $x = −7$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les antécédents de $0$ sont $−7$ et $2$ : le plus petit est $−7$.",
+        "incorrect": "Écris chaque facteur égal à $0$ et résous chacune des deux petites équations."
+      },
+      "solution": {
+        "lines": [
+          "Le produit vaut $0$ dès qu’un des deux facteurs vaut $0$.",
+          "$5x − 10 = 0$ donne $x = 2$ ; $x + 7 = 0$ donne $x = −7$.",
+          "Les antécédents de $0$ par $P$ sont $−7$ et $2$."
+        ],
+        "result": "−7"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le plus grand ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est l’antécédent que donne l’autre facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux antécédents trouvés."
+        }
+      ],
+      "feedback": {
+        "correct": "Le plus grand antécédent de $0$ est $2$.",
+        "incorrect": "Le nombre $0$ a deux antécédents par $P$ : un par facteur."
+      },
+      "solution": {
+        "lines": [
+          "Les antécédents de $0$ par $P$ sont $−7$ et $2$."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Chloé arrête son programme après « Soustraire $10$ » et obtient $45$. Quel nombre a-t-elle choisi au départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme raccourci est la fonction $x \\mapsto 5x − 10$ : on cherche l’antécédent de $45$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute $10$, puis divise par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5x = 55$, donc $x = 11$.",
+        "incorrect": "Remonte le programme en défaisant la dernière étape d’abord."
+      },
+      "solution": {
+        "lines": [
+          "$5x − 10 = 45$",
+          "$5x = 55$",
+          "$x = 11$"
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l1-005",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux étapes, deux ordres",
+    "estimatedMinutes": 4,
+    "tags": [
+      "programme de calcul",
+      "parenthèses"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui ajouter 7 ; multiplier le résultat par 2. Programme B : choisir un nombre ; le multiplier par 2 ; ajouter 7 au résultat."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le programme A, quel résultat obtient-on en choisissant 3 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Suis les étapes dans l’ordre, une par une."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord $3 + 7$, puis multiplie ce résultat."
+        }
+      ],
+      "feedback": {
+        "correct": "$(3 + 7) \\times 2 = 20$.",
+        "incorrect": "Reprends les étapes dans l’ordre : l’addition d’abord, la multiplication ensuite."
+      },
+      "solution": {
+        "lines": [
+          "$3 + 7 = 10$.",
+          "$10 \\times 2 = 20$."
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On choisit $x$. Écris le résultat du programme A, développé et réduit.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "2x+14",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’addition se fait d’abord : c’est tout son résultat qui est multiplié, il faut des parenthèses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $2(x + 7)$, puis distribue 2 sur chaque terme."
+        }
+      ],
+      "feedback": {
+        "correct": "$2(x + 7) = 2x + 14$.",
+        "incorrect": "Le multiplicateur agit sur tout le résultat précédent : place des parenthèses, puis développe."
+      },
+      "solution": {
+        "lines": [
+          "Les étapes : $x$, puis $x + 7$, puis $2(x + 7)$.",
+          "$2(x + 7) = 2 \\times x + 2 \\times 7 = 2x + 14$."
+        ],
+        "result": "2x + 14"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Écris le résultat du programme B, réduit.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "2x+7",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ici la multiplication se fait d’abord : seul le nombre de départ est multiplié."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $2 \\times x$, puis ajoute 7."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne $2x + 7$ : les mêmes opérations dans un autre ordre, une autre expression.",
+        "incorrect": "Dans le programme B, l’addition vient en dernier : elle n’est pas multipliée."
+      },
+      "solution": {
+        "lines": [
+          "Les étapes : $x$, puis $2x$, puis $2x + 7$."
+        ],
+        "result": "2x + 7"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "id": "ex-3e-lire-une-fonction-l5-004",
+  "lessonCode": "lire-une-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fonction dans un problème",
+    "estimatedMinutes": 10,
+    "tags": [
+      "problème",
+      "fonction",
+      "tableau de valeurs",
+      "antécédent",
+      "interprétation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "06"
+    }
+  },
+  "statement": {
+    "content": "On note la vitesse $w(x)$, en km/h, d’un wagon de grand huit, $x$ secondes après le départ. On a $w(x) = 2x(12 - x)$, et voici une partie de son tableau de valeurs. $\\begin{array}{|c|c|c|c|c|c|c|c|}\\hline x & 0 & 2 & 4 & 6 & 8 & 10 & 12 \\\\ \\hline w(x) & 0 & 40 & 64 & 72 & 64 & 40 & 0 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $w(3)$.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $3$ dans l’expression de $w$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La parenthèse d’abord, puis les produits, puis la somme."
+        }
+      ],
+      "feedback": {
+        "correct": "$w(3) = 54$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$w(3) = 2 \\times 3 \\times (12 - 3)$.",
+          "$w(3) = 54$."
+        ],
+        "result": "54"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Lis dans le tableau l’image de $2$ par $w$.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche $2$ dans la ligne des $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’image est juste en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$w(2) = 40$.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$w(2) = 40$.",
+          "Au bout de $2$ s, on lit $40$ km/h."
+        ],
+        "result": "40"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Donne tous les antécédents de $40$ par $w$ qu’on lit dans le tableau.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "integerSet",
+      "expectedAnswer": "2,10",
+      "answerFormat": "Les nombres, séparés par des virgules",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche $40$ dans toute la seconde ligne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre peut apparaître plus d’une fois."
+        }
+      ],
+      "feedback": {
+        "correct": "Les antécédents de $40$ sont $2$ et $10$.",
+        "incorrect": "Vérifie chaque nombre de ta liste, et cherche s’il en manque."
+      },
+      "solution": {
+        "lines": [
+          "$40$ apparaît sous $2$ et $10$.",
+          "Les antécédents de $40$ sont $2$ et $10$."
+        ],
+        "result": "2 ; 10"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Au bout de combien de secondes le wagon va-t-il le plus vite ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche la plus grande valeur de la seconde ligne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La réponse est le nombre $x$ au-dessus de cette valeur."
+        }
+      ],
+      "feedback": {
+        "correct": "Au bout de $6$ s, on lit $72$ km/h : c’est le plus haut du tableau.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "La plus grande valeur du tableau est $w(6) = 72$.",
+          "La réponse est donc $6$ s."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

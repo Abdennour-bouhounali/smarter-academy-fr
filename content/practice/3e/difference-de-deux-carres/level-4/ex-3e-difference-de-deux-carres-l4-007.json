@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l4-007",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une terrasse et son bassin",
+    "estimatedMinutes": 8,
+    "tags": [
+      "aire",
+      "factoriser"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une terrasse carrée a pour côté $x$ mètres. Dans un coin, un bassin carré de côté 5 mètres n’est pas dallé. Le nombre $x$ est plus grand que 5."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "L’aire à daller s’écrit $x^2 − c$, en mètres carrés. Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’aire à daller est l’aire de la terrasse moins l’aire du bassin."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’aire du bassin est $5 \\times 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’aire à daller vaut $x^2 − 25$.",
+        "incorrect": "Calcule l’aire du bassin carré."
+      },
+      "solution": {
+        "lines": [
+          "Aire de la terrasse : $x^2$.",
+          "Aire du bassin : $5^2 = 25$.",
+          "Aire à daller : $x^2 − 25$."
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Cette aire se factorise en $(x + k)(x − k)$, avec $k$ positif. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$x^2 − 25$ est une différence de deux carrés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "25 est le carré de 5."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^2 − 25 = (x + 5)(x − 5)$.",
+        "incorrect": "Écris chaque terme comme un carré."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 − 25 = x^2 − 5^2 = (x + 5)(x − 5)$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule l’aire à daller pour $x = 15$, en mètres carrés.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "200",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La forme factorisée donne un produit facile."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(15 + 5) \\times (15 − 5)$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’aire à daller vaut 200 mètres carrés.",
+        "incorrect": "Remplace $x$ dans la forme factorisée, puis multiplie."
+      },
+      "solution": {
+        "lines": [
+          "$(15 + 5)(15 − 5) = 20 \\times 10 = 200$."
+        ],
+        "result": "200"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

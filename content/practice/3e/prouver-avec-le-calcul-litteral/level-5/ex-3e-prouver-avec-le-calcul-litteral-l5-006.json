@@ -1,0 +1,230 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l5-006",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une propriété des entiers",
+    "estimatedMinutes": 10,
+    "tags": [
+      "entiers",
+      "prouver",
+      "multiple",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Le nombre $n$ désigne un entier. On calcule la différence entre le carré de $n + 5$ et le carré de $n$ : $(n + 5)^2 − n^2$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule cette différence pour $n = 2$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "45",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour $n = 2$, l’autre entier est 7."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $7^2 − 2^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$7^2 − 2^2 = 45$.",
+        "incorrect": "Calcule chaque carré, puis soustrais le plus petit du plus grand."
+      },
+      "solution": {
+        "lines": [
+          "$7^2 − 2^2 = 49 − 4 = 45$."
+        ],
+        "result": "45"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Développée et réduite, la différence s’écrit $an + b$. Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Développe le carré de la somme ; les deux $n^2$ s’annulent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre de $n$ vient du double produit."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 10$ : c’est le double produit $2 \\times n \\times 5$.",
+        "incorrect": "Le carré d’une somme a trois termes : écris-les tous avant de retirer $n^2$."
+      },
+      "solution": {
+        "lines": [
+          "$(n + 5)^2 = n^2 + 10n + 25$.",
+          "$(n + 5)^2 − n^2 = n^2 + 10n + 25 − n^2 = 10n + 25$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre seul est le second carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 \\times 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 25$ : la différence s’écrit $10n + 25$.",
+        "incorrect": "Le dernier terme du développement est le carré du nombre ajouté à $n$."
+      },
+      "solution": {
+        "lines": [
+          "$(n + 5)^2 = n^2 + 10n + 25$.",
+          "$(n + 5)^2 − n^2 = n^2 + 10n + 25 − n^2 = 10n + 25$."
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "La différence s’écrit aussi $k \\times (pn + q)$, où $p$ et $q$ sont des entiers. Quel est le plus grand entier $k$ possible ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche un facteur commun aux deux termes de la forme réduite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le plus grand facteur commun est le plus grand diviseur commun de 10 et de 25."
+        }
+      ],
+      "feedback": {
+        "correct": "$10n + 25 = 5(2n + 5)$ : la différence est toujours un multiple de 5.",
+        "incorrect": "Cherche le plus grand nombre qui divise à la fois le nombre de $n$ et le nombre seul."
+      },
+      "solution": {
+        "lines": [
+          "Le plus grand diviseur commun de 10 et de 25 est 5.",
+          "$10n + 25 = 5(2n + 5)$, et $2n + 5$ est un entier.",
+          "Pour tout entier $n$, la différence est un multiple de 5."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q5",
+      "step": "05",
+      "statement": "Pour quel entier $n$ la différence vaut-elle 95 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme réduite : elle doit valoir le nombre demandé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 25 du nombre demandé, puis divise par 10."
+        }
+      ],
+      "feedback": {
+        "correct": "$10 \\times 7 + 25 = 95$.",
+        "incorrect": "Pars de la forme réduite et remonte les opérations, de la dernière à la première."
+      },
+      "solution": {
+        "lines": [
+          "$10n + 25 = 95$.",
+          "$10n = 95 − 25 = 70$.",
+          "$n = 70 \\div 10 = 7$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

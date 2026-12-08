@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-lineaire-l3-005",
+  "lessonCode": "fonction-lineaire",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La bonne quantité",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction linéaire",
+      "proportionnalité",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une tireuse remplit $14$ gourdes par minute. On note $f(x)$ le nombre de gourdes remplies en $x$ minutes : $f(x) = 14x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(8)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "112",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La situation est une situation de proportionnalité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $8$ par $14$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(8) = 14 \\times 8 = 112$ gourdes.",
+        "incorrect": "Dans $ax$, le coefficient multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$f(8) = 14 \\times 8 = 112$"
+        ],
+        "result": "112"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quel nombre de minutes obtient-on $182$ gourdes ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $182$ : on résout $14x = 182$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $182$ par $14$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 182 \\div 14 = 13$.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$14x = 182$",
+          "$x = 13$"
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

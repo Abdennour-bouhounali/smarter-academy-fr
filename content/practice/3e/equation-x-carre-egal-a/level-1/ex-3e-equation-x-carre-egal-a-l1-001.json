@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l1-001",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux nombres, un même carré",
+    "estimatedMinutes": 4,
+    "tags": [
+      "carré",
+      "opposé"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un nombre et son opposé ont le même carré."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $(−9)^2$.",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "81",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le carré d’un nombre est ce nombre multiplié par lui-même."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−9) \\times (−9)$ : moins par moins donne plus."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−9)^2 = 81$.",
+        "incorrect": "Le carré d’un nombre négatif est positif."
+      },
+      "solution": {
+        "lines": [
+          "$(−9) \\times (−9) = 81$."
+        ],
+        "result": "81"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution positive de $x^2 = 81$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 81."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés des nombres entiers."
+        }
+      ],
+      "feedback": {
+        "correct": "$9^2 = 81$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 81."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\times 9 = 81$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’autre solution ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-9",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un nombre et son opposé ont le même carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends l’opposé de la solution positive."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−9)^2 = 81$ aussi : les solutions sont 9 et −9.",
+        "incorrect": "L’autre solution est l’opposé de la première."
+      },
+      "solution": {
+        "lines": [
+          "$(−9) \\times (−9) = 81$.",
+          "Les solutions sont 9 et −9."
+        ],
+        "result": "−9"
+      },
+      "timeSeconds": 30
+    }
+  ]
+}

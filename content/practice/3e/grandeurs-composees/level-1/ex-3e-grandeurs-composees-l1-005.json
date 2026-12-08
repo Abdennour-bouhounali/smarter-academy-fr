@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-grandeurs-composees-l1-005",
+  "lessonCode": "grandeurs-composees",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une vitesse moyenne",
+    "estimatedMinutes": 3,
+    "tags": [
+      "vitesse",
+      "quotient",
+      "unité composée"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un train parcourt $480$ km en $2$ h."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec ces deux mesures, dans quelle unité exprime-t-on la vitesse moyenne ? Écris $1$ pour « km·h », $2$ pour « km/h », $3$ pour « h/km ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité d’une grandeur composée se construit comme son calcul : repère la mesure que l’on divise par l’autre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La distance est en km, la durée en h : on divise la distance par la durée."
+        }
+      ],
+      "feedback": {
+        "correct": "Des km divisés par des h : la vitesse moyenne s’exprime en km/h.",
+        "incorrect": "L’unité suit le calcul : d’abord celle de la mesure que l’on divise, puis la barre, qui se lit « par », puis celle de la mesure qui divise."
+      },
+      "solution": {
+        "lines": [
+          "la vitesse moyenne : des km divisés par des h, des km/h"
+        ],
+        "result": "2 (km/h)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la vitesse moyenne.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "240",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La vitesse moyenne est un quotient : la distance divisée par la durée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $480$ par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$480 \\div 2 = 240$ : $240$ km pour chaque heure.",
+        "incorrect": "Vérifie le sens de la division, puis le calcul posé : le résultat dit ce qui correspond à une seule unité."
+      },
+      "solution": {
+        "lines": [
+          "$480 \\div 2 = 240$ km/h"
+        ],
+        "result": "$240$ km/h"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l1-001",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Quel outil pour quelle mesure",
+    "estimatedMinutes": 3,
+    "tags": [
+      "Pythagore",
+      "cosinus",
+      "sinus",
+      "tangente",
+      "choisir"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $ABC$ est rectangle en $B$. On connaît $AB = 6$ cm et $BC = 8$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On cherche la longueur $AC$. Quel outil utilise-t-on ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente, $4$ pour le théorème de Pythagore.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre : 1, 2, 3 ou 4",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais la liste de ce qui est connu et de ce qui est cherché : y a-t-il un angle dans cette liste ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Trois longueurs sont en jeu, et aucun angle aigu : un seul outil relie trois longueurs."
+        }
+      ],
+      "feedback": {
+        "correct": "Deux longueurs connues, la troisième cherchée : c’est le théorème de Pythagore.",
+        "incorrect": "Un quotient a besoin d’un angle aigu, connu ou cherché. Ici, il n’y en a aucun en jeu."
+      },
+      "solution": {
+        "lines": [
+          "connues : deux longueurs",
+          "cherchée : la troisième longueur",
+          "outil : le théorème de Pythagore"
+        ],
+        "result": "4 (le théorème de Pythagore)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On cherche maintenant la mesure de l’angle $\\widehat{BAC}$. Quel outil utilise-t-on ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente, $4$ pour le théorème de Pythagore.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre : 1, 2, 3 ou 4",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un angle aigu est en jeu : donne un rôle, pour cet angle, aux deux côtés en jeu."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[AB]$ est le côté adjacent ; $[BC]$ est le côté opposé. Un seul des trois quotients compare ces deux côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "Sont en jeu le côté adjacent et le côté opposé : ce sont les deux côtés de la tangente.",
+        "incorrect": "Le bon quotient contient les deux côtés en jeu : celui qui est connu et celui qui est cherché ou connu."
+      },
+      "solution": {
+        "lines": [
+          "$[AB]$ : le côté adjacent",
+          "$[BC]$ : le côté opposé",
+          "outil : la tangente"
+        ],
+        "result": "3 (la tangente)"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l3-004",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Développer avec un coefficient",
+    "estimatedMinutes": 5,
+    "tags": [
+      "développer",
+      "coefficient"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $B = (2x + 5)(2x − 5)$. Une fois développée et réduite, $B$ s’écrit $px^2 − q$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$p$ vient du carré de $2x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$(2x)^2 = 2 \\times 2 \\times x^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p = 4$.",
+        "incorrect": "Le coefficient est au carré lui aussi."
+      },
+      "solution": {
+        "lines": [
+          "$(2x + 5)(2x − 5) = (2x)^2 − 5^2$.",
+          "$(2x + 5)(2x − 5) = 4x^2 − 25$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$q$ est le carré de 5."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 \\times 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$q = 25$.",
+        "incorrect": "Le second terme est le carré de 5."
+      },
+      "solution": {
+        "lines": [
+          "$(2x + 5)(2x − 5) = (2x)^2 − 5^2$.",
+          "$(2x + 5)(2x − 5) = 4x^2 − 25$."
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $B$ pour $x = 3$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme développée : elle est plus rapide à calculer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par 3 dans $4x^2 − 25$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 3$, $B = 11$.",
+        "incorrect": "Calcule d’abord le carré de $x$, puis multiplie, puis retire."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 3^2 − 25 = 36 − 25 = 11$."
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l4-010",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Combien de séances ?",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction affine",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "À la patinoire, la location des patins coûte $6$ € et chaque heure $4$ €. Pour $x$ heures, on paie $f(x) = 4x + 6$ euros. Sami a payé $24$ €."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien Sami a-t-il payé pour les heures seules, sans la location des patins ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $24$ par $f$ : on résout $4x + 6 = 24$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ce prix fixe est ajouté en dernier : enlève-le du total."
+        }
+      ],
+      "feedback": {
+        "correct": "$24 - 6 = 18$ : $4x = 18$.",
+        "incorrect": "Enlève le prix fixe du total."
+      },
+      "solution": {
+        "lines": [
+          "$4x + 6 = 24$",
+          "$4x = 18$"
+        ],
+        "result": "18"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de heures ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à défaire la multiplication par $4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $18$ par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 18 \\div 4 = 4{,}5$ heures.",
+        "incorrect": "Vérifie en calculant $f$ de ta réponse : il doit redonner le total payé."
+      },
+      "solution": {
+        "lines": [
+          "$x = 18 \\div 4 = 4{,}5$",
+          "Vérification : $f(4{,}5) = 4 \\times 4{,}5 + 6 = 24$."
+        ],
+        "result": "4{,}5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

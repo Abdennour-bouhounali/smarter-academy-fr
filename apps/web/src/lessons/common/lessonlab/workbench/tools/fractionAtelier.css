@@ -1,0 +1,778 @@
+/* « L’atelier des fractions » (FractionAtelier.jsx), inside the lab's kit (labKit.css, its --lk-* colours). The decor
+   is pale; colour belongs to what he handles: the lit part is gold, a divisor that fits both terms is green, the prime
+   factors each have their colour. A box that holds a formula styles ITSELF, never `… span` (KaTeX). Nothing under
+   12 px; nothing scrolls. */
+.fa-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fa-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--lk-tint);
+  border: 1px solid var(--lk-line);
+  padding: 10px 12px;
+}
+.fa-soft {
+  margin: 0;
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.fa-cap {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lk-soft);
+}
+.fa-mini {
+  padding: 3px 10px;
+  border: 1px solid var(--lk-x);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--lk-x2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* —— the formula line —— */
+.fa-formula {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 19px;
+  animation: fa-pop 0.35s ease-out;
+}
+.fa-formula__tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e7f7ee;
+  border: 2px solid var(--lk-ok);
+  color: #1d7a49;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* —— « La bande » —— */
+.fa-strip {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fa-row {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.fa-row__tag {
+  display: grid;
+  justify-items: start;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lk-soft);
+  line-height: 1.1;
+}
+.fa-row__tag b {
+  font-size: 15px;
+  color: var(--lk-ink);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.fa-row__tag.is-now b {
+  color: var(--lk-x2);
+}
+.fa-ruler {
+  position: relative;
+  height: 44px;
+  margin: 0 14px;
+  cursor: pointer;
+  touch-action: none;
+}
+.fa-ruler__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 21px;
+  height: 3px;
+  border-radius: 2px;
+  background: #c9d3ea;
+}
+.fa-ruler__end {
+  position: absolute;
+  top: 28px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--lk-soft);
+}
+.fa-handle {
+  position: absolute;
+  top: 4px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  border: 3px solid #8d6a22;
+  background: #ffd774;
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 3px 0 #8d6a2266;
+  transition:
+    left 0.12s,
+    background 0.2s,
+    border-color 0.2s;
+}
+.fa-handle.is-both {
+  background: #c9f0d9;
+  border-color: var(--lk-ok);
+}
+.fa-handle.is-held {
+  cursor: grabbing;
+  transition: background 0.2s;
+}
+.fa-bars {
+  position: relative;
+}
+.fa-bar {
+  display: block;
+  width: 100%;
+  height: 26px;
+}
+.fa-bar.is-big {
+  height: 42px;
+}
+.fa-strip-lit {
+  animation: fa-glow 0.6s ease-out;
+}
+.fa-ghost {
+  animation: fa-fade 1.2s ease-out forwards;
+}
+.fa-litline {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 0;
+  border-left: 2px dashed var(--lk-back);
+  transition: left 0.3s;
+}
+.fa-pieces {
+  position: relative;
+  height: 22px;
+}
+.fa-pieces > i {
+  position: absolute;
+  top: 4px;
+  height: 14px;
+  border-radius: 4px;
+  background: #c9d3ea;
+  box-shadow: inset 0 0 0 1px #fff;
+  transition:
+    left 0.15s,
+    width 0.15s;
+}
+.fa-pieces > i.is-odd {
+  background: #dbe2f3;
+}
+.fa-pieces.is-both > i {
+  background: #7fd0a4;
+}
+.fa-pieces.is-both > i.is-odd {
+  background: #b5e6ca;
+}
+.fa-end {
+  position: absolute;
+  top: -2px;
+  height: 26px;
+  pointer-events: none;
+}
+.fa-end.is-joint {
+  width: 0;
+  border-left: 4px solid var(--lk-ok);
+  transform: translateX(-2px);
+}
+.fa-end.is-cut {
+  border: 2px dashed var(--lk-back);
+  border-radius: 6px;
+}
+.fa-strip__eq {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  font-size: 19px;
+  padding: 2px 0;
+}
+.fa-strip__words {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* —— « Le partage » —— */
+.fa-sharev {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.fa-sharev__pair {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fa-sharev__pair figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--lk-line);
+  border-radius: 14px;
+}
+.fa-sharev__pair figure.is-now {
+  border-color: var(--lk-x);
+  box-shadow: 0 0 0 2px #3b6fd433;
+}
+.fa-sharev__pair figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.fa-sharev__pair figcaption span {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--lk-soft);
+}
+.fa-sharev__eq {
+  font-size: 26px;
+  color: var(--lk-soft);
+}
+.fa-share {
+  display: block;
+  width: 210px;
+  height: auto;
+  animation: fa-pop 0.45s ease-out;
+}
+.fa-share .fa-lit {
+  animation: fa-glow 0.7s ease-out;
+}
+.fa-group {
+  animation: fa-fade-in 0.5s ease-out;
+}
+.fa-sharev__words {
+  margin: 0;
+  max-width: 520px;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* —— « Les facteurs » —— */
+.fa-factors {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.fa-factors__frac {
+  display: grid;
+  grid-template-columns: 70px auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 6px;
+}
+.fa-factors__name {
+  justify-self: end;
+  font-size: 20px;
+  font-weight: 800;
+}
+.fa-factors__bar {
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--lk-ink);
+}
+.fa-factors__tiles {
+  display: flex;
+  gap: 5px;
+}
+.fa-tile {
+  --c: #7b5bd6;
+  --t: #f0ebff;
+  position: relative;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 6px;
+  border: 2px solid var(--c);
+  border-radius: 10px;
+  background: var(--t);
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: default;
+  transition:
+    transform 0.12s,
+    opacity 0.3s;
+}
+.fa-tile.p2 {
+  --c: #3b6fd4;
+  --t: #eaf0ff;
+}
+.fa-tile.p3 {
+  --c: #2fae6b;
+  --t: #e7f7ee;
+}
+.fa-tile.p5 {
+  --c: #e0763a;
+  --t: #fdeee4;
+}
+.fa-tile.p7 {
+  --c: #19a3a8;
+  --t: #e2f6f6;
+}
+.fa-tile.is-one {
+  display: inline-grid;
+  place-items: center;
+  --c: #c9d3ea;
+  --t: #fff;
+}
+.fa-tile.is-pair {
+  cursor: pointer;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 45%, white);
+}
+.fa-tile.is-pair:hover {
+  transform: translateY(-2px);
+}
+.fa-tile:disabled:not(.is-struck) {
+  opacity: 0.75;
+}
+.fa-tile.is-struck {
+  opacity: 0.45;
+}
+.fa-tile.is-struck::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--lk-red);
+  transform: rotate(-28deg);
+  transform-origin: left center;
+  animation: fa-strike 0.35s ease-out;
+}
+.fa-factors__tex {
+  font-size: 19px;
+  animation: fa-pop 0.35s ease-out;
+}
+.fa-factors__words,
+.fa-factors__pgcd {
+  margin: 0;
+  max-width: 520px;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.35;
+}
+.fa-factors__pgcd {
+  color: var(--lk-x2);
+  font-weight: 700;
+}
+
+/* —— « La droite » —— */
+.fa-line {
+  position: relative;
+  height: 100%;
+  padding: 0 22px;
+}
+.fa-line__top {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 4px;
+  height: 120px;
+}
+.fa-line__stack {
+  position: absolute;
+  top: 0;
+  height: 120px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  transform: translateX(-50%);
+  transition: left 0.3s;
+}
+.fa-line__w {
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--lk-line);
+  font-size: 15px;
+  animation: fa-pop 0.35s ease-out;
+}
+.fa-line__w.is-now {
+  border: 2px solid var(--lk-x);
+  font-size: 17px;
+}
+.fa-line__axis {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 128px;
+  height: 30px;
+}
+.fa-line__axis svg {
+  display: block;
+  width: 100%;
+  height: 30px;
+}
+.fa-line__int {
+  position: absolute;
+  top: 30px;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: 800;
+}
+.fa-line__pt {
+  position: absolute;
+  top: 5px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: var(--lk-gold);
+  border: 3px solid var(--lk-brass);
+  animation: fa-bounce 0.5s ease-out;
+}
+.fa-line__flags {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 176px;
+  height: 100px;
+}
+.fa-flag {
+  position: absolute;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 32px;
+  height: 30px;
+  padding: 0 5px;
+  border-radius: 9px;
+  border: 1px solid var(--lk-line);
+  background: #fff;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fa-flag:hover,
+.fa-flag:focus-visible {
+  z-index: 2;
+  border-color: var(--lk-x);
+  box-shadow: 0 4px 10px #16203d22;
+}
+.fa-flag::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: var(--stem);
+  border-left: 1px dashed #9aa6c4;
+}
+.fa-flag__frac {
+  display: none;
+  font-size: 15px;
+}
+.fa-flag:hover .fa-flag__frac,
+.fa-flag:focus-visible .fa-flag__frac,
+.fa-flag.is-here .fa-flag__frac {
+  display: inline-block;
+}
+.fa-flag.lv0 {
+  top: 0;
+  --stem: 22px;
+}
+.fa-flag.lv1 {
+  top: 34px;
+  --stem: 56px;
+}
+.fa-flag.lv2 {
+  top: 68px;
+  --stem: 90px;
+}
+.fa-flag.is-here {
+  z-index: 1;
+  border: 2px solid var(--lk-ok);
+  background: #e7f7ee;
+}
+.fa-line__eq {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 15px;
+}
+.fa-line__same {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+}
+
+/* —— « L’escalier »: three real staircases, the same heights for the same writings —— */
+.fa-stairs {
+  height: 100%;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.fa-stair {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--lk-line);
+}
+.fa-stair.is-mine {
+  border: 2px solid var(--lk-x);
+}
+.fa-stair__head {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.fa-stair__head small {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.fa-stair__steps {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 3px solid #9aa6c4;
+}
+.fa-step {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  animation: fa-pop 0.35s ease-out both;
+  animation-delay: calc(var(--i) * 0.08s);
+}
+.fa-step__block {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--h);
+  background: linear-gradient(#eaf0ff, #d5e0fa);
+  border-top: 3px solid var(--lk-x);
+  border-left: 2px solid #b9c8ee;
+  transition: height 0.3s;
+}
+.fa-step__frac {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--h) + 2px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 20px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.fa-stair__steps.is-small .fa-step__frac {
+  font-size: 16px;
+}
+.fa-step__riser {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--h) - 2px);
+  transform: translate(-50%, 100%);
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #e7f7ee;
+  color: #1d7a49;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 800;
+}
+.fa-step.is-ground .fa-step__block {
+  background: linear-gradient(#e7f7ee, #c9f0d9);
+  border-top-color: var(--lk-ok);
+}
+.fa-step__flag {
+  font-size: 18px;
+  line-height: 1;
+}
+.fa-step.is-open {
+  opacity: 0.45;
+}
+.fa-step.is-open .fa-step__block {
+  background: none;
+  border-top-style: dashed;
+}
+
+/* —— the controls under the stage —— */
+.fa-controls {
+  display: grid;
+  gap: 6px;
+}
+.fa-controls__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.fa-controls .lk-go {
+  min-width: 0;
+  height: auto;
+  min-height: 42px;
+  padding: 4px 12px;
+  font-size: 15px;
+  line-height: 1.15;
+}
+.fa-controls .lk-go:not(.lk-go--quiet) {
+  flex: 1;
+}
+.fa-controls .lk-go--quiet {
+  min-height: 38px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+/* —— the side panel —— */
+.fa-tell p,
+.fa-common p,
+.fa-amount p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.fa-tell__path {
+  margin-top: 6px !important;
+  color: var(--lk-x2);
+  font-weight: 700;
+}
+.fa-common__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.fa-common__chips .lk-chip {
+  padding: 3px 10px;
+  font-size: 14px;
+}
+.fa-common__one {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--lk-line);
+  color: var(--lk-soft);
+  font-size: 14px;
+}
+.fa-gauge {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--lk-cell);
+  overflow: hidden;
+}
+.fa-gauge i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #ffd774, #f2b84b);
+  transition: width 0.4s;
+}
+.fa-gauge__one {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--lk-ink);
+}
+.fa-amount__nums {
+  display: flex;
+  justify-content: space-around;
+  margin: 6px 0 !important;
+  font-size: 17px !important;
+}
+.fa-amount__say {
+  color: var(--lk-ink);
+  font-weight: 700;
+  margin-bottom: 4px !important;
+}
+
+@keyframes fa-pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0.4;
+  }
+}
+@keyframes fa-glow {
+  from {
+    filter: brightness(1.35);
+  }
+}
+@keyframes fa-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes fa-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fa-strike {
+  from {
+    transform: rotate(-28deg) scaleX(0);
+  }
+}
+@keyframes fa-bounce {
+  40% {
+    transform: translateY(-12px);
+  }
+}

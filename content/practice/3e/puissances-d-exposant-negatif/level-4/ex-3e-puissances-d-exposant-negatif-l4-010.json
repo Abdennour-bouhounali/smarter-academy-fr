@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l4-010",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Compter les exposants",
+    "estimatedMinutes": 5,
+    "tags": [
+      "règles de calcul",
+      "au-delà du programme"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Les facteurs sont trop nombreux pour être écrits : on compte les exposants."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$5^{30} \\times 5^{-28} = 5^{k}$. Que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans un produit de puissances d’un même nombre, on ajoute les exposants."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $30 + (-28)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = 2$.",
+        "incorrect": "Un produit : les exposants s’ajoutent, ils ne se multiplient pas."
+      },
+      "solution": {
+        "lines": [
+          "$30 + (-28) = 2$.",
+          "$5^{30} \\times 5^{-28} = 5^{2}$."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "$(5^{3})^{3} = 5^{k}$. Que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce sont 3 paquets de 3 facteurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 \\times 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = 9$.",
+        "incorrect": "Une puissance de puissance : on multiplie les exposants."
+      },
+      "solution": {
+        "lines": [
+          "3 paquets de 3 facteurs : $3 \\times 3 = 9$ facteurs.",
+          "$(5^{3})^{3} = 5^{9}$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

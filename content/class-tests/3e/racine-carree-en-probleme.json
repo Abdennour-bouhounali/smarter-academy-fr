@@ -1,0 +1,302 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Utiliser la racine carrée pour calculer une longueur » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (la racine carrée d’un nombre positif, le théorème de Pythagore, vus en 4e), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse est RECALCULÉE par `board/board.test.js` de la leçon (les carrés comparés, sans calculatrice). Les nombres sont propres au test : ni ceux du monde de l’élève, ni les calculs de la banque ou du tableau. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "racine-carree-en-probleme",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "4e.m1.r05",
+      "kind": "number",
+      "text": "Calcule $\\sqrt{144}$.",
+      "answer": 12,
+      "check": {
+        "type": "root",
+        "area": 144
+      }
+    },
+    {
+      "id": "s2",
+      "item": "4e.m1.r05",
+      "kind": "truefalse",
+      "text": "$\\sqrt{25} = 5$",
+      "answer": true,
+      "check": {
+        "type": "equals",
+        "left": "$\\sqrt{25}$",
+        "right": "$5$"
+      }
+    },
+    {
+      "id": "s3",
+      "item": "4e.m1.r05",
+      "kind": "number",
+      "text": "Calcule $1{,}3^{2}$.",
+      "answer": 1.69,
+      "check": {
+        "type": "square",
+        "n": 1.3
+      }
+    },
+    {
+      "id": "s4",
+      "item": "4e.m1.r05",
+      "kind": "truefalse",
+      "text": "$\\sqrt{9 + 16} = \\sqrt{9} + \\sqrt{16}$",
+      "answer": false,
+      "check": {
+        "type": "equals",
+        "left": "$\\sqrt{9 + 16}$",
+        "right": "$\\sqrt{9} + \\sqrt{16}$"
+      }
+    },
+    {
+      "id": "s5",
+      "item": "4e.m4.r05",
+      "kind": "number",
+      "text": "Un triangle $ABC$ est rectangle en $A$, avec $AB = 5$ cm et $AC = 12$ cm. Calcule $BC^{2}$.",
+      "answer": 169,
+      "check": {
+        "type": "hypSq",
+        "a": 5,
+        "b": 12
+      }
+    },
+    {
+      "id": "s6",
+      "item": "4e.m1.r05",
+      "kind": "number",
+      "text": "Le carré d’une longueur vaut $100$. Combien mesure cette longueur ?",
+      "answer": 10,
+      "check": {
+        "type": "root",
+        "area": 100
+      }
+    },
+    {
+      "id": "s7",
+      "item": "4e.m4.r05",
+      "kind": "choice",
+      "text": "Un triangle rectangle a une hypoténuse de 10 cm et un côté de 6 cm. Que vaut le carré du troisième côté ?",
+      "options": ["$136$", "$64$", "$16$", "$4$"],
+      "answer": 1,
+      "check": {
+        "type": "legSq",
+        "c": 10,
+        "a": 6
+      }
+    },
+    {
+      "id": "s8",
+      "item": "4e.m1.r05",
+      "kind": "truefalse",
+      "text": "$\\sqrt{50}$ est un nombre entier.",
+      "answer": false,
+      "check": {
+        "type": "whole",
+        "area": 50
+      }
+    },
+    {
+      "id": "s9",
+      "item": "3e.m1.r04",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Entre quels nombres entiers se trouve $\\sqrt{44}$ ?",
+      "options": ["entre 22 et 23", "entre 5 et 6", "entre 6 et 7", "entre 43 et 45"],
+      "answer": 2,
+      "check": {
+        "type": "between",
+        "area": 44
+      }
+    },
+    {
+      "id": "s10",
+      "item": "3e.m1.r04",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Les côtés de l’angle droit d’un triangle rectangle mesurent 7 cm et 9 cm. Combien mesure l’hypoténuse ?",
+      "options": ["$\\sqrt{130}$ cm", "$16$ cm", "$130$ cm", "$\\sqrt{16}$ cm"],
+      "answer": 0,
+      "check": {
+        "type": "hyp",
+        "a": 7,
+        "b": 9
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r04",
+      "pairOf": "s9",
+      "kind": "choice",
+      "text": "Entre quels nombres entiers se trouve $\\sqrt{94}$ ?",
+      "options": ["entre 10 et 11", "entre 8 et 9", "entre 93 et 95", "entre 9 et 10"],
+      "answer": 3,
+      "check": {
+        "type": "between",
+        "area": 94
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r04",
+      "pairOf": "s10",
+      "kind": "choice",
+      "text": "Les côtés de l’angle droit d’un triangle rectangle mesurent 5 cm et 10 cm. Combien mesure l’hypoténuse ?",
+      "options": ["$15$ cm", "$\\sqrt{125}$ cm", "$125$ cm", "$\\sqrt{15}$ cm"],
+      "answer": 1,
+      "check": {
+        "type": "hyp",
+        "a": 5,
+        "b": 10
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r04",
+      "kind": "number",
+      "text": "Donne l’arrondi de $\\sqrt{94}$ au dixième.",
+      "answer": 9.7,
+      "check": {
+        "type": "round",
+        "area": 94,
+        "digits": 1
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r04",
+      "kind": "number",
+      "text": "Un carré a une aire de $62$ m². Donne la longueur de son côté au centième de mètre près.",
+      "answer": 7.87,
+      "check": {
+        "type": "round",
+        "area": 62,
+        "digits": 2
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r04",
+      "kind": "choice",
+      "text": "Un carré a une aire de $71$ m². Quelle est la valeur exacte de son côté ?",
+      "options": ["$8{,}4$ m", "$8{,}43$ m", "$\\sqrt{71}$ m", "$35{,}5$ m"],
+      "answer": 2,
+      "check": {
+        "type": "exact",
+        "area": 71
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r04",
+      "kind": "number",
+      "text": "Une échelle de 5 m touche un mur vertical ; son pied est à 3 m du mur. À quelle hauteur arrive-t-elle, en m ?",
+      "answer": 4,
+      "check": {
+        "type": "leg",
+        "c": 5,
+        "a": 3
+      }
+    },
+    {
+      "id": "e7",
+      "item": "3e.m1.r04",
+      "kind": "truefalse",
+      "text": "$\\sqrt{2} = 1{,}41$",
+      "answer": false,
+      "check": {
+        "type": "equals",
+        "left": "$\\sqrt{2}$",
+        "right": "$1{,}41$"
+      }
+    },
+    {
+      "id": "e8",
+      "item": "3e.m1.r04",
+      "kind": "truefalse",
+      "text": "$\\sqrt{121}$ est un nombre entier.",
+      "answer": true,
+      "check": {
+        "type": "whole",
+        "area": 121
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m1.r04",
+      "kind": "number",
+      "text": "Donne l’arrondi de $\\sqrt{38}$ au dixième.",
+      "answer": 6.2,
+      "check": {
+        "type": "round",
+        "area": 38,
+        "digits": 1
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r04",
+      "kind": "choice",
+      "text": "Une corde de 11 m va du haut d’un mât vertical au sol, à 5 m du pied du mât. Quelle est la hauteur du mât ?",
+      "options": ["$6$ m", "$\\sqrt{146}$ m", "$\\sqrt{96}$ m", "$96$ m"],
+      "answer": 2,
+      "check": {
+        "type": "leg",
+        "c": 11,
+        "a": 5
+      }
+    },
+    {
+      "id": "p3",
+      "item": "4e.m1.r05",
+      "kind": "truefalse",
+      "text": "$\\sqrt{36} + \\sqrt{64} = \\sqrt{100}$",
+      "answer": false,
+      "check": {
+        "type": "equals",
+        "left": "$\\sqrt{36} + \\sqrt{64}$",
+        "right": "$\\sqrt{100}$"
+      }
+    },
+    {
+      "id": "p4",
+      "item": "4e.m1.r05",
+      "kind": "number",
+      "text": "Calcule $\\sqrt{0{,}49}$.",
+      "answer": 0.7,
+      "check": {
+        "type": "root",
+        "area": 0.49
+      }
+    },
+    {
+      "id": "p5",
+      "item": "3e.m1.r04",
+      "kind": "choice",
+      "text": "Entre quels nombres entiers se trouve $\\sqrt{150}$ ?",
+      "options": ["entre 12 et 13", "entre 74 et 76", "entre 11 et 12", "entre 13 et 14"],
+      "answer": 0,
+      "check": {
+        "type": "between",
+        "area": 150
+      }
+    },
+    {
+      "id": "p6",
+      "item": "3e.m1.r04",
+      "kind": "number",
+      "text": "Un carré a une aire de $57$ m². Donne la longueur de son côté au centième de mètre près.",
+      "answer": 7.55,
+      "check": {
+        "type": "round",
+        "area": 57,
+        "digits": 2
+      }
+    }
+  ]
+}

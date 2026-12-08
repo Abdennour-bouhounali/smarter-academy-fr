@@ -1,0 +1,463 @@
+/* THE SCENE KIND `lock` (LockScene.jsx): a canvas of 478 units high, as wide as the scene's element, scaled to it.
+   The place is pale (sky, bank, stone); colour belongs to the WATER (blue), to HIS flag and HIS plates (gold), to what
+   his announcement gives beside what happened (violet), and to the gate that opens (gold). Light and dark. */
+.lk-host,
+.lk-root {
+  position: absolute;
+  inset: 0;
+}
+/* the place is the whole screen: the frame's backdrop is this sky above the scene, this ground under it */
+.tw-app[data-tw-bleed='lock'] {
+  --tw-wall: #edf4fb;
+  --tw-floor: #eef2e6;
+}
+.tw-app[data-tw-bleed='lock'][data-theme='dark'] {
+  --tw-wall: #18203a;
+  --tw-floor: #1a2230;
+}
+.lk-root {
+  --lk-sky: #edf4fb;
+  --lk-bank: #dfeeda;
+  --lk-tree: #cfe4c4;
+  --lk-ground: #eef2e6;
+  --lk-stone: #e4e1d8;
+  --lk-quay: #ece6d8;
+  --lk-void: #f9fbfe;
+  --lk-water: #9fd0ef;
+  --lk-wave: #ffffff;
+  --lk-wood: #8d6a22;
+  --lk-mine: #7a4cc2;
+  --lk-mine-t: #efe7fb;
+  --lk-hull: #e0524f;
+  overflow: hidden;
+  user-select: none;
+}
+.tw-app[data-theme='dark'] .lk-root {
+  --lk-sky: #18203a;
+  --lk-bank: #1d2b2a;
+  --lk-tree: #24392f;
+  --lk-ground: #1a2230;
+  --lk-stone: #2a3144;
+  --lk-quay: #252c3d;
+  --lk-void: #141a28;
+  --lk-water: #2d5f8f;
+  --lk-wave: #6fa9d6;
+  --lk-wood: #c79a45;
+  --lk-mine: #b89af0;
+  --lk-mine-t: #352a4d;
+  --lk-hull: #c9504e;
+}
+.lk-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.lk-svg {
+  display: block;
+}
+.lk-svg text {
+  font-family: inherit;
+  fill: var(--tw-ink);
+}
+
+/* the place */
+.lk-sky {
+  fill: var(--lk-sky);
+}
+.lk-bank {
+  fill: var(--lk-bank);
+}
+.lk-tree {
+  fill: var(--lk-tree);
+}
+.lk-trunk {
+  fill: var(--lk-stone);
+}
+.lk-ground {
+  fill: var(--lk-ground);
+}
+.lk-stone {
+  fill: var(--lk-stone);
+}
+.lk-quay {
+  fill: var(--lk-quay);
+}
+
+/* the basins */
+.lk-void {
+  fill: var(--lk-void);
+  stroke: var(--tw-soft);
+  stroke-width: 3;
+}
+.lk-water {
+  fill: var(--lk-water);
+}
+.lk-wave {
+  fill: none;
+  stroke: var(--lk-wave);
+  stroke-width: 3;
+  opacity: 0.85;
+}
+.lk-fade {
+  transition: opacity 0.3s ease;
+}
+.lk-tap path {
+  fill: none;
+  stroke: var(--tw-soft);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lk-pour {
+  fill: var(--lk-water);
+  opacity: 0.75;
+}
+.lk-sluice rect {
+  fill: var(--tw-soft);
+}
+.lk-drain {
+  fill: none;
+  stroke: var(--lk-water);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 6 8;
+  animation: lk-drain 0.5s linear infinite;
+}
+@keyframes lk-drain {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+.lk-ruler path {
+  stroke: var(--tw-ink);
+  stroke-width: 2;
+}
+.lk-ruler text {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--tw-soft);
+}
+
+/* the hold: each level kept as a line, the gap measured on the gate */
+.lk-level {
+  fill: none;
+  stroke: var(--lk-mine);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+.lk-root.is-same .lk-level {
+  stroke: var(--tw-gold);
+  stroke-dasharray: none;
+  stroke-width: 4;
+}
+.lk-gap path {
+  fill: none;
+  stroke: var(--lk-mine);
+  stroke-width: 3;
+}
+.lk-mine path {
+  fill: none;
+  stroke: var(--lk-mine);
+  stroke-width: 4;
+  stroke-dasharray: 10 6;
+}
+.lk-mine text {
+  font-size: 13px;
+  font-weight: 800;
+  fill: var(--lk-mine);
+}
+
+/* the gate */
+.lk-gate rect {
+  fill: var(--lk-wood);
+}
+.lk-gate path {
+  stroke: var(--tw-panel);
+  stroke-width: 3;
+  opacity: 0.6;
+}
+.lk-gate.is-stuck {
+  animation: lk-stuck 0.5s ease 2;
+}
+@keyframes lk-stuck {
+  25% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+/* the barge and Zéro on it */
+.tw-barge__hull {
+  fill: var(--lk-hull, #e0524f);
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.tw-barge__rail,
+.tw-barge__mast {
+  fill: none;
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.tw-barge__cabin {
+  fill: var(--tw-panel);
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+}
+.tw-barge__pane {
+  fill: var(--tw-win);
+  stroke: var(--tw-ink);
+  stroke-width: 2;
+}
+.tw-barge__buoy {
+  fill: var(--tw-panel);
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+}
+.lk-zero.is-pulling {
+  animation: lk-pull 0.45s ease;
+}
+@keyframes lk-pull {
+  40% {
+    transform: translateY(-7px);
+  }
+}
+
+/* the clock line and his flag */
+.lk-clock__line {
+  stroke: var(--tw-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.lk-clock__run {
+  stroke: var(--lk-water);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.lk-clock path {
+  stroke: var(--tw-ink);
+  stroke-width: 2;
+}
+.lk-clock text {
+  font-size: 14px;
+  font-weight: 700;
+}
+.lk-clock__unit {
+  fill: var(--tw-soft) !important;
+}
+.lk-clock__now {
+  fill: var(--tw-panel);
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+}
+.lk-flag {
+  cursor: grab;
+  touch-action: none;
+}
+.lk-flag__pole {
+  stroke: var(--tw-brass);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.lk-flag__cloth {
+  fill: var(--tw-gold);
+  stroke: var(--tw-brass);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.lk-gem {
+  font-size: 34px;
+  fill: var(--tw-gold) !important;
+}
+
+/* what is written over the drawing */
+.lk-plate,
+.lk-read,
+.lk-gapword,
+.lk-mine-flag {
+  position: absolute;
+  color: var(--tw-ink);
+}
+.lk-ask {
+  color: var(--tw-ink);
+}
+.lk-plate {
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 12px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  font-size: 21px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: var(--tw-shadow);
+}
+.lk-plate.is-mine {
+  border-color: var(--tw-gold);
+  padding: 5px 10px 4px;
+  top: 60px !important;
+}
+.lk-num {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  align-items: center;
+  column-gap: 4px;
+  font-size: 19px;
+}
+.lk-num b {
+  min-width: 34px;
+  text-align: center;
+  padding: 2px 4px;
+  border-radius: 8px;
+  border: 2px solid var(--tw-line);
+  cursor: pointer;
+}
+.lk-num.is-focus b {
+  border-color: var(--tw-gold);
+  background: color-mix(in srgb, var(--tw-gold) 18%, var(--tw-panel));
+}
+.lk-num small {
+  grid-column: 1 / 4;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tw-soft);
+  text-align: center;
+}
+.lk-num i {
+  grid-row: 1;
+  grid-column: 4;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tw-soft);
+  padding: 0 4px;
+}
+.lk-num button,
+.lk-mine-flag button {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1.5px solid var(--tw-line);
+  background: var(--tw-tint);
+  color: var(--tw-ink);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.lk-num button:hover,
+.lk-mine-flag button:hover {
+  border-color: var(--tw-gold);
+}
+.lk-read {
+  transform: translateX(-50%);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--tw-x);
+  white-space: nowrap;
+  text-shadow: 0 0 6px var(--lk-void);
+}
+.lk-gapword {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--lk-mine-t);
+  color: var(--lk-mine);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.lk-mine-flag {
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 5px;
+  border-radius: 10px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-gold);
+  font-size: 16px;
+  white-space: nowrap;
+}
+.lk-mine-flag.is-focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tw-gold) 35%, transparent);
+}
+.lk-quayside {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* a `try` goal: his table of tries, on the quay under the keeper's words */
+.lk-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-gold);
+  box-shadow: var(--tw-shadow);
+  color: var(--tw-ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.lk-table th {
+  padding: 5px 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--tw-soft);
+  background: var(--tw-tint);
+}
+.lk-table td {
+  padding: 4px;
+  border-top: 1px solid var(--tw-line);
+  white-space: nowrap;
+}
+.lk-table tr.is-fresh td {
+  background: color-mix(in srgb, var(--tw-gold) 18%, var(--tw-panel));
+}
+.lk-table td.lk-table__empty {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tw-soft);
+}
+.lk-ask {
+  padding: 8px 14px 9px;
+  border-radius: 14px;
+  background: var(--tw-panel);
+  border: 2px solid var(--tw-line);
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 600;
+  box-shadow: var(--tw-shadow);
+}
+.lk-ask p {
+  margin: 0;
+}
+.lk-ask p + p {
+  margin-top: 5px;
+}
+.lk-ask small {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tw-teal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-root *,
+  .lk-root {
+    animation: none !important;
+    transition: none !important;
+  }
+}

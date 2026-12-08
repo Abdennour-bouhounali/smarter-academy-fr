@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l5-001",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un zoom en plusieurs lentilles",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "puissance de 10"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un appareil a 2 lentilles qui agrandissent $10$ fois et 5 lentilles qui réduisent $10$ fois. On regarde à travers lui un objet de 4 mm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quelle puissance de $10$ la longueur est-elle multipliée ? Donne son exposant.",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Agrandir $10$ fois : un cran de plus ; réduire $10$ fois : un cran de moins."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "2 crans vers le haut, 5 vers le bas."
+        }
+      ],
+      "feedback": {
+        "correct": "La longueur est multipliée par $10^{-3}$.",
+        "incorrect": "Compte les crans montés et les crans descendus."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{10 \\times 10}{10 \\times 10 \\times 10 \\times 10 \\times 10} = 10^{-3}$."
+        ],
+        "result": "−3"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle longueur voit-on, en millimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0,004",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin, en mm",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Multiplier par $10^{-3}$, c’est diviser 3 fois par $10$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Décale la virgule de 4 de 3 rangs vers la gauche."
+        }
+      ],
+      "feedback": {
+        "correct": "On voit 0,004 mm.",
+        "incorrect": "La longueur diminue : le résultat est plus petit que la longueur de départ."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 10^{-3} = 0{,}004$.",
+          "On voit 0,004 mm."
+        ],
+        "result": "0{,}004"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l4-002",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Passer par le contraire",
+    "estimatedMinutes": 5,
+    "tags": [
+      "événement contraire",
+      "dénombrement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On lance un dé équilibré dont les $20$ faces sont numérotées de $1$ à $20$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité d’obtenir un multiple de $5$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/5",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{4}{20} = \\dfrac{1}{5}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues favorables : $5$, $10$, $15$, $20$",
+          "$p = \\dfrac{4}{20} = \\dfrac{1}{5}$"
+        ],
+        "result": "1/5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de ne pas obtenir un multiple de $5$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4/5",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cet événement est le contraire du précédent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $\\dfrac{4}{20}$ à $1$, écrit avec le même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{4}{20} = \\dfrac{16}{20} = \\dfrac{4}{5}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre d’issues possibles."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{4}{20} = \\dfrac{20}{20} - \\dfrac{4}{20}$",
+          "$p = \\dfrac{16}{20} = \\dfrac{4}{5}$"
+        ],
+        "result": "4/5"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

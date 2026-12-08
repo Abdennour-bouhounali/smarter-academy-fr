@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l5-005",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une évolution, une fonction linéaire",
+    "estimatedMinutes": 6,
+    "tags": [
+      "pourcentage d’évolution",
+      "fonction linéaire",
+      "coefficient multiplicateur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une évolution en pourcentage est modélisée par la fonction linéaire $h(x) = 1{,}25x$, où $x$ est la valeur de départ."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient de la fonction est le coefficient multiplicateur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare $1{,}25$ à 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$1{,}25 - 1 = 0{,}25$ : une augmentation de $25\\,\\%$.",
+        "incorrect": "Le pourcentage est l’écart du coefficient avec 1."
+      },
+      "solution": {
+        "lines": [
+          "$1{,}25 - 1 = 0{,}25$",
+          "$+25\\,\\%$"
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $h(80)$.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "100",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est la valeur d’arrivée quand la valeur de départ est $80$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $80$ par $1{,}25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(80) = 1{,}25 \\times 80 = 100$.",
+        "incorrect": "L’image se calcule par une multiplication."
+      },
+      "solution": {
+        "lines": [
+          "$h(80) = 1{,}25 \\times 80 = 100$"
+        ],
+        "result": "100"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle valeur de départ donne $150$ à l’arrivée ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "120",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $1{,}25x = 150$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $150$ par $1{,}25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 150 \\div 1{,}25 = 120$.",
+        "incorrect": "Pour revenir à la valeur de départ, on divise par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$1{,}25x = 150$",
+          "$x = 150 \\div 1{,}25 = 120$"
+        ],
+        "result": "120"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

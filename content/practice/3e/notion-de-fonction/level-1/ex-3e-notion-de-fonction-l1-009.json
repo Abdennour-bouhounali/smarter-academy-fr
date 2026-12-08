@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notion-de-fonction-l1-009",
+  "lessonCode": "notion-de-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une image",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "image",
+      "expression"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère la fonction $p$ définie par $p(x) = 4x + 9$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule l’image de $5$ par $p$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$ dans $4x + 9$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$4x$ veut dire $4 \\times x$ : la multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$p(5) = 29$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$p(5) = 4 \\times 5 + 9 = 29$"
+        ],
+        "result": "29"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’image de $-2$ par $p$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $-2$ dans $4x + 9$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$4x$ veut dire $4 \\times x$ : la multiplication d’abord."
+        }
+      ],
+      "feedback": {
+        "correct": "$p(-2) = 1$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$p(-2) = 4 \\times (-2) + 9 = 1$"
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

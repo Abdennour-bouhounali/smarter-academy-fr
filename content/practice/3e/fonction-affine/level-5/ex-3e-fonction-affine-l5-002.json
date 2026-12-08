@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-fonction-affine-l5-002",
+  "lessonCode": "fonction-affine",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un problème à deux mesures",
+    "estimatedMinutes": 8,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une cuve contient déjà de l’eau. Un robinet la remplit à débit régulier : elle contient $86$ litres au bout de $3$ minutes et $146$ litres au bout de $8$ minutes. On note $f(x)$ le volume, en litres, au bout de $x$ minutes. La fonction $f$ est affine : $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’énoncé donne $f(3) = 86$ et $f(8) = 146$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la différence des images par la différence des nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = \\dfrac{146 - 86}{8 - 3} = 12$.",
+        "incorrect": "On ne divise pas une image par son nombre : il y avait déjà quelque chose au départ."
+      },
+      "solution": {
+        "lines": [
+          "$a = \\dfrac{60}{5} = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "50",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On sait que $12 \\times 3 + b = 86$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $12 \\times 3$ de $86$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 86 - 36 = 50$ : au départ, il y avait $50$ litres. La droite de $f$ coupe l’axe des ordonnées en $(0\\,;50)$.",
+        "incorrect": "Utilise une des deux mesures et le coefficient trouvé à la première question."
+      },
+      "solution": {
+        "lines": [
+          "$b = 86 - 12 \\times 3$",
+          "$b = 50$, donc $f(x) = 12x + 50$"
+        ],
+        "result": "50"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de minutes atteint-on $290$ litres ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $12x + 50 = 290$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $50$, puis divise par $12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$12x = 240$ donne $x = 20$ minutes.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$12x + 50 = 290$",
+          "$12x = 240$",
+          "$x = 20$"
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

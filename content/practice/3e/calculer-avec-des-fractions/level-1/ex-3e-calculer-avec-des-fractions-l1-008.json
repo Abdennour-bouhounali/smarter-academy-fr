@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l1-008",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Ce qui reste",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fraction",
+      "reste"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On a vendu les $\\dfrac{4}{11}$ d’un stock de 33 cahiers."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle fraction du stock reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7/11",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le stock entier vaut $\\dfrac{11}{11}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 4 parts aux 11 parts du tout."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{4}{11} = \\dfrac{7}{11}$.",
+        "incorrect": "Le reste est le tout moins la part vendue."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{11}{11} - \\dfrac{4}{11} = \\dfrac{7}{11}$."
+        ],
+        "result": "7/11"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de cahiers reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Prends la fraction restante du stock."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les $\\dfrac{7}{11}$ de 33."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{7}{11} \\times 33 = 21$ cahiers.",
+        "incorrect": "Multiplie le stock par la fraction qui reste."
+      },
+      "solution": {
+        "lines": [
+          "$33 \\div 11 = 3$, puis $7 \\times 3 = 21$."
+        ],
+        "result": "21"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

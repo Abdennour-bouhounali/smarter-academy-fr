@@ -1,0 +1,152 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l2-003",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un essai, puis une preuve",
+    "estimatedMinutes": 5,
+    "tags": [
+      "programme de calcul",
+      "prouver",
+      "réduire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui soustraire 3 ; multiplier le résultat par 4 ; ajouter 19. Programme B : choisir un nombre ; le multiplier par 4 ; ajouter 7."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le programme A, quel résultat obtient-on en choisissant 5 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Suis les trois étapes dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 − 3$, multiplie ce résultat, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$(5 − 3) \\times 4 + 19 = 27$.",
+        "incorrect": "La soustraction se fait en premier : c’est son résultat qui est multiplié."
+      },
+      "solution": {
+        "lines": [
+          "$5 − 3 = 2$.",
+          "$2 \\times 4 = 8$.",
+          "$8 + 19 = 27$."
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec le programme B, quel résultat obtient-on en choisissant 5 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans le programme B, la multiplication se fait en premier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 \\times 4$, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne aussi 27. Un essai qui marche : pas encore une preuve.",
+        "incorrect": "Multiplie d’abord le nombre choisi, ajoute ensuite."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 4 = 20$.",
+          "$20 + 7 = 27$."
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Écris le résultat du programme A, développé et réduit.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "4x+7",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La soustraction se fait d’abord : son résultat est multiplié en entier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $4(x − 3) + 19$, distribue 4, puis regroupe les deux nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$4(x − 3) + 19 = 4x + 7$ : c’est l’expression du programme B. Les deux programmes donnent le même résultat pour tout nombre.",
+        "incorrect": "Distribue le multiplicateur sur les deux termes de la parenthèse, puis regroupe les deux nombres."
+      },
+      "solution": {
+        "lines": [
+          "Programme A : $4(x − 3) + 19 = 4x − 12 + 19 = 4x + 7$.",
+          "Programme B : $4x + 7$.",
+          "La même forme réduite : les deux programmes donnent le même résultat pour tout nombre."
+        ],
+        "result": "4x + 7"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

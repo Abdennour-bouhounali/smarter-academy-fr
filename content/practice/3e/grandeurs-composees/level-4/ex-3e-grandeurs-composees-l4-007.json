@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-grandeurs-composees-l4-007",
+  "lessonCode": "grandeurs-composees",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un trajet en deux parties",
+    "estimatedMinutes": 7,
+    "tags": [
+      "vitesse moyenne",
+      "distance",
+      "durée",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une péniche navigue $4$ h à $10$ km/h, puis $1$ h à $5$ km/h dans un canal étroit."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle distance est parcourue pendant la première partie du trajet, en kilomètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pendant la première partie, la vitesse et la durée sont connues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À $10$ km/h, $10$ km sont parcourus à chaque heure, pendant $4$ h."
+        }
+      ],
+      "feedback": {
+        "correct": "$10 \\times 4 = 40$ km.",
+        "incorrect": "Une distance : la vitesse multipliée par la durée, avec les nombres de la première partie."
+      },
+      "solution": {
+        "lines": [
+          "$10 \\times 4 = 40$ km"
+        ],
+        "result": "$40$ km"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la distance totale du trajet, en kilomètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "45",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il manque la distance de la seconde partie : elle se calcule comme la première."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule la distance de la seconde partie, puis ajoute les deux distances."
+        }
+      ],
+      "feedback": {
+        "correct": "Seconde partie : $5 \\times 1 = 5$ km. En tout : $40 + 5 = 45$ km.",
+        "incorrect": "Chaque partie a sa vitesse et sa durée : calcule les deux distances avant de les ajouter."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 1 = 5$ km",
+          "$40 + 5 = 45$ km"
+        ],
+        "result": "$45$ km"
+      },
+      "timeSeconds": 80
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule la vitesse moyenne sur l’ensemble du trajet, en km/h.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La vitesse moyenne du trajet : la distance totale divisée par la durée totale."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le trajet dure $4 + 1 = 5$ h en tout."
+        }
+      ],
+      "feedback": {
+        "correct": "$45 \\div 5 = 9$ km/h.",
+        "incorrect": "La vitesse moyenne n’est pas la moyenne des deux vitesses : la partie qui dure le plus longtemps compte davantage."
+      },
+      "solution": {
+        "lines": [
+          "durée : $4 + 1 = 5$ h",
+          "$45 \\div 5 = 9$ km/h"
+        ],
+        "result": "$9$ km/h"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

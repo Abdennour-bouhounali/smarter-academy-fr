@@ -25,7 +25,7 @@ import { useLesson } from '../kit/LessonContext';
 import { M } from '../kit/parts';
 import { counted } from '../kit/authoring/numbers';
 import { examLevelOpen } from '../kit/journey';
-import { readSave } from '../kit/saveSync';
+import { keysEverOf } from '../kit/saveSync';
 import { loadPackPart } from '../../../lessonPack';
 import MissionRunner from '../missions/MissionRunner';
 import { MissionIsleGame } from './Game';
@@ -53,7 +53,7 @@ function Recap({ lessons: list, onClose }) {
     Promise.all(
       list.map(({ id, title }) =>
         loadPackPart(id, 'world').then(
-          (l) => (l ? { id, title, keys: l.keys, rules: l.rules, held: readSave(id)?.keysEver ?? [] } : null),
+          (l) => (l ? { id, title, keys: l.keys, rules: l.rules, held: keysEverOf(id) } : null),
           () => null,
         ),
       ),

@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l2-005",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La médiane, un effectif impair",
+    "estimatedMinutes": 4,
+    "tags": [
+      "médiane",
+      "étendue",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les durées de cinq trajets en bus, en minutes : $18$ ; $25$ ; $16$ ; $31$ ; $22$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la médiane de cette série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série n’est pas rangée : commence par la ranger dans l’ordre croissant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Range les $5$ valeurs, puis prends celle du milieu."
+        }
+      ],
+      "feedback": {
+        "correct": "Série rangée : $16$ ; $18$ ; $22$ ; $25$ ; $31$. La valeur du milieu est la 3ᵉ : $22$.",
+        "incorrect": "La valeur écrite au milieu de la liste n’est pas la médiane : range d’abord la série."
+      },
+      "solution": {
+        "lines": [
+          "série rangée : $16$ ; $18$ ; $22$ ; $25$ ; $31$",
+          "valeur du milieu : $22$"
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’étendue de cette série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La série rangée montre ses deux valeurs extrêmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $31 - 16$."
+        }
+      ],
+      "feedback": {
+        "correct": "$31 - 16 = 15$.",
+        "incorrect": "L’étendue est la plus grande valeur moins la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "plus grande valeur : $31$",
+          "plus petite valeur : $16$",
+          "$31 - 16 = 15$"
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

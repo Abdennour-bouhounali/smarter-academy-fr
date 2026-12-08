@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l4-007",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une roue de couleurs",
+    "estimatedMinutes": 5,
+    "tags": [
+      "probabilité",
+      "équiprobabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une roue est partagée en $18$ parts égales : $9$ pour le bleu, $6$ pour le jaune, $3$ pour le rouge. On la fait tourner une fois."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité que la roue s’arrête sur le rouge ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/6",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les couleurs ne sont pas équiprobables : ce sont les parts égales qui le sont."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{18} = \\dfrac{1}{6}$.",
+        "incorrect": "Compte les parts égales, pas les couleurs, et rends la fraction irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues favorables : $3$ ; issues possibles : $18$",
+          "$p = \\dfrac{3}{18} = \\dfrac{1}{6}$"
+        ],
+        "result": "1/6"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité que la roue s’arrête sur le bleu ou sur le jaune ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5/6",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{15}{18} = \\dfrac{5}{6}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues favorables : $9 + 6 = 15$",
+          "$p = \\dfrac{15}{18} = \\dfrac{5}{6}$"
+        ],
+        "result": "5/6"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

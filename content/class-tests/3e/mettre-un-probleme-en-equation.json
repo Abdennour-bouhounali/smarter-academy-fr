@@ -1,0 +1,272 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Mettre un problème en équation » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (résoudre une équation du premier degré, traduire une phrase avec une lettre, développer), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse est RECALCULÉE par board/board.test.js de la leçon (solve : a·x + b = c·x + d, la solution cherchée par essais). Une réponse `number` est un entier positif : le pavé du tableau ne tape que des chiffres. Les nombres sont propres au test. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "mettre-un-probleme-en-equation",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "4e.m1.r13",
+      "kind": "number",
+      "text": "Quelle est la solution de l’équation $x + 27 = 61$\u202f?",
+      "answer": 34,
+      "check": {
+        "type": "solve",
+        "a": 1,
+        "b": 27,
+        "c": 0,
+        "d": 61
+      }
+    },
+    {
+      "id": "s2",
+      "item": "4e.m1.r13",
+      "kind": "number",
+      "text": "Quelle est la solution de l’équation $5x = 65$\u202f?",
+      "answer": 13,
+      "check": {
+        "type": "solve",
+        "a": 5,
+        "b": 0,
+        "c": 0,
+        "d": 65
+      }
+    },
+    {
+      "id": "s3",
+      "item": "4e.m1.r13",
+      "kind": "number",
+      "text": "Quelle est la solution de l’équation $4x - 9 = 27$\u202f?",
+      "answer": 9,
+      "check": {
+        "type": "solve",
+        "a": 4,
+        "b": -9,
+        "c": 0,
+        "d": 27
+      }
+    },
+    {
+      "id": "s4",
+      "item": "3e.m1.r11",
+      "kind": "choice",
+      "text": "Quelle est la forme développée de $5(x - 3)$\u202f?",
+      "options": ["$5x - 15$", "$5x - 3$", "$5x + 15$"],
+      "answer": 0,
+      "check": {
+        "type": "expand",
+        "k": 5,
+        "p": 1,
+        "q": -3
+      }
+    },
+    {
+      "id": "s5",
+      "item": "4e.m1.r12",
+      "kind": "choice",
+      "text": "On note $x$ un nombre. Comment écrit-on «\u00a0le double de $x$, diminué de 7\u00a0»\u202f?",
+      "options": ["$2x - 7$", "$2(x - 7)$", "$x^2 - 7$"],
+      "answer": 0,
+      "check": {
+        "type": "translate",
+        "x": 10,
+        "value": 13
+      }
+    },
+    {
+      "id": "s6",
+      "item": "4e.m1.r13",
+      "kind": "truefalse",
+      "text": "Le nombre 3 est une solution de l’équation $2x + 5 = 11$.",
+      "answer": true,
+      "check": {
+        "type": "verify",
+        "a": 2,
+        "b": 5,
+        "c": 0,
+        "d": 11,
+        "x": 3
+      }
+    },
+    {
+      "id": "s7",
+      "item": "3e.m1.r13",
+      "teaser": true,
+      "kind": "number",
+      "text": "Quelle est la solution de l’équation $6x - 4 = 2x + 24$\u202f?",
+      "answer": 7,
+      "check": {
+        "type": "solve",
+        "a": 6,
+        "b": -4,
+        "c": 2,
+        "d": 24
+      }
+    },
+    {
+      "id": "s8",
+      "item": "3e.m1.r13",
+      "teaser": true,
+      "kind": "number",
+      "text": "Deux amies ont ensemble 52\u00a0€. L’une a 10\u00a0€ de plus que l’autre. Combien d’euros a celle qui en a le moins\u202f?",
+      "answer": 21,
+      "check": {
+        "type": "solve",
+        "a": 2,
+        "b": 10,
+        "c": 0,
+        "d": 52
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r13",
+      "pairOf": "s7",
+      "kind": "number",
+      "text": "Quelle est la solution de l’équation $7x - 3 = 4x + 27$\u202f?",
+      "answer": 10,
+      "check": {
+        "type": "solve",
+        "a": 7,
+        "b": -3,
+        "c": 4,
+        "d": 27
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r13",
+      "pairOf": "s8",
+      "kind": "number",
+      "text": "Deux frères ont ensemble 74 billes. L’aîné en a 16 de plus que le cadet. Combien de billes a le cadet\u202f?",
+      "answer": 29,
+      "check": {
+        "type": "solve",
+        "a": 2,
+        "b": 16,
+        "c": 0,
+        "d": 74
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r13",
+      "kind": "number",
+      "text": "Quelle est la solution de l’équation $3(x + 4) = x + 30$\u202f?",
+      "answer": 9,
+      "check": {
+        "type": "solve",
+        "a": 3,
+        "b": 12,
+        "c": 1,
+        "d": 30,
+        "developed": "3(x + 4) = 3x + 12"
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r13",
+      "kind": "choice",
+      "text": "Pour résoudre $8x + 5 = 3x + 40$, on retire $3x$ aux deux membres. Quelle équation obtient-on\u202f?",
+      "options": ["$5x + 5 = 40$", "$11x + 5 = 40$", "$5x + 5 = 37$"],
+      "answer": 0,
+      "check": {
+        "type": "step",
+        "a": 8,
+        "b": 5,
+        "c": 3,
+        "d": 40
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r13",
+      "kind": "truefalse",
+      "text": "Le nombre 6 est une solution de l’équation $5x - 8 = 2x + 9$.",
+      "answer": false,
+      "check": {
+        "type": "verify",
+        "a": 5,
+        "b": -8,
+        "c": 2,
+        "d": 9,
+        "x": 6
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r13",
+      "kind": "number",
+      "text": "Au musée, 4 entrées et 9\u00a0€ d’audioguides coûtent autant que 7 entrées moins un bon de 15\u00a0€. Combien coûtent 2 entrées\u202f?",
+      "answer": 16,
+      "check": {
+        "type": "solve",
+        "a": 4,
+        "b": 9,
+        "c": 7,
+        "d": -15,
+        "times": 2
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "4e.m1.r12",
+      "kind": "choice",
+      "text": "On note $x$ un nombre. Comment écrit-on «\u00a0le triple de la somme de $x$ et de 2\u00a0»\u202f?",
+      "options": ["$3(x + 2)$", "$3x + 2$", "$x + 6$"],
+      "answer": 0,
+      "check": {
+        "type": "translate",
+        "x": 10,
+        "value": 36
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r13",
+      "kind": "number",
+      "text": "Quelle est la solution de l’équation $9x - 11 = 4x + 14$\u202f?",
+      "answer": 5,
+      "check": {
+        "type": "solve",
+        "a": 9,
+        "b": -11,
+        "c": 4,
+        "d": 14
+      }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m1.r13",
+      "kind": "truefalse",
+      "text": "Le nombre 4 est une solution de l’équation $3x + 7 = 5x - 1$.",
+      "answer": true,
+      "check": {
+        "type": "verify",
+        "a": 3,
+        "b": 7,
+        "c": 5,
+        "d": -1,
+        "x": 4
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r11",
+      "kind": "choice",
+      "text": "Quelle est la forme développée de $-2(x - 6)$\u202f?",
+      "options": ["$-2x + 12$", "$-2x - 12$", "$-2x - 6$"],
+      "answer": 0,
+      "check": {
+        "type": "expand",
+        "k": -2,
+        "p": 1,
+        "q": -6
+      }
+    }
+  ]
+}

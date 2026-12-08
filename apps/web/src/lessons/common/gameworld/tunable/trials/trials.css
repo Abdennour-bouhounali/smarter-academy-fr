@@ -1,0 +1,396 @@
+/* THE SCENE KIND `trials` (TrialsScene.jsx): the maths club's stand at the school fair, on the canvas of the kind
+   `meter` (it borrows that kind's shell classes: `.mt-root`, `.mt-canvas`, `.mt-table`, `.mt-bar`, `.mt-num`,
+   `.mt-ask`). The stand is pale; colour belongs to what he reads and sets: the coloured parts of the wheel, the
+   curve of the frequency, the bars of the counts, and — in violet — everything that is HIS. */
+.tr-root {
+  --tr-wall: #f5f3ee;
+  --tr-floor: #e9e4d9;
+  --tr-line: #d6cdbb;
+  --tr-his: #8a5cf0;
+  --tr-data: #2f9aa0;
+  --tr-ink: #16203d;
+  --tr-panel: #ffffff;
+  --tr-blank: #f6f2e8;
+  --tr-far: #e8695a;
+}
+.tw-app[data-theme='dark'] .tr-root {
+  --tr-wall: #1a1a1c;
+  --tr-floor: #222125;
+  --tr-line: #4a4650;
+  --tr-his: #b596ff;
+  --tr-data: #6fd0d6;
+  --tr-ink: #f1ede2;
+  --tr-panel: #27262b;
+  --tr-blank: #34323a;
+  --tr-far: #f08a7c;
+}
+/* the place is the whole screen: the wall above the scene, the floor under it */
+.tw-app[data-tw-bleed='trials'] {
+  --tw-wall: #f5f3ee;
+  --tw-floor: #e9e4d9;
+}
+.tw-app[data-tw-bleed='trials'][data-theme='dark'] {
+  --tw-wall: #1a1a1c;
+  --tw-floor: #222125;
+}
+.tr-wall {
+  fill: var(--tr-wall);
+}
+.tr-floor {
+  fill: var(--tr-floor);
+}
+.tr-skirting,
+.tr-string {
+  fill: none;
+  stroke: var(--tr-line);
+  stroke-width: 2;
+}
+.tr-flag {
+  opacity: 0.55;
+}
+.tr-flag--0 {
+  fill: #f3c9a6;
+}
+.tr-flag--1 {
+  fill: #bcd6f2;
+}
+.tr-flag--2 {
+  fill: #d9c8f2;
+}
+.tw-app[data-theme='dark'] .tr-flag {
+  opacity: 0.3;
+}
+.tr-post,
+.tr-foot {
+  fill: var(--tr-line);
+}
+.tr-leg {
+  fill: none;
+  stroke: var(--tr-line);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.tr-pennant {
+  fill: #f3c9a6;
+  stroke: var(--tr-line);
+  stroke-width: 1.5;
+}
+.tw-app[data-theme='dark'] .tr-pennant {
+  fill: #4a3a2c;
+}
+.tr-board {
+  fill: var(--tr-panel);
+  stroke: var(--tr-line);
+  stroke-width: 3;
+}
+/* —— the experiment —— */
+.tr-die,
+.tr-rim,
+.tr-hub {
+  fill: var(--tr-panel);
+  stroke: var(--tr-ink);
+  stroke-width: 2.5;
+}
+.tr-pip,
+.tr-pointer {
+  fill: var(--tr-ink);
+}
+.tr-pointer {
+  stroke: var(--tr-panel);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.tr-part {
+  stroke: var(--tr-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.tr-coin {
+  fill: #f4cd55;
+  stroke: var(--tr-ink);
+  stroke-width: 2.5;
+}
+.tr-coin__rim {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+}
+.tr-coin__text {
+  fill: #16203d;
+  font-size: 20px;
+  font-weight: 800;
+}
+.tr-fill--0 {
+  fill: #e8695a;
+}
+.tr-fill--1 {
+  fill: #5b98e6;
+}
+.tr-fill--2 {
+  fill: #62bd74;
+}
+.tr-fill--3 {
+  fill: #f4cd55;
+}
+.tr-fill--4 {
+  fill: #9a74f2;
+}
+.tr-fill--5 {
+  fill: #f29aba;
+}
+.tr-fill--blank {
+  fill: var(--tr-blank);
+}
+.tr-caption {
+  fill: var(--tr-ink);
+  opacity: 0.8;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.tr-digit {
+  fill: var(--tr-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+.tr-digit--small {
+  font-size: 13px;
+}
+/* —— the machine under the experiment —— */
+.tr-machine {
+  fill: var(--tr-panel);
+  stroke: var(--tr-line);
+  stroke-width: 3;
+}
+.tr-screen {
+  fill: color-mix(in srgb, var(--tr-data) 22%, var(--tr-panel));
+  stroke: var(--tr-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.tr-machine__big {
+  fill: var(--tr-ink);
+  font-size: 24px;
+  font-weight: 800;
+}
+.tr-machine__small {
+  fill: var(--tr-ink);
+  opacity: 0.8;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.tr-machine__hits {
+  fill: var(--tr-data);
+  font-size: 13.5px;
+  font-weight: 800;
+}
+/* —— the sheet —— */
+.tr-fx {
+  fill: var(--tr-blank);
+  stroke: var(--tr-line);
+  stroke-width: 2;
+}
+.tr-fx__text {
+  fill: var(--tr-ink);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+}
+.tr-block {
+  fill: #59c059;
+  stroke: #389438;
+  stroke-width: 2;
+}
+.tr-block__text {
+  fill: #0f2a12;
+  font-size: 15px;
+  font-weight: 800;
+}
+.tr-label {
+  fill: var(--tr-ink);
+  opacity: 0.75;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.tr-note {
+  fill: var(--tr-ink);
+  opacity: 0.6;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.tr-cell {
+  stroke: var(--tr-ink);
+  stroke-width: 1.5;
+}
+.tr-cell.is-lone {
+  stroke: var(--tr-far);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 3;
+}
+.tr-cell--his {
+  fill: color-mix(in srgb, var(--tr-his) 24%, var(--tr-panel));
+  stroke: var(--tr-his);
+  stroke-width: 2;
+}
+.tr-cell--his.is-off {
+  fill: var(--tr-panel);
+  stroke: var(--tr-far);
+  stroke-dasharray: 4 3;
+}
+.tr-cell--his.tr-fill--0 {
+  fill: #e8695a;
+}
+.tr-cell--his.tr-fill--1 {
+  fill: #5b98e6;
+}
+.tr-cell--his.tr-fill--2 {
+  fill: #62bd74;
+}
+.tr-cell--his.tr-fill--3 {
+  fill: #f4cd55;
+}
+.tr-cell--his.tr-fill--4 {
+  fill: #9a74f2;
+}
+.tr-cell--his.tr-fill--5 {
+  fill: #f29aba;
+}
+.tr-sheetcell {
+  fill: var(--tr-panel);
+  stroke: var(--tr-line);
+  stroke-width: 1.5;
+}
+.tr-sheetcell.tr-fill--0 {
+  fill: #e8695a;
+}
+.tr-sheetcell.tr-fill--1 {
+  fill: #5b98e6;
+}
+.tr-sheetcell.tr-fill--2 {
+  fill: #62bd74;
+}
+.tr-sheetcell.tr-fill--3 {
+  fill: #f4cd55;
+}
+.tr-sheetcell.tr-fill--4 {
+  fill: #9a74f2;
+}
+.tr-sheetcell.tr-fill--5 {
+  fill: #f29aba;
+}
+/* —— the charts —— */
+.tr-axis {
+  fill: none;
+  stroke: var(--tr-ink);
+  stroke-width: 2;
+}
+.tr-grid {
+  fill: none;
+  stroke: var(--tr-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.tr-guide {
+  fill: none;
+  stroke: var(--tr-his);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+.tr-tick {
+  fill: var(--tr-ink);
+  opacity: 0.8;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.tr-tick--strong {
+  opacity: 1;
+  font-weight: 800;
+  /* a count stays readable where his line or the band passes behind it */
+  paint-order: stroke;
+  stroke: var(--tr-panel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.tr-tick--his {
+  fill: var(--tr-his);
+  opacity: 1;
+  font-size: 13px;
+  font-weight: 800;
+}
+.tr-curve {
+  fill: none;
+  stroke: var(--tr-data);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tr-dot {
+  fill: var(--tr-data);
+  stroke: var(--tr-panel);
+  stroke-width: 2;
+}
+.tr-dot--his {
+  fill: var(--tr-panel);
+  stroke: var(--tr-his);
+  stroke-width: 3;
+}
+.tr-dot--his.is-set {
+  fill: color-mix(in srgb, var(--tr-his) 45%, var(--tr-panel));
+}
+.tr-his {
+  fill: none;
+  stroke: var(--tr-his);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+.tr-band {
+  fill: color-mix(in srgb, var(--tr-his) 16%, transparent);
+  stroke: none;
+}
+.tr-bar {
+  fill: color-mix(in srgb, var(--tr-data) 55%, var(--tr-panel));
+  stroke: var(--tr-ink);
+  stroke-width: 1.5;
+}
+.tr-bar.is-far {
+  fill: var(--tr-far);
+}
+.tr-bar--idle {
+  fill: var(--tr-blank);
+  stroke-dasharray: 4 3;
+}
+/* —— his word on the model —— */
+.tr-choice {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 10px;
+}
+.tr-choice.is-focus {
+  outline: 2px solid #f2b84b;
+}
+.tr-choice button {
+  padding: 4px 10px;
+  border: 2px solid var(--tr-line);
+  border-radius: 8px;
+  background: var(--tr-panel);
+  color: var(--tr-ink);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tr-choice button.is-on {
+  border-color: var(--tr-his);
+  background: color-mix(in srgb, var(--tr-his) 22%, var(--tr-panel));
+}
+/* a row holds a fraction: taller than the shared row */
+.tr-table .mt-table__row {
+  height: 34px;
+  font-size: 13px;
+}
+.tr-table .mt-table__row.is-off {
+  opacity: 0.7;
+}

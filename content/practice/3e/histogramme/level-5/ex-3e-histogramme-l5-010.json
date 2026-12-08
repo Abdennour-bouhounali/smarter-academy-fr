@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-histogramme-l5-010",
+  "lessonCode": "histogramme",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une barre cachée",
+    "estimatedMinutes": 8,
+    "tags": [
+      "histogramme",
+      "effectif total",
+      "fréquence"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Les masses des courges d’un potager sont représentées par un histogramme. Ses classes, en kg, et les hauteurs de ses barres : $\\begin{array}{|l|c|c|c|c|}\\hline \\text{Classe} & [0\\,;2[ & [2\\,;4[ & [4\\,;6[ & [6\\,;8[ \\\\ \\hline \\text{Effectif} & 1 & 3 & ? & 2 \\\\ \\hline \\end{array}$ Une hauteur est cachée. La série compte $10$ valeurs."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’effectif de la classe $[4\\,;6[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La somme des hauteurs de toutes les barres est l’effectif total."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les hauteurs connues, puis retire cette somme à l’effectif total."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 + 3 + 2 = 6$ et $10 - 6 = 4$.",
+        "incorrect": "La barre cachée complète les autres jusqu’à l’effectif total."
+      },
+      "solution": {
+        "lines": [
+          "$1 + 3 + 2 = 6$",
+          "$10 - 6 = 4$"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de valeurs sont d’au moins $2$ kg ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Au moins $2$ » : la valeur $2$ compte aussi."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les effectifs des classes à partir de celle qui commence à $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 + 4 + 2 = 9$ valeurs sont d’au moins $2$ kg.",
+        "incorrect": "La classe qui commence à $2$ fait partie du groupe."
+      },
+      "solution": {
+        "lines": [
+          "$3 + 4 + 2 = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la fréquence, en pourcentage, des valeurs d’au moins $2$ kg ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "90",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare l’effectif du groupe à l’effectif total."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $9 \\div 10$, puis écris le résultat en pourcentage."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{9}{10} = 0{,}9$, soit $90\\,\\%$.",
+        "incorrect": "L’effectif du groupe n’est pas sa fréquence : il faut le diviser par l’effectif total."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{9}{10} = 0{,}9$",
+          "fréquence : $90\\,\\%$"
+        ],
+        "result": "90\\,\\%"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

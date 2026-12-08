@@ -36,8 +36,9 @@ import { hasKnowledgeCards, loadKnowledgeCards, earlierLessons } from '../../fea
 import { parseRef } from '../../features/classSession/exerciseBank';
 import { teacherBankPath } from '../../features/practice/teacherBank';
 import LessonBoard, { EMPTY_MEMO } from '../../features/classSession/LessonBoard';
-import { reviewCards } from '../../features/classSession/lessonScripts';
+import { reviewCards, boardAskOf } from '../../features/classSession/lessonScripts';
 import { usePackPart } from '../../lessons/lessonPack';
+import { lessonPackFlags } from '../../lessons/registry';
 import { boardFit, ClassSessionSkeleton, ClassWorkSkeleton } from '../../features/classSession/TeacherSkeletons';
 import '../../features/classSession/classSession.css';
 
@@ -126,7 +127,7 @@ export default function ClassSessionPage() {
       lessonId={lessonId}
       script={script}
       rules={world?.rules ?? {}}
-      askWorld={world?.boardAsk}
+      askWorld={boardAskOf(world, lessonPackFlags(lessonId).world)}
     />
   );
 }

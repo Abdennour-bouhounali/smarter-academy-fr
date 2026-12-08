@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le chantier des dalles — Développer et factoriser</title>
+<style>:root { --bg:#0e1426; --panel:#182039; --panel2:#212b4b; --ink:#f4f6ff; --soft:#a9b6e0; --line:#2f3b66;
+        --sq:#3b6fd4; --strip:#19a38a; --unit:#f2b84b; --red:#e0524f; --hot:#f59e0b; --ok:#3ddc84; --board:#121a31; --bed:#2a3355; --blk:#7a5ad6; --water:#4aa8e8; }
+[data-theme="light"] { --bg:#eef2fb; --panel:#ffffff; --panel2:#e6ecfb; --ink:#16203d; --soft:#52608a; --line:#cdd6ee; --board:#f7f9ff; --bed:#dfe6f7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Tahoma, Arial, sans-serif; overflow: hidden; user-select: none; }
+.app { width: 1366px; height: 768px; margin: 0 auto; display: grid; grid-template-rows: 54px 1fr 62px; gap: 8px; padding: 8px 12px; }
+.top { display: flex; align-items: center; gap: 10px; }
+.top h1 { margin: 0; font-size: 1.08rem; white-space: nowrap; }
+.pips { display: flex; gap: 6px; flex: 1; }
+.pips i { width: 30px; height: 10px; border-radius: 6px; background: var(--line); }
+.pips i.on { background: var(--hot); } .pips i.done { background: var(--ok); }
+.hud { display: flex; gap: 6px; align-items: center; font-weight: 800; }
+.hud span { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 6px 10px; white-space: nowrap; }
+#hcombo { border-color: var(--hot); color: var(--hot); visibility: hidden; }
+.ghost { font: inherit; font-weight: 800; font-size: .85rem; padding: 8px 11px; border-radius: 10px; border: 2px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.mid { display: grid; grid-template-columns: 1fr 350px; gap: 10px; min-height: 0; }
+.board { background: var(--board); border: 2px solid var(--line); border-radius: 18px; position: relative; overflow: hidden; touch-action: none; }
+.board.shake { animation: bshake .3s ease; }
+@keyframes bshake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.board svg { width: 100%; height: 100%; display: block; }
+#html { position: absolute; inset: 0; pointer-events: none; }
+#html > * { pointer-events: auto; }
+.side { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-height: 0; }
+.zero { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border: 3px solid #19b6c9; border-radius: 18px; padding: 10px 12px; min-height: 124px; }
+.zero svg { flex: 0 0 76px; }
+.zero b { display: block; color: #19b6c9; font-size: .76rem; letter-spacing: .06em; }
+#say { font-size: .98rem; line-height: 1.36; font-weight: 600; }
+.zero.cheer svg { animation: hop .5s ease 3; } .zero.sad svg { animation: zshake .35s ease; }
+@keyframes hop { 50% { transform: translateY(-12px) rotate(8deg); } }
+@keyframes zshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.card { background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+.card h2 { margin: 0; font-size: 1.05rem; }
+.card p, .card li { margin: 0; line-height: 1.4; color: var(--soft); font-size: .92rem; }
+.card ul { margin: 0; padding-left: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: var(--panel2); border-radius: 99px; padding: 4px 10px; font-weight: 800; font-size: .84rem; }
+.keys { display: flex; flex-direction: column; gap: 5px; margin-top: auto; }
+.key { display: flex; gap: 8px; align-items: center; background: var(--panel2); border-radius: 10px; padding: 5px 9px; font-size: .8rem; font-weight: 700; opacity: .38; }
+.key.won { opacity: 1; outline: 2px solid var(--unit); }
+.bottom { display: grid; grid-template-columns: 210px 1fr 110px 200px; gap: 10px; align-items: center; }
+#line { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; white-space: pre-wrap; text-align: center; padding: 0 10px; }
+#line.flash { animation: lflash .4s ease; }
+@keyframes lflash { 30% { border-color: var(--hot); transform: scale(1.02); } }
+.nav { font: inherit; font-weight: 800; font-size: 1rem; height: 100%; border: 0; border-radius: 16px; cursor: pointer; background: var(--panel2); color: var(--ink); }
+.nav.next { background: var(--ok); color: #06261a; }
+.nav.demo { background: transparent; border: 2px dashed var(--line); color: var(--soft); font-size: .85rem; }
+.nav:disabled { opacity: .35; cursor: default; }
+.toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: #0e1426ee; color: #fff; border: 2px solid var(--hot); border-radius: 14px; padding: 8px 16px; font-weight: 800; pointer-events: none; opacity: 0; transition: opacity .2s; max-width: 90%; text-align: center; z-index: 5; }
+.toast.show { opacity: 1; }
+.over { position: absolute; inset: 0; background: #0b1020e0; display: none; align-items: center; justify-content: center; z-index: 6; }
+.over.show { display: flex; }
+.over > div { background: var(--panel); border: 3px solid var(--unit); border-radius: 22px; padding: 20px 28px; text-align: center; max-width: 620px; animation: rise .35s ease; }
+@keyframes rise { from { transform: translateY(30px) scale(.92); opacity: 0; } }
+.over .stars { font-size: 2.6rem; letter-spacing: 8px; color: var(--unit); }
+.over h3 { margin: 6px 0; font-size: 1.3rem; }
+.over .rule { background: linear-gradient(135deg, #f2b84b, #f59e0b); color: #2b1d00; border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 1.15rem; margin: 10px 0; white-space: pre-wrap; }
+.over p { margin: 6px 0; color: var(--soft); }
+.big { font: inherit; font-weight: 800; font-size: 1.1rem; border: 0; border-radius: 14px; padding: 12px 20px; margin: 6px; background: var(--sq); color: #fff; cursor: pointer; box-shadow: 0 4px 0 #24468c; }
+.big:active { transform: translateY(3px); box-shadow: 0 1px 0 #24468c; }
+.big.alt { background: var(--panel2); color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+.big.go { background: var(--unit); color: #2b1d00; box-shadow: 0 4px 0 #a9781f; }
+.big:disabled { opacity: .4; cursor: default; }
+.big.wrong { background: var(--red); box-shadow: 0 4px 0 #8f2a28; opacity: .55; }
+.big.right { background: var(--ok); color: #06261a; box-shadow: 0 4px 0 #1f8a52; }
+svg text { font-family: inherit; font-weight: 800; fill: var(--ink); pointer-events: none; }
+svg text.soft { fill: var(--soft); }
+.pc { cursor: grab; } .pc:active { cursor: grabbing; }
+.pc rect, .cell { transform-box: fill-box; transform-origin: center; }
+.hotslot { fill: none; stroke: var(--hot); stroke-width: 4; stroke-dasharray: 8 6; pointer-events: none; }
+.btn { cursor: pointer; } .btn:hover > rect, .btn:hover > circle { filter: brightness(1.3); }
+.cutline { stroke: var(--hot); stroke-width: 4; stroke-dasharray: 10 7; pointer-events: none; }
+.node { cursor: pointer; } .node:hover circle { stroke: var(--hot); }
+
+/* —— panels drawn in HTML over the board —— */
+.panel { position: absolute; background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.panel h3 { margin: 0; font-size: 1.15rem; }
+.panel p { margin: 0; color: var(--soft); line-height: 1.45; font-size: .98rem; }
+.panel.center { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 700px; text-align: center; align-items: center; }
+.panel.right { right: 16px; top: 16px; bottom: 16px; width: 400px; }
+.panel.full { inset: 14px; }
+.caption { position: absolute; left: 16px; right: 16px; bottom: 14px; background: var(--panel); border: 3px solid #19b6c9; border-radius: 18px; padding: 12px 16px; display: flex; gap: 14px; align-items: center; }
+.caption b { color: #19b6c9; font-size: .8rem; letter-spacing: .06em; display: block; }
+.caption span { font-size: 1.08rem; font-weight: 600; line-height: 1.4; flex: 1; }
+.qbig { font-size: 2.3rem; font-weight: 800; margin: 6px 0 12px; }
+.qsmall { font-size: 1.05rem; color: var(--soft); font-weight: 700; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.opts .big { font-size: 1.35rem; min-width: 150px; padding: 14px 22px; }
+.timer { width: 100%; height: 14px; background: var(--panel2); border-radius: 8px; overflow: hidden; }
+.timer i { display: block; height: 100%; background: var(--hot); width: 100%; }
+.score { font-size: 1.3rem; font-weight: 800; }
+table.ev { border-collapse: collapse; width: 100%; font-size: .95rem; }
+table.ev td, table.ev th { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; }
+table.ev th { color: var(--soft); font-weight: 700; font-size: .82rem; }
+.sentence { font-size: 1.05rem; font-weight: 700; line-height: 2.3; }
+.pick { display: inline-flex; gap: 4px; vertical-align: middle; flex-wrap: wrap; }
+.chip { font: inherit; font-weight: 800; font-size: .98rem; border: 2px solid var(--line); border-radius: 12px; padding: 5px 10px; background: var(--panel2); color: var(--ink); cursor: pointer; }
+.chip.on { background: var(--sq); border-color: var(--sq); color: #fff; }
+.seal { background: linear-gradient(135deg, #f2b84b, #f59e0b); color: #2b1d00; border-radius: 14px; padding: 10px 14px; font-weight: 800; white-space: pre-wrap; }
+.expr { font-size: 1.5rem; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: center; }
+input.num { width: 70px; font: inherit; font-weight: 800; font-size: 1.4rem; text-align: center; border: 3px solid var(--sq); border-radius: 12px; padding: 5px; background: var(--panel2); color: var(--ink); }
+input.num.bad { border-color: var(--red); } input.num.good { border-color: var(--ok); }
+.sheet { text-align: left; }
+.sheet .part { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.sheet .part.locked { opacity: .35; pointer-events: none; }
+.sheet .part.won .big { display: none; }
+.sheet .expr { justify-content: flex-start; font-size: 1.25rem; }
+.sheet .tag { font-size: .78rem; color: var(--hot); font-weight: 800; letter-spacing: .05em; }
+.helpt { color: var(--hot) !important; font-weight: 700; }
+.fiche { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; height: 100%; }
+.fiche section { background: var(--panel2); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+.fiche h4 { margin: 0; font-size: .82rem; color: var(--hot); letter-spacing: .06em; text-transform: uppercase; }
+.fiche .r { background: var(--panel); border-left: 5px solid var(--unit); border-radius: 10px; padding: 7px 10px; }
+.fiche .r b { font-size: 1.08rem; display: block; }
+.fiche .r small { color: var(--soft); font-size: .88rem; }
+.fiche p, .fiche li { margin: 0; font-size: .93rem; line-height: 1.4; color: var(--ink); }
+.fiche ul { margin: 0; padding-left: 18px; }
+.fiche .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+.mt { color: var(--soft); font-size: .92rem; line-height: 1.4; }
+.mt ul { margin: 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<div class="app" style="grid-template-rows:auto 1fr;gap:18px;padding:26px 40px">
+  <div style="text-align:center"><h1 style="margin:0;font-size:2.2rem">Le chantier des dalles</h1>
+    <p style="margin:6px 0 0;color:var(--soft);font-size:1.1rem">3e · Développer et factoriser · cinq leçons à jouer avec les mains</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start">
+    <a class="card" id="cl1" href="chantier-lecon-1.html" style="text-decoration:none;color:inherit;padding:20px 22px;gap:6px;">
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:58px;height:58px;border-radius:50%;background:var(--sq);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:#fff">1</div>
+      <div style="flex:1"><h2 style="font-size:1.25rem">L’opposé d’une expression</h2><p>et le moins devant une parenthèse</p></div></div>
+      <div class="chips" style="margin-top:6px"><span id="sl1">★ 0</span><span id="kl1">🗝 0</span><span id="gl1">💎 0</span><span id="dl1">à jouer</span></div></a>
+    <a class="card" id="cl2" href="chantier-lecon-2.html" style="text-decoration:none;color:inherit;padding:20px 22px;gap:6px;">
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:58px;height:58px;border-radius:50%;background:var(--sq);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:#fff">2</div>
+      <div style="flex:1"><h2 style="font-size:1.25rem">Développer un produit de deux sommes</h2><p>la double distributivité</p></div></div>
+      <div class="chips" style="margin-top:6px"><span id="sl2">★ 0</span><span id="kl2">🗝 0</span><span id="gl2">💎 0</span><span id="dl2">à jouer</span></div></a>
+    <a class="card" id="cl3" href="chantier-lecon-3.html" style="text-decoration:none;color:inherit;padding:20px 22px;gap:6px;">
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:58px;height:58px;border-radius:50%;background:var(--sq);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:#fff">3</div>
+      <div style="flex:1"><h2 style="font-size:1.25rem">Factoriser une différence de deux carrés</h2><p>et les carrés d’une somme, d’une différence</p></div></div>
+      <div class="chips" style="margin-top:6px"><span id="sl3">★ 0</span><span id="kl3">🗝 0</span><span id="gl3">💎 0</span><span id="dl3">à jouer</span></div></a>
+    <a class="card" id="cl4" href="chantier-lecon-4.html" style="text-decoration:none;color:inherit;padding:20px 22px;gap:6px;">
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:58px;height:58px;border-radius:50%;background:var(--sq);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:#fff">4</div>
+      <div style="flex:1"><h2 style="font-size:1.25rem">Prouver avec des lettres</h2><p>les programmes de calcul</p></div></div>
+      <div class="chips" style="margin-top:6px"><span id="sl4">★ 0</span><span id="kl4">🗝 0</span><span id="gl4">💎 0</span><span id="dl4">à jouer</span></div></a>
+    <a class="card" id="cl5" href="chantier-lecon-5.html" style="text-decoration:none;color:inherit;padding:20px 22px;gap:6px;">
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:58px;height:58px;border-radius:50%;background:var(--sq);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:#fff">5</div>
+      <div style="flex:1"><h2 style="font-size:1.25rem">Vers le brevet</h2><p>toute l’unité, vite : quatre écrans, deux exercices, un quiz, le coffre</p></div></div>
+      <div class="chips" style="margin-top:6px"><span id="sl5">★ 0</span><span id="kl5">🗝 0</span><span id="gl5">💎 0</span><span id="dl5">à jouer</span></div></a>
+  </div>
+</div>
+<script>
+// what this browser remembers of each lesson (kept by the lesson pages in localStorage)
+["l1","l2","l3","l4","l5"].forEach((id) => {
+  let s = {}; try { s = JSON.parse(localStorage.getItem('chantier:' + id) || '{}'); } catch { /* nothing kept */ }
+  const stars = Object.values(s.stars || {}), n = stars.reduce((t, v) => t + v, 0);
+  document.getElementById('s' + id).textContent = '★ ' + n;
+  document.getElementById('g' + id).textContent = '💎 ' + Object.keys(s.gems || {}).length;
+  document.getElementById('k' + id).textContent = stars.length ? stars.length + ' étape' + (stars.length > 1 ? 's' : '') + ' réussie' + (stars.length > 1 ? 's' : '') : 'pas commencée';
+  if (stars.length) document.getElementById('d' + id).textContent = 'en cours';
+});
+</script>
+</body>
+</html>

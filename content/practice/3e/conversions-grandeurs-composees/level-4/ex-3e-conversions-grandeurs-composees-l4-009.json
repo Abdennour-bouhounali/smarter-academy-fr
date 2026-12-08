@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l4-009",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Comparer deux vitesses",
+    "estimatedMinutes": 7,
+    "tags": [
+      "vitesse",
+      "conversion",
+      "comparaison"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un ballon file à $30$ m/s. Une moto roule à $100$ km/h."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Convertis la vitesse de $30$ m/s en km/h.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "108",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour comparer deux vitesses, il faut les dire dans la même unité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche la distance parcourue en une heure à $30$ m/s, puis écris-la en kilomètres."
+        }
+      ],
+      "feedback": {
+        "correct": "$30 \\times 3\\,600 = 108\\,000$ m en une heure, soit $108$ km : $108$ km/h.",
+        "incorrect": "En une heure, il y a $3\\,600$ secondes ; puis $1\\,000$ mètres font un kilomètre."
+      },
+      "solution": {
+        "lines": [
+          "$30$ m/s : $108\\,000$ m en $1$ h, soit $108$ km/h"
+        ],
+        "result": "$108$ km/h"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Qui est le plus rapide ? Écris $1$ pour « le ballon », $2$ pour « la moto ».",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare les deux vitesses en km/h."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare $108$ km/h et $100$ km/h."
+        }
+      ],
+      "feedback": {
+        "correct": "$108 > 100$ : le ballon est le plus rapide.",
+        "incorrect": "Ne compare pas des m/s avec des km/h : utilise ta conversion."
+      },
+      "solution": {
+        "lines": [
+          "$108$ km/h et $100$ km/h : le ballon est le plus rapide"
+        ],
+        "result": "1 (le ballon)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est l’écart entre les deux vitesses, en km/h ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un écart est une différence."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retranche la plus petite vitesse de la plus grande, en km/h."
+        }
+      ],
+      "feedback": {
+        "correct": "$108 - 100 = 8$ : l’écart est de $8$ km/h.",
+        "incorrect": "Les deux vitesses doivent être en km/h avant la soustraction."
+      },
+      "solution": {
+        "lines": [
+          "$108 - 100 = 8$ km/h"
+        ],
+        "result": "$8$ km/h"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

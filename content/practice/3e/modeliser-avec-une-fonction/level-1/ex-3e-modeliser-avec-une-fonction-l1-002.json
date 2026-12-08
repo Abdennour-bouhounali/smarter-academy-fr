@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l1-002",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un prix proportionnel",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "modéliser",
+      "proportionnalité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Des cerises coûtent $6$ € le kilo. On note $p(x)$ le prix, en euros, de $x$ kg : $p(x) = 6x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien paie-t-on, en euros, pour $4$ kg ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Rien n’est payé une seule fois : le prix est proportionnel."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $4$ par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p(4) = 6 \\times 4 = 24$.",
+        "incorrect": "Dans $ax$, le nombre $a$ multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$p(4) = 6 \\times 4 = 24$"
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On a payé $42$ €. Pour combien de kg ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $42$ : on résout $6x = 42$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $42$ par $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 42 \\div 6 = 7$.",
+        "incorrect": "Vérifie en recalculant le prix avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$6x = 42$",
+          "$x = 7$"
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

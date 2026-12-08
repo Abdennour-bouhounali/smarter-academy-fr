@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l1-001",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fraction d’une quantité",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fraction",
+      "quantité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Prendre une fraction d’une quantité, c’est multiplier cette quantité par la fraction."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule les $\\dfrac{3}{4}$ de 28 €.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Les … DE » : on multiplie la fraction par la quantité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Partage 28 en 4 parts égales, puis prends-en 3."
+        }
+      ],
+      "feedback": {
+        "correct": "$28 \\div 4 = 7$, puis $3 \\times 7 = 21$ €.",
+        "incorrect": "Divise par le dénominateur, puis multiplie par le numérateur."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{3}{4} \\times 28 = 3 \\times 7 = 21$."
+        ],
+        "result": "21"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule les $\\dfrac{2}{5}$ de 35 km.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Les … DE » : on multiplie la fraction par la quantité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Partage 35 en 5 parts égales, puis prends-en 2."
+        }
+      ],
+      "feedback": {
+        "correct": "$35 \\div 5 = 7$, puis $2 \\times 7 = 14$ km.",
+        "incorrect": "Divise par le dénominateur, puis multiplie par le numérateur."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{2}{5} \\times 35 = 2 \\times 7 = 14$."
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l3-005",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une pièce, puis une roue",
+    "estimatedMinutes": 4,
+    "tags": [
+      "tableau à double entrée",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On lance une pièce équilibrée, puis on fait tourner une roue partagée en $8$ parts égales numérotées de $1$ à $8$. Le tableau à double entrée a deux lignes, « pile » et « face », et $8$ colonnes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité d’obtenir pile, puis un multiple de $3$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/8",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Seule la ligne « pile » du tableau peut convenir."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Sur cette ligne, compte les colonnes qui conviennent, puis divise par le nombre de cases du tableau."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{2}{16} = \\dfrac{1}{8}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "sur la ligne « pile » : $3$, $6$",
+          "cases favorables : $2$ ; cases en tout : $2 \\times 8 = 16$",
+          "$p = \\dfrac{2}{16} = \\dfrac{1}{8}$"
+        ],
+        "result": "1/8"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité d’obtenir face, puis un nombre pair ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/4",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Seule la ligne « face » du tableau peut convenir."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Sur cette ligne, compte les colonnes qui conviennent, puis divise par le nombre de cases du tableau."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{4}{16} = \\dfrac{1}{4}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "sur la ligne « face » : $2$, $4$, $6$, $8$",
+          "cases favorables : $4$ ; cases en tout : $2 \\times 8 = 16$",
+          "$p = \\dfrac{4}{16} = \\dfrac{1}{4}$"
+        ],
+        "result": "1/4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

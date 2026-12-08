@@ -1,0 +1,2046 @@
+/* « L’atelier des machines » (MachineAtelier.jsx), inside the lab's kit (labKit.css, its --lk-* colours). The decor
+   is pale; colour belongs to what he handles — each KIND of module has its colour (--mx-c), the numbers glow in the
+   modules' windows, the exit is a gold ticket. A box that holds a formula styles ITSELF, never `… span` (KaTeX). */
+.mx-mod--times {
+  --mx-c: #3b6fd4;
+  --mx-t: #eaf0ff;
+}
+.mx-mod--plus {
+  --mx-c: #2fae6b;
+  --mx-t: #e7f7ee;
+}
+.mx-mod--minus {
+  --mx-c: #e0763a;
+  --mx-t: #fdeee4;
+}
+.mx-mod--div {
+  --mx-c: #19a3a8;
+  --mx-t: #e2f6f6;
+}
+.mx-mod--square {
+  --mx-c: #7b5bd6;
+  --mx-t: #f0ebff;
+}
+.mx-mod--neg {
+  --mx-c: #e0524f;
+  --mx-t: #fdeaea;
+}
+.mx-mod--num {
+  --mx-c: #c08a1e;
+  --mx-t: #fff1c9;
+}
+
+/* —— the formula line —— */
+.mx-formula {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.mx-formula em {
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.mx-formula.is-two {
+  font-size: 19px;
+  gap: 10px;
+}
+.mx-formula__sep {
+  width: 2px;
+  height: 30px;
+  margin: 0 8px;
+  background: var(--lk-line);
+}
+
+/* —— the stage —— */
+.mx-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mx-tray {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.mx-tray__cap {
+  width: 62px;
+  display: grid;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lk-soft);
+  line-height: 1.15;
+}
+.mx-tray__cap small {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.mx-chip {
+  flex: 1 1 74px;
+  min-width: 74px;
+  max-width: 104px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  gap: 0;
+  padding: 2px 0 1px;
+  border: 2px solid var(--mx-c);
+  border-radius: 11px;
+  background: var(--mx-t);
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--mx-c) 45%, white);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.mx-chip small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mx-c);
+  white-space: nowrap;
+}
+.mx-chip:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.mx-chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+/* —— a line of modules —— */
+.mx-linebox {
+  flex: none;
+}
+.mx-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 72px;
+  align-items: center;
+  padding: 6px;
+  border: 2px dashed transparent;
+  border-radius: 14px;
+  background: var(--lk-tint);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.mx-line.is-over {
+  border-color: var(--lk-x);
+  background: #eef3ff;
+}
+.mx-line.is-full {
+  border-color: var(--lk-red);
+}
+.mx-linebox__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin-bottom: 3px;
+}
+.mx-linebox__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 800;
+}
+.mx-linebox__extra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mx-linebox__extra small {
+  font-size: 12px;
+  color: var(--lk-soft);
+}
+.mx-mini-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--lk-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--lk-x2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mx-mini-btn:hover:not(:disabled) {
+  border-color: var(--lk-x);
+}
+.mx-mini-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.mx-line__name {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--lk-x);
+  font-style: normal;
+  font-size: 14px;
+}
+.mx-linebox--b .mx-line__name {
+  border-color: var(--lk-back);
+}
+.mx-entry,
+.mx-exit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  height: 64px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--lk-line);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.mx-entry small,
+.mx-exit small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.mx-entry b,
+.mx-exit b {
+  font-size: 17px;
+}
+.mx-entry.is-lit {
+  border-color: var(--lk-gold);
+  box-shadow: 0 0 0 3px #f2b84b55;
+}
+.mx-exit {
+  border-style: dashed;
+}
+.mx-exit.is-lit {
+  border-style: solid;
+  border-color: var(--lk-brass);
+  background: linear-gradient(#fff6dc, #ffe7a8);
+  animation: mx-pop 0.35s ease-out;
+}
+.mx-track {
+  position: relative;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 2px;
+}
+.mx-pipe {
+  position: relative;
+  flex: 1 1 10px;
+  min-width: 8px;
+  height: 6px;
+  border-radius: 3px;
+  background: #d5ddef;
+  transition: background 0.2s;
+}
+.mx-pipe.is-on {
+  background: var(--lk-teal);
+}
+.mx-pipe.is-flow::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lk-gold);
+  box-shadow: 0 0 8px var(--lk-gold);
+  animation: mx-flow 0.4s ease-in forwards;
+}
+.mx-empty {
+  flex: none;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+.mx-slot {
+  flex: none;
+  width: 44px;
+  height: 74px;
+  margin: 0 3px;
+  border: 2px dashed var(--lk-x);
+  border-radius: 12px;
+  background: #eef3ff;
+  animation: mx-grow 0.15s ease-out;
+}
+
+/* a module */
+.mx-mod {
+  flex: none;
+  width: 116px;
+  display: grid;
+  grid-template-rows: 22px 32px 26px;
+  border: 2px solid var(--mx-c);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--mx-c) 40%, white);
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+  animation: mx-grow 0.2s ease-out;
+}
+.mx-mod:focus-visible {
+  outline: 3px solid var(--lk-gold);
+  outline-offset: 2px;
+}
+.mx-mod__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3px;
+  background: var(--mx-t);
+}
+.mx-mod__bar button {
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--mx-c);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mx-mod__bar button:hover:not(:disabled) {
+  background: #fff;
+}
+.mx-mod__bar button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.mx-mod__bar .mx-mod__x {
+  color: var(--lk-soft);
+}
+.mx-mod__grip {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mx-c);
+  opacity: 0.6;
+}
+.mx-mod__face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.mx-mod__face button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid var(--mx-c);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--mx-c);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.mx-mod__op {
+  min-width: 44px;
+  text-align: center;
+  font-size: 17px;
+  color: var(--lk-ink);
+}
+.mx-mod__word {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--mx-c);
+}
+.mx-mod__out {
+  display: grid;
+  place-items: center;
+  margin: 0 5px 4px;
+  border-radius: 7px;
+  background: #d9e0ef;
+  color: var(--lk-soft);
+  font-size: 15px;
+}
+.mx-mod__out.is-lit {
+  background: #16203d;
+  color: #ffd774;
+  animation: mx-pop 0.3s ease-out;
+}
+.mx-dot {
+  font-weight: 800;
+  opacity: 0.6;
+}
+.is-mystery .mx-mod button {
+  visibility: hidden;
+}
+
+/* the curtain of the mystery machine */
+.mx-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(#0000 70%, #0003),
+    repeating-linear-gradient(90deg, #c9403d 0 14px, #b03532 14px 18px, #d9524f 18px 30px);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: inset 0 -6px 0 #f2b84b;
+  transition: transform 0.7s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.mx-curtain.is-up {
+  transform: translateY(-96%);
+}
+
+/* the presets of machine g */
+.mx-preset .lk-chips {
+  gap: 4px;
+}
+.mx-preset .lk-chip {
+  padding: 1px 10px;
+  font-size: 12px;
+}
+
+/* —— feeding the machine —— */
+.mx-feed {
+  flex: none;
+  display: grid;
+  grid-template-columns: 84px auto minmax(0, 1fr) 128px;
+  grid-template-rows: auto 32px;
+  align-items: center;
+  gap: 6px 10px;
+}
+.mx-feed .mx-art {
+  grid-row: 1 / 3;
+}
+.mx-feed .mx-tokens {
+  grid-column: 2 / 4;
+  grid-row: 2;
+}
+.mx-feed__go {
+  grid-column: 4;
+  grid-row: 1 / 3;
+  display: grid;
+  gap: 6px;
+}
+.mx-art {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+}
+.mx-art__svg {
+  width: 84px;
+  height: 64px;
+  animation: mx-bump 0.45s ease-out;
+}
+.mx-art__tag {
+  max-width: 84px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mx-feed__slide {
+  min-width: 0;
+}
+.mx-tokens {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.mx-tokens__cap {
+  margin-right: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+  white-space: nowrap;
+}
+.mx-token {
+  min-width: 36px;
+  height: 30px;
+  padding: 0 8px;
+  border: 2px solid var(--lk-gold);
+  border-radius: 999px;
+  background: #fff3d1;
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.12s;
+}
+.mx-token:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.mx-token:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.mx-feed .lk-go {
+  min-width: 0;
+  width: 100%;
+  padding: 0 8px;
+  white-space: nowrap;
+  height: 42px;
+  font-size: 15px;
+}
+.mx-feed .lk-go--quiet {
+  height: 34px;
+  font-size: 13px;
+}
+.mx-stage.is-two .mx-art__svg {
+  height: 48px;
+}
+
+/* —— the three views —— */
+.mx-views {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mx-views__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mx-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  border: 1px solid var(--lk-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mx-soft {
+  margin: 0;
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.mx-table {
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 14px;
+}
+.mx-table th {
+  width: 78px;
+  padding: 2px 6px;
+  text-align: left;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.mx-table th small {
+  display: block;
+  max-width: 78px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lk-soft);
+}
+.mx-table td {
+  min-width: 38px;
+  padding: 5px 3px;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--lk-tint);
+  transition: background 0.15s;
+}
+.mx-table tr.is-a td {
+  color: var(--lk-x2);
+  background: #eef3ff;
+  animation: mx-pop 0.3s ease-out;
+}
+.mx-table tr.is-b td {
+  color: #a8501f;
+  background: #fdf0e6;
+  animation: mx-pop 0.3s ease-out;
+}
+.mx-table td.is-last {
+  box-shadow: inset 0 0 0 2px var(--lk-x);
+}
+.mx-table td.is-hot,
+.mx-table tr td.is-hot {
+  background: #fff1c4;
+}
+.mx-table td.is-meet {
+  box-shadow: inset 0 0 0 2px var(--lk-ok);
+  background: #e3f7eb;
+}
+.mx-table__legend {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--lk-ok);
+  font-weight: 700;
+}
+.mx-graph {
+  position: absolute;
+  inset: 4px;
+}
+.mx-graph svg {
+  display: block;
+}
+.mx-grid {
+  stroke: #e7ecf6;
+}
+.mx-axis {
+  stroke: #9aa6c4;
+  stroke-width: 1.5;
+}
+.mx-tick {
+  font-size: 12px;
+  fill: var(--lk-soft);
+}
+.mx-pt {
+  stroke: #fff;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: r 0.15s;
+}
+.mx-pt.is-a {
+  fill: var(--lk-x);
+}
+.mx-pt.is-b {
+  fill: var(--lk-back);
+}
+.mx-pt.is-new {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mx-drop 0.45s ease-out;
+}
+.mx-guide line {
+  stroke: var(--lk-gold);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.mx-graph__tag {
+  position: absolute;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #fff;
+  border: 2px solid var(--lk-x);
+  font-size: 14px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.mx-graph__tag.is-b {
+  border-color: var(--lk-back);
+}
+.mx-graph__ax {
+  position: absolute;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #ffffffd9;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+  pointer-events: none;
+}
+.mx-graph__ax--y {
+  top: 0;
+  left: 50px;
+}
+.mx-graph__ax--x {
+  right: 14px;
+  bottom: 26px;
+}
+.mx-graph__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 13px;
+  color: var(--lk-soft);
+  pointer-events: none;
+}
+.mx-words {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.mx-words p {
+  margin: 0;
+}
+.mx-words__calc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  font-size: 17px;
+}
+.mx-words__chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  max-width: 100%;
+  font-size: 15px;
+  color: var(--lk-soft);
+}
+.mx-words__real {
+  justify-self: start;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: #fff4d6;
+  font-weight: 700;
+}
+.mx-words__b {
+  color: #a8501f;
+}
+.mx-words__old {
+  font-size: 13px;
+  color: var(--lk-soft);
+  border-radius: 6px;
+  padding: 0 4px;
+}
+.mx-words__oldsay {
+  margin-left: 8px;
+  color: #8d6a22;
+}
+.mx-words__old.is-hot {
+  background: #fff1c4;
+}
+
+/* —— the side panel —— */
+.mx-modes {
+  padding: 3px;
+}
+.mx-modes .lk-chip {
+  padding: 5px 11px;
+  font-size: 13px;
+}
+.mx-ticket {
+  background: #fffdf5;
+  border-style: dashed;
+  border-color: #e9d39a;
+}
+.mx-ticket__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px dotted #e9d39a;
+  font-size: 14px;
+}
+.mx-ticket__row span {
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.mx-ticket__row b {
+  font-size: 15px;
+}
+.mx-ticket__total {
+  margin: 6px 0 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #fff1c4;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.mx-program p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.mx-program .mx-program__b {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #a8501f;
+}
+.mx-same p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.mx-same__strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+}
+.mx-same__in {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 2px solid var(--lk-gold);
+  background: #fff3d1;
+  font-size: 15px;
+}
+.mx-same__arrow {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--lk-teal);
+}
+.mx-same__box {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--lk-x);
+  color: #fff;
+  font-weight: 800;
+  font-style: italic;
+}
+.mx-same__stack {
+  position: relative;
+  width: 64px;
+  height: 36px;
+}
+.mx-same__ticket {
+  position: absolute;
+  left: calc(var(--i) * 4px);
+  top: calc(var(--i) * -3px + 8px);
+  min-width: 44px;
+  padding: 2px 6px;
+  text-align: center;
+  border-radius: 6px;
+  border: 2px solid var(--lk-brass);
+  background: linear-gradient(#fff6dc, #ffe7a8);
+  font-size: 14px;
+  animation: mx-pop 0.3s ease-out;
+}
+.mx-tools {
+  display: grid;
+  gap: 6px;
+}
+.mx-tools .lk-go {
+  width: 100%;
+}
+
+/* the module or the number he drags: it follows the pointer the whole way, above everything */
+.mx-ghost {
+  position: fixed;
+  z-index: 10000;
+  transform: translate(-50%, -60%) rotate(-3deg);
+  padding: 6px 12px;
+  border: 2px solid var(--mx-c);
+  border-radius: 12px;
+  background: var(--mx-t);
+  color: #16203d;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px #16203d40;
+  pointer-events: none;
+}
+
+@keyframes mx-pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes mx-grow {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes mx-flow {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 14px);
+  }
+}
+@keyframes mx-bump {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px) scale(1.06);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes mx-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx-ghost {
+    transform: translate(-50%, -60%);
+  }
+}
+
+/* two machines: the lines get lower so that the three views keep their room */
+.mx-stage.is-two .mx-mod {
+  grid-template-rows: 18px 26px 20px;
+}
+.mx-stage.is-two .mx-mod__bar button {
+  height: 16px;
+}
+.mx-stage.is-two .mx-track {
+  min-height: 70px;
+}
+.mx-stage.is-two .mx-line {
+  padding: 4px 6px;
+}
+.mx-stage.is-two .mx-entry,
+.mx-stage.is-two .mx-exit {
+  height: 52px;
+}
+.mx-stage.is-two .mx-linebox__head {
+  min-height: 22px;
+  margin-bottom: 2px;
+}
+.mx-stage.is-two {
+  gap: 6px;
+}
+.mx-stage.is-two .mx-table {
+  border-spacing: 2px;
+}
+.mx-stage.is-two .mx-table td {
+  padding: 2px 3px;
+}
+/* three rows (x, f(x), g(x)): the unit sits beside its name, so a row is one line high */
+.mx-stage.is-two .mx-table th {
+  width: auto;
+  padding: 0 6px 0 2px;
+}
+.mx-stage.is-two .mx-table th small {
+  display: inline-block;
+  max-width: 72px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.mx-stage.is-two .mx-view {
+  padding: 6px 8px;
+  gap: 3px;
+}
+.mx-stage.is-two .mx-table__legend {
+  margin: 0;
+  line-height: 1.2;
+}
+.mx-view {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mx-mini {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-top: 1px dashed var(--lk-line);
+}
+
+/* ═════════ THE MISSION MODE (MachineMission.jsx; owner, 2026-12-03: « use A and Some from C ») ═════════
+   The same atelier, opened by a stop of a lesson: Zéro's band on top, the formula line, the machine, the deck, the
+   views earned. Every rule below lives under .mx-mission / .is-mission: the lab's atelier is untouched. The decor stays
+   pale; colour belongs to what he handles. Nothing red says « wrong »: what he laid stays beside what came out. */
+.mx-mission {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #16203d;
+}
+.mx-mission > .lk-root {
+  flex: 1;
+  min-height: 0;
+  gap: 8px;
+}
+.mx-mission .lk-formula {
+  min-height: 52px;
+  font-size: 25px;
+}
+.mx-mission .lk-body--wide {
+  grid-template-columns: minmax(0, 1fr) 250px;
+}
+
+/* —— Zéro's band —— */
+.mx-band {
+  flex: none;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 70px;
+  padding: 5px 14px 5px 10px;
+  background: #fff;
+  border: 3px solid #19a3a8;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px #19a3a81f;
+}
+.mx-zero {
+  width: 46px;
+  height: 62px;
+  transform-origin: 50% 90%;
+}
+.mx-zero__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mx-blink 4.2s infinite;
+}
+.mx-zero.is-happy {
+  animation: mx-hop 0.6s ease-out;
+}
+.mx-band__text {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+  animation: mx-say 0.35s ease-out;
+}
+.mx-band__who {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #19a3a8;
+}
+.mx-band__say {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.mx-band__say em,
+.mx-deck__named em {
+  font-style: normal;
+  color: #2a54a8;
+  background: #eef3ff;
+  border-radius: 6px;
+  padding: 0 4px;
+}
+.mx-band__hint {
+  font-size: 13px;
+  color: #52608a;
+}
+.mx-moments {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mx-moment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px 0 6px;
+  border-radius: 999px;
+  background: #eef3ff;
+  color: #52608a;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.3s;
+}
+.mx-moment i {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  font-style: normal;
+  font-size: 13px;
+}
+.mx-moment.is-on {
+  background: #3b6fd4;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px #3b6fd44d;
+}
+.mx-moment.is-on i {
+  color: #3b6fd4;
+}
+.mx-moment.is-done {
+  background: #e3f7eb;
+  color: #1f7a4a;
+}
+.mx-moment.is-done i {
+  background: #2fae6b;
+  color: #fff;
+}
+
+/* —— the stage of a mission —— */
+.mx-stage.is-mission {
+  gap: 8px;
+}
+.is-mission .mx-linebox.has-beside .mx-line {
+  grid-template-columns: 58px minmax(0, 1fr) 76px 112px;
+  column-gap: 0;
+}
+.is-mission .mx-linebox__extra small {
+  font-size: 13px;
+  font-weight: 700;
+  color: #52608a;
+}
+.is-mission .mx-linebox__title {
+  font-size: 14px;
+}
+.mx-linebox.is-locked .mx-mod {
+  cursor: default;
+}
+.mx-linebox.is-locked .mx-mod button {
+  visibility: hidden;
+}
+.mx-mod.is-leaving {
+  animation: mx-leave 1s cubic-bezier(0.5, 0, 0.6, 1) both;
+  animation-delay: calc(var(--j) * 0.2s);
+}
+
+/* beside the exit: HIS ticket (a slot he lays it on), the kiosk's at the seal, the ticket wanted */
+.mx-his {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  height: 64px;
+  margin-left: 10px;
+  border: 2px dashed #f2b84b;
+  border-radius: 14px;
+  background: #fffaf0;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.mx-his small {
+  font-size: 12px;
+  font-weight: 800;
+  color: #8d6a22;
+}
+.mx-his b {
+  font-size: 17px;
+}
+.mx-his.is-over {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 4px #f2b84b66;
+}
+.mx-his.is-laid {
+  border-style: solid;
+  border-color: #c08a1e;
+  background: linear-gradient(#fff6dc, #ffe7a8);
+  animation: mx-rise 0.3s ease-out;
+}
+.mx-his.is-after {
+  border-color: #3b6fd4;
+  box-shadow: 0 0 0 3px #3b6fd433;
+}
+.mx-his.is-kiosk {
+  border-color: #8d6a22;
+  cursor: default;
+}
+.mx-his.is-want {
+  border-style: solid;
+  border-color: #c08a1e;
+  background: linear-gradient(#fff6dc, #ffe7a8);
+  cursor: default;
+}
+.mx-his.is-empty {
+  visibility: hidden;
+}
+
+/* —— the deck: what he lays, and the button that acts, beside it —— */
+.mx-deck {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 6px 12px;
+  border: 1px solid #dbe2f3;
+  border-radius: 14px;
+  background: #f6f8fd;
+}
+.mx-deck .lk-go {
+  flex: none;
+  min-width: 150px;
+  height: 46px;
+  margin-left: 6px;
+  font-size: 16px;
+}
+.mx-deck__cap {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #52608a;
+}
+.mx-deck__soft {
+  flex: 1;
+  font-size: 14px;
+  color: #52608a;
+}
+.mx-deck__line {
+  flex: 1;
+  margin: 0;
+  font-size: 21px;
+  animation: mx-say 0.4s ease-out;
+}
+.mx-deck__named {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.mx-deck__feed {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.mx-piece {
+  flex: none;
+  min-width: 86px;
+  height: 46px;
+  padding: 0 14px;
+  border: 2px solid #c08a1e;
+  border-radius: 10px;
+  background: linear-gradient(#fff6dc, #ffe7a8);
+  color: #16203d;
+  font: inherit;
+  font-size: 18px;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 3px 0 #e9c870;
+  animation: mx-deal 0.4s ease-out both;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    opacity 0.2s;
+}
+.mx-piece:nth-of-type(2) {
+  animation-delay: 0.06s;
+}
+.mx-piece:nth-of-type(3) {
+  animation-delay: 0.12s;
+}
+.mx-piece:nth-of-type(4) {
+  animation-delay: 0.18s;
+}
+.mx-piece:nth-of-type(5) {
+  animation-delay: 0.24s;
+}
+.mx-piece:hover:not(.is-gone) {
+  transform: translateY(-3px) rotate(-1deg);
+}
+.mx-piece.is-on {
+  box-shadow:
+    0 0 0 3px #3b6fd4,
+    0 6px 14px #3b6fd440;
+  transform: translateY(-3px);
+}
+.mx-piece.is-gone {
+  opacity: 0.32;
+}
+.mx-piece--token {
+  min-width: 58px;
+  border-radius: 999px;
+  border-color: #f2b84b;
+  background: #fff3d1;
+  box-shadow: 0 3px 0 #f2d48a;
+}
+.mx-piece--expr {
+  min-width: 118px;
+  border-color: #3b6fd4;
+  background: #eaf0ff;
+  box-shadow: 0 3px 0 #b9cbf3;
+}
+.mx-piece--word {
+  border-color: #7b5bd6;
+  background: #f0ebff;
+  box-shadow: 0 3px 0 #cdbff2;
+  font-size: 16px;
+  font-weight: 800;
+  color: #4b3596;
+}
+.mx-pair {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+}
+.mx-pair > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #fff;
+  animation: mx-rise 0.3s ease-out;
+}
+.mx-pair small {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #52608a;
+}
+.mx-pair__his {
+  border: 2px solid #3b6fd4;
+}
+.mx-pair__kiosk {
+  border: 2px solid #8d6a22;
+  background: linear-gradient(#fff6dc, #ffe7a8) !important;
+}
+.mx-key {
+  flex: none;
+  font-size: 34px;
+  filter: drop-shadow(0 0 10px #f2b84b);
+  animation: mx-key 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+/* —— the views earned: the table on its own row (its natural size), then the real-life scene and the views —— */
+.mx-mviews {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mx-mviews > .mx-view--table {
+  flex: none;
+  gap: 4px;
+  padding: 6px 8px;
+}
+.mx-mviews > .mx-view--table .lk-cap {
+  margin: 0;
+}
+.mx-mrow {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.mx-mviews.is-2 .mx-mrow {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.mx-mviews.is-3 .mx-mrow {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(0, 1fr);
+}
+.mx-mrow > * {
+  min-width: 0;
+  min-height: 0;
+}
+.mx-view--graph {
+  position: relative;
+  min-height: 130px;
+}
+.is-mission .mx-table {
+  align-self: flex-start;
+  table-layout: fixed;
+  font-size: 16px;
+}
+.is-mission .mx-table tr td {
+  width: var(--cw, 60px);
+  min-width: 0;
+  max-width: var(--cw, 60px);
+  padding: 4px 2px;
+  animation: mx-col-in 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.is-mission .mx-table tr + tr td {
+  animation-delay: 0.12s;
+}
+.is-mission .mx-table__empty {
+  padding: 4px 0;
+}
+
+/* a view EARNED at this stop arrives — it is never just there (review of 2026-12-03) */
+.mx-mission .is-earned {
+  position: relative;
+  animation: mx-earn 0.9s cubic-bezier(0.2, 1.2, 0.4, 1) 0.9s both;
+}
+.mx-mission .is-earned::after {
+  content: 'Nouveau';
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #19a3a8;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  animation: mx-badge 4.5s ease 1.6s both;
+  pointer-events: none;
+}
+
+/* « Dans la vraie vie », drawn (missionScenes.jsx) */
+/* stop 1: the picture takes the left ~60 % of its panel, the caption the right; stops 2–3: compact, still coloured */
+.mx-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(170px, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  padding: 6px;
+  border: 1px solid var(--lk-line);
+  border-radius: 12px;
+  background: linear-gradient(#fbfcff, #f3f6fd);
+  overflow: hidden;
+}
+.mx-mviews.is-3 .mx-scene,
+.mx-mviews.is-2 .mx-scene {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.mx-scene__art {
+  position: relative;
+  min-height: 70px;
+}
+.mx-scene__art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mx-scene__art svg text {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+.mx-scene__icon {
+  font-size: 64px;
+}
+.mx-scene__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.mx-scene__card .lk-cap {
+  margin: 0;
+}
+.mx-scene__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+.mx-scene__line {
+  margin: 0;
+  font-size: 14px;
+  color: var(--lk-soft);
+}
+.mx-scene__order {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  font-size: 18px;
+  animation: mx-say 0.35s ease-out;
+}
+.mx-scene__arrow {
+  color: var(--lk-soft);
+  font-weight: 800;
+}
+.mx-scene__out {
+  min-width: 52px;
+  padding: 2px 10px;
+  border: 2px dashed #f2b84b;
+  border-radius: 9px;
+  background: #fffaf0;
+  text-align: center;
+}
+.mx-scene__out.is-out {
+  border-style: solid;
+  border-color: #c08a1e;
+  background: linear-gradient(#fff6dc, #ffe7a8);
+  /* the ticket comes last, once the scene has added it up */
+  animation: mx-rise 0.4s ease-out var(--d, 0s) both;
+}
+.mx-scene__want {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #8d6a22;
+}
+/* compact (stops 2–3): the caption is ONE line under the picture, so the picture keeps the panel's full width */
+.mx-scene.is-compact .mx-scene__card {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mx-scene.is-compact .mx-scene__card .lk-cap,
+.mx-scene.is-compact .mx-scene__line,
+.mx-scene.is-compact .mx-scene__want {
+  display: none;
+}
+.mx-scene.is-compact .mx-scene__title {
+  font-size: 15px;
+}
+.mx-scene.is-compact .mx-scene__order {
+  margin: 0;
+  font-size: 16px;
+}
+.mx-scene.is-compact .mx-scene__out {
+  padding: 0 8px;
+}
+.mx-mviews.is-3 .mx-scene__title {
+  font-size: 15px;
+}
+.mx-mviews.is-3 .mx-scene__order {
+  margin: 0;
+  font-size: 16px;
+}
+.mx-sc-item {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mx-sc-pop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  animation-delay: calc(min(var(--i), 20) * 70ms);
+}
+/* after the run: each thing lights up in its turn as its price tag adds up, then the fee joins, then the ticket */
+.mx-scene.is-after .mx-sc-item {
+  animation: mx-sc-lit 0.5s ease-out var(--d, 0s) both;
+}
+.mx-sc-tag {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mx-sc-tag 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) var(--d, 0s) both;
+}
+/* the running total of a compact scene: each step shows, then gives way to the next; the last one stays */
+.mx-sc-tag.is-run {
+  animation: mx-sc-count var(--s, 0.4s) linear var(--d, 0s) both;
+}
+.mx-sc-fee.is-leaving {
+  animation: mx-sc-leave 1.1s cubic-bezier(0.5, 0, 0.7, 1) var(--d, 0s) both;
+}
+.is-mission .mx-table td.is-zone {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px #f2b84b;
+  animation: mx-breathe 1.6s ease-in-out infinite;
+}
+.is-mission .mx-table td.is-zone.is-over {
+  background: #ffe7a8;
+}
+.is-mission .mx-table td.has-word {
+  padding-bottom: 2px;
+}
+.mx-cellword {
+  display: block;
+  margin-top: 2px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 2px solid #7b5bd6;
+  background: #fff;
+  color: #4b3596;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+  white-space: nowrap;
+  /* never scaled: a word must never render under 12 px, even mid-animation */
+  animation: mx-say 0.3s ease-out;
+}
+/* a column that carries a word is wide enough for « un antécédent » at 12 px: no clipping, no overlap */
+.is-mission .mx-table tr td.has-word,
+.is-mission .mx-table tr td.is-zone {
+  width: 122px;
+  max-width: 122px;
+}
+.is-mission .mx-table td.is-zone,
+.is-mission .mx-table td.has-word {
+  overflow: hidden;
+}
+.mx-level line {
+  stroke: #c08a1e;
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+
+/* the kiosk's screen: his writing, the kiosk's, the screens he wrote before (C) */
+.mx-screen {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #dbe2f3;
+  border-radius: 12px;
+  background: #fbfcff;
+  overflow: hidden;
+}
+.mx-screen .lk-cap {
+  margin: 0;
+}
+.mx-screen__line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 21px;
+}
+.mx-screen__line small {
+  width: 74px;
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #52608a;
+}
+.mx-screen__line.is-kiosk.is-on {
+  background: #16203d;
+  color: #ffd774;
+  animation: mx-rise 0.35s ease-out;
+}
+.mx-screen__line.is-kiosk.is-on small {
+  color: #9fb3e6;
+}
+.mx-gap {
+  min-width: 58px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 8px;
+  border: 2px dashed #f2b84b;
+  border-radius: 9px;
+  background: #fffaf0;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+.mx-gap.is-wide {
+  min-width: 132px;
+}
+.mx-gap.is-full {
+  border-style: solid;
+  border-color: #c08a1e;
+  background: #fff3d1;
+  animation: mx-rise 0.25s ease-out;
+}
+.mx-gap.is-over {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px #f2b84b66;
+}
+/* the screens already met: small screens of the kiosk, the newest first to arrive */
+.mx-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mx-lcd {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: #16203d;
+  box-shadow:
+    inset 0 0 0 2px #2b3a66,
+    0 2px 0 #c9d3ea;
+  color: #ffd774;
+  font-size: 16px;
+  animation: mx-deal 0.4s ease-out both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+.mx-screen.is-memory .mx-notes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* the side: real life, what he sees, the mission's orders */
+.mx-real__name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+.mx-real__line {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #52608a;
+}
+.mx-real__say {
+  margin: 8px 0 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #fff4d6;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+/* the side: the mission's road on ONE line (never an orphan on a second), then what he saw */
+.mx-mission .lk-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.mx-plan {
+  flex: none;
+}
+.mx-dots {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
+  gap: 4px;
+  margin: 4px 0 8px;
+}
+.mx-dots::before,
+.mx-dots::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background: #dbe2f3;
+}
+.mx-dots::after {
+  background: #2fae6b;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--at, 0));
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.mx-dot-o {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 34px;
+  aspect-ratio: 1;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #dbe2f3;
+  background: #f6f8fd;
+  font-style: normal;
+  font-size: 15px;
+  opacity: 0.7;
+  transition:
+    opacity 0.3s,
+    border-color 0.3s,
+    transform 0.3s;
+}
+.mx-seen {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.mx-seen__list {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mx-seen__fact {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #fff4d6;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  animation: mx-fact 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.mx-seen__fact:last-child {
+  box-shadow: inset 0 0 0 2px #f2b84b;
+}
+.mx-seen__icon {
+  font-size: 20px;
+  text-align: center;
+}
+.mx-dot-o.is-done {
+  opacity: 1;
+  border-color: #2fae6b;
+  background: #e3f7eb;
+}
+.mx-dot-o.is-on {
+  opacity: 1;
+  border-color: #3b6fd4;
+  transform: scale(1.12);
+  animation: mx-breathe 1.6s ease-in-out infinite;
+}
+.mx-ghost.mx-mod--word {
+  --mx-c: #7b5bd6;
+  --mx-t: #f0ebff;
+}
+
+@keyframes mx-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.15);
+  }
+}
+@keyframes mx-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-9px) rotate(-4deg);
+  }
+}
+@keyframes mx-say {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mx-deal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(4deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mx-leave {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(-12px) rotate(-5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-90px, -110px) rotate(-14deg) scale(0.8);
+    opacity: 0;
+  }
+}
+@keyframes mx-key {
+  0% {
+    transform: scale(0.2) rotate(-60deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.25) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes mx-breathe {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 2px #f2b84b;
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 2px #f2b84b,
+      0 0 0 4px #f2b84b40;
+  }
+}
+/* text in a mission is never scaled under its size: a pop is a rise (opacity and translate) */
+@keyframes mx-rise {
+  from {
+    opacity: 0.3;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mx-col-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mx-earn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    box-shadow: 0 0 0 0 #19a3a800;
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 6px #19a3a855;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 0 0 0 #19a3a800;
+  }
+}
+@keyframes mx-badge {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  10%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mx-sc-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mx-sc-lit {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mx-sc-tag {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mx-sc-count {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  20%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mx-sc-leave {
+  0% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  100% {
+    transform: translateX(220px);
+    opacity: 0;
+  }
+}
+@keyframes mx-fact {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx-zero__eye,
+  .mx-dot-o.is-on,
+  .is-mission .mx-table td,
+  .is-mission .mx-table td.is-zone,
+  .mx-sc-item,
+  .mx-scene.is-after .mx-sc-item,
+  .mx-sc-tag,
+  .mx-sc-fee.is-leaving,
+  .mx-scene__out.is-out,
+  .mx-mission .is-earned,
+  .mx-seen__fact {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* the running total shows only its last step */
+  .mx-sc-tag.is-run {
+    display: none;
+  }
+}

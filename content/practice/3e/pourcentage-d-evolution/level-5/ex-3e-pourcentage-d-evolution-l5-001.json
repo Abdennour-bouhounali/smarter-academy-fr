@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l5-001",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une évolution, une fonction linéaire",
+    "estimatedMinutes": 6,
+    "tags": [
+      "pourcentage d’évolution",
+      "fonction linéaire",
+      "coefficient multiplicateur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une évolution en pourcentage est modélisée par la fonction linéaire $f(x) = 1{,}15x$, où $x$ est la valeur de départ."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient de la fonction est le coefficient multiplicateur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare $1{,}15$ à 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$1{,}15 - 1 = 0{,}15$ : une augmentation de $15\\,\\%$.",
+        "incorrect": "Le pourcentage est l’écart du coefficient avec 1."
+      },
+      "solution": {
+        "lines": [
+          "$1{,}15 - 1 = 0{,}15$",
+          "$+15\\,\\%$"
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(240)$.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "276",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est la valeur d’arrivée quand la valeur de départ est $240$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $240$ par $1{,}15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(240) = 1{,}15 \\times 240 = 276$.",
+        "incorrect": "L’image se calcule par une multiplication."
+      },
+      "solution": {
+        "lines": [
+          "$f(240) = 1{,}15 \\times 240 = 276$"
+        ],
+        "result": "276"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle valeur de départ donne $345$ à l’arrivée ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "300",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $1{,}15x = 345$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $345$ par $1{,}15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 345 \\div 1{,}15 = 300$.",
+        "incorrect": "Pour revenir à la valeur de départ, on divise par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$1{,}15x = 345$",
+          "$x = 345 \\div 1{,}15 = 300$"
+        ],
+        "result": "300"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

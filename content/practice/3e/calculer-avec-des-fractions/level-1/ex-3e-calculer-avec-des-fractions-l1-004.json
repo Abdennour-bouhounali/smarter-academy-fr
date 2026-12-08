@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l1-004",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Ce qui reste",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fraction",
+      "reste"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On a vendu les $\\dfrac{2}{9}$ d’un stock de 54 cahiers."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle fraction du stock reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7/9",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le stock entier vaut $\\dfrac{9}{9}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 2 parts aux 9 parts du tout."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{2}{9} = \\dfrac{7}{9}$.",
+        "incorrect": "Le reste est le tout moins la part vendue."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{9}{9} - \\dfrac{2}{9} = \\dfrac{7}{9}$."
+        ],
+        "result": "7/9"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de cahiers reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "42",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Prends la fraction restante du stock."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les $\\dfrac{7}{9}$ de 54."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{7}{9} \\times 54 = 42$ cahiers.",
+        "incorrect": "Multiplie le stock par la fraction qui reste."
+      },
+      "solution": {
+        "lines": [
+          "$54 \\div 9 = 6$, puis $7 \\times 6 = 42$."
+        ],
+        "result": "42"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l5-007",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un carré et un produit",
+    "estimatedMinutes": 9,
+    "tags": [
+      "développer",
+      "réduire",
+      "identités"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On considère $E = (x + 5)^2 − (x + 5)(x − 5)$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Développe et réduis $E$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "10x+50",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le premier terme est le carré d’une somme, le second une somme multipliée par une différence."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$(x + 5)(x − 5) = x^2 − 25$ : le − devant lui change chaque signe."
+        }
+      ],
+      "feedback": {
+        "correct": "$E = 10x + 50$.",
+        "incorrect": "Développe chaque partie à part, puis retire la seconde en changeant ses signes."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 5)^2 = x^2 + 10x + 25$.",
+          "$(x + 5)(x − 5) = x^2 − 25$.",
+          "$E = x^2 + 10x + 25 − x^2 + 25 = 10x + 50$."
+        ],
+        "result": "10x + 50"
+      },
+      "timeSeconds": 260
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $E$ pour $x = 4$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "90",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme réduite de $E$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par 4 dans $10x + 50$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 4$, $E = 90$.",
+        "incorrect": "Multiplie d’abord, ajoute ensuite."
+      },
+      "solution": {
+        "lines": [
+          "$10 \\times 4 + 50 = 40 + 50 = 90$."
+        ],
+        "result": "90"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

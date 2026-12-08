@@ -3,8 +3,9 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { lessonPackFlags, lessonsWithPack, loadLessonPack, getBuiltLessons } from './registry';
 import { hasPackPart, loadPackPart } from './lessonPack';
+import { isFlatWorld } from './common/gameworld/worldKinds';
 
-const FLAGS = ['phone', 'world', 'knowledge', 'coach', 'board', 'revision'];
+const FLAGS = ['phone', 'world', 'knowledge', 'coach', 'board', 'revision', 'training'];
 const WITH_PACK = getBuiltLessons()
   .map((l) => l.id)
   .filter((id) => Object.keys(lessonPackFlags(id)).length > 0);
@@ -32,8 +33,19 @@ describe('the pack of a lesson — the ONE place where it says what it gives the
         // a unit's last lesson is not a lesson of keys: its island asks missions and a bank, no ladder and no trainer
         // a lesson BEING BUILT says which doors of the kit it has not got yet (`notYet`): until that list is empty it owes
         // only its story and its forges — every part it does not name there is owed in full
-        const parts =
-          flags.world === 'mission-isle'
+        // a FLAT world (`slab-yard`, worldKinds.js) has no ladder, trainer or sittings: its content is its yard
+        // … unless its pack says `training`: it then carries the kit's training space too (a ladder, sittings, a journey)
+        // … and in « Le monde réglable » (`tunable-world`) the content is a ROAD of places (`tunable/rules.js ›
+        // checkRoad`): its frame reads no yard, no rules and no keysFromModules, so a lesson there owes its road instead
+        const parts = isFlatWorld(flags.world)
+          ? [
+              ...(flags.world === 'tunable-world' ? ['road'] : ['yard', 'rules', 'keysFromModules']),
+              'keys',
+              'evidence',
+              'text',
+              ...(flags.training ? ['ladder', 'practiceMap', 'sittings', 'journey'] : []),
+            ]
+          : flags.world === 'mission-isle'
             ? ['keys', 'missions', 'bank', 'recap', 'sittings', 'journey', 'evidence', 'text']
             : lesson.notYet?.length
               ? ['keys', 'rules', 'story', 'forges']
@@ -65,7 +77,8 @@ describe('the pack of a lesson — the ONE place where it says what it gives the
     const SRC = fileURLToPath(new URL('..', import.meta.url));
     const SHARED = ['lessons/common', 'features', 'components', 'services', 'utils', 'hooks', 'contexts'];
     // an instrument of « Mon labo » is tagged with the lesson that introduces it: shared CODE that belongs to a lesson
-    const ALLOWED = ['lessons/common/lessonlab/registry.js'];
+    // (`registry.js`, and the workbench's own list of tools, `workbench/tools.js`, 2026-12-01)
+    const ALLOWED = ['lessons/common/lessonlab/registry.js', 'lessons/common/lessonlab/workbench/tools.js'];
     const files = [];
     const walk = (dir) => {
       for (const name of readdirSync(dir)) {
@@ -82,12 +95,16 @@ describe('the pack of a lesson — the ONE place where it says what it gives the
       }
     }
     expect(files.length).toBeGreaterThan(500);
+    // an id made of ONE ordinary word (`histogramme`, 2026-12-05) is also a word of the French sentences and comments of
+    // the statistics tools: it names the lesson only when it is written as an id — a string of its own or a path segment
+    const names = (text, id) =>
+      id.includes('-') ? text.includes(id) : new RegExp(`(['"\`/])${id}(['"\`/])`).test(text);
     const named = [];
     for (const file of files) {
       const rel = file.slice(SRC.length);
       if (ALLOWED.includes(rel)) continue;
       const text = readFileSync(file, 'utf8');
-      for (const id of WITH_PACK) if (text.includes(id)) named.push(`${rel} names ${id}`);
+      for (const id of WITH_PACK) if (names(text, id)) named.push(`${rel} names ${id}`);
     }
     expect(named).toEqual([]);
   });

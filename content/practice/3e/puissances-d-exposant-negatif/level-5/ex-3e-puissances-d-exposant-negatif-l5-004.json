@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l5-004",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Moitié après moitié",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "puissance de 2"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un médicament s’élimine : toutes les heures, la quantité présente dans le sang est divisée par $2$. On en a pris 36 mg."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Après 2 heures, la quantité est multipliée par $2^{k}$. Que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque heure, on divise par $2$ : un cran de moins."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "2 divisions par $2$ en partant de $1$."
+        }
+      ],
+      "feedback": {
+        "correct": "La quantité est multipliée par $2^{-2}$.",
+        "incorrect": "Diviser plusieurs fois par $2$ s’écrit avec un exposant négatif."
+      },
+      "solution": {
+        "lines": [
+          "2 divisions par $2$ : $\\dfrac{1}{2 \\times 2} = 2^{-2}$."
+        ],
+        "result": "−2"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle fraction de la quantité de départ reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/4",
+      "answerFormat": "Une fraction irréductible, écrite a/b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$2^{-2}$ est l’inverse de $2^{2}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2^{2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il reste $\\dfrac{1}{4}$ de la quantité de départ.",
+        "incorrect": "Ce n’est pas un nombre négatif : c’est une fraction de numérateur $1$."
+      },
+      "solution": {
+        "lines": [
+          "$2^{-2} = \\dfrac{1}{2^{2}} = \\dfrac{1}{4}$."
+        ],
+        "result": "1/4"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de milligrammes reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin, en mg",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On prend $\\dfrac{1}{4}$ de 36 mg."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $36 \\div 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Il reste 9 mg.",
+        "incorrect": "Divise la quantité de départ par le dénominateur trouvé."
+      },
+      "solution": {
+        "lines": [
+          "$36 \\div 4 = 9$.",
+          "Il reste 9 mg."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

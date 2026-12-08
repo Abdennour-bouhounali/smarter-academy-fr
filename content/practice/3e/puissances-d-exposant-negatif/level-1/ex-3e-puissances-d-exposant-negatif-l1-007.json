@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l1-007",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Simplifier par paires",
+    "estimatedMinutes": 3,
+    "tags": [
+      "quotient",
+      "facteurs"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère le quotient $\\dfrac{5 \\times 5 \\times 5 \\times 5 \\times 5}{5 \\times 5}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Après simplification, combien de facteurs $5$ reste-t-il au numérateur ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un facteur du haut se simplifie avec un facteur du bas."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Il y a 5 facteurs en haut et 2 en bas : compte ceux qui n’ont pas de partenaire."
+        }
+      ],
+      "feedback": {
+        "correct": "2 paires se simplifient : il reste 3 facteurs.",
+        "incorrect": "Barre les facteurs deux par deux, un en haut et un en bas, puis compte ce qui reste."
+      },
+      "solution": {
+        "lines": [
+          "2 paires : chacune vaut $1$.",
+          "Il reste 3 facteurs $5$ en haut."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne la valeur de ce quotient.",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "125",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce qui reste est au numérateur : c’est un nombre entier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 \\times 5 \\times 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le quotient vaut $125$.",
+        "incorrect": "Multiplie les facteurs qui restent en haut."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{5 \\times 5 \\times 5 \\times 5 \\times 5}{5 \\times 5} = 5 \\times 5 \\times 5$.",
+          "$= 125$."
+        ],
+        "result": "125"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

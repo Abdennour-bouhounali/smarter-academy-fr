@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l1-007",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux étapes, deux ordres",
+    "estimatedMinutes": 4,
+    "tags": [
+      "programme de calcul",
+      "parenthèses"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui ajouter 2 ; multiplier le résultat par 9. Programme B : choisir un nombre ; le multiplier par 9 ; ajouter 2 au résultat."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le programme A, quel résultat obtient-on en choisissant 4 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Suis les étapes dans l’ordre, une par une."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord $4 + 2$, puis multiplie ce résultat."
+        }
+      ],
+      "feedback": {
+        "correct": "$(4 + 2) \\times 9 = 54$.",
+        "incorrect": "Reprends les étapes dans l’ordre : l’addition d’abord, la multiplication ensuite."
+      },
+      "solution": {
+        "lines": [
+          "$4 + 2 = 6$.",
+          "$6 \\times 9 = 54$."
+        ],
+        "result": "54"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On choisit $x$. Écris le résultat du programme A, développé et réduit.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "9x+18",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’addition se fait d’abord : c’est tout son résultat qui est multiplié, il faut des parenthèses."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $9(x + 2)$, puis distribue 9 sur chaque terme."
+        }
+      ],
+      "feedback": {
+        "correct": "$9(x + 2) = 9x + 18$.",
+        "incorrect": "Le multiplicateur agit sur tout le résultat précédent : place des parenthèses, puis développe."
+      },
+      "solution": {
+        "lines": [
+          "Les étapes : $x$, puis $x + 2$, puis $9(x + 2)$.",
+          "$9(x + 2) = 9 \\times x + 9 \\times 2 = 9x + 18$."
+        ],
+        "result": "9x + 18"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Écris le résultat du programme B, réduit.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "9x+2",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ici la multiplication se fait d’abord : seul le nombre de départ est multiplié."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $9 \\times x$, puis ajoute 2."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne $9x + 2$ : les mêmes opérations dans un autre ordre, une autre expression.",
+        "incorrect": "Dans le programme B, l’addition vient en dernier : elle n’est pas multipliée."
+      },
+      "solution": {
+        "lines": [
+          "Les étapes : $x$, puis $9x$, puis $9x + 2$."
+        ],
+        "result": "9x + 2"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

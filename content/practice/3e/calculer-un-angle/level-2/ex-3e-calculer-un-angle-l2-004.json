@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-calculer-un-angle-l2-004",
+  "lessonCode": "calculer-un-angle",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un angle à partir de deux longueurs",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "angle",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $DEF$ est rectangle en $E$, avec $EF = 4$ cm et $DF = 9$ cm. On cherche la mesure de l’angle $\\widehat{EDF}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel quotient permet de calculer cet angle ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Donne un rôle, pour l’angle cherché, à chacune des deux longueurs connues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[EF]$ est le côté opposé ; $[DF]$ est l’hypoténuse. Un seul des trois quotients compare ces deux côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "On connaît le côté opposé et l’hypoténuse : ce sont les deux côtés du sinus.",
+        "incorrect": "Un quotient qui contient un côté de longueur inconnue ne donne pas l’angle."
+      },
+      "solution": {
+        "lines": [
+          "$[EF]$ : le côté opposé",
+          "$[DF]$ : l’hypoténuse",
+          "le quotient : le sinus"
+        ],
+        "result": "2 (le sinus)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la mesure de l’angle $\\widehat{EDF}$, arrondie au degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "26",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour cet angle, $[EF]$ est le côté opposé et $[DF]$ est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux longueurs, puis remonte à l’angle avec la touche arcsin."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin \\widehat{EDF} = \\dfrac{4}{9}$, donc $\\widehat{EDF} = \\arcsin\\left(\\dfrac{4}{9}\\right) \\approx 26^\\circ$.",
+        "incorrect": "Vérifie les deux côtés du quotient, puis la touche : celle qui part d’un quotient. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin \\widehat{EDF} = \\dfrac{4}{9}$",
+          "$\\widehat{EDF} = \\arcsin\\left(\\dfrac{4}{9}\\right) \\approx 26^\\circ$"
+        ],
+        "result": "$26^\\circ$"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

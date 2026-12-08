@@ -1,0 +1,136 @@
+/*
+ * « La chambre forte » — the look of the flat world `vault` (unit 4 « Résoudre des équations »): the SAME engine and
+ * layout as the slab yard (`slabYard/slabYard.css`), dressed as a bank's strong room. Every rule is scoped under
+ * `.sy-root` — the skin's own under `[data-skin='vault']`, the locks' classes (`vl-…`) for any board that mounts a lock
+ * (the yard, one round in a box, the lab). Warm brass and paper-cream on the platform's light look; steel-blue is x.
+ */
+.sy-root[data-skin='vault'] {
+  --vwall1: #f6ead0;
+  --vwall2: #e9d7ae;
+  --vbox: #e3d2a6;
+  --vboxEdge: #c9b27c;
+  --vbrass: #c9973a;
+  --vbrassD: #8f6a22;
+  --vglow: #ffe9a8;
+  --vdoor1: #dfe5ee;
+  --vdoor2: #9aa7ba;
+  --ground: #b9a27a;
+  --groundEdge: #8f7a55;
+  --road: #8f6a22;
+  --post: #8f6a22;
+  --sq: #3f6fc4;
+  --strip: #c9973a;
+  --unit: #f2b84b;
+  --hot: #e0803a;
+  --board: #fffaf0;
+  --bed: #efe4c8;
+}
+.sy-root[data-skin='vault'][data-theme='dark'] {
+  --vwall1: #1b2036;
+  --vwall2: #2a2c44;
+  --vbox: #2f3350;
+  --vboxEdge: #454a70;
+  --vbrass: #b8862f;
+  --vbrassD: #6f5218;
+  --vglow: #ffd774;
+  --vdoor1: #6d7890;
+  --vdoor2: #3a4258;
+  --ground: #2b2a3d;
+  --groundEdge: #4b4866;
+  --road: #b8862f;
+  --post: #b8862f;
+  --board: #151a2e;
+  --bed: #262b45;
+}
+
+/* what moves by itself on a lock: the beam and the pans of the balance */
+.sy-root .vl-move {
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* the question of a lock, above it — one typeset sentence */
+.sy-root .vl-say {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+  max-width: 92%;
+  padding: 10px 22px;
+  border-radius: 16px;
+  background: #fffaf0;
+  border: 3px solid #c9973a;
+  color: #2b2110;
+  font-size: 21px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 #8f6a22;
+}
+.sy-root .vl-say.ok {
+  border-color: #2fbf71;
+  box-shadow: 0 4px 0 #13824a;
+}
+.sy-root[data-theme='dark'] .vl-say {
+  background: #1f2540;
+  color: #fdf5df;
+}
+
+/* a calculation done one operation at a time */
+.sy-root .vl-prio {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.sy-root .vl-hist {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 22px;
+  color: var(--soft);
+}
+.sy-root .vl-expr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 34px;
+  border-radius: 22px;
+  background: #fffaf0;
+  border: 5px solid #c9973a;
+  box-shadow: 0 6px 0 #8f6a22;
+  color: #2b2110;
+  font-size: 34px;
+  white-space: nowrap;
+}
+.sy-root .vl-op {
+  min-width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 0;
+  background: #3f6fc4;
+  color: #fff;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #274b8f;
+}
+.sy-root .vl-op .katex {
+  color: #fff;
+}
+.sy-root .vl-op:hover {
+  filter: brightness(1.15);
+}
+.sy-root .vl-op:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #274b8f;
+}
+.sy-root .vl-note {
+  margin: 0;
+  min-height: 24px;
+  font-weight: 700;
+  color: var(--soft);
+}

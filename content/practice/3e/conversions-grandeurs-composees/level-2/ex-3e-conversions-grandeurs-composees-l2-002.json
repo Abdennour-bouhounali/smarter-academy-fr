@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l2-002",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des m³/h aux L/min",
+    "estimatedMinutes": 4,
+    "tags": [
+      "débit",
+      "conversion",
+      "m³/h",
+      "L/min"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une pompe de jardin a un débit de $3$ m³/h."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de litres s’écoulent en une heure ?",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un débit en m³/h donne les mètres cubes écoulés en une heure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un mètre cube contient $1\\,000$ litres : convertis $3$ m³ en litres."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\times 1\\,000 = 3\\,000$ : $3\\,000$ L en une heure.",
+        "incorrect": "Le litre est plus petit que le mètre cube : il en faut $1\\,000$ fois plus."
+      },
+      "solution": {
+        "lines": [
+          "$3$ m³ $= 3\\,000$ L en $1$ h"
+        ],
+        "result": "$3\\,000$ L"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Convertis ce débit en L/min.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "50",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Des litres par minute : il faut le volume en litres et la durée en minutes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une heure dure $60$ minutes : partage en $60$ le nombre de litres trouvé."
+        }
+      ],
+      "feedback": {
+        "correct": "$3\\,000 \\div 60 = 50$ : $50$ litres à chaque minute.",
+        "incorrect": "En une minute, il s’écoule moins qu’en une heure : on divise par $60$."
+      },
+      "solution": {
+        "lines": [
+          "$3\\,000$ L en $60$ min : $3\\,000 \\div 60 = 50$ L/min"
+        ],
+        "result": "$50$ L/min"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

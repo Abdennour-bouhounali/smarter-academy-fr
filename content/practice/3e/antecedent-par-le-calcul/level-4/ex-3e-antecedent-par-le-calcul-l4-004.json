@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l4-004",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Combien de séances ?",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction affine",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Au club de théâtre, l’inscription coûte $15$ € et chaque séance $5$ €. Pour $x$ séances, on paie $f(x) = 5x + 15$ euros. Sami a payé $60$ €."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien Sami a-t-il payé pour les séances seules, sans l’inscription ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "45",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $60$ par $f$ : on résout $5x + 15 = 60$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ce prix fixe est ajouté en dernier : enlève-le du total."
+        }
+      ],
+      "feedback": {
+        "correct": "$60 - 15 = 45$ : $5x = 45$.",
+        "incorrect": "Enlève le prix fixe du total."
+      },
+      "solution": {
+        "lines": [
+          "$5x + 15 = 60$",
+          "$5x = 45$"
+        ],
+        "result": "45"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de séances ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il reste à défaire la multiplication par $5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $45$ par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 45 \\div 5 = 9$ séances.",
+        "incorrect": "Vérifie en calculant $f$ de ta réponse : il doit redonner le total payé."
+      },
+      "solution": {
+        "lines": [
+          "$x = 45 \\div 5 = 9$",
+          "Vérification : $f(9) = 5 \\times 9 + 15 = 60$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

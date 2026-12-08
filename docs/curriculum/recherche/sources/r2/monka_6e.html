@@ -1,0 +1,1661 @@
+<?xml version="1.0" encoding="utf-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr-fr" lang="fr-fr" >
+<head>
+	<meta name="designer" content="Juergen Koller - http://www.lernvid.com" />
+<meta name="licence" content="Creative Commons 3.0" />
+<link href="/templates/allrounder-j1.6/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+
+<!--- ADD CSS Files -->
+
+
+
+	<link href="/templates/allrounder-j1.6/css/template.css" rel="stylesheet" type="text/css" media="all" />
+	<link href="/templates/allrounder-j1.6/css/joomla.css" rel="stylesheet" type="text/css" media="all" />
+	<link href="/templates/allrounder-j1.6/css/colors.css" rel="stylesheet" type="text/css" media="all" />
+	<link href="/templates/allrounder-j1.6/css/lvdropdown.css" rel="stylesheet" type="text/css" media="all" />
+	<link href="/templates/allrounder-j1.6/css/typo.css" rel="stylesheet" type="text/css" media="all" />
+	<link href="/templates/allrounder-j1.6/css/modules.css" rel="stylesheet" type="text/css" media="all" />
+	
+<!--- Older Browser CSS -->
+<!--[if IE 7]>
+	<link href="/templates/allrounder-j1.6/css/ie7.css" rel="stylesheet" type="text/css" media="all" />
+<![endif]-->
+<!--[if lt IE 7]>
+	<link href="/templates/allrounder-j1.6/css/ie5x6x.css" rel="stylesheet" type="text/css" media="all" />
+<![endif]-->
+
+
+<!--- ADD JavaScript Files -->
+
+	<script type="text/javascript" src="/templates/allrounder-j1.6/js/jquery-1.7.2.min.js"></script>
+	<script type="text/javascript">
+		var jq = jQuery.noConflict();
+	</script>
+	<script type="text/javascript" src="/templates/allrounder-j1.6/js/lv-dropdown.js"></script>
+	<script type="text/javascript" src="/templates/allrounder-j1.6/js/jq.easy-tooltip.min.js"></script>
+	<script type="text/javascript" src="/templates/allrounder-j1.6/js/jq.easy-caption.min.js"></script>
+	<script type="text/javascript" src="/templates/allrounder-j1.6/js/jq.corner.packed.js"></script>
+	<script type="text/javascript" src="/templates/allrounder-j1.6/js/reflection.js"></script>
+	<script type="text/javascript" src="/templates/allrounder-j1.6/js/effects.js"></script>
+
+
+<!-- Layout parameters -->
+	<style type="text/css">
+
+	/* Template layout parameters */
+	
+
+	#wrapper {
+		margin-top:5px;
+	}
+	#foot_container {
+		margin-bottom:10px;
+	}
+	#topmenu ul.menu, #topmenu ul.menu li a, #topmenu ul.menu li span.separator {
+		background-image: url('/templates/allrounder-j1.6/images/dropdown-smooth.png');
+	}
+	#topmenu ul.menu li.parent a, #topmenu ul.menu li.parent span.separator {
+		background-image: url('/templates/allrounder-j1.6/images/menu-parent-smooth.png');
+	}
+	#topmenu ul.menu li.parent a:hover, #topmenu ul.menu li.parent span.separator:hover, 
+	#topmenu ul.menu li#current.parent a, #topmenu ul.menu li#current.parent span.separator {
+		background-image: url('/templates/allrounder-j1.6/images/menu-parent-hover-smooth.png');
+	}
+			
+</style>
+<!-- Define fonts -->
+	<style type="text/css">
+
+	/* Template fonts */
+	
+	body {
+		font-size:14px;
+
+					font-family:Arial, Helvetica, Sans-Serif;
+						line-height:1.3em;
+	}
+
+</style>
+<!-- ADD own template colors -->
+	<style type="text/css">
+
+	/* Template colors */
+
+	body {
+		background-color: #EDD1D7;
+		color: #555555;
+	}
+	span#copy a {
+		color: #555555;
+	}
+	a, a:link, a:visited, a:active, a:focus {
+		color: #BF1F0D;
+	}
+
+	#wrapper, #foot_container {
+		background-color: #EFEFEF;
+		border: 1px solid #FFFFFF;
+	}
+
+	
+	#header {
+		background-color: #749C60;
+		border-top:1px solid #749C60;
+		border-left:1px solid #749C60;	
+		border-right:1px solid #749C60;	
+	}
+	.heckl, .heckr {  
+		border-top: 10px solid #374A2E;
+	}
+
+	#footer {
+		background-color: #48613C;
+		border:1px solid #48613C;
+		border-bottom:2px solid #48613C;
+	}
+	.feckl, .feckr {  
+		border-bottom: 10px solid #314229;
+	}
+	#footer a#gotop {
+		color: #DDDDDD;
+	}
+	#footermodule1234, #footermodule1234 a, #footermodule1234 ul.menu, #footermodule5, #footermodule5 a {
+		color: #DDDDDD;
+	}
+	#subfoot {
+		background-color: #48613C;
+		border-top:1px solid #FFFFFF;
+		border-bottom:1px solid #314229;
+	}
+	.copytext {
+		color: #48613C;
+	}
+
+	#maincontent {
+		background-color: #F9F9F9;
+		border: 3px double #E9E9E9;
+	}
+	
+	.item-page, .item, .leading-0, .leading-1, .leading-2, .leading-3, .leading-4, .leading-5 {
+		background-color:#FFFFFF;
+		border: 1px solid #E9E9E9;
+	}
+
+	.contentheading, .contentheading a {
+		color: #484848 !important;
+	}
+	div.item-separator {
+		border-bottom:3px double #EEEEEE !important;
+	}
+
+	#wrapper #leftcol h3.moduleh3, #wrapper #rightcol h3.moduleh3	 {
+		background-color: #48613C;
+		border-top:	1px solid #3E5434;
+		color: #DDDDDD;
+	}
+	#wrapper #leftcol h3.moduleh3	 {
+		border-left: 1px solid #58784A;
+		border-right: 1px solid #3E5434;
+	}
+	#wrapper #rightcol h3.moduleh3	 {
+		border-right: 1px solid #58784A;
+		border-left: 1px solid #3E5434;
+	}
+	.h3eckl, .h3eckr {  
+		border-top: 10px solid #2D3D26;
+	}
+
+	#leftcol .module div.lvround-inner, #leftcol .module_menu div.lvround-inner, #leftcol .module_text div.lvround-inner, 
+	#rightcol .module div.lvround-inner, #rightcol .module_menu div.lvround-inner, #rightcol .module_text div.lvround-inner {
+		background-color: #F9F9F9;
+		border: 1px solid #DDDDDD;
+		color: #505050;
+	}
+	#subhead {
+		background-color: #F9F9F9;
+		border: 1px solid #FFFFFF;
+	}
+	.breadcrumbs, .breadcrumbs span {
+		color: #555555;
+	}
+	#leftcol .module div div, #leftcol .module_menu div div, #leftcol .module_text div div, 
+	#rightcol .module div div, #rightcol .module_menu div div, #rightcol .module_text div div {
+		border: 1px solid #FFFFFF;
+	}
+
+	/**** Global Modules ****/
+
+	div.module {
+		color:#505050;
+		background-color:#FFFFFF;
+		border:1px solid #DDDDDD;
+	}
+	div.module h3.moduleh3 {
+		background-color:#EFEFEF;
+		border:1px solid #DDDDDD;
+	}
+
+
+	.input, .inputbox {
+		color: #555555;
+		background-color: #EFEFEF;
+		border-top: 1px solid #CCCCCC;
+		border-left: 1px solid #CCCCCC;
+		border-right: 1px solid #FFFFFF;
+		border-bottom: 1px solid #FFFFFF;
+	}
+	.input:hover, .inputbox:hover {
+		color: #555555;
+		background-color: #F9F9F9;
+	}
+
+	input.button, button.button, button.validate, .pagenav, ul.pagenav li a {
+		color: #555;
+		background-color: #efefef;
+		color: #555555;
+		background-color: #EFEFEF;
+		border-top: 1px solid #CCCCCC;
+		border-left: 1px solid #CCCCCC;
+		border-right: 1px solid #FFFFFF;
+		border-bottom: 1px solid #FFFFFF;
+	}
+	input.button:hover, button.button:hover, button.validate:hover, .pagenav, ul.pagenav li a:hover {
+		color: #000000;
+		background-color: #FFFFFF;
+	}
+
+	/**** Mainmenu with suffix: _menu ****/
+	
+	.module_menu ul.menu li a, .module_menu ul.menu li span.separator {
+		color: #333333;
+		border-bottom:1px dotted #CCCCCC;
+	}
+	.module_menu ul.menu li a:hover, .module_menu ul.menu li a:active, .module_menu ul.menu li a:focus {
+		color: #AB1C0B!important;
+	}
+	.module_menu ul.menu li.current a {
+		color: #AB1C0B;
+	}
+	.module_menu ul.menu li.current ul li a {
+		color: #AB1C0B;
+	}
+
+	/**** Default Tooltips ****/
+
+	.easy-tooltip-default {
+		border: 1px solid #A6A7AB; 
+		background-color: #F2F3F5; 
+		color: #800000;
+	}
+
+
+</style>
+<!-- ADD own dropdown-menu colors -->
+
+
+
+
+
+<!-- math the width of the 3 columns -->
+<style type="text/css">
+	#leftcol {width: 22%;}
+	#rightcol {width: 22%;}
+	#content_outmiddle {width: 54%;}
+	#content_outright {width: 77%;}
+	#content_outleft {width: 77%;}
+</style>
+
+	<base href="https://www.maths-et-tiques.fr/index.php/cours-maths/cours-de-maths-niveau-sixieme" />
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<meta name="keywords" content="maths,math,mathématique,mathématiques,vidéos,classe,inversée,problème,cours,exercice,lycée,collège " />
+	<meta name="author" content="Contact : yvan.monka@ac-strasbourg.fr" />
+	<meta name="description" content="Des cours de maths et des activités à télécharger, des videos, des dossiers d'histoire, des curiosités sur les mathématiques, des jeux, des travaux d'élèves..." />
+	<meta name="generator" content="Joomla! - Open Source Content Management" />
+	<title>6e</title>
+	<link href="/templates/allrounder-j1.6/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+	<link href="https://www.maths-et-tiques.fr/index.php/component/search/?Itemid=144&amp;format=opensearch" rel="search" title="Valider maths et tiques" type="application/opensearchdescription+xml" />
+	<style type="text/css">
+div.mod_search126 input[type="search"]{ width:auto; }
+	</style>
+	<script src="/media/jui/js/jquery.min.js?15c948d4776b278378f2348d34d961bb" type="text/javascript"></script>
+	<script src="/media/jui/js/jquery-noconflict.js?15c948d4776b278378f2348d34d961bb" type="text/javascript"></script>
+	<script src="/media/jui/js/jquery-migrate.min.js?15c948d4776b278378f2348d34d961bb" type="text/javascript"></script>
+	<!--[if lt IE 9]><script src="/media/system/js/html5fallback.js?15c948d4776b278378f2348d34d961bb" type="text/javascript"></script><![endif]-->
+ 
+</head>
+<body>
+				<div id="wrapper" style="width:1200px;">
+						
+		
+			<div id="header_container">
+				
+				<div id="header">
+											<div id="headermodule1">
+							
+
+<div class="custom"  >
+	<!--
+header("Cache-Control: no-cache, must-revalidate");
+header("Pragma: no-cache");
+-->
+
+<body>
+<script LANGUAGE="JavaScript">
+
+<!--
+var n = parseInt(Math.random()*10);
+//avec Netscape, Math.random renvoie parfois NaN (Not a number)
+//le but de la boucle est de recommencer afin d'obtenir un nombre si n est égal à NaN
+while (isNaN(n)) {
+  n = parseInt( Math.random() * 10)
+}
+
+document.write("<img src='http://www.maths-et-tiques.fr/templates/allrounder-j1.6/images/logo/header" + n + ".png'>"); 
+//-->
+</script>
+
+</body>
+</html>
+
+</div>
+
+							<div class="clr"></div>
+						</div>
+								
+								
+					<div id="logo">
+																													</div>	
+								
+					<span class="heckl">&nbsp;</span>
+					<span class="heckr">&nbsp;</span>
+				</div>
+						
+				
+		
+									</div>
+					<div id="subhead">
+													<div id="search">
+			             <div class="search mod_search126">
+	<form action="/index.php/cours-maths/cours-de-maths-niveau-sixieme" method="post" class="form-inline">
+		<label for="mod-search-searchword126" class="element-invisible"></label> <input name="searchword" id="mod-search-searchword126" maxlength="200"  class="inputbox search-query input-medium" type="search" size="25" placeholder="Rechercher sur le site..." />		<input type="hidden" name="task" value="search" />
+		<input type="hidden" name="option" value="com_search" />
+		<input type="hidden" name="Itemid" value="144" />
+	</form>
+</div>
+
+					</div>
+							</div>
+				<div id="container">
+							
+		
+							<div id="leftcol">
+		             	<div class="module-outer">
+				<div class="module">
+			<div>
+				<div>
+					<div class="lvround-inner">
+						
+
+<div class="custom"  >
+	<center><a href="https://youtu.be/kx3tBVQoufY" Target="_blank"><img src="/images/M_images/livreg3.png" height="100" width="220"></a></center></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="clr"></div>
+		<span class="shadow-left">&nbsp;</span>
+		<span class="shadow-right">&nbsp;</span>
+	</div>
+		<div class="module-outer_menu">
+					<h3 class="moduleh3"><strong>MENU</strong>
+				<span class="h3eckl">&nbsp;</span>
+			</h3>
+				<div class="module_menu">
+			<div>
+				<div>
+					<div class="lvround-inner">
+						<ul class="nav menu">
+<li class="item-393 default"><a href="/index.php" >↪︎ ACCUEIL</a></li><li class="item-67 active deeper parent"><a href="/index.php/cours-maths" >Cours &amp; exercices - Par niveau</a><ul class="nav-child unstyled small"><li class="item-144 current active"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme" >6e</a></li><li class="item-145"><a href="/index.php/cours-maths/niveau-cinquieme" >5e</a></li><li class="item-146"><a href="/index.php/cours-maths/niveau-quatrieme" >4e</a></li><li class="item-151"><a href="/index.php/cours-maths/niveau-troisieme" >3e</a></li><li class="item-316"><a href="/index.php/cours-maths/niveau-seconde" >2nde</a></li><li class="item-349"><a href="/index.php/cours-maths/niveau-premiere" >1ère</a></li><li class="item-441"><a href="/index.php/cours-maths/niveau-premiere-tech" >1ère Techno</a></li><li class="item-625"><a href="/index.php/cours-maths/niveau-terminale" >Tale</a></li><li class="item-626"><a href="/index.php/cours-maths/niveau-terminalet" >Tale Techno</a></li><li class="item-622"><a href="/index.php/cours-maths/anciens-prog-s-es" >Anciens prog. S/ES</a></li><li class="item-458"><a href="/index.php/cours-maths/les30" >Les e-cahiers de v@cances</a></li></ul></li><li class="item-628 parent"><a href="/index.php/cours-et-exercices-par-theme" >Cours &amp; exercices - Par thème</a></li><li class="item-434 parent"><a href="/index.php/prob-ouverts" >Problèmes ouverts, jeux</a></li><li class="item-2 parent"><a href="/index.php/tp-info" >Numérique, algorithmique</a></li><li class="item-444"><a href="/index.php/bac-brevet" >Brevet, bac, orientation</a></li><li class="item-53"><a href="/index.php/histoire-des-maths-53" >Histoire des maths</a></li><li class="item-55"><a href="/index.php/detentes-55" >Curiosités, récréations</a></li><li class="item-57 parent"><a href="/index.php/expositions-deleves" >Expositions d'élèves</a></li></ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="clr"></div>
+		<span class="shadow-left">&nbsp;</span>
+		<span class="shadow-right">&nbsp;</span>
+	</div>
+		<div class="module-outer">
+					<h3 class="moduleh3"><strong>SUIVRE</strong>
+				<span class="h3eckl">&nbsp;</span>
+			</h3>
+				<div class="module">
+			<div>
+				<div>
+					<div class="lvround-inner">
+						
+
+<div class="custom"  >
+	<center><a href="https://twitter.com/mtiques" Target=_blank><image src="http://www.maths-et-tiques.fr/images/M_images/twitterlien.png" width="25"></a>&nbsp;&nbsp;<a href="http://www.facebook.com/pages/Maths-et-tiques/480726455279952" Target=_Blank><image src="https://www.maths-et-tiques.fr/images/M_images/bouton_facebook.png"  width="25"></a>&nbsp;&nbsp;<a href="https://www.instagram.com/yvanmonka/" Target=_Blank><image src="https://www.maths-et-tiques.fr/images/M_images/bouton_insta.png"  width="25"></a>&nbsp;&nbsp;<a href="https://www.tiktok.com/@ymonka" Target=_Blank><image src="http://www.maths-et-tiques.fr/images/M_images/tiktok.png" width="25" ></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/yvan-monka/" Target=_Blank><image src="http://www.maths-et-tiques.fr/images/M_images/linkedin.png" width="25"></a>&nbsp;&nbsp;<a href="http://www.youtube.com/user/YMONKA/" target=_blank><image src="http://www.maths-et-tiques.fr/images/M_images/youtubemini.png" width="54"></a>
+</font></center></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="clr"></div>
+		<span class="shadow-left">&nbsp;</span>
+		<span class="shadow-right">&nbsp;</span>
+	</div>
+		<div class="module-outer_menu">
+					<h3 class="moduleh3"><strong>RESSOURCES</strong>
+				<span class="h3eckl">&nbsp;</span>
+			</h3>
+				<div class="module_menu">
+			<div>
+				<div>
+					<div class="lvround-inner">
+						<ul class="nav menu">
+<li class="item-428 parent"><a href="/index.php/outils-pour-le-prof" >Outils pour le prof</a></li><li class="item-59 parent"><a href="/index.php/logiciels" >Logiciels</a></li><li class="item-60"><a href="/index.php/programmes" >Programmes de maths</a></li><li class="item-56"><a href="/index.php/fonds-decran" >Fonds d'écran</a></li><li class="item-58 parent"><a href="/index.php/sites" >Liens, bibliographie</a></li></ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="clr"></div>
+		<span class="shadow-left">&nbsp;</span>
+		<span class="shadow-right">&nbsp;</span>
+	</div>
+		<div class="module-outer">
+				<div class="module">
+			<div>
+				<div>
+					<div class="lvround-inner">
+						
+
+<div class="custom"  >
+	<a href="mailto:yvan.monka@ac-strasbourg.fr" Target=_blank><img src="/images/M_images/contact-mail.png"></a> <a href="mailto:yvan.monka@ac-strasbourg.fr" Target=_blank><font size=2 color=#585858>Yvan Monka</font></a><BR>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font size=2><a href="https://www.maths-et-tiques.fr/index.php/auteur">Je me présente...</a></font></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="clr"></div>
+		<span class="shadow-left">&nbsp;</span>
+		<span class="shadow-right">&nbsp;</span>
+	</div>
+	
+				</div>
+					
+		    <div id="content_outleft">
+					
+		
+				<div id="maincontent">
+					<div id="system-message-container">
+	</div>
+						
+					<div class="item-page">
+
+	<h2 class="contentheading">
+			Cours et exercices - Niveau SIXIÈME		</h2>
+
+
+
+
+
+
+
+
+
+<center><font size=3 color =red><B>CONFORME AU PROGRAMME EN VIGUEUR 2025</B></font></center><BR>
+
+
+
+<table>
+<tr>
+<td width="78%">
+<div style="padding:2px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;">
+
+<Table>
+<tr>
+<td width="53%">
+<Font size=3><B>Nombres et calculs</B></font><BR><BR>
+● <a href="#1">NOMBRES ENTIERS ET DÉCIMAUX</a><BR>
+● <a href="#2">ADDITION, SOUSTRACTION, MULTIPLICATION</a><BR>
+● <a href="#3">DIVISION, DURÉES</a><br>
+● <a href="#4">FRACTIONS</a><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;➔ <a href="#cm">CALCUL MENTAL</a></LI><BR><BR>
+<Font size=3><B>Organisation et gestion de données</B></font><BR><BR>
+● <a href="#5">PROPORTIONNALITÉ</a><br>
+● <a href="#6">POURCENTAGES</a><br>
+● <a href="#7">GESTION DE DONNÉES, PROBABILITÉS</a>
+</td>
+<td width="2%">&nbsp;
+</td>
+<td width="45%">
+<Font size=3><B>Espace et géométrie, grandeurs et mesures</B></font><BR><BR>
+● <a href="#8">PARALLÈLES ET PERPENDICULAIRES (Rappels)</a><br>
+● <a href="#9">DISTANCES ET CERCLES</a><br>
+● <a href="#10">ANGLES</a><br>
+● <a href="#11">TRIANGLES</a><br>
+● <a href="#12">QUADRILATÈRES (Rappels)</a><br>
+● <a href="#13">SYMÉTRIE AXIALE</a><br>
+● <a href="#14">PÉRIMÈTRES</a><br>
+● <a href="#15">AIRES</a><br>
+● <a href="#16">SOLIDES  ET VOLUMES</a><br>
+
+</td>
+</tr>
+</table>
+</div>
+
+
+<BR>
+<div style="padding:3px; border:2px dotted #a5a5a5; background-color:#E9E9E9;">
+<center>
+<table width="90%"><tr>
+<td width="5%"><a href="/index.php/programmes"><image src="/images/M_images/en2.png" border="0" /></a></td>
+<td width="45%"> <a href="/index.php/programmes"><Font size=3>PROGRAMME OFFICIEL</font></a></td>
+<td width="5%"><a href="/telech/25-prog6e.pdf"><image src="/images/M_images/progression.gif" border="0" /></a></td>
+<td width="45%"><a href="/telech/25-prog6e.pdf" Target=_Blank><Font size=3>PROGRESSION PROPOSÉE</font></a></center></td>
+</tr>
+</table>
+</div>
+<BR>
+
+<center>
+<table width="90%"><tr>
+<td width="5%"><a href="/index.php/tp-info"><image src="/images/M_images/flechec.gif" border="0" /></a></td>
+<td width="45%"> <a href="/index.php/tp-info"><Font size=3>Numérique, algorithmique</font></a></td>
+<td width="5%"><a href="/index.php/prob-ouverts"><image src="/images/M_images/flechec.gif" border="0" /></a></td>
+<td width="45%"><a href="/index.php/prob-ouverts" Target=_Blank><Font size=3>Problèmes ouverts, jeux</font></a></center></td>
+</tr>
+</table>
+
+
+</td>
+<td width="2%">&nbsp;
+</td>
+<td width="20%"><div style="padding:3px; background-color:#859F94;">
+<div style="padding:4px; border-top:8px dotted #fff; border-bottom:8px dotted #fff;">
+<center><font color=white><B><font size=3>Accès YouTube</font><BR>
+<a href="https://www.youtube.com/c/YMONKA" target=_blank><image src="/images/M_images/ytb-c1.png"></a><BR>
+Toutes les vidéos niveau 6e</B></font></center></div>
+</div>
+<BR>
+<a href="https://www.maths-et-tiques.fr/index.php/tp-info/tutoriels-calculatrices"><image src="/images/M_images/TUTOSc.png"></a>
+<BR><BR>
+<div style="padding:3px; border:2px dashed #c0c0c0;">
+<strong><font size=3>CONSEILS</font></strong> :<BR>
+● <a href="https://youtu.be/lRr8ietiLRQ" target=_blank>RÉUSSIR EN MATHS</a><br>
+● <a href="https://youtu.be/MGNKeU98DNI" target=_blank>PROGRESSER EN MATHS</a><br>
+● <a href="https://youtu.be/XSOYHlwVPWA" target=_blank>GÉRER SON STRESS</a><br>
+● <a href="/index.php/orientation">ORIENTATION</a><br>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+
+
+<a name="1"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >NOMBRES ENTIERS ET DÉCIMAUX</font></center>
+</div>
+<BR>
+<center>
+<table width=35%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Chapitre 1 :</b>&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Nombres1.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Nombres1.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Chapitre 2 :</b>&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Nombres2.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Nombres2.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/LOp-LK2XQ5A" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/NYD4iynRWMA" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaître le rang des chiffres dans un nombre entier</a><BR>
+<a href="https://youtu.be/icGHAYyXaE4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaître le rang des chiffres</a><BR>
+<a href="https://youtu.be/14XxGsJKniI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Décomposer un entier suivant ses rangs</a><BR>
+<a href="https://youtu.be/MX2ASbYum_I" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Écrire correctement les nombres</a><BR>
+<a href="https://youtu.be/1m7mBRT3eAc" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Écrire les grands nombres</a><BR>
+<a href="https://youtu.be/70UhgN2FssQ" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Supprimer les zéros inutiles</a><BR>
+<a href="https://youtu.be/ZQIowPriBhg" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Ecrire un nombre sous forme fractionnaire</a><BR>
+<a href="https://youtu.be/i75HKdds3Gc" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Passer de la fraction décimale à l'écriture décimale</a><BR>
+<a href="https://youtu.be/uqBEfHwZTX8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Décomposer un nombre en fractions décimales</a><BR>
+<a href="https://youtu.be/fr5GemewG4Q" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Comparer les nombres décimaux</a><BR>
+<a href="https://youtu.be/CqQBuJVMjBE" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Ordonner les nombres décimaux</a><BR>
+<a href="https://youtu.be/qabaDLOdk4I" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Lire des abscisses sur une demi-droite graduée</a><BR>
+<a href="https://youtu.be/dFq6sJdRbo4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Placer des nombres sur une droite graduée</a><BR>
+<a href="https://youtu.be/s26CK2wO9x8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Donner un encadrement d'un nombre</a><BR>
+<a href="https://youtu.be/KvYvKm70y00" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Arrondir un nombre</a><BR>
+<a href="https://youtu.be/sXSS3Gmq3q4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Intercaler un nombre</a>
+</div>
+</td>
+<td  width=50%>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/Vecgd1b4VAQ" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Écrire les nombres avec septante, nonante et huitante
+</a><BR>
+<a href="https://youtu.be/n_x3EAigoB0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Passer de la fraction à l'écriture décimale
+</a><BR>
+<a href="https://youtu.be/ZBlkMCSIyMk" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Placer des nombres sur une droite graduée
+</a>
+</div>
+<BR><BR><BR>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="http://www.maths-et-tiques.fr/telech/kaprekar6.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="http://www.maths-et-tiques.fr/telech/kaprekar6.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;L'algorithme de Kaprekar</font></b></i><BR> 
+<A href="http://www.maths-et-tiques.fr/telech/belge.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="http://www.maths-et-tiques.fr/telech/belge.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Septante, nonante et huitante</font></b></i><BR> 
+<A href="http://www.maths-et-tiques.fr/telech/Trioz.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="http://www.maths-et-tiques.fr/telech/Trioz.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;La numération Trioz<br>
+<A href="http://www.maths-et-tiques.fr/telech/CHIFFRES_LETTRES.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="http://www.maths-et-tiques.fr/telech/CHIFFRES_LETTRES.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Des chiffres et des lettres<br>
+<A href="http://www.maths-et-tiques.fr/telech/CHOU.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="http://www.maths-et-tiques.fr/telech/CHOU.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Les Chou
+</div>
+<BR><BR><BR>
+</td>
+</tr>
+</table>
+<BR>
+<center><iframe width="280" height="167" src="https://www.youtube.com/embed/WRrLnktqUmE" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><BR><b>UN PEU D'HISTOIRE : Les origines du mot "calcul"</b></center>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+
+
+<a name="2"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >ADDITION, SOUSTRACTION, MULTIPLICATION</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+</b>&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Operations.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Operations.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;➔ <a href="#cm">CALCUL MENTAL</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/UyOard2MfNU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR>
+</div>
+
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/tIqzLiwmeOg" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Utiliser le vocabulaire sur les opérations</a><BR>
+<a href="https://youtu.be/6_UeJI7JWTU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Effectuer des calculs avec + et - seulement</a><BR>
+<a href="https://youtu.be/LN-SKmgrt-wc" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Effectuer des calculs avec des parenthèses</a><BR>
+<a href="https://youtu.be/a-IG_bjKeJc" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Effectuer des calculs avec des priorités</a><BR>
+<a href="https://youtu.be/ytLe8aUq2ZM" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Poser une addition</a><BR>
+<a href="https://youtu.be/CFKUxlh6R9s" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Poser une soustraction</a><BR>
+<a href="https://youtu.be/4YQi_icWTTI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Poser une multiplication</a>
+</div>
+</td>
+<td  width=50%>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+
+<A href="/telech/Horloges.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/Horloges.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Les horloges folles </FONT>
+</a><BR>
+
+<A href="/telech/MULT_CUR.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/MULT_CUR.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Multiplications curieuses</font></b></i>
+</div>
+<BR><BR><BR><BR><BR><BR>
+</td>
+</tr>
+</table>
+<BR>
+<center><iframe width="280" height="167" src="https://www.youtube.com/embed/JBK_52AV2ZQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><BR><b>UN PEU D'HISTOIRE : Pourquoi 60 min dans 1 h ?</b></center>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+
+<a name="3"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >DIVISION, DURÉES</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Divisions1.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Divisions1.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;➔ <a href="#cm">CALCUL MENTAL</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/Ge-I7vwsIes" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/03a7Lw4MRY8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Déterminer un multiple ou un diviseur</a><BR>
+<a href="https://youtu.be/tviMPAlA-JM" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Vérifier si un nombre est divisible par 2 (rappel)</a><BR>
+<a href="https://youtu.be/M0f6kNnFCAg" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Vérifier si un nombre est divisible par 5 (rappel)</a><BR>
+<a href="https://youtu.be/_e-XFV-wses" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Vérifier si un nombre est divisible par 10 (rappel)</a><BR>
+<a href="https://youtu.be/2Ocfhucc58g" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Poser une division euclidienne (avec reste)</a><BR>
+<a href="https://youtu.be/iT1b33r72gg" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Résoudre un problème avec la division euclidienne (1)</a><BR>
+<a href="https://youtu.be/9Fu2CAnMeLY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Résoudre un problème avec la division euclidienne (2)</a><BR>
+<a href="https://youtu.be/RbkDd_p_EVU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Poser une division décimale (1)</a><BR>
+<a href="https://youtu.be/kagPFHfG-ZU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Poser une division décimale (2)</a><BR>
+<a href="https://youtu.be/CnuDwxwNl9k" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Poser une division décimale (3)</a><BR>
+<a href="https://youtu.be/-feY7yHut38" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Poser une division décimale (4)</a><BR>
+<a href="https://youtu.be/5xtJtMGEQT8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Convertir les unités de temps (1)</a><BR>
+<a href="https://youtu.be/ZV7VG7NzDwE" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Convertir les unités de temps (2)</a>
+</div>
+<BR>
+</td>
+<td  width=50%>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/dgIkLTCEQww" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Convertir les unités de temps</a>
+</div>
+<BR><BR>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/juniper.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/juniper.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Le Juniper Green<BR> 
+<A href="/telech/DIV_CUR.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/DIV_CUR.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Divisions curieuses<BR> 
+<A href="/telech/PHRASES_TROUS.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/PHRASES_TROUS.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Ah ! Les nombres...<br>
+<A href="/telech/PAQUES.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/PAQUES.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Calculer le jour de Pâques<br>
+<A href="/telech/jour.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/jour.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Calculer le jour de la semaine de sa naissance<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/OV_4wN4jZS8" target=_blank><image src="/images/M_images/youtube.png" border="0" /> Version vidéo</a><BR>
+<a href="https://youtu.be/mywbPz3QL_A" target=_blank><image src="/images/M_images/youtube.png" border="0" /></a>&nbsp;&nbsp;&nbsp;Années bissextiles : Commet ça marche ?</a><BR>
+
+</div>
+<BR><BR>
+</td>
+</tr>
+</table>
+<BR>
+<center><iframe width="280" height="167" src="https://www.youtube.com/embed/VnUYtx_D_J4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><BR><b>Un jeune nigérien de 12 ans découvre un critère de divisibilité</b></center>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+<a name="4"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >FRACTIONS</font></center>
+</div>
+<BR>
+<center>
+<table width=35%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Chapitre 1 :</b>&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Fra1.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Fra1.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Chapitre 2 :</b>&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Fra2.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Fra2.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/m0HUFgWbgsA" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/_xZkeQM8tm4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Représenter un partage à l'aide d'une fraction</a><BR>
+<a href="https://youtu.be/L7AW1Kmx8y8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Donner l'écriture décimale d'un quotient</a><BR>
+<a href="https://youtu.be/VcuaJOf2N5w" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Placer une fraction sur une demi-droite graduée</a><BR>
+<a href="https://youtu.be/Ate81v_xUiY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Modifier une fraction (1)</a><BR>
+<a href="https://youtu.be/I7orbsqxB9U" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Modifier une fraction (2)</a><BR>
+<a href="https://youtu.be/6AiX2DuI03Q" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Trouver des fractions égales</a><BR>
+<a href="https://youtu.be/B48IJDuyACg" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Mettre deux fractions au même dénominateur</a><BR>
+<a href="https://youtu.be/ZorNhzRGwq4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Comparer les fractions</a><BR>
+<a href="https://youtu.be/zzRX2N3o6xM" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Ordonner les fractions</a><BR>
+<a href="https://youtu.be/qm8YLSWtGXQ" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Résoudre un problème avec des fractions</a><BR>
+<a href="https://youtu.be/_R61vSYURZQ" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Encadrer une fraction par deux entiers (1)</a><BR>
+<a href="https://youtu.be/5RYCdvawmGc" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Encadrer une fraction par deux entiers (2)</a><BR>
+<a href="https://youtu.be/2-JfYiX6Wk4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Effectuer une addition ou une soustraction de fractions de même dénominateur</a><BR>
+<a href="https://youtu.be/lGShZVQlXMQ" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Effectuer des additions et soustractions de fractions (1)</a><BR>
+<a href="https://youtu.be/9dxCWIdbXXU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Effectuer des additions et soustractions de fractions (2)</a><BR>
+<a href="https://youtu.be/Q5nNel8scIw" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer la fraction d'une quantité</a><BR>
+</div>
+</td>
+<td  width=50%>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/EQO1YwOsFSA" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Représenter un partage à l'aide d'une fraction</a><BR>
+<a href="https://youtu.be/-xT6_4YsEjQ" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Placer une fraction sur une demi-droite graduée</a><BR>
+<a href="https://youtu.be/hthVBH2w7dA" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Modifier une fraction (1)</a><BR>
+<a href="https://youtu.be/tB5rr0s4Pvo" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Modifier une fraction (2)</a><BR>
+<a href="https://youtu.be/ZNSUFQyiYIU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Comparer les fractions</a><BR>
+<a href="https://youtu.be/wfzLW6oF7VY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Effectuer des additions et soustractions de fractions</a><BR>
+<a href="https://youtu.be/ifOuBXR1Ums" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer la fraction d'une quantité</a><BR>
+</div>
+<BR><BR>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/ballard.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/ballard.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Fractions intemporelles<BR> 
+<A href="/telech/Partages.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/Partages.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Partages<br>
+<A href="/telech/domino6.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/domino6.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Dominos<BR>
+<A href="/telech/3cars.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/3cars.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Les 3 cars&nbsp;&nbsp;<A href="https://youtu.be/FvQaejcTgw8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" />&nbsp;Version en vidéo</A> 
+</div>
+<BR><BR><BR>
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+<a name="cm"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >CALCUL MENTAL</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Calcul_Mental.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Calcul_Mental.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a>
+</div>
+
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/-KRBP9Ry0LA" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Effectuer une addition ou une soustraction</a><BR>
+<a href="https://youtu.be/SqWOGe_UNhU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Ajouter 299, soustraire 0,99</a><BR>
+<a href="https://youtu.be/pPnCPmWGqyo" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Multiplier par 10, 100 ou 1000</a><BR>
+<a href="https://youtu.be/pLlBl2V1CC4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Diviser par 10, 100 ou 1000</a><BR>
+<a href="https://youtu.be/XFXZJgOcOzY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Multiplier par 0.1</a><BR>
+<a href="https://youtu.be/yKXry2gyoa8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Multiplier par 0.1, 0.01 ou 0.001 (non exigible)</a><BR>
+<a href="https://youtu.be/SgKpjbooXLE" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Multiplier par 0,5</a><BR>
+<a href="https://youtu.be/sgCPBw9vvsM" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Multiplier par 4</a><BR>
+<a href="https://youtu.be/S00DJpin0QI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Diviser par 4</a><BR>
+<a href="https://youtu.be/elMm61g3mSI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Multiplier par 5</a><BR>
+<a href="https://youtu.be/8jSn2qxKgpU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Diviser par 5</a>
+</div>
+</td>
+<td  width=50%>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/jqrdOtWXxkU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer astucieusement</a><BR>
+<a href="https://youtu.be/YtggVfExVpg" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Diviser à l'aide des tables</a><BR>
+<a href="https://youtu.be/LHRQWpovfKA" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Multiplier par 20 ou par 50</a><BR>
+<a href="https://youtu.be/ByzozWOSOAY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Appliquer la distributivité pour le calcul mental (1)</a><BR>
+<a href="https://youtu.be/B16mT1yTF8I" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Appliquer la distributivité pour le calcul mental (2)</a><BR>
+<a href="https://youtu.be/eWG8Fa3q-ZU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Donner un ordre de grandeur d'un résultat</a>
+</div>
+<BR><BR>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/AYVuVQad8-I" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Multiplier ou diviser par 10, 100, ...</a><BR>
+<a href="https://youtu.be/qKjt5bPMB5M" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Appliquer la distributivité</a>
+</a>
+</div>
+<br>
+</td>
+</tr>
+</table>
+<BR>
+
+
+
+<a name="5"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >PROPORTIONNALITÉ</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Proportion.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Proportion.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/2U8Sgwnmy9g" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/7DSHIDWM-ss" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaitre la proportionnalité sans tableau</a><BR>
+<a href="https://youtu.be/fhO6OWYzVno" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaitre la proportionnalité dans un tableau (colonnes)</a><BR>
+<a href="https://youtu.be/TN9RFjWGf6Y" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaitre la proportionnalité dans un tableau (lignes)</a><BR>
+<a href="https://youtu.be/gdiHWNjB7FQ" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Utiliser la proportionnalité sans tableau (1)</a><BR>
+<a href="https://youtu.be/X0knMBxYcGg" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Utiliser la proportionnalité sans tableau (2)</a><BR>
+<a href="https://youtu.be/LKnPi7axexk" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Utiliser la proportionnalité dans un tableau</a><BR>
+</div>
+</td>
+<td  width=50%>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/Puzzle.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/Puzzle.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Le puzzle<BR>
+<A href="https://youtu.be/D5CMj8p3Rxg" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /></A>&nbsp;&nbsp;&nbsp;Le tour du monde des tours du Monde</a>
+</div>
+<BR><BR><BR><BR><BR>
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+<a name="6"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >POURCENTAGES</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Pourcent.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Pourcent.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/2dcxLVwH7W0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR></div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/hY-2J9zJJEw" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Apprendre à utiliser le symbole %</a><BR>
+<a href="https://youtu.be/ixjag8jXLXk" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer 10%, 25%, 50%, 75%, 100% d'un nombre</a><BR>
+<a href="https://youtu.be/Ce6E56gsbY0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Appliquer un pourcentage</a>
+</td>
+<td  width=50%>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/dNXTrhaiBbI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer 25% ou 50% d'un nombre</a><BR>
+<a href="https://youtu.be/MpQVpvTZBGk" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Appliquer un pourcentage</a><BR>
+</div>
+<BR><BR>
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+<a name="7"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >GESTION DE DONNÉES, PROBABILITÉS</font></center>
+</div>
+<BR>
+<center>
+<table width=35%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Tab_Graph.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Tab_Graph.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/_BxvQGxtBE4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo (Gestion de données)</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/g9CT15Tz7TI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo (Probabilités)</a><BR>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/2yOpmEcbS_Q" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un tableau</a><BR>
+<a href="https://youtu.be/33fSc9-24-A" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Réaliser un tableau à double entrée</a><BR>
+<a href="https://youtu.be/aEPTqT8aAc0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Lire un diagramme en barres</a><BR>
+<a href="https://youtu.be/grV-ArNnua0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Lire un diagramme circulaire</a><BR>
+<a href="https://youtu.be/qGM1V5Z-roo" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un graphique</a><BR>
+<a href="https://youtu.be/6EtRH4udcKY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Étudier une situation liée au hasard</a><BR>
+<a href="https://youtu.be/a9Mb5v7Z4Mw" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Effectuer un calcul de probabilité élémentaire</a>
+</div>
+</td>
+<td  width=50%>
+<BR><BR><BR><BR></td>
+</tr>
+</table>
+<BR>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+<a name="8"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >PARALLÈLES ET PERPENDICULAIRES (Rappels)</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Para_Perp.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Para_Perp.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/0CIm1i4HfEQ" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/ohtIhC_dwo4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaître des droites parallèles, des droites perpendiculaires</a><BR>
+<a href="https://youtu.be/0J59aZmTwJA" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire deux droites perpendiculaires</a><BR>
+<a href="https://youtu.be/0J-qLZArCmo" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire deux droites parallèles</a><BR>
+<a href="https://youtu.be/SGuTWVW0jZ8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire des droites parallèles, des droites perpendiculaires</a></div>
+<BR><BR><BR><BR><BR><BR>
+</td>
+<td  width=50%>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/thr5WEN4biU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire des droites parallèles et des droites perpendiculaires</a></div>
+<BR><BR>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/exPP.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/exPP.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Droites parallèles et perpendiculaires<BR> 
+<A href="/telech/mbill.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/mbill.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Crée ton oeuvre d'art selon Max Bill<BR> 
+<A href="/telech/const_para_perp.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/const_para_perp.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Constructions géométriques<br>
+<A href="/telech/flashcode.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/flashcode.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Flashcode<br>
+<A href="https://youtu.be/-CUiMoh72Ow " target="_Blank"><image src="/images/M_images/youtube.png " border=0></A>&nbsp;&nbsp;&nbsp;Le puzzle de Dudeney </div>
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+<a name="9"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >DISTANCES ET CERCLES</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Long.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Long.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/WPrr9ov_Hfw" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR></div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/tNSF1F3AMHo" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Utiliser les notations en géométrie</a><BR>
+<a href="https://youtu.be/s-KelQ875a8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Utiliser les symboles ∈ et ∉</a><BR>
+<a href="https://youtu.be/aKy4obIcRCI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire une médiatrice avec l'équerre</a><BR>
+<a href="https://youtu.be/9CCbE3eMSqM" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire une médiatrice avec le compas</a><BR>
+<a href="https://youtu.be/aWJmz1oM_O0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Connaître le vocabulaire du cercle</a><BR>
+<a href="https://youtu.be/ua_7vnf0TF0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un cercle</a><br>
+<a href="https://youtu.be/tXX1vNK__gM " target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un cercle point par point</a><BR>
+<a href="https://youtu.be/DrPK1xHEJsU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaître un point sur un cercle ou sur un disque</a>
+</div>
+<BR><BR>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/XpILo_WMXbg" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire une médiatrice</a><BR>
+<a href="https://youtu.be/331h9qRj_pY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Triangle équilatéral et carré à la règle et au compas</a><BR>
+<a href="https://youtu.be/t2o31tfm6BE" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Pentagone et hexagone à la règle et au compas</a><BR>
+<a href="https://youtu.be/3jFgbOo39sk" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Heptagone et octogone à la règle et au compas</a>
+<BR>
+<a href="https://youtu.be/9rOvlOryoIU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Ennéagone et le décagone à la règle et au compas</a>
+</div>
+<BR><BR><BR><BR>
+</td>
+<td  width=50%>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/const_long.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/const_long.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp; Constructions géométriques<BR> 
+<A href="/telech/CONST_MED.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/CONST_MED.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp; Constructions géométriques (médiatrice)<BR> 
+<A href="/telech/Fig_tel.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/Fig_tel.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp; Figures téléphonées<br>
+<A href="/telech/mosaique3.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/mosaique3.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp; Mosaïque romaine<BR>
+<A href="/telech/MEDIAT_DECOUV.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/MEDIAT_DECOUV.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp; La … d’un segment<BR>
+<A href="/telech/DISTANCES_GR.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/DISTANCES_GR.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp; Distances<BR>
+<A href="/telech/const_cercle.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/const_cercle.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Constructions géométriques<BR>
+<A href="/telech/perroquet.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/perroquet.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Le perroquet<BR> 
+<A href="/telech/gerstner.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/gerstner.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Crée ton oeuvre d'art selon Gerstner<BR> 
+<A href="/telech/cameleon.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/cameleon.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Figure compassée : le caméléon<BR> 
+<A href="/telech/chouette.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/chouette.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Figure compassée : la chouette<BR> 
+<A href="/telech/raton.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/raton.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Figure compassée : le raton laveur<BR> 
+<A href="/telech/loir.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/loir.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Figure compassée : le loir <BR> 
+<A href="/telech/FRISE_BRETONNE.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/FRISE_BRETONNE.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/FRISE_BRETONNE.jpg" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-1191-1197.gif" border=0></A>&nbsp;&nbsp;&nbsp;Frise bretonne<br>
+<A href="/telech/euro6e.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/euro6e.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Le symbole de l'euro<BR>
+<A href="/telech/Pb_Napoleon.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/Pb_Napoleon.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Le problème de Napoléon<br>
+<A href="/telech/MOSAIQUE.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/MOSAIQUE.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Mosaïque<br>
+<A href="/telech/mosaique2.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/mosaique2.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Mosaïque à Caracalla<BR>
+<A href="/telech/saucisses.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/saucisses.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Les saucisses mathématiques<BR>
+<A href="/telech/domino6g.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/domino6g.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Dominos
+</div>
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+<a name="10"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >ANGLES</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Angles.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Angles.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/ZZeFXFv55fY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/A4n8yvzSxMA" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Comparer les angles</a><BR>
+<a href="https://youtu.be/2VLzp0DzsrM" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Nommer un angle</a><BR>
+<a href="https://youtu.be/9BKbMshCMZc" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaitre la nature d'un angle (1)</a><BR>
+<a href="https://youtu.be/rSeXbu7eEII" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Mesurer un angle (1)</a><BR>
+<a href="https://youtu.be/nBkYby81HuM" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Mesurer un angle (2)</a><BR>
+<a href="https://youtu.be/RO1Yu9Dkqn4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaitre la nature d'un angle (2)</a><BR>
+<a href="https://youtu.be/gPzK6EcCMPY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Utiliser les angles opposés par le sommet</a><BR>
+<a href="https://youtu.be/BHm8ixTi5cc" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un angle</a><BR>
+<a href="https://youtu.be/Zxmms-BBdos" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire la bissectrice d’un angle</a><BR>
+</div>
+</td>
+<td  width=50%>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/rIl-k0MAg60" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un angle (1)</a><br>
+<a href="https://youtu.be/f-rT3FdT3F8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un angle (2)</a></div>
+<BR><BR>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/Arappo.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/Arappo.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Commencer avec le rapporteur<BR>
+<A href="/telech/Morellet.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/Morellet.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Crée ton oeuvre d'art selon Morellet <BR> 
+
+<A href="/telech/const_angl.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/const_angl.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Constructions géométriques<BR> 
+<A href="/telech/TRESOR_ANGL.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/TRESOR_ANGL.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/Tresor_angl.jpg" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-1191-1197.gif" border=0></A>&nbsp;&nbsp;&nbsp;Chasse au trésor</div>
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+<a name="11"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >TRIANGLES</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Triang.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Triang.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/z0olRGs7kPk" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/WPmB1mJ3HO0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaître les triangles particuliers</a><BR>
+<a href="https://youtu.be/-7UGauYeTdk" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un triangle (3 côtés donnés)</a><BR>
+<a href="https://youtu.be/6mFBqacFzws" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un triangle (2 côtés, 1 angle donnés)</a><BR>
+<a href="https://youtu.be/tX-vhEtJJzY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un triangle (1 côté, 2 angles donnés)</a><BR>
+<a href="https://youtu.be/sZKmW_UShHs" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un triangle isocèle (1)<BR>
+<a href="https://youtu.be/n9ualENnXTY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un triangle isocèle (2) (Non exigible)</a><BR>
+<a href="https://youtu.be/M_JQgO-jEmY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un triangle équilatéral</a><BR>
+<a href="https://youtu.be/8Jtg_eScg68" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un triangle rectangle (1)</a><BR>
+<a href="https://youtu.be/6ub_lA6yCAk" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un triangle rectangle (2)</a><BR>
+<a href="https://youtu.be/S1vCp-O7fbw" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Appliquer la règle des 180° (1)</a><BR>
+<a href="https://youtu.be/x0UA6kbiDcM" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Appliquer la règle des 180° (2)</a><BR>
+<a href="https://youtu.be/0h9bZZoQfJM" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Tracer un cercle circonscrit (1)</a><BR>
+<a href=https://youtu.be/4M9XuFxg3c8 target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Tracer un cercle circonscrit (2)</a></div>
+<BR>
+</td>
+<td  width=50%>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/n8MoH2WkpHk" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reproduire un triangle à partir d'une figure</a><BR>
+<a href="https://youtu.be/WeYslKqvupU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un triangle à partir d'un texte</a></div>
+<BR><BR>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/tresor_tri.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/tresor_tri.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;La carte au trésor<BR> 
+<A href="/telech/DIAPORAMATH.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/DIAPORAMATH.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Diaporamath
+<BR>
+<A href="/telech/PyramideLouvre.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/PyramideLouvre.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;La grande pyramide du Louvre
+</div>
+<BR><BR><BR><BR><BR><BR>
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+<a name="12"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >QUADRILATÈRES (Rappels)</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Quad.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Quad.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/PMiOrp6Hs_k" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a><BR>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/1dwZg2WGoqI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Nommer un quadrilatère</a><BR>
+<a href="https://youtu.be/8G3LuAAMyFU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un rectangle (1)</a><BR>
+<a href="https://youtu.be/bE0EcK8twZw" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un rectangle (2)</a><BR>
+<a href="https://youtu.be/px7JgYl0t_8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un losange</a><BR>
+<a href="https://youtu.be/ESpytnoGK-A" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire un carré</a><BR>
+<a href="https://youtu.be/UXtlMZUUa7c" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaître un carré, un rectangle, un losange</a><BR>
+<a href="https://youtu.be/YpvIvTScQsw" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Agrandir ou réduire une figure</a>
+</div>
+</td>
+<td  width=50%>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/FMOT_TnG4J0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire des quadrilatères</a></div>
+
+<BR><BR>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/Doesburg.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/Doesburg.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Crée ton oeuvre d'art selon Doesburg <BR> 
+<A href="https://youtu.be/-CUiMoh72Ow" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/youtube.png" border=0></A>&nbsp;&nbsp;&nbsp;Le puzzle de Dudeney
+</div>
+
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+<a name="13"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >SYMÉTRIE AXIALE</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Sym_axe.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Sym_axe.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/ydDOYEfWsoQ" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/F7MlLZBt3rs" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Revoir les bases de la symétrie axiale</a><BR>
+<a href="https://youtu.be/JauG01P544k" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire le symétrique d'un point</a><BR>
+<a href="https://youtu.be/sRcgsiPeIq4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire le symétrique d'une figure</a><BR>
+<a href="https://youtu.be/NILIM-H2tSY" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire le symétrique d'une droite</a><BR>
+<a href="https://youtu.be/m97Q9Cdo4to" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire le symétrique d'un cercle</a><BR>
+<a href="https://youtu.be/UE6q39qc1E8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Utiliser les propriétés de la symétrie axiale</a><BR>
+<a href="https://youtu.be/wvR197QDF8s" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Compléter une figure par symétrie axiale</a><BR>
+<a href="https://youtu.be/Kt1VtKhlySA" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaître un axe de symétrie</a>
+</div>
+<BR><BR></td>
+<td  width=50%>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/jtrX8brMZcU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire le symétrique d'une figure (1)</a><BR>
+<a href="https://youtu.be/WhNHbCbOhEI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Construire le symétrique d'une figure (2)</a></div>
+<BR><BR>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/const_sym.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/const_sym.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Construction géométrique<BR> 
+<A href="/telech/PAPILLONS.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/PAPILLONS.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Les papillons<br>
+<A href="/telech/pavage_poisson.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/pavage_poisson.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Le poisson</div>
+<BR>
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+<a name="14"></a>
+<P>&nbsp;</P>
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >PÉRIMÈTRES</font></center>
+</div>
+<BR>
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Perim.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Perim.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/7tU_9CAcjJI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a>
+</div>
+</td></tr></table>
+<BR><BR>
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/a6rFbX2eRx4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Convertir les unités de longueurs</a><BR>
+<a href="https://youtu.be/w7n638xdT6E" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer le périmètre d'une figure (1)</a><BR>
+<a href="https://youtu.be/wNk5XKwEZDw" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer le périmètre d'une figure (2)</a><BR>
+<a href="https://youtu.be/6Qv9N7StHHc" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer le périmètre d'un rectangle, d'un losange, d'un carré</a><BR>
+<a href="https://youtu.be/el1G6Yayshw" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Comparer des périmètres à l'aide du compas</a><BR>
+<a href="https://youtu.be/iKyAfCzKnu4" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer la longueur d'un cercle</a><BR>
+<a href="https://youtu.be/zfF9oEwy0G0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer le périmètre d'une figure avec un demi-cercle (1)</a><BR>
+<a href="https://youtu.be/wm0pfj3U3LI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer le périmètre d'une figure avec un demi-cercle (2)</a>
+</div>
+</td>
+<td  width=50%>
+<font size=4><B>EXERCICES CORRIGÉS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour s'entraîner</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/t29tPtZGtlU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer la longueur d'un cercle</a><BR>
+<a href="https://youtu.be/WCGhYCpqZ8A" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> "Ta tête VS Tes pieds !" (Circonférences)</a>
+</div>
+<BR><BR>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/PERIMETRES.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/PERIMETRES.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Les périmètres</div>
+<BR><BR>
+</td>
+</tr>
+</table>
+<BR>
+<center><iframe width="280" height="167" src="https://www.youtube.com/embed/TcNfC8b4hUg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><BR><b>UN PEU D’HISTOIRE : Archimède et le nombre Pi</b></center>
+
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+<a name="15"></a>
+<P>&nbsp;</P>
+
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >AIRES</font></center>
+</div>
+<BR>
+
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Aires6.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Aires6.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/LESrNzrb9NI" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a>
+</div>
+</td></tr></table>
+<BR><BR>
+
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/VDI8DV-njS0" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer l'aire d'une figure dans un quadrillage</a><BR>
+<a href="https://youtu.be/Yb6GM-oeeFU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Convertir les unités d'aire</a><BR>
+<a href="https://youtu.be/FyCDJE7yIzU" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer l'aire d'un carré et d'un rectangle</a>
+</div>
+</td>
+
+<td  width=50%>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="/telech/mon_aire6.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/mon_aire6.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Calcule mon aire !</div>
+<BR><BR>
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+
+
+<a name="16"></a>
+<P>&nbsp;</P>
+
+<div style="padding:7px; background-color:#FFF0F0; border:4px solid #CF8686; -moz-border-radius:9px; -khtml-border-radius:9px; -webkit-border-radius:9px; border-radius:9px;" width=70%>
+<center><font size=5 color=#C26868 >SOLIDES ET VOLUMES</font></center>
+</div>
+<BR>
+
+<center>
+<table width=25%><tr><td>
+<div style="border: 2px solid #BBBBBB; padding: 3px; background-color: #F0F0F0; -moz-border-radius-topleft: 5px; -moz-border-radius-topright: 5px; -moz-border-radius-bottomright: 5px; -moz-border-radius-bottomleft: 5px;">
+<font size=4><B>COURS</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour savoir</i></font><BR><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/telech/25Para_Cube.docx" target="_Blank"><image src="/images/M_images/Image-500.gif" border="0" /> WORD</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="/telech/25Para_Cube.pdf" target="_Blank"><image src="/images/M_images/Image-501.gif" border="0" /> PDF</a><BR>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://youtu.be/18rPxmBBG-8" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Le cours en vidéo</a>
+</div>
+</td></tr></table>
+<BR><BR>
+
+<table width=95%>
+<tr>
+<td  width=50%>
+<font size=4><B>MÉTHODES</B></font>&nbsp;&nbsp;&nbsp;<font size=3><i>Pour comprendre</i></font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<a href="https://youtu.be/9SlR8ANDL1w" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Reconnaître un solide et ses éléments</a><BR>
+<a href="https://youtu.be/i7PtsYJhs6g" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Dessiner en perspective</a><BR>
+<a href="https://youtu.be/WhwYCIcA220" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Fabriquer un patron d'un pavé droit</a><BR>
+<a href="https://youtu.be/PzQj84LSTrE" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Représenter différentes vues d’un solide</a><BR>
+<a href="https://youtu.be/hQsUbBJfubA" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Calculer le volume d’un assemblage de cubes</a><BR>
+<a href="https://youtu.be/JgYsOuZeMaQ" target="_Blank"><image src="/images/M_images/youtube.png" border="0" /> Utiliser le litre dans un problème</a>
+</div>
+</td>
+
+<td  width=50%>
+<font size=4><B>ACTIVITÉS, PROBLÈMES</B></font>&nbsp;&nbsp;&nbsp;</font><BR><BR>
+<div style="padding:3px; padding-left:6px; border-left:4px solid #d0d0d0; margin-left:20px;">
+<A href="http://www.maths-et-tiques.fr/images/M_images/chateaufort.jpg" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-1191-1197.gif" border=0></A>&nbsp;&nbsp;&nbsp;Le château fort - <a href="https://www.maths-et-tiques.fr/index.php/expositions-deleves/solides-6e">Voir</a> les réalisations d'élèves<BR>
+<A href="/telech/rabbit-deer.docx" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-500.gif" border=0></A>&nbsp;&nbsp;&nbsp;<A href="/telech/rabbit-deer.pdf" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-501.gif" border=0></A>&nbsp;&nbsp;&nbsp;Le lapin et le cerf <BR>
+<A href="https://paperboxworld.weebly.com/the-boxes.html" target="_Blank"><image src="http://www.maths-et-tiques.fr/images/M_images/Image-11723.jpg" border=0></a>&nbsp;&nbsp;&nbsp;The boxes : Des patrons de cubes amusants qui pourront en inspirer d'autres
+</div>
+<BR><BR><BR>
+</td>
+</tr>
+</table>
+<P align="right"><a href="/index.php/cours-maths/cours-de-maths-niveau-sixieme"><Font size=1>Remonter au menu</font> <image src="/images/M_images/remonter.png" border=0></a></P>
+<BR>
+
+	
+</div>
+
+				</div>
+				<div class="clr"></div>
+				<span class="shadow-left">&nbsp;</span>
+				<span class="shadow-right">&nbsp;</span>
+					
+		
+			</div>
+				
+			<div class="clr"></div>
+		</div>
+			
+		
+	<div id="bottom6out">
+					<div id="bottom6">
+	           	<div class="module-outer">
+		<div class="module">
+			<div>
+				<div>
+					<div class="lvround-inner">
+												
+
+<div class="custom"  >
+	<center>
+<img src="/images/M_images/banniereNEW1.png" width="900">
+</center></div>
+						<div class="clr"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="clr"></div>
+		<span class="shadow-left">&nbsp;</span>
+		<span class="shadow-right">&nbsp;</span>
+	</div>
+	
+			</div>
+					
+	</div>					
+		
+		<div class="clr"></div>
+	</div>
+				<div id="foot_container" style="width:1200px;">
+				
+	<div id="foot45">
+					<div id="foot4">
+	           	<div class="module-outer">
+		<div class="module">
+			<div>
+				<div>
+					<div class="lvround-inner">
+													<h3 class="moduleh3"><strong>Actuellement                                                   </strong></h3>
+												
+			<p>Vous êtes 116&#160;personnes sur maths et tiques</p>
+
+						<div class="clr"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="clr"></div>
+		<span class="shadow-left">&nbsp;</span>
+		<span class="shadow-right">&nbsp;</span>
+	</div>
+	
+			</div>
+					
+					<div id="foot5">
+	           	<div class="module-outer">
+		<div class="module">
+			<div>
+				<div>
+					<div class="lvround-inner">
+													<h3 class="moduleh3"><strong>Statistiques</strong></h3>
+												
+
+<div class="custom"  >
+	Consulter les statistiques mensuelles du site&nbsp;&nbsp;&nbsp;<a href="/report.pdf" Target=_blank><image src="/images/M_images/static.png"></a><BR><BR>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1H4KPVKV3E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-1H4KPVKV3E');
+</script></div>
+						<div class="clr"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="clr"></div>
+		<span class="shadow-left">&nbsp;</span>
+		<span class="shadow-right">&nbsp;</span>
+	</div>
+	
+			</div>
+					
+	</div>					
+		
+		
+							
+	
+			
+			<div id="subfoot">
+								
+					<div class="copytext">&copy; ALLROUNDER</div>
+							</div>
+					
+	
+		<div class="clr"></div>
+			<div id="footer">
+				<div class="footer-inner">
+					<span class="feckl">&nbsp;</span>
+					<span class="feckr">&nbsp;</span>
+					<div id="scroll_up"> <a href="#" class="lv-tooltip" id="gotop" title="Remonter">&uarr;&uarr;&uarr;</a></div>
+						<div id="footermodule1234">
+					<div id="footermodule1">
+	           		<div class="moduletable">
+						
+
+<div class="custom"  >
+	<center><a href="http://www.maths-et-tiques.fr/index.php/mentions-legales" target="_Blank"><image src="/images/M_images/copy.png" border="0"  width="100"></a><BR>
+<a href="http://www.maths-et-tiques.fr/index.php/mentions-legales" target="_Blank"><Font size=2><u>Mentions légales</u></font></a></center>
+<BR><BR>
+<center><Font size=2>© maths et tiques 2004/2026<BR>Tous droits réservés.</font></center></div>
+		</div>
+	
+			</div>
+					
+					<div id="footermodule2">
+	           		<div class="moduletable">
+						
+
+<div class="custom"  >
+	<font size=2>Aucune reproduction, même partielle, autres que celles prévues à l'article L122-5 du code de la propriété intellectuelle, ne peut être faite de ce site sans l'autorisation expresse de l'auteur.</font></div>
+		</div>
+	
+			</div>
+					
+					<div id="footermodule3">
+	           		<div class="moduletable">
+						
+
+<div class="custom"  >
+	</div>
+		</div>
+	
+			</div>
+					
+					<div id="footermodule4">
+	           		<div class="moduletable">
+						
+
+<div class="custom"  >
+	<BR><center><a href="/index.php/auteur/presse"><font color=green>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font></a></center></div>
+		</div>
+	
+			</div>
+					
+	</div>
+				
+					
+					</div>
+				<div class="footer-bottom">
+									
+				  		<span id="date">lundi 30 novembre 2026</span>
+								  		<span id="copy"></span>
+				</div>
+			</div>		
+		<div class="clr"></div>
+	</div>	
+		
+
+<div class="custom"  >
+	<link rel="apple-touch-icon" sizes="57x57" href="http://www.maths-et-tiques.fr/images/M_images/icmt.png"/>
+<link rel="apple-touch-icon" sizes="72x72" href="http://www.maths-et-tiques.fr/images/M_images/icmt.png" />
+<link rel="apple-touch-icon" sizes="114x114" href="http://www.maths-et-tiques.fr/images/M_images/icmt.png"/></div>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l4-010",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une affirmation à réfuter",
+    "estimatedMinutes": 8,
+    "tags": [
+      "contre-exemple",
+      "réfuter",
+      "carré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Léa affirme : « Pour tout nombre $x$, les expressions $x^2 + 12$ et $8x$ donnent le même résultat. » Elle a essayé avec 2 et avec 6 : à chaque fois, les deux résultats étaient égaux."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $x^2 + 12$ pour $x = 10$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "112",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 10 ; le carré se calcule en premier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $10^2$, puis ajoute 12."
+        }
+      ],
+      "feedback": {
+        "correct": "$10^2 + 12 = 112$.",
+        "incorrect": "Élève d’abord le nombre choisi au carré, puis ajoute."
+      },
+      "solution": {
+        "lines": [
+          "$10^2 + 12 = 100 + 12 = 112$."
+        ],
+        "result": "112"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $8x$ pour $x = 10$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "80",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 10."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $8 \\times 10$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 10$, on trouve 112 d’un côté et 80 de l’autre : 10 est un contre-exemple.",
+        "incorrect": "$8x$ est le produit de 8 par le nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$8 \\times 10 = 80$.",
+          "Les deux résultats, 112 et 80, sont différents : l’affirmation de Léa est réfutée."
+        ],
+        "result": "80"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Parmi les nombres 1, 2 et 6, un seul est un contre-exemple. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un contre-exemple est un nombre pour lequel les deux résultats sont différents."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Teste chacun des trois nombres dans les deux expressions."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 1$, on trouve 13 et 8 : deux résultats différents.",
+        "incorrect": "Pour deux de ces nombres, les deux résultats sont égaux : cherche celui pour lequel ils diffèrent."
+      },
+      "solution": {
+        "lines": [
+          "Pour $x = 1$ : $1^2 + 12 = 13$ et $8 \\times 1 = 8$, deux résultats différents.",
+          "Pour $x = 2$ : $2^2 + 12 = 16$ et $8 \\times 2 = 16$, deux résultats égaux.",
+          "Pour $x = 6$ : $6^2 + 12 = 48$ et $8 \\times 6 = 48$, deux résultats égaux."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

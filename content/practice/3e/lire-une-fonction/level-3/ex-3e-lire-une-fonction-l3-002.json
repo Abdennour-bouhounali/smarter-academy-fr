@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-lire-une-fonction-l3-002",
+  "lessonCode": "lire-une-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les antécédents dans une situation",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "antécédent",
+      "situation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le tableau donne le nombre $n(x)$ d’élèves au CDI à $x$ heures. $\\begin{array}{|c|c|c|c|c|c|c|}\\hline x & 8 & 9 & 10 & 11 & 12 & 13 \\\\ \\hline n(x) & 5 & 12 & 20 & 12 & 3 & 9 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À quelles heures y a-t-il $12$ élèves au CDI ? Donne tous les nombres $x$ qui conviennent.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "integerSet",
+      "expectedAnswer": "9,11",
+      "answerFormat": "Les nombres, séparés par des virgules",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche les antécédents de $12$ par $n$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $12$ partout dans la seconde ligne."
+        }
+      ],
+      "feedback": {
+        "correct": "Les antécédents de $12$ sont $9$ et $11$.",
+        "incorrect": "Vérifie chaque nombre de ta liste, et cherche s’il en manque."
+      },
+      "solution": {
+        "lines": [
+          "$12$ apparaît sous $9$ et $11$.",
+          "Les antécédents de $12$ sont $9$ et $11$."
+        ],
+        "result": "9 ; 11"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’antécédents le nombre $20$ a-t-il dans ce tableau ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compte les cases de la seconde ligne qui contiennent $20$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours la ligne jusqu’au bout."
+        }
+      ],
+      "feedback": {
+        "correct": "$20$ a un seul antécédent ici.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$20$ apparaît sous $10$.",
+          "On lit un seul antécédent."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

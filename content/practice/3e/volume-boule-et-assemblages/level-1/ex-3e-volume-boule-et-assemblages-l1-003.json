@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l1-003",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le rayon, puis son cube",
+    "estimatedMinutes": 3,
+    "tags": [
+      "boule",
+      "rayon",
+      "diamètre",
+      "cube"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une orange a la forme d’une boule de diamètre $8$ cm. On prépare le calcul de son volume avec la formule $V = \\dfrac{4}{3} \\times \\pi \\times r^3$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rayon $r$ de cette boule, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’énoncé donne le diamètre : la formule, elle, demande le rayon."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le diamètre traverse la boule de part en part : le rayon en est la moitié."
+        }
+      ],
+      "feedback": {
+        "correct": "$r = 8 \\div 2 = 4$ cm.",
+        "incorrect": "Le rayon va du centre à la surface : c’est la moitié du diamètre, pas son double."
+      },
+      "solution": {
+        "lines": [
+          "$r = 8 \\div 2$",
+          "$r = 4$ cm"
+        ],
+        "result": "$4$ cm"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $r^3$, le nombre que la formule multiplie par $\\dfrac{4}{3} \\times \\pi$.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "64",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le cube d’un nombre est le produit de trois facteurs égaux à ce nombre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie le rayon par lui-même, puis encore une fois par le rayon."
+        }
+      ],
+      "feedback": {
+        "correct": "$r^3 = 4 \\times 4 \\times 4 = 64$.",
+        "incorrect": "Le cube n’est ni le triple ni le carré : le rayon est trois fois facteur."
+      },
+      "solution": {
+        "lines": [
+          "$r^3 = 4 \\times 4 \\times 4$",
+          "$r^3 = 64$"
+        ],
+        "result": "$64$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

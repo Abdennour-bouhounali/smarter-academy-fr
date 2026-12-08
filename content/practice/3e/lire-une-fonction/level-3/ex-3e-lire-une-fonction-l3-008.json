@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-lire-une-fonction-l3-008",
+  "lessonCode": "lire-une-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les antécédents dans une situation",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "antécédent",
+      "situation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le tableau donne la hauteur $e(x)$, en cm, de l’eau du bassin du jardin au bout de $x$ jours. $\\begin{array}{|c|c|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3 & 4 & 5 \\\\ \\hline e(x) & 30 & 26 & 24 & 26 & 30 & 30 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Au bout de combien de jours l’eau est-elle à $30$ cm ? Donne tous les nombres $x$ qui conviennent.",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "integerSet",
+      "expectedAnswer": "0,4,5",
+      "answerFormat": "Les nombres, séparés par des virgules",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche les antécédents de $30$ par $e$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $30$ partout dans la seconde ligne."
+        }
+      ],
+      "feedback": {
+        "correct": "Les antécédents de $30$ sont $0$, $4$ et $5$.",
+        "incorrect": "Vérifie chaque nombre de ta liste, et cherche s’il en manque."
+      },
+      "solution": {
+        "lines": [
+          "$30$ apparaît sous $0$, $4$ et $5$.",
+          "Les antécédents de $30$ sont $0$, $4$ et $5$."
+        ],
+        "result": "0 ; 4 ; 5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’antécédents le nombre $24$ a-t-il dans ce tableau ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compte les cases de la seconde ligne qui contiennent $24$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours la ligne jusqu’au bout."
+        }
+      ],
+      "feedback": {
+        "correct": "$24$ a un seul antécédent ici.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$24$ apparaît sous $2$.",
+          "On lit un seul antécédent."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -1,0 +1,651 @@
+/* « L’atelier des deux carrés » (SquaresAtelier.jsx), inside the lab's kit (labKit.css, its --lk-* colours). Decor
+   pale; colour for what he handles: the big rectangle blue, the band teal, the corner gold, a slab to remove white
+   with a red dashed edge. A box that holds a formula styles ITSELF, never `… span` (KaTeX). Nothing under 12 px. */
+.sq-stage {
+  --sq-blue: #3b6fd4;
+  --sq-blue-t: #cfe0ff;
+  --sq-teal: #19a38a;
+  --sq-teal-t: #c4efe4;
+  --sq-gold: #f2b84b;
+  --sq-gold-t: #ffe3a3;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* —— the formula line —— */
+.sq-formula {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 21px;
+}
+.sq-formula__sep {
+  width: 2px;
+  height: 30px;
+  background: var(--lk-line);
+}
+
+/* —— the five tabs: one line —— */
+.sq-stage .lk-tabs {
+  flex: none;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+/* —— shared rows —— */
+.sq-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.sq-row--go {
+  justify-content: center;
+  margin-top: auto;
+}
+.sq-mini {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--lk-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--lk-x2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.sq-mini:hover {
+  border-color: var(--lk-x);
+}
+.sq-line {
+  margin: 0;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: sq-pop 0.35s ease-out;
+}
+.sq-pop {
+  animation: sq-pop 0.35s ease-out;
+}
+@keyframes sq-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* —— « Couper, recoller »: the figure —— */
+.sq-fig {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 20%, #ffffff 0, #f6f8fd 70%), var(--lk-tint);
+  overflow: hidden;
+}
+.sq-fig svg {
+  position: absolute;
+  inset: 0;
+}
+.sq-fig__top rect {
+  fill: var(--sq-blue-t);
+  stroke: var(--sq-blue);
+  stroke-width: 2.5;
+}
+.sq-fig__band {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.sq-fig__band > rect {
+  fill: var(--sq-blue-t);
+  stroke: var(--sq-blue);
+  stroke-width: 2.5;
+  transition:
+    fill 0.4s,
+    stroke 0.4s;
+}
+.sq-fig__band.is-free > rect {
+  fill: var(--sq-teal-t);
+  stroke: var(--sq-teal);
+  stroke-width: 3;
+}
+.sq-fig__band:focus-visible > rect {
+  stroke: var(--lk-ink);
+  stroke-width: 4;
+}
+.sq-fig.is-moving .sq-fig__band > rect,
+.sq-fig__band:active > rect {
+  filter: drop-shadow(0 6px 6px #16203d33);
+}
+.sq-fig__grid line {
+  stroke: #16203d;
+  stroke-opacity: 0.12;
+  stroke-width: 1;
+  pointer-events: none;
+}
+/* the corner b × b: clearly there before the cut (tinted, its two sides named), then lifted away in one quick move */
+.sq-fig__corner {
+  fill: #ffd774;
+  stroke: #c08a1e;
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.35s ease-in,
+    opacity 0.35s ease-in;
+}
+.sq-fig__corner.is-out {
+  transform: translate(35%, 35%);
+  opacity: 0;
+  pointer-events: none;
+}
+.sq-fig__hole {
+  fill: #fff;
+  stroke: var(--lk-red);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  transition: opacity 0.4s;
+}
+.sq-fig__cutline {
+  stroke: var(--lk-red);
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+  animation: sq-dash 0.8s linear infinite;
+}
+@keyframes sq-dash {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+.sq-fig__frame {
+  fill: none;
+  stroke: var(--lk-ok);
+  stroke-width: 4;
+  stroke-dasharray: 10 6;
+  animation: sq-glow 1.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes sq-glow {
+  from {
+    stroke-opacity: 0.45;
+  }
+  to {
+    stroke-opacity: 1;
+  }
+}
+.sq-lab {
+  position: absolute;
+  z-index: 1;
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: #ffffffe6;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--sq-blue);
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    left 0.25s,
+    top 0.25s;
+}
+.sq-fig.is-moving .sq-lab {
+  transition: none;
+}
+.sq-lab.is-band {
+  color: #0f7a66;
+}
+.sq-lab--up {
+  transform: translate(-50%, calc(-100% - 6px));
+}
+.sq-lab--down {
+  transform: translate(-50%, 6px);
+}
+.sq-lab--left {
+  transform: translate(calc(-100% - 6px), -50%);
+}
+.sq-lab--right {
+  transform: translate(6px, -50%);
+}
+.sq-lab--in {
+  transform: translate(-50%, -50%);
+  background: transparent;
+  color: var(--lk-ink);
+  font-size: 15px;
+}
+.sq-fig__unit {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lk-soft);
+}
+
+/* the sequence he drives */
+.sq-seq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sq-seq__step {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 6px;
+  border: 2px solid var(--sq-teal);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--lk-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #9fdccd;
+  transition:
+    transform 0.1s,
+    background 0.2s;
+}
+.sq-seq__step:hover {
+  transform: translateY(-1px);
+}
+.sq-seq__step:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #9fdccd;
+}
+.sq-seq__step i {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sq-teal-t);
+  color: #0f7a66;
+  font-style: normal;
+  font-size: 13px;
+}
+.sq-seq__step.is-done {
+  background: var(--sq-teal-t);
+}
+.sq-seq__step.is-done i {
+  background: var(--sq-teal);
+  color: #fff;
+}
+.sq-seq .lk-go--quiet {
+  height: 36px;
+  min-width: 0;
+}
+.sq-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+/* —— « Les dalles »: the board of four products —— */
+.sq-slabwrap {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.sq-board {
+  display: grid;
+  grid-template-columns: 64px 150px 150px;
+  grid-template-rows: 40px 100px 100px;
+  gap: 6px;
+}
+.sq-head {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--lk-tint);
+  border: 1px dashed var(--lk-line);
+  font-size: 19px;
+  font-weight: 700;
+}
+.sq-head.is-on {
+  background: #fff;
+  border: 2px solid var(--lk-x);
+  color: var(--lk-x2);
+  animation: sq-pop 0.35s ease-out;
+}
+.sq-head--corner {
+  background: transparent;
+  border: 0;
+  color: var(--lk-soft);
+}
+.sq-cell {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  border-radius: 12px;
+  border: 2px dashed var(--lk-line);
+  background: var(--lk-tint);
+  font-size: 19px;
+  transition:
+    opacity 0.5s,
+    transform 0.5s,
+    background 0.3s;
+}
+.sq-cell.is-on {
+  border-style: solid;
+  background: #fff;
+  animation: sq-lay 0.4s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+@keyframes sq-lay {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+.sq-cell--sq.is-on {
+  border-color: var(--sq-blue);
+}
+.sq-cell--strip.is-on {
+  border-color: var(--sq-teal);
+}
+.sq-cell--unit.is-on {
+  border-color: #c08a1e;
+}
+.sq-cell.is-gone {
+  opacity: 0.25;
+  transform: scale(0.86);
+  background: linear-gradient(to top right, transparent 47%, #e0524f 48%, #e0524f 52%, transparent 53%), #fff;
+}
+.sq-cell.is-merge {
+  box-shadow: 0 0 0 4px #19a38a55;
+}
+.sq-cell__q {
+  font-size: 20px;
+  font-weight: 800;
+  color: #b7c2dd;
+}
+
+/* —— « Reconnaître » —— */
+.sq-stage--spot .lk-chips {
+  gap: 5px;
+}
+.sq-stage--spot .lk-chips__label {
+  width: 106px;
+}
+.sq-stage--spot .lk-chip {
+  padding: 3px 10px;
+}
+.sq-bench {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border-radius: 14px;
+  background: var(--lk-tint);
+}
+.sq-bench.is-diff {
+  background: #eaf8f1;
+}
+.sq-term {
+  width: 168px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--lk-line);
+  animation: sq-pop 0.35s ease-out;
+}
+.sq-term.is-square {
+  border-color: var(--sq-blue);
+}
+.sq-term b {
+  font-size: 22px;
+}
+.sq-term small {
+  min-height: 20px;
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.sq-bench__sign {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--lk-red);
+  font-size: 28px;
+  font-weight: 800;
+}
+.sq-bench.is-diff .sq-bench__sign {
+  border-color: var(--lk-ok);
+}
+.sq-verdict {
+  margin: 0;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  white-space: nowrap;
+  animation: sq-pop 0.35s ease-out;
+}
+
+/* —— « Calcul mental » —— */
+.sq-nline {
+  position: relative;
+  flex: none;
+  height: 84px;
+}
+.sq-nline svg {
+  position: absolute;
+  inset: 0;
+}
+.sq-nline__axis {
+  stroke: #9aa6c4;
+  stroke-width: 2;
+}
+.sq-nline__tick {
+  stroke: #9aa6c4;
+  stroke-width: 1.5;
+}
+.sq-nline__num {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--lk-soft);
+}
+.sq-nline__arc {
+  fill: none;
+  stroke: var(--sq-teal);
+  stroke-width: 2.5;
+}
+.sq-nline__dot {
+  fill: var(--sq-gold);
+  stroke: #8d6a22;
+  stroke-width: 2;
+  transition: cx 0.3s;
+}
+.sq-nline__mid {
+  fill: var(--sq-blue);
+}
+.sq-nline__d {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f7a66;
+}
+.sq-mental {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.sq-mental__art {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sq-mental__art figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.sq-mental__art figcaption {
+  font-size: 15px;
+}
+.sq-mental__eq {
+  font-size: 22px;
+}
+.sq-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 19px;
+}
+/* `both`: hidden during its delay, yet visible when reduced motion cuts the animation (no opacity 0 at rest) */
+.sq-steps li {
+  animation: sq-pop 0.35s ease-out both;
+  animation-delay: calc(var(--i) * 0.25s);
+}
+.sq-steps li:last-child {
+  color: var(--lk-x2);
+  font-weight: 800;
+}
+
+/* —— « Les impairs » —— */
+.sq-odds {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.sq-odds__all {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sq-odds svg {
+  position: absolute;
+  inset: 0;
+}
+.sq-oc {
+  fill: var(--sq-blue-t);
+  stroke: #fff;
+  stroke-width: 1;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sq-oc.is-odd {
+  fill: var(--sq-gold-t);
+}
+.sq-oc.is-band {
+  fill: var(--sq-teal);
+}
+
+/* —— the side panel —— */
+.sq-see p,
+.sq-real p,
+.sq-other p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.sq-see--list {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.sq-other p {
+  font-size: 13px;
+  white-space: normal;
+}
+.sq-areas {
+  display: grid;
+  gap: 5px;
+}
+.sq-areas__row {
+  display: grid;
+  grid-template-columns: 14px auto;
+  align-items: center;
+  column-gap: 6px;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+.sq-areas__row > :last-child {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  padding-left: 20px;
+}
+.sq-areas__row span {
+  color: var(--lk-soft);
+  font-weight: 700;
+}
+.sq-areas__row.is-lit {
+  background: #eaf8f1;
+}
+.sq-sw {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 2px solid;
+}
+.sq-sw--top {
+  background: var(--sq-blue-t, #cfe0ff);
+  border-color: #3b6fd4;
+}
+.sq-sw--corner {
+  background: #ffe3a3;
+  border-color: #f2b84b;
+}
+.sq-sw--rest {
+  background: #c4efe4;
+  border-color: #19a38a;
+}
+.sq-sw--frame {
+  background: #fff;
+  border-color: #2fae6b;
+  border-style: dashed;
+}
+.sq-check {
+  display: grid;
+  gap: 4px;
+}
+.sq-check__line {
+  margin: 0;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sq-rows {
+  display: grid;
+  gap: 3px;
+}
+.sq-rows p {
+  margin: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+.sq-rows p.is-last {
+  background: #e3f6f1;
+  font-weight: 700;
+}

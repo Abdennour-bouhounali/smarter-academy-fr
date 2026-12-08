@@ -1,0 +1,153 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l4-010",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Développer, puis réduire",
+    "estimatedMinutes": 8,
+    "tags": [
+      "carré d’une somme",
+      "réduire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On considère $C = (x + 6)^2 − x^2$ et $D = (x + 6)^2 − (x − 6)^2$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Développe et réduis $C$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "12x+36",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Développe le carré, puis retire $x^2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le double produit est $2 \\times x \\times 6$, le second carré est $6^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$C = 12x + 36$.",
+        "incorrect": "Le carré d’une somme a trois termes : n’oublie pas le double produit."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 6)^2 = x^2 + 12x + 36$.",
+          "$C = x^2 + 12x + 36 − x^2 = 12x + 36$."
+        ],
+        "result": "12x + 36"
+      },
+      "timeSeconds": 180
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $C$ pour $x = 3$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "72",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise la forme réduite de $C$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par 3 dans $12x + 36$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 3$, $C = 72$.",
+        "incorrect": "Multiplie d’abord, ajoute ensuite."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\times 3 + 36 = 36 + 36 = 72$."
+        ],
+        "result": "72"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Développe et réduis $D$.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "24x",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Développe les deux carrés ; le − devant la seconde parenthèse change chaque signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$(x − 6)^2 = x^2 − 12x + 36$."
+        }
+      ],
+      "feedback": {
+        "correct": "$D = 24x$.",
+        "incorrect": "Retire le second carré terme après terme, en changeant chaque signe."
+      },
+      "solution": {
+        "lines": [
+          "$D = (x^2 + 12x + 36) − (x^2 − 12x + 36)$.",
+          "$D = x^2 + 12x + 36 − x^2 + 12x − 36$.",
+          "$D = 24x$."
+        ],
+        "result": "24x"
+      },
+      "timeSeconds": 240
+    }
+  ]
+}

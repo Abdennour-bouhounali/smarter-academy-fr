@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-equation-produit-nul-l1-005",
+  "lessonCode": "equation-produit-nul",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un facteur nul",
+    "estimatedMinutes": 4,
+    "tags": [
+      "produit nul",
+      "calculer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère le produit $A = (x − 6)(x + 5)$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $A$ pour $x = 6$.",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule d’abord le premier facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le premier facteur vaut $6 − 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$0 \\times 11 = 0$ : un facteur nul annule tout le produit.",
+        "incorrect": "Calcule chaque facteur, puis multiplie-les."
+      },
+      "solution": {
+        "lines": [
+          "$(6 − 6)(6 + 5) = 0 \\times 11 = 0$."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $A$ pour $x = 4$.",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-18",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule chaque facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les facteurs valent $4 − 6$ et $4 + 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−2) \\times 9 = −18$ : aucun facteur n’est nul, le produit non plus.",
+        "incorrect": "Calcule chaque facteur, puis multiplie-les : attention au signe."
+      },
+      "solution": {
+        "lines": [
+          "$(4 − 6)(4 + 5) = (−2) \\times 9 = −18$."
+        ],
+        "result": "−18"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Pour quel nombre NÉGATIF le produit $A$ vaut-il 0 ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il faut qu’un facteur vaille 0 : regarde le second."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre pour lequel $x + 5$ vaut 0."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = −5$, le second facteur vaut 0.",
+        "incorrect": "Un produit vaut 0 quand l’un de ses facteurs vaut 0."
+      },
+      "solution": {
+        "lines": [
+          "$x + 5 = 0$ pour $x = −5$.",
+          "$A = (−11) \\times 0 = 0$."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

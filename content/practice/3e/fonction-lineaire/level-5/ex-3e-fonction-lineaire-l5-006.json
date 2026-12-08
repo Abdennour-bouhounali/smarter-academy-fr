@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-fonction-lineaire-l5-006",
+  "lessonCode": "fonction-lineaire",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un problème de proportionnalité",
+    "estimatedMinutes": 7,
+    "tags": [
+      "fonction linéaire",
+      "modéliser",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une moissonneuse récolte à cadence régulière : $95$ kg de blé en $5$ minutes. On note $f(x)$ la masse, en kg, récoltée en $x$ minutes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "La fonction $f$ est linéaire : $f(x) = ax$. Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "19",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’énoncé donne $f(5) = 95$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $95$ par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 95 \\div 5 = 19$, donc $f(x) = 19x$.",
+        "incorrect": "C’est l’image qu’on divise par le nombre."
+      },
+      "solution": {
+        "lines": [
+          "$a \\times 5 = 95$",
+          "$a = 19$"
+        ],
+        "result": "19"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On trace la droite de $f$. Quelle est l’ordonnée de son point d’abscisse $12$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "228",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’ordonnée est l’image de l’abscisse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $f(12)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(12) = 19 \\times 12 = 228$ : la droite passe par l’origine et par $(12\\,;228)$.",
+        "incorrect": "Utilise le coefficient trouvé à la première question."
+      },
+      "solution": {
+        "lines": [
+          "$f(12) = 19 \\times 12 = 228$"
+        ],
+        "result": "228"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de minutes obtient-on $437$ kg ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "23",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $19x = 437$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $437$ par $19$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 437 \\div 19 = 23$ minutes.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$19x = 437$",
+          "$x = 23$"
+        ],
+        "result": "23"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

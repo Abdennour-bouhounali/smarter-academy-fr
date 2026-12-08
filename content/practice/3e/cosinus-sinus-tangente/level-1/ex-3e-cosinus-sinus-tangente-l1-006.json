@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l1-006",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Écrire les quotients",
+    "estimatedMinutes": 4,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $GHI$ est rectangle en $I$, avec $HI = 8$ cm, $GI = 15$ cm et $GH = 17$ cm. On regarde l’angle $\\widehat{IHG}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $\\tan \\widehat{IHG}$ sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15/8",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La tangente d’un angle aigu divise le côté opposé par le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{IHG}$ : le côté opposé est $[GI]$, le côté adjacent est $[HI]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan \\widehat{IHG} = \\dfrac{GI}{HI} = \\dfrac{15}{8}$.",
+        "incorrect": "Nomme d’abord les trois côtés pour cet angle, puis choisis les deux que ce quotient compare."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan \\widehat{IHG} = \\dfrac{GI}{HI}$",
+          "$\\tan \\widehat{IHG} = \\dfrac{15}{8}$"
+        ],
+        "result": "$\\dfrac{15}{8}$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Écris $\\cos \\widehat{IHG}$ sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8/17",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le cosinus d’un angle aigu divise le côté adjacent par l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{IHG}$ : le côté adjacent est $[HI]$, l’hypoténuse est $[GH]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos \\widehat{IHG} = \\dfrac{HI}{GH} = \\dfrac{8}{17}$.",
+        "incorrect": "Nomme d’abord les trois côtés pour cet angle, puis choisis les deux que ce quotient compare."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos \\widehat{IHG} = \\dfrac{HI}{GH}$",
+          "$\\cos \\widehat{IHG} = \\dfrac{8}{17}$"
+        ],
+        "result": "$\\dfrac{8}{17}$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

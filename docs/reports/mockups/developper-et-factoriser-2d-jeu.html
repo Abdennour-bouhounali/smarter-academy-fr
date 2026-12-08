@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>« Développer un produit de deux sommes » — la leçon sur le plateau 2D (maquette jouable)</title>
+<style>
+  :root { --bg:#0e1426; --panel:#182039; --panel2:#212b4b; --ink:#f4f6ff; --soft:#a9b6e0; --line:#2f3b66;
+          --sq:#3b6fd4; --strip:#19a38a; --unit:#f2b84b; --red:#e0524f; --hole:#f59e0b; --ok:#3ddc84; --board:#121a31; --bed:#2a3355; }
+  [data-theme="light"] { --bg:#eef2fb; --panel:#ffffff; --panel2:#e6ecfb; --ink:#16203d; --soft:#52608a; --line:#cdd6ee;
+          --board:#f7f9ff; --bed:#dfe6f7; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Tahoma, Arial, sans-serif; overflow: hidden; }
+  .app { width: 1366px; height: 768px; margin: 0 auto; display: grid; grid-template-rows: 58px 1fr 62px; gap: 8px; padding: 8px 12px; }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .top h1 { font-size: 1.05rem; margin: 0; white-space: nowrap; }
+  .steps { display: flex; gap: 6px; flex: 1; justify-content: center; }
+  .steps button { font: inherit; font-weight: 800; font-size: .82rem; padding: 7px 11px; border-radius: 99px; border: 2px solid var(--line); background: transparent; color: var(--soft); cursor: pointer; }
+  .steps button.on { background: var(--sq); border-color: var(--sq); color: #fff; }
+  .steps button.done { border-color: var(--ok); color: var(--ok); }
+  .ghost { font: inherit; font-weight: 800; font-size: .85rem; padding: 7px 12px; border-radius: 10px; border: 2px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+  .mid { display: grid; grid-template-columns: 1fr 440px; gap: 10px; min-height: 0; }
+  .board { background: var(--board); border: 2px solid var(--line); border-radius: 18px; position: relative; overflow: hidden; }
+  .board svg { width: 100%; height: 100%; display: block; }
+  .side { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-height: 0; }
+  .zero { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 3px solid #19b6c9; border-radius: 18px; padding: 10px 12px; min-height: 132px; }
+  .zero svg { flex: 0 0 84px; }
+  .zero b { display: block; color: #19b6c9; font-size: .78rem; letter-spacing: .06em; }
+  #say { font-size: 1.02rem; line-height: 1.4; font-weight: 600; }
+  .zero.cheer svg { animation: hop .5s ease 3; }
+  @keyframes hop { 50% { transform: translateY(-12px) rotate(8deg); } }
+  .card { background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 14px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+  .card h2 { margin: 0; font-size: 1.1rem; }
+  .card p { margin: 0; line-height: 1.45; color: var(--soft); font-size: .96rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cnt { display: inline-flex; align-items: center; gap: 6px; background: var(--panel2); border-radius: 12px; padding: 5px 8px; font-weight: 800; }
+  .cnt i { width: 18px; height: 18px; border-radius: 4px; display: inline-block; }
+  .cnt span { min-width: 1.7rem; text-align: center; font-size: 1.15rem; }
+  button.k { font: inherit; font-weight: 800; border: 0; border-radius: 9px; padding: 5px 11px; background: var(--line); color: var(--ink); cursor: pointer; font-size: 1rem; }
+  button.go { font: inherit; font-weight: 800; font-size: 1.05rem; border: 0; border-radius: 14px; padding: 11px 18px; background: var(--unit); color: #2b1d00; cursor: pointer; box-shadow: 0 4px 0 #a9781f; }
+  button.go:active { transform: translateY(3px); box-shadow: 0 1px 0 #a9781f; }
+  button.chip { font: inherit; font-weight: 800; font-size: 1rem; border: 2px solid var(--line); border-radius: 12px; padding: 7px 12px; background: var(--panel2); color: var(--ink); cursor: pointer; }
+  button.chip.on { background: var(--sq); border-color: var(--sq); color: #fff; }
+  table.ev { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  table.ev td, table.ev th { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; }
+  table.ev th { color: var(--soft); font-weight: 700; font-size: .82rem; }
+  .vals { display: grid; gap: 8px; }
+  .val { display: flex; justify-content: space-between; align-items: center; background: var(--panel2); border-radius: 12px; padding: 8px 12px; font-weight: 800; }
+  .val small { display: block; color: var(--soft); font-weight: 600; }
+  .val b { font-size: 1.5rem; }
+  .val.diff { outline: 3px solid var(--red); }
+  input.num { width: 64px; font: inherit; font-weight: 800; font-size: 1.3rem; text-align: center; border: 3px solid var(--sq); border-radius: 12px; padding: 6px; background: var(--panel2); color: var(--ink); }
+  .seal { background: linear-gradient(135deg, #f2b84b, #f59e0b); color: #2b1d00; border-radius: 14px; padding: 10px 14px; font-weight: 800; }
+  .bottom { display: grid; grid-template-columns: 150px 1fr 190px; gap: 10px; align-items: center; }
+  #line { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; font-weight: 800; white-space: pre-wrap; }
+  .nav { font: inherit; font-weight: 800; font-size: 1.05rem; height: 100%; border: 0; border-radius: 16px; cursor: pointer; background: var(--panel2); color: var(--ink); }
+  .nav.next { background: var(--ok); color: #06261a; }
+  .nav:disabled { opacity: .35; cursor: default; }
+  .slab { animation: drop .35s ease backwards; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-26px); } }
+  .hole { fill: none; stroke: var(--hole); stroke-width: 3; stroke-dasharray: 7 6; animation: pulse 1s ease infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .pop { animation: pop .45s ease forwards; }
+  @keyframes pop { to { opacity: 0; transform: scale(.2); } }
+  .clickable { cursor: pointer; }
+  .clickable:hover { filter: brightness(1.25); }
+  svg text { font-family: inherit; font-weight: 800; fill: var(--ink); }
+  svg text.soft { fill: var(--soft); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <h1>Développer un produit de deux sommes</h1>
+    <div class="steps" id="steps"></div>
+    <button class="ghost" id="theme">Clair / Sombre</button>
+  </div>
+  <div class="mid">
+    <div class="board"><svg id="svg" viewBox="0 0 880 560" role="img" aria-label="Le plateau des dalles"></svg></div>
+    <div class="side">
+      <div class="zero" id="zero">
+        <svg viewBox="0 0 84 104" width="84" height="104" aria-hidden="true">
+          <line x1="42" y1="5" x2="42" y2="18" stroke="#1c2540" stroke-width="3"/><circle cx="42" cy="6" r="5" fill="#ffd34d"/>
+          <g id="zhead"><rect x="16" y="16" width="52" height="32" rx="14" fill="#f3f6fb" stroke="#1c2540" stroke-width="3"/>
+          <rect x="22" y="22" width="40" height="20" rx="8" fill="#1c2540"/>
+          <rect class="eye" x="29" y="27" width="8" height="10" rx="4" fill="#7dfcff"/><rect class="eye" x="47" y="27" width="8" height="10" rx="4" fill="#7dfcff"/></g>
+          <ellipse cx="42" cy="72" rx="28" ry="25" fill="#f3f6fb" stroke="#1c2540" stroke-width="3"/>
+          <path d="M15 82h54" stroke="#19b6c9" stroke-width="6" stroke-linecap="round"/>
+          <rect id="zscreen" x="25" y="56" width="34" height="24" rx="5" fill="#06202b"/>
+          <text id="zchest" x="42" y="74" font-size="18" text-anchor="middle" style="fill:#7dfcff">?</text>
+          <ellipse cx="42" cy="101" rx="12" ry="3" fill="#19b6c9" opacity=".7"/>
+        </svg>
+        <div><b>ZÉRO</b><span id="say"></span></div>
+      </div>
+      <div class="card" id="card"></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <button class="nav" id="prev">← Retour</button>
+    <div id="line"></div>
+    <button class="nav next" id="next">Suivant →</button>
+  </div>
+</div>
+
+<script>
+/* A playable sketch of ONE lesson on the 2D board (proposition 1, the tiles). Not the product: no engine, no progress,
+   no trainer, no bank. It follows the forge's order: the situation, his bet, his rule tested by the board, the seal and
+   only then the name, the minus sign, the check with a value, an exam-style question. */
+const $ = (id) => document.getElementById(id);
+const U = 44; // pixels of one metre
+const OX = 96, OY = 84;
+const KINDS = ['sq', 'strip', 'unit'];
+const FILL = { sq: 'var(--sq)', strip: 'var(--strip)', unit: 'var(--unit)' };
+const S = { step: 0, x: 3.4, done: {}, evidence: [], n: [1, 0, 0], rule: { strip: null, unit: null }, sealed: false,
+            view: '', teal: 2, xv: null, ans: ['', ''] };
+
+const sgn = (n) => (n < 0 ? '−' : '+');
+const term = (c, s, first) => {
+  if (c === 0) return '';
+  const n = Math.abs(c);
+  const body = s === '' ? String(n) : (n === 1 ? '' : n) + s;
+  return first ? (c < 0 ? '−' : '') + body : ` ${sgn(c)} ${body}`;
+};
+const poly = (c2, c1, c0) => { let o = ''; [[c2, 'x²'], [c1, 'x'], [c0, '']].forEach(([c, s]) => (o += term(c, s, o === ''))); return o || '0'; };
+const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
+const line = (t) => ($('line').textContent = t);
+
+function zero(text, chest = '?', mood = '') {
+  $('say').textContent = text;
+  $('zchest').textContent = chest;
+  $('zchest').style.fill = mood === 'sad' ? '#ff7a7a' : mood === 'ok' ? '#8dffb0' : '#7dfcff';
+  $('zscreen').setAttribute('fill', mood === 'sad' ? '#2b0b10' : mood === 'ok' ? '#06261a' : '#06202b');
+  document.querySelectorAll('.eye').forEach((e) => { e.setAttribute('height', mood === 'sad' ? 5 : 10); e.setAttribute('y', mood === 'sad' ? 31 : 27); });
+  $('zhead').setAttribute('transform', mood === 'sad' ? 'rotate(8 42 32)' : '');
+  $('zero').classList.remove('cheer');
+  if (mood === 'ok') { void $('zero').offsetWidth; $('zero').classList.add('cheer'); }
+}
+
+/** Where each slab of the finished terrace (x + a)(x + b) lies, in pixels. */
+function slots(a, b) {
+  const X = S.x * U;
+  const o = { sq: [{ x: OX, y: OY, w: X, h: X }], strip: [], unit: [] };
+  for (let i = 0; i < a; i++) o.strip.push({ x: OX + X + i * U, y: OY, w: U, h: X });
+  for (let j = 0; j < b; j++) o.strip.push({ x: OX, y: OY + X + j * U, w: X, h: U });
+  for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) o.unit.push({ x: OX + X + i * U, y: OY + X + j * U, w: U, h: U });
+  return o;
+}
+const rect = (s, cls, fill, extra = '') => `<rect class="${cls}" x="${s.x + 2}" y="${s.y + 2}" width="${s.w - 4}" height="${s.h - 4}" rx="6" ${fill ? `fill="${fill}"` : ''} ${extra}/>`;
+
+/** The terrace: its bed, its side labels, the slabs laid (n per kind, or all), the holes, what is left over. */
+function terrace(a, b, { n = null, holes = false, blocks = false, split = false } = {}) {
+  const X = S.x * U, W = X + a * U, D = X + b * U, sl = slots(a, b);
+  let h = `<rect x="${OX - 6}" y="${OY - 6}" width="${W + 12}" height="${D + 12}" rx="10" fill="var(--bed)"/>`;
+  h += `<text x="${OX + X / 2}" y="${OY - 22}" font-size="22" text-anchor="middle">x</text><text x="${OX + X + (a * U) / 2}" y="${OY - 22}" font-size="22" text-anchor="middle">+ ${a}</text>`;
+  h += `<text x="${OX - 30}" y="${OY + X / 2 + 8}" font-size="22" text-anchor="middle">x</text><text x="${OX - 34}" y="${OY + X + (b * U) / 2 + 8}" font-size="22" text-anchor="middle">+ ${b}</text>`;
+  h += `<path d="M${OX} ${OY - 12}h${X}M${OX + X + 4} ${OY - 12}h${a * U - 4}M${OX - 12} ${OY}v${X}M${OX - 12} ${OY + X + 4}v${b * U - 4}" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>`;
+  let empty = 0, over = 0, i = 0;
+  KINDS.forEach((k, ki) => {
+    const want = n ? n[ki] : sl[k].length;
+    sl[k].forEach((s, j) => {
+      if (j < want) h += rect(s, 'slab', FILL[k], `style="animation-delay:${i++ * 45}ms"`);
+      else if (holes) { h += rect(s, 'hole', ''); empty++; }
+    });
+    over += Math.max(0, want - sl[k].length);
+  });
+  if (n && over) {
+    const px = 640;
+    h += `<rect x="${px - 14}" y="330" width="210" height="130" rx="12" fill="var(--bed)"/><text class="soft" x="${px + 90}" y="322" font-size="16" text-anchor="middle">la palette : ce qui reste</text>`;
+    let c = 0;
+    KINDS.forEach((k, ki) => { for (let e = 0; e < Math.min(8, n[ki] - sl[k].length); e++) { h += `<rect class="slab" x="${px + (c % 8) * 23}" y="${350 + Math.floor(c / 8) * 34}" width="20" height="${k === 'unit' ? 20 : 30}" rx="4" fill="${FILL[k]}"/>`; c++; } });
+  }
+  if (blocks) {
+    const B = (x, y, w, hh, t) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="none" stroke="#fff" stroke-width="4" rx="8"/><rect x="${x + w / 2 - 34}" y="${y + hh / 2 - 17}" width="68" height="32" rx="10" fill="#0e1426"/><text x="${x + w / 2}" y="${y + hh / 2 + 6}" font-size="18" text-anchor="middle" style="fill:#fff">${t}</text>`;
+    h += B(OX, OY, X, X, 'x · x') + B(OX + X, OY, a * U, X, `${a} · x`) + B(OX, OY + X, X, b * U, `x · ${b}`) + B(OX + X, OY + X, a * U, b * U, `${a} · ${b}`);
+  }
+  if (split) {
+    h += `<line x1="${OX + X}" y1="${OY - 30}" x2="${OX + X}" y2="${OY + D + 30}" stroke="var(--hole)" stroke-width="5" stroke-dasharray="10 8"/>`;
+    h += `<text x="${OX + X / 2}" y="${OY + D + 36}" font-size="19" text-anchor="middle">x(x + ${b})</text><text x="${OX + X + (a * U) / 2}" y="${OY + D + 36}" font-size="19" text-anchor="middle">${a}(x + ${b})</text>`;
+  }
+  $('svg').innerHTML = h;
+  return { empty, over, need: [1, a + b, a * b] };
+}
+
+const counters = () => `<div class="row">${[['dalles x²', 'sq'], ['bandes x', 'strip'], ['dalles 1', 'unit']].map(([t, k], i) =>
+  `<span class="cnt"><i style="background:var(--${k})"></i>${t} <button class="k" data-m="${i}">−</button><span id="n${i}">${S.n[i]}</span><button class="k" data-p="${i}">+</button></span>`).join('')}</div>`;
+function bindCounters() {
+  document.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => { const i = +b.dataset.m; S.n[i] = Math.max(0, S.n[i] - 1); $(`n${i}`).textContent = S.n[i]; }));
+  document.querySelectorAll('[data-p]').forEach((b) => (b.onclick = () => { const i = +b.dataset.p; S.n[i] = Math.min(24, S.n[i] + 1); $(`n${i}`).textContent = S.n[i]; }));
+}
+/** What the board says after slabs were laid — never « faux »: where the holes are, what is left over. */
+function verdict(r, okText) {
+  if (!r.empty && !r.over) { zero(okText, '0', 'ok'); return true; }
+  const parts = [];
+  if (r.empty) parts.push(`Il reste ${plural(r.empty, 'emplacement vide', 'emplacements vides')} : regarde où ils sont.`);
+  if (r.over) parts.push(`${plural(r.over, 'dalle est restée', 'dalles sont restées')} sur la palette.`);
+  zero(parts.join(' '), String(r.empty + r.over), 'sad');
+  return false;
+}
+const finish = () => { S.done[S.step] = true; nav(); };
+
+/** A step where he prepares an order and the board answers (used twice: his bet, then a second terrace). */
+function orderStep(a, b, intro, title) {
+  return {
+    title,
+    enter() {
+      S.n = [1, 0, 0];
+      terrace(a, b, { n: [0, 0, 0] });
+      line(`(x + ${a})(x + ${b}) = ?`);
+      zero(intro);
+      $('card').innerHTML = `<h2>Ta commande</h2><p>Combien de dalles de chaque sorte pour couvrir la terrasse, quelle que soit x ?</p>${counters()}
+        <div class="row"><button class="go" id="lay">Poser les dalles</button></div>
+        <p>Les dalles se posent ; le plateau montre les trous et ce qui reste. Tu peux recommencer autant que tu veux.</p>`;
+      bindCounters();
+      $('lay').onclick = () => {
+        const r = terrace(a, b, { n: S.n, holes: true });
+        if (verdict(r, 'Pile ce qu’il faut : la terrasse est complète. Je note ce résultat dans ton carnet.')) {
+          line(`(x + ${a})(x + ${b}) = ${poly(...r.need)}`);
+          if (!S.evidence.some((e) => e.a === a && e.b === b)) S.evidence.push({ a, b, n: r.need });
+          finish();
+        } else line(`(x + ${a})(x + ${b}) = ?     ta commande : ${poly(...S.n)}`);
+      };
+    },
+  };
+}
+
+const RULES = { 'a + b': (a, b) => a + b, 'a × b': (a, b) => a * b, a: (a) => a, b: (a, b) => b };
+const STEPS = [
+  {
+    title: 'La situation',
+    enter() {
+      terrace(3, 2, { n: [0, 0, 0] });
+      line('(x + 3)(x + 2) = ?');
+      zero('Une terrasse de x + 3 mètres sur x + 2 mètres. Le client n’a pas encore choisi x ! Fais varier x : la terrasse change… et la commande ?');
+      $('card').innerHTML = `<h2>Le chantier</h2><p>Trois sortes de dalles : la grande <b style="color:var(--sq)">x sur x</b>, la bande <b style="color:var(--strip)">x sur 1</b>, la petite <b style="color:var(--unit)">1 sur 1</b>.</p>
+        <div class="row"><b>x =</b><input type="range" id="xr" min="2" max="4.6" step="0.1" value="${S.x}" style="flex:1"><b id="xt">${S.x.toFixed(1).replace('.', ',')} m</b></div>
+        <p>Glisse le curseur. Le carreleur doit commander <b>avant</b> de connaître x : il lui faut une commande qui marche pour tous les x.</p>`;
+      $('xr').oninput = (e) => { S.x = +e.target.value; $('xt').textContent = S.x.toFixed(1).replace('.', ',') + ' m'; terrace(3, 2, { n: [0, 0, 0] }); if (!S.done[0]) finish(); };
+    },
+  },
+  orderStep(3, 2, 'À toi de parier : prépare la commande de la terrasse x + 3 sur x + 2, je pose les dalles.', 'Ton pari'),
+  orderStep(1, 4, 'Une autre terrasse : x + 1 sur x + 4. Même question. Sers-toi de ce que tu viens de voir.', 'Une autre'),
+  {
+    title: 'Ta règle',
+    enter() {
+      const [a, b] = [2, 5];
+      terrace(a, b, { n: [0, 0, 0] });
+      line(S.sealed ? '(x + a)(x + b) = x² + (a + b)x + ab' : '(x + a)(x + b) = ?');
+      zero('Deux terrasses dans ton carnet. Écris ta règle pour N’IMPORTE quelle terrasse x + a sur x + b. Je la teste sur une terrasse que tu n’as jamais vue : x + 2 sur x + 5.');
+      const rows = S.evidence.map((e) => `<tr><td>(x + ${e.a})(x + ${e.b})</td><td>${e.n[0]}</td><td>${e.n[1]}</td><td>${e.n[2]}</td></tr>`).join('') || '<tr><td colspan="4">Ton carnet est vide : reviens poser les deux terrasses.</td></tr>';
+      const chips = (k) => Object.keys(RULES).map((r) => `<button class="chip${S.rule[k] === r ? ' on' : ''}" data-rule="${k}|${r}">${r}</button>`).join('');
+      $('card').innerHTML = `<h2>Ton carnet</h2><table class="ev"><tr><th>terrasse</th><th>x²</th><th>bandes x</th><th>dalles 1</th></tr>${rows}</table>
+        <div class="row"><b style="min-width:5.6rem">bandes x :</b>${chips('strip')}</div><div class="row"><b style="min-width:5.6rem">dalles 1 :</b>${chips('unit')}</div>
+        <div class="row"><button class="go" id="test">Tester ma règle</button><span id="extra"></span></div>`;
+      document.querySelectorAll('[data-rule]').forEach((c) => (c.onclick = () => { const [k, r] = c.dataset.rule.split('|'); S.rule[k] = r; STEPS[3].enter(); }));
+      const views = () => {
+        $('extra').innerHTML = `<button class="chip" id="v1">Les quatre produits</button> <button class="chip" id="v2">En deux temps</button>`;
+        $('v1').onclick = () => { terrace(a, b, { blocks: true }); line(`(x + ${a})(x + ${b}) = x·x + x·${b} + ${a}·x + ${a}·${b}`); zero('Chaque terme de la première parenthèse multiplie chaque terme de la seconde : quatre produits, quatre blocs.', '0', 'ok'); };
+        $('v2').onclick = () => { terrace(a, b, { split: true }); line(`(x + ${a})(x + ${b}) = x(x + ${b}) + ${a}(x + ${b})`); zero('Coupe la terrasse en deux bandes : tu retrouves deux fois la distributivité que tu connais depuis la 4e.', '0', 'ok'); };
+      };
+      if (S.sealed) { terrace(a, b); $('card').insertAdjacentHTML('beforeend', '<div class="seal">Clé forgée : la double distributivité</div>'); views(); }
+      $('test').onclick = () => {
+        if (!S.rule.strip || !S.rule.unit) return zero('Choisis d’abord ta règle pour les bandes x et pour les dalles 1.');
+        const n = [1, RULES[S.rule.strip](a, b), RULES[S.rule.unit](a, b)];
+        const r = terrace(a, b, { n, holes: true });
+        if (verdict(r, 'Ta règle couvre une terrasse que tu n’avais jamais vue. Elle est scellée : elle a un nom, la double distributivité.')) {
+          S.sealed = true;
+          line('(x + a)(x + b) = x² + (a + b)x + ab');
+          if (!document.querySelector('.seal')) $('card').insertAdjacentHTML('beforeend', '<div class="seal">Clé forgée : la double distributivité</div>');
+          views();
+          finish();
+        } else line(`ta règle donne : ${poly(...n)}     pour (x + ${a})(x + ${b})`);
+      };
+    },
+  },
+  {
+    title: 'Avec un moins',
+    enter() {
+      S.teal = 2;
+      const draw = () => {
+        const X = S.x * U;
+        let h = `<text class="soft" x="${OX}" y="${OY - 30}" font-size="18">(x − 3)(x + 2) : rouge = une dalle à RETIRER de la commande</text>`;
+        h += rect({ x: OX, y: OY, w: X, h: X }, '', FILL.sq);
+        for (let i = 0; i < 2; i++) h += rect({ x: OX + X + 14 + i * U, y: OY, w: U, h: X }, i < S.teal ? 'clickable' : 'pop', FILL.strip, i < S.teal ? `data-teal="1"` : `style="transform-box:fill-box;transform-origin:center"`);
+        for (let j = 0; j < 3; j++) h += rect({ x: OX, y: OY + X + 14 + j * U, w: X, h: U }, j < 1 + S.teal ? '' : 'pop', 'var(--red)', `style="transform-box:fill-box;transform-origin:center"`);
+        for (let j = 0; j < 3; j++) for (let i = 0; i < 2; i++) h += rect({ x: OX + X + 14 + i * U, y: OY + X + 14 + j * U, w: U, h: U }, '', 'var(--red)');
+        $('svg').innerHTML = h;
+        document.querySelectorAll('[data-teal]').forEach((t) => (t.onclick = () => { S.teal--; draw(); }));
+        const red = 1 + S.teal;
+        line(S.teal ? `x² + ${S.teal === 1 ? '' : S.teal}x − ${red === 1 ? '' : red}x − 6` : '(x − 3)(x + 2) = x² − x − 6');
+        if (!S.teal) { zero('Deux bandes à poser ont annulé deux bandes à retirer. Il reste une bande à retirer : −x.', '0', 'ok'); finish(); }
+      };
+      zero('Ta règle donne : x², deux bandes à poser, trois bandes à retirer, six dalles à retirer. Une bande à poser et une bande à retirer s’annulent : clique une bande verte.');
+      $('card').innerHTML = `<h2>Réduire</h2><p>Une dalle à poser et la même dalle à retirer : le carreleur ne livre rien. Clique chaque <b style="color:var(--strip)">bande verte</b> pour l’annuler avec une <b style="color:var(--red)">bande rouge</b>.</p><p>La ligne du bas s’écrit toute seule à chaque geste.</p>`;
+      draw();
+    },
+  },
+  {
+    title: 'Vérifier',
+    enter() {
+      $('svg').innerHTML = `<text x="440" y="250" font-size="26" text-anchor="middle">Pas de dalles ici : seulement des nombres.</text><text class="soft" x="440" y="290" font-size="19" text-anchor="middle">Donne une valeur à x et compare les trois calculs.</text>`;
+      line('(x − 3)(x + 2)   et   x² − x − 6   et   x² − 6 ?');
+      zero('Un camarade a écrit (x − 3)(x + 2) = x² − 6. Trouve une valeur de x qui le démasque.');
+      const show = () => {
+        const x = S.xv;
+        const raw = x === null ? null : [(x - 3) * (x + 2), x * x - x - 6, x * x - 6];
+        const v = raw ? raw.map((k) => String(k).replace('-', '−')) : ['…', '…', '…'];
+        $('card').innerHTML = `<h2>La valeur de x</h2><div class="row">${[0, 1, 2, 3, 4, 5].map((k) => `<button class="chip${x === k ? ' on' : ''}" data-x="${k}">${k}</button>`).join('')}</div>
+          <div class="vals"><div class="val"><span>(x − 3)(x + 2)<small>le produit</small></span><b>${v[0]}</b></div>
+          <div class="val"><span>x² − x − 6<small>ton développement</small></span><b>${v[1]}</b></div>
+          <div class="val${x !== null && v[2] !== v[0] ? ' diff' : ''}"><span>x² − 6<small>celui du camarade</small></span><b>${v[2]}</b></div></div>`;
+        document.querySelectorAll('[data-x]').forEach((c) => (c.onclick = () => { S.xv = +c.dataset.x; show(); }));
+        if (x === null) return;
+        if (v[2] === v[0]) zero(`Pour x = ${x}, les trois donnent ${v[0]}. Une valeur qui marche ne prouve rien : essaie une autre.`, '?');
+        else { zero(`Pour x = ${x} : le produit vaut ${v[0]}, le sien vaut ${v[2]}. Un seul nombre suffit à le démasquer. Le tien tient toujours.`, '0', 'ok'); finish(); }
+      };
+      show();
+    },
+  },
+  {
+    title: 'À toi',
+    enter() {
+      const [a, b] = [4, 3];
+      terrace(a, b, { n: [0, 0, 0] });
+      line('(x + 4)(x + 3) = x² + …x + …');
+      zero('Comme au brevet : sans dalles d’abord. Écris le développement, puis je pose les dalles de TA réponse pour voir.');
+      $('card').innerHTML = `<h2>Développe et réduis</h2><div class="row" style="font-size:1.3rem;font-weight:800">(x + 4)(x + 3) = x² + <input class="num" id="c1" inputmode="numeric" value="${S.ans[0]}"> x + <input class="num" id="c0" inputmode="numeric" value="${S.ans[1]}"></div>
+        <div class="row"><button class="go" id="chk">Poser ma réponse</button></div><p>Dans la vraie leçon, cette partie continue dans l’entraîneur et les sujets de brevet, sans plateau.</p>`;
+      $('chk').onclick = () => {
+        S.ans = [$('c1').value, $('c0').value];
+        const n = [1, parseInt(S.ans[0], 10), parseInt(S.ans[1], 10)];
+        if (n.some((k) => Number.isNaN(k) || k < 0)) return zero('Écris deux nombres entiers dans les cases.');
+        const r = terrace(a, b, { n, holes: true });
+        if (verdict(r, 'Exact : 7 bandes, 12 dalles. Tu as la clé de la leçon.')) { line(`(x + 4)(x + 3) = ${poly(...n)}`); finish(); }
+        else line(`(x + 4)(x + 3) = ?     ta réponse : ${poly(...n)}`);
+      };
+    },
+  },
+  {
+    title: 'Bilan',
+    enter() {
+      terrace(2, 5, { blocks: true });
+      line('(a + b)(c + d) = ac + ad + bc + bd');
+      zero('Leçon terminée. Ce que tu as forgé : chaque terme de la première parenthèse multiplie chaque terme de la seconde.', '0', 'ok');
+      $('card').innerHTML = `<h2>Ce que tu sais faire</h2><p>• Développer (a + b)(c + d) : quatre produits.<br>• Le retrouver en deux temps avec la distributivité simple.<br>• Réduire quand il y a un moins.<br>• Contrôler avec une valeur de x.</p>
+        <div class="seal">Clé forgée : la double distributivité</div>
+        <p><b>Maquette :</b> ensuite viendraient l’entraîneur, les sujets de brevet et la page de révision, qui existent déjà dans le moteur.</p>`;
+      S.done[S.step] = true;
+    },
+  },
+];
+
+function nav() {
+  $('steps').innerHTML = STEPS.map((s, i) => `<button class="${i === S.step ? 'on' : S.done[i] ? 'done' : ''}" data-step="${i}">${i + 1} · ${s.title}</button>`).join('');
+  document.querySelectorAll('[data-step]').forEach((b) => (b.onclick = () => go(+b.dataset.step)));
+  $('prev').disabled = S.step === 0;
+  $('next').disabled = S.step === STEPS.length - 1 || !S.done[S.step];
+}
+function go(i) { S.step = i; STEPS[i].enter(); nav(); }
+$('prev').onclick = () => go(S.step - 1);
+$('next').onclick = () => go(S.step + 1);
+$('theme').onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; };
+go(0);
+</script>
+</body>
+</html>

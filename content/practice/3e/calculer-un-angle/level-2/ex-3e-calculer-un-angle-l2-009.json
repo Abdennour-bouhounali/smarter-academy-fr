@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-calculer-un-angle-l2-009",
+  "lessonCode": "calculer-un-angle",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "De la valeur à l’angle",
+    "estimatedMinutes": 4,
+    "tags": [
+      "arccos",
+      "arcsin",
+      "arctan",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Pour un angle aigu $\\widehat{E}$, on sait que $\\sin \\widehat{E} = 0{,}83$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la mesure de l’angle $\\widehat{E}$, arrondie au degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "56",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On connaît le sinus de l’angle, on cherche l’angle : c’est le chemin inverse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Utilise la touche arcsin (souvent notée $\\sin^{-1}$), calculatrice en degrés."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\arcsin(0{,}83) = 56{,}098\\ldots$, soit environ $56^\\circ$.",
+        "incorrect": "La touche $\\sin$ part d’un angle. Ici, $0{,}83$ est un quotient : il faut la touche qui remonte à l’angle."
+      },
+      "solution": {
+        "lines": [
+          "$\\widehat{E} = \\arcsin(0{,}83)$",
+          "$\\widehat{E} \\approx 56^\\circ$"
+        ],
+        "result": "$56^\\circ$"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne maintenant cette mesure arrondie au dixième de degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "56.1",
+      "answerFormat": "Un nombre décimal de degrés, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour arrondir au dixième, c’est le chiffre des centièmes qui décide."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis l’affichage de la calculatrice : le deuxième chiffre après la virgule dit s’il faut passer au dixième suivant."
+        }
+      ],
+      "feedback": {
+        "correct": "$56{,}098\\ldots \\approx 56{,}1$ : l’angle mesure environ $56{,}1^\\circ$.",
+        "incorrect": "Arrondir n’est pas couper : le chiffre qui suit celui que tu gardes dit s’il faut passer au suivant."
+      },
+      "solution": {
+        "lines": [
+          "affichage : $56{,}098\\ldots$",
+          "$\\widehat{E} \\approx 56{,}1^\\circ$"
+        ],
+        "result": "$56{,}1^\\circ$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-fonction-affine-l5-001",
+  "lessonCode": "fonction-affine",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une quantité qui diminue",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "coefficient négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une bougie mesure $24$ cm. Elle raccourcit de $3$ cm chaque heure. On note $f(x)$ sa hauteur, en cm, au bout de $x$ heures, et on l’écrit $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La quantité diminue : son coefficient est négatif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre $a$ est ce qui change à chaque fois, avec son signe."
+        }
+      ],
+      "feedback": {
+        "correct": "Chaque fois, il y a $3$ de moins : $a = -3$ et $f(x) = -3x + 24$.",
+        "incorrect": "Quand la quantité diminue, la droite descend : $a$ est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$b = 24$ : ce qu’il y a au départ.",
+          "$a = -3$ : ce qui s’en va à chaque fois."
+        ],
+        "result": "−3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $5$ dans $-3x + 24$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $24 - 3 \\times 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(5) = -3 \\times 5 + 24 = 9$.",
+        "incorrect": "Le produit est négatif : on le retire de ce qu’il y avait au départ."
+      },
+      "solution": {
+        "lines": [
+          "$f(5) = -3 \\times 5 + 24$",
+          "$f(5) = -15 + 24 = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de heures peut-on dire : « elle est entièrement consumée » ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche $x$ tel que $f(x) = 0$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $-3x + 24 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3x = 24$ donne $x = 8$ : la droite coupe l’axe des abscisses en $8$.",
+        "incorrect": "Vérifie en recalculant $f$ avec ta réponse : on doit trouver 0."
+      },
+      "solution": {
+        "lines": [
+          "$-3x + 24 = 0$",
+          "$3x = 24$",
+          "$x = 8$"
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

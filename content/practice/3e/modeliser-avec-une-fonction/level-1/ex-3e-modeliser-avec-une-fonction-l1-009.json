@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l1-009",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Du tarif à la formule",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "modéliser",
+      "formule"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un livreur demande $7$ € par commande, puis $2$ € par kilomètre. On note $p(x)$ le prix, en euros, pour $x$ kilomètres, et on l’écrit $p(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel nombre multiplie $x$ dans la formule ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche ce qui est payé à chaque fois, et ce qui est payé une seule fois."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre qui multiplie $x$ est le prix payé à chaque unité."
+        }
+      ],
+      "feedback": {
+        "correct": "$2$ € sont payés à chaque fois : $p(x) = 2x + 7$.",
+        "incorrect": "Ce qui est payé une seule fois ne multiplie pas $x$."
+      },
+      "solution": {
+        "lines": [
+          "À chaque fois : $2$ €. Une seule fois : $7$ €.",
+          "$p(x) = 2x + 7$"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien paie-t-on, en euros, pour $9$ kilomètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule l’image de $9$ par $p$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Remplace $x$ par $9$ dans $2x + 7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p(9) = 2 \\times 9 + 7 = 25$.",
+        "incorrect": "La multiplication d’abord, puis on ajoute ce qui est payé une seule fois."
+      },
+      "solution": {
+        "lines": [
+          "$p(9) = 2 \\times 9 + 7$",
+          "$p(9) = 25$"
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

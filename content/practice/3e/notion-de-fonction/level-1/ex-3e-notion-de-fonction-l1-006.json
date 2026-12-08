@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notion-de-fonction-l1-006",
+  "lessonCode": "notion-de-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire la notation des fonctions",
+    "estimatedMinutes": 2,
+    "tags": [
+      "fonction",
+      "notation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction $r$ associe au nombre $10$ le nombre $4$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec la notation des fonctions, on écrit $r(\\ldots) = 4$. Quel nombre s’écrit entre les parenthèses ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "recall",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les parenthèses accueillent le nombre que la fonction reçoit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La fonction $r$ reçoit un nombre et en donne un autre : lequel reçoit-elle ?"
+        }
+      ],
+      "feedback": {
+        "correct": "On écrit $r(10) = 4$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$r$ reçoit $10$ et donne $4$.",
+          "$r(10) = 4$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $r(10)$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "recall",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$r(10)$ est le nombre que $r$ associe à $10$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis la phrase de l’énoncé."
+        }
+      ],
+      "feedback": {
+        "correct": "$r(10) = 4$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$r(10) = 4$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

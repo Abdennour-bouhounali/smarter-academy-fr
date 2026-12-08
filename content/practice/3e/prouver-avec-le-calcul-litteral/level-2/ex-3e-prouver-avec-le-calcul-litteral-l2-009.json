@@ -1,0 +1,152 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l2-009",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un essai, puis une preuve",
+    "estimatedMinutes": 5,
+    "tags": [
+      "programme de calcul",
+      "prouver",
+      "réduire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui soustraire 2 ; multiplier le résultat par 6 ; ajouter 17. Programme B : choisir un nombre ; le multiplier par 6 ; ajouter 5."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le programme A, quel résultat obtient-on en choisissant 10 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "65",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Suis les trois étapes dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $10 − 2$, multiplie ce résultat, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$(10 − 2) \\times 6 + 17 = 65$.",
+        "incorrect": "La soustraction se fait en premier : c’est son résultat qui est multiplié."
+      },
+      "solution": {
+        "lines": [
+          "$10 − 2 = 8$.",
+          "$8 \\times 6 = 48$.",
+          "$48 + 17 = 65$."
+        ],
+        "result": "65"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec le programme B, quel résultat obtient-on en choisissant 10 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "65",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans le programme B, la multiplication se fait en premier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $10 \\times 6$, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne aussi 65. Un essai qui marche : pas encore une preuve.",
+        "incorrect": "Multiplie d’abord le nombre choisi, ajoute ensuite."
+      },
+      "solution": {
+        "lines": [
+          "$10 \\times 6 = 60$.",
+          "$60 + 5 = 65$."
+        ],
+        "result": "65"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Écris le résultat du programme A, développé et réduit.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "6x+5",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La soustraction se fait d’abord : son résultat est multiplié en entier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $6(x − 2) + 17$, distribue 6, puis regroupe les deux nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$6(x − 2) + 17 = 6x + 5$ : c’est l’expression du programme B. Les deux programmes donnent le même résultat pour tout nombre.",
+        "incorrect": "Distribue le multiplicateur sur les deux termes de la parenthèse, puis regroupe les deux nombres."
+      },
+      "solution": {
+        "lines": [
+          "Programme A : $6(x − 2) + 17 = 6x − 12 + 17 = 6x + 5$.",
+          "Programme B : $6x + 5$.",
+          "La même forme réduite : les deux programmes donnent le même résultat pour tout nombre."
+        ],
+        "result": "6x + 5"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

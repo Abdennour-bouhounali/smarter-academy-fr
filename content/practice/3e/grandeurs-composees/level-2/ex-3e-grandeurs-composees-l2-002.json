@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-grandeurs-composees-l2-002",
+  "lessonCode": "grandeurs-composees",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’unité d’un calcul",
+    "estimatedMinutes": 4,
+    "tags": [
+      "unités",
+      "cohérence",
+      "simplifier"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On effectue le calcul suivant : $12$ m/s $\\times$ $5$ s."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’unité du résultat de ce calcul ? Écris $1$ pour « s », $2$ pour « m », $3$ pour « m/s² ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les unités se calculent comme des nombres : écris chacune d’elles comme une fraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie les deux unités, puis simplifie ce qui se trouve à la fois au numérateur et au dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{\\text{m}}{\\text{s}} \\times \\text{s} = \\text{m}$.",
+        "incorrect": "Une unité présente au numérateur et au dénominateur se simplifie ; une unité seule reste."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{\\text{m}}{\\text{s}} \\times \\text{s} = \\text{m}$"
+        ],
+        "result": "2 (m)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule ce résultat.",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "60",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les nombres suivent l’opération écrite ; l’unité est celle que tu viens de trouver."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $12 \\times 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 \\times 5 = 60$ m.",
+        "incorrect": "Refais l’opération écrite sur les deux nombres, sans les échanger."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\times 5 = 60$ m"
+        ],
+        "result": "$60$ m"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

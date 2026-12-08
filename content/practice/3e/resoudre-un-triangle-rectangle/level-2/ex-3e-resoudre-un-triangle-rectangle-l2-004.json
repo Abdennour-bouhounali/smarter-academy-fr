@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l2-004",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "À partir de deux longueurs",
+    "estimatedMinutes": 6,
+    "tags": [
+      "Pythagore",
+      "angle",
+      "résoudre",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $DEF$ est rectangle en $E$, avec $DE = 5$ cm et $EF = 9$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $DF$, arrondie au dixième de centimètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10.3",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’hypoténuse : son carré est la somme des carrés des deux autres côtés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute les carrés des deux côtés de l’angle droit, puis prends la racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "$DF^2 = 5^2 + 9^2 = 106$, donc $DF = \\sqrt{106} \\approx 10{,}3$ cm.",
+        "incorrect": "On ajoute les carrés, pas les longueurs ; et l’on n’oublie pas la racine carrée à la fin."
+      },
+      "solution": {
+        "lines": [
+          "$DF^2 = 5^2 + 9^2 = 106$",
+          "$DF \\approx 10{,}3$ cm"
+        ],
+        "result": "10{,}3 cm"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la mesure de l’angle $\\widehat{EDF}$, arrondie au degré.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "61",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour cet angle, $[EF]$ est le côté opposé et $[DE]$ est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec les deux longueurs de l’énoncé, puis remonte à l’angle avec la touche arctan."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan \\widehat{EDF} = \\dfrac{9}{5}$, donc $\\widehat{EDF} = \\arctan\\left(\\dfrac{9}{5}\\right) \\approx 61^\\circ$.",
+        "incorrect": "Vérifie les deux côtés du quotient, puis la touche : celle qui part d’un quotient. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan \\widehat{EDF} = \\dfrac{9}{5}$",
+          "$\\widehat{EDF} = \\arctan\\left(\\dfrac{9}{5}\\right) \\approx 61^\\circ$"
+        ],
+        "result": "$61^\\circ$"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

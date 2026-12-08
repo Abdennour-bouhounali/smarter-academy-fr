@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l4-008",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une affirmation à réfuter",
+    "estimatedMinutes": 8,
+    "tags": [
+      "contre-exemple",
+      "réfuter",
+      "carré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Léa affirme : « Pour tout nombre $x$, les expressions $x^2 + 5$ et $6x$ donnent le même résultat. » Elle a essayé avec 1 et avec 5 : à chaque fois, les deux résultats étaient égaux."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $x^2 + 5$ pour $x = −1$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par −1 ; le carré se calcule en premier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−1)^2$, puis ajoute 5."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−1)^2 + 5 = 6$.",
+        "incorrect": "Élève d’abord le nombre choisi au carré, puis ajoute."
+      },
+      "solution": {
+        "lines": [
+          "$(−1)^2 + 5 = 1 + 5 = 6$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $6x$ pour $x = −1$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-6",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par −1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $6 \\times (−1)$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = −1$, on trouve 6 d’un côté et −6 de l’autre : −1 est un contre-exemple.",
+        "incorrect": "$6x$ est le produit de 6 par le nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times (−1) = −6$.",
+          "Les deux résultats, 6 et −6, sont différents : l’affirmation de Léa est réfutée."
+        ],
+        "result": "−6"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Parmi les nombres 1, 3 et 5, un seul est un contre-exemple. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un contre-exemple est un nombre pour lequel les deux résultats sont différents."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Teste chacun des trois nombres dans les deux expressions."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 3$, on trouve 14 et 18 : deux résultats différents.",
+        "incorrect": "Pour deux de ces nombres, les deux résultats sont égaux : cherche celui pour lequel ils diffèrent."
+      },
+      "solution": {
+        "lines": [
+          "Pour $x = 1$ : $1^2 + 5 = 6$ et $6 \\times 1 = 6$, deux résultats égaux.",
+          "Pour $x = 3$ : $3^2 + 5 = 14$ et $6 \\times 3 = 18$, deux résultats différents.",
+          "Pour $x = 5$ : $5^2 + 5 = 30$ et $6 \\times 5 = 30$, deux résultats égaux."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

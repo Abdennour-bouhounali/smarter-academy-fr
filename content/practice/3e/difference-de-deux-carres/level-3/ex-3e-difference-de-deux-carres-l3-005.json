@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l3-005",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un calcul malin",
+    "estimatedMinutes": 5,
+    "tags": [
+      "calcul mental",
+      "différence de deux carrés"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On calcule $23 \\times 17$ de tête, en l’écrivant $(a + b)(a − b)$ avec $a$ et $b$ entiers positifs."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "23 et 17 sont à la même distance d’un nombre rond."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$a$ est le nombre au milieu des deux facteurs."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 20$.",
+        "incorrect": "Cherche le nombre placé juste au milieu des deux facteurs."
+      },
+      "solution": {
+        "lines": [
+          "$23 = 20 + 3$ et $17 = 20 − 3$."
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est l’écart entre $a$ et chacun des deux facteurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $23 − 20$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 3$.",
+        "incorrect": "Retire $a$ du plus grand des deux facteurs."
+      },
+      "solution": {
+        "lines": [
+          "$23 − 20 = 3$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien vaut $23 \\times 17$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "391",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le produit vaut $a^2 − b^2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $20^2$, puis retire $3^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$23 \\times 17 = 391$.",
+        "incorrect": "Calcule le carré de $a$, puis retire le carré de $b$."
+      },
+      "solution": {
+        "lines": [
+          "$23 \\times 17 = 20^2 − 3^2$.",
+          "$20^2 − 3^2 = 400 − 9 = 391$."
+        ],
+        "result": "391"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

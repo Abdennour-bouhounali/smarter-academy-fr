@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-equation-produit-nul-l2-005",
+  "lessonCode": "equation-produit-nul",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux solutions",
+    "estimatedMinutes": 5,
+    "tags": [
+      "équation produit nul"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $(x − 4)(x + 11) = 0$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la plus petite solution de $(x − 4)(x + 11) = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-11",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un produit vaut 0 exactement quand l’un de ses facteurs vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$x − 4 = 0$ ou $x + 11 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les solutions sont −11 et 4 : la plus petite est −11.",
+        "incorrect": "Résous chaque facteur égal à 0, puis compare les deux solutions."
+      },
+      "solution": {
+        "lines": [
+          "Un produit vaut 0 exactement quand l’un de ses facteurs vaut 0.",
+          "$x − 4 = 0$ ou $x + 11 = 0$.",
+          "Les solutions sont −11 et 4."
+        ],
+        "result": "−11"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la plus grande solution ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est la solution donnée par l’autre facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux solutions trouvées."
+        }
+      ],
+      "feedback": {
+        "correct": "La plus grande solution est 4.",
+        "incorrect": "L’équation a deux solutions : une par facteur."
+      },
+      "solution": {
+        "lines": [
+          "Les solutions sont −11 et 4."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

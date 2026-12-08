@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-fonction-affine-l5-004",
+  "lessonCode": "fonction-affine",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un problème à deux mesures",
+    "estimatedMinutes": 8,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un ballon-sonde, lâché d’un plateau, s’élève à vitesse constante : il est à $520$ m d’altitude au bout de $2$ minutes et à $960$ m au bout de $6$ minutes. On note $f(x)$ son altitude, en mètres, au bout de $x$ minutes. La fonction $f$ est affine : $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "110",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’énoncé donne $f(2) = 520$ et $f(6) = 960$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la différence des images par la différence des nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = \\dfrac{960 - 520}{6 - 2} = 110$.",
+        "incorrect": "On ne divise pas une image par son nombre : il y avait déjà quelque chose au départ."
+      },
+      "solution": {
+        "lines": [
+          "$a = \\dfrac{440}{4} = 110$"
+        ],
+        "result": "110"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "300",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On sait que $110 \\times 2 + b = 520$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $110 \\times 2$ de $520$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 520 - 220 = 300$ : au départ, il y avait $300$ mètres. La droite de $f$ coupe l’axe des ordonnées en $(0\\,;300)$.",
+        "incorrect": "Utilise une des deux mesures et le coefficient trouvé à la première question."
+      },
+      "solution": {
+        "lines": [
+          "$b = 520 - 110 \\times 2$",
+          "$b = 300$, donc $f(x) = 110x + 300$"
+        ],
+        "result": "300"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de minutes atteint-on $1840$ mètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $110x + 300 = 1840$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $300$, puis divise par $110$."
+        }
+      ],
+      "feedback": {
+        "correct": "$110x = 1540$ donne $x = 14$ minutes.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$110x + 300 = 1840$",
+          "$110x = 1540$",
+          "$x = 14$"
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-lineaire-l3-003",
+  "lessonCode": "fonction-lineaire",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La bonne quantité",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction linéaire",
+      "proportionnalité",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un train roule à vitesse constante : $3$ km chaque minute. On note $f(x)$ la distance, en km, parcourue en $x$ minutes : $f(x) = 3x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(25)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "75",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La situation est une situation de proportionnalité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $25$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(25) = 3 \\times 25 = 75$ km.",
+        "incorrect": "Dans $ax$, le coefficient multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$f(25) = 3 \\times 25 = 75$"
+        ],
+        "result": "75"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quel nombre de minutes obtient-on $138$ km ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "46",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $138$ : on résout $3x = 138$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $138$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 138 \\div 3 = 46$.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$3x = 138$",
+          "$x = 46$"
+        ],
+        "result": "46"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>« Le chantier des dalles » — le jeu 2D (maquette jouable, v2)</title>
+<style>
+  :root { --bg:#0e1426; --panel:#182039; --panel2:#212b4b; --ink:#f4f6ff; --soft:#a9b6e0; --line:#2f3b66;
+          --sq:#3b6fd4; --strip:#19a38a; --unit:#f2b84b; --red:#e0524f; --hot:#f59e0b; --ok:#3ddc84; --board:#121a31; --bed:#2a3355; --blk:#7a5ad6; --water:#4aa8e8; }
+  [data-theme="light"] { --bg:#eef2fb; --panel:#ffffff; --panel2:#e6ecfb; --ink:#16203d; --soft:#52608a; --line:#cdd6ee; --board:#f7f9ff; --bed:#dfe6f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Tahoma, Arial, sans-serif; overflow: hidden; user-select: none; }
+  .app { width: 1366px; height: 768px; margin: 0 auto; display: grid; grid-template-rows: 54px 1fr 62px; gap: 8px; padding: 8px 12px; }
+  .top { display: flex; align-items: center; gap: 10px; }
+  .top h1 { margin: 0; font-size: 1.12rem; white-space: nowrap; }
+  .pips { display: flex; gap: 6px; flex: 1; }
+  .pips i { width: 34px; height: 10px; border-radius: 6px; background: var(--line); }
+  .pips i.on { background: var(--hot); } .pips i.done { background: var(--ok); }
+  .hud { display: flex; gap: 6px; align-items: center; font-weight: 800; }
+  .hud span { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 6px 10px; }
+  #hcombo { border-color: var(--hot); color: var(--hot); visibility: hidden; }
+  .ghost { font: inherit; font-weight: 800; font-size: .85rem; padding: 8px 11px; border-radius: 10px; border: 2px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+  .mid { display: grid; grid-template-columns: 1fr 350px; gap: 10px; min-height: 0; }
+  .board { background: var(--board); border: 2px solid var(--line); border-radius: 18px; position: relative; overflow: hidden; touch-action: none; }
+  .board.shake { animation: bshake .3s ease; }
+  @keyframes bshake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+  .board svg { width: 100%; height: 100%; display: block; }
+  .side { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-height: 0; }
+  .zero { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border: 3px solid #19b6c9; border-radius: 18px; padding: 10px 12px; min-height: 124px; }
+  .zero svg { flex: 0 0 76px; }
+  .zero b { display: block; color: #19b6c9; font-size: .76rem; letter-spacing: .06em; }
+  #say { font-size: .98rem; line-height: 1.36; font-weight: 600; }
+  .zero.cheer svg { animation: hop .5s ease 3; } .zero.sad svg { animation: zshake .35s ease; }
+  @keyframes hop { 50% { transform: translateY(-12px) rotate(8deg); } }
+  @keyframes zshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .card { background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+  .card h2 { margin: 0; font-size: 1.05rem; }
+  .card p { margin: 0; line-height: 1.4; color: var(--soft); font-size: .92rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { background: var(--panel2); border-radius: 99px; padding: 4px 10px; font-weight: 800; font-size: .84rem; }
+  .keys { display: flex; flex-direction: column; gap: 5px; margin-top: auto; }
+  .key { display: flex; gap: 8px; align-items: center; background: var(--panel2); border-radius: 10px; padding: 5px 9px; font-size: .8rem; font-weight: 700; opacity: .38; }
+  .key.won { opacity: 1; outline: 2px solid var(--unit); }
+  .bottom { display: grid; grid-template-columns: 210px 1fr 200px; gap: 10px; align-items: center; }
+  #line { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.45rem; font-weight: 800; white-space: pre-wrap; text-align: center; padding: 0 10px; }
+  #line.flash { animation: lflash .4s ease; }
+  @keyframes lflash { 30% { border-color: var(--hot); transform: scale(1.02); } }
+  .nav { font: inherit; font-weight: 800; font-size: 1rem; height: 100%; border: 0; border-radius: 16px; cursor: pointer; background: var(--panel2); color: var(--ink); }
+  .nav.next { background: var(--ok); color: #06261a; }
+  .nav:disabled { opacity: .35; cursor: default; }
+  .toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: #0e1426ee; color: #fff; border: 2px solid var(--hot); border-radius: 14px; padding: 8px 16px; font-weight: 800; pointer-events: none; opacity: 0; transition: opacity .2s; max-width: 90%; text-align: center; }
+  .toast.show { opacity: 1; }
+  .over { position: absolute; inset: 0; background: #0b1020e0; display: none; align-items: center; justify-content: center; }
+  .over.show { display: flex; }
+  .over > div { background: var(--panel); border: 3px solid var(--unit); border-radius: 22px; padding: 20px 28px; text-align: center; max-width: 600px; animation: rise .35s ease; }
+  @keyframes rise { from { transform: translateY(30px) scale(.92); opacity: 0; } }
+  .over .stars { font-size: 2.6rem; letter-spacing: 8px; color: var(--unit); }
+  .over h3 { margin: 6px 0; font-size: 1.3rem; }
+  .over .rule { background: linear-gradient(135deg, #f2b84b, #f59e0b); color: #2b1d00; border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 1.15rem; margin: 10px 0; }
+  .over p { margin: 6px 0; color: var(--soft); }
+  .big { font: inherit; font-weight: 800; font-size: 1.1rem; border: 0; border-radius: 14px; padding: 12px 20px; margin: 6px; background: var(--sq); color: #fff; cursor: pointer; box-shadow: 0 4px 0 #24468c; }
+  .big:active { transform: translateY(3px); box-shadow: 0 1px 0 #24468c; }
+  .big.alt { background: var(--panel2); color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+  svg text { font-family: inherit; font-weight: 800; fill: var(--ink); pointer-events: none; }
+  svg text.soft { fill: var(--soft); }
+  .pc { cursor: grab; } .pc:active { cursor: grabbing; }
+  .pc rect { transform-box: fill-box; transform-origin: center; }
+  .cell { transform-box: fill-box; transform-origin: center; }
+  .hotslot { fill: none; stroke: var(--hot); stroke-width: 4; stroke-dasharray: 8 6; pointer-events: none; }
+  .btn { cursor: pointer; } .btn:hover > rect, .btn:hover > circle { filter: brightness(1.3); }
+  .cutline { stroke: var(--hot); stroke-width: 4; stroke-dasharray: 10 7; pointer-events: none; }
+  .node { cursor: pointer; } .node:hover circle { stroke: var(--hot); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="ghost" id="map">☰ Carte</button>
+    <h1 id="ltitle"></h1>
+    <div class="pips" id="pips"></div>
+    <div class="hud"><span id="hcombo">×3</span><span id="hstars"></span><span id="hkeys"></span><span id="hgems"></span></div>
+    <button class="ghost" id="snd">Son : oui</button>
+    <button class="ghost" id="theme">Clair / Sombre</button>
+  </div>
+  <div class="mid">
+    <div class="board" id="board">
+      <svg id="svg" viewBox="0 0 960 560" role="img" aria-label="Le plateau">
+        <defs><pattern id="neg" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#e0524f"/><rect width="5" height="12" fill="#a82c2a"/></pattern></defs>
+        <g id="stage"></g><g id="fx"></g><g id="hint" pointer-events="none"></g>
+      </svg>
+      <div class="toast" id="toast"></div>
+      <div class="over" id="bet"><div><h3 id="bq"></h3><p>Parie avant de jouer : un bon pari gagne une gemme 💎.</p><div id="bopts"></div></div></div>
+      <div class="over" id="win"><div>
+        <div class="stars" id="wstars"></div><h3 id="wtitle"></h3>
+        <p>Nouvelle règle dans ton trousseau :</p><div class="rule" id="wrule"></div><p id="wbet"></p>
+        <button class="big alt" id="wmap">☰ Carte</button><button class="big" id="wnext">Niveau suivant →</button>
+      </div></div>
+    </div>
+    <div class="side">
+      <div class="zero" id="zero">
+        <svg viewBox="0 0 84 104" width="76" height="94" aria-hidden="true">
+          <line x1="42" y1="5" x2="42" y2="18" stroke="#1c2540" stroke-width="3"/><circle cx="42" cy="6" r="5" fill="#ffd34d"/>
+          <g id="zhead"><rect x="16" y="16" width="52" height="32" rx="14" fill="#f3f6fb" stroke="#1c2540" stroke-width="3"/>
+          <rect x="22" y="22" width="40" height="20" rx="8" fill="#1c2540"/>
+          <rect class="eye" x="29" y="27" width="8" height="10" rx="4" fill="#7dfcff"/><rect class="eye" x="47" y="27" width="8" height="10" rx="4" fill="#7dfcff"/></g>
+          <ellipse cx="42" cy="72" rx="28" ry="25" fill="#f3f6fb" stroke="#1c2540" stroke-width="3"/>
+          <path d="M15 82h54" stroke="#19b6c9" stroke-width="6" stroke-linecap="round"/>
+          <rect id="zscreen" x="25" y="56" width="34" height="24" rx="5" fill="#06202b"/>
+          <text id="zchest" x="42" y="74" font-size="18" text-anchor="middle" style="fill:#7dfcff">?</text>
+          <ellipse cx="42" cy="101" rx="12" ry="3" fill="#19b6c9" opacity=".7"/>
+        </svg>
+        <div><b>ZÉRO</b><span id="say"></span></div>
+      </div>
+      <div class="card"><h2 id="mtitle"></h2><p id="mtext"></p><div class="chips" id="mchips"></div>
+        <div class="chips"><span id="mmoves"></span><span id="mmiss"></span></div>
+        <div class="keys" id="keys"></div></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <button class="nav" id="again">↺ Recommencer la manche</button>
+    <div id="line"></div>
+    <button class="nav next" id="next">Niveau suivant →</button>
+  </div>
+</div>
+
+<script>
+/* « Le chantier des dalles » — a playable sketch of the 2D GAME (v2). Five levels of three rounds and a final chest;
+   each level has its own hand gesture (drag / paint-drag / stretch, cut, flip then drag, drag to cancel, cut–turn–move,
+   drag a label). Game layer: a bet before each level, stars, keys and rules, gems, combos, messages, sound, a hint hand.
+   Not the product: no engine, nothing saved. Every number shown is computed from what the student did. */
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (id) => document.getElementById(id);
+const svg = $('svg'), stage = $('stage'), fx = $('fx'), hintG = $('hint');
+const U = 44, X = 150; // one metre and the length x, in pixels (x is NOT a whole number of metres, on purpose)
+const FILL = { sq: 'var(--sq)', strip: 'var(--strip)', unit: 'var(--unit)' }, NEG = 'url(#neg)';
+const fillOf = (k, neg) => (neg ? NEG : FILL[k]);
+const G = { view: 'map', level: 0, wave: 0, stars: [0, 0, 0, 0, 0, 0], gems: [0, 0, 0, 0, 0, 0], moves: 0, miss: 0, combo: 0, busy: false, bet: null, sound: true, tk: 0 };
+
+const el = (tag, attrs = {}, parent = stage) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const text = (t, x, y, size = 20, cls = '', parent = stage) => { const e = el('text', { x, y, 'font-size': size, 'text-anchor': 'middle', class: cls }, parent); e.textContent = t; return e; };
+const sgn = (n) => (n < 0 ? '−' : '+');
+const term = (c, s, first) => { if (c === 0) return ''; const n = Math.abs(c); const b = s === '' ? String(n) : (n === 1 ? '' : n) + s; return first ? (c < 0 ? '−' : '') + b : ` ${sgn(c)} ${b}`; };
+const sum = (parts) => { let o = ''; parts.forEach(([c, s]) => (o += term(c, s, o === ''))); return o || '0'; };
+const poly = (c2, c1, c0) => sum([[c2, 'x²'], [c1, 'x'], [c0, '']]);
+const side = (n) => (n < 0 ? `x − ${-n}` : `x + ${n}`);
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const pt = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+function line(t) { const l = $('line'); if (l.textContent === t) return; l.textContent = t; l.classList.remove('flash'); void l.offsetWidth; l.classList.add('flash'); }
+
+// —— sound: a few notes made in the browser, no file; the pitch climbs with the combo ——
+let ac = null;
+function tone(freqs, dur = 0.09, type = 'triangle') {
+  if (!G.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const up = 1 + Math.min(G.combo, 10) * 0.04;
+    freqs.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.value = f * up; o.connect(g); g.connect(ac.destination);
+      const t = ac.currentTime + i * dur;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.15, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.6);
+      o.start(t); o.stop(t + dur * 1.7);
+    });
+  } catch { /* no audio: the game plays without it */ }
+}
+const SFX = { snap: () => tone([520]), pop: () => tone([660, 880], 0.06), bad: () => tone([170, 130], 0.11, 'sawtooth'), cut: () => tone([900, 500], 0.05, 'square'), flip: () => tone([440, 620], 0.05), wave: () => tone([523, 784], 0.1), win: () => tone([523, 659, 784, 1047], 0.12) };
+
+function zero(msg, chest = null, mood = '') {
+  $('say').textContent = msg;
+  if (chest !== null) $('zchest').textContent = chest;
+  $('zchest').style.fill = mood === 'sad' ? '#ff7a7a' : mood === 'ok' ? '#8dffb0' : '#7dfcff';
+  $('zscreen').setAttribute('fill', mood === 'sad' ? '#2b0b10' : mood === 'ok' ? '#06261a' : '#06202b');
+  document.querySelectorAll('.eye').forEach((e) => { e.setAttribute('height', mood === 'sad' ? 5 : 10); e.setAttribute('y', mood === 'sad' ? 31 : 27); });
+  $('zhead').setAttribute('transform', mood === 'sad' ? 'rotate(8 42 32)' : '');
+  const z = $('zero'); z.classList.remove('cheer', 'sad'); void z.offsetWidth;
+  if (mood === 'ok') z.classList.add('cheer'); if (mood === 'sad') z.classList.add('sad');
+}
+const chest = (v) => ($('zchest').textContent = v);
+let toastT = 0;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1900); }
+function burst(x, y, color = 'var(--unit)', n = 10) {
+  for (let i = 0; i < n; i++) {
+    const c = el('circle', { cx: x, cy: y, r: 3 + Math.random() * 4, fill: color }, fx), a = Math.random() * 6.28, d = 30 + Math.random() * 60;
+    c.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`, opacity: 0 }], { duration: 560, easing: 'ease-out' }).onfinish = () => c.remove();
+  }
+}
+function floatText(t, x, y) { const e = text(t, x, y, 22, '', fx); e.style.fill = 'var(--ok)'; e.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-44px)', opacity: 0 }], { duration: 900 }).onfinish = () => e.remove(); }
+function stats() {
+  $('mmoves').textContent = `gestes : ${G.moves}`; $('mmiss').textContent = `ratés : ${G.miss}`;
+  $('hcombo').textContent = `×${G.combo}`; $('hcombo').style.visibility = G.combo >= 3 ? 'visible' : 'hidden';
+}
+const good = () => { G.moves++; G.combo++; stats(); };
+function bad(msg, quiet = false) {
+  G.miss++; G.combo = 0; stats(); toast(msg); zero(msg, null, 'sad');
+  if (!quiet) SFX.bad();
+  const b = $('board'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+}
+
+// —— the hint hand: after six seconds without a gesture it shows the move once ——
+let hintT = 0;
+function hint(from, to = null) {
+  clearTimeout(hintT); hintG.innerHTML = '';
+  hintT = setTimeout(() => {
+    if (G.busy) return;
+    const g = el('g', {}, hintG); el('circle', { r: 17, fill: 'none', stroke: '#fff', 'stroke-width': 4 }, g); text('☝', 0, 9, 26, '', g).style.fill = '#fff';
+    const k = to ? [{ transform: `translate(${from[0]}px,${from[1]}px)` }, { transform: `translate(${to[0]}px,${to[1]}px)` }] : [{ transform: `translate(${from[0]}px,${from[1]}px) scale(1)` }, { transform: `translate(${from[0]}px,${from[1]}px) scale(1.5)` }, { transform: `translate(${from[0]}px,${from[1]}px) scale(1)` }];
+    g.animate(k, { duration: 1300, iterations: 3, easing: 'ease-in-out' }).onfinish = () => (hintG.innerHTML = '');
+  }, 6000);
+}
+$('board').addEventListener('pointerdown', () => { clearTimeout(hintT); hintG.innerHTML = ''; }, true);
+
+/** Makes a piece follow the pointer. `end(point, moved)` decides what the drop does. */
+function drag(node, { start, move, end }) {
+  node.addEventListener('pointerdown', (e) => {
+    if (G.busy) return;
+    e.preventDefault();
+    const s = pt(e); let moved = false;
+    start?.(s);
+    const mv = (ev) => { const q = pt(ev); if (Math.hypot(q.x - s.x, q.y - s.y) > 5) moved = true; move?.(q, q.x - s.x, q.y - s.y); };
+    const up = (ev) => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); end?.(pt(ev), moved); };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+  });
+}
+const piece = (x, y, w, h, fill, cls = 'pc', parent = stage) => { const g = el('g', { class: cls, transform: `translate(${x},${y})` }, parent); g.r = el('rect', { x: 2, y: 2, width: w - 4, height: h - 4, rx: 7, fill }, g); Object.assign(g, { px: x, py: y, pw: w, ph: h }); return g; };
+const moveTo = (g, x, y) => { g.px = x; g.py = y; g.setAttribute('transform', `translate(${x},${y})`); };
+const inside = (p, r, pad = 0) => p.x > r.px - pad && p.x < r.px + r.pw + pad && p.y > r.py - pad && p.y < r.py + r.ph + pad;
+const dropIn = (g) => g.r.animate([{ transform: 'translateY(-22px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 260, easing: 'ease-out' });
+function popOut(g) { g.style.pointerEvents = 'none'; g.gone = true; g.r.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.25)', opacity: 1 }, { transform: 'scale(.1)', opacity: 0 }], { duration: 380 }).onfinish = () => g.remove(); }
+function button(label, x, y, w, onClick, fill = 'var(--ok)') { const g = el('g', { class: 'btn', transform: `translate(${x},${y})` }); el('rect', { width: w, height: 52, rx: 16, fill }, g); text(label, w / 2, 33, 19, '', g).style.fill = '#06261a'; g.addEventListener('click', () => !G.busy && onClick()); return g; }
+function sides(parent, ox, oy, a, b, x) {
+  text('x', ox + x / 2, oy - 20, 22, '', parent); text(`+ ${a}`, ox + x + (a * U) / 2, oy - 20, 22, '', parent);
+  text('x', ox - 28, oy + x / 2 + 8, 22, '', parent); text(`+ ${b}`, ox - 34, oy + x + (b * U) / 2 + 8, 22, '', parent);
+  el('path', { d: `M${ox} ${oy - 10}h${x}M${ox + x + 4} ${oy - 10}h${a * U - 4}M${ox - 10} ${oy}v${x}M${ox - 10} ${oy + x + 4}v${b * U - 4}`, stroke: 'var(--soft)', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' }, parent);
+}
+const terraceSlots = (ox, oy, a, b, x) => {
+  const s = [{ k: 'sq', x: ox, y: oy, w: x, h: x }];
+  for (let i = 0; i < a; i++) s.push({ k: 'strip', x: ox + x + i * U, y: oy, w: U, h: x });
+  for (let j = 0; j < b; j++) s.push({ k: 'strip', x: ox, y: oy + x + j * U, w: x, h: U });
+  for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) s.push({ k: 'unit', x: ox + x + i * U, y: oy + x + j * U, w: U, h: U });
+  return s;
+};
+
+// ————————————————————————— the engines: one per gesture —————————————————————————
+
+/** DRAG / PAINT-DRAG — cover the terrace (x + a)(x + b) with slabs taken at the depot. */
+function cover(a, b, intro) {
+  const [ox, oy] = [90, 96];
+  zero(intro, '?');
+  el('rect', { x: ox - 6, y: oy - 6, width: X + a * U + 12, height: X + b * U + 12, rx: 10, fill: 'var(--bed)' });
+  sides(stage, ox, oy, a, b, X);
+  const slots = terraceSlots(ox, oy, a, b, X);
+  const hot = el('rect', { class: 'hotslot', rx: 7, visibility: 'hidden' });
+  const refresh = () => {
+    const n = ['sq', 'strip', 'unit'].map((k) => slots.filter((s) => s.k === k && s.p).length), left = slots.filter((s) => !s.p).length;
+    line(`(x + ${a})(x + ${b}) = ${n.some(Boolean) ? poly(...n) : '?'}${left && n.some(Boolean) ? ' + …' : ''}`);
+    chest(left);
+    if (!left) waveDone('Couverte, sans trou ni reste. Lis la ligne du bas : c’est la commande.');
+  };
+  const place = (s, k) => { const p = piece(s.x, s.y, s.w, s.h, FILL[k]); dropIn(p); s.p = p; good(); SFX.snap(); p.addEventListener('click', () => { if (G.busy) return; p.remove(); s.p = null; refresh(); }); refresh(); };
+  const nearest = (k, p) => slots.filter((s) => s.k === k && !s.p).map((s) => ({ s, d: Math.hypot(p.x - s.x - s.w / 2, p.y - s.y - s.h / 2) })).sort((u, v) => u.d - v.d)[0];
+  text('le dépôt', 780, 64, 18, 'soft');
+  el('rect', { x: 630, y: 76, width: 300, height: 290, rx: 14, fill: 'var(--bed)' });
+  [['sq', 646, 96, X, X], ['strip', 812, 96, U, X], ['unit', 868, 96, U, U]].forEach(([k, x, y, w, h]) => {
+    const src = piece(x, y, w, h, FILL[k]);
+    text({ sq: 'x sur x', strip: 'x sur 1', unit: '1 sur 1' }[k], x + w / 2, y + h + 24, 15, 'soft');
+    let ghost = null, target = null, laid = 0;
+    drag(src, {
+      start: () => { laid = 0; target = null; ghost = piece(x, y, w, h, FILL[k]); ghost.style.opacity = 0.85; ghost.style.pointerEvents = 'none'; },
+      move: (q) => {
+        const c = nearest(k, q); target = c && c.d < 110 ? c.s : null;
+        // paint-drag: a strip or a small slab is laid as soon as the pointer is on a free place of its kind
+        if (target && k !== 'sq' && q.x > target.x && q.x < target.x + target.w && q.y > target.y && q.y < target.y + target.h) { place(target, k); laid++; target = null; }
+        const [gw, gh] = target ? [target.w, target.h] : [w, h];
+        ghost.r.setAttribute('width', gw - 4); ghost.r.setAttribute('height', gh - 4); moveTo(ghost, q.x - gw / 2, q.y - gh / 2);
+        hot.setAttribute('visibility', target ? 'visible' : 'hidden');
+        if (target) { hot.setAttribute('x', target.x + 2); hot.setAttribute('y', target.y + 2); hot.setAttribute('width', target.w - 4); hot.setAttribute('height', target.h - 4); }
+      },
+      end: (q, moved) => {
+        ghost.remove(); hot.setAttribute('visibility', 'hidden');
+        if (!moved || G.busy) return;
+        if (target) place(target, k); else if (!laid) bad('Cette dalle ne tient pas ici : regarde sa taille.');
+      },
+    });
+  });
+  hint([890, 118], [ox + X + 22, oy + X + 22]);
+  refresh();
+}
+
+/** STRETCH — pull the handle of x: the terrace changes, the order does not. */
+function stretch(a, b, intro) {
+  const [ox, oy] = [90, 110];
+  zero(intro, 'x');
+  const g = el('g');
+  let x = X, lo = X, hi = X;
+  const draw = () => {
+    g.innerHTML = '';
+    el('rect', { x: ox - 6, y: oy - 6, width: x + a * U + 12, height: x + b * U + 12, rx: 10, fill: 'var(--bed)' }, g);
+    terraceSlots(ox, oy, a, b, x).forEach((s) => el('rect', { x: s.x + 2, y: s.y + 2, width: s.w - 4, height: s.h - 4, rx: 7, fill: FILL[s.k] }, g));
+    sides(g, ox, oy, a, b, x);
+    text(`x = ${(x / U).toFixed(1).replace('.', ',')} m`, 780, 150, 30, '', g);
+    text(`commande : ${poly(1, a + b, a * b)}`, 780, 200, 20, 'soft', g);
+    text(lo > 100 ? '← tire x jusqu’à le rendre petit' : hi < 220 ? 'tire x jusqu’à le rendre grand →' : '', 780, 250, 17, 'soft', g);
+  };
+  draw();
+  const h = el('g', { class: 'pc', transform: `translate(${ox + x},${oy - 52})` });
+  el('circle', { r: 18, fill: 'var(--hot)' }, h); text('↔', 0, 7, 20, '', h).style.fill = '#2b1d00';
+  drag(h, {
+    move: (q) => { x = clamp(q.x - ox, 84, 236); lo = Math.min(lo, x); hi = Math.max(hi, x); h.setAttribute('transform', `translate(${ox + x},${oy - 52})`); draw(); },
+    end: () => { good(); if (lo <= 100 && hi >= 220) waveDone('x a changé du simple au double, la commande n’a pas bougé : elle est vraie pour TOUT x.'); },
+  });
+  line(`(x + ${a})(x + ${b}) = ${poly(1, a + b, a * b)}`);
+  hint([ox + x, oy - 52], [ox + 90, oy - 52]);
+}
+
+/** CUT — one block; a scissor cuts it from edge to edge (click again to join). Atoms of a side: 'x' or 1. */
+function cutter(cols, rows, par, intro) {
+  const [ox, oy] = [170, 104], size = (t) => (t === 'x' ? X : U);
+  zero(intro, '?');
+  const edges = (atoms) => atoms.reduce((e, t) => [...e, e[e.length - 1] + size(t)], [0]);
+  const bx = edges(cols), by = edges(rows), W = bx[bx.length - 1], D = by[by.length - 1];
+  const V = new Set(), H = new Set(), layer = el('g');
+  const seg = (atoms, i0, i1) => ({ x: atoms.slice(i0, i1).filter((t) => t === 'x').length, c: atoms.slice(i0, i1).filter((t) => t === 1).length });
+  const nm = (s) => sum([[s.x, 'x'], [s.c, '']]);
+  const single = (s) => !(s.x && s.c);
+  const pow = (A, B) => (A.x ? 1 : 0) + (B.x ? 1 : 0), coef = (A, B) => (A.x || A.c) * (B.x || B.c);
+  const label = (A, B) => {
+    if (single(A) && single(B)) return (coef(A, B) === 1 && pow(A, B) ? '' : coef(A, B)) + ['', 'x', 'x²'][pow(A, B)];
+    if (single(A)) return `${nm(A)}(${nm(B)})`; if (single(B)) return `${nm(B)}(${nm(A)})`; return `(${nm(A)})(${nm(B)})`;
+  };
+  const whole = `(${nm(seg(cols, 0, cols.length))})(${nm(seg(rows, 0, rows.length))})`;
+  // side labels: one per atom x, one per run of metres
+  const runs = (atoms, e, put) => { let i = 0; while (i < atoms.length) { let j = i; if (atoms[i] === 1) while (j + 1 < atoms.length && atoms[j + 1] === 1) j++; put(atoms[i] === 'x' ? 'x' : `${j - i + 1}`, (e[i] + e[j + 1]) / 2); i = j + 1; } };
+  runs(cols, bx, (t, m) => text(t, ox + m, oy - 76, 22)); runs(rows, by, (t, m) => text(t, ox - 104, oy + m + 8, 22));
+  const render = () => {
+    layer.innerHTML = '';
+    const xs = [0, ...[...V].sort((m, n) => m - n), cols.length], ys = [0, ...[...H].sort((m, n) => m - n), rows.length];
+    const names = [], tot = [0, 0, 0]; let blocks = 0;
+    for (let j = 0; j < ys.length - 1; j++) for (let i = 0; i < xs.length - 1; i++) {
+      const A = seg(cols, xs[i], xs[i + 1]), B = seg(rows, ys[j], ys[j + 1]), ok = single(A) && single(B);
+      const k = !ok ? 'blk' : ['unit', 'strip', 'sq'][pow(A, B)];
+      if (ok) tot[2 - pow(A, B)] += coef(A, B); else blocks++;
+      const x0 = bx[xs[i]], y0 = by[ys[j]], w = bx[xs[i + 1]] - x0, h = by[ys[j + 1]] - y0;
+      el('rect', { class: 'cell', x: ox + x0 + 3, y: oy + y0 + 3, width: w - 6, height: h - 6, rx: 8, fill: `var(--${k})` }, layer).animate([{ transform: 'scale(.92)' }, { transform: 'scale(1)' }], { duration: 180 });
+      if (w > 40 && h > 26) text(label(A, B), ox + x0 + w / 2, oy + y0 + h / 2 + 7, w > 100 ? 20 : 15, '', layer).style.fill = '#fff';
+      names.push(label(A, B));
+    }
+    V.forEach((i) => el('line', { class: 'cutline', x1: ox + bx[i], y1: oy - 6, x2: ox + bx[i], y2: oy + D + 6 }, layer));
+    H.forEach((i) => el('line', { class: 'cutline', x1: ox - 6, y1: oy + by[i], x2: ox + W + 6, y2: oy + by[i] }, layer));
+    const cuts = V.size + H.size;
+    line(`${whole} = ${cuts ? names.join(' + ') : '?'}`);
+    chest(cuts ? blocks : '?');
+    if (!blocks && cuts) {
+      const extra = Math.max(0, cuts - par);
+      if (extra) { G.miss += extra; stats(); }
+      line(`${whole} = ${poly(...tot)}`);
+      waveDone(extra ? `Réussi en ${cuts} coupes ; ${par} suffisaient. Réduit : ${poly(...tot)}.` : `${par} coupes, pas une de plus : chaque terme multiplie chaque terme. Réduit : ${poly(...tot)}.`);
+    } else if (cuts === 1) zero(`Deux bandes : ${names.join(' et ')}. C’est la distributivité simple. Coupe encore.`, null);
+    else if (cuts) zero('Un morceau violet garde une parenthèse : il n’a pas encore de nom simple.', null);
+  };
+  const scissor = (set, i, cx, cy) => {
+    const g = el('g', { class: 'btn', transform: `translate(${cx},${cy})` });
+    el('circle', { r: 16, fill: 'var(--panel2)', stroke: 'var(--hot)', 'stroke-width': 3 }, g); text('✂', 0, 6, 17, '', g);
+    g.addEventListener('click', () => { if (G.busy) return; set.has(i) ? set.delete(i) : set.add(i); good(); SFX.cut(); render(); });
+  };
+  for (let i = 1; i < cols.length; i++) scissor(V, i, ox + bx[i], oy - 40);
+  for (let j = 1; j < rows.length; j++) scissor(H, j, ox - 54, oy + by[j]);
+  text(`objectif : ${par} coupes`, 780, 130, 20, 'soft');
+  hint([ox + bx[1], oy - 40]);
+  render();
+}
+
+/** FLIP then DRAG — the return slip: a slab meets its opposite on the table and both vanish. */
+function flipper(order, lotNeg, intro) {
+  zero(intro, order.length);
+  el('rect', { x: 40, y: 84, width: 420, height: 300, rx: 16, fill: 'var(--bed)' });
+  el('rect', { x: 500, y: 84, width: 420, height: 300, rx: 16, fill: 'var(--bed)', 'fill-opacity': 0.5 });
+  const dims = { sq: [X, X], strip: [U, X], unit: [U, U] };
+  const lay = (x0) => { let cx = x0; return order.map((o) => { const [w, h] = dims[o.k], at = [cx, 120]; cx += w + 12; return [at[0], at[1], w, h]; }); };
+  const expr = (list) => sum(['sq', 'strip', 'unit'].flatMap((k) => [false, true].map((neg) => [(neg ? -1 : 1) * list.filter((o) => o.k === k && o.neg === neg).length, { sq: 'x²', strip: 'x', unit: '' }[k]])).filter(([c]) => c));
+  // every slab says what it is: + x (to lay, plain) or − x (to remove, hatched)
+  const name = (p) => `${p.neg ? '−' : '+'} ${{ sq: 'x²', strip: 'x', unit: '1' }[p.k]}`;
+  const tagIt = (p) => { p.t = text(name(p), p.pw / 2, p.ph / 2 + 6, p.k === 'unit' ? 14 : 17, '', p); p.t.style.fill = '#fff'; return p; };
+  const table = lay(70).map(([x, y, w, h], i) => tagIt(Object.assign(piece(x, y, w, h, fillOf(order[i].k, order[i].neg), ''), order[i])));
+  const lot = lay(530).map(([x, y, w, h], i) => tagIt(Object.assign(piece(x, y, w, h, fillOf(order[i].k, lotNeg[i])), { k: order[i].k, neg: lotNeg[i], hx: x, hy: y })));
+  text(`① la commande sur la table : ${expr(order)}`, 250, 68, 18, 'soft'); text('② ton lot de retour', 710, 68, 18, 'soft');
+  text('But : vider la table', 250, 362, 17, 'soft');
+  text('clic = retourner la dalle · puis glisse-la sur la table', 710, 362, 16, 'soft');
+  el('rect', { x: 60, y: 410, width: 26, height: 26, rx: 6, fill: FILL.strip }); text('plein = à poser (+)', 180, 429, 16, 'soft');
+  el('rect', { x: 300, y: 410, width: 26, height: 26, rx: 6, fill: NEG }); text('hachuré = à retirer (−)', 440, 429, 16, 'soft');
+  text('une dalle + et la même dalle − s’annulent', 740, 429, 16, 'soft');
+  let extra = 0, touched = false;
+  const refresh = () => {
+    line(`−(${expr(order)}) = ${touched ? expr(lot) : '?'}`);
+    const left = table.filter((p) => !p.gone).length + extra;
+    chest(left);
+    if (!left) waveDone('Table vide : l’opposé d’une somme, c’est l’opposé de CHAQUE terme.');
+    else if (lot.every((p) => p.used)) zero('Il reste des dalles sur la table : un terme n’avait pas le bon signe. Recommence la manche.', left, 'sad');
+  };
+  lot.forEach((p) => drag(p, {
+    move: (q, dx, dy) => !p.used && moveTo(p, p.hx + dx, p.hy + dy),
+    end: (q, moved) => {
+      if (p.used) return;
+      if (!moved) {
+        touched = true;
+        p.neg = !p.neg; p.r.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 340 });
+        setTimeout(() => { p.r.setAttribute('fill', fillOf(p.k, p.neg)); p.t.textContent = name(p); }, 170); good(); SFX.flip();
+        zero(p.neg ? 'Retournée : hachurée, c’est une dalle à retirer.' : 'Retournée : c’est une dalle à poser.', null); return refresh();
+      }
+      if (q.x > 470) return moveTo(p, p.hx, p.hy);
+      const twin = table.find((t) => !t.gone && t.k === p.k && t.neg !== p.neg);
+      if (twin) { touched = true; p.used = true; p.style.pointerEvents = 'none'; moveTo(p, twin.px, twin.py); good(); SFX.pop(); burst(twin.px + twin.pw / 2, twin.py + twin.ph / 2); floatText(`${name(twin)} et ${name(p)} : 0`, twin.px + twin.pw / 2 + 30, twin.py - 6); popOut(twin); popOut(p); zero('Une dalle et son opposée : il ne reste rien à cet endroit.', null); return refresh(); }
+      // no opposite on the table: it lands on a slab of its own sign, the board shows the pair counts double, and it comes back
+      const same = table.find((t) => !t.gone && t.k === p.k);
+      if (same) { moveTo(p, same.px + 10, same.py + 10); floatText(`${name(same)} et ${name(p)} : ça fait 2, pas 0`, 250, 335); }
+      bad(`Sur la table, aucune dalle n’est l’opposée de « ${name(p)} » : retourne-la d’abord (clic).`);
+      setTimeout(() => !p.used && moveTo(p, p.hx, p.hy), same ? 1100 : 0);
+      refresh();
+    },
+  }));
+  hint([lot[0].hx + 22, lot[0].hy + 40]);
+  line(`−(${expr(order)}) = ?`);
+}
+
+/** DRAG ONTO — reduce (x + a)(x + b): a strip to lay and a strip to remove cancel; like strips add up. */
+function canceller(a, b, intro) {
+  const [ox, oy] = [90, 96];
+  zero(intro, '?');
+  text(`(${side(a)})(${side(b)})`, ox + 160, oy - 34, 22, 'soft');
+  piece(ox, oy, X, X, FILL.sq, '');
+  const strips = [];
+  for (let i = 0; i < Math.abs(a); i++) strips.push(Object.assign(piece(ox + X + 16 + i * U, oy, U, X, fillOf('strip', a < 0)), { neg: a < 0 }));
+  for (let j = 0; j < Math.abs(b); j++) strips.push(Object.assign(piece(ox, oy + X + 16 + j * U, X, U, fillOf('strip', b < 0)), { neg: b < 0 }));
+  const units = [];
+  for (let j = 0; j < Math.abs(b); j++) for (let i = 0; i < Math.abs(a); i++) units.push(piece(ox + X + 16 + i * U, oy + X + 16 + j * U, U, U, fillOf('unit', a * b < 0), ''));
+  const live = (neg) => strips.filter((s) => !s.gone && s.neg === neg).length;
+  const refresh = () => { line(sum([[1, 'x²'], [live(false), 'x'], [-live(true), 'x'], [a * b, '']])); chest(Math.min(live(false), live(true))); };
+  strips.forEach((p) => { p.hx = p.px; p.hy = p.py; drag(p, {
+    move: (q, dx, dy) => moveTo(p, p.hx + dx, p.hy + dy),
+    end: (q, moved) => {
+      const other = strips.find((s) => s !== p && !s.gone && inside(q, { px: s.hx, py: s.hy, pw: s.pw, ph: s.ph }, 8));
+      if (moved && other && other.neg !== p.neg) { good(); SFX.pop(); burst(other.hx + other.pw / 2, other.hy + other.ph / 2); floatText('x − x = 0', other.hx + other.pw / 2, other.hy - 4); popOut(p); popOut(other); zero('Une bande à poser, une bande à retirer : zéro.', null); return refresh(); }
+      moveTo(p, p.hx, p.hy);
+      if (moved && other) bad('Deux bandes de même signe ne s’annulent pas : elles s’ajoutent.');
+      else if (moved && units.some((u) => inside(q, u, 4))) bad('Une bande x et une dalle 1 ne sont pas de la même sorte.');
+    },
+  }); });
+  button('✓ Commande réduite', 640, 400, 270, () => {
+    if (live(false) && live(true)) return bad('Il reste une bande à poser et une bande à retirer : elles s’annulent.');
+    good(); line(`(${side(a)})(${side(b)}) = ${poly(1, a + b, a * b)}`);
+    waveDone(a < 0 && b < 0 ? 'Rien à annuler : les bandes à retirer s’ajoutent, et moins par moins donne des dalles à poser.' : `Réduite : ${poly(1, a + b, a * b)}.`);
+  });
+  text('Glisse une bande sur une bande de signe contraire.', 775, 150, 16, 'soft'); text('Quand tout est réduit, valide.', 775, 176, 16, 'soft');
+  const from = strips.find((s) => !s.neg), to = strips.find((s) => s.neg);
+  if (from && to) hint([from.hx + from.pw / 2, from.hy + from.ph / 2], [to.hx + to.pw / 2, to.hy + to.ph / 2]);
+  refresh();
+}
+
+/** CUT – TURN – MOVE — the square terrace with its square pond becomes one rectangle. */
+function corner(intro) {
+  const [a, b, ox, oy] = [230, 90, 110, 130];
+  zero(intro, '?');
+  el('rect', { x: ox + a - b, y: oy + a - b, width: b, height: b, rx: 8, fill: 'var(--water)', 'fill-opacity': 0.75 }); text('bassin b²', ox + a - b / 2, oy + a - b / 2 + 6, 15);
+  piece(ox, oy, a, a - b, FILL.strip, '');
+  const part = piece(ox, oy + a - b, a - b, b, FILL.strip, '');
+  const seam = el('rect', { x: ox + 3, y: oy + a - b - 4, width: a - b - 6, height: 8, fill: FILL.strip });
+  const labels = el('g');
+  text('a', ox + a / 2, oy - 16, 22, '', labels); text('a', ox - 24, oy + a / 2 + 60, 22, '', labels); text('b', ox + a + 18, oy + a - b / 2 + 6, 20, '', labels);
+  let cut = false, rot = false, tries = 0;
+  const sc = el('g', { class: 'btn', transform: `translate(${ox - 54},${oy + a - b})` });
+  el('circle', { r: 16, fill: 'var(--panel2)', stroke: 'var(--hot)', 'stroke-width': 3 }, sc); text('✂', 0, 6, 17, '', sc);
+  sc.addEventListener('click', () => {
+    if (cut || G.busy) return;
+    cut = true; seam.remove(); sc.remove(); part.classList.add('pc'); moveTo(part, ox, oy + a - b + 14); good(); SFX.cut();
+    line('a² − b² = a(a − b) + b(a − b)'); zero('Deux rectangles : a sur a − b, et a − b sur b. Clique le petit pour le tourner, puis glisse-le.', 1);
+    hint([ox + 70, oy + a - b + 60], [ox + a + 45, oy + 70]);
+  });
+  let home = null;
+  drag(part, {
+    start: () => { home = [part.px, part.py]; },
+    move: (q, dx, dy) => cut && moveTo(part, home[0] + dx, home[1] + dy),
+    end: (q, moved) => {
+      if (!cut) return bad('Le morceau tient encore à la terrasse : coupe d’abord.');
+      if (!moved) {
+        const cx = part.px + part.pw / 2, cy = part.py + part.ph / 2;
+        rot = !rot; const [w, h] = rot ? [b, a - b] : [a - b, b]; part.pw = w; part.ph = h; part.r.setAttribute('width', w - 4); part.r.setAttribute('height', h - 4);
+        moveTo(part, cx - w / 2, cy - h / 2); good(); SFX.flip(); return;
+      }
+      const near = Math.abs(part.px - (ox + a)) < 46 && Math.abs(part.py - oy) < 46;
+      if (near && rot) {
+        moveTo(part, ox + a, oy); good(); SFX.snap(); burst(ox + a + b / 2, oy + (a - b) / 2, 'var(--strip)', 16); labels.innerHTML = '';
+        text('a + b', ox + (a + b) / 2, oy - 16, 22, '', labels); text('a − b', ox - 44, oy + (a - b) / 2 + 6, 20, '', labels);
+        line('a² − b² = (a + b)(a − b)'); return waveDone('Un rectangle de a + b sur a − b : une différence de deux carrés est un produit.');
+      }
+      tries++;
+      if (near) bad('Dans ce sens il dépasse : clique-le pour le tourner.');
+      else zero(tries > 2 ? 'Indice : à droite du grand rectangle, à la même hauteur.' : 'Pas encore un rectangle. Où peut-il prolonger le grand morceau ?', 1);
+    },
+  });
+  hint([ox - 54, oy + a - b]);
+  line('a² − b² = ?');
+}
+
+/** DRAG A LABEL — name the two sides a and b of a difference of two squares, then read the product. */
+function namer(s) {
+  const [ox, oy, a, b] = [110, 150, 220, 84];
+  zero(s.intro, 2);
+  el('rect', { x: ox, y: oy, width: a, height: a, rx: 8, fill: FILL.strip });
+  el('rect', { x: ox + a - b, y: oy + a - b, width: b, height: b, rx: 8, fill: 'var(--water)' });
+  text(`aire du carré : ${s.t1}`, ox + a / 2 - 20, oy + 70, 19).style.fill = '#fff'; text(`aire : ${s.t2}`, ox + a - b / 2, oy + a - b / 2 + 6, 15);
+  const slot = (x, y, lab, accept) => { el('rect', { x: x - 60, y: y - 24, width: 120, height: 44, rx: 14, fill: 'none', stroke: 'var(--hot)', 'stroke-width': 3, 'stroke-dasharray': '8 6' }); const t = text(`${lab} = ?`, x, y + 6, 19, 'soft'); return { x, y, lab, accept, t, full: false }; };
+  const slots = [slot(ox + a / 2, oy - 34, 'côté a', s.A), slot(ox + a + 90, oy + a - b / 2, 'côté b', s.B)];
+  text('Glisse le bon côté sur chaque étiquette', 740, 150, 17, 'soft');
+  s.chips.forEach((v, i) => {
+    const hx = 620 + (i % 3) * 100, hy = 190 + Math.floor(i / 3) * 70;
+    const c = piece(hx, hy, 86, 50, 'var(--panel2)'); c.r.setAttribute('stroke', 'var(--sq)'); c.r.setAttribute('stroke-width', 3); text(v, 43, 33, 21, '', c);
+    drag(c, {
+      move: (q, dx, dy) => moveTo(c, hx + dx, hy + dy),
+      end: (q, moved) => {
+        const t = slots.find((k) => !k.full && Math.hypot(q.x - k.x, q.y - k.y) < 80);
+        if (!moved || !t) return moveTo(c, hx, hy);
+        if (v !== t.accept) { moveTo(c, hx, hy); return bad(v === s.t2 || v === s.t1 ? 'C’est une aire, pas un côté : quel côté, multiplié par lui-même, donne cette aire ?' : `${v} fois ${v} ne donne pas l’aire écrite.`); }
+        t.full = true; t.t.textContent = `${t.lab} = ${v}`; t.t.setAttribute('class', ''); c.remove(); good(); SFX.snap(); burst(t.x, t.y);
+        const left = slots.filter((k) => !k.full).length; chest(left);
+        if (!left) { line(`${s.expr} = ${s.result}`); waveDone(`a = ${s.A} et b = ${s.B} : ${s.expr} = ${s.result}.`); }
+      },
+    });
+  });
+  hint([663, 215], [ox + a / 2, oy - 34]);
+  line(`${s.expr} = (a + b)(a − b)     a = ?   b = ?`);
+}
+
+/** CLICK A VALUE — unmask a false expansion with one counter-example (one agreeing value proves nothing). */
+function cheater(s) {
+  zero(s.intro, '?');
+  text('Un camarade affirme :', 480, 110, 20, 'soft'); text(`${s.fl} = ${s.gl}`, 480, 160, 34);
+  text('Choisis une valeur de x', 480, 230, 18, 'soft');
+  const out = el('g');
+  [0, 1, 2, 3, 4].forEach((x, i) => {
+    const g = el('g', { class: 'btn', transform: `translate(${300 + i * 90},280)` }); el('circle', { r: 30, fill: 'var(--panel2)', stroke: 'var(--sq)', 'stroke-width': 3 }, g); text(String(x), 0, 9, 26, '', g);
+    g.addEventListener('click', () => {
+      if (G.busy) return;
+      const [f, h] = [s.f(x), s.g(x)]; out.innerHTML = '';
+      text(`${s.fl} = ${f}`, 340, 420, 28, '', out); text(`${s.gl} = ${h}`, 640, 420, 28, '', out).style.fill = f === h ? '' : 'var(--red)';
+      text(f === h ? 'égaux pour cette valeur' : 'différents !', 480, 470, 20, 'soft', out);
+      if (f === h) { good(); SFX.flip(); zero(`Pour x = ${x}, les deux donnent ${f}. Une valeur qui marche ne prouve rien : cherche encore.`, '?'); }
+      else { good(); burst(640, 410, 'var(--red)', 16); waveDone(`Pour x = ${x} : ${f} d’un côté, ${h} de l’autre. Un seul contre-exemple suffit à le démasquer.`); }
+    });
+  });
+  hint([390, 280]);
+  line(`${s.fl} = ${s.gl} ?`);
+}
+
+// ————————————————————————————— the levels —————————————————————————————
+const S = (k, neg = false) => ({ k, neg });
+const LEVELS = [
+  { name: 'Pose', gesture: 'glisser · peindre · étirer', key: 'la clé du carreleur', rule: '(x + 1)(x + 4) = x² + 5x + 4, pour tout x',
+    text: 'Glisse les dalles du dépôt sur la terrasse. Astuce : garde le bouton enfoncé et passe sur plusieurs cases pour en poser plusieurs.',
+    bet: { q: 'Pour couvrir une terrasse de x + 3 sur x + 2, combien de bandes x ?', o: ['3', '5', '6'], a: 1 },
+    waves: [() => cover(3, 2, 'La terrasse fait x + 3 sur x + 2. Couvre-la sans trou.'), () => cover(1, 4, 'Une autre : x + 1 sur x + 4. Plus vite !'), () => stretch(1, 4, 'Le client hésite sur x. Tire la poignée ↔ : ta commande tient-elle encore ?')] },
+  { name: 'Coupe', gesture: 'couper · recoller', key: 'la clé du tailleur', rule: '(a + b)(c + d) = ac + ad + bc + bd',
+    text: 'Clique un ciseau : il coupe d’un bord à l’autre. Reclique pour recoller. Un morceau violet garde une parenthèse.',
+    bet: { q: 'Une dalle géante de x + 2 sur x + 5 : combien de coups de ciseau au minimum ?', o: ['1', '2', '4'], a: 1 },
+    waves: [() => cutter(['x', 1, 1], ['x', 1, 1, 1, 1, 1], 2, 'Une dalle géante de x + 2 sur x + 5 : impossible à porter. Coupe-la aux bons endroits.'), () => cutter(['x', 1, 1, 1, 1], ['x', 1], 2, 'x + 4 sur x + 1. Vise l’objectif : pas une coupe de trop.'), () => cutter(['x', 1, 1, 1], ['x', 'x', 1], 2, 'Plus dur : x + 3 sur 2x + 1. Faut-il vraiment couper entre les deux x ?')] },
+  { name: 'Retourne', gesture: 'cliquer · glisser', key: 'la clé du retour', rule: '−(a + b) = −a − b    et    −(a − b) = −a + b',
+    text: 'Clique une dalle du lot pour la retourner (hachurée = à retirer). Glisse-la sur la table : elle doit y rencontrer son opposée.',
+    bet: { q: 'Pour annuler la commande 2x + 3, que faut-il retourner ?', o: ['les 2 bandes', 'les 3 petites', 'les 5 dalles'], a: 2 },
+    waves: [() => flipper([S('strip'), S('strip'), S('unit'), S('unit'), S('unit')], [false, false, false, false, false], 'Le client annule 2x + 3. Prépare le lot de retour et vide la table.'), () => flipper([S('sq'), S('strip'), S('unit', true), S('unit', true)], [false, false, true, true], 'Attention : la commande x² + x − 2 contient déjà des dalles à retirer.'), () => flipper([S('strip', true), S('strip', true), S('unit'), S('unit'), S('unit')], [true, false, false, true, false], 'Un apprenti a préparé le lot de −(−2x + 3)… n’importe comment. Vérifie chaque dalle avant de la glisser.')] },
+  { name: 'Annule', gesture: 'glisser sur · valider', key: 'la clé du tri', rule: 'poser et retirer s’annulent ; les mêmes s’ajoutent',
+    text: 'Glisse une bande sur une bande de signe contraire : elles s’annulent. Quand il n’y a plus rien à annuler, valide.',
+    bet: { q: '(x − 3)(x + 2) : après avoir annulé les paires, il restera…', o: ['+ x', '− x', 'aucune bande'], a: 1 },
+    waves: [() => canceller(-3, 2, 'x − 3 sur x + 2 : deux bandes à poser, trois à retirer, six dalles à retirer. Réduis.'), () => canceller(4, -1, 'x + 4 sur x − 1. Tu peux glisser dans les deux sens.'), () => canceller(-2, -3, 'x − 2 sur x − 3. Regarde bien les signes avant de glisser…')] },
+  { name: 'Le coin', gesture: 'couper · tourner · glisser · nommer', key: 'la clé du bassin', rule: 'a² − b² = (a + b)(a − b)',
+    text: 'Coupe, clique le morceau pour le tourner, glisse-le : un seul rectangle. Puis nomme les côtés a et b.',
+    bet: { q: 'Un carré troué d’un carré dans son coin : peut-on en faire UN rectangle ?', o: ['oui', 'non'], a: 0 },
+    waves: [() => corner('Une terrasse carrée de côté a, un bassin carré de côté b. Les dalles autour font-elles un seul rectangle ?'), () => namer({ expr: 'x² − 9', t1: 'x²', t2: '9', A: 'x', B: '3', chips: ['x²', '3', '9', 'x', '4,5', '81'], result: '(x + 3)(x − 3)', intro: 'Avec des nombres : x² − 9. Quel est le côté du carré ? celui du bassin ?' }), () => namer({ expr: '4x² − 49', t1: '4x²', t2: '49', A: '2x', B: '7', chips: ['4x', '7', '49', '2x', 'x', '24,5'], result: '(2x + 7)(2x − 7)', intro: 'Comme au brevet : 4x² − 49. Attention au côté du grand carré.' })] },
+  { name: 'Le coffre', gesture: 'tous les gestes', key: 'le coffre du carreleur', rule: 'développer · réduire · factoriser · contrôler',
+    text: 'Cinq serrures, cinq gestes. Aucune aide : montre ce que tu as dans ton trousseau.',
+    waves: [() => cutter(['x', 1], ['x', 1, 1, 1], 2, 'Serrure 1 : coupe x + 1 sur x + 3.'), () => flipper([S('strip'), S('unit', true), S('unit', true)], [false, true, true], 'Serrure 2 : l’opposé de x − 2.'), () => canceller(1, -1, 'Serrure 3 : réduis x + 1 sur x − 1. Tiens, tiens…'), () => namer({ expr: 'x² − 16', t1: 'x²', t2: '16', A: 'x', B: '4', chips: ['16', 'x', '8', '4', 'x²', '2'], result: '(x + 4)(x − 4)', intro: 'Serrure 4 : factorise x² − 16.' }), () => cheater({ fl: '(x + 2)²', gl: 'x² + 4', f: (x) => (x + 2) ** 2, g: (x) => x * x + 4, intro: 'Dernière serrure : un tricheur. Trouve la valeur de x qui le démasque.' })] },
+];
+
+function hud() {
+  $('hstars').textContent = `★ ${G.stars.reduce((t, n) => t + n, 0)} / 18`;
+  $('hkeys').textContent = `🗝 ${G.stars.filter(Boolean).length} / 6`;
+  $('hgems').textContent = `💎 ${G.gems.reduce((t, n) => t + n, 0)} / 5`;
+  $('keys').innerHTML = LEVELS.map((L, i) => `<div class="key${G.stars[i] ? ' won' : ''}"><span>🗝</span><span>${G.stars[i] ? L.rule : '???'}</span></div>`).join('');
+  const L = LEVELS[G.level], play = G.view === 'play';
+  $('ltitle').textContent = play ? `Niveau ${G.level + 1} · ${L.name}` : 'Le chantier des dalles';
+  $('pips').innerHTML = play ? L.waves.map((_, i) => `<i class="${i < G.wave ? 'done' : i === G.wave ? 'on' : ''}"></i>`).join('') : '';
+  $('again').disabled = !play; $('next').disabled = !play || G.level === LEVELS.length - 1 || !G.stars[G.level];
+  stats();
+}
+function reset() { G.tk++; stage.innerHTML = ''; fx.innerHTML = ''; hintG.innerHTML = ''; clearTimeout(hintT); $('win').classList.remove('show'); $('bet').classList.remove('show'); }
+
+function showMap() {
+  G.view = 'map'; G.busy = false; reset();
+  const P = [[130, 420], [290, 300], [450, 400], [610, 270], [770, 380], [860, 170]];
+  el('path', { d: 'M' + P.map((p) => p.join(' ')).join(' L'), fill: 'none', stroke: 'var(--line)', 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-dasharray': '2 22' });
+  text('Le chantier des dalles', 480, 80, 34); text('Cinq clés à forger, puis le coffre du carreleur', 480, 116, 18, 'soft');
+  LEVELS.forEach((L, i) => {
+    const g = el('g', { class: 'node', transform: `translate(${P[i][0]},${P[i][1]})` }), boss = i === 5;
+    el('circle', { r: boss ? 46 : 38, fill: G.stars[i] ? 'var(--strip)' : boss ? 'var(--unit)' : 'var(--sq)', stroke: 'var(--panel2)', 'stroke-width': 6 }, g);
+    text(boss ? '🗝' : String(i + 1), 0, boss ? 12 : 11, boss ? 34 : 30, '', g).style.fill = '#fff';
+    text(L.name, 0, boss ? 74 : 66, 18, '', g); text('★'.repeat(G.stars[i]) + '☆'.repeat(3 - G.stars[i]), 0, boss ? 96 : 88, 17, '', g).style.fill = 'var(--unit)';
+    g.addEventListener('click', () => startLevel(i));
+  });
+  $('mtitle').textContent = 'La carte'; $('mtext').textContent = 'Chaque niveau a son geste et trois manches. Parie avant de jouer, vise trois étoiles, forge la clé. (Maquette : tous les niveaux sont ouverts.)';
+  $('mchips').innerHTML = ''; line('Développer et factoriser');
+  zero('Bienvenue sur le chantier ! Choisis un niveau sur la carte. Ici, ce sont tes mains qui font les calculs.', '?'); hud();
+}
+function startLevel(i) {
+  Object.assign(G, { view: 'play', level: i, wave: 0, moves: 0, miss: 0, combo: 0, bet: null, busy: true });
+  const L = LEVELS[i]; reset();
+  $('mtitle').textContent = `But du niveau`; $('mtext').textContent = L.text;
+  $('mchips').innerHTML = L.gesture.split(' · ').map((g) => `<span>🖱 ${g}</span>`).join('');
+  hud(); line('…');
+  if (!L.bet) return startWave(0);
+  zero('Avant de toucher au plateau : ton pari ?', '?');
+  $('bq').textContent = L.bet.q;
+  $('bopts').innerHTML = L.bet.o.map((o, k) => `<button class="big" data-bet="${k}">${o}</button>`).join('');
+  document.querySelectorAll('[data-bet]').forEach((b) => (b.onclick = () => { G.bet = +b.dataset.bet; SFX.flip(); startWave(0); }));
+  $('bet').classList.add('show');
+}
+function startWave(w) { reset(); G.wave = w; G.busy = false; G.combo = 0; LEVELS[G.level].waves[w](); hud(); }
+function waveDone(msg) {
+  if (G.busy) return;
+  G.busy = true; clearTimeout(hintT); hintG.innerHTML = '';
+  zero(msg, '0', 'ok'); burst(480, 260, 'var(--ok)', 22);
+  const L = LEVELS[G.level], last = G.wave === L.waves.length - 1;
+  if (!last) { SFX.wave(); toast(`Manche ${G.wave + 1} réussie`); const tk = G.tk; return setTimeout(() => G.tk === tk && startWave(G.wave + 1), 2000); }
+  const stars = G.miss === 0 ? 3 : G.miss <= 2 ? 2 : 1;
+  G.stars[G.level] = Math.max(G.stars[G.level], stars);
+  const betOk = L.bet && G.bet === L.bet.a;
+  if (betOk) G.gems[G.level] = 1;
+  $('wstars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  $('wtitle').textContent = `Clé gagnée : ${L.key}`; $('wrule').textContent = L.rule;
+  $('wbet').textContent = !L.bet ? 'Le coffre est ouvert : tu es maître carreleur.' : betOk ? `Ton pari « ${L.bet.o[G.bet]} » était le bon : 💎 gemme gagnée.` : `Ton pari : « ${L.bet.o[G.bet]} ». Le plateau a montré « ${L.bet.o[L.bet.a]} ».`;
+  $('wnext').style.display = G.level === LEVELS.length - 1 ? 'none' : '';
+  SFX.win(); hud(); const tk = G.tk; setTimeout(() => G.tk === tk && $('win').classList.add('show'), 1500);
+}
+$('again').onclick = () => G.view === 'play' && startWave(G.wave);
+$('next').onclick = () => startLevel(G.level + 1);
+$('wnext').onclick = () => startLevel(G.level + 1);
+$('wmap').onclick = showMap; $('map').onclick = showMap;
+$('snd').onclick = () => { G.sound = !G.sound; $('snd').textContent = `Son : ${G.sound ? 'oui' : 'non'}`; };
+$('theme').onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; };
+showMap();
+</script>
+</body>
+</html>

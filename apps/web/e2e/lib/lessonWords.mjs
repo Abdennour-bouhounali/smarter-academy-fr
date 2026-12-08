@@ -31,7 +31,11 @@ const KIT_STRINGS = join(LESSONS, 'common/gameworld/divisorIsles/strings.js');
 
 const index = JSON.parse(readFileSync(join(LESSONS, 'lessonIndex.generated.json'), 'utf8'));
 /** The lessons of the world, in the order of the generated index. */
-export const WORLD_LESSONS = index.lessons.filter((l) => l.pack?.world === WORLD).map((l) => l.id);
+// a lesson whose « Jouer » opens a new world but keeps the isles at `?monde=iles` (its pack's `keep`) is still theirs
+const KEPT = ['multiples-et-diviseurs-communs'];
+export const WORLD_LESSONS = index.lessons
+  .filter((l) => l.pack?.world === WORLD || KEPT.includes(l.id))
+  .map((l) => l.id);
 
 /** The folder of a lesson: src/lessons/<level>/<grade>/<chapter>/<sub-unit>/<id>. */
 function folderOf({ id, level, grade, chapter }) {

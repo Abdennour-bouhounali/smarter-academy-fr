@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-calculer-un-angle-l2-002",
+  "lessonCode": "calculer-un-angle",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un angle à partir de deux longueurs",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "angle",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $ABC$ est rectangle en $B$, avec $AB = 6$ cm et $AC = 11$ cm. On cherche la mesure de l’angle $\\widehat{BAC}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel quotient permet de calculer cet angle ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Donne un rôle, pour l’angle cherché, à chacune des deux longueurs connues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[AB]$ est le côté adjacent ; $[AC]$ est l’hypoténuse. Un seul des trois quotients compare ces deux côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "On connaît le côté adjacent et l’hypoténuse : ce sont les deux côtés du cosinus.",
+        "incorrect": "Un quotient qui contient un côté de longueur inconnue ne donne pas l’angle."
+      },
+      "solution": {
+        "lines": [
+          "$[AB]$ : le côté adjacent",
+          "$[AC]$ : l’hypoténuse",
+          "le quotient : le cosinus"
+        ],
+        "result": "1 (le cosinus)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la mesure de l’angle $\\widehat{BAC}$, arrondie au degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "57",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour cet angle, $[AB]$ est le côté adjacent et $[AC]$ est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux longueurs, puis remonte à l’angle avec la touche arccos."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos \\widehat{BAC} = \\dfrac{6}{11}$, donc $\\widehat{BAC} = \\arccos\\left(\\dfrac{6}{11}\\right) \\approx 57^\\circ$.",
+        "incorrect": "Vérifie les deux côtés du quotient, puis la touche : celle qui part d’un quotient. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos \\widehat{BAC} = \\dfrac{6}{11}$",
+          "$\\widehat{BAC} = \\arccos\\left(\\dfrac{6}{11}\\right) \\approx 57^\\circ$"
+        ],
+        "result": "$57^\\circ$"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

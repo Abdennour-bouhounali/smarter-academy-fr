@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l3-006",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Aucune fois, au moins une fois",
+    "estimatedMinutes": 5,
+    "tags": [
+      "événement contraire",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On lance deux fois de suite un dé équilibré dont les six faces sont numérotées de $1$ à $6$. Le tableau à double entrée des issues a $6 \\times 6 = 36$ cases."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité de n’obtenir aucun $6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25/36",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les cases qui conviennent croisent les lignes et les colonnes des autres résultats."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les résultats qui restent à chaque épreuve, multiplie, puis divise par le nombre de cases."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{25}{36}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "cases favorables : $5 \\times 5 = 25$ ; cases en tout : $36$",
+          "$p = \\dfrac{25}{36}$"
+        ],
+        "result": "25/36"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité d’obtenir au moins un $6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11/36",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Au moins une fois » est le contraire de « aucune fois »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $\\dfrac{25}{36}$ à $1$, écrit avec le même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{25}{36} = \\dfrac{11}{36}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre de cases du tableau."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{25}{36} = \\dfrac{36}{36} - \\dfrac{25}{36}$",
+          "$p = \\dfrac{11}{36}$"
+        ],
+        "result": "11/36"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

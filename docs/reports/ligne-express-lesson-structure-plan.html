@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ligne Express — the lesson game as a maths lesson: the plan</title>
+<style>
+  :root {
+    --ink: #16203d; --ink-2: #3a4466; --ink-3: #6b7495;
+    --blue: #3b6cf6; --blue-d: #2a50c8; --blue-l: #eef2ff;
+    --teal: #19a3a8; --teal-l: #e6f7f7; --pink: #e86fa3;
+    --amber: #f2b84b; --amber-d: #a96a00; --amber-l: #fff6e3;
+    --green: #2fbf71; --green-d: #17844a; --green-l: #e9fbf1;
+    --red: #e0607e; --red-d: #b23556; --red-l: #ffeef3;
+    --paper: #f6f7fc; --card: #fff; --line: #e3e7f3; --r: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Nunito, 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--ink);
+    background: var(--paper); line-height: 1.55; font-size: 17px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .hero { background: radial-gradient(1200px 400px at 85% -10%, #ffe3d3 0%, transparent 60%), linear-gradient(#cfd9ff, #f6f7fc);
+    padding: 54px 0 40px; border-bottom: 1px solid var(--line); }
+  .eyebrow { display: inline-flex; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.85);
+    font-weight: 800; font-size: 14px; color: var(--blue-d); }
+  h1 { font-size: 44px; line-height: 1.1; margin: 18px 0 10px; letter-spacing: -.5px; }
+  h1 small { display: block; font-size: 21px; color: var(--ink-2); font-weight: 700; margin-top: 10px; letter-spacing: 0; }
+  .lede { font-size: 20px; color: var(--ink-2); max-width: 860px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .chip { padding: 7px 14px; border-radius: 12px; background: #fff; font-weight: 700; font-size: 14px;
+    box-shadow: 0 4px 14px rgba(22,32,61,.06); }
+  .chip b { color: var(--blue-d); }
+  .toc { position: sticky; top: 0; z-index: 10; background: rgba(246,247,252,.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line); }
+  .toc .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+  .toc a { white-space: nowrap; text-decoration: none; font-weight: 800; font-size: 14px; color: var(--ink-2);
+    padding: 6px 11px; border-radius: 10px; }
+  .toc a:hover { background: var(--blue-l); color: var(--blue-d); }
+  section { padding: 46px 0 8px; }
+  h2 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.3px; }
+  h2 .n { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--blue);
+    color: #fff; font-size: 19px; margin-right: 10px; vertical-align: 3px; }
+  h3 { font-size: 21px; margin: 30px 0 8px; }
+  h4 { font-size: 16px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .6px; color: var(--ink-3); }
+  p { margin: 8px 0; }
+  .sub { color: var(--ink-2); max-width: 880px; margin-bottom: 18px; }
+  .card { background: var(--card); border-radius: var(--r); padding: 22px 24px; box-shadow: 0 6px 22px rgba(22,32,61,.06);
+    border: 1px solid var(--line); }
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .g2, .g3 { grid-template-columns: 1fr; } h1 { font-size: 34px; } }
+  ul { margin: 6px 0; padding-left: 22px; } li { margin: 5px 0; }
+  .ok { border-top: 5px solid var(--green); } .no { border-top: 5px solid var(--red); } .new { border-top: 5px solid var(--amber); }
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; vertical-align: 2px; }
+  .t-new { background: var(--amber-l); color: var(--amber-d); } .t-chg { background: var(--blue-l); color: var(--blue-d); }
+  .t-same { background: #eef0f6; color: var(--ink-3); } .t-ok { background: var(--green-l); color: var(--green-d); }
+  .t-no { background: var(--red-l); color: var(--red-d); }
+  .verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .verdict { grid-template-columns: 1fr; } }
+  .big { font-size: 22px; font-weight: 800; margin: 0 0 8px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; }
+  .stop { padding: 10px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--line); font-weight: 800; font-size: 15px;
+    text-align: center; min-width: 96px; }
+  .stop small { display: block; font-weight: 700; font-size: 13px; color: var(--ink-3); }
+  .stop.is-new { background: var(--amber-l); border-color: var(--amber); }
+  .stop.is-chg { border-color: var(--blue); background: var(--blue-l); }
+  .ride { font-size: 13px; font-weight: 800; color: var(--ink-3); padding: 4px 8px; border-radius: 999px; background: #eef0f6; }
+  .ride.is-chg { background: var(--blue-l); color: var(--blue-d); }
+  .pause { font-size: 13px; font-weight: 800; color: var(--amber-d); padding: 4px 10px; border-radius: 999px; border: 2px dashed var(--amber); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); margin-top: 10px; }
+  .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .loop { grid-template-columns: 1fr; } }
+  .beat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .beat b.k { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; color: #fff; background: var(--teal); margin-right: 6px; }
+  .beat.is-new { background: var(--amber-l); border-color: var(--amber); }
+  .beat.is-new b.k { background: var(--amber-d); }
+  .beat h5 { display: inline; font-size: 18px; margin: 0; }
+  .beat p { font-size: 15px; color: var(--ink-2); margin: 8px 0 0; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: var(--r); overflow: hidden;
+    border: 1px solid var(--line); font-size: 15px; }
+  th { text-align: left; background: #eef1fb; padding: 11px 14px; font-size: 14px; color: var(--ink-2); }
+  td { padding: 11px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+  .fr { font-style: italic; }
+  .stage { display: grid; grid-template-columns: 220px 1fr; gap: 20px; margin-top: 16px; }
+  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+  .stage .side { font-weight: 800; font-size: 19px; }
+  .stage .side small { display: block; font-size: 14px; color: var(--ink-3); font-weight: 700; margin-top: 4px; }
+  .why { background: var(--teal-l); border-radius: 12px; padding: 10px 14px; font-size: 15px; margin-top: 10px; }
+  .why b { color: #0d7478; }
+  .done { background: var(--green-l); border-radius: 12px; padding: 10px 14px; font-size: 15px; margin-top: 8px; }
+  .done b { color: var(--green-d); }
+  .mock { background: linear-gradient(#e6ebff, #fdf3ee); border-radius: 16px; padding: 18px; border: 1px solid var(--line); }
+  .mast { display: flex; gap: 12px; flex-wrap: wrap; }
+  .mast div { background: #fff; border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 14px; min-width: 150px;
+    border: 1px solid var(--line); }
+  .dots { display: flex; gap: 5px; margin-top: 6px; }
+  .dots i { width: 22px; height: 10px; border-radius: 6px; background: #e3e7f3; }
+  .dots i.on { background: var(--green); } .dots i.half { background: var(--amber); }
+  .cal { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .cal span { padding: 8px 14px; border-radius: 12px; background: #fff; border: 2px solid var(--amber); font-weight: 800; font-size: 14px; }
+  .cal em { font-style: normal; color: var(--ink-3); font-size: 14px; }
+  .dec { border-left: 6px solid var(--blue); }
+  .dec .rec { background: var(--green-l); border-radius: 10px; padding: 8px 12px; margin-top: 8px; font-size: 15px; }
+  .dec .alt { background: #f1f3f9; border-radius: 10px; padding: 8px 12px; margin-top: 6px; font-size: 15px; color: var(--ink-2); }
+  .go { background: var(--ink); color: #fff; border-radius: var(--r); padding: 26px 28px; margin: 30px 0 60px; }
+  .go h2 { color: #fff; } .go p { color: #d5dbf0; } .go code { background: rgba(255,255,255,.14); padding: 2px 8px; border-radius: 8px; color: #fff; }
+  .note { font-size: 14px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">🚲 Ligne Express · « Fonction linéaire et proportionnalité » · 3e</span>
+    <h1>The lesson game as a maths lesson
+      <small>One structure for understanding, one for wanting to come back — and the order to build them</small></h1>
+    <p class="lede">Today the prototype teaches the <b>procedure</b> well and the <b>idea</b> only partly, and it is fun for one evening
+      without a reason to return. This plan keeps what works, adds five structural pieces and your eight points, and makes
+      the result the template every future lesson copies.</p>
+    <div class="meta">
+      <span class="chip"><b>Status</b> · awaits your validation — nothing is built</span>
+      <span class="chip"><b>Date</b> · 7 December 2026</span>
+      <span class="chip"><b>Scope</b> · French platform, the prototype lesson only</span>
+      <span class="chip"><b>Your part</b> · 6 decisions, at the end</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#verdict">1 Verdict</a><a href="#flow">2 Before / after</a><a href="#rules">3 The rules behind</a>
+  <a href="#stages">4 Stage by stage</a><a href="#places">5 The four places</a><a href="#diag">6 Diagnosis</a>
+  <a href="#fun">7 Staying in the game</a><a href="#time">8 Time</a><a href="#proof">9 Proof</a>
+  <a href="#build">10 Build order</a><a href="#dec">11 Your decisions</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="verdict">
+  <h2><span class="n">1</span>The verdict</h2>
+  <p class="sub">Your two questions, answered plainly. The lists say what the prototype does today.</p>
+  <div class="verdict">
+    <div class="card no">
+      <p class="big">Is it enough to understand maths? Not yet.</p>
+      <h4>Works</h4>
+      <ul>
+        <li>Manipulate first, state after — the same order at each place.</li>
+        <li>He predicts before he sees, then writes it as the brevet expects.</li>
+        <li>A wrong answer says what <i>his</i> number does, never the right one.</li>
+      </ul>
+      <h4>Missing</h4>
+      <ul>
+        <li><b>One pass per idea.</b> He meets each idea once, in one situation. That is exposure, not mastery.</li>
+        <li><b>Four ideas, never joined.</b> Formula, line, coefficient and model are four stops. Nothing shows they are one function.</li>
+        <li><b>The first test finds gaps and leaves them.</b> A student weak in proportionality enters the station unprepared.</li>
+        <li><b>The last test only asks him to recognise.</b> Eight choices on bare calculations: less than the places taught.</li>
+        <li><b>Nothing after tonight.</b> Without a return, most of it fades within days.</li>
+        <li><b>Zéro concludes for him.</b> When the robot states the idea, the student does not have to.</li>
+      </ul>
+    </div>
+    <div class="card no">
+      <p class="big">Is it enough to keep him in? For one evening.</p>
+      <h4>Works</h4>
+      <ul>
+        <li>Work, then play: a ride between every two stages.</li>
+        <li>The evening passes, orders are delivered, badges are won.</li>
+        <li>A voice, music, a calm pale look, a map to go back.</li>
+      </ul>
+      <h4>Missing</h4>
+      <ul>
+        <li><b>The fun sits beside the maths.</b> Rides reward reflexes; the idea of the lesson is not what wins them.</li>
+        <li><b>No choice.</b> Every student lives the same evening in the same order.</li>
+        <li><b>Rewards buy nothing.</b> Éclairs and badges pile up, then stop mattering.</li>
+        <li><b>One length for all.</b> The quick student is slowed, the slow one gets the same single pass.</li>
+        <li><b>No reason to replay</b> a place, and no reason to open the lesson tomorrow.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>The plan in five moves</h3>
+  <div class="grid g3">
+    <div class="card new"><p class="big">① A test that repairs</p><p>Each prerequisite missed is fixed on the spot with a one-minute gesture, and the first place adapts.</p></div>
+    <div class="card new"><p class="big">② A place in five beats</p><p>Live it, say it, predict it, <b>vary it</b>, write it. The new beat brings the trap, the reverse question and the « because ».</p></div>
+    <div class="card new"><p class="big">③ A crossroads</p><p>One stop before the final test where the four ideas meet: one function, four faces; linear or not.</p></div>
+    <div class="card new"><p class="big">④ A final test that asks him to produce</p><p>Quick questions, a sort, then one written problem — and the question of the opening comes back.</p></div>
+    <div class="card new"><p class="big">⑤ A reason to return</p><p>Three-minute outings on later days. Only they turn a skill « solide » on the map.</p></div>
+    <div class="card"><p class="big">+ Under all of it</p><p>A diagnosis of his mistakes, rewards with a use, choices he makes, speech that asks instead of tells.</p></div>
+  </div>
+</section>
+
+<section id="flow">
+  <h2><span class="n">2</span>The lesson, before and after</h2>
+  <p class="sub">Each box is a stage; 🚲 is the fun ride between two stages.</p>
+  <div class="card">
+    <h4>Today</h4>
+    <div class="flow">
+      <div class="stop">Check-up<small>8 questions</small></div><span class="ride">🚲</span>
+      <div class="stop">La borne<small>formula</small></div><span class="ride">🚲</span>
+      <div class="stop">Le GPS<small>line</small></div><span class="ride">🚲</span>
+      <div class="stop">Le convoi<small>coefficient</small></div><span class="ride">🚲</span>
+      <div class="stop">La crêperie<small>model</small></div><span class="ride">🚲</span>
+      <div class="stop">Dernière tournée<small>8 choices</small></div>
+      <div class="stop">Fin<small>stars, badges</small></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h4>After</h4>
+    <div class="flow">
+      <div class="stop is-new">L’accroche<small>one question he cannot answer yet</small></div>
+      <div class="stop is-chg">Check-up<small>that repairs</small></div><span class="ride is-chg">🚲</span>
+      <div class="stop is-chg">La borne<small>5 beats</small></div><span class="ride is-chg">🚲</span>
+      <div class="stop is-chg">Le GPS<small>5 beats</small></div>
+      <span class="pause">⏸ pause conseillée</span><span class="ride is-chg">🚲</span>
+      <div class="stop is-chg">Le convoi<small>5 beats</small></div><span class="ride is-chg">🚲</span>
+      <div class="stop is-chg">La crêperie<small>5 beats</small></div><span class="ride is-chg">🚲</span>
+      <div class="stop is-new">Le dépôt<small>the crossroads</small></div><span class="ride is-chg">🚲</span>
+      <div class="stop is-chg">Dernière tournée<small>3 parts</small></div>
+      <div class="stop is-chg">Fin<small>mastery, his fiche</small></div>
+    </div>
+    <div class="flow" style="margin-top:14px">
+      <span class="note">then, on later days →</span>
+      <div class="stop is-new">Tournée du lendemain<small>J+1</small></div>
+      <div class="stop is-new">Tournée<small>J+3</small></div>
+      <div class="stop is-new">Tournée<small>J+7</small></div>
+      <div class="stop is-new">Avant le brevet<small>J+21</small></div>
+    </div>
+    <div class="legend"><span><span class="tag t-new">new</span> a stage that does not exist</span>
+      <span><span class="tag t-chg">changed</span> exists, gains something</span>
+      <span><span class="tag t-same">same</span> the map, the fiche button, the voice, the pale look stay</span></div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2><span class="n">3</span>The rules behind the plan</h2>
+  <p class="sub">Eight findings on how people learn maths and stay motivated. Each line of the plan answers one of them — and each
+    becomes a rule of the lesson template.</p>
+  <table>
+    <tr><th style="width:23%">Rule</th><th style="width:33%">What is known</th><th style="width:19%">Today</th><th>After</th></tr>
+    <tr><td><b>Repair before you build</b></td><td>A new idea cannot hold on a missing prerequisite.</td>
+      <td><span class="tag t-no">found, not fixed</span></td><td>The check-up repairs each miss and adapts the first place.</td></tr>
+    <tr><td><b>Guess, then see</b></td><td>An answer he produces is kept better than one he is shown.</td>
+      <td><span class="tag t-ok">prediction</span></td><td>Kept; an estimate comes first; Zéro asks more than he tells.</td></tr>
+    <tr><td><b>Vary and contrast</b></td><td>An idea is seen when it changes while the rest stays — and beside what it is <i>not</i>.</td>
+      <td><span class="tag t-no">one situation; one trap, at the crêperie</span></td><td>A « varier » beat at every place, with its trap.</td></tr>
+    <tr><td><b>Join the pictures</b></td><td>Table, formula, graph and sentence only help when the student links them himself.</td>
+      <td><span class="tag t-no">in separate stops</span></td><td>Le dépôt: one function, four faces. One colour per quantity everywhere.</td></tr>
+    <tr><td><b>Say why</b></td><td>Explaining his own step separates understanding from a lucky pattern.</td>
+      <td><span class="tag t-no">never asked</span></td><td>A « parce que » after each right prediction; one copy to correct.</td></tr>
+    <tr><td><b>Mix, recall, space</b></td><td>Recalling later, among other things, is what makes it last.</td>
+      <td><span class="tag t-no">one test, the same night</span></td><td>Rides recall earlier places; the dépôt mixes; outings on later days.</td></tr>
+    <tr><td><b>Feedback names the mistake</b></td><td>Help works when it targets the wrong idea, not the wrong number.</td>
+      <td><span class="tag t-ok">a reason per wrong answer</span></td><td>Mistakes of one family are counted; the second triggers a repair.</td></tr>
+    <tr><td><b>Choice, progress, belonging</b></td><td>People stay when they choose, feel they improve, and matter to others.</td>
+      <td><span class="tag t-no">a fixed line</span></td><td>Roads and orders he picks, mastery he sees, a team that needs him.</td></tr>
+  </table>
+  <p class="note">Sources in short: prior knowledge and worked examples (Sweller, Renkl), generation and retrieval (Roediger, Karpicke), variation
+    (Marton), registers of representation (Duval), self-explanation (Chi), interleaving and spacing (Rohrer, Cepeda),
+    misconception feedback (Hattie), self-determination (Deci, Ryan), fun that <i>is</i> the content (Habgood, Ainsworth).</p>
+</section>
+
+<section id="stages">
+  <h2><span class="n">4</span>Stage by stage</h2>
+  <p class="sub">For each stage: what he lives, why, and how I will know it is done.</p>
+
+  <div class="card stage">
+    <div class="side">L’accroche <span class="tag t-new">new</span><small>30 seconds, before the check-up</small></div>
+    <div>
+      <p>The dispatcher radios one real problem of the night: <span class="fr">« Lou veut 520 g de farine avant 21 h, et la batterie est à 32 %.
+        On y arrive ? »</span> He answers by instinct — yes, no, I don't know. No mark. <b>The same question returns in the final test</b>, and
+        the end screen shows both answers side by side.</p>
+      <div class="why"><b>Why.</b> It gives the evening a stake, shows him his own progress, and gives us a before / after measure.</div>
+      <div class="done"><b>Done when</b> the opening answer is saved and shown again beside the final one.</div>
+    </div>
+  </div>
+
+  <div class="card stage">
+    <div class="side">Le check-up <span class="tag t-chg">changed</span><small>prerequisites — still a ride game, still no clock</small></div>
+    <div>
+      <p>Three skills, not eight loose questions: <b>read a point</b>, <b>proportionality</b>, <b>the image by a function</b>.
+        Each gets an easy question, then a standard one.</p>
+      <ul>
+        <li><b>Both right</b> → the skill is solid, its third question is skipped. A strong student is through in six questions.</li>
+        <li><b>A miss</b> → the bike stops at a small workshop for one minute: he <i>does</i> the idea with his hands (walk a point: right, then up;
+          stretch a double ruler of cahiers and euros; feed a number to a machine). Then the question comes back with new numbers.</li>
+        <li><b>Still fragile</b> → the first place gives one more guided step, and the map marks the skill « à revoir » with its link.</li>
+      </ul>
+      <div class="why"><b>Why.</b> A test that only measures tells a weak student he is weak, then teaches him over the gap.</div>
+      <div class="done"><b>Done when</b> a miss opens its workshop, a re-ask uses new numbers, and the station shows the extra step for a fragile skill.</div>
+    </div>
+  </div>
+
+  <div class="card stage">
+    <div class="side">Each place <span class="tag t-chg">changed</span><small>five beats instead of four</small></div>
+    <div>
+      <div class="loop">
+        <div class="beat"><b class="k">1</b><h5>Vivre</h5><p>He plays the situation with a goal. <i>Exists at the station; the three others get rebuilt the same way.</i></p></div>
+        <div class="beat"><b class="k">2</b><h5>Dire</h5><p>He chooses the formula, tested on his own results. Then the standard lesson window states it.</p></div>
+        <div class="beat"><b class="k">3</b><h5>Prévoir</h5><p>An estimate first (« plus ou moins que la moitié ? »), then the number, then the world runs it. Then « parce que… ».</p></div>
+        <div class="beat is-new"><b class="k">4</b><h5>Varier</h5><p><b>New.</b> The same idea, changed: the trap (not linear), the reverse question, a teammate’s mistake to find.</p></div>
+        <div class="beat"><b class="k">5</b><h5>Écrire</h5><p>The brevet copy — with fewer holes at each place, until he writes nearly all of it.</p></div>
+      </div>
+      <div class="why"><b>Why.</b> « Varier » is where understanding is made: he sees what changes, what stays, and what the idea is not.
+        Fading the copy moves him from a model answer to his own.</div>
+      <div class="done"><b>Done when</b> each place has its trap, its reverse question and its « parce que », and the copy of place 4 has at most two given lines.</div>
+    </div>
+  </div>
+
+  <div class="card stage">
+    <div class="side">The rides <span class="tag t-chg">changed</span><small>still fun first, still two calculations at most</small></div>
+    <div>
+      <ul>
+        <li><b>The calculations recall earlier places</b>, not only the last one: on the way to the convoy, one from the station, one from the GPS.</li>
+        <li><b>He chooses his road</b> at each departure: <span class="fr">la route calme</span> (few obstacles) or <span class="fr">la route sportive</span> (more jumps, more ⚡).</li>
+        <li><b>A ride he has already done can be shortened</b> when he returns to the lesson.</li>
+      </ul>
+      <div class="why"><b>Why.</b> Recalling an idea a few minutes later, between other things, is cheap and strong. A choice of difficulty is the simplest real choice.</div>
+      <div class="done"><b>Done when</b> each ride draws from earlier places and both roads can be finished.</div>
+    </div>
+  </div>
+
+  <div class="card stage">
+    <div class="side">Le dépôt <span class="tag t-new">new</span><small>the crossroads, before the final test</small></div>
+    <div>
+      <p>Back at the depot, the night’s orders arrive on a board. Three short jobs:</p>
+      <ul>
+        <li><b>One function, four faces.</b> An order shows one face — a table, a formula, a line or a sentence. He builds the other three; they are
+          linked, so moving one moves all.</li>
+        <li><b>Linéaire ou pas ?</b> Six parcels to sort onto two shelves: a taxi with a pickup fee, a price per kilo, a line that misses the origin,
+          a table whose quotients differ… He must say which sign told him.</li>
+        <li><b>La copie de Kenji.</b> A teammate’s brevet answer with one mistake. He is the corrector: find the line, fix it.</li>
+      </ul>
+      <div class="why"><b>Why.</b> Until here each stop told him which idea to use. At the brevet nobody does. Choosing the tool is a skill of its own,
+        and finding someone else’s mistake is one of the best ways to learn a method.</div>
+      <div class="done"><b>Done when</b> the four faces move together, the sort asks for the sign, and Kenji’s mistake is drawn from the lesson’s own list.</div>
+    </div>
+  </div>
+
+  <div class="card stage">
+    <div class="side">La dernière tournée <span class="tag t-chg">changed</span><small>the final test — no clock, score only goes up</small></div>
+    <div>
+      <ul>
+        <li><b>Part 1 — five quick orders.</b> Today’s run, shortened, now read aloud.</li>
+        <li><b>Part 2 — the sort.</b> Four situations: linear or not, and why.</li>
+        <li><b>Part 3 — one full problem, written.</b> The question of the opening returns as a brevet exercise: name x, write the function, compute an
+          image, find an antecedent, answer with a sentence.</li>
+      </ul>
+      <p>Stars come from <b>the four skills</b>, not from a raw count: a skill counts when he succeeds at it in two different forms.</p>
+      <div class="why"><b>Why.</b> A test should ask at least what the lesson taught: recognise, decide, produce.</div>
+      <div class="done"><b>Done when</b> the three parts run, each answer feeds a skill, and the opening question closes the evening.</div>
+    </div>
+  </div>
+
+  <div class="card stage">
+    <div class="side">La fin de soirée <span class="tag t-chg">changed</span><small>the end screen, the map, the fiche</small></div>
+    <div>
+      <div class="mock">
+        <div class="mast">
+          <div>🔌 Fonction linéaire<div class="dots"><i class="on"></i><i class="on"></i><i></i></div></div>
+          <div>📈 La droite<div class="dots"><i class="on"></i><i class="half"></i><i></i></div></div>
+          <div>✖️ Le coefficient<div class="dots"><i class="on"></i><i></i><i></i></div></div>
+          <div>🥞 Modéliser<div class="dots"><i class="on"></i><i class="on"></i><i></i></div></div>
+        </div>
+        <p class="note" style="margin:10px 0 0">découvert · réussi · solide — the third bar only fills on a later day</p>
+      </div>
+      <ul>
+        <li><b>The map shows mastery</b>, not just « done ». A weak stop invites a two-minute variant.</li>
+        <li><b>His fiche is his.</b> Each window keeps one line he made: his own ticket, his own sentence.</li>
+        <li><b>One advice, not a list:</b> the single most useful thing to do next.</li>
+        <li><b>The mistakes he repaired</b> are shown as wins.</li>
+      </ul>
+      <div class="done"><b>Done when</b> the map and the end screen read the same skill levels and the fiche shows his lines.</div>
+    </div>
+  </div>
+
+  <div class="card stage">
+    <div class="side">Les tournées du lendemain <span class="tag t-new">new</span><small>three minutes, on later days</small></div>
+    <div>
+      <div class="cal"><span>J+1</span><span>J+3</span><span>J+7</span><span>J+21</span><em>each: one short ride, five mixed questions from this lesson</em></div>
+      <ul>
+        <li>The lesson’s home shows <span class="fr">« Une tournée t’attend »</span> when one is due. Missing a day costs nothing: the next one simply waits.</li>
+        <li>A skill becomes « solide » only here. Questions lean toward what he missed.</li>
+        <li>Later, when other lessons exist, outings mix them.</li>
+      </ul>
+      <div class="why"><b>Why.</b> This is the single change with the largest effect on what he still knows at the brevet.</div>
+      <div class="done"><b>Done when</b> an outing appears on its day (tested by moving the date), and fills the third bar.</div>
+    </div>
+  </div>
+</section>
+
+<section id="places">
+  <h2><span class="n">5</span>The four places, filled in</h2>
+  <p class="sub">What the new beats contain at each place. Your eight points are marked ①–⑧.</p>
+  <table>
+    <tr><th style="width:13%">Place</th><th style="width:21%">The trap ②</th><th style="width:21%">The reverse question ⑤</th><th style="width:22%">« Parce que » ④ and estimate ⑧</th><th>Also</th></tr>
+    <tr><td><b>La borne</b><br><span class="note">f(x) = 4x</span></td>
+      <td>The <b>borne Turbo</b>: starts at 20 %, then +2 % a minute. Its tickets fail the test « y ÷ x ».</td>
+      <td><span class="fr">« Il me faut exactement 36 %. »</span> Already there as a wish — now named: finding the antecedent.</td>
+      <td>« More or less than half the pack? » then « 68 % parce que chaque minute ajoute 4 % ».</td>
+      <td>A teammate’s ticket « 17 min → 21 % »: what did he do?</td></tr>
+    <tr><td><b>Le GPS</b><br><span class="note">a line through the origin</span></td>
+      <td>Two rides: one in traffic (not a line — exists), one that starts 120 m ahead (a line, but not through the origin).</td>
+      <td>Read on his line the time to reach 300 m.</td>
+      <td>« Above or below this dot? » then « elle passe par l’origine parce que d(0) = 0 ».</td>
+      <td>The same ride as a table and as a line, side by side ③.</td></tr>
+    <tr><td><b>Le convoi</b><br><span class="note">a = f(x) ÷ x</span></td>
+      <td>A teammate who left with a lead: two of his points give two different quotients.</td>
+      <td>Given the coefficient, find where he is after 12 s — then when he reaches 252 m.</td>
+      <td>« Faster or slower than Nova? » then « 7 parce que 252 ÷ 36 ».</td>
+      <td><b>The meaning of a ⑥:</b> he reads it on the graph at x = 1 — « en 1 seconde, 7 mètres ».</td></tr>
+    <tr><td><b>La crêperie</b><br><span class="note">m(x) = 40x</span></td>
+      <td>The bowl on the scale (exists). Then a crêpe price with a fixed charge for the box.</td>
+      <td>520 g: how many ladles? (exists) — then with a bigger ladle of 60 g.</td>
+      <td>« More or fewer than 10 ladles? » then the sentence with its unit.</td>
+      <td>He writes the copy nearly alone: the last step of the fading.</td></tr>
+  </table>
+  <p class="note">① the diagnosis is section 6 · ③ the four faces are le dépôt · ⑦ the return is the outings.</p>
+</section>
+
+<section id="diag">
+  <h2><span class="n">6</span>The diagnosis: a mistake becomes a repair</h2>
+  <p class="sub">Every wrong answer of the lesson already has its reason. The plan gives each reason a <b>family</b>. The first mistake of a
+    family gets the reason, as today. <b>The second opens a 30–40 second repair</b> on the place’s own objects, then he goes on. A wrong
+    answer still never shows the right one.</p>
+  <table>
+    <tr><th style="width:24%">Family</th><th style="width:28%">What his answer looks like</th><th>The repair, with his hands</th></tr>
+    <tr><td><b>He adds instead of multiplying</b></td><td>f(7) = 4 + 7 = 11</td><td>The pack: charge one minute, seven times. Four cells each time — a repeated addition is a product.</td></tr>
+    <tr><td><b>He counts once too many</b></td><td>4 × 17 + 4</td><td>The pack again, with the minutes numbered under the columns.</td></tr>
+    <tr><td><b>He divides upside down</b></td><td>a = 36 ÷ 252</td><td>The convoy: his speed set to that value — the bike barely moves. Which number must be the bigger one?</td></tr>
+    <tr><td><b>He subtracts to undo a product</b></td><td>40x = 520 → x = 480</td><td>The ladles: take them out of the bowl one by one, by equal shares.</td></tr>
+    <tr><td><b>He takes « grows together » for linear</b></td><td>the Turbo, the taxi, the bowl judged proportional</td><td>Set x to zero: what does it show? Then double x: did the result double?</td></tr>
+    <tr><td><b>He swaps the coordinates</b></td><td>(252 ; 36) for (36 ; 252)</td><td>Walk the point: right along the road first, then up.</td></tr>
+    <tr><td><b>He draws a line off the origin</b></td><td>a line through two dots that misses (0 ; 0)</td><td>The GPS at zero second: where is the bike?</td></tr>
+  </table>
+  <p>What it gives beyond the lesson: the end screen shows the families he met and repaired; the teacher sees them per student; the same
+    families steer the questions of the outings. They are sent as evidence with the existing mechanism.</p>
+</section>
+
+<section id="fun">
+  <h2><span class="n">7</span>Staying in the game</h2>
+  <p class="sub">Everything here serves one of three needs: to choose, to feel progress, to matter to someone.</p>
+  <table>
+    <tr><th style="width:18%">Lever</th><th style="width:28%">Today</th><th>Plan</th></tr>
+    <tr><td><b>A stake</b></td><td>A pleasant evening of deliveries.</td><td>The opening problem runs through the night; each place gives one piece of its answer.</td></tr>
+    <tr><td><b>Choice</b></td><td>None.</td><td>The road of each ride; which client to serve at a place; an optional « commande express » — harder, worth more.</td></tr>
+    <tr><td><b>Rewards with a use</b></td><td>⚡ and eight badges that only count.</td><td>No shop (your rule). ⚡ thresholds unlock bike looks, a night road, a « nuit difficile ». Badges reward learning acts: a rebound, a repair, a « because ».</td></tr>
+    <tr><td><b>Progress he can see</b></td><td>Stops ticked on the map.</td><td>Three bars per skill, on the map and at the end.</td></tr>
+    <tr><td><b>The right difficulty</b></td><td>The same for all.</td><td>Shorter check-up for the strong; one more guided step for the fragile; help in three steps — a nudge, a look at the object, a worked step.</td></tr>
+    <tr><td><b>The team</b></td><td>Teammates appear at the station.</td><td>They ask, thank, make mistakes he corrects, and wait for him at the outings.</td></tr>
+    <tr><td><b>Speech</b></td><td>Zéro explains; never cut.</td><td>Two sentences at most before a gesture. A statement becomes a question when he could find it. A tap skips a line already heard. Still never cut by the lesson.</td></tr>
+    <tr><td><b>Sound</b></td><td>New kalimba chimes, recorded effects, music per place.</td><td>One sound family per meaning. The repair has its own calm sound — not the error buzz.</td></tr>
+    <tr><td><b>Colours</b></td><td>Pale world, clear cards.</td><td>Kept. Added: <b>one colour per quantity</b> in every table, graph, formula and copy — x, its image, the coefficient.</td></tr>
+    <tr><td><b>Rhythm</b></td><td>One long sitting.</td><td>A suggested pause after the GPS; on return, a recap ride of the first half.</td></tr>
+    <tr><td><b>The teacher</b></td><td>The map opens any stage.</td><td>Plus a class summary: skills and mistake families per student.</td></tr>
+  </table>
+  <h3>Three ideas I would hold back for a second round</h3>
+  <ul>
+    <li><b>« Sûr / pas sûr ».</b> He says how sure he is before validating. Sure and right earns more; sure and wrong opens the repair at once.</li>
+    <li><b>He invents an order.</b> At the end he sets the numbers of a problem for a teammate; the game checks it can be solved; it joins his fiche.</li>
+    <li><b>The idea as the way to win a ride.</b> For example, choosing the speed that reaches a client on time. Strong, but it changes your rule
+      that a ride asks bare calculations — so only on your word.</li>
+  </ul>
+</section>
+
+<section id="time">
+  <h2><span class="n">8</span>Time</h2>
+  <p class="sub">These are <b>design targets, not measures</b>: no real student has been timed on the prototype.</p>
+  <table>
+    <tr><th>Stage</th><th>Target</th><th>Note</th></tr>
+    <tr><td>Accroche + check-up</td><td>4–7 min</td><td>4 for a student with no gap; each repair adds about one minute.</td></tr>
+    <tr><td>Each place (×4)</td><td>7–8 min</td><td>« Varier » adds about two minutes to each.</td></tr>
+    <tr><td>Each ride (×6)</td><td>1 min</td><td>As today.</td></tr>
+    <tr><td>Le dépôt</td><td>5–6 min</td><td></td></tr>
+    <tr><td>Dernière tournée + fin</td><td>8 min</td><td></td></tr>
+    <tr><td><b>Whole lesson</b></td><td><b>about 55 min</b></td><td>Too long for one sitting — hence the suggested pause, and decision 2 below.</td></tr>
+    <tr><td>Each later outing</td><td>3 min</td><td></td></tr>
+  </table>
+</section>
+
+<section id="proof">
+  <h2><span class="n">9</span>How we will know it works</h2>
+  <div class="grid g2">
+    <div class="card ok">
+      <h4>What the game will record</h4>
+      <ul>
+        <li>The opening question, before and after.</li>
+        <li>First-try success per skill, in each form (choose, decide, write).</li>
+        <li>Mistake families: met, repaired, met again.</li>
+        <li>Results of the outings on J+1, J+3, J+7.</li>
+        <li>Where a student stops, and what he replays.</li>
+      </ul>
+    </div>
+    <div class="card no">
+      <h4>What I cannot prove</h4>
+      <ul>
+        <li>That a child enjoys it. I check that it runs, reads well and never blocks — not that it is fun.</li>
+        <li>That it teaches. Only real students show that: <b>five students of 3e, one sitting each, watched</b>, would tell more than any check of mine.</li>
+        <li>How it sounds. I cannot hear the voice, the chimes or the music.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <h2><span class="n">10</span>The order to build it</h2>
+  <p class="sub">Each step ends with the full walk of the lesson, the documentation, and <b>your play</b>. The first step is the smallest one
+    that lets you feel the new lesson, so you can stop me early.</p>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:25%">Step</th><th>What you get to play</th><th style="width:10%">Size</th></tr>
+    <tr><td>0</td><td><b>Close what is open</b></td><td>The last round read aloud, checked in the page.</td><td>small</td></tr>
+    <tr><td>1</td><td><b>The station, complete</b></td><td>One place with all five beats: the Turbo trap, the named reverse question, estimate, « parce que », Kenji’s ticket, and the first two repairs. <b>You judge the template on this one place.</b></td><td>medium</td></tr>
+    <tr><td>2</td><td><b>The engine under it</b></td><td>Skills, mistake families and three-bar mastery, saved; the map shows them. One colour per quantity.</td><td>medium</td></tr>
+    <tr><td>3</td><td><b>Accroche + the check-up that repairs</b></td><td>Three workshops; a shorter test for a strong student.</td><td>medium</td></tr>
+    <tr><td>4</td><td><b>GPS, convoy, crêperie</b></td><td>Each rebuilt as a place to play in, with its five beats.</td><td>large</td></tr>
+    <tr><td>5</td><td><b>Le dépôt</b></td><td>Four faces, the sort, Kenji’s copy.</td><td>large</td></tr>
+    <tr><td>6</td><td><b>The final test and the end</b></td><td>Three parts, the opening question back, mastery, his fiche, one advice.</td><td>medium</td></tr>
+    <tr><td>7</td><td><b>Rides and rewards</b></td><td>Recall from earlier places, two roads, unlocks.</td><td>medium</td></tr>
+    <tr><td>8</td><td><b>The outings</b></td><td>J+1 to J+21, from the lesson’s home.</td><td>medium</td></tr>
+    <tr><td>9</td><td><b>Speech and sound pass</b></td><td>Lines rewritten as questions and recorded again; I report characters and cost each time.</td><td>medium</td></tr>
+    <tr><td>10</td><td><b>The template</b></td><td>What a lesson must declare for all this — skills, families and their repairs, traps, the four faces, the opening question — so lesson generation can produce it.</td><td>medium</td></tr>
+  </table>
+  <p class="note">Not in this plan: the Algerian platform, the class board, committing or deploying. Each waits for your word.</p>
+</section>
+
+<section id="dec">
+  <h2><span class="n">11</span>Your decisions</h2>
+  <p class="sub">Six choices only you can make. Each has my recommendation.</p>
+  <div class="grid g2">
+    <div class="card dec"><p class="big">1 · The rides</p>
+      <div class="rec"><b>Recommended.</b> Keep two bare calculations at most (your rule), drawn from earlier places, and add the choice of road.</div>
+      <div class="alt"><b>Or.</b> Let the lesson’s idea be the way to win a ride. Stronger, but it replaces your rule.</div></div>
+    <div class="card dec"><p class="big">2 · The length</p>
+      <div class="rec"><b>Recommended.</b> One lesson of about 55 minutes with a suggested pause after the GPS and a recap ride on return.</div>
+      <div class="alt"><b>Or.</b> Cut it into two lessons of one evening each. Cleaner for a class hour, but two entries in the chapter.</div></div>
+    <div class="card dec"><p class="big">3 · The rewards</p>
+      <div class="rec"><b>Recommended.</b> ⚡ thresholds unlock looks, a road and a hard night. Nothing is bought, nothing is lost.</div>
+      <div class="alt"><b>Or.</b> Leave ⚡ and badges as counters.</div></div>
+    <div class="card dec"><p class="big">4 · The outings</p>
+      <div class="rec"><b>Recommended.</b> Build them now in the prototype, with dates kept in the lesson’s save.</div>
+      <div class="alt"><b>Or.</b> Wait until the platform has reminders and a student home that lists them.</div></div>
+    <div class="card dec"><p class="big">5 · GPS, convoy, crêperie</p>
+      <div class="rec"><b>Recommended.</b> Rebuild all three as places to play in, like the new station — once you have told me the station is right.</div>
+      <div class="alt"><b>Or.</b> Keep their layout and only add the new beats.</div></div>
+    <div class="card dec"><p class="big">6 · Where to start</p>
+      <div class="rec"><b>Recommended.</b> Step 1: the station, complete. You play it, then I go on.</div>
+      <div class="alt"><b>Or.</b> Start with the check-up that repairs, since it comes first in the lesson.</div></div>
+  </div>
+
+  <div class="go">
+    <h2>To validate</h2>
+    <p>Say <code>go</code> to take all six recommendations — I start with step 0, then the station.</p>
+    <p>Or name what to change, for example: <code>go, but 2 = two lessons</code>.</p>
+    <p>Nothing in this page is built yet. Nothing is committed.</p>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

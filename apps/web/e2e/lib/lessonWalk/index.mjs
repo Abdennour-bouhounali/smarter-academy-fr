@@ -30,6 +30,10 @@ const LONG_NAMES = [];
 export async function runLessonWalk(D, parts, out) {
   deafAll();
   const L = await loadLesson(D.id);
+  // a lesson whose first world is new keeps its islands at `?monde=<word>` (`descriptor.monde`): the walk opens them there
+  // the lesson home's big button always opens the lesson's CURRENT world, whichever world the walk plays
+  L.enterUrl = L.url;
+  if (D.monde) L.url = L.url.replace('?monde=1', `?monde=${D.monde}`);
   // a lesson of ANOTHER world than the islands (« Le palais des dalles »): its foreign words and its screens' rules are its world's
   const other = worldOfLesson(L);
   const foreign = other

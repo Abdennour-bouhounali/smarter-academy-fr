@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-grandeurs-composees-l3-010",
+  "lessonCode": "grandeurs-composees",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un calcul à contrôler",
+    "estimatedMinutes": 5,
+    "tags": [
+      "unités",
+      "cohérence",
+      "contrôler un résultat"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une coureuse avance à $5$ m/s. Pour calculer la distance parcourue en $30$ s, Noa écrit : $5$ m/s $\\times$ $30$ s."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’unité du calcul écrit par Noa ? Écris $1$ pour « m », $2$ pour « m/s² », $3$ pour « s ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Laisse les nombres de côté : écris seulement les unités, chacune comme une fraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie les deux unités, puis simplifie ce qui se trouve à la fois au numérateur et au dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{\\text{m}}{\\text{s}} \\times \\text{s} = \\text{m}$.",
+        "incorrect": "Une unité se simplifie seulement si elle est présente au numérateur et au dénominateur."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{\\text{m}}{\\text{s}} \\times \\text{s} = \\text{m}$"
+        ],
+        "result": "1 (m)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Ce calcul peut-il donner la distance ? Écris $1$ pour « oui », $2$ pour « non ».",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Demande-toi dans quelle unité se mesure la grandeur cherchée, puis compare avec l’unité du calcul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’unité du calcul est m."
+        }
+      ],
+      "feedback": {
+        "correct": "L’unité du calcul, m, est bien celle de la grandeur cherchée : le calcul est cohérent.",
+        "incorrect": "Un calcul convient seulement si son unité est celle de la grandeur cherchée."
+      },
+      "solution": {
+        "lines": [
+          "m : l’unité cherchée, le calcul est cohérent"
+        ],
+        "result": "1 (oui)"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

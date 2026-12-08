@@ -1,0 +1,159 @@
+{
+  "id": "ex-3e-lire-une-fonction-l4-010",
+  "lessonCode": "lire-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire et interpréter dans la situation",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction",
+      "lecture",
+      "interprétation",
+      "unités"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le tableau donne la quantité $q(x)$, en Mo, de données utilisées par le téléphone de Nathan après $x$ minutes de vidéo. $\\begin{array}{|c|c|c|c|c|c|}\\hline x & 0 & 5 & 10 & 15 & 20 \\\\ \\hline q(x) & 0 & 40 & 80 & 120 & 160 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de Mo sont utilisés après $10$ minutes de vidéo ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "80",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’image de $10$ par $q$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $10$ dans la ligne des $x$, puis lis en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$q(10) = 80$ : $80$ Mo.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$q(10) = 80$.",
+          "Réponse : $80$ Mo."
+        ],
+        "result": "80"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Après combien de minutes de vidéo $120$ Mo sont-ils utilisés ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche un antécédent de $120$ par $q$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $120$ dans la seconde ligne, puis lis au-dessus."
+        }
+      ],
+      "feedback": {
+        "correct": "$q(15) = 120$ : $15$ min.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$q(15) = 120$.",
+          "Réponse : $15$ min."
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de Mo la vidéo utilise-t-elle en $5$ minutes ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Traduis la question en deux lectures du tableau."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Lis les deux valeurs utiles, puis calcule leur écart."
+        }
+      ],
+      "feedback": {
+        "correct": "$40$ Mo.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "On calcule $q(5) - q(0)$.",
+          "$q(5) - q(0) = 40$ : $40$ Mo."
+        ],
+        "result": "40"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

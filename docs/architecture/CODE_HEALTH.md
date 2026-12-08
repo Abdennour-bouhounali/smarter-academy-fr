@@ -59,8 +59,9 @@ never ask to delete something alive.** Its own test (`scripts/check-unused.test.
   key — uses everything**.
 - `import('./file')`, `import.meta.glob(...)`, `new URL('./worker.js', import.meta.url)` use every export of the file.
 - A barrel does not hide a dead export: `export { a } from './x'` is used only if someone imports `a` from the barrel.
-- Files the tools load by a path they BUILD count as used entirely (`READ_BY_PATH`: a lesson's `lesson.config.js` and
-  `content/*.js`).
+- Files the tools load by a path they BUILD count as used entirely (`READ_BY_PATH`: a lesson's `lesson.config.js`,
+  `content/*.js`, and its `lesson.blueprint.mjs` / `bank.blueprint.mjs`, whose default export `npm run lesson:build`
+  imports).
 
 **i18n keys** (`apps/web/src/i18n/locales/fr/*.json` today). A key is used when its path is written in the code — whole
 (`t('home.title')`), in parts (`const NS = 'status'` then `${NS}.${id}`), or open

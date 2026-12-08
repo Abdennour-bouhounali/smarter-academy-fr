@@ -1,0 +1,146 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l1-010",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Reconnaître deux carrés",
+    "estimatedMinutes": 4,
+    "tags": [
+      "carrés",
+      "reconnaître"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une différence de deux carrés s’écrit $a^2 − b^2$, avec $b$ positif."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$x^2 − 81$ est la différence des carrés de $x$ et de quel nombre positif ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 81."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés : 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144."
+        }
+      ],
+      "feedback": {
+        "correct": "$81 = 9^2$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 81."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\times 9 = 81$, donc $x^2 − 81 = x^2 − 9^2$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "$x^2 − 16$ est la différence des carrés de $x$ et de quel nombre positif ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 16."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés : 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144."
+        }
+      ],
+      "feedback": {
+        "correct": "$16 = 4^2$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 16."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 4 = 16$, donc $x^2 − 16 = x^2 − 4^2$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "$36x^2 − 25$ est la différence des carrés de $kx$ et de 5. Quel est le nombre positif $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le carré de $kx$ est $k^2x^2$ : il faut que $k^2$ soit 36."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre positif dont le carré est 36."
+        }
+      ],
+      "feedback": {
+        "correct": "$36x^2 = (6x)^2$.",
+        "incorrect": "Le coefficient est au carré lui aussi : cherche sa racine."
+      },
+      "solution": {
+        "lines": [
+          "$(6x)^2 = 6 \\times 6 \\times x \\times x = 36x^2$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l5-002",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un problème de tarifs",
+    "estimatedMinutes": 7,
+    "tags": [
+      "fonction",
+      "comparer",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une médiathèque propose deux formules. A : $3$ € à chaque fois. B : une carte à $18$ €, puis $1$ € à chaque fois. On note $x$ le nombre de emprunts dans l’année."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour combien de emprunts les deux formules coûtent-elles le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On écrit les deux prix : $3x$ et $x + 18$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $3x = x + 18$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2x = 18$, donc $x = 9$.",
+        "incorrect": "Teste ta valeur dans les deux formules."
+      },
+      "solution": {
+        "lines": [
+          "$3x = x + 18$",
+          "$2x = 18$",
+          "$x = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec la formule B et un budget de $33$ €, combien de emprunts peut-on payer ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une valeur exacte : on choisit le calcul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x + 18 = 33$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1x = 15$, donc $x = 15$.",
+        "incorrect": "Retire d’abord le prix de la carte."
+      },
+      "solution": {
+        "lines": [
+          "$x + 18 = 33$",
+          "$1x = 15$",
+          "$x = 15$"
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Pour ce nombre de emprunts, combien d’euros la formule B fait-elle économiser par rapport à la formule A ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule le prix de la formule A pour $15$ emprunts."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 \\times 15$, puis retire $33$."
+        }
+      ],
+      "feedback": {
+        "correct": "La formule A coûterait $45$ € : on économise $12$ €.",
+        "incorrect": "Compare les deux prix pour le même nombre."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times 15 = 45$",
+          "$45 - 33 = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

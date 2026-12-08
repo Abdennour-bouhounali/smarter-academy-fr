@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-calculer-un-angle-l3-003",
+  "lessonCode": "calculer-un-angle",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Arrondir un affichage",
+    "estimatedMinutes": 3,
+    "tags": [
+      "arrondir",
+      "valeur approchée"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Pour trouver la mesure d’un angle, Inaya tape $\\arcsin(0{,}7)$ sur sa calculatrice réglée en degrés. Elle affiche $44{,}427004\\ldots$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la mesure de l’angle, arrondie au degré ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "44",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour arrondir au degré, c’est le chiffre des dixièmes qui décide."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le chiffre des dixièmes est $4$ : de $0$ à $4$ on garde le nombre de degrés, de $5$ à $9$ on passe au suivant."
+        }
+      ],
+      "feedback": {
+        "correct": "Le chiffre des dixièmes est $4$ : $44{,}427004\\ldots \\approx 44$, donc environ $44^\\circ$.",
+        "incorrect": "Compare l’affichage aux deux nombres entiers qui l’encadrent : lequel est le plus proche ?"
+      },
+      "solution": {
+        "lines": [
+          "chiffre des dixièmes : $4$",
+          "mesure : environ $44^\\circ$"
+        ],
+        "result": "$44^\\circ$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Et arrondie au dixième de degré ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "44.4",
+      "answerFormat": "Un nombre décimal de degrés, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cette fois, on garde un chiffre après la virgule : celui d’après décide."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le chiffre des centièmes est $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le chiffre des centièmes est $2$ : $44{,}427004\\ldots \\approx 44{,}4$, donc environ $44{,}4^\\circ$.",
+        "incorrect": "Compare l’affichage aux deux nombres à un chiffre après la virgule qui l’encadrent."
+      },
+      "solution": {
+        "lines": [
+          "chiffre des centièmes : $2$",
+          "mesure : environ $44{,}4^\\circ$"
+        ],
+        "result": "$44{,}4^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

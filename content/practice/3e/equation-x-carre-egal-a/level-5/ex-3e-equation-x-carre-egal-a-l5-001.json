@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l5-001",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le carré d’une parenthèse",
+    "estimatedMinutes": 10,
+    "tags": [
+      "équation",
+      "carré",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $(x − 3)^2 = 64$. On pose $X = x − 3$ : l’équation devient $X^2 = 64$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la solution positive de $X^2 = 64$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 64."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés des nombres entiers."
+        }
+      ],
+      "feedback": {
+        "correct": "$X = 8$ ou $X = −8$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 64."
+      },
+      "solution": {
+        "lines": [
+          "$X^2 = 64$ : $X = 8$ ou $X = −8$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la plus grande solution $x$ de l’équation de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$X = x − 3$ : pour retrouver $x$, on ajoute 3."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x − 3 = 8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 3 + 8 = 11$.",
+        "incorrect": "Reviens à $x$ : chaque valeur de $X$ donne une valeur de $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x − 3 = 8$ donne $x = 11$."
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la plus petite solution ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’autre valeur de $X$ est −8."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x − 3 = −8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 3 − 8 = −5$. Vérification : $(−5 − 3)^2 = (−8)^2 = 64$.",
+        "incorrect": "N’oublie pas la valeur négative de $X$."
+      },
+      "solution": {
+        "lines": [
+          "$x − 3 = −8$ donne $x = −5$.",
+          "Les solutions sont −5 et 11."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

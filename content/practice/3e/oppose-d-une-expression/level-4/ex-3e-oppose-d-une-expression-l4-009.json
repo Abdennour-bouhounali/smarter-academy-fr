@@ -1,0 +1,193 @@
+{
+  "id": "ex-3e-oppose-d-une-expression-l4-009",
+  "lessonCode": "oppose-d-une-expression",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux expressions à simplifier",
+    "estimatedMinutes": 9,
+    "tags": [
+      "parenthèses",
+      "facteur négatif",
+      "valeur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_oppose-d-une-expression_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On donne $A = 10x − (3x + 6)$ et $B = −2(7x + 4)$, où $x$ est un nombre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Supprime la parenthèse, puis réduis $A$.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "7x-6",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le signe $-$ devant la parenthèse change le signe de ses deux termes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris $A$ sans parenthèse, puis regroupe les termes en $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = 7x − 6$.",
+        "incorrect": "Un terme de la parenthèse a gardé son signe : reprends la ligne sans parenthèse."
+      },
+      "solution": {
+        "lines": [
+          "$A = 10x − 3x − 6$.",
+          "$A = 7x − 6$."
+        ],
+        "result": "7x − 6"
+      },
+      "timeSeconds": 110
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Développe $B$.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "-14x-8",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le facteur $−2$ multiplie les deux termes de la parenthèse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule chaque produit avec son signe."
+        }
+      ],
+      "feedback": {
+        "correct": "$B = −14x − 8$.",
+        "incorrect": "Vérifie le signe de chacun des deux produits."
+      },
+      "solution": {
+        "lines": [
+          "$B = −2 \\times 7x − 2 \\times 4$.",
+          "$B = −14x − 8$."
+        ],
+        "result": "−14x − 8"
+      },
+      "timeSeconds": 110
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Réduis $A + B$.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_oppose-d-une-expression_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "affine",
+      "expectedAnswer": "-7x-14",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ajoute les deux expressions réduites que tu viens de trouver."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Regroupe les termes en $x$ d’un côté, les nombres de l’autre."
+        }
+      ],
+      "feedback": {
+        "correct": "$A + B = −7x − 14$.",
+        "incorrect": "Reprends les deux expressions réduites, puis additionne les termes de même sorte."
+      },
+      "solution": {
+        "lines": [
+          "$A + B = 7x − 6 − 14x − 8$.",
+          "$A + B = −7x − 14$."
+        ],
+        "result": "−7x − 14"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Calcule $A + B$ pour $x = 5$.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-49",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$ dans l’expression réduite de $A + B$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord le produit, puis ajoute le nombre."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 5$, $A + B = −49$.",
+        "incorrect": "Utilise l’expression réduite et remplace $x$ : attention au signe du produit."
+      },
+      "solution": {
+        "lines": [
+          "$A + B = −7x − 14$.",
+          "Pour $x = 5$ : $−7 \\times 5 − 14 = −49$."
+        ],
+        "result": "−49"
+      },
+      "timeSeconds": 100
+    }
+  ]
+}

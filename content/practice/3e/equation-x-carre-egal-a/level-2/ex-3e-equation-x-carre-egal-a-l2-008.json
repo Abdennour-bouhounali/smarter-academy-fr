@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l2-008",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le côté d’un carré",
+    "estimatedMinutes": 5,
+    "tags": [
+      "problème",
+      "aire",
+      "carré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une place a la forme d’un carré d’aire 484 m². On appelle $x$ la longueur de son côté, en mètres : $x^2 = 484$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de solutions a l’équation $x^2 = 484$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde seulement le signe du nombre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un carré peut-il être positif ? nul ? négatif ?"
+        }
+      ],
+      "feedback": {
+        "correct": "484 est positif : deux solutions.",
+        "incorrect": "Le carré d’un nombre n’est jamais négatif, et seul 0 a pour carré 0."
+      },
+      "solution": {
+        "lines": [
+          "484 est positif : deux solutions."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la longueur du côté, en mètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une longueur est un nombre positif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre positif dont le carré est 484."
+        }
+      ],
+      "feedback": {
+        "correct": "Le côté mesure 22 m : la solution négative n’est pas une longueur.",
+        "incorrect": "Des deux solutions de l’équation, une seule peut être une longueur."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 = 484$ : $x = 22$ ou $x = −22$.",
+          "Une longueur est positive : le côté mesure 22 m."
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est son périmètre, en mètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "88",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un carré a quatre côtés de même longueur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie la longueur du côté par 4."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 22 = 88$ m.",
+        "incorrect": "Le périmètre d’un carré est quatre fois son côté."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 22 = 88$."
+        ],
+        "result": "88"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

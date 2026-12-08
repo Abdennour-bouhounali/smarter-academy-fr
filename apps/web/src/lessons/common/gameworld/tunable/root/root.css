@@ -1,0 +1,105 @@
+/* THE SCENE KIND `root` (RootScene.jsx): the lab of the kind `lens` (its root carries `.ln-root .so-root`) with the
+   board of `convert` and the ruler of `sci` (`.sn-…`). Here: what only this kind draws — the plan's figure (the
+   square panel, the mast and its wire), the squares he frames it with, the calculator. */
+.rc-fold {
+  fill: none;
+  stroke: var(--so-line);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+}
+.rc-area {
+  fill: color-mix(in srgb, var(--so-solid) 16%, var(--so-panel));
+  stroke: var(--so-solid);
+  stroke-width: 2.5;
+}
+.rc-his {
+  fill: color-mix(in srgb, var(--so-his) 8%, transparent);
+  stroke: var(--so-his);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+  animation: cv-in 0.35s ease-out;
+}
+.rc-root.is-ok .rc-his {
+  stroke: var(--so-ok);
+}
+.rc-dim {
+  fill: var(--so-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+.rc-dim--ask {
+  fill: var(--so-want);
+}
+.rc-dim--his {
+  fill: var(--so-his);
+}
+.rc-ground {
+  fill: none;
+  stroke: var(--ln-wood-edge);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.rc-mast {
+  fill: none;
+  stroke: var(--ln-steel);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.rc-wire {
+  fill: none;
+  stroke: var(--so-want);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.rc-corner {
+  fill: none;
+  stroke: var(--so-ink);
+  stroke-width: 1.8;
+}
+.rc-calc {
+  fill: #2a3350;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.rc-calc__screen {
+  fill: #d9efd6;
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.rc-calc__text {
+  fill: #16203d;
+  font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rc-calc__key {
+  fill: #8f9bbd;
+}
+.rc-zoom {
+  animation: rc-zoom 0.45s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes rc-zoom {
+  from {
+    opacity: 0.2;
+    transform: scaleX(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+.rc-board .cv-board__start {
+  font-size: 21px;
+}
+.rc-board .cv-board__line {
+  font-size: 18px;
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-zoom,
+  .rc-his {
+    animation: none;
+  }
+}

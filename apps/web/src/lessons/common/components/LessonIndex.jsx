@@ -16,6 +16,7 @@ import WorldLoading from '../gameworld/WorldLoading';
 import { TeacherPanelSkeleton } from '../../../features/classSession/TeacherSkeletons';
 import { useCatalogueHref } from '../../../components/student/catalogueLink';
 import { opensWorldNow, toolAsked } from '../../lessonEntry';
+import { lessonHasSheets, lessonHasTraining, worldHasKitTools } from '../gameworld/worldKinds';
 
 // The game world and the teacher's tools are lazy chunks, never in the entry bundle (three.js).
 const LessonGameWorld = lazy(() => import('../gameworld/LessonGameWorld'));
@@ -148,8 +149,16 @@ export default function LessonIndex({ config, basePath }) {
   const pack = lessonPackFlags(config.id);
   const previewAsStudent = viewer.freeNavigation && searchParams.get('apercu') === 'eleve' && Boolean(pack.world);
   const worldId = !viewer.freeNavigation || previewAsStudent ? (pack.world ?? null) : null;
-  // one of the lesson's tools, opened from the home WITH NO WORLD (`?outil=…`, lessonEntry.js)
-  const tool = worldId && !previewAsStudent && !opensWorldNow(searchParams) ? toolAsked(searchParams) : null;
+  // one of the lesson's tools, opened from the home WITH NO WORLD (`?outil=…`, lessonEntry.js) — a flat world has only
+  // « Mon labo » (the lab of every lesson): its other tools would open on content with no ladder (worldKinds.js)
+  const asked = worldId && !previewAsStudent && !opensWorldNow(searchParams) ? toolAsked(searchParams) : null;
+  const tool =
+    asked === 'labo' ||
+    worldHasKitTools(worldId) ||
+    (asked === 'entrainement' && lessonHasTraining(pack)) ||
+    (asked === 'fiche' && lessonHasSheets(pack))
+      ? asked
+      : null;
   if (tool) {
     return (
       <Suspense fallback={null}>

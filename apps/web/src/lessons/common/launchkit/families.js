@@ -14,8 +14,35 @@
  * question is re-computed there). A question that carries its operation (`calc`: { op, x, y, z }) is graded by
  * re-computing its value — never a stored answer.
  */
+import { gcdOf, int, pick, shuffle, S, andList, gradeOp } from './familyKit.js';
+import {
+  ALGEBRA_MISTAKES,
+  ALGEBRA_OPS,
+  DISTRIBUTIVITY,
+  DOUBLE_DISTRIBUTIVITY,
+  EQUIVALENT_PROGRAMS,
+  POWERS_OF_A_NUMBER,
+  DECIMAL_WRITINGS,
+  SQUARE_ROOT,
+  FRACTION_OPERATIONS,
+  UNKNOWN_LETTER,
+  SIMPLE_EQUATIONS,
+  FIRST_DEGREE,
+} from './familiesAlgebra.js';
+import {
+  FUNCTION_MISTAKES,
+  FUNCTION_OPS,
+  DEPENDENCY_FORMULA,
+  EXPRESSION_VALUE,
+  FUNCTION_WORDS,
+  GRAPH_POINTS,
+  GRAPH_READING,
+} from './familiesFunctions.js';
+
 /** The named mistakes: what the workshop says first when an answer showed one. Never shown during a station. */
 export const MISTAKES = {
+  ...ALGEBRA_MISTAKES,
+  ...FUNCTION_MISTAKES,
   'rest-too-big': 'Attention : le reste est toujours plus petit que le diviseur.',
   'rest-negative': 'Attention : dans la division euclidienne, on ajoute le reste, on ne le soustrait pas.',
   'equality-false': 'Attention : vérifie l’égalité — calcule le produit, puis ajoute le reste.',
@@ -75,7 +102,8 @@ export const MISTAKES = {
     'Attention : écris les deux fractions dans le même ordre, puis fais le produit en croix — n’en retourne pas une.',
 };
 
-const gcdOf = (x, y) => (y === 0 ? x : gcdOf(y, x % y));
+/** The operations of the families of `familiesAlgebra.js` and `familiesFunctions.js`: each box re-computed, the slip named. */
+const MORE_OPS = { ...ALGEBRA_OPS, ...FUNCTION_OPS };
 
 const CALC = {
   times: (c) => c.x * c.y,
@@ -102,6 +130,7 @@ const borrowless = (x, y) => {
 
 /** Right or not for a question that carries its operation (`calc`): the value is re-computed, the slip named. */
 function gradeCalc(q, answer) {
+  if (MORE_OPS[q.calc.op]) return gradeOp(MORE_OPS[q.calc.op], q.calc, answer);
   if (q.gesture === 'place') {
     const x = Number(answer?.x);
     if (x === q.target) return { correct: true, mistake: null };
@@ -171,17 +200,6 @@ function gradePower(c, answer) {
 // example splits from the LARGEST prime, never the smallest; it never writes a product with exponents; no word of the
 // lesson's keys (« puissance », « s’arrêter », « tableur », « plus petit nombre premier »).
 
-const int = (rand, lo, hi) => lo + Math.floor(rand() * (hi - lo + 1));
-const pick = (rand, list) => list[Math.floor(rand() * list.length)];
-const shuffle = (rand, list) => {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-};
-const S = (slot, label, w) => ({ slot, label, w });
 /** A small exponent written in a plain title: « 2³ ». */
 const SUP = { 2: '²', 3: '³', 4: '⁴', 5: '⁵' };
 const isPrime = (n) => {
@@ -202,8 +220,6 @@ const primesOf = (n) => {
 };
 const productOf = (xs) => xs.reduce((p, x) => p * x, 1);
 const timesTex = (xs) => xs.join(' \\times ');
-/** « 2, 3 et 5 » (a list said in French). */
-const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} et ${xs.at(-1)}`);
 
 /** The small numbers of the family: three primes (level 1), four primes (level 2). None is a number of the lesson. */
 const DECOMP = { first: [12], 1: [12, 18, 20, 28, 30, 42, 45, 50], 2: [84, 88, 90, 100, 132, 150, 154, 198] };
@@ -1440,11 +1456,9 @@ const FOURTH_POOL = {
     [14, 8, 77, 44],
     [56, 48, 77, 66],
     [63, 54, 56, 48],
-    [63, 54, 77, 66],
     [48, 42, 88, 77],
-    [45, 25, 81, 45],
-    [81, 45, 45, 25],
     [63, 56, 54, 48],
+    [91, 77, 78, 66],
   ],
 };
 const fourthOf = (rand, level, first = false) => pick(rand, FOURTH_POOL[first ? 'first' : level]);
@@ -1590,7 +1604,9 @@ const FOURTH_PROPORTIONAL = {
 // tools of the second (the PGCD lesson); `4e.m2.r09` and `4e.m4.r04`, the two core tools of the butterfly lesson of the
 // Thalès unit (a figure enlarged or reduced; a parallel in a triangle); `4e.m1.r07`, the equal fractions the third lesson of the unit stands on. The Algerian families (their question generators, rules and memos) are in
 // git, `git show 049380e:apps/web/src/lessons/common/launchkit/families.js`: a French family PORTS what fits and is keyed
-// by a French item.
+// by a French item. Since 2026-12-03, fifteen more: the core tools of the four compiler-built chapters (« Développer et
+// factoriser », « Puissances et racines », « Résoudre des équations », « La notion de fonction »), written in
+// `familiesAlgebra.js` and `familiesFunctions.js`.
 export const FAMILIES = {
   '4e.m1.r06': DECOMPOSITION,
   '3e.m1.r05': BIG_DECOMPOSITION,
@@ -1599,6 +1615,21 @@ export const FAMILIES = {
   '4e.m2.r09': FIGURE_RATIO,
   '4e.m1.r07': EQUAL_FRACTIONS,
   '4e.m2.r07': FOURTH_PROPORTIONAL,
+  '4e.m1.r10': DISTRIBUTIVITY,
+  '3e.m1.r10': DOUBLE_DISTRIBUTIVITY,
+  '4e.m1.r11': EQUIVALENT_PROGRAMS,
+  '4e.m1.r04': POWERS_OF_A_NUMBER,
+  '4e.m1.r03': DECIMAL_WRITINGS,
+  '4e.m1.r05': SQUARE_ROOT,
+  '4e.m1.r01': FRACTION_OPERATIONS,
+  '4e.m1.r12': UNKNOWN_LETTER,
+  '4e.m1.r13': SIMPLE_EQUATIONS,
+  '3e.m1.r13': FIRST_DEGREE,
+  '4e.m2.r10': DEPENDENCY_FORMULA,
+  '5e.m1.r01': EXPRESSION_VALUE,
+  '3e.m2.r10': FUNCTION_WORDS,
+  '4e.m2.r11': GRAPH_POINTS,
+  '4e.m2.r12': GRAPH_READING,
 };
 
 export const familyFor = (item) => FAMILIES[item] ?? null;
@@ -1653,11 +1684,20 @@ const num = (x) => (x === '' || x == null ? NaN : Number(x));
 /**
  * The boxes of a « write » question, in reading order: a token is a string (drawn as it is), a box (`S`), a fraction
  * `{ frac: [top, bottom] }` whose terms are each a string or a box, or a power `{ pow: [base, exponent] }` (drawn with a
- * real superscript; its base is a string or a fraction of two strings, and it holds no box).
+ * real superscript; its base is a string or a fraction of two strings; its EXPONENT may be a box — « 7⁴ = 7^▢ »,
+ * 2026-12-03 — and the base never is).
  */
 export const slotsOf = (tokens) =>
   tokens.flatMap((t) =>
-    typeof t !== 'object' || t.pow ? [] : t.frac ? t.frac.filter((x) => typeof x === 'object') : [t],
+    typeof t !== 'object'
+      ? []
+      : t.pow
+        ? typeof t.pow[1] === 'object'
+          ? [t.pow[1]]
+          : []
+        : t.frac
+          ? t.frac.filter((x) => typeof x === 'object')
+          : [t],
   );
 
 /** Is the answer complete enough to be handed in? (every box written, every card sent, the flag moved) */

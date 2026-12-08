@@ -1,0 +1,162 @@
+/* —— the kit: what is the SAME in every chapter's game (Zéro, the hanging sign, HUD, bubble, sheets, rewards) —— */
+:root{--ink:#16203d;--soft:#52608a;--gold:#f2b84b;--brass:#8d6a22;--red:#e0524f;--ok:#2fae6b;--cy:#19b6c9;--x:#3b6fd4;--x2:#2a54a8;
+  --paper:#fff8e6;--line:#d9c9a3;--chip:#fff;--chipLine:#dfe6f7;--chipSh:#c9d3ea}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+body{overflow:hidden;background:var(--edge,#0d2233)}
+body.doc{overflow:auto;background:#f6f3ea}
+body.doc #game{display:none}
+body:not(.doc) #doc{display:none}
+svg.defs{position:absolute;width:0;height:0}
+#game{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1366px;height:768px;transform-origin:0 0;overflow:hidden;user-select:none;-webkit-user-select:none}
+#stage.night{--chip:#1d2a4a;--chipLine:#33457a;--chipSh:#0d1530;--paper:#f3ecd6}
+#world{position:absolute;left:0;top:0;width:100%;height:100%}
+#things{position:absolute;left:0;top:0;width:0;height:0;z-index:2}
+.thing{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.choice{background:#fff;border:4px solid var(--gold);border-radius:14px;padding:5px 16px;font-size:24px;font-weight:800;box-shadow:0 4px 0 var(--brass);
+  animation:fadein .6s both;transition:opacity .7s,background .3s,border-color .3s,box-shadow .3s;min-width:64px;text-align:center}
+.choice.good{background:#eafaf1;border-color:var(--ok)}
+.choice.bad{background:#fdeceb;border-color:var(--red);opacity:.55}
+.choice.right{border-color:var(--ok);box-shadow:0 0 0 7px #2fae6b66}
+.out{opacity:0!important;transition:opacity .7s!important}
+@keyframes fadein{from{opacity:0}}
+.fade{animation:fadein .6s both}
+
+/* HUD */
+.hud{position:absolute;top:12px;left:16px;right:16px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:6}
+.chip{pointer-events:auto;background:var(--chip);color:var(--ink);border-radius:14px;padding:7px 12px;font-weight:800;font-size:14px;white-space:nowrap;
+  box-shadow:0 3px 0 var(--chipSh), inset 0 0 0 2px var(--chipLine)}
+.night .chip{color:#e8eefc}
+button.chip{border:0;font-family:inherit;cursor:pointer}
+button.chip:active{transform:translateY(2px)}
+.chip.pulse{animation:pulse 1s 3}
+@keyframes pulse{50%{box-shadow:0 3px 0 var(--chipSh), 0 0 0 5px var(--gold)}}
+.grow{flex:1}
+
+/* the hanging sign: the maths that translates the situation — always on top, centred */
+#sign{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none}
+#sign i{display:block;width:4px;height:56px;background:var(--brass);margin:0 auto;box-shadow:110px 0 0 var(--brass),-110px 0 0 var(--brass)}
+#signBox{display:inline-block;min-width:330px;max-width:1000px;background:#fff;border:4px solid var(--gold);border-radius:14px;padding:6px 26px 8px;font-size:25px;font-weight:700;
+  box-shadow:0 5px 0 var(--brass);white-space:nowrap}
+#signBox small{display:block;font-size:12px;color:var(--soft);font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+#signBox.chg > *{animation:fadein .45s both}
+
+/* Zéro's bubble, face and the pad */
+#say{position:absolute;left:112px;right:250px;bottom:12px;background:#fff;border:3px solid var(--cy);border-radius:18px;padding:8px 16px;font-weight:700;font-size:17px;
+  z-index:6;min-height:64px;line-height:1.35}
+#say > b{display:block;color:#149fb5;font-size:12px;letter-spacing:.12em}
+#say em{font-style:normal;color:var(--x)}
+#face{position:absolute;left:22px;bottom:6px;width:76px;height:104px;z-index:6;transition:transform .25s}
+#face.sad{transform:rotate(7deg) translateY(4px)}
+#face.happy{animation:hop .5s}
+@keyframes hop{40%{transform:translateY(-12px)}}
+#pad{position:absolute;right:18px;bottom:14px;display:flex;gap:8px;z-index:6}
+#pad button{width:64px;height:64px;border-radius:16px;border:0;background:var(--chip);font-size:26px;font-weight:900;color:var(--ink);
+  box-shadow:0 4px 0 var(--chipSh), inset 0 0 0 2px var(--chipLine);cursor:pointer}
+.night #pad button{color:#e8eefc}
+#pad button:active{transform:translateY(3px)}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#zeroB{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}
+#zeroB.sad{transform:rotate(-9deg)}
+#zeroB.happy{animation:hop .5s}
+.float{position:absolute;left:50%;top:150px;z-index:8;font-weight:900;font-size:22px;color:var(--ok);pointer-events:none;animation:float 1.1s forwards;
+  text-shadow:0 1px 0 #fff;white-space:nowrap}
+@keyframes float{from{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}to{transform:translate(-50%,-34px);opacity:0}}
+
+/* the machine layer: a machine is laid IN the world, between the sign and the bubble (y 150 → 650 of a centred 1366 box) */
+#mach{position:absolute;left:50%;top:0;width:1366px;height:768px;margin-left:-683px;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s}
+#mach.on{opacity:1}
+#mach.on .act{pointer-events:auto}
+#mach > *{position:absolute}
+.plate{background:#fff;border:3px solid var(--x);border-radius:14px;box-shadow:0 5px 0 var(--x2);padding:8px 14px;font-weight:700}
+.plate h4{margin:0 0 4px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--x2)}
+.btn{border:0;border-radius:12px;padding:9px 18px;font:inherit;font-weight:800;font-size:16px;background:var(--gold);color:var(--ink);box-shadow:0 4px 0 var(--brass);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brass)}
+.btn[disabled]{filter:grayscale(1);opacity:.5;cursor:default}
+.btn.quiet{background:#fff;box-shadow:0 4px 0 var(--chipSh), inset 0 0 0 2px var(--chipLine)}
+.ghost{position:absolute;z-index:20;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);opacity:.95}
+.pop{animation:pop .3s}@keyframes pop{from{transform:scale(0)}}
+
+/* a sheet of paper laid over the world: the written moment, the cards, the map */
+#sheet{position:absolute;left:50%;top:172px;width:780px;margin-left:-390px;max-height:488px;background:var(--paper);border:3px solid var(--line);border-radius:6px 18px 18px 6px;
+  box-shadow:0 6px 0 var(--brass);padding:14px 26px 16px 40px;z-index:7;opacity:0;pointer-events:none;transition:opacity .45s, transform .45s;
+  transform:translateY(-16px);background-image:linear-gradient(90deg,transparent 26px,#e0524f55 26px 28px,transparent 28px)}
+#sheet.on{opacity:1;pointer-events:auto;transform:none}
+#sheet h3{margin:0 0 2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+#sheet h2{margin:0 0 6px;font-size:24px}
+#sheet p{margin:6px 0;font-size:17px;font-weight:600}
+#sheet ul{margin:6px 0;padding-left:20px;font-size:16px;font-weight:600}
+#sheet .stars{font-size:40px;color:var(--gold);letter-spacing:6px;line-height:1}
+#sheet .wline{font-size:24px;font-weight:700;margin:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+#sheet input{width:110px;font:inherit;font-size:24px;font-weight:800;text-align:center;border:3px solid var(--line);border-radius:10px;padding:3px;background:#fff;user-select:text;-webkit-user-select:text}
+#sheet input.ok{border-color:var(--ok);background:#eafaf1}#sheet input.ko{border-color:var(--red);background:#fdeceb}
+#sheet .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#sheet .tile{flex:1;min-width:150px;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:inset 0 0 0 2px var(--line);font-size:14px;font-weight:600}
+#sheet .tile b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--x2)}
+#sheet .tile .trap{color:#a8322f}
+#sheet .land{display:inline-block;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:inset 0 0 0 2px var(--line);font-size:14px;font-weight:700;color:var(--soft)}
+#sheet .opt{font-size:20px;padding:6px 16px}
+#sheet .opt.ok{background:#bfeccf}#sheet .opt.ko{background:#f6c4c2}
+
+/* « Comment ça marche » — the readable part */
+#doc{max-width:1120px;margin:0 auto;padding:26px 24px 80px;font-size:16px;line-height:1.55}
+#doc h1{font-size:30px;margin:0 0 4px}#doc h2{font-size:22px;margin:34px 0 8px;border-bottom:3px solid var(--gold);padding-bottom:4px}
+#doc h3{font-size:17px;margin:18px 0 4px}
+#doc .lead{font-size:18px;color:var(--soft);margin:0 0 12px}
+#doc .back{position:sticky;top:10px;float:right;z-index:3}
+#doc figure{margin:14px 0;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 0 #d9d2bd, inset 0 0 0 1px #e5dfcc}
+#doc figure svg{display:block;width:100%;height:auto;border-radius:10px}
+#doc figcaption{font-weight:800;margin-bottom:6px}
+#doc figure ol{margin:8px 0 0;padding-left:22px;font-size:15px}
+#doc table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
+#doc th,#doc td{border:1px solid #d9d2bd;padding:6px 8px;vertical-align:top;text-align:left}
+#doc th{background:#fbf3d9}
+#doc .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#doc .council p{margin:4px 0}
+#doc .council b{color:var(--x2)}
+#doc .warn{background:#fff3cd;border-radius:10px;padding:8px 12px}
+#doc code{background:#efe9d6;border-radius:4px;padding:0 4px;font-size:14px}
+
+/* —— 2026-12-02, second pass: depth, motion, warmth (the founder: « show me your limit in the design and animation ») —— */
+html,body{font-family:ui-rounded,"SF Pro Rounded","Nunito","Quicksand","Baloo 2","Segoe UI",system-ui,sans-serif}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 42%,transparent 58%,#0b14302b 100%)}
+.eye{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.6s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.tw{animation:tw 2.2s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}}
+.chip{box-shadow:0 3px 0 var(--chipSh),0 9px 16px #16203d24,inset 0 0 0 2px var(--chipLine);transition:transform .12s}
+button.chip:hover{transform:translateY(-2px)}
+.chip.bump{animation:bump .5s}
+@keyframes bump{30%{transform:translateY(-5px) scale(1.06)}60%{transform:translateY(1px)}}
+#sign i{background:repeating-linear-gradient(#b98a2f 0 6px,#8d6a22 6px 9px)}
+#signBox{background:linear-gradient(#fffef9,#fff4d9);box-shadow:0 5px 0 var(--brass),0 16px 26px #16203d33;transform-origin:50% 0}
+#signBox.chg{animation:sway 1s ease-out}
+@keyframes sway{0%{transform:translateY(-3px) rotate(-.5deg)}35%{transform:translateY(3px) rotate(.35deg)}65%{transform:translateY(-1px) rotate(-.15deg)}100%{transform:none}}
+#say{box-shadow:0 4px 0 #0e8ea0,0 14px 24px #16203d2b}
+#say::before{content:"";position:absolute;left:-13px;bottom:20px;border:9px solid transparent;border-right-color:var(--cy);border-left:0}
+#sayT{display:block}
+#sayT.in{animation:sayin .32s ease-out both}
+@keyframes sayin{from{opacity:0;transform:translateY(6px)}}
+#pad button{box-shadow:0 5px 0 var(--chipSh),0 12px 18px #16203d2b,inset 0 0 0 2px var(--chipLine);transition:transform .1s}
+#pad button:hover{transform:translateY(-2px)}
+.plate{background:linear-gradient(#ffffff,#f6f9ff);box-shadow:0 5px 0 var(--x2),0 18px 30px #16203d33}
+#mach.on > .plate{animation:rise .5s cubic-bezier(.2,.9,.3,1.25) both}
+#mach.on > .plate:nth-of-type(2){animation-delay:.08s}
+#mach.on > .plate:nth-of-type(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.96)}}
+.btn{background:linear-gradient(#ffd774,#f2b84b);transition:transform .1s,filter .15s}
+.btn:hover:not([disabled]){filter:brightness(1.07);transform:translateY(-2px)}
+.btn.quiet{background:linear-gradient(#fff,#f3f6ff)}
+.choice{box-shadow:0 4px 0 var(--brass),0 12px 20px #16203d33;animation:choicein .5s cubic-bezier(.2,.9,.3,1.35) both}
+@keyframes choicein{from{opacity:0;transform:translate(-50%,-50%) scale(.55)}}
+.choice.good{animation:goodpulse .55s ease-out}
+@keyframes goodpulse{0%{box-shadow:0 0 0 0 #2fae6bcc}60%{transform:translate(-50%,-50%) scale(1.14)}100%{box-shadow:0 0 0 26px #2fae6b00}}
+.spark{position:absolute;width:11px;height:11px;border-radius:3px;z-index:9;pointer-events:none;margin:-5px 0 0 -5px;animation:spark .85s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(280deg) scale(.15);opacity:0}}
+#sheet{box-shadow:0 6px 0 var(--brass),0 26px 44px #16203d40;transform:translateY(-18px) rotate(-1.4deg)}
+#sheet.on{transform:none}
+#sheet .stars{animation:starsin .7s cubic-bezier(.2,.9,.3,1.5) .2s both}
+@keyframes starsin{from{opacity:0;transform:scale(.3) rotate(-12deg)}}
+#face{filter:drop-shadow(0 6px 6px #16203d33)}
+#zeroG{filter:drop-shadow(0 5px 4px #16203d3d)}

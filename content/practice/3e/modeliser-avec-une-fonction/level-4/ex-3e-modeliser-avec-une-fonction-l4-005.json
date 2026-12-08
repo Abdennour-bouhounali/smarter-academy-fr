@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l4-005",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux abonnements",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction",
+      "comparer",
+      "équation",
+      "affine"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Deux imprimeurs. Le premier demande $f(x) = 3x + 20$ euros pour $x$ affiches ; le second, $g(x) = x + 44$ euros."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour combien de affiches paie-t-on le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $3x + 20 = x + 44$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $1x$, puis $20$, aux deux membres."
+        }
+      ],
+      "feedback": {
+        "correct": "$2x = 24$, donc $x = 12$.",
+        "incorrect": "La même opération sur les deux membres, à chaque ligne."
+      },
+      "solution": {
+        "lines": [
+          "$3x + 20 = x + 44$",
+          "$2x = 24$",
+          "$x = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien coûte le second pour $16$ affiches ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "60",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Au-delà de $12$ affiches, le second est le moins cher : sa droite est en dessous."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $g(16)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$g(16) = 1 \\times 16 + 44 = 60$, contre $68$ pour le premier.",
+        "incorrect": "Remplace $x$ dans la formule du second."
+      },
+      "solution": {
+        "lines": [
+          "$g(16) = 60$",
+          "$f(16) = 68$"
+        ],
+        "result": "60"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

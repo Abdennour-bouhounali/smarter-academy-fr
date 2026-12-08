@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-histogramme-l3-002",
+  "lessonCode": "histogramme",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Au moins, moins de",
+    "estimatedMinutes": 5,
+    "tags": [
+      "histogramme",
+      "effectif d’un groupe"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les longueurs des lancers d’un tournoi sont représentées par un histogramme. Ses classes, en m, et les hauteurs de ses barres : $\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Classe} & [0\\,;5[ & [5\\,;10[ & [10\\,;15[ & [15\\,;20[ & [20\\,;25[ \\\\ \\hline \\text{Effectif} & 3 & 6 & 8 & 5 & 3 \\\\ \\hline \\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de valeurs sont d’au moins $10$ m ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Au moins $10$ » : la valeur $10$ compte aussi."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les effectifs des classes à partir de celle qui commence à $10$."
+        }
+      ],
+      "feedback": {
+        "correct": "$8 + 5 + 3 = 16$ valeurs sont d’au moins $10$ m.",
+        "incorrect": "La classe qui commence à $10$ fait partie du groupe."
+      },
+      "solution": {
+        "lines": [
+          "$8 + 5 + 3 = 16$"
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de valeurs sont de moins de $10$ m ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce sont toutes les autres valeurs de la série."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les effectifs des classes qui s’arrêtent avant $10$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 + 6 = 9$ valeurs sont de moins de $10$ m.",
+        "incorrect": "La classe qui commence à $10$ ne fait pas partie de ce groupe."
+      },
+      "solution": {
+        "lines": [
+          "$3 + 6 = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-etendue-d-une-serie-l3-002",
+  "lessonCode": "etendue-d-une-serie",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’étendue et ses bornes",
+    "estimatedMinutes": 4,
+    "tags": [
+      "étendue",
+      "valeurs extrêmes"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_etendue-d-une-serie_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La plus petite valeur d’une série est $6$ et son étendue est $10$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la plus grande valeur de la série ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’étendue est l’écart entre la plus petite et la plus grande valeur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute l’étendue à la plus petite valeur."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 + 10 = 16$ : la plus grande valeur est $16$.",
+        "incorrect": "L’étendue n’est pas la plus grande valeur : elle s’ajoute à la plus petite."
+      },
+      "solution": {
+        "lines": [
+          "$\\text{plus grande valeur} - 6 = 10$",
+          "$6 + 10 = 16$"
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On ajoute la valeur $20$ à la série. Quelle est sa nouvelle étendue ?",
+      "learningPoints": [
+        {
+          "code": "3e_etendue-d-une-serie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare $20$ aux deux valeurs extrêmes, $6$ et $16$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$20$ devient la plus grande valeur."
+        }
+      ],
+      "feedback": {
+        "correct": "$20$ est la nouvelle plus grande valeur : $20 - 6 = 14$.",
+        "incorrect": "L’étendue ne change que si la nouvelle valeur dépasse l’une des deux valeurs extrêmes."
+      },
+      "solution": {
+        "lines": [
+          "valeurs extrêmes : $6$ et $20$",
+          "$20 - 6 = 14$"
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

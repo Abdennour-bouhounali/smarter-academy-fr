@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l2-003",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une boule dans une urne",
+    "estimatedMinutes": 4,
+    "tags": [
+      "probabilité",
+      "dénombrement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une urne contient $9$ boules noires, $6$ boules blanches, indiscernables au toucher. On tire une boule au hasard."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien d’issues possibles ce tirage a-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque boule a autant de chances d’être tirée : une issue est une boule."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte toutes les boules de l’urne."
+        }
+      ],
+      "feedback": {
+        "correct": "$9 + 6 = 15$ boules : $15$ issues équiprobables.",
+        "incorrect": "Une issue est une boule, pas une couleur."
+      },
+      "solution": {
+        "lines": [
+          "$9 + 6 = 15$"
+        ],
+        "result": "15"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de tirer une boule parmi les blanches ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2/5",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{6}{15} = \\dfrac{2}{5}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues favorables : $6$ ; issues possibles : $15$",
+          "$p = \\dfrac{6}{15} = \\dfrac{2}{5}$"
+        ],
+        "result": "2/5"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

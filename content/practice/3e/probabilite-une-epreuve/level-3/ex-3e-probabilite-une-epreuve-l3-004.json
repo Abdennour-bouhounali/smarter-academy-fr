@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l3-004",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’événement contraire",
+    "estimatedMinutes": 4,
+    "tags": [
+      "événement contraire",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "La probabilité qu’une graine semée germe est $\\dfrac{9}{10}$. La probabilité qu’un jour choisi au hasard dans le mois soit pluvieux est $\\dfrac{4}{15}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité de l’événement contraire du premier événement ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/10",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un événement et son contraire se partagent toutes les issues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $\\dfrac{9}{10}$ à $1$, écrit avec le même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{9}{10} = \\dfrac{1}{10}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre d’issues possibles."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{9}{10} = \\dfrac{10}{10} - \\dfrac{9}{10}$",
+          "$p = \\dfrac{1}{10}$"
+        ],
+        "result": "1/10"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de l’événement contraire du second événement ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11/15",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un événement et son contraire se partagent toutes les issues."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $\\dfrac{4}{15}$ à $1$, écrit avec le même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{4}{15} = \\dfrac{11}{15}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre d’issues possibles."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{4}{15} = \\dfrac{15}{15} - \\dfrac{4}{15}$",
+          "$p = \\dfrac{11}{15}$"
+        ],
+        "result": "11/15"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

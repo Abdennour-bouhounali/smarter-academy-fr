@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-conversions-grandeurs-composees-l3-009",
+  "lessonCode": "conversions-grandeurs-composees",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une puissance de 10",
+    "estimatedMinutes": 5,
+    "tags": [
+      "aire",
+      "volume",
+      "puissance de 10",
+      "conversion"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_conversions-grandeurs-composees_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un timbre a une aire de $6$ cm²."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On sait que $1$ cm² $= 10^{n}$ mm². Écris l’exposant $n$.",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde d’abord la longueur : $1$ cm $= 10$ mm."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une aire a deux directions : compte la puissance de $10$ du côté deux fois."
+        }
+      ],
+      "feedback": {
+        "correct": "$1$ cm $= 10$ mm, soit $10^{1}$ mm. Une aire a deux directions : $1$ cm² $= 10^{2}$ mm².",
+        "incorrect": "Ne convertis pas comme une longueur : une aire a deux directions."
+      },
+      "solution": {
+        "lines": [
+          "$1$ cm² $= 10^{2}$ mm²"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Convertis cette aire en mm².",
+      "learningPoints": [
+        {
+          "code": "3e_conversions-grandeurs-composees_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "600",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Vers une unité plus petite, il en faut davantage : on multiplie."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $6$ par $10^{2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\times 10^{2} = 600$ : $600$ mm².",
+        "incorrect": "Multiplier par $10^{2}$, c’est décaler la virgule de $2$ rangs."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 10^{2} = 600$ mm²"
+        ],
+        "result": "$600$ mm²"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

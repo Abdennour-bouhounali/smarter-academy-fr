@@ -1,0 +1,229 @@
+/* THE SCENE KIND `percent` (PercentScene.jsx): a print workshop on the canvas of the kind `meter` (it borrows that
+   kind's shell classes: `.mt-root`, `.mt-canvas`, `.mt-table`, `.mt-bar`, `.mt-num`, `.mt-ask`). The workshop is
+   pale; colour belongs to what he reads and handles: the machine's screen, the print, HIS dashed frame. */
+.pc-root {
+  --pc-wall: #f4f6fb;
+  --pc-floor: #ebe6dc;
+  --pc-line: #cfd6e6;
+  --pc-paper: #ffffff;
+  --pc-ink: #c9d5ee;
+  --pc-sun: #f6dfa6;
+  --pc-body: #dfe5f1;
+  --pc-print: #3b6fd4;
+  --pc-his: #8a5cf0;
+}
+.tw-app[data-theme='dark'] .pc-root {
+  --pc-wall: #171d2c;
+  --pc-floor: #221f1a;
+  --pc-line: #3a4460;
+  --pc-paper: #232c42;
+  --pc-ink: #41507a;
+  --pc-sun: #8a7a45;
+  --pc-body: #2a3349;
+  --pc-print: #7ea2ee;
+  --pc-his: #b79bff;
+}
+/* the place is the whole screen: the wall above the scene, the floor under it */
+.tw-app[data-tw-bleed='percent'] {
+  --tw-wall: #f4f6fb;
+  --tw-floor: #ebe6dc;
+}
+.tw-app[data-tw-bleed='percent'][data-theme='dark'] {
+  --tw-wall: #171d2c;
+  --tw-floor: #221f1a;
+}
+.pc-wall {
+  fill: var(--pc-wall);
+}
+.pc-floor {
+  fill: var(--pc-floor);
+}
+.pc-skirting,
+.pc-rail {
+  fill: none;
+  stroke: var(--pc-line);
+  stroke-width: 3;
+}
+.pc-roll {
+  fill: var(--pc-body);
+  stroke: var(--pc-line);
+  stroke-width: 2;
+}
+.pc-poster__paper {
+  fill: var(--pc-paper);
+  stroke: var(--pc-line);
+  stroke-width: 2.5;
+}
+.pc-poster__sun {
+  fill: var(--pc-sun);
+}
+.pc-poster__hill {
+  fill: var(--pc-ink);
+}
+.pc-poster--print .pc-poster__paper {
+  stroke: var(--pc-print);
+  stroke-width: 3.5;
+}
+.pc-ruler path {
+  fill: none;
+  stroke: var(--tw-ink, #16203d);
+  stroke-width: 2;
+  opacity: 0.55;
+}
+.pc-root .pc-ruler text {
+  font-size: 17px;
+  font-weight: 800;
+  fill: var(--tw-ink, #16203d);
+}
+.pc-root .pc-ruler text.pc-ruler__out {
+  fill: var(--pc-print);
+}
+.pc-root .pc-wait {
+  font-size: 56px;
+  font-weight: 800;
+  fill: var(--pc-line);
+}
+.pc-his rect {
+  fill: none;
+  stroke: var(--pc-his);
+  stroke-width: 3;
+  stroke-dasharray: 9 6;
+}
+.pc-root .pc-his text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: var(--pc-his);
+}
+.pc-machine__body {
+  fill: var(--pc-body);
+  stroke: var(--pc-line);
+  stroke-width: 2.5;
+}
+.pc-machine__top {
+  fill: var(--pc-paper);
+  stroke: var(--pc-line);
+  stroke-width: 2.5;
+}
+.pc-machine__screen {
+  fill: var(--mt-screen);
+  stroke: var(--pc-print);
+  stroke-width: 2.5;
+}
+.pc-root .pc-machine__label {
+  font-size: 22px;
+  font-weight: 800;
+  fill: var(--mt-digit);
+}
+.pc-machine__slot {
+  fill: none;
+  stroke: var(--pc-line);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.pc-machine__lamp {
+  fill: var(--pc-line);
+}
+.pc-machine__lamp.is-on {
+  fill: var(--mt-green);
+}
+.pc-root.is-ok .pc-machine__screen {
+  stroke: var(--mt-green);
+}
+/* `result`: THE WALL'S RULER over the place where the print comes out, HIS OUTLINE and its edge — what his hand pulls */
+.pc-wallruler {
+  cursor: pointer;
+}
+.pc-wallruler__band {
+  fill: transparent;
+}
+.pc-wallruler path {
+  fill: none;
+  stroke: var(--tw-ink, #16203d);
+  stroke-width: 1.6;
+  opacity: 0.5;
+}
+.pc-root .pc-wallruler text {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--tw-soft, #5a6480);
+}
+.pc-mine rect {
+  fill: color-mix(in srgb, var(--pc-his) 7%, transparent);
+  stroke: var(--pc-his);
+  stroke-width: 3;
+  stroke-dasharray: 9 6;
+}
+.pc-root .pc-mine text {
+  font-size: 17px;
+  font-weight: 800;
+  fill: var(--pc-his);
+}
+.pc-root.is-ok .pc-mine text {
+  fill: var(--pc-print);
+}
+.pc-poster--over {
+  opacity: 0.92;
+}
+.pc-edge {
+  cursor: ew-resize;
+  touch-action: none;
+}
+.pc-edge.is-off {
+  cursor: default;
+  pointer-events: none;
+}
+.pc-edge__hit {
+  fill: transparent;
+}
+.pc-edge path {
+  stroke: var(--pc-his);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.pc-edge circle {
+  fill: var(--pc-his);
+  stroke: var(--pc-paper);
+  stroke-width: 3;
+}
+.pc-root .pc-edge text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #fff;
+  pointer-events: none;
+}
+.pc-edge.is-held circle,
+.pc-edge:hover circle {
+  r: 15;
+}
+.pc-edge.is-off circle {
+  opacity: 0.45;
+}
+.pc-root .pc-bar__hint {
+  font-size: 13px;
+}
+/* a wrong announcement: the machine refuses the print at HIS width — its lamp red, a short shake */
+.pc-machine__lamp.is-refused {
+  fill: var(--mt-rose);
+}
+.pc-machine__refuse {
+  animation: pc-refuse 0.42s ease-in-out 1;
+}
+@keyframes pc-refuse {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-machine__refuse {
+    animation: none;
+  }
+}

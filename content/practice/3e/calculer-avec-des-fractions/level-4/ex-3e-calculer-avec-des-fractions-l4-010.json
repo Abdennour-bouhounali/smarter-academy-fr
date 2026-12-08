@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l4-010",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Combien de fois",
+    "estimatedMinutes": 7,
+    "tags": [
+      "quotient",
+      "problème",
+      "fraction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Avec une cuve de $\\dfrac{21}{4}$ de litre, on remplit des bocaux de $\\dfrac{3}{8}$ de litre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de bocaux peut-on remplir ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche combien de fois $\\dfrac{3}{8}$ tient dans $\\dfrac{21}{4}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{21}{4} \\div \\dfrac{3}{8}$ : diviser, c’est multiplier par l’inverse."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{21}{4} \\div \\dfrac{3}{8} = 14$ bocaux.",
+        "incorrect": "« Combien de fois » : c’est un quotient, pas un produit."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{21}{4} \\div \\dfrac{3}{8} = \\dfrac{21}{4} \\times \\dfrac{8}{3} = 14$."
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On n’en remplit que 10. Combien de litres reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3/2",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule d’abord le volume versé dans 10 bocaux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $10 \\times \\dfrac{3}{8}$ au volume de départ."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{21}{4} - \\dfrac{15}{4} = \\dfrac{3}{2}$ de litre.",
+        "incorrect": "Un produit pour le volume versé, puis une différence."
+      },
+      "solution": {
+        "lines": [
+          "Versé : $10 \\times \\dfrac{3}{8} = \\dfrac{15}{4}$.",
+          "Reste : $\\dfrac{21}{4} - \\dfrac{15}{4} = \\dfrac{3}{2}$."
+        ],
+        "result": "3/2"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

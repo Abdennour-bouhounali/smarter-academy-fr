@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-grandeurs-composees-l2-009",
+  "lessonCode": "grandeurs-composees",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une distance, un volume, une masse",
+    "estimatedMinutes": 4,
+    "tags": [
+      "grandeur composée",
+      "produit",
+      "distance",
+      "volume"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_grandeurs-composees_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le fer a une masse volumique de $8$ g/cm³."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la masse d’un morceau de fer de $50$ cm³ ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "400",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité g/cm³ dit ce qui correspond à une seule unité : $8$ g pour chaque centimètre cube."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour $50$ cm³, c’est $50$ fois ce qui correspond à $1$ cm³."
+        }
+      ],
+      "feedback": {
+        "correct": "$8 \\times 50 = 400$ g.",
+        "incorrect": "La mesure connue est en cm³, comme le dénominateur de l’unité g/cm³ : la grandeur composée se multiplie par elle."
+      },
+      "solution": {
+        "lines": [
+          "$8 \\times 50 = 400$ g"
+        ],
+        "result": "$400$ g"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la masse d’un morceau de fer de $125$ cm³ ?",
+      "learningPoints": [
+        {
+          "code": "3e_grandeurs-composees_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’unité g/cm³ dit ce qui correspond à une seule unité : $8$ g pour chaque centimètre cube."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour $125$ cm³, c’est $125$ fois ce qui correspond à $1$ cm³."
+        }
+      ],
+      "feedback": {
+        "correct": "$8 \\times 125 = 1\\,000$ g.",
+        "incorrect": "La mesure connue est en cm³, comme le dénominateur de l’unité g/cm³ : la grandeur composée se multiplie par elle."
+      },
+      "solution": {
+        "lines": [
+          "$8 \\times 125 = 1\\,000$ g"
+        ],
+        "result": "$1\\,000$ g"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

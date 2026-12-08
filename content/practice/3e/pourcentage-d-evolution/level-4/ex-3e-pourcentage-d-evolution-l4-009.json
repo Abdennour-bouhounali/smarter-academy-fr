@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l4-009",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver la valeur de départ",
+    "estimatedMinutes": 5,
+    "tags": [
+      "pourcentage",
+      "coefficient multiplicateur",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Après une augmentation de $50\\,\\%$, une salle compte $240$ places."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre la valeur de départ a-t-elle été multipliée ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une augmentation : le coefficient dépasse 1."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 + \\dfrac{50}{100}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le coefficient est $1{,}5$.",
+        "incorrect": "Écris d’abord le coefficient de cette évolution."
+      },
+      "solution": {
+        "lines": [
+          "$1 + 0{,}5 = 1{,}5$"
+        ],
+        "result": "1{,}5"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle était la valeur de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "160",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur de départ multipliée par $1{,}5$ donne $240$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $240$ par $1{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$240 \\div 1{,}5 = 160$ : 160 places au départ. Vérification : $160 \\times 1{,}5 = 240$.",
+        "incorrect": "On ne retire pas le pourcentage à la valeur d’arrivée : on divise par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 1{,}5 = 240$",
+          "$x = 240 \\div 1{,}5 = 160$"
+        ],
+        "result": "160"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

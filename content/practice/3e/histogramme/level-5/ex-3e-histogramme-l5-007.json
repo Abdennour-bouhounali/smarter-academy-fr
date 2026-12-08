@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-histogramme-l5-007",
+  "lessonCode": "histogramme",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La fréquence d’un groupe",
+    "estimatedMinutes": 7,
+    "tags": [
+      "histogramme",
+      "fréquence"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les tailles des élèves de deux classes sont représentées par un histogramme. Ses classes, en cm, et les hauteurs de ses barres : $\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Classe} & [140\\,;150[ & [150\\,;160[ & [160\\,;170[ & [170\\,;180[ & [180\\,;190[ \\\\ \\hline \\text{Effectif} & 6 & 14 & 16 & 10 & 4 \\\\ \\hline \\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’effectif total de la série ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "50",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque valeur est comptée dans une barre, et une seule."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les hauteurs de toutes les barres."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 + 14 + 16 + 10 + 4 = 50$.",
+        "incorrect": "Ce sont les effectifs qu’on additionne, pas les bornes des classes."
+      },
+      "solution": {
+        "lines": [
+          "$6 + 14 + 16 + 10 + 4 = 50$"
+        ],
+        "result": "50"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de valeurs sont de moins de $160$ cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Moins de $160$ » : la valeur $160$ ne compte pas."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne les effectifs des classes qui s’arrêtent avant $160$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 + 14 = 20$ valeurs sont de moins de $160$ cm.",
+        "incorrect": "La classe qui commence à $160$ ne fait pas partie du groupe."
+      },
+      "solution": {
+        "lines": [
+          "$6 + 14 = 20$"
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la fréquence, en pourcentage, des valeurs de moins de $160$ cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare l’effectif du groupe à l’effectif total."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $20 \\div 50$, puis écris le résultat en pourcentage."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{20}{50} = 0{,}4$, soit $40\\,\\%$.",
+        "incorrect": "L’effectif du groupe n’est pas sa fréquence : il faut le diviser par l’effectif total."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{20}{50} = 0{,}4$",
+          "fréquence : $40\\,\\%$"
+        ],
+        "result": "40\\,\\%"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

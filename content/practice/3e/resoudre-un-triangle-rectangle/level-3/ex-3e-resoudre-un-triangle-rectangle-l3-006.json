@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l3-006",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "À partir d’un côté et d’un angle",
+    "estimatedMinutes": 6,
+    "tags": [
+      "tangente",
+      "cosinus",
+      "sinus",
+      "résoudre",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $GHI$ est rectangle en $H$, avec $GH = 9$ cm et $\\widehat{HGI} = 61^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $HI$, arrondie au dixième de centimètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16.2",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $61^\\circ$, $[HI]$ est le côté opposé et $[GH]$ est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en haut du quotient, on multiplie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 61^\\circ = \\dfrac{HI}{GH}$, donc $HI = 9 \\times \\tan 61^\\circ \\approx 16{,}2$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 61^\\circ = \\dfrac{HI}{GH}$",
+          "$HI = 9 \\times \\tan 61^\\circ \\approx 16{,}2$ cm"
+        ],
+        "result": "16{,}2 cm"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur $GI$, arrondie au dixième de centimètre. Pars des données de l’énoncé.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18.6",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $61^\\circ$, $[GI]$ est l’hypoténuse et $[GH]$ est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en bas du quotient, on divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 61^\\circ = \\dfrac{GH}{GI}$, donc $GI = 9 \\div \\cos 61^\\circ \\approx 18{,}6$ cm.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 61^\\circ = \\dfrac{GH}{GI}$",
+          "$GI = 9 \\div \\cos 61^\\circ \\approx 18{,}6$ cm"
+        ],
+        "result": "18{,}6 cm"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

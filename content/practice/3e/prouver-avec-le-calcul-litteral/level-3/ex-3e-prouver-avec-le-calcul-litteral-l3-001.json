@@ -1,0 +1,152 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l3-001",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un programme avec un carré",
+    "estimatedMinutes": 6,
+    "tags": [
+      "programme de calcul",
+      "carré d’une somme"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Programme : choisir un nombre ; lui ajouter 5 ; élever le résultat au carré ; soustraire 9."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant 1 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le carré porte sur tout le résultat de l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(1 + 5)^2$, puis retire 9."
+        }
+      ],
+      "feedback": {
+        "correct": "$(1 + 5)^2 − 9 = 27$.",
+        "incorrect": "Fais l’addition, élève son résultat au carré, puis soustrais."
+      },
+      "solution": {
+        "lines": [
+          "$1 + 5 = 6$.",
+          "$6^2 = 36$.",
+          "$36 − 9 = 27$."
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On choisit $x$. Développé et réduit, le résultat s’écrit $x^2 + px + q$. Quel est le nombre $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme donne $(x + 5)^2 − 9$ : développe le carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le carré d’une somme porte un double produit : c’est lui qui donne le nombre de $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p = 10$ : c’est le double produit $2 \\times x \\times 5$.",
+        "incorrect": "Écris $(x + a)^2$ comme un produit de deux parenthèses et fais les quatre produits."
+      },
+      "solution": {
+        "lines": [
+          "Le programme donne $(x + 5)^2 − 9$.",
+          "$(x + 5)^2 = x^2 + 10x + 25$.",
+          "$(x + 5)^2 − 9 = x^2 + 10x + 25 − 9 = x^2 + 10x + 16$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre seul vient du second carré, puis de la soustraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5^2 − 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$q = 16$ : le programme s’écrit $x^2 + 10x + 16$.",
+        "incorrect": "Regroupe les deux nombres seuls : le carré, puis ce que le programme soustrait."
+      },
+      "solution": {
+        "lines": [
+          "Le programme donne $(x + 5)^2 − 9$.",
+          "$(x + 5)^2 = x^2 + 10x + 25$.",
+          "$(x + 5)^2 − 9 = x^2 + 10x + 25 − 9 = x^2 + 10x + 16$."
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

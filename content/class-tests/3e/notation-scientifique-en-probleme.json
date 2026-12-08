@@ -1,0 +1,377 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Très grand, très petit : la notation scientifique » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (notation scientifique vue en 4e, puissances d’exposant négatif), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse est RECALCULÉE par `board/board.test.js` de la leçon (la virgule déplacée chiffre par chiffre, l’écriture relue). Les nombres sont propres au test : ni ceux du monde de l’élève, ni les calculs de la banque ou du tableau. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "notation-scientifique-en-probleme",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "4e.m1.r03",
+      "kind": "number",
+      "text": "On écrit $52\\,000 = 5{,}2 \\times 10^{n}$. Que vaut l’exposant $n$ ?",
+      "answer": 4,
+      "check": {
+        "type": "exponent",
+        "n": 52000
+      }
+    },
+    {
+      "id": "s2",
+      "item": "4e.m1.r03",
+      "kind": "truefalse",
+      "text": "L’écriture $0{,}8 \\times 10^{3}$ est une notation scientifique.",
+      "answer": false,
+      "check": {
+        "type": "isSci",
+        "m": 0.8,
+        "e": 3
+      }
+    },
+    {
+      "id": "s3",
+      "item": "4e.m1.r03",
+      "kind": "choice",
+      "text": "Quelle est la notation scientifique de $306\\,000$ ?",
+      "options": [
+        "$30{,}6 \\times 10^{4}$",
+        "$3{,}06 \\times 10^{5}$",
+        "$3{,}06 \\times 10^{4}$",
+        "$306 \\times 10^{3}$"
+      ],
+      "answer": 1,
+      "check": {
+        "type": "sci",
+        "n": 306000
+      }
+    },
+    {
+      "id": "s4",
+      "item": "3e.m1.r02",
+      "kind": "number",
+      "text": "Écris $4 \\times 10^{-3}$ en écriture décimale.",
+      "answer": 0.004,
+      "check": {
+        "type": "decimal",
+        "m": 4,
+        "e": -3
+      }
+    },
+    {
+      "id": "s5",
+      "item": "3e.m1.r02",
+      "kind": "number",
+      "text": "On écrit $10^{6} \\times 10^{-2} = 10^{n}$. Que vaut l’exposant $n$ ?",
+      "answer": 4,
+      "check": {
+        "type": "exp",
+        "op": "prod",
+        "m": 6,
+        "n": -2
+      }
+    },
+    {
+      "id": "s6",
+      "item": "4e.m1.r03",
+      "kind": "truefalse",
+      "text": "$6 \\times 10^{-2} = 0{,}06$",
+      "answer": true,
+      "check": {
+        "type": "equals",
+        "left": "$6 \\times 10^{-2}$",
+        "right": "$0{,}06$"
+      }
+    },
+    {
+      "id": "s7",
+      "item": "3e.m1.r02",
+      "kind": "number",
+      "text": "On écrit $\\dfrac{10^{8}}{10^{3}} = 10^{n}$. Que vaut l’exposant $n$ ?",
+      "answer": 5,
+      "check": {
+        "type": "exp",
+        "op": "quot",
+        "m": 8,
+        "n": 3
+      }
+    },
+    {
+      "id": "s8",
+      "item": "4e.m1.r03",
+      "kind": "choice",
+      "text": "Lequel de ces nombres est le plus grand ?",
+      "options": ["$2 \\times 10^{-3}$", "$9 \\times 10^{-4}$", "$1 \\times 10^{-2}$"],
+      "answer": 2,
+      "check": {
+        "type": "compare",
+        "want": "max"
+      }
+    },
+    {
+      "id": "s9",
+      "item": "3e.m1.r03",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Calcule $(3 \\times 10^{4}) \\times (2 \\times 10^{-6})$ en notation scientifique.",
+      "options": ["$6 \\times 10^{-2}$", "$6 \\times 10^{-24}$", "$5 \\times 10^{-2}$", "$6 \\times 10^{10}$"],
+      "answer": 0,
+      "check": {
+        "type": "product",
+        "x": {
+          "m": 3,
+          "e": 4
+        },
+        "y": {
+          "m": 2,
+          "e": -6
+        }
+      }
+    },
+    {
+      "id": "s10",
+      "item": "3e.m1.r03",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Une citerne : $6 \\times 10^{5}$ litres. Un arrosoir : 3 litres. Ordre de grandeur du nombre d’arrosoirs pour la vider ?",
+      "options": ["$10^{6}$", "$10^{5}$", "$10^{-5}$", "$10^{4}$"],
+      "answer": 1,
+      "check": {
+        "type": "order",
+        "x": {
+          "m": 6,
+          "e": 5
+        },
+        "y": {
+          "m": 3,
+          "e": 0
+        }
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r03",
+      "pairOf": "s9",
+      "kind": "choice",
+      "text": "Calcule $(4 \\times 10^{-3}) \\times (5 \\times 10^{7})$ en notation scientifique.",
+      "options": ["$20 \\times 10^{4}$", "$2 \\times 10^{-21}$", "$2 \\times 10^{5}$", "$9 \\times 10^{4}$"],
+      "answer": 2,
+      "check": {
+        "type": "product",
+        "x": {
+          "m": 4,
+          "e": -3
+        },
+        "y": {
+          "m": 5,
+          "e": 7
+        }
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r03",
+      "pairOf": "s10",
+      "kind": "choice",
+      "text": "Un camion : $8 \\times 10^{9}$ grains de riz. Un sachet : $4 \\times 10^{2}$ grains. Ordre de grandeur du nombre de sachets ?",
+      "options": ["$10^{11}$", "$10^{-7}$", "$10^{6}$", "$10^{7}$"],
+      "answer": 3,
+      "check": {
+        "type": "order",
+        "x": {
+          "m": 8,
+          "e": 9
+        },
+        "y": {
+          "m": 4,
+          "e": 2
+        }
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r03",
+      "kind": "choice",
+      "text": "Quelle est la notation scientifique de $0{,}000\\,93$ ?",
+      "options": [
+        "$9{,}3 \\times 10^{-4}$",
+        "$93 \\times 10^{-5}$",
+        "$9{,}3 \\times 10^{-3}$",
+        "$9{,}3 \\times 10^{4}$"
+      ],
+      "answer": 0,
+      "check": {
+        "type": "sci",
+        "n": 0.00093
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r03",
+      "kind": "number",
+      "text": "On calcule $\\dfrac{8 \\times 10^{6}}{2 \\times 10^{-1}} = 4 \\times 10^{n}$. Que vaut l’exposant $n$ ?",
+      "answer": 7,
+      "check": {
+        "type": "exponent",
+        "n": 40000000,
+        "quotient": {
+          "x": {
+            "m": 8,
+            "e": 6
+          },
+          "y": {
+            "m": 2,
+            "e": -1
+          }
+        }
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r03",
+      "kind": "truefalse",
+      "text": "$25 \\times 10^{3} = 2{,}5 \\times 10^{4}$",
+      "answer": true,
+      "check": {
+        "type": "equals",
+        "left": "$25 \\times 10^{3}$",
+        "right": "$2{,}5 \\times 10^{4}$"
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r03",
+      "kind": "truefalse",
+      "text": "L’écriture $12 \\times 10^{-3}$ est une notation scientifique.",
+      "answer": false,
+      "check": {
+        "type": "isSci",
+        "m": 12,
+        "e": -3
+      }
+    },
+    {
+      "id": "e7",
+      "item": "3e.m1.r03",
+      "kind": "number",
+      "text": "Un câble de $3 \\times 10^{4}$ m coûte $2 \\times 10^{-2}$ € le mètre. Combien coûte-t-il, en euros ?",
+      "answer": 600,
+      "check": {
+        "type": "product",
+        "x": {
+          "m": 3,
+          "e": 4
+        },
+        "y": {
+          "m": 2,
+          "e": -2
+        }
+      }
+    },
+    {
+      "id": "e8",
+      "item": "3e.m1.r03",
+      "kind": "choice",
+      "text": "Lequel de ces nombres est le plus petit ?",
+      "options": ["$5 \\times 10^{-3}$", "$7 \\times 10^{-4}$", "$4 \\times 10^{-2}$"],
+      "answer": 1,
+      "check": {
+        "type": "compare",
+        "want": "min"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m1.r03",
+      "kind": "number",
+      "text": "On écrit $0{,}006\\,1 = 6{,}1 \\times 10^{n}$. Que vaut l’exposant $n$ ?",
+      "answer": -3,
+      "check": {
+        "type": "exponent",
+        "n": 0.0061
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r03",
+      "kind": "choice",
+      "text": "Calcule $\\dfrac{6 \\times 10^{4}}{8 \\times 10^{-2}}$ en notation scientifique.",
+      "options": [
+        "$0{,}75 \\times 10^{6}$",
+        "$7{,}5 \\times 10^{2}$",
+        "$7{,}5 \\times 10^{5}$",
+        "$1{,}3 \\times 10^{6}$"
+      ],
+      "answer": 2,
+      "check": {
+        "type": "quotient",
+        "x": {
+          "m": 6,
+          "e": 4
+        },
+        "y": {
+          "m": 8,
+          "e": -2
+        }
+      }
+    },
+    {
+      "id": "p3",
+      "item": "4e.m1.r03",
+      "kind": "number",
+      "text": "Écris $3{,}2 \\times 10^{5}$ en écriture décimale.",
+      "answer": 320000,
+      "check": {
+        "type": "decimal",
+        "m": 3.2,
+        "e": 5
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r02",
+      "kind": "truefalse",
+      "text": "$10^{3} \\times 10^{-5} = 10^{-15}$",
+      "answer": false,
+      "check": {
+        "type": "equals",
+        "left": "$10^{3} \\times 10^{-5}$",
+        "right": "$10^{-15}$"
+      }
+    },
+    {
+      "id": "p5",
+      "item": "3e.m1.r03",
+      "kind": "choice",
+      "text": "Un disque : $1{,}2 \\times 10^{7}$ ko. Un message : $4 \\times 10^{-3}$ ko. Ordre de grandeur du nombre de messages ?",
+      "options": ["$10^{9}$", "$10^{4}$", "$10^{10}$", "$10^{-9}$"],
+      "answer": 0,
+      "check": {
+        "type": "order",
+        "x": {
+          "m": 1.2,
+          "e": 7
+        },
+        "y": {
+          "m": 4,
+          "e": -3
+        }
+      }
+    },
+    {
+      "id": "p6",
+      "item": "3e.m1.r02",
+      "kind": "number",
+      "text": "On écrit $\\dfrac{10^{-3}}{10^{4}} = 10^{n}$. Que vaut l’exposant $n$ ?",
+      "answer": -7,
+      "check": {
+        "type": "exp",
+        "op": "quot",
+        "m": -3,
+        "n": 4
+      }
+    }
+  ]
+}

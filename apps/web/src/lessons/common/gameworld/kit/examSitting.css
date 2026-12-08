@@ -851,3 +851,10 @@
   font-weight: 700;
   color: #1d3fae;
 }
+
+/* an expression ax + b typed in its own shape: two boxes around the letter */
+.xs-affine {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

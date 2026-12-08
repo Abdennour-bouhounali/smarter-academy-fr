@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l2-007",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La somme de deux jetons",
+    "estimatedMinutes": 4,
+    "tags": [
+      "tableau à double entrée",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un premier sac contient $4$ jetons numérotés de $1$ à $4$, un second sac $4$ jetons numérotés de $1$ à $4$. On tire au hasard un jeton dans chaque sac, puis on ajoute les deux nombres. Le tableau à double entrée des issues a $16$ cases."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Dans combien de cases la somme vaut-elle $6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Deux tirages différents peuvent donner la même somme."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour chaque jeton du premier sac, cherche le jeton du second sac qui complète la somme."
+        }
+      ],
+      "feedback": {
+        "correct": "Les cases qui conviennent : $2 + 4$, $3 + 3$, $4 + 2$.",
+        "incorrect": "Reprends le tableau : une case croise un résultat de la première épreuve et un résultat de la seconde."
+      },
+      "solution": {
+        "lines": [
+          "$2 + 4$, $3 + 3$, $4 + 2$",
+          "$3$ cases"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité que la somme soit égale à $6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3/16",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les cases du tableau sont équiprobables : la probabilité se calcule en les comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de cases favorables par le nombre de cases du tableau, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{16}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "cases favorables : $3$ ; cases en tout : $16$",
+          "$p = \\dfrac{3}{16}$"
+        ],
+        "result": "3/16"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -372,6 +372,19 @@ class CurriculumScopeTest extends TestCase
             ->assertFailed();
     }
 
+    /**
+     * Une leçon RETIRÉE reste en base, archivée, pour l'historique des élèves
+     * (retire-lesson.mjs : « ARCHIVE the row, never delete it ») : la porte ne
+     * la compte pas comme une dérive.
+     */
+    public function test_registry_health_gate_accepts_an_archived_lesson_outside_the_catalogue(): void
+    {
+        config(['curriculum.export_output_path' => $this->seedActiveLesson('free', 'lecon-retiree')]);
+        DB::table('lessons')->where('code', 'lecon-retiree')->update(['publication_status' => 'archived']);
+
+        $this->artisan('smarter:registry-health', ['--gate' => true])->assertSuccessful();
+    }
+
     public function test_it_leaves_curriculum_untouched_when_already_in_scope(): void
     {
         $this->seedRetainedGrades();

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l4-003",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver la valeur de départ",
+    "estimatedMinutes": 5,
+    "tags": [
+      "pourcentage",
+      "coefficient multiplicateur",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Après une diminution de $20\\,\\%$, un trajet dure $120$ minutes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre la valeur de départ a-t-elle été multipliée ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0,8",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une diminution : le coefficient est la part qui reste."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $1 - \\dfrac{20}{100}$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le coefficient est $0{,}8$.",
+        "incorrect": "Écris d’abord le coefficient de cette évolution."
+      },
+      "solution": {
+        "lines": [
+          "$1 - 0{,}2 = 0{,}8$"
+        ],
+        "result": "0{,}8"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle était la valeur de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "150",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur de départ multipliée par $0{,}8$ donne $120$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $120$ par $0{,}8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$120 \\div 0{,}8 = 150$ : 150 minutes au départ. Vérification : $150 \\times 0{,}8 = 120$.",
+        "incorrect": "On ne retire pas le pourcentage à la valeur d’arrivée : on divise par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 0{,}8 = 120$",
+          "$x = 120 \\div 0{,}8 = 150$"
+        ],
+        "result": "150"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l4-001",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Vérifier une lecture graphique",
+    "estimatedMinutes": 6,
+    "tags": [
+      "lecture graphique",
+      "antécédent",
+      "vérification"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On a tracé la courbe de la fonction $f : x \\mapsto 4x + 1$. On y lit qu’un antécédent de $23$ est environ $5$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $f(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie par $4$, puis ajoute $1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(5) = 4 \\times 5 + 1 = 21$ : ce n’est pas $23$, la lecture n’est qu’approchée.",
+        "incorrect": "Fais les deux étapes de la machine dans l’ordre."
+      },
+      "solution": {
+        "lines": [
+          "$f(5) = 4 \\times 5 + 1 = 21$",
+          "$21 \\neq 23$ : la lecture est approchée."
+        ],
+        "result": "21"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’antécédent exact de $23$ par $f$.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_antecedent-par-le-calcul_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5,5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $4x + 1 = 23$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Enlève $1$, puis divise par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x = 22$, donc $x = 5{,}5$.",
+        "incorrect": "Défais la dernière étape d’abord, puis vérifie avec l’image."
+      },
+      "solution": {
+        "lines": [
+          "$4x + 1 = 23$",
+          "$4x = 22$",
+          "$x = 5{,}5$"
+        ],
+        "result": "5{,}5"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

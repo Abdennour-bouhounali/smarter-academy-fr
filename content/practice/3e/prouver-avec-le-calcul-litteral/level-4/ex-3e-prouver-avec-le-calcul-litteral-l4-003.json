@@ -1,0 +1,189 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l4-003",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux programmes, un même résultat",
+    "estimatedMinutes": 9,
+    "tags": [
+      "programme de calcul",
+      "double distributivité",
+      "prouver"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; lui ajouter 3 ; multiplier le résultat par la somme du nombre de départ et de 5 ; soustraire 9. Programme B : choisir un nombre ; lui ajouter 8 ; multiplier le résultat par le nombre de départ ; ajouter 6."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec le programme A, quel résultat obtient-on en choisissant 2 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "26",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme A multiplie deux sommes, puis soustrait."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(2 + 3) \\times (2 + 5)$, puis retire 9."
+        }
+      ],
+      "feedback": {
+        "correct": "$(2 + 3) \\times (2 + 5) − 9 = 26$.",
+        "incorrect": "Calcule chacune des deux sommes, multiplie-les, puis soustrais."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 7 = 35$.",
+          "$35 − 9 = 26$."
+        ],
+        "result": "26"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec le programme B, quel résultat obtient-on en choisissant 2 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "26",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme B multiplie une somme par le nombre de départ, puis ajoute."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(2 + 8) \\times 2$, puis ajoute 6."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne aussi 26. Un essai ne prouve rien : il faut une lettre.",
+        "incorrect": "Fais l’addition, multiplie par le nombre choisi, puis ajoute."
+      },
+      "solution": {
+        "lines": [
+          "$10 \\times 2 = 20$.",
+          "$20 + 6 = 26$."
+        ],
+        "result": "26"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On choisit $x$. Le programme A donne $(x + 3)(x + 5) − 9$. Développé et réduit, il s’écrit $x^2 + px + q$. Quel est le nombre $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les quatre produits de la double distributivité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Deux des quatre produits contiennent $x$ : regroupe-les."
+        }
+      ],
+      "feedback": {
+        "correct": "$5x + 3x = 8x$ : $p = 8$.",
+        "incorrect": "Chaque terme de la première parenthèse multiplie chaque terme de la seconde."
+      },
+      "solution": {
+        "lines": [
+          "Programme A : $(x + 3)(x + 5) − 9 = x^2 + 5x + 3x + 15 − 9 = x^2 + 8x + 6$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quel est le nombre $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre seul vient du dernier produit, puis de la soustraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3 \\times 5 − 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A s’écrit $x^2 + 8x + 6$, comme le programme B : ils donnent le même résultat pour tout nombre.",
+        "incorrect": "Regroupe les deux nombres seuls : le dernier des quatre produits, puis ce que le programme soustrait."
+      },
+      "solution": {
+        "lines": [
+          "Programme A : $(x + 3)(x + 5) − 9 = x^2 + 5x + 3x + 15 − 9 = x^2 + 8x + 6$.",
+          "Programme B : $(x + 8) \\times x + 6 = x^2 + 8x + 6$.",
+          "La même forme réduite : les deux programmes donnent le même résultat pour tout nombre."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-difference-de-deux-carres-l4-001",
+  "lessonCode": "difference-de-deux-carres",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une terrasse et son bassin",
+    "estimatedMinutes": 8,
+    "tags": [
+      "aire",
+      "factoriser"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_difference-de-deux-carres_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une terrasse carrée a pour côté $x$ mètres. Dans un coin, un bassin carré de côté 3 mètres n’est pas dallé. Le nombre $x$ est plus grand que 3."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "L’aire à daller s’écrit $x^2 − c$, en mètres carrés. Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’aire à daller est l’aire de la terrasse moins l’aire du bassin."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’aire du bassin est $3 \\times 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’aire à daller vaut $x^2 − 9$.",
+        "incorrect": "Calcule l’aire du bassin carré."
+      },
+      "solution": {
+        "lines": [
+          "Aire de la terrasse : $x^2$.",
+          "Aire du bassin : $3^2 = 9$.",
+          "Aire à daller : $x^2 − 9$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Cette aire se factorise en $(x + k)(x − k)$, avec $k$ positif. Quel est le nombre $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$x^2 − 9$ est une différence de deux carrés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "9 est le carré de 3."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^2 − 9 = (x + 3)(x − 3)$.",
+        "incorrect": "Écris chaque terme comme un carré."
+      },
+      "solution": {
+        "lines": [
+          "$x^2 − 9 = x^2 − 3^2 = (x + 3)(x − 3)$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule l’aire à daller pour $x = 13$, en mètres carrés.",
+      "learningPoints": [
+        {
+          "code": "3e_difference-de-deux-carres_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "160",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La forme factorisée donne un produit facile."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(13 + 3) \\times (13 − 3)$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’aire à daller vaut 160 mètres carrés.",
+        "incorrect": "Remplace $x$ dans la forme factorisée, puis multiplie."
+      },
+      "solution": {
+        "lines": [
+          "$(13 + 3)(13 − 3) = 16 \\times 10 = 160$."
+        ],
+        "result": "160"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

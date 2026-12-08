@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l4-006",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le phare et les deux bateaux",
+    "estimatedMinutes": 8,
+    "tags": [
+      "triangles accolés",
+      "tangente",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le sommet d’un phare est à $24$ m au-dessus de la mer. Deux bateaux sont alignés avec le pied du phare, du même côté. Depuis le premier bateau, on voit le sommet du phare sous un angle de $40^\\circ$ avec l’horizontale ; depuis le second, plus éloigné, sous un angle de $15^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À quelle distance du pied du phare se trouve le premier bateau ? Arrondis au mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29",
+      "answerFormat": "Un nombre entier de mètres",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $40^\\circ$, la distance du bateau au pied du phare est le côté adjacent et le phare est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés, puis isole la longueur cherchée : elle est en bas du quotient, on divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 40^\\circ = \\dfrac{24}{d_1}$, donc $d_1 = 24 \\div \\tan 40^\\circ \\approx 29$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis l’opération : on multiplie quand la longueur cherchée est en haut du quotient, on divise quand elle est en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 40^\\circ = \\dfrac{24}{d_1}$",
+          "$d_1 = 24 \\div \\tan 40^\\circ \\approx 29$ m"
+        ],
+        "result": "29 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle distance sépare les deux bateaux ? Arrondis au mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "61",
+      "answerFormat": "Un nombre entier de mètres",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le phare est le côté commun de deux triangles rectangles : un par bateau."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule de la même façon la distance du second bateau au pied du phare, puis retire-lui celle du premier."
+        }
+      ],
+      "feedback": {
+        "correct": "Second bateau : $d_2 = 24 \\div \\tan 15^\\circ \\approx 90$ m. Écart : $d_2 - d_1 \\approx 90 - 29 = 61$ m.",
+        "incorrect": "Chaque bateau a son triangle rectangle et son angle : calcule les deux distances au pied du phare avant de soustraire."
+      },
+      "solution": {
+        "lines": [
+          "$d_2 = 24 \\div \\tan 15^\\circ \\approx 90$ m",
+          "$d_2 - d_1 \\approx 90 - 29 = 61$ m"
+        ],
+        "result": "61 m"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

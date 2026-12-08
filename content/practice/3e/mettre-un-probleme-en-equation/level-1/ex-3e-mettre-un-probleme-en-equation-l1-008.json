@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l1-008",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une seule opération",
+    "estimatedMinutes": 4,
+    "tags": [
+      "résoudre",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On résout chaque équation en faisant UNE opération sur les deux membres."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la solution de $x + 17 = 60$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "43",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour faire disparaître $+ 17$, on retire 17 aux deux membres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $60 − 17$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 43$, car $43 + 17 = 60$.",
+        "incorrect": "Retire le même nombre aux deux membres : à gauche il ne reste que $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x + 17 − 17 = 60 − 17$.",
+          "$x = 43$."
+        ],
+        "result": "43"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de $8x = 72$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$8x$ est le produit de 8 par $x$ : on divise les deux membres par 8."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $72 \\div 8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 9$, car $8 \\times 9 = 72$.",
+        "incorrect": "Divise les deux membres par le nombre qui multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$8x \\div 8 = 72 \\div 8$.",
+          "$x = 9$."
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

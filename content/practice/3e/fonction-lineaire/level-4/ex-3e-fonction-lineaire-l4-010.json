@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-fonction-lineaire-l4-010",
+  "lessonCode": "fonction-lineaire",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Modéliser une situation",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction linéaire",
+      "modéliser",
+      "proportionnalité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une éolienne tourne régulièrement : $46$ tours en $2$ minutes. On note $f(x)$ le nombre de tours faits en $x$ minutes."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "La situation est une situation de proportionnalité : $f(x) = ax$. Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "23",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On sait que $f(2) = 46$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $46$ par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 46 \\div 2 = 23$ : $f(x) = 23x$.",
+        "incorrect": "Le coefficient est ce qui correspond à une seule unité."
+      },
+      "solution": {
+        "lines": [
+          "$a \\times 2 = 46$",
+          "$a = 23$",
+          "$f(x) = 23x$"
+        ],
+        "result": "23"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $f(7)$.",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "161",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $7$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $7$ par $23$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(7) = 23 \\times 7 = 161$ tours.",
+        "incorrect": "Utilise le coefficient trouvé."
+      },
+      "solution": {
+        "lines": [
+          "$f(7) = 23 \\times 7 = 161$"
+        ],
+        "result": "161"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de minutes compte-t-on $299$ tours ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $23x = 299$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $299$ par $23$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 299 \\div 23 = 13$.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$23x = 299$",
+          "$x = 13$"
+        ],
+        "result": "13"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

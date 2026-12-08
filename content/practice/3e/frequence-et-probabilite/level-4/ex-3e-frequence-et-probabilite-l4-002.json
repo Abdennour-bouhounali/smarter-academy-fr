@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l4-002",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un dé à juger",
+    "estimatedMinutes": 6,
+    "tags": [
+      "modèle",
+      "fréquence"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Adam lance $1\\,200$ fois un dé à six faces, pour savoir s’il faut croire au modèle « toutes les issues ont la même probabilité ». Le $3$ sort $324$ fois."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec ce modèle, environ combien de fois le $3$ est-il attendu ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "200",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Avec ce modèle, les issues se partagent également les lancers."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de lancers par le nombre d’issues."
+        }
+      ],
+      "feedback": {
+        "correct": "$1\\,200 \\div 6 = 200$ fois environ.",
+        "incorrect": "Le modèle donne à chaque issue la même part des lancers."
+      },
+      "solution": {
+        "lines": [
+          "$1\\,200 \\div 6 = 200$"
+        ],
+        "result": "200"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la fréquence observée du $3$, en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence compare le nombre de sorties au nombre d’essais."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre de sorties par le nombre d’essais, puis écris le résultat sur $100$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{324}{1\\,200} = 27\\,\\%$, loin de la probabilité $\\dfrac{1}{6}$ du modèle : le modèle est mis en doute.",
+        "incorrect": "Le dénominateur est le nombre d’essais, et la réponse est un pourcentage."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{324}{1\\,200} = \\dfrac{27}{100}$",
+          "$27\\,\\%$"
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

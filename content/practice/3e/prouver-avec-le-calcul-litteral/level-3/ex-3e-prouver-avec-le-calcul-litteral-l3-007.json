@@ -1,0 +1,152 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l3-007",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un programme avec un carré",
+    "estimatedMinutes": 6,
+    "tags": [
+      "programme de calcul",
+      "carré d’une somme"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Programme : choisir un nombre ; lui ajouter 7 ; élever le résultat au carré ; soustraire 30."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant −2 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le carré porte sur tout le résultat de l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(−2 + 7)^2$, puis retire 30."
+        }
+      ],
+      "feedback": {
+        "correct": "$(−2 + 7)^2 − 30 = −5$.",
+        "incorrect": "Fais l’addition, élève son résultat au carré, puis soustrais."
+      },
+      "solution": {
+        "lines": [
+          "$−2 + 7 = 5$.",
+          "$5^2 = 25$.",
+          "$25 − 30 = −5$."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On choisit $x$. Développé et réduit, le résultat s’écrit $x^2 + px + q$. Quel est le nombre $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme donne $(x + 7)^2 − 30$ : développe le carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le carré d’une somme porte un double produit : c’est lui qui donne le nombre de $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p = 14$ : c’est le double produit $2 \\times x \\times 7$.",
+        "incorrect": "Écris $(x + a)^2$ comme un produit de deux parenthèses et fais les quatre produits."
+      },
+      "solution": {
+        "lines": [
+          "Le programme donne $(x + 7)^2 − 30$.",
+          "$(x + 7)^2 = x^2 + 14x + 49$.",
+          "$(x + 7)^2 − 30 = x^2 + 14x + 49 − 30 = x^2 + 14x + 19$."
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "19",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre seul vient du second carré, puis de la soustraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $7^2 − 30$."
+        }
+      ],
+      "feedback": {
+        "correct": "$q = 19$ : le programme s’écrit $x^2 + 14x + 19$.",
+        "incorrect": "Regroupe les deux nombres seuls : le carré, puis ce que le programme soustrait."
+      },
+      "solution": {
+        "lines": [
+          "Le programme donne $(x + 7)^2 − 30$.",
+          "$(x + 7)^2 = x^2 + 14x + 49$.",
+          "$(x + 7)^2 − 30 = x^2 + 14x + 49 − 30 = x^2 + 14x + 19$."
+        ],
+        "result": "19"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

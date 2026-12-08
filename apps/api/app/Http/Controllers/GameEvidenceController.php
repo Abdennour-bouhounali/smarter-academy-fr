@@ -49,12 +49,15 @@ class GameEvidenceController extends Controller
             'context' => ['required', Rule::in(['trainer', 'case'])],
             'claim' => ['required', 'array'],
             'claim.kind' => ['required', Rule::in(ClaimVerifier::KINDS)],
-            // a `scale` claim names no a and b: its lengths are two lists, read by the verifier itself
-            'claim.a' => ['required_unless:claim.kind,scale', 'integer', 'min:0', 'max:'.ClaimVerifier::MAX],
+            // a `scale` claim names no a and b: its lengths are two lists, read by the verifier itself; nor does a `poly`
+            // claim: its terms and its out are read (and their shape refused when wrong) by the verifier itself
+            'claim.a' => ['required_unless:claim.kind,scale,poly', 'integer', 'min:0', 'max:'.ClaimVerifier::MAX],
             'claim.from' => ['required_if:claim.kind,scale', 'array', 'max:6'],
             'claim.to' => ['required_if:claim.kind,scale', 'array', 'max:6'],
+            'claim.terms' => ['required_if:claim.kind,poly', 'array', 'max:6'],
+            'claim.out' => ['required_if:claim.kind,poly', 'array', 'size:3'],
             // `b` : le second nombre de la question — les genres d'UN seul nombre (ClaimVerifier::SINGLE) n'en ont pas
-            'claim.b' => [Rule::requiredIf(fn () => ! in_array($request->input('claim.kind'), [...ClaimVerifier::SINGLE, 'scale'], true)), 'integer', 'min:0', 'max:'.ClaimVerifier::MAX],
+            'claim.b' => [Rule::requiredIf(fn () => ! in_array($request->input('claim.kind'), [...ClaimVerifier::SINGLE, 'scale', 'poly'], true)), 'integer', 'min:0', 'max:'.ClaimVerifier::MAX],
         ]);
 
         $claim = $request->input('claim');

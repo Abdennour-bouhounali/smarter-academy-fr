@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-probabilite-deux-epreuves-l3-010",
+  "lessonCode": "probabilite-deux-epreuves",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Aucune fois, au moins une fois",
+    "estimatedMinutes": 5,
+    "tags": [
+      "événement contraire",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-deux-epreuves_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Dans un jeu, une carte « météo » est tirée au hasard parmi $5$ cartes, dont $3$ cartes « pluie », puis remise. On tire ainsi deux cartes. Le tableau à double entrée des issues a $5 \\times 5 = 25$ cases."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité de ne tirer aucune carte « pluie » ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4/25",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les cases qui conviennent croisent les lignes et les colonnes des autres résultats."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les résultats qui restent à chaque épreuve, multiplie, puis divise par le nombre de cases."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{4}{25}$.",
+        "incorrect": "Le dénominateur compte toutes les cases du tableau, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "cases favorables : $2 \\times 2 = 4$ ; cases en tout : $25$",
+          "$p = \\dfrac{4}{25}$"
+        ],
+        "result": "4/25"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de tirer au moins une carte « pluie » ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-deux-epreuves_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21/25",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Au moins une fois » est le contraire de « aucune fois »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $\\dfrac{4}{25}$ à $1$, écrit avec le même dénominateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{4}{25} = \\dfrac{21}{25}$.",
+        "incorrect": "Seul le numérateur change : le dénominateur reste le nombre de cases du tableau."
+      },
+      "solution": {
+        "lines": [
+          "$1 - \\dfrac{4}{25} = \\dfrac{25}{25} - \\dfrac{4}{25}$",
+          "$p = \\dfrac{21}{25}$"
+        ],
+        "result": "21/25"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

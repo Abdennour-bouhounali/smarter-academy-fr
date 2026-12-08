@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l4-003",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une équation avec des parenthèses",
+    "estimatedMinutes": 8,
+    "tags": [
+      "résoudre",
+      "développer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $2(x − 5) = 5x − 22$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Développe le membre de gauche, $2(x − 5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "2x-10",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le 2 multiplie chaque terme de la parenthèse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2 \\times x$ et $2 \\times (−5)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2(x − 5) = 2x − 10$.",
+        "incorrect": "Distribue le facteur sur les deux termes de la parenthèse."
+      },
+      "solution": {
+        "lines": [
+          "$2(x − 5) = 2 \\times x − 2 \\times 5 = 2x − 10$."
+        ],
+        "result": "2x − 10"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la solution de l’équation ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’équation est devenue $2x − 10 = 5x − 22$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Rassemble les $x$ dans un membre, les nombres dans l’autre, puis divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 4$.",
+        "incorrect": "Fais la même opération sur les deux membres, une ligne par opération."
+      },
+      "solution": {
+        "lines": [
+          "$2x − 10 = 5x − 22$.",
+          "$−3x = −12$.",
+          "$x = 4$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 180
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+/* « Vers le brevet — Trigonométrie » — the look of the unit's three manipulations and of the pictures of its solved
+   exercises (`manips.jsx`), in the colours of the revision (`features/versLeBrevet/versLeBrevet.css`: --title, --ok,
+   --bad, --go, --ink, --soft, --panel, --edge). Every board: the formula line on top, centred, never broken. */
+.tg-board {
+  gap: 8px;
+}
+.tg-sign {
+  text-align: center;
+  white-space: nowrap;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--title);
+}
+.tg-goal {
+  text-align: center;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+.tg-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tg-draw {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  max-height: 300px;
+}
+.tg-fill {
+  fill: color-mix(in srgb, var(--title) 9%, var(--panel));
+  stroke: none;
+}
+.tg-side {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition:
+    stroke 0.2s,
+    stroke-width 0.2s;
+}
+.tg-side.is-lit {
+  stroke: var(--go);
+  stroke-width: 8;
+}
+.tg-side.is-asked {
+  stroke: var(--title);
+  stroke-width: 6;
+  stroke-dasharray: 10 8;
+}
+.tg-side.is-lit.is-ok,
+.tg-side.is-asked.is-ok {
+  stroke: var(--ok);
+  stroke-dasharray: none;
+}
+/* a side is touched on a wide, unseen band */
+.tg-hit {
+  stroke: transparent;
+  stroke-width: 30;
+  stroke-linecap: round;
+  cursor: pointer;
+}
+.tg-mark {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.tg-angle {
+  fill: none;
+  stroke: var(--title);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.tg-angle.is-ok {
+  stroke: var(--ok);
+}
+.tg-name {
+  fill: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+}
+.tg-len {
+  fill: var(--soft);
+  font-size: 18px;
+  font-weight: 700;
+}
+.tg-len--asked {
+  fill: var(--title);
+  font-weight: 800;
+}
+.vb-key.tg-pick.is-lit {
+  outline: 4px solid var(--go);
+  outline-offset: 1px;
+}
+/* the picture of a solved exercise */
+.tg-picture {
+  display: grid;
+  align-content: center;
+  height: 100%;
+}
+.tg-picture .tg-draw {
+  max-height: 260px;
+}

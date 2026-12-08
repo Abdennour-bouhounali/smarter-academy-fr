@@ -116,10 +116,15 @@ class ClassSessionService
                 }
                 $clean['answer'] = $q['answer'];
             } else {
-                if (! is_numeric($q['answer'] ?? null)) {
+                // a signed or decimal answer (−15, 0,004) is a number like any other; « 0,7 » and the true minus « − » are read
+                $answer = $q['answer'] ?? null;
+                if (is_string($answer)) {
+                    $answer = str_replace([',', '−'], ['.', '-'], trim($answer));
+                }
+                if (is_bool($answer) || ! is_numeric($answer) || ! is_finite((float) $answer)) {
                     throw new DomainException('invalid_question');
                 }
-                $clean['answer'] = $q['answer'] + 0;
+                $clean['answer'] = $answer + 0;
             }
             foreach (['teaser' => 'is_bool', 'pairOf' => 'is_string'] as $key => $check) {
                 if (isset($q[$key]) && $check($q[$key])) {

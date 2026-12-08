@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-frequence-et-probabilite-l5-010",
+  "lessonCode": "frequence-et-probabilite",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire un programme de simulation",
+    "estimatedMinutes": 7,
+    "tags": [
+      "simulation",
+      "programme"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frequence-et-probabilite_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un programme répète $2\\,000$ fois ces instructions : tirer un nombre aléatoire entre $1$ et $40$ ; si ce nombre est inférieur ou égal à $14$, ajouter $1$ au compteur « étoiles »."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À chaque répétition, quelle est la probabilité que le compteur augmente, en pourcentage ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier : le pourcentage, sans le signe %",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les nombres tirés ont tous autant de chances."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les nombres qui font augmenter le compteur, divise par le nombre de nombres possibles."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{14}{40} = \\dfrac{35}{100}$, soit $35\\,\\%$.",
+        "incorrect": "La probabilité compare les nombres qui conviennent à tous les nombres possibles."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{14}{40} = \\dfrac{35}{100}$",
+          "$35\\,\\%$"
+        ],
+        "result": "35"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Environ quelle valeur le compteur « étoiles » devrait-il afficher à la fin ?",
+      "learningPoints": [
+        {
+          "code": "3e_frequence-et-probabilite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "700",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sur un grand nombre de répétitions, la fréquence est proche de la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends $\\dfrac{14}{40}$ de $2\\,000$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{14}{40} \\times 2\\,000 = 700$ environ.",
+        "incorrect": "Multiplie la probabilité par le nombre de répétitions."
+      },
+      "solution": {
+        "lines": [
+          "$2\\,000 \\div 40 = 50$",
+          "$14 \\times 50 = 700$"
+        ],
+        "result": "700"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

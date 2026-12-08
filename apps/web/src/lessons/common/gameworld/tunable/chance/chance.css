@@ -1,0 +1,296 @@
+/* THE SCENE KIND `chance` (ChanceScene.jsx): a stand of the school fair on the canvas of the kind `meter` (it borrows
+   that kind's shell classes: `.mt-root`, `.mt-canvas`, `.mt-table`, `.mt-bar`, `.mt-num`, `.mt-ask`). The stand is
+   pale; colour belongs to what he counts: the parts of the wheel, the ducks, his ticks. */
+.ch-root {
+  --ch-wall: #f5f3ee;
+  --ch-floor: #e9e4d9;
+  --ch-line: #d6cdbb;
+  --ch-water: #dcedf5;
+  --ch-his: #8a5cf0;
+  --ch-ink: #16203d;
+  --ch-panel: #ffffff;
+  --ch-blank: #f6f2e8;
+}
+.tw-app[data-theme='dark'] .ch-root {
+  --ch-wall: #1a1a1c;
+  --ch-floor: #222125;
+  --ch-line: #4a4650;
+  --ch-water: #24343d;
+  --ch-his: #b596ff;
+  --ch-ink: #f1ede2;
+  --ch-panel: #27262b;
+  --ch-blank: #34323a;
+}
+/* the place is the whole screen: the wall above the scene, the floor under it */
+.tw-app[data-tw-bleed='chance'] {
+  --tw-wall: #f5f3ee;
+  --tw-floor: #e9e4d9;
+}
+.tw-app[data-tw-bleed='chance'][data-theme='dark'] {
+  --tw-wall: #1a1a1c;
+  --tw-floor: #222125;
+}
+.ch-wall {
+  fill: var(--ch-wall);
+}
+.ch-floor {
+  fill: var(--ch-floor);
+}
+.ch-skirting,
+.ch-string {
+  fill: none;
+  stroke: var(--ch-line);
+  stroke-width: 2;
+}
+.ch-flag {
+  opacity: 0.55;
+}
+.ch-flag--0 {
+  fill: #f3c9a6;
+}
+.ch-flag--1 {
+  fill: #bcd6f2;
+}
+.ch-flag--2 {
+  fill: #d9c8f2;
+}
+.tw-app[data-theme='dark'] .ch-flag {
+  opacity: 0.3;
+}
+.ch-post,
+.ch-foot {
+  fill: var(--ch-line);
+}
+.ch-leg {
+  fill: none;
+  stroke: var(--ch-line);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.ch-awning {
+  stroke: var(--ch-line);
+  stroke-width: 1.5;
+}
+.ch-awning--0 {
+  fill: #cfe3f1;
+}
+.ch-awning--1 {
+  fill: #fdf9f0;
+}
+.tw-app[data-theme='dark'] .ch-awning--0 {
+  fill: #2a3c49;
+}
+.tw-app[data-theme='dark'] .ch-awning--1 {
+  fill: #2d2a24;
+}
+.ch-pennant {
+  fill: #f3c9a6;
+  stroke: var(--ch-line);
+  stroke-width: 1.5;
+}
+.tw-app[data-theme='dark'] .ch-pennant {
+  fill: #4a3a2c;
+}
+.ch-rod {
+  fill: none;
+  stroke: var(--ch-line);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.ch-line {
+  fill: none;
+  stroke: var(--ch-ink);
+  stroke-width: 1.2;
+  opacity: 0.5;
+}
+.ch-hook {
+  fill: none;
+  stroke: var(--ch-ink);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+/* —— the wheel —— */
+.ch-rim {
+  fill: var(--ch-panel);
+  stroke: var(--ch-ink);
+  stroke-width: 2.5;
+}
+.ch-rimtick {
+  stroke: var(--ch-ink);
+  stroke-width: 2.5;
+}
+.ch-part {
+  stroke: var(--ch-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.ch-fill--0 {
+  fill: #e8695a;
+}
+.ch-fill--1 {
+  fill: #5b98e6;
+}
+.ch-fill--2 {
+  fill: #62bd74;
+}
+.ch-fill--3 {
+  fill: #f4cd55;
+}
+.ch-fill--4 {
+  fill: #9a74f2;
+}
+.ch-fill--5 {
+  fill: #f29aba;
+}
+.ch-fill--6 {
+  fill: var(--ch-blank);
+}
+.ch-fill--7 {
+  fill: #fbe9a8;
+}
+.tw-app[data-theme='dark'] .ch-fill--7 {
+  fill: #6a5a22;
+}
+.ch-star {
+  fill: #d98a12;
+  font-size: 20px;
+}
+.tw-app[data-theme='dark'] .ch-star {
+  fill: #ffd76a;
+}
+.ch-hub {
+  fill: var(--ch-panel);
+  stroke: var(--ch-ink);
+  stroke-width: 3;
+}
+.ch-pointer {
+  fill: var(--ch-ink);
+  stroke: var(--ch-panel);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.ch-check {
+  fill: none;
+  stroke: var(--ch-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 2px var(--ch-panel));
+}
+.ch-mark {
+  fill: var(--ch-panel);
+  stroke: var(--ch-his);
+  stroke-width: 3;
+}
+.ch-mark__text {
+  fill: var(--ch-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+.ch-count {
+  fill: var(--ch-ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+.ch-tag {
+  fill: var(--ch-panel);
+  stroke: var(--ch-his);
+  stroke-width: 2;
+}
+/* —— the board —— */
+.ch-board {
+  fill: var(--ch-panel);
+  stroke: var(--ch-line);
+  stroke-width: 3;
+}
+.ch-board__title {
+  fill: var(--ch-ink);
+  opacity: 0.7;
+  font-size: 14px;
+  font-weight: 800;
+}
+.ch-board__text {
+  fill: var(--ch-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.ch-cell {
+  stroke: var(--ch-ink);
+  stroke-width: 1.5;
+}
+.ch-cell.is-event {
+  fill: #fbe9a8;
+}
+.ch-cell.is-his {
+  fill: color-mix(in srgb, var(--ch-his) 55%, var(--ch-panel));
+}
+.ch-cell.is-empty {
+  fill: none;
+  stroke-dasharray: 4 3;
+  opacity: 0.6;
+}
+.ch-cell.is-over {
+  fill: color-mix(in srgb, var(--ch-his) 55%, var(--ch-panel));
+  stroke-dasharray: 4 3;
+}
+/* —— the pond —— */
+.ch-basin {
+  fill: var(--ch-panel);
+  stroke: var(--ch-line);
+  stroke-width: 3;
+}
+.ch-water {
+  fill: var(--ch-water);
+}
+.ch-ripple {
+  fill: var(--ch-panel);
+  opacity: 0.55;
+}
+.ch-duck {
+  stroke: var(--ch-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.ch-beak {
+  fill: #f2a23a;
+  stroke: var(--ch-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.ch-eye {
+  fill: var(--ch-ink);
+}
+/* —— his word on the chances —— */
+.ch-choice {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 10px;
+}
+.ch-choice.is-focus {
+  outline: 2px solid #f2b84b;
+}
+.ch-choice button {
+  padding: 4px 10px;
+  border: 2px solid var(--ch-line);
+  border-radius: 8px;
+  background: var(--ch-panel);
+  color: var(--ch-ink);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ch-choice button.is-on {
+  border-color: var(--ch-his);
+  background: color-mix(in srgb, var(--ch-his) 22%, var(--ch-panel));
+}
+/* a row holds a fraction: taller than the shared row */
+.ch-table .mt-table__row {
+  height: 34px;
+  font-size: 13px;
+}
+.ch-table .mt-table__row.is-off {
+  opacity: 0.7;
+}

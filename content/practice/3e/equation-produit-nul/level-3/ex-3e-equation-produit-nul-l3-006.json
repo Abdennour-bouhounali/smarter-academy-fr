@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-produit-nul-l3-006",
+  "lessonCode": "equation-produit-nul",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un facteur commun",
+    "estimatedMinutes": 6,
+    "tags": [
+      "factoriser",
+      "équation produit nul"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre $x^2 − 3x = 0$, puis $x^2 + 15x = 0$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "$x^2 − 3x$ se factorise en $x(x − c)$. Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le facteur commun aux deux termes est $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$x^2 = x \\times x$ et $3x = 3 \\times x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^2 − 3x = x(x − 3)$.",
+        "incorrect": "Mets $x$ en facteur : que reste-t-il de chaque terme ?"
+      },
+      "solution": {
+        "lines": [
+          "$x^2 − 3x = x \\times x − 3 \\times x = x(x − 3)$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’équation $x^2 − 3x = 0$ a deux solutions. L’une est 0. Quelle est l’autre ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un produit vaut 0 exactement quand l’un de ses facteurs vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$x = 0$ ou $x − 3 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les solutions sont 0 et 3.",
+        "incorrect": "Le second facteur donne l’autre solution."
+      },
+      "solution": {
+        "lines": [
+          "$x(x − 3) = 0$.",
+          "$x = 0$ ou $x = 3$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la solution non nulle de $x^2 + 15x = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-15",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Factorise : $x^2 + 15x = x(x + 15)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x + 15 = 0$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les solutions sont 0 et −15.",
+        "incorrect": "Factorise par $x$, puis résous chaque facteur égal à 0 : attention au signe."
+      },
+      "solution": {
+        "lines": [
+          "$x(x + 15) = 0$.",
+          "$x = 0$ ou $x = −15$."
+        ],
+        "result": "−15"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

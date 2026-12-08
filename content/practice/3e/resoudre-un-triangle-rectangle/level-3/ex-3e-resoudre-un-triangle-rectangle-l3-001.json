@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l3-001",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le bon outil dans une situation",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "problème",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une échelle de $6$ m est appuyée contre un mur vertical ; son pied est posé à $2$ m du mur, sur un sol horizontal."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On cherche la hauteur atteinte par le haut de l’échelle. Quel outil utilise-t-on ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente, $4$ pour le théorème de Pythagore.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre : 1, 2, 3 ou 4",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais la liste de ce qui est connu et de ce qui est cherché : y a-t-il un angle dans cette liste ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Trois longueurs sont en jeu, et aucun angle aigu : un seul outil relie trois longueurs."
+        }
+      ],
+      "feedback": {
+        "correct": "Deux longueurs connues, la troisième cherchée : c’est le théorème de Pythagore.",
+        "incorrect": "Un quotient a besoin d’un angle aigu, connu ou cherché. Ici, il n’y en a aucun en jeu."
+      },
+      "solution": {
+        "lines": [
+          "connues : deux longueurs",
+          "cherchée : la troisième longueur",
+          "outil : le théorème de Pythagore"
+        ],
+        "result": "4 (le théorème de Pythagore)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la hauteur atteinte par le haut de l’échelle, arrondie au dixième de mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5.7",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche un côté de l’angle droit : son carré est une différence de carrés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire du carré de l’hypoténuse le carré du côté connu, puis prends la racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "$h^2 = 6^2 - 2^2 = 32$, donc $h = \\sqrt{32} \\approx 5{,}7$ m.",
+        "incorrect": "Pour un côté de l’angle droit, on soustrait : l’hypoténuse reste le plus long côté."
+      },
+      "solution": {
+        "lines": [
+          "$h^2 = 6^2 - 2^2 = 32$",
+          "$h \\approx 5{,}7$ m"
+        ],
+        "result": "5{,}7 m"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

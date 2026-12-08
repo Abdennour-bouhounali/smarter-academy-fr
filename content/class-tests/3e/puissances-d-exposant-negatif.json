@@ -1,0 +1,389 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Les puissances d’exposant négatif » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (puissances d’exposant positif, puissances de 10), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse est RECALCULÉE par `board/board.test.js` de la leçon (une cabine qu’on déplace roue par roue). Les nombres sont propres au test : ni ceux du monde de l’élève, ni les calculs de la banque ou du tableau. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "puissances-d-exposant-negatif",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "4e.m1.r04",
+      "kind": "number",
+      "text": "Calcule $2^{5}$.",
+      "answer": 32,
+      "check": {
+        "type": "power",
+        "a": 2,
+        "e": 5
+      }
+    },
+    {
+      "id": "s2",
+      "item": "4e.m1.r04",
+      "kind": "choice",
+      "text": "Comment s’écrit $7 \\times 7 \\times 7 \\times 7$ avec un exposant ?",
+      "options": ["$7^{4}$", "$4^{7}$", "$7 \\times 4$"],
+      "answer": 0,
+      "check": {
+        "type": "power",
+        "a": 7,
+        "e": 4
+      }
+    },
+    {
+      "id": "s3",
+      "item": "4e.m1.r04",
+      "kind": "truefalse",
+      "text": "$3^{4} = 12$",
+      "answer": false,
+      "check": {
+        "type": "equals",
+        "of": {
+          "type": "power",
+          "a": 3,
+          "e": 4
+        },
+        "value": "$12$",
+        "trap": "exponent times base"
+      }
+    },
+    {
+      "id": "s4",
+      "item": "4e.m1.r02",
+      "kind": "choice",
+      "text": "Quelle est l’écriture décimale de $10^{-3}$ ?",
+      "options": ["$0{,}001$", "$-1\\,000$", "$0{,}000\\,1$"],
+      "answer": 0,
+      "check": {
+        "type": "power",
+        "a": 10,
+        "e": -3
+      }
+    },
+    {
+      "id": "s5",
+      "item": "4e.m1.r02",
+      "kind": "number",
+      "text": "On écrit $10^{5}$ avec un chiffre 1 suivi de combien de zéros ?",
+      "answer": 5,
+      "check": {
+        "type": "exponent",
+        "a": 10,
+        "e": 5,
+        "of": {
+          "type": "power",
+          "a": 10,
+          "e": 5
+        }
+      }
+    },
+    {
+      "id": "s6",
+      "item": "4e.m1.r04",
+      "kind": "number",
+      "text": "On sait que $6^{2} \\times 6^{3} = 6^{k}$. Que vaut $k$ ?",
+      "answer": 5,
+      "check": {
+        "type": "exponent",
+        "a": 6,
+        "e": 5,
+        "of": {
+          "type": "product",
+          "a": 6,
+          "m": 2,
+          "n": 3
+        }
+      }
+    },
+    {
+      "id": "s7",
+      "item": "4e.m1.r02",
+      "kind": "truefalse",
+      "text": "$10^{-2} = 0{,}01$",
+      "answer": true,
+      "check": {
+        "type": "equals",
+        "of": {
+          "type": "power",
+          "a": 10,
+          "e": -2
+        },
+        "value": "$0{,}01$"
+      }
+    },
+    {
+      "id": "s8",
+      "item": "4e.m1.r02",
+      "kind": "choice",
+      "text": "Quel nombre est égal à $10^{4}$ ?",
+      "options": ["$10\\,000$", "$40$", "$1\\,000$"],
+      "answer": 0,
+      "check": {
+        "type": "power",
+        "a": 10,
+        "e": 4
+      }
+    },
+    {
+      "id": "s9",
+      "item": "3e.m1.r02",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Que vaut $\\dfrac{5 \\times 5}{5 \\times 5 \\times 5 \\times 5}$ ?",
+      "options": ["$\\dfrac{1}{25}$", "$25$", "$0$"],
+      "answer": 0,
+      "check": {
+        "type": "quotient",
+        "a": 5,
+        "up": 2,
+        "down": 4,
+        "wrong": {
+          "0": "everything crossed out",
+          "25": "the side forgotten"
+        }
+      }
+    },
+    {
+      "id": "s10",
+      "item": "3e.m1.r02",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Que vaut $3^{-3}$ ?",
+      "options": ["$\\dfrac{1}{27}$", "$-27$", "$-9$"],
+      "answer": 0,
+      "check": {
+        "type": "power",
+        "a": 3,
+        "e": -3,
+        "wrong": {
+          "-27": "read as a negative number",
+          "-9": "exponent times base"
+        }
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r02",
+      "pairOf": "s9",
+      "kind": "choice",
+      "text": "Que vaut $\\dfrac{4 \\times 4 \\times 4}{4 \\times 4 \\times 4 \\times 4 \\times 4}$ ?",
+      "options": ["$\\dfrac{1}{16}$", "$16$", "$0$"],
+      "answer": 0,
+      "check": {
+        "type": "quotient",
+        "a": 4,
+        "up": 3,
+        "down": 5,
+        "wrong": {
+          "0": "everything crossed out",
+          "16": "the side forgotten"
+        }
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r02",
+      "pairOf": "s10",
+      "kind": "choice",
+      "text": "Que vaut $7^{-2}$ ?",
+      "options": ["$\\dfrac{1}{49}$", "$-49$", "$-14$"],
+      "answer": 0,
+      "check": {
+        "type": "power",
+        "a": 7,
+        "e": -2,
+        "wrong": {
+          "-49": "read as a negative number",
+          "-14": "exponent times base"
+        }
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r02",
+      "kind": "choice",
+      "text": "Quelle est l’écriture décimale de $10^{-6}$ ?",
+      "options": ["$0{,}000\\,001$", "$0{,}000\\,01$", "$-1\\,000\\,000$"],
+      "answer": 0,
+      "check": {
+        "type": "power",
+        "a": 10,
+        "e": -6
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r02",
+      "kind": "choice",
+      "text": "Écris $5^{3} \\times 5^{-7}$ avec une seule puissance de 5.",
+      "options": ["$5^{-4}$", "$5^{-21}$", "$5^{4}$"],
+      "answer": 0,
+      "check": {
+        "type": "product",
+        "a": 5,
+        "m": 3,
+        "n": -7,
+        "wrong": {
+          "5^-21": "exponents multiplied",
+          "5^4": "the side forgotten"
+        }
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r02",
+      "kind": "number",
+      "text": "On sait que $\\dfrac{10^{2}}{10^{9}} = 10^{k}$. Que vaut $k$ ?",
+      "answer": -7,
+      "check": {
+        "type": "exponent",
+        "a": 10,
+        "e": -7,
+        "of": {
+          "type": "ratio",
+          "a": 10,
+          "m": 2,
+          "n": 9
+        }
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r02",
+      "kind": "truefalse",
+      "text": "$4^{-2} = -16$",
+      "answer": false,
+      "check": {
+        "type": "equals",
+        "of": {
+          "type": "power",
+          "a": 4,
+          "e": -2
+        },
+        "value": "$-16$",
+        "trap": "read as a negative number"
+      }
+    },
+    {
+      "id": "e7",
+      "item": "3e.m1.r02",
+      "kind": "choice",
+      "text": "$\\dfrac{3 \\times 3 \\times 3 \\times 3}{3}$ se simplifie en :",
+      "options": ["$27$", "$\\dfrac{1}{27}$", "$81$"],
+      "answer": 0,
+      "check": {
+        "type": "quotient",
+        "a": 3,
+        "up": 4,
+        "down": 1
+      }
+    },
+    {
+      "id": "e8",
+      "item": "3e.m1.r02",
+      "kind": "number",
+      "text": "On simplifie $\\dfrac{2 \\times 2}{2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2}$. Combien de facteurs 2 restent en bas ?",
+      "answer": 4,
+      "check": {
+        "type": "left",
+        "up": 2,
+        "down": 6
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m1.r02",
+      "kind": "choice",
+      "text": "$(2^{3})^{2}$ s’écrit :",
+      "options": ["$2^{6}$", "$2^{5}$", "$2^{9}$"],
+      "answer": 0,
+      "check": {
+        "type": "powpow",
+        "a": 2,
+        "m": 3,
+        "k": 2
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r02",
+      "kind": "choice",
+      "text": "$10^{4} \\times 10^{-9}$ s’écrit :",
+      "options": ["$10^{-5}$", "$10^{-36}$", "$10^{13}$"],
+      "answer": 0,
+      "check": {
+        "type": "product",
+        "a": 10,
+        "m": 4,
+        "n": -9
+      }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m1.r02",
+      "kind": "truefalse",
+      "text": "$\\dfrac{1}{125} = 5^{-3}$",
+      "answer": true,
+      "check": {
+        "type": "equals",
+        "of": {
+          "type": "power",
+          "a": 5,
+          "e": -3
+        },
+        "value": "$\\dfrac{1}{125}$"
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r02",
+      "kind": "number",
+      "text": "On écrit $0{,}01$ sous la forme $10^{k}$. Que vaut $k$ ?",
+      "answer": -2,
+      "check": {
+        "type": "exponent",
+        "a": 10,
+        "e": -2,
+        "of": {
+          "type": "power",
+          "a": 10,
+          "e": -2
+        }
+      }
+    },
+    {
+      "id": "p5",
+      "item": "3e.m1.r02",
+      "kind": "choice",
+      "text": "$\\dfrac{7^{2}}{7^{5}}$ s’écrit :",
+      "options": ["$7^{-3}$", "$7^{3}$", "$7^{-10}$"],
+      "answer": 0,
+      "check": {
+        "type": "ratio",
+        "a": 7,
+        "m": 2,
+        "n": 5
+      }
+    },
+    {
+      "id": "p6",
+      "item": "3e.m1.r02",
+      "kind": "truefalse",
+      "text": "$10^{-1} \\times 10 = 1$",
+      "answer": true,
+      "check": {
+        "type": "equals",
+        "of": {
+          "type": "product",
+          "a": 10,
+          "m": -1,
+          "n": 1
+        },
+        "value": "$1$"
+      }
+    }
+  ]
+}

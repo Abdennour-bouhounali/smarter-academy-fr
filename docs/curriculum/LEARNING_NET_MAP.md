@@ -4,7 +4,7 @@
 > Contrat et règles : [`docs/architecture/LEARNING_NET.md`](../architecture/LEARNING_NET.md).
 > Données : `packages/core/curriculum/fr/net/`.
 
-**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **7** leçons publiées · **283** leçons prévues (55 unités).
+**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **44** leçons publiées · **246** leçons prévues (55 unités).
 
 Légende des liens : `requires` (requiert) — prérequis, lien de révision ; `extends` (prolonge) — même notion plus loin dans la spirale, la leçon n’enseigne QUE la valeur ajoutée ; `consolidates` (consolide) — le programme répète l’item, la leçon le rappelle sans le reconstruire.
 
@@ -1532,55 +1532,55 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 
 | item | texte du programme | leçon d’accueil | part de |
 |---|---|---|---|
-| `3e.m1.r01` | Il calcule avec les nombres rationnels, notamment dans le cadre de résolution de problèmes. | `calculer-avec-des-fractions` _(prévue)_ | consolide `4e.m1.r01`, `3e.m1.r06` |
-| `3e.m1.r02` | Les puissances de base quelconque d’exposants négatifs sont introduites et utilisées pour simplifier des quotients. | `puissances-d-exposant-negatif` _(prévue)_ | prolonge `4e.m1.r04`, `4e.m1.r02` |
-| `3e.m1.r03` | Il résout des problèmes avec des puissances, notamment en utilisant la notation scientifique. | `notation-scientifique-en-probleme` _(prévue)_ | consolide `4e.m1.r03`, `3e.m1.r02` |
-| `3e.m1.r04` | Il résout des problèmes mettant en jeu des racines carrées. | `racine-carree-en-probleme` _(prévue)_ | prolonge `4e.m1.r05`, `4e.m4.r05` |
+| `3e.m1.r01` | Il calcule avec les nombres rationnels, notamment dans le cadre de résolution de problèmes. | `calculer-avec-des-fractions` | consolide `4e.m1.r01`, `3e.m1.r06` |
+| `3e.m1.r02` | Les puissances de base quelconque d’exposants négatifs sont introduites et utilisées pour simplifier des quotients. | `puissances-d-exposant-negatif` | prolonge `4e.m1.r04`, `4e.m1.r02` |
+| `3e.m1.r03` | Il résout des problèmes avec des puissances, notamment en utilisant la notation scientifique. | `notation-scientifique-en-probleme` | consolide `4e.m1.r03`, `3e.m1.r02` |
+| `3e.m1.r04` | Il résout des problèmes mettant en jeu des racines carrées. | `racine-carree-en-probleme` | prolonge `4e.m1.r05`, `4e.m4.r05` |
 | `3e.m1.r05` | Il décompose un nombre entier en produit de facteurs premiers (à la main, à l’aide d’un tableur ou d’un logiciel de programmation). | `decomposer-en-facteurs-premiers` | prolonge `4e.m1.r06` |
 | `3e.m1.r06` | Il simplifie une fraction pour la rendre irréductible. | `fraction-irreductible` | `3e.m1.r05`, prolonge `4e.m1.r07`, `3e.m1.r07` |
 | `3e.m1.r07` | Il modélise et résout des problèmes mettant en jeu la divisibilité (engrenages, conjonction de phénomènes…). | `trouver-le-pgcd` | `3e.m1.r05`, prolonge `4e.m1.r08` |
-| `3e.m1.r08` | Le travail sur les expressions littérales est consolidé avec des transformations d’expressions, des programmes de calcul, des mises en équations, des fonctions… | `prouver-avec-le-calcul-litteral` _(prévue)_ | consolide `4e.m1.r11`, `3e.m1.r10` |
-| `3e.m1.r09` | Il détermine l’opposé d’une expression littérale. | `oppose-d-une-expression` _(prévue)_ | `4e.m1.r10` |
-| `3e.m1.r10` | La double distributivité est abordée. Le lien est fait avec la simple distributivité. | `double-distributivite` _(prévue)_ | prolonge `4e.m1.r10` |
-| `3e.m1.r11` | Il développe (par simple et double distributivités), factorise, réduit des expressions algébriques simples. | `double-distributivite` _(prévue)_ | consolide `4e.m1.r10`, `3e.m1.r10`, `3e.m1.r09`, `4e.m1.r09` |
-| `3e.m1.r12` | Il factorise une expression du type a² - b² et développe des expression du type (a + b)(a - b). | `difference-de-deux-carres` _(prévue)_ | `3e.m1.r10` |
-| `3e.m1.r13` | Il résout algébriquement différents types d’équations : équation du premier degré. | `mettre-un-probleme-en-equation` _(prévue)_ | `4e.m1.r12`, consolide `4e.m1.r13`, `3e.m1.r11` |
-| `3e.m1.r14` | Annulation d’un produit (démonstration possible par disjonction de cas). | `equation-produit-nul` _(prévue)_ | `3e.m1.r13`, `3e.m1.r11`, `3e.m1.r12` |
-| `3e.m1.r15` | Il résout algébriquement différents types d’équations : équations de la forme x² = a sur des exemples simples. | `equation-x-carre-egal-a` _(prévue)_ | `4e.m1.r05`, `3e.m1.r14` |
+| `3e.m1.r08` | Le travail sur les expressions littérales est consolidé avec des transformations d’expressions, des programmes de calcul, des mises en équations, des fonctions… | `prouver-avec-le-calcul-litteral` | consolide `4e.m1.r11`, `3e.m1.r10` |
+| `3e.m1.r09` | Il détermine l’opposé d’une expression littérale. | `oppose-d-une-expression` | `4e.m1.r10` |
+| `3e.m1.r10` | La double distributivité est abordée. Le lien est fait avec la simple distributivité. | `double-distributivite` | prolonge `4e.m1.r10` |
+| `3e.m1.r11` | Il développe (par simple et double distributivités), factorise, réduit des expressions algébriques simples. | `double-distributivite` | consolide `4e.m1.r10`, `3e.m1.r10`, `3e.m1.r09`, `4e.m1.r09` |
+| `3e.m1.r12` | Il factorise une expression du type a² - b² et développe des expression du type (a + b)(a - b). | `difference-de-deux-carres` | `3e.m1.r10` |
+| `3e.m1.r13` | Il résout algébriquement différents types d’équations : équation du premier degré. | `mettre-un-probleme-en-equation` | `4e.m1.r12`, consolide `4e.m1.r13`, `3e.m1.r11` |
+| `3e.m1.r14` | Annulation d’un produit (démonstration possible par disjonction de cas). | `equation-produit-nul` | `3e.m1.r13`, `3e.m1.r11`, `3e.m1.r12` |
+| `3e.m1.r15` | Il résout algébriquement différents types d’équations : équations de la forme x² = a sur des exemples simples. | `equation-x-carre-egal-a` | `4e.m1.r05`, `3e.m1.r14` |
 
 #### Séquence 2 — Thème B – Organisation et gestion de données, fonctions (`3e.m2`)
 
 | item | texte du programme | leçon d’accueil | part de |
 |---|---|---|---|
-| `3e.m2.r01` | Il calcule et interprète l’étendue d’une série présentée sous forme de données brutes, d’un tableau, d’un diagramme en bâtons, d’un diagramme circulaire ou d’un histogramme. | `etendue-d-une-serie` _(prévue)_ | `5e.m2.r02`, `4e.m2.r01` |
-| `3e.m2.r02` | Il lit, interprète et représente des données sous forme d’histogrammes pour des classes de même amplitude. | `histogramme` _(prévue)_ | prolonge `5e.m2.r03` |
-| `3e.m2.r03` | Le travail sur les représentations graphiques, le calcul, en particulier celui des effectifs et des fréquences, et l’interprétation des indicateurs de position est consolidé. | `etendue-d-une-serie` _(prévue)_ | consolide `4e.m2.r02`, `5e.m2.r01`, `5e.m2.r06` |
-| `3e.m2.r04` | À partir de dénombrements, il calcule des probabilités pour des expériences aléatoires simples à une ou deux épreuves. | `probabilite-une-epreuve` _(prévue)_ | prolonge `4e.m2.r05`, `4e.m2.r03` |
-| `3e.m2.r05` | Dans des cas très simples, il est cependant possible d’introduire des expériences à deux épreuves. Les dénombrements s’appuient alors uniquement sur des tableaux à double entrée, la notion d’arbre ne figurant pas au programme. | `probabilite-deux-epreuves` _(prévue)_ | `3e.m2.r04`, `4e.m2.r04` |
-| `3e.m2.r06` | Il fait le lien entre stabilisation des fréquences et probabilités. | `frequence-et-probabilite` _(prévue)_ | `3e.m2.r04`, `3e.m2.r03` |
-| `3e.m2.r07` | Il utilise le lien entre pourcentage d’évolution et coefficient multiplicateur. | `pourcentage-d-evolution` _(prévue)_ | `5e.m2.r04`, `4e.m2.r07` |
-| `3e.m2.r08` | Il modélise une situation de proportionnalité à l’aide d’une fonction linéaire. | `fonction-lineaire` _(prévue)_ | prolonge `4e.m2.r08`, `3e.m2.r15` |
+| `3e.m2.r01` | Il calcule et interprète l’étendue d’une série présentée sous forme de données brutes, d’un tableau, d’un diagramme en bâtons, d’un diagramme circulaire ou d’un histogramme. | `etendue-d-une-serie` | `5e.m2.r02`, `4e.m2.r01` |
+| `3e.m2.r02` | Il lit, interprète et représente des données sous forme d’histogrammes pour des classes de même amplitude. | `histogramme` | prolonge `5e.m2.r03` |
+| `3e.m2.r03` | Le travail sur les représentations graphiques, le calcul, en particulier celui des effectifs et des fréquences, et l’interprétation des indicateurs de position est consolidé. | `etendue-d-une-serie` | consolide `4e.m2.r02`, `5e.m2.r01`, `5e.m2.r06` |
+| `3e.m2.r04` | À partir de dénombrements, il calcule des probabilités pour des expériences aléatoires simples à une ou deux épreuves. | `probabilite-une-epreuve` | prolonge `4e.m2.r05`, `4e.m2.r03` |
+| `3e.m2.r05` | Dans des cas très simples, il est cependant possible d’introduire des expériences à deux épreuves. Les dénombrements s’appuient alors uniquement sur des tableaux à double entrée, la notion d’arbre ne figurant pas au programme. | `probabilite-deux-epreuves` | `3e.m2.r04`, `4e.m2.r04` |
+| `3e.m2.r06` | Il fait le lien entre stabilisation des fréquences et probabilités. | `frequence-et-probabilite` | `3e.m2.r04`, `3e.m2.r03` |
+| `3e.m2.r07` | Il utilise le lien entre pourcentage d’évolution et coefficient multiplicateur. | `pourcentage-d-evolution` | `5e.m2.r04`, `4e.m2.r07` |
+| `3e.m2.r08` | Il modélise une situation de proportionnalité à l’aide d’une fonction linéaire. | `fonction-lineaire` | prolonge `4e.m2.r08`, `3e.m2.r15` |
 | `3e.m2.r09` | Il résout des problèmes en utilisant la proportionnalité dans le cadre de la géométrie. | `triangles-semblables` | prolonge `4e.m2.r09` |
-| `3e.m2.r10` | Il utilise les notations et le vocabulaire fonctionnels. | `notion-de-fonction` _(prévue)_ | prolonge `4e.m2.r10`, `5e.m1.r01` |
-| `3e.m2.r11` | Il détermine, à partir de tous les modes de représentation, l’image d’un nombre. | `notion-de-fonction` _(prévue)_ | `3e.m2.r10`, `5e.m1.r01` |
-| `3e.m2.r12` | Il passe d’un mode de représentation d’une fonction à un autre. | `lire-une-fonction` _(prévue)_ | `3e.m2.r10`, `4e.m2.r11`, `5e.m4.r01` |
-| `3e.m2.r13` | Il détermine un antécédent à partir d’une représentation graphique ou d’un tableau de valeurs d’une fonction. | `lire-une-fonction` _(prévue)_ | prolonge `4e.m2.r12`, `3e.m2.r10` |
-| `3e.m2.r14` | Il détermine de manière algébrique l’antécédent par une fonction, dans des cas se ramenant à la résolution d’une équation du premier degré. | `antecedent-par-le-calcul` _(prévue)_ | `3e.m1.r13`, `3e.m2.r10`, `3e.m1.r14` |
-| `3e.m2.r15` | Il représente graphiquement une fonction linéaire […]. | `fonction-lineaire` _(prévue)_ | `3e.m2.r10`, `5e.m4.r01`, `4e.m2.r06` |
-| `3e.m2.r16` | Il représente graphiquement […] une fonction affine. | `fonction-affine` _(prévue)_ | prolonge `3e.m2.r15` |
-| `3e.m2.r17` | Il interprète les paramètres d’une fonction affine suivant l’allure de sa courbe représentative. | `fonction-affine` _(prévue)_ | `3e.m2.r16` |
-| `3e.m2.r18` | Il modélise un phénomène continu par une fonction. | `modeliser-avec-une-fonction` _(prévue)_ | `3e.m2.r12`, `4e.m2.r10` |
-| `3e.m2.r19` | Il résout des problèmes modélisés par des fonctions en utilisant un ou plusieurs modes de représentation. | `modeliser-avec-une-fonction` _(prévue)_ | `3e.m2.r11`, `3e.m2.r13`, `3e.m2.r14`, `3e.m2.r16` |
+| `3e.m2.r10` | Il utilise les notations et le vocabulaire fonctionnels. | `notion-de-fonction` | prolonge `4e.m2.r10`, `5e.m1.r01` |
+| `3e.m2.r11` | Il détermine, à partir de tous les modes de représentation, l’image d’un nombre. | `notion-de-fonction` | `3e.m2.r10`, `5e.m1.r01` |
+| `3e.m2.r12` | Il passe d’un mode de représentation d’une fonction à un autre. | `lire-une-fonction` | `3e.m2.r10`, `4e.m2.r11`, `5e.m4.r01` |
+| `3e.m2.r13` | Il détermine un antécédent à partir d’une représentation graphique ou d’un tableau de valeurs d’une fonction. | `lire-une-fonction` | prolonge `4e.m2.r12`, `3e.m2.r10` |
+| `3e.m2.r14` | Il détermine de manière algébrique l’antécédent par une fonction, dans des cas se ramenant à la résolution d’une équation du premier degré. | `antecedent-par-le-calcul` | `3e.m1.r13`, `3e.m2.r10`, `3e.m1.r14` |
+| `3e.m2.r15` | Il représente graphiquement une fonction linéaire […]. | `fonction-lineaire` | `3e.m2.r10`, `5e.m4.r01`, `4e.m2.r06` |
+| `3e.m2.r16` | Il représente graphiquement […] une fonction affine. | `fonction-affine` | prolonge `3e.m2.r15` |
+| `3e.m2.r17` | Il interprète les paramètres d’une fonction affine suivant l’allure de sa courbe représentative. | `fonction-affine` | `3e.m2.r16` |
+| `3e.m2.r18` | Il modélise un phénomène continu par une fonction. | `modeliser-avec-une-fonction` | `3e.m2.r12`, `4e.m2.r10` |
+| `3e.m2.r19` | Il résout des problèmes modélisés par des fonctions en utilisant un ou plusieurs modes de représentation. | `modeliser-avec-une-fonction` | `3e.m2.r11`, `3e.m2.r13`, `3e.m2.r14`, `3e.m2.r16` |
 
 #### Séquence 3 — Thème C – Grandeurs et mesures (`3e.m3`)
 
 | item | texte du programme | leçon d’accueil | part de |
 |---|---|---|---|
-| `3e.m3.r01` | Il calcule le volume d’une boule. | `volume-boule-et-assemblages` _(prévue)_ | prolonge `4e.m3.r01`, `4e.m1.r04` |
-| `3e.m3.r02` | Il calcule les volumes d’assemblages de solides étudiés au cours du cycle. | `volume-boule-et-assemblages` _(prévue)_ | `3e.m3.r01`, `4e.m3.r01`, `5e.m3.r01`, `5e.m3.r02` |
-| `3e.m3.r03` | Il mène des calculs sur des grandeurs mesurables, notamment des grandeurs composées, et exprime les résultats dans les unités adaptées. | `grandeurs-composees` _(prévue)_ | consolide `4e.m3.r02` |
-| `3e.m3.r04` | Il résout des problèmes utilisant les conversions d’unités sur des grandeurs composées. | `conversions-grandeurs-composees` _(prévue)_ | consolide `4e.m3.r03`, `4e.m1.r02` |
-| `3e.m3.r05` | Il vérifie la cohérence des résultats du point de vue des unités pour les calculs de grandeurs simples ou composées. | `grandeurs-composees` _(prévue)_ | consolide `4e.m3.r04` |
+| `3e.m3.r01` | Il calcule le volume d’une boule. | `volume-boule-et-assemblages` | prolonge `4e.m3.r01`, `4e.m1.r04` |
+| `3e.m3.r02` | Il calcule les volumes d’assemblages de solides étudiés au cours du cycle. | `volume-boule-et-assemblages` | `3e.m3.r01`, `4e.m3.r01`, `5e.m3.r01`, `5e.m3.r02` |
+| `3e.m3.r03` | Il mène des calculs sur des grandeurs mesurables, notamment des grandeurs composées, et exprime les résultats dans les unités adaptées. | `grandeurs-composees` | consolide `4e.m3.r02` |
+| `3e.m3.r04` | Il résout des problèmes utilisant les conversions d’unités sur des grandeurs composées. | `conversions-grandeurs-composees` | consolide `4e.m3.r03`, `4e.m1.r02` |
+| `3e.m3.r05` | Il vérifie la cohérence des résultats du point de vue des unités pour les calculs de grandeurs simples ou composées. | `grandeurs-composees` | consolide `4e.m3.r04` |
 | `3e.m3.r06` | Il calcule des grandeurs géométriques (longueurs, aires et volumes) en utilisant les transformations (symétries, rotations, translations, homothétie). | `rotation` _(prévue)_ | prolonge `4e.m3.r06` |
 | `3e.m3.r07` | Il résout des problèmes en utilisant la proportionnalité en géométrie dans le cadre de certaines configurations ou transformations (agrandissement, réduction, triangles semblables, homothéties). | `effet-d-une-homothetie` _(prévue)_ | prolonge `4e.m3.r05`, `3e.m2.r09` |
 
@@ -1593,7 +1593,7 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | `3e.m4.r03` | Un logiciel de géométrie est utilisé pour visualiser des solides et leurs sections planes. | `sections-planes` _(prévue)_ | `3e.m4.r02`, `4e.m3.r05` |
 | `3e.m4.r04` | Les triangles semblables : une définition et une propriété caractéristique. | `triangles-semblables` | `4e.m2.r07`, `4e.m4.r03`, `5e.m4.r02` |
 | `3e.m4.r05` | Le théorème de Thalès et sa réciproque dans la configuration du papillon sont énoncés et utilisés (démonstration possible, utilisant une symétrie centrale pour se ramener à la configuration étudiée en quatrième). | `thales-configuration-papillon` | prolonge `4e.m4.r04`, `5e.m4.r03` |
-| `3e.m4.r06` | Il utilise les lignes trigonométriques dans un triangle rectangle pour calculer des longueurs ou des mesures d’angles. | `cosinus-sinus-tangente` _(prévue)_ | prolonge `4e.m4.r06`, `4e.m4.r05` |
+| `3e.m4.r06` | Il utilise les lignes trigonométriques dans un triangle rectangle pour calculer des longueurs ou des mesures d’angles. | `cosinus-sinus-tangente` | prolonge `4e.m4.r06`, `4e.m4.r05` |
 | `3e.m4.r07` | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par rotation […]. Le lien est fait entre angle et rotation | `rotation` _(prévue)_ | prolonge `4e.m4.r07`, `6e.m3.r01` |
 | `3e.m4.r08` | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par […] homothétie (de rapport positif ou négatif). Le lien est fait […] entre le théorème de Thalès et les homothéties. | `homothetie` _(prévue)_ | `4e.m3.r05`, `5e.m4.r03`, `3e.m4.r05` |
 | `3e.m4.r09` | Il identifie des rotations et des homothéties dans des frises, des pavages et des rosaces. | `frises-pavages-rosaces` _(prévue)_ | prolonge `4e.m4.r08`, `3e.m4.r07`, `3e.m4.r08` |
@@ -1864,42 +1864,42 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 3 | `fraction-irreductible` — Rendre une fraction irréductible | publiée | `3e.m1.r06` |
 | 4 | `multiples-et-diviseurs-communs` — Engrenages et rendez-vous : quand deux rythmes se retrouvent | publiée | `3e.m1.r07` |
 | 5 | `vers-le-brevet-multiples-et-diviseurs` — Vers le brevet — Multiples et diviseurs | synthèse | — |
-| 6 | `oppose-d-une-expression` — L’opposé d’une expression et les parenthèses | prévue | `3e.m1.r09` |
-| 7 | `double-distributivite` — Développer un produit de deux sommes | prévue | `3e.m1.r10` `3e.m1.r11` |
-| 8 | `difference-de-deux-carres` — Factoriser une différence de deux carrés | prévue | `3e.m1.r12` |
-| 9 | `prouver-avec-le-calcul-litteral` — Prouver avec des lettres : programmes de calcul | prévue | `3e.m1.r08` |
+| 6 | `oppose-d-une-expression` — L’opposé d’une expression et les parenthèses | publiée | `3e.m1.r09` |
+| 7 | `double-distributivite` — Développer un produit de deux sommes | publiée | `3e.m1.r10` `3e.m1.r11` |
+| 8 | `difference-de-deux-carres` — Factoriser une différence de deux carrés | publiée | `3e.m1.r12` |
+| 9 | `prouver-avec-le-calcul-litteral` — Prouver avec des lettres : programmes de calcul | publiée | `3e.m1.r08` |
 | 10 | `vers-le-brevet-developper-et-factoriser` — Vers le brevet — Développer et factoriser | synthèse | — |
 | 11 | `triangles-semblables` — Reconnaître des triangles semblables | publiée | `3e.m4.r04` `3e.m2.r09` |
 | 12 | `thales-configuration-papillon` — Thalès dans le papillon | publiée | `3e.m4.r05` `3e.m2.r09` |
 | 13 | `reciproque-de-thales` — Prouver que deux droites sont parallèles | prévue | `3e.m4.r05` |
 | 14 | `vers-le-brevet-thales-et-triangles-semblables` — Vers le brevet — Thalès et triangles semblables | synthèse | — |
-| 15 | `calculer-avec-des-fractions` — Résoudre des problèmes avec des fractions | prévue | `3e.m1.r01` |
-| 16 | `mettre-un-probleme-en-equation` — Mettre un problème en équation | prévue | `3e.m1.r13` |
-| 17 | `equation-produit-nul` — Résoudre une équation produit nul | prévue | `3e.m1.r14` |
-| 18 | `equation-x-carre-egal-a` — Résoudre l’équation x² = a | prévue | `3e.m1.r15` |
+| 15 | `calculer-avec-des-fractions` — Résoudre des problèmes avec des fractions | publiée | `3e.m1.r01` |
+| 16 | `mettre-un-probleme-en-equation` — Mettre un problème en équation | publiée | `3e.m1.r13` |
+| 17 | `equation-produit-nul` — Résoudre une équation produit nul | publiée | `3e.m1.r14` |
+| 18 | `equation-x-carre-egal-a` — Résoudre l’équation x² = a | publiée | `3e.m1.r15` |
 | 19 | `vers-le-brevet-resoudre-des-equations` — Vers le brevet — Résoudre des équations | synthèse | — |
-| 20 | `notion-de-fonction` — Qu’est-ce qu’une fonction ? Image et antécédent | prévue | `3e.m2.r10` `3e.m2.r11` |
-| 21 | `lire-une-fonction` — Lire une fonction dans un tableau ou sur une courbe | prévue | `3e.m2.r12` `3e.m2.r11` `3e.m2.r13` |
-| 22 | `antecedent-par-le-calcul` — Trouver un antécédent par le calcul | prévue | `3e.m2.r14` |
+| 20 | `notion-de-fonction` — Qu’est-ce qu’une fonction ? Image et antécédent | publiée | `3e.m2.r10` `3e.m2.r11` |
+| 21 | `lire-une-fonction` — Lire une fonction dans un tableau ou sur une courbe | publiée | `3e.m2.r12` `3e.m2.r11` `3e.m2.r13` |
+| 22 | `antecedent-par-le-calcul` — Trouver un antécédent par le calcul | publiée | `3e.m2.r14` |
 | 23 | `vers-le-brevet-la-notion-de-fonction` — Vers le brevet — La notion de fonction | synthèse | — |
-| 24 | `puissances-d-exposant-negatif` — Les puissances d’exposant négatif | prévue | `3e.m1.r02` |
-| 25 | `notation-scientifique-en-probleme` — Très grand, très petit : la notation scientifique | prévue | `3e.m1.r03` |
-| 26 | `racine-carree-en-probleme` — Utiliser la racine carrée pour calculer une longueur | prévue | `3e.m1.r04` |
+| 24 | `puissances-d-exposant-negatif` — Les puissances d’exposant négatif | publiée | `3e.m1.r02` |
+| 25 | `notation-scientifique-en-probleme` — Très grand, très petit : la notation scientifique | publiée | `3e.m1.r03` |
+| 26 | `racine-carree-en-probleme` — Utiliser la racine carrée pour calculer une longueur | publiée | `3e.m1.r04` |
 | 27 | `vers-le-brevet-puissances-et-racines` — Vers le brevet — Puissances et racine carrée | synthèse | — |
-| 28 | `cosinus-sinus-tangente` — Cosinus, sinus et tangente d’un angle | prévue | `3e.m4.r06` |
-| 29 | `calculer-un-angle` — Calculer un angle dans un triangle rectangle | prévue | `3e.m4.r06` |
-| 30 | `resoudre-un-triangle-rectangle` — Résoudre un triangle rectangle | prévue | `3e.m4.r06` |
+| 28 | `cosinus-sinus-tangente` — Cosinus, sinus et tangente d’un angle | publiée | `3e.m4.r06` |
+| 29 | `calculer-un-angle` — Calculer un angle dans un triangle rectangle | publiée | `3e.m4.r06` |
+| 30 | `resoudre-un-triangle-rectangle` — Résoudre un triangle rectangle | publiée | `3e.m4.r06` |
 | 31 | `vers-le-brevet-trigonometrie` — Vers le brevet — Trigonométrie | synthèse | — |
-| 32 | `fonction-lineaire` — Fonction linéaire et proportionnalité | prévue | `3e.m2.r15` `3e.m2.r08` |
-| 33 | `fonction-affine` — Fonction affine et sa droite | prévue | `3e.m2.r16` `3e.m2.r17` |
-| 34 | `pourcentage-d-evolution` — Augmenter ou baisser d’un pourcentage | prévue | `3e.m2.r07` |
-| 35 | `modeliser-avec-une-fonction` — Choisir une fonction pour résoudre un problème | prévue | `3e.m2.r18` `3e.m2.r19` |
+| 32 | `fonction-lineaire` — Fonction linéaire et proportionnalité | publiée | `3e.m2.r15` `3e.m2.r08` |
+| 33 | `fonction-affine` — Fonction affine et sa droite | publiée | `3e.m2.r16` `3e.m2.r17` |
+| 34 | `pourcentage-d-evolution` — Augmenter ou baisser d’un pourcentage | publiée | `3e.m2.r07` |
+| 35 | `modeliser-avec-une-fonction` — Choisir une fonction pour résoudre un problème | publiée | `3e.m2.r18` `3e.m2.r19` |
 | 36 | `vers-le-brevet-fonctions-lineaires-et-affines` — Vers le brevet — Fonctions linéaires et affines | synthèse | — |
-| 37 | `etendue-d-une-serie` — Comparer des séries : moyenne, médiane, étendue | prévue | `3e.m2.r01` `3e.m2.r03` |
-| 38 | `histogramme` — Lire et tracer un histogramme | prévue | `3e.m2.r02` `3e.m2.r03` |
-| 39 | `probabilite-une-epreuve` — Calculer une probabilité en comptant les issues | prévue | `3e.m2.r04` |
-| 40 | `probabilite-deux-epreuves` — Deux tirages : le tableau à double entrée | prévue | `3e.m2.r05` |
-| 41 | `frequence-et-probabilite` — Simuler le hasard : fréquences et probabilité | prévue | `3e.m2.r06` |
+| 37 | `etendue-d-une-serie` — Comparer des séries : moyenne, médiane, étendue | publiée | `3e.m2.r01` `3e.m2.r03` |
+| 38 | `histogramme` — Lire et tracer un histogramme | publiée | `3e.m2.r02` `3e.m2.r03` |
+| 39 | `probabilite-une-epreuve` — Calculer une probabilité en comptant les issues | publiée | `3e.m2.r04` |
+| 40 | `probabilite-deux-epreuves` — Deux tirages : le tableau à double entrée | publiée | `3e.m2.r05` |
+| 41 | `frequence-et-probabilite` — Simuler le hasard : fréquences et probabilité | publiée | `3e.m2.r06` |
 | 42 | `vers-le-brevet-statistiques-et-probabilites` — Vers le brevet — Statistiques et probabilités | synthèse | — |
 | 43 | `programmer-des-blocs-personnalises` — Découper un programme en blocs | prévue | `3e.m5.r01` `3e.m5.r02` |
 | 44 | `boucles-et-conditions` — Boucles « jusqu’à » et conditions | prévue | `3e.m5.r03` |
@@ -1911,9 +1911,9 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 50 | `frises-pavages-rosaces` — Frises, pavages et rosaces | prévue | `3e.m4.r09` |
 | 51 | `demontrer-en-geometrie` — Rédiger une démonstration en géométrie | prévue | `3e.m4.r10` |
 | 52 | `vers-le-brevet-rotations-et-homotheties` — Vers le brevet — Rotations et homothéties | synthèse | — |
-| 53 | `volume-boule-et-assemblages` — Volume d’une boule et de solides assemblés | prévue | `3e.m3.r01` `3e.m3.r02` |
-| 54 | `grandeurs-composees` — Vitesse, débit, masse volumique | prévue | `3e.m3.r03` `3e.m3.r05` |
-| 55 | `conversions-grandeurs-composees` — Convertir des vitesses, des débits et des volumes | prévue | `3e.m3.r04` `3e.m3.r05` |
+| 53 | `volume-boule-et-assemblages` — Volume d’une boule et de solides assemblés | publiée | `3e.m3.r01` `3e.m3.r02` |
+| 54 | `grandeurs-composees` — Vitesse, débit, masse volumique | publiée | `3e.m3.r03` `3e.m3.r05` |
+| 55 | `conversions-grandeurs-composees` — Convertir des vitesses, des débits et des volumes | publiée | `3e.m3.r04` `3e.m3.r05` |
 | 56 | `vers-le-brevet-grandeurs-et-volumes` — Vers le brevet — Vitesses, débits et volumes | synthèse | — |
 | 57 | `se-reperer-sur-une-sphere` — Se repérer sur une sphère : latitude et longitude | prévue | `3e.m4.r01` |
 | 58 | `representations-des-solides` — Patrons, perspective et vues d’un solide | prévue | `3e.m4.r02` |

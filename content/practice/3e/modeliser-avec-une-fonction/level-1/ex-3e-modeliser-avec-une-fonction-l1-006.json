@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l1-006",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un prix proportionnel",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "modéliser",
+      "proportionnalité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un pompiste vend le litre de carburant $2$ €. On note $p(x)$ le prix, en euros, de $x$ litres : $p(x) = 2x$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien paie-t-on, en euros, pour $35$ litres ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "70",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Rien n’est payé une seule fois : le prix est proportionnel."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $35$ par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p(35) = 2 \\times 35 = 70$.",
+        "incorrect": "Dans $ax$, le nombre $a$ multiplie $x$."
+      },
+      "solution": {
+        "lines": [
+          "$p(35) = 2 \\times 35 = 70$"
+        ],
+        "result": "70"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On a payé $90$ €. Pour combien de litres ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "45",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’antécédent de $90$ : on résout $2x = 90$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $90$ par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 90 \\div 2 = 45$.",
+        "incorrect": "Vérifie en recalculant le prix avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$2x = 90$",
+          "$x = 45$"
+        ],
+        "result": "45"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

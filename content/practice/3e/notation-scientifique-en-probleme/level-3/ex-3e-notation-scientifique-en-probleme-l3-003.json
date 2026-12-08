@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notation-scientifique-en-probleme-l3-003",
+  "lessonCode": "notation-scientifique-en-probleme",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un produit",
+    "estimatedMinutes": 5,
+    "tags": [
+      "produit",
+      "notation scientifique"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notation-scientifique-en-probleme_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On calcule $A = (1{,}5 \\times 10^{6}) \\times (4 \\times 10^{-2})$ et on donne le résultat en notation scientifique $a \\times 10^{n}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $a$ placé devant ?",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les nombres : calcule $1{,}5 \\times 4$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ce produit est déjà entre 1 et 10."
+        }
+      ],
+      "feedback": {
+        "correct": "Le nombre placé devant est $6$.",
+        "incorrect": "Un seul chiffre non nul avant la virgule."
+      },
+      "solution": {
+        "lines": [
+          "Le nombre placé devant : $6$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’exposant $n$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les puissances : $10^{6} \\times 10^{-2} = 10^{4}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "On ajoute les deux exposants."
+        }
+      ],
+      "feedback": {
+        "correct": "L’exposant est $4$.",
+        "incorrect": "Compte les rangs un par un ; un nombre plus petit que 1 a un exposant négatif."
+      },
+      "solution": {
+        "lines": [
+          "$A = 6 \\times 10^{4}$.",
+          "$A = 6 \\times 10^{4}$."
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

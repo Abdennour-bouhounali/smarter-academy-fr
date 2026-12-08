@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-fonction-lineaire-l3-006",
+  "lessonCode": "fonction-lineaire",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "De la droite à la fonction",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction linéaire",
+      "représentation graphique",
+      "coefficient"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-lineaire_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Dans un repère, une droite passe par l’origine et par le point $(2\\,;34)$. Elle représente une fonction linéaire $h$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient de $h$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le point $(2\\,;34)$ dit que $h(2) = 34$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise l’ordonnée $34$ par l’abscisse $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = 34 \\div 2 = 17$ : $h(x) = 17x$.",
+        "incorrect": "L’ordonnée est l’image de l’abscisse : divise l’ordonnée par l’abscisse."
+      },
+      "solution": {
+        "lines": [
+          "$h(2) = 34$",
+          "$a = 34 \\div 2 = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’ordonnée du point de cette droite d’abscisse $6$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-lineaire_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "102",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule $h(6)$ avec $h(x) = 17x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $6$ par $17$."
+        }
+      ],
+      "feedback": {
+        "correct": "$h(6) = 17 \\times 6 = 102$ : le point $(6\\,;102)$.",
+        "incorrect": "Utilise le coefficient que tu viens de trouver."
+      },
+      "solution": {
+        "lines": [
+          "$h(6) = 17 \\times 6 = 102$"
+        ],
+        "result": "102"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

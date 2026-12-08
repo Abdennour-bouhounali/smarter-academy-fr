@@ -7,14 +7,19 @@ import { ArcadeShell } from './Shell';
 import { T } from './text';
 
 /**
- * « Vers le brevet » in 2D — THE LAST LESSON OF A UNIT (docs/reports/VERS_LE_BREVET_PLAN.md §7bis). The page of every
- * unit: the unit's own content is `brevet.js` in its lesson's folder (`unit`), its `config` is the lesson's.
- * Open on the first unit, « Multiples et diviseurs » (owner, 2026-11-26). A RAPID REVISION of the whole unit, not a lesson (owner, 2026-11-26): the chapter on one
- * screen, each lesson revised on one screen with a twenty-second manipulation, two solved exercises, a quick quiz.
+ * « Vers le brevet » in 2D — THE LAST LESSON OF A UNIT (docs/reports/VERS_LE_BREVET_PLAN.md §7bis), for ANY unit: it
+ * names none. A RAPID REVISION of the whole unit, not a lesson (owner, 2026-11-26): the chapter on one screen, each
+ * lesson revised on one screen with a twenty-second manipulation, two solved exercises, a quick quiz.
  * TWO presentations of the SAME content, one switch at the top (owner, 2026-11-26): « Par écrans » — one fixed screen at
  * a time, nothing scrolls — and « En une page » — the same look and the same manipulations on one page that scrolls
  * (`ScrollMode.jsx`). A dark and a light look. It saves nothing and sends nothing.
- * `?etape=1…3` opens a part directly; `?lecon=dec|pgcd|ppcm|irr` opens a lesson; `?mode=page` opens the page.
+ *
+ * The unit's content is `brevet.js` in its lesson's folder (`unit`); `config` is the lesson's. What the unit DRAWS comes
+ * with it, as components: each lesson's manipulation (`lessons[].Manip`, props `{ tell, win, theme, sound }`; with
+ * `oneAtATime: true` it holds an engine only one copy may hold — on the page it waits behind « Jouer »), each solved
+ * exercise's picture (`solved[].picture.draw`, props: the picture's data and `shown`), and where the map puts its tiles
+ * and lines (`map`). LESSON_V2.md §2bis is the contract.
+ * `?etape=1…3` opens a part directly; `?lecon=<a lesson's id in brevet.js>` opens a lesson; `?mode=page` opens the page.
  */
 const readStep = () => {
   const n = Number(query('etape'));
@@ -23,7 +28,8 @@ const readStep = () => {
 
 export default function VersLeBrevet({ unit, config }) {
   const prefs = useArcadePrefs();
-  const { mode, setMode, play } = prefs;
+  const { mode, setMode, play, theme, sound } = prefs;
+  const look = { theme, sound };
   const [where, setWhere] = useState('top'); // in the page: the part under the eyes
   const [step, setStep] = useState(readStep); // 0 the map · 1 the solved exercises · 2 the quiz
   const [open, setOpen] = useState(() => (unit.lessons.some((l) => l.id === query('lecon')) ? query('lecon') : null));
@@ -74,10 +80,10 @@ export default function VersLeBrevet({ unit, config }) {
         </span>
       }
     >
-      {page && <ScrollMode unit={unit} start={where} play={play} onPoints={addPoints} onWhere={arrive} />}
+      {page && <ScrollMode unit={unit} look={look} start={where} play={play} onPoints={addPoints} onWhere={arrive} />}
       {!page && step === 0 && !lesson && <ChapterMap unit={unit} seen={seen} onOpen={setOpen} onNext={() => go(1)} />}
       {!page && step === 0 && lesson && (
-        <LessonSheet key={lesson.id} lesson={lesson} play={play} onPoints={addPoints} onClose={close} />
+        <LessonSheet key={lesson.id} lesson={lesson} look={look} play={play} onPoints={addPoints} onClose={close} />
       )}
       {!page && step === 1 && <Solved unit={unit} play={play} onDone={() => go(2)} />}
       {!page && step === 2 && <Quiz unit={unit} play={play} onPoints={addPoints} onMap={() => go(0)} />}

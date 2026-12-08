@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l3-004",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une racine qui ne tombe pas juste",
+    "estimatedMinutes": 6,
+    "tags": [
+      "racine carrée",
+      "encadrer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère l’équation $x^2 = 75$. Le nombre 75 n’est pas un carré parfait."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de solutions a l’équation $x^2 = 75$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde seulement le signe du nombre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un carré peut-il être positif ? nul ? négatif ?"
+        }
+      ],
+      "feedback": {
+        "correct": "75 est positif : deux solutions.",
+        "incorrect": "Le carré d’un nombre n’est jamais négatif, et seul 0 a pour carré 0."
+      },
+      "solution": {
+        "lines": [
+          "75 est positif : deux solutions."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "La solution positive s’écrit $\\sqrt{75}$. Elle est comprise entre deux entiers qui se suivent. Quel est le plus petit des deux ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche deux carrés parfaits qui se suivent, l’un plus petit que 75, l’autre plus grand."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés des entiers, de celui de 1 à celui de 13."
+        }
+      ],
+      "feedback": {
+        "correct": "$8^2 = 64$ et $9^2 = 81$ : $\\sqrt{75}$ est entre 8 et 9.",
+        "incorrect": "Encadre 75 par deux carrés parfaits qui se suivent."
+      },
+      "solution": {
+        "lines": [
+          "$64 < 75 < 81$.",
+          "Donc $8 < \\sqrt{75} < 9$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "L’autre solution est comprise entre deux entiers négatifs qui se suivent. Quel est le plus petit des deux ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-9",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’autre solution est $-\\sqrt{75}$, l’opposé de la première."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Prends les opposés des deux entiers trouvés : attention à l’ordre des nombres négatifs."
+        }
+      ],
+      "feedback": {
+        "correct": "$-\\sqrt{75}$ est entre −9 et −8.",
+        "incorrect": "Sur la droite graduée, les opposés se rangent dans l’ordre inverse."
+      },
+      "solution": {
+        "lines": [
+          "$8 < \\sqrt{75} < 9$.",
+          "Donc $−9 < -\\sqrt{75} < −8$."
+        ],
+        "result": "−9"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

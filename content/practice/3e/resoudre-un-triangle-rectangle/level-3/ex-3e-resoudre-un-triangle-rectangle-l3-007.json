@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l3-007",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le bon outil dans une situation",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir",
+      "problème",
+      "calculatrice"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un piquet vertical de $2$ m tient une toile ; une corde bien tendue relie son sommet à un point du sol horizontal situé à $1{,}5$ m de son pied."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "On cherche la longueur de la corde. Quel outil utilise-t-on ? Écris $1$ pour le cosinus, $2$ pour le sinus, $3$ pour la tangente, $4$ pour le théorème de Pythagore.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre : 1, 2, 3 ou 4",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais la liste de ce qui est connu et de ce qui est cherché : y a-t-il un angle dans cette liste ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Trois longueurs sont en jeu, et aucun angle aigu : un seul outil relie trois longueurs."
+        }
+      ],
+      "feedback": {
+        "correct": "Deux longueurs connues, la troisième cherchée : c’est le théorème de Pythagore.",
+        "incorrect": "Un quotient a besoin d’un angle aigu, connu ou cherché. Ici, il n’y en a aucun en jeu."
+      },
+      "solution": {
+        "lines": [
+          "connues : deux longueurs",
+          "cherchée : la troisième longueur",
+          "outil : le théorème de Pythagore"
+        ],
+        "result": "4 (le théorème de Pythagore)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la longueur de la corde, arrondie au dixième de mètre.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2.5",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’hypoténuse : son carré est la somme des carrés des deux autres côtés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute les carrés des deux côtés de l’angle droit, puis prends la racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "$c^2 = 2^2 + 1{,}5^2 = 6{,}25$, donc $c = \\sqrt{6{,}25} \\approx 2{,}5$ m.",
+        "incorrect": "On ajoute les carrés, pas les longueurs ; et l’on n’oublie pas la racine carrée à la fin."
+      },
+      "solution": {
+        "lines": [
+          "$c^2 = 2^2 + 1{,}5^2 = 6{,}25$",
+          "$c \\approx 2{,}5$ m"
+        ],
+        "result": "2{,}5 m"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

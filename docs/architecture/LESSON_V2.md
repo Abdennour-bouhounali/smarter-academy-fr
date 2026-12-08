@@ -93,7 +93,8 @@ The server holds no code of a lesson's game. An answer that counts toward a lear
 numbers of the question and what the student wrote) to `POST /lessons/{code}/game-evidence`, and
 `Domain/GameWorld/ClaimVerifier.php` re-computes its verdict from the numbers alone. The kinds of claim (`division`,
 `product`, `phrase`, `sure`, `containers`, `pair`, `divisors`, `stop`, `divisible`, `bracket`, `fullNeeded`, `pgcd`, `ppcm`,
-`coprime`, `commonDivisor`, `fraction`, `factorization`, `prime`, `scale`) are statements about natural numbers — they belong to no lesson. Each states the
+`coprime`, `commonDivisor`, `fraction`, `factorization`, `prime`, `scale`, `poly`) are statements about natural numbers (`poly`:
+about integer polynomials) — they belong to no lesson. Each states the
 WHOLE answer (e.g. `bracket`: b × lo ≤ a < b × hi with hi = lo + 1; `fullNeeded`: full = ⌊a ÷ b⌋ and need = ⌈a ÷ b⌉;
 `pgcd`: g = PGCD(a ; b), a and b not both 0; `ppcm` (2026-11-26): `{ a, b, more?: [c, …], m }` — m = the smallest common
 multiple of a, b and the 0 to 4 numbers of `more`, every number ≥ 1, 1 ≤ m ≤ 10^6 (a multiple past 10^6 is never claimed
@@ -114,7 +115,16 @@ from[i] × p = to[i] × q for EVERY pair; with `says` (`'enlargement'` | `'reduc
 ratio or a fourth proportional is the `fraction` kind, not a new one. A `scale` claim carries no `a` / `b`:
 `GameEvidenceController` requires `claim.a` unless the kind is `scale`, does not require `claim.b` for it, and requires
 `claim.from` and `claim.to` (arrays, at most 6); its item (`ClaimVerifier::itemId`) is its first pair of partner
-lengths. No French lesson sends a `scale` claim yet. `phrase` (`{a, b, first, phrase}`) names its four sentences by French-neutral ids since 2026-11-23:
+lengths. No French lesson sends a `scale` claim yet. `poly` (2026-12-01, for the 3e unit « Développer et factoriser »):
+`{ terms: [{ k, f: [[a, b], …] }, …], out: [c2, c1, c0] }` — Σ k · Π (a·x + b) over the 1 to 6 terms (each of 0 to 2
+factors; `f: []` is the constant k, a factor `[0, b]` the constant b) EQUALS c2·x² + c1·x + c0 coefficient by
+coefficient; every number an INTEGER (negatives allowed), |k|, |a|, |b| ≤ 1000, |c| ≤ 10^9 (a term's coefficient stays
+≤ 2 × 10^9: exact on both sides); a missing field, a string, a float, a third factor, a factor that is not a pair, an
+`out` of other than three numbers is false. A development: the terms are the question's expression, `out` the student's
+expanded form (−(3x − 5) = −3x + 5: `[{k: -1, f: [[3, -5]]}]`, `[0, -3, 5]`); a factorization: the terms are what he
+typed, `out` the given expanded form ((x − 8)(x + 8) for x² − 64). It carries no `a` / `b` either:
+`GameEvidenceController` requires `claim.terms` (array, at most 6) and `claim.out` (array of 3) for it; its item is a
+hash of its terms (the question, not the answer). `phrase` (`{a, b, first, phrase}`) names its four sentences by French-neutral ids since 2026-11-23:
 `diviseur` (« est un diviseur de ») and `divise` (« divise ») put the divisor first, `multiple` (« est un multiple de »)
 and `divisible` (« est divisible par ») the multiple; an old Arabic id is false on both sides.
 
@@ -197,6 +207,14 @@ see a finished v2 lesson as done.
   index.jsx            renders `lessons/common/components/LessonIndex.jsx`
 ```
 
+**A lesson on a FLAT world** (`slab-yard`, « Le chantier des dalles », GAME_WORLD.md §2ter-4, 2026-12-01): the same
+`lesson.config.js`, `lesson.pack.js` (`world: { id: 'slab-yard', content }`, no `knowledge`), `routes.jsx`, `index.jsx`;
+its `world/` holds `yard.js` (the steps and their rounds — a key step names its key `{ id, name, rule }` and the
+`module` it marks), `evidence.js` (`const POINTS = { <key id>: 'P<n>' }` and the claim of each written answer) and
+`index.js` (`export const lesson = slabLesson({ yard, evidence, text })`), all importing from
+`gameworld/slabYard/index.js` only. Its home has no « Espace d'entraînement » and no « Fiche de connaissances »
+(`gameworld/worldKinds.js`); the yard's « La fiche » step is its `formalization` module. First one: `oppose-d-une-expression`.
+
 **ONE knowledge source**: what the lesson knows is the file its pack names (`knowledge`, written in
 `world/knowledge.js`), shown by the world's knowledge map, the board's knowledge card and the exam coach.
 `validate:lessons` asks that this file export `KNOWLEDGE_GRAPH`.
@@ -241,7 +259,13 @@ more.
 - **A unit's LAST lesson** (kind `synthesis`, « Vers le brevet ») is NOT a world: its `index.jsx` renders
   `features/versLeBrevet/VersLeBrevet` with the unit's own content (`brevet.js` in its folder) — a rapid revision of the
   unit, in two presentations. It is a revision, **never evidence**: `validate-lessons` asks it for one `practice_lab`
-  module and does NOT ask that its learning point be assessed. Built for « Multiples et diviseurs » only.
+  module and does NOT ask that its learning point be assessed. The feature names NO unit (2026-12-01): what a unit draws
+  comes with its `brevet.js` — each lesson's manipulation (`lessons[].Manip`, props `{ tell, win, theme, sound }`; with
+  `oneAtATime: true`, « En une page » mounts it only behind its « Jouer », one at a time), each solved exercise's picture
+  (`solved[].picture.draw`, props: its data and `shown`), where the map puts tiles and lines (`map`); a solved line may
+  offer `options` (the student chooses the next line). Built for « Multiples et diviseurs » (its manipulations and pictures
+  in its folder, `manips.jsx`) and « Développer et factoriser » (the slab yard's gestures through `SlabRound`, a control
+  table as picture, its numbers checked by code in `brevet.test.js` / `algebra.js`).
 
 ## 3. Is a lesson done? — the status script and the definition of done
 
@@ -255,6 +279,8 @@ npm run status:lesson-v2 -- --lesson <id>     # one lesson, part by part; exit 1
 `sitting.js` (the bank, as it is) and `text.js`; its situations are data files of `missions/`, each with its test. No
 forge, no trainer, no knowledge map, no instrument: the status script prints those parts ➖. Its Algerian model was
 built on the BEM's integration situation; what the French one rests on (the brevet) is not decided (plan §5, 2G).
+
+**Absolute rule of the owner (2026-11-29, given on the Algerian « أدمج تعلّماتي », and it holds for any integration situation built here):** every exercise is BUILT — the things its statement names (the sun, the shadow, the tower, the child with a stick…) are objects of the scene that the student manipulates to solve it; a statement on paper with a figure beside it is not a mission. **The statement stays complete, exactly as an exam gives it (owner, 2026-11-29: « the student sees the exercise exactly like the exam, with all the numbers, and support that with the world of the exercise »)**: every number of the exercise is written in its statement, readable at any moment; the world builds those same things WITH those same numbers and supports the solving — he acts to see and understand, never to fetch a datum the statement withholds.
 
 **The teacher of a v2 lesson that has no board yet** (`features/classSession/boardLessons.js`): his page is his card
 alone; `hasTeacherBank` gives him the teacher's own bank; `toolHasContent` keeps in the common header only the tools
@@ -270,7 +296,7 @@ that have content for the lesson; the memo door comes back with the board.
 | S3 knowledge, S6 exam coach | `pack.knowledge`, `pack.coach` |
 | S4 the practice bank is the exam sheet | the lesson is in `content/practice/exam-style.json` (the script still labels it « BEM ») |
 | S4bis the bank is served AS IT IS | the lesson's `world/sitting.js` is ONE call to `createBankSittings({ lesson })` (`kit/bankSitting.js`), and no `createSittings` |
-| S8 the lesson's lab | an instrument tagged with the lesson in `lessonlab/registry.js` |
+| S8 the lesson's lab | an atelier tagged `lesson: '<id>'` in `lessonlab/workbench/tools.js` (LESSON_LAB.md §0), for every lesson |
 | S1 the launch kit | every CORE tool of the learning net for the lesson has a family in `launchkit/families.js` |
 | T1–T3 the board | `pack.board`, `board/script.js`, `board/memo.js`; a board test that computes every number (`board/board.test.js`) |
 | T2 the class test | `content/class-tests/<grade>/<id>.json` |
@@ -279,6 +305,15 @@ that have content for the lesson; the memo door comes back with the board.
 | the revision page (owner, 2026-11-26) | `pack.revision` and `revision.js`, checked by `features/revision/revision.test.js` (`REVISION_PAGE.md` §2) |
 | published | status `available` in the catalogue |
 | no module page | no `modules/`, a `lesson.pack.js` exporting `LESSON_PACK` (`isV2Lesson`, §2), no mission player in `lesson.config.js` |
+
+**A lesson on a FLAT world** (`gameworld/worldKinds.js › isFlatWorld`: built by `lesson:build` or by hand on its model) is
+judged on what that model has (2026-12-03): F1 `world/` holds `index`, `yard`, `evidence`, `knowledge`; F2 every
+HAND-WRITTEN file of `world/` is imported directly by a test of the lesson's or its unit's folder (a file with the
+compiler's « GENERATED » header is covered by `scripts/lesson-build.test.mjs`); F3 every learning point is in
+`world/evidence.js › POINTS` or `ANSWER_POINTS`; S4bis `createBankSittings` in `world/practice.js` with `pack.training`;
+S5 « Espace d'entraînement »: `pack.training`, a ladder and a journey in `world/practice.js`; the walk is its world's,
+`e2e/<world id>.mjs --lesson=<id>`, counted only with the lesson's descriptor (the file that walk imports) or when the
+walk names it. « Every rule is forged » prints ➖ (no forge in a flat world); the nine-file list does not apply.
 
 **A lesson is done when**:
 
@@ -293,3 +328,70 @@ that have content for the lesson; the memo door comes back with the board.
 NOT in the script yet: a weight budget per lesson; the content checks of `check:lessons` do not read a lesson's
 `world/` and `board/` folders. The content rules a French lesson must respect: `FRENCH_LANGUAGE_CONTRACT.md` §9 and plan
 §7 — not yet applied in the code.
+
+## The lesson compiler — `npm run lesson:build` (2026-12-01)
+
+Owner: « create the code that will generate the most possible of it so we could consume the tokens in something else ».
+A lesson's rules are written ONCE, in two plain files of its folder, and a program writes the rest — no model.
+
+| Blueprint (hand or model) | Compiled into (never edited by hand: header « GENERATED ») |
+|---|---|
+| `lesson.blueprint.mjs` — the notion, the recall, 1 to 4 keys (card, memo sheet, frequent mistake, example, quiz), the takeaway, and an optional `revision` part (solved examples, exercises, the « Au brevet » note) | `world/knowledge.js` (the map laid out by rule: a spine of keys, the mistake on the left and the example on the right of each), `world/knowledge.test.js`, `revision.js` (the seven steps of REVISION_PAGE.md §2; the right answer of each quiz question moved; a false equality never written with « = »), and the `coach` line of the pack (printed) |
+| `bank.blueprint.mjs` — exercise FAMILIES by level: `{ title, point, cases: [numbers…], build(case) }`; every answer is computed from the case | the 50 sheets of `content/practice/<grade>/<code>/level-1…5/` (families dealt in turn, 10 a level) |
+
+- `npm run lesson:build -- <code> [--only knowledge,revision,bank] [--check] [--force]`. `--check` writes nothing and
+  exits 1 when a blueprint is incomplete or a generated file is stale. A file WITHOUT the header was written by hand
+  and is left alone unless `--force`.
+- The shape of a blueprint is the head of `scripts/lib/lessonBuild.mjs`; its test is `scripts/lesson-build.test.mjs`.
+  A blueprint is refused with the list of what is missing (a field, a fifth key, a card title over 34 characters,
+  fewer than three examples / six exercises / six quiz questions).
+- After a bank: add the code to `content/practice/active.json` and `exam-style.json`, then
+  `npm run validate:exercises` (it rebuilds the index) and `-- --strict`.
+- **Every list of choices is DEALT ANEW ON THE SCREEN** (owner, 2026-12-02: « the correct answer … is always the second
+  choice, if the student detects this he will always choose it »). The lesson's data keeps its own order (the right
+  option's index is what tests and walks name); the RENDERER shuffles: the warm-up's pallets and the report's questions
+  (`slabYard/engine`), the bet's tiles (`core.js`, since that day), « Teste ta mémoire » (`kit/KnowledgePage.jsx`), the
+  revision page's quiz (`features/revision/RevisionQuiz.jsx`), the solved lines and the quiz of « Vers le brevet »
+  (`features/versLeBrevet/After.jsx`). A new component that shows choices shuffles them too.
+- **A board mounted alone (the lab, « Vers le brevet », the revision lesson, a round over the island) reads its formula
+  FIRST**: the line that translates the situation is at the top, centred — never at the bottom left (owner, 2026-12-02;
+  `slabYard.css › .sy-root--round`, `features/versLeBrevet/slabManip.css`).
+- **Then PUBLISH, always** (owner, 2026-12-02: « the lessons are still Bientôt, always publish the lessons always »).
+  « Bientôt » is the DATABASE's word (`coming_soon` / `draft`), not the catalogue's: after a backup of the local base,
+  `node packages/core/curriculum/exportCurriculum.mjs`, `node packages/core/curriculum/exportContentRegistry.mjs`, then
+  in `apps/api` `php8.4 artisan smarter:import-curriculum`, `smarter:import-content-registry`,
+  `smarter:publish-available-content`; `smarter:lesson-inventory` must read `available | published`. A retired old
+  lesson's row is archived, never deleted (LEGACY_LESSONS.md §5).
+- **Compiled today**: `difference-de-deux-carres` and `prouver-avec-le-calcul-litteral` — their knowledge sheets and
+  their 50 sheets each (strict validation green). Their `revision.js`, and every file of the other lessons, are still
+  the hand-written ones.
+- **The glue of a FLAT lesson is compiled too** (2026-12-01, `scripts/lib/lessonGlue.mjs`, target `glue`): a blueprint's
+  `flat` part (world, emoji, minutes, description, one module text per key, the practice ladder's levels and names)
+  gives `index.jsx`, `routes.jsx`, `lesson.pack.js`, `lesson.config.js`, `world/index.js`, `world/evidence.js` and
+  `world/practice.js`. One key proves ONE learning point. Written by hand beside them: `world/yard.js` (the game),
+  `world/waves.js` (the runs' questions), the walk's descriptor. The pack names `board: { script, memo }` when the
+  lesson's `board/script.js` AND `board/memo.js` exist (2026-12-03), else no `board`. On the world `tunable-world`
+  (« Le monde réglable », 2026-12-03) the lesson also writes `world/places.js` by hand (its road, `ROAD`, which
+  `world/index.js` imports) and may keep its previous world at `?monde=<word>` (`flat.keep: { galerie:
+  'number-gallery' }`, GAME_WORLD.md « Le monde réglable »). THE DESIGN OF SUCH A LESSON STARTS WITH AN INVENTORY (owner,
+  2026-12-03): every definition, word and notation the lesson must teach is listed, each is given the place where the
+  student LIVES it, and that place's `lesson` window states it afterwards — never before; the road opens with the
+  prerequisite test as a ride (`warmup`), each skill linked to the lesson that teaches it; after a changed pack,
+  `npm run generate:lesson-index` (the compiler says so). Re-running it on an unchanged lesson rewrites nothing. Compiled whole today: the four lessons of 3e unit 4
+  (`calculer-avec-des-fractions`, `mettre-un-probleme-en-equation`, `equation-produit-nul`, `equation-x-carre-egal-a`
+  — knowledge sheets, revision page, 50 sheets each, glue). The compiler now typesets « 4 € » and the answer format, and
+  passes `policy` (`evaluationPolicy`, e.g. `requiredForm: 'irreducible'`).
+- **The compiler writes the French typography itself** (2026-12-03): every TEXT it puts in `world/knowledge.js`,
+  `world/practice.js` and `world/index.js` goes through `lessonBuild.mjs › jsFr` (U+00A0 before « : », U+202F before
+  « ; ? ! », outside `$…$`; a memo's bare formulas `rule`, `example`, `chip` are left as they are). A generated file is
+  NEVER corrected by hand: correct the blueprint (or the compiler) and rebuild — a hand fix is undone by the next build.
+  `lesson.config.js` keeps the catalogue's words as they are. A key's `kind` must be one the knowledge map knows
+  (`kit/text.js › know.kinds`), else the blueprint is refused. The files the compiler does not list (`world/yard.js`,
+  `world/waves.js`, `world/places.js`, `world/*.test.js` other than `knowledge.test.js`, `board/`) are never read or written by it.
+- **What a bank blueprint cannot say yet**: a `choice` question (`bankFiles` passes `choices` as plain text, the
+  contract wants `{ id, content, isCorrect }`); a typed answer of degree 2 or in a letter other than $x$ (asked through
+  its numbers); a sheet title is not typeset (no « ? » or « : » in a family title).
+- **NOT generated** (a design, not a pattern): the lesson's game (`world/yard.js`), its evidence, its config and
+  `world/practice.js` (the training space). `lesson:new` still writes the glue of a 3D-world lesson only.
+- `check:unreached` does not count a `*.blueprint.mjs` as dead code. The name is not `*.spec.mjs`: vitest reads those
+  as tests.

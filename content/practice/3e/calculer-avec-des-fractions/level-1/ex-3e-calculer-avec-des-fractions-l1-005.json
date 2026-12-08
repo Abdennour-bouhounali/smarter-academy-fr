@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l1-005",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fraction d’une quantité",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fraction",
+      "quantité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Prendre une fraction d’une quantité, c’est multiplier cette quantité par la fraction."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule les $\\dfrac{5}{6}$ de 42 €.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Les … DE » : on multiplie la fraction par la quantité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Partage 42 en 6 parts égales, puis prends-en 5."
+        }
+      ],
+      "feedback": {
+        "correct": "$42 \\div 6 = 7$, puis $5 \\times 7 = 35$ €.",
+        "incorrect": "Divise par le dénominateur, puis multiplie par le numérateur."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{5}{6} \\times 42 = 5 \\times 7 = 35$."
+        ],
+        "result": "35"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule les $\\dfrac{3}{7}$ de 63 km.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "27",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Les … DE » : on multiplie la fraction par la quantité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Partage 63 en 7 parts égales, puis prends-en 3."
+        }
+      ],
+      "feedback": {
+        "correct": "$63 \\div 7 = 9$, puis $3 \\times 9 = 27$ km.",
+        "incorrect": "Divise par le dénominateur, puis multiplie par le numérateur."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{3}{7} \\times 63 = 3 \\times 9 = 27$."
+        ],
+        "result": "27"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

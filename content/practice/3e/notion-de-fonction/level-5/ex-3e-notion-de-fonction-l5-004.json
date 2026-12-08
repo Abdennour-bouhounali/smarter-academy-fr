@@ -1,0 +1,199 @@
+{
+  "id": "ex-3e-notion-de-fonction-l5-004",
+  "lessonCode": "notion-de-fonction",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux programmes de calcul",
+    "estimatedMinutes": 8,
+    "tags": [
+      "programme de calcul",
+      "fonction",
+      "image",
+      "antécédent",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Programme A : choisir un nombre ; multiplier par $4$ ; puis soustraire $2$. Programme B : choisir un nombre ; ajouter $2$ ; puis multiplier par $3$. On note $f$ la fonction qui, au nombre choisi $x$, associe le résultat du programme A."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat donne le programme A avec $5$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes du programme A dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : multiplier par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme A donne $18$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 4 = 20$",
+          "$20 - 2 = 18$"
+        ],
+        "result": "18"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel résultat donne le programme B avec $0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais les étapes du programme B dans l’ordre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Commence par : ajouter $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le programme B donne $6$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$0 + 2 = 2$",
+          "$2 \\times 3 = 6$"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Écris $f(x)$ en fonction de $x$.",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "4x-2",
+      "answerFormat": "Une expression de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Fais tourner le programme A sur la lettre $x$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La première étape donne $4x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(x) = 4x − 2$.",
+        "incorrect": "Suis les étapes du programme A dans l’ordre, avec la lettre $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x \\times 4 = 4x$",
+          "$f(x) = 4x − 2$"
+        ],
+        "result": "4x − 2"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Le résultat de la question 1 est l’image d’un nombre par $f$. Quel est ce nombre, un antécédent de $18$ par $f$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_notion-de-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un antécédent est le nombre qui entre dans le programme."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis la question 1 : quel nombre avais-tu choisi ?"
+        }
+      ],
+      "feedback": {
+        "correct": "$f(5) = 18$ : $5$ est un antécédent de $18$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$f(5) = 18$",
+          "$5$ est un antécédent de $18$ par $f$."
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-mettre-un-probleme-en-equation-l4-008",
+  "lessonCode": "mettre-un-probleme-en-equation",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Un rectangle et son périmètre",
+    "estimatedMinutes": 8,
+    "tags": [
+      "problème",
+      "périmètre",
+      "mise en équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_mettre-un-probleme-en-equation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un terrain rectangulaire a une longueur qui dépasse sa largeur de 12 m. Son périmètre est 52 m. On appelle $x$ sa largeur, en mètres."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris le périmètre du terrain avec $x$, sous forme réduite.",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "affine",
+      "expectedAnswer": "4x+24",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La longueur s’écrit $x + 12$ ; le périmètre compte deux largeurs et deux longueurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Réduis $2x + 2(x + 12)$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le périmètre vaut $4x + 24$.",
+        "incorrect": "Deux largeurs et deux longueurs : développe, puis regroupe les $x$."
+      },
+      "solution": {
+        "lines": [
+          "$2x + 2(x + 12) = 2x + 2x + 24 = 4x + 24$."
+        ],
+        "result": "4x + 24"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la largeur du terrain, en mètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le périmètre vaut 52 : c’est l’équation."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $4x + 24 = 52$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 7$ : la largeur mesure 7 m.",
+        "incorrect": "Retire 24 aux deux membres, puis divise par 4."
+      },
+      "solution": {
+        "lines": [
+          "$4x + 24 = 52$.",
+          "$4x = 28$.",
+          "$x = 7$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’aire du terrain, en mètres carrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_mettre-un-probleme-en-equation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "133",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’aire est le produit de la largeur par la longueur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La longueur mesure $7 + 12$ mètres."
+        }
+      ],
+      "feedback": {
+        "correct": "Le terrain mesure 7 m sur 19 m : son aire est 133 m².",
+        "incorrect": "Calcule d’abord la longueur, puis multiplie par la largeur."
+      },
+      "solution": {
+        "lines": [
+          "Longueur : $7 + 12 = 19$ m.",
+          "Aire : $7 \\times 19 = 133$ m²."
+        ],
+        "result": "133"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

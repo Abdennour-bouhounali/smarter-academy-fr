@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l4-005",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un calcul en deux temps",
+    "estimatedMinutes": 6,
+    "tags": [
+      "produit",
+      "quotient",
+      "une seule puissance"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On considère $B = \\dfrac{10^{2} \\times 10^{-7}}{10^{-2}}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le numérateur s’écrit $10^{k}$. Que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Au numérateur : 2 facteurs en haut, 7 en bas."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Simplifie par paires et compte ce qui reste."
+        }
+      ],
+      "feedback": {
+        "correct": "Le numérateur vaut $10^{-5}$.",
+        "incorrect": "Déplie les deux puissances en facteurs avant de compter."
+      },
+      "solution": {
+        "lines": [
+          "$10^{2} \\times 10^{-7} = 10^{-5}$."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Diviser par $10^{-2}$, c’est multiplier par $10^{2}$. Écris $B$ sous la forme $10^{k}$ : que vaut $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Multiplier par $10^{2}$ ajoute 2 facteurs en haut."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pars de l’exposant $-5$ et monte de 2 crans."
+        }
+      ],
+      "feedback": {
+        "correct": "$B = 10^{-3}$.",
+        "incorrect": "Diviser par un inverse, c’est multiplier : l’exposant monte."
+      },
+      "solution": {
+        "lines": [
+          "$B = 10^{-5} \\times 10^{2}$.",
+          "$B = 10^{-3}$."
+        ],
+        "result": "−3"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

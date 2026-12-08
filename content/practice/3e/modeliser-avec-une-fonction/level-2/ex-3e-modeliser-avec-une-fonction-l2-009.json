@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l2-009",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer avec la formule",
+    "estimatedMinutes": 3,
+    "tags": [
+      "fonction",
+      "affine",
+      "image"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction $v$ donne le volume, en litres, d’un bassin au bout de $x$ minutes : $v(x) = 12x + 60$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $v(5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "120",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $5$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord, puis l’addition."
+        }
+      ],
+      "feedback": {
+        "correct": "$v(5) = 12 \\times 5 + 60 = 120$.",
+        "incorrect": "Dans $12x + 60$, seul $x$ est multiplié par $12$."
+      },
+      "solution": {
+        "lines": [
+          "$v(5) = 12 \\times 5 + 60$",
+          "$v(5) = 120$"
+        ],
+        "result": "120"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $v(20)$.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "300",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On remplace $x$ par $20$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La multiplication d’abord, puis l’addition."
+        }
+      ],
+      "feedback": {
+        "correct": "$v(20) = 12 \\times 20 + 60 = 300$.",
+        "incorrect": "Dans $12x + 60$, seul $x$ est multiplié par $12$."
+      },
+      "solution": {
+        "lines": [
+          "$v(20) = 12 \\times 20 + 60$",
+          "$v(20) = 300$"
+        ],
+        "result": "300"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/favicon.ico">
+  <title>404</title>
+  <style>
+    @font-face {
+      font-family: LatoWeb;
+      src: url("/assets/fonts/Lato-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    * {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box
+    }
+
+    body {
+      padding: 0;
+      margin: 0
+    }
+
+    #notfound {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex: 1;
+      justify-content: center;
+      background: #EDFBFF;
+    }
+
+    .notfound .notfound-404 h1>span {
+      color: #00B3DF
+    }
+
+    .notfound h2 {
+      font-family: LatoWeb, sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin-top: 0;
+      margin-bottom: 25px
+    }
+
+    .notfound {
+      font-family: LatoWeb, sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 24px;
+      text-align: center;
+      color: #55779e;
+      display: flex;
+      flex-direction: column;
+      margin: 124px 16px 25px;
+      max-width: 660px;
+      @media (max-width: 600px) /* BREAKPOINT_SM */ {
+        margin-top: 30px;
+      }
+    }
+    
+    .img-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 25px;
+      height: 250px;
+      @media (max-width: 600px) /* BREAKPOINT_XS */ {
+        height: 150px;
+      }
+    }
+    
+    .img-base {
+      z-index: 1;
+      width: 360px;
+      position: absolute;
+      @media (max-width: 600px) /* BREAKPOINT_XS */ {
+        width: 240px;
+      }
+    }
+    .img-glass {
+      z-index: 2;
+      width: 235px;
+      left: 50px;
+      bottom: 22px;
+      position: relative;
+      animation: movingGlass 5s infinite;
+      @media (max-width: 600px) /* BREAKPOINT_XS */ {
+        width: 124px;
+        left: 32px;
+        bottom: 14px;
+      }
+    }
+    
+    @keyframes movingGlass {
+        0% {
+            transform: translate(0);
+        }
+        33% {
+            transform: translate(-20px, 20px);
+        }
+        66% {
+            transform: translate(20px, 40px);
+        }
+        100% {
+            transform: translate(0);
+    }
+    }
+
+    h1 {
+      color: #002E4D;
+      font-weight: 800;
+      line-height: 38px;
+      font-size: 30px;
+    }
+
+    h3 {
+      font-weight: 400;
+    }
+
+    .notfound a {
+      text-decoration: underline;
+      color: #55779e;
+    }
+
+    @media only screen and (max-width:767px) {
+      .notfound h2 {
+        font-size: 18px
+      }
+    }
+
+    @media only screen and (max-width:480px) {
+      .notfound .notfound-404 h1 {
+        font-size: 141px
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="notfound">
+  <div class="notfound">
+    <div class="img-container">
+      <img src="/assets/img/404/404-loupe-glass.webp" class="img-glass" alt="" />
+      <img src="/assets/img/404/404-loupe-base.webp" class="img-base" alt="" />
+    </div>
+    <h1>Il y a un problème avec cette page</h1>
+    <h3> Nous faisons notre maximum pour le régler. Si votre besoin est urgent, contactez notre <a href="mailto:support@lelivrescolaire.fr">équipe support</a> ou consultez notre <a href="https://helpdesk.lelivrescolaire.fr/fr/#">FAQ.</a>
+    </h3>
+    <a href="/"><h3>Revenir à l’accueil</h3></a>
+  </div>
+</div>
+</body>
+</html>

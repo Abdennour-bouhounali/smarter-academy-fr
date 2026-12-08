@@ -368,6 +368,13 @@ trusts the configured key:
    constructed-answer question **fails the test until it gets an oracle entry**.
    Oracle entries live in `scripts/practice-oracle/<lesson>.mjs` (the per-lesson files were deleted with the DZ
    banks; `engine.mjs` and `helpers.mjs`, the independent calculator, remain).
+   **A COMPILED bank** (`npm run lesson:build`) gets its oracle from `helpers.mjs` `oracleOf(lesson, families)`: ONE
+   function per family — the sheet's title; a key ending with « … » serves every title that begins like it — which
+   receives the sheet's text, its questions and the numbers read in them (never the key, the solution or the
+   blueprint) and returns one answer per question (it throws when the count differs). The answers are recomputed with
+   the helpers' exact rationals and polynomials (`q`, `polyOf`, `calc`, `fracs`, `stats`…): a product is expanded term
+   by term, a root is found by squaring whole numbers, an equation's solutions by trying candidates. Since 2026-12-05
+   the 23 compiled 3e banks each have their module; a new lesson writes its own with its bank.
 3. **Lesson keys** — `validate-lessons.mjs --strict` checks that every assessed option object in a lesson has an
    explicit `correct` index inside its option range (no silent default to 0).
 

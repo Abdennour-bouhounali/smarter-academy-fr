@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l2-008",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des jetons numérotés",
+    "estimatedMinutes": 4,
+    "tags": [
+      "probabilité",
+      "événement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un sac contient $20$ jetons numérotés de $1$ à $20$, indiscernables au toucher. On tire un jeton au hasard."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien d’issues réalisent l’événement « tirer un multiple de $5$ » ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues favorables sont celles qui réalisent l’événement."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Liste les nombres de $1$ à $20$ qui conviennent."
+        }
+      ],
+      "feedback": {
+        "correct": "Les issues favorables : $5$, $10$, $15$, $20$.",
+        "incorrect": "Passe en revue tous les nombres du sac."
+      },
+      "solution": {
+        "lines": [
+          "$5$, $10$, $15$, $20$",
+          "$4$ issues favorables"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de tirer un multiple de $5$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/5",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{4}{20} = \\dfrac{1}{5}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues favorables : $4$ ; issues possibles : $20$",
+          "$p = \\dfrac{4}{20} = \\dfrac{1}{5}$"
+        ],
+        "result": "1/5"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

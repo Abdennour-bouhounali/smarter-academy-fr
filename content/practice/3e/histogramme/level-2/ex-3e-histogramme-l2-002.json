@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-histogramme-l2-002",
+  "lessonCode": "histogramme",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Ranger des valeurs en classes",
+    "estimatedMinutes": 4,
+    "tags": [
+      "classe",
+      "effectif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_histogramme_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les durées, en s, de huit tours de piste : $12$ ; $17$ ; $15$ ; $21$ ; $11$ ; $19$ ; $24$ ; $16$. On les regroupe en classes d’amplitude $5$ à partir de $10$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’effectif de la classe $[10\\,;15[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une valeur est dans cette classe si elle est au moins égale à $10$ et plus petite que $15$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours la liste et coche les valeurs de la classe."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs de la classe : $12$ ; $11$. Son effectif est $2$.",
+        "incorrect": "Attention aux bornes : $10$ est dans la classe, $15$ n’y est pas."
+      },
+      "solution": {
+        "lines": [
+          "valeurs : $12$ ; $11$",
+          "effectif : $2$"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’effectif de la classe $[15\\,;20[$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_histogramme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une valeur est dans cette classe si elle est au moins égale à $15$ et plus petite que $20$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Parcours la liste et coche les valeurs de la classe."
+        }
+      ],
+      "feedback": {
+        "correct": "Les valeurs de la classe : $17$ ; $15$ ; $19$ ; $16$. Son effectif est $4$.",
+        "incorrect": "Attention aux bornes : $15$ est dans la classe, $20$ n’y est pas."
+      },
+      "solution": {
+        "lines": [
+          "valeurs : $17$ ; $15$ ; $19$ ; $16$",
+          "effectif : $4$"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

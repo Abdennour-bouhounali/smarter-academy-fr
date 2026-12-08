@@ -1,0 +1,112 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l3-005",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le même prix",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fonction",
+      "comparer",
+      "équation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une salle de jeux propose deux formules. Sans carte : $8$ € à chaque fois. Avec la carte à $45$ € : $3$ € à chaque fois. Pour $x$ parties, on paie $f(x) = 8x$ sans carte et $g(x) = 3x + 45$ avec la carte."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour combien de parties les deux formules coûtent-elles le même prix ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux prix sont égaux quand $8x = 3x + 45$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $3x$ aux deux membres, puis divise."
+        }
+      ],
+      "feedback": {
+        "correct": "$5x = 45$, donc $x = 9$.",
+        "incorrect": "Teste ta valeur dans les deux formules : les deux prix doivent être égaux."
+      },
+      "solution": {
+        "lines": [
+          "$8x = 3x + 45$",
+          "$5x = 45$",
+          "$x = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est alors ce prix, en euros ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "72",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On calcule l’image de la valeur trouvée par l’une des deux fonctions."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $f(9)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$f(9) = 8 \\times 9 = 72$ et $g(9) = 3 \\times 9 + 45 = 72$.",
+        "incorrect": "Les deux formules doivent donner le même résultat."
+      },
+      "solution": {
+        "lines": [
+          "$f(9) = 72$",
+          "$g(9) = 72$"
+        ],
+        "result": "72"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

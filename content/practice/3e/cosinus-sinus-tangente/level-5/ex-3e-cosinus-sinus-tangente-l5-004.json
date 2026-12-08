@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l5-004",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "La largeur de la rivière",
+    "estimatedMinutes": 7,
+    "tags": [
+      "tangente",
+      "cosinus",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Pour mesurer la largeur d’une rivière sans la traverser, Inès se place au point $B$, juste en face d’un rocher qui se trouve au point $A$ sur l’autre rive : la droite $(AB)$ est perpendiculaire à la rive. Elle marche ensuite $35$ m le long de la rive jusqu’au point $C$, d’où elle mesure l’angle $\\widehat{BCA} = 61^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la largeur $AB$ de la rivière, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "63.1",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $61^\\circ$, $[BC]$ est le côté adjacent et $[AB]$ est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan 61^\\circ = \\dfrac{AB}{35}$, donc $AB = 35 \\times \\tan 61^\\circ \\approx 63{,}1$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan 61^\\circ = \\dfrac{AB}{35}$",
+          "$AB = 35 \\times \\tan 61^\\circ \\approx 63{,}1$ m"
+        ],
+        "result": "63{,}1 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule la distance $AC$, en mètres. Arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "72.2",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $61^\\circ$, $[BC]$ est le côté adjacent et $[AC]$ est l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés : la longueur cherchée est en bas du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 61^\\circ = \\dfrac{35}{AC}$, donc $AC = 35 \\div \\cos 61^\\circ \\approx 72{,}2$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 61^\\circ = \\dfrac{35}{AC}$",
+          "$AC = 35 \\div \\cos 61^\\circ \\approx 72{,}2$ m"
+        ],
+        "result": "72{,}2 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

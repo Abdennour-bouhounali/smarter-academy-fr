@@ -1,0 +1,159 @@
+{
+  "id": "ex-3e-lire-une-fonction-l4-008",
+  "lessonCode": "lire-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire et interpréter dans la situation",
+    "estimatedMinutes": 6,
+    "tags": [
+      "fonction",
+      "lecture",
+      "interprétation",
+      "unités"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_lire-une-fonction_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le tableau donne le rythme cardiaque $r(x)$, en battements par minute, de Camille, $x$ minutes après le début de sa course. $\\begin{array}{|c|c|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3 & 4 & 5 \\\\ \\hline r(x) & 70 & 110 & 140 & 150 & 150 & 150 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rythme cardiaque de Camille au bout de $1$ min ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "110",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’image de $1$ par $r$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $1$ dans la ligne des $x$, puis lis en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$r(1) = 110$ : $110$ battements par minute.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$r(1) = 110$.",
+          "Réponse : $110$ battements par minute."
+        ],
+        "result": "110"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Au bout de combien de minutes son cœur bat-il $140$ fois par minute ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        },
+        {
+          "code": "3e_lire-une-fonction_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche un antécédent de $140$ par $r$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $140$ dans la seconde ligne, puis lis au-dessus."
+        }
+      ],
+      "feedback": {
+        "correct": "$r(2) = 140$ : $2$ min.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "$r(2) = 140$.",
+          "Réponse : $2$ min."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "De combien de battements par minute son rythme augmente-t-il pendant la première minute ?",
+      "learningPoints": [
+        {
+          "code": "3e_lire-une-fonction_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Traduis la question en deux lectures du tableau."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Lis les deux valeurs utiles, puis calcule leur écart."
+        }
+      ],
+      "feedback": {
+        "correct": "$40$ battements par minute.",
+        "incorrect": "Reprends ta lecture ou ton calcul pas à pas."
+      },
+      "solution": {
+        "lines": [
+          "On calcule $r(1) - r(0)$.",
+          "$r(1) - r(0) = 40$ : $40$ battements par minute."
+        ],
+        "result": "40"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

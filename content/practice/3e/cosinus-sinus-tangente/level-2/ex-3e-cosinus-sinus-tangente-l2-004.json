@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l2-004",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux longueurs à partir de l’hypoténuse",
+    "estimatedMinutes": 5,
+    "tags": [
+      "sinus",
+      "cosinus",
+      "longueur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le fil d’un cerf-volant, bien tendu, mesure $30$ m. Avec le sol horizontal, le fil fait un angle de $52^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À quelle hauteur vole le cerf-volant, compté depuis la main qui tient le fil ? Réponds en mètres, arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "23.6",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $52^\\circ$, le fil est l’hypoténuse et la hauteur est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 52^\\circ = \\dfrac{h}{30}$, donc $h = 30 \\times \\sin 52^\\circ \\approx 23{,}6$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 52^\\circ = \\dfrac{h}{30}$",
+          "$h = 30 \\times \\sin 52^\\circ \\approx 23{,}6$ m"
+        ],
+        "result": "23{,}6 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle distance horizontale sépare le cerf-volant de cette main ? Réponds en mètres, arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18.5",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $52^\\circ$, le fil est l’hypoténuse et la longueur au sol est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 52^\\circ = \\dfrac{d}{30}$, donc $d = 30 \\times \\cos 52^\\circ \\approx 18{,}5$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 52^\\circ = \\dfrac{d}{30}$",
+          "$d = 30 \\times \\cos 52^\\circ \\approx 18{,}5$ m"
+        ],
+        "result": "18{,}5 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

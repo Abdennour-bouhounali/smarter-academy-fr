@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-notation-scientifique-en-probleme-l1-005",
+  "lessonCode": "notation-scientifique-en-probleme",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un grand nombre",
+    "estimatedMinutes": 3,
+    "tags": [
+      "notation scientifique",
+      "grand nombre"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notation-scientifique-en-probleme_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On veut écrire $310$ en notation scientifique, sous la forme $a \\times 10^{n}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le nombre $a$ placé devant ?",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3,1",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La virgule se place après le premier chiffre non nul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le premier chiffre est 3."
+        }
+      ],
+      "feedback": {
+        "correct": "Le nombre placé devant est $3{,}1$.",
+        "incorrect": "Un seul chiffre non nul avant la virgule."
+      },
+      "solution": {
+        "lines": [
+          "Le nombre placé devant : $3{,}1$."
+        ],
+        "result": "3{,}1"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’exposant $n$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notation-scientifique-en-probleme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’exposant compte de combien de rangs la virgule a bougé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "De $310$ à $3{,}1$ : compte les rangs."
+        }
+      ],
+      "feedback": {
+        "correct": "L’exposant est $2$.",
+        "incorrect": "Compte les rangs un par un ; un nombre plus petit que 1 a un exposant négatif."
+      },
+      "solution": {
+        "lines": [
+          "$310 = 3{,}1 \\times 10^{2}$."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

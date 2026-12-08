@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-equation-produit-nul-l5-009",
+  "lessonCode": "equation-produit-nul",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Une hauteur qui s’annule",
+    "estimatedMinutes": 10,
+    "tags": [
+      "problème",
+      "équation produit nul",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-produit-nul_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "On lance un javelot vers le haut. Au bout de $t$ secondes, sa hauteur en mètres est $h = 2t(8 − t)$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la hauteur au bout de 3 secondes ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $t$ par 3 dans les deux facteurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2 \\times 3 \\times (8 − 3)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 3 \\times 5 = 30$ mètres.",
+        "incorrect": "Calcule la parenthèse d’abord, puis les deux produits."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 3 \\times (8 − 3) = 6 \\times 5 = 30$."
+        ],
+        "result": "30"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "L’objet est au sol quand $h = 0$. Au bout de combien de secondes retombe-t-il au sol ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un produit vaut 0 exactement quand l’un de ses facteurs vaut 0."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$2t = 0$ ou $8 − t = 0$ : laquelle des deux solutions est le retour au sol ?"
+        }
+      ],
+      "feedback": {
+        "correct": "$t = 0$ est l’instant du lancer ; il retombe à $t = 8$ secondes.",
+        "incorrect": "L’équation a deux solutions : l’une est le départ, l’autre la chute."
+      },
+      "solution": {
+        "lines": [
+          "$2t(8 − t) = 0$.",
+          "$2t = 0$ ou $8 − t = 0$.",
+          "$t = 0$ (le lancer) ou $t = 8$ (le retour au sol)."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "La hauteur est la plus grande à mi-parcours, pour $t = 4$. Quelle est cette hauteur ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-produit-nul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "32",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $t$ par 4."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2 \\times 4 \\times (8 − 4)$."
+        }
+      ],
+      "feedback": {
+        "correct": "La hauteur la plus grande est 32 mètres.",
+        "incorrect": "Calcule la parenthèse d’abord, puis les deux produits."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 4 \\times 4 = 32$."
+        ],
+        "result": "32"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

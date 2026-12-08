@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l1-009",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Nommer les côtés",
+    "estimatedMinutes": 3,
+    "tags": [
+      "triangle rectangle",
+      "vocabulaire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $MNP$ est rectangle en $N$, avec $NP = 12$ cm, $MN = 9$ cm et $MP = 15$ cm. On regarde l’angle $\\widehat{NPM}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la longueur de l’hypoténuse, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Repère d’abord l’angle droit : l’hypoténuse lui fait face."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’angle droit est en $N$ : quel côté ne touche pas ce sommet ?"
+        }
+      ],
+      "feedback": {
+        "correct": "L’hypoténuse est $[MP]$, en face de l’angle droit : $15$ cm.",
+        "incorrect": "L’hypoténuse ne touche pas le sommet de l’angle droit ; c’est le plus long côté."
+      },
+      "solution": {
+        "lines": [
+          "angle droit en $N$",
+          "hypoténuse : $[MP]$, soit $15$ cm"
+        ],
+        "result": "15 cm"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la longueur du côté opposé à l’angle $\\widehat{NPM}$, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le côté opposé à un angle est en face de lui : il ne touche pas son sommet."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le sommet de l’angle est $P$ : cherche le côté de l’angle droit qui ne le touche pas."
+        }
+      ],
+      "feedback": {
+        "correct": "Le côté opposé à l’angle $\\widehat{NPM}$ est $[MN]$ : $9$ cm.",
+        "incorrect": "Adjacent : il touche le sommet de l’angle. Opposé : il est en face."
+      },
+      "solution": {
+        "lines": [
+          "sommet de l’angle : $P$",
+          "côté opposé : $[MN]$, soit $9$ cm"
+        ],
+        "result": "9 cm"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

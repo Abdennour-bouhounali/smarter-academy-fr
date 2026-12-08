@@ -10,6 +10,14 @@
  * stamped with the same time. A copy whose pieces do not all carry that time is incomplete: it is ignored.
  * The newest save wins as a whole (the device's clock): two devices played at the same time do not merge.
  * Never in the teacher's preview, never without a session.
+ *
+ * ONE SAVE SLOT PER WORLD of a lesson (2026-12-03): a lesson that plays a new world and keeps its previous one
+ * (`lesson.keep`, `tunable/Tunable.jsx`) gives the new world a SLOT of its own — `slot` = its world id — so neither
+ * world ever reads or overwrites the other's progress. The lesson's FIRST save (no slot: the key it always had,
+ * `smarter_world_<id>`, and the store's `world:*` entries) is unchanged, byte for byte: it holds the kept world's
+ * progress and what belongs to the lesson (the practice's stars, the tools' parts). A slot is the key
+ * `smarter_world_<id>@<slot>` in the browser and the entries `world@<slot>:*` in the same store (the server merges key by
+ * key: its contract is unchanged).
  */
 import { scopedStorage as storage } from '../../../../utils/storage';
 import { fetchLessonAnswers, putLessonAnswers } from '../../../../services/lessonAnswersService';
@@ -17,21 +25,32 @@ import { fetchLessonAnswers, putLessonAnswers } from '../../../../services/lesso
 const CHUNK = 3600; // characters of base64 per piece: the store refuses a value over 6000
 const PUSH_DELAY = 4000;
 const PULL_TIMEOUT = 2500;
-const saveKey = (lessonId) => `smarter_world_${lessonId}`;
+const saveKey = (lessonId, slot = null) => `smarter_world_${lessonId}${slot ? `@${slot}` : ''}`;
+/** The store's entries of a slot: `world` (the lesson's first save) or `world@<slot>`. */
+const prefixOf = (slot = null) => (slot ? `world@${slot}` : 'world');
 
 // ───────────────────────────── the browser's copy ─────────────────────────────
 
-export function readSave(lessonId) {
+export function readSave(lessonId, slot = null) {
   try {
-    return JSON.parse(storage.getItem(saveKey(lessonId)) || 'null');
+    return JSON.parse(storage.getItem(saveKey(lessonId, slot)) || 'null');
   } catch {
     return null;
   }
 }
+/** The slots worlds play from today (a world id each): read by what spans the lesson's worlds, below. */
+const WORLD_SLOTS = ['tunable-world'];
+/** Has he played this lesson in any of its worlds? */
+export const anySave = (lessonId) =>
+  Boolean(readSave(lessonId)) || WORLD_SLOTS.some((slot) => Boolean(readSave(lessonId, slot)));
+/** Every key he ever held in this lesson, whatever the world he won it in. */
+export const keysEverOf = (lessonId) => [
+  ...new Set([null, ...WORLD_SLOTS].flatMap((slot) => readSave(lessonId, slot)?.keysEver ?? [])),
+];
 /** Writes the save with the time it was made (`at`): what decides which copy is the newest. */
-export function writeSave(lessonId, data, at = Date.now()) {
+export function writeSave(lessonId, data, at = Date.now(), slot = null) {
   try {
-    storage.setItem(saveKey(lessonId), JSON.stringify({ ...data, at }));
+    storage.setItem(saveKey(lessonId, slot), JSON.stringify({ ...data, at }));
   } catch {
     /* storage full or blocked: the game goes on, this save is lost */
   }
@@ -47,23 +66,25 @@ const toBase64 = (text) => {
 };
 const fromBase64 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0)));
 
-/** The save as entries of the answers store: { 'world:n': { v, at }, 'world:0': { v, at }, … }. */
-export function toEntries(save) {
+/** The save as entries of the answers store: { 'world:n': { v, at }, 'world:0': { v, at }, … } (`world@<slot>:…`). */
+export function toEntries(save, slot = null) {
+  const pre = prefixOf(slot);
   const at = Number(save?.at) || Date.now();
   const text = toBase64(JSON.stringify(save));
   const count = Math.max(1, Math.ceil(text.length / CHUNK));
-  const out = { 'world:n': { v: count, at } };
-  for (let i = 0; i < count; i += 1) out[`world:${i}`] = { v: text.slice(i * CHUNK, (i + 1) * CHUNK), at };
+  const out = { [`${pre}:n`]: { v: count, at } };
+  for (let i = 0; i < count; i += 1) out[`${pre}:${i}`] = { v: text.slice(i * CHUNK, (i + 1) * CHUNK), at };
   return out;
 }
-/** The save the store holds, or null when there is none or when its pieces are not of one push. */
-export function fromEntries(answers) {
-  const head = answers?.['world:n'];
+/** The save the store holds (of `slot`), or null when there is none or when its pieces are not of one push. */
+export function fromEntries(answers, slot = null) {
+  const pre = prefixOf(slot);
+  const head = answers?.[`${pre}:n`];
   const count = Number(head?.v);
   if (!head || !Number.isInteger(count) || count < 1) return null;
   let text = '';
   for (let i = 0; i < count; i += 1) {
-    const piece = answers[`world:${i}`];
+    const piece = answers[`${pre}:${i}`];
     if (!piece || piece.at !== head.at || typeof piece.v !== 'string') return null;
     text += piece.v;
   }
@@ -76,6 +97,13 @@ export function fromEntries(answers) {
 }
 /** Is the server's copy the one to play from? Only when it is strictly newer than the browser's. */
 export const serverWins = (local, remote) => Boolean(remote) && Number(remote.at) > (Number(local?.at) || 0);
+/** The slots the store holds for a lesson: null (its first save) and every `world@<slot>` found. */
+export const slotsIn = (answers) => [
+  null,
+  ...Object.keys(answers ?? {})
+    .map((k) => /^world@(.+):n$/.exec(k)?.[1])
+    .filter(Boolean),
+];
 
 // ───────────────────────────── pull and push ─────────────────────────────
 
@@ -90,37 +118,41 @@ export async function pullSave(token, lessonId) {
       fetchLessonAnswers(token, lessonId),
       new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), PULL_TIMEOUT)),
     ]);
-    const remote = fromEntries(answers);
-    if (!serverWins(readSave(lessonId), remote)) return false;
-    writeSave(lessonId, remote, remote.at);
-    return true;
+    // every slot of the lesson, each on its own: the newest copy of EACH wins
+    let replaced = false;
+    for (const slot of slotsIn(answers)) {
+      const remote = fromEntries(answers, slot);
+      if (!serverWins(readSave(lessonId, slot), remote)) continue;
+      writeSave(lessonId, remote, remote.at, slot);
+      replaced = true;
+    }
+    return replaced;
   } catch {
     return false;
   }
 }
 
 const timers = new Map();
-async function pushNow(token, lessonId) {
-  clearTimeout(timers.get(lessonId));
-  timers.delete(lessonId);
-  const save = readSave(lessonId);
+const timerKey = (lessonId, slot) => saveKey(lessonId, slot);
+async function pushNow(token, lessonId, slot = null) {
+  clearTimeout(timers.get(timerKey(lessonId, slot))?.t);
+  timers.delete(timerKey(lessonId, slot));
+  const save = readSave(lessonId, slot);
   if (!token || !save) return;
   try {
-    await putLessonAnswers(token, lessonId, toEntries(save));
+    await putLessonAnswers(token, lessonId, toEntries(save, slot));
   } catch {
     /* offline or refused: the next save tries again */
   }
 }
 /** After a save: one push a few seconds later, however many saves come in between. */
-export function schedulePush(token, lessonId) {
+export function schedulePush(token, lessonId, slot = null) {
   if (!token) return;
-  clearTimeout(timers.get(lessonId));
-  timers.set(
-    lessonId,
-    setTimeout(() => pushNow(token, lessonId), PUSH_DELAY),
-  );
+  const key = timerKey(lessonId, slot);
+  clearTimeout(timers.get(key)?.t);
+  timers.set(key, { lessonId, slot, t: setTimeout(() => pushNow(token, lessonId, slot), PUSH_DELAY) });
 }
-/** When the page is hidden or the world closes: what is waiting goes now. */
+/** When the page is hidden or the world closes: what is waiting goes now (every slot of the lesson). */
 export function flushPush(token, lessonId) {
-  if (timers.has(lessonId)) pushNow(token, lessonId);
+  for (const { lessonId: id, slot } of [...timers.values()]) if (id === lessonId) pushNow(token, lessonId, slot);
 }

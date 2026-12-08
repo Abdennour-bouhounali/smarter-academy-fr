@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l2-008",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 2,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Deux longueurs à partir de l’hypoténuse",
+    "estimatedMinutes": 5,
+    "tags": [
+      "sinus",
+      "cosinus",
+      "longueur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un hauban de $18$ m retient un mât vertical ; il est fixé au sommet du mât et ancré dans le sol horizontal. Avec le sol horizontal, le hauban fait un angle de $57^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la hauteur du mât ? Réponds en mètres, arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15.1",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $57^\\circ$, le hauban est l’hypoténuse et la hauteur est le côté opposé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le sinus de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sin 57^\\circ = \\dfrac{h}{18}$, donc $h = 18 \\times \\sin 57^\\circ \\approx 15{,}1$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\sin 57^\\circ = \\dfrac{h}{18}$",
+          "$h = 18 \\times \\sin 57^\\circ \\approx 15{,}1$ m"
+        ],
+        "result": "15{,}1 m"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "À quelle distance du pied du mât le hauban est-il ancré ? Réponds en mètres, arrondis au dixième.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9.8",
+      "answerFormat": "Un nombre décimal, arrondi au dixième",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour l’angle de $57^\\circ$, le hauban est l’hypoténuse et la longueur au sol est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris le cosinus de l’angle avec ces deux côtés : la longueur cherchée est en haut du quotient."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos 57^\\circ = \\dfrac{d}{18}$, donc $d = 18 \\times \\cos 57^\\circ \\approx 9{,}8$ m.",
+        "incorrect": "Vérifie le quotient choisi, puis si la longueur cherchée est en haut ou en bas. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos 57^\\circ = \\dfrac{d}{18}$",
+          "$d = 18 \\times \\cos 57^\\circ \\approx 9{,}8$ m"
+        ],
+        "result": "9{,}8 m"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

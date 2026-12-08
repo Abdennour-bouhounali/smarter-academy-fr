@@ -1,0 +1,1856 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon 1 · L’opposé d’une expression</title>
+<style>:root { --bg:#0e1426; --panel:#182039; --panel2:#212b4b; --ink:#f4f6ff; --soft:#a9b6e0; --line:#2f3b66;
+        --sq:#3b6fd4; --strip:#19a38a; --unit:#f2b84b; --red:#e0524f; --hot:#f59e0b; --ok:#3ddc84; --board:#121a31; --bed:#2a3355; --blk:#7a5ad6; --water:#4aa8e8; }
+[data-theme="light"] { --bg:#eef2fb; --panel:#ffffff; --panel2:#e6ecfb; --ink:#16203d; --soft:#52608a; --line:#cdd6ee; --board:#f7f9ff; --bed:#dfe6f7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Tahoma, Arial, sans-serif; overflow: hidden; user-select: none; }
+.app { width: 1366px; height: 768px; margin: 0 auto; display: grid; grid-template-rows: 54px 1fr 62px; gap: 8px; padding: 8px 12px; }
+.top { display: flex; align-items: center; gap: 10px; }
+.top h1 { margin: 0; font-size: 1.08rem; white-space: nowrap; }
+.pips { display: flex; gap: 6px; flex: 1; }
+.pips i { width: 30px; height: 10px; border-radius: 6px; background: var(--line); }
+.pips i.on { background: var(--hot); } .pips i.done { background: var(--ok); }
+.hud { display: flex; gap: 6px; align-items: center; font-weight: 800; }
+.hud span { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 6px 10px; white-space: nowrap; }
+#hcombo { border-color: var(--hot); color: var(--hot); visibility: hidden; }
+.ghost { font: inherit; font-weight: 800; font-size: .85rem; padding: 8px 11px; border-radius: 10px; border: 2px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.mid { display: grid; grid-template-columns: 1fr 350px; gap: 10px; min-height: 0; }
+.board { background: var(--board); border: 2px solid var(--line); border-radius: 18px; position: relative; overflow: hidden; touch-action: none; }
+.board.shake { animation: bshake .3s ease; }
+@keyframes bshake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.board svg { width: 100%; height: 100%; display: block; }
+#html { position: absolute; inset: 0; pointer-events: none; }
+#html > * { pointer-events: auto; }
+.side { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-height: 0; }
+.zero { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border: 3px solid #19b6c9; border-radius: 18px; padding: 10px 12px; min-height: 124px; }
+.zero svg { flex: 0 0 76px; }
+.zero b { display: block; color: #19b6c9; font-size: .76rem; letter-spacing: .06em; }
+#say { font-size: .98rem; line-height: 1.36; font-weight: 600; }
+.zero.cheer svg { animation: hop .5s ease 3; } .zero.sad svg { animation: zshake .35s ease; }
+@keyframes hop { 50% { transform: translateY(-12px) rotate(8deg); } }
+@keyframes zshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.card { background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+.card h2 { margin: 0; font-size: 1.05rem; }
+.card p, .card li { margin: 0; line-height: 1.4; color: var(--soft); font-size: .92rem; }
+.card ul { margin: 0; padding-left: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { background: var(--panel2); border-radius: 99px; padding: 4px 10px; font-weight: 800; font-size: .84rem; }
+.keys { display: flex; flex-direction: column; gap: 5px; margin-top: auto; }
+.key { display: flex; gap: 8px; align-items: center; background: var(--panel2); border-radius: 10px; padding: 5px 9px; font-size: .8rem; font-weight: 700; opacity: .38; }
+.key.won { opacity: 1; outline: 2px solid var(--unit); }
+.bottom { display: grid; grid-template-columns: 210px 1fr 110px 200px; gap: 10px; align-items: center; }
+#line { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; white-space: pre-wrap; text-align: center; padding: 0 10px; }
+#line.flash { animation: lflash .4s ease; }
+@keyframes lflash { 30% { border-color: var(--hot); transform: scale(1.02); } }
+.nav { font: inherit; font-weight: 800; font-size: 1rem; height: 100%; border: 0; border-radius: 16px; cursor: pointer; background: var(--panel2); color: var(--ink); }
+.nav.next { background: var(--ok); color: #06261a; }
+.nav.demo { background: transparent; border: 2px dashed var(--line); color: var(--soft); font-size: .85rem; }
+.nav:disabled { opacity: .35; cursor: default; }
+.toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: #0e1426ee; color: #fff; border: 2px solid var(--hot); border-radius: 14px; padding: 8px 16px; font-weight: 800; pointer-events: none; opacity: 0; transition: opacity .2s; max-width: 90%; text-align: center; z-index: 5; }
+.toast.show { opacity: 1; }
+.over { position: absolute; inset: 0; background: #0b1020e0; display: none; align-items: center; justify-content: center; z-index: 6; }
+.over.show { display: flex; }
+.over > div { background: var(--panel); border: 3px solid var(--unit); border-radius: 22px; padding: 20px 28px; text-align: center; max-width: 620px; animation: rise .35s ease; }
+@keyframes rise { from { transform: translateY(30px) scale(.92); opacity: 0; } }
+.over .stars { font-size: 2.6rem; letter-spacing: 8px; color: var(--unit); }
+.over h3 { margin: 6px 0; font-size: 1.3rem; }
+.over .rule { background: linear-gradient(135deg, #f2b84b, #f59e0b); color: #2b1d00; border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 1.15rem; margin: 10px 0; white-space: pre-wrap; }
+.over p { margin: 6px 0; color: var(--soft); }
+.big { font: inherit; font-weight: 800; font-size: 1.1rem; border: 0; border-radius: 14px; padding: 12px 20px; margin: 6px; background: var(--sq); color: #fff; cursor: pointer; box-shadow: 0 4px 0 #24468c; }
+.big:active { transform: translateY(3px); box-shadow: 0 1px 0 #24468c; }
+.big.alt { background: var(--panel2); color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+.big.go { background: var(--unit); color: #2b1d00; box-shadow: 0 4px 0 #a9781f; }
+.big:disabled { opacity: .4; cursor: default; }
+.big.wrong { background: var(--red); box-shadow: 0 4px 0 #8f2a28; opacity: .55; }
+.big.right { background: var(--ok); color: #06261a; box-shadow: 0 4px 0 #1f8a52; }
+svg text { font-family: inherit; font-weight: 800; fill: var(--ink); pointer-events: none; }
+svg text.soft { fill: var(--soft); }
+.pc { cursor: grab; } .pc:active { cursor: grabbing; }
+.pc rect, .cell { transform-box: fill-box; transform-origin: center; }
+.hotslot { fill: none; stroke: var(--hot); stroke-width: 4; stroke-dasharray: 8 6; pointer-events: none; }
+.btn { cursor: pointer; } .btn:hover > rect, .btn:hover > circle { filter: brightness(1.3); }
+.cutline { stroke: var(--hot); stroke-width: 4; stroke-dasharray: 10 7; pointer-events: none; }
+.node { cursor: pointer; } .node:hover circle { stroke: var(--hot); }
+
+/* —— panels drawn in HTML over the board —— */
+.panel { position: absolute; background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.panel h3 { margin: 0; font-size: 1.15rem; }
+.panel p { margin: 0; color: var(--soft); line-height: 1.45; font-size: .98rem; }
+.panel.center { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 700px; text-align: center; align-items: center; }
+.panel.right { right: 16px; top: 16px; bottom: 16px; width: 400px; }
+.panel.full { inset: 14px; }
+.caption { position: absolute; left: 16px; right: 16px; bottom: 14px; background: var(--panel); border: 3px solid #19b6c9; border-radius: 18px; padding: 12px 16px; display: flex; gap: 14px; align-items: center; }
+.caption b { color: #19b6c9; font-size: .8rem; letter-spacing: .06em; display: block; }
+.caption span { font-size: 1.08rem; font-weight: 600; line-height: 1.4; flex: 1; }
+.qbig { font-size: 2.3rem; font-weight: 800; margin: 6px 0 12px; }
+.qsmall { font-size: 1.05rem; color: var(--soft); font-weight: 700; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.opts .big { font-size: 1.35rem; min-width: 150px; padding: 14px 22px; }
+.timer { width: 100%; height: 14px; background: var(--panel2); border-radius: 8px; overflow: hidden; }
+.timer i { display: block; height: 100%; background: var(--hot); width: 100%; }
+.score { font-size: 1.3rem; font-weight: 800; }
+table.ev { border-collapse: collapse; width: 100%; font-size: .95rem; }
+table.ev td, table.ev th { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; }
+table.ev th { color: var(--soft); font-weight: 700; font-size: .82rem; }
+.sentence { font-size: 1.05rem; font-weight: 700; line-height: 2.3; }
+.pick { display: inline-flex; gap: 4px; vertical-align: middle; flex-wrap: wrap; }
+.chip { font: inherit; font-weight: 800; font-size: .98rem; border: 2px solid var(--line); border-radius: 12px; padding: 5px 10px; background: var(--panel2); color: var(--ink); cursor: pointer; }
+.chip.on { background: var(--sq); border-color: var(--sq); color: #fff; }
+.seal { background: linear-gradient(135deg, #f2b84b, #f59e0b); color: #2b1d00; border-radius: 14px; padding: 10px 14px; font-weight: 800; white-space: pre-wrap; }
+.expr { font-size: 1.5rem; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: center; }
+input.num { width: 70px; font: inherit; font-weight: 800; font-size: 1.4rem; text-align: center; border: 3px solid var(--sq); border-radius: 12px; padding: 5px; background: var(--panel2); color: var(--ink); }
+input.num.bad { border-color: var(--red); } input.num.good { border-color: var(--ok); }
+.sheet { text-align: left; }
+.sheet .part { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.sheet .part.locked { opacity: .35; pointer-events: none; }
+.sheet .part.won .big { display: none; }
+.sheet .expr { justify-content: flex-start; font-size: 1.25rem; }
+.sheet .tag { font-size: .78rem; color: var(--hot); font-weight: 800; letter-spacing: .05em; }
+.helpt { color: var(--hot) !important; font-weight: 700; }
+.fiche { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; height: 100%; }
+.fiche section { background: var(--panel2); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+.fiche h4 { margin: 0; font-size: .82rem; color: var(--hot); letter-spacing: .06em; text-transform: uppercase; }
+.fiche .r { background: var(--panel); border-left: 5px solid var(--unit); border-radius: 10px; padding: 7px 10px; }
+.fiche .r b { font-size: 1.08rem; display: block; }
+.fiche .r small { color: var(--soft); font-size: .88rem; }
+.fiche p, .fiche li { margin: 0; font-size: .93rem; line-height: 1.4; color: var(--ink); }
+.fiche ul { margin: 0; padding-left: 18px; }
+.fiche .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+
+.mt { color: var(--soft); font-size: .92rem; line-height: 1.4; }
+.mt ul { margin: 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<script>(() => {
+  // docs/reports/mockups/chantier/core.js
+  var NS = "http://www.w3.org/2000/svg";
+  var FILL = { sq: "var(--sq)", strip: "var(--strip)", unit: "var(--unit)" };
+  var NEG = "url(#neg)";
+  var fillOf = (k, neg) => neg ? NEG : FILL[k];
+  var $ = (id) => document.getElementById(id);
+  var G = {
+    lesson: null,
+    view: "map",
+    step: 0,
+    round: 0,
+    moves: 0,
+    miss: 0,
+    combo: 0,
+    busy: false,
+    bet: null,
+    sound: true,
+    tk: 0,
+    solver: null,
+    starOverride: null,
+    save: { stars: {}, gems: {} }
+  };
+  var svg;
+  var stage;
+  var fx;
+  var hintG;
+  var htmlL;
+  var el = (tag, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || stage).appendChild(e);
+    return e;
+  };
+  var text = (t, x, y, size = 20, cls = "", parent) => {
+    const e = el("text", { x, y, "font-size": size, "text-anchor": "middle", class: cls }, parent);
+    e.textContent = t;
+    return e;
+  };
+  var html = (markup) => {
+    htmlL.innerHTML = markup;
+    return htmlL;
+  };
+  var clearStage = () => stage.innerHTML = "";
+  var wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  var sgn = (n) => n < 0 ? "\u2212" : "+";
+  var term = (c, s, first) => {
+    if (c === 0) return "";
+    const n = Math.abs(c);
+    const b = s === "" ? String(n) : (n === 1 ? "" : n) + s;
+    return first ? (c < 0 ? "\u2212" : "") + b : ` ${sgn(c)} ${b}`;
+  };
+  var sum = (parts) => {
+    let o = "";
+    parts.forEach(([c, s]) => o += term(c, s, o === ""));
+    return o || "0";
+  };
+  var poly = (c2, c1, c0) => sum([
+    [c2, "x\xB2"],
+    [c1, "x"],
+    [c0, ""]
+  ]);
+  var pt = (e) => {
+    const p = svg.createSVGPoint();
+    p.x = e.clientX;
+    p.y = e.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  };
+  function line(t) {
+    const l = $("line");
+    if (l.textContent === t) return;
+    l.textContent = t;
+    l.classList.remove("flash");
+    void l.offsetWidth;
+    l.classList.add("flash");
+  }
+  var ac = null;
+  function tone(freqs, dur = 0.09, type = "triangle") {
+    if (!G.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const up = 1 + Math.min(G.combo, 10) * 0.04;
+      freqs.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = type;
+        o.frequency.value = f * up;
+        o.connect(g);
+        g.connect(ac.destination);
+        const t = ac.currentTime + i * dur;
+        g.gain.setValueAtTime(1e-4, t);
+        g.gain.exponentialRampToValueAtTime(0.15, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(1e-4, t + dur * 1.6);
+        o.start(t);
+        o.stop(t + dur * 1.7);
+      });
+    } catch {
+    }
+  }
+  var SFX = {
+    snap: () => tone([520]),
+    pop: () => tone([660, 880], 0.06),
+    bad: () => tone([170, 130], 0.11, "sawtooth"),
+    cut: () => tone([900, 500], 0.05, "square"),
+    flip: () => tone([440, 620], 0.05),
+    tick: () => tone([760], 0.04),
+    wave: () => tone([523, 784], 0.1),
+    win: () => tone([523, 659, 784, 1047], 0.12)
+  };
+  function zero(msg, chestText = null, mood = "") {
+    $("say").textContent = msg;
+    if (chestText !== null) $("zchest").textContent = chestText;
+    $("zchest").style.fill = mood === "sad" ? "#ff7a7a" : mood === "ok" ? "#8dffb0" : "#7dfcff";
+    $("zscreen").setAttribute("fill", mood === "sad" ? "#2b0b10" : mood === "ok" ? "#06261a" : "#06202b");
+    document.querySelectorAll(".eye").forEach((e) => {
+      e.setAttribute("height", mood === "sad" ? 5 : 10);
+      e.setAttribute("y", mood === "sad" ? 31 : 27);
+    });
+    $("zhead").setAttribute("transform", mood === "sad" ? "rotate(8 42 32)" : "");
+    const z = $("zero");
+    z.classList.remove("cheer", "sad");
+    void z.offsetWidth;
+    if (mood === "ok") z.classList.add("cheer");
+    if (mood === "sad") z.classList.add("sad");
+  }
+  var chest = (v) => $("zchest").textContent = v;
+  var toastT = 0;
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.remove("show"), 2100);
+  }
+  function burst(x, y, color = "var(--unit)", n = 10) {
+    for (let i = 0; i < n; i++) {
+      const c = el("circle", { cx: x, cy: y, r: 3 + Math.random() * 4, fill: color }, fx), a = Math.random() * 6.28, d = 30 + Math.random() * 60;
+      c.animate(
+        [
+          { transform: "translate(0,0)", opacity: 1 },
+          { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`, opacity: 0 }
+        ],
+        { duration: 560, easing: "ease-out" }
+      ).onfinish = () => c.remove();
+    }
+  }
+  function floatText(t, x, y, color = "var(--ok)") {
+    const e = text(t, x, y, 22, "", fx);
+    e.style.fill = color;
+    e.animate(
+      [
+        { transform: "translateY(0)", opacity: 1 },
+        { transform: "translateY(-44px)", opacity: 0 }
+      ],
+      { duration: 1100 }
+    ).onfinish = () => e.remove();
+  }
+  function stats() {
+    $("mmoves").textContent = `gestes : ${G.moves}`;
+    $("mmiss").textContent = `rat\xE9s : ${G.miss}`;
+    $("hcombo").textContent = `\xD7${G.combo}`;
+    $("hcombo").style.visibility = G.combo >= 3 ? "visible" : "hidden";
+  }
+  var good = () => {
+    G.moves++;
+    G.combo++;
+    stats();
+  };
+  function bad(msg, quiet = false) {
+    G.miss++;
+    G.combo = 0;
+    stats();
+    toast(msg);
+    zero(msg, null, "sad");
+    if (!quiet) SFX.bad();
+    const b = $("board");
+    b.classList.remove("shake");
+    void b.offsetWidth;
+    b.classList.add("shake");
+  }
+  var hintT = 0;
+  var clearHint = () => {
+    clearTimeout(hintT);
+    if (hintG) hintG.innerHTML = "";
+  };
+  function hint(from, to = null) {
+    clearHint();
+    hintT = setTimeout(() => {
+      if (G.busy) return;
+      const g = el("g", {}, hintG);
+      el("circle", { r: 17, fill: "none", stroke: "#fff", "stroke-width": 4 }, g);
+      text("\u261D", 0, 9, 26, "", g).style.fill = "#fff";
+      const at = (p, s = 1) => ({ transform: `translate(${p[0]}px,${p[1]}px) scale(${s})` });
+      g.animate(to ? [at(from), at(to)] : [at(from), at(from, 1.5), at(from)], {
+        duration: 1300,
+        iterations: 3,
+        easing: "ease-in-out"
+      }).onfinish = () => hintG.innerHTML = "";
+    }, 6e3);
+  }
+  function drag(node, { start, move, end }) {
+    node.addEventListener("pointerdown", (e) => {
+      if (G.busy) return;
+      e.preventDefault();
+      const s = pt(e);
+      let moved = false;
+      start?.(s);
+      const mv = (ev) => {
+        const q = pt(ev);
+        if (Math.hypot(q.x - s.x, q.y - s.y) > 5) moved = true;
+        move?.(q, q.x - s.x, q.y - s.y);
+      };
+      const up = (ev) => {
+        window.removeEventListener("pointermove", mv);
+        window.removeEventListener("pointerup", up);
+        end?.(pt(ev), moved);
+      };
+      window.addEventListener("pointermove", mv);
+      window.addEventListener("pointerup", up);
+    });
+  }
+  var piece = (x, y, w, h, fill, cls = "pc", parent) => {
+    const g = el("g", { class: cls, transform: `translate(${x},${y})` }, parent);
+    g.r = el("rect", { x: 2, y: 2, width: w - 4, height: h - 4, rx: 7, fill }, g);
+    Object.assign(g, { px: x, py: y, pw: w, ph: h });
+    return g;
+  };
+  var KIND_NAME = { sq: "x\xB2", strip: "x", unit: "1" };
+  var nameOf = (p) => `${p.neg ? "\u2212" : "+"} ${KIND_NAME[p.k]}`;
+  var tagPiece = (p) => {
+    if (!p.t) {
+      p.t = text("", p.pw / 2, p.ph / 2 + 6, p.k === "unit" ? 14 : 17, "", p);
+      p.t.style.fill = "#fff";
+    }
+    p.t.textContent = nameOf(p);
+    return p;
+  };
+  var moveTo = (g, x, y) => {
+    g.px = x;
+    g.py = y;
+    g.setAttribute("transform", `translate(${x},${y})`);
+  };
+  var dropIn = (g) => g.r.animate(
+    [
+      { transform: "translateY(-22px)", opacity: 0 },
+      { transform: "translateY(0)", opacity: 1 }
+    ],
+    { duration: 260, easing: "ease-out" }
+  );
+  function popOut(g) {
+    g.style.pointerEvents = "none";
+    g.gone = true;
+    g.r.animate(
+      [
+        { transform: "scale(1)", opacity: 1 },
+        { transform: "scale(1.25)", opacity: 1 },
+        { transform: "scale(.1)", opacity: 0 }
+      ],
+      { duration: 380 }
+    ).onfinish = () => g.remove();
+  }
+  function flipAnim(p, after) {
+    p.r.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 340 });
+    setTimeout(after, 170);
+  }
+  function button(label, x, y, w, onClick, fill = "var(--ok)") {
+    const g = el("g", { class: "btn", transform: `translate(${x},${y})` });
+    el("rect", { width: w, height: 52, rx: 16, fill }, g);
+    text(label, w / 2, 33, 19, "", g).style.fill = "#06261a";
+    g.addEventListener("click", () => !G.busy && onClick());
+    return g;
+  }
+  function backdrop(parent) {
+    const g = el("g", {}, parent);
+    const d = el("defs", {}, g), lg = el("linearGradient", { id: "sky", x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+    el("stop", { offset: 0, "stop-color": "#1b2a5c" }, lg);
+    el("stop", { offset: 0.7, "stop-color": "#5a4a8a" }, lg);
+    el("stop", { offset: 1, "stop-color": "#e58a5a" }, lg);
+    el("rect", { width: 960, height: 400, fill: "url(#sky)" }, g);
+    el("circle", { cx: 790, cy: 300, r: 60, fill: "#ffd27a", opacity: 0.9 }, g);
+    [
+      [60, 250, 150, 150],
+      [230, 290, 90, 110],
+      [620, 270, 120, 130]
+    ].forEach(([x, y, w, h]) => el("rect", { x, y, width: w, height: h, fill: "#232c55", opacity: 0.75 }, g));
+    el("path", { d: "M40 250l95-60 95 60z", fill: "#1b2347", opacity: 0.8 }, g);
+    for (let x = 0; x < 960; x += 48) el("rect", { x, y: 352, width: 8, height: 48, fill: "#3a4474" }, g);
+    el("rect", { x: 0, y: 366, width: 960, height: 8, fill: "#3a4474" }, g);
+    el("rect", { x: 0, y: 400, width: 960, height: 160, fill: "#2a3355" }, g);
+    for (let x = -20; x < 960; x += 120) el("rect", { x, y: 430, width: 80, height: 6, rx: 3, fill: "#343f6b" }, g);
+    return g;
+  }
+  function person(parent, x, y, { shirt = "#e07a3f", hair = "#3b2a1a", skin = "#f1c9a5", s = 1 } = {}) {
+    const g = el("g", { transform: `translate(${x},${y}) scale(${s})` }, parent);
+    el("rect", { x: -34, y: 40, width: 68, height: 90, rx: 26, fill: shirt }, g);
+    el("circle", { cx: 0, cy: 8, r: 30, fill: skin }, g);
+    el("path", { d: "M-31 4a31 31 0 0 1 62 0c-10-16-22-20-31-20s-21 4-31 20z", fill: hair }, g);
+    el("circle", { cx: -10, cy: 10, r: 3.5, fill: "#1c2540" }, g);
+    el("circle", { cx: 10, cy: 10, r: 3.5, fill: "#1c2540" }, g);
+    el(
+      "path",
+      { d: "M-8 22q8 7 16 0", stroke: "#1c2540", "stroke-width": 3, fill: "none", "stroke-linecap": "round" },
+      g
+    );
+    return g;
+  }
+  function zeroArt(parent, x, y, s = 1, chestText = "?") {
+    const g = el("g", { transform: `translate(${x},${y}) scale(${s})` }, parent);
+    el("line", { x1: 0, y1: -62, x2: 0, y2: -48, stroke: "#1c2540", "stroke-width": 3 }, g);
+    el("circle", { cx: 0, cy: -62, r: 5, fill: "#ffd34d" }, g);
+    el(
+      "rect",
+      { x: -26, y: -50, width: 52, height: 32, rx: 14, fill: "#f3f6fb", stroke: "#1c2540", "stroke-width": 3 },
+      g
+    );
+    el("rect", { x: -20, y: -44, width: 40, height: 20, rx: 8, fill: "#1c2540" }, g);
+    el("rect", { x: -13, y: -39, width: 8, height: 10, rx: 4, fill: "#7dfcff" }, g);
+    el("rect", { x: 5, y: -39, width: 8, height: 10, rx: 4, fill: "#7dfcff" }, g);
+    el("ellipse", { cx: 0, cy: 6, rx: 28, ry: 25, fill: "#f3f6fb", stroke: "#1c2540", "stroke-width": 3 }, g);
+    el("path", { d: "M-27 16h54", stroke: "#19b6c9", "stroke-width": 6, "stroke-linecap": "round" }, g);
+    el("rect", { x: -17, y: -10, width: 34, height: 24, rx: 5, fill: "#06202b" }, g);
+    text(chestText, 0, 8, 18, "", g).style.fill = "#7dfcff";
+    el("ellipse", { cx: 0, cy: 36, rx: 12, ry: 3, fill: "#19b6c9", opacity: 0.7 }, g);
+    g.animate(
+      [
+        { transform: `translate(${x}px,${y}px) scale(${s})` },
+        { transform: `translate(${x}px,${y - 8}px) scale(${s})` },
+        { transform: `translate(${x}px,${y}px) scale(${s})` }
+      ],
+      { duration: 1800, iterations: Infinity, easing: "ease-in-out" }
+    );
+    return g;
+  }
+  var cur = () => G.lesson.steps[G.step];
+  var key = () => `chantier:${G.lesson.id}`;
+  function load() {
+    try {
+      Object.assign(G.save, JSON.parse(localStorage.getItem(key()) || "{}"));
+    } catch {
+    }
+    G.save.stars ||= {};
+    G.save.gems ||= {};
+  }
+  function store() {
+    try {
+      localStorage.setItem(key(), JSON.stringify(G.save));
+    } catch {
+    }
+  }
+  var starsOf = (s) => G.save.stars[s.id] || 0;
+  var setStars = (n) => G.starOverride = n;
+  var setSolver = (fn) => G.solver = fn;
+  function hud() {
+    const steps = G.lesson.steps, keys = steps.filter((s2) => s2.key), gems = steps.filter((s2) => s2.bet);
+    $("hstars").textContent = `\u2605 ${steps.reduce((t, s2) => t + starsOf(s2), 0)} / ${steps.length * 3}`;
+    $("hkeys").textContent = `\u{1F5DD} ${keys.filter(starsOf).length} / ${keys.length}`;
+    $("hgems").textContent = `\u{1F48E} ${gems.filter((s2) => G.save.gems[s2.id]).length} / ${gems.length}`;
+    $("keys").innerHTML = keys.map(
+      (s2) => `<div class="key${starsOf(s2) ? " won" : ""}"><span>\u{1F5DD}</span><span>${starsOf(s2) ? s2.key.rule.replace(/\n/g, " \xB7 ") : "???"}</span></div>`
+    ).join("");
+    const play = G.view === "play", s = cur();
+    $("ltitle").textContent = play ? `${s.icon} ${s.name}` : `Le\xE7on ${G.lesson.n} \xB7 ${G.lesson.title}`;
+    $("pips").innerHTML = play && s.rounds.length > 1 ? s.rounds.map((_, i) => `<i class="${i < G.round ? "done" : i === G.round ? "on" : ""}"></i>`).join("") : "";
+    $("again").disabled = !play;
+    $("demo").disabled = !play;
+    $("next").disabled = !play || G.step === steps.length - 1 || !starsOf(s);
+    stats();
+  }
+  function reset() {
+    G.tk++;
+    G.onLeave?.();
+    G.onLeave = null;
+    stage.innerHTML = "";
+    fx.innerHTML = "";
+    htmlL.innerHTML = "";
+    clearHint();
+    $("win").classList.remove("show");
+    $("bet").classList.remove("show");
+  }
+  function showMap() {
+    G.view = "map";
+    G.busy = false;
+    G.solver = null;
+    reset();
+    const L = G.lesson, n = L.steps.length;
+    const P = L.steps.map((_, i) => [100 + i * 760 / (n - 1), 320 + (i % 2 ? -62 : 46)]);
+    el("path", {
+      d: "M" + P.map((p) => p.join(" ")).join(" L"),
+      fill: "none",
+      stroke: "var(--line)",
+      "stroke-width": 10,
+      "stroke-linecap": "round",
+      "stroke-dasharray": "2 22"
+    });
+    text(L.title, 480, 84, 32);
+    text(L.tagline, 480, 120, 18, "soft");
+    L.steps.forEach((s, i) => {
+      const g = el("g", { class: "node", transform: `translate(${P[i][0]},${P[i][1]})` });
+      el(
+        "circle",
+        {
+          r: s.key ? 40 : 33,
+          fill: starsOf(s) ? "var(--strip)" : s.key ? "var(--sq)" : "var(--panel2)",
+          stroke: "var(--line)",
+          "stroke-width": 5
+        },
+        g
+      );
+      text(s.icon, 0, 10, 28, "", g);
+      text(s.name, 0, s.key ? 68 : 60, 16, "", g);
+      text("\u2605".repeat(starsOf(s)) + "\u2606".repeat(3 - starsOf(s)), 0, s.key ? 88 : 80, 15, "", g).style.fill = "var(--unit)";
+      g.addEventListener("click", () => startStep(i));
+    });
+    const all = L.steps.every(starsOf);
+    if (all) text("Le\xE7on termin\xE9e : toutes les \xE9tapes sont r\xE9ussies \u2714", 480, 478, 19).style.fill = "var(--ok)";
+    if (L.next) {
+      const t = button(
+        `Le\xE7on suivante \u2192 ${L.next.title}`,
+        160,
+        500,
+        640,
+        () => location.href = L.next.href,
+        all ? "var(--ok)" : "var(--panel2)"
+      ).querySelector("text");
+      t.style.fill = all ? "#06261a" : "var(--soft)";
+      t.setAttribute("font-size", 17);
+    }
+    $("mtitle").textContent = "Ce que tu sauras faire";
+    $("mtext").innerHTML = `<ul>${L.goals.map((g) => `<li>${g}</li>`).join("")}</ul>`;
+    $("mchips").innerHTML = "";
+    line(L.world);
+    zero(L.hello, "?");
+    hud();
+  }
+  function startStep(i) {
+    Object.assign(G, {
+      view: "play",
+      step: i,
+      round: 0,
+      moves: 0,
+      miss: 0,
+      combo: 0,
+      bet: null,
+      busy: true,
+      starOverride: null
+    });
+    const s = cur();
+    reset();
+    $("mtitle").textContent = s.key ? "Une cl\xE9 \xE0 forger" : s.name;
+    $("mtext").textContent = s.text || "";
+    $("mchips").innerHTML = (s.gesture || "").split(" \xB7 ").filter(Boolean).map((g) => `<span>\u{1F5B1} ${g}</span>`).join("");
+    hud();
+    line("\u2026");
+    if (!s.bet) return startRound(0);
+    zero("Avant de toucher au plateau : ton pari ?", "?");
+    $("bq").textContent = s.bet.q;
+    $("bopts").innerHTML = s.bet.o.map((o, k) => `<button class="big" data-bet="${k}">${o}</button>`).join("");
+    document.querySelectorAll("[data-bet]").forEach(
+      (b) => b.onclick = () => {
+        G.bet = +b.dataset.bet;
+        SFX.flip();
+        startRound(0);
+      }
+    );
+    $("bet").classList.add("show");
+  }
+  function startRound(r) {
+    reset();
+    G.round = r;
+    G.busy = false;
+    G.combo = 0;
+    G.solver = null;
+    G.starOverride = null;
+    cur().rounds[r]();
+    hud();
+  }
+  function done(msg, { quiet = false, chestText = "0" } = {}) {
+    if (G.busy) return;
+    G.busy = true;
+    clearHint();
+    if (msg) zero(msg, chestText, "ok");
+    if (!quiet) burst(480, 260, "var(--ok)", 22);
+    const s = cur(), last = G.round === s.rounds.length - 1, tk = G.tk;
+    if (!last) {
+      if (!quiet) {
+        SFX.wave();
+        toast(`Manche ${G.round + 1} sur ${s.rounds.length} r\xE9ussie`);
+      }
+      return setTimeout(() => G.tk === tk && startRound(G.round + 1), quiet ? 250 : 1900);
+    }
+    const stars = G.starOverride ?? (G.miss === 0 ? 3 : G.miss <= 2 ? 2 : 1);
+    G.save.stars[s.id] = Math.max(starsOf(s), stars);
+    const betOk = s.bet && G.bet === s.bet.a;
+    if (betOk) G.save.gems[s.id] = 1;
+    store();
+    hud();
+    const lastStep = G.step === G.lesson.steps.length - 1;
+    if (s.auto)
+      return setTimeout(() => G.tk === tk && (lastStep ? showMap() : startStep(G.step + 1)), quiet ? 300 : 1500);
+    $("wstars").textContent = "\u2605".repeat(stars) + "\u2606".repeat(3 - stars);
+    $("wtitle").textContent = s.key ? `Cl\xE9 gagn\xE9e : ${s.key.name}` : `${s.name} : r\xE9ussi`;
+    $("wkey").style.display = s.key ? "" : "none";
+    if (s.key) $("wrule").textContent = s.key.rule;
+    $("wbet").textContent = !s.bet ? s.bravo || "" : betOk ? `Ton pari \xAB ${s.bet.o[G.bet]} \xBB \xE9tait le bon : \u{1F48E} gemme gagn\xE9e.` : `Ton pari : \xAB ${s.bet.o[G.bet]} \xBB. Le plateau a montr\xE9 \xAB ${s.bet.o[s.bet.a]} \xBB.`;
+    $("wnext").style.display = lastStep ? "none" : "";
+    SFX.win();
+    setTimeout(() => G.tk === tk && $("win").classList.add("show"), quiet ? 200 : 1400);
+  }
+  var ZERO_SVG = `<svg viewBox="0 0 84 104" width="76" height="94" aria-hidden="true">
+  <line x1="42" y1="5" x2="42" y2="18" stroke="#1c2540" stroke-width="3"/><circle cx="42" cy="6" r="5" fill="#ffd34d"/>
+  <g id="zhead"><rect x="16" y="16" width="52" height="32" rx="14" fill="#f3f6fb" stroke="#1c2540" stroke-width="3"/>
+  <rect x="22" y="22" width="40" height="20" rx="8" fill="#1c2540"/>
+  <rect class="eye" x="29" y="27" width="8" height="10" rx="4" fill="#7dfcff"/><rect class="eye" x="47" y="27" width="8" height="10" rx="4" fill="#7dfcff"/></g>
+  <ellipse cx="42" cy="72" rx="28" ry="25" fill="#f3f6fb" stroke="#1c2540" stroke-width="3"/>
+  <path d="M15 82h54" stroke="#19b6c9" stroke-width="6" stroke-linecap="round"/>
+  <rect id="zscreen" x="25" y="56" width="34" height="24" rx="5" fill="#06202b"/>
+  <text id="zchest" x="42" y="74" font-size="18" text-anchor="middle" style="fill:#7dfcff">?</text>
+  <ellipse cx="42" cy="101" rx="12" ry="3" fill="#19b6c9" opacity=".7"/></svg>`;
+  function mount(lesson) {
+    G.lesson = lesson;
+    document.title = `Le\xE7on ${lesson.n} \xB7 ${lesson.title} \u2014 Le chantier des dalles`;
+    document.body.innerHTML = `<div class="app">
+  <div class="top">
+    <a class="ghost" href="chantier.html">\u2302 Unit\xE9</a><button class="ghost" id="map">\u2630 Carte</button>
+    <h1 id="ltitle"></h1><div class="pips" id="pips"></div>
+    <div class="hud"><span id="hcombo">\xD73</span><span id="hstars"></span><span id="hkeys"></span><span id="hgems"></span></div>
+    <button class="ghost" id="snd">Son : oui</button><button class="ghost" id="theme">Clair / Sombre</button>
+  </div>
+  <div class="mid">
+    <div class="board" id="board">
+      <svg id="svg" viewBox="0 0 960 560" role="img" aria-label="Le plateau">
+        <defs><pattern id="neg" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#e0524f"/><rect width="5" height="12" fill="#a82c2a"/></pattern></defs>
+        <g id="stage"></g><g id="fx"></g><g id="hint" pointer-events="none"></g>
+      </svg>
+      <div id="html"></div>
+      <div class="toast" id="toast"></div>
+      <div class="over" id="bet"><div><h3 id="bq"></h3><p>Parie avant de jouer : un bon pari gagne une gemme \u{1F48E}.</p><div id="bopts"></div></div></div>
+      <div class="over" id="win"><div>
+        <div class="stars" id="wstars"></div><h3 id="wtitle"></h3>
+        <div id="wkey"><p>Nouvelle r\xE8gle dans ton trousseau :</p><div class="rule" id="wrule"></div></div><p id="wbet"></p>
+        <button class="big alt" id="wmap">\u2630 Carte</button><button class="big" id="wnext">\xC9tape suivante \u2192</button>
+      </div></div>
+    </div>
+    <div class="side">
+      <div class="zero" id="zero">${ZERO_SVG}<div><b>Z\xC9RO</b><span id="say"></span></div></div>
+      <div class="card"><h2 id="mtitle"></h2><div id="mtext" class="mt"></div><div class="chips" id="mchips"></div>
+        <div class="chips"><span id="mmoves"></span><span id="mmiss"></span></div><div class="keys" id="keys"></div></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <button class="nav" id="again">\u21BA Recommencer la manche</button><div id="line"></div>
+    <button class="nav demo" id="demo" title="Pour la relecture : joue la solution de la manche">D\xE9mo \u25B8</button>
+    <button class="nav next" id="next">\xC9tape suivante \u2192</button>
+  </div></div>`;
+    svg = $("svg");
+    stage = $("stage");
+    fx = $("fx");
+    hintG = $("hint");
+    htmlL = $("html");
+    $("board").addEventListener("pointerdown", clearHint, true);
+    $("again").onclick = () => G.view === "play" && startRound(G.round);
+    $("next").onclick = $("wnext").onclick = () => startStep(G.step + 1);
+    $("wmap").onclick = $("map").onclick = showMap;
+    $("demo").onclick = async () => {
+      if (G.busy || G.view !== "play") return;
+      if (G.solver) await G.solver();
+      else done("Manche pass\xE9e.", { quiet: true });
+    };
+    $("snd").onclick = () => {
+      G.sound = !G.sound;
+      $("snd").textContent = `Son : ${G.sound ? "oui" : "non"}`;
+    };
+    $("theme").onclick = () => {
+      const r = document.documentElement;
+      r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+    };
+    document.documentElement.dataset.theme ||= "dark";
+    load();
+    showMap();
+    window.__chantier = {
+      G,
+      startStep,
+      startRound,
+      showMap,
+      solve: async () => G.solver && G.solver(),
+      reset: () => {
+        localStorage.removeItem(key());
+        G.save = { stars: {}, gems: {} };
+        showMap();
+      }
+    };
+  }
+
+  // docs/reports/mockups/chantier/gestures.js
+  var KINDS = ["sq", "strip", "unit"];
+  var LET = { sq: "x\xB2", strip: "x", unit: "" };
+  var S = (k, neg = false) => ({ k, neg });
+  var many = (n, k, neg = false) => Array.from({ length: n }, () => S(k, neg));
+  var exprOf = (list) => sum(
+    KINDS.flatMap(
+      (k) => [false, true].map((neg) => [(neg ? -1 : 1) * list.filter((o) => o.k === k && o.neg === neg).length, LET[k]])
+    ).filter(([c]) => c)
+  );
+  var reduce = (list) => KINDS.map((k) => list.filter((o) => o.k === k).reduce((t, o) => t + (o.neg ? -1 : 1), 0));
+  var valueAt = (c, x) => c[0] * x * x + c[1] * x + c[2];
+  var same = (a, b) => a.every((v, i) => v === b[i]);
+  var witness = (c, d) => [2, 1, 3, 5, 10, 0].find((x) => valueAt(c, x) !== valueAt(d, x)) ?? 2;
+  var shown = (n) => String(n).replace("-", "\u2212");
+  var MINI = { sq: [104, 104], strip: [32, 104], unit: [32, 32] };
+  function layout(list, x0, y0, maxW = 380) {
+    const out = [];
+    let cx = x0, cy = y0, urow = 0;
+    list.forEach((o) => {
+      const [w, h] = MINI[o.k];
+      if (o.k === "unit") {
+        if (urow === 3) {
+          urow = 0;
+          cx += w + 6;
+        }
+        out.push([cx, cy + urow * (h + 4), w, h]);
+        urow++;
+        return;
+      }
+      if (urow) {
+        cx += MINI.unit[0] + 10;
+        urow = 0;
+      }
+      if (cx + w > x0 + maxW) {
+        cx = x0;
+        cy += 116;
+      }
+      out.push([cx, cy, w, h]);
+      cx += w + 8;
+    });
+    return out;
+  }
+  var slab = (o, at, cls = "pc") => tagPiece(
+    Object.assign(piece(at[0], at[1], at[2], at[3], fillOf(o.k, o.neg), cls), {
+      k: o.k,
+      neg: o.neg,
+      hx: at[0],
+      hy: at[1]
+    })
+  );
+  function legend(y = 500) {
+    el("rect", { x: 60, y: y - 19, width: 26, height: 26, rx: 6, fill: FILL.strip });
+    text("plein = \xE0 poser (+)", 180, y, 16, "soft");
+    el("rect", { x: 300, y: y - 19, width: 26, height: 26, rx: 6, fill: NEG });
+    text("hachur\xE9 = \xE0 retirer (\u2212)", 440, y, 16, "soft");
+    text("une dalle + et la m\xEAme dalle \u2212 s\u2019annulent", 740, y, 16, "soft");
+  }
+  function flip(p) {
+    p.neg = !p.neg;
+    flipAnim(p, () => {
+      p.r.setAttribute("fill", fillOf(p.k, p.neg));
+      p.t.textContent = nameOf(p);
+    });
+    SFX.flip();
+  }
+  function cancelTest(orderList, lotList, title) {
+    document.getElementById("ctest")?.remove();
+    const g = el("g", { id: "ctest" });
+    el("rect", { x: 30, y: 90, width: 480, height: 330, rx: 16, fill: "var(--bed)" }, g);
+    text(title, 270, 74, 18, "soft", g);
+    const all = [...orderList.map((o) => ({ ...o })), ...lotList.map((o) => ({ ...o }))];
+    all.forEach((p) => {
+      if (p.off) return;
+      const t = all.find((q) => !q.off && q !== p && q.k === p.k && q.neg !== p.neg);
+      if (t) p.off = t.off = true;
+    });
+    const sorted = KINDS.flatMap((k) => all.filter((p) => p.k === k));
+    layout(sorted, 50, 120, 440).forEach((at, i) => {
+      const p = slab(sorted[i], at, "");
+      g.appendChild(p);
+      if (sorted[i].off) p.style.opacity = 0.22;
+      else {
+        p.r.setAttribute("stroke", "var(--hot)");
+        p.r.setAttribute("stroke-width", 4);
+      }
+    });
+    const left = all.filter((p) => !p.off);
+    text(left.length ? `il reste : ${exprOf(left)}` : "il ne reste rien", 270, 400, 20, "", g).style.fill = left.length ? "var(--hot)" : "var(--ok)";
+    return left;
+  }
+  function flipper(orderList, lotNeg, intro) {
+    zero(intro, orderList.length);
+    el("rect", { x: 40, y: 84, width: 420, height: 300, rx: 16, fill: "var(--bed)" });
+    el("rect", { x: 500, y: 84, width: 420, height: 300, rx: 16, fill: "var(--bed)", "fill-opacity": 0.5 });
+    const table = layout(orderList, 70, 120).map((at, i) => slab(orderList[i], at, ""));
+    const lot = layout(orderList, 530, 120).map((at, i) => slab({ k: orderList[i].k, neg: lotNeg[i] }, at));
+    text(`\u2460 la commande sur la table : ${exprOf(orderList)}`, 250, 68, 18, "soft");
+    text("\u2461 ton lot de retour", 710, 68, 18, "soft");
+    text("But : vider la table", 250, 362, 17, "soft");
+    text("clic = retourner la dalle \xB7 puis glisse-la sur la table", 710, 362, 16, "soft");
+    legend(440);
+    let touched = false;
+    const refresh = () => {
+      line(`\u2212(${exprOf(orderList)}) = ${touched ? exprOf(lot) : "?"}`);
+      const left = table.filter((p) => !p.gone).length;
+      chest(left);
+      if (!left) done("Table vide : l\u2019oppos\xE9 d\u2019une somme, c\u2019est l\u2019oppos\xE9 de CHAQUE terme.");
+    };
+    const doFlip = (p) => {
+      touched = true;
+      flip(p);
+      good();
+      zero(p.neg ? "Retourn\xE9e : hachur\xE9e, c\u2019est une dalle \xE0 retirer." : "Retourn\xE9e : c\u2019est une dalle \xE0 poser.", null);
+      refresh();
+    };
+    const drop = (p) => {
+      const twin = table.find((t) => !t.gone && t.k === p.k && t.neg !== p.neg);
+      if (twin) {
+        touched = true;
+        p.used = true;
+        p.style.pointerEvents = "none";
+        moveTo(p, twin.px, twin.py);
+        good();
+        SFX.pop();
+        burst(twin.px + twin.pw / 2, twin.py + twin.ph / 2);
+        floatText(`${nameOf(twin)} et ${nameOf(p)} : 0`, 250, 340);
+        popOut(twin);
+        popOut(p);
+        zero("Une dalle et son oppos\xE9e : il ne reste rien \xE0 cet endroit.", null);
+        return refresh();
+      }
+      const twinSame = table.find((t) => !t.gone && t.k === p.k);
+      if (twinSame) {
+        moveTo(p, twinSame.px + 10, twinSame.py + 10);
+        floatText(`${nameOf(twinSame)} et ${nameOf(p)} : \xE7a fait 2, pas 0`, 250, 340, "var(--hot)");
+      }
+      bad(`Sur la table, aucune dalle n\u2019est l\u2019oppos\xE9e de \xAB ${nameOf(p)} \xBB : retourne-la d\u2019abord (clic).`);
+      setTimeout(() => !p.used && moveTo(p, p.hx, p.hy), twinSame ? 1100 : 0);
+    };
+    lot.forEach(
+      (p) => drag(p, {
+        move: (q, dx, dy) => !p.used && moveTo(p, p.hx + dx, p.hy + dy),
+        end: (q, moved) => {
+          if (p.used) return;
+          if (!moved) return doFlip(p);
+          if (q.x > 470) return moveTo(p, p.hx, p.hy);
+          drop(p);
+        }
+      })
+    );
+    setSolver(async () => {
+      for (let i = 0; i < lot.length; i++) {
+        const p = lot[i];
+        if (p.used) continue;
+        if (p.neg === orderList[i].neg) {
+          doFlip(p);
+          await wait(380);
+        }
+        drop(p);
+        await wait(260);
+      }
+    });
+    hint([lot[0].hx + 16, lot[0].hy + 40]);
+    line(`\u2212(${exprOf(orderList)}) = ?`);
+  }
+  function subtract(base, sub, intro) {
+    zero(intro, sub.length);
+    el("rect", { x: 40, y: 84, width: 460, height: 330, rx: 16, fill: "var(--bed)" });
+    el("rect", { x: 540, y: 84, width: 380, height: 330, rx: 16, fill: "var(--bed)", "fill-opacity": 0.5 });
+    text(`\u2460 sur la table : ${exprOf(base)}`, 270, 68, 18, "soft");
+    text(`\u2461 le client rend : (${exprOf(sub)})`, 730, 68, 18, "soft");
+    text("\u2212", 562, 200, 54);
+    text("(", 596, 204, 80, "soft");
+    text(")", 900, 204, 80, "soft");
+    text("clic = retourner \xB7 puis glisse sur la table", 730, 392, 16, "soft");
+    legend(450);
+    const table = layout(base, 60, 110, 420).map((at, i) => slab(base[i], at, ""));
+    const lot = layout(sub, 620, 120, 260).map((at, i) => Object.assign(slab(sub[i], at), { was: sub[i].neg }));
+    const joined = [];
+    const want = reduce(base).map((v, i) => v - reduce(sub)[i]);
+    const now = () => [...table.filter((p) => !p.gone), ...joined.filter((p) => !p.gone)];
+    const refresh = () => {
+      const used = lot.filter((p) => p.used);
+      line(
+        `${exprOf(base)} \u2212 (${exprOf(sub)}) = ${exprOf(base)}${used.length ? " " + sum(
+          KINDS.flatMap(
+            (k) => [false, true].map((neg) => [
+              (neg ? -1 : 1) * used.filter((o) => o.k === k && o.neg === neg).length,
+              LET[k]
+            ])
+          ).filter(([c]) => c)
+        ).replace(/^−/, "\u2212 ").replace(/^(?=[^−])/, "+ ") : " \u2026"}`
+      );
+      chest(lot.filter((p) => !p.used).length);
+      if (lot.some((p) => !p.used)) return;
+      const got = reduce(now());
+      if (same(got, want)) {
+        line(`${exprOf(base)} \u2212 (${exprOf(sub)}) = ${poly(...want)}`);
+        return done(
+          `R\xE9duit : ${poly(...want)}. Soustraire une parenth\xE8se, c\u2019est ajouter l\u2019oppos\xE9 de chacun de ses termes.`
+        );
+      }
+      const x = witness(want, got);
+      bad(
+        `Contr\xF4le avec x = ${x} : le calcul vaut ${shown(valueAt(want, x))}, ta table vaut ${shown(valueAt(got, x))}. Un terme n\u2019a pas chang\xE9 de signe : recommence la manche.`
+      );
+    };
+    const doFlip = (p) => {
+      flip(p);
+      good();
+      zero(p.neg ? "Retourn\xE9e : une dalle \xE0 retirer." : "Retourn\xE9e : une dalle \xE0 poser.", null);
+    };
+    const drop = (p) => {
+      p.used = true;
+      p.style.pointerEvents = "none";
+      const twin = now().find((t) => t.k === p.k && t.neg !== p.neg);
+      if (twin) {
+        moveTo(p, twin.px, twin.py);
+        good();
+        SFX.pop();
+        burst(twin.px + twin.pw / 2, twin.py + twin.ph / 2);
+        popOut(twin);
+        popOut(p);
+        zero("Elle rencontre son oppos\xE9e : toutes deux disparaissent.", null);
+      } else {
+        const at = [70 + joined.length * 40, 300];
+        moveTo(p, at[0], at[1]);
+        p.gone = false;
+        joined.push(p);
+        good();
+        SFX.snap();
+        zero("Aucune oppos\xE9e sur la table : elle s\u2019ajoute.", null);
+      }
+      refresh();
+    };
+    lot.forEach(
+      (p) => drag(p, {
+        move: (q, dx, dy) => !p.used && moveTo(p, p.hx + dx, p.hy + dy),
+        end: (q, moved) => {
+          if (p.used) return;
+          if (!moved) return doFlip(p);
+          if (q.x > 520) return moveTo(p, p.hx, p.hy);
+          drop(p);
+        }
+      })
+    );
+    setSolver(async () => {
+      for (const p of lot) {
+        if (p.used) continue;
+        if (p.neg === p.was) {
+          doFlip(p);
+          await wait(380);
+        }
+        drop(p);
+        await wait(280);
+      }
+    });
+    hint([lot[0].hx + 16, lot[0].hy + 30]);
+    line(`${exprOf(base)} \u2212 (${exprOf(sub)}) = ?`);
+  }
+  function multiply(k, lot, intro) {
+    zero(intro, "?");
+    const kText = `${k < 0 ? "\u2212" : ""}${Math.abs(k) === 1 ? "" : Math.abs(k)}`;
+    const title = `${kText}(${exprOf(lot)})`;
+    text(`le lot : (${exprOf(lot)})`, 150, 76, 18, "soft");
+    el("rect", { x: 40, y: 92, width: 220, height: 130, rx: 14, fill: "var(--bed)", "fill-opacity": 0.5 });
+    const mini = { sq: [60, 60], strip: [104, 30], unit: [30, 30] };
+    const rowAt = (r) => {
+      let cx = 350;
+      return lot.map((o) => {
+        const [w, h] = mini[o.k];
+        const at = [cx, 104 + r * 74, w, h];
+        cx += w + 8;
+        return at;
+      });
+    };
+    {
+      let cx = 52, cy = 104;
+      lot.forEach((o) => {
+        const [w, h] = mini[o.k];
+        if (cx + w > 250) {
+          cx = 52;
+          cy += h + 8;
+        }
+        tagPiece(Object.assign(piece(cx, cy, w, h, fillOf(o.k, o.neg), ""), { k: o.k, neg: o.neg }));
+        cx += w + 6;
+      });
+    }
+    text(`la commande : ${title}`, 620, 76, 18, "soft");
+    el("rect", { x: 300, y: 92, width: 620, height: 320, rx: 14, fill: "var(--bed)" });
+    const rowsG = el("g");
+    let rows = [];
+    const all = () => rows.flat();
+    const refresh = () => {
+      line(`${title} = ${rows.length ? exprOf(all()) : "?"}`);
+      chest(rows.length);
+    };
+    const addRow = () => {
+      if (G.busy || rows.length >= 4) return;
+      const r = rows.length, ps = rowAt(r).map((at, i) => {
+        const p = slab(lot[i], at, "pc");
+        rowsG.appendChild(p);
+        dropIn(p);
+        p.addEventListener("click", () => {
+          if (G.busy) return;
+          flip(p);
+          good();
+          refresh();
+        });
+        return p;
+      });
+      const h = el("g", { class: "btn", transform: `translate(${318},${119 + r * 74})` }, rowsG);
+      el("circle", { r: 13, fill: "var(--panel2)", stroke: "var(--hot)", "stroke-width": 3 }, h);
+      text("\u21BB", 0, 6, 16, "", h);
+      h.addEventListener("click", () => {
+        if (G.busy) return;
+        ps.forEach(flip);
+        good();
+        refresh();
+      });
+      ps.handle = h;
+      rows.push(ps);
+      good();
+      SFX.snap();
+      refresh();
+    };
+    const delRow = () => {
+      if (G.busy || !rows.length) return;
+      const ps = rows.pop();
+      ps.forEach((p) => p.remove());
+      ps.handle.remove();
+      SFX.tick();
+      refresh();
+    };
+    const check = () => {
+      const want = reduce(lot).map((v) => v * k), got = reduce(all());
+      const exact = all().every((p) => p.neg === (lot[all().indexOf(p) % lot.length].neg !== k < 0)) && rows.length === Math.abs(k);
+      if (same(got, want) && exact) {
+        good();
+        line(`${title} = ${poly(...want)}`);
+        return done(`${title} = ${poly(...want)} : le facteur multiplie CHAQUE terme, signe compris.`);
+      }
+      if (rows.length !== Math.abs(k))
+        return bad(`Il faut ${Math.abs(k)} lot${Math.abs(k) > 1 ? "s" : ""} : compte les rang\xE9es.`);
+      const x = witness(want, got);
+      bad(
+        `Contr\xF4le avec x = ${x} : ${title} vaut ${shown(valueAt(want, x))}, ta commande vaut ${shown(valueAt(got, x))}. Regarde le signe de chaque dalle.`
+      );
+    };
+    button("+ un lot", 40, 250, 220, addRow, "var(--unit)");
+    button("\u2212 un lot", 40, 312, 220, delRow, "var(--panel2)").querySelector("text").style.fill = "var(--ink)";
+    button("\u2713 Valider", 40, 392, 220, check);
+    text("\u21BB retourne toute une rang\xE9e \xB7 clic sur une dalle : elle seule", 610, 440, 15, "soft");
+    legend(500);
+    setSolver(async () => {
+      while (rows.length > Math.abs(k)) delRow();
+      while (rows.length < Math.abs(k)) {
+        addRow();
+        await wait(250);
+      }
+      for (const ps of rows)
+        for (const p of ps) {
+          const wantNeg = lot[ps.indexOf(p)].neg !== k < 0;
+          if (p.neg !== wantNeg) {
+            flip(p);
+            await wait(120);
+          }
+        }
+      refresh();
+      await wait(400);
+      check();
+    });
+    hint([150, 276]);
+    refresh();
+  }
+
+  // docs/reports/mockups/chantier/panels.js
+  var shuffle = (a) => a.map((v) => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  var minus = (s) => String(s).trim().replace(/−/g, "-").replace(/\s+/g, "").replace(",", ".");
+  function story(panels) {
+    let i = 0;
+    const next = () => {
+      if (G.busy) return;
+      SFX.tick();
+      if (++i >= panels.length) return done("", { quiet: true });
+      show();
+    };
+    const show = () => {
+      const p = panels[i];
+      clearStage();
+      p.art?.();
+      if (p.zero) zero(p.zero, p.chest ?? "?");
+      line(p.line || "\u2026");
+      html(
+        `<div class="caption"><div><b>${p.who || "Z\xC9RO"}</b></div><span>${p.say}</span><button class="big go" id="snext">${i === panels.length - 1 ? "C\u2019est parti \u25B8" : "Continuer \u25B8"}</button></div>`
+      );
+      $("snext").onclick = next;
+    };
+    setSolver(async () => {
+      while (!G.busy) {
+        next();
+        await wait(120);
+      }
+    });
+    show();
+  }
+  function quiz({ title = "\xC9chauffement", intro, items, bravo = "Tout est en place pour la suite." }) {
+    let i = 0;
+    zero(intro, items.length);
+    const show = () => {
+      const it = items[i], opts = shuffle(it.o.map((t, k) => ({ t, ok: k === it.a })));
+      line(it.line || title);
+      const L = html(
+        `<div class="panel center"><div class="qsmall">${title} \xB7 ${i + 1} / ${items.length}</div><div class="qbig">${it.q}</div><div class="opts">${opts.map((o) => `<button class="big" data-ok="${o.ok ? 1 : 0}">${o.t}</button>`).join("")}</div></div>`
+      );
+      L.querySelectorAll(".opts .big").forEach(
+        (b) => b.onclick = () => {
+          if (G.busy || b.disabled) return;
+          if (b.dataset.ok === "1") {
+            good();
+            SFX.pop();
+            b.classList.add("right");
+            L.querySelectorAll(".opts .big").forEach((o) => o.disabled = true);
+            chest(items.length - i - 1);
+            if (it.yes) zero(it.yes, null);
+            setTimeout(() => {
+              if (++i >= items.length) done(bravo);
+              else show();
+            }, 520);
+          } else {
+            b.classList.add("wrong");
+            b.disabled = true;
+            bad(it.why || "Regarde encore : ce n\u2019est pas ce que donne le calcul.");
+          }
+        }
+      );
+    };
+    setSolver(async () => {
+      while (!G.busy) {
+        document.querySelector('#html [data-ok="1"]:not(:disabled)')?.click();
+        await wait(650);
+      }
+    });
+    show();
+  }
+  function sprint({ title = "Le sprint", intro, seconds = 60, gen: gen2, goals = [6, 9, 12] }) {
+    let score = 0, left = seconds, timer = 0, running = false;
+    zero(intro, "0");
+    line(`${title} : ${seconds} secondes`);
+    const finish = () => {
+      clearInterval(timer);
+      running = false;
+      const stars = score >= goals[2] ? 3 : score >= goals[1] ? 2 : score >= goals[0] ? 1 : 0;
+      if (!stars) {
+        html(
+          `<div class="panel center"><div class="qbig">${score} bonne${score > 1 ? "s" : ""} r\xE9ponse${score > 1 ? "s" : ""}</div><p>Il en faut ${goals[0]} pour passer. Les m\xEAmes calculs reviennent : tu vas plus vite \xE0 chaque essai.</p><button class="big go" id="sgo">Rejouer</button></div>`
+        );
+        $("sgo").onclick = start;
+        return zero(`Presque : ${score}. Encore un essai ?`, score, "sad");
+      }
+      setStars(stars);
+      html(
+        `<div class="panel center"><div class="qsmall">${title}</div><div class="qbig">${score} bonnes r\xE9ponses</div><p>${goals[0]} : \u2605 \xB7 ${goals[1]} : \u2605\u2605 \xB7 ${goals[2]} : \u2605\u2605\u2605</p></div>`
+      );
+      done(`${score} calculs justes en ${seconds} secondes.`, { chestText: String(score) });
+    };
+    const ask = () => {
+      const it = gen2(), opts = shuffle(it.o.map((t, k) => ({ t, ok: k === it.a })));
+      const L = html(
+        `<div class="panel center"><div class="timer"><i id="tbar" style="width:${left / seconds * 100}%"></i></div><div class="score">\u2605 ${score}</div><div class="qbig">${it.q}</div><div class="opts">${opts.map((o) => `<button class="big" data-ok="${o.ok ? 1 : 0}">${o.t}</button>`).join("")}</div></div>`
+      );
+      L.querySelectorAll(".opts .big").forEach(
+        (b) => b.onclick = () => {
+          if (!running) return;
+          if (b.dataset.ok === "1") {
+            score++;
+            G.combo++;
+            SFX.pop();
+            chest(score);
+          } else {
+            G.combo = 0;
+            SFX.bad();
+            left = Math.max(0, left - 2);
+            toast("\u22122 secondes");
+          }
+          ask();
+        }
+      );
+    };
+    const start = () => {
+      score = 0;
+      left = seconds;
+      running = true;
+      chest(0);
+      ask();
+      timer = setInterval(() => {
+        left -= 0.1;
+        const b = $("tbar");
+        if (b) b.style.width = `${Math.max(0, left / seconds * 100)}%`;
+        if (left <= 0) finish();
+      }, 100);
+    };
+    html(
+      `<div class="panel center"><div class="qsmall">${title}</div><div class="qbig">${seconds} secondes, un calcul \xE0 la fois</div><p>Une bonne r\xE9ponse : +1. Une erreur : \u22122 secondes. ${goals[0]} pour passer, ${goals[2]} pour les trois \xE9toiles.</p><button class="big go" id="sgo">Partir</button></div>`
+    );
+    $("sgo").onclick = start;
+    setSolver(async () => {
+      if (!running) start();
+      score = goals[2];
+      chest(score);
+      await wait(200);
+      finish();
+    });
+    G.onLeave = () => clearInterval(timer);
+  }
+  function forge({
+    title = "\xC9cris ta r\xE8gle",
+    intro,
+    evidence,
+    sentence,
+    test,
+    seal,
+    idle,
+    lineText = "ta r\xE8gle = ?"
+  }) {
+    const pick = {};
+    zero(intro, "?");
+    idle?.();
+    line(lineText);
+    const render = () => {
+      const rows = evidence ? `<table class="ev"><tr>${evidence.head.map((h) => `<th>${h}</th>`).join("")}</tr>${evidence.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>` : "";
+      const words = sentence.map(
+        (p) => typeof p === "string" ? p : `<span class="pick">${p.o.map((o) => `<button class="chip${pick[p.id] === o ? " on" : ""}" data-id="${p.id}" data-o="${o}">${o}</button>`).join("")}</span>`
+      ).join("");
+      const L = html(
+        `<div class="panel right"><h3>${title}</h3>${evidence ? "<p>Ce que le plateau t\u2019a montr\xE9 :</p>" : ""}${rows}<div class="sentence">${words}</div><button class="big go" id="ftest">Tester ma r\xE8gle</button><div id="fseal"></div></div>`
+      );
+      L.querySelectorAll(".chip").forEach(
+        (c) => c.onclick = () => {
+          if (G.busy) return;
+          pick[c.dataset.id] = c.dataset.o;
+          SFX.tick();
+          render();
+        }
+      );
+      $("ftest").onclick = run;
+    };
+    const run = () => {
+      if (G.busy) return;
+      const holes = sentence.filter((p) => typeof p !== "string");
+      if (holes.some((p) => !pick[p.id]))
+        return zero("Ta r\xE8gle a encore un trou : choisis un mot pour chaque case.", null);
+      const r = test ? test(pick) : { ok: holes.every((p) => pick[p.id] === p.a) };
+      if (r.line) line(r.line);
+      if (!r.ok) return bad(r.msg || "Sur ce cas, ta r\xE8gle ne donne pas ce que montre le plateau.");
+      good();
+      SFX.win();
+      burst(300, 260, "var(--unit)", 20);
+      $("fseal").innerHTML = `<div class="seal">R\xE8gle scell\xE9e : ${seal.name}
+${seal.rule}</div>`;
+      done(r.msg || `Ta r\xE8gle tient sur un cas que tu n\u2019avais jamais vu. Elle a un nom : ${seal.name}.`);
+    };
+    setSolver(async () => {
+      sentence.filter((p) => typeof p !== "string").forEach((p) => pick[p.id] = p.a);
+      render();
+      await wait(300);
+      run();
+    });
+    render();
+  }
+  function fields(template, id) {
+    let n = 0;
+    const markup = template.map((p) => {
+      if (typeof p === "string") return `<span>${p}</span>`;
+      const k = `${id}_${n++}`;
+      return p.o ? `<button class="chip" id="${k}" data-v="">?</button>` : `<input class="num" id="${k}" inputmode="numeric" autocomplete="off" style="width:${p.w || 70}px">`;
+    }).join("");
+    const holes = template.filter((p) => typeof p !== "string");
+    const node = (i) => $(`${id}_${i}`);
+    const wire = () => holes.forEach((p, i) => {
+      if (p.o)
+        node(i).onclick = () => {
+          const e = node(i), at = p.o.indexOf(e.dataset.v);
+          e.dataset.v = p.o[(at + 1) % p.o.length];
+          e.textContent = e.dataset.v;
+          e.classList.add("on");
+          SFX.tick();
+        };
+    });
+    const read = (i) => holes[i].o ? node(i).dataset.v : minus(node(i).value);
+    const right = (i) => holes[i].o ? read(i) === holes[i].a : read(i) !== "" && Number(read(i)) === holes[i].a;
+    const check = () => {
+      let ok = true;
+      holes.forEach((p, i) => {
+        const good1 = right(i);
+        ok = ok && good1;
+        if (!p.o) {
+          node(i).classList.toggle("bad", !good1);
+          node(i).classList.toggle("good", good1);
+        }
+      });
+      return ok;
+    };
+    const solve = () => holes.forEach((p, i) => {
+      if (p.o) {
+        node(i).dataset.v = p.a;
+        node(i).textContent = p.a;
+      } else node(i).value = String(p.a);
+    });
+    return { markup, wire, check, solve };
+  }
+  function written({ title = "\xC0 toi, par \xE9crit", intro, prompt, template, help, bravo, lineText }) {
+    zero(intro, "?");
+    const f = fields(template, "w");
+    html(
+      `<div class="panel center"><div class="qsmall">${title}</div><p>${prompt}</p><div class="expr">${f.markup}</div><button class="big go" id="wok">Valider</button><p id="whelp" class="helpt"></p></div>`
+    );
+    f.wire();
+    const check = () => {
+      if (G.busy) return;
+      if (f.check()) {
+        good();
+        return done(bravo || "Exact, et sans plateau.");
+      }
+      $("whelp").textContent = help || "";
+      bad(help || "Une case ne va pas : refais le calcul terme par terme.");
+    };
+    $("wok").onclick = check;
+    setSolver(async () => {
+      f.solve();
+      await wait(300);
+      check();
+    });
+    line(lineText || prompt.replace(/<[^>]+>/g, ""));
+  }
+  function brevet({ title, source = "D\xE9fi brevet", statement, parts, bravo }) {
+    zero("Comme au brevet : tout est dans l\u2019\xE9nonc\xE9. R\xE9ponds question par question.", parts.length);
+    const fs = parts.map((p, i) => fields(p.template, `b${i}`));
+    html(`<div class="panel full sheet"><div class="tag">${source.toUpperCase()}</div><h3>${title}</h3><p>${statement}</p>
+    ${parts.map((p, i) => `<div class="part${i ? " locked" : ""}" id="part${i}"><p><b>${i + 1}.</b> ${p.q}</p><div class="expr">${fs[i].markup}<button class="big go" id="bok${i}" style="font-size:.95rem;padding:8px 14px">Valider</button></div><p class="helpt" id="bh${i}"></p></div>`).join("")}</div>`);
+    let at = 0;
+    const check = (i) => {
+      if (G.busy || i !== at) return;
+      if (!fs[i].check()) {
+        $(`bh${i}`).textContent = parts[i].help || "";
+        return bad(parts[i].help || "Une case ne va pas : reprends ce calcul.");
+      }
+      good();
+      SFX.pop();
+      $(`part${i}`).classList.add("won");
+      $(`bh${i}`).textContent = parts[i].ok || "\u2714";
+      $(`bh${i}`).style.color = "var(--ok)";
+      at++;
+      chest(parts.length - at);
+      if (at === parts.length) return done(bravo || "Exercice complet : chaque r\xE9ponse est juste.");
+      $(`part${at}`).classList.remove("locked");
+    };
+    fs.forEach((f, i) => {
+      f.wire();
+      $(`bok${i}`).onclick = () => check(i);
+    });
+    setSolver(async () => {
+      while (at < parts.length && !G.busy) {
+        fs[at].solve();
+        await wait(250);
+        check(at);
+        await wait(250);
+      }
+    });
+    line(title);
+  }
+  function fiche({ rules, example, traps, words }) {
+    zero("Ta fiche : tout ce que tu as forg\xE9 dans cette le\xE7on, sur un seul \xE9cran.", "\u2713");
+    html(`<div class="panel full"><div class="fiche">
+    <div class="col"><section style="flex:1"><h4>Les r\xE8gles forg\xE9es</h4>${rules.map((r) => `<div class="r"><b>${r.rule}</b><small>${r.name} \u2014 ex. ${r.ex}</small></div>`).join("")}</section>
+      <section><h4>Un exemple pas \xE0 pas</h4>${example.map((l) => `<p>${l}</p>`).join("")}</section></div>
+    <div class="col"><section><h4>Les pi\xE8ges</h4><ul>${traps.map((t) => `<li>${t}</li>`).join("")}</ul></section>
+      <section style="flex:1"><h4>Les mots</h4>${words.map(([w, d]) => `<p><b>${w}</b> : ${d}</p>`).join("")}</section>
+      <button class="big go" id="fok">J\u2019ai tout relu \u2714</button></div></div></div>`);
+    const ok = () => !G.busy && done("Le\xE7on boucl\xE9e. La fiche reste ouverte depuis la carte.", { quiet: true, chestText: "\u2713" });
+    $("fok").onclick = ok;
+    setSolver(async () => ok());
+    line("La fiche de la le\xE7on");
+  }
+
+  // docs/reports/mockups/chantier/l1.js
+  var rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  var pickOne = (a) => a[rnd(0, a.length - 1)];
+  var pile = (x, y, list) => list.forEach(([k, n], j) => {
+    for (let i = 0; i < n; i++)
+      el("rect", {
+        x: x + j * 110,
+        y: y - i * 20,
+        width: k === "strip" ? 96 : 40,
+        height: 17,
+        rx: 4,
+        fill: FILL[k],
+        stroke: "#0e1426",
+        "stroke-width": 2
+      });
+  });
+  var art = {
+    order() {
+      backdrop();
+      person(null, 200, 222, { shirt: "#e07a3f", s: 1.35 });
+      zeroArt(null, 760, 300, 1.9, "5");
+      pile(390, 384, [
+        ["strip", 2],
+        ["unit", 3]
+      ]);
+      el("rect", { x: 330, y: 250, width: 300, height: 50, rx: 14, fill: "#0e1426", opacity: 0.85 });
+      text("la commande : 2x + 3", 480, 283, 22).style.fill = "#fff";
+    },
+    cancel() {
+      backdrop();
+      person(null, 200, 222, { shirt: "#e07a3f", s: 1.35 });
+      zeroArt(null, 760, 300, 1.9, "?");
+      el("path", {
+        d: "M300 110h300a20 20 0 0 1 20 20v60a20 20 0 0 1-20 20h-230l-50 40 10-40h-30a20 20 0 0 1-20-20v-60a20 20 0 0 1 20-20z",
+        fill: "#fff",
+        stroke: "#e0524f",
+        "stroke-width": 4
+      });
+      text("\xAB J\u2019annule tout ! \xBB", 450, 172, 28).style.fill = "#16203d";
+      pile(390, 384, [
+        ["strip", 2],
+        ["unit", 3]
+      ]);
+    },
+    slip() {
+      backdrop();
+      zeroArt(null, 220, 290, 2.1, "?");
+      el("rect", { x: 420, y: 90, width: 400, height: 290, rx: 14, fill: "#f4f6ff", transform: "rotate(-3 620 235)" });
+      text("BON DE RETOUR", 620, 150, 24).style.fill = "#16203d";
+      text("\u2212(2x + 3) = ?", 620, 240, 42).style.fill = "#16203d";
+      el("rect", { x: 470, y: 290, width: 300, height: 34, rx: 6, fill: NEG, opacity: 0.85 });
+    }
+  };
+  var LOTS = {
+    "\u2212a \u2212 b": [S("strip", true), ...many(2, "unit", true)],
+    "\u2212a + b": [S("strip", true), ...many(2, "unit")],
+    "a \u2212 b": [S("strip"), ...many(2, "unit", true)],
+    "a + b": [S("strip"), ...many(2, "unit")]
+  };
+  function testOpposite(pickd) {
+    const cases = [
+      [[S("strip"), ...many(2, "unit")], LOTS[pickd.p], "x + 2"],
+      [[S("strip"), ...many(2, "unit", true)], LOTS[pickd.m], "x \u2212 2"]
+    ];
+    for (const [order, lot, name] of cases) {
+      const left = cancelTest(order, lot, `la commande ${name} et ton lot de retour, ensemble`);
+      if (left.length)
+        return {
+          ok: false,
+          line: `\u2212(${name}) = ${exprOf(lot)} ?`,
+          msg: `Avec ta r\xE8gle, le retour de ${name} est ${exprOf(lot)}. Sur la table il reste ${sum([
+            [reduce(left)[1], "x"],
+            [reduce(left)[2], ""]
+          ])} : la commande n\u2019est pas annul\xE9e.`
+        };
+    }
+    return {
+      ok: true,
+      line: "\u2212(a + b) = \u2212a \u2212 b     \u2212(a \u2212 b) = \u2212a + b",
+      msg: "Sur les deux commandes, ton lot annule tout. Ta r\xE8gle est scell\xE9e : prendre l\u2019oppos\xE9, c\u2019est changer le signe de CHAQUE terme."
+    };
+  }
+  function gen() {
+    const fam = rnd(0, 2), a = rnd(2, 6), b = pickOne([-9, -7, -5, -4, -3, -2, 2, 3, 4, 5, 7, 9]);
+    const inner = sum([
+      [a, "x"],
+      [b, ""]
+    ]);
+    if (fam === 0)
+      return {
+        q: `\u2212(${inner})`,
+        o: [
+          sum([
+            [-a, "x"],
+            [-b, ""]
+          ]),
+          sum([
+            [-a, "x"],
+            [b, ""]
+          ]),
+          sum([
+            [a, "x"],
+            [-b, ""]
+          ])
+        ],
+        a: 0
+      };
+    if (fam === 1) {
+      const c = a + rnd(1, 5);
+      return {
+        q: `${c}x \u2212 (${inner})`,
+        o: [
+          sum([
+            [c - a, "x"],
+            [-b, ""]
+          ]),
+          sum([
+            [c - a, "x"],
+            [b, ""]
+          ]),
+          sum([
+            [c + a, "x"],
+            [-b, ""]
+          ])
+        ],
+        a: 0
+      };
+    }
+    const k = rnd(2, 5), inner2 = sum([
+      [1, "x"],
+      [b, ""]
+    ]);
+    return {
+      q: `\u2212${k}(${inner2})`,
+      o: [
+        sum([
+          [-k, "x"],
+          [-k * b, ""]
+        ]),
+        sum([
+          [-k, "x"],
+          [k * b, ""]
+        ]),
+        sum([
+          [-k, "x"],
+          [-b, ""]
+        ])
+      ],
+      a: 0
+    };
+  }
+  var LESSON = {
+    id: "l1",
+    n: 1,
+    title: "L\u2019oppos\xE9 d\u2019une expression",
+    tagline: "et le moins devant une parenth\xE8se",
+    world: "Le chantier des dalles",
+    hello: "Bienvenue sur le chantier ! Aujourd\u2019hui, des clients annulent et rendent des dalles. Clique la premi\xE8re \xE9tape.",
+    goals: [
+      "\xE9crire l\u2019oppos\xE9 d\u2019une expression",
+      "supprimer une parenth\xE8se pr\xE9c\xE9d\xE9e d\u2019un moins, puis r\xE9duire",
+      "d\xE9velopper k(a + b) quand k est n\xE9gatif"
+    ],
+    next: { title: "D\xE9velopper un produit de deux sommes", href: "chantier-lecon-2.html" },
+    steps: [
+      {
+        id: "warm",
+        name: "\xC9chauffement",
+        icon: "\u26A1",
+        gesture: "toucher",
+        text: "Six calculs rapides sur ce que tu sais d\xE9j\xE0 : les oppos\xE9s, r\xE9duire, distribuer.",
+        bravo: "Les outils de 4e sont l\xE0. La suite : des expressions enti\xE8res \xE0 retourner.",
+        rounds: [
+          () => quiz({
+            intro: "Six calculs \xE9clair pour r\xE9veiller les outils dont on va se servir.",
+            items: [
+              {
+                q: "L\u2019oppos\xE9 de 7",
+                o: ["\u22127", "7", "0"],
+                a: 0,
+                why: "L\u2019oppos\xE9 de 7 est le nombre qui, ajout\xE9 \xE0 7, donne 0."
+              },
+              { q: "L\u2019oppos\xE9 de \u22124", o: ["4", "\u22124", "0"], a: 0, why: "\u22124 + ? = 0 : il faut ajouter 4." },
+              { q: "6 + (\u22126)", o: ["0", "12", "\u221212"], a: 0, why: "Un nombre et son oppos\xE9 s\u2019annulent." },
+              { q: "5x + 2x", o: ["7x", "10x", "7x\xB2"], a: 0, why: "Cinq bandes x et deux bandes x : sept bandes x." },
+              {
+                q: "3x \u2212 5x",
+                o: ["\u22122x", "2x", "\u22128x"],
+                a: 0,
+                why: "Trois bandes \xE0 poser, cinq \xE0 retirer : il en reste deux \xE0 retirer."
+              },
+              {
+                q: "3(x + 2)",
+                o: ["3x + 6", "3x + 2", "x + 6"],
+                a: 0,
+                why: "Le 3 multiplie chaque terme : 3 \xD7 x et 3 \xD7 2."
+              }
+            ]
+          })
+        ]
+      },
+      {
+        id: "story",
+        name: "La commande",
+        icon: "\u{1F4AC}",
+        auto: true,
+        text: "Un client, une commande\u2026 et un coup de fil.",
+        rounds: [
+          () => story([
+            {
+              art: art.order,
+              who: "LE CLIENT",
+              say: "Bonjour ! Pour ma terrasse, il me faut 2 bandes de longueur x et 3 petites dalles : 2x + 3.",
+              zero: "Commande not\xE9e : 2x + 3. Mon \xE9cran compte les dalles : 5.",
+              chest: "5",
+              line: "la commande : 2x + 3"
+            },
+            {
+              art: art.cancel,
+              who: "LE CLIENT",
+              say: "All\xF4 ? Finalement j\u2019annule TOUT. Vous pouvez tout reprendre ?",
+              zero: "Annuler, c\u2019est faire dispara\xEEtre la commande. Il me faut un bon de retour.",
+              line: "2x + 3 \u2026 annul\xE9e"
+            },
+            {
+              art: art.slip,
+              who: "Z\xC9RO",
+              say: "Sur le bon de retour, j\u2019\xE9cris l\u2019oppos\xE9 de la commande : ce qui, ajout\xE9 \xE0 2x + 3, ne laisse RIEN. Mais c\u2019est quoi, l\u2019oppos\xE9 de 2x + 3 ?",
+              line: "\u2212(2x + 3) = ?"
+            }
+          ])
+        ]
+      },
+      {
+        id: "k1",
+        name: "L\u2019oppos\xE9",
+        icon: "\u{1F5DD}",
+        gesture: "cliquer \xB7 glisser \xB7 \xE9crire sa r\xE8gle",
+        key: { name: "la cl\xE9 du retour", rule: "\u2212(a + b) = \u2212a \u2212 b\n\u2212(a \u2212 b) = \u2212a + b" },
+        text: "Clique une dalle du lot pour la retourner (hachur\xE9e = \xE0 retirer), puis glisse-la sur la table : elle doit y rencontrer son oppos\xE9e.",
+        bet: {
+          q: "Pour annuler la commande 2x + 3, que faut-il retourner ?",
+          o: ["les 2 bandes", "les 3 petites", "les 5 dalles"],
+          a: 2
+        },
+        rounds: [
+          () => flipper(
+            [...many(2, "strip"), ...many(3, "unit")],
+            [false, false, false, false, false],
+            "Le client annule 2x + 3. Pr\xE9pare le lot de retour et vide la table."
+          ),
+          () => flipper(
+            [S("sq"), S("strip"), ...many(2, "unit", true)],
+            [false, false, true, true],
+            "Cette commande, x\xB2 + x \u2212 2, contient d\xE9j\xE0 des dalles \xE0 retirer. Que deviennent-elles sur le bon de retour ?"
+          ),
+          () => flipper(
+            [...many(2, "strip", true), ...many(3, "unit")],
+            [true, false, false, true, false],
+            "Un apprenti a pr\xE9par\xE9 le retour de \u22122x + 3\u2026 n\u2019importe comment. V\xE9rifie chaque dalle avant de la glisser."
+          ),
+          () => forge({
+            intro: "Trois retours r\xE9ussis. \xC9cris maintenant TA r\xE8gle ; je la teste sur deux commandes : x + 2 et x \u2212 2.",
+            evidence: {
+              head: ["la commande", "son oppos\xE9"],
+              rows: [
+                ["2x + 3", "\u22122x \u2212 3"],
+                ["x\xB2 + x \u2212 2", "\u2212x\xB2 \u2212 x + 2"],
+                ["\u22122x + 3", "2x \u2212 3"]
+              ]
+            },
+            sentence: [
+              "L\u2019oppos\xE9 de a + b est ",
+              { id: "p", o: ["\u2212a + b", "\u2212a \u2212 b", "a \u2212 b"], a: "\u2212a \u2212 b" },
+              ". L\u2019oppos\xE9 de a \u2212 b est ",
+              { id: "m", o: ["\u2212a \u2212 b", "\u2212a + b", "a + b"], a: "\u2212a + b" },
+              "."
+            ],
+            idle: () => cancelTest([S("strip"), ...many(2, "unit")], [], "commande test n\xB0 1 : x + 2 (puis x \u2212 2)"),
+            lineText: "\u2212(a + b) = ?     \u2212(a \u2212 b) = ?",
+            test: testOpposite,
+            seal: { name: "l\u2019oppos\xE9 d\u2019une expression", rule: "on change le signe de CHAQUE terme" }
+          })
+        ]
+      },
+      {
+        id: "k2",
+        name: "La parenth\xE8se",
+        icon: "\u{1F5DD}",
+        gesture: "cliquer \xB7 glisser",
+        key: { name: "la cl\xE9 de la parenth\xE8se", rule: "a \u2212 (b + c) = a \u2212 b \u2212 c\na \u2212 (b \u2212 c) = a \u2212 b + c" },
+        text: "Le client ne rend qu\u2019une partie. Chaque dalle rendue arrive sur la table comme son oppos\xE9e : retourne-la, puis glisse-la.",
+        bet: {
+          q: "5x + 4 \u2212 (2x + 1) : que devient le \xAB + 1 \xBB de la parenth\xE8se ?",
+          o: ["+ 1", "\u2212 1", "il dispara\xEEt"],
+          a: 1
+        },
+        rounds: [
+          () => subtract(
+            [...many(5, "strip"), ...many(4, "unit")],
+            [...many(2, "strip"), S("unit")],
+            "Le client avait 5x + 4 dalles. Il en rend (2x + 1). Que reste-t-il sur la table ?"
+          ),
+          () => subtract(
+            [...many(6, "strip"), ...many(2, "unit")],
+            [S("strip"), ...many(3, "unit", true)],
+            "6x + 2, moins (x \u2212 3). Attention au \u2212 3 de la parenth\xE8se : que devient-il ?"
+          ),
+          () => subtract(
+            [S("sq"), ...many(3, "strip")],
+            [S("sq"), ...many(2, "strip", true), S("unit")],
+            "x\xB2 + 3x, moins (x\xB2 \u2212 2x + 1). Trois termes dans la parenth\xE8se : trois signes \xE0 changer."
+          ),
+          () => written({
+            intro: "Sans dalles, comme sur ta copie : supprime la parenth\xE8se, puis r\xE9duis.",
+            prompt: "Supprime la parenth\xE8se et r\xE9duis.",
+            template: ["7x \u2212 (3x + 5) = ", { a: 4 }, "x ", { a: "\u2212", o: ["+", "\u2212"] }, " ", { a: 5 }],
+            help: "7x \u2212 (3x + 5) = 7x \u2212 3x \u2212 5 : chaque terme de la parenth\xE8se change de signe.",
+            bravo: "7x \u2212 3x \u2212 5 = 4x \u2212 5. La parenth\xE8se a disparu, les signes ont chang\xE9."
+          })
+        ]
+      },
+      {
+        id: "k3",
+        name: "Le facteur n\xE9gatif",
+        icon: "\u{1F5DD}",
+        gesture: "tamponner \xB7 retourner \xB7 valider",
+        key: { name: "la cl\xE9 du facteur n\xE9gatif", rule: "\u2212k(a + b) = \u2212ka \u2212 kb\n\u2212k(a \u2212 b) = \u2212ka + kb" },
+        text: "Trois clients rendent le m\xEAme lot. Tamponne le lot autant de fois qu\u2019il faut, donne \xE0 chaque dalle son signe, puis valide.",
+        bet: {
+          q: "\u22123(x + 2) : combien de dalles 1, et de quelle sorte ?",
+          o: ["6 \xE0 poser", "6 \xE0 retirer", "2 \xE0 retirer"],
+          a: 1
+        },
+        rounds: [
+          () => multiply(
+            -3,
+            [S("strip"), ...many(2, "unit")],
+            "Trois clients rendent chacun le lot (x + 2) : \u22123(x + 2). Construis la commande."
+          ),
+          () => multiply(
+            -2,
+            [S("strip"), ...many(4, "unit", true)],
+            "\u22122(x \u2212 4) : deux retours d\u2019un lot qui contient d\xE9j\xE0 des dalles \xE0 retirer."
+          ),
+          () => multiply(
+            -1,
+            [S("sq"), S("strip", true), S("unit")],
+            "\u2212(x\xB2 \u2212 x + 1) : un moins tout seul, c\u2019est le facteur \u22121."
+          ),
+          () => written({
+            intro: "Par \xE9crit : le facteur n\xE9gatif multiplie chaque terme.",
+            prompt: "D\xE9veloppe.",
+            template: ["\u22124(2x \u2212 1) = ", { a: -8 }, "x ", { a: "+", o: ["+", "\u2212"] }, " ", { a: 4 }],
+            help: "\u22124 \xD7 2x = \u22128x, et \u22124 \xD7 (\u22121) = + 4 : moins par moins donne plus.",
+            bravo: "\u22128x + 4 : le \u22124 a multipli\xE9 les deux termes, signes compris."
+          })
+        ]
+      },
+      {
+        id: "sprint",
+        name: "Le sprint",
+        icon: "\u{1F3C1}",
+        gesture: "toucher vite",
+        text: "Soixante secondes. Un calcul, trois r\xE9ponses, tu touches la bonne.",
+        bravo: "Les signes ne te pi\xE8gent plus, m\xEAme \xE0 toute vitesse.",
+        rounds: [
+          () => sprint({
+            intro: "Soixante secondes de signes : oppos\xE9, parenth\xE8se, facteur n\xE9gatif. Pr\xEAt ?",
+            gen,
+            goals: [6, 10, 14]
+          })
+        ]
+      },
+      {
+        id: "brevet",
+        name: "D\xE9fi brevet",
+        icon: "\u{1F393}",
+        gesture: "\xE9crire",
+        text: "Un exercice comme sur le sujet : quatre questions qui s\u2019encha\xEEnent.",
+        bravo: "Quatre r\xE9ponses justes : c\u2019est exactement ce qu\u2019on te demandera.",
+        rounds: [
+          () => brevet({
+            title: "Deux expressions \xE0 simplifier",
+            statement: "On donne <b>A = 9x \u2212 (4x + 7)</b> et <b>B = \u22123(2x \u2212 5)</b>.",
+            parts: [
+              {
+                q: "Supprime la parenth\xE8se et r\xE9duis A.",
+                template: ["A = ", { a: 5 }, "x ", { a: "\u2212", o: ["+", "\u2212"] }, " ", { a: 7 }],
+                help: "A = 9x \u2212 4x \u2212 7 : les deux termes de la parenth\xE8se changent de signe.",
+                ok: "A = 5x \u2212 7"
+              },
+              {
+                q: "D\xE9veloppe B.",
+                template: ["B = ", { a: -6 }, "x ", { a: "+", o: ["+", "\u2212"] }, " ", { a: 15 }],
+                help: "\u22123 \xD7 2x = \u22126x et \u22123 \xD7 (\u22125) = + 15.",
+                ok: "B = \u22126x + 15"
+              },
+              {
+                q: "R\xE9duis A + B.",
+                template: ["A + B = ", { a: -1 }, "x + ", { a: 8 }],
+                help: "5x \u2212 6x = \u2212x, et \u22127 + 15 = 8.",
+                ok: "A + B = \u2212x + 8"
+              },
+              {
+                q: "Calcule A + B pour x = 3.",
+                template: ["A + B = ", { a: 5 }],
+                help: "Remplace x par 3 dans \u2212x + 8.",
+                ok: "\u22123 + 8 = 5"
+              }
+            ]
+          })
+        ]
+      },
+      {
+        id: "fiche",
+        name: "La fiche",
+        icon: "\u{1F4C4}",
+        auto: true,
+        text: "Ta page de r\xE9vision : les r\xE8gles, un exemple, les pi\xE8ges.",
+        rounds: [
+          () => fiche({
+            rules: [
+              { rule: "\u2212(a + b) = \u2212a \u2212 b", name: "l\u2019oppos\xE9 d\u2019une somme", ex: "\u2212(2x + 3) = \u22122x \u2212 3" },
+              { rule: "\u2212(a \u2212 b) = \u2212a + b", name: "l\u2019oppos\xE9 d\u2019une diff\xE9rence", ex: "\u2212(x \u2212 2) = \u2212x + 2" },
+              { rule: "a \u2212 (b + c) = a \u2212 b \u2212 c", name: "moins devant une parenth\xE8se", ex: "7x \u2212 (3x + 5) = 4x \u2212 5" },
+              { rule: "\u2212k(a \u2212 b) = \u2212ka + kb", name: "facteur n\xE9gatif", ex: "\u22124(2x \u2212 1) = \u22128x + 4" }
+            ],
+            example: ["A = 9x \u2212 (4x + 7) \u2212 3(2x \u2212 5)", "= 9x \u2212 4x \u2212 7 \u2212 6x + 15", "= \u2212x + 8"],
+            traps: [
+              "Changer le signe du premier terme seulement : \u2212(a + b) n\u2019est pas \u2212a + b.",
+              "Oublier que moins par moins donne plus : \u22123 \xD7 (\u22125) = + 15.",
+              "R\xE9duire avant d\u2019avoir supprim\xE9 la parenth\xE8se."
+            ],
+            words: [
+              ["oppos\xE9", "ce qui, ajout\xE9 \xE0 l\u2019expression, donne 0"],
+              ["d\xE9velopper", "transformer un produit en somme"],
+              ["r\xE9duire", "regrouper les termes de m\xEAme sorte"]
+            ]
+          })
+        ]
+      }
+    ]
+  };
+  mount(LESSON);
+})();
+</script>
+</body>
+</html>

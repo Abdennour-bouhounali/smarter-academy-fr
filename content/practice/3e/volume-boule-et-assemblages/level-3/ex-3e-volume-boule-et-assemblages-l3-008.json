@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-volume-boule-et-assemblages-l3-008",
+  "lessonCode": "volume-boule-et-assemblages",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Ajouter ou retrancher",
+    "estimatedMinutes": 4,
+    "tags": [
+      "assemblage",
+      "solide évidé",
+      "somme",
+      "différence"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_volume-boule-et-assemblages_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un flacon est fait d’un cylindre de volume $180$ cm³ surmonté d’un cône de volume $35$ cm³."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour obtenir le volume de matière de cet objet, que fait-on des deux volumes ? Écris $1$ pour « on les ajoute », $2$ pour « on retranche le second du premier ».",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Demande-toi si la seconde partie est pleine de matière, ou si c’est un vide."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les deux parties sont pleines et posées l’une sur l’autre : chacune apporte sa matière."
+        }
+      ],
+      "feedback": {
+        "correct": "Deux parties pleines : leurs volumes s’ajoutent.",
+        "incorrect": "Une partie pleine ajoute son volume ; un creux, un trou ou un logement retranche le sien."
+      },
+      "solution": {
+        "lines": [
+          "deux parties pleines : une somme"
+        ],
+        "result": "1 (on les ajoute)"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le volume de matière de cet objet, en cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_volume-boule-et-assemblages_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "215",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux volumes sont dans la même unité : il reste une seule opération à faire."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute les deux volumes de l’énoncé."
+        }
+      ],
+      "feedback": {
+        "correct": "$180 + 35 = 215$ cm³.",
+        "incorrect": "Vérifie l’opération choisie, puis le calcul posé."
+      },
+      "solution": {
+        "lines": [
+          "$180 + 35 = 215$ cm³"
+        ],
+        "result": "$215$ cm³"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

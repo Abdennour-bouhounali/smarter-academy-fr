@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l1-003",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une fraction d’une quantité",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fraction",
+      "quantité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Prendre une fraction d’une quantité, c’est multiplier cette quantité par la fraction."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule les $\\dfrac{2}{3}$ de 24 €.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Les … DE » : on multiplie la fraction par la quantité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Partage 24 en 3 parts égales, puis prends-en 2."
+        }
+      ],
+      "feedback": {
+        "correct": "$24 \\div 3 = 8$, puis $2 \\times 8 = 16$ €.",
+        "incorrect": "Divise par le dénominateur, puis multiplie par le numérateur."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{2}{3} \\times 24 = 2 \\times 8 = 16$."
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule les $\\dfrac{5}{8}$ de 40 km.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier, sans unité",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Les … DE » : on multiplie la fraction par la quantité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Partage 40 en 8 parts égales, puis prends-en 5."
+        }
+      ],
+      "feedback": {
+        "correct": "$40 \\div 8 = 5$, puis $5 \\times 5 = 25$ km.",
+        "incorrect": "Divise par le dénominateur, puis multiplie par le numérateur."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{5}{8} \\times 40 = 5 \\times 5 = 25$."
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

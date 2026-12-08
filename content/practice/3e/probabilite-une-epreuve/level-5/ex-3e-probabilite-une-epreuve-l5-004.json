@@ -1,0 +1,117 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l5-004",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un membre choisi au hasard",
+    "estimatedMinutes": 6,
+    "tags": [
+      "probabilité",
+      "événement contraire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Dans une école de musique, chaque membre pratique une seule activité : $14$ font piano, $10$ font guitare, $6$ font flûte. On choisit un membre au hasard."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité qu’il pratique piano ou guitare ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4/5",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{24}{30} = \\dfrac{4}{5}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues possibles : $14 + 10 + 6 = 30$",
+          "issues favorables : $14 + 10 = 24$",
+          "$p = \\dfrac{24}{30} = \\dfrac{4}{5}$"
+        ],
+        "result": "4/5"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité qu’il ne pratique pas piano ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8/15",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cet événement est le contraire de « il pratique cette activité »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord la probabilité qu’il la pratique, puis retire-la à $1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{14}{30} = \\dfrac{16}{30} = \\dfrac{8}{15}$.",
+        "incorrect": "Le dénominateur compte tous les membres, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "$p(\\text{piano}) = \\dfrac{14}{30}$",
+          "$1 - \\dfrac{14}{30} = \\dfrac{8}{15}$"
+        ],
+        "result": "8/15"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

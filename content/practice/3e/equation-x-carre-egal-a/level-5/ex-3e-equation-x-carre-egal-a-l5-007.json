@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l5-007",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Le carré d’une parenthèse",
+    "estimatedMinutes": 10,
+    "tags": [
+      "équation",
+      "carré",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "On veut résoudre l’équation $(x − 7)^2 = 144$. On pose $X = x − 7$ : l’équation devient $X^2 = 144$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la solution positive de $X^2 = 144$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nombre positif dont le carré est 144."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Récite les carrés des nombres entiers."
+        }
+      ],
+      "feedback": {
+        "correct": "$X = 12$ ou $X = −12$.",
+        "incorrect": "Cherche le nombre qui, multiplié par lui-même, donne 144."
+      },
+      "solution": {
+        "lines": [
+          "$X^2 = 144$ : $X = 12$ ou $X = −12$."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la plus grande solution $x$ de l’équation de départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "19",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$X = x − 7$ : pour retrouver $x$, on ajoute 7."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x − 7 = 12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 7 + 12 = 19$.",
+        "incorrect": "Reviens à $x$ : chaque valeur de $X$ donne une valeur de $x$."
+      },
+      "solution": {
+        "lines": [
+          "$x − 7 = 12$ donne $x = 19$."
+        ],
+        "result": "19"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la plus petite solution ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’autre valeur de $X$ est −12."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $x − 7 = −12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$x = 7 − 12 = −5$. Vérification : $(−5 − 7)^2 = (−12)^2 = 144$.",
+        "incorrect": "N’oublie pas la valeur négative de $X$."
+      },
+      "solution": {
+        "lines": [
+          "$x − 7 = −12$ donne $x = −5$.",
+          "Les solutions sont −5 et 19."
+        ],
+        "result": "−5"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

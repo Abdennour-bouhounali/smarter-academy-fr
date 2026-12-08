@@ -1,0 +1,117 @@
+{
+  "id": "ex-3e-probabilite-une-epreuve-l5-006",
+  "lessonCode": "probabilite-une-epreuve",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un membre choisi au hasard",
+    "estimatedMinutes": 6,
+    "tags": [
+      "probabilité",
+      "événement contraire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_probabilite-une-epreuve_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Dans un atelier, chaque membre pratique une seule activité : $9$ font dessin, $8$ font poterie, $7$ font couture. On choisit un membre au hasard."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité qu’il pratique dessin ou poterie ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17/24",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les issues sont équiprobables : la probabilité se calcule en comptant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le nombre d’issues favorables par le nombre d’issues possibles, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{17}{24}$.",
+        "incorrect": "Le dénominateur compte toutes les issues possibles, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "issues possibles : $9 + 8 + 7 = 24$",
+          "issues favorables : $9 + 8 = 17$",
+          "$p = \\dfrac{17}{24}$"
+        ],
+        "result": "17/24"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité qu’il ne pratique pas dessin ?",
+      "learningPoints": [
+        {
+          "code": "3e_probabilite-une-epreuve_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5/8",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cet événement est le contraire de « il pratique cette activité »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule d’abord la probabilité qu’il la pratique, puis retire-la à $1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{9}{24} = \\dfrac{15}{24} = \\dfrac{5}{8}$.",
+        "incorrect": "Le dénominateur compte tous les membres, et la fraction doit être irréductible."
+      },
+      "solution": {
+        "lines": [
+          "$p(\\text{dessin}) = \\dfrac{9}{24}$",
+          "$1 - \\dfrac{9}{24} = \\dfrac{5}{8}$"
+        ],
+        "result": "5/8"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

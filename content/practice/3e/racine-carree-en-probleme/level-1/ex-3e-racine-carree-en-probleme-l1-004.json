@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-racine-carree-en-probleme-l1-004",
+  "lessonCode": "racine-carree-en-probleme",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Encadrer une racine carrée",
+    "estimatedMinutes": 3,
+    "tags": [
+      "racine carrée",
+      "encadrement"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_racine-carree-en-probleme_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On cherche à encadrer $\\sqrt{41}$ entre deux entiers qui se suivent. La calculatrice affiche $\\sqrt{41} \\approx 6{,}403\\,1$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le plus grand entier dont le carré est plus petit que $41$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche les deux carrés parfaits qui entourent $41$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Essaie les carrés des entiers, un par un."
+        }
+      ],
+      "feedback": {
+        "correct": "$6^{2} = 36$ et $7^{2} = 49$ entourent $41$.",
+        "incorrect": "Reprends le calcul ligne par ligne."
+      },
+      "solution": {
+        "lines": [
+          "$6^{2} = 36$ et $7^{2} = 49$.",
+          "$6 < \\sqrt{41} < 7$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne la valeur approchée de $\\sqrt{41}$ au dixième près.",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6,4",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour arrondir au dixième près, on regarde le chiffre des centièmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À partir de 5, on arrondit au-dessus ; sinon on garde le chiffre."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sqrt{41} \\approx 6{,}4$ au dixième près.",
+        "incorrect": "Regarde le chiffre qui suit celui que tu gardes."
+      },
+      "solution": {
+        "lines": [
+          "$\\sqrt{41} \\approx 6{,}403\\,1$.",
+          "Au dixième près : $6{,}4$."
+        ],
+        "result": "6{,}4"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

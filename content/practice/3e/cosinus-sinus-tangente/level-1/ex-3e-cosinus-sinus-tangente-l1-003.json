@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l1-003",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Nommer les côtés",
+    "estimatedMinutes": 3,
+    "tags": [
+      "triangle rectangle",
+      "vocabulaire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $EFG$ est rectangle en $F$, avec $FG = 5$ cm, $EF = 12$ cm et $EG = 13$ cm. On regarde l’angle $\\widehat{FGE}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la longueur de l’hypoténuse, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Repère d’abord l’angle droit : l’hypoténuse lui fait face."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’angle droit est en $F$ : quel côté ne touche pas ce sommet ?"
+        }
+      ],
+      "feedback": {
+        "correct": "L’hypoténuse est $[EG]$, en face de l’angle droit : $13$ cm.",
+        "incorrect": "L’hypoténuse ne touche pas le sommet de l’angle droit ; c’est le plus long côté."
+      },
+      "solution": {
+        "lines": [
+          "angle droit en $F$",
+          "hypoténuse : $[EG]$, soit $13$ cm"
+        ],
+        "result": "13 cm"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la longueur du côté adjacent à l’angle $\\widehat{FGE}$, en centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le côté adjacent à un angle touche son sommet, et ce n’est pas l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le sommet de l’angle est $G$ : cherche le côté de l’angle droit qui le touche."
+        }
+      ],
+      "feedback": {
+        "correct": "Le côté adjacent à l’angle $\\widehat{FGE}$ est $[FG]$ : $5$ cm.",
+        "incorrect": "Adjacent : il touche le sommet de l’angle. Opposé : il est en face."
+      },
+      "solution": {
+        "lines": [
+          "sommet de l’angle : $G$",
+          "côté adjacent : $[FG]$, soit $5$ cm"
+        ],
+        "result": "5 cm"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

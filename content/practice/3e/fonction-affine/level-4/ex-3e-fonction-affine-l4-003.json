@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-fonction-affine-l4-003",
+  "lessonCode": "fonction-affine",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver $a$ et $b$",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction affine",
+      "deux images",
+      "calcul"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "$g$ est une fonction affine : $g(x) = ax + b$. On sait que $g(2) = 11$ et $g(6) = 23$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Quand $x$ passe de $2$ à $6$, l’image passe de $11$ à $23$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la différence des images par la différence des nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = \\dfrac{23 - 11}{6 - 2} = 3$.",
+        "incorrect": "On ne divise pas une image par son nombre : la fonction n’est pas linéaire."
+      },
+      "solution": {
+        "lines": [
+          "$a = \\dfrac{23 - 11}{6 - 2} = \\dfrac{12}{4}$",
+          "$a = 3$"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On sait que $3 \\times 2 + b = 11$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $3 \\times 2$ de $11$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 11 - 3 \\times 2 = 5$, donc $g(x) = 3x + 5$.",
+        "incorrect": "Utilise une des deux images et le coefficient que tu viens de trouver."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times 2 + b = 11$",
+          "$b = 11 - 6 = 5$"
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

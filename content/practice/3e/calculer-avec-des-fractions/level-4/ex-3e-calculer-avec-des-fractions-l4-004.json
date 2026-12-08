@@ -1,0 +1,113 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l4-004",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Combien de fois",
+    "estimatedMinutes": 7,
+    "tags": [
+      "quotient",
+      "problème",
+      "fraction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Avec un bidon de $\\dfrac{9}{2}$ de litre, on remplit des gourdes de $\\dfrac{3}{4}$ de litre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de gourdes peut-on remplir ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche combien de fois $\\dfrac{3}{4}$ tient dans $\\dfrac{9}{2}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{9}{2} \\div \\dfrac{3}{4}$ : diviser, c’est multiplier par l’inverse."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{9}{2} \\div \\dfrac{3}{4} = 6$ gourdes.",
+        "incorrect": "« Combien de fois » : c’est un quotient, pas un produit."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{9}{2} \\div \\dfrac{3}{4} = \\dfrac{9}{2} \\times \\dfrac{4}{3} = 6$."
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On n’en remplit que 5. Combien de litres reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "transfer",
+      "answerType": "rational",
+      "expectedAnswer": "3/4",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule d’abord le volume versé dans 5 gourdes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $5 \\times \\dfrac{3}{4}$ au volume de départ."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{9}{2} - \\dfrac{15}{4} = \\dfrac{3}{4}$ de litre.",
+        "incorrect": "Un produit pour le volume versé, puis une différence."
+      },
+      "solution": {
+        "lines": [
+          "Versé : $5 \\times \\dfrac{3}{4} = \\dfrac{15}{4}$.",
+          "Reste : $\\dfrac{9}{2} - \\dfrac{15}{4} = \\dfrac{3}{4}$."
+        ],
+        "result": "3/4"
+      },
+      "timeSeconds": 150
+    }
+  ]
+}

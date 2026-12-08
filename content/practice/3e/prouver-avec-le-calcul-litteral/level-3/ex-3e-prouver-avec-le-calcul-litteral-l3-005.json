@@ -1,0 +1,152 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l3-005",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 3,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un programme avec un carré",
+    "estimatedMinutes": 6,
+    "tags": [
+      "programme de calcul",
+      "carré d’une somme"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Programme : choisir un nombre ; lui ajouter 6 ; élever le résultat au carré ; soustraire 25."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel résultat obtient-on en choisissant 1 ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le carré porte sur tout le résultat de l’addition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $(1 + 6)^2$, puis retire 25."
+        }
+      ],
+      "feedback": {
+        "correct": "$(1 + 6)^2 − 25 = 24$.",
+        "incorrect": "Fais l’addition, élève son résultat au carré, puis soustrais."
+      },
+      "solution": {
+        "lines": [
+          "$1 + 6 = 7$.",
+          "$7^2 = 49$.",
+          "$49 − 25 = 24$."
+        ],
+        "result": "24"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On choisit $x$. Développé et réduit, le résultat s’écrit $x^2 + px + q$. Quel est le nombre $p$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme donne $(x + 6)^2 − 25$ : développe le carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le carré d’une somme porte un double produit : c’est lui qui donne le nombre de $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$p = 12$ : c’est le double produit $2 \\times x \\times 6$.",
+        "incorrect": "Écris $(x + a)^2$ comme un produit de deux parenthèses et fais les quatre produits."
+      },
+      "solution": {
+        "lines": [
+          "Le programme donne $(x + 6)^2 − 25$.",
+          "$(x + 6)^2 = x^2 + 12x + 36$.",
+          "$(x + 6)^2 − 25 = x^2 + 12x + 36 − 25 = x^2 + 12x + 11$."
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $q$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre seul vient du second carré, puis de la soustraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $6^2 − 25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$q = 11$ : le programme s’écrit $x^2 + 12x + 11$.",
+        "incorrect": "Regroupe les deux nombres seuls : le carré, puis ce que le programme soustrait."
+      },
+      "solution": {
+        "lines": [
+          "Le programme donne $(x + 6)^2 − 25$.",
+          "$(x + 6)^2 = x^2 + 12x + 36$.",
+          "$(x + 6)^2 − 25 = x^2 + 12x + 36 − 25 = x^2 + 12x + 11$."
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

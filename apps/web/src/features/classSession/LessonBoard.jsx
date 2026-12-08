@@ -8,7 +8,7 @@
  * be reached from the rail, nothing is ever locked, the footer whispers one oral question, the board tools (class, pen,
  * pointer, curtain, timer) are the same on every screen. Nothing scrolls; nothing here is a student's progress.
  */
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Brain,
   Check,
@@ -60,11 +60,14 @@ import {
   cellsOf,
   proofOf,
   blanks,
+  capFirst,
   FORMS,
   askRight,
   askWords,
   askProof,
   askHeld,
+  askDealt,
+  situationProof,
   courtCards,
   courtRodTex,
   courtShown,
@@ -150,6 +153,8 @@ const LL = {
   askLook: 'Regardons les ponts.',
   askLookFigure: 'Regardons la figure.',
   askLookPlain: 'Regardons de plus près.',
+  // a situation on its plain card: what the class found, shown when the teacher asks
+  sitReveal: 'Ce que la classe a trouvé',
   true: 'Vrai',
   false: 'Faux',
   copy: 'On recopie dans le cahier',
@@ -226,7 +231,156 @@ function MissionStation({ step }) {
   );
 }
 
-function Situation({ step }) {
+/** The smallest text a station may be drawn at, once fitted (CSS px; the board's own zoom at 1366 × 768 only enlarges it). */
+const FIT_FLOOR_PX = 12.5;
+/** The smallest font size of the text inside `n` (a formula counted as its KaTeX box, an SVG figure left out). */
+function smallestText(n) {
+  let px = Infinity;
+  const wk = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+  for (let t = wk.nextNode(); t; t = wk.nextNode()) {
+    const p = t.parentElement;
+    if (!p || !t.nodeValue.trim() || p.closest('svg, .katex-mathml')) continue;
+    px = Math.min(px, parseFloat(getComputedStyle(p.closest('.katex') ?? p).fontSize) || Infinity);
+  }
+  return px;
+}
+/**
+ * `n` drawn at `zoom` z inside `b`, its box still filling `b`. A browser with the standard `zoom` (Chrome ≥ 128) resolves a
+ * percentage against the parent unscaled, so `100%` fills it; an older one scales the percentage too, and then the box
+ * must be `100 / z %` — measured, never guessed.
+ */
+function zoomBox(b, n, z) {
+  n.style.zoom = String(z);
+  n.style.width = '100%';
+  n.style.height = '100%';
+  const full = b.getBoundingClientRect();
+  const got = n.getBoundingClientRect();
+  if (full.width > 0 && got.width < full.width * 0.98) {
+    n.style.width = `${100 / z}%`;
+    n.style.height = `${100 / z}%`;
+  }
+}
+/**
+ * The scene of a station, FITTED to the board (CLASS_SESSION.md §5ter « nothing scrolls »): when what the station holds
+ * — its words, its cards, the proof written after a check — is taller or wider than the space between the top bar and
+ * the footer, it is drawn smaller (CSS `zoom`, as `ExerciseBoard › Fit`), never under the footer, never below
+ * FIT_FLOOR_PX for its smallest text. Re-fitted when its content changes (a check, a reveal) and when the box does.
+ */
+function SceneFit({ children, watch }) {
+  const box = useRef(null);
+  const inner = useRef(null);
+  useLayoutEffect(() => {
+    const b = box.current;
+    const n = inner.current;
+    if (!b || !n) return undefined;
+    let busy = false;
+    const fit = () => {
+      if (busy) return;
+      busy = true;
+      n.style.zoom = '';
+      n.style.width = '';
+      n.style.height = '';
+      // what the LAYOUT needs, not what an animation moves for a moment (a card popping in, a plank falling): measured
+      // with every transform of the station off (`.is-measuring`, classSession.css)
+      const over = () => {
+        n.classList.add('is-measuring');
+        const o = b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 2;
+        n.classList.remove('is-measuring');
+        return o;
+      };
+      let z = 1;
+      if (over()) {
+        const floor = Math.min(1, Math.max(0.5, FIT_FLOOR_PX / smallestText(n)));
+        for (let k = 0; k < 14 && over() && z > floor; k += 1) {
+          z = Math.max(floor, z * 0.94);
+          zoomBox(b, n, z);
+        }
+      }
+      b.dataset.csFit = z.toFixed(2);
+      busy = false;
+    };
+    fit();
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => fit()) : null;
+    ro?.observe(b);
+    const mo = typeof MutationObserver === 'function' ? new MutationObserver(() => fit()) : null;
+    mo?.observe(n, { childList: true, subtree: true, characterData: true });
+    let alive = true;
+    document.fonts?.ready?.then(() => alive && fit());
+    return () => {
+      alive = false;
+      ro?.disconnect();
+      mo?.disconnect();
+    };
+  }, [watch]);
+  return (
+    <div ref={box} className="cs-scene__fit" data-cs-fit="1.00">
+      <div ref={inner} className="cs-scene__in">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** A card's or a question's words: through KaTeX when they hold a formula (`$…$`), the plain value otherwise (a number). */
+const mathy = (v) => (typeof v === 'string' && v.includes('$') ? <MathText>{v}</MathText> : v);
+
+/**
+ * The situation that opens the lesson: the bridge it builds in the bridge's world, otherwise the lesson's OWN real
+ * situation on a plain card (`lessonScripts.js › situationProof`) — never another world's bridge.
+ */
+function Situation({ step, world }) {
+  return situationProof(step, world) === 'bridge' ? <BridgeSituation step={step} /> : <PlainSituation step={step} />;
+}
+
+/**
+ * The lesson's real situation, as its world opens with it: its words, its picture (`figure`, drawn by the practice space's
+ * StatementFigure at the board's width, like an `ask`'s), its data large (`facts`, at most four), its question; what the
+ * class finds (`after`) only when the teacher asks — the class looks for it first.
+ */
+function PlainSituation({ step }) {
+  const [shown, setShown] = useState(false);
+  const figure = step.figure ? <BoardFigure fig={step.figure} /> : null;
+  return (
+    <div className={`cs-askstep cs-sitcard ${figure ? 'cs-askstep--figure' : ''}`} data-cs-situation="card">
+      {figure}
+      <div className="cs-askstep__body">
+        <p className="cs-say">
+          <MathText>{step.text}</MathText>
+        </p>
+        {step.facts?.length > 0 && (
+          <ul className="cs-sitfacts" style={{ '--n': step.facts.length }} data-cs-sit-facts={step.facts.length}>
+            {step.facts.map((f) => (
+              <li key={f}>
+                {/* one block: a fact that mixes words and formulas reads as ONE line, never a column of pieces */}
+                <span>
+                  <MathText>{f}</MathText>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="cs-quest">{mathy(step.question)}</p>
+        {step.after && (
+          <div className="cs-actrow">
+            {shown ? (
+              <p className="cs-after cs-after--sit" data-cs-sit-after>
+                <span>
+                  <MathText>{step.after}</MathText>
+                </span>
+              </p>
+            ) : (
+              <button type="button" className="cs-btn cs-btn--big" onClick={() => setShown(true)} data-cs-sit-reveal>
+                {LL.sitReveal}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function BridgeSituation({ step }) {
   const c = useMemo(() => outcome(step.bridge.a, step.bridge.b), [step]);
   const [stage, setStage] = useState('ask');
   const later = useLater();
@@ -691,16 +845,95 @@ function Forge({ memo, patch, goBack }) {
 /** A chain of equalities (« 60 = 1 × 60 = 2 × 30 = … »): too wide for half a card, so it takes a row — counted in `=`, never in characters (colour macros inflate those). */
 const isChain = (m) => (m.match(/=/g) ?? []).length >= 4;
 
+/**
+ * A tablet's examples and their notes: a rule may give none (`math`, `notes` absent) — its card then holds its lines only.
+ * An example that only restates one of the tablet's lines (a world may hand its lines again as `\text{…}`, e.g.
+ * `vault/rules.js › vaultLesson`) is dropped with its note: the card already shows that line.
+ */
+const examplesOf = (t) => {
+  const math = t.math ?? [];
+  const notes = t.notes ?? [];
+  const shown = new Set([...(t.lines ?? []), ...(t.list ?? [])].map(sameWriting));
+  const keep = math.map((m) => !shown.has(sameWriting(unText(m) ?? m)));
+  if (keep.every(Boolean)) return { math, notes };
+  const paired = math.length === notes.length;
+  return { math: math.filter((_, k) => keep[k]), notes: paired ? notes.filter((_, k) => keep[k]) : notes };
+};
+/** The inside of an example written whole as `\text{…}` (a sentence, maybe with `$…$` in it), else null. */
+const unText = (m) => /^\s*(?:\\displaystyle\s*)?\\text\{([\s\S]*)\}\s*$/.exec(m)?.[1] ?? null;
+/** A line and an example compared as writing: no `$`, no spaces, the TeX of a sign read as the sign (`\times` is ×). */
+const sameWriting = (x) =>
+  String(x)
+    .replace(/\\times/g, '×')
+    .replace(/\\cdot/g, '·')
+    .replace(/\^\{2\}/g, '²')
+    .replace(/\^\{3\}/g, '³')
+    .replace(/\{,\}/g, ',')
+    .replace(/-/g, '−')
+    .replace(/[$\s]|\\[,;!]/g, '');
+/**
+ * A line of a rule written as a bare formula, without `$` (a flat world's key: « a² − b² = (a + b)(a − b) »), is typeset
+ * as ONE formula, as its world shows it. A line that holds a French word, or a sign KaTeX would not read, stays as it is
+ * (its formulas are the lesson's to mark with `$…$`).
+ */
+const FRENCH_WORD = /[a-zéèàùç]{3,}|(^|\s)(ou|et|si|de|le|la|on|un)(\s|$)/i;
+export function ruleLine(l) {
+  const line = String(l ?? '');
+  if (line.includes('$') || !/[=+−×²³√]/.test(line) || FRENCH_WORD.test(line)) return line;
+  if (!/^[A-Za-z0-9\s()+−×=²³√,./-]+$/.test(line)) return line;
+  const t = line
+    .replace(/−/g, '-')
+    .replace(/²/g, '^{2}')
+    .replace(/³/g, '^{3}')
+    .replace(/×/g, '\\times ')
+    .replace(/√(\w)/g, '\\sqrt{$1}')
+    .replace(/(\d),(\d)/g, '$1{,}$2');
+  return `$${t}$`;
+}
+/**
+ * Words of a rule with their formulas (`$…$`, KaTeX) and their emphasis: `*un seul*` is the flat worlds' way to stress
+ * a word (`numberGallery/engine.js › rich`), drawn as <em> here too — never its asterisks.
+ */
+function RuleText({ children }) {
+  const text = String(children ?? '');
+  if (!/\*[^*$]+\*/.test(text)) return <MathText>{text}</MathText>;
+  return text.split(/(\*[^*$]+\*)/).map((p, k) =>
+    /^\*[^*$]+\*$/.test(p) ? (
+      // eslint-disable-next-line react/no-array-index-key
+      <em key={k}>{p.slice(1, -1)}</em>
+    ) : (
+      // eslint-disable-next-line react/no-array-index-key
+      <MathText key={k}>{p}</MathText>
+    ),
+  );
+}
+/**
+ * ONE example of a tablet, through KaTeX whatever its shape: bare LaTeX (« g(5) = 23 ») becomes one formula; a sentence
+ * that carries its own `$…$`, or a `\text{…}` that holds some, is drawn as text with its formulas — never `$` inside `$`.
+ */
+function Example({ m }) {
+  const inner = unText(m);
+  if (inner != null) return <MathText>{inner.includes('$') ? calm(inner) : `$\\text{${inner}}$`}</MathText>;
+  if (m.includes('$')) return <MathText>{calm(m)}</MathText>;
+  return <MathText>{`$${calm(m)}$`}</MathText>;
+}
+
 function Name({ step, memo, onPick, onMe, rules }) {
   const t = rules[step.tablet];
+  const { math, notes } = examplesOf(t);
   const [recall, setRecall] = useState(false);
   const [open, setOpen] = useState([]);
   const words = recall ? (step.recall ?? []) : [];
   const line = (text, id) =>
-    blanks(text, words).map((p, k) => {
+    capFirst(blanks(text, words)).map((p, k) => {
       const key = `${id}-${k}`;
       if (p.t === 'math') return <MathText key={key}>{p.v}</MathText>;
-      if (p.t === 'text') return <span key={key}>{p.v}</span>;
+      if (p.t === 'text')
+        return (
+          <span key={key}>
+            <RuleText>{p.v}</RuleText>
+          </span>
+        );
       const seen = open.includes(key);
       return (
         <button
@@ -710,7 +943,7 @@ function Name({ step, memo, onPick, onMe, rules }) {
           onClick={() => setOpen((o) => (seen ? o : [...o, key]))}
           data-cs-blank={seen ? 'open' : 'hidden'}
         >
-          {seen ? p.v : '?'}
+          {seen ? <MathText>{p.v}</MathText> : '?'}
         </button>
       );
     });
@@ -726,7 +959,7 @@ function Name({ step, memo, onPick, onMe, rules }) {
       <div className="cs-name__card" data-dense={denseTablet(t) ? '' : undefined}>
         <div className="cs-name__lines">
           {t.lines.map((l, k) => (
-            <p key={l}>{line(l, `l${k}`)}</p>
+            <p key={l}>{line(ruleLine(l), `l${k}`)}</p>
           ))}
           {t.list && (
             <ul>
@@ -737,27 +970,31 @@ function Name({ step, memo, onPick, onMe, rules }) {
           )}
         </div>
         {/* an example and what it says stay together: the equality above its sentence */}
-        {t.math.length === t.notes.length ? (
-          <div className="cs-name__pairs" data-long={t.math.some(isChain) ? '' : undefined}>
-            {t.math.map((m, k) => (
+        {math.length === 0 && notes.length === 0 ? null : math.length === notes.length ? (
+          <div className="cs-name__pairs" data-long={math.some(isChain) ? '' : undefined}>
+            {math.map((m, k) => (
               <p key={m}>
                 <span dir="ltr">
-                  <MathText>{`$${calm(m)}$`}</MathText>
+                  <Example m={m} />
                 </span>
-                <small>{t.notes[k]}</small>
+                <small>
+                  <RuleText>{notes[k]}</RuleText>
+                </small>
               </p>
             ))}
           </div>
         ) : (
           <>
             <div className="cs-name__math" dir="ltr">
-              {t.math.map((m) => (
+              {math.map((m) => (
                 <span key={m}>
-                  <MathText>{`$${calm(m)}$`}</MathText>
+                  <Example m={m} />
                 </span>
               ))}
             </div>
-            <p className="cs-name__notes">{t.notes.join(' · ')}</p>
+            <p className="cs-name__notes">
+              <RuleText>{notes.filter(Boolean).join(' · ')}</RuleText>
+            </p>
           </>
         )}
       </div>
@@ -804,7 +1041,9 @@ export function AskCard({ step, option: o, proof, words, picked, checked, onPick
       data-cs-ask-option={o}
     >
       <small>{words.card}</small>
-      <b dir="ltr">{o}</b>
+      <b dir="ltr" data-math={typeof o === 'string' && o.includes('$') ? '' : undefined}>
+        {mathy(o)}
+      </b>
       {checked && (
         <>
           {c && <BridgeBar c={c} />}
@@ -851,6 +1090,8 @@ function BoardFigure({ fig, size = fig, state = null }) {
 function Ask({ step, world }) {
   const words = askWords(step);
   const proof = askProof(step, world);
+  // dealt once per display: the class sees the cards in a new order each time the station opens (`askDealt`)
+  const [options] = useState(() => askDealt(step, proof));
   const [picked, setPicked] = useState([]);
   const [checked, setChecked] = useState(false);
   const single = step.answer.length === 1;
@@ -880,13 +1121,9 @@ function Ask({ step, world }) {
         <p className="cs-say">
           <MathText>{step.text}</MathText>
         </p>
-        <p className="cs-quest">{step.question}</p>
-        <div
-          className="cs-planks"
-          style={{ '--n': step.options.length }}
-          data-many={step.options.length > 4 ? '' : undefined}
-        >
-          {step.options.map((o) => (
+        <p className="cs-quest">{mathy(step.question)}</p>
+        <div className="cs-planks" style={{ '--n': options.length }} data-many={options.length > 4 ? '' : undefined}>
+          {options.map((o) => (
             <AskCard
               key={o}
               step={step}
@@ -1119,6 +1356,7 @@ function Trace({ step, rules }) {
     <div className="cs-copy" data-cs-trace={step.tablets.length}>
       {step.tablets.map((id, k) => {
         const t = rules[id];
+        const { math } = examplesOf(t);
         return (
           <article key={id}>
             <h3>
@@ -1127,20 +1365,20 @@ function Trace({ step, rules }) {
             </h3>
             {t.lines.map((l) => (
               <p key={l}>
-                <MathText>{l}</MathText>
+                <RuleText>{ruleLine(l)}</RuleText>
               </p>
             ))}
             {t.list && (
               <ul>
                 {t.list.map((l) => (
-                  <li key={l}>{l}</li>
+                  <li key={l}>{mathy(l)}</li>
                 ))}
               </ul>
             )}
-            <div dir="ltr" data-long={t.math.some(isChain) ? '' : undefined}>
-              {t.math.map((m) => (
+            <div dir="ltr" data-long={math.some(isChain) ? '' : undefined}>
+              {math.map((m) => (
                 <span key={m}>
-                  <MathText>{`$${calm(m)}$`}</MathText>
+                  <Example m={m} />
                 </span>
               ))}
             </div>
@@ -1272,24 +1510,26 @@ export default function LessonBoard({ script, rules, askWorld, students, seating
           {step.lead && <p>{step.lead}</p>}
           {step.kind === 'trace' && <p>{LL.copy}</p>}
         </header>
-        {step.kind === 'situation' && <Situation step={step} />}
-        {step.kind === 'mission' && <MissionStation step={step} />}
-        {step.kind === 'bridges' && <Bridges step={step} memo={memo} patch={patch} />}
-        {step.kind === 'forge' && <Forge memo={memo} patch={patch} goBack={() => go(i - 1)} />}
-        {step.kind === 'name' && (
-          <Name
-            step={step}
-            rules={rules}
-            memo={memo}
-            onPick={() => setClassOpen(true)}
-            onMe={() => setSpeaker('teacher')}
-          />
-        )}
-        {step.kind === 'ask' && <Ask step={step} world={askWorld} />}
-        {step.kind === 'statements' && <Statements step={step} />}
-        {step.kind === 'court' && <CourtStation step={step} />}
-        {step.kind === 'ladder' && <LadderStation step={step} />}
-        {step.kind === 'trace' && <Trace step={step} rules={rules} />}
+        <SceneFit watch={step.id}>
+          {step.kind === 'situation' && <Situation step={step} world={askWorld} />}
+          {step.kind === 'mission' && <MissionStation step={step} />}
+          {step.kind === 'bridges' && <Bridges step={step} memo={memo} patch={patch} />}
+          {step.kind === 'forge' && <Forge memo={memo} patch={patch} goBack={() => go(i - 1)} />}
+          {step.kind === 'name' && (
+            <Name
+              step={step}
+              rules={rules}
+              memo={memo}
+              onPick={() => setClassOpen(true)}
+              onMe={() => setSpeaker('teacher')}
+            />
+          )}
+          {step.kind === 'ask' && <Ask step={step} world={askWorld} />}
+          {step.kind === 'statements' && <Statements step={step} />}
+          {step.kind === 'court' && <CourtStation step={step} />}
+          {step.kind === 'ladder' && <LadderStation step={step} />}
+          {step.kind === 'trace' && <Trace step={step} rules={rules} />}
+        </SceneFit>
       </main>
 
       <footer className="cs-lesson__foot">
@@ -1304,7 +1544,7 @@ export default function LessonBoard({ script, rules, askWorld, students, seating
         </button>
         <p className="cs-cue" data-cs-cue>
           <b>{LL.cue}</b>
-          <span>{step.cue}</span>
+          <span>{mathy(step.cue)}</span>
         </p>
         <button
           type="button"

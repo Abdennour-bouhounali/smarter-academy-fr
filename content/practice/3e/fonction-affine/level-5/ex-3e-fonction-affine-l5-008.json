@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-fonction-affine-l5-008",
+  "lessonCode": "fonction-affine",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un problème à deux mesures",
+    "estimatedMinutes": 8,
+    "tags": [
+      "fonction affine",
+      "modéliser",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_fonction-affine_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un bassin se remplit à débit régulier : le niveau de l’eau est de $34$ cm au bout de $2$ heures et de $61$ cm au bout de $5$ heures. On note $f(x)$ le niveau de l’eau, en cm, au bout de $x$ heures. La fonction $f$ est affine : $f(x) = ax + b$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $a$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’énoncé donne $f(2) = 34$ et $f(5) = 61$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la différence des images par la différence des nombres."
+        }
+      ],
+      "feedback": {
+        "correct": "$a = \\dfrac{61 - 34}{5 - 2} = 9$.",
+        "incorrect": "On ne divise pas une image par son nombre : il y avait déjà quelque chose au départ."
+      },
+      "solution": {
+        "lines": [
+          "$a = \\dfrac{27}{3} = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On sait que $9 \\times 2 + b = 34$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $9 \\times 2$ de $34$."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 34 - 18 = 16$ : au départ, il y avait $16$ cm. La droite de $f$ coupe l’axe des ordonnées en $(0\\,;16)$.",
+        "incorrect": "Utilise une des deux mesures et le coefficient trouvé à la première question."
+      },
+      "solution": {
+        "lines": [
+          "$b = 34 - 9 \\times 2$",
+          "$b = 16$, donc $f(x) = 9x + 16$"
+        ],
+        "result": "16"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Au bout de combien de heures atteint-on $142$ cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_fonction-affine_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On résout $9x + 16 = 142$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire $16$, puis divise par $9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9x = 126$ donne $x = 14$ heures.",
+        "incorrect": "Vérifie en recalculant avec ta réponse."
+      },
+      "solution": {
+        "lines": [
+          "$9x + 16 = 142$",
+          "$9x = 126$",
+          "$x = 14$"
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

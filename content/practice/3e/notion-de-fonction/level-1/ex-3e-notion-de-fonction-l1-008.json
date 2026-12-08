@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-notion-de-fonction-l1-008",
+  "lessonCode": "notion-de-fonction",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Lire la notation des fonctions",
+    "estimatedMinutes": 2,
+    "tags": [
+      "fonction",
+      "notation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_notion-de-fonction_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La fonction $v$ associe au nombre $0$ le nombre $7$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Avec la notation des fonctions, on écrit $v(\\ldots) = 7$. Quel nombre s’écrit entre les parenthèses ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "recall",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les parenthèses accueillent le nombre que la fonction reçoit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La fonction $v$ reçoit un nombre et en donne un autre : lequel reçoit-elle ?"
+        }
+      ],
+      "feedback": {
+        "correct": "On écrit $v(0) = 7$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$v$ reçoit $0$ et donne $7$.",
+          "$v(0) = 7$."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien vaut $v(0)$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_notion-de-fonction_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "recall",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$v(0)$ est le nombre que $v$ associe à $0$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis la phrase de l’énoncé."
+        }
+      ],
+      "feedback": {
+        "correct": "$v(0) = 7$.",
+        "incorrect": "Reprends le calcul étape par étape."
+      },
+      "solution": {
+        "lines": [
+          "$v(0) = 7$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Lire une fonction dans un tableau ou sur une courbe » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (calculer une expression, se repérer dans le plan, lire un graphique, la notation et les mots des fonctions), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Une courbe est donnée par ses points, un tableau en KaTeX. Chaque question porte un `check` d’où sa réponse est RECALCULÉE par le test du tableau de la leçon (board/board.test.js). Les nombres et les fonctions sont propres au test : ni ceux du monde de l’élève, ni ceux de la banque. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "lire-une-fonction",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "5e.m1.r01",
+      "kind": "number",
+      "text": "Calcule $3x(7 - x)$ pour $x = 2$.",
+      "answer": 30,
+      "check": {
+        "type": "product",
+        "k": 3,
+        "top": 7,
+        "x": 2
+      }
+    },
+    {
+      "id": "s2",
+      "item": "5e.m4.r01",
+      "kind": "choice",
+      "text": "Le point $A$ a pour abscisse $4$ et pour ordonnée $-1$. On écrit :",
+      "options": ["$A(4\\,;\\,-1)$", "$A(-1\\,;\\,4)$", "$A(4\\,;\\,1)$"],
+      "answer": 0,
+      "check": {
+        "type": "point",
+        "x": 4,
+        "y": -1
+      }
+    },
+    {
+      "id": "s3",
+      "item": "5e.m4.r01",
+      "kind": "truefalse",
+      "text": "Le point $B(0\\,;\\,5)$ est sur l’axe des ordonnées.",
+      "answer": true,
+      "check": {
+        "type": "onAxis",
+        "x": 0,
+        "y": 5,
+        "axis": "y"
+      }
+    },
+    {
+      "id": "s4",
+      "item": "4e.m2.r12",
+      "kind": "number",
+      "text": "Un graphique donne la taille d’un plant de tomates : $12$ cm au bout de $3$ semaines, $20$ cm au bout de $5$ semaines, $26$ cm au bout de $7$ semaines. Au bout de combien de semaines mesure-t-il $20$ cm ?",
+      "answer": 5,
+      "check": {
+        "type": "table",
+        "xs": [3, 5, 7],
+        "ys": [12, 20, 26],
+        "antecedentsOf": 20
+      }
+    },
+    {
+      "id": "s5",
+      "item": "3e.m2.r10",
+      "kind": "choice",
+      "text": "On sait que $f(3) = 8$. Alors :",
+      "options": [
+        "$3$ est l’image de $8$ par $f$",
+        "$8$ est l’image de $3$ par $f$",
+        "$8$ est un antécédent de $3$ par $f$"
+      ],
+      "answer": 1,
+      "check": {
+        "type": "words",
+        "x": 3,
+        "y": 8,
+        "right": "image"
+      }
+    },
+    {
+      "id": "s6",
+      "item": "5e.m1.r01",
+      "kind": "number",
+      "text": "Calcule $x^{2} - 2x$ pour $x = 5$.",
+      "answer": 15,
+      "check": {
+        "type": "poly",
+        "coeffs": [0, -2, 1],
+        "x": 5
+      }
+    },
+    {
+      "id": "s7",
+      "item": "4e.m2.r12",
+      "kind": "truefalse",
+      "text": "Dans le tableau $\\begin{array}{|c|c|c|c|} \\hline x & 1 & 2 & 3 \\\\ \\hline y & 6 & 10 & 14 \\\\ \\hline \\end{array}$, à $x = 2$ correspond $y = 10$.",
+      "answer": true,
+      "check": {
+        "type": "table",
+        "xs": [1, 2, 3],
+        "ys": [6, 10, 14],
+        "x": 2,
+        "value": 10
+      }
+    },
+    {
+      "id": "s8",
+      "item": "3e.m2.r10",
+      "kind": "number",
+      "text": "On sait que $g(-1) = 6$. Quelle est l’image de $-1$ par $g$ ?",
+      "answer": 6,
+      "check": {
+        "type": "words",
+        "x": -1,
+        "y": 6,
+        "ask": "image"
+      }
+    },
+    {
+      "id": "s9",
+      "item": "3e.m2.r11",
+      "teaser": true,
+      "kind": "number",
+      "text": "La courbe d’une fonction $f$ passe par les points $A(0\\,;\\,2)$, $B(1\\,;\\,5)$, $C(2\\,;\\,6)$, $D(3\\,;\\,5)$. Combien vaut $f(2)$ ?",
+      "answer": 6,
+      "check": {
+        "type": "points",
+        "points": [
+          [0, 2],
+          [1, 5],
+          [2, 6],
+          [3, 5]
+        ],
+        "imageOf": 2
+      }
+    },
+    {
+      "id": "s10",
+      "item": "3e.m2.r13",
+      "teaser": true,
+      "kind": "choice",
+      "text": "La courbe d’une fonction $f$ passe par les points $A(0\\,;\\,2)$, $B(1\\,;\\,5)$, $C(2\\,;\\,6)$, $D(3\\,;\\,5)$, et par aucun autre point de hauteur $5$. Quels nombres ont pour image $5$ par $f$ ?",
+      "options": ["$1$ et $3$", "$5$ seulement", "$1$ seulement"],
+      "answer": 0,
+      "check": {
+        "type": "points",
+        "points": [
+          [0, 2],
+          [1, 5],
+          [2, 6],
+          [3, 5]
+        ],
+        "antecedentsOf": 5
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m2.r11",
+      "pairOf": "s9",
+      "kind": "number",
+      "text": "La courbe d’une fonction $g$ passe par les points $E(0\\,;\\,7)$, $F(2\\,;\\,4)$, $G(4\\,;\\,3)$, $H(6\\,;\\,4)$. Combien vaut $g(4)$ ?",
+      "answer": 3,
+      "check": {
+        "type": "points",
+        "points": [
+          [0, 7],
+          [2, 4],
+          [4, 3],
+          [6, 4]
+        ],
+        "imageOf": 4
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m2.r13",
+      "pairOf": "s10",
+      "kind": "choice",
+      "text": "La courbe d’une fonction $g$ passe par les points $E(0\\,;\\,7)$, $F(2\\,;\\,4)$, $G(4\\,;\\,3)$, $H(6\\,;\\,4)$, et par aucun autre point de hauteur $4$. Quels nombres ont pour image $4$ par $g$ ?",
+      "options": ["$4$ seulement", "$2$ et $6$", "$3$ seulement"],
+      "answer": 1,
+      "check": {
+        "type": "points",
+        "points": [
+          [0, 7],
+          [2, 4],
+          [4, 3],
+          [6, 4]
+        ],
+        "antecedentsOf": 4
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m2.r12",
+      "kind": "number",
+      "text": "On considère $f(x) = 2x(7 - x)$. Dans son tableau de valeurs, quel nombre est écrit sous $x = 3$ ?",
+      "answer": 24,
+      "check": {
+        "type": "product",
+        "k": 2,
+        "top": 7,
+        "x": 3
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m2.r12",
+      "kind": "choice",
+      "text": "Avec $f(x) = x^{2} + 1$, quel point est sur la courbe de $f$ ?",
+      "options": ["$(3\\,;\\,10)$", "$(3\\,;\\,7)$", "$(10\\,;\\,3)$"],
+      "answer": 0,
+      "check": {
+        "type": "onCurve",
+        "coeffs": [1, 0, 1]
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m2.r13",
+      "kind": "number",
+      "text": "Voici un tableau de valeurs d’une fonction $f$ : $\\begin{array}{|c|c|c|c|c|} \\hline x & 0 & 1 & 2 & 3 \\\\ \\hline f(x) & 9 & 4 & 1 & 0 \\\\ \\hline \\end{array}$. Quel est l’antécédent de $4$ dans ce tableau ?",
+      "answer": 1,
+      "check": {
+        "type": "table",
+        "xs": [0, 1, 2, 3],
+        "ys": [9, 4, 1, 0],
+        "antecedentsOf": 4
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m2.r11",
+      "kind": "truefalse",
+      "text": "La courbe d’une fonction $h$ passe par le point $(5\\,;\\,2)$. Alors l’image de $2$ par $h$ est $5$.",
+      "answer": false,
+      "check": {
+        "type": "pointWords",
+        "x": 5,
+        "y": 2,
+        "imageOf": 2,
+        "is": 5
+      }
+    },
+    {
+      "id": "e7",
+      "item": "3e.m2.r13",
+      "kind": "number",
+      "text": "Voici un tableau de valeurs d’une fonction $f$ : $\\begin{array}{|c|c|c|c|c|} \\hline x & 1 & 2 & 3 & 4 \\\\ \\hline f(x) & 4 & 0 & 4 & 9 \\\\ \\hline \\end{array}$. Combien de nombres du tableau ont pour image $4$ ?",
+      "answer": 2,
+      "check": {
+        "type": "table",
+        "xs": [1, 2, 3, 4],
+        "ys": [4, 0, 4, 9],
+        "countOf": 4
+      }
+    },
+    {
+      "id": "e8",
+      "item": "3e.m2.r11",
+      "kind": "choice",
+      "text": "La fonction $v$ donne le volume d’eau d’un réservoir, en litres, au bout de $t$ minutes. On lit $v(6) = 30$. Que dit cette lecture ?",
+      "options": [
+        "Au bout de $6$ minutes, le réservoir contient $30$ litres.",
+        "Au bout de $30$ minutes, le réservoir contient $6$ litres.",
+        "Le réservoir se remplit de $6$ litres en $30$ minutes."
+      ],
+      "answer": 0,
+      "check": {
+        "type": "meaning",
+        "x": 6,
+        "y": 30
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m2.r11",
+      "kind": "number",
+      "text": "Voici un tableau de valeurs d’une fonction $f$ : $\\begin{array}{|c|c|c|c|c|} \\hline x & 0 & 1 & 2 & 3 \\\\ \\hline f(x) & 5 & 8 & 11 & 14 \\\\ \\hline \\end{array}$. Lis $f(2)$.",
+      "answer": 11,
+      "check": {
+        "type": "table",
+        "xs": [0, 1, 2, 3],
+        "ys": [5, 8, 11, 14],
+        "imageOf": 2
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m2.r13",
+      "kind": "choice",
+      "text": "La courbe d’une fonction $k$ passe par les points $P(-1\\,;\\,3)$, $Q(0\\,;\\,0)$, $R(1\\,;\\,-1)$, $S(3\\,;\\,0)$, et coupe l’axe des abscisses en ces points seulement. Quels sont les antécédents de $0$ par $k$ ?",
+      "options": ["$0$ et $3$", "$-1$ et $1$", "$3$ seulement"],
+      "answer": 0,
+      "check": {
+        "type": "points",
+        "points": [
+          [-1, 3],
+          [0, 0],
+          [1, -1],
+          [3, 0]
+        ],
+        "antecedentsOf": 0
+      }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m2.r12",
+      "kind": "number",
+      "text": "On considère $f(x) = 5x(4 - x)$. Calcule $f(1)$ pour remplir son tableau de valeurs.",
+      "answer": 15,
+      "check": {
+        "type": "product",
+        "k": 5,
+        "top": 4,
+        "x": 1
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m2.r12",
+      "kind": "truefalse",
+      "text": "Avec $f(x) = 4x - 3$, le point $(2\\,;\\,5)$ est sur la courbe de $f$.",
+      "answer": true,
+      "check": {
+        "type": "onCurve",
+        "coeffs": [-3, 4],
+        "x": 2,
+        "y": 5
+      }
+    },
+    {
+      "id": "p5",
+      "item": "3e.m2.r13",
+      "kind": "choice",
+      "text": "Voici un tableau de valeurs d’une fonction $f$ : $\\begin{array}{|c|c|c|c|c|c|} \\hline x & -2 & -1 & 0 & 1 & 2 \\\\ \\hline f(x) & 6 & 3 & 2 & 3 & 6 \\\\ \\hline \\end{array}$. Quels nombres du tableau ont pour image $6$ ?",
+      "options": ["$2$ seulement", "$0$ seulement", "$-2$ et $2$"],
+      "answer": 2,
+      "check": {
+        "type": "table",
+        "xs": [-2, -1, 0, 1, 2],
+        "ys": [6, 3, 2, 3, 6],
+        "antecedentsOf": 6
+      }
+    },
+    {
+      "id": "p6",
+      "item": "3e.m2.r11",
+      "kind": "number",
+      "text": "La courbe d’une fonction $k$ passe par les points $P(-1\\,;\\,3)$, $Q(0\\,;\\,0)$, $R(1\\,;\\,-1)$, $S(3\\,;\\,0)$. Combien vaut $k(-1)$ ?",
+      "answer": 3,
+      "check": {
+        "type": "points",
+        "points": [
+          [-1, 3],
+          [0, 0],
+          [1, -1],
+          [3, 0]
+        ],
+        "imageOf": -1
+      }
+    },
+    {
+      "id": "p7",
+      "item": "3e.m2.r11",
+      "kind": "choice",
+      "text": "La fonction $p$ donne le prix, en euros, de $x$ kilogrammes de pommes. On lit $p(3) = 7{,}5$. Que dit cette lecture ?",
+      "options": [
+        "$7{,}5$ kilogrammes de pommes coûtent $3$ €.",
+        "$3$ kilogrammes de pommes coûtent $7{,}50$ €.",
+        "Un kilogramme de pommes coûte $7{,}50$ €."
+      ],
+      "answer": 1,
+      "check": {
+        "type": "meaning",
+        "x": 3,
+        "y": 7.5
+      }
+    },
+    {
+      "id": "p8",
+      "item": "3e.m2.r13",
+      "kind": "truefalse",
+      "text": "Par une fonction, un même nombre peut avoir plusieurs antécédents.",
+      "answer": true,
+      "check": {
+        "type": "definition",
+        "antecedents": "several"
+      }
+    }
+  ]
+}

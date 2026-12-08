@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-modeliser-avec-une-fonction-l4-010",
+  "lessonCode": "modeliser-avec-une-fonction",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le tableau, puis le calcul",
+    "estimatedMinutes": 5,
+    "tags": [
+      "fonction",
+      "tableau de valeurs",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_modeliser-avec-une-fonction_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "La fonction $d$ donne la distance, en kilomètres, parcourue au bout de $x$ heures : $d(x) = 60x + 30$. $\\begin{array}{|c|c|c|c|c|c|}\\hline x & 0 & 2 & 4 & 6 & 8 \\\\ \\hline d(x) & 30 & 150 & 270 & 390 & 510 \\\\ \\hline\\end{array}$"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Lis $d(6)$ dans le tableau.",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "390",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur est déjà dans le tableau : inutile de calculer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $6$ dans la première ligne, et lis en dessous."
+        }
+      ],
+      "feedback": {
+        "correct": "$d(6) = 390$.",
+        "incorrect": "L’image s’écrit sous le nombre."
+      },
+      "solution": {
+        "lines": [
+          "Sous $6$, on lit $390$."
+        ],
+        "result": "390"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Pour quelle valeur de $x$ a-t-on $d(x) = 570$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_modeliser-avec-une-fonction_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$570$ n’est pas dans le tableau : on passe au calcul."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Résous $60x + 30 = 570$."
+        }
+      ],
+      "feedback": {
+        "correct": "$60x = 540$, donc $x = 9$.",
+        "incorrect": "Retire d’abord le nombre seul aux deux membres, puis divise."
+      },
+      "solution": {
+        "lines": [
+          "$60x + 30 = 570$",
+          "$60x = 540$",
+          "$x = 9$"
+        ],
+        "result": "9"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

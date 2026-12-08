@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-double-distributivite-l4-006",
+  "lessonCode": "double-distributivite",
+  "level": 4,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Développer, puis contrôler",
+    "estimatedMinutes": 9,
+    "tags": [
+      "double distributivité",
+      "contrôle par une valeur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_double-distributivite_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = (x + 7)(x + 2) − x(x + 5)$, où $x$ est un nombre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Développe et réduis $A$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "reason",
+      "answerType": "affine",
+      "expectedAnswer": "4x+14",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Développe chacun des deux produits avant de soustraire."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le signe $-$ devant le second produit change le signe de chacun de ses termes."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = 4x + 14$.",
+        "incorrect": "Reprends le second produit : après le signe $-$, ses deux termes changent de signe."
+      },
+      "solution": {
+        "lines": [
+          "$(x + 7)(x + 2) = x^2 + 9x + 14$.",
+          "$x(x + 5) = x^2 + 5x$.",
+          "$A = x^2 + 9x + 14 − x^2 − 5x$.",
+          "$A = 4x + 14$."
+        ],
+        "result": "4x + 14"
+      },
+      "timeSeconds": 200
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Contrôle : calcule l’expression de départ, $(x + 7)(x + 2) − x(x + 5)$, pour $x = −1$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par $−1$ dans chaque parenthèse, sans développer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les deux produits, puis leur différence."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = −1$, l’expression de départ vaut $10$.",
+        "incorrect": "Calcule chaque parenthèse d’abord, puis les produits : attention aux signes."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 1 − (−1) \\times 4 = 6 − (−4) = 10$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 150
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule maintenant l’expression réduite pour $x = −1$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Utilise l’expression réduite que tu as trouvée à la première question."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Si les deux valeurs sont égales, le développement est cohérent pour cette valeur."
+        }
+      ],
+      "feedback": {
+        "correct": "On trouve aussi $10$ : les deux écritures donnent la même valeur.",
+        "incorrect": "Les deux valeurs doivent être égales : sinon, reprends le développement."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times (−1) + 14 = 10$.",
+          "Les deux valeurs sont égales."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 100
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-pourcentage-d-evolution-l5-004",
+  "lessonCode": "pourcentage-d-evolution",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un bilan sur trois mois",
+    "estimatedMinutes": 8,
+    "tags": [
+      "pourcentage d’évolution",
+      "coefficient multiplicateur",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_pourcentage-d-evolution_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un site de covoiturage a enregistré $800$ trajets en janvier. En février, ce nombre augmente de $25\\,\\%$. En mars, il diminue de $40\\,\\%$ par rapport à février."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de trajets en février ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Écris d’abord le coefficient de la première évolution."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $800$ par $1{,}25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$800 \\times 1{,}25 = 1000$ trajets en février.",
+        "incorrect": "Une seule multiplication : la valeur de départ par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "coefficient : $1{,}25$",
+          "$800 \\times 1{,}25 = 1000$"
+        ],
+        "result": "1000"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de trajets en mars ?",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "600",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La seconde évolution part de la valeur de février."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $1000$ par $0{,}6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1000 \\times 0{,}6 = 600$ trajets en mars.",
+        "incorrect": "Le pourcentage s’applique à la valeur de février, pas à celle de janvier."
+      },
+      "solution": {
+        "lines": [
+          "coefficient : $0{,}6$",
+          "$1000 \\times 0{,}6 = 600$"
+        ],
+        "result": "600"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Entre janvier et mars, quel est le pourcentage d’évolution ? Écris $+$ devant une augmentation et $-$ devant une diminution.",
+      "learningPoints": [
+        {
+          "code": "3e_pourcentage-d-evolution_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-25",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De janvier à mars, le nombre passe de $800$ à $600$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $600 \\div 800$, puis compare à 1."
+        }
+      ],
+      "feedback": {
+        "correct": "$600 \\div 800 = 0{,}75$, et $0{,}75 - 1 = -0{,}25$ : une diminution de $25\\,\\%$.",
+        "incorrect": "Les deux pourcentages ne s’ajoutent pas : cherche le coefficient du total."
+      },
+      "solution": {
+        "lines": [
+          "$600 \\div 800 = 0{,}75$",
+          "$0{,}75 - 1 = -0{,}25$",
+          "$-25\\,\\%$"
+        ],
+        "result": "-25"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

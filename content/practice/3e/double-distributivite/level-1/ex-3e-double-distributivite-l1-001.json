@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-double-distributivite-l1-001",
+  "lessonCode": "double-distributivite",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Développer $(x + 2)(x + 5)$",
+    "estimatedMinutes": 5,
+    "tags": [
+      "double distributivité",
+      "développer"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_double-distributivite_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On considère $A = (x + 2)(x + 5)$. Une fois développée et réduite, $A$ s’écrit $x^2 + bx + c$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Dans $A$, on distribue d’abord : $A = x(x + 5) + 2(x + 5)$. Développe $2(x + 5)$.",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "2x+10",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre $2$ multiplie chacun des deux termes de la parenthèse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les deux produits, puis écris leur somme."
+        }
+      ],
+      "feedback": {
+        "correct": "$2(x + 5) = 2x + 10$.",
+        "incorrect": "Le facteur multiplie les deux termes de la parenthèse, pas seulement le premier."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times x = 2x$ et $2 \\times 5 = 10$.",
+          "Donc $2(x + 5) = 2x + 10$."
+        ],
+        "result": "2x + 10"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le nombre $b$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$b$ est le nombre de $x$ dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$b = 7$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = x \\times x + x \\times 5 + 2 \\times x + 2 \\times 5$.",
+          "$A = x^2 + 5x + 2x + 10$.",
+          "$A = x^2 + 7x + 10$."
+        ],
+        "result": "7"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est le nombre $c$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_double-distributivite_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$c$ est le nombre seul dans l’expression réduite de $A$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Fais les quatre produits, puis regroupe les termes de même sorte."
+        }
+      ],
+      "feedback": {
+        "correct": "$c = 10$.",
+        "incorrect": "Refais les quatre produits un par un, en gardant le signe de chaque terme."
+      },
+      "solution": {
+        "lines": [
+          "$A = x \\times x + x \\times 5 + 2 \\times x + 2 \\times 5$.",
+          "$A = x^2 + 5x + 2x + 10$.",
+          "$A = x^2 + 7x + 10$."
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

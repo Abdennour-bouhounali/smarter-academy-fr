@@ -1,0 +1,185 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Résoudre l’équation x² = a » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (le carré d’un nombre relatif, la racine carrée d’un nombre positif, une équation du premier degré, une équation produit nul), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse est RECALCULÉE par board/board.test.js de la leçon (une équation est k·x² + c = rhs). Une réponse `number` est un entier positif : le pavé du tableau ne tape que des chiffres ; une solution négative se choisit. Les nombres sont propres au test. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "equation-x-carre-egal-a",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "4e.m1.r05",
+      "kind": "number",
+      "text": "Quelle est la racine carrée de 361 ?",
+      "answer": 19,
+      "check": { "type": "sqrt", "a": 361 }
+    },
+    {
+      "id": "s2",
+      "item": "4e.m1.r05",
+      "kind": "truefalse",
+      "text": "$(-6)^2 = -36$.",
+      "answer": false,
+      "check": { "type": "square", "n": -6, "claimed": -36 }
+    },
+    {
+      "id": "s3",
+      "item": "4e.m1.r05",
+      "kind": "choice",
+      "text": "Quel nombre positif a pour carré $0{,}64$ ?",
+      "options": ["$0{,}8$", "$0{,}32$", "$0{,}08$"],
+      "answer": 0,
+      "check": { "type": "sqrt", "a": 0.64 }
+    },
+    {
+      "id": "s4",
+      "item": "4e.m1.r05",
+      "kind": "truefalse",
+      "text": "$\\sqrt{50}$ est un nombre entier.",
+      "answer": false,
+      "check": { "type": "sqrtInteger", "a": 50 }
+    },
+    {
+      "id": "s5",
+      "item": "3e.m1.r13",
+      "kind": "number",
+      "text": "Quelle est la solution de l’équation $4x = 52$ ?",
+      "answer": 13,
+      "check": { "type": "linear", "a": 4, "b": -52 }
+    },
+    {
+      "id": "s6",
+      "item": "3e.m1.r14",
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $(x - 3)(x + 3) = 0$ ?",
+      "options": ["$-3$ et $3$", "$3$ seulement", "$0$ et $3$"],
+      "answer": 0,
+      "check": { "type": "product", "f1": [1, -3], "f2": [1, 3] }
+    },
+    {
+      "id": "s7",
+      "item": "3e.m1.r15",
+      "teaser": true,
+      "kind": "number",
+      "text": "Combien de solutions l’équation $x^2 = 40$ a-t-elle ?",
+      "answer": 2,
+      "check": { "type": "count", "k": 1, "c": 0, "rhs": 40 }
+    },
+    {
+      "id": "s8",
+      "item": "3e.m1.r15",
+      "teaser": true,
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $x^2 = 289$ ?",
+      "options": ["$-17$ et $17$", "$17$ seulement", "$-144{,}5$ et $144{,}5$"],
+      "answer": 0,
+      "check": {
+        "type": "roots",
+        "k": 1,
+        "c": 0,
+        "rhs": 289,
+        "wrong": { "1": "the negative one forgotten", "2": "halved" }
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m1.r15",
+      "pairOf": "s7",
+      "kind": "number",
+      "text": "Combien de solutions l’équation $x^2 = -40$ a-t-elle ?",
+      "answer": 0,
+      "check": { "type": "count", "k": 1, "c": 0, "rhs": -40 }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m1.r15",
+      "pairOf": "s8",
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $x^2 = 441$ ?",
+      "options": ["$21$ seulement", "$-21$ et $21$", "$-220{,}5$ et $220{,}5$"],
+      "answer": 1,
+      "check": {
+        "type": "roots",
+        "k": 1,
+        "c": 0,
+        "rhs": 441,
+        "wrong": { "0": "the negative one forgotten", "2": "halved" }
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m1.r15",
+      "kind": "number",
+      "text": "Combien de solutions l’équation $x^2 = 0$ a-t-elle ?",
+      "answer": 1,
+      "check": { "type": "count", "k": 1, "c": 0, "rhs": 0 }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m1.r15",
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $5x^2 = 80$ ?",
+      "options": ["$-4$ et $4$", "$-16$ et $16$", "$4$ seulement"],
+      "answer": 0,
+      "check": {
+        "type": "roots",
+        "k": 5,
+        "c": 0,
+        "rhs": 80,
+        "wrong": { "1": "x² given for x", "2": "the negative one forgotten" }
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m1.r15",
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $x^2 + 11 = 7$ ?",
+      "options": ["Aucune solution", "$-2$ et $2$", "$2$ seulement"],
+      "answer": 0,
+      "check": { "type": "roots", "k": 1, "c": 11, "rhs": 7, "wrong": { "1": "the sign of -4 dropped" } }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m1.r15",
+      "kind": "truefalse",
+      "text": "$-24$ est une solution de l’équation $x^2 = 576$.",
+      "answer": true,
+      "check": { "type": "isRoot", "k": 1, "c": 0, "rhs": 576, "x": -24 }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m1.r15",
+      "kind": "number",
+      "text": "Quelle est la solution positive de l’équation $x^2 - 30 = 370$ ?",
+      "answer": 20,
+      "check": { "type": "roots", "k": 1, "c": -30, "rhs": 370, "ask": "positive" }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m1.r15",
+      "kind": "choice",
+      "text": "Quelles sont les solutions de l’équation $x^2 = 7$ ?",
+      "options": ["$-\\sqrt{7}$ et $\\sqrt{7}$", "$\\sqrt{7}$ seulement", "$-3{,}5$ et $3{,}5$"],
+      "answer": 0,
+      "check": { "type": "roots", "k": 1, "c": 0, "rhs": 7 }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m1.r15",
+      "kind": "truefalse",
+      "text": "L’équation $3x^2 = -27$ a deux solutions.",
+      "answer": false,
+      "check": { "type": "count", "k": 3, "c": 0, "rhs": -27, "claimed": 2 }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r15",
+      "kind": "number",
+      "text": "Quelle est la solution positive de l’équation $2x^2 = 338$ ?",
+      "answer": 13,
+      "check": { "type": "roots", "k": 2, "c": 0, "rhs": 338, "ask": "positive" }
+    }
+  ]
+}

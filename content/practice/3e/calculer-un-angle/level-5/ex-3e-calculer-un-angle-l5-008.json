@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-calculer-un-angle-l5-008",
+  "lessonCode": "calculer-un-angle",
+  "level": 5,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Entre deux sommets",
+    "estimatedMinutes": 7,
+    "tags": [
+      "tangente",
+      "angle",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-un-angle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une ligne électrique relie le haut d’un pylône de $22$ m de haut à celui d’un pylône de $10$ m de haut. Les deux pieds sont distants de $30$ m, sur un sol horizontal."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De combien de mètres le point le plus haut dépasse-t-il le point le plus bas ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le triangle rectangle commence à la hauteur du point le plus bas, pas au sol."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Soustrais les deux hauteurs : $22 - 10$."
+        }
+      ],
+      "feedback": {
+        "correct": "$22 - 10 = 12$ m.",
+        "incorrect": "Le côté vertical du triangle rectangle n’est pas la plus grande hauteur : c’est l’écart entre les deux."
+      },
+      "solution": {
+        "lines": [
+          "$22 - 10 = 12$ m"
+        ],
+        "result": "12 m"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’angle que la ligne fait avec l’horizontale, arrondi au degré.",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-un-angle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour cet angle, l’écart entre les deux hauteurs est le côté opposé et la distance entre les deux pieds est le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris la tangente de l’angle avec ces deux longueurs, puis remonte à l’angle avec la touche arctan."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan \\alpha = \\dfrac{12}{30}$, donc $\\alpha = \\arctan\\left(\\dfrac{12}{30}\\right) \\approx 22^\\circ$.",
+        "incorrect": "Vérifie les deux côtés du quotient, puis la touche : celle qui part d’un quotient. La calculatrice doit être en degrés."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan \\alpha = \\dfrac{12}{30}$",
+          "$\\alpha = \\arctan\\left(\\dfrac{12}{30}\\right) \\approx 22^\\circ$"
+        ],
+        "result": "$22^\\circ$"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

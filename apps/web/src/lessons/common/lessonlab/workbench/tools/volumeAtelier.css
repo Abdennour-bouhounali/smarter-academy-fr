@@ -1,0 +1,115 @@
+/* « L’atelier des volumes » (VolumeAtelier.jsx) on the lab's kit: pale decor, colour only on what he reads — a full
+   piece blue, a hollow dashed red, the number that never moves in gold. Nothing under 12 px, nothing scrolls. */
+.va-figure {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: block;
+}
+.va-ground {
+  stroke: var(--lk-line);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+.va-piece > * {
+  fill: var(--lk-cell);
+  stroke: var(--lk-x);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.va-piece > .va-seam {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.va-piece.is-hole > * {
+  fill: var(--lk-panel);
+  stroke: var(--lk-red);
+  stroke-dasharray: 6 5;
+}
+.va-holder {
+  fill: none;
+  stroke: var(--lk-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+.va-badge {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--lk-x2);
+}
+.va-rule {
+  fill: none;
+  stroke: var(--lk-brass);
+  stroke-width: 2;
+}
+.va-len {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--lk-brass);
+}
+.va-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.va-rows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.va-row {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--lk-line);
+  background: var(--lk-tint);
+  font-size: 15px;
+}
+.va-row small {
+  font-size: 12px;
+  color: var(--lk-soft);
+}
+.va-row.is-kept {
+  background: #fff7e3;
+  border-color: var(--lk-gold);
+}
+.va-row.is-hole {
+  border-color: var(--lk-red);
+  border-style: dashed;
+}
+.va-screen {
+  margin: 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px;
+  border-radius: 10px;
+  background: var(--lk-ink);
+  color: #b9f5d0;
+  font-size: 16px;
+}
+.va-screen small {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #b8c3e2;
+}
+.va-result {
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+}
+.va-words {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--lk-soft);
+}
+.va-life p {
+  margin: 0 0 4px;
+  font-size: 13px;
+}

@@ -54,7 +54,9 @@ const pointOf = (q) => q.learningPoints?.find((p) => p.role === 'primary')?.code
  * `factorization` (a decomposition in prime factors, 3e — 2026-11-23): its value is the LaTeX the practice space's
  * `FactorizationInput` writes, marked by the same evaluator (`packages/core/practice/factorization.js`).
  */
-const SITTING_TYPES = ['choice', 'rational', 'integerSet', 'selfCheck', 'factorization'];
+// `affine` (an expression ax + b — 3e « Développer et factoriser », 2026-12-01): two boxes in the answer's own shape
+// (`ExamSitting.jsx › AffineField`), its value the pair { a, b } the practice space's evaluator reads.
+const SITTING_TYPES = ['choice', 'rational', 'integerSet', 'selfCheck', 'factorization', 'affine'];
 
 /** Can this sheet be sat? An exam sheet of the bank whose every step has a type the sitting draws. */
 const sittable = (ex) =>
@@ -171,6 +173,8 @@ function fromBank(ex, i, keyOf = {}) {
 export function answeredBank(q, v) {
   if (q.paper || v == null) return false;
   if (q.answerType === 'choice') return typeof v.choiceId === 'string' && v.choiceId !== '';
+  // an expression ax + b: its two numbers are written (0 is a number he writes)
+  if (q.answerType === 'affine') return [v.a, v.b].every((n) => String(n ?? '').trim() !== '');
   return String(v.value ?? '').trim() !== '';
 }
 
@@ -219,6 +223,12 @@ function writtenOf(q, v) {
   if (q.answerType === 'choice') return shown(q.bank.choices?.find((c) => c.id === v.choiceId)?.content ?? '');
   // a decomposition is the LaTeX FactorizationInput wrote (« 2^{3}\\times3^{2} »): a formula, never raw LaTeX on the copy
   if (q.answerType === 'factorization') return `$${String(v.value).replaceAll('$', '')}$`;
+  // an expression: « a x + b » as he wrote its two numbers (a negative b reads « − »)
+  if (q.answerType === 'affine') {
+    const b = String(v.b).trim();
+    const neg = /^[-−]/.test(b);
+    return `$${String(v.a).trim().replace('−', '-')}x ${neg ? '-' : '+'} ${b.replace(/^[-−]/, '')}$`;
+  }
   return String(v.value);
 }
 

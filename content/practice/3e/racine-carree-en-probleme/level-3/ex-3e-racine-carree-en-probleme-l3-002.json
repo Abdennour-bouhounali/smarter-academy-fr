@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-racine-carree-en-probleme-l3-002",
+  "lessonCode": "racine-carree-en-probleme",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Calculer une hypoténuse",
+    "estimatedMinutes": 5,
+    "tags": [
+      "Pythagore",
+      "racine carrée",
+      "hypoténuse"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_racine-carree-en-probleme_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un triangle rectangle a des côtés de l’angle droit de $2$ cm et $7$ cm. On note $x$ la longueur de son hypoténuse, en cm. La calculatrice affiche $\\sqrt{53} \\approx 7{,}280\\,1$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien vaut $x^{2}$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "53",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans ce triangle, $x^{2}$ s’obtient en ajoutant les carrés des deux côtés de l’angle droit."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $2^{2}$ et $7^{2}$, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$x^{2} = 4 + 49 = 53$.",
+        "incorrect": "Reprends le calcul ligne par ligne."
+      },
+      "solution": {
+        "lines": [
+          "$x^{2} = 2^{2} + 7^{2}$.",
+          "$x^{2} = 4 + 49 = 53$."
+        ],
+        "result": "53"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Donne la valeur approchée de $x$ au dixième près.",
+      "learningPoints": [
+        {
+          "code": "3e_racine-carree-en-probleme_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7,3",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour arrondir au dixième près, on regarde le chiffre des centièmes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "À partir de 5, on arrondit au-dessus ; sinon on garde le chiffre."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sqrt{53} \\approx 7{,}3$ cm au dixième près.",
+        "incorrect": "Regarde le chiffre qui suit celui que tu gardes."
+      },
+      "solution": {
+        "lines": [
+          "$\\sqrt{53} \\approx 7{,}280\\,1$.",
+          "Au dixième près : $7{,}3$ cm."
+        ],
+        "result": "7{,}3"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

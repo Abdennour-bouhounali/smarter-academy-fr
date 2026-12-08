@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-cosinus-sinus-tangente-l1-008",
+  "lessonCode": "cosinus-sinus-tangente",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Écrire les quotients",
+    "estimatedMinutes": 4,
+    "tags": [
+      "cosinus",
+      "sinus",
+      "tangente"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_cosinus-sinus-tangente_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $JKL$ est rectangle en $K$, avec $JK = 24$ cm, $KL = 7$ cm et $JL = 25$ cm. On regarde l’angle $\\widehat{KJL}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Écris $\\cos \\widehat{KJL}$ sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24/25",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le cosinus d’un angle aigu divise le côté adjacent par l’hypoténuse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{KJL}$ : le côté adjacent est $[JK]$, l’hypoténuse est $[JL]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\cos \\widehat{KJL} = \\dfrac{JK}{JL} = \\dfrac{24}{25}$.",
+        "incorrect": "Nomme d’abord les trois côtés pour cet angle, puis choisis les deux que ce quotient compare."
+      },
+      "solution": {
+        "lines": [
+          "$\\cos \\widehat{KJL} = \\dfrac{JK}{JL}$",
+          "$\\cos \\widehat{KJL} = \\dfrac{24}{25}$"
+        ],
+        "result": "$\\dfrac{24}{25}$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Écris $\\tan \\widehat{KJL}$ sous forme de fraction.",
+      "learningPoints": [
+        {
+          "code": "3e_cosinus-sinus-tangente_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7/24",
+      "answerFormat": "Une fraction, par exemple 2/7, ou un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La tangente d’un angle aigu divise le côté opposé par le côté adjacent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour l’angle $\\widehat{KJL}$ : le côté opposé est $[KL]$, le côté adjacent est $[JK]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\tan \\widehat{KJL} = \\dfrac{KL}{JK} = \\dfrac{7}{24}$.",
+        "incorrect": "Nomme d’abord les trois côtés pour cet angle, puis choisis les deux que ce quotient compare."
+      },
+      "solution": {
+        "lines": [
+          "$\\tan \\widehat{KJL} = \\dfrac{KL}{JK}$",
+          "$\\tan \\widehat{KJL} = \\dfrac{7}{24}$"
+        ],
+        "result": "$\\dfrac{7}{24}$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

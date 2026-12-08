@@ -1,0 +1,381 @@
+{
+  "_comment": "La séance en classe — les tests PAR DÉFAUT de la leçon « Trouver un antécédent par le calcul » (docs/architecture/CLASS_SESSION.md §4). `start` ouvre l’heure : les savoir-faire sur lesquels la leçon s’appuie (résoudre une équation du premier degré, l’équation produit nul, le mot antécédent), puis deux questions de la NOUVELLE leçon (`teaser` : elles reviennent à la fin avec d’autres nombres, `pairOf`). `end` ferme l’heure. `pool` : d’autres questions préparées que le professeur peut ajouter à sa copie. Chaque question porte un `check` d’où sa réponse est RECALCULÉE par le test du tableau de la leçon (board/board.test.js). Les nombres et les fonctions sont propres au test : ni ceux du monde de l’élève, ni ceux de la banque. Un test de classe ne change jamais la progression d’un élève.",
+  "lesson": "antecedent-par-le-calcul",
+  "grade": "3e",
+  "version": 1,
+  "start": [
+    {
+      "id": "s1",
+      "item": "3e.m1.r13",
+      "kind": "number",
+      "text": "Résous l’équation $3x + 5 = 26$.",
+      "answer": 7,
+      "check": {
+        "type": "linear",
+        "a": 3,
+        "b": 5,
+        "y": 26
+      }
+    },
+    {
+      "id": "s2",
+      "item": "3e.m1.r13",
+      "kind": "number",
+      "text": "Résous l’équation $4x - 9 = 15$.",
+      "answer": 6,
+      "check": {
+        "type": "linear",
+        "a": 4,
+        "b": -9,
+        "y": 15
+      }
+    },
+    {
+      "id": "s3",
+      "item": "3e.m1.r13",
+      "kind": "choice",
+      "text": "Pour résoudre $2x + 13 = 41$, la première étape est de :",
+      "options": [
+        "soustraire $13$ aux deux membres",
+        "diviser le membre de gauche seul par $2$",
+        "ajouter $13$ aux deux membres"
+      ],
+      "answer": 0,
+      "check": {
+        "type": "firstStep",
+        "a": 2,
+        "b": 13,
+        "y": 41
+      }
+    },
+    {
+      "id": "s4",
+      "item": "3e.m1.r14",
+      "kind": "choice",
+      "text": "Les solutions de l’équation $(x - 4)(x + 7) = 0$ sont :",
+      "options": ["$4$ et $-7$", "$-4$ et $7$", "$4$ seulement"],
+      "answer": 0,
+      "check": {
+        "type": "zeros",
+        "factors": [
+          [1, -4],
+          [1, 7]
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "item": "3e.m1.r14",
+      "kind": "truefalse",
+      "text": "Si $A \\times B = 0$, alors $A = 0$ ou $B = 0$.",
+      "answer": true,
+      "check": {
+        "type": "rule",
+        "claim": "zero product"
+      }
+    },
+    {
+      "id": "s6",
+      "item": "3e.m2.r10",
+      "kind": "number",
+      "text": "On sait que $f(4) = 19$. Donne un antécédent de $19$ par $f$.",
+      "answer": 4,
+      "check": {
+        "type": "words",
+        "x": 4,
+        "y": 19,
+        "ask": "antecedent"
+      }
+    },
+    {
+      "id": "s7",
+      "item": "3e.m2.r10",
+      "kind": "choice",
+      "text": "On sait que $g(-2) = 5$. Alors :",
+      "options": [
+        "$-2$ est un antécédent de $5$ par $g$",
+        "$5$ est un antécédent de $-2$ par $g$",
+        "$-2$ est l’image de $5$ par $g$"
+      ],
+      "answer": 0,
+      "check": {
+        "type": "words",
+        "x": -2,
+        "y": 5,
+        "right": "antecedent"
+      }
+    },
+    {
+      "id": "s8",
+      "item": "3e.m1.r13",
+      "kind": "number",
+      "text": "Résous l’équation $6x = 4{,}2$.",
+      "answer": 0.7,
+      "check": {
+        "type": "linear",
+        "a": 6,
+        "b": 0,
+        "y": 4.2
+      }
+    },
+    {
+      "id": "s9",
+      "item": "3e.m2.r14",
+      "teaser": true,
+      "kind": "number",
+      "text": "On considère la fonction $f : x \\mapsto 7x + 2$. Quel est l’antécédent de $51$ par $f$ ?",
+      "answer": 7,
+      "check": {
+        "type": "linear",
+        "a": 7,
+        "b": 2,
+        "y": 51
+      }
+    },
+    {
+      "id": "s10",
+      "item": "3e.m2.r14",
+      "teaser": true,
+      "kind": "choice",
+      "text": "On considère la fonction $h : x \\mapsto (x - 3)(x + 8)$. Quels sont les antécédents de $0$ par $h$ ?",
+      "options": ["$3$ et $-8$", "$-3$ et $8$", "$0$ seulement"],
+      "answer": 0,
+      "check": {
+        "type": "zeros",
+        "factors": [
+          [1, -3],
+          [1, 8]
+        ]
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "e1",
+      "item": "3e.m2.r14",
+      "pairOf": "s9",
+      "kind": "number",
+      "text": "On considère la fonction $f : x \\mapsto 9x + 7$. Quel est l’antécédent de $70$ par $f$ ?",
+      "answer": 7,
+      "check": {
+        "type": "linear",
+        "a": 9,
+        "b": 7,
+        "y": 70
+      }
+    },
+    {
+      "id": "e2",
+      "item": "3e.m2.r14",
+      "pairOf": "s10",
+      "kind": "choice",
+      "text": "On considère la fonction $g : x \\mapsto (x + 6)(x - 1)$. Quels sont les antécédents de $0$ par $g$ ?",
+      "options": ["$6$ et $-1$", "$-6$ et $1$", "$1$ seulement"],
+      "answer": 1,
+      "check": {
+        "type": "zeros",
+        "factors": [
+          [1, 6],
+          [1, -1]
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "item": "3e.m2.r14",
+      "kind": "number",
+      "text": "On considère la fonction $f : x \\mapsto 4x - 10$. Quel est l’antécédent de $30$ par $f$ ?",
+      "answer": 10,
+      "check": {
+        "type": "linear",
+        "a": 4,
+        "b": -10,
+        "y": 30
+      }
+    },
+    {
+      "id": "e4",
+      "item": "3e.m2.r14",
+      "kind": "choice",
+      "text": "On considère la fonction $k : x \\mapsto (2x - 6)(x + 5)$. Quels sont les antécédents de $0$ par $k$ ?",
+      "options": ["$3$ et $-5$", "$6$ et $-5$", "$-3$ et $5$"],
+      "answer": 0,
+      "check": {
+        "type": "zeros",
+        "factors": [
+          [2, -6],
+          [1, 5]
+        ]
+      }
+    },
+    {
+      "id": "e5",
+      "item": "3e.m2.r14",
+      "kind": "truefalse",
+      "text": "Sur la courbe de $f : x \\mapsto 3x + 1$, on lit qu’un antécédent de $10$ est $3$. Cette lecture est exacte.",
+      "answer": true,
+      "check": {
+        "type": "reading",
+        "a": 3,
+        "b": 1,
+        "y": 10,
+        "read": 3
+      }
+    },
+    {
+      "id": "e6",
+      "item": "3e.m2.r14",
+      "kind": "truefalse",
+      "text": "Sur la courbe de $g : x \\mapsto 6x - 1$, on lit qu’un antécédent de $20$ est $3{,}4$. Cette lecture est exacte.",
+      "answer": false,
+      "check": {
+        "type": "reading",
+        "a": 6,
+        "b": -1,
+        "y": 20,
+        "read": 3.4
+      }
+    },
+    {
+      "id": "e7",
+      "item": "3e.m2.r14",
+      "kind": "number",
+      "text": "Un loueur de vélos fait payer $7$ € pour le casque, puis $4$ € par heure. Lina a payé $39$ €. Combien d’heures a-t-elle roulé ?",
+      "answer": 8,
+      "check": {
+        "type": "linear",
+        "a": 4,
+        "b": 7,
+        "y": 39
+      }
+    },
+    {
+      "id": "e8",
+      "item": "3e.m2.r14",
+      "kind": "number",
+      "text": "On considère la fonction $h : x \\mapsto (x - 9)(3x + 12)$. Quel est l’antécédent négatif de $0$ par $h$ ?",
+      "answer": -4,
+      "check": {
+        "type": "zeros",
+        "factors": [
+          [1, -9],
+          [3, 12]
+        ],
+        "pick": "negative"
+      }
+    }
+  ],
+  "pool": [
+    {
+      "id": "p1",
+      "item": "3e.m2.r14",
+      "kind": "number",
+      "text": "On considère la fonction $f : x \\mapsto 2x - 15$. Quel est l’antécédent de $7$ par $f$ ?",
+      "answer": 11,
+      "check": {
+        "type": "linear",
+        "a": 2,
+        "b": -15,
+        "y": 7
+      }
+    },
+    {
+      "id": "p2",
+      "item": "3e.m2.r14",
+      "kind": "number",
+      "text": "On considère la fonction $f : x \\mapsto -3x + 4$. Quel est l’antécédent de $-11$ par $f$ ?",
+      "answer": 5,
+      "check": {
+        "type": "linear",
+        "a": -3,
+        "b": 4,
+        "y": -11
+      }
+    },
+    {
+      "id": "p3",
+      "item": "3e.m2.r14",
+      "kind": "choice",
+      "text": "On considère la fonction $k : x \\mapsto (4x + 2)(x - 7)$. Quels sont les antécédents de $0$ par $k$ ?",
+      "options": ["$-0{,}5$ et $7$", "$-2$ et $7$", "$0{,}5$ et $-7$"],
+      "answer": 0,
+      "check": {
+        "type": "zeros",
+        "factors": [
+          [4, 2],
+          [1, -7]
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "item": "3e.m1.r13",
+      "kind": "number",
+      "text": "Résous l’équation $10x + 3 = 48$.",
+      "answer": 4.5,
+      "check": {
+        "type": "linear",
+        "a": 10,
+        "b": 3,
+        "y": 48
+      }
+    },
+    {
+      "id": "p5",
+      "item": "3e.m2.r14",
+      "kind": "truefalse",
+      "text": "Par la fonction $f : x \\mapsto 8x - 5$, un antécédent de $43$ est $6$.",
+      "answer": true,
+      "check": {
+        "type": "reading",
+        "a": 8,
+        "b": -5,
+        "y": 43,
+        "read": 6
+      }
+    },
+    {
+      "id": "p6",
+      "item": "3e.m2.r14",
+      "kind": "number",
+      "text": "Une imprimerie compte $5$ € de frais, puis $0{,}5$ € par page. Une commande coûte $23$ €. Combien de pages a-t-elle ?",
+      "answer": 36,
+      "check": {
+        "type": "linear",
+        "a": 0.5,
+        "b": 5,
+        "y": 23
+      }
+    },
+    {
+      "id": "p7",
+      "item": "3e.m2.r14",
+      "kind": "truefalse",
+      "text": "Une lecture sur une courbe donne toujours la valeur exacte d’un antécédent.",
+      "answer": false,
+      "check": {
+        "type": "rule",
+        "claim": "reading exact"
+      }
+    },
+    {
+      "id": "p8",
+      "item": "3e.m2.r14",
+      "kind": "choice",
+      "text": "Sur la courbe de $f : x \\mapsto 4x + 5$, Tom lit qu’un antécédent de $17$ est environ $3$. Que montre le calcul ?",
+      "options": [
+        "$f(3) = 17$ : la lecture est exacte.",
+        "$f(3) = 15$ : la lecture est approchée.",
+        "$f(3) = 7$ : la lecture est approchée."
+      ],
+      "answer": 0,
+      "check": {
+        "type": "reading",
+        "a": 4,
+        "b": 5,
+        "y": 17,
+        "read": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l2-003",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Somme ou produit",
+    "estimatedMinutes": 5,
+    "tags": [
+      "choisir l’opération",
+      "fraction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Deux situations, deux opérations différentes : lis bien les mots."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Lina boit $\\dfrac{2}{5}$ de litre d’eau le matin et $\\dfrac{1}{4}$ de litre l’après-midi. Combien de litres boit-elle en tout ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13/20",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« En tout » : on réunit les deux quantités."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Mets les deux fractions au même dénominateur, puis ajoute."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{2}{5} + \\dfrac{1}{4} = \\dfrac{13}{20}$ de litre.",
+        "incorrect": "C’est une somme : les deux quantités sont bues l’une après l’autre."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{2}{5} + \\dfrac{1}{4} = \\dfrac{8}{20} + \\dfrac{5}{20} = \\dfrac{13}{20}$."
+        ],
+        "result": "13/20"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Un pot contient $\\dfrac{5}{6}$ de kg de miel. On en utilise les $\\dfrac{3}{10}$. Quelle masse de miel utilise-t-on, en kg ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1/4",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "« Les … DE » : on prend une partie du pot."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie les deux fractions, puis simplifie."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{3}{10} \\times \\dfrac{5}{6} = \\dfrac{1}{4}$ de kg.",
+        "incorrect": "C’est un produit : la masse utilisée est plus petite que celle du pot."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{3}{10} \\times \\dfrac{5}{6} = \\dfrac{15}{60} = \\dfrac{1}{4}$."
+        ],
+        "result": "1/4"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

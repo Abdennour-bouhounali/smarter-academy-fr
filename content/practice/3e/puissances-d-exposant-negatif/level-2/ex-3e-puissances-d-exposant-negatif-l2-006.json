@@ -1,0 +1,71 @@
+{
+  "id": "ex-3e-puissances-d-exposant-negatif-l2-006",
+  "lessonCode": "puissances-d-exposant-negatif",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un quotient de puissances",
+    "estimatedMinutes": 3,
+    "tags": [
+      "quotient",
+      "une seule puissance"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_puissances-d-exposant-negatif_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On veut écrire $\\dfrac{7^{1}}{7^{4}}$ sous la forme $7^{k}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Que vaut l’exposant $k$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_puissances-d-exposant-negatif_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Il y a 1 facteur en haut et 4 en bas."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Simplifie par paires : il reste 3 facteurs en bas."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = -3$.",
+        "incorrect": "Écris les facteurs si tu hésites, puis compte ceux qui restent et leur place."
+      },
+      "solution": {
+        "lines": [
+          "1 paires se simplifient.",
+          "Il reste 3 facteurs au dénominateur : $k = -3$."
+        ],
+        "result": "−3"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-resoudre-un-triangle-rectangle-l1-010",
+  "lessonCode": "resoudre-un-triangle-rectangle",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le troisième côté et l’autre angle",
+    "estimatedMinutes": 4,
+    "tags": [
+      "Pythagore",
+      "angles aigus",
+      "résoudre"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_resoudre-un-triangle-rectangle_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $MNP$ est rectangle en $N$, avec $MN = 20$ cm et $NP = 21$ cm. L’angle $\\widehat{NMP}$ mesure environ $46^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule la longueur $MP$, en centimètres.",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "On cherche l’hypoténuse : son carré est la somme des carrés des deux autres côtés."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute les carrés des deux côtés de l’angle droit, puis prends la racine carrée."
+        }
+      ],
+      "feedback": {
+        "correct": "$MP^2 = 20^2 + 21^2 = 841$, donc $MP = \\sqrt{841} = 29$ cm.",
+        "incorrect": "On ajoute les carrés, pas les longueurs ; et l’on n’oublie pas la racine carrée à la fin."
+      },
+      "solution": {
+        "lines": [
+          "$MP^2 = 20^2 + 21^2 = 841$",
+          "$MP = 29$ cm"
+        ],
+        "result": "29 cm"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien mesure environ l’angle $\\widehat{NPM}$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_resoudre-un-triangle-rectangle_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "44",
+      "answerFormat": "Un nombre entier de degrés",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans un triangle rectangle, les deux angles aigus font $90^\\circ$ à eux deux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire de $90^\\circ$ la mesure de l’angle aigu donné dans l’énoncé."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\widehat{NPM} \\approx 90^\\circ - 46^\\circ = 44^\\circ$.",
+        "incorrect": "Aucune calculatrice ici : l’angle droit prend $90^\\circ$, les deux angles aigus se partagent le reste."
+      },
+      "solution": {
+        "lines": [
+          "$\\widehat{NPM} \\approx 90^\\circ - 46^\\circ$",
+          "$\\widehat{NPM} \\approx 44^\\circ$"
+        ],
+        "result": "$44^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "ex-3e-oppose-d-une-expression-l3-010",
+  "lessonCode": "oppose-d-une-expression",
+  "level": 3,
+  "brevet": 2,
+  "calculator": true,
+  "metadata": {
+    "title": "Développer avec un facteur négatif",
+    "estimatedMinutes": 4,
+    "tags": [
+      "développer",
+      "facteur négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_oppose-d-une-expression_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans chaque expression, $x$ désigne un nombre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Développe : $A = −5(x − 8)$.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "-5x+40",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le facteur $−5$ multiplie chacun des deux termes de la parenthèse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les deux produits, signe compris, puis écris leur somme."
+        }
+      ],
+      "feedback": {
+        "correct": "$A = −5x + 40$.",
+        "incorrect": "Un des deux produits n’a pas le bon signe : le facteur est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$−5 \\times x = −5x$.",
+          "$−5 \\times (−8) = 40$.",
+          "Donc $A = −5x + 40$."
+        ],
+        "result": "−5x + 40"
+      },
+      "timeSeconds": 100
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Développe, puis réduis : $B = 9x − 3(x − 4)$.",
+      "learningPoints": [
+        {
+          "code": "3e_oppose-d-une-expression_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_oppose-d-une-expression_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "affine",
+      "expectedAnswer": "6x+12",
+      "answerFormat": "Une expression réduite, de la forme ax + b",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Développe d’abord le produit $−3(x − 4)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le facteur négatif multiplie les deux termes ; regroupe ensuite les termes en $x$."
+        }
+      ],
+      "feedback": {
+        "correct": "$B = 6x + 12$.",
+        "incorrect": "Reprends le second produit : son signe dépend des deux signes multipliés."
+      },
+      "solution": {
+        "lines": [
+          "$−3(x − 4) = −3x + 12$.",
+          "$B = 9x − 3x + 12$.",
+          "Donc $B = 6x + 12$."
+        ],
+        "result": "6x + 12"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

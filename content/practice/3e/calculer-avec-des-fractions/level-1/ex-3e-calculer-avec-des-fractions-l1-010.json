@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-calculer-avec-des-fractions-l1-010",
+  "lessonCode": "calculer-avec-des-fractions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Ce qui reste",
+    "estimatedMinutes": 4,
+    "tags": [
+      "fraction",
+      "reste"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_calculer-avec-des-fractions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On a vendu les $\\dfrac{7}{12}$ d’un stock de 60 cahiers."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle fraction du stock reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5/12",
+      "answerFormat": "Une fraction irréductible, écrite a/b, ou un nombre entier",
+      "evaluationPolicy": {
+        "requiredForm": "irreducible"
+      },
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le stock entier vaut $\\dfrac{12}{12}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retire 7 parts aux 12 parts du tout."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 - \\dfrac{7}{12} = \\dfrac{5}{12}$.",
+        "incorrect": "Le reste est le tout moins la part vendue."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{12}{12} - \\dfrac{7}{12} = \\dfrac{5}{12}$."
+        ],
+        "result": "5/12"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de cahiers reste-t-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_calculer-avec-des-fractions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Prends la fraction restante du stock."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule les $\\dfrac{5}{12}$ de 60."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{5}{12} \\times 60 = 25$ cahiers.",
+        "incorrect": "Multiplie le stock par la fraction qui reste."
+      },
+      "solution": {
+        "lines": [
+          "$60 \\div 12 = 5$, puis $5 \\times 5 = 25$."
+        ],
+        "result": "25"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

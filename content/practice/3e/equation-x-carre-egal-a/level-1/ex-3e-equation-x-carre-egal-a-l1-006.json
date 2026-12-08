@@ -1,0 +1,145 @@
+{
+  "id": "ex-3e-equation-x-carre-egal-a-l1-006",
+  "lessonCode": "equation-x-carre-egal-a",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le signe décide",
+    "estimatedMinutes": 3,
+    "tags": [
+      "nombre de solutions"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_equation-x-carre-egal-a_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Pour chaque équation, on ne demande pas les solutions : seulement leur nombre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de solutions a l’équation $x^2 = 0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde seulement le signe du nombre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un carré peut-il être positif ? nul ? négatif ?"
+        }
+      ],
+      "feedback": {
+        "correct": "Seul 0 a pour carré 0 : une solution.",
+        "incorrect": "Le carré d’un nombre n’est jamais négatif, et seul 0 a pour carré 0."
+      },
+      "solution": {
+        "lines": [
+          "Seul 0 a pour carré 0 : une solution."
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de solutions a l’équation $x^2 = 64$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde seulement le signe du nombre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un carré peut-il être positif ? nul ? négatif ?"
+        }
+      ],
+      "feedback": {
+        "correct": "64 est positif : deux solutions.",
+        "incorrect": "Le carré d’un nombre n’est jamais négatif, et seul 0 a pour carré 0."
+      },
+      "solution": {
+        "lines": [
+          "64 est positif : deux solutions."
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de solutions a l’équation $x^2 = −1$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_equation-x-carre-egal-a_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0",
+      "answerFormat": "Un nombre : 0, 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde seulement le signe du nombre de droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un carré peut-il être positif ? nul ? négatif ?"
+        }
+      ],
+      "feedback": {
+        "correct": "Un carré n’est jamais négatif : aucune solution.",
+        "incorrect": "Le carré d’un nombre n’est jamais négatif, et seul 0 a pour carré 0."
+      },
+      "solution": {
+        "lines": [
+          "Un carré n’est jamais négatif : aucune solution."
+        ],
+        "result": "0"
+      },
+      "timeSeconds": 30
+    }
+  ]
+}

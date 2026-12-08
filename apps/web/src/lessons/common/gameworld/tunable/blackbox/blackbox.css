@@ -1,0 +1,491 @@
+/* THE SCENE KIND `blackbox` (BlackboxScene.jsx): 1080 × 478, two lanes — the top one's ground at y 214, the bottom
+   one's at y 430, his tray on the floor under it. It wears `flow`'s people, plates, chips, till and tickets
+   (`../flow/flow.css`); here only what is its own. Decor pale; colour on what he handles. */
+.bb-wall {
+  fill: var(--tw-wall);
+}
+.bb-arch--dark {
+  stroke: var(--tw-ghost);
+  stroke-width: 7;
+}
+.bb-backarrow {
+  stroke: var(--tw-ghost);
+  stroke-width: 3;
+  stroke-dasharray: 10 8;
+  fill: none;
+}
+
+/* the plates of two lanes are a little smaller than `flow`'s */
+.bb-root .bb-plate {
+  height: 40px;
+  min-width: 84px;
+  font-size: 22px;
+}
+
+/* the shutters of a `box` goal */
+.bb-shutter {
+  position: absolute;
+  height: 210px;
+  border-radius: 14px 14px 0 0;
+  border: 3px solid var(--tw-ghost);
+  background: repeating-linear-gradient(180deg, var(--tw-awn) 0 16px, var(--tw-line) 16px 19px);
+  transform-origin: top;
+  transition: transform 1.2s ease-in-out;
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--tw-soft);
+  z-index: 2;
+}
+.bb-shutter.is-open {
+  transform: scaleY(0.05);
+}
+.bb-shutter.is-open span {
+  opacity: 0;
+}
+
+/* the floor under the bottom lane: the switch, the tray */
+.bb-floor {
+  position: absolute;
+  left: 8px;
+  top: 434px;
+  width: 1064px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 3;
+}
+.bb-floor__say {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+.bb-switch {
+  display: inline-flex;
+  border: 2px solid var(--tw-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tw-panel);
+}
+.bb-switch button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 7px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--tw-soft);
+  cursor: pointer;
+}
+.bb-switch button.is-on {
+  background: var(--tw-gold);
+  color: #16203d;
+}
+.bb-tray {
+  display: inline-flex;
+  gap: 10px;
+}
+.bb-root .bb-chip {
+  height: 38px;
+  cursor: grab;
+  touch-action: none;
+}
+
+/* the printer's tickets, top right */
+.bb-root .bb-tickets {
+  left: 812px;
+  top: 2px;
+  width: 260px;
+  justify-content: flex-start;
+}
+
+/* the gate of a product */
+.bb-gate {
+  position: absolute;
+  left: 812px;
+  top: 136px;
+  width: 260px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 3px solid var(--tw-ghost);
+  background: var(--tw-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 2;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.bb-gate small {
+  font-size: 15px;
+  color: var(--tw-soft);
+}
+.bb-gate b {
+  font-size: 22px;
+}
+.bb-gate em {
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+.bb-gate.is-open {
+  border-color: var(--tw-ok);
+  box-shadow: 0 0 16px rgba(47, 174, 107, 0.5);
+}
+
+/* a reading: the curve card, HIS till */
+.bb-read {
+  position: absolute;
+  left: 20px;
+  top: 236px;
+  width: 340px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 2px solid var(--tw-line);
+  background: var(--tw-panel);
+  z-index: 2;
+}
+.bb-read small {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tw-soft);
+}
+.bb-read svg {
+  width: 100%;
+  height: 130px;
+}
+.bb-axes {
+  stroke: var(--tw-ghost);
+  stroke-width: 2;
+  fill: none;
+}
+.bb-curve {
+  stroke: var(--tw-x);
+  stroke-width: 3;
+}
+.bb-reading {
+  stroke: var(--tw-gold);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  fill: none;
+}
+.bb-dot {
+  fill: var(--tw-gold);
+}
+.bb-root .bb-till .fl-till__ctl {
+  grid-template-columns: repeat(4, 40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-shutter {
+    transition: none;
+  }
+}
+
+/* a function given only by its formula: the shutter stays down, the formula written on it */
+.bb-shutter.is-formula {
+  color: var(--tw-ink);
+  font-size: 26px;
+  align-items: center;
+  padding-top: 0;
+}
+
+/* —— the real places (Places.jsx): pale, light and dark; colour stays on what he handles —— */
+.bb-root {
+  --bb-road: #e6e3dd;
+  --bb-dash: #ffffff;
+  --bb-lawn: #e5eedd;
+  --bb-grass: #c9d8bd;
+  --bb-cab: #f3eefa;
+  --bb-metal: #e4e8ef;
+  --bb-metal-line: #cdd4df;
+}
+.tw-app[data-theme='dark'] .bb-root {
+  --bb-road: #1b2130;
+  --bb-dash: #2e3850;
+  --bb-lawn: #19231f;
+  --bb-grass: #2b3b31;
+  --bb-cab: #1f2134;
+  --bb-metal: #232b3d;
+  --bb-metal-line: #34405a;
+}
+.bb-d-wood {
+  fill: var(--fs-wood);
+}
+.bb-d-wood-top {
+  fill: var(--fs-wood-top);
+}
+.bb-d-hold {
+  fill: var(--fs-awn-a);
+}
+.bb-d-hold.is-1 {
+  fill: var(--bb-grass);
+}
+.bb-d-hold.is-2 {
+  fill: var(--fs-glass);
+}
+.bb-d-hold.is-3 {
+  fill: var(--fs-wood-top);
+}
+.bb-d-edge {
+  stroke: var(--fs-line);
+  stroke-width: 2;
+}
+.bb-d-faint {
+  opacity: 0.7;
+}
+.bb-d-seam {
+  stroke: var(--fs-line);
+  stroke-width: 1.5;
+  opacity: 0.6;
+  fill: none;
+}
+.bb-d-rope {
+  stroke: var(--fs-wood-top);
+  stroke-width: 4;
+  stroke-dasharray: 8 3;
+}
+.bb-d-pole {
+  stroke: var(--fs-line);
+  stroke-width: 6;
+}
+.bb-d-road {
+  fill: var(--bb-road);
+}
+.bb-d-dash {
+  stroke: var(--bb-dash);
+  stroke-width: 5;
+  stroke-dasharray: 34 26;
+}
+.bb-d-lawn {
+  fill: var(--bb-lawn);
+}
+.bb-d-grass {
+  stroke: var(--bb-grass);
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: none;
+}
+.bb-d-bike {
+  stroke: var(--fs-line);
+  stroke-width: 3.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the machine's cabinet, its printer and the paper that prints */
+.bb-cab__body {
+  fill: var(--bb-cab);
+  stroke: var(--fs-line);
+  stroke-width: 3;
+}
+.bb-cab__marquee {
+  fill: var(--fs-awn-a);
+}
+.bb-cab__light {
+  fill: var(--fs-awn-b);
+  stroke: var(--fs-line);
+  stroke-width: 1.5;
+}
+.bb-cab.is-arcade .bb-cab__light {
+  fill: var(--tw-gold);
+  animation: bb-blink 1.6s steps(2, jump-none) infinite;
+}
+.bb-cab.is-arcade .bb-cab__light.is-b {
+  fill: #e86aa6;
+  animation-delay: 0.8s;
+}
+@keyframes bb-blink {
+  50% {
+    opacity: 0.45;
+  }
+}
+.bb-root .bb-printer {
+  fill: var(--tw-panel);
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+}
+.bb-slot {
+  fill: var(--tw-ink);
+}
+.bb-paper {
+  fill: #fffdf6;
+  stroke: var(--tw-ink);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 0.5s ease-out;
+}
+.bb-paper.is-out {
+  transform: scaleY(1);
+}
+.bb-paper__ink {
+  stroke: var(--tw-ghost);
+  stroke-width: 2.5;
+  fill: none;
+}
+
+/* Zéro's lever, and Zéro himself riding from post to post */
+.bb-lever__base {
+  fill: var(--tw-panel);
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+}
+.bb-lever__arm {
+  transform-box: view-box;
+  transform-origin: 0 -26px;
+  transition: transform 0.35s ease-out;
+}
+.bb-lever__arm path {
+  stroke: var(--tw-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.bb-lever__arm circle {
+  fill: #e5484d;
+  stroke: var(--tw-ink);
+  stroke-width: 3;
+}
+.bb-lever.is-pulled .bb-lever__arm {
+  transform: rotate(38deg);
+}
+.bb-zero {
+  transition: transform 0.9s ease-in-out;
+}
+
+/* the roller shutter: metal slats, a handle at its foot */
+.bb-root .bb-shutter {
+  border: 3px solid var(--fs-line);
+  border-top-width: 0;
+  border-radius: 0 0 6px 6px;
+  height: 180px;
+  background:
+    linear-gradient(var(--tw-ghost), var(--tw-ghost)) center calc(100% - 10px) / 70px 8px no-repeat,
+    repeating-linear-gradient(180deg, var(--bb-metal) 0 15px, var(--bb-metal-line) 15px 18px);
+}
+.bb-root .bb-shutter.is-formula {
+  background: repeating-linear-gradient(180deg, var(--bb-metal) 0 15px, var(--bb-metal-line) 15px 18px);
+}
+.bb-root .bb-shutter.is-formula > span {
+  padding: 6px 16px;
+  border-radius: 12px;
+  background: var(--tw-panel);
+  border: 3px solid var(--tw-ink);
+}
+
+/* a ticket carried by a walker is a paper ticket, notched */
+.bb-root .fl-badge.is-ticket {
+  border-style: dashed;
+  border-width: 3px;
+  background: #fffdf6;
+  color: #16203d;
+  -webkit-mask:
+    radial-gradient(circle 7px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 7px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+/* a reading: the tickets clipped on the till's top edge, the till as tall as what it holds */
+.bb-root .bb-till {
+  height: auto;
+  top: 296px;
+  left: 872px;
+  width: 196px;
+  padding-bottom: 8px;
+}
+.bb-root[data-bb-goal='read'] .bb-tickets {
+  left: 872px;
+  top: 230px;
+  width: 196px;
+  gap: 4px;
+  justify-content: center;
+}
+.bb-root[data-bb-goal='read'] .bb-tickets .fl-ticket {
+  min-width: 0;
+  flex: 1;
+  padding: 2px 4px 4px;
+}
+.bb-root[data-bb-goal='read'] .bb-tickets .fl-ticket b {
+  font-size: 17px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-zero,
+  .bb-paper,
+  .bb-lever__arm {
+    transition: none;
+  }
+  .bb-cab.is-arcade .bb-cab__light {
+    animation: none;
+  }
+}
+
+/* —— THE STAMP of a judged goal (his opinion before the launch) and the entrance sign of a whole machine —— */
+.bb-stamp {
+  margin-left: auto;
+  /* room for the world's focus ring (`.fl-root .is-focus`) */
+  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px 3px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--tw-line);
+  background: var(--tw-panel);
+}
+.bb-stamp small {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tw-soft);
+  white-space: nowrap;
+}
+.bb-stamp button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 2px solid var(--tw-line);
+  background: transparent;
+  color: var(--tw-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bb-stamp button.is-on {
+  background: var(--tw-gold);
+  border-color: var(--tw-gold);
+  color: #16203d;
+}
+.bb-stamp button:disabled {
+  cursor: default;
+}
+.bb-entry {
+  position: absolute;
+  padding: 3px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--tw-line);
+  background: var(--tw-panel);
+  color: var(--tw-soft);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  z-index: 2;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.bb-entry.is-stop {
+  border-color: var(--tw-gold);
+  color: var(--tw-ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tw-gold) 35%, transparent);
+}

@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-antecedent-par-le-calcul-l5-008",
+  "lessonCode": "antecedent-par-le-calcul",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un programme de calcul",
+    "estimatedMinutes": 8,
+    "tags": [
+      "programme de calcul",
+      "produit nul",
+      "antécédent"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_antecedent-par-le-calcul_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Adam a écrit un programme de calcul : « Choisir un nombre. Le multiplier par $4$. Soustraire $12$. Multiplier le résultat par le nombre de départ augmenté de $1$. » Pour un nombre de départ $x$, le programme donne $P(x) = (4x − 12)(x + 1)$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quels nombres de départ donnent $0$ ? Donne d’abord le plus petit.",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "−1",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le produit vaut $0$ dès qu’un des deux facteurs vaut $0$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$4x − 12 = 0$ donne $x = 3$ ; $x + 1 = 0$ donne $x = −1$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les antécédents de $0$ sont $−1$ et $3$ : le plus petit est $−1$.",
+        "incorrect": "Écris chaque facteur égal à $0$ et résous chacune des deux petites équations."
+      },
+      "solution": {
+        "lines": [
+          "Le produit vaut $0$ dès qu’un des deux facteurs vaut $0$.",
+          "$4x − 12 = 0$ donne $x = 3$ ; $x + 1 = 0$ donne $x = −1$.",
+          "Les antécédents de $0$ par $P$ sont $−1$ et $3$."
+        ],
+        "result": "−1"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le plus grand ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est l’antécédent que donne l’autre facteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux antécédents trouvés."
+        }
+      ],
+      "feedback": {
+        "correct": "Le plus grand antécédent de $0$ est $3$.",
+        "incorrect": "Le nombre $0$ a deux antécédents par $P$ : un par facteur."
+      },
+      "solution": {
+        "lines": [
+          "Les antécédents de $0$ par $P$ sont $−1$ et $3$."
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Adam arrête son programme après « Soustraire $12$ » et obtient $36$. Quel nombre a-t-il choisi au départ ?",
+      "learningPoints": [
+        {
+          "code": "3e_antecedent-par-le-calcul_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le programme raccourci est la fonction $x \\mapsto 4x − 12$ : on cherche l’antécédent de $36$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute $12$, puis divise par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4x = 48$, donc $x = 12$.",
+        "incorrect": "Remonte le programme en défaisant la dernière étape d’abord."
+      },
+      "solution": {
+        "lines": [
+          "$4x − 12 = 36$",
+          "$4x = 48$",
+          "$x = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

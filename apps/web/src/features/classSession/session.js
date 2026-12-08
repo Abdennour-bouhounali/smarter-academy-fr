@@ -114,8 +114,48 @@ export function nextStudent({ order, absent = [], answers = [], mode = 'order', 
 /** Is the answer the right one? `choice`: the index of the option; `truefalse`: a boolean; `number`: a number, written or not. */
 export function gradeAnswer(question, answer) {
   if (answer === null || answer === undefined || answer === '') return false;
-  if (question.kind === 'number') return Number(String(answer).replace(',', '.')) === Number(question.answer);
+  if (question.kind === 'number') {
+    const a = numberOf(answer);
+    return Number.isFinite(a) && a === numberOf(question.answer);
+  }
   return answer === question.answer;
+}
+
+/** A number written the French way or the JS way — « −0,7 », « -0.7 », « 40 000 » — as a number (NaN when it is none). */
+export function numberOf(v) {
+  if (typeof v === 'number') return v;
+  const s = String(v ?? '')
+    .replace(/[\s  ]/g, '')
+    .replace(/[−–]/g, '-')
+    .replace(',', '.');
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+
+/** The board's keypad holds at most this many DIGITS (a sign and a comma come on top): 40 000 000 or 0,000 001 fit. */
+export const KEYPAD_DIGITS = 10;
+
+/**
+ * One key of the class test's keypad on what is typed (`-` and `,` in the raw string): a digit, `,` (once; « 0, » when
+ * nothing is typed yet), `-` (toggles the sign in front), `back`.
+ */
+export function keyTyped(t, key) {
+  if (key === 'back') return t.slice(0, -1);
+  if (key === '-') return t.startsWith('-') ? t.slice(1) : `-${t}`;
+  if (key === ',') {
+    if (t.includes(',')) return t;
+    return /\d$/.test(t) ? `${t},` : `${t}0,`;
+  }
+  if (!/^\d$/.test(key) || t.replace(/\D/g, '').length >= KEYPAD_DIGITS) return t;
+  return t.replace(/^(-?)0$/, '$1') + key; // « 07 » is « 7 »
+}
+
+/** A number as the board writes it: a decimal comma, the true minus sign, the thousands spaced (« −40 000 000 », « 0,7 »). */
+export function numberShown(v) {
+  const s = typeof v === 'number' ? String(v) : String(v ?? '').replace(',', '.');
+  const m = /^(-?)(\d*)(?:\.(\d*))?$/.exec(s);
+  if (!m) return String(v ?? '');
+  const int = m[2].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return `${m[1] ? '−' : ''}${int}${m[3] !== undefined ? `,${m[3]}` : ''}`;
 }
 
 /**

@@ -1,0 +1,149 @@
+{
+  "id": "ex-3e-prouver-avec-le-calcul-litteral-l2-006",
+  "lessonCode": "prouver-avec-le-calcul-litteral",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un essai qui trompe",
+    "estimatedMinutes": 4,
+    "tags": [
+      "contre-exemple",
+      "réfuter"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_prouver-avec-le-calcul-litteral_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Tom affirme : « Pour tout nombre $x$, les expressions $4x$ et $x + 6$ donnent le même résultat. » Il a essayé avec 2."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Pour $x = 2$, les deux expressions donnent le même nombre. Lequel ?",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 2 dans l’une des deux expressions."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4 \\times 2$, puis contrôle avec $2 + 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 2 = 8$ et $2 + 6 = 8$ : l’essai de Tom marche.",
+        "incorrect": "Remplace $x$ par 2 dans chaque expression : les deux calculs donnent le même nombre."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 2 = 8$.",
+          "$2 + 6 = 8$."
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $4x$ pour $x = 5$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 5."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4 \\times 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 5 = 20$.",
+        "incorrect": "$4x$ est le produit de 4 par le nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 5 = 20$."
+        ],
+        "result": "20"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule $x + 6$ pour $x = 5$.",
+      "learningPoints": [
+        {
+          "code": "3e_prouver-avec-le-calcul-litteral_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier, positif ou négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Remplace $x$ par 5."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 + 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour $x = 5$, on trouve 20 d’un côté et 11 de l’autre : 5 est un contre-exemple, l’affirmation de Tom est réfutée.",
+        "incorrect": "Ajoute 6 au nombre choisi."
+      },
+      "solution": {
+        "lines": [
+          "$5 + 6 = 11$.",
+          "Les deux résultats, 20 et 11, sont différents : 5 est un contre-exemple.",
+          "Un seul contre-exemple suffit : l’affirmation de Tom ne tient pas."
+        ],
+        "result": "11"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}
