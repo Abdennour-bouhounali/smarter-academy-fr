@@ -1,0 +1,186 @@
+/* « Les affiches du vernissage » — this world's material over kit2d's classes (kit2d.css is loaded first).
+   Pale decor, shapes in the brand blue, dark ink for text only; no text under 12 px; nothing scrolls at 1366 × 768. */
+.k2-root[data-world='affiches-du-vernissage'] {
+  --k2-handle: #3b6cf6;
+  background: #f4f1fb;
+}
+
+/* ── Zéro and the people ── */
+.av-eye {
+  animation: av-blink 4.2s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes av-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+.av-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+
+/* ── the scenes' writing (SVG text, the scene is drawn about 1 px per px: never under 12 px) ── */
+.av-small {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #5a6684;
+}
+.av-tick {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #16203d;
+}
+.av-tick--full {
+  font-size: 16px;
+  font-weight: 900;
+}
+.av-tick--cm {
+  fill: #3b6cf6;
+}
+.av-tag {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.av-tag--small {
+  font-size: 14px;
+}
+.av-tag--big {
+  font-size: 19px;
+  font-weight: 900;
+}
+.av-tag--green {
+  fill: #167a45;
+}
+.av-tag--red {
+  fill: #b8304b;
+}
+
+/* the first gesture's hint: a dashed arrow that breathes, gone once he has done it */
+.av-hint {
+  animation: av-breathe 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes av-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* the copier stretches the photo over the template */
+.av-print {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: av-stretch 0.9s ease-out;
+}
+@keyframes av-stretch {
+  from {
+    transform: scaleX(0.6);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+/* what he may take with the hand */
+[data-av-photo],
+[data-av-added],
+[data-av-piece],
+[data-av-boxed],
+[data-av-card],
+[data-av-in],
+[data-av-removed] {
+  cursor: grab;
+}
+
+/* ── the console's question, in this world's light case ── */
+.av-q {
+  padding: 10px 12px;
+  border: 2px solid #d9def0;
+  border-radius: 14px;
+  background: #fff;
+}
+.av-q p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #16203d;
+}
+.av-q small {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #4a5675;
+}
+.av-pick {
+  display: flex;
+  gap: 8px;
+}
+.av-toggle {
+  flex: 1;
+  padding: 8px 2px;
+  white-space: nowrap;
+  border: 2px solid #c7cfea;
+  border-radius: 12px;
+  background: #fff;
+  color: #16203d;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.av-toggle.is-on {
+  border-color: #3b6cf6;
+  background: #e8efff;
+}
+
+/* ── the fiche's live labs ── */
+.av-lab__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.av-lab__field input {
+  width: 84px;
+  padding: 4px 8px;
+  border: 2px solid #c7cfea;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 17px;
+}
+.av-lab__row {
+  display: flex;
+  gap: 14px;
+}
+.av-lab__svg {
+  display: block;
+  width: 100%;
+}
+.av-lab__svg--line {
+  height: 304px;
+}
+.av-lab__svg--bars {
+  height: 180px;
+}
+.av-lab__out {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}

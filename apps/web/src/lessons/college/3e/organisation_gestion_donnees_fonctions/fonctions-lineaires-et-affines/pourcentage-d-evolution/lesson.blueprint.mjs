@@ -3,8 +3,9 @@
  * pourcentage-d-evolution` compiles it into the knowledge sheets, the revision page, the exercise bank (with
  * `bank.blueprint.mjs`) and the GLUE of the flat lesson (`flat` part → index, routes, pack, config, world/index.js,
  * world/evidence.js, world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js`,
- * `world/places.js` (the road: a print workshop — the enlarger, the reducer, the machines that lost their label),
- * `world/waves.js` (the quick questions). Own numbers; no money context.
+ * `world/story.js` (since 2026-12-08 the lesson's game: « Les affiches du vernissage » on kit2d — a copy room, a
+ * stationer's, a print shop), `world/places.js` (the former road, kept at `?monde=reglable`: a print workshop — the
+ * enlarger, the reducer, the machines that lost their label), `world/waves.js` (the quick questions). Own numbers.
  * The keys follow the STORY: 🗝 hausse (P1), 🗝 baisse (P2), 🗝 taux (P3).
  */
 export default {
@@ -251,37 +252,39 @@ export default {
     next: 'La leçon suivante : « Choisir une fonction pour résoudre un problème ».',
   },
   flat: {
-    // « Le monde réglable »: ONE story, « L’atelier d’affiches » (its road: world/places.js — the enlarger, the reducer,
-    // the machines that lost their label). He WALKS from one machine to the next: he is indoors.
-    world: 'tunable-world',
-    worldName: 'L’atelier d’affiches',
+    // « Les affiches du vernissage » since 2026-12-08 (kit2d; its story: world/story.js — the copy room, the
+    // stationer's, the print shop); « Le monde réglable » (world/places.js, « L’atelier d’affiches ») stays at
+    // `?monde=reglable`
+    world: 'affiches-du-vernissage',
+    keep: { reglable: 'tunable-world' },
+    worldName: 'Les affiches du vernissage',
     emoji: '🖨️',
     minutes: 50,
     description:
       'Traduire une augmentation de $t\\,\\%$ par une multiplication par $1 + \\dfrac{t}{100}$ ; traduire une diminution de $t\\,\\%$ par une multiplication par $1 - \\dfrac{t}{100}$ ; retrouver le pourcentage d’évolution à partir d’un coefficient multiplicateur.',
-    exclude: ['Les intérêts et les prix (hors de cette leçon)', 'Les fonctions affines (leçon précédente)'],
+    exclude: ['Les intérêts composés (hors de cette leçon)', 'Les fonctions affines (leçon précédente)'],
     modules: {
       warm: {
         desc: 'Six questions éclair : un pourcentage d’un nombre, un produit par un décimal, une fonction linéaire.',
       },
       hausse: {
         slug: 'l-agrandisseur',
-        title: 'L’agrandisseur',
-        desc: 'Une machine qui agrandit de $20\\,\\%$ : glisser des affiches, mesurer, puis trouver par quel nombre elle multiplie.',
+        title: 'La salle de repro',
+        desc: 'Une copie $20\\,\\%$ plus large : construire son gabarit avec la photo entière et ses bandes, puis trouver par quel nombre le copieur multiplie.',
         action: 'Je multiplie par $1 + \\dfrac{t}{100}$',
         minutes: 12,
       },
       baisse: {
         slug: 'le-reducteur',
-        title: 'Le réducteur',
-        desc: 'Une machine qui réduit de $20\\,\\%$ : par quel nombre multiplie-t-elle ?',
+        title: 'La papeterie',
+        desc: 'Une remise de $30\\,\\%$ : les pièces de la remise retournent dans la caisse du club ; ce qui reste est une multiplication.',
         action: 'Je multiplie par $1 - \\dfrac{t}{100}$',
         minutes: 12,
       },
       taux: {
         slug: 'les-machines-sans-etiquette',
-        title: 'Les machines sans étiquette',
-        desc: 'Il ne reste que leur coefficient : dire si elles agrandissent ou réduisent, et de quel pourcentage.',
+        title: 'Le grand traceur',
+        desc: 'Deux zooms de suite ne s’ajoutent pas : un seul coefficient, et le pourcentage d’évolution lu dans ce coefficient.',
         action: 'Je retrouve le pourcentage',
         minutes: 10,
       },

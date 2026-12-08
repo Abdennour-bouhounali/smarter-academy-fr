@@ -86,6 +86,13 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La tour panoramique » on kit2d (no three.js)',
   },
+  'affiches-du-vernissage': {
+    dir: 'tunable',
+    lessonFn: 'tunableLesson',
+    road: true,
+    story: true,
+    comment: 'the FLAT world « Les affiches du vernissage » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

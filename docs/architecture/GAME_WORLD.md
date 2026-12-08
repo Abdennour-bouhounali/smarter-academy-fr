@@ -503,6 +503,45 @@ the hook's picture — no ride, no run), `partyRoad.css` (light, scoped `pr-`), 
 **Planned (not built):** the repair scenes (`spec.repair`), the Fiche's live labs (`spec.labOf`), outings on later
 days, the lesson's own atelier in the lab (§0 line 19).
 
+### « Les affiches du vernissage » (`affiches-du-vernissage`, 2026-12-08 — NOT played by the owner)
+
+**« Les affiches du vernissage »** (`gameworld/affichesDuVernissage/`, 2026-12-08, on kit2d, lesson
+`pourcentage-d-evolution`; NOT played by the owner). The day of the photo club's exhibition « Notre
+quartier »: Zéro, on foot, the poster tube on his back, gets the posters ready in THREE places (GAME_WORLD.md §0 A4bis:
+the number of stages fits the lesson — the starting value and the reading of a percentage are BEATS of the third). The
+opening question — a poster of 20 € whose price rises by 20 % then falls by 20 %: 20 € again? — is proved at the end
+as a brevet copy (20 × 1,2 × 0,8 = 19,20 €).
+
+| Place | Unknown | Objects | Gesture (real mouse; a click does it too) |
+|---|---|---|---|
+| `repro` « La salle de repro » (module 1, window `hausse`) | the multiplier of an increase, 1 + t/100 | the photo on a cutting mat in ten bands of 10 %, the mat's ruler in percent of the photo (cm under it), the copier's tray; then « le mur des tirages », an ORTHONORMAL graph cm → cm (6 px per cm both ways, 0–80), each print's photo laid along the x-axis and its copy stood along the y-axis | a COPY of the photo dragged to the tray (the original stays), then copies of its bands at its end; « Lancer la copie » |
+| `papeterie` « La papeterie » (module 2, window `baisse`) | what remains after a decrease, 1 − t/100 | a price laid as ten pieces (coins of 2 €, notes of 5 €) under a bar of percent, the club's cash box | the pieces of the discount dragged BACK into the cash box; what stays on the counter is paid; « Payer » |
+| `traceur` « Le grand traceur » (module 3, windows `suite` then `taux`) | the single multiplier of two evolutions in a row, and the percentage read in it | the table's ruler in percent of the STARTING photo, three rows (photo, after card 1, after card 2), a job sheet with two slots, a deck of seven zoom cards | COPIES of cards dragged into the slots (the deck stays; a card dragged onto the other slot swaps them); « Lancer le traceur »; a COPY of the red removed band dragged onto the green added band — it sticks out |
+
+- Each place runs its beats (`places/common.js › beats`): vivre, dire, prévoir (an estimate, then the multiplier TYPED;
+  the machine runs at HIS multiplier, the wrong result stays on screen and a NEW order is dealt in the same sentence),
+  varier (reverse, trap, a teammate's mistake), écrire (the brevet copy opens by itself, then the window).
+- Every verdict is counted in whole numbers (`maths.js`: a multiplier in hundredths, a chain in ten-thousandths, a
+  width in thousandths of a cm); a wrong answer is told by HIS value (`askNumber › wrong(v)`), the right one never
+  written.
+- The deck `DECK = [10, 20, 25, 50, −20, −25, −50]` holds exactly ONE pair whose product is 1 (+25 %, −20 %): tested.
+- The fiche's live labs (`labs.js › labOf`): `line` (an evolution typed → its multiplier and the line x ↦ kx on an
+  orthonormal 0–10 lattice beside the diagonal « rien ne change »), `chain` (two evolutions → three bars and the
+  product), `read` (a multiplier typed → the evolution read against 1).
+- The ride, the stage start and the parcel run are kit2d's (no ride art in the world). The former road
+  (`world/places.js`, « L’atelier d’affiches » of `tunable-world`) stays at `?monde=reglable`.
+- Files: `engine.js` (the spec: places, art, labOf), `art.js` (Zéro on foot, the people, the hook's picture),
+  `maths.js`, `labs.js`, `places/{common,repro,papeterie,traceur}.js`, `affichesDuVernissage.css`,
+  `affichesDuVernissage.test.js`; the story `<lesson>/world/story.js`, its voice script `world/voice.js`, its test
+  `world/story.test.js`; the voice `apps/web/public/sounds/affiches-du-vernissage/voice/pourcentage-d-evolution/`
+  (120 clips, Google Cloud TTS Chirp 3 HD Puck, `timings.json` for the word-by-word highlight).
+- Walk: `E2E_BASE=http://localhost:5173 node apps/web/e2e/affiches-du-vernissage.mjs <outDir>`
+  (`AV_FROM=repro|papeterie|traceur|rush|teacher` starts there; `AV_NOVOICE=1` skips the checks that need the clips).
+- Gaps (Planned): no repair card (`spec.repair`) — the nine mistake families are counted, none opens a repair; no
+  atelier of its own in « Mon labo » (the chapter's `percent` tool stays); 13 of the 120 clips were judged « WRONG » by
+  the local ear (they read as transcription differences — « cm », « bond », « Noor » — and were NOT listened to by a
+  person).
+
 ## 1. What it is
 
 A student who opens a lesson whose pack names a world enters it: a three.js scene played in a full window with a small

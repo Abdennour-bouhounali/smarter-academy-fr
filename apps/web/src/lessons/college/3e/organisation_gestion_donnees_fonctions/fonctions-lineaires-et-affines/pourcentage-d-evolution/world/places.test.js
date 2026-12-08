@@ -291,7 +291,7 @@ describe('the road of « pourcentage-d-evolution »: l’atelier d’affiches', 
 
   it('the lesson object carries its road and its three keys, in the order of the story', () => {
     expect(lesson.road).toBe(ROAD);
-    expect(lesson.keep).toEqual({});
+    expect(lesson.keep).toEqual({ reglable: 'tunable-world' }); // since 2026-12-08 this road is kept behind the kit2d game
     expect(lesson.keys).toEqual(KEYS);
     expect(ROAD.places.filter((q) => q.key).map((q) => q.key.id)).toEqual(KEYS);
   });

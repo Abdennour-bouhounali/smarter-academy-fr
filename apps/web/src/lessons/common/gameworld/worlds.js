@@ -18,4 +18,5 @@ export const WORLDS = {
   'science-stand': () => import('./scienceStand/ScienceStand'),
   'party-road': () => import('./partyRoad/PartyRoad'),
   'panoramic-tower': () => import('./panoramicTower/PanoramicTower'),
+  'affiches-du-vernissage': () => import('./affichesDuVernissage/AffichesDuVernissage'),
 };

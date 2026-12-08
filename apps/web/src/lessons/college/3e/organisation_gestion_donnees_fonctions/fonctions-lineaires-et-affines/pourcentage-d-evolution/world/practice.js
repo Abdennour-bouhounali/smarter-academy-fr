@@ -44,7 +44,7 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'L’atelier d’affiches',
+  root: 'Les affiches du vernissage',
   positions: { root: [50, 7], hausse: [16, 32], baisse: [50, 54], taux: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'hausse', 'Augmenter'],

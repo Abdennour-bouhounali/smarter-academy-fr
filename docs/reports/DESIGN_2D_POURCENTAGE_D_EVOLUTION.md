@@ -19,6 +19,100 @@ affiches du vernissage" --keep reglable`. Choices I am not sure of are marked «
 
 
 
+## 2026-12-08 — BUILT: the brief, what changed from this page, the no-copy test, the checklist
+
+Status since this heading: the lesson is BUILT on `gameworld/kit2d/` as the world `affiches-du-vernissage`
+(`gameworld/affichesDuVernissage/`, story `<lesson>/world/story.js`), walked at 1366×768
+(`apps/web/e2e/affiches-du-vernissage.mjs`), NOT played by the owner, NOT committed. Everything below this section is
+the design page as it was written before the code: a starting point, kept for its reasoning; where the two differ,
+THIS section and the code are right.
+
+### The brief — each skill and where it is taught (`npm run lesson:brief -- pourcentage-d-evolution`)
+
+Programme item `3e.m2.r07` — the link between a percentage of evolution and a multiplier. It stands on 5e
+« Proportions et pourcentages » (core), 4e « Quatrième proportionnelle » (support) and `fonction-lineaire`: the
+check-up's three topics.
+
+| Skill | Where | As |
+|---|---|---|
+| P1 — an increase of t % is a multiplication by 1 + t/100 | « La salle de repro » | STAGE (module 1, window `hausse`) |
+| the evolution is a linear function x ↦ 1,2x | « La salle de repro », the wall of prints | BEAT (an orthonormal graph, three points, one line through the origin) |
+| P2 — a decrease of t % is a multiplication by 1 − t/100 | « La papeterie » | STAGE (module 2, window `baisse`) |
+| two evolutions in a row are ONE multiplication; they do not add up | « Le grand traceur » | STAGE (module 3, window `suite`) |
+| P3 — the percentage of evolution read in a multiplier | « Le grand traceur », after the single multiplier | BEATS (« × 0,96 : une baisse de ? % », then a direction picked and a value typed; window `taux`) |
+| the starting value: divide by the multiplier | « Le grand traceur », varier | BEAT (a frame of 60 cm at +25 % → 48 cm) |
+
+### What changed from the page below, and why
+
+- **THREE stages, not four.** The page's fourth place (« the starting value ») is a division by a multiplier the
+  student already has: a small technique, so a BEAT of the print shop (owner, 2026-12-08: « the number of stages fits
+  the lesson »; GAME_WORLD.md §0 A4bis). P3 (reading the percentage) needs the single multiplier of the print shop to
+  mean something: it is lived there, in two beats, and gets its own window after `suite`.
+- **Every manipulation is built with COPIES** (owner, 2026-12-08, « build the proof with pieces »): the copy's
+  template is a copy of the whole photo plus copies of its bands of 10 % — the original photo never leaves the mat;
+  the deck of zoom cards stays whole, copies go to the job sheet; the proof that +20 % then −20 % is not a return is a
+  COPY of the removed band (12 cm) laid on the added band (10 cm): it sticks out by 2 cm.
+- **The story uses euros in one place** (the stationer's: a discount is the everyday decrease of a 14-year-old's week;
+  FRENCH_LANGUAGE_CONTRACT §9: euros, no brand). The blueprint's `exclude` no longer says « les prix ».
+- **No repair card** (`spec.repair`): Planned. The nine mistake families are counted (`learn.miss`) and every wrong
+  answer is told by HIS value, but a family's second mistake opens no repair manipulation yet — a gap against A8.
+
+### The stages and their beats
+
+| Stage | Unknown | Objects | Gesture | Beats |
+|---|---|---|---|---|
+| A « La salle de repro » (Nour, the copier) | the multiplier of an increase | the photo on the cutting mat in ten bands of 10 %, the mat's ruler in % of the photo (cm under it), the copier's tray | drag a COPY of the photo to the tray, then copies of its bands at the end of it (a click does it; a click or a drag takes one off); « Lancer la copie » | vivre 50 cm +20 % → 60 cm typed · dire × 1,2, « coefficient multiplicateur » · vivre 40 cm +30 % → 1,3 typed · the wall (orthonormal, (50 ; 60) given, (30 ; 36) and (40 ; 48) typed, the line x ↦ 1,2x) · prévoir (multiplier typed, the copier prints at HIS multiplier, a new order dealt) · reverse 50 → 63 cm = +26 % · trap « 20 cm de plus » on 50 and 100 cm · Jade « +5 % : × 1,5 » → 1,05 · copy · window |
+| B « La papeterie » (Sacha, Mme Leroy) | what remains after a decrease | a price laid as ten pieces under a bar of percent, the club's cash box | drag the pieces of the discount BACK into the cash box (a click does it; back out the same way); « Payer » | vivre 20 € −30 % → 14 € · vivre 50 € −20 % → 40 € · dire 0,7 × 20 · prévoir (multiplier typed on the till, the ticket printed at HIS multiplier, a new article dealt) · reverse 20 € paid 17 € = −15 % · trap « le 2e à −50 % » = −25 % · Malik « −20 % : × 0,2 » → 0,8 · copy · window |
+| C « Le grand traceur » (Bastien) | the single multiplier of two evolutions, and the percentage in it | the table's ruler in % of the STARTING photo, three rows (photo, after card 1, after card 2), the job sheet's two slots, the deck of seven zoom cards | drag COPIES of cards into the slots (a click too; a card dragged onto the other slot swaps them); « Lancer le traceur »; drag a COPY of the red removed band onto the green added band | vivre +20 % then −20 % → the bands compared → 48 cm · vivre the pair that comes back (+25 %, −20 %) · dire why · × 0,96 typed · « baisse de 4 % », « pourcentage d’évolution » · prévoir (single multiplier typed before the run, the chain and HIS zoom side by side, a new job dealt) · its percentage (direction picked, value typed) · the starting value (frame 60 cm, +25 % → 48 cm, five bands of 12 cm) · trap the cards swapped · Théo « +15 % puis −10 % : +5 % » → 1,035 · copy · windows `suite`, `taux` |
+
+### The no-copy test (§0 line 4): could a stage be moved to another lesson by changing numbers and nouns?
+
+- **A — no.** The gesture IS the lesson's idea: « the whole plus t % of itself » is assembled from a copy of the whole
+  and copies of ITS tenths, on a ruler graduated in percent of the object itself. Change the nouns and it still only
+  says 1 + t/100. It is not Ligne Express's (no bike, no parcel, no station) nor the science stand's (no lattice
+  square, no mats cut into triangles); the only shared thing is the kit's orthonormal `graph`, used for a different
+  claim (a multiplier is the slope of a line above the diagonal « copie = photo »).
+- **B — no.** The ten pieces are the price; what goes back is the discount, what STAYS is the answer: the gesture
+  separates « what leaves » from « what remains », the exact confusion of P2 (× 0,3 for −30 %). The mistake has a
+  physical form — leaving three pieces on the counter — told by his own counter.
+- **C — no.** Two slots filled in an order, a ruler that keeps the STARTING photo as 100 % while the second card's
+  tenths are visibly those of the enlarged poster, and a removed band that does not fit on the added one: this is the
+  non-additivity of percentages and nothing else. The starting value's frame (five bands of 12 cm, four for the photo)
+  only exists because +25 % of the photo is one fifth of the poster.
+- Against the chapter: `fonction-lineaire` (Ligne Express: a cargo bike, a battery, a GPS), `fonction-affine` (a
+  tower's lifts) and `modeliser-avec-une-fonction` (taxis, a cake) share no place, object or gesture with these three.
+
+### The checklist of GAME_WORLD.md §0, answered (2026-12-08, after the build)
+
+Proofs: « walk » = `apps/web/e2e/affiches-du-vernissage.mjs` at 1366×768 (907 ok, 0 FAIL, 584 s, the whole lesson with the voice; re-run by the main session 2026-12-09: 907 ok, 0 FAIL, 572 s; then the review's two fixes — « % » kept on its line in the brevet copy, no goal ticked at the stationer's before he pays — walked from « La papeterie »: 467 ok up to the end card); « test » =
+`world/story.test.js` and `affichesDuVernissage/affichesDuVernissage.test.js`; « eye » = the walk's screenshots, read
+by the builder (not by the owner).
+
+| # | Answer | Proof |
+|---|---|---|
+| 1 | yes — one journey: title, opening question, check-up, three places each reached by a ride, last round, end; Zéro on foot in every place | walk (rides, arrival signs), eye |
+| 2 | yes — each place is a 960 × 712 scene filling the stage, Zéro and the people about 150 px tall, pale decor | walk (« nothing scrolls, nothing is cut »), eye |
+| 3 | yes — a poster at 20 €, +20 % then −20 %; proved at the end as a copy (19,20 €, × 0,96, −4 %) | test (« the opening problem »), walk (« the end: the opening answer beside the proved one ») |
+| 4 | yes — the table and the no-copy test above | design |
+| 5 | yes — place A's first mission is ONE drag (the photo to the tray), hinted by a breathing arrow, after Nour has said the order | eye (`11-repro`) |
+| 6 | yes — the photo, its bands, the added bands, the coins and notes, the cash box, the cards, the slots, the removed band answer the hand; the copier, the shelves, the plotter (decor) do not | walk (every gesture with the real mouse AND by a click) |
+| 7 | partly — vivre, dire, prévoir, varier (reverse + trap + teammate), écrire in each place; each word (« coefficient multiplicateur », « pourcentage d’évolution ») said after it is lived, its window after the place | test (four windows), walk |
+| 8 | partly — his number stays, the sentence is about HIS value, the right one never said (checked after every wrong answer); choices dealt anew (kit2d); first try only as evidence. GAP: no repair card for a family's second mistake (`spec.repair` Planned) | walk (`wrongThen`, « after a wrong reason, the right one is not marked ») |
+| 9 | yes — on the wall the photo lies along the x-axis and its copy stands along the y-axis on the graph's own scale; on the mat and the table the photo and its copy share ONE ruler | test (« the places’ geometry »), eye (`15-repro-wall`) |
+| 10 | yes — the wall adds a point per typed copy (the asked one shown as « ? » on its guide), the line only once the three are there | eye (`15`, `16`) |
+| 11 | yes — question, field and button in the place's console; Zéro's card under it | walk (`noCover` at each place and copy) |
+| 12 | yes — every number typed; longest answers « 1,035 » and « 19,2 » (5 and 4 keys); every formula KaTeX | walk (« no raw formula »), test |
+| 13 | yes for the voice (never cut, words lit, no stale clip, 0 line without timings); sounds are kit2d's | walk (« no sentence of the voice was cut », « its words light up ») |
+| 14 | yes — check-up and last round are kit2d's parcel run, no clock; rides pure play | walk (« pure play, no calculation on the road », parcel runs) |
+| 15 | yes — a copy opens by itself after each place | walk (three copies + the last one) |
+| 16 | yes — map (teacher: every stop; student: those reached), Fiche 4 windows with live labs, Labo opens and closes; the revision page is the lesson's existing `revision.js` (unchanged) | walk (map, lab, teacher's session opening each stage from the map) |
+| 17 | yes | walk (every screenshot: no scroll, nothing cut, no text under 12 px, no raw formula) |
+| 18 | yes for the record by form (`learn.ok(key, form)`); outings: kit2d's | code |
+| 18b | yes — the wall: 6 px per cm both ways, 0–80 × 0–80; the lab: 20 px per unit, 0–10 × 0–10 | test (orthonormal, bounds), walk (« the wall's graph is orthonormal (60 px across, 60 up) ») |
+| 18c | yes — no ride or run art in `affichesDuVernissage/` | grep, walk |
+| 19 | NO — no atelier of its own in « Mon labo » (the chapter's existing tool stays) | gap |
+| 20 | yes — nothing imported from `ligneExpress/` or `scienceStand/` (`grep -rn "ligneExpress\|scienceStand" affichesDuVernissage` is empty) | grep |
+
 ## What the lesson must teach (`npm run lesson:brief -- pourcentage-d-evolution`)
 
 - Programme item `3e.m2.r07`: the link between a percentage of evolution and a multiplier (« coefficient
