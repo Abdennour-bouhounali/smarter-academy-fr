@@ -1,6 +1,6 @@
 # Prompt — the look of the game of a chapter, as one playable HTML file
 
-Paste everything below the line into a NEW session opened in `smarter-academy-fr-next` (branch `rebuild/dz-core`).
+Paste everything below the line into a NEW session opened in `smarter-academy-fr` (branch `rebuild/dz-core`).
 Replace nothing: the four chapters are named in it. Written 2026-12-02 from what the founder accepted and refused while
 unit 4 « Résoudre des équations » was built.
 

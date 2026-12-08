@@ -235,13 +235,22 @@ export default function LessonLab(props) {
           lessonTitle={props.lessonTitle}
           onClose={props.onClose}
           inline={props.inline}
+          backToLesson={props.backToLesson}
         />
       </Suspense>
     );
   return <ClassicLab {...props} />;
 }
 
-function ClassicLab({ lessonCode, lessonTitle, onClose, inline = false, initialTool = null, earlierOnly = false }) {
+function ClassicLab({
+  lessonCode,
+  lessonTitle,
+  onClose,
+  inline = false,
+  initialTool = null,
+  earlierOnly = false,
+  backToLesson = false,
+}) {
   const lab = useMemo(() => toolsFor(lessonCode, { earlierOnly }), [lessonCode, earlierOnly]);
   const saved = useRef(load()).current;
   const [nums, setNums] = useState({ a: saved.a ?? 42, b: saved.b ?? 5 });
@@ -459,9 +468,15 @@ function ClassicLab({ lessonCode, lessonTitle, onClose, inline = false, initialT
             >
               {sound ? <Volume2 size={20} /> : <VolumeX size={20} />}
             </button>
-            <button type="button" className="ll-icon" onClick={onClose} aria-label={L.close} data-ll-close>
-              <X size={20} />
-            </button>
+            {backToLesson ? (
+              <button type="button" className="ll-back" onClick={onClose} data-ll-close>
+                <span aria-hidden="true">←</span> Retour à la leçon
+              </button>
+            ) : (
+              <button type="button" className="ll-icon" onClick={onClose} aria-label={L.close} data-ll-close>
+                <X size={20} />
+              </button>
+            )}
           </div>
         </header>
 

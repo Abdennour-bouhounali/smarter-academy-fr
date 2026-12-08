@@ -4789,3 +4789,38 @@
 .lx-view4 td.is-hot {
   background: #ffe9b8;
 }
+
+/* ── « 🧪 Labo » in the header: the lab over the lesson, and back where he was (owner, 2026-12-08) ── */
+.lx-lab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #19a3a8;
+  box-shadow: 0 4px 0 #107f83;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.lx-lab-btn em {
+  font-style: normal;
+  font-size: 15px;
+}
+.lx-lab-btn:hover {
+  background: #1fb4b9;
+}
+.lx-labhost {
+  position: absolute;
+  inset: 0;
+  z-index: 900;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.lx-labhost[hidden] {
+  display: none;
+}

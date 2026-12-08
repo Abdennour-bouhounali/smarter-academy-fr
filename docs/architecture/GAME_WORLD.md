@@ -5099,6 +5099,19 @@ one by one). Built step by step; what is NOT in this paragraph is `Planned`.
   five columns are five points ON it (`[data-lx-fdot]`, they pop at each setting), a step says the sentence
   (« + 1 s → + 5 m »), and the round end reads « (8 ; 40) » with two guides to the axes. A column of the table and
   its point light up together under the pointer. NOT seen by him.
+- **« 🧪 Labo » in the header** (owner, 2026-12-08: « inside the lesson in any stage the student could open the lab:
+  put a button on the header, so the student could open it and close it and return to the lesson from where he left
+  »): `engine.js` shows the button when the shell gives `opts.onLab`, and hands it a node INSIDE its own root
+  (`[data-lx-labhost]`, so the lab shows in full screen too) with its way back. `slabYard/SlabYard.jsx` mounts
+  `LessonLab` there (lazy, `inline`) — the lesson is never unmounted. While the lab is open (`labOn`) the bike and the
+  run are held, the voice is paused, the music is silent, keys do not reach the road and `afterVoice` waits; closing
+  gives everything back (the voice resumes its sentence). The lab's way out, opened so, is a labelled teal button
+  « ← Retour à la leçon » (`LessonLab` / `Workbench` prop `backToLesson`; owner: « the student must be able inside the
+  labo to close the lab and return to the lesson exactly where he was »), not a bare ✕; it leaves the lab's own full
+  screen only, a lesson played in full screen stays so. Any flat world on the `SlabYard` shell gets the lab by
+  calling `opts.onLab(node, close)`; only Ligne Express does today. `fonction-lineaire` has no atelier of its own
+  yet: the three function ateliers now serve the chapter « Fonctions linéaires et affines »
+  (`lessonlab/workbench/tools.js › FUNCTIONS`), so its lab is the workbench. NOT seen by him.
 - **The brevet copy opens by itself** (owner, 2026-12-08: « display the image automaticlly without the need to click
   the button and it must be bigger and centered in the middle and more orgnized »): no « Rédiger ma copie » button in
   any place — the copy comes once the sentence before it is said (`afterVoice(copyPhase, 1200)`), centred over the

@@ -1273,6 +1273,35 @@ await w.run(async () => {
   // ── 4. the crêperie: the scale he sets ──
   await rideTo('crepe');
   await page.waitForSelector('[data-lx-btn="ladle"]');
+  // owner, 2026-12-08: « inside the lesson in any stage the student could open the lab … and return to the lesson from
+  // where he left »: 🧪 in the header lays the lab over the place, closing it gives the place back untouched
+  await btn('ladle');
+  await page.waitForTimeout(400);
+  const beforeLab = JSON.stringify(await station());
+  await click('[data-lx-lab]');
+  await page.waitForSelector('[data-lx-labhost] [data-lesson-lab]', { timeout: 20000 });
+  const inLab = await page.evaluate(() => window.__lx.state());
+  w.check(
+    inLab.lab === true && inLab.musicLevel < 0.001,
+    'lab: 🧪 opens « Mon labo » over the lesson, the music silent',
+  );
+  w.check(
+    (await page.locator('[data-lx-labhost] [data-wb-on]').count()) === 1,
+    'lab: it is the workbench, with an atelier that serves this lesson on the table',
+  );
+  await w.shot(page, '23b-lab-over-lesson');
+  w.check(
+    /Retour à la leçon/.test(await page.locator('[data-lx-labhost] [data-wb-close]').innerText()),
+    'lab: its way out says « Retour à la leçon », not a bare ✕',
+  );
+  await click('[data-wb-close]');
+  await page.waitForFunction(() => !window.__lx.state().lab);
+  w.check(
+    JSON.stringify(await station()) === beforeLab && (await page.locator('[data-lesson-lab]').count()) === 0,
+    'lab: closed, the place is exactly where he left it',
+  );
+  await btn('unladle'); // the ladle poured for this check is taken back: the place's own walk starts from none
+  await page.waitForTimeout(300);
   for (let k = 0; k < 3; k += 1) {
     await btn('ladle');
     await page.waitForTimeout(400);

@@ -9,7 +9,7 @@
  * every module, the modules a key step teaches, the answers that count. In a teacher's PREVIEW the yard starts from
  * nothing and nothing is written or sent. Sound: the same preference as every world; the dark look: remembered here.
  */
-import { useContext, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../../../../context/AuthContext';
@@ -20,6 +20,9 @@ import { levelAsked, toolPath } from '../../../lessonEntry';
 import { mountRound, mountYard } from './engine/core';
 import { arcade } from './engine/arcade';
 import './slabYard.css';
+
+// « Mon labo » laid over a running lesson (an engine that offers it calls `onLab`): loaded on his first click
+const LessonLab = lazy(() => import('../../lessonlab/LessonLab'));
 
 const SOUND_KEY = 'smarter_world_sound';
 const THEME_KEY = 'smarter_slab_theme';
@@ -52,6 +55,8 @@ export default function SlabYard({
   // a GAME LEVEL of the training space, asked for by its address (`?monde=1&jouer=<node>:<level>`, lessonEntry.js)
   const [asked] = useState(() => levelAsked(new URLSearchParams(window.location.search)));
   const [again, setAgain] = useState(0);
+  // the lab open over the lesson: the node the engine gives inside its own root, and its way back
+  const [lab, setLab] = useState(null);
   useRuntimeFlush(tokenRef, config.id);
 
   useEffect(() => {
@@ -146,8 +151,12 @@ export default function SlabYard({
       onTheme: (theme) => storage.setItem(THEME_KEY, theme),
       onExit: () => go.current.navigate(go.current.exitTo),
       onNext: (path) => go.current.navigate(path),
+      onLab: (node, close) => setLab({ node, close }),
     });
-    return () => engine.dispose();
+    return () => {
+      setLab(null);
+      engine.dispose();
+    };
     // one engine per lesson: the props it reads are read when it opens (as the 3D shell does)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [config.id, again]);
@@ -163,6 +172,22 @@ export default function SlabYard({
   return createPortal(
     <div className="sy-shell" data-gameworld={world} data-sy-modules={config.modules?.length ?? 0}>
       <div ref={host} />
+      {lab &&
+        createPortal(
+          <Suspense fallback={null}>
+            <LessonLab
+              inline
+              backToLesson
+              lessonCode={config.id}
+              lessonTitle={config.title}
+              onClose={() => {
+                lab.close();
+                setLab(null);
+              }}
+            />
+          </Suspense>,
+          lab.node,
+        )}
     </div>,
     document.body,
   );

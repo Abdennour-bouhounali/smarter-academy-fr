@@ -16,7 +16,7 @@ two products, two repositories, two deployments, two databases, no shared runtim
 
 | | |
 |---|---|
-| Work branch | `rebuild/dz-core` of the FR repository, in the folder `smarter-academy-fr-next` |
+| Work branch | `rebuild/dz-core` of the FR repository, in the folder `smarter-academy-fr` (until 2026-12-08 a worktree named `smarter-academy-fr-next` beside the old site's checkout; the old site's untracked files are in `../backups/smarter-academy-fr-old-site-2026-12-08/`) |
 | Source | DZ `dev` at `7f4cef1c9b55ac900a461cd0938fe363bd1872bf` (2026-11-22), imported with `git archive` — 14,978 files |
 | Old FR | untouched on `main` (`0ddfb98`, 2026-09-17), still in production; its files are read with `git show main:<path>` |
 | Production | LOCKED: `deploy.yml` and `publish-content.yml` are skipped unless the repository variable `FR_REBUILD_CUTOVER_APPROVED` is `yes` |

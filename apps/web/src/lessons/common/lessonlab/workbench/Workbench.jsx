@@ -32,7 +32,9 @@ const viewOf = (tool) => {
   return VIEWS.get(tool.id);
 };
 
-export default function Workbench({ lessonCode, lessonTitle, onClose, inline = false }) {
+// `backToLesson`: the lab was opened from INSIDE a running lesson (its header's « 🧪 Labo », owner 2026-12-08): its way
+// out says where it leads — « ← Retour à la leçon », back exactly where he was — instead of a bare ✕
+export default function Workbench({ lessonCode, lessonTitle, onClose, inline = false, backToLesson = false }) {
   const lab = useMemo(() => benchToolsFor(lessonCode), [lessonCode]);
   const first = lab.mine[0] ?? lab.useful[0] ?? lab.all[0] ?? null;
   const [toolId, setToolId] = useState(first?.id ?? null);
@@ -124,7 +126,8 @@ export default function Workbench({ lessonCode, lessonTitle, onClose, inline = f
             <p>{lessonTitle}</p>
           </div>
         </div>
-        <p className="wb-note">Ici tu essaies librement : rien n’est noté, rien n’est gardé.</p>
+        {!backToLesson && <p className="wb-note">Ici tu essaies librement : rien n’est noté, rien n’est gardé.</p>}
+        {backToLesson && <span className="wb-spacer" />}
         <button
           type="button"
           className={`wb-btn${cabinet ? ' is-on' : ''}`}
@@ -170,13 +173,24 @@ export default function Workbench({ lessonCode, lessonTitle, onClose, inline = f
         </button>
         <button
           type="button"
-          className="wb-btn wb-btn--close"
-          onClick={onClose}
-          aria-label="Fermer le labo"
+          className={backToLesson ? 'wb-btn wb-btn--back' : 'wb-btn wb-btn--close'}
+          onClick={() => {
+            // only the lab's OWN full screen: a lesson played in full screen stays so
+            if (document.fullscreenElement === root.current) screen.exit();
+            onClose();
+          }}
+          aria-label={backToLesson ? 'Retour à la leçon, là où tu en étais' : 'Fermer le labo'}
+          title={backToLesson ? 'Retour à la leçon, là où tu en étais' : undefined}
           data-wb-close
           data-ll-close
         >
-          <X size={20} aria-hidden="true" />
+          {backToLesson ? (
+            <>
+              <span aria-hidden="true">←</span> Retour à la leçon
+            </>
+          ) : (
+            <X size={20} aria-hidden="true" />
+          )}
         </button>
       </header>
       <div className={`wb-body${rail ? '' : ' wb-body--wide'}`}>

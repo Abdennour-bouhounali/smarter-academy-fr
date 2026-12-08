@@ -340,6 +340,7 @@ export function mountExpress(host, lesson, opts = {}) {
   /** The browser lets sound start only after a gesture on the page: a click that opened the lesson counts. */
   let gestured = false;
   const mayPlay = () => gestured || Boolean(navigator.userActivation?.hasBeenActive);
+  let labOn = false; // « 🧪 Labo » is open over the lesson: the evening waits, silent
   const music = {
     nodes: null,
     wanted: false,
@@ -347,7 +348,7 @@ export function mountExpress(host, lesson, opts = {}) {
     inPlace: false,
     talking: false,
     level() {
-      if (!soundOn || !S.music) return 0.0001;
+      if (!soundOn || !S.music || labOn) return 0.0001;
       if (this.talking) return 0.05;
       if (this.ducked) return 0.1;
       return this.inPlace ? 0.2 : 0.48;
@@ -788,6 +789,7 @@ export function mountExpress(host, lesson, opts = {}) {
         <button class="lx-mapbtn" data-lx-map title="Le plan de la soirée"><span class="lx-mapbtn__icon">🗺️</span><em>Le plan</em><b data-lx-map-here></b></button>
         <div class="lx-hud"><span class="lx-bolts" data-lx-bolts>⚡ ${R.fr(S.bolts)}</span>
           <button class="lx-fiche-btn" data-lx-fiche title="Les fenêtres de la leçon">📘 <em>Fiche</em><b data-lx-fiche-count>${S.keys.length}/4</b></button>
+          ${opts.onLab ? '<button class="lx-lab-btn" data-lx-lab title="Mon labo — ouvre-le, puis reviens où tu en étais">🧪 <em>Labo</em></button>' : ''}
           <button class="lx-icon" data-lx-full title="Plein écran">⛶</button>
           <button class="lx-icon" data-lx-sound title="Son">${soundOn ? '🔊' : '🔈'}</button>
           <button class="lx-icon ${S.music ? 'is-on' : 'is-off'}" data-lx-music title="Musique" aria-pressed="${S.music}">🎵</button>
@@ -971,7 +973,7 @@ export function mountExpress(host, lesson, opts = {}) {
     const wait = () => {
       const busy = voice.state === 'speaking' || voice.state === 'loading';
       const age = performance.now() - t0;
-      if (age < min || (busy && age < 25000)) later(wait, 120);
+      if (labOn || age < min || (busy && age < 25000)) later(wait, 120);
       else fn();
     };
     later(wait, Math.min(min, 120));
@@ -1287,14 +1289,14 @@ export function mountExpress(host, lesson, opts = {}) {
   };
 
   on(window, 'keydown', (e) => {
-    if (e.target instanceof HTMLInputElement) return;
+    if (labOn || e.target instanceof HTMLInputElement) return;
     if (modal.classList.contains('is-on')) {
       if (e.key === 'Escape') closeModal();
       return;
     }
     scene?.key?.(e);
   });
-  on(window, 'keyup', (e) => scene?.keyUp?.(e));
+  on(window, 'keyup', (e) => !labOn && scene?.keyUp?.(e));
   const laneKeys = (e) => {
     if (['ArrowUp', 'z', 'w', 'Z', 'W'].includes(e.key)) {
       setLane(world.lane - 1);
@@ -1539,6 +1541,44 @@ export function mountExpress(host, lesson, opts = {}) {
     });
   };
   $('[data-lx-map]').onclick = () => map();
+
+  /**
+   * « 🧪 LABO » IN THE HEADER (owner, 2026-12-08: « inside the lesson in any stage the student could open the lab … open
+   * it and close it and return to the lesson from where he left »). The lab is laid OVER the lesson, inside this root
+   * (so it shows in full screen too): nothing of the evening is unmounted. While it is open the bike and the run are
+   * held, the voice is paused, the music is silent, the keys do not reach the road and no step waits out its sentence;
+   * closing it gives everything back as it was. The platform mounts the lab into `labHost` (`opts.onLab`).
+   */
+  const labHost = el('<div class="lx-labhost" data-lx-labhost hidden></div>');
+  root.appendChild(labHost);
+  let labHeld = false;
+  let labVoice = false;
+  const closeLab = () => {
+    if (!labOn) return;
+    labOn = false;
+    labHost.hidden = true;
+    if (labHeld && scene?.paused && !modal.classList.contains('is-on')) {
+      scene.paused = false;
+      world.target = pausedTarget;
+    }
+    labHeld = false;
+    music.fade();
+    if (labVoice) voice.go();
+    labVoice = false;
+  };
+  if (opts.onLab)
+    $('[data-lx-lab]').onclick = () => {
+      if (labOn) return;
+      sfx.tap();
+      labOn = true;
+      labHeld = Boolean(scene && !scene.paused);
+      holdWorld();
+      labVoice = voice.state === 'speaking' || voice.state === 'loading';
+      voice.pause();
+      music.fade();
+      labHost.hidden = false;
+      opts.onLab(labHost, closeLab);
+    };
   const fiche = (key = null, then = null) => {
     sfx.page();
     holdWorld();
@@ -3331,6 +3371,7 @@ export function mountExpress(host, lesson, opts = {}) {
         boost: world.boost,
         width: FW,
         musicOn: Boolean(music.nodes),
+        lab: labOn,
         ducked: music.ducked,
         musicLevel: music.level(),
         musicGain: music.nodes ? music.nodes.out.gain.value : 0,

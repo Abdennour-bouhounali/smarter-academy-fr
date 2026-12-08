@@ -54,6 +54,16 @@ const UNIT_5 = [
   'antecedent-par-le-calcul',
   'vers-le-brevet-la-notion-de-fonction',
 ];
+// « Fonctions linéaires et affines » has no atelier of its own yet: the three function ateliers serve it, so its lab
+// (opened from the lesson's header too — owner, 2026-12-08) is the workbench, not the instruments of unit 1
+const UNIT_8 = [
+  'modeliser-avec-une-fonction',
+  'fonction-lineaire',
+  'fonction-affine',
+  'pourcentage-d-evolution',
+  'vers-le-brevet-fonctions-lineaires-et-affines',
+];
+const FUNCTIONS = [...UNIT_5, ...UNIT_8];
 const NATIVE = [
   // the unit « Puissances et racine carrée »: the Grand Zoom's objects, free (tools/ZoomLab.jsx)
   {
@@ -86,7 +96,7 @@ const NATIVE = [
   {
     id: 'free-kiosk',
     lesson: 'notion-de-fonction',
-    serves: UNIT_5,
+    serves: FUNCTIONS,
     icon: '🏭',
     name: 'L’atelier des machines',
     hint: 'Construis ta machine, nourris-la : tableau, points et phrases se remplissent.',
@@ -95,7 +105,7 @@ const NATIVE = [
   {
     id: 'curve-wall',
     lesson: 'lire-une-fonction',
-    serves: UNIT_5,
+    serves: FUNCTIONS,
     icon: '📈',
     name: 'Le studio des courbes',
     hint: 'Douze courbes de la vraie vie, ou la tienne : lis une image, tous les antécédents, les zones, le plus haut.',
@@ -104,7 +114,7 @@ const NATIVE = [
   {
     id: 'return-pipe',
     lesson: 'antecedent-par-le-calcul',
-    serves: UNIT_5,
+    serves: FUNCTIONS,
     icon: '🎫',
     name: 'Le ticket à l’envers',
     hint: 'Remonte ta machine depuis un ticket, puis cherche quand un produit vaut 0.',

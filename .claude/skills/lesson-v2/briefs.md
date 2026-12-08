@@ -42,7 +42,7 @@ Per role, the facts that role also needs:
 **Header**
 
 > You are `<the task in one line>` of one lesson of the repo at
-> `/home/abdennour/Projects/smarter-academy/smarter-academy-fr-next` (branch `rebuild/dz-core`; the French maths
+> `/home/abdennour/Projects/smarter-academy/smarter-academy-fr` (branch `rebuild/dz-core`; the French maths
 > platform for the collège, 6e–3e, French, left to right; React + Vite, JSX, no TypeScript; rebuilt on the Algerian
 > platform's engine). Read the root `CLAUDE.md` first: it binds you. Then read `.claude/skills/lesson-v2/defects.md`:
 > every line is a mistake already made — do not make it again, and say in your report which lines your work could have
