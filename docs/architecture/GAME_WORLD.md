@@ -16,6 +16,259 @@
 > « niveau » means a grade (6e…3e). (The game hub's runs still say « Manche n », `KT.map.level`.)
 > **One screen size: 1366×768**; measures below that name 1024×768 or 1840×900 are the record of what was verified in
 > Algeria.
+>
+> **Since 2026-12-08 a 2D lesson game is measured against §0 below** — the standard drawn from the prototype
+> « Ligne Express ». Where a later section of this document says otherwise about a 2D lesson, §0 wins and that section
+> describes what was built before it.
+
+## 0. The standard of a 2D lesson game (owner, 2026-12-08)
+
+**Where it comes from.** On 2026-12-08 the owner declared the 3e lesson `fonction-lineaire` on its own flat world
+`ligne-express` « Ligne Express » (§ « Ligne Express » below; commits `0371eaba` and `87cd3964` on `rebuild/dz-core`)
+the finished prototype of a 2D lesson game, and asked, in this order: the documentation first; then every 2D lesson
+already built brought to its level; each lesson keeping its own creativity — « we must not copy paste ». He had
+already refused a lesson whose « manipulations are the same, just the subject is different » (2026-12-05) and a world
+reused across a chapter (the vault, 2026-12-02). **Sameness is the failure this standard exists to prevent.** What
+travels from the prototype is part A (its principles) and part B (its shared machinery); part C never travels.
+
+**What it covers.** Every lesson played in a FLAT world (`worldKinds.js › isFlatWorld`): today `ligne-express` and
+`tunable-world` (29 lessons), and any flat world built later. NOT the 3D worlds (`divisor-isles`, `nile-pyramids`),
+NOT the legacy lessons, NOT a unit's « Vers le brevet » (a revision, LESSON_V2.md §2bis) — though A16 and A17 hold
+there too.
+
+### A. The principles every 2D lesson game obeys
+
+Each principle: the rule, why (the owner's words and date), and the check that proves it. « Eye » means a screenshot
+looked at by a person; « walk » the lesson's browser walk at 1366×768; « design » the lesson's design page.
+
+**A1 — The lesson is a journey.** Always forward: the student's main input moves him through the world and the maths
+is met on the way and opens the road; he never walks back for a missed answer; the next stop is not visible until the
+current part is done and comes after real distance; transitions fade or slide, nothing appears at once. Zéro LIVES in
+the world and travels the way the story says — on a boat on water, on foot ashore or indoors, seated in a taxi —; a
+change of place is lived (he lands, gets off, walks on). *Why:* « always walking … the door of the next step do not
+appear until all the questions are answered » (2026-12-02); « the robot will ride a ship … arrive to the ground and
+start walking » (2026-12-04); « when he uses a taxi he will not use the trottinette … please be logic » (2026-12-04).
+*Check:* design — each place names how Zéro arrives and what he stands on; eye — one screenshot per ride and per
+arrival. (The prototype rides left to right; `tunable-world` rides right to left — the owner never confirmed either
+direction for all lessons: a lesson keeps its world's direction until he decides.)
+
+**A2 — The place is the whole screen; the decor is pale.** The frame is 768 px tall and as wide as the window, never
+under 1366 (⛶ full screen in the header); a place is never a box on a stage; inside a vehicle or a cabin Zéro keeps his
+standing size. Decor is soft tints and thin lines; dark outlines and saturated colour are for Zéro, the handles, the
+machines and the numbers. *Why:* « the whole screen must look like a road in the city » (2026-12-04); « the robot is
+too small here » (2026-12-04); « the background is so colorful which makes the numbers and the robot hard to see …
+fix it globally » (2026-12-02). *Check:* walk — the frame fills the width at 1366 and at a wide size; a unit test
+refuses a sky or ground colour under 60 % lightness (model: `ligneExpress/tracks.test.js`); eye.
+
+**A3 — A real situation first, proved at the end.** The lesson opens on ONE real problem from a 14-year-old's week
+(phone, food, sport, transport, shops — not industry) that he answers by instinct, nothing judged (« l’accroche »); the
+same problem comes back at the end as a brevet copy he can now prove, and his two answers are shown side by side.
+*Why:* « use something the kid at that age sees more often in the real world » (2026-12-02); the structure plan he
+validated (« execute the plan », 2026-12-07). *Check:* design — the opening question is solvable with the lesson's
+own tools only; walk — `opening` and `closing` saved.
+
+**A4 — One unknown per place, one gesture on the place's own objects.** Each place asks ONE thing he does not know
+(the output, the machine, the writing, the input, the meaning…) through ONE clear gesture on an object of THAT place —
+never a lab widget laid on a backdrop, never a − / + bar under a picture. Two places that ask the same unknown with
+the same gesture are one place. **The no-copy test**: if a stage could be moved into another lesson by changing only
+its numbers and nouns, it fails — find the gesture only this situation allows. *Why:* « all the manipulations are the
+same, just the subject is different » (2026-12-05); « when I said you are totally free, I mean you could change
+everything » (2026-12-07). *Check:* design — the table place → unknown → gesture → object, for the lesson AND against
+every other lesson of its chapter: no two rows share (unknown, gesture); eye.
+
+**A5 — The first mission is one clear gesture.** Few things on screen; the situation is played under his eyes before
+anything is asked; he acts directly on the thing (one gesture, one object moves); the first time, a hint shows the
+gesture (a chip, a dotted path), once. *Why:* « La serre » was unclear as a first mission — too many cards, a two-step
+control (2026-12-05). *Check:* eye — the first place's first screenshot has one handle and no card but Zéro's.
+
+**A6 — Every piece related to the lesson answers the hand, and adds to the lesson.** Each object that carries the
+lesson's quantity can be grabbed, dragged, poured, plugged, stretched — and the world shows the consequence in the
+maths (the number changes, the line moves, the step is written). A decor piece (a door, a window, a bench) is a
+picture: it answers nothing. The lesson's letters sit ON what he handles (« x = 7 min » on the counter, « f(7) » on the
+ticket) before any formula is chosen; a quotient the lesson rests on is computed by him. *Why:* « every piece in the
+manipulation must be interactive, that is an absolute rule » then « every piece related to the lesson … else it is not
+a real interactive piece » (2026-12-05); the council on x and f(x) he followed (2026-12-08). *Check:* design — the list
+of the place's objects, each with its gesture and what it changes; walk — each gesture driven once by the pointer.
+
+**A7 — A place in five beats; a definition is lived, then stated.** VIVRE: free play, its goals said by PEOPLE of the
+story, a met goal is a thank-you, an unmet one is asked again (never a failure). DIRE: he says what he found by
+choosing between reasons dealt anew. PRÉVOIR: an estimate by eye first, then his number, the world runs it, then
+« pourquoi ? ». VARIER: the reverse question (the input that gives a value); a TRAP — a situation that looks like the
+idea and is not —; a teammate's mistake carrying ONE mistake family, that he names then corrects. ÉCRIRE: the brevet
+copy (A15). Every definition, word and notation is LIVED in a place, then stated in the standard window after it
+(« J’ai compris ▶ »: the idea, the formula, the method, the trap, « Au brevet », a live lab) and kept in « 📘 Fiche »; a
+window never uses a word a LATER place introduces. *Why:* « not directly as standard lesson … when he passes the stage
+… we show him a big window » (2026-12-03); the structure plan (2026-12-07). *Check:* design — the inventory of the
+lesson's definitions, each with its place; a unit test that no window uses a later place's word (model:
+`world/places.test.js` of the function lessons); walk — each beat played, the trap answered wrong once.
+
+**A8 — A wrong answer never reveals the right one; the score only goes up.** After a wrong answer the world shows HIS
+answer and it STAYS (the cabin on his floor, the pack at his percentage, his hole red with his value) and says what is
+wrong with HIS choice — never the right one; for a prediction the machine runs, shows its own result, and a new
+question is dealt. A wrong choice is refused with what is wrong with IT and stays visibly wrong. Mistakes have FAMILIES
+(`families` of the lesson); the second of a family since the last repair opens a short repair gesture on his own
+numbers. The score never goes down: no combo reset, a « Rebond » after a miss, a bump costs nothing, at least one star
+for a finished lesson. Every choice list is dealt anew at display. Only a first try is evidence, and never one given
+after he opened the fiche on that question (« aidée »). *Why:* « the elevator must go to that answer and remain there »
+(2026-12-02); « the correct answer is always the second choice » (2026-12-02); the eight decisions (2026-12-07).
+*Check:* walk — wrong once in every place, every copy and every test, asserting the right value is NOT on screen and
+HIS value is; a render test that choices are shuffled; `learning.test.js`-style tests of families and stars.
+
+**A9 — The layout must SHOW the idea.** Before drawing a scene ask what its geometry must show. An object beside a
+graph lies along the axis of ITS quantity, on that axis's scale, so the link between a point of the object and its
+point on the graph is horizontal or vertical. *Why:* « make the road vertically … so that the lines that connect the
+points on the road and the points on the graph will be horizontal — why did you not think of this idea? » (2026-12-08).
+*Check:* design — for each object beside a graph or a table: which quantity, which axis; a unit test that the object's
+coordinate function IS the axis's (model: the GPS, `RY(m) = gr.py(m)`); eye.
+
+**A10 — A graph answers each gesture and never gives away the answer asked.** The point of now wears a ring, its
+coordinates and its two guides to the axes; each new point draws its STEP (« + 1 », « + ? g » — the number written only
+once he has found it); the line is carried to the axis so where it meets it is seen; the point at 0 is named; a new
+set-up keeps the series before it as a grey ghost; a change of scale is redrawn with a fade. *Why:* « enhance the graph
+design and how it changes in each manipulation » (2026-12-08). *Check:* walk — after a gesture the ring, the step and the
+guides exist and the asked number is absent until typed; eye.
+
+**A11 — The questions live in the place's console.** The question, its field and its buttons sit in ONE case beside
+the manipulation, in the material of the place (the prototype's dark ink `#16203d` case, a bright number screen); the
+action button wears the colour of the handles he drags and stands by what he just set, labelled by state; Zéro's card
+never covers a control; a panel of the scene moves by its grip. *Why:* « the questions … and the button need to be
+enhanced and feel more integrated on the manipulation » (2026-12-08); « the validate button is not good: position and
+UI/UX » (2026-12-02); Zéro's card hid a button (2026-12-06). *Check:* walk — `noCover` on every place (model:
+`e2e/ligne-express.mjs`); eye.
+
+**A12 — Numbers are typed; every symbol is KaTeX.** A number he sets is TYPED, and the screen says so (caret, « ⌨ tape
+le nombre »); every − / + repeats while held (`lessons/common/holdRepeat.js`); count the presses of the longest answer
+— more than a dozen means typing. Every letter, function and symbol is KaTeX (`$x$`, `$f(x)$`); a formula never breaks
+across two lines. *Why:* « clicking the plus button 150 times — this kind of user experience is a dead one »
+(2026-12-05); « use math LaTeX for all math symbols » (2026-12-01). *Check:* walk — `createWalk`'s raw-formula check;
+the design's count of presses; eye.
+
+**A13 — Zéro's voice is never cut; sounds match their material.** A step that follows a spoken sentence waits for its
+END, never a timer; only a gesture of the student cuts it; a question is read with what it shows; the words light up as
+said; ⏸ / ▶ / 🔁 on his card, 🗣 off in the header; the music drops under the voice. Sounds are recordings matching the
+material they stand for (a pour, a plug, a bell), CC0 with their credits; the music plays from start to end, lower in
+the places, lower still under a window; off FADES it. *Why:* « it starts talking then it gets interrupted … these kinds
+of problems are so bad » (2026-12-07); « integrate real sound effects and a real music » (2026-12-07). *Check:* walk —
+no cut recorded (`voice().cuts` empty), a line heard whole before the step after it; the voice script's ear check; the
+characters sent and their cost reported for each generation.
+
+**A14 — The prerequisite check, the last round and the rides are PLAY.** The lesson opens with a check of what it
+stands on, as a ride — easy questions first, its report linking each weak skill to the lesson that teaches it, never
+evidence —, and ends with a last round in three parts (questions on the road, a sort, the opening problem written). In
+both: no clock, no speed control, the road never stops, the answers travel with him and he catches one; a wrong one
+drops away and he chooses again; fun obstacles between questions grade nothing. Between two study places there is
+always a ride, with at most two bare calculations taken from the lesson's own computations, a wrong result told by
+HIS number. *Why:* « make it as a game where the robot moves » (2026-12-03); « test KNOWLEDGE, not the speed of the
+answer … like a platform game » (2026-12-06); « the correct answers must move too with him » (2026-12-07 — it replaces
+his 2026-12-02 « the questions must have a fixed position »); « at least after a while of studying … a fun game »
+(2026-12-03). *Check:* walk — no speed control and no clock in a test, Space jumps, a question waits for his answer, a
+wrong answer is not followed by the right one; design — no two study places in a row without a ride.
+
+**A15 — The brevet copy opens by itself.** After each place, once the sentence before it is said: the situation as an
+exam question, centred over the dimmed scene, and his answer with holes (a number typed, a word picked); a wrong hole
+turns red and keeps HIS value; the copy's conclusion is never asked a second time. *Why:* « display it automatically
+without the need to click the button … bigger and centred » (2026-12-08); « but I already answered? » (2026-12-08).
+*Check:* walk — no « Rédiger » button, the copy shows after the voice, a wrong hole keeps his value.
+
+**A16 — The header, and what comes after.** The brand mark and the lesson's title; « 🗺️ Le plan » — a teacher opens any
+stage, a student the stages he reached (all of them once finished), the save unchanged; « 📘 Fiche » at any moment (the
+game pauses); « 🧪 Labo » at any stage — the lesson's atelier laid OVER the lesson, which waits frozen and silent, its
+way out « ← Retour à la leçon » returning exactly where he was —; ⛶, 🔊, 🎵, 🗣, ✕ (a pause: « Reprendre », « Tests sans
+obstacles », « Quitter la leçon »). After the lesson: its revision page (REVISION_PAGE.md §2) and an end screen that
+fits — stars from the skills, the windows to reopen, ONE advice. *Why:* « the teacher always could go to any stage …
+the student to any stage he already did » (2026-12-07); « inside the lesson in any stage the student could open the
+lab … and return to the lesson from where he left » (2026-12-08). *Check:* walk — the map as teacher and as student,
+the fiche from a place, the lab opened then closed with the lesson's stage, voice and music back as they were.
+
+**A17 — One screen: 1366×768.** Nothing scrolls, nothing below the fold, no text under 12 px, no raw formula, nothing
+overflows its card. *Why:* the owner's one size (2026-11-19). *Check:* walk — `e2e/lib/walk.mjs › createWalk`'s checks
+on every screen it photographs.
+
+**A18 — What he knows is recorded, and he sees it.** Each skill's success is recorded by FORM (choose, predict,
+reverse, read, decide, explain, write) with a level that only climbs (découvert, réussi, solide); three bars per skill
+on the map and the end card; outings on later days (J+1, J+3, J+7, J+21) make a skill « solide ». *Why:* the structure
+plan (2026-12-07). *Check:* unit tests of the learning record (model: `ligneExpress/learning.test.js`).
+
+### B. The shared machinery — what a lesson may reuse as it is, and what must first be extracted
+
+A lesson REUSES machinery; it never imports a scene, a drawing or a gesture of another lesson. Today the prototype's
+machinery mostly lives inside `ligneExpress/engine.js › mountExpress` (one closure of 3 400 lines) or imports the
+evening's palette, so most of it cannot be used by another world without being lifted out first.
+
+| Piece | Where today | Reusable as is? |
+|---|---|---|
+| the flat-world shell: save slots, runtime wiring, preview, the lab laid over the lesson (`opts.onLab(node, close)` → `LessonLab` `inline`, `backToLesson`) | `slabYard/SlabYard.jsx`, `lessonlab/LessonLab.jsx`, `workbench/Workbench.jsx` | **yes** — any engine mounted on `SlabYard` gets the lab by calling `opts.onLab` |
+| a number held / typed: `holdRepeat` | `lessons/common/holdRepeat.js` | **yes** |
+| KaTeX in an engine's strings | `slabYard/engine/tex.js` | **yes** |
+| the learning record (forms, levels, families, stars, outings, advice) — pure, names no lesson | `ligneExpress/learning.js` | **yes** by import; to move to a shared folder at the first second user |
+| the voice's offline generator and its ear (Cloud TTS Puck, `GOOGLE_TTS_API_KEY`) | `scripts/voice/generate-voice.mjs`, `scripts/voice/ear.py` | **yes** — it reads any lesson's `voice.js`; its output folder is given by `--out` |
+| the walk's per-screen checks | `e2e/lib/walk.mjs › createWalk` | **yes** |
+| the lab ateliers, one per lesson | `lessonlab/workbench/` (LESSON_LAB.md §0) | **yes** — every lesson owes its own atelier |
+| `tunable-world`'s frame: the warm-up ride, the lesson window, the rail, the scene-kind API | `gameworld/tunable/` | **yes**, for its 29 lessons — a frame, not the prototype's |
+| the voice (`say`, `afterVoice`, the cut guard, the words that light up, `follow`) | inside `mountExpress` | **no — to extract** |
+| the music (levels, duck under windows, `talking`) and the recorded effects (`RECORDED`, synth fallback) | inside `mountExpress`; files under `public/sounds/ligne-express/` | **no — to extract**, the sound folder becoming a parameter |
+| the test run (questions on the road, three answers travelling with the runner, obstacles, first-try scoring) | `mountExpress › parcelRun` | **no — to extract**, with the RUNNER and the ANSWER CARRIER drawn by the world (a bike catching parcels on balloons is part C) |
+| the brevet copy (holes, check, opens after the voice) | `mountExpress › brevetCopy` | **no — to extract** |
+| the modal, the pause, the world held while a window or the lab is open | `mountExpress › modal`, `pauseMenu`, `holdWorld`, `closeLab` | **no — to extract** |
+| the fiche (windows with idea, formula, method, trap, brevet, live lab) | `ligneExpress/fiche.js` | **partly** — the window frame is generic; its `lab.kind` (`machine`, `line`, `ratio`, `situations`) is the function chapter's |
+| the map | `ligneExpress/map.js` | **partly** — it imports the evening's `rules.reachable` and stop list |
+| the console (`.lx-dock`), `reasonsBox`, `P.estimate` | `ligneExpress/places/shell.js`, `ligneExpress.css` | **partly** — `placeShell` paints the evening's sky and skyline; the console's styles are generic |
+| the axes helper `graph(…)` | `ligneExpress/art.js` | **yes** by import (pure SVG); the rest of `art.js` is part C |
+
+`Planned` — **the extraction**: these pieces move to a shared folder of the flat worlds (`gameworld/kit2d/`, to be
+created), each taking the world's drawings, palette and sound folder as parameters, with `ligne-express` as its first
+user and its walk green after each move. It is done step by step during the pilot lesson of the campaign (§9 of the
+plan says which step is done) — never in one sweep, never by copying a file into another world.
+
+### C. What belongs to Ligne Express alone — never in another lesson
+
+- **Its story**: an evening of deliveries on an electric cargo bike; the evening's hours and palettes (`city.js ›
+  EVENING`), the street, the landmarks, the teammates (Nova, Kenji, Lou…), the deliveries' slips and the « LIVRÉ » stamp,
+  the bike's colours and helmets.
+- **Its places and their gestures**: the station (a plug dragged into a pack of 100 cells, tickets on a line, « La borne
+  Turbo »); the GPS road (a vertical road in perspective, a throttle knob, pins and horizontal beams); the convoy (a
+  relay of two riders, a checkpoint flag, a live strip); the crêperie (a ladle from the sack, a scale and its TARE, a
+  slate graph, the notebook on the counter); the depot (a conveyor belt between two racks, the four faces of one
+  function); the repair « L’atelier express » (a pack minute after minute).
+- **Its drawings**: everything of `art.js` but `graph`, `city.js`, the places' scenes, the test run's look (parcels on
+  balloons, cones, « grignoteurs », the cargo box), the rides' formations (`tracks.js`), its eight badges' names and
+  pictures.
+- Its voice lines, its sentences and its numbers.
+
+Another lesson borrows a PRINCIPLE of these (a gesture on the real object, a ride between places, a trap that looks
+like the idea), never the thing itself. Its own story decides its runner, its answer carrier, its obstacles, its
+console's material and its sounds.
+
+### The checklist — a 2D lesson is measured against it (one line each; « no » is a gap)
+
+| # | Question | How it is answered |
+|---|---|---|
+| 1 | Is it one journey, always forward, Zéro travelling as the story says, every change of place lived? | design, eye |
+| 2 | Does each place fill the screen, Zéro at his size, the decor pale? | walk, test, eye |
+| 3 | Does it open on a real problem from his week that comes back at the end and is proved? | design, walk |
+| 4 | Does each place have ONE unknown and ONE gesture on its own objects — and does every stage pass the no-copy test (it cannot be moved to another lesson by changing numbers and nouns)? | design table, against the chapter |
+| 5 | Is the first mission one clear gesture, played before it is asked? | eye |
+| 6 | Does every object carrying the lesson's quantity answer the hand and change the maths? No decor handle? | design, walk |
+| 7 | Five beats in each place (vivre, dire, prévoir, varier with reverse + trap + teammate's mistake, écrire)? Every definition lived, then stated in its window, none before its place? | design, test, walk |
+| 8 | Wrong answers: his answer stays, the reason is about HIS choice, the right one never shown; families and repair; score only up; choices shuffled; first try only, « aidée » never evidence? | walk, tests |
+| 9 | Every object beside a graph along its axis, same scale, links horizontal / vertical? | design, test, eye |
+| 10 | Does each graph answer each gesture (ring, step, guides, ghost) without giving the asked answer? | walk, eye |
+| 11 | Questions, fields and buttons in the place's console, by the manipulation; Zéro's card covers nothing? | walk, eye |
+| 12 | Numbers typed (presses of the longest answer counted); every symbol KaTeX? | walk, design |
+| 13 | Voice never cut, words lit, music under it; sounds of the right material, credited? | walk, report |
+| 14 | Prerequisite check and last round as play, no clock, no speed control, answers travelling with him; a ride between study places, ≤ 2 bare calculations? | walk, design |
+| 15 | Brevet copy opens by itself after each place; its conclusion not asked twice? | walk |
+| 16 | Header: the map (teacher / student), the Fiche, « 🧪 Labo » with « ← Retour à la leçon », ⛶ 🔊 🎵 🗣 ✕; the revision page; an end screen that fits? | walk |
+| 17 | 1366×768: nothing scrolls, nothing below the fold, no text under 12 px, no raw formula? | walk |
+| 18 | Skills recorded by form, three bars, outings? | tests |
+| 19 | Its own atelier in the lab? | `status:lesson-v2` S8 |
+| 20 | Nothing imported from `ligneExpress/places/`, `art.js` (but `graph`), `city.js` or `tracks.js`? | `grep` |
+
+**Where the prototype itself still misses §0** (its walk run on 2026-12-08 at 1366×768: 1 344 ok, 0 FAIL, 780 s, and
+its screens looked at): the station's counters and tickets (« x = 11 min », « f(11) = 44 % ») are plain text, not
+KaTeX (A12); on the GPS trap the label « (0 ; 120) » covers the axis's tick « 120 » (A17, eye); its lab is the
+chapter's shared workbench (« L’atelier des machines »), not an atelier of its own (line 19). The level is §0, not the
+prototype's every pixel.
 
 ## 1. What it is
 

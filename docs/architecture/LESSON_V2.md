@@ -1,13 +1,13 @@
 # Lesson v2 — the lesson as data plus one world
 
-> **Status (2026-11-22).** Covers the contract of a v2 lesson: its pack, its folder, what the server checks, the
-> definition of done. Imported from the Algerian platform (DZ dev `7f4cef1c`) on 2026-11-22. True here: the whole
-> plumbing exists (`lesson.pack.js` loaders, the generated index, `buildLessonRoutes`, the kit's evidence, save sync and
-> story end, the status script). Since 2026-11-23 ONE lesson exists: 3e `decomposer-en-facteurs-premiers` (world
-> `divisor-isles`, `available` in the catalogue, the one line of `lessonIndex.generated.json`) — not yet walked; every
-> other example below names an Algerian lesson, not in this repository (see the Algerian platform, or `git show 049380e`);
-> the kit still speaks Arabic (plan §4, steps 1C–1D). A lesson will live in
-> `apps/web/src/lessons/college/<grade>/<theme>/<unit>/<lesson>/`.
+> **Status (2026-12-08).** Covers the contract of a v2 lesson: its pack, its folder, what the server checks, the
+> definition of done. Imported from the Algerian platform (DZ dev `7f4cef1c`) on 2026-11-22; the kit and the worlds
+> speak French since 2026-11-23. A lesson lives in `apps/web/src/lessons/college/<grade>/<theme>/<unit>/<lesson>/`.
+> Built today (3e, from the packs): 30 lessons on a FLAT world — 29 on `tunable-world`, `fonction-lineaire` on
+> `ligne-express` —, 5 on a 3D world (`divisor-isles` ×3, `nile-pyramids` ×2) and nine units' « Vers le brevet ».
+> Examples below that name an Algerian lesson are not in this repository (`git show 049380e`). **A 2D lesson game is
+> held to the standard of `GAME_WORLD.md` §0** (2026-12-08): its principles, its shared machinery, what belongs to
+> the prototype « Ligne Express » alone, and its checklist (§3 below).
 
 A v2 lesson is a game world the student plays, a practice space, exam sittings, a knowledge page, a launch kit, a lab,
 and for the teacher a class session with its board and its memo. It is a **kit** plus **the lesson's own content**, so
@@ -323,7 +323,11 @@ walk names it. « Every rule is forged » prints ➖ (no forge in a flat world);
 3. its walk passes at 1366×768 — the ONE size;
 4. its screenshots were looked at with the eyes, student and teacher;
 5. `check:lessons`, the entry budget, lint, `check:unused`, `check:unreached` and `check:format` pass;
-6. its docs are updated and it is committed.
+6. its docs are updated and it is committed;
+7. **a 2D lesson game** (a flat world) answers « yes » to every line of the checklist of `GAME_WORLD.md` §0 — the
+   answers written in its design page, with the stages that were looked at (owner, 2026-12-08: the prototype « Ligne
+   Express » is the level; each lesson keeps its own story, places and gestures, nothing of the prototype's part C);
+8. it is published in the local base (« Bientôt » is never left — the publication steps below).
 
 NOT in the script yet: a weight budget per lesson; the content checks of `check:lessons` do not read a lesson's
 `world/` and `board/` folders. The content rules a French lesson must respect: `FRENCH_LANGUAGE_CONTRACT.md` §9 and plan

@@ -142,6 +142,9 @@ A v2 lesson is **content plus, at most once per unit, one world mechanic**:
   workbench of TWENTY-THREE ateliers (the twenty-third, `convert-atelier`, 2026-12-05, the lesson `conversions-grandeurs-composees`; the twenty-second, `rate-atelier`, 2026-12-05, the lesson `grandeurs-composees`; the twentieth, `trig-atelier`, 2026-12-05, serves the whole chapter « Trigonométrie »; the twenty-first, `volume-atelier`, 2026-12-05, the lesson `volume-boule-et-assemblages`), one per built lesson with a world of the first chapters, on the kit `workbench/tools/labKit.jsx` — a wall of real
   situations, several views, alive on arrival, `LESSON_LAB.md` §0; walk `apps/web/e2e/lab-workbench.mjs`; a new lesson's
   tool is an atelier of that level), the class session (`features/classSession/`), the practice engine and the exam sheet.
+- **A 2D lesson game (a flat world) is held to the standard of `GAME_WORLD.md` §0** (owner, 2026-12-08: the prototype
+  « Ligne Express » is the level; principles and shared machinery travel, its story, places, gestures and drawings never
+  do; its checklist is part of « done », `LESSON_V2.md` §3).
 - Contracts: `LESSON_V2.md`, `GAME_WORLD.md`, `LAUNCH_KIT.md`, `LESSON_LAB.md`, `CLASS_SESSION.md`,
   `EXERCISE_CONTRACT.md`, `LEARNING_NET.md` — imported from the Algerian platform and corrected for this tree.
 - `.claude/skills/lesson-v2/` is the FRENCH skill (2026-11-23): its first stage is « Port before you build » — what

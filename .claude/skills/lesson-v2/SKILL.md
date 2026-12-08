@@ -1,6 +1,6 @@
 ---
 name: lesson-v2
-description: Build, review or repair a « v2 » lesson of the French platform (a lesson of the French collège, 6e–3e, played on a game world such as `divisor-isles` « L’archipel des diviseurs ») — porting first what the Algerian platform already has, then the pipeline, the brief of each agent, the ledger of every defect met so far with the check that catches it, the screenshot review. Use it BEFORE designing a lesson, before briefing any agent on a lesson, before reviewing a lesson's screenshots, and at the END of every lesson to write back what it taught.
+description: Build, review or repair a « v2 » lesson of the French platform (a lesson of the French collège, 6e–3e, played on a game world — a 3D one such as `divisor-isles`, or a FLAT 2D one such as `tunable-world` or the prototype `ligne-express`, whose standard is GAME_WORLD.md §0) — porting first what the Algerian platform already has, then the pipeline, the brief of each agent, the ledger of every defect met so far with the check that catches it, the screenshot review. Use it BEFORE designing a lesson, before briefing any agent on a lesson, before reviewing a lesson's screenshots, and at the END of every lesson to write back what it taught.
 ---
 
 # Lesson v2 — how a French lesson is generated here, and how the next one is generated better
@@ -72,6 +72,39 @@ textbook is used to know what the student must learn in math, but we build for t
   learning-point id (`<grade>_<lessonCode>_P<n>`, e.g. `3e_decomposer-en-facteurs-premiers_P2`) is opaque and
   append-only (`learning_points.lock.json`): never reorder a lesson's points; after APPENDING one, `npm run
   generate:lp-lock`.
+
+## 0quater. A 2D lesson game starts from the standard (owner, 2026-12-08)
+
+**Read `docs/architecture/GAME_WORLD.md` §0 before designing, rebuilding or reviewing any lesson on a FLAT world** —
+the standard drawn from the prototype « Ligne Express » (`fonction-lineaire`): part A, its principles (each with its
+reason and its check); part B, the machinery a lesson may reuse and what must first be extracted from
+`gameworld/ligneExpress/`; part C, what belongs to Ligne Express alone and never appears in another lesson; and the
+checklist a 2D lesson is measured against. The forge pipeline of §2 is the 3D worlds'; a flat world's lesson keeps §0,
+§0bis, §0ter, the port of §1bis, the checks of §2 steps 4bis–9 and the closing step §5.
+
+The order of work for one 2D lesson (new or rebuilt):
+1. **What he must learn**: `npm run -s lesson:brief -- <code>`; what the lessons before it already made him do (§0ter).
+2. **The lesson's OWN story**, a real situation from a 14-year-old's week (A3). For each place: « what must he
+   understand here, and which object of THIS story carries it under his hand? » Write the design table — place →
+   unknown → gesture → object → how Zéro arrives → the five beats → the graph or table beside it and its axis (A9) —
+   in the unit's design page (`docs/reports/`). On a rebuild, keep what is already alive and redesign each weak stage
+   (its mechanic, scene and gesture), never polish around it (owner, 2026-12-07: « totally free … change everything »).
+3. **The no-copy test, stage by stage, before building** (A4): could this stage move to another lesson by changing only
+   its numbers and nouns? Then it fails — find the gesture only this situation allows. Compare the table with every
+   other lesson of the chapter: no two rows share (unknown, gesture). Never import a scene, a drawing or a gesture from
+   `ligneExpress/places/`, `art.js` (but `graph`), `city.js` or `tracks.js`; reuse only part B.
+4. **Build, then check in proportion**: after each change, lint and the unit tests of what was touched, and a short
+   targeted look at the stage changed (a throwaway script in the session's scratch folder that jumps to it and takes
+   two or three screenshots, LOOKED AT). The lesson's FULL walk at 1366×768 runs ONCE, when the lesson is done,
+   before its commit. One heavy check at a time; never edit engine or lesson files while a walk runs.
+5. **Before « done »**: the checklist of §0 answered line by line in the design page; the revision page; the voice
+   (report the characters sent and the cost of each generation; never spend paid credits without asking); local
+   publication (LESSON_V2.md « Then PUBLISH »); docs and a line in `FRANCE_REBUILD_PLAN.md` §9; the commit naming its
+   paths. Report what changed, what was checked, what was not seen, what is unsure.
+
+**Who writes the code of a 2D lesson** is OPEN for the campaign of 2026-12-08: root `CLAUDE.md` says agents (Opus) code,
+while the owner asked the main session to code the lesson prototypes itself (2026-12-03, 2026-12-04). Until he answers,
+ask him before sending lesson code to an agent.
 
 ## 1. Who does what
 

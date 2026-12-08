@@ -6,6 +6,11 @@ code (§A); gate B, the ten chosen SCREENSHOTS and the forges' tiles before « d
 defect list and a verdict, counted in `defects.md` « Cost ». Each question below was learned from a defect that passed every automatic check; its number in
 `defects.md` is in brackets. Add a question whenever the eyes find something this list did not name.
 
+**A lesson on a FLAT world (2D) is also reviewed against `docs/architecture/GAME_WORLD.md` §0** (owner, 2026-12-08):
+at gate A its design table and the no-copy test against the other lessons of its chapter (§0 A4); at gate B the
+checklist's lines marked « eye », one screenshot per place, per ride and per window at least. A « no » on the
+checklist is a defect like any line below.
+
 ## A. The design, before the first brief
 
 Before the keys (`SKILL.md` §1bis and §0ter):
