@@ -636,6 +636,51 @@ the snow park's catapult, a night of snow on the chalet's terrace. The opening q
 - Gaps (Planned): no repair card; no atelier of its own in « Mon labo »; « Le chalet » has no gesture of the hand
   (its learning point is a calculation).
 
+### « Le festival de la BD » (`bd-festival`, 2026-12-09 — NOT played by the owner)
+
+**« Le festival de la BD »** (`gameworld/bdFestival/`, 2026-12-09, on kit2d and its `place.js`, lesson
+`oppose-d-une-expression`; NOT played by the owner). A comics festival weekend: Zéro helps Mme Garnier at her
+bookshop's stand. Her stock is CARTONS (x albums each, a number nobody knows) and LOOSE ALBUMS. What comes onto the
+table is BLUE, what leaves it is RED, and a blue and a red piece of the same kind leave the table together: an
+expression is a pile of pieces, its opposite the pile that empties the table. The opening question: the stand had
+12x + 30 albums and sold 4x + 9; Ilyès says 8x + 39 are left — is he right? It is proved at the end as a brevet copy
+(8x + 21: he did not change the sign of 9).
+
+| Place | Unknown | Objects | Gesture (real mouse; a click does it too) |
+|---|---|---|---|
+| `retour` « Le retour » (module 1, window `oppose`) | the OPPOSITE of an expression | a wrong delivery 3x + 5 on the table; a return note; a tray of the four kinds of piece | he drags COPIES of pieces from the tray onto the note (the tray keeps its pieces; a tap takes one off the note) and sends it. A note that does not empty the table leaves HIS leftover there (« il y resterait 10 ») and the delivery comes back; he mends his note |
+| `commande` « La commande » (module 2, window `parenthese`) | a MINUS before a bracket | the stock 7x + 4; the school's bag written −(2x + 3) | he drags the bag onto the table; its pieces pour out ringed; he taps each one to turn it over (a stock piece tapped is told and stays). « Ranger la table » with pieces left unturned is told by HIS count (« 2 pièces sur 5 »). Then he types the cartons left (5) and the albums left (1) |
+| `stands` « Les stands » (module 3, window `facteur-negatif`) | a NEGATIVE factor k(a + b) | three neighbour stands' baskets; the loan slip 2x + 5; then a board « ( 2x  + 5 ) » and the chip −3 | he drags a COPY of the slip into each basket (its pieces turn red: they leave), types what the stand loses (−6 x, then −15); then he carries the chip onto each term of the board, and each drop writes its product |
+
+- Beats (`places/common.js` = kit2d `placeKit` + `chain` + `taps` + `pickOne`):
+  - vivre;
+  - dire;
+  - écrire −A without brackets (place A only, a choice);
+  - prévoir: another delivery's note picked among three before it is sent; the albums left typed before an order's bag
+    is poured; a product's number typed before the chip travels. A miss plays HIS answer (his leftover, his number),
+    never the right one, and a new case is dealt only after his miss is said;
+  - varier: Hugo's −3x + 5, his 8x − (3x − 7) = 5x − 7, his −3(x − 2) = −3x − 6;
+  - écrire: the brevet copy, then the window.
+- A quick hand that ends a gesture while the sentence is still said is not lost: the place goes on when the sentence
+  ends (`stands`, the baskets and the chip).
+- The fiche's live labs (`labs.js › labOf`): `oppose` (A = nx + 4 and −A), `parenthese` (7x + 4 − (2x + n)),
+  `facteur` (n(2x − 5)), n typed from −9 to 9.
+- The ride, the stage start and the parcel run are kit2d's. The garden's road (« Le monde réglable », kind `nursery`)
+  stays at `?monde=reglable`, the slab yard at `?monde=dalles`.
+- The lesson has NO blueprint: its pack and `world/index.js` were wired by hand (`story: STORY`, `keep`).
+- Files:
+  - in `gameworld/bdFestival/`: `engine.js`; `field.js` (the drawings, plus `exprOf`, `piecesOf`, `cancelled`,
+    `oppositeOf`, `timesOf`, `exprTex`); `art.js` (the hook's picture); `labs.js`;
+    `places/{common,retour,commande,stands}.js`; `bdFestival.css`; `bdFestival.test.js`;
+  - in the lesson: the story `<lesson>/world/story.js`, `world/voice.js` (brackets and the letter x spoken in words),
+    `world/story.test.js`;
+  - the voice: `apps/web/public/sounds/bd-festival/voice/oppose-d-une-expression/` (65 clips, Chirp 3 HD Puck).
+- Walk: `E2E_BASE=http://localhost:5173 node apps/web/e2e/bd-festival.mjs <outDir>`. `BD_FROM=retour`, `commande`,
+  `stands`, `rush` or `teacher` starts there; `BD_NOVOICE=1` skips the checks that need the clips.
+- Gaps (Planned):
+  - no repair card;
+  - « Mon labo » keeps the lesson's earlier atelier; it is not redrawn as the festival.
+
 ### « La journée au verger » (`orchard-day`, 2026-12-09 — NOT played by the owner)
 
 **« La journée au verger »** (`gameworld/orchardDay/`, 2026-12-09, on kit2d and its `place.js`, lesson
