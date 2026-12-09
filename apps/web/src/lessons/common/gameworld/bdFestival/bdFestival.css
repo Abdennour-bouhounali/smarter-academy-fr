@@ -1,0 +1,267 @@
+/* « Le festival de la BD » — the world's own look over kit2d.css (classes `bd-…` of its drawings, `k2-…` of the kit).
+   What comes onto the table is BLUE, what leaves it is RED (`is-neg`); consoles and cards stay light. */
+.k2-root[data-world='bd-festival'] {
+  --k2-handle: #3b6cf6;
+}
+
+/* ── the people ── */
+.bd-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+
+/* ── the stand's table ── */
+.bd-table__surface {
+  fill: #f3e6cf;
+  stroke: #c9ae84;
+  stroke-width: 2;
+}
+.bd-table__top {
+  fill: #d9bd8f;
+  stroke: #a98656;
+  stroke-width: 2;
+}
+.bd-table__cloth {
+  fill: #e3ebfd;
+  stroke: #b9c8ef;
+  stroke-width: 2;
+}
+.bd-table__sign {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #3b6cf6;
+  letter-spacing: 0.04em;
+}
+
+/* ── the pieces: a carton (x albums) and an album (1); blue arrives, red leaves ── */
+.bd-piece rect {
+  fill: #dbe6ff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.bd-piece text {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.bd-album text {
+  font-size: 15px;
+}
+.bd-carton__flap,
+.bd-album__spine {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.bd-piece.is-neg rect {
+  fill: #fde3e8;
+  stroke: #e0405e;
+}
+.bd-piece.is-neg .bd-carton__flap,
+.bd-piece.is-neg .bd-album__spine {
+  stroke: #e0405e;
+}
+.bd-piece[data-bd-pc] {
+  cursor: pointer;
+}
+.bd-piece.is-bag rect {
+  stroke-dasharray: 5 3;
+  stroke-width: 3;
+}
+.bd-piece.is-turned {
+  animation: bd-flip 0.35s ease-out;
+}
+.bd-piece.is-leaving {
+  opacity: 0;
+  transition: opacity 0.6s ease-in;
+}
+@keyframes bd-flip {
+  0% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ── « Le retour »: the return note and the tray of pieces to copy ── */
+.bd-note__sheet {
+  fill: #fffdf6;
+  stroke: #c9b79e;
+  stroke-width: 2;
+}
+.bd-note__title,
+.bd-tray__name {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.bd-tray__box {
+  fill: #f6f8fe;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.bd-src {
+  cursor: grab;
+}
+
+/* ── « La commande »: the school's bag ── */
+.bd-bag {
+  cursor: grab;
+}
+.bd-bag__cloth {
+  fill: #fff1e0;
+  stroke: #d38b3a;
+  stroke-width: 3;
+}
+.bd-bag__strap {
+  fill: none;
+  stroke: #d38b3a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.bd-bag__label {
+  font-size: 19px;
+  font-weight: 900;
+  fill: #e0405e;
+}
+
+/* ── « Les stands »: the loan slip, the baskets, the board and the factor's chip ── */
+.bd-slip {
+  cursor: grab;
+}
+.bd-slip rect {
+  fill: #fffdf6;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.bd-slip text {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.bd-basket__body {
+  fill: #f6ead6;
+  stroke: #b58a4f;
+  stroke-width: 3;
+}
+.bd-basket.is-full .bd-basket__body {
+  fill: #fbe9ec;
+}
+.bd-basket__name {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.bd-board__plate {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.bd-board__home {
+  fill: none;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.bd-board__paren {
+  font-size: 52px;
+  font-weight: 300;
+  fill: #16203d;
+}
+.bd-term rect {
+  fill: #f6f8fe;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.bd-term text {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.bd-term.is-done rect {
+  fill: #e6f6ec;
+  stroke: #2e9d5b;
+  stroke-dasharray: none;
+}
+.bd-chip {
+  cursor: grab;
+}
+.bd-chip circle {
+  fill: #fde3e8;
+  stroke: #e0405e;
+  stroke-width: 3;
+}
+.bd-chip text {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.k2-root[data-world='bd-festival'] .bd-product,
+.k2-root[data-world='bd-festival'] .bd-result {
+  font-size: 22px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+.k2-root[data-world='bd-festival'] .bd-result {
+  font-size: 26px;
+  border-color: #2e9d5b;
+}
+
+/* ── a pick among a few cards (prévoir) ── */
+.bd-picks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.k2-root[data-world='bd-festival'] .bd-pick {
+  font-size: 20px;
+  font-weight: 800;
+  min-width: 150px;
+}
+.k2-root[data-world='bd-festival'] .bd-pick.is-right {
+  border-color: #2e9d5b;
+  background: #e6f6ec;
+}
+.k2-root[data-world='bd-festival'] .bd-pick.is-wrong {
+  border-color: #e0405e;
+  background: #fde3e8;
+}
+
+/* ── the fiche's live lab ── */
+.bd-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  color: #16203d;
+}
+.bd-lab input {
+  width: 3.2em;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+.bd-lab small {
+  color: #5a6788;
+}
+.bd-lab__out p {
+  margin: 4px 0;
+  font-size: 19px;
+}

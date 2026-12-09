@@ -1,16 +1,17 @@
 /**
- * THE CONTENT of lesson `oppose-d-une-expression`. Since 2026-12-05 it plays a STORY road of « Le monde réglable »
- * (`tunable-world`, GAME_WORLD.md « Lesson L »): « Le jardin partagé » — `places.js`, written by hand. The world it
- * played before, « Le chantier des dalles » (`slab-yard`), stays playable at `?monde=dalles` with the same yard
- * (`yard.js` — the steps, their rounds, their numbers and words) and the same evidence (`evidence.js`). The kit's
- * pages read the yard whatever world plays: `keys`, `rules`, the training space (`practice.js`), the knowledge sheets.
- * Named in the lesson's pack (`lesson.pack.js`).
+ * THE CONTENT of lesson `oppose-d-une-expression`. Since 2026-12-09 it OPENS in its own flat world `bd-festival` « Le
+ * festival de la BD » on kit2d (GAME_WORLD.md « Le festival de la BD »): its story is `story.js`. The story road of
+ * « Le monde réglable », « Le jardin partagé » (`places.js`), stays playable at `?monde=reglable`, and « Le chantier des
+ * dalles » (`slab-yard`) at `?monde=dalles`, with the same yard (`yard.js` — the steps, their rounds, their numbers and
+ * words) and the same evidence (`evidence.js`). The kit's pages read the yard whatever world plays: `keys`, `rules`, the
+ * training space (`practice.js`), the knowledge sheets. Named in the lesson's pack (`lesson.pack.js`).
  */
 import { tunableLesson } from '../../../../../../common/gameworld/tunable';
 import { evidence } from './evidence';
 import { CARDS, KNOWLEDGE } from './knowledge';
 import { ROAD } from './places';
 import * as practice from './practice';
+import { STORY } from './story';
 import { YARD } from './yard';
 
 /**
@@ -29,10 +30,11 @@ const NOTES = {
 };
 const base = tunableLesson({
   road: ROAD,
-  keep: { dalles: 'slab-yard' },
+  keep: { reglable: 'tunable-world', dalles: 'slab-yard' },
+  story: STORY,
   yard: YARD,
   evidence,
-  text: { title: 'L’opposé d’une expression et les parenthèses', subtitle: 'Le jardin partagé' },
+  text: { title: 'L’opposé d’une expression et les parenthèses', subtitle: 'Le festival de la BD' },
   practice,
   cards: CARDS,
   knowledge: KNOWLEDGE,

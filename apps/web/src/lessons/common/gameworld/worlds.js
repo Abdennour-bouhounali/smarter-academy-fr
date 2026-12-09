@@ -23,4 +23,5 @@ export const WORLDS = {
   'rocket-club': () => import('./rocketClub/RocketClub'),
   'snow-week': () => import('./snowWeek/SnowWeek'),
   'orchard-day': () => import('./orchardDay/OrchardDay'),
+  'bd-festival': () => import('./bdFestival/BdFestival'),
 };

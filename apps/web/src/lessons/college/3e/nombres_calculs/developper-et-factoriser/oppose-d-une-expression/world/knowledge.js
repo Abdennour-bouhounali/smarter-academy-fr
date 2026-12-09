@@ -18,9 +18,9 @@ export const KNOWLEDGE_GRAPH = frAll({
       lane: 'center',
       requires: 'oppose',
       title: 'L’opposé d’une expression',
-      subtitle: 'retourner tout le lot',
+      subtitle: 'renvoyer toute la livraison',
       context: {
-        text: 'Annuler une commande, c’est retourner chaque dalle du lot : ce qui était à poser est à retirer, ce qui était à retirer est à poser. L’opposé de $2x + 3$ est $-2x - 3$.',
+        text: 'Renvoyer une livraison, c’est faire repartir chaque pièce : ce qui était arrivé repart, ce qui était dû arrive. L’opposé de $2x + 3$ est $-2x - 3$.',
       },
       reveals: ['rappel', 'oppose'],
     },
@@ -193,7 +193,7 @@ export const LESSON_KNOWLEDGE = {
         summary: 'Prendre l’opposé d’une somme ou d’une différence, c’est changer le signe de chacun de ses termes.',
         memo: {
           rule: `-(a + b) = ${R('-a - b')} \\quad -(a - b) = ${R('-a + b')}`,
-          hook: 'Retourner chaque dalle du lot',
+          hook: 'Le bon de retour renvoie chaque pièce',
           example: '-(4x - 7) = -4x + 7',
           trap: 'Changer seulement le signe du premier terme',
           exam: 'J’écris l’opposé terme après terme, puis je contrôle avec un nombre à la place de la lettre',

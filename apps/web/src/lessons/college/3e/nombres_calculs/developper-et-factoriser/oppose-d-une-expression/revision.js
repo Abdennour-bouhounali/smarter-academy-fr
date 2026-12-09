@@ -134,16 +134,16 @@ export const REVISION = {
           tag: 'Exemple 4 : une situation',
           body: [
             {
-              p: 'Un chantier a reçu $15x + 8$ dalles. Le client en rend $4x + 3$. Combien de dalles restent sur le chantier ?',
+              p: 'Un stand de BD a reçu $15x + 8$ albums. Une école en emporte $4x + 3$. Combien d’albums restent au stand ?',
             },
             {
               steps: [
-                'Il reste $15x + 8 - (4x + 3)$ dalles.',
+                'Il reste $15x + 8 - (4x + 3)$ albums.',
                 '$15x + 8 - (4x + 3) = 15x + 8 - 4x - 3 = 11x + 5$.',
                 'Pour $x = 10$ : $11 \\times 10 + 5 = 115$.',
               ],
             },
-            { concl: 'Il reste $11x + 5$ dalles : 115 dalles quand $x = 10$.' },
+            { concl: 'Il reste $11x + 5$ albums : 115 albums quand $x = 10$.' },
           ],
         },
       ],
