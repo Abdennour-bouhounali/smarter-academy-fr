@@ -1,8 +1,9 @@
 /**
  * THE BLUEPRINT of lesson `lire-une-fonction` (3e, unit « La notion de fonction », lesson 2 of 4) — compiled by
  * `npm run lesson:build -- lire-une-fonction` (knowledge sheets, revision page, bank, glue). Written by hand beside it:
- * `world/yard.js` (the game, in « La galerie des nombres »), `world/places.js` (the road of « Le monde réglable », the world
- * « Jouer » opens since 2026-12-03) and `world/waves.js`. Own numbers, own wording.
+ * `world/story.js` (the game « Le club fusée », the flat world `rocket-club` on kit2d, the world « Jouer » opens since
+ * 2026-12-09), `world/places.js` (the road of « Le monde réglable », kept at `?monde=reglable`), `world/yard.js` (« La
+ * galerie des nombres », kept at `?monde=galerie`) and `world/waves.js`. Own numbers, own wording.
  * Lesson 1 gave him f(x), x ↦ f(x), an image computed, the words « image » and « antécédent »: they are used, not taught.
  */
 export default {
@@ -291,10 +292,10 @@ export default {
     next: 'La leçon suivante : trouver un antécédent par le calcul.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-03 (its road: world/places.js); the gallery stays playable at `?monde=galerie`
-    world: 'tunable-world',
-    keep: { galerie: 'number-gallery' },
-    worldName: 'Le monde réglable',
+    // « Le club fusée » since 2026-12-09 (world/story.js); the road stays at `?monde=reglable`, the gallery at `?monde=galerie`
+    world: 'rocket-club',
+    keep: { reglable: 'tunable-world', galerie: 'number-gallery' },
+    worldName: 'Le club fusée',
     emoji: '📈',
     minutes: 60,
     description:
@@ -304,30 +305,30 @@ export default {
       warm: { desc: 'Quatre questions éclair : une image, un point, deux mots, un produit.' },
       tableau: {
         slug: 'la-batterie',
-        title: 'La batterie',
-        desc: 'Heure par heure, tu calcules la batterie : le tableau se remplit, les points se posent, la courbe apparaît.',
+        title: 'Le carnet de vol',
+        desc: 'Le vol prévu de la fusée : tu calcules le tableau, tu poses les points, le tir trace la courbe.',
         action: 'Je trace la courbe',
       },
       image: {
         slug: 'lire-une-image',
-        title: 'Lire une image',
-        desc: 'Le curseur sur une heure, la ligne rouge à monter jusqu’à la courbe.',
+        title: 'La vidéo du tir',
+        desc: 'Le curseur de la vidéo sur un temps : la fusée monte sur le mât, tu lis sa hauteur.',
         action: 'Je lis une image',
       },
       antecedents: {
         slug: 'les-drapeaux',
-        title: 'Les drapeaux',
-        desc: 'La ligne rouge à une hauteur : un drapeau à chaque heure où elle touche la courbe.',
+        title: 'Le balcon du gymnase',
+        desc: 'Inès photographie la fusée à 8 m : un drapeau à chaque moment où elle passe devant elle.',
         action: 'Je plante les drapeaux',
       },
       sens: {
         slug: 'avec-les-unites',
-        title: 'Avec les unités',
-        desc: 'La lecture dite en phrase : des heures, des pourcents, des degrés.',
+        title: 'Le compte rendu du club',
+        desc: 'Chaque lecture dite en phrase, avec ses unités : des secondes, des mètres.',
         action: 'Je dis la lecture',
       },
       fiche: { desc: 'Les quatre méthodes, les pièges, les mots.' },
-      problem: { desc: 'Une fusée à eau, comme au brevet : quatre questions qui s’enchaînent.' },
+      problem: { desc: 'La photo d’Inès, comme au brevet : un tableau, une image, deux antécédents.' },
     },
     practice: {
       nodes: [

@@ -21,7 +21,7 @@ describe('world kinds', () => {
           'science-stand',
           'party-road',
           'panoramic-tower',
-          'affiches-du-vernissage', 'food-truck'].includes(w),
+          'affiches-du-vernissage', 'food-truck', 'rocket-club'].includes(w),
     )) {
       expect(isFlatWorld(id), id).toBe(false);
       expect(worldHasKitTools(id), id).toBe(true);

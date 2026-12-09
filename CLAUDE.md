@@ -219,7 +219,9 @@ The three world lessons of the 3e unit « La notion de fonction » — `notion-d
   (`notate`), the car park — the INPUT (`park`). GAME_WORLD.md « Lesson A ». NOT played by him since. Since 2026-12-09 it OPENS in its own flat world `food-truck` « Le food-truck de Léa » on kit2d (GAME_WORLD.md « Le food-truck de Léa », walk `apps/web/e2e/food-truck.mjs`); this road stays at `?monde=reglable`.
 - `lire-une-fonction` was rebuilt the same day on the same rule: « À vélo » — the IMAGE (kind `ride`), « Les poteaux »
   — the POINT a column is (`stakes`), « Le sentier » — the ANTECEDENTS (`level`), « Le thermographe » — the MEANING of
-  a reading (`units`). GAME_WORLD.md « Lesson B ». NOT played by him.
+  a reading (`units`). GAME_WORLD.md « Lesson B ». NOT played by him. Since 2026-12-09 it OPENS in its own flat world
+  `rocket-club` « Le club fusée » on kit2d (GAME_WORLD.md « Le club fusée », walk `apps/web/e2e/rocket-club.mjs`); this
+  road stays at `?monde=reglable`.
 - `antecedent-par-le-calcul`, the same day, the same rule: the arcade — the WAY BACK (undo pieces, kind `blackbox`),
   the climbing wall — the EQUATION he writes and solves line by line (new kind `solve`), the two stops — the
   antecedents of 0 (`gate`), the bike — is a reading or a result EXACT (`reading`); `gate` and `reading` are names over

@@ -20,4 +20,5 @@ export const WORLDS = {
   'panoramic-tower': () => import('./panoramicTower/PanoramicTower'),
   'affiches-du-vernissage': () => import('./affichesDuVernissage/AffichesDuVernissage'),
   'food-truck': () => import('./foodTruck/FoodTruck'),
+  'rocket-club': () => import('./rocketClub/RocketClub'),
 };

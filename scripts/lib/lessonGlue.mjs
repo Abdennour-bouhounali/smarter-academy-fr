@@ -100,6 +100,13 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le food-truck de Léa » on kit2d (no three.js)',
   },
+  'rocket-club': {
+    dir: 'tunable',
+    lessonFn: 'tunableLesson',
+    road: true,
+    story: true,
+    comment: 'the FLAT world « Le club fusée » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

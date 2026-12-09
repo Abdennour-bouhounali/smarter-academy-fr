@@ -354,6 +354,7 @@ up) on the object's on-screen position — the scaffold's walk skeleton gives `c
 | `city2d.js` | `cityHtml(P)`, `riderHtml(P)`, `hourAt(i, n)`, `createCity({ P, root, frame, FW, look, landmarkOf })` → `{ layers, eve, eveNow, placeOrbs, land, setLand, clearLand, paintBike(cargo), draw }`; imports `city.css` |
 | `rideArt.js`, `city.js`, `city.css` | the drawings of the ride (moved with `git mv` from `ligneExpress/art.js` and `city.js`, 2026-12-08): skyline, pavement, Zéro on his bike and from behind, `BIKE_COLORS`, `HELMETS`; `EVENING`, the street, `ROAD_ART`, `CAR_TINTS`, `landmark`, `firework`; classes `lx-…` in every world |
 | `learning.js` | what he knows: skills by FORM, three levels, mistake families, stars, outings, advice — pure |
+| `place.js` (2026-12-09) | `placeKit({ prefix, w, h })` → `beats` (a place's beats in order), `scene` (kit2d's shell + the layers `things`, `pieces`, `front`, `drag` over the decor, `plate`), `carry` (THE carry: a piece `data-<p>-piece` lifted and dropped on the nearest target, a COPY when asked, a click does it), `askNumber` (typed, judged by the place: `true`, `{ say, family }` or `{ next: true }` for a prediction), `askChoice`, `askEstimate`, `showGesture`, `clearVerdict` — lifted from the food truck, used by `food-truck` and `rocket-club` |
 | `world2d.js` | `mountWorld2d(host, lesson, opts, spec)`: the whole journey on `lesson.story` — intro, the opening question (by instinct), the stage start, the check-up (the parcel run), for each place a ride (pure play) then `places[id].enter(ctx)`, the last round in three parts (the parcel run, a sort with reasons, the opening question as a brevet copy), the end card; save, map, fiche, pause, lab; dev hooks `window.__k2` (`demo`: `scene`, `jump`, `rideTo`, `ride`, `lane`, `boost`, `run`, `right`, `voice`, …). `storyErrors(story)` lists the keys a story lacks and refuses `rideCalcs` — pure |
 
 `spec` = `{ id, prefix: 'k2', sounds, scripts?, art: { face, faceBox?, standX?, hook?, placeMode }, places: { <place
@@ -570,6 +571,38 @@ delivery once), their kitty holds 40 €: enough? — is proved at the end as a 
   (`FT_FROM=comptoir|ecran|ticket|rush|teacher` starts there; `FT_NOVOICE=1` skips the checks that need the clips).
 - Gaps (Planned): no repair card; no atelier of its own in « Mon labo »; 2 clips flagged by the local ear (« g » heard
   « j'ai », « wraps » heard « traps »), not listened to by a person.
+
+### « Le club fusée » (`rocket-club`, 2026-12-09 — NOT played by the owner)
+
+**« Le club fusée »** (`gameworld/rocketClub/`, 2026-12-09, on kit2d and its `place.js`, lesson `lire-une-fonction`;
+NOT played by the owner). A Wednesday afternoon on the school's sports field: Zéro joins the rocket club. A water rocket
+climbs a MAST graduated in metres — the mast IS the height axis, the field's time line (seconds) the other one, one grid
+of 12 s × 9 m at 40 px a unit (orthonormal) in every place. The opening question — Inès, on the gym's balcony at 8 m,
+wants a photo: how many times will the rocket pass her? — is proved at the end as a brevet copy (8 has two antecedents,
+2 and 4).
+
+| Place | Unknown | Objects | Gesture (real mouse; a click does it too) |
+|---|---|---|---|
+| `carnet` « Le carnet de vol » (module 1, window `tableau`) | the TABLE of values, then the points, then the curve | Maya's notebook h(t) = t(6 − t) with empty columns, the grid, the rocket on its mast | columns computed (TYPED; a forgotten parenthesis told by HIS value), then COPIES of the columns carried onto the grid as points (magnetic to the crossings; a swapped point stays, red, as HIS); the launch traces the curve through them |
+| `video` « La vidéo du tir » (module 2, window `image`) | the IMAGE read on a curve, and in a table | the parachute flight's curve (no formula), the video's playhead under the time axis, the altimeter's table | the playhead slid to a time (magnetic to the seconds): the rocket takes its height on the mast, the dotted reading joins them; the height TYPED |
+| `balcon` « Le balcon » (modules 3 and 4, windows `antecedents` then `sens`) | ALL the antecedents (two, one, none); a reading said with its units | Inès on the gym's balcony (8 m), the gutter (9 m), the antenna (10 m), the club's window (5 m), a bucket of flags | flags carried from the bucket onto the time axis at every moment the rocket is at the level (a flag elsewhere is told by ITS height and comes back; « done » with one flag is told) |
+
+- Beats (`places/common.js` = kit2d `placeKit` + `fly`): vivre, dire, prévoir (a column between two, h(0,5)…; a height
+  announced before the video moves — a new case dealt after a miss), varier (Hugo's h(4) = 20, Tom's « image of 2 »
+  read from the mast, the gutter and the antenna), the club's report (each reading as a sentence with its units),
+  écrire (the brevet copy, then the window).
+- The fiche's live labs (`labs.js › labOf`): `table`, `image`, `level` (the antecedents of a height: two, one, none),
+  `say`.
+- The ride, the stage start and the parcel run are kit2d's. The former road (« Le monde réglable ») stays at
+  `?monde=reglable`, the gallery at `?monde=galerie`.
+- Files: `engine.js`, `field.js` (the drawings and `heightAt`), `art.js` (the hook's picture), `labs.js`,
+  `places/{common,carnet,video,balcon}.js`, `rocketClub.css`, `rocketClub.test.js`; the story `<lesson>/world/story.js`,
+  `world/voice.js`, `world/story.test.js`; the voice `apps/web/public/sounds/rocket-club/voice/lire-une-fonction/`
+  (65 clips, Chirp 3 HD Puck).
+- Walk: `E2E_BASE=http://localhost:5173 node apps/web/e2e/rocket-club.mjs <outDir>`
+  (`RC_FROM=carnet|video|balcon|rush|teacher` starts there; `RC_NOVOICE=1` skips the checks that need the clips).
+- Gaps (Planned): no repair card; no atelier of its own in « Mon labo »; 1 clip flagged by the local ear (« g » heard
+  « j'ai »), not listened to by a person.
 
 ## 1. What it is
 

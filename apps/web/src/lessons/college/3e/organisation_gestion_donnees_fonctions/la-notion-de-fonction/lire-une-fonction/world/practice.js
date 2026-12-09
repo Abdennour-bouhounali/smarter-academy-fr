@@ -58,7 +58,7 @@ export const SUMMARY_NODE = {
   text: 'Les quatre clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le monde réglable',
+  root: 'Le club fusée',
   positions: {
     root: [50, 7],
     tableau: [16, 32],

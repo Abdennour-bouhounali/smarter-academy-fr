@@ -83,7 +83,6 @@ const KEPT = {
   'apps/web/src/lessons/common/gameworld/kit2d/index.js#tracks': KIT2D,
   'apps/web/src/lessons/common/gameworld/kit2d/index.js#city': KIT2D,
   'apps/web/src/lessons/common/gameworld/kit2d/snap.js#snapRotate': KIT2D,
-  'apps/web/src/lessons/common/gameworld/kit2d/snap.js#glide': KIT2D,
   'apps/web/src/lessons/common/gameworld/kit2d/copy.js#holesOf': KIT2D,
   'apps/web/src/lessons/common/gameworld/kit2d/testRun.js#RUN': KIT2D,
   'apps/web/src/lessons/common/gameworld/kit2d/world2d.js#storyErrors':

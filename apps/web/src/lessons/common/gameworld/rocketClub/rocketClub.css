@@ -1,0 +1,165 @@
+/* « Le club fusée » — the world's own look over kit2d.css (classes `rc-…` of its drawings, `k2-…` of the kit). */
+.k2-root[data-world='rocket-club'] {
+  --k2-handle: #3b6cf6;
+}
+
+/* ── the grid (kit2d's graph with the prefix `rc`), its frame veiled over the sky ── */
+.rc-gridbox > rect:first-of-type {
+  fill: rgba(255, 255, 255, 0.72);
+}
+.rc-grid {
+  stroke: #dbe3f5;
+  stroke-width: 1;
+}
+.rc-axis {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.rc-tick,
+.rc-axis-label {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #16203d;
+}
+.rc-axis-label {
+  font-weight: 800;
+  fill: #3b6cf6;
+}
+
+/* ── the flight ── */
+.rc-trace {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rc-dot circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+}
+.rc-dot.is-ok circle {
+  fill: #3b6cf6;
+}
+.rc-dot.is-his circle {
+  fill: #fff0f3;
+  stroke: #e0405e;
+}
+.rc-read__path {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+}
+.rc-read--no {
+  stroke: #e0405e;
+  opacity: 0.85;
+}
+.rc-read__dot {
+  fill: #e0405e;
+}
+.rc-ring-mark {
+  fill: none;
+  stroke: #f2b84b;
+  stroke-width: 4;
+}
+.rc-level__line {
+  stroke: #e0405e;
+  stroke-width: 2.5;
+  stroke-dasharray: 10 6;
+}
+.rc-level__label {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #b4253f;
+}
+
+/* ── the pieces ── */
+.rc-name,
+.rc-small {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.rc-table__title {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #8a6a2c;
+}
+.rc-cell {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.rc-cell--head {
+  font-style: italic;
+  fill: #3b6cf6;
+}
+.rc-col__bg {
+  fill: transparent;
+}
+.rc-col.is-pick {
+  cursor: grab;
+}
+.rc-col.is-pick .rc-col__bg {
+  fill: #eef3ff;
+}
+.rc-col.is-pick:hover .rc-col__bg {
+  fill: #dbe6ff;
+}
+.rc-col.is-done .rc-col__bg {
+  fill: #e6f6ee;
+}
+.rc-chip__text,
+.rc-playhead__text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.rc-playhead__text {
+  fill: #fff;
+}
+.rc-playhead,
+.rc-flag[data-rc-piece] {
+  cursor: grab;
+}
+
+/* ── the plates over the scene ── */
+.rc-plate--sign {
+  padding: 6px 12px;
+  border: 2.5px solid #d9a520;
+  border-radius: 12px;
+  background: #fff8e6;
+  box-shadow: 0 6px 16px rgba(22, 32, 61, 0.12);
+  font-size: 19px;
+}
+.rc-plate--sign.is-no {
+  border-color: #e0405e;
+  background: #fff0f3;
+}
+
+/* ── the fiche's lab ── */
+.rc-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 800;
+}
+.rc-lab input {
+  width: 4em;
+  margin-left: 8px;
+  padding: 4px 8px;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.rc-lab small {
+  color: #4a5578;
+  font-size: 13px;
+}
+.rc-lab__out p {
+  margin: 4px 0;
+  font-size: 17px;
+}

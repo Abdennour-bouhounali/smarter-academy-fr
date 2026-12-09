@@ -264,9 +264,9 @@ describe('the road of « lire-une-fonction » in « Le monde réglable »', () =
     expect(holds(day, [-1])).toBe(false);
   });
 
-  it('the lesson object carries its road and keeps the gallery at « ?monde=galerie »', () => {
+  it('the lesson object carries its road, kept at « ?monde=reglable », and the gallery at « ?monde=galerie »', () => {
     expect(lesson.road).toBe(ROAD);
-    expect(lesson.keep).toEqual({ galerie: 'number-gallery' });
+    expect(lesson.keep).toEqual({ reglable: 'tunable-world', galerie: 'number-gallery' });
     expect(lesson.keys).toEqual(expect.arrayContaining(['tableau', 'image', 'antecedents', 'sens']));
   });
 
