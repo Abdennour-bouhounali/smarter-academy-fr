@@ -1483,67 +1483,6 @@
       "match": "strong"
     },
     {
-      "code": "thales-3e",
-      "grade": "3e",
-      "theme": "espace_geometrie",
-      "folder": "thales-3e",
-      "unitId": "thales-et-triangles-semblables",
-      "title": "Théorème de Thalès",
-      "description": "Reconnaître les configurations de Thalès, écrire les rapports correctement et utiliser le théorème pour calculer des longueurs, puis mobiliser la réciproque et la contraposée dans des démonstrations et des problèmes concrets.",
-      "pointsToLearn": [
-        "Reconnaître une configuration de Thalès",
-        "Identifier les droites parallèles dans une configuration",
-        "Identifier les longueurs correspondantes",
-        "Comprendre le lien entre parallélisme et proportionnalité",
-        "Écrire correctement les rapports de longueurs",
-        "Utiliser le théorème de Thalès pour calculer une longueur",
-        "Choisir les rapports adaptés à une configuration donnée",
-        "Vérifier la cohérence d'un calcul utilisant le théorème de Thalès",
-        "Utiliser la réciproque du théorème de Thalès",
-        "Utiliser la contraposée du théorème de Thalès",
-        "Rédiger une démonstration utilisant Thalès",
-        "Résoudre des problèmes concrets faisant intervenir le théorème de Thalès"
-      ],
-      "moduleCount": 9,
-      "covers": [
-        "thales-configuration-papillon",
-        "reciproque-de-thales"
-      ],
-      "coverNote": "Triangle and butterfly configurations, the three equal ratios, computing a length, converse and contrapositive with the order condition and writing the proof match two lessons; the nested configuration is 4e in the net. Similar triangles are not taught. thales-configuration-papillon is already available, reciproque-de-thales is not.",
-      "match": "strong"
-    },
-    {
-      "code": "proportionnalite-3e",
-      "grade": "3e",
-      "theme": "donnees_probabilites",
-      "folder": "proportionnalite-3e",
-      "unitId": "fonctions-lineaires-et-affines",
-      "title": "Proportionnalité",
-      "description": "Mobiliser la proportionnalité dans des problèmes numériques, géométriques et scientifiques.",
-      "pointsToLearn": [
-        "Reconnaître une situation de proportionnalité",
-        "Identifier les grandeurs qui interviennent dans une situation",
-        "Comprendre la relation multiplicative entre deux grandeurs",
-        "Déterminer un coefficient de proportionnalité",
-        "Compléter un tableau de proportionnalité",
-        "Utiliser le passage par l'unité lorsque cela est pertinent",
-        "Utiliser un coefficient multiplicateur pour résoudre une situation",
-        "Résoudre des problèmes de proportionnalité avec des pourcentages",
-        "Utiliser la proportionnalité dans des situations géométriques",
-        "Utiliser la proportionnalité dans des situations scientifiques",
-        "Passer entre tableau, représentation graphique et situation concrète",
-        "Vérifier la cohérence d'un résultat de proportionnalité"
-      ],
-      "moduleCount": 8,
-      "covers": [
-        "pourcentage-d-evolution",
-        "effet-d-une-homothetie",
-        "grandeurs-composees"
-      ],
-      "coverNote": "Wider than one unit: coefficients and tables (4e/5e content), percentage evolutions with ×(1 + t/100) (pourcentage-d-evolution), enlargement with k, k², k³ (effet-d-une-homothetie) and speed/density computations (grandeurs-composees). Placed with the percentage lesson; linear functions are explicitly excluded.",
-      "match": "partial"
-    },
-    {
       "code": "triangles-3e",
       "grade": "3e",
       "theme": "espace_geometrie",
@@ -1750,6 +1689,18 @@
       "grade": "3e",
       "reason": "Replaced: every lesson it stood for is available (cosinus-sinus-tangente, calculer-un-angle, resoudre-un-triangle-rectangle).",
       "retiredOn": "2026-12-05"
+    },
+    {
+      "code": "proportionnalite-3e",
+      "grade": "3e",
+      "reason": "owner, 2026-12-09: « no need for these ones you can delete them » — its unit « Fonctions linéaires et affines » is rebuilt whole (pourcentage-d-evolution, grandeurs-composees available; effet-d-une-homothetie still to build)",
+      "retiredOn": "2026-12-09"
+    },
+    {
+      "code": "thales-3e",
+      "grade": "3e",
+      "reason": "owner, 2026-12-09: « you can delete them, or similar one if already the new version exist » — triangles-semblables and thales-configuration-papillon available; reciproque-de-thales still to build",
+      "retiredOn": "2026-12-09"
     }
   ]
 }

@@ -10,6 +10,11 @@
 > `fonctions-3e`, `representation-graphique-3e`, `lecture-graphique-3e`, `puissances-3e`, `racines-carrees-3e`,
 > `pythagore-3e`, `fonctions-lineaires-3e`, `fonctions-affines-3e`, `modelisation-3e`, `statistiques-3e`,
 > `probabilites-3e` — every point they covered is taught by a built lesson. « 81 » below is the count of 2026-11-30.
+> **Update (2026-12-09).** 64 LIVE — 3e 5. Two more 3e chapters retired, asked by the owner (« no need for these ones you
+> can delete them, or similar one if already the new version exist »): `proportionnalite-3e` (its unit « Fonctions
+> linéaires et affines » is rebuilt whole; `effet-d-une-homothetie` is not built yet) and `thales-3e`
+> (`triangles-semblables`, `thales-configuration-papillon` available; `reciproque-de-thales` not built yet). Their rows
+> are archived in the local base; production still owes the archive step (`retire-lesson.mjs` prints it).
 > In the content registry a legacy lesson's FIRST learning point is exported as `primary`, the others as `secondary`
 > (`packages/core/curriculum/exportContentRegistry.mjs`).
 
