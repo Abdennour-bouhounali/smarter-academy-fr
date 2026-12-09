@@ -60,7 +60,7 @@ export function spoken(text) {
 const said = (screen) => line(spoken(screen), screen);
 
 /** The places' short names in the line ids. */
-export const SHORT = { verre: 've', facade: 'fa', monte: 'mo' };
+const SHORT = { verre: 've', facade: 'fa', monte: 'mo' };
 
 /** What the console SHOWS and Zéro does not say: a question's text, its how-to, a goal. */
 const SHOWN = /(Q0?|How|Small|Watch)$|^goal/;

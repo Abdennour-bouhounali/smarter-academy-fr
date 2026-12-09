@@ -16,9 +16,6 @@ export const THIN = '#b9c3d6';
 export const W = 960;
 export const H = 712;
 
-/** A number of the screen inside a formula: 1.2 → « 1{,}2 ». */
-export const tx = (v) => fr(v, 4).replace(',', '{,}').replace('−', '-');
-
 /** The scene's `<text data-tex="…">` written in KaTeX's fonts: call after each paint. */
 export const typeset = (root) =>
   root.querySelectorAll('[data-tex]').forEach((n) => setText(n, n.getAttribute('data-tex')));

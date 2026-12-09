@@ -14,7 +14,7 @@
  */
 import { fr } from '../../kit2d/num';
 import { zeroSvg, person } from '../art';
-import { coefOf, dec, decTex, gabaritOf, gabaritVerdict, hundredthsOf } from '../maths';
+import { coefOf, dec, gabaritOf, gabaritVerdict, hundredthsOf } from '../maths';
 import {
   BLUE,
   GREEN,
@@ -32,8 +32,8 @@ import {
   typeset,
 } from './common';
 
-export const X0 = 60;
-export const PX = 4.5; // px per percent of the photo
+const X0 = 60;
+const PX = 4.5; // px per percent of the photo
 export const MAX = 190;
 const PY = 120; // the photo's row
 const RY = 262; // the ruler
@@ -585,6 +585,3 @@ export default {
     beats([vivre1, dire, vivre2, wall, prevoir, reverse, trap, jade, ecrire]).start();
   },
 };
-
-/** The tex of a multiplier in hundredths, for a label (« 1{,}2 »). */
-export const coefTex = (c100) => decTex(c100, 2);

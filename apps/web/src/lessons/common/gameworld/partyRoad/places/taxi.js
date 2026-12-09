@@ -35,7 +35,7 @@ import {
 /** px per euro on the ruler — and the length of a piece: 1 € of price is 32 px of piece. */
 export const EU = 32;
 export const RAIL_X = 64;
-export const RAIL_Y = 318;
+const RAIL_Y = 318;
 export const RAIL_MAX = 26;
 const PIECE_H = 50;
 const PLATE = { x: 64, y: 30 };

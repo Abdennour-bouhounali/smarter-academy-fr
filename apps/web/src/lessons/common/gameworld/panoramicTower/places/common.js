@@ -5,7 +5,7 @@
  * place owns its own (GAME_WORLD.md §0 A4).
  */
 import { fr, typed } from '../../kit2d/num';
-import { BLUE, H, W, cabinSvg, clipSvg, gridSvg, shaftSvg } from '../tower';
+import { H, W, cabinSvg, clipSvg, gridSvg, shaftSvg } from '../tower';
 
 /** A number as the screen writes it: a true minus sign, a comma. */
 export const num = (v) => fr(v).replace('-', '−');
@@ -43,7 +43,7 @@ export const question = (ctx, html, small = '') =>
  * A NUMBER HE TYPES, the minus sign too (kit2d's field keeps digits only; a level under the ground needs « − »):
  * the same look and hooks as kit2d's field (`k2-field`, `data-k2-input`). → { node, input, value(), focus(), lock(b) }
  */
-export function signedField(ctx, label, unit, id, { before = '' } = {}) {
+function signedField(ctx, label, unit, id, { before = '' } = {}) {
   const node =
     ctx.el(`<label class="k2-field" data-k2-field="${id}"><span class="k2-field__label">${ctx.tex(label)}</span>
     <span class="k2-field__row">${before ? `<span class="k2-field__before">${ctx.tex(before)}</span>` : ''}<input inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="6" data-k2-input="${id}"/>
@@ -273,5 +273,3 @@ export function dragOn(ctx, sh, { start, move, end }) {
   ctx.on(sh.svg, 'pointerup', up);
   ctx.on(sh.svg, 'pointercancel', up);
 }
-
-export { BLUE };

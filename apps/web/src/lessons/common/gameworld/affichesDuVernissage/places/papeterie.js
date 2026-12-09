@@ -14,7 +14,7 @@ import { zeroSvg, person } from '../art';
 import { counterVerdict, dec, hundredthsOf } from '../maths';
 import { BLUE, GREEN, H, INK, RED, THIN, W, askChoice, askNumber, beats, dragOn, question, typeset } from './common';
 
-export const X0 = 190;
+const X0 = 190;
 export const STEP = 62; // one piece = 10 % of the price
 const PX = STEP / 10; // px per percent
 const BAR = 262; // the bar's line

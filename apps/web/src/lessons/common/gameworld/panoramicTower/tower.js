@@ -9,8 +9,7 @@
  */
 export const INK = '#16203d';
 export const BLUE = '#3b6cf6';
-export const TEAL = '#19a3a8';
-export const RED = '#e0405e';
+const TEAL = '#19a3a8';
 export const AMBER = '#f2b84b';
 export const GOLD = '#f6c453';
 export const W = 960;
@@ -128,7 +127,7 @@ export function shaftSvg(F, { label = '' } = {}) {
 const leg = (x) =>
   `<g transform="translate(${x} -32)"><path d="M0 0v24" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><ellipse cx="4" cy="27" rx="10" ry="5.5" fill="${TEAL}" stroke="${INK}" stroke-width="3"/></g>`;
 /** Zéro standing, his feet on (0, 0), about 132 px tall at scale 1; a little tower on his chest. */
-export const zeroBody = () => `<g class="pt-zero">${leg(-9)}${leg(9)}
+const zeroBody = () => `<g class="pt-zero">${leg(-9)}${leg(9)}
     <g transform="translate(-30 -132)">
       <circle cx="30" cy="5" r="5" fill="${AMBER}" stroke="${INK}" stroke-width="2"/><rect x="28" y="9" width="4" height="10" fill="${INK}"/>
       <rect x="6" y="18" width="48" height="34" rx="14" fill="#fff" stroke="${INK}" stroke-width="3.5"/>

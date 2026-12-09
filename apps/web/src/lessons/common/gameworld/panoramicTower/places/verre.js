@@ -17,7 +17,7 @@ import { affineTex, askChoice, askNumber, beats, clearVerdict, dragOn, num, ques
 
 const F = FRAMES.verre;
 /** The column he rebuilds at this abscissa. */
-export const BUILD_X = 4;
+const BUILD_X = 4;
 /** What the lift's plate would say at x for the two numbers he typed. PURE. */
 export const plateAt = (a, b, x) => a * x + b;
 /** The slots of the column at 4 s for h(x) = ax + b: the start, then one per second → [{ kind, y0, y1 }]. PURE. */

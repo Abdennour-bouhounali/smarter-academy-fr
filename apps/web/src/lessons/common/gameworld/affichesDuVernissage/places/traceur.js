@@ -35,10 +35,10 @@ import {
   typeset,
 } from './common';
 
-export const X0 = 50;
-export const PX = 4; // px per percent of the starting photo
+const X0 = 50;
+const PX = 4; // px per percent of the starting photo
 export const MAX = 190;
-export const ROWS = [150, 250, 350];
+const ROWS = [150, 250, 350];
 const RH = 66;
 const RULER = 436;
 export const xOf = (p) => X0 + p * PX;
