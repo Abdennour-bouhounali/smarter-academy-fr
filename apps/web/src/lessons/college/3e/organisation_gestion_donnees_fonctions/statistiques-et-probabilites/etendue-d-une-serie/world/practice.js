@@ -42,7 +42,7 @@ export const LEVEL_NAMES = {
   etendue: ['Course : l’étendue', 'Course : l’étendue et ses bornes'],
   centre: ['Course : la moyenne', 'Course : la médiane'],
   comparer: ['Course : la plus régulière'],
-  [SUMMARY]: ['Course : tout le stand', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : toute la journée', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -50,13 +50,13 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'La fête du collège',
+  root: 'La journée au verger',
   positions: { root: [50, 7], etendue: [16, 32], centre: [50, 54], comparer: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'etendue', 'Mesurer'],
     ['etendue', 'centre', 'Partager'],
     ['centre', 'comparer', 'Comparer'],
-    ['comparer', SUMMARY, 'La remise des médailles'],
+    ['comparer', SUMMARY, 'La remise de la coupe'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */

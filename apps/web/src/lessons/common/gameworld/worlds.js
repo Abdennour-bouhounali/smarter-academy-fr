@@ -22,4 +22,5 @@ export const WORLDS = {
   'food-truck': () => import('./foodTruck/FoodTruck'),
   'rocket-club': () => import('./rocketClub/RocketClub'),
   'snow-week': () => import('./snowWeek/SnowWeek'),
+  'orchard-day': () => import('./orchardDay/OrchardDay'),
 };

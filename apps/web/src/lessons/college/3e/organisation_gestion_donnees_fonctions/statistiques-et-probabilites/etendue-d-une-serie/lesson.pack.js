@@ -7,8 +7,8 @@ export const LESSON_PACK = {
   id: 'etendue-d-une-serie',
   // PAUSED (owner, 2026-11-18): phones are not built for now
   phone: false,
-  // the FLAT world « Le monde réglable » (no three.js), played with this lesson's yard
-  world: { id: 'tunable-world', content: () => import('./world').then((m) => m.lesson) },
+  // the FLAT world « La journée au verger » on kit2d (no three.js), played with this lesson's yard
+  world: { id: 'orchard-day', content: () => import('./world').then((m) => m.lesson) },
   // its world's content carries the kit's « Espace d’entraînement » (world/practice.js): the door is on its home
   training: true,
   // the lesson's knowledge sheets (world/knowledge.js): « Fiche de connaissances », the unit's summary, the exam coach

@@ -58,7 +58,7 @@ export const REVISION = {
           body: [
             { formula: '$5 \\quad 9 \\quad 4 \\quad 11 \\quad 6 \\qquad 11 - 4 = 7$' },
             {
-              p: 'Le plus petit score est $4$, le plus grand est $11$. Un ruban tendu de l’un à l’autre mesure $11 - 4 = 7$ paniers : c’est l’étendue de la série.',
+              p: 'La plus petite pile a $4$ cagettes, la plus haute $11$. Un ruban tendu de l’une à l’autre mesure $11 - 4 = 7$ cagettes : c’est l’étendue de la série.',
             },
           ],
         },
@@ -81,7 +81,7 @@ export const REVISION = {
           body: [
             { formula: '$\\dfrac{5 + 9 + 4 + 11 + 6}{5} = 7 \\qquad 4 \\quad 5 \\quad 6 \\quad 9 \\quad 11$' },
             {
-              p: 'Si l’on partage les $35$ balles également, chaque joueur en a $7$ : c’est la moyenne. Rangés dans l’ordre, les scores ont pour valeur du milieu $6$ : c’est la médiane. Deux joueurs ont moins, deux ont plus.',
+              p: 'Si l’on partage les $35$ cagettes également, chacun en a $7$ : c’est la moyenne. Rangés pour la photo, les cueilleurs ont pour valeur du milieu $6$ : c’est la médiane. Deux ont moins, deux ont plus.',
             },
           ],
         },
@@ -104,7 +104,7 @@ export const REVISION = {
           body: [
             { formula: '$8 - 6 = 2 \\qquad 12 - 2 = 10$' },
             {
-              p: 'Les Rouges ont marqué $6$ ; $7$ ; $8$ ; $7$ ; $7$ et les Bleus $2$ ; $12$ ; $7$ ; $11$ ; $3$. Les deux moyennes valent $7$. L’étendue des Rouges est $2$, celle des Bleus est $10$ : les Rouges sont les plus réguliers.',
+              p: 'Les Pommes ont rempli $6$ ; $7$ ; $8$ ; $7$ ; $7$ cagettes et les Poires $2$ ; $12$ ; $7$ ; $11$ ; $3$. Les deux moyennes valent $7$. L’étendue des Pommes est $2$, celle des Poires est $10$ : les Pommes sont les plus régulières.',
             },
           ],
         },
@@ -119,7 +119,7 @@ export const REVISION = {
           kind: 'example',
           tag: 'L’étendue',
           body: [
-            { p: 'Les scores d’une équipe : $5$ ; $9$ ; $4$ ; $11$ ; $6$.' },
+            { p: 'Les cagettes de cinq cueilleurs : $5$ ; $9$ ; $4$ ; $11$ ; $6$.' },
             { p: 'La plus grande valeur est $11$, la plus petite est $4$.' },
             { p: 'L’étendue est $11 - 4 = 7$.' },
           ],
@@ -177,7 +177,7 @@ export const REVISION = {
           body: [
             { p: 'Les deux équipes ont le même niveau : elles se valent.' },
             {
-              p: 'Dans l’une, les scores vont de $6$ à $8$ ; dans l’autre, de $2$ à $12$. La moyenne ne montre pas cette différence : l’étendue la montre.',
+              p: 'Dans l’une, les piles vont de $6$ à $8$ ; dans l’autre, de $2$ à $12$. La moyenne ne montre pas cette différence : l’étendue la montre.',
             },
             {
               concl: 'Même moyenne, mais des étendues de $2$ et de $10$ : la première équipe est bien plus régulière.',

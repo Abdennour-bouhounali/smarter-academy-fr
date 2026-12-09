@@ -114,6 +114,13 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Une semaine à la neige » on kit2d (no three.js)',
   },
+  'orchard-day': {
+    dir: 'tunable',
+    lessonFn: 'tunableLesson',
+    road: true,
+    story: true,
+    comment: 'the FLAT world « La journée au verger » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

@@ -636,6 +636,49 @@ the snow park's catapult, a night of snow on the chalet's terrace. The opening q
 - Gaps (Planned): no repair card; no atelier of its own in « Mon labo »; « Le chalet » has no gesture of the hand
   (its learning point is a calculation).
 
+### « La journée au verger » (`orchard-day`, 2026-12-09 — NOT played by the owner)
+
+**« La journée au verger »** (`gameworld/orchardDay/`, 2026-12-09, on kit2d and its `place.js`, lesson
+`etendue-d-une-serie`; NOT played by the owner). A day of apple picking at Mme Roux's orchard. Each picker's crates
+form a STACK: a series is a row of stacks on an axis of crates, at 30 px a crate. The day has three places: the morning's
+picking, the sharing at the barn and the photo, and the evening's contest of two teams. The opening question gives two
+teams with the same mean, 7: the Pommes 6 ; 7 ; 8 ; 7 ; 7 and the Poires 2 ; 12 ; 7 ; 11 ; 3. Which is the more regular?
+It is proved at the end as a brevet copy: the means, the ranges 2 and 10, then the Pommes.
+
+| Place | Unknown | Objects | Gesture (real mouse; a click does it too) |
+|---|---|---|---|
+| `cueillette` « La cueillette » (module 1, window `etendue`) | the RANGE | five pickers' stacks 5 ; 9 ; 4 ; 11 ; 6; a ribbon with two clips; the children's table (values, counts) | he hooks the two clips on two stack tops (magnetic). A ribbon that leaves a stack outside rings that stack red and stays HIS. Then he taps the table's cells to mark them and types the range; a range taken on the counts is named as such |
+| `partage` « Le partage » (module 2, window `centre`) | the MEAN and the MEDIAN | the same stacks; a bench of five seats; the pickers holding their sign | he drags the top crate of one stack onto another until every stack is level (7, the mean; he types the sum 35). He drags the pickers onto the bench in order: Lou sits in the middle, the median. With six values, the median lies between two |
+| `concours` « Le concours » (module 3, window `comparer`) | COMPARING two series | the Reinettes 6 ; 9 ; 8 ; 7 ; 10 and the Golden 12 ; 4 ; 8 ; 11 ; 5, with the same mean AND the same median, 8; a trophy | he builds each team's ribbon by tapping its lowest stack, then its highest. He drags the trophy of regularity onto a team; dropped on the wrong team, it glides back |
+
+- Beats (`places/common.js` = kit2d `placeKit` + `chain` + `taps`):
+  - vivre;
+  - dire;
+  - prévoir: a stack hidden under a tarp, its height given by the range; a team's mean before it is levelled; the
+    median once Zéro brings a sixth value. A miss shows HIS line and how many pickers lie on each side, never the right
+    answer, and a new case is dealt;
+  - varier: Hugo's range of counts, his median of an unsorted list, his mean alone;
+  - écrire: the brevet copy, then the window.
+- The fiche's live labs (`labs.js › labOf`):
+  - `range`: a sixth stack;
+  - `centre`: the mean (≈ when inexact) and the median of six;
+  - `compare`: the Reinettes' last stack against the Golden's.
+- Lists of values are plain text with non-breaking spaces (`frPunct`), because a list written in KaTeX broke across
+  lines.
+- The ride, the stage start and the parcel run are kit2d's. The fair's road (« Le monde réglable », kind `scores`)
+  stays at `?monde=reglable`.
+- Files:
+  - in `gameworld/orchardDay/`: `engine.js`; `field.js` (the drawings, plus `sumOf`, `meanOf`, `rangeOf`, `medianOf`,
+    `outside`); `art.js` (the hook's picture); `labs.js`; `places/{common,cueillette,partage,concours}.js`;
+    `orchardDay.css`; `orchardDay.test.js`;
+  - in the lesson: the story `<lesson>/world/story.js`, `world/voice.js`, `world/story.test.js`;
+  - the voice: `apps/web/public/sounds/orchard-day/voice/etendue-d-une-serie/` (66 clips, Chirp 3 HD Puck).
+- Walk: `E2E_BASE=http://localhost:5173 node apps/web/e2e/orchard-day.mjs <outDir>`. `OV_FROM=cueillette`, `partage`,
+  `concours`, `rush` or `teacher` starts there; `OV_NOVOICE=1` skips the checks that need the clips.
+- Gaps (Planned):
+  - no repair card;
+  - « Mon labo » keeps the lesson's atelier `series-atelier`; it is not redrawn as an orchard.
+
 ## 1. What it is
 
 A student who opens a lesson whose pack names a world enters it: a three.js scene played in a full window with a small

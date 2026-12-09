@@ -17,7 +17,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       title: 'Résumer une série',
       subtitle: 'trois nombres pour la décrire',
       context: {
-        text: 'Les scores d’une équipe, les notes d’une classe, des temps de trajet : une série de valeurs se résume par quelques nombres. La moyenne et la médiane disent où se situent les valeurs. L’étendue dit si elles sont resserrées ou dispersées.',
+        text: 'Les cagettes de chaque cueilleur, les notes d’une classe, des temps de trajet : une série de valeurs se résume par quelques nombres. La moyenne et la médiane disent où se situent les valeurs. L’étendue dit si elles sont resserrées ou dispersées.',
       },
       reveals: ['rappel', 'regle-etendue'],
     },
@@ -68,11 +68,11 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'etendue',
-      title: 'Les scores d’une équipe',
-      subtitle: 'cinq joueurs, douze lancers chacun',
+      title: 'Les cagettes de cinq cueilleurs',
+      subtitle: 'Lina, Tom, Inès, Noé et Lou',
       context: {
         formula: '$5 \\quad 9 \\quad 4 \\quad 11 \\quad 6 \\qquad 11 - 4 = 7$',
-        text: 'Le plus petit score est $4$, le plus grand est $11$. Un ruban tendu de l’un à l’autre mesure $11 - 4 = 7$ paniers : c’est l’étendue de la série.',
+        text: 'La plus petite pile a $4$ cagettes, la plus haute $11$. Un ruban tendu de l’une à l’autre mesure $11 - 4 = 7$ cagettes : c’est l’étendue de la série.',
       },
       reveals: [],
     },
@@ -110,11 +110,11 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'centre',
-      title: 'La même équipe, deux résumés',
-      subtitle: 'les scores $5$ ; $9$ ; $4$ ; $11$ ; $6$',
+      title: 'Les mêmes cueilleurs, deux résumés',
+      subtitle: 'les piles $5$ ; $9$ ; $4$ ; $11$ ; $6$',
       context: {
         formula: '$\\dfrac{5 + 9 + 4 + 11 + 6}{5} = 7 \\qquad 4 \\quad 5 \\quad 6 \\quad 9 \\quad 11$',
-        text: 'Si l’on partage les $35$ balles également, chaque joueur en a $7$ : c’est la moyenne. Rangés dans l’ordre, les scores ont pour valeur du milieu $6$ : c’est la médiane. Deux joueurs ont moins, deux ont plus.',
+        text: 'Si l’on partage les $35$ cagettes également, chacun en a $7$ : c’est la moyenne. Rangés pour la photo, les cueilleurs ont pour valeur du milieu $6$ : c’est la médiane. Deux ont moins, deux ont plus.',
         note: 'La moyenne et la médiane ne sont pas toujours égales.',
       },
       reveals: [],
@@ -135,13 +135,13 @@ export const KNOWLEDGE_GRAPH = frAll({
       lane: 'start',
       requires: 'comparer',
       title: 'La moyenne seule',
-      subtitle: 'deux équipes ont la même moyenne, $7$ paniers',
+      subtitle: 'deux équipes ont la même moyenne, $7$ cagettes',
       context: {
         parts: [
           { role: 'wrong', text: 'Les deux équipes ont le même niveau : elles se valent.' },
           {
             role: 'why',
-            text: 'Dans l’une, les scores vont de $6$ à $8$ ; dans l’autre, de $2$ à $12$. La moyenne ne montre pas cette différence : l’étendue la montre.',
+            text: 'Dans l’une, les piles vont de $6$ à $8$ ; dans l’autre, de $2$ à $12$. La moyenne ne montre pas cette différence : l’étendue la montre.',
           },
           {
             role: 'right',
@@ -157,10 +157,10 @@ export const KNOWLEDGE_GRAPH = frAll({
       lane: 'end',
       requires: 'comparer',
       title: 'Deux équipes, la même moyenne',
-      subtitle: 'les Rouges et les Bleus',
+      subtitle: 'les Pommes et les Poires',
       context: {
         formula: '$8 - 6 = 2 \\qquad 12 - 2 = 10$',
-        text: 'Les Rouges ont marqué $6$ ; $7$ ; $8$ ; $7$ ; $7$ et les Bleus $2$ ; $12$ ; $7$ ; $11$ ; $3$. Les deux moyennes valent $7$. L’étendue des Rouges est $2$, celle des Bleus est $10$ : les Rouges sont les plus réguliers.',
+        text: 'Les Pommes ont rempli $6$ ; $7$ ; $8$ ; $7$ ; $7$ cagettes et les Poires $2$ ; $12$ ; $7$ ; $11$ ; $3$. Les deux moyennes valent $7$. L’étendue des Pommes est $2$, celle des Poires est $10$ : les Pommes sont les plus régulières.',
       },
       reveals: [],
     },

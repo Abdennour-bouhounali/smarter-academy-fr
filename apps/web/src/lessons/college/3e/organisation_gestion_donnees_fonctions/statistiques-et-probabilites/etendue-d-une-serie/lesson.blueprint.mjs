@@ -2,9 +2,9 @@
  * THE SPEC of lesson `etendue-d-une-serie` — its rules written ONCE. `npm run lesson:build -- etendue-d-une-serie`
  * compiles it into the knowledge sheets, the revision page, the exercise bank (with `bank.blueprint.mjs`) and the GLUE
  * of the flat lesson (`flat` part → index, routes, pack, config, world/index.js, world/evidence.js,
- * world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js`, `world/places.js` (the
- * road: the basket stand of the school fair — a team's scores are columns of balls), `world/waves.js` (the quick
- * questions). Own numbers; no money context.
+ * world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/story.js` (the
+ * flat world « La journée au verger »: a series is a row of stacks of crates), `world/yard.js`, `world/places.js` (the
+ * former road, kept at ?monde=reglable), `world/waves.js` (the quick questions). Own numbers; no money context.
  * The keys follow the STORY: 🗝 etendue (P1), 🗝 centre (P2: the mean and the median), 🗝 comparer (P3).
  */
 export default {
@@ -12,7 +12,7 @@ export default {
   concept: {
     title: 'Résumer une série',
     subtitle: 'trois nombres pour la décrire',
-    text: 'Les scores d’une équipe, les notes d’une classe, des temps de trajet : une série de valeurs se résume par quelques nombres. La moyenne et la médiane disent où se situent les valeurs. L’étendue dit si elles sont resserrées ou dispersées.',
+    text: 'Les cagettes de chaque cueilleur, les notes d’une classe, des temps de trajet : une série de valeurs se résume par quelques nombres. La moyenne et la médiane disent où se situent les valeurs. L’étendue dit si elles sont resserrées ou dispersées.',
   },
   recall: {
     title: 'La moyenne d’une série',
@@ -56,10 +56,10 @@ export default {
         rightText: 'L’étendue est $9 - 2 = 7$.',
       },
       example: {
-        title: 'Les scores d’une équipe',
-        subtitle: 'cinq joueurs, douze lancers chacun',
+        title: 'Les cagettes de cinq cueilleurs',
+        subtitle: 'Lina, Tom, Inès, Noé et Lou',
         formula: '5 \\quad 9 \\quad 4 \\quad 11 \\quad 6 \\qquad 11 - 4 = 7',
-        text: 'Le plus petit score est $4$, le plus grand est $11$. Un ruban tendu de l’un à l’autre mesure $11 - 4 = 7$ paniers : c’est l’étendue de la série.',
+        text: 'La plus petite pile a $4$ cagettes, la plus haute $11$. Un ruban tendu de l’une à l’autre mesure $11 - 4 = 7$ cagettes : c’est l’étendue de la série.',
       },
       quiz: [
         {
@@ -100,10 +100,10 @@ export default {
         rightText: 'Rangée : $4$ ; $5$ ; $6$ ; $9$ ; $11$. La médiane est $6$.',
       },
       example: {
-        title: 'La même équipe, deux résumés',
-        subtitle: 'les scores $5$ ; $9$ ; $4$ ; $11$ ; $6$',
+        title: 'Les mêmes cueilleurs, deux résumés',
+        subtitle: 'les piles $5$ ; $9$ ; $4$ ; $11$ ; $6$',
         formula: '\\dfrac{5 + 9 + 4 + 11 + 6}{5} = 7 \\qquad 4 \\quad 5 \\quad 6 \\quad 9 \\quad 11',
-        text: 'Si l’on partage les $35$ balles également, chaque joueur en a $7$ : c’est la moyenne. Rangés dans l’ordre, les scores ont pour valeur du milieu $6$ : c’est la médiane. Deux joueurs ont moins, deux ont plus.',
+        text: 'Si l’on partage les $35$ cagettes également, chacun en a $7$ : c’est la moyenne. Rangés pour la photo, les cueilleurs ont pour valeur du milieu $6$ : c’est la médiane. Deux ont moins, deux ont plus.',
         note: 'La moyenne et la médiane ne sont pas toujours égales.',
       },
       quiz: [
@@ -140,16 +140,16 @@ export default {
       },
       mistake: {
         title: 'La moyenne seule',
-        subtitle: 'deux équipes ont la même moyenne, $7$ paniers',
+        subtitle: 'deux équipes ont la même moyenne, $7$ cagettes',
         wrongText: 'Les deux équipes ont le même niveau : elles se valent.',
-        why: 'Dans l’une, les scores vont de $6$ à $8$ ; dans l’autre, de $2$ à $12$. La moyenne ne montre pas cette différence : l’étendue la montre.',
+        why: 'Dans l’une, les piles vont de $6$ à $8$ ; dans l’autre, de $2$ à $12$. La moyenne ne montre pas cette différence : l’étendue la montre.',
         rightText: 'Même moyenne, mais des étendues de $2$ et de $10$ : la première équipe est bien plus régulière.',
       },
       example: {
         title: 'Deux équipes, la même moyenne',
-        subtitle: 'les Rouges et les Bleus',
+        subtitle: 'les Pommes et les Poires',
         formula: '8 - 6 = 2 \\qquad 12 - 2 = 10',
-        text: 'Les Rouges ont marqué $6$ ; $7$ ; $8$ ; $7$ ; $7$ et les Bleus $2$ ; $12$ ; $7$ ; $11$ ; $3$. Les deux moyennes valent $7$. L’étendue des Rouges est $2$, celle des Bleus est $10$ : les Rouges sont les plus réguliers.',
+        text: 'Les Pommes ont rempli $6$ ; $7$ ; $8$ ; $7$ ; $7$ cagettes et les Poires $2$ ; $12$ ; $7$ ; $11$ ; $3$. Les deux moyennes valent $7$. L’étendue des Pommes est $2$, celle des Poires est $10$ : les Pommes sont les plus régulières.',
       },
       quiz: [
         {
@@ -179,7 +179,7 @@ export default {
       {
         tag: 'L’étendue',
         lines: [
-          'Les scores d’une équipe : $5$ ; $9$ ; $4$ ; $11$ ; $6$.',
+          'Les cagettes de cinq cueilleurs : $5$ ; $9$ ; $4$ ; $11$ ; $6$.',
           'La plus grande valeur est $11$, la plus petite est $4$.',
           'L’étendue est $11 - 4 = 7$.',
         ],
@@ -259,11 +259,13 @@ export default {
     next: 'La leçon suivante : « Lire et tracer un histogramme ».',
   },
   flat: {
-    // « Le monde réglable »: ONE story for the chapter, « La fête du collège » (its road: world/places.js — the basket
-    // stand: the range, the mean and the median, a duel of two teams). He WALKS from one stand to the next.
-    world: 'tunable-world',
-    worldName: 'La fête du collège',
-    emoji: '🎪',
+    // « La journée au verger » since 2026-12-09 (kit2d, gameworld/orchardDay/, story world/story.js): a day of apple
+    // picking — the ribbon across the stacks of crates, the crates shared and the photo lined up, the contest of two
+    // teams. The fair's basket stand (the road, world/places.js) stays at `?monde=reglable`.
+    world: 'orchard-day',
+    keep: { reglable: 'tunable-world' },
+    worldName: 'La journée au verger',
+    emoji: '🍎',
     minutes: 50,
     description:
       'Calculer l’étendue d’une série ; calculer sa moyenne et sa médiane et les interpréter ; comparer deux séries à l’aide d’un indicateur de position et de l’étendue.',
@@ -274,28 +276,28 @@ export default {
       },
       etendue: {
         slug: 'le-tir-au-panier',
-        title: 'Le tir au panier',
-        desc: 'Les scores d’une équipe sont des colonnes de balles : un ruban va de la plus petite à la plus grande.',
-        action: 'Je mesure l’étendue',
+        title: 'La cueillette',
+        desc: 'Chaque cueilleur a sa pile de cagettes : un ruban tendu de la plus basse à la plus haute doit les tenir toutes.',
+        action: 'Je tends le ruban',
         minutes: 10,
       },
       centre: {
         slug: 'le-partage-des-balles',
-        title: 'Le partage des balles',
-        desc: 'Mettre toutes les colonnes à la même hauteur, puis ranger les joueurs : la moyenne et la médiane.',
+        title: 'Le partage',
+        desc: 'Mettre toutes les piles à la même hauteur, puis ranger les cueilleurs pour la photo : la moyenne et la médiane.',
         action: 'Je partage, puis je range',
         minutes: 14,
       },
       comparer: {
         slug: 'le-duel-des-equipes',
-        title: 'Le duel des équipes',
-        desc: 'Deux équipes ont la même moyenne : laquelle est la plus régulière ?',
+        title: 'Le concours',
+        desc: 'Deux équipes ont la même moyenne et la même médiane : à laquelle remettre la coupe de la régularité ?',
         action: 'Je compare deux équipes',
         minutes: 10,
       },
       fiche: { desc: 'Les trois indicateurs, un exemple pas à pas, les pièges, les mots.' },
       problem: {
-        desc: 'Deux lignes de bus, comme au brevet : l’étendue, la moyenne, la médiane, puis la comparaison.',
+        desc: 'Les deux équipes du début, comme au brevet : les moyennes, les étendues, puis la comparaison.',
       },
     },
     practice: {
@@ -325,10 +327,10 @@ export default {
           [1.15, ['etendue', { key: 'etendue' }], ['moyenne', { key: 'centre' }], ['regulier', { key: 'comparer' }]],
           [1.3, ['borne', { key: 'etendue' }], ['mediane', { key: 'centre' }], ['regulier', { key: 'comparer' }]],
         ],
-        names: ['Course : tout le stand', 'Course : au rythme du brevet'],
+        names: ['Course : toute la journée', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'La remise des médailles',
+        edge: 'La remise de la coupe',
       },
       notes: {
         etendue: 'L’étendue : la plus grande valeur moins la plus petite.',

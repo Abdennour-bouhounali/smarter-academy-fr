@@ -1,0 +1,300 @@
+/* « La journée au verger » — the world's own look over kit2d.css (classes `ov-…` of its drawings, `k2-…` of the kit). */
+.k2-root[data-world='orchard-day'] {
+  --k2-handle: #3b6cf6;
+}
+
+/* ── the crate axis and the number line ── */
+.ov-axis__line {
+  stroke: #16203d;
+  stroke-width: 2;
+  fill: none;
+}
+.ov-tick {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #16203d;
+}
+.ov-axis__name {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #3b6cf6;
+}
+
+/* ── the crates and the stacks ── */
+.ov-crate rect {
+  fill: #f2d9a8;
+  stroke: #9a6a2c;
+  stroke-width: 2;
+}
+.ov-crate path {
+  stroke: #c79a5c;
+  stroke-width: 2;
+}
+.ov-apple {
+  fill: #e0405e;
+  stroke: #16203d;
+  stroke-width: 1.2;
+}
+.ov-stack__hit {
+  fill: transparent;
+}
+.ov-stack[data-ov-stack] {
+  cursor: pointer;
+}
+.ov-stack.is-out .ov-crate.is-top rect,
+.ov-stack.is-out .ov-crate rect {
+  stroke: #e0405e;
+  stroke-width: 3;
+}
+.ov-stack.is-pick .ov-crate.is-top rect {
+  fill: #dfe8ff;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+}
+.ov-value {
+  font-size: 19px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ov-carry {
+  cursor: grab;
+}
+.ov-carry .ov-crate rect {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ov-outline {
+  fill: none;
+  stroke: #8d9abb;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.ov-plank rect {
+  fill: #fff8e6;
+  stroke: #c9b79e;
+  stroke-width: 2;
+}
+.ov-plank text {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+
+/* ── the ribbon and its clips ── */
+.ov-ribbon__band {
+  fill: rgba(242, 184, 75, 0.28);
+}
+.ov-ribbon__edge {
+  stroke: #d9a520;
+  stroke-width: 3;
+  fill: none;
+}
+.ov-ribbon__len {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #b07a12;
+}
+.ov-ribbon.is-ok .ov-ribbon__band {
+  fill: rgba(31, 157, 107, 0.2);
+}
+.ov-ribbon.is-ok .ov-ribbon__edge {
+  stroke: #1f9d6b;
+}
+.ov-ribbon.is-ok .ov-ribbon__len {
+  fill: #1f9d6b;
+}
+.ov-ribbon.is-his .ov-ribbon__band {
+  fill: rgba(224, 64, 94, 0.14);
+}
+.ov-ribbon.is-his .ov-ribbon__edge {
+  stroke: #e0405e;
+}
+.ov-ribbon.is-his .ov-ribbon__len {
+  fill: #e0405e;
+}
+.ov-clip {
+  cursor: grab;
+}
+.ov-clip rect {
+  fill: #f2b84b;
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.ov-clip path {
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.ov-tarp path {
+  fill: #dfe6f5;
+  stroke: #8d9abb;
+  stroke-width: 2.5;
+}
+.ov-tarp text {
+  font-size: 40px;
+  font-weight: 900;
+  fill: #8d9abb;
+}
+
+/* ── the level lines ── */
+.ov-level path {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+}
+.ov-level text {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+.ov-level.is-his path {
+  stroke: #e0405e;
+}
+.ov-level.is-his text {
+  fill: #e0405e;
+}
+
+/* ── the table ── */
+.ov-table__board {
+  fill: #fffdf4;
+  stroke: #c9b79e;
+  stroke-width: 3;
+}
+.ov-table__head {
+  fill: #eef3ff;
+  stroke: #9fb3e6;
+  stroke-width: 2;
+}
+.ov-table__name {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ov-cell {
+  cursor: pointer;
+}
+.ov-cell rect {
+  fill: #fff;
+  stroke: #9fb3e6;
+  stroke-width: 2;
+}
+.ov-cell text {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ov-cell:hover rect {
+  fill: #f4f7ff;
+}
+.ov-cell.is-mark rect {
+  fill: #fff3d0;
+  stroke: #f2b84b;
+  stroke-width: 4;
+}
+
+/* ── the people, the bench, the cut ── */
+.ov-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.ov-sign {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ov-picker {
+  cursor: grab;
+}
+.ov-picker.is-middle .ov-sign {
+  fill: #1f9d6b;
+}
+.ov-bench rect {
+  fill: #e8d3b4;
+  stroke: #9a6a2c;
+  stroke-width: 2;
+}
+.ov-seat {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #9a6a2c;
+}
+.ov-bench__dir {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.ov-cut path {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+.ov-cut text {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+.ov-cut.is-his path {
+  stroke: #e0405e;
+}
+.ov-cut.is-his text {
+  fill: #e0405e;
+}
+.ov-cut.is-ok path {
+  stroke: #1f9d6b;
+}
+.ov-cut.is-ok text {
+  fill: #1f9d6b;
+}
+
+/* ── the trophy ── */
+.ov-trophy path,
+.ov-trophy rect {
+  fill: #f2b84b;
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.ov-trophy[data-ov-piece] {
+  cursor: grab;
+}
+
+/* ── the plates over the scene ── */
+.ov-plate--sign {
+  padding: 6px 12px;
+  border: 2.5px solid #d9a520;
+  border-radius: 12px;
+  background: #fff8e6;
+  box-shadow: 0 6px 16px rgba(22, 32, 61, 0.12);
+  font-size: 19px;
+}
+.ov-plate--sheet {
+  padding: 6px 14px;
+  border: 2px solid #cdd6ea;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 19px;
+}
+
+/* ── the fiche's lab ── */
+.ov-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 800;
+}
+.ov-lab input {
+  width: 4em;
+  margin-left: 8px;
+  padding: 4px 8px;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.ov-lab small {
+  color: #4a5578;
+  font-size: 13px;
+}
+.ov-lab__out p {
+  margin: 4px 0;
+  font-size: 17px;
+}
