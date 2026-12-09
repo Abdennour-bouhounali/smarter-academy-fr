@@ -459,7 +459,8 @@ await w.run(async () => {
     if (!FROM)
       w.check(await page.locator('[data-k2-end-pair]').count(), 'the end: the opening answer beside the proved one');
     await w.shot(page, '62-end');
-    const keys = await page.locator('[data-k2-end-key]').count();
+    // the three windows are open only when the run went through the three places (not from `ticket` or `rush`)
+    const keys = !FROM || FROM === 'comptoir' ? await page.locator('[data-k2-end-key]').count() : 0;
     for (let k = 0; k < keys; k += 1) {
       await page.locator('[data-k2-end-key]').nth(k).click();
       await page.waitForSelector('[data-ft-lab-x]', { timeout: 15000 });
@@ -469,7 +470,7 @@ await w.run(async () => {
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);
     }
-    w.check(keys === 3, `the end: the three windows open with their live lab (${keys})`);
+    if (!FROM || FROM === 'comptoir') w.check(keys === 3, `the end: the three windows open with their live lab (${keys})`);
   }
 
   if (FROM !== 'teacher' && !NOVOICE) {

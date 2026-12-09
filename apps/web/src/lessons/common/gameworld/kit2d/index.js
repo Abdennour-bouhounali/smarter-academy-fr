@@ -33,6 +33,8 @@
  *                lab?: (box, kit) => void } — the live lab is a function the LESSON gives (A7, A16)
  *   map.js       openMap(modal, o): « 🗺️ Le plan » — teacher: every stop; student: the stops reached; all once
  *                finished; the save unchanged; stopStates / spotsFor PURE (A16)
+ *   place.js     placeKit({ prefix, w, h }): a place's scene + layers, THE CARRY (magnetic, copies), askNumber /
+ *                askChoice / askEstimate / showGesture — the hand and the console of every new world (2026-12-09)
  *   snap.js      magnets for every drag (owner, 2026-12-08: « no fine motor skill is ever the obstacle »): snapRotate
  *                (a clamped turn that locks within its tolerance), dropSnap (the nearest slot in reach: fits / springs
  *                back / missed), glide (an ease-out into place)
@@ -72,6 +74,7 @@ export * as tracks from './tracks';
 export * as city from './city2d';
 export * from './map';
 export * from './num';
+export * from './place';
 export * from './testRun';
 export * from './voice';
 export * from './world2d';
