@@ -44,7 +44,7 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le monde réglable',
+  root: 'Le food-truck de Léa',
   positions: { root: [50, 7], image: [16, 32], notation: [50, 54], mots: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'image', 'Calculer'],

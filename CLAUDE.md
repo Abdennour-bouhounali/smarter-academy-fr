@@ -216,7 +216,7 @@ The three world lessons of the 3e unit « La notion de fonction » — `notion-d
 - `notion-de-fonction` was rebuilt on 2026-12-06 on the rule **one unknown per place** (the owner's remark after his
   play: « all the manipulations are the same just subject is different »; a council's verdict he has NOT confirmed):
   Léa's take-away — the OUTPUT (kind `flow`), the bowling — the hidden MACHINE (`mystery`), the kiosk — the WRITING
-  (`notate`), the car park — the INPUT (`park`). GAME_WORLD.md « Lesson A ». NOT played by him since.
+  (`notate`), the car park — the INPUT (`park`). GAME_WORLD.md « Lesson A ». NOT played by him since. Since 2026-12-09 it OPENS in its own flat world `food-truck` « Le food-truck de Léa » on kit2d (GAME_WORLD.md « Le food-truck de Léa », walk `apps/web/e2e/food-truck.mjs`); this road stays at `?monde=reglable`.
 - `lire-une-fonction` was rebuilt the same day on the same rule: « À vélo » — the IMAGE (kind `ride`), « Les poteaux »
   — the POINT a column is (`stakes`), « Le sentier » — the ANTECEDENTS (`level`), « Le thermographe » — the MEANING of
   a reading (`units`). GAME_WORLD.md « Lesson B ». NOT played by him.

@@ -93,6 +93,13 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Les affiches du vernissage » on kit2d (no three.js)',
   },
+  'food-truck': {
+    dir: 'tunable',
+    lessonFn: 'tunableLesson',
+    road: true,
+    story: true,
+    comment: 'the FLAT world « Le food-truck de Léa » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

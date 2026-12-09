@@ -542,6 +542,35 @@ as a brevet copy (20 × 1,2 × 0,8 = 19,20 €).
   the local ear (they read as transcription differences — « cm », « bond », « Noor » — and were NOT listened to by a
   person).
 
+### « Le food-truck de Léa » (`food-truck`, 2026-12-09 — NOT played by the owner)
+
+**« Le food-truck de Léa »** (`gameworld/foodTruck/`, 2026-12-09, on kit2d, lesson `notion-de-fonction`; NOT played
+by the owner). A Friday evening on the square: Zéro, in Léa's apron, works INSIDE her wraps truck, standing behind the
+counter at his size, in THREE places. The opening question — the football team orders 9 wraps (4 € each, 3 € of
+delivery once), their kitty holds 40 €: enough? — is proved at the end as a brevet copy (g(9) = 39 €).
+
+| Place | Unknown | Objects | Gesture (real mouse; a click does it too) |
+|---|---|---|---|
+| `comptoir` « Le comptoir » (module 1, window `image`) | a function gives ONE image; a programme of calculation is a function | the price board (« × 4 », « + 3 », « + 4 », « × 3 » tiles), the till (slot, two posts, the price screen), the customer's ticket | COPIES of the board's tiles dragged onto the till's posts (the board keeps them), then the ticket into the slot; the till runs HIS programme and the price stays |
+| `ecran` « L’écran des commandes » (module 2, window `notation`) | the notation g(x), and g : x ↦ … | the order screen « g( ) = » with two holes, receipts as chips, a bin | a receipt's two numbers dragged into the holes (a swapped pair is told by HIS writing, then binned) |
+| `ticket` « Le ticket perdu » (module 3, window `mots`) | « image » and « antécédent »; a number may have several antecedents | a lost 23 € ticket, customers on a bench holding their wraps count, the word tags, Noé's square machine k(x) = x² and four cards | the ticket carried to a customer (the till prices HIM); the two word tags laid on the equality; cards fed to the machine until all those giving 9 are found (−3 and 3) |
+
+- Each place runs its beats (`places/common.js › beats`): vivre, dire, prévoir (an estimate, then the price TYPED; a
+  wrong price stays on screen and a new customer is dealt), varier (crêpes 2x + 5, Clara's (6 + 3) × 4, the ice-cream
+  cart's two prices: not a function), écrire (the brevet copy opens by itself, then the window).
+- Léa, Clara and Zéro stand BEHIND the counter's ledge (feet hidden), their name above the head.
+- The fiche's live labs (`labs.js › labOf`): `till`, `note`, `words` (an x typed → g's lines).
+- The ride, the stage start and the parcel run are kit2d's. The former road (« Le monde réglable ») stays at
+  `?monde=reglable`, the gallery at `?monde=galerie`.
+- Files: `engine.js`, `truck.js` (the drawings), `art.js` (the hook's picture), `labs.js`,
+  `places/{common,comptoir,ecran,ticket}.js`, `foodTruck.css`, `foodTruck.test.js`; the story
+  `<lesson>/world/story.js`, `world/voice.js`, `world/story.test.js`; the voice
+  `apps/web/public/sounds/food-truck/voice/notion-de-fonction/` (76 clips, Chirp 3 HD Puck).
+- Walk: `E2E_BASE=http://localhost:5173 node apps/web/e2e/food-truck.mjs <outDir>`
+  (`FT_FROM=comptoir|ecran|ticket|rush|teacher` starts there; `FT_NOVOICE=1` skips the checks that need the clips).
+- Gaps (Planned): no repair card; no atelier of its own in « Mon labo »; 2 clips flagged by the local ear (« g » heard
+  « j'ai », « wraps » heard « traps »), not listened to by a person.
+
 ## 1. What it is
 
 A student who opens a lesson whose pack names a world enters it: a three.js scene played in a full window with a small

@@ -19,4 +19,5 @@ export const WORLDS = {
   'party-road': () => import('./partyRoad/PartyRoad'),
   'panoramic-tower': () => import('./panoramicTower/PanoramicTower'),
   'affiches-du-vernissage': () => import('./affichesDuVernissage/AffichesDuVernissage'),
+  'food-truck': () => import('./foodTruck/FoodTruck'),
 };

@@ -1,0 +1,224 @@
+/* « Le food-truck de Léa » — this world's material over kit2d's classes (kit2d.css is loaded first): a food-truck on a
+   town square at evening. PALE decor, shapes in the brand blue, dark ink for text only; the console is a LIGHT card
+   (never navy); no text under 12 px; nothing scrolls at 1366 × 768. */
+.k2-root[data-world='food-truck'] {
+  --k2-handle: #3b6cf6;
+  background: #f4f6fb;
+}
+.k2-root[data-world='food-truck'] .k2-dock {
+  border-color: #e4d6bc;
+  background: linear-gradient(#fffdf6, #fbf6ea);
+}
+.k2-root[data-world='food-truck'] .k2-field.is-no input {
+  border-color: #e0405e;
+  background: #fff0f3;
+}
+.k2-root[data-world='food-truck'] .k2-field.is-ok input {
+  border-color: #1e9e6a;
+  background: #ecfbf3;
+}
+
+/* ── the scene's words ── */
+.ft-name,
+.ft-small {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.ft-sign {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  fill: #b0693c;
+}
+.ft-board__head {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ft-board__line {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ft-screen {
+  font:
+    900 22px/1 ui-monospace,
+    monospace;
+  fill: #8a5a00;
+}
+.ft-trail {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #3b6cf6;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.ft-token {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #fff;
+}
+.ft-hole {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ft-hole.is-no {
+  fill: #e0405e;
+}
+.ft-card {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── the pieces he carries ── */
+[data-ft-piece] {
+  cursor: grab;
+}
+[data-ft-piece].is-lifted {
+  opacity: 0.25;
+}
+.ft-drag {
+  pointer-events: none;
+}
+.ft-drag > g {
+  filter: drop-shadow(0 8px 10px rgba(22, 32, 61, 0.25));
+}
+.ft-tile__text,
+.ft-chip__text {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ft-tile.is-set rect {
+  fill: #eef3ff;
+}
+.ft-chip.is-ok rect {
+  stroke: #2f9e6a;
+  fill: #ecfbf3;
+}
+.ft-chip.is-tried rect {
+  stroke: #b7bfd0;
+  fill: #f3f5f9;
+}
+.ft-ticket__text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ft-ticket__text.is-head {
+  font-size: 13px;
+  fill: #8a7b58;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ft-tag__text {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #8a5a00;
+}
+.ft-tag.is-set path {
+  fill: #ecfbf3;
+  stroke: #2f9e6a;
+}
+.ft-zero .ft-eye {
+  animation: ft-blink 4.2s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes ft-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.15);
+  }
+}
+
+/* ── the KaTeX labels over the scene ── */
+.ft-plates {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ft-plate {
+  position: absolute;
+  translate: -50% -50%;
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 800;
+  color: #16203d;
+}
+.ft-plate--screen {
+  font-size: 30px;
+}
+.ft-plate--sign {
+  padding: 6px 12px;
+  border: 2.5px solid #d9a520;
+  border-radius: 12px;
+  background: #fff8e6;
+  box-shadow: 0 6px 16px rgba(22, 32, 61, 0.12);
+  font-size: 19px;
+}
+.ft-plate--sign.is-no {
+  border-color: #e0405e;
+  background: #fff0f3;
+}
+.ft-bubble {
+  width: max-content;
+  max-width: 300px;
+  padding: 8px 12px;
+  border: 2px solid #cfd8e8;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(22, 32, 61, 0.12);
+  white-space: normal;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+/* ── the console ── */
+.ft-q p {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.ft-q small {
+  display: block;
+  font-size: 14px;
+  color: #4a5578;
+}
+
+/* ── the fiche's lab ── */
+.ft-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 800;
+}
+.ft-lab input {
+  width: 64px;
+  margin-left: 8px;
+  padding: 4px 8px;
+  border: 2px solid #cfd8e8;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 900;
+}
+.ft-lab input:focus {
+  outline: 3px solid #3b6cf6;
+}
+.ft-lab small {
+  color: #4a5578;
+  font-size: 13px;
+}
+.ft-lab__out p {
+  margin: 4px 0;
+  font-size: 18px;
+}

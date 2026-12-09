@@ -17,8 +17,7 @@ const FLAT_WORLDS = new Set([
   'science-stand',
   'party-road',
   'panoramic-tower',
-  'affiches-du-vernissage',
-]);
+  'affiches-du-vernissage', 'food-truck']);
 
 export const isFlatWorld = (worldId) => FLAT_WORLDS.has(worldId);
 

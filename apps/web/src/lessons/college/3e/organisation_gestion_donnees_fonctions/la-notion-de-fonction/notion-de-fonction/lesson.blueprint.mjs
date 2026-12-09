@@ -243,10 +243,11 @@ export default {
     next: 'La leçon suivante : lire une fonction dans un tableau ou sur une courbe.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-03 (its road: world/places.js); the gallery stays playable at `?monde=galerie`
-    world: 'tunable-world',
-    keep: { galerie: 'number-gallery' },
-    worldName: 'Le monde réglable',
+    // « Le food-truck de Léa » on kit2d since 2026-12-09 (its story: world/story.js — the counter, the order screen, the
+    // lost ticket); « Le monde réglable » stays at `?monde=reglable` (world/places.js), the gallery at `?monde=galerie`.
+    world: 'food-truck',
+    keep: { reglable: 'tunable-world', galerie: 'number-gallery' },
+    worldName: 'Le food-truck de Léa',
     emoji: '🛒',
     minutes: 55,
     description:
@@ -259,24 +260,24 @@ export default {
       warm: { desc: 'Quatre questions éclair : les priorités, une expression, un programme de calcul.' },
       image: {
         slug: 'la-borne',
-        title: 'La borne de commande',
-        desc: 'Des menus entrent, un ticket sort : quel prix va s’afficher ?',
-        action: 'Je passe commande',
+        title: 'Le comptoir',
+        desc: 'La caisse a perdu son programme : le refaire avec le tableau, servir les clients, annoncer les prix.',
+        action: 'Je calcule une image',
       },
       notation: {
         slug: 'l-ecran',
-        title: 'L’écran de la borne',
-        desc: 'Ce qui entre, ce qui sort : l’écrire avec la notation des fonctions.',
-        action: 'J’écris sur l’écran',
+        title: 'L’écran des commandes',
+        desc: 'Les deux nombres d’un ticket posés dans $g(\\ldots) = \\ldots$ et $g : \\ldots \\longmapsto \\ldots$.',
+        action: 'J’écris $g(x)$',
       },
       mots: {
         slug: 'le-prix-connu',
-        title: 'Le prix connu',
-        desc: 'Le prix est connu : combien de menus ? Puis les mots image et antécédent.',
-        action: 'Je retrouve la commande',
+        title: 'Le ticket perdu',
+        desc: 'Un ticket perdu rendu à son client, puis les mots image et antécédent posés sur l’égalité.',
+        action: 'Je retrouve un antécédent',
       },
       fiche: { desc: 'Les trois méthodes, les pièges, les mots.' },
-      problem: { desc: 'Une sortie à la patinoire, comme au brevet : trois questions qui s’enchaînent.' },
+      problem: { desc: 'La commande de l’équipe de foot, comme au brevet : une image, un mot, une décision.' },
     },
     practice: {
       nodes: [
