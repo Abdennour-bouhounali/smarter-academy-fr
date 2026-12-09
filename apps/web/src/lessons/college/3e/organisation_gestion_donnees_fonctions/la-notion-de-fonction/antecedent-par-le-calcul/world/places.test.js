@@ -286,9 +286,9 @@ describe('the road of « antecedent-par-le-calcul » in « Le monde réglable »
     expect(holds(ev, [17.84])).toBe(false);
   });
 
-  it('the lesson object carries its road and keeps the gallery at « ?monde=galerie »', () => {
+  it('the lesson object carries its road, kept at « ?monde=reglable », and the gallery at « ?monde=galerie »', () => {
     expect(lesson.road).toBe(ROAD);
-    expect(lesson.keep).toEqual({ galerie: 'number-gallery' });
+    expect(lesson.keep).toEqual({ reglable: 'tunable-world', galerie: 'number-gallery' });
   });
 
   it('French typography everywhere, and never the word « faux »', () => {

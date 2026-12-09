@@ -1,0 +1,274 @@
+/* « Une semaine à la neige » — the world's own look over kit2d.css (classes `sw-…` of its drawings, `k2-…` of the kit). */
+.k2-root[data-world='snow-week'] {
+  --k2-handle: #3b6cf6;
+}
+
+/* ── the grids (kit2d's graph with the prefix `sw`), their frame veiled over the decor ── */
+.sw-gridbox > rect:first-of-type {
+  fill: rgba(255, 255, 255, 0.72);
+}
+.sw-grid {
+  stroke: #dbe3f5;
+  stroke-width: 1;
+}
+.sw-axis {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.sw-tick,
+.sw-axis-label {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #16203d;
+}
+.sw-axis-label {
+  font-weight: 800;
+  fill: #3b6cf6;
+}
+
+/* ── the people and the labels ── */
+.sw-name,
+.sw-label,
+.sw-pos {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.sw-pos {
+  fill: #3b6cf6;
+  font-size: 15px;
+}
+.sw-shopname {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  fill: #8d9abb;
+}
+
+/* ── the till ── */
+.sw-box rect {
+  fill: #f7f9ff;
+  stroke: #9fb3e6;
+  stroke-width: 2.5;
+}
+.sw-box__text {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.sw-box.is-step rect,
+.sw-box.is-tile rect {
+  fill: #eef3ff;
+  stroke: #3b6cf6;
+}
+.sw-box.is-lit rect {
+  fill: #fff3d0;
+  stroke: #f2b84b;
+  stroke-width: 4;
+}
+.sw-box.is-ok rect {
+  fill: #e6f6ee;
+  stroke: #1f9d6b;
+  stroke-width: 4;
+}
+.sw-box.is-no rect {
+  fill: #fff0f3;
+  stroke: #e0405e;
+  stroke-width: 4;
+}
+.sw-slot rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+.sw-slot text {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #9fb3e6;
+}
+.sw-arrow {
+  stroke: #9fb3e6;
+  stroke-width: 4;
+  fill: none;
+}
+.sw-arrowhead {
+  fill: #9fb3e6;
+}
+.sw-arrow.is-back {
+  stroke: #f2b84b;
+}
+.sw-arrowhead.is-back {
+  fill: #f2b84b;
+}
+.sw-mid {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #b07a12;
+}
+.sw-tile {
+  cursor: grab;
+}
+.sw-tile rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  filter: drop-shadow(0 4px 6px rgba(22, 32, 61, 0.15));
+}
+.sw-tile:hover rect {
+  fill: #eef3ff;
+}
+.sw-tile__text {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.sw-ticket__head {
+  font-size: 13px;
+  font-weight: 900;
+  fill: #8a6a2c;
+}
+.sw-ticket__sum {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── the snow park ── */
+.sw-arc {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+.sw-ball {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.sw-bucket path:first-child {
+  fill: #cfe0ff;
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.sw-bucket.is-found path:first-child {
+  fill: #c7efd9;
+  stroke: #1f9d6b;
+}
+.sw-noe[data-sw-piece] {
+  cursor: grab;
+}
+.sw-gauge__box {
+  fill: #fff;
+  stroke: #cdd6ea;
+  stroke-width: 2;
+}
+.sw-gauge__bar {
+  fill: #3b6cf6;
+}
+.sw-gauge__name {
+  font-size: 17px;
+  font-weight: 900;
+  font-style: italic;
+  fill: #3b6cf6;
+}
+.sw-gauge__val {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.sw-gauge.is-zero .sw-gauge__box {
+  fill: #e6f6ee;
+  stroke: #1f9d6b;
+  stroke-width: 4;
+}
+
+/* ── the night ── */
+.sw-snowpile {
+  fill: #fff;
+  stroke: #9fb3e6;
+  stroke-width: 2;
+}
+.sw-clock {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.sw-trace {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.sw-read__path {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+}
+.sw-read__dot {
+  fill: #e0405e;
+}
+.sw-dot circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+}
+.sw-dot.is-ok circle {
+  fill: #3b6cf6;
+}
+.sw-dot.is-calc circle {
+  fill: #f2b84b;
+  stroke: #16203d;
+}
+.sw-dot.is-his circle {
+  fill: #fff0f3;
+  stroke: #e0405e;
+}
+
+/* ── the plates over the scene ── */
+.sw-plate--sign {
+  padding: 6px 12px;
+  border: 2.5px solid #d9a520;
+  border-radius: 12px;
+  background: #fff8e6;
+  box-shadow: 0 6px 16px rgba(22, 32, 61, 0.12);
+  font-size: 19px;
+}
+.sw-plate--sign.is-no {
+  border-color: #e0405e;
+  background: #fff0f3;
+}
+.sw-plate--sheet {
+  padding: 6px 14px;
+  border: 2px solid #cdd6ea;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 19px;
+}
+
+/* ── the fiche's lab ── */
+.sw-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 800;
+}
+.sw-lab input {
+  width: 4em;
+  margin-left: 8px;
+  padding: 4px 8px;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.sw-lab small {
+  color: #4a5578;
+  font-size: 13px;
+}
+.sw-lab__out p {
+  margin: 4px 0;
+  font-size: 17px;
+}

@@ -604,6 +604,38 @@ wants a photo: how many times will the rocket pass her? — is proved at the end
 - Gaps (Planned): no repair card; no atelier of its own in « Mon labo »; 1 clip flagged by the local ear (« g » heard
   « j'ai »), not listened to by a person.
 
+### « Une semaine à la neige » (`snow-week`, 2026-12-09 — NOT played by the owner)
+
+**« Une semaine à la neige »** (`gameworld/snowWeek/`, 2026-12-09, on kit2d and its `place.js`, lesson
+`antecedent-par-le-calcul`; NOT played by the owner). A week of winter holidays at a ski resort: the rental shop's till,
+the snow park's catapult, a night of snow on the chalet's terrace. The opening question — mum paid 39 € for the skis,
+7 € a day plus 4 € of insurance once: how many days? — is proved at the end as a brevet copy (7x + 4 = 39, 5 days).
+
+| Place | Unknown | Objects | Gesture (real mouse; a click does it too) |
+|---|---|---|---|
+| `location` « La location » (module 1, window `remonter`) | the ANTECEDENT by an equation | Camille's till f(x) = 7x + 4 drawn as a track (days → × 7 → + 4 → €) and, under it, its RETURN track with two empty slots, each under the step it undoes; a tray of tiles − 4, ÷ 7, + 4, × 7; a receipt of 46 € | COPIES of tiles laid in the slots (magnetic), then « Remonter le ticket »: HIS days are priced by the till (« ≈ 2,57 days cost 22 € »), the right order brings 6 back; then the equation TYPED line by line |
+| `catapulte` « La catapulte » (module 2, window `produit`) | the ANTECEDENTS OF 0 by a product | the catapult's throw h(x) = 0,5x(6 − x) on a grid of 9 m × 5 m at 70 px a metre (the snow is the distance axis), Noé with a bucket, two GAUGES showing the factors x and 6 − x at his feet | Noé dragged along the snow (magnetic every half metre) to every place where the ball is at 0 m — one gauge reads 0 there; a place under the ball is told by ITS height; « Tous trouvés » with one place is told |
+| `chalet` « Le chalet » (module 3, window `verifier`) | a READING CHECKED by a calculation | the snow d(x) = 0,5x + 3 cm on a grid of 12 h × 9 cm at 40 px a unit, a graduated stake beside the height axis on its scale, Tom's, Lina's and Hugo's readings | none of the hand: each reading is given back to the formula, TYPED (d(8) = 7 exact; d(6,5) = 6,25, so 6,2 is only approximate and 0,5x + 3 = 6,2 is solved for 6,4 h) |
+
+- Beats (`places/common.js` = kit2d `placeKit` + `run` + `chain`): vivre, dire, prévoir (a receipt's days; where to put
+  the bucket for a catapult set otherwise; the hour of a height — a miss shows HIS case only: the throw drawn up to his
+  bucket, the night up to his hour — and a new case is dealt), varier (a receipt of 30 € with no whole number of days,
+  the hill's throw where −2 cancels the product though the throw never passes there; Hugo's 46 ÷ 7, his forgotten factor
+  x, his reading not checked), écrire (the brevet copy, then the window).
+- kit2d's number field and the copy's holes accept a leading minus since this world (the copy asks for −3).
+- The fiche's live labs (`labs.js › labOf`): `rent` (a receipt sent back), `zero` (the two factors and their product),
+  `check` (a time read, given back to d).
+- The ride, the stage start and the parcel run are kit2d's. The former road (« Le monde réglable ») stays at
+  `?monde=reglable`, the gallery at `?monde=galerie`.
+- Files: `engine.js`, `field.js` (the drawings and `priceOf`, `runBack`, `ballAt`, `snowAt`), `art.js` (the hook's
+  picture), `labs.js`, `places/{common,location,catapulte,chalet}.js`, `snowWeek.css`, `snowWeek.test.js`; the story
+  `<lesson>/world/story.js`, `world/voice.js`, `world/story.test.js`; the voice
+  `apps/web/public/sounds/snow-week/voice/antecedent-par-le-calcul/` (68 clips, Chirp 3 HD Puck).
+- Walk: `E2E_BASE=http://localhost:5173 node apps/web/e2e/snow-week.mjs <outDir>`
+  (`SW_FROM=location|catapulte|chalet|rush|teacher` starts there; `SW_NOVOICE=1` skips the checks that need the clips).
+- Gaps (Planned): no repair card; no atelier of its own in « Mon labo »; « Le chalet » has no gesture of the hand
+  (its learning point is a calculation).
+
 ## 1. What it is
 
 A student who opens a lesson whose pack names a world enters it: a three.js scene played in a full window with a small

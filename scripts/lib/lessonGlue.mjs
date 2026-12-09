@@ -107,6 +107,13 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le club fusée » on kit2d (no three.js)',
   },
+  'snow-week': {
+    dir: 'tunable',
+    lessonFn: 'tunableLesson',
+    road: true,
+    story: true,
+    comment: 'the FLAT world « Une semaine à la neige » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

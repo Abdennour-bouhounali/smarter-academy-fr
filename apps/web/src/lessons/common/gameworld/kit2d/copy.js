@@ -98,7 +98,10 @@ export function createCopy(d) {
           `<input class="${P}-hole" inputmode="decimal" autocomplete="off" maxlength="7" data-${P}-hole/>`,
         );
         on(input, 'input', () => {
-          input.value = input.value.replace(/[^\d,.]/g, '');
+          input.value = input.value
+            .replace(/[−–]/g, '-')
+            .replace(/[^\d,.-]/g, '')
+            .replace(/(?!^)-/g, '');
           input.classList.remove('is-no', 'is-ok');
         });
         holes.push({

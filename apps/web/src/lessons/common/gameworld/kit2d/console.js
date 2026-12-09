@@ -36,7 +36,11 @@ export function createConsole({ el, tex, on, later, typed, local, prefix = 'k2' 
       <span class="${P}-field__unit">${tex(unit)}</span></span><span class="${P}-field__hint">⌨ tape le nombre</span></label>`);
     const input = node.querySelector('input');
     on(input, 'input', () => {
-      input.value = input.value.replace(/[^\d,.\s]/g, '');
+      // digits, a comma, and a minus sign only in front (−3 is typed « -3 »)
+      input.value = input.value
+        .replace(/[−–]/g, '-')
+        .replace(/[^\d,.\s-]/g, '')
+        .replace(/(?!^)-/g, '');
       node.classList.toggle('has-value', input.value.trim() !== '');
     });
     return {

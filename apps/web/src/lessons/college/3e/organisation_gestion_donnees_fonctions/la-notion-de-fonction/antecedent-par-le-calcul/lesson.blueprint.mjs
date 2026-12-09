@@ -245,11 +245,11 @@ export default {
     next: 'Vers le brevet : la révision rapide de tout le chapitre.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-03 (its road: world/places.js); the gallery stays playable at `?monde=galerie`
-    world: 'tunable-world',
-    keep: { galerie: 'number-gallery' },
-    worldName: 'Le monde réglable',
-    emoji: '🧾',
+    // « Une semaine à la neige » since 2026-12-09 (kit2d, gameworld/snowWeek/); the road stays at `?monde=reglable`, the gallery at `?monde=galerie`
+    world: 'snow-week',
+    keep: { reglable: 'tunable-world', galerie: 'number-gallery' },
+    worldName: 'Une semaine à la neige',
+    emoji: '🎿',
     minutes: 60,
     description:
       'Trouver l’antécédent d’un nombre par une fonction affine en résolvant une équation du premier degré ; trouver les antécédents de 0 par une fonction donnée sous forme de produit ; vérifier par le calcul un antécédent lu sur un graphique.',
@@ -261,25 +261,25 @@ export default {
       warm: { desc: 'Quatre questions éclair : une équation, un produit nul, un antécédent.' },
       remonter: {
         slug: 'le-ticket-a-l-envers',
-        title: 'Le ticket à l’envers',
-        desc: 'Un ticket de caisse, et la borne à remonter : quel nombre est entré ?',
-        action: 'Je remonte la borne',
+        title: 'La location de skis',
+        desc: 'Un ticket de location sans le nombre de jours : on le fait passer à l’envers dans la caisse.',
+        action: 'Je remonte le ticket',
       },
       produit: {
         slug: 'les-deux-arrets',
-        title: 'Les deux arrêts',
-        desc: 'Deux modules qui se multiplient : les nombres qui arrêtent la ligne.',
-        action: 'J’arrête la ligne',
+        title: 'La catapulte à neige',
+        desc: 'Une hauteur écrite comme un produit : les endroits où la boule touche la neige.',
+        action: 'Je place le seau',
         minutes: 15,
       },
       verifier: {
         slug: 'verifier-une-lecture',
-        title: 'Vérifier une lecture',
-        desc: 'Un nombre lu sur la courbe, redonné à la borne : exact ou approché ?',
+        title: 'La nuit au chalet',
+        desc: 'Une hauteur de neige lue sur la courbe, puis calculée : exacte ou approchée ?',
         action: 'Je vérifie la lecture',
       },
       fiche: { desc: 'Les trois méthodes, les pièges, les mots.' },
-      problem: { desc: 'Le programme de calcul de Lina, comme au brevet : trois questions qui s’enchaînent.' },
+      problem: { desc: 'Le ticket de maman, comme au brevet : trois questions qui s’enchaînent.' },
     },
     practice: {
       nodes: [

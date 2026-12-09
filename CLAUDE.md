@@ -225,7 +225,9 @@ The three world lessons of the 3e unit « La notion de fonction » — `notion-d
 - `antecedent-par-le-calcul`, the same day, the same rule: the arcade — the WAY BACK (undo pieces, kind `blackbox`),
   the climbing wall — the EQUATION he writes and solves line by line (new kind `solve`), the two stops — the
   antecedents of 0 (`gate`), the bike — is a reading or a result EXACT (`reading`); `gate` and `reading` are names over
-  blackbox's own scenes. GAME_WORLD.md « Lesson C ». NOT played by him.
+  blackbox's own scenes. GAME_WORLD.md « Lesson C ». NOT played by him. Since 2026-12-09 it OPENS in its own flat world
+  `snow-week` « Une semaine à la neige » on kit2d (GAME_WORLD.md « Une semaine à la neige », walk
+  `apps/web/e2e/snow-week.mjs`); this road stays at `?monde=reglable`.
 - Their FIRST world, `number-gallery` « La galerie des nombres » (`gameworld/numberGallery/`, GAME_WORLD.md « The
   gallery »: a mall of three floors, Zéro on a scooter), is kept at `?monde=galerie` (walk
   `apps/web/e2e/number-gallery.mjs`, through `apps/web/e2e/lessons/<id>.gallery.mjs`).
