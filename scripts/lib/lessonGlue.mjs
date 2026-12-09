@@ -128,6 +128,13 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le festival de la BD » on kit2d (no three.js)',
   },
+  'cake-frame': {
+    dir: 'tunable',
+    lessonFn: 'tunableLesson',
+    road: true,
+    story: true,
+    comment: 'the FLAT world « Le cadre extensible » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

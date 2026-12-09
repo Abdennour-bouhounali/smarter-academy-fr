@@ -29,8 +29,21 @@ export function parseCopyLine(line) {
     .filter(Boolean);
 }
 
-/** The question's parts: the given, then « 1) … », « 2) … ». PURE. */
-export const askParts = (ask) => ask.split(/ (?=\d\) )/);
+/** The question's parts: the given, then « 1) … », « 2) … » — split OUTSIDE the formulas only (« (x - 2) - 3x » is
+ * one formula, not a part « 2) »). PURE. */
+export function askParts(ask) {
+  const parts = [''];
+  ask.split(/(\$[^$]*\$)/).forEach((seg, i) => {
+    if (i % 2) {
+      parts[parts.length - 1] += seg;
+      return;
+    }
+    const [first, ...rest] = seg.split(/ (?=\d\) )/);
+    parts[parts.length - 1] += first;
+    parts.push(...rest);
+  });
+  return parts;
+}
 
 /** Is a hole right? `part` from `parseCopyLine`, `value` what he typed or picked (null: nothing). PURE. */
 export function holeRight(part, value, typed) {

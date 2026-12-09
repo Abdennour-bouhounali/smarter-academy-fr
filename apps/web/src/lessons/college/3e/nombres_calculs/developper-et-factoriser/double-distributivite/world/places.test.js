@@ -29,8 +29,8 @@ describe('the road of « double-distributivite »: the plan of the shared garden
     ROOMS.forEach((id) => expect(() => checkPlot(place(id).scene), id).not.toThrow());
     expect(ROOMS.map((id) => place(id).key.id)).toEqual(KEYS);
     expect(lesson.road).toBe(ROAD);
-    // the world it played before stays playable
-    expect(lesson.keep).toEqual({ dalles: 'slab-yard' });
+    // the worlds it played before stay playable: this road at ?monde=reglable, the slab yard at ?monde=dalles
+    expect(lesson.keep).toEqual({ reglable: 'tunable-world', dalles: 'slab-yard' });
   });
 
   it('ONE story, on foot: a garden — no customer, no slab, no money', () => {

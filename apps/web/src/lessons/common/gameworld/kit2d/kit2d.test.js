@@ -77,6 +77,11 @@ describe('kit2d — the brevet copy', () => {
       { kind: 'text', text: ' rangée.' },
     ]);
     expect(askParts('Un énoncé. 1) Calcule. 2) Conclus.')).toEqual(['Un énoncé.', '1) Calcule.', '2) Conclus.']);
+    // a « 2) » inside a formula is not a part
+    expect(askParts('Développe $A = (x + 5)(x - 2) - 3x$. 1) Réduis.')).toEqual([
+      'Développe $A = (x + 5)(x - 2) - 3x$.',
+      '1) Réduis.',
+    ]);
     expect(holesOf({ lines: ['[[12]] et [[oui|non]]', 'sans trou', '[[3,5]]'] })).toEqual(['12', 'oui', '3,5']);
   });
   it('a root hole is typed under the √: its radicand is never printed, its right fill is the bare number', () => {

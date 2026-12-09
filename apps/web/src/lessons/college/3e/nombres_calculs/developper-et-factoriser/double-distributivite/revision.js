@@ -153,10 +153,10 @@ export const REVISION = {
         },
         {
           kind: 'example',
-          tag: 'Exemple 4 : un jardin',
+          tag: 'Exemple 4 : un gâteau',
           body: [
             {
-              p: 'Un jardin rectangulaire mesure $x + 4$ mètres sur $x + 1$ mètres. Exprime son aire en fonction de $x$, puis calcule-la pour $x = 6$.',
+              p: 'Un gâteau rectangulaire mesure $x + 4$ centimètres sur $x + 1$ centimètres. Exprime son aire en fonction de $x$, puis calcule-la pour $x = 6$.',
             },
             {
               steps: [
@@ -164,7 +164,7 @@ export const REVISION = {
                 'Pour $x = 6$ : $6^2 + 5 \\times 6 + 4 = 70$. Contrôle : $(6 + 4)(6 + 1) = 70$.',
               ],
             },
-            { concl: 'L’aire est $x^2 + 5x + 4$ mètres carrés, soit 70 m² pour $x = 6$.' },
+            { concl: 'L’aire est $x^2 + 5x + 4$ centimètres carrés, soit 70 cm² pour $x = 6$.' },
           ],
         },
       ],
@@ -273,12 +273,12 @@ export const REVISION = {
           level: 'Situation',
           body: [
             {
-              p: 'Une dalle rectangulaire mesure $x + 3$ décimètres sur $2x + 1$ décimètres. Exprime son aire en fonction de $x$, puis calcule-la pour $x = 4$ de deux façons.',
+              p: 'Une plaque de pâte rectangulaire mesure $x + 3$ centimètres sur $2x + 1$ centimètres. Exprime son aire en fonction de $x$, puis calcule-la pour $x = 4$ de deux façons.',
             },
           ],
           solution: [
             'L’aire est $(x + 3)(2x + 1) = 2x^2 + x + 6x + 3 = 2x^2 + 7x + 3$.',
-            'Pour $x = 4$ : $2 \\times 16 + 28 + 3 = 63$, et $(4 + 3)(8 + 1) = 63$ : l’aire est 63 dm².',
+            'Pour $x = 4$ : $2 \\times 16 + 28 + 3 = 63$, et $(4 + 3)(8 + 1) = 63$ : l’aire est 63 cm².',
           ],
         },
         {

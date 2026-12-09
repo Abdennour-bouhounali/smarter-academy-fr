@@ -1,0 +1,189 @@
+/* « Le cadre extensible » — the world's own look over kit2d.css (classes `ck-…` of its drawings, `k2-…` of the kit).
+   The cake is pale sponge with a brand-blue edge; what LEAVES the cake is RED (the strip cut off); consoles and cards
+   stay light. */
+.k2-root[data-world='cake-frame'] {
+  --k2-handle: #3b6cf6;
+}
+
+/* ── the people ── */
+.ck-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+
+/* ── the worktop, the frame and its rulers ── */
+.ck-worktop {
+  fill: #f5f2ee;
+  stroke: #ddd5c9;
+  stroke-width: 2;
+}
+.ck-frame__steel {
+  fill: none;
+  stroke: #9aa6c4;
+  stroke-width: 7;
+}
+.ck-joint {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 10 7;
+}
+.ck-ruler {
+  fill: none;
+  stroke: #5a6788;
+  stroke-width: 2;
+}
+.ck-side {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #16203d;
+}
+
+/* ── the cake: whole, strips or four pieces; a named piece carries its card ── */
+.ck-piece rect {
+  fill: #fbe3c4;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.ck-piece.is-named rect {
+  fill: #fff1dc;
+}
+.ck-piece text {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.ck-strip {
+  cursor: grab;
+}
+.ck-piece__red {
+  fill: #fde3e8;
+  stroke: #e0405e;
+  stroke-width: 2.5;
+}
+.ck-red-t {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #b3203d;
+  pointer-events: none;
+}
+
+/* ── the knife, the cards, the bin ── */
+.ck-knife {
+  cursor: grab;
+}
+.ck-knife__blade {
+  fill: #e9edf5;
+  stroke: #5a6788;
+  stroke-width: 2;
+}
+.ck-knife__handle {
+  fill: #8a5a3a;
+  stroke: #5e3b24;
+  stroke-width: 2;
+}
+.ck-card {
+  cursor: grab;
+}
+.ck-card rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.ck-card text {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.ck-bin path {
+  fill: #eef0f5;
+  stroke: #9aa6c4;
+  stroke-width: 3;
+}
+
+/* ── « Le contrôle »: the measuring frame and its corner ── */
+.ck-measure__cake {
+  fill: #fbe3c4;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.ck-grid {
+  stroke: #e7c99f;
+  stroke-width: 1.5;
+}
+.ck-handle {
+  cursor: grab;
+}
+.ck-handle circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.ck-handle path {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.k2-root[data-world='cake-frame'] .ck-leo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 6px 14px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ── a pick among a few cards ── */
+.ck-picks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.k2-root[data-world='cake-frame'] .ck-pick {
+  font-size: 20px;
+  font-weight: 800;
+  min-width: 150px;
+}
+.k2-root[data-world='cake-frame'] .ck-pick.is-right {
+  border-color: #2e9d5b;
+  background: #e6f6ec;
+}
+.k2-root[data-world='cake-frame'] .ck-pick.is-wrong {
+  border-color: #e0405e;
+  background: #fde3e8;
+}
+
+/* ── the fiche's live lab ── */
+.ck-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  color: #16203d;
+}
+.ck-lab input {
+  width: 3.2em;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+.ck-lab small {
+  color: #5a6788;
+}
+.ck-lab__out p {
+  margin: 4px 0;
+  font-size: 19px;
+}

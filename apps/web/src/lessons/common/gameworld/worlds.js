@@ -24,4 +24,5 @@ export const WORLDS = {
   'snow-week': () => import('./snowWeek/SnowWeek'),
   'orchard-day': () => import('./orchardDay/OrchardDay'),
   'bd-festival': () => import('./bdFestival/BdFestival'),
+  'cake-frame': () => import('./cakeFrame/CakeFrame'),
 };

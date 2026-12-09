@@ -681,6 +681,47 @@ expression is a pile of pieces, its opposite the pile that empties the table. Th
   - no repair card;
   - « Mon labo » keeps the lesson's earlier atelier; it is not redrawn as the festival.
 
+### « Le cadre extensible » (`cake-frame`, 2026-12-09 — NOT played by the owner)
+
+**« Le cadre extensible »** (`gameworld/cakeFrame/`, 2026-12-09, on kit2d and its `place.js`, lesson
+`double-distributivite`; NOT played by the owner). A day at Mme Petit's pastry shop: her cakes bake in an EXTENSIBLE
+FRAME whose sides are x plus a number of centimetres, x a length nobody knows. A cake's area is a product of two sums;
+a cut along a joint of the frame is a simple distributivity; a strip cut off and thrown is a minus sign. The opening
+question: a cake (x + 3) by (x + 2), Léo says its area is x² + 6 — is he right? It is proved at the end as a brevet copy
+(x² + 5x + 6: he forgot the two strips in x). Design: `docs/reports/DESIGN_2D_DOUBLE_DISTRIBUTIVITE.md`.
+
+| Place | Unknown | Objects | Gesture (real mouse; magnetic) |
+|---|---|---|---|
+| `gateau` « Le gâteau » (modules 1 and 2, windows `preuve` then `quatre-produits`) | WHY four products, then the four products | the cake (x + 3) by (x + 2) in its frame, two dashed joints, a knife, four label cards | he carries the knife onto EITHER joint: two strips, and he picks how HIS cut is written (x(x + 2) + 3(x + 2) or x(x + 3) + 2(x + 3)); the knife on the other joint: four pieces; he carries each card onto its piece (a card on a wrong piece is told by that piece's sides and glides back); he types the x (5) and the number (6) |
+| `cadre` « Le cadre » (module 3, window `signes`) | a product with a MINUS | the frame (x + 4) by x, a dashed line one from the top, the knife, the scraps bin | he carries the knife onto the line: the strip of 1 lifts, its parts red, −x and −4; he carries it into the bin; he types the x (3) and the number (−4) |
+| `controle` « Le contrôle » (module 4, window `controle`) | CHECKING a development by a value | Léo's development on a plate; a measuring frame of squares (x + p) by (x + q) with a corner handle | he drags the corner to the value of x of HIS choice (4 to 12); types the squares, then Léo's formula at that x: the first agrees, the second never does, and he says who is wrong |
+
+- Beats (`places/common.js` = kit2d `placeKit`):
+  - vivre;
+  - dire;
+  - prévoir: the x of another frame, the number of another short cake, typed before the knife passes. A miss is told
+    by HIS number, and a new case is dealt only after his miss is said;
+  - varier: Hugo's x² + 6 (two pieces lose their cards), his x² + 3x + 4, his test of x² + 6 at x = 0 — the measuring
+    frame shows it at 0 (2 by 3), then at 10 (156 squares, the formula 106);
+  - écrire: the brevet copy, then the window(s).
+- The fiche's live labs (`labs.js › labOf`): `quatre-produits` ((x + n)(x + 2), its four products), `preuve` (the same
+  distributed once), `signes` ((x + n)(x − 3)), `controle` ((x + 3)(x − 2) and x² + x − 6 at x = n), n typed from −9 to 9.
+- The ride, the stage start and the parcel run are kit2d's. The garden's road (« Le monde réglable », kind `plot`)
+  stays at `?monde=reglable`, the slab yard at `?monde=dalles`.
+- The lesson has NO blueprint: its pack and `world/index.js` were wired by hand (`story: STORY`, `keep`).
+- Files:
+  - in `gameworld/cakeFrame/`: `engine.js`; `field.js` (the drawings, plus `productOf`, `polyAt`, `polyTex`,
+    `cakeParts`, `pieceText`); `art.js` (the hook's picture); `labs.js`; `places/{common,gateau,cadre,controle}.js`;
+    `cakeFrame.css`; `cakeFrame.test.js`;
+  - in the lesson: the story `<lesson>/world/story.js`, `world/voice.js` (brackets, x and x² spoken in words),
+    `world/story.test.js`;
+  - the voice: `apps/web/public/sounds/cake-frame/voice/double-distributivite/` (67 clips, Chirp 3 HD Puck).
+- Walk: `E2E_BASE=http://localhost:5173 node apps/web/e2e/cake-frame.mjs <outDir>`. `CK_FROM=gateau`, `cadre`,
+  `controle`, `rush` or `teacher` starts there; `CK_NOVOICE=1` skips the checks that need the clips.
+- Gaps (Planned):
+  - no repair card;
+  - « Mon labo » keeps the lesson's earlier atelier; it is not redrawn as the pastry shop.
+
 ### « La journée au verger » (`orchard-day`, 2026-12-09 — NOT played by the owner)
 
 **« La journée au verger »** (`gameworld/orchardDay/`, 2026-12-09, on kit2d and its `place.js`, lesson

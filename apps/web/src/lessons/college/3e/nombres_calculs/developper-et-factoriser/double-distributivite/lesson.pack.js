@@ -8,9 +8,9 @@ export const LESSON_PACK = {
   id: 'double-distributivite',
   // PAUSED (owner, 2026-11-18): phones are not built for now
   phone: false,
-  // the FLAT world « Le monde réglable » (no three.js): the story road « Le jardin partagé » (world/places.js);
-  // « Le chantier des dalles » stays playable at `?monde=dalles`
-  world: { id: 'tunable-world', content: () => import('./world').then((m) => m.lesson) },
+  // the FLAT world « Le cadre extensible » on kit2d (no three.js), played with this lesson's yard; the story road
+  // « Le jardin partagé » stays playable at `?monde=reglable`, « Le chantier des dalles » at `?monde=dalles`
+  world: { id: 'cake-frame', content: () => import('./world').then((m) => m.lesson) },
   // its world's content carries the kit's « Espace d’entraînement » (world/practice.js): the door is on its home
   training: true,
   // the lesson's knowledge sheets (world/knowledge.js): « Fiche de connaissances », the unit's summary, the exam coach
