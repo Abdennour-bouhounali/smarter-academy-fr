@@ -170,13 +170,6 @@ async function play(H, label, { wrong = {}, ways = ['type', 'keys', 'buttons', '
 }
 
 export default {
-  keptWorld: {
-    word: 'iles',
-    id: 'divisor-isles',
-    // the isles already played (their first bridge, two stars): the road must leave them exactly so (one slot per world)
-    seed: { v: 1, stage: 1, keys: [], stars: { 'pilier-quai': 2 }, at: 1764000000000 },
-    stars: { 'pilier-quai': 2 },
-  },
   places: {
     async bus(H) {
       // a flag one minute before the meeting: the lines are not both at a stop

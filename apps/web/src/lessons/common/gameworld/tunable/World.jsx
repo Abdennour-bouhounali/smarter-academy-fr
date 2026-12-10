@@ -42,7 +42,7 @@ import { setSoundPrefs, soundPrefs } from '../../../../sound/service';
 import { useMusic } from '../../../../sound/useSound';
 
 /** Every − / + of a scene, whatever its kind calls it: held, it repeats (`holdRepeat.js`). */
-const HELD = '.mt-num button, .ns-move button, .sc-num button, .lk-num button, .fl-stepper button';
+const HELD = '.mt-num button, .sc-num button, .lk-num button';
 
 const W0 = 1366;
 const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };

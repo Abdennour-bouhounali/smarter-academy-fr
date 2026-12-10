@@ -1,9 +1,9 @@
 /**
  * 3e — « L’opposé d’une expression et les parenthèses » (lesson 1 of the unit « Développer et factoriser », programme
- * item `3e.m1.r09`). A v2 lesson played, since 2026-12-05, on a STORY road of « Le monde réglable » (`tunable-world`):
- * « Le jardin partagé » (`world/places.js`, `lesson.pack.js`; not played by the owner). Its first world, « Le chantier
- * des dalles » (`slab-yard`, ported from the prototype `docs/reports/mockups/chantier/l1.js`), stays at `?monde=dalles`. It has NO module page: the `modules` below are DATA — their ids and numbers are how progress is stored (a step
- * of the yard that names a module marks it when its star is earned: `world/yard.js › step.module`), every report reads
+ * item `3e.m1.r09`).
+ * A v2 lesson played in its own flat world `bd-festival` « Le festival de la BD » on kit2d (`lesson.pack.js`, `world/story.js`). It has NO
+ * module page: the `modules` below are DATA — their ids and numbers are how progress is stored (a place of the story
+ * that names a module marks it: `world/story.js`; the kit's pages read the keys of `world/yard.js`), every report reads
  * them, and their addresses redirect to the lesson's home.
  */
 export const LESSON_BASE_PATH = '/courses/college/3e/nombres_calculs/oppose-d-une-expression';

@@ -30,11 +30,11 @@ const typeset = (v) =>
 
 // —— the meters of the story: DATA only (`a` per unit; nothing at the start: b = 0) ——
 /** The fountain's tap: 15 cL a second into the can. */
-export const FONTAINE = { a: 15, b: 0 };
+const FONTAINE = { a: 15, b: 0 };
 /** His walk on the trail: 52 m a minute. */
-export const SENTIER = { a: 52, b: 0 };
+const SENTIER = { a: 52, b: 0 };
 /** The hut's crêpe batter: 40 g of flour a ladle, the scale set to zero under the bowl. */
-export const REFUGE = { a: 40, b: 0 };
+const REFUGE = { a: 40, b: 0 };
 
 /** A table of values as KaTeX. */
 const tableTex = (top, bottom, xs, ys) =>
@@ -44,16 +44,16 @@ const tableTex = (top, bottom, xs, ys) =>
 
 // —— the written answers ——
 /** P1: a drinks dispenser — 18 cL a second. */
-export const W1 = { a: 18, x: 7 };
+const W1 = { a: 18, x: 7 };
 /** P2: the line of g(x) = 9x — the point of abscissa 6, the point of ordinate 108. */
-export const W2 = { a: 9, x: 6, y: 108 };
+const W2 = { a: 9, x: 6, y: 108 };
 /** P4: h is linear and h(8) = 360. */
-export const W4 = { x: 8, y: 360, k: 3 };
+const W4 = { x: 8, y: 360, k: 3 };
 /** P3: a cake — 35 g of sugar a person. */
-export const W3 = { a: 35, x: 12, y: 525 };
+const W3 = { a: 35, x: 12, y: 525 };
 const W4_A = W4.y / W4.x;
 
-export const WRITTEN = typeset({
+const WRITTEN = typeset({
   lineaire: {
     intro: 'Sans la fontaine, comme sur ta copie : une fonction à écrire avec $x$.',
     prompt: `Un distributeur verse $${W1.a}$ cL de jus chaque seconde. On note $f(x)$ le volume, en centilitres, versé en $x$ secondes. Écris $f(x)$, puis calcule le volume versé en $${W1.x}$ secondes.`,
@@ -93,9 +93,9 @@ export const WRITTEN = typeset({
 });
 
 // —— the exam sheet: a pump and its basin ——
-export const POMPE = { x: 3, y: 54, k: 7, at: 10, target: 270 };
+const POMPE = { x: 3, y: 54, k: 7, at: 10, target: 270 };
 const POMPE_A = POMPE.y / POMPE.x;
-export const BREVET = typeset({
+const BREVET = typeset({
   title: 'La pompe et le bassin',
   statement: `Une pompe remplit un bassin vide à débit régulier : elle verse $${POMPE.y}$ L en $${POMPE.x}$ minutes. On note $v(x)$ le volume d’eau, en litres, au bout de $x$ minutes. La fonction $v$ est linéaire.`,
   parts: [
@@ -141,7 +141,7 @@ const PATHS = {
   lire: { title: 'Lire une fonction dans un tableau ou sur une courbe', path: `${BASE}/lire-une-fonction` },
   antecedent: { title: 'Trouver un antécédent par le calcul', path: `${BASE}/antecedent-par-le-calcul` },
 };
-export const SKILLS = typeset({
+const SKILLS = typeset({
   image: {
     name: 'L’image d’un nombre',
     recall: 'L’image de $a$ par $f$, c’est $f(a)$ : on remplace $x$ par $a$, puis on calcule.',
@@ -261,7 +261,7 @@ const NO = [
     'Tu as calculé l’image de $100$ : ici $100$ est ce qui sort de la fonction.',
   ],
 ];
-export const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
+const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
 
 export const YARD = typeset({
   title: 'Fonction linéaire et proportionnalité',

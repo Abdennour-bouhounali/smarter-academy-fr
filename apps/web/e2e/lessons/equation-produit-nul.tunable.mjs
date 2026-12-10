@@ -415,7 +415,6 @@ async function carte(H) {
 const EXAMPLES = {};
 
 export default {
-  keptWorld: { word: 'ile', id: 'riddle-isle' },
   // « Ton exemple » of the card: HIS last plates there (set by the walk once it has laid them)
   examples: EXAMPLES,
   places: {

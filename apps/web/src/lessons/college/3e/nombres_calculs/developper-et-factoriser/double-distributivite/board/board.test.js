@@ -77,7 +77,7 @@ describe('Développer un produit de deux sommes — the script of the lesson on 
     expect(s.kind).toBe('situation');
     expect(steps.filter((x) => x.kind === 'situation')).toHaveLength(1);
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf(lesson, 'slab-yard'))).toBe('none');
+    expect(situationProof(s, boardAskOf(lesson, 'cake-frame'))).toBe('none');
     // the yard's numbers, read from the yard itself
     expect(OPENING.map(([, b]) => b)).toEqual(TERRACE);
     expect(OPENING.every(([a]) => a === 1)).toBe(true);

@@ -44,7 +44,7 @@ const BLUEPRINT = `export const BLUEPRINT = {
   },
 };
 `;
-const ARGS = ['--lesson', 'ma-lecon', '--world', 'le-port-du-soir', '--name', 'Le port du soir', '--keep', 'randonnee'];
+const ARGS = ['--lesson', 'ma-lecon', '--world', 'le-port-du-soir', '--name', 'Le port du soir'];
 
 describe('world2d:new', () => {
   it('names the folder and the component from the id', () => {
@@ -74,13 +74,13 @@ describe('world2d:new', () => {
     ]);
     for (const f of r.files) expect(existsSync(path.join(root, f)), f).toBe(true);
     expect(r.oldWorld).toBe('tunable-world');
-    expect(r.keep).toBe('randonnee');
 
     const jsx = read(`${W}/LePortDuSoir.jsx`);
     expect(jsx).toContain(
       '<SlabYard {...props} mount={mountLePortDuSoir} world="le-port-du-soir" slot="le-port-du-soir" />',
     );
-    expect(jsx).toContain('props.lesson?.keep?.[version]');
+    // a lesson has ONE world (founder, 2026-12-10): the world opens no former version behind another address
+    expect(jsx).not.toMatch(/keep|worldVersion|WORLDS/);
     const engine = read(`${W}/engine.js`);
     expect(engine).toContain("import { mountWorld2d } from '../kit2d';");
     expect(engine).toContain("import '../kit2d/kit2d.css';");
@@ -113,15 +113,16 @@ describe('world2d:new', () => {
 
     expect(read(`${GAMEWORLD}/worlds.js`)).toContain("'le-port-du-soir': () => import('./lePortDuSoir/LePortDuSoir'),");
     expect(read(`${GAMEWORLD}/worldKinds.js`)).toMatch(/FLAT_WORLDS = new Set\(\[[^\]]*'le-port-du-soir'\]\)/);
-    expect(read(`${GAMEWORLD}/worldKinds.test.js`)).toMatch(/!\[[^\]]*'le-port-du-soir'\]\.includes\(w\)/);
-    // the compiler's glue knows the world (a road lesson carrying `story`), and the blueprint names it, keeping the
-    // world it played before AND the words it already kept
-    expect(read(GLUE)).toContain("'le-port-du-soir': {\n    dir: 'tunable',\n    lessonFn: 'tunableLesson',");
+    expect(read(`${GAMEWORLD}/worldKinds.test.js`)).toMatch(/const FLAT = \[[^\]]*'le-port-du-soir'\];/);
+    // the compiler's glue knows the world (a lesson carrying its `story`, no road), and the blueprint names it; the
+    // `keep` line a former version left is REMOVED: nothing is kept behind `?monde=<word>`
+    expect(read(GLUE)).toContain(
+      "'le-port-du-soir': {\n    dir: 'kit2d/lesson',\n    lessonFn: 'storyLesson',\n    story: true,",
+    );
     const bp = read(`${LESSON}/lesson.blueprint.mjs`);
-    expect(bp).toContain("world: 'le-port-du-soir',\n    keep: { randonnee: 'tunable-world', zoom: 'grand-zoom' },");
-    expect(bp).toContain("worldName: 'Le port du soir',");
-    expect(r.kept).toEqual({ randonnee: 'tunable-world', zoom: 'grand-zoom' });
-    expect(walk).toContain("for (const word of ['randonnee', 'zoom'])");
+    expect(bp).toContain("world: 'le-port-du-soir',\n    worldName: 'Le port du soir',");
+    expect(bp).not.toContain('keep');
+    expect(walk).not.toContain('?monde=${word}');
     expect(r.changed).toHaveLength(5);
   });
 
@@ -144,11 +145,13 @@ describe('world2d:new', () => {
   it('the glue and the blueprint are edited once, and a blueprint written otherwise is refused', () => {
     const glue = read(GLUE);
     expect(registerGlue(glue, 'le-port-du-soir', 'X')).toBe(glue);
-    const once = retargetBlueprint(BLUEPRINT, 'b-c', 'reglable');
-    expect(retargetBlueprint(once.text, 'b-c', 'reglable').text).toBe(once.text);
-    expect(retargetBlueprint("\n  flat: {\n    world: 'a',\n  },", 'b', 'old').keep).toEqual({ old: 'a' });
-    expect(() => retargetBlueprint('export const X = {};', 'b', 'w')).toThrow(/no `flat: \{` part/);
-    expect(() => retargetBlueprint("\n  flat: {\n    keep: { a: 'b' },\n", 'b', 'w')).toThrow(/world/);
+    const once = retargetBlueprint(BLUEPRINT, 'b-c');
+    expect(once.oldWorld).toBe('tunable-world');
+    expect(once.text).not.toContain('keep');
+    expect(retargetBlueprint(once.text, 'b-c').text).toBe(once.text);
+    expect(retargetBlueprint("\n  flat: {\n    world: 'a',\n  },", 'b').text).toContain("world: 'b',");
+    expect(() => retargetBlueprint('export const X = {};', 'b')).toThrow(/no `flat: \{` part/);
+    expect(() => retargetBlueprint("\n  flat: {\n    keep: { a: 'b' },\n", 'b')).toThrow(/world/);
   });
 
   it('refuses an unknown lesson and a world id that is not kebab-case', () => {
@@ -163,7 +166,8 @@ describe('world2d:new', () => {
       "export const WORLDS = {\n  a: () => import('./a/A'),\n  'b-c': () => import('./bC/BC'),\n};\n",
     );
     expect(registerFlat("const FLAT_WORLDS = new Set(['a']);", 'b')).toBe("const FLAT_WORLDS = new Set(['a', 'b']);");
-    expect(registerFlatTest("(w) => !['a'].includes(w)", 'b')).toBe("(w) => !['a', 'b'].includes(w)");
+    expect(registerFlatTest("const FLAT = ['a'];", 'b')).toBe("const FLAT = ['a', 'b'];");
+    expect(registerFlatTest("const FLAT = [\n  'a',\n];", 'b')).toBe("const FLAT = [\n  'a', 'b'];");
     // a list prettier laid on several lines keeps valid code
     expect(registerFlat("const FLAT_WORLDS = new Set([\n  'a',\n]);", 'b')).toBe(
       "const FLAT_WORLDS = new Set([\n  'a', 'b']);",

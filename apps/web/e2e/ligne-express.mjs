@@ -10,7 +10,7 @@
 // game between the stages »). The owner's eight decisions (2026-12-07): the bike's colour chosen on the
 // title card; the music in the places only, lower under the fiche and the copies; ✕ opens a pause whose « tests sans
 // obstacles » is off by default (then on for the last round); an answer after opening the fiche is « aidée »; a
-// « Rebond » after a miss; the convoy is a relay; at least one star. Then `?monde=randonnee` opens the hike.
+// « Rebond » after a miss; the convoy is a relay; at least one star. Then `?monde=randonnee` opens no former world.
 //   E2E_BASE=http://localhost:5173 node apps/web/e2e/ligne-express.mjs <outDir>          (1366×768)
 //   E2E_SIZE=1920x900 E2E_BASE=… node apps/web/e2e/ligne-express.mjs <outDir>            (a wide window)
 import { createWalk, lessonUrl, SIZE } from './lib/walk.mjs';
@@ -1657,9 +1657,14 @@ await w.run(async () => {
     `voice: every line said had its text on screen to light up (${unread.join(' ') || 'all'})`,
   );
 
-  // ── the hike stays at ?monde=randonnee ──
-  await page.goto(`${lessonUrl(CHAPTER, LESSON)}?monde=randonnee`);
-  await page.waitForSelector('[data-gameworld="tunable-world"]', { timeout: 30000 });
-  w.check((await page.locator('[data-lx-root]').count()) === 0, '?monde=randonnee opens the hike, not the evening');
-  await w.shot(page, '32-randonnee');
+  // ── a lesson has ONE world (founder, 2026-12-10): the hike's word opens NO world — the lesson's home ──
+  await page.goto(`${lessonUrl(CHAPTER, LESSON)}?monde=randonnee`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(4000);
+  const former = await page.evaluate(() => ({
+    world: Boolean(document.querySelector('[data-gameworld], [data-lx-root]')),
+    body: document.body.innerText.length,
+  }));
+  w.check(!former.world && former.body > 0, '?monde=randonnee opens no former world: the lesson’s home');
+  // the home is not a world: a plain picture, its own walk (`lesson-doors.mjs`) checks that screen
+  if (process.argv[2]) await page.screenshot({ path: `${process.argv[2]}/32-no-former-world.png` });
 });

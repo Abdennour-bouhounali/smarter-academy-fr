@@ -40,7 +40,7 @@ describe('the road', () => {
     expect(scenes.every((p) => p.scene.kind === 'rhythm')).toBe(true);
     const keys = ROAD.places.filter((p) => p.key).map((p) => p.key.id);
     expect(keys.sort()).toEqual([...lesson.keys].sort());
-    expect(lesson.keep).toEqual({ iles: 'divisor-isles' });
+    expect(lesson.keep).toBeUndefined(); // ONE world: nothing kept behind another address (founder, 2026-12-10)
     expect(lesson.levelsIn).toBe('divisor-isles');
     // everything else is the isles' content, unchanged: its keys, tablets, trainer, sittings, knowledge
     for (const k of Object.keys(isles)) expect(lesson[k], k).toBe(isles[k]);

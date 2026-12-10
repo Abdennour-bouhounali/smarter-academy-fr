@@ -13,7 +13,6 @@ import { YARD } from './yard';
 
 export const lesson = tunableLesson({
   road: ROAD,
-  keep: {},
   yard: YARD,
   evidence,
   text: { title: 'Calculer une probabilité en comptant les issues', subtitle: 'La fête du collège' },

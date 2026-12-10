@@ -13,7 +13,7 @@
 // 5,5 m frame — 11 on purpose: the half family twice → the repair card —, the rectangular panel) → « Le hauban » (the
 // mats unrolled, the pieces dragged with the real mouse into the cable's square, 81 for SA² on purpose, the reverse built by Perigal's dissection, the exact value typed under a √) → « La
 // découpe » (one cable, three precisions, the blade; truncations on purpose: too short for the anchor) → the last round (run, sort, the opening problem written) → the end card (the opening answer
-// beside the proved one) → the fiche's three live labs → `?monde=reglable` and `?monde=zoom` still open their worlds.
+// beside the proved one) → the fiche's three live labs → `?monde=reglable` and `?monde=zoom` open no former world.
 //   E2E_BASE=http://localhost:5173 node apps/web/e2e/science-stand.mjs <outDir>
 import { createWalk, lessonUrl } from './lib/walk.mjs';
 
@@ -596,12 +596,16 @@ await w.run(async () => {
   console.log(`voice: ${v.misses.length} card texts without a line${v.misses.map((t) => `\n  « ${t} »`).join('')}`);
   console.log(`voice: ${v.untimed.length} lines without timings: ${v.untimed.join(' ')}`);
 
-  // the worlds the lesson kept still open at their address (`lesson.keep`), and this world is not mounted there
+  // a lesson has ONE world (founder, 2026-12-10): the word of a former world opens NO world — the lesson's home
   for (const word of ['reglable', 'zoom']) {
     await page.goto(`${lessonUrl(CHAPTER, LESSON)}?monde=${word}`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(4000);
-    const there = await page.evaluate(() => ({ k2: Boolean(window.__k2), body: document.body.innerText.length }));
-    w.check(!there.k2 && there.body > 0, `?monde=${word} opens the world the lesson kept, not this one`);
-    await w.shot(page, `90-kept-${word}`);
+    const there = await page.evaluate(() => ({
+      world: Boolean(window.__k2) || Boolean(document.querySelector('[data-gameworld]')),
+      body: document.body.innerText.length,
+    }));
+    w.check(!there.world && there.body > 0, `?monde=${word} opens no former world: the lesson’s home`);
+    // the home is not a world: a plain picture, its own walk (`lesson-doors.mjs`) checks that screen
+    if (process.argv[2]) await page.screenshot({ path: `${process.argv[2]}/90-no-former-world-${word}.png` });
   }
 });

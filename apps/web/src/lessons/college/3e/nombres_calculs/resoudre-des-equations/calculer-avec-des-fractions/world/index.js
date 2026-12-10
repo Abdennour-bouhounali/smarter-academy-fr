@@ -13,7 +13,6 @@ import { YARD } from './yard';
 
 export const lesson = tunableLesson({
   road: ROAD,
-  keep: { ile: 'riddle-isle' },
   yard: YARD,
   evidence,
   text: { title: 'Résoudre des problèmes avec des fractions', subtitle: 'Le bar à jus' },

@@ -1,11 +1,9 @@
 /**
  * 3e — « Prouver avec des lettres : programmes de calcul » (lesson 4 of the unit « Développer et factoriser », programme
- * item `3e.m1.r08`). A v2 lesson played, since 2026-12-05, on a STORY road of
- * « Le monde réglable » (« Le jardin partagé », `world/places.js`); its first world, the FLAT « Le chantier des dalles », stays
- * at `?monde=dalles` (`slab-yard`, no three.js;
- * `lesson.pack.js`, `world/`), ported from the prototype `docs/reports/mockups/chantier/l4.js` (not validated by the
- * owner). It has NO module page: the `modules` below are DATA — their ids and numbers are how progress is stored (a step
- * of the yard that names a module marks it when its star is earned: `world/yard.js › step.module`), every report reads
+ * item `3e.m1.r08`).
+ * A v2 lesson played in its own flat world `talent-show` « La soirée des talents » on kit2d (`lesson.pack.js`, `world/story.js`). It has NO
+ * module page: the `modules` below are DATA — their ids and numbers are how progress is stored (a place of the story
+ * that names a module marks it: `world/story.js`; the kit's pages read the keys of `world/yard.js`), every report reads
  * them, and their addresses redirect to the lesson's home.
  */
 export const LESSON_BASE_PATH = '/courses/college/3e/nombres_calculs/prouver-avec-le-calcul-litteral';

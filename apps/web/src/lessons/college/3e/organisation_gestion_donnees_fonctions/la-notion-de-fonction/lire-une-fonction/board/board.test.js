@@ -85,7 +85,7 @@ describe('Lire une fonction — the script of the lesson on the board', () => {
     expect(s).toMatchObject({ id: 'situation', kind: 'situation' });
     expect(steps.filter((x) => x.kind === 'situation')).toHaveLength(1);
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf(lesson, 'number-gallery'))).toBe('none');
+    expect(situationProof(s, boardAskOf(lesson, 'rocket-club'))).toBe('none');
     // the world's battery, 5x(8 − x) %, computed apart as a sum; the hour asked is the wall's first hour to compute
     const battery = (x) => {
       let v = 0;

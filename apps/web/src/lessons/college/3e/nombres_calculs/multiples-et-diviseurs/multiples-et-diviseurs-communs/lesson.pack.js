@@ -9,7 +9,7 @@ export const LESSON_PACK = {
   // PAUSED (owner, 2026-11-18): phones are not built for now — the lesson is for the laptop and the tablet.
   phone: false,
   // the student's game world (2026-12-03, NOT validated by the owner): the flat world « Le monde réglable », its road of
-  // rhythms (`world/places.js`, kind `rhythm`); the isles world (`divisor-isles`) stays playable at `?monde=iles`
+  // rhythms (`world/places.js`, kind `rhythm`); its training space's levels play in the isles world (`divisor-isles`)
   world: { id: 'tunable-world', content: () => import('./world/places.js').then((m) => m.lesson) },
   // a flat world's content carries the kit's « Espace d’entraînement »: the door stays on its home
   training: true,

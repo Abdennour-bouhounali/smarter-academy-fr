@@ -2,8 +2,7 @@
  * THE BLUEPRINT of lesson `lire-une-fonction` (3e, unit « La notion de fonction », lesson 2 of 4) — compiled by
  * `npm run lesson:build -- lire-une-fonction` (knowledge sheets, revision page, bank, glue). Written by hand beside it:
  * `world/story.js` (the game « Le club fusée », the flat world `rocket-club` on kit2d, the world « Jouer » opens since
- * 2026-12-09), `world/places.js` (the road of « Le monde réglable », kept at `?monde=reglable`), `world/yard.js` (« La
- * galerie des nombres », kept at `?monde=galerie`) and `world/waves.js`. Own numbers, own wording.
+ * 2026-12-09), `world/yard.js` (the keys and their rules) and `world/waves.js`. Own numbers, own wording.
  * Lesson 1 gave him f(x), x ↦ f(x), an image computed, the words « image » and « antécédent »: they are used, not taught.
  */
 export default {
@@ -292,9 +291,8 @@ export default {
     next: 'La leçon suivante : trouver un antécédent par le calcul.',
   },
   flat: {
-    // « Le club fusée » since 2026-12-09 (world/story.js); the road stays at `?monde=reglable`, the gallery at `?monde=galerie`
+    // « Le club fusée » since 2026-12-09 (world/story.js)
     world: 'rocket-club',
-    keep: { reglable: 'tunable-world', galerie: 'number-gallery' },
     worldName: 'Le club fusée',
     emoji: '📈',
     minutes: 60,

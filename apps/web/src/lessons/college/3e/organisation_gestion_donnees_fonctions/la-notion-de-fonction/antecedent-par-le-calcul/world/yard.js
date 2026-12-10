@@ -382,58 +382,6 @@ export const QUIZ = [
 ];
 [PIPES, PRODUCTS, CHECKS, WRITTEN, BREVET, SKILLS, QUIZ].forEach(frAll);
 
-// —— « Les portiques »: three puzzles, each with exactly one path (`gateOf`) ——
-export const GATES = [
-  {
-    start: 3,
-    target: 15,
-    banks: [
-      [
-        ['times', 4],
-        ['plus', 4],
-        ['minus', 1],
-      ],
-      [
-        ['plus', 3],
-        ['times', 2],
-        ['minus', 5],
-      ],
-    ],
-  },
-  {
-    start: 31,
-    target: 7,
-    banks: [
-      [
-        ['minus', 3],
-        ['div', 4],
-        ['plus', 1],
-      ],
-      [
-        ['div', 4],
-        ['times', 2],
-        ['minus', 7],
-      ],
-    ],
-  },
-  {
-    start: 20,
-    target: 12,
-    banks: [
-      [
-        ['minus', 5],
-        ['div', 5],
-        ['plus', 4],
-      ],
-      [
-        ['div', 5],
-        ['times', 3],
-        ['minus', 2],
-      ],
-    ],
-  },
-];
-
 const x31 = GF.antecedent(31);
 const xJ = JF.antecedent(16);
 
@@ -449,7 +397,6 @@ export const YARD = {
     'trouver les antécédents de 0 par un produit',
     'vérifier par le calcul un antécédent lu sur un graphique',
   ],
-  gates: GATES,
   steps: [
     {
       id: 'warm',

@@ -3,8 +3,8 @@
  * compiles it into the knowledge sheets, the revision page, the exercise bank (with `bank.blueprint.mjs`) and the GLUE
  * of the flat lesson (`flat` part → index, routes, pack, config, world/index.js, world/evidence.js,
  * world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/story.js` (the
- * flat world « La journée au verger »: a series is a row of stacks of crates), `world/yard.js`, `world/places.js` (the
- * former road, kept at ?monde=reglable), `world/waves.js` (the quick questions). Own numbers; no money context.
+ * flat world « La journée au verger »: a series is a row of stacks of crates), `world/yard.js` (the keys and their
+ * rules), `world/waves.js` (the quick questions). Own numbers; no money context.
  * The keys follow the STORY: 🗝 etendue (P1), 🗝 centre (P2: the mean and the median), 🗝 comparer (P3).
  */
 export default {
@@ -261,9 +261,8 @@ export default {
   flat: {
     // « La journée au verger » since 2026-12-09 (kit2d, gameworld/orchardDay/, story world/story.js): a day of apple
     // picking — the ribbon across the stacks of crates, the crates shared and the photo lined up, the contest of two
-    // teams. The fair's basket stand (the road, world/places.js) stays at `?monde=reglable`.
+    // teams.
     world: 'orchard-day',
-    keep: { reglable: 'tunable-world' },
     worldName: 'La journée au verger',
     emoji: '🍎',
     minutes: 50,

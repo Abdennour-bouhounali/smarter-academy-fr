@@ -13,7 +13,6 @@ import { YARD } from './yard';
 
 export const lesson = tunableLesson({
   road: ROAD,
-  keep: { ile: 'riddle-isle' },
   yard: YARD,
   evidence,
   text: { title: 'Résoudre l’équation x² = a', subtitle: 'La soirée photo' },

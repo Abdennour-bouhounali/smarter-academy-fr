@@ -87,7 +87,7 @@ describe('Les puissances d’exposant négatif — the script of the lesson on t
     expect(s).toMatchObject({ id: 'situation', kind: 'situation' });
     expect(steps.filter((x) => x.kind === 'situation')).toHaveLength(1);
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf(lesson, 'grand-zoom'))).toBe('none');
+    expect(situationProof(s, boardAskOf(lesson, 'tunable-world'))).toBe('none');
     // the numbers are the world's first winch, quoted on purpose
     const w = WINCH.quotient[0];
     expect([SITUATION.a, SITUATION.up, SITUATION.down]).toEqual([w.a, w.m, w.n]);

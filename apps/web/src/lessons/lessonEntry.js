@@ -8,24 +8,18 @@ const WORLD_PARAM = 'monde';
 export const worldPath = (basePath) => `${basePath}?${WORLD_PARAM}=1`;
 
 /**
- * A WORLD A LESSON KEPT (2026-12-03): a lesson that moved to a new world may keep its previous one playable at
- * `?monde=<word>` (`gameworld/tunable/Tunable.jsx › lesson.keep`, e.g. `?monde=galerie`). The word, or null.
+ * Is this address the world itself? `params` is a URLSearchParams (the router's, or the window's). A lesson has ONE
+ * world: no former version is kept behind another word (founder, 2026-12-10 — `?monde=<word>` is gone).
  */
-export const worldVersion = (params) => {
-  const v = params.get(WORLD_PARAM);
-  return v && v !== '1' && /^[a-z]{3,16}$/.test(v) ? v : null;
-};
-
-/** Is this address the world itself? `params` is a URLSearchParams (the router's, or the window's). */
-export const opensWorldNow = (params) => params.get(WORLD_PARAM) === '1' || worldVersion(params) !== null;
+export const opensWorldNow = (params) => params.get(WORLD_PARAM) === '1';
 
 /**
  * A TEACHER OR AN ADMIN IN THE WORLD (owner, 2026-12-08: « the teacher always has the access to all stages, without
  * passing through all of them … in all lessons »). Whoever reads lessons freely (`learningViewer.freeNavigation`) and
- * asks for the world — « Essayer comme un élève » (`?apercu=eleve`) or the world's own address (`?monde=1`,
- * `?monde=<word>`) — plays it as the TEACHER'S PREVIEW: every stage of the map open from the start, none done, nothing
- * written or sent. ONE decision, here; `LessonIndex` passes it to every world as `preview`, `LessonWaiting` reads the
- * same. A world never guesses the role. His plain lesson address stays his card « Pour le professeur ».
+ * asks for the world — « Essayer comme un élève » (`?apercu=eleve`) or the world's own address (`?monde=1`) — plays it
+ * as the TEACHER'S PREVIEW: every stage of the map open from the start, none done, nothing written or sent. ONE
+ * decision, here; `LessonIndex` passes it to every world as `preview`, `LessonWaiting` reads the same. A world never
+ * guesses the role. His plain lesson address stays his card « Pour le professeur ».
  */
 const PREVIEW_PARAM = 'apercu';
 export const teacherInWorld = (freeNavigation, params) =>

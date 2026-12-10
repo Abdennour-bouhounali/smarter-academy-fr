@@ -2,8 +2,8 @@
  * WHAT A LESSON OF « LE MONDE RÉGLABLE » GIVES THE PLATFORM — PURE (no React): `tunableLesson`, called by the lesson's
  * generated `world/index.js`. It is the lesson object of the slab-yard family (`vault/rules.js › vaultLesson`: the
  * keys and their rules, the training space, the knowledge sheets — read from the lesson's `yard`, so the kit's pages
- * are the same whatever world plays) PLUS the road of places (`road`) this world plays, and the worlds the lesson keeps
- * playable at `?monde=<word>` (`keep`). The road's places name the same key ids and module numbers as the yard.
+ * are the same whatever world plays) PLUS the road of places (`road`) this world plays. The road's places name the same
+ * key ids and module numbers as the yard. (A lesson rebuilt in its own world on kit2d has no road: `kit2d/lesson.js`.)
  *   road = { title, world, hello, method?, next?: { title, path }, places: [PLACE, …] }
  *   PLACE = { id, name, art, key?: { id, name, rule }, module? | modules?: [n], earns?: ['roll' | 'neon' | 'tag' | 'strip'],
  *             bravo?, scene: { kind, … } }   a scene of a registered kind (`scenes.js`)
@@ -34,10 +34,8 @@ export function checkRoad(road, keyIds = []) {
   return road;
 }
 
-export function tunableLesson({ road, keep = {}, express, story, ...rest }) {
+export function tunableLesson({ road, ...rest }) {
   const base = vaultLesson(rest);
   checkRoad(road, base.keys);
-  // the world « Ligne Express » plays the same lesson with its own content (`world/express.js`, GAME_WORLD.md « Ligne Express »);
-  // a world on kit2d plays the lesson's STORY (`world/story.js`, `kit2d › mountWorld2d`)
-  return { ...base, road, keep, ...(express ? { express } : {}), ...(story ? { story } : {}) };
+  return { ...base, road };
 }

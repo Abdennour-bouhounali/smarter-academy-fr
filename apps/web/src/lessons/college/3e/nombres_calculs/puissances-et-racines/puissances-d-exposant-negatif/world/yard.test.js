@@ -2,7 +2,6 @@
 // is COMPUTED — checked here against values computed independently, by plain arithmetic on the factors.
 import { describe, it, expect } from 'vitest';
 import { answerOf, winchOf, ruleOf } from '../../../../../../common/gameworld/grandZoom';
-import { layout } from '../../../../../../common/gameworld/grandZoom/rules';
 import { BREVET, COUNTER, MICRO, QUIZ, SKILLS, W1, W2, W3, W4, WINCH, WRITTEN, YARD } from './yard';
 import { GENERATORS, isRight } from './waves';
 import { lesson } from './index';
@@ -104,7 +103,6 @@ describe('the lesson the platform reads', () => {
       LESSON_CONFIG.modules.map((m) => m.number).filter((n) => modules.includes(n)),
     );
     expect(new Set(YARD.steps.map((s) => s.id)).size).toBe(YARD.steps.length);
-    expect(layout(YARD.steps, { volley: true }).steps).toHaveLength(YARD.steps.length);
     expect(lesson.yard).toBe(YARD);
   });
   it('four keys, one per learning point, each on a machine', () => {

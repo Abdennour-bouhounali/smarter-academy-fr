@@ -11,7 +11,7 @@
 // piste de danse » (the stake pulled, the arrows) → « Quel taxi pour mes invités ? » (a guest dragged into a taxi, the
 // sign dragged along the avenue) → « Les bougies du jardin » (a row of the note and the graph's point dragged, the
 // calculation typed) → the last round (run, sorts, the opening problem written) → the end card → a TEACHER opens each
-// stage from the map without playing → `?monde=reglable` still opens the kept world.
+// stage from the map without playing → `?monde=reglable` opens no former world.
 //   E2E_BASE=http://localhost:5173 node apps/web/e2e/party-road.mjs <outDir>
 import { createWalk, lessonUrl } from './lib/walk.mjs';
 
@@ -729,12 +729,16 @@ await w.run(async () => {
     await w.shot(T.page, `6${k}-teacher-${id}`);
   }
 
-  // the worlds the lesson kept still open at their address (`lesson.keep`), and this world is not mounted there
+  // a lesson has ONE world (founder, 2026-12-10): the word of a former world opens NO world — the lesson's home
   for (const word of ['reglable']) {
     await page.goto(`${lessonUrl(CHAPTER, LESSON)}?monde=${word}`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(4000);
-    const there = await page.evaluate(() => ({ k2: Boolean(window.__k2), body: document.body.innerText.length }));
-    w.check(!there.k2 && there.body > 0, `?monde=${word} opens the world the lesson kept, not this one`);
-    await w.shot(page, `90-kept-${word}`);
+    const there = await page.evaluate(() => ({
+      world: Boolean(window.__k2) || Boolean(document.querySelector('[data-gameworld]')),
+      body: document.body.innerText.length,
+    }));
+    w.check(!there.world && there.body > 0, `?monde=${word} opens no former world: the lesson’s home`);
+    // the home is not a world: a plain picture, its own walk (`lesson-doors.mjs`) checks that screen
+    if (process.argv[2]) await page.screenshot({ path: `${process.argv[2]}/90-no-former-world-${word}.png` });
   }
 });

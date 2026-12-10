@@ -147,7 +147,7 @@ describe('the lesson compiler', () => {
     const FLAT = {
       ...SPEC,
       flat: {
-        world: 'number-gallery',
+        world: 'orchard-day',
         worldName: 'La galerie',
         emoji: '🛒',
         minutes: 50,
@@ -193,9 +193,13 @@ describe('the lesson compiler', () => {
     const text = (list, p) => list.find((f) => f.path === p).text;
     expect(text(files, 'world/evidence.js')).toContain("const POINTS = { 'k1': 'P1', 'k2': 'P2', 'k3': 'P3' }");
     expect(text(files, 'world/practice.js')).toContain("createBankSittings({ lesson: 'une-lecon', levels: LEVELS })");
-    expect(text(files, 'world/index.js')).toContain("from '../../../../../../common/gameworld/numberGallery'");
+    // a world on kit2d: the lesson carries its story, no road (`kit2d/lesson.js › storyLesson`)
+    const index = text(files, 'world/index.js');
+    expect(index).toContain("import { storyLesson } from '../../../../../../common/gameworld/kit2d/lesson'");
+    expect(index).toContain("import { STORY } from './story'");
+    expect(index).toContain('export const lesson = storyLesson({\n  story: STORY,\n  yard: YARD,');
     const pack = text(files, 'lesson.pack.js');
-    expect(pack).toContain("world: { id: 'number-gallery'");
+    expect(pack).toContain("world: { id: 'orchard-day'");
     expect(pack).toContain('training: true');
     expect(pack).not.toContain('board');
     const boarded = text(glueFiles(FLAT, info, lesson, { board: true }), 'lesson.pack.js');
@@ -203,19 +207,19 @@ describe('the lesson compiler', () => {
     expect(boarded).toContain("memo: () => import('./board/memo.js').then((m) => m.MEMO)");
     // nothing else of the pack moves
     expect(boarded.replace(/\n {2}\/\/ the lesson on the class board[\s\S]*?\n {2}\},/, '')).toBe(pack);
-    // « le monde réglable »: the lesson's road (world/places.js) and the world it keeps at `?monde=<word>`
-    const ROADED = { ...SPEC, flat: { ...FLAT.flat, world: 'tunable-world', keep: { galerie: 'number-gallery' } } };
+    // « le monde réglable »: the lesson's road (world/places.js)
+    const ROADED = { ...SPEC, flat: { ...FLAT.flat, world: 'tunable-world' } };
     expect(glueErrors(ROADED, lesson)).toEqual([]);
-    expect(glueErrors({ ...ROADED, flat: { ...ROADED.flat, keep: { galerie: 'nowhere' } } }, lesson)).toEqual([
-      'flat.keep.galerie',
-    ]);
-    expect(glueErrors({ ...FLAT, flat: { ...FLAT.flat, keep: { galerie: 'vault' } } }, lesson)).toEqual([
-      'flat.keep.galerie',
-    ]);
+    // a lesson has ONE world (founder, 2026-12-10): a former world kept behind `?monde=<word>` is refused, on any world
+    for (const flat of [ROADED.flat, FLAT.flat])
+      expect(glueErrors({ ...SPEC, flat: { ...flat, keep: { galerie: 'tunable-world' } } }, lesson)).toEqual([
+        'flat.keep: a lesson has ONE world — nothing is kept behind `?monde=<word>` (founder, 2026-12-10)',
+      ]);
     const roaded = text(glueFiles(ROADED, info, lesson), 'world/index.js');
     expect(roaded).toContain("import { tunableLesson } from '../../../../../../common/gameworld/tunable'");
     expect(roaded).toContain("import { ROAD } from './places'");
-    expect(roaded).toContain("road: ROAD,\n  keep: { galerie: 'number-gallery' },");
+    expect(roaded).toContain('road: ROAD,\n  yard: YARD,');
+    expect(roaded).not.toContain('keep');
     expect(text(files, 'world/index.js')).not.toContain('ROAD');
     expect(text(glueFiles(ROADED, info, lesson), 'lesson.pack.js')).toContain("world: { id: 'tunable-world'");
   });

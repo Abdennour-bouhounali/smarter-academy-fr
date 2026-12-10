@@ -3,36 +3,33 @@ import { describe, it, expect } from 'vitest';
 import { isFlatWorld, worldHasKitTools } from './worldKinds';
 import { WORLDS } from './worlds';
 
+// every flat world a lesson opens: the road still shared by the lessons not rebuilt yet, then one world per lesson on kit2d
+const FLAT = [
+  'tunable-world',
+  'ligne-express',
+  'science-stand',
+  'party-road',
+  'panoramic-tower',
+  'affiches-du-vernissage',
+  'food-truck',
+  'rocket-club',
+  'snow-week',
+  'orchard-day',
+  'bd-festival',
+  'cake-frame',
+  'judo-tournament',
+  'talent-show',
+];
+// the former flat worlds, deleted on 2026-12-10 (a lesson has ONE world): none may come back by its name
+const GONE = ['slab-yard', 'vault', 'riddle-isle', 'grand-zoom', 'number-gallery'];
+
 describe('world kinds', () => {
-  it('the slab yard is flat: no training space, no knowledge sheets of the kit', () => {
-    expect(isFlatWorld('slab-yard')).toBe(true);
-    expect(worldHasKitTools('slab-yard')).toBe(false);
+  it('a kit2d world is flat: no training space, no knowledge sheets of the kit', () => {
+    expect(isFlatWorld('talent-show')).toBe(true);
+    expect(worldHasKitTools('talent-show')).toBe(false);
   });
   it('every other world of WORLDS has the kit’s tools; no world, no tools', () => {
-    for (const id of Object.keys(WORLDS).filter(
-      (w) =>
-        ![
-          'slab-yard',
-          'vault',
-          'riddle-isle',
-          'grand-zoom',
-          'number-gallery',
-          'tunable-world',
-          'ligne-express',
-          'science-stand',
-          'party-road',
-          'panoramic-tower',
-          'affiches-du-vernissage',
-          'food-truck',
-          'rocket-club',
-          'snow-week',
-          'orchard-day',
-          'bd-festival',
-          'cake-frame',
-          'judo-tournament',
-          'talent-show',
-        ].includes(w),
-    )) {
+    for (const id of Object.keys(WORLDS).filter((w) => !FLAT.includes(w))) {
       expect(isFlatWorld(id), id).toBe(false);
       expect(worldHasKitTools(id), id).toBe(true);
     }
@@ -40,18 +37,15 @@ describe('world kinds', () => {
     expect(worldHasKitTools(undefined)).toBe(false);
   });
   it('a flat world is a world that exists', () => {
-    expect(Object.keys(WORLDS)).toContain('slab-yard');
-    // the vault (unit 4) is the slab yard's engine under a skin: flat too
-    expect(Object.keys(WORLDS)).toContain('vault');
-    expect(isFlatWorld('vault')).toBe(true);
-    // the island (unit 4 since 2026-12-02): its own engine on the slab yard's shell, flat too
-    expect(Object.keys(WORLDS)).toContain('riddle-isle');
-    expect(isFlatWorld('riddle-isle')).toBe(true);
-    // « le monde réglable » (2026-12-03): its own frame on the slab yard's shell, flat too
-    expect(Object.keys(WORLDS)).toContain('tunable-world');
-    expect(isFlatWorld('tunable-world')).toBe(true);
-    // « Ligne Express » (2026-12-06): its own engine on the slab yard's shell, flat too
-    expect(Object.keys(WORLDS)).toContain('ligne-express');
-    expect(isFlatWorld('ligne-express')).toBe(true);
+    for (const id of FLAT) {
+      expect(Object.keys(WORLDS), id).toContain(id);
+      expect(isFlatWorld(id), id).toBe(true);
+    }
+  });
+  it('a deleted world is neither a world nor flat', () => {
+    for (const id of GONE) {
+      expect(Object.keys(WORLDS), id).not.toContain(id);
+      expect(isFlatWorld(id), id).toBe(false);
+    }
   });
 });

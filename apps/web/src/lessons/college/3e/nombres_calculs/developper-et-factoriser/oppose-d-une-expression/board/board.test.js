@@ -69,7 +69,7 @@ describe('L’opposé d’une expression — the script of the lesson on the boa
     expect(s.kind).toBe('situation');
     expect(steps.filter((x) => x.kind === 'situation')).toHaveLength(1);
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf(lesson, 'slab-yard'))).toBe('none');
+    expect(situationProof(s, boardAskOf(lesson, 'bd-festival'))).toBe('none');
     // the yard's numbers, read from the yard itself
     expect(OPENING).toEqual([ORDER.filter((o) => o.k === 'strip').length, ORDER.filter((o) => o.k === 'unit').length]);
     expect(OPENING).toEqual([2, 3]);

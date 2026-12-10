@@ -8,8 +8,7 @@ export const LESSON_PACK = {
   id: 'double-distributivite',
   // PAUSED (owner, 2026-11-18): phones are not built for now
   phone: false,
-  // the FLAT world « Le cadre extensible » on kit2d (no three.js), played with this lesson's yard; the story road
-  // « Le jardin partagé » stays playable at `?monde=reglable`, « Le chantier des dalles » at `?monde=dalles`
+  // its own flat world « Le cadre extensible » on kit2d (no three.js): the story is world/story.js
   world: { id: 'cake-frame', content: () => import('./world').then((m) => m.lesson) },
   // its world's content carries the kit's « Espace d’entraînement » (world/practice.js): the door is on its home
   training: true,

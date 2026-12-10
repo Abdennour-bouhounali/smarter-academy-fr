@@ -13,7 +13,6 @@ import { YARD } from './yard';
 
 export const lesson = tunableLesson({
   road: ROAD,
-  keep: {},
   yard: YARD,
   evidence,
   text: { title: 'Vitesse, débit, masse volumique', subtitle: 'Le centre aquatique' },

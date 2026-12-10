@@ -117,7 +117,7 @@ describe('Très grand, très petit — the script of the lesson on the board', (
     expect(s).toMatchObject({ id: 'situation', kind: 'situation' });
     expect(steps.filter((x) => x.kind === 'situation')).toHaveLength(1);
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf(lesson, 'grand-zoom'))).toBe('none');
+    expect(situationProof(s, boardAskOf(lesson, 'tunable-world'))).toBe('none');
     // the numbers are the world's first target, quoted on purpose
     const t = TARGETS[0];
     expect([SITUATION.m, SITUATION.e]).toEqual([t.a, t.e]);

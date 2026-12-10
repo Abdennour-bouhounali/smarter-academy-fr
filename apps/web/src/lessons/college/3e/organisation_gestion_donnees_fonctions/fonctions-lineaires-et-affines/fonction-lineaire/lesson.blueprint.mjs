@@ -2,8 +2,9 @@
  * THE SPEC of lesson `fonction-lineaire` — its rules written ONCE. `npm run lesson:build -- fonction-lineaire` compiles
  * it into the knowledge sheets, the revision page, the exercise bank (with `bank.blueprint.mjs`) and the GLUE of the
  * flat lesson (`flat` part → index, routes, pack, config, world/index.js, world/evidence.js, world/practice.js —
- * scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js`, `world/places.js` (the road: a hike — the
- * fountain, the trail, the walkers, the hut's kitchen), `world/waves.js` (the quick questions). Own numbers.
+ * scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js` (the keys and their rules),
+ * `world/express.js` (the game: « Ligne Express », an evening of deliveries on a cargo bike), `world/waves.js` (the
+ * quick questions). Own numbers.
  * The keys follow the STORY: 🗝 lineaire (P1), 🗝 droite (P2), 🗝 coefficient (P4), 🗝 modeliser (P3).
  */
 export default {
@@ -294,11 +295,9 @@ export default {
   },
   flat: {
     // « Ligne Express » (2026-12-06, owner: « totally free … the game of the year »): an evening of deliveries on an
-    // electric cargo bike — its check-up, four stations, the rush (world/express.js). The hike it played before,
-    // « La randonnée au lac » on « Le monde réglable » (world/places.js), stays at `?monde=randonnee`.
+    // electric cargo bike — its check-up, four stations, the rush (world/express.js).
     world: 'ligne-express',
     worldName: 'Ligne Express',
-    keep: { randonnee: 'tunable-world' },
     emoji: '⚡',
     minutes: 60,
     description:

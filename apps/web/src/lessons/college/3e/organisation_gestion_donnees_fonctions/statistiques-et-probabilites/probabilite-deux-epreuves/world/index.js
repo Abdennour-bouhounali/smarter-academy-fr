@@ -13,7 +13,6 @@ import { YARD } from './yard';
 
 export const lesson = tunableLesson({
   road: ROAD,
-  keep: {},
   yard: YARD,
   evidence,
   text: { title: 'Deux tirages : le tableau à double entrée', subtitle: 'La fête du collège' },

@@ -7,7 +7,6 @@ describe('teacherInWorld — a teacher or an admin in the world plays the previe
   it('« Essayer comme un élève » and the world’s own address both open the preview', () => {
     expect(teacherInWorld(true, q('?apercu=eleve'))).toBe(true);
     expect(teacherInWorld(true, q('?monde=1'))).toBe(true);
-    expect(teacherInWorld(true, q('?monde=zoom'))).toBe(true);
   });
 
   it('his plain lesson address stays his card', () => {
@@ -19,5 +18,10 @@ describe('teacherInWorld — a teacher or an admin in the world plays the previe
     expect(teacherInWorld(false, q('?apercu=eleve'))).toBe(false);
     expect(teacherInWorld(false, q('?monde=1'))).toBe(false);
     expect(opensWorldNow(q('?monde=1'))).toBe(true);
+  });
+
+  it('a lesson has one world: no word opens a former version', () => {
+    expect(opensWorldNow(q('?monde=zoom'))).toBe(false);
+    expect(teacherInWorld(true, q('?monde=reglable'))).toBe(false);
   });
 });

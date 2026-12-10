@@ -430,7 +430,6 @@ async function recette(H) {
 }
 
 export default {
-  keptWorld: { word: 'ile', id: 'riddle-isle' },
   places: {
     echauffement: warmupWalk({ link: /^\/courses\/college\/3e\/nombres_calculs\//, questions: 6 }),
     pichet,

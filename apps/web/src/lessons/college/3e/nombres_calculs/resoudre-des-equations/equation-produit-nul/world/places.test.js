@@ -39,7 +39,7 @@ describe('the road of « equation-produit-nul »: the film club', () => {
     ROOMS.forEach((id) => expect(() => checkScreen(place(id).scene), id).not.toThrow());
     expect(ROOMS.map((id) => place(id).key.id)).toEqual(KEYS);
     expect(lesson.road).toBe(ROAD);
-    expect(lesson.keep).toEqual({ ile: 'riddle-isle' });
+    expect(lesson.keep).toBeUndefined(); // ONE world: nothing kept behind another address (founder, 2026-12-10)
   });
 
   it('ONE story, indoors: he WALKS from the screen to the desk — no scooter, and no money', () => {

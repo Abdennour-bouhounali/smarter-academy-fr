@@ -237,9 +237,8 @@ export default {
   },
   flat: {
     // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the film club's screen, its remote, the
-    // film's card); the island stays playable at `?monde=ile`
+    // film's card)
     world: 'tunable-world',
-    keep: { ile: 'riddle-isle' },
     worldName: 'Le ciné-club',
     emoji: '🎬',
     minutes: 55,

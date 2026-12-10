@@ -224,9 +224,8 @@ export default {
   },
   flat: {
     // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the film club's square screen, two
-    // opposite settings, the wall of photos); the island stays playable at `?monde=ile`
+    // opposite settings, the wall of photos)
     world: 'tunable-world',
-    keep: { ile: 'riddle-isle' },
     worldName: 'La soirée photo',
     emoji: '📸',
     minutes: 50,

@@ -73,7 +73,7 @@ describe('Prouver avec des lettres — the script of the lesson on the board', (
     expect(s.kind).toBe('situation');
     expect(steps.filter((x) => x.kind === 'situation')).toHaveLength(1);
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf(lesson, 'slab-yard'))).toBe('none');
+    expect(situationProof(s, boardAskOf(lesson, 'talent-show'))).toBe('none');
     // the yard's numbers, read from the yard itself: its sides, and what each recipe gives for them
     expect(OPENING.sides).toEqual(STORY_SIDES);
     expect(FACTS.opening.runs).toEqual(STORY_SIDES.map((v) => [INES.chain(v).at(-1), MALIK.chain(v).at(-1)]));

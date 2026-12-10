@@ -31,15 +31,15 @@ const typeset = (v) =>
 /** A number in a formula: a decimal comma. */
 const d = (v) => String(v).replace('.', '{,}');
 /** The multiplier of an evolution of t % (t signed), computed in hundredths. */
-export const coef = (t) => (100 + t) / 100;
+const coef = (t) => (100 + t) / 100;
 /** What an evolution of t % makes of n. */
-export const after = (n, t) => (n * (100 + t)) / 100;
+const after = (n, t) => (n * (100 + t)) / 100;
 /**
  * The claim of a written answer whose holes may hold a multiplier: each value is read in the unit of its hole (`per`:
  * 100 for a multiplier, counted in hundredths; 1 for a whole number) — a value that is not a whole number of that unit
  * claims nothing.
  */
-export const countedOf = (key, expected, per) => (values) => {
+const countedOf = (key, expected, per) => (values) => {
   const whole = (v, k) => {
     const n = typeof v === 'number' ? Math.round(v * per[k]) : null;
     return n !== null && Math.abs(v * per[k] - n) < 1e-9 ? n : null;
@@ -49,26 +49,26 @@ export const countedOf = (key, expected, per) => (values) => {
 
 // —— the machines of the story: DATA only (`t`: the percentage, signed) ——
 /** The enlarger: every poster comes out 20 % wider. */
-export const AGRANDISSEUR = { t: 20 };
+const AGRANDISSEUR = { t: 20 };
 /** The reducer: every poster comes out 20 % narrower. */
-export const REDUCTEUR = { t: -20 };
+const REDUCTEUR = { t: -20 };
 /** The poster of the lesson windows (cm). */
-export const AFFICHE = 50;
+const AFFICHE = 50;
 /** Two machines without a label (the lesson window of 🗝 taux): their multipliers, in hundredths. */
-export const SANS = { up: 135, down: 70 };
+const SANS = { up: 135, down: 70 };
 
 // —— the written answers ——
 /** P1: a club of 160 members, 25 % more. */
-export const W1 = { n: 160, t: 25 };
+const W1 = { n: 160, t: 25 };
 /** P2: a session of 60 minutes, 35 % shorter. */
-export const W2 = { n: 60, t: -35 };
+const W2 = { n: 60, t: -35 };
 /** P3: a width that goes from 50 cm to 44 cm. */
-export const W3 = { from: 50, to: 44 };
+const W3 = { from: 50, to: 44 };
 const W3_H = (W3.to * 100) / W3.from; // its multiplier, in hundredths
 const W3_C = W3_H / 100;
 const W3_T = 100 - W3_H;
 
-export const WRITTEN = typeset({
+const WRITTEN = typeset({
   hausse: {
     intro: 'Sans la machine, comme sur ta copie : une augmentation, une seule multiplication.',
     prompt: `Un club compte $${W1.n}$ adhérents. L’an prochain, leur nombre augmente de $${W1.t}\\,\\%$. Par quel nombre multiplie-t-on $${W1.n}$ ? Combien d’adhérents le club comptera-t-il ?`,
@@ -99,13 +99,13 @@ export const WRITTEN = typeset({
 });
 
 // —— the exam sheet: the entries of a media library, three weeks ——
-export const MEDIATHEQUE = { n: 400, t1: 15, t2: -20 };
+const MEDIATHEQUE = { n: 400, t1: 15, t2: -20 };
 const M2 = after(MEDIATHEQUE.n, MEDIATHEQUE.t1);
 const M3 = after(M2, MEDIATHEQUE.t2);
 const M_H = (M3 * 100) / MEDIATHEQUE.n; // the multiplier of the three weeks, in hundredths
 const M_C = M_H / 100;
 const M_T = 100 - M_H;
-export const BREVET = typeset({
+const BREVET = typeset({
   title: 'Les entrées de la médiathèque',
   statement: `La première semaine de janvier, une médiathèque enregistre $${MEDIATHEQUE.n}$ entrées. La deuxième semaine, ce nombre augmente de $${MEDIATHEQUE.t1}\\,\\%$. La troisième semaine, il diminue de $${-MEDIATHEQUE.t2}\\,\\%$ par rapport à la deuxième.`,
   parts: [
@@ -139,7 +139,7 @@ export const BREVET = typeset({
 // —— the warm-up road ——
 const BASE = '/courses/college/3e/organisation_gestion_donnees_fonctions';
 const LINEAIRE = { title: 'Fonction linéaire et proportionnalité', path: `${BASE}/fonction-lineaire` };
-export const SKILLS = typeset({
+const SKILLS = typeset({
   pourcentage: {
     name: 'Prendre un pourcentage d’un nombre',
     recall: 'Prendre $t\\,\\%$ d’un nombre, c’est le multiplier par $\\dfrac{t}{100}$.',
@@ -270,7 +270,7 @@ const NO = [
     'Tu as multiplié $12$ par $10$ : le coefficient est l’image divisée par le nombre.',
   ],
 ];
-export const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
+const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
 
 const UP = AGRANDISSEUR.t;
 const DOWN = -REDUCTEUR.t;

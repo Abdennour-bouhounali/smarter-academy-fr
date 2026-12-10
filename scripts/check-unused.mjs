@@ -73,6 +73,8 @@ const PYRAMIDS = 'pyramids world — read by the Algerian lesson; no French less
 const SLAB_API =
   'the slab yard’s lesson-side API (slabYard/index.js, kept whole) re-exports it for the unit’s next lessons';
 const KIT2D = 'kit2d’s API for the 2D lessons (GAME_WORLD.md §0); the next lessons of the campaign import it';
+const MISSION_MODE =
+  'the atelier’s mission mode lost its host with the gallery world (2026-12-10); the founder decides';
 const KEPT = {
   // test-only on purpose (2026-12-10): the sound service's hooks for its unit tests (docs/architecture/SOUND.md §9)
   'apps/web/src/sound/service.js#__reset': 'forgets every claim and choice between two tests (service.test.js)',
@@ -132,11 +134,6 @@ const KEPT = {
   'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#polyT': SLAB_API,
   'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#sideT': SLAB_API,
   'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#exprT': SLAB_API,
-  // the vault world (GAME_WORLD.md « The vault »): its lessons now play on `riddle-isle`; its skin is read by nothing
-  'apps/web/src/lessons/common/gameworld/vault/skin.js#VAULT_SKIN':
-    'vault world refused 2026-12-02, deletion awaits the owner’s word',
-  'apps/web/src/lessons/common/gameworld/vault/index.js#VAULT_SKIN':
-    'vault world refused 2026-12-02, deletion awaits the owner’s word',
   // pure calculations whose only readers were legacy lessons retired on 2026-12-05 (`pythagore-3e`,
   // `fonctions-affines-3e`): tested, read by nothing
   'packages/core/geometry.js#computeHypotenuse':
@@ -147,12 +144,15 @@ const KEPT = {
     'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
   'packages/core/algebra.js#intersectionOfAffine':
     'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
-  // the vault's balance lock: its only user, « Vers le brevet — Résoudre des équations », was deleted with every
-  // end-of-unit lesson by the founder on 2026-12-10
-  'apps/web/src/lessons/common/gameworld/vault/index.js#balance':
-    'its only lesson deleted 2026-12-10, deletion of the lock awaits the owner’s word',
-  'apps/web/src/lessons/common/gameworld/vault/locks.js#balance':
-    'its only lesson deleted 2026-12-10, deletion of the lock awaits the owner’s word',
+  // the MISSION mode of « L’atelier des machines » (founder, 2026-12-03: « use A and Some from C »): its host was the
+  // gallery world, deleted on 2026-12-10 with every former world. The atelier still carries the mode
+  // (`tools/MachineAtelier.jsx`, `mission = …`) and its tests still play it; whether missions come back in a kit2d
+  // world or leave the atelier is the founder's to say
+  'apps/web/src/lessons/common/lessonlab/workbench/machineMission.js#stopsOf': MISSION_MODE,
+  'apps/web/src/lessons/common/lessonlab/workbench/machineMission.js#stopOf': MISSION_MODE,
+  'apps/web/src/lessons/common/lessonlab/workbench/machineMission.js#enter': MISSION_MODE,
+  'apps/web/src/lessons/common/gameworld/numberGallery/functions.js#namesNumber':
+    'the guard « this sentence does not name that number », run by the tests of the atelier’s missions',
   // the forge test of `triangles-semblables` reads the rounds the forges' cases are built from (2026-11-27)
   'apps/web/src/lessons/college/3e/espace_geometrie/thales-et-triangles-semblables/triangles-semblables/world/forges.js#PAIR_CASES':
     'the forge test checks every case against the design’s rounds',

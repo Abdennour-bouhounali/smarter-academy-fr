@@ -1,9 +1,9 @@
 /**
  * 3e — « Développer un produit de deux sommes » (lesson 2 of the unit « Développer et factoriser », programme items
- * `3e.m1.r10`, `3e.m1.r11`). A v2 lesson played in the FLAT world « Le chantier des dalles » (`slab-yard`, no three.js;
- * `lesson.pack.js`, `world/`), ported from the prototype `docs/reports/mockups/chantier/l2.js` (not validated by the
- * owner). It has NO module page: the `modules` below are DATA — their ids and numbers are how progress is stored (a step
- * of the yard that names a module marks it when its star is earned: `world/yard.js › step.module`), every report reads
+ * `3e.m1.r10`, `3e.m1.r11`).
+ * A v2 lesson played in its own flat world `cake-frame` « Le cadre extensible » on kit2d (`lesson.pack.js`, `world/story.js`). It has NO
+ * module page: the `modules` below are DATA — their ids and numbers are how progress is stored (a place of the story
+ * that names a module marks it: `world/story.js`; the kit's pages read the keys of `world/yard.js`), every report reads
  * them, and their addresses redirect to the lesson's home.
  */
 export const LESSON_BASE_PATH = '/courses/college/3e/nombres_calculs/double-distributivite';

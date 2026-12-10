@@ -16,7 +16,7 @@
  *                           cinq-equipes (P3).
  *   6–7                     the written answers and the brevet problem (the kit's rounds), then the fiche.
  * The lesson object: the isles' content (`./index.js`, unchanged — its keys, tablets, trainer, sittings, knowledge) PLUS
- * this road, the isles world kept at `?monde=iles` and for the training space's levels (its ladder is the isles').
+ * this road, and the isles world for the training space's levels (its ladder is the isles').
  */
 import { lesson as isles } from './index';
 import { brevet, fiche, written } from '../../../../../../common/gameworld/slabYard';
@@ -579,9 +579,8 @@ export const ROAD = {
 export const lesson = {
   ...isles,
   road: checkRoad(ROAD, isles.keys),
-  // the world this lesson played before stays playable at `?monde=iles` (`tunable/Tunable.jsx`)
-  keep: { iles: 'divisor-isles' },
-  // the training space's levels are the isles' ladder: they open in the isles world
+  // the training space's levels are the isles' ladder: they open in the isles world (`tunable/Tunable.jsx`); the isles
+  // world is no longer kept behind another address (founder, 2026-12-10)
   levelsIn: 'divisor-isles',
   // the class board keeps the isles' plank bridges under its cards (`lessonScripts.js › boardAskOf`)
   boardAsk: 'bridge',

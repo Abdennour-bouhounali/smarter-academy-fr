@@ -13,7 +13,6 @@ import { YARD } from './yard';
 
 export const lesson = tunableLesson({
   road: ROAD,
-  keep: {},
   yard: YARD,
   evidence,
   text: { title: 'Cosinus, sinus et tangente d’un angle', subtitle: 'Le parc dans les arbres' },

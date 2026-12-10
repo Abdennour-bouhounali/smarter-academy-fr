@@ -31,28 +31,28 @@ const typeset = (v) =>
 
 // —— the lifts of the story: DATA only (`a` metres a second, `b` metres above the ground at the start) ——
 /** The glass lift: it leaves a footbridge 12 m above the ground and climbs 3 m a second. */
-export const ASCENSEUR = { a: 3, b: 12 };
+const ASCENSEUR = { a: 3, b: 12 };
 /** The panoramic lift: it leaves a landing 6 m above the ground and climbs 4 m a second. */
-export const PANORAMIQUE = { a: 4, b: 6 };
+const PANORAMIQUE = { a: 4, b: 6 };
 /** Two readings of a cabin (the lesson window of 🗝 calcul): at 2 s 14 m, at 5 s 23 m. */
-export const MESURES = { x1: 2, y1: 14, x2: 5, y2: 23 };
+const MESURES = { x1: 2, y1: 14, x2: 5, y2: 23 };
 const M_A = (MESURES.y2 - MESURES.y1) / (MESURES.x2 - MESURES.x1);
 const M_B = MESURES.y1 - M_A * MESURES.x1;
 
 // —— the written answers ——
 /** P1: a pool that already holds 200 L, a hose adds 15 L a minute. */
-export const W1 = { a: 15, b: 200, x: 8 };
+const W1 = { a: 15, b: 200, x: 8 };
 /** P2: the line of g(x) = 2x + 3 — its points of abscissas 0 and 4. */
-export const W2 = { a: 2, b: 3, x: 4 };
+const W2 = { a: 2, b: 3, x: 4 };
 /** P3: a cabin that goes DOWN, k(x) = −2x + 18 — where it starts, where it is after 4 s. */
-export const W3 = { a: -2, b: 18, x: 4 };
+const W3 = { a: -2, b: 18, x: 4 };
 /** P4: f is affine, f(1) = 5 and f(3) = 11. */
-export const W4 = { x1: 1, y1: 5, x2: 3, y2: 11 };
+const W4 = { x1: 1, y1: 5, x2: 3, y2: 11 };
 const W4_A = (W4.y2 - W4.y1) / (W4.x2 - W4.x1);
 const W4_B = W4.y1 - W4_A * W4.x1;
 const at = ({ a, b }, x) => a * x + b;
 
-export const WRITTEN = typeset({
+const WRITTEN = typeset({
   affine: {
     intro: 'Sans l’ascenseur, comme sur ta copie : une fonction à écrire avec $x$.',
     prompt: `Un bassin contient déjà $${W1.b}$ L d’eau. Un tuyau y ajoute $${W1.a}$ L chaque minute. On note $v(x)$ le volume, en litres, au bout de $x$ minutes. Écris $v(x)$, puis calcule le volume au bout de $${W1.x}$ minutes.`,
@@ -92,11 +92,11 @@ export const WRITTEN = typeset({
 });
 
 // —— the exam sheet: a tank and its pump ——
-export const CITERNE = { x1: 4, y1: 180, x2: 10, y2: 270, k: 6, vide: { a: -20, b: 300 } };
+const CITERNE = { x1: 4, y1: 180, x2: 10, y2: 270, k: 6, vide: { a: -20, b: 300 } };
 const C_A = (CITERNE.y2 - CITERNE.y1) / (CITERNE.x2 - CITERNE.x1);
 const C_B = CITERNE.y1 - C_A * CITERNE.x1;
 const C_END = CITERNE.vide.b / -CITERNE.vide.a;
-export const BREVET = typeset({
+const BREVET = typeset({
   title: 'La citerne et sa pompe',
   statement: `Une citerne contient déjà de l’eau. Une pompe y ajoute de l’eau à débit régulier : au bout de $${CITERNE.x1}$ minutes la citerne contient $${CITERNE.y1}$ L, au bout de $${CITERNE.x2}$ minutes $${CITERNE.y2}$ L. On note $v(x)$ le volume, en litres, au bout de $x$ minutes. La fonction $v$ est affine.`,
   parts: [
@@ -142,7 +142,7 @@ const PATHS = {
   notion: { title: 'Qu’est-ce qu’une fonction ? Image et antécédent', path: `${BASE}/notion-de-fonction` },
   lire: { title: 'Lire une fonction dans un tableau ou sur une courbe', path: `${BASE}/lire-une-fonction` },
 };
-export const SKILLS = typeset({
+const SKILLS = typeset({
   lineaire: {
     name: 'La fonction linéaire',
     recall: 'Une fonction linéaire multiplie $x$ par un nombre fixe : $f(x) = ax$. Sa droite passe par l’origine.',
@@ -264,7 +264,7 @@ const NO = [
     'Essaie avec le point d’ordonnée $5$ : est-il sur l’axe vertical quand son abscisse vaut $5$ ?',
   ],
 ];
-export const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
+const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
 
 export const YARD = typeset({
   title: 'Fonction affine et sa droite',

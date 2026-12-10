@@ -296,9 +296,8 @@ export default {
   },
   flat: {
     // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the science lab's optics bench, an image
-    // smaller than the slide, a written order, boxes of lenses); the climb stays playable at `?monde=zoom`
+    // smaller than the slide, a written order, boxes of lenses)
     world: 'tunable-world',
-    keep: { zoom: 'grand-zoom' },
     worldName: 'Le labo de sciences',
     emoji: '🔬',
     minutes: 60,

@@ -127,8 +127,8 @@ export function ZeroRider({
  * `TAXI_ZERO`, `mount="seat"`. The ride by taxi (`Ride`, `to.travel: 'taxi'`) and the scenes with a taxi (`meter/`)
  * draw THIS car, so the car he arrives in is the car of the scene. `tint`: blue, green, rose.
  */
-export const TAXI_ZERO = 0.42;
-export function Taxi({ tint = 'blue' }) {
+const TAXI_ZERO = 0.42;
+function Taxi({ tint = 'blue' }) {
   return (
     <g className={`tw-taxi tw-taxi--${tint}`}>
       <path d="M-50 -8 v-12 q0 -7 9 -7 h60 q16 0 21 9 l5 10 z" className="tw-taxi__body" />

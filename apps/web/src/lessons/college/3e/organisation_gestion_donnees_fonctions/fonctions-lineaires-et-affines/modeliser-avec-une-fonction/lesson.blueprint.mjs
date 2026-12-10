@@ -2,8 +2,9 @@
  * THE SPEC of lesson `modeliser-avec-une-fonction` — its rules written ONCE. `npm run lesson:build --
  * modeliser-avec-une-fonction` compiles it into the knowledge sheets, the revision page, the exercise bank (with
  * `bank.blueprint.mjs`) and the GLUE of the flat lesson (`flat` part → index, routes, pack, config, world/index.js,
- * world/evidence.js, world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js`,
- * `world/places.js` (the road: two taxis, then Léa's kitchen), `world/waves.js` (the quick questions). Own numbers.
+ * world/evidence.js, world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js`
+ * (the keys and their rules), `world/story.js` (the game: « En route pour la fête » on kit2d), `world/waves.js` (the
+ * quick questions). Own numbers.
  */
 export default {
   id: 'modeliser-avec-une-fonction',
@@ -244,9 +245,8 @@ export default {
   },
   flat: {
     // « En route pour la fête » on kit2d since 2026-12-08 (its story: world/story.js — the blue taxi, the dance floor,
-    // the guests' two taxis, the garden's candles); « Le monde réglable » stays at `?monde=reglable` (world/places.js)
+    // the guests' two taxis, the garden's candles)
     world: 'party-road',
-    keep: { reglable: 'tunable-world' },
     worldName: 'En route pour la fête',
     emoji: '🚕',
     minutes: 60,

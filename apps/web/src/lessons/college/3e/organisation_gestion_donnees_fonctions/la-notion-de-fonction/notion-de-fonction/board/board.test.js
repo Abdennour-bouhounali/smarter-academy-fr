@@ -71,7 +71,7 @@ describe('La notion de fonction — the script of the lesson on the board', () =
     expect(s).toMatchObject({ id: 'situation', kind: 'situation' });
     expect(steps.filter((x) => x.kind === 'situation')).toHaveLength(1);
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf(lesson, 'number-gallery'))).toBe('none');
+    expect(situationProof(s, boardAskOf(lesson, 'food-truck'))).toBe('none');
     // the world's numbers (`world/yard.js › G`, `TICKETS[0]`), the ticket computed apart: 4 € × 3 + 3 €
     expect(OPENING).toEqual({ menus: TICKETS[0].x, perMenu: 4, delivery: 3, ticket: 4 * 3 + 3 });
     expect(TICKETS[0].fn).toBeUndefined(); // the first ticket is the meal kiosk's

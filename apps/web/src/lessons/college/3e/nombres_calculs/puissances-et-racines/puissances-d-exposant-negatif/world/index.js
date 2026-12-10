@@ -13,7 +13,6 @@ import { YARD } from './yard';
 
 export const lesson = tunableLesson({
   road: ROAD,
-  keep: { zoom: 'grand-zoom' },
   yard: YARD,
   evidence,
   text: { title: 'Les puissances d’exposant négatif', subtitle: 'Le labo de sciences' },

@@ -263,9 +263,8 @@ export default {
   },
   flat: {
     // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the juice bar of the school fête: the
-    // pitcher, the tank, the recipe); the island stays playable at `?monde=ile`
+    // pitcher, the tank, the recipe)
     world: 'tunable-world',
-    keep: { ile: 'riddle-isle' },
     worldName: 'Le bar à jus',
     emoji: '🧃',
     minutes: 55,

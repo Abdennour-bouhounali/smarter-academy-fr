@@ -33,7 +33,7 @@ describe('the road of « equation-x-carre-egal-a »: the photo evening', () => {
     ROOMS.forEach((id) => expect(checkScreen(place(id).scene).square, id).toBe(true));
     expect(ROOMS.map((id) => place(id).key.id)).toEqual(KEYS);
     expect(lesson.road).toBe(ROAD);
-    expect(lesson.keep).toEqual({ ile: 'riddle-isle' });
+    expect(lesson.keep).toBeUndefined(); // ONE world: nothing kept behind another address (founder, 2026-12-10)
   });
 
   it('ONE story, indoors: he WALKS — no scooter, no money, and no word of the island', () => {

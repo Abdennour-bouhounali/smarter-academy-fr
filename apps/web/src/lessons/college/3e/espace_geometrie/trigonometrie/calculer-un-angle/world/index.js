@@ -13,7 +13,6 @@ import { YARD } from './yard';
 
 export const lesson = tunableLesson({
   road: ROAD,
-  keep: {},
   yard: YARD,
   evidence,
   text: { title: 'Calculer un angle dans un triangle rectangle', subtitle: 'Le parc dans les arbres' },

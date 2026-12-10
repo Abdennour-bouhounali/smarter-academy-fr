@@ -1,19 +1,16 @@
 // THE WALK of a lesson of the flat world « Le monde réglable » (`tunable-world`, gameworld/tunable), as a student,
-// from the lesson's home to the end of the road — this world's counterpart of `number-gallery.mjs`.
+// from the lesson's home to the end of the road.
 //   E2E_BASE=http://localhost:<port> E2E_SIZE=1366x768 node apps/web/e2e/tunable-world.mjs <outDir> [--lesson=<id>]
 // Every place whose id has a function in the lesson's descriptor `e2e/lessons/<id>.tunable.mjs` is played BY HAND (real
 // keyboard and mouse, a wrong announcement first); the others — the written answers, the brevet, the fiche — by
 // « Démo ▸ », and SAID so. Checked on the way: the ride is always forward and a held key never sticks, nothing leaves the
 // window, a place won shows its card, the road map lights the places done, « Recommencer la leçon » asks first and
-// « Annuler » changes nothing, a first try posts evidence; the lesson's previous world opens at `?monde=galerie`.
+// « Annuler » changes nothing, a first try posts evidence; the word of a former world (`?monde=galerie`…) opens none.
 //
 // THE DESCRIPTOR — `apps/web/e2e/lessons/<id>.tunable.mjs`:
-//   export default { places: { <placeId>: async (h) => { … } }, examples?: { <placeId>: RegExp }, keptWorld?: { … } }
+//   export default { places: { <placeId>: async (h) => { … } }, examples?: { <placeId>: RegExp } }
 //   `examples`: what « Ton exemple » of a place's lesson window must show after this walk — HIS last launch there, not
 //   the window's default (tested on the TeX sources of its formulas, joined by « | », then its plain text)
-//   `keptWorld.seed`: a save of the kept world written in the lesson's FIRST save before the walk starts; the road must
-//   leave it byte for byte (one save slot per world, `kit/saveSync.js`), and the kept world, opened after the road,
-//   shows `stars` (its dev handle: `window.__gallery` or `window.__world`); the road's own slot stays as it was.
 // called when the place is open; it plays every goal of the place and returns when the place is won (its card). `h`:
 //   page, w, shot(name), until(fn, arg?, timeout?), state() (window.__tunable.state()), scene() (its `.scene`),
 //   click(sel), dragTo(fromSel, toSel), press(key, n?), typeNumber(n) (⌫ ×4 then the digits), pull() (Entrée, then the
@@ -24,8 +21,8 @@ import { createWalk, lessonUrl } from './lib/walk.mjs';
 
 const flag = (name, fallback) =>
   process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
-const LESSON = flag('lesson', 'notion-de-fonction');
-const CHAPTER = flag('chapter', 'organisation_gestion_donnees_fonctions');
+const LESSON = flag('lesson', 'calculer-avec-des-fractions');
+const CHAPTER = flag('chapter', 'nombres_calculs');
 const w = createWalk(`tunable-world-${LESSON}`);
 const EXIT = ['[data-tw-quit]'];
 const SOUND = ['[data-tw-sound]'];
@@ -37,15 +34,13 @@ const BY_HAND = DESCRIPTOR?.places ?? {};
 
 await w.run(async () => {
   const UID = 9561;
-  // one save slot per world (`kit/saveSync.js`): the lesson's first save is the kept world's, the road has its own
-  const FIRST = `u_${UID}_smarter_world_${LESSON}`;
-  const ROAD_SLOT = `${FIRST}@tunable-world`;
-  const seeded = DESCRIPTOR?.keptWorld?.seed ?? null;
+  // one save slot per world (`kit/saveSync.js`): the road has its own
+  const ROAD_SLOT = `u_${UID}_smarter_world_${LESSON}@tunable-world`;
   const { page } = await w.student({
     uid: UID,
     lessonId: LESSON,
     url: lessonUrl(CHAPTER, LESSON),
-    seed: seeded ? { [FIRST]: seeded } : {},
+    seed: {},
   });
   const raw = (key) => page.evaluate((k) => localStorage.getItem(k), key);
   const state = () => page.evaluate(() => window.__tunable.state());
@@ -365,31 +360,16 @@ await w.run(async () => {
   w.check(back.place === places[0].id && !back.map, `going back to « ${places[0].id} » opens it`);
   await shot('a place replayed from the map');
 
-  // —— the lesson's previous world is still playable ——
-  if (DESCRIPTOR?.keptWorld) {
-    const { word, id, stars } = DESCRIPTOR.keptWorld;
-    const roadBefore = await raw(ROAD_SLOT);
-    w.check(Boolean(JSON.parse(roadBefore ?? 'null')?.road), 'the road wrote its progress in its own save slot');
-    if (seeded)
-      w.check(
-        (await raw(FIRST)) === JSON.stringify(seeded),
-        'the whole road left the kept world’s save byte for byte as it was',
-      );
-    await page.goto(`${lessonUrl(CHAPTER, LESSON)}?monde=${word}`);
-    await page.waitForSelector('[data-gameworld]', { timeout: 60000 });
-    await page.waitForTimeout(1500);
-    if (stars) {
-      const shown = await page.evaluate(() => window.__gallery?.state().stars ?? window.__world?.state?.stars ?? null);
-      w.check(
-        JSON.stringify(shown) === JSON.stringify(stars),
-        `the kept world shows the stars it had before the road (${JSON.stringify(shown)})`,
-      );
-    }
-    w.check((await raw(ROAD_SLOT)) === roadBefore, 'opening the kept world left the road’s slot as it was');
+  // —— a lesson has ONE world (founder, 2026-12-10): the word of a former world opens NO world ——
+  w.check(Boolean(JSON.parse((await raw(ROAD_SLOT)) ?? 'null')?.road), 'the road wrote its progress in its own save slot');
+  for (const word of ['galerie', 'ile', 'zoom', 'iles']) {
+    await page.goto(`${lessonUrl(CHAPTER, LESSON)}?monde=${word}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(3000);
     w.check(
-      (await page.getAttribute('[data-gameworld]', 'data-gameworld')) === id,
-      `?monde=${word} opens the kept world « ${id} »`,
+      (await page.locator('[data-gameworld]').count()) === 0,
+      `?monde=${word} opens no former world: the lesson’s home`,
     );
-    await w.shot(page, `the kept world at monde=${word}`, { exit: null });
   }
+  // the home is not a world: a plain picture, its own walk (`lesson-doors.mjs`) checks that screen
+  if (process.argv[2]) await page.screenshot({ path: `${process.argv[2]}/99-no-former-world.png` });
 });

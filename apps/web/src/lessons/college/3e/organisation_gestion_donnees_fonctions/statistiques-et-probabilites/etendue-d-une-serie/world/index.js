@@ -4,17 +4,14 @@
  * steps, their rounds, their numbers and words), its evidence, its training space and its knowledge sheets, turned into
  * what the platform reads of any lesson's world content. Named in the lesson's pack (`lesson.pack.js`).
  */
-import { tunableLesson } from '../../../../../../common/gameworld/tunable';
+import { storyLesson } from '../../../../../../common/gameworld/kit2d/lesson';
 import { evidence } from './evidence';
 import { CARDS, KNOWLEDGE } from './knowledge';
-import { ROAD } from './places';
 import * as practice from './practice';
 import { STORY } from './story';
 import { YARD } from './yard';
 
-export const lesson = tunableLesson({
-  road: ROAD,
-  keep: { reglable: 'tunable-world' },
+export const lesson = storyLesson({
   story: STORY,
   yard: YARD,
   evidence,

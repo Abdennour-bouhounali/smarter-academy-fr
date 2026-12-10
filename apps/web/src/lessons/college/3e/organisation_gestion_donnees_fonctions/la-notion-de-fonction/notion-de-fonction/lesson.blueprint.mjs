@@ -1,8 +1,8 @@
 /**
  * THE BLUEPRINT of lesson `notion-de-fonction` (3e, unit « La notion de fonction », lesson 1 of 4) — compiled by
  * `npm run lesson:build -- notion-de-fonction` (knowledge sheets, revision page, bank, glue). Written by hand beside it:
- * `world/yard.js` (the game, in « La galerie des nombres »), `world/places.js` (the road of « Le monde réglable », the world
- * « Jouer » opens since 2026-12-03) and `world/waves.js`. Own contexts, own numbers, own wording.
+ * `world/story.js` (the game « Le food-truck de Léa », the flat world `food-truck` on kit2d), `world/yard.js` (the keys
+ * and their rules) and `world/waves.js`. Own contexts, own numbers, own wording.
  * Keys in the order of the game: P2 `image` (the kiosk's tickets), P1 `notation` (its screen), P3 `mots` (the price known).
  */
 export default {
@@ -244,9 +244,8 @@ export default {
   },
   flat: {
     // « Le food-truck de Léa » on kit2d since 2026-12-09 (its story: world/story.js — the counter, the order screen, the
-    // lost ticket); « Le monde réglable » stays at `?monde=reglable` (world/places.js), the gallery at `?monde=galerie`.
+    // lost ticket).
     world: 'food-truck',
-    keep: { reglable: 'tunable-world', galerie: 'number-gallery' },
     worldName: 'Le food-truck de Léa',
     emoji: '🛒',
     minutes: 55,

@@ -1,11 +1,10 @@
 /**
  * 3e — « Factoriser une différence de deux carrés » (lesson 3 of the unit « Développer et factoriser », programme item
- * `3e.m1.r12`; its P4 — the identities (a ± b)² — is `beyondProgramme`). A v2 lesson played, since 2026-12-05, on a STORY
- * road of « Le monde réglable » (« Le jardin partagé », `world/places.js`); its first world, the FLAT « Le chantier des
- * dalles » (`slab-yard`, no three.js; `lesson.pack.js`, `world/`), stays at `?monde=dalles`, ported from the prototype
- * `docs/reports/mockups/chantier/l3.js` (not validated by the owner). It has NO module page: the `modules` below are
- * DATA — their ids and numbers are how progress is stored (a step of the yard that names a module marks it when its star
- * is earned: `world/yard.js › step.module`), every report reads them, and their addresses redirect to the lesson's home.
+ * `3e.m1.r12`; its P4 — the identities (a ± b)² — is `beyondProgramme`).
+ * A v2 lesson played in its own flat world `judo-tournament` « Le tournoi de judo » on kit2d (`lesson.pack.js`, `world/story.js`). It has NO
+ * module page: the `modules` below are DATA — their ids and numbers are how progress is stored (a place of the story
+ * that names a module marks it: `world/story.js`; the kit's pages read the keys of `world/yard.js`), every report reads
+ * them, and their addresses redirect to the lesson's home.
  */
 export const LESSON_BASE_PATH = '/courses/college/3e/nombres_calculs/difference-de-deux-carres';
 

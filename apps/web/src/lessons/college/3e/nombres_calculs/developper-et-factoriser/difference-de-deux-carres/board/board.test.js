@@ -78,7 +78,7 @@ describe('Factoriser une différence de deux carrés — the script of the lesso
     expect(s.kind).toBe('situation');
     expect(steps.filter((x) => x.kind === 'situation')).toHaveLength(1);
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf(lesson, 'slab-yard'))).toBe('none');
+    expect(situationProof(s, boardAskOf(lesson, 'judo-tournament'))).toBe('none');
     // the yard's story says the same things: a square terrace of side a, a square pond of side b, a² − b² left
     const yard = readFileSync(new URL('../world/yard.js', import.meta.url), 'utf8');
     for (const w of ['terrasse CARRÉE de côté a', 'bassin carré de côté b', 'palettes rectangulaires', 'a² − b²'])

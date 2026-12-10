@@ -8,8 +8,7 @@ export const LESSON_PACK = {
   id: 'oppose-d-une-expression',
   // PAUSED (owner, 2026-11-18): phones are not built for now
   phone: false,
-  // the FLAT world « Le festival de la BD » on kit2d (no three.js), played with this lesson's yard; the story road
-  // « Le jardin partagé » stays at `?monde=reglable`, « Le chantier des dalles » at `?monde=dalles`
+  // its own flat world « Le festival de la BD » on kit2d (no three.js): the story is world/story.js
   world: { id: 'bd-festival', content: () => import('./world').then((m) => m.lesson) },
   // its world's content carries the kit's « Espace d’entraînement » (world/practice.js): the door is on its home
   training: true,

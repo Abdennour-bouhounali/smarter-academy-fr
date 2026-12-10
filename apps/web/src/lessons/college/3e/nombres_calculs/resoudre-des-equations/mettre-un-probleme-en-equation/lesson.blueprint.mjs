@@ -232,10 +232,8 @@ export default {
     next: 'Une équation où un produit vaut zéro : c’est la leçon suivante.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-04 (its road: world/places.js — the canal lock, then the market's balance);
-    // the island stays playable at `?monde=ile`
+    // « Le monde réglable » since 2026-12-04 (its road: world/places.js — the canal lock, then the market's balance)
     world: 'tunable-world',
-    keep: { ile: 'riddle-isle' },
     worldName: 'Du canal au marché',
     emoji: '⚖️',
     minutes: 60,

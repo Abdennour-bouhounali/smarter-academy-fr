@@ -1,23 +1,13 @@
-// Lesson `lire-une-fonction` in « La galerie des nombres » (`number-gallery`): every number the student reads or must
-// find is COMPUTED — checked here against values computed independently, by plain arithmetic; every level of the wall
-// goes through the world's own checkers (they throw on data the machine cannot play).
+// Lesson `lire-une-fonction`, its YARD (what the platform reads of it): every number the student reads or must find is
+// COMPUTED — checked here against values computed independently, by plain arithmetic. (The levels of the gallery's
+// wall went with that world on 2026-12-10; the lesson's own world is checked by `story.test.js`.)
 import { describe, it, expect } from 'vitest';
 import { answerOf, acceptHoles, curveOf } from '../../../../../../common/gameworld/numberGallery';
-import { gateOf, layout } from '../../../../../../common/gameworld/numberGallery/rules';
-import {
-  antecedentsOf,
-  flagsMiss,
-  imageMiss,
-  meaningOf,
-  namesNumber,
-  traceMiss,
-  traceOf,
-} from '../../../../../../common/gameworld/numberGallery/functions';
+import { namesNumber } from '../../../../../../common/gameworld/numberGallery/functions';
 import {
   ANTECEDENTS,
   BATTERY,
   BREVET,
-  GATES,
   HIKE,
   IMAGES,
   MEANINGS,
@@ -36,7 +26,6 @@ import { GENERATORS, isRight } from './waves';
 import { lesson } from './index';
 import { LESSON_CONFIG } from '../lesson.config';
 
-const curveIn = (lv) => lv.curve ?? BATTERY;
 const HOURS = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
 describe('the two curves of the wall', () => {
@@ -48,90 +37,6 @@ describe('the two curves of the wall', () => {
   it('the hike x(10 − x): 0, 9, 16, 21, 24, 25, 24, 21, 16 °C', () => {
     expect(curveOf(HIKE).pts).toEqual([0, 9, 16, 21, 24, 25, 24, 21, 16]);
     expect(HOURS.map((x) => 10 * x - x * x)).toEqual(curveOf(HIKE).pts);
-  });
-});
-
-describe('the levels of the wall, through the world’s checkers', () => {
-  it('trace: the asked hours are his to compute, and the calculation shown never gives its value away', () => {
-    expect(TRACES.map((lv) => traceOf(curveIn(lv), lv.ask).ask)).toEqual([
-      [1, 3, 6],
-      [2, 5, 7],
-    ]);
-    // what he computes: 5 × 1 × 7, 5 × 3 × 5, 5 × 6 × 2; then 2 × 8, 5 × 5, 7 × 3
-    expect([35, 75, 60]).toEqual([5 * 1 * 7, 5 * 3 * 5, 5 * 6 * 2]);
-    expect(TRACES[1].ask.map((x) => x * (10 - x))).toEqual([16, 25, 21]);
-    // a wrong height is answered with HIS height, never the value
-    for (const lv of TRACES)
-      for (const x of lv.ask) {
-        const c = curveOf(curveIn(lv));
-        for (let h = 0; h <= c.yMax; h += c.snap)
-          if (h !== c.value(x)) expect(namesNumber(traceMiss(curveIn(lv), x, h), c.value(x)), `${x}, ${h}`).toBe(false);
-      }
-  });
-  it('image: f(2) = 60, T(3) = 21, f(7) = 35 — a wrong line never names the point', () => {
-    expect(IMAGES.map((lv) => curveOf(curveIn(lv)).value(lv.x))).toEqual([60, 21, 35]);
-    expect([5 * 2 * 6, 3 * 7, 5 * 7 * 1]).toEqual([60, 21, 35]);
-    for (const lv of IMAGES) {
-      const c = curveOf(curveIn(lv));
-      for (let h = 0; h <= c.yMax; h += c.snap)
-        if (h !== c.value(lv.x)) expect(namesNumber(imageMiss(curveIn(lv), lv.x, h), c.value(lv.x))).toBe(false);
-    }
-  });
-  it('antecedents: 60 → 2 and 6, 75 → 3 and 5, 80 → 4 alone; a wrong flag never names a right hour', () => {
-    expect(ANTECEDENTS.map((lv) => antecedentsOf(curveIn(lv), lv.y))).toEqual([[2, 6], [3, 5], [4]]);
-    expect(HOURS.filter((x) => 5 * x * (8 - x) === 60)).toEqual([2, 6]);
-    expect(HOURS.filter((x) => 5 * x * (8 - x) === 75)).toEqual([3, 5]);
-    expect(HOURS.filter((x) => 5 * x * (8 - x) === 80)).toEqual([4]);
-    for (const lv of ANTECEDENTS) {
-      const good = antecedentsOf(curveIn(lv), lv.y);
-      for (const bad of HOURS.filter((x) => !good.includes(x))) {
-        const s = flagsMiss(curveIn(lv), lv.y, [bad]);
-        expect(s).toBeTruthy();
-        for (const g of good) expect(namesNumber(s, g), `${lv.y}: flag ${bad}`).toBe(false);
-      }
-      expect(flagsMiss(curveIn(lv), lv.y, good)).toBeNull();
-      if (good.length > 1) expect(flagsMiss(curveIn(lv), lv.y, [good[0]])).toMatch(/ailleurs aussi/);
-    }
-  });
-  it('meaning: f(2) = 60, f(4) = 80, T(3) = 21, T(5) = 25 — four different labels each', () => {
-    const read = MEANINGS.map((lv) => meaningOf(curveIn(lv), lv));
-    expect(read.map((m) => [m.x, m.y])).toEqual([
-      [2, 60],
-      [4, 80],
-      [3, 21],
-      [5, 25],
-    ]);
-    for (const m of read) expect(new Set(m.toks.map((t) => t.tex)).size).toBe(4);
-  });
-  it('every level has a title and Zéro’s sentence, and no sentence names the answer before he finds it', () => {
-    const answer = (lv) =>
-      lv.mode === 'image'
-        ? [curveOf(curveIn(lv)).value(lv.x)]
-        : lv.mode === 'antecedents'
-          ? antecedentsOf(curveIn(lv), lv.y)
-          : [];
-    for (const lv of [...TRACES, ...IMAGES, ...ANTECEDENTS, ...MEANINGS]) {
-      expect(typeof lv.cap).toBe('string');
-      expect(lv.intro.length).toBeGreaterThan(20);
-      for (const v of answer(lv)) expect(namesNumber(lv.intro, v), lv.intro).toBe(false);
-    }
-  });
-});
-
-describe('« Les portiques »', () => {
-  it('three puzzles, each with exactly one path (counted by hand)', () => {
-    const apply = ([k, n], v) => (k === 'times' ? v * n : k === 'plus' ? v + n : k === 'minus' ? v - n : v / n);
-    for (const g of GATES) {
-      let paths = 0;
-      for (const a of g.banks[0]) for (const b of g.banks[1]) if (apply(b, apply(a, g.start)) === g.target) paths++;
-      expect(paths).toBe(1);
-      expect(() => gateOf(g)).not.toThrow();
-    }
-    expect(GATES.map((g) => gateOf(g).path)).toEqual([
-      [0, 0],
-      [1, 0],
-      [1, 2],
-    ]);
   });
 });
 
@@ -218,7 +123,6 @@ describe('the lesson the platform reads', () => {
     const keys = YARD.steps.filter((s) => s.key);
     expect(keys.map((s) => s.key.id)).toEqual(['tableau', 'image', 'antecedents', 'sens']);
     expect(keys.every((s) => s.machine?.kind === 'battery')).toBe(true);
-    expect(layout(YARD.steps, { gates: true }).steps).toHaveLength(YARD.steps.length);
     expect(lesson.yard).toBe(YARD);
     const modules = YARD.steps.map((s) => s.module).filter(Number.isInteger);
     expect(modules.every((n) => LESSON_CONFIG.modules.some((m) => m.number === n))).toBe(true);

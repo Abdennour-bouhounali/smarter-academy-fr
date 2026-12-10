@@ -78,7 +78,7 @@ describe('Trouver un antécédent par le calcul — the script of the lesson on 
     expect(s).toMatchObject({ id: 'situation', kind: 'situation' });
     expect(steps.filter((x) => x.kind === 'situation')).toHaveLength(1);
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf(lesson, 'number-gallery'))).toBe('none');
+    expect(situationProof(s, boardAskOf(lesson, 'snow-week'))).toBe('none');
     // the world's numbers (`world/yard.js › PIPES[0]`): 4 € a menu, 3 € of delivery, 31 €; the menus found by searching
     expect(PIPES[0].target).toBe(31);
     expect(PIPES[0].fn.ops).toEqual([

@@ -13,7 +13,6 @@ import { YARD } from './yard';
 
 export const lesson = tunableLesson({
   road: ROAD,
-  keep: { zoom: 'grand-zoom' },
   yard: YARD,
   evidence,
   text: { title: 'Très grand, très petit : la notation scientifique', subtitle: 'Le labo de sciences' },

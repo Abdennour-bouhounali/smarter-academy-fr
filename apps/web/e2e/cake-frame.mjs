@@ -489,12 +489,16 @@ await w.run(async () => {
     }
   }
 
-  // the worlds the lesson kept still open at their address (`lesson.keep`), and this world is not mounted there
+  // a lesson has ONE world (founder, 2026-12-10): the word of a former world opens NO world — the lesson's home
   for (const word of ['reglable', 'dalles']) {
     await page.goto(`${lessonUrl(CHAPTER, LESSON)}?monde=${word}`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(4000);
-    const there = await page.evaluate(() => ({ k2: Boolean(window.__k2), body: document.body.innerText.length }));
-    w.check(!there.k2 && there.body > 0, `?monde=${word} opens the world the lesson kept, not this one`);
-    await w.shot(page, `90-kept-${word}`);
+    const there = await page.evaluate(() => ({
+      world: Boolean(window.__k2) || Boolean(document.querySelector('[data-gameworld]')),
+      body: document.body.innerText.length,
+    }));
+    w.check(!there.world && there.body > 0, `?monde=${word} opens no former world: the lesson’s home`);
+    // the home is not a world: a plain picture, its own walk (`lesson-doors.mjs`) checks that screen
+    if (process.argv[2]) await page.screenshot({ path: `${process.argv[2]}/90-no-former-world-${word}.png` });
   }
 });

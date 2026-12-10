@@ -46,12 +46,12 @@ describe('la séance en classe — the drawing of a board comes from its world',
     expect(BRIDGE_WORLD).toBe('divisor-isles');
     expect(boardAskOf({}, 'divisor-isles')).toBe('bridge');
     expect(boardAskOf(null, 'divisor-isles')).toBe('bridge');
-    for (const w of ['slab-yard', 'grand-zoom', 'riddle-isle', 'number-gallery', 'nile-pyramids', undefined]) {
+    for (const w of ['tunable-world', 'ligne-express', 'talent-show', 'science-stand', 'nile-pyramids', undefined]) {
       expect(boardAskOf({ rules: {} }, w), String(w)).toBe('none');
     }
     expect(boardAskOf({ boardAsk: 'none' }, 'divisor-isles')).toBe('none');
-    expect(boardAskOf({ boardAsk: 'bridge' }, 'slab-yard')).toBe('bridge');
-    expect(boardAskOf({ boardAsk: 'whatever' }, 'slab-yard')).toBe('none');
+    expect(boardAskOf({ boardAsk: 'bridge' }, 'tunable-world')).toBe('bridge');
+    expect(boardAskOf({ boardAsk: 'whatever' }, 'tunable-world')).toBe('none');
   });
 
   it('a situation builds its bridge only when it has one AND its world draws bridges', () => {

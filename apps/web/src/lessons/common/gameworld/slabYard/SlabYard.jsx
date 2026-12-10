@@ -1,7 +1,10 @@
 /**
- * « LE CHANTIER DES DALLES » — the flat world `slab-yard` (GAME_WORLD.md « The slab yard »): the default export a lesson's
- * pack names (`world: { id: 'slab-yard', content }`), mounted by `LessonGameWorld` like every world, with the same props:
- * { lesson, config, basePath, exitTo, onModule, completedModules, preview }.
+ * THE SHELL OF EVERY FLAT WORLD (GAME_WORLD.md « The slab yard »): a world on kit2d, « Ligne Express » and « Le monde
+ * réglable » each give it their engine (`mount`), their id (`world`) and their save slot (`slot`); `LessonGameWorld`
+ * mounts it like every world, with the same props: { lesson, config, basePath, exitTo, onModule, completedModules,
+ * preview }. It was first the flat world `slab-yard` « Le chantier des dalles », which no lesson opens any more
+ * (founder, 2026-12-10: a lesson has ONE world); its journey (`engine/core.js › mountYard`) is still the default
+ * engine here and goes when the engine's rounds — which every training-space level plays — are split from it.
  *
  * NO three.js: the board is SVG and DOM, drawn by an imperative engine (`engine/core.js`) this shell mounts into a
  * full-window portal and disposes on the way out. The shell plugs it into the platform (`kit/runtimeWiring.js`, the
@@ -35,7 +38,7 @@ export default function SlabYard({
   onModule,
   completedModules = [],
   preview = false,
-  // another flat world on the same shell (the island, `isle/Isle.jsx`): its own engine, mounted with the same options
+  // the world's own engine, mounted with the same options (every wrapper gives its own, with its id and its slot)
   mount = mountYard,
   world = 'slab-yard',
   // the save slot of a world that is not the lesson's first (`kit/saveSync.js`: one slot per world); null: the first

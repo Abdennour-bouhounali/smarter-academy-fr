@@ -4,8 +4,7 @@
  * `bank.blueprint.mjs`) and the GLUE of the flat lesson (`flat` part → index, routes, pack, config, world/index.js,
  * world/evidence.js, world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js`,
  * `world/story.js` (since 2026-12-08 the lesson's game: « Les affiches du vernissage » on kit2d — a copy room, a
- * stationer's, a print shop), `world/places.js` (the former road, kept at `?monde=reglable`: a print workshop — the
- * enlarger, the reducer, the machines that lost their label), `world/waves.js` (the quick questions). Own numbers.
+ * stationer's, a print shop), `world/waves.js` (the quick questions). Own numbers.
  * The keys follow the STORY: 🗝 hausse (P1), 🗝 baisse (P2), 🗝 taux (P3).
  */
 export default {
@@ -253,10 +252,8 @@ export default {
   },
   flat: {
     // « Les affiches du vernissage » since 2026-12-08 (kit2d; its story: world/story.js — the copy room, the
-    // stationer's, the print shop); « Le monde réglable » (world/places.js, « L’atelier d’affiches ») stays at
-    // `?monde=reglable`
+    // stationer's, the print shop)
     world: 'affiches-du-vernissage',
-    keep: { reglable: 'tunable-world' },
     worldName: 'Les affiches du vernissage',
     emoji: '🖨️',
     minutes: 50,

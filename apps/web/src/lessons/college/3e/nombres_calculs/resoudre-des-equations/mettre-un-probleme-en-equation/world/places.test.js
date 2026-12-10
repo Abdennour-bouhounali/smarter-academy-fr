@@ -220,9 +220,9 @@ describe('the road of « mettre-un-probleme-en-equation »: from the canal to th
     expect(holds(control, [73, 73])).toBe(false);
   });
 
-  it('the lesson object carries its road and keeps the island at « ?monde=ile »', () => {
+  it('the lesson object carries its road, and keeps no former world', () => {
     expect(lesson.road).toBe(ROAD);
-    expect(lesson.keep).toEqual({ ile: 'riddle-isle' });
+    expect(lesson.keep).toBeUndefined(); // ONE world: nothing kept behind another address (founder, 2026-12-10)
     expect(lesson.keys).toEqual(expect.arrayContaining(['traduire', 'resoudre', 'verifier']));
   });
 

@@ -92,7 +92,7 @@ describe('Résoudre l’équation x² = a — the script of the lesson on the bo
     expect(s.kind).toBe('situation');
     expect(s.id).toBe('situation');
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf({}, 'riddle-isle'))).toBe('none');
+    expect(situationProof(s, boardAskOf({}, 'tunable-world'))).toBe('none');
     // its number IS the island's (world/yard.js › TERRACE)
     expect(ISLAND.terrace).toBe(TERRACE);
     expect(solve(1, 0, 49)).toEqual([-7, 7]);

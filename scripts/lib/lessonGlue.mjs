@@ -14,12 +14,13 @@
  *   world/practice.js           « Espace d’entraînement »: the ladder (its waves come from the lesson's own
  *                               `world/waves.js`), the map, the bank sittings, the journey
  *
- * What stays written by hand: `world/yard.js` (the game), `world/waves.js` (the run's questions), the walk's descriptor —
- * and, on `tunable-world`, `world/places.js` (the road of places, `ROAD`).
+ * What stays written by hand: `world/yard.js` (the keys and their steps), `world/waves.js` (the run's questions), the
+ * walk's descriptor — and, on `tunable-world`, `world/places.js` (the road of places, `ROAD`); in a world on kit2d,
+ * `world/story.js` (`STORY`); in « Ligne Express », `world/express.js` (`EXPRESS`).
  *
  * THE `flat` PART:
- *   { world: 'vault', worldName, emoji, minutes, description, include: [], exclude: [],
- *     keep?: { <word>: <world id> }   (tunable-world only: a previous world kept playable at `?monde=<word>`),
+ *   { world: 'orchard-day', worldName, emoji, minutes, description, include: [], exclude: [],
+ *     (a lesson has ONE world — founder, 2026-12-10: `keep`, a former world behind `?monde=<word>`, is REFUSED)
  *     modules: { warm: { slug?, title?, desc, action? }, <key id>: { slug, title?, desc, action?, minutes? }, …,
  *                fiche: { desc }, problem: { desc }, evaluation?: { desc } },
  *     practice: { nodes: [{ key, levels: [[speed, kind, …]], names: [], edge? }],
@@ -30,122 +31,94 @@
 import { HEADER, coachOf, js, jsFr } from './lessonBuild.mjs';
 
 const WORLDS = {
-  vault: { dir: 'vault', lessonFn: 'vaultLesson', comment: 'the unit’s FLAT world « La chambre forte » (no three.js)' },
-  'riddle-isle': {
-    dir: 'riddleIsle',
-    lessonFn: 'vaultLesson',
-    comment: 'the unit’s FLAT world « L’île aux énigmes » (no three.js)',
-  },
-  'grand-zoom': {
-    dir: 'grandZoom',
-    lessonFn: 'vaultLesson',
-    comment: 'the unit’s FLAT world « Le Grand Zoom » (no three.js)',
-  },
-  'number-gallery': {
-    dir: 'numberGallery',
-    lessonFn: 'vaultLesson',
-    comment: 'the unit’s FLAT world « La galerie des nombres » (no three.js)',
-  },
-  // « le monde réglable » (2026-12-03): a ROAD of places, the lesson's own (`world/places.js › ROAD`, by hand)
+  // « le monde réglable » (2026-12-03): a ROAD of places, the lesson's own (`world/places.js › ROAD`, by hand). It plays
+  // the lessons not yet rebuilt in their own world on kit2d and is deleted with the last of them.
   'tunable-world': {
     dir: 'tunable',
     lessonFn: 'tunableLesson',
     road: true,
     comment: 'the FLAT world « Le monde réglable » (no three.js)',
   },
-  // « Ligne Express » (2026-12-06): an evening of deliveries, its own engine; the content is a road lesson PLUS
-  // `world/express.js › EXPRESS` (by hand), and the road stays playable at `?monde=<word>` (`keep: { <word>: 'tunable-world' }`)
+  // « Ligne Express » (2026-12-06): an evening of deliveries; the content is the lesson's `world/express.js › EXPRESS`
+  // (by hand), given by `kit2d/lesson.js › storyLesson`
   'ligne-express': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     express: true,
     comment: 'the FLAT world « Ligne Express » (no three.js)',
   },
-  // A WORLD ON KIT2D (`npm run world2d:new`, GAME_WORLD.md « kit2d », 2026-12-08): the content is a road lesson PLUS the
-  // lesson's story (`world/story.js › STORY`, by hand) that `mountWorld2d` plays; the road stays playable at
-  // `?monde=<word>` (`keep: { <word>: 'tunable-world' }`). The scaffold adds one entry per new world below.
+  // A WORLD ON KIT2D (`npm run world2d:new`, 2026-12-08): the content is the lesson's story (`world/story.js › STORY`, by
+  // hand) that `mountWorld2d` plays, given by `kit2d/lesson.js › storyLesson`. No road, no former world. The scaffold
+  // adds one entry per new world below.
   'science-stand': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « Le stand du club sciences » on kit2d (no three.js)',
   },
   'party-road': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « En route pour la fête » on kit2d (no three.js)',
   },
   'panoramic-tower': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « La tour panoramique » on kit2d (no three.js)',
   },
   'affiches-du-vernissage': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « Les affiches du vernissage » on kit2d (no three.js)',
   },
   'food-truck': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « Le food-truck de Léa » on kit2d (no three.js)',
   },
   'rocket-club': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « Le club fusée » on kit2d (no three.js)',
   },
   'snow-week': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « Une semaine à la neige » on kit2d (no three.js)',
   },
   'orchard-day': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « La journée au verger » on kit2d (no three.js)',
   },
   'bd-festival': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « Le festival de la BD » on kit2d (no three.js)',
   },
   'cake-frame': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « Le cadre extensible » on kit2d (no three.js)',
   },
   'judo-tournament': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « Le tournoi de judo » on kit2d (no three.js)',
   },
   'talent-show': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « La soirée des talents » on kit2d (no three.js)',
   },
@@ -166,15 +139,7 @@ export function glueErrors(spec, lesson) {
   if (!f) return ['flat: the part that describes the flat lesson (scripts/lib/lessonGlue.mjs)'];
   need(WORLDS[f.world], `flat.world: one of ${Object.keys(WORLDS).join(', ')}`);
   for (const k of ['worldName', 'emoji', 'description']) need(f[k], `flat.${k}`);
-  if (f.keep)
-    for (const [word, id] of Object.entries(f.keep))
-      need(
-        WORLDS[f.world]?.road &&
-          /^[a-z]{3,16}$/.test(word) &&
-          WORLDS[id] &&
-          (!WORLDS[id].road || ((WORLDS[f.world].express || WORLDS[f.world].story) && id === 'tunable-world')),
-        `flat.keep.${word}`,
-      );
+  need(!f.keep, 'flat.keep: a lesson has ONE world — nothing is kept behind `?monde=<word>` (founder, 2026-12-10)');
   need(Number.isInteger(f.minutes), 'flat.minutes: the lesson’s estimated duration');
   need(f.modules?.warm?.desc, 'flat.modules.warm.desc');
   for (const k of spec.keys) {
@@ -380,7 +345,7 @@ export const LESSON_PACK = {
   // ── world/evidence.js ──
   const evidence = `${header(`The EVIDENCE of lesson \`${code}\` — PURE: the savoir-faire each key proves. Which answers count (a written answer,
  * first try, no help, never the « Démo ») is the yard's and the kit's rule; the CLAIM each written answer makes is built
- * in \`world/yard.js\` with the world's claim builders (\`gameworld/${W.dir}/rules.js\`).`)}
+ * in \`world/yard.js\` with the world's claim builders (\`gameworld/${W.road ? 'tunable' : 'vault'}/rules.js\`).`)}
 import { createEvidence } from '../../../../../../common/gameworld/kit/evidence';
 
 /** The savoir-faire each key proves (the codes of the lesson's learning points). */
@@ -457,7 +422,7 @@ ${W.express ? "import { EXPRESS } from './express';\n" : ''}${W.road ? "import {
 ${W.story ? "import { STORY } from './story';\n" : ''}import { YARD } from './yard';
 
 export const lesson = ${W.lessonFn}({
-${W.road ? `  road: ROAD,\n  keep: ${js(f.keep ?? {})},\n` : ''}${W.express ? '  express: EXPRESS,\n' : ''}${W.story ? '  story: STORY,\n' : ''}  yard: YARD,
+${W.road ? '  road: ROAD,\n' : ''}${W.express ? '  express: EXPRESS,\n' : ''}${W.story ? '  story: STORY,\n' : ''}  yard: YARD,
   evidence,
   text: { title: ${jsFr(info.title)}, subtitle: ${jsFr(f.worldName)} },
   practice,

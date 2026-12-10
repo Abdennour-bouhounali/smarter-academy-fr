@@ -1,7 +1,8 @@
 /**
  * THE BLUEPRINT of lesson `antecedent-par-le-calcul` (3e, unit « La notion de fonction », lesson 3 of 4) — compiled by
  * `npm run lesson:build -- antecedent-par-le-calcul` (knowledge sheets, revision page, bank, glue). Written by hand
- * beside it: `world/yard.js` (the game, in « La galerie des nombres ») and `world/waves.js`. Own numbers, own wording.
+ * beside it: `world/story.js` (the game « Une semaine à la neige », the flat world `snow-week` on kit2d), `world/yard.js`
+ * (the keys and their rules) and `world/waves.js`. Own numbers, own wording.
  * P1 the antecedent by an affine function = a first-degree equation (🗝 remonter); P2 the antecedents of 0 by a product
  * (🗝 produit); P3 a reading on a graph checked by calculation (🗝 verifier).
  */
@@ -245,9 +246,8 @@ export default {
     next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
-    // « Une semaine à la neige » since 2026-12-09 (kit2d, gameworld/snowWeek/); the road stays at `?monde=reglable`, the gallery at `?monde=galerie`
+    // « Une semaine à la neige » since 2026-12-09 (kit2d, gameworld/snowWeek/)
     world: 'snow-week',
-    keep: { reglable: 'tunable-world', galerie: 'number-gallery' },
     worldName: 'Une semaine à la neige',
     emoji: '🎿',
     minutes: 60,

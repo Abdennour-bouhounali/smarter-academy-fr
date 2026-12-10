@@ -141,58 +141,6 @@ export const MEANINGS = [
   },
 ];
 
-// —— « Les portiques »: three puzzles, one path each (`gateOf` checks it) ——
-export const GATES = [
-  {
-    start: 3,
-    target: 20,
-    banks: [
-      [
-        ['times', 4],
-        ['plus', 3],
-        ['minus', 1],
-      ],
-      [
-        ['plus', 8],
-        ['times', 2],
-        ['minus', 2],
-      ],
-    ],
-  },
-  {
-    start: 5,
-    target: 16,
-    banks: [
-      [
-        ['times', 3],
-        ['plus', 5],
-        ['minus', 2],
-      ],
-      [
-        ['plus', 6],
-        ['times', 2],
-        ['minus', 3],
-      ],
-    ],
-  },
-  {
-    start: 8,
-    target: 21,
-    banks: [
-      [
-        ['div', 2],
-        ['plus', 4],
-        ['times', 2],
-      ],
-      [
-        ['times', 5],
-        ['minus', 3],
-        ['plus', 9],
-      ],
-    ],
-  },
-];
-
 // —— the written answers: a table of values given in the prompt, as on paper ——
 /** A table of values as KaTeX. */
 const tableTex = (name, xs, ys) =>
@@ -430,7 +378,6 @@ export const YARD = {
     'lire un ou plusieurs antécédents',
     'dire une lecture dans la situation, avec ses unités',
   ],
-  gates: GATES,
   steps: [
     {
       id: 'warm',

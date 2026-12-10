@@ -2,7 +2,6 @@
 // is COMPUTED — checked here against values computed independently, by plain arithmetic.
 import { describe, it, expect } from 'vitest';
 import { answerOf, cableOf, cutOf } from '../../../../../../common/gameworld/grandZoom';
-import { layout } from '../../../../../../common/gameworld/grandZoom/rules';
 import { BREVET, CABLES, ORDERS, PHONE, QUIZ, SKILLS, SQUARES, W1, W2, W3, WRITTEN, YARD } from './yard';
 import { GENERATORS, isRight } from './waves';
 import { lesson } from './index';
@@ -100,7 +99,6 @@ describe('the lesson the platform reads', () => {
     const keys = YARD.steps.filter((s) => s.key);
     expect(keys.map((s) => s.key.id)).toEqual(['cote', 'pythagore', 'precision']);
     expect(keys.every((s) => s.machine)).toBe(true);
-    expect(layout(YARD.steps, { volley: true }).steps).toHaveLength(YARD.steps.length);
     expect(lesson.yard).toBe(YARD);
     const modules = YARD.steps.map((s) => s.module).filter(Number.isInteger);
     expect(modules.every((n) => LESSON_CONFIG.modules.some((m) => m.number === n))).toBe(true);

@@ -2,11 +2,11 @@
 /**
  * THE SKELETON OF A NEW FLAT (2D) WORLD on kit2d — every file that holds no design decision (GAME_WORLD.md « kit2d »).
  *
- *   npm run world2d:new -- --lesson <code> --world <world-id> --name "<French name>" [--keep <word>] [--force] [--dry-run]
+ *   npm run world2d:new -- --lesson <code> --world <world-id> --name "<French name>" [--force] [--dry-run]
  *
  * It writes, in apps/web/src/lessons/common/gameworld/<camelCaseWorld>/:
- *   <Pascal>.jsx         the world's default export: `SlabYard` with this world's `mount`, `world` and `slot`; a world the
- *                        lesson kept (`lesson.keep`, `?monde=<word>`) still opens in its place
+ *   <Pascal>.jsx         the world's default export: `SlabYard` with this world's `mount`, `world` and `slot` (a lesson
+ *                        has ONE world: nothing is kept behind another address — founder, 2026-12-10)
  *   engine.js            `mount<Pascal>` = kit2d's `mountWorld2d` with this world's art and places
  *   art.js               Zéro's face and pose in the places, stubs marked « TO DRAW » — NO ride or run art: the ride
  *                        between the stages, the stage start and the parcel run are kit2d's, Ligne Express's exactly
@@ -45,36 +45,15 @@ export function findLesson(root, code) {
 }
 
 export const jsxFile = ({ id, name, pascal }) => `/**
- * « ${name} » — the flat world \`${id}\` (GAME_WORLD.md, its section — TO WRITE). The platform's side is the slab yard's
- * shell (\`SlabYard\`: the save, the modules, the evidence); the game is the engine's (\`engine.js › mount${pascal}\`, on
- * kit2d). A world the lesson kept (\`lesson.keep\`, e.g. \`{ <word>: '<old world>' }\`) stays playable at \`?monde=<word>\`.
- * ONE SAVE SLOT PER WORLD: this world plays from the slot \`${id}\`.
+ * « ${name} » — the flat world \`${id}\`. The platform's side is the slab yard's shell (\`SlabYard\`: the save, the
+ * modules, the evidence, a level of the training space played as a run — \`?monde=1&jouer=n:l\`); the game is the
+ * engine's (\`engine.js › mount${pascal}\`, on kit2d). ONE SAVE SLOT PER WORLD: this world plays from the slot
+ * \`${id}\`. No other version of the lesson exists: nothing is kept behind another address.
  */
-import { lazy, Suspense } from 'react';
 import SlabYard from '../slabYard/SlabYard';
-import { levelAsked, worldVersion } from '../../../lessonEntry';
-import { WORLDS } from '../worlds';
 import { mount${pascal} } from './engine';
 
-const kept = new Map();
-const keptWorld = (id) => {
-  if (!kept.has(id)) kept.set(id, lazy(WORLDS[id]));
-  return kept.get(id);
-};
-
 export default function ${pascal}(props) {
-  const params = new URLSearchParams(window.location.search);
-  const version = worldVersion(params);
-  const other =
-    (version && props.lesson?.keep?.[version]) || (levelAsked(params) && Object.values(props.lesson?.keep ?? {})[0]);
-  if (other && other !== '${id}' && WORLDS[other]) {
-    const Other = keptWorld(other);
-    return (
-      <Suspense fallback={null}>
-        <Other {...props} />
-      </Suspense>
-    );
-  }
   return <SlabYard {...props} mount={mount${pascal}} world="${id}" slot="${id}" />;
 }
 `;
@@ -251,7 +230,6 @@ export const walkFile = ({
   code,
   name,
   chapter,
-  kept = {},
 }) => `// THE WALK OF « ${name} » (\`${id}\`, lesson \`${code}\`): played on a running vite of this tree, the API doubled in the
 // browser (lib/walk.mjs). Every screen is checked (nothing scrolls or is cut, no text under 12 px, no raw formula). The
 // rules of GAME_WORLD.md §0 every 2D lesson keeps: Zéro's card covers no control; no voice is cut; a wrong answer is
@@ -436,16 +414,6 @@ await w.run(async () => {
   // no STALE clip at all (kit2d/voice.js clipStale): a clip made for another text never plays; make the clips again
   w.check(v.stale.length === 0, \`voice: no stale clip (\${v.stale.join(' ') || 'none'})\`);
 
-  // the worlds the lesson kept still open at their address (\`lesson.keep\`), and this world is not mounted there
-  for (const word of [${Object.keys(kept)
-    .map((k) => `'${k}'`)
-    .join(', ')}]) {
-    await page.goto(\`\${lessonUrl(CHAPTER, LESSON)}?monde=\${word}\`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(4000);
-    const there = await page.evaluate(() => ({ k2: Boolean(window.__k2), body: document.body.innerText.length }));
-    w.check(!there.k2 && there.body > 0, \`?monde=\${word} opens the world the lesson kept, not this one\`);
-    await w.shot(page, \`90-kept-\${word}\`);
-  }
 });
 `;
 
@@ -466,27 +434,26 @@ export function registerFlat(text, id) {
   return text.replace(m[0], `const FLAT_WORLDS = new Set([${m[1].replace(/,?\s*$/, '')}, '${id}'])`);
 }
 
-/** Add `id` to the test's list of flat worlds (the 3D worlds' checks skip them). PURE. */
+/** Add `id` to the test's list of flat worlds (`const FLAT = […]`: the 3D worlds' checks skip them). PURE. */
 export function registerFlatTest(text, id) {
-  const m = text.match(/\(w\)\s*=>\s*!\[([^\]]*)\]\.includes\(w\)/);
-  if (!m) throw new Error('worldKinds.test.js: no list of flat worlds `(w) => ![…].includes(w)` found');
+  const m = text.match(/const FLAT = \[([^\]]*)\];/);
+  if (!m) throw new Error('worldKinds.test.js: no list of flat worlds `const FLAT = […];` found');
   if (m[1].includes(`'${id}'`)) return text;
-  return text.replace(m[0], `(w) => ![${m[1].replace(/,?\s*$/, '')}, '${id}'].includes(w)`);
+  return text.replace(m[0], `const FLAT = [${m[1].replace(/,?\s*$/, '')}, '${id}'];`);
 }
 
 export const GLUE = 'scripts/lib/lessonGlue.mjs';
 
-/** Give the world its entry in the lesson compiler's glue (`lessonGlue.mjs › WORLDS`): a road lesson that carries
- * `story`. PURE; an entry already there is left alone. */
+/** Give the world its entry in the lesson compiler's glue (`lessonGlue.mjs › WORLDS`): a lesson that carries its
+ * `story` (`kit2d/lesson.js › storyLesson`). PURE; an entry already there is left alone. */
 export function registerGlue(text, id, name) {
   if (text.includes(`'${id}': {`)) return text;
   const start = text.indexOf('const WORLDS = {');
   if (start < 0) throw new Error('lessonGlue.mjs: no `const WORLDS = { … }` found');
   const at = text.indexOf('\n};', start);
   const entry = `  '${id}': {
-    dir: 'tunable',
-    lessonFn: 'tunableLesson',
-    road: true,
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « ${name.replace(/'/g, '’')} » on kit2d (no three.js)',
   },
@@ -494,31 +461,12 @@ export function registerGlue(text, id, name) {
   return `${text.slice(0, at + 1)}${entry}${text.slice(at + 1)}`;
 }
 
-/** `{ a: 'x', b: 'y' }` (one line, single quotes) → { a: 'x', b: 'y' }; null when it is not that simple. PURE. */
-const keepOf = (src) => {
-  const out = {};
-  for (const part of src
-    .split(',')
-    .map((p) => p.trim())
-    .filter(Boolean)) {
-    const m = part.match(/^'?([a-z]{3,16})'?\s*:\s*'([a-z0-9-]+)'$/);
-    if (!m) return null;
-    out[m[1]] = m[2];
-  }
-  return out;
-};
-const keepJs = (keep) =>
-  `{ ${Object.entries(keep)
-    .map(([k, v]) => `${k}: '${v}'`)
-    .join(', ')} }`;
-
 /**
- * Point the lesson's blueprint (`lesson.blueprint.mjs › flat`) at the new world, and keep the world it played before at
- * `?monde=<word>` — and name it (`worldName`); the words it already kept stay (`keep: { zoom: 'grand-zoom' }` + `--keep reglable` →
- * `keep: { reglable: 'tunable-world', zoom: 'grand-zoom' }`). PURE → { text, oldWorld, keep }; throws when the `flat`
- * part is not written the simple way (`world: '…',` and `keep: { … },` on one line each) — then it is edited by hand.
+ * Point the lesson's blueprint (`lesson.blueprint.mjs › flat`) at the new world and name it (`worldName`). A lesson has
+ * ONE world (founder, 2026-12-10): a `keep` line left by a former version is REMOVED, never added. PURE →
+ * { text, oldWorld }; throws when the `flat` part has no simple `world: '…',` line — then it is edited by hand.
  */
-export function retargetBlueprint(text, id, word, name = null) {
+export function retargetBlueprint(text, id, name = null) {
   const flat = text.indexOf('\n  flat: {');
   if (flat < 0) throw new Error('lesson.blueprint.mjs: no `flat: {` part');
   const head = text.slice(0, flat);
@@ -526,26 +474,19 @@ export function retargetBlueprint(text, id, word, name = null) {
   const w = body.match(/\n(\s+)world: '([a-z0-9-]+)',\n/);
   if (!w) throw new Error("lesson.blueprint.mjs: no `world: '…',` line in its flat part");
   const [, pad, oldWorld] = w;
-  const k = body.match(/\n\s+keep: \{([^}\n]*)\},\n/);
-  const before = k ? keepOf(k[1]) : {};
-  if (!before) throw new Error('lesson.blueprint.mjs: its `keep` is not one simple line');
-  if (oldWorld === id) return { text, oldWorld, keep: before };
-  const keep = word && !before[word] ? { [word]: oldWorld, ...before } : before;
-  if (k) body = body.replace(k[0], '\n');
-  body = body.replace(
-    w[0],
-    `\n${pad}world: '${id}',\n${Object.keys(keep).length ? `${pad}keep: ${keepJs(keep)},\n` : ''}`,
-  );
+  body = body.replace(/\n\s+keep: \{[^}\n]*\},\n/, '\n');
+  if (oldWorld === id) return { text: head + body, oldWorld };
+  body = body.replace(`\n${pad}world: '${oldWorld}',\n`, `\n${pad}world: '${id}',\n`);
   if (name)
     body = body.replace(/\n(\s+)worldName: '[^'\n]*',\n/, (_, p) => `\n${p}worldName: '${name.replace(/'/g, '’')}',\n`);
-  return { text: head + body, oldWorld, keep };
+  return { text: head + body, oldWorld };
 }
 
 /** Every file to write, `{ rel, text }` — relative to the root. PURE (given the lesson's folder). */
-export function plan({ id, name, code, lessonRel, chapter, kept = {} }) {
+export function plan({ id, name, code, lessonRel, chapter }) {
   const camel = camelOf(id);
   const pascal = pascalOf(id);
-  const v = { id, name, code, camel, pascal, chapter, kept };
+  const v = { id, name, code, camel, pascal, chapter };
   const W = `${GAMEWORLD}/${camel}`;
   return [
     { rel: `${W}/${pascal}.jsx`, text: jsxFile(v) },
@@ -568,7 +509,7 @@ export function run(argv, root) {
   const dryRun = argv.includes('--dry-run');
   if (!code || !id || !name)
     throw new Error(
-      'usage: npm run world2d:new -- --lesson <code> --world <world-id> --name "<French name>" [--keep <word>] [--force] [--dry-run]',
+      'usage: npm run world2d:new -- --lesson <code> --world <world-id> --name "<French name>" [--force] [--dry-run]',
     );
   if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id)) throw new Error(`--world « ${id} »: a kebab-case id (ligne-express)`);
   const lessons = findLesson(root, code);
@@ -590,7 +531,7 @@ export function run(argv, root) {
     [
       blueprintRel,
       (t) => {
-        target = retargetBlueprint(t, id, opt('--keep'), name);
+        target = retargetBlueprint(t, id, name);
         return target.text;
       },
     ],
@@ -605,7 +546,7 @@ export function run(argv, root) {
       writes.push({ rel, text: after });
     }
   }
-  const files = plan({ id, name, code, lessonRel, chapter, kept: target?.keep ?? {} });
+  const files = plan({ id, name, code, lessonRel, chapter });
   const taken = files.filter((f) => existsSync(path.join(root, f.rel))).map((f) => f.rel);
   if (taken.length && !force) throw new Error(`refused — these exist (--force to overwrite):\n  ${taken.join('\n  ')}`);
   if (!dryRun)
@@ -620,8 +561,6 @@ export function run(argv, root) {
     changed,
     lessonRel,
     oldWorld,
-    keep: opt('--keep'),
-    kept: target?.keep ?? null,
     blueprint: Boolean(target),
     dryRun,
   };
@@ -646,14 +585,8 @@ if (isMain) {
 Next (GAME_WORLD.md « kit2d », SKILL.md §0quater):
   - ${
     r.blueprint
-      ? `the blueprint's flat part now names '${id}'${
-          r.kept && Object.keys(r.kept).length
-            ? ` and keeps ${Object.entries(r.kept)
-                .map(([k, v]) => `?monde=${k} (${v})`)
-                .join(', ')}`
-            : ''
-        }; the glue (scripts/lib/lessonGlue.mjs) knows '${id}'`
-      : `point the lesson's \`flat.world\` at '${id}'${r.keep ? ` with \`keep: { ${r.keep}: '${r.oldWorld ?? '<old world>'}' }\`` : ''}`
+      ? `the blueprint's flat part now names '${id}'; the glue (scripts/lib/lessonGlue.mjs) knows '${id}'`
+      : `point the lesson's \`flat.world\` at '${id}'`
   } — run npm run lesson:build -- ${argv[argv.indexOf('--lesson') + 1]} (its world/index.js then passes \`story: STORY\`)
     and npm run generate:lesson-index.
   - write the story (grep -n TODO ${r.lessonRel}/world/story.js; kit2d › storyErrors lists what is missing),

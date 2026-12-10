@@ -37,32 +37,32 @@ const typeset = (v) =>
         : v;
 
 // —— what a series gives: the scene kind's own functions (`tunable/scores/scores.js`), and its two ends ——
-export const lowOf = (s) => Math.min(...s);
-export const highOf = (s) => Math.max(...s);
+const lowOf = (s) => Math.min(...s);
+const highOf = (s) => Math.max(...s);
 /** A series as it is written in a sentence. */
-export const listOf = (s) => s.map((v) => `$${v}$`).join(' ; ');
+const listOf = (s) => s.map((v) => `$${v}$`).join(' ; ');
 
 // —— the teams of the story: DATA only ——
 /** The team of the lesson windows: five players, twelve throws each. */
-export const EQUIPE = [5, 9, 4, 11, 6];
+const EQUIPE = [5, 9, 4, 11, 6];
 /** The two teams of the last lesson window: the same mean, two ranges. */
-export const DUEL = [
+const DUEL = [
   [6, 7, 8, 7, 7],
   [2, 12, 7, 11, 3],
 ];
 
 // —— the written answers ——
 /** P1: the temperatures at noon, six days. */
-export const W1 = [14, 9, 17, 12, 11, 15];
+const W1 = [14, 9, 17, 12, 11, 15];
 /** P2: five marks. */
-export const W2 = [13, 8, 15, 9, 10];
+const W2 = [13, 8, 15, 9, 10];
 /** P3: the journeys of two students, in minutes. */
-export const W3 = [
+const W3 = [
   [14, 16, 15, 15],
   [9, 21, 12, 18],
 ];
 
-export const WRITTEN = typeset({
+const WRITTEN = typeset({
   etendue: {
     intro: 'Sans le ruban, comme sur ta copie : les deux valeurs extrêmes, puis leur différence.',
     prompt: `Les températures relevées à midi pendant six jours, en °C : ${listOf(W1)}. Quelle est la plus grande valeur ? La plus petite ? Quelle est l’étendue de cette série ?`,
@@ -107,11 +107,11 @@ export const WRITTEN = typeset({
 });
 
 // —— the exam sheet: the delays of two bus lines, seven days ——
-export const BUS = {
+const BUS = {
   A: [4, 6, 5, 7, 3, 5, 5],
   B: [0, 12, 2, 9, 1, 10, 1],
 };
-export const BREVET = typeset({
+const BREVET = typeset({
   title: 'Deux lignes de bus',
   statement: `Pendant sept jours, on a relevé le retard, en minutes, du premier bus du matin sur deux lignes. Ligne A : ${listOf(BUS.A)}. Ligne B : ${listOf(BUS.B)}.`,
   parts: [
@@ -151,7 +151,7 @@ export const BREVET = typeset({
 // —— the warm-up road ——
 const STAT4 = { title: 'Statistiques (4e)', path: '/courses/college/4e/donnees_probabilites/statistiques-4e' };
 const STAT5 = { title: 'Statistiques (5e)', path: '/courses/college/5e/donnees_probabilites/statistiques-5e' };
-export const SKILLS = typeset({
+const SKILLS = typeset({
   ranger: {
     name: 'Ranger des nombres',
     recall: 'Dans l’ordre croissant, les nombres vont du plus petit au plus grand.',
@@ -288,7 +288,7 @@ const NO = [
     'C’est l’effectif total : compte seulement les fois où la valeur apparaît.',
   ],
 ];
-export const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
+const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
 
 const E = EQUIPE;
 export const YARD = typeset({

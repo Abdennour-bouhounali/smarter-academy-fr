@@ -27,7 +27,7 @@ export const G = {
   x: 'menus',
 };
 /** The bowling, a « programme de calcul »: multiply by 6 (6 € a game), then add 2 (the shoes). */
-export const H = {
+const H = {
   name: 'h',
   ops: [
     ['times', 6],
@@ -38,7 +38,7 @@ export const H = {
   x: 'parties',
 };
 /** The car park of the mall: 2 € an hour, then 1 € for the ticket — its x may be a decimal. */
-export const P = {
+const P = {
   name: 'p',
   ops: [
     ['times', 2],
@@ -227,76 +227,6 @@ export const MISSIONS = [
       },
     ],
     rule: { sit: 'menus', name: 'g' },
-  },
-];
-
-// —— « Les portiques »: own numbers, exactly one path each (`gateOf` throws otherwise) ——
-export const GATES = [
-  {
-    start: 4,
-    target: 13,
-    banks: [
-      [
-        ['times', 3],
-        ['plus', 2],
-        ['times', 2],
-      ],
-      [
-        ['plus', 1],
-        ['minus', 3],
-        ['times', 2],
-      ],
-    ],
-  },
-  {
-    start: 6,
-    target: 9,
-    banks: [
-      [
-        ['div', 2],
-        ['plus', 4],
-        ['minus', 1],
-      ],
-      [
-        ['times', 3],
-        ['plus', 2],
-        ['minus', 2],
-      ],
-    ],
-  },
-  {
-    start: 5,
-    target: 16,
-    banks: [
-      [
-        ['times', 2],
-        ['plus', 3],
-        ['minus', 1],
-      ],
-      [
-        ['plus', 6],
-        ['times', 3],
-        ['minus', 2],
-      ],
-    ],
-  },
-  // after « Le carnet de commandes » (its `gatesAfter`): the bowling's h itself — 3 games go in, the gates are h's
-  // own operations among others, the door wants h(3) = 6 × 3 + 2 = 20
-  {
-    start: 3,
-    target: 20,
-    banks: [
-      [
-        ['plus', 6],
-        ['times', 6],
-        ['times', 2],
-      ],
-      [
-        ['times', 2],
-        ['plus', 4],
-        ['plus', 2],
-      ],
-    ],
   },
 ];
 
@@ -515,7 +445,6 @@ export const YARD = {
     'écrire avec les notations $f(x)$ et $x \\mapsto f(x)$',
     'dire une égalité avec les mots image et antécédent',
   ],
-  gates: GATES,
   // a return to the lesson starts before the gates of the gap he is in: his next stop is reached through its game
   gatesOnReturn: true,
   steps: [

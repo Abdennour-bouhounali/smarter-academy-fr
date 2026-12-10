@@ -1,10 +1,7 @@
 /**
- * WHAT AN ISLAND LESSON IMPORTS (GAME_WORLD.md « The island »): the rounds an arch opens are the slab yard's (the run,
- * the written answers, the exam sheet, the revision page), the claims and the exact mathematics are the vault's — plus
- * the island's own rules. A lesson's `world/` imports from HERE only. A step of `yard.steps` is either
- *   { id, name, icon, module?, key?, bravo, station: { who, coat, cap, each, text, pans, unit, xName, zones, answer } }
- * (an arm of sea: `rules.js › stationOf` says what `text` holds), or
- *   { id, name, icon, module?, key?, bravo, place?: 'lighthouse' | 'chest', rounds: [() => round, …] }   (an arch).
+ * WHAT THE LESSONS THAT WERE THE ISLAND'S IMPORT for their yard: the rounds and written answers of the slab yard, the
+ * claims and the exact mathematics of the vault, a statement read as an equation (`rules.js › stationOf`). The island
+ * itself is DELETED (founder, 2026-12-10); this goes when « Résoudre des équations » gets its own worlds on kit2d.
  */
 export * from '../vault';
 export { stationOf } from './rules';

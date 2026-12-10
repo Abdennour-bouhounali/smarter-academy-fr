@@ -1,72 +1,10 @@
 /**
- * « LE GRAND ZOOM » — THE RULES of the flat world `grand-zoom` (GAME_WORLD.md « The great zoom »). PURE (tested by
- * `rules.test.js`): where each step stands on the climb, and the exact mathematics of the world's machines. The engine
- * (`engine.js`) draws and plays what is computed here; a lesson's yard names its machines with DATA only.
- *
- * The world is a tall column: the road is the ALTITUDE (px), 600 px = one power of ten on the ruler. Zéro climbs on a
- * jetpack — his head leads (owner, 2026-12-02: « the robot will be in the top, the first one who touched the answer »).
+ * THE MATHEMATICS OF THE MACHINES that were « Le Grand Zoom »'s — PURE (tested by `rules.test.js`): the winch (powers
+ * as wheels), the counter (the rules on exponents), the beam (a × 10ⁿ), the cable (a length by its square), and the
+ * numbers as a student reads them. The world itself — its climb, its engine, its stylesheet — is DELETED (founder,
+ * 2026-12-10: a lesson has ONE world). What is left is what the yards of « Puissances et racine carrée » still compute
+ * their written answers with; it goes when those lessons get their own worlds on kit2d.
  */
-
-export const DEC = 600; // one power of ten on the ruler
-export const E0 = -4; // the exponent at altitude 0: a grain of pollen, 10⁻⁴ m
-export const LANES = [-300, 0, 300]; // the three portals of a warm-up question, around the middle of the column
-export const HEAD = 104; // Zéro's head is this far above his altitude: it is what reaches an answer first
-const QSEG = 1120; // the warm-up's stretch for one question (room for its second question, halfway to the next)…
-const QGATE = 620; // …and where its three portals stand in it
-const QSECOND = 560; // …and, this far above them, the portals of its SECOND question (asked after a miss only)
-const VPER = 2; // the lanterns between two steps: two quick questions…
-const VSEG = 780; // …one stretch each…
-const VOBJ = [300, 500, 700]; // …its three lanterns hung at these heights
-const VSIDES = [
-  [-300, 300, -300],
-  [300, -300, 300],
-];
-
-/** The stars of a step from its misses: none → 3, one or two → 2, more → 1. */
-export const starsFor = (miss) => (miss === 0 ? 3 : miss <= 2 ? 2 : 1);
-
-/** The exponent of the ruler at an altitude. */
-export const exponentAt = (h) => Math.floor(E0 + h / DEC);
-
-/**
- * Where everything stands, from the lesson's steps — EVERY place is fixed here: in this world nothing moves but Zéro.
- *   steps[i] = { wall, quiz?: { from, gates: [h…], second: [h…] }, after?, volley?: [[{ h, x }…]…] }
- * `second`: where the portals of a question's second question hang (one other question on the same idea, after a miss):
- * above its own portals, below the next question's.
- * `wall`: the altitude where Zéro is stopped while the step is not done (a quiz has none of its own: its road ends
- * there); `after` (after a machine): where the lanterns of the way to the next step begin; `end`: the top.
- */
-export function layout(steps, { volley = false } = {}) {
-  const out = [];
-  let c = 0;
-  const lanterns = (i, lead) => {
-    if (i >= steps.length - 1) return;
-    out[i].after = c + lead;
-    if (!volley) return;
-    const from = c + lead + 60;
-    out[i].volley = Array.from({ length: VPER }, (_, k) =>
-      VOBJ.map((d, j) => ({ h: from + k * VSEG + d, x: VSIDES[(i + k) % 2][j] })),
-    );
-    c = from + VPER * VSEG;
-  };
-  steps.forEach((s, i) => {
-    if (s.quiz) {
-      const from = c + 260;
-      const n = s.quiz.items.length;
-      const gates = Array.from({ length: n }, (_, k) => from + k * QSEG + QGATE);
-      // the road runs past the last question's second portals
-      const top = gates.at(-1) + QSECOND + 180;
-      out.push({ wall: top, quiz: { from, gates, second: gates.map((h) => h + QSECOND) } });
-      c = top + 80;
-      return;
-    }
-    out.push({ wall: c + 460 });
-    c += 460 + 220;
-    // the lanterns hang after a MACHINE only: the way to what he has just learnt to use
-    if (s.machine) lanterns(i, 40);
-  });
-  return { steps: out, end: c + 420 };
-}
 
 // ───────────────────────── numbers as the student reads them ─────────────────────────
 
@@ -96,9 +34,6 @@ export const wheelsTex = (a, top, bottom) =>
       : top
         ? prod(a, top)
         : '1';
-/** The value of aᵉ as TeX: a whole number, or a fraction (and its decimal writing for a power of ten). */
-export const powerTex = (a, e) =>
-  e >= 0 ? frTex(a ** e) : `\\dfrac{1}{${frTex(a ** -e)}}${a === 10 ? ` = ${frTex(10 ** e)}` : ''}`;
 
 /**
  * A level of the winch: `m` wheels « × a » and `n` wheels « ÷ a » (`prod`: shown first as the product aᵐ × a⁻ⁿ, to
@@ -157,8 +92,6 @@ export function beamOf(target) {
   if (!(a >= 1 && a < 10) || !Number.isInteger(e)) throw new Error(`grand-zoom: ${a} × 10^${e} is not scientific`);
   return { ...target, value: round(a * 10 ** e, 12), lo: e - 3, hi: e + 3, start: e < 0 ? e + 3 : e - 3 };
 }
-/** What the beam is worth with exponent `n`. */
-export const beamValue = (a, n) => round(a * 10 ** n, 12);
 
 /**
  * A product or a quotient of two numbers in scientific notation: `(a × 10ᵐ) × (b × 10ⁿ)` or `… ÷ …` (`op`: 'prod' |
@@ -214,7 +147,7 @@ export function cableOf({ dx = 0, dy = 0, area = null }) {
   };
 }
 /** The words of each precision a problem may ask for. */
-export const ASKS = {
+const ASKS = {
   exact: 'la valeur exacte',
   unit: 'la valeur approchée à l’unité près',
   tenth: 'la valeur approchée au dixième près',
@@ -256,10 +189,3 @@ export function cutOf(d, ask = 'tenth') {
               : 'precision';
   return { ask, right, options, kindOf };
 }
-/** The eleven ticks of the zooming ruler from `lo`, by `step`. */
-export const ticksOf = (lo, step) => Array.from({ length: 11 }, (_, i) => round(lo + i * step, 2));
-/** A number's square, exact to four decimals (the ruler's lower row). */
-export const squareOf = (t) => round(t * t, 4);
-/** In which interval of the ruler does the square pass through `A2`? −1 when in none. */
-export const intervalOf = (ticks, A2) =>
-  ticks.findIndex((t, i) => i < 10 && squareOf(t) < A2 && A2 < squareOf(ticks[i + 1]));

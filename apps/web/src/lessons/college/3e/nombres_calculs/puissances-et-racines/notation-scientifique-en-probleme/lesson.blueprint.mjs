@@ -239,9 +239,8 @@ export default {
   },
   flat: {
     // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the science lab's wall of measures, its
-    // calculation board, « combien de fois ? »); the climb stays playable at `?monde=zoom`
+    // calculation board, « combien de fois ? »)
     world: 'tunable-world',
-    keep: { zoom: 'grand-zoom' },
     worldName: 'Le labo de sciences',
     emoji: '🔭',
     minutes: 60,

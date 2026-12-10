@@ -14,11 +14,11 @@ const K = { formule: 'formule', comparer: 'comparer', choisir: 'choisir' };
 
 // —— the tariffs of the story: DATA only (`a` per unit, `b` once) ——
 /** The blue taxi: 5 € when he gets in, then 2 € a kilometre. */
-export const BLEU = { a: 2, b: 5 };
+const BLEU = { a: 2, b: 5 };
 /** The green taxi: 3 € a kilometre, nothing else. */
-export const VERT = { a: 3, b: 0 };
+const VERT = { a: 3, b: 0 };
 /** Léa's scale: the bowl weighs 250 g, a ladle of flour 30 g. */
-export const BOL = { a: 30, b: 250 };
+const BOL = { a: 30, b: 250 };
 const at = ({ a, b }, x) => a * x + b;
 /** Where two tariffs cost the same. */
 const meet = (p, q) => (q.b - p.b) / (p.a - q.a);
@@ -32,15 +32,15 @@ const tableTex = (name, xs, ys) =>
 
 // —— the written answers ——
 /** P1: a bike rental — 6 € for the helmet, then 4 € an hour. */
-export const W1 = { a: 4, b: 6, x: 5 };
+const W1 = { a: 4, b: 6, x: 5 };
 /** P2: a laser game — A: 9 € a game; B: a 35 € card, then 4 € a game. */
-export const W2 = { A: { a: 9, b: 0 }, B: { a: 4, b: 35 }, x: 10 };
+const W2 = { A: { a: 9, b: 0 }, B: { a: 4, b: 35 }, x: 10 };
 /** P3: a rain tank — 300 L in it already, the gutter adds 45 L a minute. */
-export const W3 = { a: 45, b: 300, xs: [0, 2, 4, 6, 8], read: 6, target: 930 };
+const W3 = { a: 45, b: 300, xs: [0, 2, 4, 6, 8], read: 6, target: 930 };
 const W2_MEET = meet(W2.A, W2.B);
 const W3_X = (W3.target - W3.b) / W3.a;
 
-export const WRITTEN = {
+const WRITTEN = {
   formule: {
     intro: 'Sans le taxi, comme sur ta copie : une phrase à écrire avec $x$.',
     prompt: `Un loueur de vélos demande $${W1.b}$ € pour le casque, puis $${W1.a}$ € par heure. On note $p(x)$ le prix, en euros, pour $x$ heures. Écris $p(x)$, puis calcule le prix pour $${W1.x}$ heures.`,
@@ -75,10 +75,10 @@ export const WRITTEN = {
 };
 
 // —— the exam sheet: a climbing club and its two formulas ——
-export const CLUB = { A: { a: 7, b: 0 }, B: { a: 3, b: 20 }, budget: 62 };
+const CLUB = { A: { a: 7, b: 0 }, B: { a: 3, b: 20 }, budget: 62 };
 const CLUB_MEET = meet(CLUB.A, CLUB.B);
 const CLUB_X = (CLUB.budget - CLUB.B.b) / CLUB.B.a;
-export const BREVET = {
+const BREVET = {
   title: 'Le club d’escalade',
   statement: `Un club d’escalade propose deux formules. Formule A : $${CLUB.A.a}$ € l’entrée. Formule B : une carte à $${CLUB.B.b}$ €, puis $${CLUB.B.a}$ € l’entrée. On note $x$ le nombre d’entrées dans l’année.`,
   parts: [
@@ -116,7 +116,7 @@ const PATHS = {
   lire: { title: 'Lire une fonction dans un tableau ou sur une courbe', path: `${BASE}/lire-une-fonction` },
   antecedent: { title: 'Trouver un antécédent par le calcul', path: `${BASE}/antecedent-par-le-calcul` },
 };
-export const SKILLS = {
+const SKILLS = {
   image: {
     name: 'L’image d’un nombre',
     recall: 'L’image de $a$ par $f$, c’est $f(a)$ : on remplace $x$ par $a$, puis on calcule.',
@@ -241,7 +241,7 @@ const NO = [
     'Vérifie la colonne : es-tu bien au-dessus de $17$ ?',
   ],
 ];
-export const QUIZ = QUESTIONS.map((q, k) => ({ ...q, no: NO[k] }));
+const QUIZ = QUESTIONS.map((q, k) => ({ ...q, no: NO[k] }));
 
 export const YARD = {
   title: 'Choisir une fonction pour résoudre un problème',

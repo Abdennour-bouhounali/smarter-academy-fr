@@ -102,7 +102,7 @@ describe('La racine carrée en problème — the script of the lesson on the boa
     expect(s).toMatchObject({ id: 'situation', kind: 'situation' });
     expect(steps.filter((x) => x.kind === 'situation')).toHaveLength(1);
     expect(s.bridge).toBeUndefined();
-    expect(situationProof(s, boardAskOf(lesson, 'grand-zoom'))).toBe('none');
+    expect(situationProof(s, boardAskOf(lesson, 'science-stand'))).toBe('none');
     // the number is the world's first square, quoted on purpose
     expect(SITUATION.area).toBe(SQUARES[0].area);
     expect(s.text).toContain(`$${SQUARES[0].area}$ m²`);

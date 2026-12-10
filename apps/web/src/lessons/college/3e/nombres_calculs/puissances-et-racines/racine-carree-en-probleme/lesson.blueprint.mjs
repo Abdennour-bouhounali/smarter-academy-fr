@@ -1,7 +1,8 @@
 /**
  * THE BLUEPRINT of lesson `racine-carree-en-probleme` (3e, unit « Puissances et racine carrée ») — compiled by
  * `npm run lesson:build -- racine-carree-en-probleme` (knowledge sheets, revision page, bank, glue). Written by hand
- * beside it: `world/yard.js` (the game, in « Le Grand Zoom ») and `world/waves.js`. Own numbers, own wording.
+ * beside it: `world/story.js` (the game « Le stand du club sciences », the flat world `science-stand` on kit2d),
+ * `world/yard.js` (the keys and their rules) and `world/waves.js`. Own numbers, own wording.
  */
 export default {
   id: 'racine-carree-en-probleme',
@@ -234,10 +235,8 @@ export default {
     next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
-    // « Le stand du club sciences » since 2026-12-08 (kit2d; its story: world/story.js); « Le monde réglable »
-    // (world/places.js) stays at `?monde=reglable`, the climb at `?monde=zoom`
+    // « Le stand du club sciences » since 2026-12-08 (kit2d; its story: world/story.js)
     world: 'science-stand',
-    keep: { reglable: 'tunable-world', zoom: 'grand-zoom' },
     worldName: 'Le stand du club sciences',
     emoji: '📐',
     minutes: 60,

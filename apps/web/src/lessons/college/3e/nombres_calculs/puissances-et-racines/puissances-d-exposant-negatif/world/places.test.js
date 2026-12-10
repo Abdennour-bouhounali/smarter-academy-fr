@@ -29,10 +29,10 @@ describe('the road of « puissances-d-exposant-negatif »: the science lab', () 
     expect(BENCHES.map((id) => place(id).key.id)).toEqual(KEYS);
     expect(BENCHES.map((id) => place(id).module)).toEqual([1, 2, 3, 4]);
     expect(lesson.road).toBe(ROAD);
-    expect(lesson.keep).toEqual({ zoom: 'grand-zoom' });
+    expect(lesson.keep).toBeUndefined(); // ONE world: nothing kept behind another address (founder, 2026-12-10)
   });
 
-  it('ONE story, on foot, in the lab: no wheel, no cabin, no jetpack of the kept world', () => {
+  it('ONE story, on foot, in the lab: no wheel, no cabin, no jetpack of the former world', () => {
     for (const p of ROAD.places.slice(1)) expect(p.travel, p.id).toBe('walk');
     expect(ROAD.world).toBe('Le labo de sciences');
     const read = ROAD.places

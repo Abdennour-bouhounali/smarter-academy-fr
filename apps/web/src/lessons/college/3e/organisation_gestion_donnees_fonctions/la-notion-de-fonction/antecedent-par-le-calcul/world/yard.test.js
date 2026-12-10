@@ -1,11 +1,10 @@
-// Lesson `antecedent-par-le-calcul` in « La galerie des nombres » (`number-gallery`): every number the student reads
-// or must find is COMPUTED — checked here against values computed independently, by plain arithmetic, and every
-// machine level is passed through the world's own rules (they throw on data the machines cannot play).
+// Lesson `antecedent-par-le-calcul`, its YARD (what the platform reads of it): every number the student reads or must
+// find is COMPUTED — checked here against values computed independently, by plain arithmetic. (The gallery's
+// « portiques » went with that world on 2026-12-10; the lesson's own world is checked by `story.test.js`.)
 import { describe, it, expect } from 'vitest';
 import { answerOf, acceptHoles, fnOf, productOf, checkOf } from '../../../../../../common/gameworld/numberGallery';
-import { gateOf, layout } from '../../../../../../common/gameworld/numberGallery/rules';
 import { verifyClaim } from '../../../../../../common/gameworld/kit/claims';
-import { BREVET, CHECKS, GATES, PIPES, PRODUCTS, PROG, QUIZ, SKILLS, W1, W2, W3, WRITTEN, YARD } from './yard';
+import { BREVET, CHECKS, PIPES, PRODUCTS, PROG, QUIZ, SKILLS, W1, W2, W3, WRITTEN, YARD } from './yard';
 import { GENERATORS, isRight } from './waves';
 import { lesson } from './index';
 import { LESSON_CONFIG } from '../lesson.config';
@@ -94,45 +93,6 @@ describe('« Vérifier une lecture »: the checks', () => {
     expect(CHECKS.map((l) => l.mode)).toEqual(['check', 'check', 'pipe']);
     expect(CHECKS[2].fn).toBe(CHECKS[1].fn);
     expect(CHECKS[2].target).toBe(CHECKS[1].target);
-  });
-});
-
-describe('« Les portiques »', () => {
-  it('three puzzles, each with exactly one path', () => {
-    const ends = GATES.map((g) => {
-      const o = gateOf(g);
-      const [i, j] = o.path;
-      return run([g.banks[0][i], g.banks[1][j]], g.start);
-    });
-    expect(ends).toEqual(GATES.map((g) => g.target));
-    expect(
-      run(
-        [
-          ['times', 4],
-          ['plus', 3],
-        ],
-        3,
-      ),
-    ).toBe(15);
-    expect(
-      run(
-        [
-          ['minus', 3],
-          ['div', 4],
-        ],
-        31,
-      ),
-    ).toBe(7);
-    expect(
-      run(
-        [
-          ['div', 5],
-          ['times', 3],
-        ],
-        20,
-      ),
-    ).toBe(12);
-    expect(YARD.gates).toBe(GATES);
   });
 });
 
@@ -280,7 +240,6 @@ describe('the lesson the platform reads', () => {
     expect(keys.every((s) => s.machine?.kind === 'reverse')).toBe(true);
     expect(YARD.steps.find((s) => s.id === 'k1').machine.levels.map((l) => l.mode)).toEqual(['pipe', 'pipe', 'pipe']);
     expect(YARD.steps.find((s) => s.id === 'k2').machine.levels.map((l) => l.mode)).toEqual(['product', 'product']);
-    expect(layout(YARD.steps, { gates: true }).steps).toHaveLength(YARD.steps.length);
     expect(lesson.yard).toBe(YARD);
     const modules = YARD.steps.map((s) => s.module).filter(Number.isInteger);
     expect(modules.every((n) => LESSON_CONFIG.modules.some((m) => m.number === n))).toBe(true);

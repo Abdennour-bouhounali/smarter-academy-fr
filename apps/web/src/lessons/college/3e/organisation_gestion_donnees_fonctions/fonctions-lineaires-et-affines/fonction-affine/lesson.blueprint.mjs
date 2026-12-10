@@ -2,9 +2,9 @@
  * THE SPEC of lesson `fonction-affine` — its rules written ONCE. `npm run lesson:build -- fonction-affine` compiles it
  * into the knowledge sheets, the revision page, the exercise bank (with `bank.blueprint.mjs`) and the GLUE of the flat
  * lesson (`flat` part → index, routes, pack, config, world/index.js, world/evidence.js, world/practice.js —
- * scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js`, `world/places.js` (the road: a tower and
- * its lifts — the glass lift, the panoramic one, the car park's cabins, the mystery cabin), `world/waves.js` (the
- * quick questions). Own numbers.
+ * scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js` (the keys and their rules),
+ * `world/story.js` (the game: « La tour panoramique » on kit2d — the glass lift, the LED façade, the goods lift),
+ * `world/waves.js` (the quick questions). Own numbers.
  * The keys follow the STORY: 🗝 affine (P1), 🗝 droite (P2), 🗝 signes (P3), 🗝 calcul (P4, beyond the programme).
  */
 export default {
@@ -295,9 +295,8 @@ export default {
   },
   flat: {
     // « La tour panoramique » on kit2d since 2026-12-08 (its story: world/story.js — the glass lift, the LED façade
-    // whose beat is the signs, the goods lift); « Le monde réglable » stays at `?monde=reglable` (world/places.js).
+    // whose beat is the signs, the goods lift).
     world: 'panoramic-tower',
-    keep: { reglable: 'tunable-world' },
     worldName: 'La tour panoramique',
     emoji: '🗼',
     minutes: 60,
