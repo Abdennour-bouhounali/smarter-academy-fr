@@ -36,20 +36,24 @@ export function spoken(text) {
       .replace(/\+/g, ' plus ')
       .replace(/(\d)\s*-\s*(\d)/g, '$1 moins $2')
       .replace(/ - /g, ' moins ');
-  return text
-    .split(/(\$[^$]*\$)/)
-    .map((part, i) => (i % 2 ? math(part.slice(1, -1)) : part))
-    .join('')
-    .replace(/m²/g, 'mètres carrés')
-    .replace(/cm²/g, 'centimètres carrés')
-    .replace(/(\d) m\b/g, '$1 mètres')
-    .replace(/(\d) cm\b/g, '$1 centimètres')
-    .replace(/[←→↘↖↗↙≈✓✗]/g, ' ')
-    .replace(/\p{Extended_Pictographic}️?/gu, ' ')
-    .replace(/[«»]/g, '')
-    .replace(/[\s  ]+/g, ' ')
-    .replace(/ ([,.:;?!])/g, '$1')
-    .trim();
+  return (
+    text
+      .split(/(\$[^$]*\$)/)
+      .map((part, i) => (i % 2 ? math(part.slice(1, -1)) : part))
+      .join('')
+      // « cm² » before « m² », and « m » only when no letter follows: « 196 m² » was
+      // said « 196 mètresètres carrés » (the m of « mètres carrés » taken again).
+      .replace(/cm²/g, 'centimètres carrés')
+      .replace(/m²/g, 'mètres carrés')
+      .replace(/(\d) m(?!\p{L})/gu, '$1 mètres')
+      .replace(/(\d) cm\b/g, '$1 centimètres')
+      .replace(/[←→↘↖↗↙≈✓✗]/g, ' ')
+      .replace(/\p{Extended_Pictographic}️?/gu, ' ')
+      .replace(/[«»]/g, '')
+      .replace(/[\s  ]+/g, ' ')
+      .replace(/ ([,.:;?!])/g, '$1')
+      .trim()
+  );
 }
 const said = (screen) => line(spoken(screen), screen);
 
