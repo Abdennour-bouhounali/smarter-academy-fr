@@ -33,7 +33,7 @@ describe('the road of « prouver-avec-le-calcul-litteral »: the slips of the gr
     expect(ROOMS.map((id) => place(id).module)).toEqual([1, 2, 3, 4]);
     expect(lesson.road).toBe(ROAD);
     // the world it played before stays playable
-    expect(lesson.keep).toEqual({ dalles: 'slab-yard' });
+    expect(lesson.keep).toEqual({ reglable: 'tunable-world', dalles: 'slab-yard' });
     // the tablet of each rule: the yard's worked examples and its sentences
     expect(lesson.rules.machine.math).toEqual(['(x + 7) \\times 3 = 3(x + 7)']);
     expect(lesson.rules.preuve.notes).toHaveLength(2);

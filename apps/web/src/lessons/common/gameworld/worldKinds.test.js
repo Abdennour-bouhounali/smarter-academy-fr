@@ -30,6 +30,7 @@ describe('world kinds', () => {
           'bd-festival',
           'cake-frame',
           'judo-tournament',
+          'talent-show',
         ].includes(w),
     )) {
       expect(isFlatWorld(id), id).toBe(false);

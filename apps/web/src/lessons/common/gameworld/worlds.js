@@ -25,5 +25,6 @@ export const WORLDS = {
   'bd-festival': () => import('./bdFestival/BdFestival'),
   'cake-frame': () => import('./cakeFrame/CakeFrame'),
   'judo-tournament': () => import('./judoTournament/JudoTournament'),
+  'talent-show': () => import('./talentShow/TalentShow'),
   'nile-pyramids': () => import('./nilePyramids/NilePyramids'),
 };

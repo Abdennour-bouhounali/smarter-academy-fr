@@ -728,6 +728,70 @@ question: a cake (x + 3) by (x + 2), Léo says its area is x² + 6 — is he rig
   - no repair card;
   - « Mon labo » keeps the lesson's earlier atelier; it is not redrawn as the pastry shop.
 
+### « La soirée des talents » (`talent-show`, 2026-12-10 — NOT played by the owner)
+
+**« La soirée des talents »** (`gameworld/talentShow/`, 2026-12-10, on kit2d and its `place.js`, lesson
+`prouver-avec-le-calcul-litteral`; NOT played by the owner). On a Friday evening the collège's theatre hosts a talent
+show. Zéro helps Inès, a magician whose tricks are PROGRAMMES OF CALCULATION. A spectator's secret number is sealed in
+an ENVELOPE (x); a CARD is worth 1; a TRAY holds what the table shows. The opening question is Inès's trick: add 4,
+multiply by the number, take away its square, divide by 4. « Je trouve ton nombre » — does it always work? It is proved
+at the end as a brevet copy: (x + 4)x − x² = 4x, then ÷ 4 = x. Design:
+`docs/reports/DESIGN_2D_PROUVER_AVEC_LE_CALCUL_LITTERAL.md`.
+
+| Place | Unknown | Objects | Gesture (real mouse; magnetic) |
+|---|---|---|---|
+| `coulisses` « Les coulisses » (module 1, window `machine`) | the expression of a programme | a tray with the envelope, the pack of cards, Inès's top hat, a free place for a second tray | <ul><li>He puts 5 cards from the pack on the tray (+ 5).</li><li>He copies the WHOLE tray onto the free place (× 2). The envelope copied alone is told as HIS table, 2x + 5, then undone.</li><li>He gives the cards back to the pack (− 10).</li><li>He drops one of the two equal trays into the hat (÷ 2), and the envelope opens.</li><li>After each step he chooses what the table shows.</li></ul> |
+| `repetition` « La répétition » (module 2, window `preuve`) | a proof that two programmes always agree | two boards, A = (x + 2)(x + 3) and B = x² + 5x + 6; the terms of the two brackets; three baskets (x², x, numbers) | <ul><li>He types two numbers of his own; both boards agree, which proves nothing.</li><li>He ties a rope from each term of the first bracket to each term of the second (a rope tied twice is told). Each rope drops its product card.</li><li>He sorts the cards into the baskets (a wrong basket is told, and the card glides back).</li><li>He types the number of x: 5.</li></ul> |
+| `defi` « Le défi de Léa » (module 3, window `contre-exemple`) | a counter-example | Léa's two machines, x² + 10 and 7x, their hopper, number cards 0 to 9 | <ul><li>He feeds 2, then 5: the machines agree.</li><li>Then he feeds numbers of his own until the machines differ. An agreeing number is told by its values.</li><li>Tom's 2x and x + 7: the same hunt.</li><li>Nina's 2(x + 3) and 2x + 6, which no card can separate: he chooses to develop.</li></ul> |
+| `final` « Le grand final » (module 4, window `entiers`) | a property of consecutive integers | three theatre seats n, n + 1, n + 2, each with an envelope and 0, 1 or 2 cards | <ul><li>He moves cards from seat to seat until the piles are equal: 3(n + 1). He types the 3.</li><li>Seats named from the middle (n − 1, n, n + 1): he lays the +1 card on the red −1 card and they cancel: 3n.</li><li>Two neighbours: 2n + 1.</li></ul> |
+
+- Beats (`places/common.js` = kit2d `placeKit`):
+  - vivre;
+  - dire;
+  - prévoir:
+    - in the coulisses, the expression of three other tricks, chosen;
+    - in the répétition, the number of x of another version, typed before its ropes fall;
+    - in the final, the sum of a real row, typed before Inès gives it.
+    - A miss is told by HIS number. A new case is dealt only after his miss has been said.
+  - varier:
+    - Tom's programme with the number 2, typed;
+    - Tom's (x + 2)(x + 3) = x² + 6;
+    - Tom's and Nina's claims;
+    - the seat named from the middle, then two neighbours;
+  - écrire: the brevet copy, then the window.
+- The formula line is a plate at the top, centred (`ts-formula`). The boards, the machines' names and results, and the
+  seat numbers are plates too.
+- The fiche's live labs (`labs.js › labOf`) take a number typed from −9 to 12:
+  - `machine`: a programme step by step;
+  - `preuve`: (x + n)(x + 3) developed;
+  - `contre-exemple`: x² + 10 against 7x;
+  - `entiers`: three consecutive integers.
+- The ride, the stage start and the parcel run are kit2d's. The garden's road (« Le monde réglable », kind `recipe`)
+  stays at `?monde=reglable`, the slab yard at `?monde=dalles`.
+- The lesson's pack and `world/index.js` were wired by hand (`story: STORY`, `keep`).
+- Files:
+  - in `gameworld/talentShow/`:
+    - `engine.js`;
+    - `field.js`: the drawings, plus `traysOf`, `ropesOf`, `productOf`, `valueAt`, `polyTex`, `sumTex`, `pileOf`,
+      `samePiles`, `termText`;
+    - `art.js`: the hook's picture;
+    - `labs.js`;
+    - `places/{common,coulisses,repetition,defi,final}.js`;
+    - `talentShow.css`;
+    - `talentShow.test.js`.
+  - in the lesson:
+    - the story `<lesson>/world/story.js`, `world/voice.js`, `world/story.test.js`;
+    - its own revision deck, `<lesson>/deck.js` and `deck.test.js`.
+  - the voice: `apps/web/public/sounds/talent-show/voice/prouver-avec-le-calcul-litteral/` (191 clips, Chirp 3 HD
+    Puck).
+- Walk: `E2E_BASE=http://localhost:5173 node apps/web/e2e/talent-show.mjs <outDir>`.
+  - `TS_FROM=coulisses`, `repetition`, `defi`, `final`, `rush` or `teacher` starts there.
+  - `TS_NOVOICE=1` skips the checks that need the clips.
+- Gaps (Planned):
+  - no repair card;
+  - « Mon labo » keeps the lesson's earlier atelier; it is not redrawn as the theatre;
+  - « Espace brevet » serves the lesson's earlier bank, unchanged.
+
 ### « Le tournoi de judo » (`judo-tournament`, 2026-12-10 — NOT played by the owner)
 
 **« Le tournoi de judo »** (`gameworld/judoTournament/`, 2026-12-10, on kit2d and its `place.js`, lesson

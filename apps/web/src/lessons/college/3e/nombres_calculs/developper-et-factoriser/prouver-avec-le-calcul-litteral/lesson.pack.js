@@ -8,9 +8,9 @@ export const LESSON_PACK = {
   id: 'prouver-avec-le-calcul-litteral',
   // PAUSED (owner, 2026-11-18): phones are not built for now
   phone: false,
-  // a STORY road of « Le monde réglable » (`world/places.js`); the unit's FLAT world « Le chantier des dalles »
-  // stays at `?monde=dalles`, played with this lesson's yard
-  world: { id: 'tunable-world', content: () => import('./world').then((m) => m.lesson) },
+  // its own flat world « La soirée des talents » on kit2d (world/story.js); the story road of « Le monde réglable »
+  // (world/places.js) stays playable at `?monde=reglable`, « Le chantier des dalles » at `?monde=dalles`
+  world: { id: 'talent-show', content: () => import('./world').then((m) => m.lesson) },
   // its world's content carries the kit's « Espace d’entraînement » (world/practice.js): the door is on its home
   training: true,
   // the lesson's knowledge sheets (world/knowledge.js): « Fiche de connaissances », the unit's summary, the exam coach

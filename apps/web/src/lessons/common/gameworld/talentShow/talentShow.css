@@ -1,0 +1,268 @@
+/* « La soirée des talents » — the world's own look over kit2d.css (classes `ts-…` of its drawings, `k2-…` of the kit).
+   A pale theatre; what he handles is white with the brand blue (envelopes, cards, trays, ropes); RED only for a card
+   owed and Inès's hat band. Consoles and cards stay light. */
+.k2-root[data-world='talent-show'] {
+  --k2-handle: #3b6cf6;
+}
+
+/* ── the people and the labels ── */
+.ts-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.ts-label,
+.ts-count {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #5a6788;
+  pointer-events: none;
+}
+.ts-count {
+  font-size: 14px;
+}
+
+/* ── envelopes and cards ── */
+.ts-env rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.ts-env__flap {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ts-env__letter {
+  font-size: 18px;
+  font-weight: 900;
+  font-style: italic;
+  fill: #16203d;
+}
+.ts-env.is-open rect {
+  fill: #fff7d6;
+}
+.ts-card rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ts-card text {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ts-card.is-red rect {
+  fill: #fde3e8;
+  stroke: #e0405e;
+}
+.ts-card.is-red text {
+  fill: #b3203d;
+}
+.ts-card.is-num rect {
+  fill: #eef3ff;
+}
+.ts-card.is-off {
+  opacity: 0.45;
+}
+[data-ts-piece] {
+  cursor: grab;
+}
+.ts-lift > rect,
+.ts-lift .ts-tray,
+.ts-lift.ts-card rect,
+.ts-lift .ts-card rect {
+  stroke-width: 3.5;
+}
+
+/* ── place A: the table, the trays ── */
+.ts-tray {
+  fill: #fbf8f3;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.ts-tray.is-ghost {
+  fill: rgba(59, 108, 246, 0.04);
+  stroke-dasharray: 10 7;
+}
+.ts-tray.is-carried {
+  fill: rgba(59, 108, 246, 0.12);
+  stroke-dasharray: 8 5;
+}
+.ts-tray__grip {
+  fill: #dfe9ff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ts-tray__name {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #3b6cf6;
+  pointer-events: none;
+}
+
+/* ── place B: the boards, the terms, the ropes, the baskets ── */
+.ts-board {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.ts-term rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.ts-term text,
+.ts-prod text {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.ts-bracket {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ts-times {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ts-rope {
+  fill: none;
+  stroke: #c08a4a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.ts-rope.is-loose {
+  stroke-dasharray: 2 6;
+}
+.ts-knob {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.ts-prod rect {
+  fill: #fff7d6;
+  stroke: #c08a4a;
+  stroke-width: 2.5;
+}
+.ts-pile {
+  fill: #f6efe5;
+  stroke: #c9b496;
+  stroke-width: 3;
+}
+
+/* ── place C: the machines ── */
+.ts-pipe {
+  fill: none;
+  stroke: #c9d3ea;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.ts-hopper {
+  fill: #eef3ff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ts-machine {
+  fill: #f8f9fc;
+  stroke: #9aa6c4;
+  stroke-width: 3;
+}
+.ts-screen {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.ts-bulb {
+  fill: #e4e8f2;
+}
+.ts-machine.is-same ~ .ts-bulb {
+  fill: #f4a259;
+}
+.ts-machine.is-diff ~ .ts-bulb {
+  fill: #2e9d5b;
+}
+
+/* ── place D: the seats ── */
+.ts-seat__back {
+  fill: #f3dcdc;
+  stroke: #d8b9b9;
+  stroke-width: 3;
+}
+.ts-seat {
+  fill: #f6e6e6;
+  stroke: #d8b9b9;
+  stroke-width: 3;
+}
+
+/* ── the plates: the formula line (top, centred), boards, machines, seats ── */
+.k2-root[data-world='talent-show'] .ts-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='talent-show'] .ts-boardtext {
+  font-size: 18px;
+  font-weight: 700;
+  color: #16203d;
+  white-space: nowrap;
+}
+.k2-root[data-world='talent-show'] .ts-machinename {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  white-space: nowrap;
+}
+.k2-root[data-world='talent-show'] .ts-result {
+  font-size: 30px;
+  font-weight: 900;
+  color: #3b6cf6;
+  white-space: nowrap;
+}
+.k2-root[data-world='talent-show'] .ts-seatno {
+  font-size: 24px;
+  font-weight: 900;
+  color: #16203d;
+  background: #fffdf4;
+  border: 2px solid #e2d6a8;
+  border-radius: 8px;
+  padding: 2px 14px;
+  white-space: nowrap;
+}
+
+/* ── the fiche's live lab ── */
+.ts-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  color: #16203d;
+}
+.ts-lab input {
+  width: 3.2em;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+.ts-lab small {
+  color: #5a6788;
+}
+.ts-lab__out p {
+  margin: 4px 0;
+  font-size: 19px;
+}

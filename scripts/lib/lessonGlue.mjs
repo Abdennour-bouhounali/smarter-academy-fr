@@ -142,6 +142,13 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le tournoi de judo » on kit2d (no three.js)',
   },
+  'talent-show': {
+    dir: 'tunable',
+    lessonFn: 'tunableLesson',
+    road: true,
+    story: true,
+    comment: 'the FLAT world « La soirée des talents » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>
