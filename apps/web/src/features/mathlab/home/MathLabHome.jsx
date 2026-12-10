@@ -1,12 +1,18 @@
-import { useEffect } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PencilRuler } from 'lucide-react';
 import { ArrowBack } from '../../../components/common/DirectionalIcons';
 import { useDocumentMeta } from '../../../hooks/useDocumentMeta';
-import { MATH_LAB_TOOLS, PLANNED_MATH_LAB_TOOLS } from '../toolRegistry';
-import { mathLabBasePath } from '../mathLabDocument';
+import { MATH_LAB_TOOLS, PLANNED_MATH_LAB_TOOLS, getMathLabTool } from '../toolRegistry';
+import { fromApiDocument, mathLabBasePath } from '../mathLabDocument';
+import { fetchMathLabDocuments } from '../../../services/mathLabService';
+import { AuthContext } from '../../../context/AuthContext';
+import HubAtelier from '../../hub/HubAtelier';
 import { useWorkspaceBase } from '../../learning/learningViewer';
+import { LabLookContext, labLookAttrs } from '../labLook';
+import { useAtelierLook } from '../useAtelierLook';
+import ZeroSays from '../shared/ZeroSays';
 import { LAB_SCOPES, commonTools, labHomePath, readLabScopeParam, rememberLabScope, toolsForScope } from '../labScope';
 import ToolCard from './ToolCard';
 import LabChoiceCard from './LabChoiceCard';
@@ -18,6 +24,7 @@ import { useFeatureAccess } from '../../../hooks/useFeatureAccess';
 import { DOCUMENTS_FEATURE, featureState, isToolVisible, toolFeatureKey } from '../../access/featureAccess';
 import '../mathlab.css';
 import '../work/mathlabWork.css';
+import '../gameLook.css';
 // La confirmation de suppression et la feuille de filtres sont celles du
 // cahier (ConfirmDialog, `.sa-ns-sheet`) ; leurs styles vivent dans la
 // feuille de « Mon cahier ».
@@ -41,12 +48,35 @@ import '../../practice/notebook/space/notebookSpace.css';
  * Même cadre que les autres pages de l'espace (`.sa-page`), même en-tête
  * (sur-titre, titre, sous-titre). « Mes travaux » garde sa place sous les
  * instruments : on ouvre un instrument, puis on revient à ce qu'on y a fait.
+ *
+ * ── Le look jeu (owner, 2026-12-09 ; useAtelierLook, STUDENT_HUB.md §1bis) ──
+ * Dans l'espace de l'élève, sur une grande fenêtre, ces deux pages claires ne
+ * sont plus montrées : l'accueil ET la vue d'un atelier sont le mur d'atelier
+ * du hub (features/hub/HubAtelier — il montre les instruments de CET atelier,
+ * le tableau et les derniers travaux), et « Tous mes travaux » (`?vue=classique`)
+ * est la page « Mes travaux » dans le look du jeu (`WorksGame`). Les pages
+ * claires restent telles quelles pour l'enseignant et pour une fenêtre étroite.
  */
 export default function MathLabHome() {
   const { search } = useLocation();
   const scope = readLabScopeParam(search);
+  const look = useAtelierLook();
+
+  if (look === 'game') return <GameHome scope={scope} listed={new URLSearchParams(search).get('vue') === 'classique'} />;
 
   return scope ? <LabHome key={scope} scope={scope} /> : <LabLanding />;
+}
+
+/** L'atelier de l'élève dans le look du jeu : le mur d'atelier, ou la page de tous ses travaux. */
+function GameHome({ scope, listed }) {
+  const { t } = useTranslation('mathlab');
+  useDocumentMeta(t('metaTitle'), t('metaDescription'));
+  const labRoot = mathLabBasePath(useWorkspaceBase());
+  const { tools, isLocked, documents } = useLabAccess();
+
+  if (listed) return <WorksGame labRoot={labRoot} tools={tools} documents={documents} scope={scope} />;
+
+  return <HubLanding labRoot={labRoot} tools={tools} isLocked={isLocked} scope={scope ?? LAB_SCOPES[0]} />;
 }
 
 /** Ce que la page lit du serveur : les instruments visibles, et lesquels sont fermés. */
@@ -65,7 +95,8 @@ function useLabAccess() {
 function LabLanding() {
   const { t } = useTranslation('mathlab');
   useDocumentMeta(t('metaTitle'), t('metaDescription'));
-  const labRoot = mathLabBasePath(useWorkspaceBase());
+  const base = useWorkspaceBase();
+  const labRoot = mathLabBasePath(base);
   const { tools, isLocked, documents } = useLabAccess();
   const shared = commonTools(tools);
 
@@ -129,6 +160,46 @@ function LabLanding() {
 
       <WorkSection labRoot={labRoot} tools={tools} documents={documents} />
     </div>
+  );
+}
+
+/** The atelier as a game screen: one lab's tools, the shared whiteboard, and his latest works. */
+function HubLanding({ labRoot, tools, isLocked, scope }) {
+  const { token } = useContext(AuthContext);
+  const [works, setWorks] = useState({ status: 'loading', works: [] });
+  useEffect(() => {
+    let alive = true;
+    fetchMathLabDocuments(token)
+      .then(({ documents }) => {
+        if (!alive) return;
+        const list = documents
+          .map(fromApiDocument)
+          .map((work) => ({ ...work, tool: getMathLabTool(work.tool) }))
+          .filter((work) => work.tool)
+          .sort((a, b) => String(b.updatedAt ?? '').localeCompare(String(a.updatedAt ?? '')));
+        setWorks({ status: 'ready', works: list });
+      })
+      .catch(() => alive && setWorks({ status: 'error', works: [] }));
+    return () => {
+      alive = false;
+    };
+  }, [token]);
+  // entering the atelier this way is choosing its lab: a shared tool opened later opens there
+  useEffect(() => {
+    rememberLabScope(scope);
+  }, [scope]);
+
+  return (
+    <HubAtelier
+      backTo="/espace/entrainement"
+      plainTo={`${labRoot}?vue=classique`}
+      labRoot={labRoot}
+      scope={scope}
+      whiteboard={commonTools(tools)[0] ?? null}
+      tools={toolsForScope(tools, scope)}
+      isLocked={isLocked}
+      works={works}
+    />
   );
 }
 
@@ -217,6 +288,37 @@ function LabSwitch({ current, labRoot }) {
         );
       })}
     </nav>
+  );
+}
+
+/**
+ * « Mes travaux » dans le look du jeu : la page de TOUS ses travaux — chercher, trier, filtrer,
+ * renommer, copier, supprimer, « Nouveau travail » —, tenue dans un écran qui ne défile pas. Une
+ * ligne de touches sur le ciel du hub (retour à l'atelier, le titre, Zéro qui dit ce qu'est la
+ * page, le quota, « Nouveau »), puis UNE carte : `MyWorkSpace`, qui tourne ses pages.
+ */
+function WorksGame({ labRoot, tools, documents, scope = null }) {
+  const { t } = useTranslation('mathlab');
+
+  return (
+    <LabLookContext.Provider value="game">
+      <div className="sa-ml-works" {...labLookAttrs('game')} data-ml-home data-ml-home-view="works" data-ml-lab={scope ?? undefined}>
+        <header className="sa-ml-bar">
+          <Link to={scope ? labHomePath(labRoot, scope) : labRoot} className="sa-ml-btn" data-ml-lab-back>
+            <ArrowBack size={18} aria-hidden="true" /> {t('labs.backToLab')}
+          </Link>
+          <h1 id="ml-work-heading" className="sa-ml-toolname">{t('myWork')}</h1>
+          <ZeroSays className="sa-ml-works__zero">
+            {scope ? t('labs.myWorkHint', { name: t(`labs.${scope}.name`) }) : t('myWorkHint')}
+          </ZeroSays>
+          {documents.quota && <QuotaMeter quota={documents.quota} className="sa-ml-works__quota" />}
+          <NewWorkMenu labRoot={labRoot} tools={tools} scope={scope} />
+        </header>
+        <section className="sa-ml-works__card" aria-labelledby="ml-work-heading" data-tour="mathlab.works">
+          <MyWorkSpace labRoot={labRoot} initialLab={scope ?? 'all'} />
+        </section>
+      </div>
+    </LabLookContext.Provider>
   );
 }
 

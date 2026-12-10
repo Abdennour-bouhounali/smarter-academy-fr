@@ -29,4 +29,6 @@ export const functionGrapherTool = defineMathLabTool({
   createInitialData: createFunctionGrapherData,
   summarize: summarizeFunctionGrapher,
   load: () => import('./FunctionGrapherTool.jsx'),
+  // Les défis de Zéro de cet instrument (defis/defiKit.js) — chargés avec lui, dans le look jeu.
+  loadDefis: () => import('./defis.js'),
 });

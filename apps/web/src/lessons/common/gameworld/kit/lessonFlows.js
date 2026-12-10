@@ -39,11 +39,6 @@ export const LESSON_FLOWS = {
     if (then === 'start') this.start();
   },
 
-  /** « fiche de connaissances »: the full page of every rule, example and common mistake of the lesson. */
-  openKnow(sel = null) {
-    this.openHub({ type: 'know', sel });
-  },
-
   /** « brevet blanc »: the exam sitting (ExamSitting.jsx) — open once the four keys are owned. */
   openSitting(level = 1) {
     if (!this.lesson.journey.examOpen([...this.keysEver], this.practice) || !examLevelOpen(this.exam, level)) return;
@@ -119,46 +114,5 @@ export const LESSON_FLOWS = {
       this.save();
     }
     this.onSitting(subject, answers);
-  },
-
-  /** A card of the knowledge page was opened / a rule passed its memory test. */
-  markRead(id) {
-    if (this.know.read.includes(id)) return;
-    this.know = { ...this.know, read: [...this.know.read, id] };
-    this.set({ know: this.know });
-    this.save();
-  },
-
-  /** DISCOVERY MODE of the knowledge page: these cards are now revealed (a card reveals the ones that follow it). */
-  discover(ids) {
-    const add = ids.filter((id) => !this.know.found.includes(id));
-    if (!add.length) return;
-    this.know = { ...this.know, found: [...this.know.found, ...add] };
-    this.audio.play('crystal');
-    this.set({ know: this.know });
-    this.save();
-  },
-
-  resetDiscovery(rootId) {
-    this.know = { ...this.know, found: [rootId] };
-    this.set({ know: this.know });
-    this.save();
-  },
-
-  /** A training session on a card of the knowledge page ended with `stars` (the best is kept). */
-  trained(id, stars) {
-    if ((this.know.trained[id] ?? 0) >= stars) return;
-    this.know = { ...this.know, trained: { ...this.know.trained, [id]: stars } };
-    if (stars) this.audio.play('success');
-    this.set({ know: this.know });
-    this.save();
-  },
-
-  seal(id) {
-    if (this.know.sealed.includes(id)) return;
-    this.know = { ...this.know, sealed: [...this.know.sealed, id] };
-    this.audio.play('key');
-    this.set({ know: this.know });
-    this.save();
   },
 };

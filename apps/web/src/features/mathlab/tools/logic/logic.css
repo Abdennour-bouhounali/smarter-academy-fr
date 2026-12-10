@@ -32,19 +32,19 @@
   --lg-true-soft: #dcfce7;
   --lg-false: #b91c1c;
   --lg-false-soft: #fee2e2;
-  --lg-unknown: #64748b;
+  --lg-unknown: var(--sa-ml-c-mute, #64748b);
   --lg-surface: #ffffff;
-  --lg-muted: #64748b;
-  --lg-border: #e2e8f0;
-  --lg-ink: #0f172a;
+  --lg-muted: var(--sa-ml-c-mute, #64748b);
+  --lg-border: var(--sa-ml-c-line, #e2e8f0);
+  --lg-ink: var(--sa-ml-c-ink, #0f172a);
 
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
   overflow: hidden;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--sa-ml-font, 'Inter', sans-serif);
   color: var(--lg-ink);
 }
 
@@ -66,7 +66,7 @@
   padding: 0.4rem 0.85rem;
   border: 1px solid var(--lg-border);
   border-radius: 999px;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
   color: var(--lg-muted);
   font: inherit;
   font-size: 0.9rem;
@@ -195,7 +195,7 @@
   direction: ltr;
   text-align: left;
   unicode-bidi: isolate;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--sa-ml-font, 'Inter', sans-serif);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -203,7 +203,7 @@
 .sa-ml-lg__math--block {
   display: block;
   padding: 0.55rem 0.75rem;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
   border: 1px solid var(--lg-border);
   border-radius: 0.6rem;
   font-size: 1.1rem;
@@ -223,7 +223,7 @@
 .sa-ml-lg__statement {
   margin: 0;
   padding: 0.55rem 0.75rem;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
   border: 1px solid var(--lg-border);
   border-radius: 0.6rem;
   font-size: 1.05rem;
@@ -247,7 +247,7 @@
 
 .sa-ml-lg__verdict--true { background: var(--lg-true-soft); color: var(--lg-true); border-color: #86efac; }
 .sa-ml-lg__verdict--false { background: var(--lg-false-soft); color: var(--lg-false); border-color: #fca5a5; }
-.sa-ml-lg__verdict--unknown { background: #f1f5f9; color: var(--lg-unknown); border-color: var(--lg-border); }
+.sa-ml-lg__verdict--unknown { background: var(--sa-ml-c-soft-2, #f1f5f9); color: var(--lg-unknown); border-color: var(--lg-border); }
 
 .sa-ml-lg__badge {
   display: inline-flex;
@@ -264,7 +264,7 @@
 
 .sa-ml-lg__badge--true { background: var(--lg-true); color: #ffffff; }
 .sa-ml-lg__badge--false { background: var(--lg-false); color: #ffffff; }
-.sa-ml-lg__badge--unknown { background: #cbd5e1; color: #334155; }
+.sa-ml-lg__badge--unknown { background: var(--sa-ml-c-line-2, #cbd5e1); color: var(--sa-ml-c-ink-2, #334155); }
 
 /* ── Boutons ───────────────────────────────────────────────────────────── */
 
@@ -291,7 +291,7 @@
   gap: 0.4rem;
 }
 
-.sa-ml-lg__btn:hover:not(:disabled) { background: #f1f5f9; }
+.sa-ml-lg__btn:hover:not(:disabled) { background: var(--sa-ml-c-soft-2, #f1f5f9); }
 .sa-ml-lg__btn:focus-visible { outline: 2px solid var(--lg-primary); outline-offset: 2px; }
 .sa-ml-lg__btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -368,7 +368,7 @@
   font-size: 0.95rem;
 }
 
-.sa-ml-lg__table th { background: #f8fafc; font-weight: 700; }
+.sa-ml-lg__table th { background: var(--sa-ml-c-soft, #f8fafc); font-weight: 700; }
 .sa-ml-lg__table tbody tr.is-current { background: #eef2ff; }
 .sa-ml-lg__table tbody tr.is-current td { font-weight: 800; }
 .sa-ml-lg__table td.is-true { color: var(--lg-true); }
@@ -428,7 +428,7 @@
   touch-action: none;
 }
 
-.sa-ml-lg__step:hover { border-color: #c7d2fe; background: #f8fafc; }
+.sa-ml-lg__step:hover { border-color: #c7d2fe; background: var(--sa-ml-c-soft, #f8fafc); }
 .sa-ml-lg__step:focus-visible { outline: 2px solid var(--lg-primary); outline-offset: 2px; }
 .sa-ml-lg__step[aria-pressed='true'] { border-color: var(--lg-primary); background: #eef2ff; }
 .sa-ml-lg__step.is-dragging { opacity: 0.6; }
@@ -451,7 +451,7 @@
   flex: 0 0 auto;
   padding: 0.1rem 0.45rem;
   border-radius: 0.4rem;
-  background: #f1f5f9;
+  background: var(--sa-ml-c-soft-2, #f1f5f9);
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--lg-muted);
@@ -492,13 +492,13 @@
 .sa-ml-lg__treeJoin { text-align: center; color: var(--lg-muted); font-size: 0.9rem; }
 
 /* Le déroulé de l'arbre (2026-09-30) : le rang courant en orange, la conclusion en vert. */
-.sa-ml-lg__treeRank.is-current { padding: 0.3rem; border-radius: 0.6rem; box-shadow: 0 0 0 2px #f36d21; }
+.sa-ml-lg__treeRank.is-current { padding: 0.3rem; border-radius: 0.6rem; box-shadow: 0 0 0 2px var(--sa-ml-c-accent, #f36d21); }
 .sa-ml-lg__treeRank.is-conclusion .sa-ml-lg__treeNode { border-color: var(--lg-true); background: var(--lg-true-soft); font-weight: 700; }
 .sa-ml-lg__treeRole {
   margin-inline-end: 0.35rem;
   padding: 0 0.35rem;
   border-radius: 0.35rem;
-  background: #f1f5f9;
+  background: var(--sa-ml-c-soft-2, #f1f5f9);
   color: var(--lg-muted);
   font-size: 0.7rem;
   font-weight: 700;
@@ -512,7 +512,7 @@
   border-radius: 0.6rem;
   background: var(--lg-surface);
 }
-.sa-ml-lg__caseStep.is-current { border-color: #f36d21; box-shadow: 0 0 0 2px rgba(243, 109, 33, 0.18); }
+.sa-ml-lg__caseStep.is-current { border-color: var(--sa-ml-c-accent, #f36d21); box-shadow: 0 0 0 2px rgba(243, 109, 33, 0.18); }
 .sa-ml-lg__caseStepLine { margin: 0; font-size: 0.86rem; line-height: 1.7; }
 
 /* ── Messages ──────────────────────────────────────────────────────────── */
@@ -528,7 +528,7 @@
 
 .sa-ml-lg__message--ok { background: var(--lg-true-soft); color: #14532d; border-color: #86efac; }
 .sa-ml-lg__message--no { background: var(--lg-false-soft); color: #7f1d1d; border-color: #fca5a5; }
-.sa-ml-lg__message--info { background: #eff6ff; color: #1e3a8a; border-color: #bfdbfe; }
+.sa-ml-lg__message--info { background: var(--sa-ml-c-blue-soft, #eff6ff); color: #1e3a8a; border-color: var(--sa-ml-c-blue-line, #bfdbfe); }
 .sa-ml-lg__message--warn { background: #fffbeb; color: #78350f; border-color: #fcd34d; }
 
 .sa-ml-lg__chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-block-start: 0.5rem; }
@@ -536,7 +536,7 @@
 .sa-ml-lg__chip {
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  background: #f1f5f9;
+  background: var(--sa-ml-c-soft-2, #f1f5f9);
   border: 1px solid var(--lg-border);
   font-size: 0.82rem;
   direction: ltr;
@@ -594,7 +594,7 @@
   gap: 0.65rem;
   padding: 0.35rem 0.5rem;
   border-radius: 0.5rem;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
 }
 
 .sa-ml-lg__dictSymbol {
@@ -621,7 +621,7 @@
 
 .sa-ml-lg__dictExample {
   font-size: 0.86rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   background: #ffffff;
   border: 1px solid var(--lg-border);
   border-radius: 0.4rem;
@@ -644,7 +644,7 @@
   padding: 0.65rem 0.75rem;
   border: 1px solid var(--lg-border);
   border-radius: 0.7rem;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
 }
 
 /* ── L'escalier qu'on monte (§25) ─────────────────────────────────────────
@@ -673,7 +673,7 @@
   padding: 0.75rem 0.85rem;
   border: 1px solid var(--lg-border);
   border-radius: 0.8rem;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
 }
 
 /* Les marches : cliquables, focalisables, et distinctes sans la couleur. */
@@ -766,9 +766,9 @@
 
 .sa-ml-lg__defs li {
   padding: 0.4rem 0.6rem;
-  border: 1px solid var(--lg-line, #e2e8f0);
+  border: 1px solid var(--lg-line, var(--sa-ml-c-line, #e2e8f0));
   border-radius: 8px;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
 }
 
 /* La proposition à démontrer, et son bouton « Essayer une autre proposition ». */
@@ -939,3 +939,73 @@
 @container lg-body (min-width: 760px) {
   .sa-ml-lg__body:not(.sa-ml-lg__body--side) > .sa-ml-lg__stage > .sa-ml-lg__proof { flex-direction: column; align-items: stretch; }
 }
+
+/* ── Le look jeu (l'élève, grande fenêtre ; gameLook.css pose les jetons et les gabarits) ──
+   Les quatre aires, les cartes et le panneau restent où ils sont ; l'indigo de la page claire
+   devient le bleu du hub, les touches et les cartes prennent son bord épais. */
+[data-ml-look='game'] .sa-ml-lg {
+  --lg-primary: var(--ml-line);
+  --lg-border: #c9d6ff;
+}
+[data-ml-look='game'] .sa-ml-lg__areas { background: var(--ml-pale-2); border-bottom: 3px solid var(--ml-line); }
+[data-ml-look='game'] .sa-ml-lg__area {
+  min-height: 38px;
+  border: 2.5px solid #c9d6ff;
+  background: #fff;
+  color: var(--ml-ink);
+  font-weight: 700;
+}
+[data-ml-look='game'] .sa-ml-lg__area:hover { border-color: var(--ml-line); background: #dfe6ff; }
+[data-ml-look='game'] .sa-ml-lg__area[aria-pressed='true'] {
+  border-color: var(--ml-line-d);
+  background: var(--ml-line);
+  box-shadow: var(--ml-key-sh);
+  color: #fff;
+}
+[data-ml-look='game'] .sa-ml-lg__panel { border-inline-start-width: 3px; }
+[data-ml-look='game'] .sa-ml-lg__card,
+[data-ml-look='game'] .sa-ml-lg__caseBody,
+[data-ml-look='game'] .sa-ml-lg__climbPanel { border-width: 2.5px; border-radius: var(--ml-card-r); }
+[data-ml-look='game'] .sa-ml-lg__math--block,
+[data-ml-look='game'] .sa-ml-lg__statement,
+[data-ml-look='game'] .sa-ml-lg__treeNode,
+[data-ml-look='game'] .sa-ml-lg__caseStep,
+[data-ml-look='game'] .sa-ml-lg__chain li,
+[data-ml-look='game'] .sa-ml-lg__defs li { border-width: 2px; border-radius: var(--ml-key-r); }
+[data-ml-look='game'] .sa-ml-lg__statement { background: var(--ml-pale); }
+[data-ml-look='game'] .sa-ml-lg__btn,
+[data-ml-look='game'] .sa-ml-lg__panel-toggle,
+[data-ml-look='game'] .sa-ml-lg__step {
+  border: var(--ml-key-b);
+  border-radius: var(--ml-key-r);
+  font-weight: 800;
+}
+[data-ml-look='game'] .sa-ml-lg__btn:hover:not(:disabled),
+[data-ml-look='game'] .sa-ml-lg__panel-toggle:hover:not(:disabled) { background: #dfe6ff; }
+[data-ml-look='game'] .sa-ml-lg__btn--primary,
+[data-ml-look='game'] .sa-ml-lg__btn[aria-pressed='true'],
+[data-ml-look='game'] .sa-ml-lg__btn--primary:hover:not(:disabled) {
+  border-color: var(--ml-line-d);
+  background: var(--ml-line);
+  box-shadow: var(--ml-key-sh);
+  color: #fff;
+}
+[data-ml-look='game'] .sa-ml-lg__btn--primary:hover:not(:disabled) { background: var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-lg__btn:disabled { box-shadow: none; }
+[data-ml-look='game'] .sa-ml-lg__step { border-color: #c9d6ff; font-weight: 700; }
+[data-ml-look='game'] .sa-ml-lg__step[aria-pressed='true'],
+[data-ml-look='game'] .sa-ml-lg__step.is-dropTarget { border-color: var(--ml-line); box-shadow: var(--ml-key-sh-pale); }
+[data-ml-look='game'] .sa-ml-lg__input,
+[data-ml-look='game'] .sa-ml-lg__select {
+  border: var(--ml-field-b);
+  border-radius: var(--ml-key-r);
+  font-weight: 700;
+}
+[data-ml-look='game'] .sa-ml-lg__input:focus-visible,
+[data-ml-look='game'] .sa-ml-lg__select:focus-visible { border-color: var(--ml-line); outline: 3px solid #c9d6ff; outline-offset: 0; }
+[data-ml-look='game'] .sa-ml-lg__chainEmpty { border: 2.5px dashed #c9d6ff; border-radius: 14px; }
+[data-ml-look='game'] .sa-ml-lg__chip { border: 2px solid #c9d6ff; background: var(--ml-pale); font-weight: 700; }
+[data-ml-look='game'] .sa-ml-lg__table th,
+[data-ml-look='game'] .sa-ml-lg__table td { border-width: 2px; }
+/* la rangée d'outils (le fil de la démarche, les exercices, le lexique) : des touches posées sur le ciel, entre les deux cartes */
+[data-ml-look='game'] .sa-ml-lg__panel { padding: 0 2px 6px; border: 0; background: none; }

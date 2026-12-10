@@ -19,7 +19,7 @@
 import { layoutGeoFigure } from '../../components/geoFigure';
 import { sheetFigure } from './sheetFigure';
 
-export const TRAINER_FIGURE = {
+const TRAINER_FIGURE = {
   label: 12,
   tall: 220,
   room: { width: 315, height: 350 },

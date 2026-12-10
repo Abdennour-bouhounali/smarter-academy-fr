@@ -1,9 +1,6 @@
-import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Layers, Users, Volume2 } from 'lucide-react';
-import { useEffectsPreference } from '../../lessons/common/hooks/useEffectsPreference';
-import { AuthContext } from '../../context/AuthContext';
-import { fetchStudentSettings, updateStudentSettings } from '../../services/studentSettingsService';
+import { useStudentSettings } from './useStudentSettings';
 
 /**
  * « Réglages » — les réglages de l'élève, en FENÊTRE (propriétaire, 2026-10-06 :
@@ -19,36 +16,9 @@ import { fetchStudentSettings, updateStudentSettings } from '../../services/stud
  */
 export default function StudentSettingsPanel() {
   const { t } = useTranslation('student');
-  const { token } = useContext(AuthContext);
-  const [state, setState] = useState(null);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState(null);
-  const [saved, setSaved] = useState(false);
-  // « Son » : préférence de l'APPAREIL (comme le volume), pas du compte —
-  // la même que les leçons (useEffectsPreference), désactivée par défaut.
-  const { enabled: soundOn, toggle: toggleSound } = useEffectsPreference();
-
-  useEffect(() => {
-    if (!token) return;
-    fetchStudentSettings(token).then(setState).catch((e) => setError(e.message));
-  }, [token]);
-
-  const toggle = async (value) => {
-    setSaving(true);
-    setError(null);
-    setSaved(false);
-    try {
-      setState(await updateStudentSettings(token, { practiceLevelsOpen: value }));
-      setSaved(true);
-    } catch (e) {
-      setError(e.reason === 'managed_by_teacher' ? t('settings.managedByTeacher') : e.message);
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const open = Boolean(state?.settings?.practiceLevelsOpen);
-  const managed = Boolean(state?.managedByTeacher);
+  // the settings' state and gestures are shared with the game screen « Mon compte » (useStudentSettings); the sound is
+  // the DEVICE's preference (like the volume), not the account's — the lessons' own, off by default
+  const { state, saving, error, saved, toggle, open, managed, validation, soundOn, toggleSound } = useStudentSettings();
 
   return (
     <div className="space-y-3" data-settings-panel>
@@ -84,9 +54,9 @@ export default function StudentSettingsPanel() {
         )}
         {/* Qui corrige les photos de copie et les « Montrer que » (réglé par l'enseignant). */}
         {managed && (
-          <p className="text-sm text-slate-700" data-settings-validation={state?.effectiveValidation ?? 'self'}>
+          <p className="text-sm text-slate-700" data-settings-validation={validation}>
             <span className="font-bold">{t('settings.practice.validation.label')} : </span>
-            {t(`settings.practice.validation.${state?.effectiveValidation === 'teacher' ? 'teacher' : 'self'}`)}
+            {t(`settings.practice.validation.${validation}`)}
           </p>
         )}
         {saved && <p className="text-sm font-semibold text-emerald-700" role="status">{t('settings.saved')}</p>}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createMental, press, resultOf, step } from './sim.js';
-import { LIVES, SCHEDULE, timeLimit } from './constants.js';
+import { aim, boost, createMental, resultOf, steer, step } from './sim.js';
+import { LANES, LIVES, SCHEDULE, timeLimit } from './constants.js';
 import { maxProblems, maxRounds, perfectScore } from './bound.js';
 import { perHit } from '../sniper/constants.js';
 import { POSITIONS, posOf } from '../sniper/levels.js';
@@ -13,40 +13,50 @@ const run = (game, seconds) => {
     step(game, DT);
   }
 };
-const typeAll = (game, text) => [...text].map((k) => press(game, k)).filter(Boolean).pop();
-const answer = (game) => typeAll(game, game.problem.answerText);
+/** Il met la fusée dans le couloir de la bonne réponse et fonce. */
+const answer = (game) => { aim(game, game.problem.correct); return boost(game); };
+/** Il fonce dans une porte qui n'est pas la bonne. */
+const miss = (game) => { aim(game, (game.problem.correct + 1) % LANES); return boost(game); };
 const wait = (game) => run(game, (SCHEDULE.feedbackMs / 1000) * 2 + DT);
 
 describe('mental arithmetic game', () => {
-  it('submits on its own when every slot is filled, and pays the level points + a speed bonus', () => {
+  it('the rocket crosses the gate of its lane: the right one pays the level points + a speed bonus', () => {
     const game = createMental(3, { start: posOf(28), warmup: false });
     const e = answer(game);
     expect(e.type).toBe('hit');
     expect(e.points).toBeGreaterThanOrEqual(perHit(28));
     expect(e.points).toBeLessThanOrEqual(perHit(28) * 2);
-    expect(press(game, '1')).toBeNull();
+    // Une porte passée ne se repasse pas.
+    expect(boost(game)).toBeNull();
   });
 
-  it('a wrong answer or the clock costs a shield', () => {
+  it('another gate costs a shield, and so does the gate of the lane it sits in when the gates arrive', () => {
     const game = createMental(4, { start: posOf(10), warmup: false });
-    const want = game.problem.answerText;
-    const bad = want.slice(0, -1) + (want.endsWith('9') ? '8' : String(Number(want.at(-1)) + 1));
-    expect(typeAll(game, bad).type).toBe('wrong');
+    expect(miss(game).type).toBe('wrong');
     expect(game.lives).toBe(LIVES - 1);
     wait(game);
-    run(game, timeLimit(game.i) + DT);
-    expect(game.timeouts).toBe(1);
+    // Il ne fonce pas : les portes arrivent au bout du temps, la fusée passe celle de son couloir.
+    aim(game, (game.problem.correct + 1) % LANES);
+    run(game, timeLimit(game.i) - 0.2);
+    expect(game.feedback).toBeNull();
+    run(game, 0.3);
+    expect(game.wrong).toBe(2);
     expect(game.lives).toBe(LIVES - 2);
   });
 
-  it('edits: back erases, the sign only first, one comma', () => {
+  it('steering never sticks: one lane per press, held at the edges, free even while a gate is crossed', () => {
     const game = createMental(5, { start: posOf(30) });
-    press(game, '7');
-    press(game, 'back');
-    expect(game.typed).toBe('');
-    press(game, '−');
-    expect(press(game, '−')).toBeNull();
-    expect(game.typed).toBe('−');
+    expect(game.lane).toBe(1);
+    expect(steer(game, -1)).toMatchObject({ type: 'steer', lane: 0 });
+    expect(steer(game, -1)).toBeNull();
+    expect(game.lane).toBe(0);
+    steer(game, 1);
+    steer(game, 1);
+    expect(game.lane).toBe(LANES - 1);
+    expect(steer(game, 1)).toBeNull();
+    boost(game);
+    expect(game.feedback).not.toBeNull();
+    expect(aim(game, 0)).toMatchObject({ lane: 0 });
   });
 
   it('adapts every five answers and ends with no revive', () => {
@@ -76,16 +86,16 @@ describe('mental arithmetic game', () => {
   it('never starts hard: the warm-up is two levels easier, free, and a good warm-up climbs back fast', () => {
     const game = createMental(2, { start: posOf(20) });
     expect(game.problem.level).toBe(18);
-    for (let n = 0; n < 5; n += 1) { typeAll(game, game.problem.answerText); wait(game); }
+    for (let n = 0; n < 5; n += 1) { answer(game); wait(game); }
     expect(game.lives).toBe(LIVES);
     expect(game.problem.level).toBe(19);
-    for (let n = 0; n < 5; n += 1) { typeAll(game, game.problem.answerText); wait(game); }
+    for (let n = 0; n < 5; n += 1) { answer(game); wait(game); }
     expect(game.problem.level).toBe(20);
-    for (let n = 0; n < 5; n += 1) { typeAll(game, game.problem.answerText); wait(game); }
+    for (let n = 0; n < 5; n += 1) { answer(game); wait(game); }
     expect(resultOf(game).position).toBe(posOf(20) + 1);
   });
 
-  it('the attract mode types the answers itself', () => {
+  it('the attract mode steers and dashes by itself', () => {
     const game = createMental(1, { autopilot: true, start: posOf(20) });
     run(game, 60);
     expect(game.status).toBe('playing');

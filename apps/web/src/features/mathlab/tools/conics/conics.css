@@ -43,7 +43,7 @@
 }
 
 .sa-ml-cn__plane:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--sa-ml-c-blue, #3b82f6);
   outline-offset: -2px;
 }
 
@@ -57,10 +57,10 @@
   font-family: 'JetBrains Mono', 'Inter', sans-serif;
   font-size: 12px;
   --mafs-bg: #ffffff;
-  --mafs-fg: #0f172a;
-  --mafs-origin-color: #334155;
-  --mafs-line-color: #cbd5e1;
-  --grid-line-subdivision-color: #eef2f7;
+  --mafs-fg: var(--sa-ml-c-ink, #0f172a);
+  --mafs-origin-color: var(--sa-ml-c-ink-2, #334155);
+  --mafs-line-color: var(--sa-ml-c-line-2, #cbd5e1);
+  --grid-line-subdivision-color: var(--sa-ml-c-soft-3, #eef2f7);
   --mafs-axis-stroke-width: 1.5px;
   --mafs-line-stroke-dash-style: 6, 4;
 }
@@ -70,12 +70,12 @@
   --grid-line-subdivision-color: transparent;
 }
 
-.sa-ml-cn__plane .mafs-axis text { fill: #475569; }
+.sa-ml-cn__plane .mafs-axis text { fill: var(--sa-ml-c-ink-3, #475569); }
 
 .sa-ml-cn__axisnames text {
-  font-family: 'Inter', serif;
+  font-family: var(--sa-ml-font, 'Inter', serif);
   font-size: 15px;
-  fill: #334155;
+  fill: var(--sa-ml-c-ink-2, #334155);
 }
 
 /* ── Les courbes et les éléments (§49) ─────────────────────────────────────
@@ -197,7 +197,7 @@
 .sa-ml-cn__handle:focus-visible { outline: none; }
 
 .sa-ml-cn__handle:focus-visible .sa-ml-cn__dot {
-  stroke: #2563eb;
+  stroke: var(--sa-ml-c-blue-2, #2563eb);
   stroke-width: 3.5;
 }
 
@@ -234,7 +234,7 @@
 .sa-ml-cn__zoombtn,
 .sa-ml-cn__stagebar .sa-ml-btn {
   background: rgba(255, 255, 255, 0.94);
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
   /* §47 — une cible tactile confortable. */
   min-width: 44px;
@@ -247,8 +247,8 @@
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  background: #f8fafc;
-  border-block-start: 1px solid #e2e8f0;
+  background: var(--sa-ml-c-soft, #f8fafc);
+  border-block-start: 1px solid var(--sa-ml-c-line, #e2e8f0);
   max-height: 46vh;
   overflow: hidden;
 }
@@ -258,7 +258,7 @@
     width: 340px;
     max-height: none;
     border-block-start: none;
-    border-inline-start: 1px solid #e2e8f0;
+    border-inline-start: 1px solid var(--sa-ml-c-line, #e2e8f0);
   }
 }
 
@@ -284,9 +284,9 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   background: rgba(255, 255, 255, 0.94);
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   cursor: pointer;
 }
 
@@ -306,7 +306,7 @@
   display: flex;
   gap: 2px;
   padding: 8px 10px 0;
-  border-block-end: 1px solid #e2e8f0;
+  border-block-end: 1px solid var(--sa-ml-c-line, #e2e8f0);
   background: #ffffff;
 }
 
@@ -321,20 +321,20 @@
   border: none;
   border-block-end: 2px solid transparent;
   background: none;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
 }
 
 .sa-ml-cn__tab--active {
-  color: #1d4ed8;
-  border-block-end-color: #2563eb;
+  color: var(--sa-ml-c-blue-d, #1d4ed8);
+  border-block-end-color: var(--sa-ml-c-blue-2, #2563eb);
   font-weight: 600;
 }
 
 .sa-ml-cn__tab:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--sa-ml-c-blue, #3b82f6);
   outline-offset: -2px;
 }
 
@@ -342,7 +342,7 @@
 
 .sa-ml-cn__section {
   padding-block: 12px;
-  border-block-end: 1px solid #eef2f7;
+  border-block-end: 1px solid var(--sa-ml-c-soft-3, #eef2f7);
 }
 
 .sa-ml-cn__section:last-child { border-block-end: none; }
@@ -351,14 +351,14 @@
   margin: 0 0 8px;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-cn__note,
 .sa-ml-cn__hint {
   margin: 4px 0 0;
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   line-height: 1.6;
 }
 
@@ -386,8 +386,8 @@
 }
 
 .sa-ml-cn__object--active {
-  border-color: #bfdbfe;
-  background: #eff6ff;
+  border-color: var(--sa-ml-c-blue-line, #bfdbfe);
+  background: var(--sa-ml-c-blue-soft, #eff6ff);
 }
 
 .sa-ml-cn__objectmain {
@@ -401,7 +401,7 @@
   background: none;
   font: inherit;
   font-size: 0.85rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   cursor: pointer;
   text-align: start;
 }
@@ -439,7 +439,7 @@
 
 .sa-ml-cn__segmented {
   display: flex;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   border-radius: 9px;
   overflow: hidden;
   background: #ffffff;
@@ -453,20 +453,20 @@
   background: none;
   font: inherit;
   font-size: 0.78rem;
-  color: #475569;
+  color: var(--sa-ml-c-ink-3, #475569);
   cursor: pointer;
 }
 
-.sa-ml-cn__seg + .sa-ml-cn__seg { border-inline-start: 1px solid #e2e8f0; }
+.sa-ml-cn__seg + .sa-ml-cn__seg { border-inline-start: 1px solid var(--sa-ml-c-line, #e2e8f0); }
 
 .sa-ml-cn__seg--active {
-  background: #2563eb;
+  background: var(--sa-ml-c-blue-2, #2563eb);
   color: #ffffff;
   font-weight: 600;
 }
 
 .sa-ml-cn__seg:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--sa-ml-c-blue, #3b82f6);
   outline-offset: -2px;
 }
 
@@ -487,7 +487,7 @@
   align-items: baseline;
   gap: 6px;
   font-size: 0.82rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-cn__sliderlabel .sa-ml-cn__mono { font-weight: 700; }
@@ -497,20 +497,20 @@
   width: 78px;
   min-height: 36px;
   padding: 4px 6px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--sa-ml-c-line-2, #cbd5e1);
   border-radius: 7px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.82rem;
   text-align: center;
   background: #ffffff;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-cn__range {
   width: 100%;
   /* §47 — une piste assez haute pour être attrapée au doigt. */
   height: 28px;
-  accent-color: #2563eb;
+  accent-color: var(--sa-ml-c-blue-2, #2563eb);
   cursor: pointer;
   /* Le curseur est un objet MATHÉMATIQUE : −20 est à gauche et +20 à droite,
      comme sur l'axe, quelle que soit la direction de la page. Sans cela, pousser le
@@ -520,7 +520,7 @@
 }
 
 .sa-ml-cn__range:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--sa-ml-c-blue, #3b82f6);
   outline-offset: 2px;
 }
 
@@ -530,7 +530,7 @@
   display: block;
   margin-block-end: 4px;
   font-size: 0.78rem;
-  color: #475569;
+  color: var(--sa-ml-c-ink-3, #475569);
 }
 
 /* §2, §7 — l'équation EN DIRECT, au-dessus des curseurs.
@@ -545,12 +545,12 @@
   margin: 0 0 10px;
   padding: 9px 10px;
   border-radius: 9px;
-  border: 1px solid #bfdbfe;
-  background: #eff6ff;
+  border: 1px solid var(--sa-ml-c-blue-line, #bfdbfe);
+  background: var(--sa-ml-c-blue-soft, #eff6ff);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #1d4ed8;
+  color: var(--sa-ml-c-blue-d, #1d4ed8);
   text-align: center;
   /* Une équation longue ne doit ni déborder ni pousser le panneau (§47). */
   overflow-x: auto;
@@ -565,13 +565,13 @@
   gap: 8px;
   margin: 6px 0 0;
   font-size: 0.85rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-cn__readout strong {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.95rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-cn__facts {
@@ -585,18 +585,18 @@
 
 .sa-ml-cn__fact dt {
   font-size: 0.79rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
 }
 
 .sa-ml-cn__fact dd {
   margin: 0;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.82rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   text-align: start;
 }
 
-.sa-ml-cn__fact--strong { font-weight: 700; color: #1d4ed8; }
+.sa-ml-cn__fact--strong { font-weight: 700; color: var(--sa-ml-c-blue-d, #1d4ed8); }
 
 /* ── L'équation (§7, §30) ──────────────────────────────────────────────── */
 
@@ -611,16 +611,16 @@
   min-width: 0;
   min-height: 44px;
   padding: 6px 10px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--sa-ml-c-line-2, #cbd5e1);
   border-radius: 9px;
   background: #ffffff;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.88rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-cn__eqinput:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--sa-ml-c-blue, #3b82f6);
   outline-offset: 1px;
 }
 
@@ -633,10 +633,10 @@
   margin: 8px 0 0;
   padding: 6px 10px;
   border-radius: 8px;
-  background: #f1f5f9;
+  background: var(--sa-ml-c-soft-2, #f1f5f9);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.82rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-cn__small { font-size: 0.76rem; min-height: 36px; margin-block-start: 6px; }
@@ -664,7 +664,7 @@
   font-weight: 600;
 }
 
-.sa-ml-cn__position--inside { background: #eff6ff; color: #1d4ed8; }
+.sa-ml-cn__position--inside { background: var(--sa-ml-c-blue-soft, #eff6ff); color: var(--sa-ml-c-blue-d, #1d4ed8); }
 .sa-ml-cn__position--on { background: #ecfdf5; color: #047857; }
 .sa-ml-cn__position--outside { background: #fef3c7; color: #b45309; }
 
@@ -673,7 +673,7 @@
 .sa-ml-cn__verdict {
   margin: 6px 0 0;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   line-height: 1.6;
 }
 
@@ -695,23 +695,23 @@
 .sa-ml-cn__table th,
 .sa-ml-cn__table td {
   padding: 5px 6px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   text-align: start;
-  color: #475569;
+  color: var(--sa-ml-c-ink-3, #475569);
   white-space: nowrap;
 }
 
 .sa-ml-cn__table thead th {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--sa-ml-c-soft-2, #f1f5f9);
+  color: var(--sa-ml-c-ink, #0f172a);
   font-weight: 600;
 }
 
-.sa-ml-cn__th--active { background: #dbeafe !important; color: #1d4ed8 !important; }
+.sa-ml-cn__th--active { background: var(--sa-ml-c-blue-soft-2, #dbeafe) !important; color: var(--sa-ml-c-blue-d, #1d4ed8) !important; }
 
 .sa-ml-cn__td--active {
-  background: #eff6ff;
-  color: #0f172a;
+  background: var(--sa-ml-c-blue-soft, #eff6ff);
+  color: var(--sa-ml-c-ink, #0f172a);
   font-family: 'JetBrains Mono', monospace;
   font-weight: 600;
 }
@@ -727,9 +727,9 @@
   margin: 2px 0 0;
   padding: 6px 8px;
   border-radius: 8px;
-  background: #f1f5f9;
+  background: var(--sa-ml-c-soft-2, #f1f5f9);
   font-size: 0.8rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 /* ── L'entraînement (§36 – §42) ────────────────────────────────────────── */
@@ -741,7 +741,7 @@
   gap: 8px;
   padding: 24px 12px;
   text-align: center;
-  color: #475569;
+  color: var(--sa-ml-c-ink-3, #475569);
 }
 
 .sa-ml-cn__practicehead {
@@ -754,14 +754,14 @@
 
 .sa-ml-cn__score {
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
 }
 
 .sa-ml-cn__question {
   margin: 0 0 6px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   line-height: 1.7;
 }
 
@@ -769,10 +769,10 @@
   margin: 0 0 12px;
   padding: 8px 10px;
   border-radius: 9px;
-  background: #f1f5f9;
+  background: var(--sa-ml-c-soft-2, #f1f5f9);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.92rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   text-align: center;
 }
 
@@ -789,7 +789,7 @@
   gap: 4px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 1rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-cn__choices {
@@ -806,26 +806,26 @@
   min-width: 64px;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--sa-ml-c-line-2, #cbd5e1);
   border-radius: 10px;
   background: #ffffff;
   font: inherit;
   font-size: 0.85rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   cursor: pointer;
 }
 
-.sa-ml-cn__choice:hover { border-color: #2563eb; background: #eff6ff; }
+.sa-ml-cn__choice:hover { border-color: var(--sa-ml-c-blue-2, #2563eb); background: var(--sa-ml-c-blue-soft, #eff6ff); }
 
 .sa-ml-cn__choice:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--sa-ml-c-blue, #3b82f6);
   outline-offset: 2px;
 }
 
 /* §37 — les vignettes : de vrais graphes, pas des équations réécrites. */
 .sa-ml-cn__mini { width: 84px; height: 84px; }
-.sa-ml-cn__miniaxis { stroke: #cbd5e1; stroke-width: 1; }
-.sa-ml-cn__minicurve { stroke: #2563eb; stroke-width: 2; }
+.sa-ml-cn__miniaxis { stroke: var(--sa-ml-c-line-2, #cbd5e1); stroke-width: 1; }
+.sa-ml-cn__minicurve { stroke: var(--sa-ml-c-blue-2, #2563eb); stroke-width: 2; }
 
 .sa-ml-cn__hintbox {
   display: flex;
@@ -884,14 +884,14 @@
   gap: 6px;
   min-height: 34px;
   font-size: 0.79rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   cursor: pointer;
 }
 
 .sa-ml-cn__toggle-label input {
   width: 17px;
   height: 17px;
-  accent-color: #2563eb;
+  accent-color: var(--sa-ml-c-blue-2, #2563eb);
   cursor: pointer;
 }
 

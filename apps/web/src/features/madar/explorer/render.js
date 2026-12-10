@@ -1,7 +1,11 @@
 import { H, PHYSICS } from './sim.js';
+import { C, FONT, rgba } from '../art/palette.js';
+import { sprite, stamp, svgDoc } from '../art/sprites.js';
+import { farPlanet, floatText, ink, makeStars, paintSky, roundRect, sparkle, starPath } from '../art/space.js';
+import { rocketBody, zeroWalker } from '../art/zero.js';
 
 /**
- * Écran ← monde : x croissant vers la DROITE (le palier se lit de gauche à
+ * Écran ← monde : x croissant vers la DROITE (la sortie se lit de gauche à
  * droite, comme la page). `camX` est le bord gauche de la vue, en tuiles.
  */
 export const screenX = (x, camX, T) => (x - camX) * T;
@@ -9,19 +13,24 @@ export const screenX = (x, camX, T) => (x - camX) * T;
 /**
  * Le rendu de « L’explorateur » au canevas 2D — tout est dessiné en code.
  *
- * Le palier se lit de GAUCHE à DROITE, comme la page : l'avant du palier
- * (x croissant) est dessiné vers la droite de l'écran. La caméra garde
- * l'astronaute au tiers gauche, pour voir ce qui vient.
+ * L'HISTOIRE : la sortie de sciences. Zéro, à pied, ramasse des cristaux pour le labo du collège sur la Lune, sur Mars
+ * et dans la nébuleuse ; il saute sur les bestioles vertes et les drones, évite celles qui piquent, passe la balise et
+ * rejoint la fusée avant la fin du chrono.
  *
- * La taille d'une tuile suit l'écran : au téléphone (portrait), la hauteur du
- * niveau tient au-dessus des commandes tactiles ; à l'ordinateur, ~26 tuiles
- * sont visibles. Pas de `shadowBlur` ; texte du canevas en LTR.
+ * La sortie se lit de GAUCHE à DROITE, comme la page : l'avant (x croissant) est dessiné vers la droite de l'écran. La
+ * caméra garde Zéro au tiers gauche, pour voir ce qui vient. La taille d'une tuile suit l'écran.
+ *
+ * Le look est celui de la salle (STUDENT_HUB.md) : ciel pâle, sol en aplat au trait bleu, rien de sombre, aucun halo.
+ * Ce qui blesse est rose (pics, mare, bestiole à piquants) ; ce qu'on ramasse est turquoise ou jaune.
  */
 const THEMES = {
-  moon: { sky: ['#0b1026', '#1d2547'], ground: '#8b93a7', groundDark: '#4b5268', top: '#cbd5e1', accent: '#a5b4fc', planet: '#334155' },
-  mars: { sky: ['#2a0e0b', '#5c2316'], ground: '#b4532a', groundDark: '#6b2a14', top: '#fdba74', accent: '#fb923c', planet: '#7c2d12' },
-  nebula: { sky: ['#140a2e', '#3b1a6b'], ground: '#6d4bc2', groundDark: '#33206b', top: '#d8b4fe', accent: '#f0abfc', planet: '#581c87' },
+  moon: { sky: [C.sky0, C.sky1, C.sky2], ground: '#d3dcff', speck: C.rockD, band: '#ffffff', hill: '#e1e7ff', far: C.peach },
+  mars: { sky: ['#ffe9dd', '#ffe3d3', '#fff1e0'], ground: '#ffcdb8', speck: '#ffb39a', band: '#fff4ec', hill: '#ffdccf', far: C.pale },
+  nebula: { sky: ['#dcd6fd', '#ecdcfb', '#fde4ee'], ground: '#cfc6fb', speck: '#b9adf5', band: '#f6f3ff', hill: '#e0daff', far: C.blush },
 };
+const TAU = Math.PI * 2;
+const ZW = 150;
+const ZH = 200;
 
 export function createExplorerRenderer(canvas) {
   const ctx = canvas.getContext('2d');
@@ -32,10 +41,8 @@ export function createExplorerRenderer(canvas) {
   let top = 0;
   let camX = 0;
   let reserveBottom = 0;
-  let seed = 4242;
-  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-  const stars = Array.from({ length: 120 }, () => ({ x: rand(), y: rand() * 0.7, s: 0.6 + rand() * 1.4, tw: rand() * 6 }));
-  const hills = Array.from({ length: 24 }, (_, i) => ({ x: i * 0.11 + rand() * 0.05, r: 0.08 + rand() * 0.1 }));
+  const stars = makeStars(60, 4242);
+  const hills = Array.from({ length: 24 }, (_, i) => ({ x: i * 0.11 + ((i * 37) % 10) * 0.005, r: 0.08 + ((i * 53) % 10) * 0.01 }));
 
   function resize(width, height, ratio, bottomReserve = 0) {
     w = width;
@@ -53,6 +60,7 @@ export function createExplorerRenderer(canvas) {
 
   const sx = (x) => screenX(x, camX, T);
   const sy = (y) => top + y * T;
+  const lineW = () => Math.max(2.5, T * 0.07);
 
   function follow(g, dt) {
     const visible = w / T;
@@ -62,33 +70,13 @@ export function createExplorerRenderer(canvas) {
     if (Math.abs(clamped - camX) > visible) camX = clamped;
   }
 
-  function background(g, time, theme) {
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, theme.sky[0]);
-    sky.addColorStop(1, theme.sky[1]);
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
-    for (const st of stars) {
-      // Le décor défile dans le même sens que le palier, plus lentement (parallaxe).
-      const x = ((st.x * w - camX * T * 0.05) % w + w) % w;
-      ctx.globalAlpha = 0.4 + 0.4 * Math.sin(time * 1.3 + st.tw);
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(x, st.y * h, st.s, st.s);
-    }
-    ctx.globalAlpha = 1;
-    // Une grande planète au loin, presque immobile.
-    const px = w * 0.75 - camX * T * 0.02;
-    const grad = ctx.createRadialGradient(px, h * 0.2, 4, px, h * 0.2, h * 0.22);
-    grad.addColorStop(0, theme.accent);
-    grad.addColorStop(1, theme.planet);
-    ctx.globalAlpha = 0.45;
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(px, h * 0.2, h * 0.16, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    // Collines lointaines (parallaxe).
-    ctx.fillStyle = `${theme.groundDark}aa`;
+  function background(g, time, theme, reduced) {
+    // Le décor défile dans le même sens que la sortie, plus lentement (parallaxe).
+    paintSky(ctx, w, h, { stars, time, drift: camX * T * 0.05, top: theme.sky[0], mid: theme.sky[1], bottom: theme.sky[2], reduced });
+    farPlanet(ctx, w * 0.78 - camX * T * 0.02, h * 0.2, h * 0.13, { fill: theme.far, kind: g.world === 'moon' ? 'moon' : 'ring', crater: '#ffbfa8' });
+    farPlanet(ctx, w * 0.2 - camX * T * 0.012, h * 0.13, h * 0.04, { fill: '#ffffff' });
+    // Des collines lointaines.
+    ctx.fillStyle = theme.hill;
     const base = sy(H - 2);
     for (const hl of hills) {
       const span = w * 2.2;
@@ -99,156 +87,208 @@ export function createExplorerRenderer(canvas) {
     }
   }
 
+  const solid = (g, x, y) => y >= 0 && y < H && x >= 0 && x < g.width && g.grid[y][x] === '#';
+
   function tiles(g, time, theme) {
     const x0 = Math.max(0, Math.floor(camX) - 1);
     const x1 = Math.min(g.width - 1, Math.ceil(camX + w / T) + 1);
+    const lw = lineW();
+    // Le sol d'abord (aplat), puis son trait bleu sur les bords libres : un seul dessin, pas une grille.
+    for (let y = 0; y < H; y++) {
+      for (let x = x0; x <= x1; x++) {
+        if (g.grid[y][x] !== '#') continue;
+        const X = sx(x);
+        const Y = sy(y);
+        ctx.fillStyle = theme.ground;
+        ctx.fillRect(X - 0.5, Y - 0.5, T + 1, T + 1);
+        if ((x * 7 + y * 3) % 5 === 0) {
+          ctx.fillStyle = theme.speck;
+          ctx.beginPath();
+          ctx.arc(X + T * 0.35, Y + T * 0.62, T * 0.11, 0, TAU);
+          ctx.fill();
+        }
+        if (!solid(g, x, y - 1)) {
+          ctx.fillStyle = theme.band;
+          ctx.fillRect(X - 0.5, Y, T + 1, T * 0.2);
+        }
+      }
+    }
+    ctx.lineCap = 'round';
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = C.line;
+    ctx.beginPath();
+    for (let y = 0; y < H; y++) {
+      for (let x = x0; x <= x1; x++) {
+        if (g.grid[y][x] !== '#') continue;
+        const X = sx(x);
+        const Y = sy(y);
+        if (!solid(g, x, y - 1)) { ctx.moveTo(X, Y); ctx.lineTo(X + T, Y); }
+        if (!solid(g, x - 1, y) && x > 0) { ctx.moveTo(X, Y); ctx.lineTo(X, Y + T); }
+        if (!solid(g, x + 1, y) && x < g.width - 1) { ctx.moveTo(X + T, Y); ctx.lineTo(X + T, Y + T); }
+        if (!solid(g, x, y + 1) && y < H - 1) { ctx.moveTo(X, Y + T); ctx.lineTo(X + T, Y + T); }
+      }
+    }
+    ctx.stroke();
+
     for (let y = 0; y < H; y++) {
       for (let x = x0; x <= x1; x++) {
         const ch = g.grid[y][x];
-        if (ch === '.') continue;
+        if (ch === '.' || ch === '#') continue;
         const X = sx(x);
         const Y = sy(y);
-        if (ch === '#') {
-          ctx.fillStyle = theme.ground;
-          ctx.fillRect(X, Y, T + 0.5, T + 0.5);
-          ctx.fillStyle = theme.groundDark;
-          if ((x * 7 + y * 3) % 5 === 0) { ctx.beginPath(); ctx.arc(X + T * 0.35, Y + T * 0.6, T * 0.12, 0, 6.3); ctx.fill(); }
-          if (y === 0 || g.grid[y - 1][x] !== '#') {
-            ctx.fillStyle = theme.top;
-            ctx.fillRect(X, Y, T + 0.5, T * 0.18);
-          }
-        } else if (ch === 'B') {
-          ctx.fillStyle = '#475569';
-          ctx.fillRect(X + 1, Y + 1, T - 2, T - 2);
-          ctx.strokeStyle = '#94a3b8';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(X + 2, Y + 2, T - 4, T - 4);
-          ctx.fillStyle = '#cbd5e1';
-          for (const [a, b] of [[0.2, 0.2], [0.8, 0.2], [0.2, 0.8], [0.8, 0.8]]) ctx.fillRect(X + T * a - 1.5, Y + T * b - 1.5, 3, 3);
-        } else if (ch === '?' || ch === 'P' || ch === 'U') {
-          const used = ch === 'U';
-          const color = used ? '#334155' : ch === 'P' ? '#0891b2' : '#7c3aed';
-          ctx.fillStyle = color;
-          ctx.fillRect(X + 1, Y + 1, T - 2, T - 2);
-          ctx.strokeStyle = used ? '#475569' : '#fde68a';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(X + 2, Y + 2, T - 4, T - 4);
-          if (!used) {
-            const pulse = 0.75 + 0.25 * Math.sin(time * 4 + x);
-            ctx.fillStyle = ch === 'P' ? `rgba(165,243,252,${pulse})` : `rgba(253,230,138,${pulse})`;
-            if (ch === 'P') {
-              ctx.beginPath();
-              ctx.moveTo(X + T / 2, Y + T * 0.22);
-              ctx.lineTo(X + T * 0.75, Y + T * 0.35);
-              ctx.lineTo(X + T * 0.68, Y + T * 0.72);
-              ctx.lineTo(X + T / 2, Y + T * 0.82);
-              ctx.lineTo(X + T * 0.32, Y + T * 0.72);
-              ctx.lineTo(X + T * 0.25, Y + T * 0.35);
-              ctx.fill();
-            } else {
-              diamond(X + T / 2, Y + T / 2, T * 0.28);
-            }
-          }
-        } else if (ch === '=') {
-          ctx.fillStyle = '#94a3b8';
-          ctx.fillRect(X, Y, T + 0.5, T * 0.22);
-          ctx.fillStyle = '#e2e8f0';
-          ctx.fillRect(X, Y, T + 0.5, T * 0.07);
-        } else if (ch === 'S') {
-          ctx.strokeStyle = '#fbbf24';
-          ctx.lineWidth = Math.max(2, T * 0.08);
-          ctx.beginPath();
-          for (let i = 0; i <= 4; i++) ctx.lineTo(X + T * (i % 2 ? 0.8 : 0.2), Y + T * (0.4 + i * 0.13));
-          ctx.stroke();
-          ctx.fillStyle = '#f59e0b';
-          ctx.fillRect(X + T * 0.1, Y + T * 0.32, T * 0.8, T * 0.12);
-        } else if (ch === '^') {
-          ctx.fillStyle = '#e2e8f0';
-          for (let i = 0; i < 3; i++) {
+        if (ch === 'B') {
+          // Une caisse du labo : blanche, rivetée.
+          roundRect(ctx, X + 1.5, Y + 1.5, T - 3, T - 3, T * 0.14);
+          ink(ctx, '#fff', { width: lw });
+          ctx.fillStyle = C.rockD;
+          for (const [a, b] of [[0.24, 0.24], [0.76, 0.24], [0.24, 0.76], [0.76, 0.76]]) {
             ctx.beginPath();
-            ctx.moveTo(X + T * (i / 3), Y + T);
-            ctx.lineTo(X + T * (i / 3 + 1 / 6), Y + T * 0.45);
-            ctx.lineTo(X + T * ((i + 1) / 3), Y + T);
+            ctx.arc(X + T * a, Y + T * b, T * 0.055, 0, TAU);
             ctx.fill();
           }
+        } else if (ch === '?' || ch === 'P' || ch === 'U') {
+          // Une boîte à surprise : une étoile (des points) ou une bulle (le bouclier) ; vide, elle pâlit.
+          const used = ch === 'U';
+          const bounce = used ? 0 : Math.sin(time * 4 + x) * T * 0.03;
+          roundRect(ctx, X + 1.5, Y + 1.5 + bounce, T - 3, T - 3, T * 0.16);
+          ink(ctx, used ? C.tint : ch === 'P' ? C.mint : C.butter, { width: lw, line: used ? C.rockD : ch === 'P' ? C.turq : C.sunD });
+          if (!used && ch === 'P') {
+            ctx.beginPath();
+            ctx.arc(X + T / 2, Y + T / 2 + bounce, T * 0.24, 0, TAU);
+            ink(ctx, '#fff', { width: lw * 0.8, line: C.turq });
+          } else if (!used) {
+            starPath(ctx, X + T / 2, Y + T / 2 + bounce, T * 0.27);
+            ink(ctx, C.sun, { width: lw * 0.7 });
+          }
+        } else if (ch === '=') {
+          // Une passerelle : on la traverse par-dessous.
+          roundRect(ctx, X - 0.5, Y, T + 1, T * 0.24, T * 0.08);
+          ink(ctx, '#fff', { width: lw * 0.8 });
+        } else if (ch === 'S') {
+          // Un ressort.
+          ctx.strokeStyle = C.line;
+          ctx.lineWidth = lw;
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          for (let i = 0; i <= 4; i++) ctx.lineTo(X + T * (i % 2 ? 0.78 : 0.22), Y + T * (0.46 + i * 0.13));
+          ctx.stroke();
+          roundRect(ctx, X + T * 0.08, Y + T * 0.3, T * 0.84, T * 0.16, T * 0.06);
+          ink(ctx, C.sun, { width: lw * 0.8 });
+        } else if (ch === '^') {
+          // Des pics : roses, comme tout ce qui blesse.
+          ctx.beginPath();
+          ctx.moveTo(X, Y + T);
+          for (let i = 0; i < 3; i++) {
+            ctx.lineTo(X + T * (i / 3 + 1 / 6), Y + T * 0.42);
+            ctx.lineTo(X + T * ((i + 1) / 3), Y + T);
+          }
+          ctx.closePath();
+          ink(ctx, C.rose, { width: lw * 0.8, line: C.coral });
         } else if (ch === '~') {
-          const lava = ctx.createLinearGradient(0, Y, 0, Y + T);
-          lava.addColorStop(0, '#fde047');
-          lava.addColorStop(0.4, '#f97316');
-          lava.addColorStop(1, '#b91c1c');
-          ctx.fillStyle = lava;
-          const wave = y === 0 || g.grid[y - 1][x] !== '~' ? Math.sin(time * 3 + x) * T * 0.08 : 0;
-          ctx.fillRect(X, Y + T * 0.15 + wave, T + 0.5, T * 0.85 - wave);
+          // Une mare qui colle : rose, sa surface ondule.
+          const surface = y === 0 || g.grid[y - 1][x] !== '~';
+          const wave = surface ? Math.sin(time * 3 + x) * T * 0.06 : 0;
+          ctx.fillStyle = C.rose;
+          ctx.fillRect(X - 0.5, Y + (surface ? T * 0.18 + wave : -0.5), T + 1, T + 1);
+          if (surface) {
+            ctx.strokeStyle = C.coral;
+            ctx.lineWidth = lw;
+            ctx.beginPath();
+            ctx.moveTo(X, Y + T * 0.18 + wave);
+            ctx.quadraticCurveTo(X + T / 2, Y + T * 0.18 - wave * 2, X + T, Y + T * 0.18 + Math.sin(time * 3 + x + 1) * T * 0.06);
+            ctx.stroke();
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(X + T * 0.3, Y + T * 0.5 + wave, T * 0.06, 0, TAU);
+            ctx.fill();
+          }
         }
       }
     }
   }
 
-  function diamond(cx, cy, r) {
+  function crystal(x, y, r, lw) {
     ctx.beginPath();
-    ctx.moveTo(cx, cy - r);
-    ctx.lineTo(cx + r * 0.7, cy);
-    ctx.lineTo(cx, cy + r);
-    ctx.lineTo(cx - r * 0.7, cy);
+    ctx.moveTo(x, y - r);
+    ctx.lineTo(x + r * 0.72, y - r * 0.15);
+    ctx.lineTo(x, y + r);
+    ctx.lineTo(x - r * 0.72, y - r * 0.15);
+    ctx.closePath();
+    ink(ctx, '#aeeaec', { width: lw, line: C.turq });
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.moveTo(x - r * 0.3, y - r * 0.3);
+    ctx.lineTo(x, y - r * 0.7);
+    ctx.lineTo(x + r * 0.05, y - r * 0.3);
     ctx.closePath();
     ctx.fill();
   }
 
   function items(g, time) {
+    const lw = lineW();
     for (const c of g.crystals) {
       if (c.taken) continue;
       const X = sx(c.x);
       if (X < -T || X > w + T) continue;
-      const bob = Math.sin(time * 3 + c.x) * T * 0.08;
-      ctx.fillStyle = '#67e8f9';
-      diamond(X, sy(c.y) + bob, T * 0.28);
-      ctx.fillStyle = '#ecfeff';
-      diamond(X - T * 0.05, sy(c.y) + bob - T * 0.06, T * 0.1);
+      crystal(X, sy(c.y) + Math.sin(time * 3 + c.x) * T * 0.08, T * 0.3, lw * 0.75);
     }
     for (const cp of g.checkpoints) {
+      // La balise : un mât, un fanion ; atteinte, elle passe au vert et clignote.
       const X = sx(cp.x + 0.5);
       const Y = sy(cp.y + 1);
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = C.line;
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(X, Y);
-      ctx.lineTo(X, Y - T * 1.6);
+      ctx.lineTo(X, Y - T * 1.75);
       ctx.stroke();
-      ctx.fillStyle = cp.reached ? '#34d399' : '#64748b';
       ctx.beginPath();
-      ctx.arc(X, Y - T * 1.7, T * (cp.reached ? 0.22 + 0.04 * Math.sin(time * 6) : 0.18), 0, 6.3);
-      ctx.fill();
+      ctx.moveTo(X, Y - T * 1.75);
+      ctx.lineTo(X + T * 0.6, Y - T * 1.5);
+      ctx.lineTo(X, Y - T * 1.22);
+      ctx.closePath();
+      ink(ctx, cp.reached ? C.leaf : '#fff', { width: lw * 0.8 });
+      if (cp.reached) {
+        ctx.fillStyle = C.sun;
+        sparkle(ctx, X + T * 0.2, Y - T * 2.05, T * (0.16 + 0.05 * Math.sin(time * 6)));
+      }
     }
     if (g.goal) {
-      // La fusée : 3 tuiles de haut, la flamme quand on l'atteint.
+      // La fusée du retour : debout, trois tuiles de haut ; sa flamme quand Zéro l'atteint.
       const X = sx(g.goal.x + 0.5);
       const Y = sy(g.goal.y + 1);
-      ctx.fillStyle = '#e2e8f0';
-      ctx.beginPath();
-      ctx.moveTo(X, Y - T * 3);
-      ctx.quadraticCurveTo(X + T * 0.6, Y - T * 2.2, X + T * 0.45, Y - T * 0.5);
-      ctx.lineTo(X - T * 0.45, Y - T * 0.5);
-      ctx.quadraticCurveTo(X - T * 0.6, Y - T * 2.2, X, Y - T * 3);
-      ctx.fill();
-      ctx.fillStyle = '#ef4444';
-      ctx.fillRect(X - T * 0.75, Y - T * 1.1, T * 0.35, T * 0.6);
-      ctx.fillRect(X + T * 0.4, Y - T * 1.1, T * 0.35, T * 0.6);
-      ctx.fillStyle = '#38bdf8';
-      ctx.beginPath();
-      ctx.arc(X, Y - T * 2.1, T * 0.2, 0, 6.3);
-      ctx.fill();
-      if (g.status === 'won') {
-        ctx.fillStyle = '#fb923c';
+      const won = g.status === 'won';
+      if (won) {
+        const len = T * (0.9 + 0.35 * Math.sin(time * 30));
         ctx.beginPath();
-        ctx.moveTo(X - T * 0.3, Y - T * 0.5);
-        ctx.lineTo(X, Y + T * (0.6 + 0.3 * Math.sin(time * 30)));
-        ctx.lineTo(X + T * 0.3, Y - T * 0.5);
-        ctx.fill();
+        ctx.moveTo(X - T * 0.26, Y - T * 0.25);
+        ctx.quadraticCurveTo(X - T * 0.2, Y + len * 0.5, X, Y + len);
+        ctx.quadraticCurveTo(X + T * 0.2, Y + len * 0.5, X + T * 0.26, Y - T * 0.25);
+        ctx.closePath();
+        ink(ctx, C.sun, { width: lw * 0.8 });
+      }
+      if (!stamp(ctx, sprite('explorer:rocket', () => svgDoc('-160 -100 290 200', rocketBody('sahm')), 290, 200), X, Y - T * 1.75, { size: T * 3.5, rot: -Math.PI / 2, ax: 150 / 290 })) {
+        roundRect(ctx, X - T * 0.45, Y - T * 3, T * 0.9, T * 2.7, T * 0.45);
+        ink(ctx, '#fff', { width: lw });
       }
     }
   }
 
+  function eyes(x, y, size, look = 1) {
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(x + s * size * 0.17, y, size * 0.12, 0, TAU);
+      ink(ctx, '#fff', { width: 1.5, line: C.ink });
+      ctx.fillStyle = C.ink;
+      ctx.beginPath();
+      ctx.arc(x + s * size * 0.17 + look * size * 0.035, y, size * 0.055, 0, TAU);
+      ctx.fill();
+    }
+  }
+
   function enemies(g, time) {
+    const lw = lineW() * 0.85;
     for (const e of g.enemies) {
       if (!e.alive) continue;
       const X = sx(e.x);
@@ -256,108 +296,116 @@ export function createExplorerRenderer(canvas) {
       const ew = e.w * T;
       const eh = e.h * T;
       if (X > w + T || X + ew < -T) continue;
+      const look = e.vx > 0 ? 1 : -1;
       if (e.kind === 'slime') {
+        // La bestiole verte : on peut lui sauter dessus.
         const squish = 1 + 0.08 * Math.sin(time * 8 + e.x);
-        ctx.fillStyle = '#4ade80';
         ctx.beginPath();
-        ctx.ellipse(X + ew / 2, Y + eh * 0.6, ew / 2 * squish, eh * 0.5 / squish, 0, Math.PI, 0);
-        ctx.lineTo(X + ew, Y + eh);
-        ctx.lineTo(X, Y + eh);
-        ctx.fill();
-        eyes(X + ew / 2, Y + eh * 0.45, ew);
+        ctx.ellipse(X + ew / 2, Y + eh, (ew / 2) * squish, (eh * 0.95) / squish, 0, Math.PI, 0);
+        ctx.closePath();
+        ink(ctx, '#b9ecc9', { width: lw, line: C.leaf });
+        eyes(X + ew / 2, Y + eh * 0.5, ew, look);
       } else if (e.kind === 'crawler') {
-        ctx.fillStyle = '#a855f7';
-        ctx.beginPath();
-        ctx.ellipse(X + ew / 2, Y + eh * 0.65, ew / 2, eh * 0.38, 0, 0, 6.3);
-        ctx.fill();
-        ctx.fillStyle = '#f5d0fe';
+        // Celle qui pique : rose, des piquants sur le dos — on l'évite.
         for (let i = 0; i < 4; i++) {
-          const bx = X + ew * (0.15 + i * 0.23);
+          const bx = X + ew * (0.17 + i * 0.22);
           ctx.beginPath();
-          ctx.moveTo(bx - ew * 0.08, Y + eh * 0.35);
-          ctx.lineTo(bx, Y);
-          ctx.lineTo(bx + ew * 0.08, Y + eh * 0.35);
-          ctx.fill();
+          ctx.moveTo(bx - ew * 0.1, Y + eh * 0.42);
+          ctx.lineTo(bx, Y - eh * 0.08);
+          ctx.lineTo(bx + ew * 0.1, Y + eh * 0.42);
+          ctx.closePath();
+          ink(ctx, C.rose, { width: lw * 0.8, line: C.coral });
         }
-        eyes(X + ew / 2, Y + eh * 0.62, ew * 0.8);
+        ctx.beginPath();
+        ctx.ellipse(X + ew / 2, Y + eh * 0.66, ew / 2, eh * 0.36, 0, 0, TAU);
+        ink(ctx, C.blush, { width: lw, line: C.coral });
+        eyes(X + ew / 2, Y + eh * 0.64, ew * 0.8, look);
       } else {
-        ctx.fillStyle = '#f87171';
+        // Le drone égaré : une hélice, une coque — on peut lui sauter dessus.
+        const spin = Math.sin(time * 40) * ew * 0.42;
+        ctx.strokeStyle = C.line;
+        ctx.lineWidth = lw;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.ellipse(X + ew / 2, Y + eh * 0.6, ew / 2, eh * 0.35, 0, 0, 6.3);
-        ctx.fill();
-        ctx.fillStyle = '#fecaca';
-        ctx.beginPath();
-        ctx.ellipse(X + ew / 2, Y + eh * 0.4, ew * 0.22, eh * 0.25, 0, Math.PI, 0);
-        ctx.fill();
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 2;
-        const spin = Math.sin(time * 40) * ew * 0.4;
-        ctx.beginPath();
-        ctx.moveTo(X + ew / 2 - spin, Y + eh * 0.1);
-        ctx.lineTo(X + ew / 2 + spin, Y + eh * 0.1);
+        ctx.moveTo(X + ew / 2, Y + eh * 0.3);
+        ctx.lineTo(X + ew / 2, Y + eh * 0.06);
+        ctx.moveTo(X + ew / 2 - spin, Y + eh * 0.06);
+        ctx.lineTo(X + ew / 2 + spin, Y + eh * 0.06);
         ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(X + ew / 2, Y + eh * 0.62, ew / 2, eh * 0.36, 0, 0, TAU);
+        ink(ctx, C.lilac, { width: lw, line: C.plum });
+        eyes(X + ew / 2, Y + eh * 0.6, ew * 0.8, 0);
       }
     }
   }
 
-  function eyes(cx, cy, size) {
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(cx - size * 0.15, cy, size * 0.11, 0, 6.3);
-    ctx.arc(cx + size * 0.15, cy, size * 0.11, 0, 6.3);
-    ctx.fill();
-    ctx.fillStyle = '#0f172a';
-    ctx.beginPath();
-    ctx.arc(cx - size * 0.18, cy, size * 0.05, 0, 6.3);
-    ctx.arc(cx + size * 0.12, cy, size * 0.05, 0, 6.3);
-    ctx.fill();
-  }
-
+  /**
+   * Zéro, à pied. Il court au rythme de ses pas (`runPhase` : deux pas par tour), il s'étire en montant (bras en
+   * l'air, genoux pliés), il écarte les bras en retombant, il s'écrase un instant à l'atterrissage, il grimace quand
+   * il vient d'être touché. Le dessin est le Zéro COMPACT : à la taille de ce qui touche, sa tête ne traverse rien.
+   */
+  const pose = { ground: true, landed: -1, vy: 0 };
+  let reducedNow = false;
   function player(g, time) {
     const pl = g.player;
-    if (g.status === 'dead') return;
-    if (pl.invuln > 0 && Math.floor(time * 14) % 2 === 0) return;
+    const dead = g.status === 'dead';
+    if (!dead && pl.invuln > 0 && Math.floor(time * 12) % 2 === 0) ctx.globalAlpha = 0.4;
     const pw = PHYSICS.playerW * T;
     const ph = PHYSICS.playerH * T;
-    const X = sx(pl.x);
-    const Y = sy(pl.y);
+    const X = sx(pl.x) + pw / 2;
+    const Y = sy(pl.y) + ph;
+    const air = !pl.onGround;
+    // L'atterrissage : il n'y a qu'ici qu'on le voit (la simulation ne garde pas l'instant).
+    if (!air && !pose.ground && pose.vy > 6) pose.landed = time;
+    pose.ground = !air;
+    pose.vy = pl.vy;
+    const rising = air && pl.vy < -1;
+    const running = !air && Math.abs(pl.vx) > 0.5;
+    const swing = Math.sin(pl.runPhase);
+    const a = dead ? 0.4 : air ? (rising ? 0.35 : 0.7) : running ? Math.round(swing * 6) / 6 : 1 / 6;
+    const mood = dead || pl.invuln > 0 ? 'hurt' : g.status === 'won' ? 'wow' : air ? 'focus' : !running && Math.sin(time * 0.8) > 0.985 ? 'blink' : 'happy';
+    const arms = g.status === 'won' || rising ? 'up' : air ? 'out' : 'swing';
+    const lift = rising ? 1 : air ? 0.4 : 0;
+    const pic = sprite(`runner:${a}:${lift}:${mood}:${arms}`, () => zeroWalker({ a, lift, mood, arms, compact: true }), ZW, ZH);
+    // Sans l'antenne, le Zéro compact mesure 136 unités : un peu plus haut que sa boîte, jamais une demi-tuile.
+    const size = ((ph * 1.2) / 136) * ZW;
+    // Étirement en montant, écrasement à l'atterrissage, souffle à l'arrêt.
+    const since = time - pose.landed;
+    let squashY = 1;
+    if (!reducedNow) {
+      if (rising) squashY = 1 + Math.min(0.1, -pl.vy * 0.006);
+      else if (!air && since >= 0 && since < 0.16) squashY = 1 - 0.16 * Math.sin((since / 0.16) * Math.PI);
+      else if (!air && !running) squashY = 1 + 0.015 * Math.sin(time * 2.4);
+    }
+    const squashX = 1 + (1 - squashY) * 0.7;
+    const bob = running && !reducedNow ? -Math.abs(Math.cos(pl.runPhase)) * T * 0.045 : 0;
     ctx.save();
-    ctx.translate(X + pw / 2, Y + ph / 2);
-    // Le dessin regarde vers la droite (l'avant du palier) ; il se retourne quand on recule.
-    if (pl.facing < 0) ctx.scale(-1, 1);
-    const run = pl.onGround && Math.abs(pl.vx) > 0.5 ? Math.sin(pl.runPhase * 3) : 0;
-    // Jambes.
-    ctx.fillStyle = '#e2e8f0';
-    ctx.fillRect(-pw * 0.28 + run * pw * 0.12, ph * 0.18, pw * 0.22, ph * 0.32);
-    ctx.fillRect(pw * 0.06 - run * pw * 0.12, ph * 0.18, pw * 0.22, ph * 0.32);
-    // Sac à dos.
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillRect(-pw * 0.5, -ph * 0.1, pw * 0.22, ph * 0.36);
-    // Corps.
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath();
-    ctx.roundRect(-pw * 0.32, -ph * 0.12, pw * 0.66, ph * 0.42, pw * 0.12);
-    ctx.fill();
-    ctx.fillStyle = '#f59e0b';
-    ctx.fillRect(-pw * 0.1, -ph * 0.02, pw * 0.22, ph * 0.08);
-    // Casque et visière.
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath();
-    ctx.arc(0, -ph * 0.28, pw * 0.36, 0, 6.3);
-    ctx.fill();
-    const visor = ctx.createLinearGradient(-pw * 0.2, -ph * 0.4, pw * 0.3, -ph * 0.15);
-    visor.addColorStop(0, '#fde68a');
-    visor.addColorStop(1, '#f59e0b');
-    ctx.fillStyle = visor;
-    ctx.beginPath();
-    ctx.ellipse(pw * 0.08, -ph * 0.28, pw * 0.22, pw * 0.16, 0, 0, 6.3);
-    ctx.fill();
+    ctx.translate(X, Y);
+    if (dead) ctx.rotate(Math.sin(time * 6) * 0.25);
+    // Le dessin regarde vers la droite (l'avant de la sortie) ; il se retourne quand Zéro recule.
+    const drawn = stamp(ctx, pic, 0, bob, { size, flip: pl.facing < 0, ax: 70 / ZW, ay: 190 / ZH, squashX, squashY });
+    if (!drawn) {
+      roundRect(ctx, -pw / 2, -ph, pw, ph, pw * 0.3);
+      ink(ctx, '#fff', { width: lineW(), line: C.ink });
+    }
+    if (dead) {
+      for (let i = 0; i < 3; i++) {
+        const k = time * 5 + (i * TAU) / 3;
+        starPath(ctx, Math.cos(k) * T * 0.5, -ph * 1.4 + Math.sin(k) * T * 0.14, T * 0.13);
+        ink(ctx, C.sun, { width: 1.8 });
+      }
+    }
     ctx.restore();
-    if (pl.shield) {
-      ctx.strokeStyle = `rgba(103,232,249,${0.6 + 0.3 * Math.sin(time * 8)})`;
-      ctx.lineWidth = 3;
+    ctx.globalAlpha = 1;
+    if (pl.shield && !dead) {
+      // Le bouclier d'une boîte à bulle.
       ctx.beginPath();
-      ctx.arc(X + pw / 2, Y + ph / 2, Math.max(pw, ph) * 0.8, 0, 6.3);
+      ctx.arc(X, Y - ph * 0.62, Math.max(pw, ph) * 0.95, 0, TAU);
+      ctx.fillStyle = rgba(C.turq, 0.12);
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = rgba(C.turq, 0.7 + 0.3 * Math.sin(time * 8));
       ctx.stroke();
     }
   }
@@ -366,23 +414,20 @@ export function createExplorerRenderer(canvas) {
     ctx.save();
     for (const p of fx.particles) {
       const k = p.life / p.max;
-      ctx.globalAlpha = Math.max(0, k);
+      ctx.globalAlpha = Math.max(0, Math.min(1, k * 1.5));
       ctx.fillStyle = p.color;
-      ctx.fillRect(sx(p.x) - 2, sy(p.y) - 2, 4, 4);
-    }
-    ctx.direction = 'ltr';
-    ctx.textAlign = 'center';
-    for (const f of fx.floaters) {
-      const k = f.life / f.max;
-      ctx.globalAlpha = Math.min(1, k * 1.5);
-      ctx.font = `900 ${Math.round(T * 0.5)}px "Space Grotesk", Inter, system-ui, sans-serif`;
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgba(2,6,23,0.85)';
-      ctx.strokeText(f.text, sx(f.x), sy(f.y) - (1 - k) * T);
-      ctx.fillStyle = f.color;
-      ctx.fillText(f.text, sx(f.x), sy(f.y) - (1 - k) * T);
+      if (p.star) sparkle(ctx, sx(p.x), sy(p.y), T * 0.16 * (0.5 + k));
+      else {
+        ctx.beginPath();
+        ctx.arc(sx(p.x), sy(p.y), T * 0.07 * (0.5 + k), 0, TAU);
+        ctx.fill();
+      }
     }
     ctx.restore();
+    for (const f of fx.floaters) {
+      const k = f.life / f.max;
+      floatText(ctx, f.text, sx(f.x), sy(f.y) - (1 - k) * T, { size: Math.round(T * 0.5), color: f.color ?? C.ink, font: FONT, alpha: Math.min(1, k * 1.5) });
+    }
   }
 
   function draw(g, fx, { time, dt, reduced }) {
@@ -390,7 +435,8 @@ export function createExplorerRenderer(canvas) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     follow(g, dt);
     if (!reduced && fx.shake > 0.2) ctx.translate((Math.random() - 0.5) * fx.shake, (Math.random() - 0.5) * fx.shake);
-    background(g, time, theme);
+    reducedNow = Boolean(reduced);
+    background(g, time, theme, reduced);
     tiles(g, time, theme);
     items(g, time);
     enemies(g, time);

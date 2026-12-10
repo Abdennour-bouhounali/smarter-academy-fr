@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, Compass, Wand2, ListChecks, Landmark, Lock, ChevronDown, Flag } from 'lucide-react';
 import { getUnitById, getLessonById } from '@smarter-academy/core';
@@ -24,6 +24,9 @@ import { summaryLessons, unitSummaryPath } from '../features/revision/unitSummar
 import { hasRevision, revisionPath } from '../features/classSession/boardLessons';
 import { unitMissionOf } from './unit/unitMissions';
 import { StatusDot, ProgressLine, minutesOf, tileKind } from '../components/student/lessonTileParts';
+import HubChapter from '../features/hub/HubChapter';
+import { useHubScreen } from '../features/hub/HubStage';
+import { AuthContext } from '../context/AuthContext';
 
 /**
  * THE PAGE OF A UNIT (chapitre) — the level between the thème and the leçon.
@@ -42,6 +45,10 @@ import { StatusDot, ProgressLine, minutesOf, tileKind } from '../components/stud
  * top — the lesson to do, « Commencer / Continuer », « Dans cette leçon » —; then
  * the lessons as ONE list, each row with its state, « Tu es ici », « Page de révision » and its main button; the
  * « Résumé du chapitre » in the header once every lesson of the unit is complete (REVISION_PAGE.md).
+ *
+ * SINCE 2026-12-09 (owner: « build it in the app », after the mockup `docs/reports/mockups/accueil-jeu.html`) a STUDENT on a
+ * window wide enough sees the chapter as LEVELS on a garland (`features/hub/HubChapter`, docs/architecture/STUDENT_HUB.md);
+ * this page stays whole behind its « Détails » (`?vue=liste`), for the teacher, and on a narrower window.
  */
 const MASTERY_DOT = {
   unassessed: 'bg-nav-line',
@@ -359,6 +366,9 @@ export default function UnitPage() {
   const mastery = useMemo(() => masteryIndex(profile), [profile]);
   const { isTeacher, usesWorkspaceShell } = useLearningViewer();
   const [openRequest, setOpenRequest] = useState(null);
+  const hubScreen = useHubScreen();
+  const [searchParams] = useSearchParams();
+  const { user } = useContext(AuthContext);
 
   if (!unit || unit.levelId !== levelId || unit.gradeId !== gradeId || unit.chapterId !== chapterId)
     return <Navigate to="/courses" replace />;
@@ -387,6 +397,24 @@ export default function UnitPage() {
     );
   }
 
+  // The student's chapter as a game screen; « Détails » (`?vue=liste`) opens the page below.
+  const hubStudent = hubScreen && !isTeacher && usesWorkspaceShell;
+  if (hubStudent && searchParams.get('vue') !== 'liste') {
+    // back to the map of the chapter's class: his own (« Mes leçons »), or the one he explores
+    const own = user?.grade === gradeId;
+    return (
+      <div className={chrome.contentOffsetClass}>
+        <HubChapter
+          unit={unit}
+          backTo={own ? '/espace/cours' : `/espace/explorer?classe=${gradeId}`}
+          backLabel={t('unit.hubBack', { grade: gradeId })}
+          detailsTo={`${unit.path}?vue=liste`}
+          summaryTo={summaryLessons(unit).length > 0 ? unitSummaryPath(unit.id, 'espace') : null}
+        />
+      </div>
+    );
+  }
+
   const lessons = unit.lessons;
   const isDone = (l) =>
     l.status === 'available' && getLessonProgress(l.id, getTotalModules(l.id)).progressPercent >= 100;
@@ -402,6 +430,15 @@ export default function UnitPage() {
   return (
     <div className={`min-h-screen bg-nav-page ${chrome.contentOffsetClass}`}>
       <main className="sa-page space-y-6 py-6">
+        {hubStudent && (
+          <Link
+            to={unit.path}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-nav-line bg-white px-4 text-sm font-bold text-nav-accent hover:bg-nav-accent-soft"
+            data-unit-back-to-hub
+          >
+            ‹ {t('unit.hubChapter')}
+          </Link>
+        )}
         <nav
           className="flex flex-wrap items-center gap-2 font-inter text-xs font-semibold text-nav-muted"
           aria-label={t('unit.breadcrumb')}

@@ -9,6 +9,7 @@ const under = (pathname, prefix) => pathname === prefix || pathname.startsWith(`
 
 function reach(door, pathname) {
   const prefixes = [...door.pages.map((page) => page.path), ...(door.match ?? [])];
+  if (door.hub) prefixes.push(door.hub);
   if (!door.end) prefixes.push(door.path);
   const hits = prefixes.filter((prefix) => under(pathname, prefix)).map((prefix) => prefix.length);
   if (door.end && pathname === door.path) hits.push(door.path.length);

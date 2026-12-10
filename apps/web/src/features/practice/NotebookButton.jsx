@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { getLessonById } from '@smarter-academy/core';
 import { useNotebook } from './notebook/NotebookProvider';
+import { useNotebookLook } from './notebook/notebookLook';
 import './notebook/notebook.css';
 
 /**
@@ -36,6 +37,7 @@ import './notebook/notebook.css';
 export default function NotebookButton({ context, onSave, onUpdate, defaultType = null }) {
   const { t } = useTranslation('student');
   const { openNotebook, closeNotebook, isOpen } = useNotebook();
+  const look = useNotebookLook();
   const [savedNote, setSavedNote] = useState(null);
 
   // Le contexte d'exercice, complété des TITRES que le repère du cahier
@@ -86,6 +88,7 @@ export default function NotebookButton({ context, onSave, onUpdate, defaultType 
       aria-pressed={isOpen}
       aria-haspopup="dialog"
       data-nb-trigger="practice"
+      data-nb-look={look}
     >
       <span className="text-lg" aria-hidden="true">📓</span>
       <span>{t('notebook.window.myNotebookShort')}</span>

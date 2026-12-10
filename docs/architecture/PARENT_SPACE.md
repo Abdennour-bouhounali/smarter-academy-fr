@@ -101,7 +101,8 @@ How each response behaves:
   pass.
 
 **What the student sees.** `features/family/ParentLinkCard.jsx`, lazy in the
-profile:
+profile (its state and its four gestures are the hook `features/family/useParentLink.js`, which the game screen
+« Mon compte » draws too — `features/hub/HubAccount`, STUDENT_HUB.md §1bis; the same sentences, the same handles):
 
 - before the link: the disclosure, then the consent button;
 - after:

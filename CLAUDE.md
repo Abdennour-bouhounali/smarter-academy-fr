@@ -184,10 +184,33 @@ The mark is an open ring holding an isometric cube; every logo file is generated
 `python3 scripts/brand/build-logo.py` — never redrawn. Whether France keeps this mark or the old site's logo and
 colours is an open decision (plan §7, 8). Rules: `docs/architecture/BRAND.md`.
 
+## Sound as one system (founder, 2026-12-10)
+
+Every effect, music and voice goes through `apps/web/src/sound/service.js` — `docs/architecture/SOUND.md` is the
+authority. Real recordings only (CC0, one `SOURCES.md` per folder of `public/sounds/`, checked by
+`src/sound/sources.test.js`); ONE music, « Quiet Study Groove », in the student's space and every lesson and game; three
+switches of the account (Effets, Musique, Voix) read by every key; nothing before the first gesture; « Aujourd'hui »
+speaks by default, other places only on their own key. Walk: `apps/web/e2e/sound.mjs`.
+
 ## La page de révision (owner, 2026-11-26)
 
 **Every v2 lesson with a world also has its revision page** (`revision.js`): `docs/architecture/REVISION_PAGE.md` §2. A unit
-gets its summary by itself once all its lessons are complete. « No rule is told » does NOT apply to these two.
+gets its summary by itself as soon as ONE of its lessons is complete (owner, 2026-12-10: « show what exists »). « No rule
+is told » does NOT apply to these two.
+
+**« Résumé du chapitre » is, for the student, « La rue du chapitre »** (owner, 2026-12-10: proposition C;
+`features/revision/ChapterStreet.jsx`, pure part `street.js`; REVISION_PAGE.md §5): a shop per lesson whose sign is the
+lesson's TITLE (the story's name small), its ideas in windows bordered by his deck's trays, an idea opened in place with
+its method to reorder and its doors, « Trouve les intrus »; a lesson to come or not his to open is a shutter down. Doors:
+the chapter screen, the end of « Vers le brevet », « Je m'entraîne ». The teacher keeps the tables, and they are what
+prints. Walk: `apps/web/e2e/chapter-summary.mjs`.
+
+**Since 2026-12-09 / 2026-12-10 the lesson's home has THREE doors** — « Révision », « Mon labo », « Espace brevet » —
+on the hub screen « Le quartier » (`docs/architecture/STUDENT_HUB.md` §1quater). « Fiche de connaissances » is DELETED
+(page, doors, `?outil=fiche`; the knowledge data and the teacher's board stay). The student's « Révision » is ONE mode,
+THE DECK (`features/revision/RevisionDeck.jsx`, REVISION_PAGE.md §4): a lesson writes its own `deck.js` beside its pack
+(with a `deck.test.js` that re-computes its numbers), else its deck is read from `revision.js`. Each of these pages
+opens beside the nav bar and takes the whole screen only on its full-screen key. Walk: `apps/web/e2e/lesson-doors.mjs`.
 
 ## « Le Grand Zoom » (owner, 2026-12-02)
 

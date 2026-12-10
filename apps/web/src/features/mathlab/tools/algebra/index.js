@@ -41,4 +41,6 @@ export const algebraTool = defineMathLabTool({
   createInitialData: createAlgebraData,
   summarize: summarizeAlgebra,
   load: () => import('./AlgebraTool.jsx'),
+  // Les défis de Zéro de cet instrument (defis/defiKit.js) — chargés avec lui, dans le look jeu.
+  loadDefis: () => import('./defis.js'),
 });

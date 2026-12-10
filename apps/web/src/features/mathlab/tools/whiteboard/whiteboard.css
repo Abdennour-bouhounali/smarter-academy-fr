@@ -10,15 +10,15 @@
 }
 
 .sa-ml-whiteboard .excalidraw {
-  --color-primary: #3b82f6;
-  --color-primary-darker: #2563eb;
-  --color-primary-darkest: #1d4ed8;
-  --color-primary-hover: #2563eb;
-  --color-primary-light: #dbeafe;
-  --color-primary-light-darker: #bfdbfe;
-  --color-brand-hover: #2563eb;
-  --color-brand-active: #1d4ed8;
-  --color-surface-primary-container: #dbeafe;
+  --color-primary: var(--sa-ml-c-blue, #3b82f6);
+  --color-primary-darker: var(--sa-ml-c-blue-2, #2563eb);
+  --color-primary-darkest: var(--sa-ml-c-blue-d, #1d4ed8);
+  --color-primary-hover: var(--sa-ml-c-blue-2, #2563eb);
+  --color-primary-light: var(--sa-ml-c-blue-soft-2, #dbeafe);
+  --color-primary-light-darker: var(--sa-ml-c-blue-line, #bfdbfe);
+  --color-brand-hover: var(--sa-ml-c-blue-2, #2563eb);
+  --color-brand-active: var(--sa-ml-c-blue-d, #1d4ed8);
+  --color-surface-primary-container: var(--sa-ml-c-blue-soft-2, #dbeafe);
   --ui-font: 'Inter', sans-serif;
   --border-radius-lg: 0.75rem;
   --border-radius-md: 0.5rem;
@@ -82,4 +82,24 @@
 .sa-ml-whiteboard__canvas > .excalidraw {
   position: absolute;
   inset: 0;
+}
+
+/* ── Le look jeu (l'élève, grande fenêtre ; gameLook.css pose les jetons) ──
+   Excalidraw garde ses gestes et sa mise en place : seules ses variables changent — la
+   police du jeu, des rayons plus ronds — et ses îlots prennent le bord bleu du hub. Le
+   canevas reste blanc : le dessin est ce qu'on regarde. */
+[data-ml-look='game'] .sa-ml-whiteboard .excalidraw {
+  --ui-font: var(--ml-font);
+  --border-radius-lg: 14px;
+  --border-radius-md: 10px;
+  --island-bg-color: #fff;
+  --shadow-island: 0 4px 0 var(--ml-line-d);
+  --default-border-color: #c9d6ff;
+  --color-surface-low: #e6ecff;
+  --color-surface-mid: #eef2ff;
+  --button-gray-1: #e6ecff;
+  --button-gray-2: #dfe6ff;
+}
+[data-ml-look='game'] .sa-ml-whiteboard .excalidraw .Island {
+  border: 2.5px solid var(--ml-line);
 }

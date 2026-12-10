@@ -1,7 +1,11 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { getUnitById } from '@smarter-academy/core';
+import { summaryLessons, unitSummaryPath } from '../revision/unitSummary';
 import { Quiz, Solved } from './After';
 import { ChapterMap, LessonSheet } from './ChapterMap';
 import { query, useArcadePrefs } from './prefs';
+import { useMusic } from '../../sound/useSound';
 import { ScrollMode } from './ScrollMode';
 import { ArcadeShell } from './Shell';
 import { T } from './text';
@@ -28,6 +32,8 @@ const readStep = () => {
 
 export default function VersLeBrevet({ unit, config }) {
   const prefs = useArcadePrefs();
+  // the lessons' music, in the brevet's own place: silent until he turns it on here (founder, 2026-12-10)
+  useMusic('brevet', { track: 'lesson', place: 'brevet', level: 0.6 });
   const { mode, setMode, play, theme, sound } = prefs;
   const look = { theme, sound };
   const [where, setWhere] = useState('top'); // in the page: the part under the eyes
@@ -35,6 +41,10 @@ export default function VersLeBrevet({ unit, config }) {
   const [open, setOpen] = useState(() => (unit.lessons.some((l) => l.id === query('lecon')) ? query('lecon') : null));
   const [seen, setSeen] = useState([]);
   const [points, setPoints] = useState(0);
+  // the chapter's street, offered at the end of its last lesson (owner, 2026-12-10), once the chapter has one
+  const navigate = useNavigate();
+  const summaryTo = summaryLessons(getUnitById(config.unit)).length > 0 ? unitSummaryPath(config.unit) : null;
+  const toSummary = summaryTo ? () => navigate(summaryTo) : null;
 
   const page = mode === 'page';
   const lesson = unit.lessons.find((l) => l.id === (page ? where : open));
@@ -80,13 +90,13 @@ export default function VersLeBrevet({ unit, config }) {
         </span>
       }
     >
-      {page && <ScrollMode unit={unit} look={look} start={where} play={play} onPoints={addPoints} onWhere={arrive} />}
+      {page && <ScrollMode unit={unit} look={look} start={where} play={play} onPoints={addPoints} onWhere={arrive} onSummary={toSummary} />}
       {!page && step === 0 && !lesson && <ChapterMap unit={unit} seen={seen} onOpen={setOpen} onNext={() => go(1)} />}
       {!page && step === 0 && lesson && (
         <LessonSheet key={lesson.id} lesson={lesson} look={look} play={play} onPoints={addPoints} onClose={close} />
       )}
       {!page && step === 1 && <Solved unit={unit} play={play} onDone={() => go(2)} />}
-      {!page && step === 2 && <Quiz unit={unit} play={play} onPoints={addPoints} onMap={() => go(0)} />}
+      {!page && step === 2 && <Quiz unit={unit} play={play} onPoints={addPoints} onMap={() => go(0)} onSummary={toSummary} />}
     </ArcadeShell>
   );
 }

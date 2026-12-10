@@ -871,7 +871,7 @@ Routes under `/enseignant` (`ProtectedRoute allowedRoles={['teacher']}`,
 `TeacherLayout` + `TeacherNavbar`, pattern of the student shell, no grade
 gate; `data/teacherNavigation.js`). Since 2026-09-29 it is the SAME workspace
 shell as the student's: `<main class="sa-workspace-main">` with the sidebar /
-gutter variables and a fixed rail (96 px since 2026-11-23: the French door names ran out of 80 px) (`components/common/WorkspaceNav.jsx`, `RAIL_WIDTH` —
+gutter variables and a fixed rail (96 px since 2026-11-23: the French door names ran out of 80 px) (`components/common/WorkspaceNav.jsx`, `RAIL_WIDTH`; since 2026-12-09 the STUDENT's rail is drawn as a game bar, `GameRail.jsx`, same width and hooks — `STUDENT_HUB.md` §2bis; the teacher's is unchanged —
 `docs/reports/NAVIGATION_REBUILD_PLAN.md` §0):
 
 ```text

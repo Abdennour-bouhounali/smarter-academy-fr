@@ -24,7 +24,7 @@ export function ArcadeShell({
   children,
   ...rest
 }) {
-  const { theme, setTheme, mode, sound, setSound } = prefs;
+  const { theme, setTheme, mode, sound, setSound, music, setMusic } = prefs;
   const page = mode === 'page';
   return createPortal(
     <div className="vb" data-theme={theme} data-mode={onMode ? mode : undefined} {...rest}>
@@ -64,6 +64,11 @@ export function ArcadeShell({
           <button type="button" className="vb-pill vb-toggle" aria-pressed={sound} onClick={() => setSound((v) => !v)}>
             {sound ? T.soundOn : T.soundOff}
           </button>
+          {setMusic && (
+            <button type="button" className="vb-pill vb-toggle" aria-pressed={music} onClick={() => setMusic((v) => !v)} data-brevet-music>
+              {music ? T.musicOn : T.musicOff}
+            </button>
+          )}
           {onMode && (
             <div className="vb-switch" role="group" aria-label={T.mode} data-mode-switch>
               <button type="button" aria-pressed={!page} onClick={() => onMode('screens')}>

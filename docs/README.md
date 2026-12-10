@@ -37,6 +37,7 @@ the interface is French and reads left to right (since 2026-11-22), and no real 
 | The game world: **§0 the standard of a 2D lesson game** (2026-12-08, from the prototype « Ligne Express »), the kit, the 3D worlds (`divisorIsles`, `rootCourts`, `missionIsle`) and the flat ones (`tunable-world`, `ligne-express`…), the rule forge, the exam sitting | [`architecture/GAME_WORLD.md`](./architecture/GAME_WORLD.md) (why `rootCourts` looks as it does: [`reports/ROOTS_WORLD_PLAN.md`](./reports/ROOTS_WORLD_PLAN.md), history) | imported, corrected — French |
 | The launch kit of a lesson | [`architecture/LAUNCH_KIT.md`](./architecture/LAUNCH_KIT.md) (plan: [`reports/LAUNCH_KIT_PLAN_2026-11-17.md`](./reports/LAUNCH_KIT_PLAN_2026-11-17.md)) | imported, corrected — its families are empty |
 | The lab of a lesson | [`architecture/LESSON_LAB.md`](./architecture/LESSON_LAB.md) | imported, corrected |
+| Sound: effects, music, Zéro's voice, the three switches (2026-12-10) | [`architecture/SOUND.md`](./architecture/SOUND.md) | authoritative |
 | The teacher's class session and board | [`architecture/CLASS_SESSION.md`](./architecture/CLASS_SESSION.md) | imported, corrected — French |
 | The projector shell (`lessons/common/classroom/`) | [`architecture/CLASSROOM_MODE.md`](./architecture/CLASSROOM_MODE.md) | imported, corrected — the module-lesson part is deleted |
 | Learning-point and assessment rules for a generated lesson | [`architecture/AI_LESSON_CONTRACT.md`](./architecture/AI_LESSON_CONTRACT.md) | imported, corrected |
@@ -55,6 +56,7 @@ the interface is French and reads left to right (since 2026-11-22), and no real 
 | The Math Lab | [`architecture/MATH_LAB.md`](./architecture/MATH_LAB.md) (open issues: [`reports/PREEXISTING_ISSUES_2026-09-23.md`](./reports/PREEXISTING_ISSUES_2026-09-23.md)) | imported, corrected — French; its two labs follow the Algerian cycles (not yet French) |
 | The notebook | [`architecture/NOTEBOOK.md`](./architecture/NOTEBOOK.md) | imported, corrected |
 | Page tours | [`architecture/PAGE_TOURS.md`](./architecture/PAGE_TOURS.md) | imported, corrected |
+| The student's hub (home, map, islands, chapter, lesson door, and the pages behind « Je m'entraîne » and « Moi », as game screens; the game bar; the games' frame) | [`architecture/STUDENT_HUB.md`](./architecture/STUDENT_HUB.md) | written here, 2026-12-09 |
 | Teachers, classes, plans, seats, activation | [`architecture/TEACHER_CLASSROOM_ARCHITECTURE.md`](./architecture/TEACHER_CLASSROOM_ARCHITECTURE.md) (history: [`reports/TEACHER_PEDAGOGICAL_MONITORING_PLAN_2026-09-24.md`](./reports/TEACHER_PEDAGOGICAL_MONITORING_PLAN_2026-09-24.md)) | imported, corrected — not yet French (the commercial model is Algerian, plan 1F) |
 | Parents (the private link, study time) | [`architecture/PARENT_SPACE.md`](./architecture/PARENT_SPACE.md) | imported, corrected — French |
 | The school space | [`architecture/SCHOOL_ADMIN_SPACE.md`](./architecture/SCHOOL_ADMIN_SPACE.md) | imported, corrected — French interface; the school data model is still Algerian (not yet French) |

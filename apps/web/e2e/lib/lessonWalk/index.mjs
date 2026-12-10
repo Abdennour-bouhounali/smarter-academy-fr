@@ -7,19 +7,17 @@ import { hubWalk } from './hub.mjs';
 import { launchWalk, sittingPart } from './launch.mjs';
 import { loadLesson } from './load.mjs';
 import { storyWalk } from './story.mjs';
-import { trainerWalk } from './trainer.mjs';
 import { worldOfLesson } from './worlds/index.mjs';
 
 export const PARTS = {
   story: storyWalk,
   hub: hubWalk,
-  trainer: trainerWalk,
   board: boardWalk,
   launch: launchWalk,
   sitting: sittingPart,
 };
 /** `all` = every part but the sitting (it opens every sheet of the bank: run it on its own, trusted.md). */
-export const ALL = ['story', 'hub', 'trainer', 'board', 'launch'];
+export const ALL = ['story', 'hub', 'board', 'launch'];
 /**
  * Knowledge cards of other lessons whose tablet carries a longer name than the lessons' data gives (the Algerian lessons
  * 4–6 added two by hand). No French lesson exists yet: the first lessons add theirs here, each justified.

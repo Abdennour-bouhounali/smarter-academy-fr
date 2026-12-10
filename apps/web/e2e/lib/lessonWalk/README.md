@@ -6,10 +6,11 @@ One library plays a v2 lesson from the lesson's OWN files (`world/story.js`, `fo
 
 ```bash
 # dev server up on :5173 (or E2E_BASE); ONE walk at a time; never edit source while it runs
-E2E_SIZE=1366x768 node apps/web/e2e/lesson.mjs <id> [story|hub|trainer|board|launch|sitting|all] [outDir]
+E2E_SIZE=1366x768 node apps/web/e2e/lesson.mjs <id> [story|hub|board|launch|sitting|all] [outDir]
 ```
 
-`all` = story, hub, trainer, board, launch, one after the other; the sitting (every sheet of the bank) is run alone. The
+`all` = story, hub, board, launch, one after the other (the part `trainer` left on 2026-12-10 with the knowledge page
+it walked — « Fiche de connaissances », deleted by the owner; what this file still says of `trainer.mjs` is history); the sitting (every sheet of the bank) is run alone. The
 screenshots go to `<outDir>/<part>/`. Every screenshot is checked by `lib/walk.mjs › shot` (nothing scrolls or is cut, no
 raw LaTeX, formulas left to right on one line, no word or number of another lesson, « savoir-faire » (never « point d’apprentissage »), money in euros, no Arabic letter, a way out, 12 px).
 

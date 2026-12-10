@@ -32,7 +32,9 @@ const MAX_STEP = 2;
 
 const PHYSICS = {
   gravity: 60,
-  jumpVelocity: 18,
+  // 24 : un saut tenu monte de 4,8 tuiles — assez pour se poser SUR une rangée de blocs (son dessus est à 4 tuiles du
+  // sol) et y prendre le cristal, hors d'atteinte à 18 (2,7 tuiles). Propriétaire, 2026-12-09.
+  jumpVelocity: 24,
   jumpCut: 0.45,
   runSpeed: 7,
   accel: 55,

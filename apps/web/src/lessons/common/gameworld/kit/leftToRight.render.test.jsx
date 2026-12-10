@@ -64,10 +64,8 @@ describe('the screens of the kit carry no right-to-left and no Arabic', () => {
   const sources = [
     'ExamSitting.jsx',
     'ExamSittingLeaves.jsx',
-    'Trainer.jsx',
     'RuleForge.jsx',
     'Paper.jsx',
-    'KnowledgePage.jsx',
     'Spaces.jsx',
     'PracticeHub.jsx',
     'End.jsx',
@@ -90,7 +88,7 @@ describe('the screens of the kit carry no right-to-left and no Arabic', () => {
   });
 
   it('« next » points right: no screen draws a left arrow after « next »', () => {
-    for (const f of ['Trainer.jsx', 'Paper.jsx', 'KnowledgePage.jsx', 'Spaces.jsx'])
+    for (const f of ['Paper.jsx', 'Spaces.jsx'])
       expect(read(`./${f}`), f).not.toMatch(/ArrowLeft/);
   });
 });
@@ -116,7 +114,7 @@ const sittings = {
 const lesson = {
   keys: ['first'],
   ladder,
-  journey: { ...createJourney({ keys: ['first'], ladder, levels, stages: 1, cards: 1 }), examOpen: () => true },
+  journey: { ...createJourney({ keys: ['first'], ladder, levels, stages: 1 }), examOpen: () => true },
   sittings,
   rules: { first: { icon: '🔑', title: 'Règle', notes: ['note'] } },
   cards: { ofKey: {}, ofExercise: {}, fallback: null },

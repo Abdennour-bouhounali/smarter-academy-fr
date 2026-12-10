@@ -43,7 +43,7 @@ function SolvedFlow({ ex, play }) {
 }
 
 /** The questions, one under the other; the end appears once the last one is answered. */
-function QuizFlow({ unit, play, onPoints, onEnd }) {
+function QuizFlow({ unit, play, onPoints, onEnd, onSummary = null }) {
   const [picked, setPicked] = useState(() => unit.quiz.map(() => null));
   const [round, setRound] = useState(0);
   const total = unit.quiz.length;
@@ -103,6 +103,11 @@ function QuizFlow({ unit, play, onPoints, onEnd }) {
           >
             {T.again}
           </Key>
+          {onSummary && (
+            <Key onClick={onSummary} data-vb-summary>
+              {T.summary}
+            </Key>
+          )}
         </div>
       )}
     </>
@@ -137,7 +142,7 @@ function LessonFlow({ lesson, look, live, onPlay, play, onWin }) {
   );
 }
 
-export function ScrollMode({ unit, look, start, play, onPoints, onWhere }) {
+export function ScrollMode({ unit, look, start, play, onPoints, onWhere, onSummary = null }) {
   const [burst, setBurst] = useState(0);
   const [won, setWon] = useState([]);
   // the ONE manipulation of the page that holds its engine (`lesson.oneAtATime`); opening another closes it
@@ -232,7 +237,7 @@ export function ScrollMode({ unit, look, start, play, onPoints, onWhere }) {
           <div className="vb-sec__head">
             <h2>{T.steps[2]}</h2>
           </div>
-          <QuizFlow unit={unit} play={play} onPoints={onPoints} onEnd={() => setBurst((b) => b + 1)} />
+          <QuizFlow unit={unit} play={play} onPoints={onPoints} onEnd={() => setBurst((b) => b + 1)} onSummary={onSummary} />
           <button type="button" className="vb-pill vb-totop" onClick={() => jump('top')}>
             {T.pageTop}
           </button>

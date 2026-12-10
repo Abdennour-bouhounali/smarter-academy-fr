@@ -11,6 +11,7 @@
  *
  *   node scripts/voice/generate-voice.mjs --script <voice.js> --out <dir> --count  (nothing made: the lines that WOULD be
  *                                                                                  sent and their characters — the cost)
+ *   … --missing   only the lines the lesson cannot play (no clip, or timings of other words); `--list` prints them
  * Ligne Express: `--script <lesson>/world/express.js --out apps/web/public/sounds/ligne-express/voice/<voice.dir>`.
  * A world on kit2d: `--script <lesson>/world/story.js --out apps/web/public/sounds/<world>/voice/<voice.dir>`.
  * `<voice.js>` exports `VOICE = { model, voice, style, lines: { id: { say, screen? } } }` — or a lesson's content module
@@ -475,12 +476,24 @@ async function main() {
   const manifestFile = join(out, 'manifest.json');
   const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf8')) : {};
   const save = () => writeFileSync(manifestFile, `${JSON.stringify(manifest, null, 1)}\n`);
+  // `--missing`: only the lines the lesson cannot play (no mp3, no manifest entry, or timings of other words — the
+  // engine's `clipStale`); a clip the ear judged « WRONG » but that exists is kept (apps/web/src/sound/lessonVoice.test.js)
+  const timingsNow = existsSync(join(out, 'timings.json')) ? JSON.parse(readFileSync(join(out, 'timings.json'), 'utf8')) : {};
+  const unplayable = (id, line) =>
+    !existsSync(join(out, `${id}.mp3`)) ||
+    !manifest[id] ||
+    !timingsNow[id] ||
+    (timingsNow[id].say !== undefined && timingsNow[id].say !== line.say);
   let made = 0;
   let kept = 0;
   const refused = [];
   const todo = [];
   for (const [id, line] of Object.entries(lines)) {
     if (only && !only.includes(id)) continue;
+    if (args.includes('--missing') && !unplayable(id, line)) {
+      kept += 1;
+      continue;
+    }
     const hash = hashOf({ model, voice, style, say: spoken(line.say), enc: ENCODER });
     const file = join(out, `${id}.mp3`);
     // a clip the ear refused is made again (and its report says what was heard)
@@ -494,6 +507,7 @@ async function main() {
     console.log(
       `${Object.keys(lines).length} lines, ${all} characters in all; to make now: ${todo.length} lines, ${chars} characters (${kept} kept)`,
     );
+    if (args.includes('--list')) for (const t of todo) console.log(`  ${t.id}  « ${t.line.say} »`);
     return;
   }
   // `--jobs N` (3 by default): N lines spoken and heard at the same time; the manifest is saved after each clip

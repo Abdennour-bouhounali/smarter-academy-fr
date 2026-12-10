@@ -1,3 +1,5 @@
+import { C, FONT } from '../art/palette.js';
+
 /**
  * Écrire une expression (tokens de cards.js) sur un canevas 2D : fractions
  * superposées, racine dessinée (pas un glyphe), exposants surélevés.
@@ -6,8 +8,7 @@
  *   measureMath(ctx, tokens, size) → largeur (px)
  *   drawMath(ctx, tokens, x, y, size, color)   x = bord gauche, y = ligne de base
  */
-const FONT = '"Space Grotesk", Inter, system-ui, sans-serif';
-const font = (size, weight = 700) => `${weight} ${size}px ${FONT}`;
+const font = (size, weight = 800) => `${weight} ${size}px ${FONT}`;
 
 function box(ctx, t, size) {
   if (typeof t === 'string') {
@@ -49,7 +50,7 @@ export function mathHeight(tokens, size) {
   return tokens.some((t) => t && t.frac) ? size * 1.9 : size * 1.25;
 }
 
-export function drawMath(ctx, tokens, x, y, size, color = '#0f172a') {
+export function drawMath(ctx, tokens, x, y, size, color = C.ink) {
   ctx.save();
   ctx.direction = 'ltr';
   ctx.textAlign = 'left';

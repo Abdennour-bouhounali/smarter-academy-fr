@@ -184,6 +184,9 @@ const ThinkingNumberPage = lazy(() => import('./pages/student/thinking/ThinkingN
 const TeacherThinkingListPage = lazy(() => import('./pages/teacher/thinking/TeacherThinkingListPage'));
 const TeacherThinkingChallengePage = lazy(() => import('./pages/teacher/thinking/TeacherThinkingChallengePage'));
 const GamesHub = lazy(() => import('./pages/student/madar/GamesHub'));
+const GameSpaceFrame = lazy(() => import('./components/student/GameSpaceFrame'));
+const TrainHome = lazy(() => import('./pages/student/TrainHome'));
+const MeHome = lazy(() => import('./pages/student/MeHome'));
 const TeacherMadarDisplay = lazy(() => import('./pages/teacher/MadarDisplayPage'));
 const TeacherClassSession = lazy(() => import('./pages/teacher/ClassSessionPage'));
 const TeacherLessonFile = lazy(() => import('./pages/teacher/LessonFilePage'));
@@ -375,14 +378,19 @@ function AppRoutes() {
           <Route path="diagnostic/run" element={<DiagnosticRun />} />
           <Route path="diagnostic/resultat" element={<DiagnosticResult />} />
         </Route>
-        {/* « Madar » : PLEIN ÉCRAN, hors de StudentLayout — un jeu se joue sans
-            barre latérale ni barre d'onglets, au téléphone comme au portable
-            (MADAR_GAME.md). Le serveur tient cœurs, parties et classement. */}
-        {/* « Espace jeux » : la salle (trois jeux) puis la page de chaque jeu. */}
-        <Route path="jeux" element={<GamesHub />} />
-        <Route path="jeux/:game" element={<MadarPage />} />
         <Route element={<StudentLayout />}>
           <Route index element={<StudentHome />} />
+          {/* « Espace jeux » : la salle puis la page de chaque jeu (MADAR_GAME.md ; le serveur tient cœurs, parties et
+              classement). DANS la coquille de l'élève, à côté de sa barre : le plein écran ne vient que s'il le
+              demande (propriétaire, 2026-12-09 ; GameSpaceFrame). */}
+          <Route element={<GameSpaceFrame />}>
+            <Route path="jeux" element={<GamesHub />} />
+            <Route path="jeux/:game" element={<MadarPage />} />
+          </Route>
+          {/* Les deux écrans de jeu derrière « Je m'entraîne » et « Moi » (STUDENT_HUB.md) : un stand ou une porte par
+              page. Une fenêtre étroite n'a pas ces écrans : elle est renvoyée à la première page de la porte. */}
+          <Route path="entrainement" element={<TrainHome />} />
+          <Route path="moi" element={<MeHome />} />
           <Route path="cours" element={<MesCours />} />
           <Route path="explorer" element={<Explorer />} />
           <Route path="progression" element={<Progression />} />

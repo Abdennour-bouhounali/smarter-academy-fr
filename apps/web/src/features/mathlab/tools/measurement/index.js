@@ -52,4 +52,6 @@ export const measurementTool = defineMathLabTool({
   createInitialData: createMeasurementData,
   summarize: summarizeMeasurement,
   load: () => import('./MeasurementTool.jsx'),
+  // Les défis de Zéro de cet instrument (defis/defiKit.js) — chargés avec lui, dans le look jeu.
+  loadDefis: () => import('./defis.js'),
 });

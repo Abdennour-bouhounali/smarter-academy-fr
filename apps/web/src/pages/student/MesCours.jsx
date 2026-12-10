@@ -11,7 +11,17 @@ import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import GradeLessonSearch, { filterLessonsByQuery } from '../../components/student/GradeLessonSearch';
 import { usePrefetchLessonRuntime } from '../../lessons/common/lessonRuntimeLoader';
 import NoLessonYet from '../../components/student/NoLessonYet';
+import HubMap from '../../features/hub/HubMap';
+import { useHubScreen } from '../../features/hub/HubStage';
+import { unitsOfGrade } from '../../features/hub/hubData';
+import { getResumeLesson } from '../../lessons/common/utils/progress/getResumeLesson';
 
+/**
+ * « Mes leçons ». SINCE 2026-12-09 (owner: « build it in the app », after the mockup `docs/reports/mockups/accueil-jeu.html`)
+ * a window wide enough opens on THE MAP of the student's class (`features/hub/HubMap`, docs/architecture/STUDENT_HUB.md).
+ * The catalogue below stays whole behind the map's « Liste » (`?vue=liste`), for a theme asked by the address
+ * (`?chapter=`), and on a narrower window.
+ */
 export default function MesCours() {
   // Cette page mène à des leçons : leur runtime partagé arrive pendant
   // l'inactivité, le clic ne l'attend pas (lessonRuntimeLoader.js).
@@ -29,7 +39,11 @@ export default function MesCours() {
   const level = grade ? courseLevels.find((l) => l.id === grade.levelId) : null;
   const gradeData = level ? level.grades.find((g) => g.id === grade.id) : null;
   const activeChapter = gradeData?.chapters.some((c) => c.id === requestedChapter) ? requestedChapter : 'all';
-  const setActiveChapter = (id) => setSearchParams(id === 'all' ? {} : { chapter: id }, { replace: true });
+  // the map is the page; the list is asked for (`?vue=liste`), or implied by a theme (`?chapter=`)
+  const hubScreen = useHubScreen();
+  const listAsked = searchParams.get('vue') === 'liste' || searchParams.has('chapter');
+  const setActiveChapter = (id) =>
+    setSearchParams(id === 'all' ? (hubScreen ? { vue: 'liste' } : {}) : { chapter: id }, { replace: true });
 
 
   const lessons = useMemo(() => {
@@ -55,6 +69,21 @@ export default function MesCours() {
     [gradeData, searchQuery],
   );
 
+  const showMap = hubScreen && !listAsked && Boolean(gradeData) && unitsOfGrade(gradeData).length <= 18;
+  const resume = useMemo(() => (showMap ? getResumeLesson(courseLevels) : null), [showMap]);
+  if (showMap && gradeData.chapters.some((c) => c.lessons.length > 0)) {
+    return (
+      <HubMap
+        gradeData={gradeData}
+        gradeLabel={grade.id}
+        mine
+        resume={resume}
+        listTo="/espace/cours?vue=liste"
+        islesTo="/espace/explorer"
+      />
+    );
+  }
+
   if (!grade || !gradeData) {
     return (
       <div className="sa-page py-10 text-center">
@@ -70,6 +99,15 @@ export default function MesCours() {
 
   return (
     <div className="sa-page py-8 sm:py-10">
+      {hubScreen && (
+        <Link
+          to="/espace/cours"
+          className="mb-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-nav-line bg-white px-4 text-sm font-bold text-nav-accent hover:bg-nav-accent-soft"
+          data-courses-back-to-map
+        >
+          ‹ {t('courses.backToMap')}
+        </Link>
+      )}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <p className="font-mono-jetbrains text-blue-500 text-xs font-semibold tracking-widest uppercase mb-2">

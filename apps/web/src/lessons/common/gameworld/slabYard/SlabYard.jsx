@@ -20,11 +20,11 @@ import { levelAsked, toolPath } from '../../../lessonEntry';
 import { mountRound, mountYard } from './engine/core';
 import { arcade } from './engine/arcade';
 import './slabYard.css';
+import { setSoundPrefs, soundPrefs } from '../../../../sound/service';
 
 // « Mon labo » laid over a running lesson (an engine that offers it calls `onLab`): loaded on his first click
 const LessonLab = lazy(() => import('../../lessonlab/LessonLab'));
 
-const SOUND_KEY = 'smarter_world_sound';
 const THEME_KEY = 'smarter_slab_theme';
 
 export default function SlabYard({
@@ -79,7 +79,7 @@ export default function SlabYard({
     // the kit's tools write THEIR part of the same save (the practice, the exam ladder, the sheets — `ToolsRuntime`): what
     // the yard writes is laid over what is there, never in its place
     const keep = (data) => ({ ...(readSave(config.id, slot) ?? {}), ...data });
-    const sound = storage.getItem(SOUND_KEY) !== '0';
+    const sound = soundPrefs().fx; // the student's effects switch (src/sound, SOUND.md)
     const theme = storage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
     const ladder = lesson.ladder;
     if (asked && ladder?.nodes[asked.node]?.levels[asked.level] && !inPreview()) {
@@ -147,7 +147,7 @@ export default function SlabYard({
       onSave: (data) => !inPreview() && (mine?.onSave ?? onSave)(keep(data)),
       onModule: (n) => !inPreview() && mark(n),
       onEvidence: (context, ev) => !inPreview() && onEvidence(context, ev),
-      onSound: (on) => storage.setItem(SOUND_KEY, on ? '1' : '0'),
+      onSound: (on) => setSoundPrefs({ fx: on }),
       onTheme: (theme) => storage.setItem(THEME_KEY, theme),
       onExit: () => go.current.navigate(go.current.exitTo),
       onNext: (path) => go.current.navigate(path),

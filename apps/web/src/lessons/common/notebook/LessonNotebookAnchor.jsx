@@ -5,6 +5,7 @@ import { getLessonById } from '@smarter-academy/core';
 import { AuthContext } from '../../../context/AuthContext';
 import { useNotebook } from '../../../features/practice/notebook/NotebookProvider';
 import { buildLessonLocation } from '../../../features/practice/notebook/noteContext';
+import { useNotebookLook } from '../../../features/practice/notebook/notebookLook';
 import '../../../features/practice/notebook/notebook.css';
 
 /**
@@ -30,6 +31,7 @@ export default function LessonNotebookAnchor({ config, module = null }) {
   const { t } = useTranslation('student');
   const { token } = useContext(AuthContext);
   const { setLocation, openNotebook, isOpen, closeNotebook } = useNotebook();
+  const look = useNotebookLook();
 
   const location = useMemo(() => buildLessonLocation(config, module, getLessonById(config?.id)), [config, module]);
 
@@ -57,6 +59,7 @@ export default function LessonNotebookAnchor({ config, module = null }) {
       aria-pressed={isOpen}
       aria-haspopup="dialog"
       data-nb-trigger="lesson"
+      data-nb-look={look}
     >
       <span className="text-lg" aria-hidden="true">
         📓

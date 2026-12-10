@@ -1,6 +1,10 @@
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DiceScene } from './diceScene.js';
+import { useLabLook } from '../../labLook.js';
+
+/** Dans le look jeu de l'élève, la table est un tapis de jeu : un feutre menthe pâle. */
+const GAME_TABLE = '#bfecd3';
 
 /**
  * La table d'expérience dans React : un bloc qui accueille la scène three.js
@@ -21,9 +25,11 @@ const DiceViewer = forwardRef(function DiceViewer({ kind, count, parts, label },
   const hostRef = useRef(null);
   const sceneRef = useRef(null);
   const [unsupported, setUnsupported] = useState(false);
+  const game = useLabLook() === 'game';
   // Ce qu'il faut au montage seulement : la scène ne se recrée pour aucune prop.
   const initialRef = useRef({
     kind, count, parts,
+    tableColor: game ? GAME_TABLE : undefined,
     coinLabels: { heads: t('tools.probabilityStats.coin.heads'), tails: t('tools.probabilityStats.coin.tails') },
   });
 
@@ -32,7 +38,7 @@ const DiceViewer = forwardRef(function DiceViewer({ kind, count, parts, label },
     if (!host) return undefined;
     let scene;
     try {
-      scene = new DiceScene(host, { coinLabels: initialRef.current.coinLabels });
+      scene = new DiceScene(host, { coinLabels: initialRef.current.coinLabels, tableColor: initialRef.current.tableColor });
     } catch {
       setUnsupported(true);
 

@@ -1,6 +1,7 @@
 // KIT2D — the pure parts of the shared machinery of the flat worlds (GAME_WORLD.md « kit2d »).
 import { describe, expect, it } from 'vitest';
 import { askParts, holeRight, holesOf, parseCopyLine, wrongSentence } from './copy';
+import { KIT_SAY, copyVoice, feedbackLines, feedbackTexts } from './feedback';
 import { ghost, graph, nowPoint, stepMark } from './graph';
 import { spotsFor, stopStates } from './map';
 import { checkReport, fr, gatesOf, reachable, shuffle, typed } from './num';
@@ -337,5 +338,54 @@ describe('kit2d — magnets: no fine motor skill is ever the obstacle (owner, 20
     expect(seen.at(-1)).toBe(10);
     expect(seen[0]).toBeGreaterThan(10 / 4); // ease-out: the first step is the longest
     expect(done).toBe(true);
+  });
+});
+
+describe('the feedback Zéro says aloud (owner, 2026-12-09: « the feedback must be read »)', () => {
+  const X = {
+    hook: { ask: 'Q ?', answers: [['a', 'A']] },
+    check: {
+      questions: [
+        {
+          q: '1 + 1',
+          right: '2',
+          wrong: [
+            ['3', 'Trop grand.'],
+            ['1', 'Trop petit.'],
+          ],
+        },
+      ],
+    },
+    places: [
+      {
+        set: [
+          { text: 'x', why: 'Le + 4 compte aussi.' },
+          { text: 'y', why: 'Trop grand.' },
+        ],
+      },
+    ],
+  };
+  it('collects every why and every wrong answer’s reason, each once', () => {
+    expect(feedbackTexts(X)).toEqual(['Trop grand.', 'Trop petit.', 'Le + 4 compte aussi.']);
+  });
+  it('voices the kit’s sentences and the story’s reasons, each with its screen text', () => {
+    const lines = feedbackLines(X, (t) => t);
+    expect(lines['kit-ok']).toEqual({ say: 'Bonne réponse! On repart.', screen: KIT_SAY.ok });
+    const screens = Object.values(lines).map((l) => l.screen);
+    for (const t of [...Object.values(KIT_SAY), 'Trop grand.', 'Trop petit.']) expect(screens).toContain(t);
+    // a sign outside a formula is said
+    expect(Object.values(lines).find((l) => l.screen === 'Le + 4 compte aussi.').say).toBe('Le plus 4 compte aussi.');
+  });
+  it('a lesson’s own « after » replaces the kit’s', () => {
+    expect(feedbackLines({ hook: { after: 'Noté.' } }, (t) => t)['kit-hookAfter']).toBeUndefined();
+  });
+  it('says a copy’s verdict in pieces that all exist', () => {
+    const ids = copyVoice(2, [3, 5]);
+    expect(ids).toEqual(['copy-bad-2', 'copy-row-3', 'copy-and-5', 'copy-fault']);
+    const lines = feedbackLines({}, (t) => t);
+    expect(ids.map((id) => lines[id].say).join(' ')).toBe(
+      '2 cases ne vont pas. Relis la ligne 3 et la ligne 5 Un correcteur la compterait fausse.',
+    );
+    expect(copyVoice(13, [1])).toEqual([]);
   });
 });

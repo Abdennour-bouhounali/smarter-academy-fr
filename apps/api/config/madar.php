@@ -127,16 +127,18 @@ return [
         'slack' => 100,
     ],
 
-    // « الدخيل » — MIROIR de apps/web/src/features/madar/odd/constants.js › SCHEDULE.
-    // Ses niveaux, son entrée par année et ses points sont ceux de `sniper`.
+    // « Le pont des nombres » (le jeu `odd`) — MIROIR de apps/web/src/features/madar/odd/constants.js › SCHEDULE.
+    // Ses positions, son entrée par année et ses points sont ceux de `sniper` ; ses 50 paliers sont les siens
+    // (apps/web/src/features/madar/odd/levels.js — le serveur ne connaît que leur numéro).
     // Une énigme ne se résout pas plus vite que `min_puzzle_ms` (le client montre
-    // la réponse `reveal_ms`) ; le niveau s'adapte toutes les `puzzles_per_round`.
+    // ce qui s'est passé `reveal_ms`) ; le niveau s'adapte toutes les `puzzles_per_round`.
+    // `time_*` : le chrono du client (large : 25 s, jamais sous 12 s) — le serveur ne s'en sert pas.
     'odd' => [
         'puzzles_per_round' => 5,
         'reveal_ms' => 1200,
         'min_puzzle_ms' => 1000,
-        'time_start' => 15,
-        'time_min' => 7,
+        'time_start' => 25,
+        'time_min' => 12,
         'time_step' => 0.15,
         'bonus_factor' => 3,
         'max_multiplier' => 4,

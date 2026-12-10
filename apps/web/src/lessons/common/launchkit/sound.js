@@ -8,6 +8,7 @@
  * show only — nothing is scored on it.
  */
 import { LabSound, pitchOf } from '../lessonlab/sound';
+import { claimMusic } from '../../../sound/service';
 
 const N = (semi) => 261.63 * 2 ** (semi / 12);
 
@@ -110,26 +111,25 @@ export class LaunchSound extends LabSound {
 
   setFlow(n) {
     this.flow = Math.max(0, Math.min(3, n));
+    this.bed?.level(LaunchSound.bedLevel(this.flow));
   }
 
+  /** How loud the music sits for a flow of 0 to 3: it rises with his streak (pure). */
+  static bedLevel(flow) {
+    return 0.3 + 0.1 * flow;
+  }
+
+  /**
+   * THE BED is the shared lesson track since 2026-12-10 (SOUND.md: a designed sound is a recording; the bed `layers`
+   * generated in code is no longer played), claimed from the sound service; its level follows the flow.
+   */
   startBed() {
     if (this.bed) return;
-    this.wake();
-    if (!this.ctx) return;
-    const tick = () => {
-      try {
-        for (const o of LaunchSound.layers(this.flow, this.beat)) this.tone(o);
-      } catch {
-        /* a sound never breaks the game */
-      }
-      this.beat += 1;
-    };
-    tick();
-    this.bed = setInterval(tick, BEAT * 1000);
+    this.bed = claimMusic('launch-kit', { track: 'lesson', level: LaunchSound.bedLevel(this.flow) });
   }
 
   stopBed() {
-    clearInterval(this.bed);
+    this.bed?.release();
     this.bed = null;
   }
   dispose() {

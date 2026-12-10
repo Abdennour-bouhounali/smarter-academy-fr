@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LogOut, Crown, ShieldCheck } from 'lucide-react';
+import { LogOut, Crown, Settings, ShieldCheck } from 'lucide-react';
 import TourReplayButton from '../../features/tours/TourReplayButton';
+import GameRail from './GameRail';
 import { activeDoorId, doorPagesFor, visibleDoors, visibleLinks } from '../../data/doors';
 import { usePayments } from '../../context/PaymentsContext';
 
@@ -15,6 +16,9 @@ import { usePayments } from '../../context/PaymentsContext';
  * Same skeleton, two voices: ONE blue for both (owner, 2026-11-16: « the black is everywhere »): the student's lit door is soft blue, the teacher's is filled blue; dark navy is for text only. Only the nine `nav-*`
  * colours are used here — no gradient. The doors are DATA (`data/studentNavigation.js`, `data/teacherNavigation.js`),
  * drawn through `visibleDoors`: a feature with no French content and, while payments are closed, what sells are left out.
+ *
+ * `look="game"` (the student, owner 2026-12-09): the rail is drawn as a part of the game — a road, picture stops, Zéro
+ * at the stop he is in (`GameRail.jsx`); the phone's bars are unchanged. Same doors, same hooks.
  *
  * Hooks other code relies on, kept: `.sa-workspace-sidebar` and `aside` (hidden by full-screen pages),
  * `data-workspace-bar`, `data-tour="workspace.nav"`, `#app-header`, `data-nav-badge`.
@@ -67,7 +71,7 @@ function Door({ door, lit, voice, count, countLabel, layout }) {
 }
 
 /** The account under the person's picture: profile and account pages, the access state, sign out. */
-function AccountMenu({ account, identity, links, access, onLogout, placement, extra }) {
+function AccountMenu({ account, identity, links, access, onLogout, placement, extra, game = false }) {
   const { t } = useTranslation('nav');
   const [open, setOpen] = useState(false);
   const box = useRef(null);
@@ -98,9 +102,14 @@ function AccountMenu({ account, identity, links, access, onLogout, placement, ex
         aria-label={t('accountMenu')}
         title={identity.name}
         data-account-menu
-        className={`flex h-11 w-11 items-center justify-center rounded-full font-space text-sm font-bold text-white ${VOICE[account].avatar}`}
+        className={
+          game
+            ? 'gr-tool'
+            : `flex h-11 w-11 items-center justify-center rounded-full font-space text-sm font-bold text-white ${VOICE[account].avatar}`
+        }
       >
-        {identity.initials}
+        {/* in the game rail the student's letter is already the « Moi » stop: this button is the account's gear */}
+        {game ? <Settings size={22} aria-hidden="true" /> : identity.initials}
       </button>
       {open && (
         <div
@@ -157,6 +166,8 @@ export default function WorkspaceNav({
   onLogout,
   tools = null,
   menuExtra = null,
+  look = 'plain',
+  chips = {},
 }) {
   const { t } = useTranslation('nav');
   const { pathname } = useLocation();
@@ -177,8 +188,9 @@ export default function WorkspaceNav({
       layout={layout}
     />
   );
-  const menu = (placement) => (
+  const menu = (placement, game = false) => (
     <AccountMenu
+      game={game}
       account={account}
       identity={identity}
       links={accountLinks}
@@ -192,29 +204,37 @@ export default function WorkspaceNav({
 
   return (
     <>
-      <aside
-        className="sa-workspace-sidebar fixed bottom-0 start-0 top-0 z-40 hidden w-24 flex-col border-e border-nav-line bg-white md:flex"
-        data-workspace-rail={account}
-      >
-        <div className="flex h-16 flex-shrink-0 items-center justify-center">
-          <img
-            src="/brand/mark-color.svg"
-            width="200"
-            height="200"
-            decoding="async"
-            alt="Smarter Academy"
-            className="h-9 w-9"
-          />
-        </div>
-        <nav className="flex flex-1 flex-col gap-1.5 px-2 py-2" data-tour="workspace.nav">
-          {doors.map((item) => door(item, 'rail'))}
-        </nav>
-        <div className="flex flex-shrink-0 flex-col items-center gap-1 pb-3">
-          {tools?.('up')}
-          {replay}
-          {menu('rail')}
-        </div>
-      </aside>
+      {look === 'game' ? (
+        <GameRail doors={doors} lit={lit} identity={identity} chips={chips}>
+          {tools?.('up', 'game')}
+          <TourReplayButton className="gr-tool" iconSize={22} />
+          {menu('rail', true)}
+        </GameRail>
+      ) : (
+        <aside
+          className="sa-workspace-sidebar fixed bottom-0 start-0 top-0 z-40 hidden w-24 flex-col border-e border-nav-line bg-white md:flex"
+          data-workspace-rail={account}
+        >
+          <div className="flex h-16 flex-shrink-0 items-center justify-center">
+            <img
+              src="/brand/mark-color.svg"
+              width="200"
+              height="200"
+              decoding="async"
+              alt="Smarter Academy"
+              className="h-9 w-9"
+            />
+          </div>
+          <nav className="flex flex-1 flex-col gap-1.5 px-2 py-2" data-tour="workspace.nav">
+            {doors.map((item) => door(item, 'rail'))}
+          </nav>
+          <div className="flex flex-shrink-0 flex-col items-center gap-1 pb-3">
+            {tools?.('up')}
+            {replay}
+            {menu('rail')}
+          </div>
+        </aside>
+      )}
 
       <header
         id="app-header"

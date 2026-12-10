@@ -152,10 +152,14 @@ the design's count of presses; eye.
 END, never a timer; only a gesture of the student cuts it; a question is read with what it shows; the words light up as
 said; ⏸ / ▶ / 🔁 on his card, 🗣 off in the header; the music drops under the voice. Sounds are recordings matching the
 material they stand for (a pour, a plug, a bell), CC0 with their credits; the music plays from start to end, lower in
-the places, lower still under a window; off FADES it. *Why:* « it starts talking then it gets interrupted … these kinds
+the places, lower still under a window; off FADES it. Since 2026-12-10 every sound goes through ONE service with three switches of his account (`docs/architecture/SOUND.md`, the authority): the music of every lesson is « Quiet Study Groove », a world plays the shared `fx/` recordings unless it has its own, and its 🔊 / 🎵 / 🗣 keys set the account's switches. *Why:* « it starts talking then it gets interrupted … these kinds
 of problems are so bad » (2026-12-07); « integrate real sound effects and a real music » (2026-12-07). *Check:* walk —
 no cut recorded (`voice().cuts` empty), a line heard whole before the step after it; the voice script's ear check; the
-characters sent and their cost reported for each generation.
+characters sent and their cost reported for each generation. **Every sentence shown is spoken** (founder, 2026-12-10:
+the check-up's reasons were shown and silent — declared on 2026-12-09, never generated): every FIXED sentence on Zéro's
+card is a line, and every line has its clip made for its text — `apps/web/src/sound/lessonVoice.test.js` fails
+otherwise; `generate-voice.mjs --missing` makes exactly what it lists; the walk prints the cards shown with no line
+(`voice().misses`: only sentences built on his own numbers may stay text).
 
 **A14 — The prerequisite check, the last round and the rides are PLAY.** The lesson opens with a check of what it
 stands on, as a ride — easy questions first, its report linking each weak skill to the lesson that teaches it, never
@@ -243,6 +247,7 @@ piece taking the world's class prefix, drawings and sound folder as parameters; 
 | the learning record (forms, levels, families, stars, outings, advice) — pure, names no lesson | `kit2d/learning.js` (moved from `ligneExpress/`; `barsOf(level, prefix)`) | **yes** |
 | numbers in French (`fr`, `typed`), `shuffle`, `gatesOf`, `checkReport`, `reachable` | `kit2d/num.js` (`ligneExpress/rules.js` re-exports them) | **yes** |
 | the voice (`say`, `afterVoice`, the cut guard, the words that light up, `follow`) | `kit2d/voice.js › createVoice` (+ `timeline`, pure) | **yes** |
+| the feedback Zéro says aloud (owner, 2026-12-09: « the feedback must be read », « no need to read the options »): the kit's fixed sentences (`KIT_SAY`: « Bonne réponse ! On repart. », the copy's verdicts…), every `why` and every wrong answer's reason of the story, a copy's wrong-holes verdict said in pieces (`copyVoice`); the opening question's clip says the question ALONE, never its answers | `kit2d/feedback.js › feedbackLines(X, spoken)`, spread first in each lesson's `world/voice.js › voiceOf` | **yes** |
 | the music (levels, duck under windows, `talking`) and the recorded effects (`RECORDED`, synth fallback) | `kit2d/audio.js › createAudio({ folder })` | **yes** — the sound folder is a parameter |
 | the parcel run of the check-up and the last round (questions on the road, the answers on parcels hanging from balloons, foes, first-try scoring) | `kit2d/testRun.js › createParcelRun` (+ `runFoes`, `stretchPlan`, `createAnswerBook`, pure) | **yes, exactly as it is** (A20, 2026-12-08) — Ligne Express plays it too; a world draws nothing of it |
 | the ride between two stages (pure play: lanes, jumps, bolts, turbo, the arrival sign) and the stage start (the arrival sign, the iris) | `kit2d/ride.js › rideScene`, `stageStart`, `createRoad`, `createFx`; `rideCss.js`; the formations `tracks.js` | **yes, exactly as it is** (A14, A20) — Ligne Express's, moved to kit2d on 2026-12-08; its badges and scripts stay in `ligneExpress/tracks.js` |
@@ -267,7 +272,7 @@ stage start and its parcel run ARE kit2d's (`ligneExpress/engine.js` calls `ride
 `createParcelRun`, `createCity`); its ride calculations are deleted (A14).
 Done since (2026-12-08, the pilot « Le stand du club sciences »): `lessonGlue.mjs` has the entry `science-stand`
 (`story: true`: the lesson's `world/index.js` imports `STORY` and passes `story`), `tunableLesson` passes `story`,
-`generate-voice.mjs` reads `STORY.voice` (and `--count` prints the lines and characters without making anything), and
+`generate-voice.mjs` reads `STORY.voice` (and `--count` prints the lines and characters without making anything; `--missing` keeps to the lines the lesson cannot play, `--list` names them), and
 `mountWorld2d` was mounted in a browser — see « Le stand du club sciences » in §0bis.
 
 ### C. What belongs to Ligne Express alone — never in another lesson
@@ -305,7 +310,7 @@ console's material and its sounds.
 | 10 | Does each graph answer each gesture (ring, step, guides, ghost) without giving the asked answer? | walk, eye |
 | 11 | Questions, fields and buttons in the place's console, by the manipulation; Zéro's card covers nothing? | walk, eye |
 | 12 | Numbers typed (presses of the longest answer counted); every symbol KaTeX? | walk, design |
-| 13 | Voice never cut, words lit, music under it; sounds of the right material, credited? | walk, report |
+| 13 | Voice never cut, words lit, music under it; every sentence shown spoken (a clip for every line); sounds of the right material, credited? | walk, `sound/lessonVoice.test.js`, report |
 | 14 | Prerequisite check and last round as play, no clock, no speed control, answers travelling with him; a ride between study places, pure play (no question)? | walk, design |
 | 15 | Brevet copy opens by itself after each place; its conclusion not asked twice? | walk |
 | 16 | Header: the map (teacher / student), the Fiche, « 🧪 Labo » with « ← Retour à la leçon », ⛶ 🔊 🎵 🗣 ✕; the revision page; an end screen that fits? | walk |
@@ -341,6 +346,7 @@ up) on the object's on-screen position — the scaffold's walk skeleton gives `c
 | `dom.js` | `el(html)`, `createLife()` → `{ later, on, alive, dispose }` (every timer and listener dies with the world) |
 | `audio.js` | `createAudio({ folder, recorded, music, levels, … })` → tones, recorded effects of `public/sounds/<folder>/` with a synth fallback, the music (`place`, `duck`, `talking`, `fade`) |
 | `voice.js` | `createVoice({ lines, clipUrl, timingsUrl, audio, root, prefix, … })` → `voice`, `afterVoice` (a step waits for the sentence), `cuts` (the guard), the words that light up; `timeline` pure |
+| `feedback.js` | `KIT_SAY` (the kit's fixed sentences, ONE source for the screen and the clip), `feedbackLines(X, spoken)` (every fixed feedback sentence of a story as voice lines), `feedbackTexts`, `copyVoice`, `wrongSentence` — pure |
 | `frame.js` | `headerHtml`, `mapButtonHtml`, `sayHtml`, `createZeroCard` (his card docks in the place's slot, never over a control), `createModal` (world held while open), `pauseCard` (« tests sans obstacles »), `createToast`, `fitFrame` |
 | `snap.js` | THE STANDARD OF EVERY DRAG (owner, 2026-12-08, of the hauban's square: « the student must not struggle to place the green square, it must be easy to position »): **no fine motor skill is ever the obstacle** — `snapRotate(angle, target, { tolerance, min, max })` (a turn clamped to one way, locked within its tolerance), `dropSnap(at, slots, { radius, fits })` (the nearest slot in a large reach: it fits and glides in, or springs back, the right slot never lit), `glide` (an ease-out into place); a click without a drag does the gesture for a mouse-only student — pure, tested |
 | `console.js` | `createConsole` → `field` (typed, « ⌨ tape le nombre »; `root`: the box under a √ for an exact value), `button`, `draggable`; `placeShell` (scene + side console), `reasonsBox`, `estimate` |
@@ -859,9 +865,20 @@ What makes five mounts ONE screen, and what a change to it must keep:
   a second `import()` of a chunk that failed is NOT fetched again by the browser (measured). One reload per lesson per
   two minutes (`sessionStorage`), then the sentence and the button: never a loop.
 - The lesson's name is shown without raw LaTeX (`mathToPlain`); its line and the note's line keep their height.
-- World-neutral: a gem, three lights turning, a few stars — it names no world and no lesson. Reading sizes ≥ 18 px.
+- **Its look is the hub's launch card going on** (owner, 2026-12-09: « the old loading lesson must be replaced by the new
+  one, robot on the vélo »; before: a dark blue screen, a gem, three lights turning): the pale burst turning, the
+  lesson's name in big letters, Zéro pedalling his cargo bike on a road whose marks run back, « C'est parti ! », then
+  the bar and its sentence. Laid out like the card for a 1366 × 768 screen, in a unit `--u` (one design pixel), so it
+  keeps its proportions in any window. A load that gave up: he stops, the road stops, « C'est parti ! » leaves. It still
+  names no world and no lesson. Reading sizes ≥ 18 px.
+- **The title does not change on the way**: the name a launch has just shown — the story's — is handed over by
+  `features/hub/useLaunch` (`nameWorldLoading`) and stays the title; without a launch, the first title a boundary knows
+  is kept by the boundaries that do not know it (`worldLoadingTitle`; forgotten a minute after it was last read).
+- **Light**: React, a style sheet, and two small files of the hub — Zéro's drawing (`features/hub/zeroBike.js`, whose
+  `hb-` classes are animated here under `.gw-loading__zero`) and the title's size (`titleSize.js`). Never the hub's
+  scenes or its style sheet: this screen is in the entry bundle.
 
-Checks: `gameworld/worldLoading.test.jsx` (the clock, the three states); no walk here (the Algerian
+Checks: `gameworld/worldLoading.test.jsx` (the clock, the three states, the look, the title kept); no walk here (the Algerian
 `e2e/gameworld-sync.mjs` was deleted). NOT measured: how long the scene's build blocks a weak school laptop, and real timings on a school
 network.
 
@@ -918,6 +935,13 @@ The story is played once to UNDERSTAND. Three things let the student come back �
 open from the title screen, so no walk in the world is needed.
 
 ### « Fiche de connaissances » — the full page of what the lesson teaches (`KnowledgePage.jsx`)
+
+> **DELETED on 2026-12-09 (owner), removed from the code on 2026-12-10**: the page `KnowledgePage.jsx`, its trainer
+> `Trainer.jsx`, their doors (title screen, practice hub, lesson home), the flows `openKnow` / `markRead` / `discover` /
+> `trained` / `seal`, the road's station « Cartes lues » and the address `?outil=fiche`. What follows is HISTORY, kept
+> for the knowledge DATA it describes (`knowledge`: graph, modules — still read by the revision page, the chapter's
+> summary and the teacher's board) — and every later mention of `KnowledgePage` in this file is history too. A student
+> revises with the deck (REVISION_PAGE.md §4).
 
 A FULL page (not a card, no scrolling): the lesson's own mind map — the nodes of its `KNOWLEDGE_GRAPH` (definitions,
 examples, checks, common mistakes, warnings, the summary) with their labelled links — and, for each rule, the memo sheet

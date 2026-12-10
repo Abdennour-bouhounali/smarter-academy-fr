@@ -23,6 +23,7 @@ import { hasBench } from './workbench/tools';
 const Workbench = lazy(() => import('./workbench/Workbench'));
 import { QUESTS, observe, luckyPair } from './logic';
 import './lessonLab.css';
+import { useSoundPrefs } from '../../../sound/useSound';
 
 const KEY = 'smarter_lesson_lab';
 const VIEWS = new Map();
@@ -236,10 +237,12 @@ export default function LessonLab(props) {
           onClose={props.onClose}
           inline={props.inline}
           backToLesson={props.backToLesson}
+          frame={props.frame}
         />
       </Suspense>
     );
-  return <ClassicLab {...props} />;
+  // in the student's frame (`frame`) the first lab lies in it too, never over the window
+  return <ClassicLab {...props} inline={props.inline || Boolean(props.frame)} />;
 }
 
 function ClassicLab({
@@ -265,7 +268,10 @@ function ClassicLab({
   const [fresh, setFresh] = useState([]);
   const [extra, setExtra] = useState({});
   const [cabinetOpen, setCabinetOpen] = useState(false);
-  const [sound, setSound] = useState(saved.sound ?? true);
+  // the STUDENT's effects switch (SOUND.md): this key and every other say the same thing
+  const [prefs, setPrefs] = useSoundPrefs();
+  const sound = prefs.fx;
+  const setSound = (on) => setPrefs({ fx: on });
   const [z, setZ] = useState(1);
   const [narrow, setNarrow] = useState(false);
   const touched = useRef(false);

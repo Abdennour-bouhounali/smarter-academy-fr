@@ -1,11 +1,10 @@
-import { useCallback, useContext, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Copy, Eye, EyeOff, Link2, RefreshCw, Share2, Users } from 'lucide-react';
-import { AuthContext } from '../../context/AuthContext';
-import { createParentLink, fetchMyParentLink, revokeParentLink } from '../../services/familyService';
 import { LOCALE } from '../../locale.js';
 import QrCode from './QrCode';
+import { useParentLink } from './useParentLink';
 
 const day = (iso) => new Date(iso).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', numberingSystem: 'latn' });
 
@@ -23,51 +22,10 @@ const day = (iso) => new Date(iso).toLocaleDateString(LOCALE, { day: 'numeric', 
  */
 export default function ParentLinkCard() {
   const { t } = useTranslation('family');
-  const { token } = useContext(AuthContext);
-  const [link, setLink] = useState(undefined);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-  const [copied, setCopied] = useState(false);
+  // the link's state and gestures are shared with the game screen « Mon compte » (useParentLink)
+  const { link, busy, error, copied, create, revoke, copy, share: shareLink } = useParentLink();
   const [confirming, setConfirming] = useState(false);
-
-  const load = useCallback(() => {
-    fetchMyParentLink(token).then((d) => setLink(d.link)).catch((e) => setError(e.message));
-  }, [token]);
-  useEffect(load, [load]);
-
-  const run = async (fn) => {
-    setBusy(true);
-    setError(null);
-    try {
-      await fn();
-      load();
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setBusy(false);
-      setConfirming(false);
-    }
-  };
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link.url);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setError(link.url);
-    }
-  };
-
-  const share = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: t('linkPage.brand'), text: t('parentLink.shareText'), url: link.url });
-      } catch { /* annulé par l'élève */ }
-    } else {
-      copy();
-    }
-  };
+  const share = () => shareLink({ title: t('linkPage.brand'), text: t('parentLink.shareText') });
 
   const btn = 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 font-inter text-sm font-semibold';
 
@@ -102,7 +60,7 @@ export default function ParentLinkCard() {
               <li>{t('student.never2')}</li>
             </ul>
           </div>
-          <button type="button" disabled={busy} onClick={() => run(() => createParentLink(token))}
+          <button type="button" disabled={busy} onClick={create}
             className={`${btn} bg-nav-accent text-white hover:bg-[#3350c4] disabled:opacity-50 sm:col-span-2`} data-parent-link-create>
             <Link2 size={16} aria-hidden="true" /> {t('parentLink.consent')}
           </button>
@@ -140,7 +98,7 @@ export default function ParentLinkCard() {
           <div className="space-y-2 border-t border-indigo-100 pt-3 sm:col-span-2">
             {!confirming ? (
               <div className="flex flex-wrap gap-x-4 gap-y-1">
-                <button type="button" disabled={busy} onClick={() => run(() => createParentLink(token))}
+                <button type="button" disabled={busy} onClick={create}
                   className="inline-flex min-h-[44px] items-center gap-1.5 font-inter text-xs font-semibold text-nav-accent hover:underline" title={t('parentLink.renewHint')}>
                   <RefreshCw size={13} aria-hidden="true" /> {t('parentLink.renew')}
                 </button>
@@ -152,7 +110,7 @@ export default function ParentLinkCard() {
               <div className="rounded-lg bg-red-50 p-3" role="alertdialog" aria-label={t('parentLink.revoke')}>
                 <p className="font-inter text-xs text-red-800">{t('parentLink.revokeConfirm')}</p>
                 <div className="mt-2 flex gap-2">
-                  <button type="button" disabled={busy} onClick={() => run(() => revokeParentLink(token))}
+                  <button type="button" disabled={busy} onClick={() => revoke().finally(() => setConfirming(false))}
                     className="rounded-lg bg-red-600 px-3 py-1.5 font-inter text-xs font-semibold text-white">{t('parentLink.revokeYes')}</button>
                   <button type="button" onClick={() => setConfirming(false)} className="rounded-lg px-3 py-1.5 font-inter text-xs text-slate-700">{t('parentLink.cancel')}</button>
                 </div>

@@ -1,0 +1,395 @@
+/*
+ * « ESPACE JEUX » — THE GAMES' LOOK (owner, 2026-12-09: « upgrade totally the games of the games space to suit the new
+ * global design »). The student hub's family (features/hub/hub.css, docs/architecture/STUDENT_HUB.md): a lavender-peach
+ * sky, navy text, white cards with a thick brand-blue border and a flat blue shadow. No dusk, no dark panel, no neon.
+ *
+ * Every class is `mg-…`; the tokens are `--mg-…` on :root so a piece mounted outside a game page (the refuelling station
+ * in the hub's room, a heart row, a ship) looks the same. The games' root is `.mg` — never `.hub`: the games' frame
+ * (components/student/gameSpace.css) steps aside for a `.hub` child.
+ */
+:root {
+  --mg-ink: #16203d;
+  --mg-line: #3b6cf6;
+  --mg-line-d: #2a50c8;
+  --mg-cream: #fff;
+  --mg-sun: #ffd25e;
+  --mg-sun-d: #f2b84b;
+  --mg-coral: #e86fa3;
+  --mg-rose: #ff8fb1;
+  --mg-turq: #19a3a8;
+  --mg-leaf: #2fbf71;
+  --mg-plum: #7a6ff0;
+  --mg-mut: #5c6689;
+  --mg-tint: #eef2ff;
+  --mg-pale: #dfe6ff;
+  --mg-butter: #fff3c4;
+  --mg-blush: #fde4ee;
+  --mg-mint: #d9f3ee;
+  --mg-font: 'Nunito', 'Ubuntu', 'Segoe UI', system-ui, sans-serif;
+}
+
+.mg {
+  font-family: var(--mg-font);
+  color: var(--mg-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.mg *, .mg *::before, .mg *::after { box-sizing: border-box; }
+.mg button { font-family: inherit; }
+.mg-num { font-variant-numeric: tabular-nums; }
+.mg-mut { color: var(--mg-mut); }
+
+/* ---------------------------------------------------------------- the sky */
+.mg-sky {
+  background:
+    radial-gradient(circle at 12% 18%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 31% 62%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 47% 12%, #fff 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 64% 44%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 78% 20%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 90% 70%, #fff 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 22% 86%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 56% 82%, #fff 0 1.5px, transparent 2.5px),
+    linear-gradient(180deg, #cfd9ff 0%, #e6e3fd 55%, #ffe3d3 100%);
+}
+
+/* ---------------------------------------------------------------- the stage (a design box, scaled to the window) */
+.mg-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.mg-stage--fluid { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; }
+
+/* ---------------------------------------------------------------- cards */
+.mg-card {
+  background: var(--mg-cream);
+  border: 4px solid var(--mg-line);
+  border-radius: 22px;
+  box-shadow: 0 7px 0 var(--mg-line);
+  color: var(--mg-ink);
+}
+.mg-card--sm { border-width: 3px; border-radius: 16px; box-shadow: 0 5px 0 var(--mg-line); }
+.mg-card--flat { box-shadow: none; }
+.mg-card--sun { background: var(--mg-butter); border-color: var(--mg-sun-d); box-shadow: 0 7px 0 var(--mg-sun-d); }
+.mg-card--coral { border-color: var(--mg-coral); box-shadow: 0 7px 0 var(--mg-coral); }
+.mg-card--leaf { border-color: var(--mg-leaf); box-shadow: 0 7px 0 var(--mg-leaf); }
+.mg-h {
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1.15;
+  letter-spacing: .01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mg-sub { font-size: 12.5px; font-weight: 700; color: var(--mg-mut); line-height: 1.3; }
+
+/* ---------------------------------------------------------------- the toon title */
+.mg-toon {
+  font-weight: 900;
+  line-height: 1;
+  color: var(--mg-ink);
+  letter-spacing: .005em;
+  text-shadow: -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff, 3px 3px 0 #fff, 0 -3px 0 #fff, 0 3px 0 #fff, -3px 0 0 #fff, 3px 0 0 #fff, 0 7px 0 #c9d6ff;
+}
+
+/* ---------------------------------------------------------------- buttons */
+.mg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 20px;
+  background: var(--mg-cream);
+  color: var(--mg-ink);
+  border: 3px solid var(--mg-line);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 var(--mg-line);
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s, background .12s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.mg-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 7px 0 var(--mg-line); }
+.mg-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--mg-line); }
+.mg-btn:focus-visible, .mg-chip:focus-visible, .mg-tile:focus-visible { outline: 4px solid var(--mg-sun-d); outline-offset: 2px; }
+.mg-btn:disabled { opacity: .5; cursor: default; }
+.mg-btn--go { background: var(--mg-sun); border-color: var(--mg-line-d); box-shadow: 0 5px 0 var(--mg-line-d); }
+.mg-btn--go:hover:not(:disabled) { box-shadow: 0 7px 0 var(--mg-line-d); background: #ffdb7d; }
+.mg-btn--go:active:not(:disabled) { box-shadow: 0 1px 0 var(--mg-line-d); }
+.mg-btn--big { min-height: 64px; font-size: 21px; border-radius: 20px; border-width: 4px; }
+.mg-btn--wide { width: 100%; }
+.mg-btn--sm { min-height: 40px; font-size: 14px; padding: 0 14px; border-radius: 13px; box-shadow: 0 4px 0 var(--mg-line); }
+.mg-btn--quiet { box-shadow: none; border-color: #c9d6ff; color: var(--mg-mut); }
+.mg-btn--quiet:hover:not(:disabled) { box-shadow: none; border-color: var(--mg-line); color: var(--mg-ink); }
+.mg-btn--quiet:active:not(:disabled) { box-shadow: none; transform: translateY(2px); }
+
+.mg-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  background: var(--mg-cream);
+  color: var(--mg-ink);
+  border: 3px solid var(--mg-line);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--mg-line);
+  font-weight: 900;
+  font-size: 14.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+button.mg-chip, a.mg-chip { cursor: pointer; transition: transform .12s, box-shadow .12s; text-decoration: none; }
+button.mg-chip:hover, a.mg-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--mg-line); }
+button.mg-chip:active, a.mg-chip:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mg-line); }
+.mg-chip--round { padding: 0; width: 44px; }
+.mg-chip--sun { background: var(--mg-butter); border-color: var(--mg-sun-d); box-shadow: 0 4px 0 var(--mg-sun-d); }
+.mg-chip--flat { box-shadow: none; }
+.mg-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--mg-tint);
+  color: var(--mg-line-d);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.mg-tag--sun { background: var(--mg-sun); color: var(--mg-ink); }
+.mg-tag--plum { background: #e4e1fc; color: #4a3fc4; }
+.mg-tag--leaf { background: #d5f3e1; color: #14703f; }
+.mg-tag--coral { background: var(--mg-blush); color: #b02e6c; }
+
+/* ---------------------------------------------------------------- tiles (a stat, a ship, a level) */
+.mg-tile {
+  background: var(--mg-tint);
+  border: 3px solid transparent;
+  border-radius: 14px;
+  color: var(--mg-ink);
+}
+button.mg-tile { cursor: pointer; transition: transform .12s, border-color .12s, background .12s; }
+button.mg-tile:hover:not(:disabled) { border-color: var(--mg-line); transform: translateY(-2px); }
+button.mg-tile:disabled { cursor: default; }
+.mg-tile--on { background: var(--mg-butter); border-color: var(--mg-sun-d); }
+.mg-tile--off { background: #f6f8ff; color: #9aa3c4; }
+.mg-tile--white { background: #fff; border-color: #c9d6ff; }
+.mg-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 7px 6px; text-align: center; }
+.mg-stat b { font-size: 21px; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.mg-stat span { font-size: 11px; font-weight: 800; color: var(--mg-mut); line-height: 1.2; }
+
+.mg-bar { display: block; height: 8px; border-radius: 99px; background: #dfe6ff; overflow: hidden; }
+.mg-bar > i { display: block; height: 100%; border-radius: 99px; background: var(--mg-sun-d); transition: width .4s; }
+.mg-bar--turq > i { background: var(--mg-turq); }
+.mg-bar--leaf > i { background: var(--mg-leaf); }
+.mg-bar--coral > i { background: var(--mg-coral); }
+
+/* ---------------------------------------------------------------- Zéro's bubble */
+.mg-bubble {
+  position: relative;
+  background: #fff;
+  border: 3px solid var(--mg-line);
+  border-radius: 18px;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--mg-ink);
+}
+.mg-bubble::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 26px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-left: 3px solid var(--mg-line);
+  border-bottom: 3px solid var(--mg-line);
+  transform: rotate(45deg);
+  border-bottom-left-radius: 4px;
+}
+.mg-bubble b { font-weight: 900; }
+.mg-bubble--up::before { left: 34px; top: -12px; transform: rotate(135deg); }
+
+/* ---------------------------------------------------------------- sheets (pause, a fall, the results) */
+.mg-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(223, 230, 255, .5);
+  backdrop-filter: blur(1.5px);
+}
+.mg-sheet { width: 100%; max-width: 440px; max-height: 100%; padding: 22px 24px 24px; }
+.mg-alert {
+  border-radius: 14px;
+  background: var(--mg-blush);
+  border: 2px solid var(--mg-coral);
+  color: #8f1f55;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: center;
+}
+.mg-note {
+  border-radius: 14px;
+  background: var(--mg-tint);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mg-mut);
+}
+
+/* ---------------------------------------------------------------- lists */
+.mg-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 27px;
+  padding: 0 8px 0 4px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.mg-row:nth-child(odd) { background: #f6f8ff; }
+.mg-row--me { background: var(--mg-butter) !important; box-shadow: inset 0 0 0 2px var(--mg-sun-d); }
+.mg-rank {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--mg-pale);
+  font-size: 12.5px;
+  font-weight: 900;
+  flex: none;
+}
+.mg-rank--1 { background: var(--mg-sun); }
+.mg-rank--2 { background: #d9e0f7; }
+.mg-rank--3 { background: #f6c6a4; }
+
+/* ---------------------------------------------------------------- the HUD of a run */
+.mg-hud { pointer-events: none; }
+.mg-hud > * { pointer-events: auto; }
+.mg-plate {
+  background: #fff;
+  border: 3px solid var(--mg-line);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--mg-line);
+  padding: 8px 14px;
+}
+.mg-plate small { display: block; font-size: 11px; font-weight: 900; color: var(--mg-mut); text-transform: uppercase; letter-spacing: .06em; line-height: 1.2; }
+.mg-plate b { display: block; font-size: 30px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.mg-banner {
+  background: #fff;
+  border: 4px solid var(--mg-line);
+  border-radius: 22px;
+  box-shadow: 0 7px 0 var(--mg-line);
+  padding: 12px 26px;
+  text-align: center;
+  font-weight: 900;
+}
+.mg-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: #fff;
+  border: 2px solid var(--mg-line);
+  box-shadow: 0 2px 0 var(--mg-line);
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--mg-ink);
+  line-height: 1;
+}
+
+/* ---------------------------------------------------------------- Zéro, alive */
+.mg .hb-eye, .mg-zero .hb-eye { transform-box: fill-box; transform-origin: center; animation: mg-blink 4.2s infinite; }
+.mg .hb-antb, .mg-zero .hb-antb { animation: mg-antenna 1.6s ease-in-out infinite; }
+.mg-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: mg-wave 1.1s ease-in-out infinite; }
+.mg-bob { animation: mg-bob 2.6s ease-in-out infinite; }
+.mg-float { animation: mg-float 4s ease-in-out infinite; }
+.mg-pop { animation: mg-pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+.mg-shake { animation: mg-shake .4s both; }
+.mg-pulse { animation: mg-pulse 1.1s ease-in-out infinite; }
+.mg-spin { animation: mg-spin 1s linear infinite; }
+@keyframes mg-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes mg-antenna { 0%, 100% { fill: #ffd25e; } 50% { fill: #fff3c4; } }
+@keyframes mg-wave { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(14deg); } }
+@keyframes mg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes mg-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes mg-pop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes mg-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@keyframes mg-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes mg-spin { to { transform: rotate(360deg); } }
+@keyframes mg-rise { 0% { transform: translateY(18px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+.mg-rise { animation: mg-rise .4s ease-out both; }
+
+/* ---------------------------------------------------------------- the lobby */
+.mg-lobby { position: absolute; inset: 0; display: grid; grid-template-columns: 404px 1fr 392px; grid-template-rows: auto 1fr; gap: 12px 18px; padding: 14px 20px 18px; }
+.mg-lobby__top { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+.mg-lobby__left, .mg-lobby__right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.mg-lobby__right { padding-bottom: 46px; } /* the full-screen key lives in that corner */
+.mg-lobby__mid { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.mg-stage--fluid .mg-lobby { position: static; display: flex; flex-direction: column; padding: 12px 12px 90px; }
+.mg-stage--fluid .mg-lobby__mid { display: none; }
+.mg-stage--fluid .mg-lobby__right { padding-bottom: 0; }
+
+/* ---------------------------------------------------------------- the refuelling station */
+.mg-refuel { position: absolute; inset: 0; display: grid; grid-template-columns: 310px 1fr; gap: 22px; padding: 16px 22px 20px; }
+.mg-refuel__side { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.mg-refuel__art { width: 270px; height: 171px; align-self: center; }
+.mg-refuel__main { display: flex; min-width: 0; min-height: 0; padding-bottom: 7px; }
+.mg-refuel__card { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+.mg-refuel__body { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px 12px; }
+.mg-refuel__foot { display: flex; flex-flow: row-reverse wrap; align-items: center; gap: 12px; padding: 12px 64px 16px 18px; border-top: 3px solid #dfe6ff; background: #f6f8ff; }
+.mg-stage--fluid .mg-refuel { position: static; display: flex; flex-direction: column; padding: 12px; }
+.mg-stage--fluid .mg-refuel__foot { padding-right: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mg .hb-eye, .mg .hb-antb, .mg-wave, .mg-bob, .mg-float, .mg-pop, .mg-shake, .mg-pulse, .mg-rise, .mg-flame { animation: none; }
+  .mg-btn, .mg-chip, .mg-tile { transition: none; }
+}
+
+/* ---------------------------------------------------------------- the full screen, asked from inside the game */
+/* `FullKey` sits among the game's own keys (lobby bar, run keys): the frame's corner key steps aside while one shows. */
+.gs-frame:has([data-madar-full]) > .gs-full { display: none; }
+
+/* ---------------------------------------------------------------- the maths boards */
+/* the caret of the slot being typed (« a number the student sets is typed, and the screen says so ») */
+.mg-caret { display: block; width: 4px; height: 52%; border-radius: 2px; background: var(--mg-line); animation: mg-caret 1s steps(2, jump-none) infinite; }
+@keyframes mg-caret { 50% { opacity: 0; } }
+/* speed lines of the rocket race: six rows of dashes (white and pale blue, so they show on the pale sky) that rush to the
+   left — each row shifts by a whole number of its own period, so the loop has no seam; faster with a streak (--warp) */
+.mg-warp {
+  background-image:
+    linear-gradient(90deg, #fff 0 70px, transparent 70px),
+    linear-gradient(90deg, #b9c8ff 0 34px, transparent 34px),
+    linear-gradient(90deg, #fff 0 110px, transparent 110px),
+    linear-gradient(90deg, #b9c8ff 0 48px, transparent 48px),
+    linear-gradient(90deg, #fff 0 60px, transparent 60px),
+    linear-gradient(90deg, #b9c8ff 0 90px, transparent 90px);
+  background-size: 460px 5px, 310px 4px, 620px 5px, 380px 4px, 540px 5px, 700px 4px;
+  background-repeat: repeat-x;
+  background-position: 0 8%, 60px 24%, 120px 42%, 30px 58%, 200px 76%, 90px 92%;
+  animation: mg-warp var(--warp, 2.6s) linear infinite;
+}
+@keyframes mg-warp { to { background-position: -920px 8%, -560px 24%, -1120px 42%, -730px 58%, -880px 76%, -610px 92%; } }
+/* Zéro crossing the bridge: two drawings of his stride, shown in turn */
+.mg-walk > :first-child { animation: mg-stride .3s steps(1) infinite; }
+.mg-walk > :last-child { animation: mg-stride .3s steps(1) -.15s infinite; }
+@keyframes mg-stride { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+/* the rocket's flame, always burning: the rocket is flying, even between two gates */
+.mg-flame { display: block; height: 20px; border-radius: 999px; background: linear-gradient(270deg, #ffd25e, #ff8fb1 55%, rgba(255, 143, 177, 0)); transform-origin: right center; animation: mg-flame .22s ease-in-out infinite alternate; }
+@keyframes mg-flame { from { transform: scaleX(.72); opacity: .8; } to { transform: scaleX(1); opacity: 1; } }

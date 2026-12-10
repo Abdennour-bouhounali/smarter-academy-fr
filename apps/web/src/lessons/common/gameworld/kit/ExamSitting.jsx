@@ -28,6 +28,7 @@ import IntegerSetInput from '../../../../features/practice/inputs/IntegerSetInpu
 import FactorizationInput from '../../../../features/practice/inputs/FactorizationInput';
 import TemplateInput from '../../../../features/practice/answerTemplates/TemplateInput';
 import { templateFor } from '../../../../features/practice/answerTemplates/templateFor';
+import { useMusic } from '../../../../sound/useSound';
 import Fit from './Fit';
 import Leaves from './ExamSittingLeaves';
 import { useLesson } from './LessonContext';
@@ -215,6 +216,7 @@ function Written({ q, value, written }) {
  */
 export default function ExamSitting(props) {
   const { sittings } = useLesson();
+  useMusic('sitting', { track: null }); // silence while the sheet is open: no music over a brevet blanc (SOUND.md)
   const [state, setState] = useState(() => (sittings.ready() ? 'ready' : 'loading'));
   useEffect(() => {
     if (state !== 'loading') return undefined;

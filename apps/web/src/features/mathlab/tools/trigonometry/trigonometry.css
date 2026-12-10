@@ -47,7 +47,7 @@
 /* ── Le repère ────────────────────────────────────────────────────────── */
 
 .sa-ml-trig__gridline {
-  stroke: #eef2f7;
+  stroke: var(--sa-ml-c-soft-3, #eef2f7);
   stroke-width: 1;
 }
 
@@ -57,17 +57,17 @@
 }
 
 .sa-ml-trig__axis {
-  stroke: #94a3b8;
+  stroke: var(--sa-ml-c-mute-2, #94a3b8);
   stroke-width: 1.5;
 }
 
-.sa-ml-trig__arrowhead { fill: #94a3b8; }
+.sa-ml-trig__arrowhead { fill: var(--sa-ml-c-mute-2, #94a3b8); }
 
 .sa-ml-trig__axisname {
-  font-family: 'Inter', serif;
+  font-family: var(--sa-ml-font, 'Inter', serif);
   font-style: italic;
   font-size: 15px;
-  fill: #334155;
+  fill: var(--sa-ml-c-ink-2, #334155);
 }
 
 /* Les graduations tombent SUR le cercle (±1 est exactement là où il passe) :
@@ -76,7 +76,7 @@
 .sa-ml-trig__tick {
   font-family: 'JetBrains Mono', 'Inter', monospace;
   font-size: 11px;
-  fill: #64748b;
+  fill: var(--sa-ml-c-mute, #64748b);
   paint-order: stroke;
   stroke: #ffffff;
   stroke-width: 3.5px;
@@ -85,7 +85,7 @@
 
 .sa-ml-trig__circle {
   fill: none;
-  stroke: #1e293b;
+  stroke: var(--sa-ml-c-ink, #1e293b);
   stroke-width: 2;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .sa-ml-trig__radius {
-  stroke: #0f172a;
+  stroke: var(--sa-ml-c-ink, #0f172a);
   stroke-width: 2.5;
   stroke-linecap: round;
 }
@@ -112,7 +112,7 @@
 /* Les angles remarquables : des repères discrets, cliquables (§6). */
 .sa-ml-trig__marker { cursor: pointer; }
 .sa-ml-trig__marker-hit { fill: transparent; }
-.sa-ml-trig__marker-dot { fill: #cbd5e1; }
+.sa-ml-trig__marker-dot { fill: var(--sa-ml-c-line-2, #cbd5e1); }
 .sa-ml-trig__marker:hover .sa-ml-trig__marker-dot { fill: #7c3aed; }
 
 /* ── Les lectures : sin en bleu, cos en ambre, tan en rose ────────────────
@@ -121,7 +121,7 @@
    nommée en toutes lettres dans le panneau. */
 
 .sa-ml-trig__sin {
-  stroke: #2563eb;
+  stroke: var(--sa-ml-c-blue-2, #2563eb);
   stroke-width: 4;
   stroke-linecap: round;
 }
@@ -136,7 +136,7 @@
 .sa-ml-trig__seg--off { opacity: 0.25; }
 
 .sa-ml-trig__proj {
-  stroke: #94a3b8;
+  stroke: var(--sa-ml-c-mute-2, #94a3b8);
   stroke-width: 1.5;
   stroke-dasharray: 4 4;
 }
@@ -158,7 +158,7 @@
   font-family: 'JetBrains Mono', 'Inter', monospace;
   font-size: 13px;
   font-weight: 600;
-  fill: #0f172a;
+  fill: var(--sa-ml-c-ink, #0f172a);
   paint-order: stroke;
   stroke: #ffffff;
   stroke-width: 4px;
@@ -191,7 +191,7 @@
 
 .sa-ml-trig__handle:focus-visible .sa-ml-trig__halo {
   opacity: 0.35;
-  stroke: #1d4ed8;
+  stroke: var(--sa-ml-c-blue-d, #1d4ed8);
   stroke-width: 3;
 }
 
@@ -221,7 +221,7 @@
 .sa-ml-trig__tangentray-dot { fill: #db2777; opacity: 0.6; }
 
 .sa-ml-trig__tangentlabel {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--sa-ml-font, 'Inter', sans-serif);
   font-size: 12px;
   font-weight: 600;
   fill: #be185d;
@@ -280,29 +280,29 @@
 /* ── Le graphe (§12) ──────────────────────────────────────────────────── */
 
 .sa-ml-trig__graphbg {
-  fill: #f8fafc;
-  stroke: #e2e8f0;
+  fill: var(--sa-ml-c-soft, #f8fafc);
+  stroke: var(--sa-ml-c-line, #e2e8f0);
   stroke-width: 1;
 }
 
-.sa-ml-trig__graphaxis { stroke: #94a3b8; stroke-width: 1.5; }
-.sa-ml-trig__graphtick { stroke: #e2e8f0; stroke-width: 1; }
+.sa-ml-trig__graphaxis { stroke: var(--sa-ml-c-mute-2, #94a3b8); stroke-width: 1.5; }
+.sa-ml-trig__graphtick { stroke: var(--sa-ml-c-line, #e2e8f0); stroke-width: 1; }
 
 .sa-ml-trig__graphticklabel,
 .sa-ml-trig__graphaxislabel {
   font-family: 'JetBrains Mono', 'Inter', monospace;
   font-size: 10px;
-  fill: #64748b;
+  fill: var(--sa-ml-c-mute, #64748b);
 }
 
 .sa-ml-trig__wave { fill: none; stroke-width: 2.5; stroke-linecap: round; }
-.sa-ml-trig__wave--sin { stroke: #2563eb; }
+.sa-ml-trig__wave--sin { stroke: var(--sa-ml-c-blue-2, #2563eb); }
 .sa-ml-trig__wave--cos { stroke: #d97706; }
 
 /* Le « fantôme » : la courbe entière, pâle, derrière celle qui se dessine —
    on voit où l'on va sans perdre l'effet de tracé progressif (§13). */
 .sa-ml-trig__wave--ghost {
-  stroke: #cbd5e1;
+  stroke: var(--sa-ml-c-line-2, #cbd5e1);
   stroke-width: 1.5;
   stroke-dasharray: 4 5;
 }
@@ -314,7 +314,7 @@
 }
 
 .sa-ml-trig__graphdot { stroke: #ffffff; stroke-width: 2; }
-.sa-ml-trig__graphdot--sin { fill: #2563eb; }
+.sa-ml-trig__graphdot--sin { fill: var(--sa-ml-c-blue-2, #2563eb); }
 .sa-ml-trig__graphdot--cos { fill: #d97706; }
 
 .sa-ml-trig__graphsurface {
@@ -326,9 +326,9 @@
 /* ── Le triangle libre (§9) ───────────────────────────────────────────── */
 
 .sa-ml-trig__side { stroke-width: 4; stroke-linecap: round; }
-.sa-ml-trig__side--opp { stroke: #2563eb; }
+.sa-ml-trig__side--opp { stroke: var(--sa-ml-c-blue-2, #2563eb); }
 .sa-ml-trig__side--adj { stroke: #d97706; }
-.sa-ml-trig__side--hyp { stroke: #0f172a; }
+.sa-ml-trig__side--hyp { stroke: var(--sa-ml-c-ink, #0f172a); }
 .sa-ml-trig__side--on { stroke-width: 8; }
 .sa-ml-trig__side--off { opacity: 0.2; }
 
@@ -346,7 +346,7 @@
   font-family: 'JetBrains Mono', 'Inter', monospace;
   font-size: 13px;
   font-weight: 600;
-  fill: #334155;
+  fill: var(--sa-ml-c-ink-2, #334155);
   paint-order: stroke;
   stroke: #ffffff;
   stroke-width: 4px;
@@ -364,7 +364,7 @@
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #b91c1c;
-  font-family: sans-serif;
+  font-family: var(--sa-ml-font, sans-serif);
   font-size: 0.9rem;
   text-align: center;
 }
@@ -382,17 +382,17 @@
   padding: 0.6rem 0.9rem;
   border-radius: 0.75rem;
   background: rgba(255, 255, 255, 0.94);
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   font-family: 'JetBrains Mono', 'Inter', monospace;
   font-size: 0.95rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-trig__formula-name { font-weight: 700; color: #6d28d9; }
-.sa-ml-trig__formula-eq { color: #64748b; }
+.sa-ml-trig__formula-eq { color: var(--sa-ml-c-mute, #64748b); }
 .sa-ml-trig__formula-value { font-weight: 700; }
 .sa-ml-trig__formula-value--undef {
-  font-family: sans-serif;
+  font-family: var(--sa-ml-font, sans-serif);
   font-size: 0.85rem;
   color: #be185d;
 }
@@ -417,7 +417,7 @@
   width: 100%;
   min-width: 2.5rem;
   height: 1.5px;
-  background: #334155;
+  background: var(--sa-ml-c-ink-2, #334155);
   margin: 0.12rem 0;
 }
 
@@ -432,7 +432,7 @@
   border-radius: 999px;
   background: rgba(124, 58, 237, 0.08);
   color: #6d28d9;
-  font-family: sans-serif;
+  font-family: var(--sa-ml-font, sans-serif);
   font-size: 0.8rem;
   font-weight: 600;
   pointer-events: none;
@@ -446,8 +446,8 @@
   padding: 0.55rem 0.85rem;
   border-radius: 0.7rem;
   background: rgba(15, 23, 42, 0.9);
-  color: #f8fafc;
-  font-family: sans-serif;
+  color: var(--sa-ml-c-soft, #f8fafc);
+  font-family: var(--sa-ml-font, sans-serif);
   font-size: 0.83rem;
   line-height: 1.5;
   text-align: center;
@@ -464,7 +464,7 @@
   background: #ffffff;
   border: 1px solid #ddd6fe;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
-  font-family: sans-serif;
+  font-family: var(--sa-ml-font, sans-serif);
 }
 
 .sa-ml-trig__guide-question {
@@ -478,7 +478,7 @@
   margin: 0 0 0.6rem;
   font-size: 0.84rem;
   line-height: 1.55;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-trig__guide-actions { display: flex; gap: 0.4rem; align-items: center; }
@@ -491,9 +491,9 @@
   min-height: 0;
   flex: 0 0 auto;
   max-height: 52%;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--sa-ml-c-line, #e2e8f0);
   background: #ffffff;
-  font-family: sans-serif;
+  font-family: var(--sa-ml-font, sans-serif);
 }
 
 @media (min-width: 768px) {
@@ -501,7 +501,7 @@
     flex: 0 0 21rem;
     max-height: none;
     border-top: none;
-    border-inline-start: 1px solid #e2e8f0;
+    border-inline-start: 1px solid var(--sa-ml-c-line, #e2e8f0);
   }
 }
 
@@ -518,14 +518,14 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.7rem 0.9rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--sa-ml-c-soft-2, #f1f5f9);
 }
 
 .sa-ml-trig__panel-title {
   margin: 0;
   font-size: 0.92rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 @media (min-width: 768px) { .sa-ml-trig__collapse { display: none; } }
@@ -562,7 +562,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 1.3rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-trig__theta-alt {
@@ -593,12 +593,12 @@
   font-size: 0.85rem;
 }
 
-.sa-ml-trig__row-label { color: #64748b; }
+.sa-ml-trig__row-label { color: var(--sa-ml-c-mute, #64748b); }
 
 .sa-ml-trig__row-value {
   font-family: 'JetBrains Mono', monospace;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 /* Les trois rapports, cliquables (§10). */
@@ -616,7 +616,7 @@
   gap: 0.15rem;
   padding: 0.55rem 0.3rem;
   border-radius: 0.65rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--sa-ml-c-line, #e2e8f0);
   background: #ffffff;
   cursor: pointer;
   /* §37 : 44 px de haut, la cible tactile recommandée. */
@@ -634,18 +634,18 @@
 .sa-ml-trig__ratio-name {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
 }
 
 .sa-ml-trig__ratio-value {
   font-family: 'JetBrains Mono', monospace;
   font-size: 1rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-trig__ratio--undefined .sa-ml-trig__ratio-value {
-  font-family: sans-serif;
+  font-family: var(--sa-ml-font, sans-serif);
   font-size: 0.72rem;
   color: #be185d;
 }
@@ -653,7 +653,7 @@
 .sa-ml-trig__ratio-approx {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
-  color: #94a3b8;
+  color: var(--sa-ml-c-mute-2, #94a3b8);
 }
 
 /* Le quadrant et ses signes (§5, §20). */
@@ -664,11 +664,11 @@
   gap: 0.5rem;
   padding: 0.5rem 0.7rem;
   border-radius: 0.65rem;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
   margin-bottom: 0.6rem;
 }
 
-.sa-ml-trig__quadname { font-size: 0.85rem; color: #0f172a; }
+.sa-ml-trig__quadname { font-size: 0.85rem; color: var(--sa-ml-c-ink, #0f172a); }
 
 .sa-ml-trig__signs { display: flex; gap: 0.35rem; margin-inline-start: auto; }
 
@@ -679,16 +679,16 @@
   padding: 0.15rem 0.4rem;
   border-radius: 0.4rem;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
 }
 
-.sa-ml-trig__signchip-name { color: #94a3b8; }
+.sa-ml-trig__signchip-name { color: var(--sa-ml-c-mute-2, #94a3b8); }
 .sa-ml-trig__signchip-value { font-weight: 700; }
 .sa-ml-trig__signchip-value--pos { color: #15803d; }
 .sa-ml-trig__signchip-value--neg { color: #b91c1c; }
-.sa-ml-trig__signchip-value--zero { color: #64748b; }
+.sa-ml-trig__signchip-value--zero { color: var(--sa-ml-c-mute, #64748b); }
 .sa-ml-trig__signchip-value--undef { color: #be185d; }
 
 /* Les tables (§18, §20, §21, §33). */
@@ -703,7 +703,7 @@
 .sa-ml-trig__caption {
   text-align: start;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   padding-bottom: 0.3rem;
 }
 
@@ -712,14 +712,14 @@
 .sa-ml-trig__minitable th,
 .sa-ml-trig__minitable td {
   padding: 0.35rem 0.4rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--sa-ml-c-soft-2, #f1f5f9);
   text-align: center;
 }
 
 .sa-ml-trig__signtable thead th,
 .sa-ml-trig__minitable thead th {
   font-family: 'JetBrains Mono', monospace;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   font-weight: 600;
 }
 
@@ -727,12 +727,12 @@
 .sa-ml-trig__minitable tbody th {
   text-align: start;
   font-weight: 600;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-trig__minitable td {
   font-family: 'JetBrains Mono', monospace;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 /* La ligne courante : un fond ET une bordure ET un mot pour le lecteur
@@ -751,7 +751,7 @@
 .sa-ml-trig__identity {
   padding: 0.65rem 0.75rem;
   border-radius: 0.7rem;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
   margin-bottom: 0.7rem;
 }
 
@@ -760,7 +760,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-trig__tanline {
@@ -778,11 +778,11 @@
   height: 1.4rem;
   border-radius: 0.4rem;
   overflow: hidden;
-  background: #e2e8f0;
+  background: var(--sa-ml-c-line, #e2e8f0);
   margin-bottom: 0.5rem;
 }
 
-.sa-ml-trig__bar-sin { background: #2563eb; transition: width 0.08s linear; }
+.sa-ml-trig__bar-sin { background: var(--sa-ml-c-blue-2, #2563eb); transition: width 0.08s linear; }
 .sa-ml-trig__bar-cos { background: #d97706; transition: width 0.08s linear; }
 
 .sa-ml-trig__identity-rows {
@@ -797,7 +797,7 @@
 .sa-ml-trig__identity-rows dt {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
 }
 
 .sa-ml-trig__identity-rows dd {
@@ -805,7 +805,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-trig__identity-sum dd { color: #15803d; }
@@ -813,7 +813,7 @@
 /* ── Les contrôles ────────────────────────────────────────────────────── */
 
 .sa-ml-trig__section {
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--sa-ml-c-soft-2, #f1f5f9);
 }
 
 .sa-ml-trig__section-head { margin: 0; }
@@ -828,15 +828,15 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-family: sans-serif;
+  font-family: var(--sa-ml-font, sans-serif);
   font-size: 0.86rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   text-align: start;
   min-height: 44px;
 }
 
-.sa-ml-trig__section-sign { color: #94a3b8; display: inline-flex; }
+.sa-ml-trig__section-sign { color: var(--sa-ml-c-mute-2, #94a3b8); display: inline-flex; }
 
 .sa-ml-trig__section-body { padding: 0 0.2rem 0.85rem; }
 
@@ -848,7 +848,7 @@
 .sa-ml-trig__field-label {
   display: block;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   margin-bottom: 0.25rem;
 }
 
@@ -857,15 +857,15 @@
   width: 100%;
   padding: 0.5rem 0.6rem;
   border-radius: 0.55rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--sa-ml-c-line, #e2e8f0);
   background: #ffffff;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.9rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   min-height: 44px;
 }
 
-.sa-ml-trig__select { font-family: sans-serif; }
+.sa-ml-trig__select { font-family: var(--sa-ml-font, sans-serif); }
 
 .sa-ml-trig__input:focus-visible,
 .sa-ml-trig__select:focus-visible {
@@ -887,7 +887,7 @@
   gap: 0.25rem;
   padding: 0.2rem;
   border-radius: 0.6rem;
-  background: #f1f5f9;
+  background: var(--sa-ml-c-soft-2, #f1f5f9);
   margin-bottom: 0.6rem;
 }
 
@@ -898,9 +898,9 @@
   border-radius: 0.45rem;
   background: transparent;
   cursor: pointer;
-  font-family: sans-serif;
+  font-family: var(--sa-ml-font, sans-serif);
   font-size: 0.82rem;
-  color: #475569;
+  color: var(--sa-ml-c-ink-3, #475569);
   min-height: 40px;
 }
 
@@ -921,12 +921,12 @@
 .sa-ml-trig__chip {
   padding: 0.4rem 0.6rem;
   border-radius: 0.5rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--sa-ml-c-line, #e2e8f0);
   background: #ffffff;
   cursor: pointer;
   font-family: 'JetBrains Mono', sans-serif;
   font-size: 0.8rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   /* §35 : les cibles tactiles ne descendent pas sous 36 px, et les boutons
      principaux sont à 44 px. */
   min-height: 36px;
@@ -949,12 +949,12 @@
   min-height: 40px;
   padding: 0.35rem 0.3rem;
   border-radius: 0.45rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--sa-ml-c-line, #e2e8f0);
   background: #ffffff;
   cursor: pointer;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.78rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-trig__nudge:hover { border-color: #c4b5fd; background: #faf5ff; }
@@ -976,12 +976,12 @@
   gap: 0.35rem;
   padding: 0.5rem 0.7rem;
   border-radius: 0.55rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--sa-ml-c-line, #e2e8f0);
   background: #ffffff;
   cursor: pointer;
-  font-family: sans-serif;
+  font-family: var(--sa-ml-font, sans-serif);
   font-size: 0.82rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   min-height: 44px;
 }
 
@@ -1010,7 +1010,7 @@
 .sa-ml-trig__layergroup legend {
   font-size: 0.76rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   padding: 0 0 0.25rem;
 }
 
@@ -1020,7 +1020,7 @@
   gap: 0.45rem;
   padding: 0.3rem 0;
   font-size: 0.82rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   cursor: pointer;
   min-height: 34px;
 }
@@ -1032,7 +1032,7 @@
   margin: 0 0 0.5rem;
   font-size: 0.78rem;
   line-height: 1.55;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
 }
 
 .sa-ml-trig__note--warn {
@@ -1052,7 +1052,7 @@
   margin-top: 0.35rem;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.82rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   text-align: left;
 }
 
@@ -1103,7 +1103,7 @@
   margin: 0 0 0.6rem;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   font-weight: 600;
 }
 
@@ -1114,7 +1114,7 @@
 .sa-ml-trig__signpick-name {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.82rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   min-width: 2.2rem;
 }
 
@@ -1134,7 +1134,7 @@
 
 .sa-ml-trig__verdict--ok { background: #f0fdf4; color: #15803d; font-weight: 600; }
 .sa-ml-trig__verdict--no { background: #fef2f2; color: #b91c1c; }
-.sa-ml-trig__verdict--unreadable { background: #f8fafc; color: #64748b; }
+.sa-ml-trig__verdict--unreadable { background: var(--sa-ml-c-soft, #f8fafc); color: var(--sa-ml-c-mute, #64748b); }
 
 .sa-ml-trig__explain {
   padding: 0.6rem 0.7rem;
@@ -1157,7 +1157,7 @@
   margin: 0 0 0.3rem;
   font-size: 0.82rem;
   line-height: 1.6;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-trig__practice-actions { display: flex; flex-wrap: wrap; gap: 0.3rem; }
@@ -1222,3 +1222,59 @@
 .sa-ml-trig__labpanel .sa-ml-trig__tanpanel,
 .sa-ml-trig__labpanel .sa-ml-trig__identity { margin: 0; padding: 0; background: transparent; }
 .sa-ml-trig__labpanel .sa-ml-trig__signtable { margin: 0; }
+
+/* ── Le look jeu (l'élève, grande fenêtre ; gameLook.css pose les jetons et les gabarits) ──
+   Le triangle, le cercle et le panneau restent où ils sont ; les touches violettes de la
+   page claire deviennent le bleu du hub, les champs et les cartes prennent son bord épais.
+   Jamais de panneau sombre : la bulle de la figure est pâle. Le violet reste la couleur de
+   l'angle sur la figure. */
+[data-ml-look='game'] .sa-ml-trig__panel { border-inline-start: 3px solid #c9d6ff; }
+[data-ml-look='game'] .sa-ml-trig__panel-head { border-bottom: 2.5px solid #dfe6ff; }
+[data-ml-look='game'] .sa-ml-trig__section { border-top: 2.5px solid #dfe6ff; }
+[data-ml-look='game'] .sa-ml-trig__formula { border: 2.5px solid var(--ml-line); border-radius: 14px; background: #fff; }
+[data-ml-look='game'] .sa-ml-trig__micro {
+  border: 2.5px solid var(--ml-line);
+  background: #fff;
+  box-shadow: var(--ml-key-sh);
+  color: var(--ml-ink);
+  font-weight: 700;
+}
+[data-ml-look='game'] .sa-ml-trig__guide { border: 3px solid var(--ml-line); border-radius: 14px; box-shadow: 0 5px 0 var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-trig__ratio { border: var(--ml-card-b); border-radius: var(--ml-key-r); }
+[data-ml-look='game'] .sa-ml-trig__signchip { border: 2px solid #c9d6ff; border-radius: 8px; }
+[data-ml-look='game'] .sa-ml-trig__input,
+[data-ml-look='game'] .sa-ml-trig__select {
+  border: var(--ml-field-b);
+  border-radius: var(--ml-key-r);
+  font-weight: 700;
+}
+[data-ml-look='game'] .sa-ml-trig__input:focus-visible,
+[data-ml-look='game'] .sa-ml-trig__select:focus-visible { border-color: var(--ml-line); outline: 3px solid #c9d6ff; outline-offset: 0; }
+[data-ml-look='game'] .sa-ml-trig__chip,
+[data-ml-look='game'] .sa-ml-trig__nudge,
+[data-ml-look='game'] .sa-ml-trig__btn {
+  border: var(--ml-key-b);
+  border-radius: var(--ml-key-r);
+  background: #fff;
+  color: var(--ml-ink);
+  font-weight: 800;
+}
+[data-ml-look='game'] .sa-ml-trig__nudge { border-width: 2px; border-radius: 10px; }
+[data-ml-look='game'] .sa-ml-trig__chip:hover:not(:disabled),
+[data-ml-look='game'] .sa-ml-trig__nudge:hover:not(:disabled),
+[data-ml-look='game'] .sa-ml-trig__btn:hover:not(:disabled) { background: #dfe6ff; }
+[data-ml-look='game'] .sa-ml-trig__chip--active,
+[data-ml-look='game'] .sa-ml-trig__btn--primary,
+[data-ml-look='game'] .sa-ml-trig__btn--primary:hover:not(:disabled) {
+  border-color: var(--ml-line-d);
+  background: var(--ml-line);
+  box-shadow: var(--ml-key-sh);
+  color: #fff;
+}
+[data-ml-look='game'] .sa-ml-trig__btn--primary:hover:not(:disabled) { background: var(--ml-line-d); }
+[data-ml-look='game'] .sa-ml-trig__practice { border: var(--ml-card-b); border-radius: 14px; background: var(--ml-pale-2); }
+[data-ml-look='game'] .sa-ml-trig__explain { border: 2px solid #c9d6ff; border-radius: 10px; }
+[data-ml-look='game'] .sa-ml-trig__equivalent { border: 2px solid var(--ml-sun-d); border-radius: 10px; background: #fff6dc; color: #6b4a00; }
+[data-ml-look='game'] .sa-ml-trig__impossible { border: 2.5px solid #f4b6d0; background: #fde4ee; color: #b03a6c; }
+[data-ml-look='game'] .sa-ml-trig__seg { font-weight: 700; }
+[data-ml-look='game'] .sa-ml-trig__seg--active { box-shadow: 0 0 0 2.5px var(--ml-line); color: var(--ml-line-d); font-weight: 800; }

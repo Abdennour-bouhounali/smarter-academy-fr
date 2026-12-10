@@ -5,9 +5,9 @@ import { serverElapsed } from '../../dailyChallenge/challengeModel';
 import { remainingMs, timerTone } from '../madarModel';
 
 const TONES = {
-  calm: { ring: '#34d399', text: 'text-emerald-700' },
-  warn: { ring: '#f59e0b', text: 'text-amber-700' },
-  danger: { ring: '#ef4444', text: 'text-rose-700' },
+  calm: { ring: '#2fbf71', text: 'text-[#16203d]' },
+  warn: { ring: '#f2b84b', text: 'text-[#16203d]' },
+  danger: { ring: '#e86fa3', text: 'text-[#b02e6c]' },
 };
 
 /**
@@ -57,11 +57,11 @@ export default function RefuelTimer({ servedAt, serverNow, receivedAt, timeLimit
     <div className={`relative grid h-14 w-14 shrink-0 place-items-center ${!reduce && seconds <= 10 && seconds > 0 && !frozen ? 'animate-pulse' : ''}`}
       role="timer" aria-label={t('refuel.timerLabel', { seconds })} data-refuel-timer={seconds}>
       <svg viewBox="0 0 56 56" className="absolute inset-0 -rotate-90" aria-hidden="true">
-        <circle cx="28" cy="28" r={r} fill="none" stroke="#e2e8f0" strokeWidth="5" />
+        <circle cx="28" cy="28" r={r} fill="none" stroke="#dfe6ff" strokeWidth="5" />
         <circle cx="28" cy="28" r={r} fill="none" stroke={tone.ring} strokeWidth="5" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - ratio)} style={{ transition: reduce ? 'none' : 'stroke-dashoffset 250ms linear' }} />
       </svg>
-      <span className={`font-space text-sm font-black tabular-nums ${tone.text}`} dir="ltr">{label}</span>
+      <span className={`text-sm font-black tabular-nums ${tone.text}`} dir="ltr">{label}</span>
     </div>
   );
 }

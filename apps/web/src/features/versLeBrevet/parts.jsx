@@ -1,4 +1,5 @@
-import { useCallback, useRef } from 'react';
+import { useCallback } from 'react';
+import { fx } from '../../sound/service';
 import MathText from '../../lessons/common/components/MathText';
 
 /**
@@ -85,47 +86,14 @@ export function Confetti({ run }) {
   );
 }
 
-const NOTES = {
-  tap: [[330, 0]],
-  good: [
-    [523, 0],
-    [659, 0.09],
-  ],
-  bad: [
-    [220, 0],
-    [170, 0.12],
-  ],
-  win: [
-    [523, 0],
-    [659, 0.1],
-    [784, 0.2],
-    [1046, 0.32],
-  ],
-};
+/** The four gestures of the look, each a recording of the shared set (`public/sounds/fx`, SOURCES.md). */
+const RECORDED = { tap: 'press', good: 'right', bad: 'wrong', win: 'level' };
 
-/** Short notes on the student's own gesture, only while the sound is on. */
+/** A short sound on the student's own gesture, only while the account's « Effets » switch is on (`on`). */
 export function useSound(on) {
-  const ctx = useRef(null);
   return useCallback(
     (kind) => {
-      if (!on || typeof window === 'undefined') return;
-      const Audio = window.AudioContext || window.webkitAudioContext;
-      if (!Audio) return;
-      ctx.current = ctx.current || new Audio();
-      const audio = ctx.current;
-      if (audio.state === 'suspended') audio.resume(); // a browser keeps it asleep until a touch
-      for (const [freq, at] of NOTES[kind] ?? []) {
-        const osc = audio.createOscillator();
-        const gain = audio.createGain();
-        const t = audio.currentTime + at;
-        osc.type = 'triangle';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.3, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-        osc.connect(gain).connect(audio.destination);
-        osc.start(t);
-        osc.stop(t + 0.2);
-      }
+      if (on && RECORDED[kind]) fx(RECORDED[kind]);
     },
     [on],
   );

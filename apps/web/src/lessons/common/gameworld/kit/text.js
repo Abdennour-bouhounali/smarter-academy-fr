@@ -7,7 +7,6 @@
  *   KT      the chrome of the shell every world shares: the title screen, the HUD, the practice hub, a run, a tablet, the end
  *   EXAM    the exam sitting « brevet blanc » (ExamSitting.jsx)
  *   LEAF    the pager of an answer sheet in leaves (ExamSittingLeaves.jsx)
- *   TRAINER « Entraîne-toi » on a card (Trainer.jsx)
  *   FORGE   the rule forge « Forge ta règle » (RuleForge.jsx)
  *   PT      the paper mode (Paper.jsx, which re-exports it)
  */
@@ -32,7 +31,6 @@ export const TX = {
   hub: {
     title: 'L’espace d’entraînement',
     open: 'Espace d’entraînement',
-    toKnow: 'Fiche de connaissances',
   },
   close: 'Fermer',
   tip: 'Astuce',
@@ -76,7 +74,6 @@ export const TX = {
       keys: 'Les clés',
       game: 'Étoiles de jeu',
       exam: 'Paliers du brevet',
-      know: 'Cartes lues',
     },
     readiness: 'Prêt pour le brevet',
     readinessTip:
@@ -121,14 +118,8 @@ export const TX = {
     mine: 'Ta réponse',
     backNow: 'Retour à ma question →',
   },
+  // the kinds of a knowledge sheet (the DATA stays; its page « Fiche de connaissances » was deleted on 2026-12-09)
   know: {
-    title: 'Fiche de connaissances',
-    open: 'Fiche de connaissances',
-    sub: 'Toutes les règles de la leçon, ses exemples et ses pièges. Ouvre chaque carte et scelle chaque règle d’or.',
-    cards: 'Cartes lues',
-    seals: 'Règles scellées',
-    locked: 'Cette carte s’ouvre quand tu gagnes sa clé dans l’aventure.',
-    lockedTitle: 'Carte verrouillée',
     kinds: {
       concept: ['💡', 'Notion', 'core'],
       definition: ['📘', 'Définition', 'core'],
@@ -145,30 +136,6 @@ export const TX = {
       tip: ['✨', 'Astuce', 'guide'],
     },
     legend: { core: 'Ce que tu dois savoir', guide: 'Ce qui t’aide', mistake: 'Ce dont tu dois te méfier' },
-    discover: 'Mode découverte',
-    full: 'La carte des connaissances',
-    found: 'Cartes découvertes',
-    again: 'Recommencer la découverte',
-    allFound: 'Tu as découvert toute la carte !',
-    journey: 'Le voyage de découverte',
-    journeySub: 'Une carte à la fois : lis-la tranquillement, puis retourne la suivante.',
-    trail: 'Ce que tu as découvert',
-    hidden: 'Cartes cachées',
-    nextTitle: 'Retourne une carte pour découvrir la suite',
-    mystery: 'Nouvelle carte',
-    branchEnd: 'Tu es au bout de ce chemin',
-    frontier: 'Il reste ici des cartes cachées :',
-    seeMap: 'Voir la carte des connaissances',
-    tabs: { card: 'La carte', memo: 'Fiche mémo', quiz: 'Teste ta mémoire', train: 'Entraîne-toi' },
-    memo: { rule: 'La règle', hook: 'Pour t’en souvenir', example: 'Exemple', trap: 'Le piège', exam: 'Au brevet' },
-    parts: { wrong: 'L’erreur', why: 'Pourquoi ça ne tient pas', right: 'Ce qui tient', example: 'Exemple' },
-    reveal: 'Pourquoi ça ne tient pas ? Découvre-le',
-    check: 'Vérifier',
-    quizOk: 'Cette règle est scellée d’or !',
-    quizRetry: 'Pas encore : relis la fiche mémo, puis réessaie.',
-    sealed: 'Scellée d’or',
-    practise: 'Entraîne-toi sur cette carte',
-    close: 'Fermer',
   },
 };
 
@@ -337,33 +304,6 @@ export const LEAF = {
   next: 'Suivante',
   page: 'Page',
   more: 'La suite des réponses est à la page suivante',
-};
-
-/** « Entraîne-toi » — the trainer on a card of the « fiche de connaissances » (Trainer.jsx). */
-export const TRAINER = {
-  game: 'Format jeu',
-  exam: 'Format brevet',
-  question: (i) => `Question ${i}`,
-  check: 'Vérifier',
-  next: 'Suivant',
-  finish: 'Terminer l’entraînement',
-  again: 'Recommencer l’entraînement',
-  review: 'Revoir',
-  mine: 'Ta réponse',
-  backNow: 'Retour à ma question',
-  seeOld: 'Touche une question d’avant pour revoir ta réponse',
-  hint: 'Pas encore',
-  fix: 'Correction',
-  right: 'Bravo !',
-  // the two answers of the brevet's own question « Vrai ou faux ? » — words of the statement, never a verdict on him
-  true: 'Vrai',
-  false: 'Faux',
-  tfAsk: 'Vrai ou faux ? Justifie.',
-  why: 'Justification :',
-  pick: '— choisis —',
-  done: ['Continue à t’entraîner !', 'Bon début !', 'Bravo !', 'Entraînement parfait !'],
-  first: 'réussies du premier coup',
-  best: 'Meilleur résultat',
 };
 
 /** « Forge ta règle » — the words of the forge itself, the same in every lesson. What speaks of a case is the forge's `text`. */

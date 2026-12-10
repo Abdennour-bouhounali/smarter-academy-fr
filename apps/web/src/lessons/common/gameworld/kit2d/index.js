@@ -19,6 +19,7 @@
  *   voice.js     createVoice({ lines, clipUrl, timingsUrl, audio, root, later, prefix, able, held, onPaint }) →
  *                voice (play / then / pause / again / stop, `heard`), afterVoice(fn, min) — a step waits for the END
  *                of the sentence —, the cut guard (`cuts`), the words lit as said (`follow`, `timeline` PURE), touch()
+ *   feedback.js  KIT_SAY, feedbackLines(X, spoken) — every fixed feedback sentence voiced (owner, 2026-12-09) — PURE
  *   frame.js     headerHtml (brand, title, centre slot, ⚡ slot, 📘 Fiche, 🧪 Labo, ⛶ 🔊 🎵 🗣 ✕), sayHtml +
  *                createZeroCard (say, ⏸ ▶ 🔁, docks in the place's slot: never covers a control), createModal (the
  *                world held while a window is open), pauseCard (« Reprendre », « Tests sans obstacles », « Quitter la

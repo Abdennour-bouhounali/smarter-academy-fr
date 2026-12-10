@@ -7,7 +7,7 @@ here the same day from `smarter-academy-dz` (its `docs/architecture/REVISION_PAG
 ## 1. Where it is
 | Who | Door | Address |
 |---|---|---|
-| Student | « Page de révision » on HIS HOME of the lesson (`features/lessonHome`; LESSON_V2.md §2bis) — no longer on the world's title screen nor on the unit page's rows (owner, 2026-11-26) | `/espace/revision/:lessonId` |
+| Student | the door « Révision » on HIS HOME of the lesson (`features/lessonHome`; LESSON_V2.md §2bis) — no longer on the world's title screen nor on the unit page's rows (owner, 2026-11-26) | `/espace/revision/:lessonId` |
 | Teacher | the tab « Page de révision » of the lesson's tools, and the row of the unit page | `/enseignant/revision/:lessonId` |
 
 A door shows only where the lesson's pack has the page. Both routes are behind `RequireLargeScreen`; the student's page
@@ -59,25 +59,88 @@ the game world.
 Nothing on the server. Ticked steps stay in the browser (`sa:revision:<lesson>:steps`).
 
 ## 4. Look and print
-**The student's page is the 2D game look** (owner, 2026-11-26; `RevisionArcade.jsx`, `revisionArcade.css`, on the shared
-frame `features/versLeBrevet/Shell.jsx`): the SAME content and the same blocks (`RevisionBlock`, `RevisionQuiz`), a dark
-and a light look, a button back to the lesson's home, and two presentations behind one switch — « Par écrans » (one fixed
-screen at a time: a step flows into two columns and the browser cuts it into screens, so nothing scrolls and no block is
-split by hand; a formula too wide for its column is set smaller) and « En une page » (the seven steps on one page that
-scrolls). The plain sheet below stays the TEACHER's page and what PRINTS (it is kept in the student's page, hidden on
-screen). `/__qa/revision/:lessonId` shows the student's page with no account (dev builds only).
+**The student's page is THE DECK** (owner, 2026-12-09: « Révision » has ONE mode, slides — « En une page » and its
+switch are deleted, and so is the dark paged page `RevisionArcade`; his choice of 2026-12-10: the mix of « La tournée »
+and « Les cartes »). `RevisionDeck.jsx` + `revisionDeck.css`, a hub screen (STUDENT_HUB.md §2) beside the nav bar that
+takes the whole screen only on its full-screen key; nothing scrolls; every symbol is KaTeX; a formula is one line (one
+too wide is set smaller, `data-fit`).
+
+- **A road of stops** under the table, one idea of the lesson per stop; Zéro rides from card to card, each card is a
+  dot on the road (green: « Je sais », pink: « À revoir »), the flag at the end.
+- **One card on the table, which turns.** The rhythm of a stop is fixed: `rule` (a question to remember → the rule and
+  its formula), `brevet` (a situation and 1) 2) 3) → the copy: justify, calculate, conclude with the unit), `trap` (a
+  tempting sentence → why it is wrong), then « à toi »: `type` (a number he TYPES) or `pick` (choices dealt anew at each
+  display). A card he turns he then SORTS into a tray, « À revoir » or « Je sais »; a card he answers turns only when
+  he is right — a wrong answer gets ITS reason (`wrong`) or the card's `miss`, never the right answer.
+- **The end of the round** counts each stop and offers the pile « À revoir » again, alone.
+- Keys: Espace / Entrée turn, → « Je sais », ← « À revoir », ↑ ↓ the card before / after, 1–9 a choice.
+- **Where its cards come from** (`deck.js`, pure, tested by `deck.test.js`): a lesson writes ITS OWN deck in `deck.js`
+  beside its pack (`export const DECK = { stops: [{ id, name, title, cards }] }`, found by its folder — no list names a
+  lesson; own contexts and numbers; a `fig` is an SVG string drawn on the card's back, orthonormal when it is a graph;
+  its numbers re-computed by a `deck.test.js` of its folder). A lesson without one gets a deck READ from its revision
+  page (`deckFromRevision`: one stop per rule of « La leçon », its example, a trap, the quiz dealt in turn). Own decks
+  today: `fonction-lineaire` (2026-12-10). `Planned`: the nine other lessons of the owner's list.
+- The trays stay in HIS browser (`sa:revision:<lesson>:deck`); nothing is sent. Walk: `apps/web/e2e/lesson-doors.mjs`.
+
+The plain sheet below stays the TEACHER's page and what PRINTS (it is kept in the student's page, hidden on screen; the
+deck's printer key prints it). `/__qa/revision/:lessonId` shows the student's deck with no account (dev builds only).
 
 Plain, one column up to 1720 px, the platform's blue; one line per math statement. « Imprimer » prints a compact memo
 sheet: two columns, small text, NO exercise and no quiz, only the first two worked examples.
 
-## 5. « Résumé de l'unité »
-`/espace/revision/unite/:unitId` and `/enseignant/revision/unite/:unitId`. Door: the unit page. One table per lesson,
-READ from the knowledge sheets (`unitSummary.js`). **A unit has it only once EVERY lesson of it, the synthesis apart, is
-complete (game world + sheets)**; it then appears by itself. Today (2026-12-01): two 3e units have it — « Multiples et diviseurs » and « Développer et factoriser » (its four lessons on the flat world `slab-yard` got their sheets that day, `world/knowledge.js`).
+## 5. « Résumé de l'unité » — the student's street (owner, 2026-12-10)
+`/espace/revision/unite/:unitId` (student) and `/enseignant/revision/unite/:unitId` (teacher). Content READ from the
+lessons' knowledge sheets (`unitSummary.js`): nothing is written for the summary, no mathematics is added.
+
+**When a unit has one (owner, 2026-12-10: « show what exists »).** As soon as ONE of its lessons is complete — a game
+world and knowledge sheets (`summaryLessons`, `hasSheets`); the synthesis (« Vers le brevet ») and the old « leçons
+complètes » are never among them. On 2026-12-10 the ten 3e units with built lessons have it.
+
+**The teacher** keeps ONE page of tables (`UnitSummaryPage.jsx › Sheet`): one table per lesson, every lesson with sheets.
+
+**The student** walks « La rue du chapitre » (`ChapterStreet.jsx` + `chapterStreet.css`; its pure part `street.js`,
+tested by `street.test.js`) — his choice C of the three propositions (`docs/reports/mockups/resume-du-chapitre-propositions.html`):
+- a hub screen (HubStage, the hub's pale sky and colours) beside the nav bar; the whole screen only on its key; nothing
+  scrolls at 1366×768;
+- ONE SHOP PER LESSON of the chapter, the synthesis apart, in the chapter's order (one to six fit; five and more are
+  « narrow »). Its sign: the lesson's TITLE big (« the title of the lesson is more important » than the story's name),
+  measured to fit its sign, the story's name small under it (`useStoryNames`). Its windows: the lesson's ideas (the
+  knowledge items that have a `memo.rule`, four at most), one a row, the idea's title and its `memo.chip` on ONE line
+  (set smaller; under 11 px the window shows its title only). Its door opens the lesson; its plates say his « Espace
+  brevet » level (`hub/examFacts.js`) and where he is in its game (`useLessonState`);
+- a lesson not written yet, or one he may not open (hidden by his teacher, closed), is a shop with its SHUTTER DOWN:
+  its title and « Bientôt » or « Masquée par ton professeur », no idea; an old « leçon complète » is a shop with a board
+  and its door, no window;
+- each window is bordered by what HIS deck's trays say (`sa:revision:<lesson>:deck`, §4): ✓ « Je sais » when every card
+  of the idea's stop is known, ↺ « À revoir » when one waits there (`ideaStates`: the stop that names the idea, else the
+  stop of the same rank when the deck has one stop per idea). The head's chip « Aujourd'hui : n idées à revoir › »
+  opens the deck of the first one on its stop (`/espace/revision/:lesson?arret=<n>`, read by `RevisionPage`);
+- a window opens IN PLACE: the rule across the panel on one line, the example, the trap, the way to remember, and —
+  when the brevet sentence (`memo.exam`) is made of three steps or more that he does (« je … », « j’… »; never cut inside
+  « … » or $…$, `methodSteps`) — « La méthode, en désordre : remets-la », dealt anew at each opening; a step clicked too
+  early gets « Pas encore : avant cette étape, il en manque une. » and places nothing; otherwise the sentence is shown
+  whole (« Comme au brevet »). Its doors: « Ses cartes » (the deck on that idea's stop), « Mon labo », « Espace brevet »
+  (when the lesson has one), « Le jeu »;
+- « Trouve les intrus »: in every shop of two ideas or more, one window shows an idea of ANOTHER shop, the shops taken
+  in a ring (each one's intruder is the idea the next one loses: no idea shows twice), never a formula the host already
+  shows (`dealIntruders`); a wrong click gets the reason of the idea he clicked (its `memo.hook`: « Elle est bien
+  d'ici »), never the intruder; replayed, it deals anew;
+- Zéro walks along the pavement to the shop he looks at (`zStand('hb-walk')`), cheers when the game is won; the deck's
+  sounds (`createDeckSound`) on the account's effects switch;
+- its print key prints the TABLES (the teacher's `Sheet`, kept in the page as `rv--paper`, hidden on screen).
+
+**Its doors** (owner, 2026-12-10): the chapter's screen (`HubChapter › [data-unit-summary-link]`, and the plain unit
+page), the end of the chapter's « Vers le brevet » (`versLeBrevet › After.jsx › Quiz` and the page mode's end,
+`[data-vb-summary]`), and « Je m'entraîne » (a sign under the small stands, `HubTrain › [data-hub-stand="summary"]`, to the
+chapter of the lesson he visited last, else the first of the year with a summary — `chapterToRevise`).
+
+Walk: `apps/web/e2e/chapter-summary.mjs` (its doors, an idea, the method, the game, the full screen, the paper; `--unit=…
+--chapter=… --short` for another chapter). Limits on 2026-12-10: a method game exists for 0 to 8 ideas a chapter (none in
+« Trigonométrie »: their brevet sentences list things, not steps) — a lesson that wants more writes its sentence as steps.
 
 ## 6. The unit page (2026-11-26)
 French units show `pages/UnitPage.jsx` (no unit uses `UnitMissionView`). Its plain version, the same as the Algerian
 one: « Ta leçon maintenant » on top for the student (`[data-unit-now]`: the main button, « Page de révision » when the
 lesson has one, « Dans cette leçon » which opens that lesson's row), then the lessons as ONE list (« Tu es ici », a
-« Page de révision » per lesson that has one), and « Résumé du chapitre » beside the progress once the chapter is
-complete.
+« Page de révision » per lesson that has one), and « Résumé du chapitre » beside the progress as soon as one lesson of
+the chapter has its sheets (§5, since 2026-12-10).

@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'r
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  Search, X, SlidersHorizontal, Plus, Star, Trash2, Loader2, LayoutGrid, List, CheckCheck,
+  Search, X, SlidersHorizontal, Plus, Star, Trash2, Loader2, LayoutGrid, List, CheckCheck, ChevronLeft, ChevronRight,
 } from 'lucide-react';
 import { AuthContext } from '../../../context/AuthContext';
 import {
@@ -18,11 +18,20 @@ import { refusalFromError } from '../../access/featureAccess';
 import { refreshFeatureAccess, reportRefusal } from '../../../hooks/useFeatureAccess';
 import WorkFilterPanel from './WorkFilterPanel';
 import RenameDialog from './RenameDialog';
+import { useLabLook } from '../labLook';
+import ZeroSays from '../shared/ZeroSays';
 import {
   DEFAULT_WORK_FILTERS, WORK_SORTS, selectWorks, activeWorkFilterCount, duplicateTitle,
 } from './workFilters';
 
 const VIEW_STORAGE_KEY = 'sa.mathlab.work.view';
+
+/**
+ * Dans le look jeu rien ne défile : la liste TOURNE SES PAGES. Une page tient dans la carte à
+ * 1366 × 768 — deux rangées de quatre cartes, ou six lignes (gameLook.css §5 règle les hauteurs
+ * sur ces deux nombres : les changer ici, c'est les changer là-bas).
+ */
+const GAME_PAGE_SIZE = Object.freeze({ grid: 8, list: 6 });
 
 /**
  * « Mes travaux » — l'ATELIER personnel de l'élève.
@@ -43,6 +52,14 @@ const VIEW_STORAGE_KEY = 'sa.mathlab.work.view';
  * Renommer, l'étoile, la copie, la suppression — seule et groupée. Chacun
  * met la liste à jour LOCALEMENT après coup : rien ne saute sous les doigts,
  * et on ne recharge pas cinquante travaux pour en avoir renommé un.
+ *
+ * ── Le look jeu (labLook.js) ─────────────────────────────────────────────
+ * Dans l'espace de l'élève, sur une grande fenêtre, la même page prend le look
+ * du hub : la liste tourne ses pages au lieu de défiler, les filtres s'ouvrent
+ * dans une fenêtre (la colonne de filtres n'est pas montée — ses crochets
+ * `data-ml-work-tool`… vivent alors dans la fenêtre, une seule fois), et Zéro dit
+ * les phrases d'attente, d'erreur et de liste vide. Les gestes, les crochets et
+ * les appels au serveur sont les mêmes.
  */
 /**
  * `initialLab` : l’atelier dont l'accueil montre l'atelier (`moyen`,
@@ -69,7 +86,9 @@ export default function MyWorkSpace({ labRoot, initialLab = 'all' }) {
   // on l'explique avec ses nombres, pas avec « Impossible de dupliquer ».
   const [refusal, setRefusal] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [page, setPage] = useState(0);
   const searchRef = useRef(null);
+  const game = useLabLook() === 'game';
 
   const load = useCallback(async () => {
     setState((s) => ({ ...s, status: 'loading' }));
@@ -122,6 +141,18 @@ export default function MyWorkSpace({ labRoot, initialLab = 'all' }) {
   // La sélection ne survit pas à un autre jeu de résultats : cocher trois
   // cartes puis filtrer ne doit jamais supprimer ce qu'on ne voit plus.
   useEffect(() => { setSelected(new Set()); }, [q, filters, sort]);
+
+  // Un autre jeu de résultats, ou une autre vue, repart de la première page.
+  useEffect(() => { setPage(0); }, [q, filters, sort, view]);
+
+  const pageSize = game ? GAME_PAGE_SIZE[view] : Infinity;
+  const pageCount = game ? Math.max(1, Math.ceil(visible.length / pageSize)) : 1;
+  // Supprimer le dernier travail de la dernière page ramène à celle d'avant.
+  const currentPage = Math.min(page, pageCount - 1);
+  const shown = useMemo(
+    () => (game ? visible.slice(currentPage * pageSize, (currentPage + 1) * pageSize) : visible),
+    [game, visible, currentPage, pageSize],
+  );
 
   const visibleIds = useMemo(() => visible.map((work) => work.id), [visible]);
   const allSelected = visibleIds.length > 0 && visibleIds.every((id) => selected.has(id));
@@ -255,6 +286,8 @@ export default function MyWorkSpace({ labRoot, initialLab = 'all' }) {
   // ── États de chargement ────────────────────────────────────────────────
 
   if (state.status === 'loading') {
+    if (game) return <ZeroSays className="sa-mlw-zero" aria-busy="true" data-ml-docs-loading>{t('myWorkLoading')}</ZeroSays>;
+
     return (
       <p className="flex items-center gap-2 font-inter text-sm text-slate-500" aria-busy="true" data-ml-docs-loading>
         <Loader2 size={16} className="animate-spin" aria-hidden="true" /> {t('myWorkLoading')}
@@ -263,6 +296,15 @@ export default function MyWorkSpace({ labRoot, initialLab = 'all' }) {
   }
 
   if (state.status === 'error') {
+    if (game) {
+      return (
+        <div role="alert" className="sa-mlw-fail" data-ml-docs-error>
+          <ZeroSays className="sa-mlw-zero">{t('myWorkError')}</ZeroSays>
+          <button type="button" onClick={load} className="sa-mlw-btn sa-mlw-btn--primary">{tc('retry')}</button>
+        </div>
+      );
+    }
+
     return (
       <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 flex items-center justify-between gap-3 flex-wrap" data-ml-docs-error>
         <p className="font-inter text-sm text-rose-900">{t('myWorkError')}</p>
@@ -272,10 +314,10 @@ export default function MyWorkSpace({ labRoot, initialLab = 'all' }) {
   }
 
   // Aucun travail du tout : ce n'est pas un écran vide, c'est une invitation.
-  if (state.works.length === 0) return <EmptyWorkspace labRoot={labRoot} scope={isLabScope(initialLab) ? initialLab : null} />;
+  if (state.works.length === 0) return <EmptyWorkspace labRoot={labRoot} scope={isLabScope(initialLab) ? initialLab : null} game={game} />;
 
   return (
-    <div className="sa-mlw" data-ml-work-space>
+    <div className="sa-mlw" data-ml-work-space data-ml-work-paged={game ? 'true' : undefined}>
       {/* ── Chercher ────────────────────────────────────────────────── */}
       <div className="sa-mlw-search">
         <Search size={20} aria-hidden="true" />
@@ -317,7 +359,7 @@ export default function MyWorkSpace({ labRoot, initialLab = 'all' }) {
           </button>
         </div>
 
-        <button type="button" className="sa-mlw-btn sa-mlw-btn--ghost lg:hidden" onClick={() => setSheetOpen(true)} aria-expanded={sheetOpen} data-ml-work-filters-open>
+        <button type="button" className={`sa-mlw-btn sa-mlw-btn--ghost${game ? '' : ' lg:hidden'}`} onClick={() => setSheetOpen(true)} aria-expanded={sheetOpen} data-ml-work-filters-open>
           <SlidersHorizontal size={16} aria-hidden="true" /> {w('filters.title')}
           {activeFilters > 0 && <span className="sa-mlw-chip__count">{activeFilters}</span>}
         </button>
@@ -366,19 +408,21 @@ export default function MyWorkSpace({ labRoot, initialLab = 'all' }) {
 
       {/* ── Le corps : filtres en colonne (bureau) + les travaux ─────── */}
       <div className="sa-mlw-body-grid">
-        <aside className="sa-mlw-aside">
-          <div className="sa-mlw-aside__inner">
-            <h3 className="sa-mlw-aside__title"><SlidersHorizontal size={16} aria-hidden="true" /> {w('filters.title')}</h3>
-            <WorkFilterPanel filters={filters} counts={counts.byTool} labCounts={counts.byLab} total={state.works.length} onChange={setFilters} onReset={setFilters} />
-          </div>
-        </aside>
+        {!game && (
+          <aside className="sa-mlw-aside">
+            <div className="sa-mlw-aside__inner">
+              <h3 className="sa-mlw-aside__title"><SlidersHorizontal size={16} aria-hidden="true" /> {w('filters.title')}</h3>
+              <WorkFilterPanel filters={filters} counts={counts.byTool} labCounts={counts.byLab} total={state.works.length} onChange={setFilters} onReset={setFilters} />
+            </div>
+          </aside>
+        )}
 
-        <section aria-live="polite" aria-busy={busy}>
+        <section className="sa-mlw-list" aria-live="polite" aria-busy={busy}>
           {visible.length === 0 ? (
-            <NoResults onReset={resetAll} />
+            <NoResults onReset={resetAll} game={game} />
           ) : (
             <ul className="sa-mlw-grid" data-view={view} data-ml-works>
-              {visible.map((work) => (
+              {shown.map((work) => (
                 <li key={work.id}>
                   <WorkCard
                     work={work}
@@ -392,6 +436,19 @@ export default function MyWorkSpace({ labRoot, initialLab = 'all' }) {
                 </li>
               ))}
             </ul>
+          )}
+          {game && pageCount > 1 && (
+            <nav className="sa-mlw-pager" aria-label={w('pager.label')} data-ml-work-pager>
+              <button type="button" className="sa-mlw-btn sa-mlw-btn--ghost sa-mlw-btn--icon" onClick={() => setPage(currentPage - 1)} disabled={currentPage === 0} aria-label={w('pager.previous')} title={w('pager.previous')} data-ml-work-page-prev>
+                <ChevronLeft size={20} aria-hidden="true" />
+              </button>
+              <span className="sa-mlw-pager__page" aria-live="polite" data-ml-work-page={currentPage + 1}>
+                {w('pager.page', { page: currentPage + 1, count: pageCount })}
+              </span>
+              <button type="button" className="sa-mlw-btn sa-mlw-btn--ghost sa-mlw-btn--icon" onClick={() => setPage(currentPage + 1)} disabled={currentPage >= pageCount - 1} aria-label={w('pager.next')} title={w('pager.next')} data-ml-work-page-next>
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            </nav>
           )}
         </section>
       </div>
@@ -452,15 +509,24 @@ export default function MyWorkSpace({ labRoot, initialLab = 'all' }) {
 }
 
 /** Aucun travail : on montre par où commencer, pas un vide (§24). */
-function EmptyWorkspace({ labRoot, scope = null }) {
+function EmptyWorkspace({ labRoot, scope = null, game = false }) {
   const { t } = useTranslation('mathlab');
   // Dans un atelier, on propose ses instruments (et le tableau), ouverts dans cet atelier.
   const suggestions = scope ? [...commonTools(MATH_LAB_TOOLS), ...toolsForScope(MATH_LAB_TOOLS, scope)].slice(0, 4) : MATH_LAB_TOOLS.slice(0, 4);
 
   return (
     <div className="sa-mlw-empty" data-ml-docs-empty>
-      <p className="sa-mlw-empty__title">{t('work.empty.title')}</p>
-      <p className="sa-mlw-empty__body">{t('work.empty.body')}</p>
+      {game ? (
+        <ZeroSays as="div" className="sa-mlw-zero">
+          <p className="sa-mlw-empty__title">{t('work.empty.title')}</p>
+          <p className="sa-mlw-empty__body">{t('work.empty.body')}</p>
+        </ZeroSays>
+      ) : (
+        <>
+          <p className="sa-mlw-empty__title">{t('work.empty.title')}</p>
+          <p className="sa-mlw-empty__body">{t('work.empty.body')}</p>
+        </>
+      )}
       <div className="sa-mlw-empty__tools">
         {suggestions.map((tool) => {
           const Icon = tool.icon;
@@ -477,13 +543,22 @@ function EmptyWorkspace({ labRoot, scope = null }) {
 }
 
 /** La recherche n'a rien donné : on le dit, et on offre d'en sortir (§25). */
-function NoResults({ onReset }) {
+function NoResults({ onReset, game = false }) {
   const { t } = useTranslation('mathlab');
 
   return (
     <div className="sa-mlw-empty" data-ml-work-no-results>
-      <p className="sa-mlw-empty__title">{t('work.noResults.title')}</p>
-      <p className="sa-mlw-empty__body">{t('work.noResults.body')}</p>
+      {game ? (
+        <ZeroSays as="div" className="sa-mlw-zero">
+          <p className="sa-mlw-empty__title">{t('work.noResults.title')}</p>
+          <p className="sa-mlw-empty__body">{t('work.noResults.body')}</p>
+        </ZeroSays>
+      ) : (
+        <>
+          <p className="sa-mlw-empty__title">{t('work.noResults.title')}</p>
+          <p className="sa-mlw-empty__body">{t('work.noResults.body')}</p>
+        </>
+      )}
       <button type="button" className="sa-mlw-btn sa-mlw-btn--primary" onClick={onReset} data-ml-work-clear-all>
         <Plus size={16} aria-hidden="true" style={{ transform: 'rotate(45deg)' }} /> {t('work.noResults.reset')}
       </button>

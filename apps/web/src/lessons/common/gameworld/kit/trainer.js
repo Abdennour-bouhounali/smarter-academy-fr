@@ -29,9 +29,6 @@
  */
 export const SESSION = ['game', 'game', 'exam', 'game', 'exam', 'exam'];
 
-/** Stars of a session: the questions right at the FIRST try. */
-export const sessionStars = (firstTry) => (firstTry >= 6 ? 3 : firstTry >= 4 ? 2 : firstTry >= 2 ? 1 : 0);
-
 export function createTrainer({ kinds, plans, planOf, fallback, check, solution, answerLabel }) {
   /** The six questions of a session on card `nodeId`. */
   function makeSession(rand, nodeId) {

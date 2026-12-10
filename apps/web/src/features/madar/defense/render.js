@@ -1,31 +1,33 @@
 import { ENEMIES, PLANET_HEALTH, PLANET_R, SCHEDULE, SLOTS, SPAWN_R, TURRETS, enemiesIn } from './constants.js';
 import { enemyPos, nextWaveIn } from './sim.js';
+import { C, FONT, rgba } from '../art/palette.js';
+import { sprite, stamp } from '../art/sprites.js';
+import { farPlanet, floatText, ink, makeStars, paintSky, roundRect, sparkle } from '../art/space.js';
+import { MACHINE_BOX, MACHINE_LOOK, MACHINE_R, junkSvg, machineBaseSvg, machineHeadSvg } from '../art/defenseArt.js';
+import { zeroPilot } from '../art/zero.js';
 
 /**
- * Le rendu de « Défense de la planète » au canevas 2D — dessiné en code, sans image.
+ * Le rendu de « Défense de la planète » au canevas 2D, dessiné en code, sans image.
  *
- * Le plateau est un disque centré : la planète au milieu, deux anneaux
- * d'emplacements, le bord d'où viennent les ennemis. Il tient à l'écran en
- * portrait (téléphone) comme en paysage (ordinateur) : l'échelle suit le plus
- * petit côté. Avant chaque vague, des chevrons qui pulsent montrent D'OÙ elle
- * viendra — le joueur peut placer ses tourelles en conséquence.
+ * L'HISTOIRE : des déchets de l'espace (canettes, écrous, satellites morts, caisses sous bulle, une épave à chaque
+ * cinquième vague) dérivent en spirale vers la planète. Zéro tient son poste à côté d'elle, sur sa fusée, et file poser
+ * une machine de tri sur le plot que l'élève choisit. Ce que la planète reçoit la salit ; à zéro, elle est sous les déchets.
  *
- * Mêmes règles que le rendu de l'orbite : pas de `shadowBlur`, halos en
- * sprites additifs, texte du canevas en LTR (« +5 »).
+ * Le plateau est un disque centré : la planète au milieu, deux anneaux de plots, le bord d'où viennent les déchets (il
+ * peut déborder de l'écran en haut et en bas : les chevrons, eux, restent visibles). Avant chaque vague, des chevrons
+ * qui pulsent montrent D'OÙ elle viendra — l'élève place ses machines en conséquence.
+ *
+ * Le look est celui de la salle (STUDENT_HUB.md) : ciel pâle, aplats, trait bleu épais, rien de sombre, aucun halo
+ * additif. Le texte du canevas est navy sur un liseré blanc.
  */
 const TAU = Math.PI * 2;
+const PILOT_W = 290;
+const PILOT_H = 250;
+/** Le poste de Zéro, à droite de la planète, entre deux plots (unités du plateau). */
+const POST = [0.4, 0.02];
+const ROOFS = [C.coral, C.sun, C.turq, C.plum, C.leaf];
 
-function glow(color, size = 64) {
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const g = c.getContext('2d');
-  const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, color);
-  grad.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = grad;
-  g.fillRect(0, 0, size, size);
-  return c;
-}
+const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
 export function createDefenseRenderer(canvas) {
   const ctx = canvas.getContext('2d');
@@ -35,14 +37,7 @@ export function createDefenseRenderer(canvas) {
   let S = 100;
   let cx = 0;
   let cy = 0;
-  let seed = 98765;
-  const rand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-  const stars = Array.from({ length: 180 }, () => ({ a: rand() * TAU, d: Math.sqrt(rand()) * 1.6, s: 0.5 + rand() * 1.4, tw: rand() * TAU }));
-  const sprites = {};
-  const sprite = (color) => (sprites[color] ??= glow(color));
+  const stars = makeStars(70, 21);
 
   function resize(width, height, ratio) {
     w = width;
@@ -52,69 +47,61 @@ export function createDefenseRenderer(canvas) {
     canvas.height = Math.round(h * dpr);
     canvas.style.width = `${w}px`;
     canvas.style.height = `${h}px`;
-    // L'anneau extérieur et sa portée tiennent à l'écran ; le bord d'apparition peut déborder.
-    S = Math.max(80, Math.min(w / 2 / 0.92, (h - 150) / 2 / 0.92));
+    // L'anneau extérieur, sa portée et les chevrons tiennent à l'écran ; le bord d'apparition peut déborder.
+    S = Math.max(80, Math.min(w / 2, (h - 60) / 2));
     cx = w / 2;
-    cy = h / 2 + Math.min(28, h * 0.03);
+    cy = h / 2;
   }
 
   const P = (x, y) => [cx + x * S, cy + y * S];
 
-  function background(time, game) {
-    const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(w, h) * 0.6);
-    bg.addColorStop(0, '#0e1a3a');
-    bg.addColorStop(0.6, '#070b1f');
-    bg.addColorStop(1, '#03040c');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-    const rot = time * 0.004;
-    for (const st of stars) {
-      const [x, y] = P(Math.cos(st.a + rot) * st.d, Math.sin(st.a + rot) * st.d);
-      if (x < 0 || x > w || y < 0 || y > h) continue;
-      ctx.globalAlpha = 0.35 + 0.35 * Math.sin(time * 1.4 + st.tw);
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(x, y, st.s, st.s);
-    }
-    ctx.globalAlpha = 1;
+  function background(time, game, reduced) {
+    paintSky(ctx, w, h, { stars, time, reduced });
+    farPlanet(ctx, w * 0.07, h * 0.86, Math.min(w, h) * 0.075, { fill: C.peach, kind: 'moon', crater: '#ffbfa8' });
+    farPlanet(ctx, w * 0.93, h * 0.3, Math.min(w, h) * 0.045, { fill: C.pale, kind: 'ring' });
 
-    // Le bord d'où viennent les ennemis.
+    // Le bord d'où viennent les déchets.
     ctx.beginPath();
     ctx.arc(cx, cy, SPAWN_R * 0.97 * S, 0, TAU);
     ctx.setLineDash([S * 0.02, S * 0.04]);
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = 'rgba(248,113,113,0.18)';
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = rgba(C.coral, 0.3);
     ctx.stroke();
-    ctx.setLineDash([]);
 
-    // Les anneaux des emplacements.
+    // Les deux anneaux des plots.
+    ctx.setLineDash([S * 0.018, S * 0.03]);
     for (const r of [0.42, 0.72]) {
       ctx.beginPath();
       ctx.arc(cx, cy, r * S, 0, TAU);
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(148,163,255,0.12)';
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = rgba('#ffffff', 0.85);
       ctx.stroke();
     }
+    ctx.setLineDash([]);
 
-    // D'où viendra la prochaine vague : chevrons pendant la respiration.
+    // D'où viendra la prochaine vague : des chevrons pendant la respiration.
     const soon = nextWaveIn(game);
     if (game.status === 'running' && soon <= SCHEDULE.breather + 0.5) {
-      const pulse = 0.5 + 0.5 * Math.sin(time * 8);
+      const pulse = reduced ? 0.7 : 0.5 + 0.5 * Math.sin(time * 8);
       for (const e of game.nextEntries) {
         for (let i = 0; i < 3; i++) {
-          const r = 1.02 - i * 0.07;
+          const r = 0.98 - i * 0.075 - (reduced ? 0 : 0.02 * pulse);
           const [x, y] = P(Math.cos(e.a) * r, Math.sin(e.a) * r);
           ctx.save();
           ctx.translate(x, y);
           ctx.rotate(e.a + Math.PI);
-          ctx.globalAlpha = (0.35 + 0.5 * pulse) * (1 - i * 0.25);
+          ctx.globalAlpha = (0.45 + 0.5 * pulse) * (1 - i * 0.22);
           ctx.beginPath();
-          ctx.moveTo(S * 0.03, 0);
-          ctx.lineTo(-S * 0.02, -S * 0.035);
-          ctx.moveTo(S * 0.03, 0);
-          ctx.lineTo(-S * 0.02, S * 0.035);
-          ctx.lineWidth = Math.max(2, S * 0.012);
+          ctx.moveTo(-S * 0.022, -S * 0.04);
+          ctx.lineTo(S * 0.03, 0);
+          ctx.lineTo(-S * 0.022, S * 0.04);
           ctx.lineCap = 'round';
-          ctx.strokeStyle = '#fca5a5';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = Math.max(5, S * 0.022);
+          ctx.strokeStyle = '#fff';
+          ctx.stroke();
+          ctx.lineWidth = Math.max(2.5, S * 0.012);
+          ctx.strokeStyle = C.coral;
           ctx.stroke();
           ctx.restore();
         }
@@ -124,152 +111,227 @@ export function createDefenseRenderer(canvas) {
 
   function planet(game, time, fx) {
     const R = PLANET_R * S;
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.drawImage(sprite('rgba(96,165,250,0.55)'), cx - R * 2.2, cy - R * 2.2, R * 4.4, R * 4.4);
-    ctx.restore();
+    const fallen = game.status === 'fallen';
+
+    // La planète propre : un anneau autour d'elle (vert, jaune, rose).
+    const ratio = Math.max(0, game.health / PLANET_HEALTH);
+    const ringR = R * 1.46;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy, ringR, 0, TAU);
+    ctx.lineWidth = Math.max(7, S * 0.03);
+    ctx.strokeStyle = C.line;
+    ctx.stroke();
+    ctx.lineWidth = Math.max(4, S * 0.03 - 5);
+    ctx.strokeStyle = '#fff';
+    ctx.stroke();
+    if (ratio > 0) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, ringR, -Math.PI / 2, -Math.PI / 2 + TAU * ratio);
+      ctx.strokeStyle = ratio > 0.5 ? C.leaf : ratio > 0.25 ? C.sunD : C.coral;
+      ctx.stroke();
+    }
+
+    // Ses maisons, sur le bord, qui tournent avec elle.
+    const spin = time * 0.12;
+    for (let i = 0; i < 5; i++) {
+      const a = spin + (i / 5) * TAU;
+      ctx.save();
+      ctx.translate(cx + Math.cos(a) * R * 0.97, cy + Math.sin(a) * R * 0.97);
+      ctx.rotate(a + Math.PI / 2);
+      const u = R * 0.105;
+      ctx.beginPath();
+      ctx.rect(-u, -u * 1.5, u * 2, u * 1.7);
+      ink(ctx, '#fff', { width: 2.2 });
+      ctx.beginPath();
+      ctx.moveTo(-u * 1.35, -u * 1.5);
+      ctx.lineTo(0, -u * 2.9);
+      ctx.lineTo(u * 1.35, -u * 1.5);
+      ctx.closePath();
+      ink(ctx, ROOFS[i], { width: 2.2 });
+      ctx.restore();
+    }
+
+    // Le globe : une mer pâle, des terres vertes qui passent.
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TAU);
     ctx.clip();
-    const body = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-    body.addColorStop(0, '#bfe8ff');
-    body.addColorStop(0.55, '#2f8fdc');
-    body.addColorStop(1, '#0b3a6b');
-    ctx.fillStyle = body;
+    ctx.fillStyle = '#d9f1f5';
     ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-    ctx.fillStyle = 'rgba(63,191,127,0.85)';
+    ctx.fillStyle = fallen ? C.rock : C.grass;
     for (let i = 0; i < 4; i++) {
       const a = time * 0.15 + i * 1.6;
       if (Math.cos(a) < -0.2) continue;
       ctx.beginPath();
-      ctx.ellipse(cx + Math.cos(a) * R * 0.5, cy + Math.sin(i * 2.2) * R * 0.45, R * 0.25 * Math.max(0.2, Math.cos(a) + 0.3), R * 0.17, i, 0, TAU);
+      ctx.ellipse(cx + Math.cos(a) * R * 0.5, cy + Math.sin(i * 2.2) * R * 0.45, R * 0.27 * Math.max(0.2, Math.cos(a) + 0.3), R * 0.18, i, 0, TAU);
       ctx.fill();
     }
-    const shade = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.2, cx, cy, R * 1.2);
-    shade.addColorStop(0, 'rgba(0,0,0,0)');
-    shade.addColorStop(1, 'rgba(0,0,0,0.6)');
-    ctx.fillStyle = shade;
-    ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    ctx.fillStyle = rgba('#ffffff', 0.55);
+    ctx.beginPath();
+    ctx.ellipse(cx - R * 0.34, cy - R * 0.44, R * 0.36, R * 0.15, -0.6, 0, TAU);
+    ctx.fill();
+    if (fallen) {
+      // Sous les déchets : des tas gris-bleu.
+      ctx.fillStyle = C.rockD;
+      for (const [dx, dy, k] of [[-0.4, 0.2, 0.34], [0.3, -0.25, 0.3], [0.1, 0.5, 0.28], [-0.2, -0.5, 0.22], [0.55, 0.3, 0.2]]) {
+        ctx.beginPath();
+        ctx.arc(cx + dx * R, cy + dy * R, k * R, 0, TAU);
+        ctx.fill();
+      }
+    }
     if (fx.planetHit > 0) {
-      ctx.fillStyle = `rgba(248,113,113,${Math.min(0.6, fx.planetHit)})`;
+      ctx.fillStyle = rgba(C.rose, Math.min(0.55, fx.planetHit));
       ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     }
     ctx.restore();
-
-    // La santé : un anneau autour de la planète.
-    const ratio = game.health / PLANET_HEALTH;
     ctx.beginPath();
-    ctx.arc(cx, cy, R * 1.28, -Math.PI / 2, -Math.PI / 2 + TAU * ratio);
-    ctx.lineWidth = Math.max(3, S * 0.018);
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = ratio > 0.5 ? '#34d399' : ratio > 0.25 ? '#f59e0b' : '#ef4444';
-    ctx.stroke();
+    ctx.arc(cx, cy, R, 0, TAU);
+    ink(ctx, null, { width: Math.max(3, S * 0.012) });
 
+    // Après un grand nettoyage : une bulle la protège un instant.
     if (game.t < game.invulnUntil) {
       ctx.beginPath();
-      ctx.arc(cx, cy, R * 1.6 + Math.sin(time * 10) * 2, 0, TAU);
+      ctx.arc(cx, cy, R * 1.9 + Math.sin(time * 10) * 2, 0, TAU);
+      ctx.fillStyle = rgba(C.turq, 0.12);
+      ctx.fill();
       ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgba(165,243,252,0.8)';
+      ctx.setLineDash([8, 7]);
+      ctx.strokeStyle = C.turq;
       ctx.stroke();
+      ctx.setLineDash([]);
     }
   }
 
-  function slots(game, ui, time) {
+  function slots(game, ui, time, reduced) {
     const cheapest = Math.min(...[...game.unlocked].map((t) => TURRETS[t].cost));
     for (const s of SLOTS) {
       const [x, y] = P(s.x, s.y);
-      const r = S * 0.06;
-      const turret = game.turrets.get(s.id);
+      const r = S * 0.058;
       const selected = ui.selected === s.id;
-      if (!turret) {
+      if (!game.turrets.get(s.id)) {
         const affordable = game.crystals >= cheapest;
+        const tone = selected ? C.sunD : affordable ? C.line : C.rockD;
         ctx.beginPath();
         ctx.arc(x, y, r, 0, TAU);
-        ctx.setLineDash([3, 4]);
-        ctx.lineWidth = selected ? 2.5 : 1.5;
-        ctx.strokeStyle = selected ? '#fde68a' : affordable ? `rgba(253,230,138,${0.45 + 0.25 * Math.sin(time * 3)})` : 'rgba(148,163,184,0.35)';
+        ctx.fillStyle = rgba('#ffffff', selected ? 1 : 0.78);
+        ctx.fill();
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = selected ? 3.5 : 2.5;
+        ctx.strokeStyle = tone;
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.strokeStyle = selected ? '#fde68a' : 'rgba(226,232,240,0.5)';
-        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.moveTo(x - r * 0.4, y);
-        ctx.lineTo(x + r * 0.4, y);
-        ctx.moveTo(x, y - r * 0.4);
-        ctx.lineTo(x, y + r * 0.4);
+        ctx.moveTo(x - r * 0.38, y);
+        ctx.lineTo(x + r * 0.38, y);
+        ctx.moveTo(x, y - r * 0.38);
+        ctx.lineTo(x, y + r * 0.38);
         ctx.stroke();
       }
       if (selected) {
         ctx.beginPath();
-        ctx.arc(x, y, r * 1.45 + Math.sin(time * 6) * 2, 0, TAU);
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(253,230,138,0.8)';
+        ctx.arc(x, y, r * 1.5 + (reduced ? 0 : Math.sin(time * 6) * 2), 0, TAU);
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = C.sunD;
         ctx.stroke();
       }
     }
   }
 
-  function turrets(game, ui, time) {
+  function turrets(game, ui, time, fx) {
     for (const t of game.turrets.values()) {
       const def = TURRETS[t.type];
+      const look = MACHINE_LOOK[t.type];
       const [x, y] = P(t.x, t.y);
-      const r = S * 0.055;
+      const born = fx.born?.get(t.id) ?? 0;
+      const r = S * 0.062 * (1 + 0.4 * Math.max(0, born) / 0.3);
       const range = def.range[t.level - 1] * S;
       if (ui.selected === t.id || ui.preview?.slot === t.id) {
         ctx.beginPath();
         ctx.arc(x, y, range, 0, TAU);
-        ctx.fillStyle = `${def.color}14`;
+        ctx.fillStyle = rgba(look.colour, 0.1);
         ctx.fill();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = `${def.color}88`;
+        ctx.setLineDash([9, 7]);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = look.colour;
         ctx.stroke();
+        ctx.setLineDash([]);
       }
       if (t.type === 'frost') {
         ctx.beginPath();
         ctx.arc(x, y, range, 0, TAU);
-        ctx.fillStyle = `rgba(103,232,249,${0.05 + 0.03 * Math.sin(time * 2)})`;
+        ctx.fillStyle = rgba(C.turq, 0.07 + 0.03 * Math.sin(time * 2));
         ctx.fill();
       }
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.drawImage(sprite(`${hexToRgba(def.color, 0.7)}`), x - r * 1.8, y - r * 1.8, r * 3.6, r * 3.6);
-      ctx.restore();
-      // Socle hexagonal.
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) ctx.lineTo(x + Math.cos((i / 6) * TAU) * r, y + Math.sin((i / 6) * TAU) * r);
-      ctx.closePath();
-      ctx.fillStyle = '#0f172a';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = def.color;
-      ctx.stroke();
-      // Tête orientée vers la cible.
+      const size = (r / MACHINE_R) * MACHINE_BOX;
       const aim = t.type === 'pulse' ? time * 2 : t.type === 'tesla' ? -time * 3 : t.aim ?? 0;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(aim);
-      ctx.fillStyle = def.color;
-      if (t.type === 'pulse' || t.type === 'tesla') {
-        for (let i = 0; i < (t.type === 'tesla' ? 3 : 4); i++) {
-          ctx.rotate(TAU / (t.type === 'tesla' ? 3 : 4));
-          ctx.fillRect(r * 0.2, -r * 0.12, r * 0.55, r * 0.24);
-        }
-      } else {
-        ctx.fillRect(0, -r * (t.type === 'rail' ? 0.12 : 0.18), r * (t.type === 'rail' ? 1.25 : 0.95), r * (t.type === 'rail' ? 0.24 : 0.36));
+      const okBase = stamp(ctx, sprite(`machine:base:${t.type}`, () => machineBaseSvg(t.type), MACHINE_BOX, MACHINE_BOX), x, y, { size });
+      const okHead = stamp(ctx, sprite(`machine:head:${t.type}`, () => machineHeadSvg(t.type), MACHINE_BOX, MACHINE_BOX), x, y, { size, rot: aim });
+      if (!okBase || !okHead) {
+        // Le dessin n'est pas encore prêt : un plot tout simple.
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, TAU);
+        ink(ctx, '#fff', { width: 3 });
+        ctx.beginPath();
+        ctx.arc(x, y, r * 0.42, 0, TAU);
+        ink(ctx, look.colour, { width: 2.5 });
       }
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.42, 0, TAU);
-      ctx.fill();
-      ctx.restore();
-      // Niveau : des pastilles.
+      // Son rang : des pastilles.
       for (let i = 0; i < t.level; i++) {
         ctx.beginPath();
-        ctx.arc(x - r * 0.5 + i * r * 0.5, y + r * 1.25, Math.max(2, r * 0.13), 0, TAU);
-        ctx.fillStyle = '#fde68a';
-        ctx.fill();
+        ctx.arc(x - (t.level - 1) * r * 0.28 + i * r * 0.56, y + r * 1.28, Math.max(3.5, r * 0.19), 0, TAU);
+        ink(ctx, C.sun, { width: 2 });
       }
     }
+  }
+
+  /**
+   * Zéro : à son poste, à droite de la planète, debout sur sa fusée (jamais la tête en bas) ; il se tourne vers le
+   * déchet le plus proche, et quand une machine est posée il file jusqu'au plot, puis revient.
+   */
+  function zero(game, time, fx, reduced) {
+    let x = POST[0];
+    let y = POST[1] + (reduced ? 0 : Math.sin(time * 2.2) * 0.008);
+    let near = null;
+    for (const e of game.enemies) if (!near || e.r < near.r) near = e;
+    let left = near ? enemyPos(near)[0] < x : false;
+    let tilt = reduced ? 0 : Math.sin(time * 1.7) * 0.05;
+    let mood = fx.planetHit > 0.15 || game.status === 'fallen' ? 'hurt' : game.enemies.some((e) => e.kind === 'boss') ? 'wow' : 'happy';
+    const c = fx.courier;
+    const slot = c && SLOTS.find((s) => s.id === c.slot);
+    if (slot) {
+      const out = c.t < 0.75;
+      const k = ease(c.t < 0.32 ? c.t / 0.32 : out ? 1 : Math.max(0, 1 - (c.t - 0.75) / 0.35));
+      const tx = slot.x;
+      const ty = slot.y - 0.1; // juste au-dessus du plot : la machine reste visible
+      left = out ? tx < POST[0] : tx > POST[0];
+      tilt = (left ? 1 : -1) * 0.22 * Math.sin(Math.PI * k) * (out ? 1 : -1);
+      x += (tx - x) * k;
+      y += (ty - y) * k;
+      if (mood === 'happy') mood = 'focus';
+    }
+    const [px, py] = P(x, y);
+    const size = S * 0.25;
+    const u = size / PILOT_W;
+    ctx.save();
+    ctx.translate(px, py);
+    if (left) ctx.scale(-1, 1);
+    ctx.rotate(tilt);
+    if (game.status !== 'fallen') {
+      const flick = 0.75 + 0.25 * Math.sin(time * 38);
+      const len = u * 50 * flick * (slot ? 1.9 : 1);
+      const tx = -122 * u;
+      ctx.beginPath();
+      ctx.moveTo(tx, -14 * u);
+      ctx.quadraticCurveTo(tx - len * 0.5, -12 * u, tx - len, 0);
+      ctx.quadraticCurveTo(tx - len * 0.5, 12 * u, tx, 14 * u);
+      ctx.closePath();
+      ink(ctx, C.sun, { width: Math.max(1.5, 6 * u) });
+    }
+    stamp(ctx, sprite(`pilot:sahm:${mood}`, () => zeroPilot('sahm', mood), PILOT_W, PILOT_H), 0, 0, { size, ax: 160 / PILOT_W, ay: 170 / PILOT_H });
+    ctx.restore();
   }
 
   function enemies(game, time) {
@@ -278,89 +340,74 @@ export function createDefenseRenderer(canvas) {
       const [ex, ey] = enemyPos(e);
       const [x, y] = P(ex, ey);
       const size = def.size * S;
-      // Direction du mouvement : vers l'intérieur, en spirale.
-      const heading = Math.atan2(-ey, -ex) + e.spin * 0.5;
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.drawImage(sprite(hexToRgba(def.color, e.slow > 0 ? 0.35 : 0.55)), x - size * 1.8, y - size * 1.8, size * 3.6, size * 3.6);
-      ctx.restore();
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(heading);
-      ctx.fillStyle = e.slow > 0 ? '#a5f3fc' : def.color;
-      ctx.strokeStyle = 'rgba(15,23,42,0.8)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      if (e.kind === 'scout') {
-        ctx.moveTo(size, 0); ctx.lineTo(-size * 0.8, size * 0.7); ctx.lineTo(-size * 0.4, 0); ctx.lineTo(-size * 0.8, -size * 0.7);
-      } else if (e.kind === 'swarm') {
-        ctx.moveTo(size, 0); ctx.lineTo(0, size * 0.7); ctx.lineTo(-size, 0); ctx.lineTo(0, -size * 0.7);
-      } else if (e.kind === 'tank') {
-        for (let i = 0; i < 6; i++) ctx.lineTo(Math.cos((i / 6) * TAU) * size, Math.sin((i / 6) * TAU) * size);
-      } else if (e.kind === 'shield') {
-        ctx.arc(0, 0, size * 0.75, 0, TAU);
-      } else {
-        ctx.ellipse(0, 0, size, size * 0.55, 0, 0, TAU);
-      }
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      if (e.kind === 'shield') {
+      // Il dérive vers l'intérieur, en spirale, et tourne un peu sur lui-même.
+      const heading = Math.atan2(-ey, -ex) + e.spin * 0.5 + (e.kind === 'boss' ? 0 : Math.sin(time * 2 + e.id) * 0.35);
+      const drawn = size * (e.kind === 'swarm' ? 3.6 : e.kind === 'boss' ? 2.5 : 3.1);
+      if (!stamp(ctx, sprite(`junk:${e.kind}`, () => junkSvg(e.kind), 100, 100), x, y, { size: drawn, rot: heading })) {
         ctx.beginPath();
-        ctx.arc(0, 0, size * 1.05, 0, TAU);
+        ctx.arc(x, y, size, 0, TAU);
+        ink(ctx, C.rock, { width: 2 });
+      }
+      if (e.slow > 0) {
+        // Givré : une coque de glace.
+        ctx.beginPath();
+        ctx.arc(x, y, drawn * 0.56, 0, TAU);
+        ctx.fillStyle = rgba('#bff0f3', 0.5);
+        ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = `rgba(125,211,252,${0.6 + 0.3 * Math.sin(time * 6)})`;
+        ctx.strokeStyle = C.turq;
         ctx.stroke();
       }
-      if (e.kind === 'boss') {
-        ctx.fillStyle = '#fee2e2';
-        ctx.beginPath();
-        ctx.ellipse(size * 0.15, 0, size * 0.35, size * 0.25, 0, 0, TAU);
-        ctx.fill();
-      }
-      ctx.restore();
       if (e.hp < e.maxHp) {
-        const bw = Math.max(16, size * 2);
-        ctx.fillStyle = 'rgba(15,23,42,0.8)';
-        ctx.fillRect(x - bw / 2, y - size - 7, bw, 4);
-        ctx.fillStyle = e.hp / e.maxHp > 0.5 ? '#4ade80' : '#f87171';
-        ctx.fillRect(x - bw / 2, y - size - 7, bw * Math.max(0, e.hp / e.maxHp), 4);
+        const bw = Math.max(22, size * 2.2);
+        const by = y - drawn * 0.5 - 9;
+        roundRect(ctx, x - bw / 2, by, bw, 6, 3);
+        ink(ctx, '#fff', { width: 1.5 });
+        const k = Math.max(0, e.hp / e.maxHp);
+        if (k > 0.04) {
+          roundRect(ctx, x - bw / 2 + 1, by + 1, (bw - 2) * k, 4, 2);
+          ctx.fillStyle = k > 0.5 ? C.leaf : C.coral;
+          ctx.fill();
+        }
       }
     }
   }
 
-  function beams(game) {
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
+  const beam = (x1, y1, x2, y2, colour, width) => {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
     ctx.lineCap = 'round';
+    ctx.lineWidth = width;
+    ctx.strokeStyle = colour;
+    ctx.stroke();
+    ctx.lineWidth = Math.max(1, width * 0.36);
+    ctx.strokeStyle = '#fff';
+    ctx.stroke();
+  };
+
+  function beams(game, time) {
     for (const t of game.turrets.values()) {
       if (t.type !== 'laser' || !t.target) continue;
       const target = game.enemies.find((e) => e.id === t.target);
       if (!target) continue;
       const [x1, y1] = P(t.x, t.y);
       const [x2, y2] = P(...enemyPos(target));
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.lineWidth = Math.max(2, S * (0.008 + 0.003 * t.level));
-      ctx.strokeStyle = 'rgba(244,114,182,0.85)';
-      ctx.stroke();
+      beam(x1, y1, x2, y2, C.rose, Math.max(3.5, S * (0.011 + 0.004 * t.level)) * (0.85 + 0.15 * Math.sin(time * 30)));
+      ctx.fillStyle = '#fff';
+      sparkle(ctx, x2, y2, S * 0.026 * (0.8 + 0.3 * Math.sin(time * 24)));
     }
-    ctx.restore();
   }
 
   function effects(fx) {
     ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     for (const e of fx.effects) {
       const k = e.life / e.max;
-      ctx.globalAlpha = Math.max(0, k);
+      ctx.globalAlpha = Math.max(0, Math.min(1, k * 1.4));
       if (e.type === 'rail') {
-        const [x1, y1] = P(e.x1, e.y1);
-        const [x2, y2] = P(e.x2, e.y2);
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-        ctx.lineWidth = Math.max(2, S * 0.014) * k; ctx.strokeStyle = '#d9f99d'; ctx.stroke();
+        beam(...P(e.x1, e.y1), ...P(e.x2, e.y2), C.leaf, Math.max(3, S * 0.02) * k + 1.5);
       } else if (e.type === 'tesla') {
         ctx.beginPath();
         e.points.forEach(([px, py], i) => {
@@ -368,55 +415,61 @@ export function createDefenseRenderer(canvas) {
           if (i === 0) ctx.moveTo(x, y);
           else {
             const [ox, oy] = P(...e.points[i - 1]);
-            const mx = (ox + x) / 2 + (Math.random() - 0.5) * S * 0.04;
-            const my = (oy + y) / 2 + (Math.random() - 0.5) * S * 0.04;
-            ctx.lineTo(mx, my);
+            ctx.lineTo((ox + x) / 2 + (Math.random() - 0.5) * S * 0.045, (oy + y) / 2 + (Math.random() - 0.5) * S * 0.045);
             ctx.lineTo(x, y);
           }
         });
-        ctx.lineWidth = 2.5; ctx.strokeStyle = '#c4b5fd'; ctx.stroke();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = C.plum;
+        ctx.stroke();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = '#fff';
+        ctx.stroke();
       } else if (e.type === 'pulse') {
         const [x, y] = P(e.x, e.y);
-        ctx.beginPath(); ctx.arc(x, y, e.range * S * (1.1 - k * 0.6), 0, TAU);
-        ctx.lineWidth = 3 * k + 1; ctx.strokeStyle = '#fdba74'; ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y, e.range * S * (1.1 - k * 0.6), 0, TAU);
+        ctx.lineWidth = 5 * k + 1.5;
+        ctx.strokeStyle = e.colour ?? C.sunD;
+        ctx.stroke();
       } else if (e.type === 'burst') {
+        // Recyclé : un rond qui s'ouvre, des éclats qui partent.
         const [x, y] = P(e.x, e.y);
-        const r = e.size * S * (1.6 - k);
-        ctx.drawImage(sprite(hexToRgba(e.color, 0.9)), x - r, y - r, r * 2, r * 2);
+        const r = e.size * S * (1.5 - k);
+        ctx.beginPath();
+        ctx.arc(x, y, r * 0.7, 0, TAU);
+        ctx.lineWidth = 3.5 * k + 1;
+        ctx.strokeStyle = C.sunD;
+        ctx.stroke();
+        ctx.fillStyle = C.sun;
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 5) * TAU + e.size * 40;
+          sparkle(ctx, x + Math.cos(a) * r, y + Math.sin(a) * r, Math.max(4, e.size * S * 0.5) * k + 2);
+        }
       }
     }
     ctx.restore();
-    ctx.save();
-    ctx.direction = 'ltr';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
     for (const f of fx.floaters) {
       const k = f.life / f.max;
       const [x, y] = P(f.x, f.y);
-      ctx.globalAlpha = Math.min(1, k * 1.5);
-      ctx.font = `900 ${Math.round(S * (f.big ? 0.07 : 0.05))}px "Space Grotesk", Inter, system-ui, sans-serif`;
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgba(2,6,23,0.8)';
-      ctx.strokeText(f.text, x, y - (1 - k) * S * 0.1);
-      ctx.fillStyle = f.color;
-      ctx.fillText(f.text, x, y - (1 - k) * S * 0.1);
+      floatText(ctx, f.text, x, y - (1 - k) * S * 0.1, { size: Math.round(S * (f.big ? 0.085 : 0.058)), color: f.color ?? C.ink, font: FONT, alpha: Math.min(1, k * 1.6) });
     }
-    ctx.restore();
   }
 
   function draw(game, fx, ui, { time, reduced }) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (!reduced && fx.shake > 0.1) ctx.translate((Math.random() - 0.5) * fx.shake, (Math.random() - 0.5) * fx.shake);
-    background(time, game);
-    slots(game, ui, time);
+    background(time, game, reduced);
+    slots(game, ui, time, reduced);
     planet(game, time, fx);
-    turrets(game, ui, time);
+    turrets(game, ui, time, fx);
+    zero(game, time, fx, reduced);
     enemies(game, time);
-    beams(game);
+    beams(game, time);
     effects(fx);
     if (!reduced && fx.flash > 0.02) {
-      ctx.globalAlpha = fx.flash;
-      ctx.fillStyle = '#ef4444';
+      ctx.globalAlpha = Math.min(0.32, fx.flash);
+      ctx.fillStyle = C.rose;
       ctx.fillRect(-20, -20, w + 40, h + 40);
       ctx.globalAlpha = 1;
     }
@@ -430,12 +483,7 @@ export function createDefenseRenderer(canvas) {
   return { resize, draw, unproject, project: P, get scale() { return S; } };
 }
 
-function hexToRgba(hex, a) {
-  const n = parseInt(hex.slice(1, 7), 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
-}
-
-/** Ce qu'une vague apporte, pour la bannière (« 10 ennemis · boss »). */
+/** Ce qu'une vague apporte, pour la bannière (« 10 déchets · une épave »). */
 export function waveInfo(k) {
   return { enemies: enemiesIn(k), boss: k % SCHEDULE.bossEvery === 0 };
 }

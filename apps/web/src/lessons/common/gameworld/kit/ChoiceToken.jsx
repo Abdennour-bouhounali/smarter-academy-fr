@@ -16,7 +16,7 @@ import { useRef } from 'react';
  * Where a key sends the focus (and the pick) from option i of `count`: the arrows in READING order (on a right-to-left
  * line ← is forward; a line is left to right unless told), round the ends; Home, End; null for any other key.
  */
-export function choiceStep(key, i, count, dir = 'ltr') {
+function choiceStep(key, i, count, dir = 'ltr') {
   const forward = dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
   const back = dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
   const step = { ArrowDown: 1, ArrowUp: -1, [forward]: 1, [back]: -1 }[key];

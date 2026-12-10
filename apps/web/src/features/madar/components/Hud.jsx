@@ -4,20 +4,38 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Pause, Shield, Volume2, VolumeX } from 'lucide-react';
 import { sectorAt } from '../engine/constants';
 import { formatScore } from '../madarModel';
+import FullKey from './FullKey';
 import HeartsRow from './HeartsRow';
+import Stage from './Stage';
+
+/** Les deux pastilles de toute partie : pause, son. */
+export function RunKeys({ muted, onToggleMute, onPause, className = '' }) {
+  const { t } = useTranslation('madar');
+  return (
+    <div className={`flex items-center gap-2 ${className}`}>
+      <button type="button" onClick={onPause} className="mg-chip mg-chip--round" aria-label={t('hud.pause')} title={t('hud.pause')} data-action="pause">
+        <Pause size={20} strokeWidth={3} aria-hidden="true" />
+      </button>
+      <button type="button" onClick={onToggleMute} className="mg-chip mg-chip--round" aria-label={muted ? t('sound.unmute') : t('sound.mute')} title={muted ? t('sound.unmute') : t('sound.mute')} aria-pressed={muted}>
+        {muted ? <VolumeX size={20} strokeWidth={2.6} aria-hidden="true" /> : <Volume2 size={20} strokeWidth={2.6} aria-hidden="true" />}
+      </button>
+      <FullKey />
+    </div>
+  );
+}
 
 /**
- * L'affichage tête haute : le score au centre (gros, chiffres stables), le
- * multiplicateur quand une série d'étoiles le fait monter, les cœurs, le
- * bouclier, et la bannière du secteur (la planète) quand on en change.
+ * L'affichage de « Saut d’orbite », sur les côtés (l'orbite garde tout le centre) : à gauche le score et le
+ * multiplicateur d'une série d'étoiles ; à droite les vies et LA TOURNÉE — la planète que Zéro livre, ses cinq tours,
+ * le bouclier ; au centre, la bannière quand une planète est livrée.
  *
- * Il lit `statsRef` à son propre rythme (requestAnimationFrame) et ne se
- * re-rend que si une valeur affichée change : la page, elle, reste immobile.
+ * Il lit `statsRef` à son propre rythme (requestAnimationFrame) et ne se re-rend que si une valeur affichée change : la
+ * page, elle, reste immobile.
  */
 export default function Hud({ statsRef, hearts, maxHearts, muted, onToggleMute, onPause }) {
   const { t } = useTranslation('madar');
   const reduce = useReducedMotion();
-  const [stats, setStats] = useState({ score: 0, multiplier: 1, sector: 0, shield: false });
+  const [stats, setStats] = useState({ score: 0, multiplier: 1, sector: 0, lap: 0, shield: false });
   const [banner, setBanner] = useState(null);
   const sectorRef = useRef(0);
 
@@ -27,12 +45,12 @@ export default function Hud({ statsRef, hearts, maxHearts, muted, onToggleMute, 
       raf = requestAnimationFrame(read);
       const s = statsRef.current;
       if (!s) return;
-      setStats((cur) => (cur.score === s.score && cur.multiplier === s.multiplier && cur.sector === s.sector && cur.shield === s.shield
+      setStats((cur) => (cur.score === s.score && cur.multiplier === s.multiplier && cur.sector === s.sector && cur.shield === s.shield && cur.lap === (s.lap ?? 0)
         ? cur
-        : { score: s.score, multiplier: s.multiplier, sector: s.sector, shield: s.shield }));
+        : { score: s.score, multiplier: s.multiplier, sector: s.sector, lap: s.lap ?? 0, shield: s.shield }));
       if (s.sector > sectorRef.current) {
+        setBanner({ done: sectorAt(s.sector - 1).id, next: sectorAt(s.sector).id, key: s.sector });
         sectorRef.current = s.sector;
-        setBanner({ n: s.sector + 1, id: sectorAt(s.sector).id, key: s.sector });
       }
     };
     raf = requestAnimationFrame(read);
@@ -41,73 +59,65 @@ export default function Hud({ statsRef, hearts, maxHearts, muted, onToggleMute, 
 
   useEffect(() => {
     if (!banner) return undefined;
-    const id = setTimeout(() => setBanner(null), 2200);
+    const id = setTimeout(() => setBanner(null), 2600);
     return () => clearTimeout(id);
   }, [banner]);
 
-  const iconBtn = 'grid h-11 w-11 place-items-center rounded-2xl bg-white/10 text-white ring-1 ring-white/15 backdrop-blur transition hover:bg-white/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60';
-
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 px-4 pt-[max(12px,env(safe-area-inset-top))] sm:px-6" data-madar-hud>
-      <div className="flex items-start justify-between gap-3">
-        <div className="pointer-events-auto flex items-center gap-2">
-          <button type="button" onClick={onPause} className={iconBtn} aria-label={t('hud.pause')} data-action="pause">
-            <Pause size={20} aria-hidden="true" />
-          </button>
-          <button type="button" onClick={onToggleMute} className={iconBtn} aria-label={muted ? t('sound.unmute') : t('sound.mute')} aria-pressed={muted}>
-            {muted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
-          </button>
-        </div>
+    <Stage pass className="z-20" data-madar-hud>
+      <RunKeys muted={muted} onToggleMute={onToggleMute} onPause={onPause} className="absolute left-5 top-3.5" />
 
-        <div className="flex flex-col items-center">
-          <p className="sr-only">{t('hud.score')}</p>
-          <p className="font-space text-4xl font-black tabular-nums tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:text-5xl" dir="ltr" data-score={stats.score}>
-            {formatScore(stats.score)}
-          </p>
-          <AnimatePresence>
-            {stats.multiplier > 1 && (
-              <motion.span
-                key={stats.multiplier}
-                initial={reduce ? false : { scale: 0.4, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ opacity: 0, scale: 0.6 }}
-                transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                className="mt-1 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 px-3 py-0.5 font-space text-sm font-black text-white shadow-lg shadow-fuchsia-500/30"
-                dir="ltr"
-              >
-                ×{stats.multiplier}
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </div>
-
-        <div className="flex flex-col items-end gap-2">
-          <div className="rounded-2xl bg-white/10 px-2.5 py-2 ring-1 ring-white/15 backdrop-blur">
-            <HeartsRow hearts={hearts} max={maxHearts} size={18} />
-          </div>
-          {stats.shield && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-cyan-400/20 px-2.5 py-1 font-inter text-xs font-bold text-cyan-100 ring-1 ring-cyan-300/40">
-              <Shield size={14} aria-hidden="true" /> {t('hud.shield')}
-            </span>
+      <div className="mg-plate absolute left-5 top-[74px] min-w-[150px]">
+        <small>{t('hud.score')}</small>
+        <b data-score={stats.score}>{formatScore(stats.score)}</b>
+        <AnimatePresence>
+          {stats.multiplier > 1 && (
+            <motion.span
+              key={stats.multiplier}
+              initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ opacity: 0, scale: 0.6 }}
+              transition={{ type: 'spring', stiffness: 500, damping: 16 }}
+              className="mg-tag mg-tag--plum mt-1.5 !text-[15px]"
+            >
+              {t('hud.series', { n: stats.multiplier })}
+            </motion.span>
           )}
+        </AnimatePresence>
+      </div>
+
+      <div className="mg-chip absolute right-5 top-3.5"><HeartsRow hearts={hearts} max={maxHearts} size={20} /></div>
+
+      <div className="mg-plate absolute right-5 top-[74px] w-[190px]">
+        <small>{t('hud.tour')}</small>
+        <p className="text-[19px] font-black leading-tight">{t(`sectors.${sectorAt(stats.sector).id}`)}</p>
+        <div className="mt-1.5 flex items-center gap-1.5" role="img" aria-label={t('hud.lap', { n: stats.lap + 1 })}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span key={i} className="h-3 flex-1 rounded-full border-2 border-solid border-[#3b6cf6]" style={{ background: i < stats.lap ? '#ffd25e' : i === stats.lap ? '#fff3c4' : '#fff' }} />
+          ))}
         </div>
+        {stats.shield && (
+          <span className="mg-tag mg-tag--leaf mt-2"><Shield size={13} strokeWidth={3} aria-hidden="true" /> {t('hud.shield')}</span>
+        )}
       </div>
 
       <AnimatePresence>
         {banner && (
           <motion.div
             key={banner.key}
-            initial={reduce ? false : { opacity: 0, y: -16, scale: 0.95 }}
+            initial={reduce ? false : { opacity: 0, y: -24, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="mx-auto mt-6 w-fit rounded-2xl bg-black/40 px-5 py-2 text-center ring-1 ring-white/15 backdrop-blur"
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 20 }}
+            className="mg-banner absolute left-1/2 top-4"
+            style={{ marginLeft: -170, width: 340, pointerEvents: 'none' }}
             role="status"
           >
-            <p className="font-inter text-xs font-semibold text-white/70">{t('hud.sector', { n: banner.n })}</p>
-            <p className="font-space text-xl font-black text-white">{t(`sectors.${banner.id}`)}</p>
+            <p className="text-[21px] leading-tight">{t('hud.delivered', { name: t(`sectors.${banner.done}`) })}</p>
+            <p className="mt-0.5 text-[14px] font-bold text-[#5c6689]">{banner.done === banner.next ? t('hud.sameAgain') : t('hud.heading', { name: t(`sectors.${banner.next}`) })}</p>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </Stage>
   );
 }

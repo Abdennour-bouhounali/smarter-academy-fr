@@ -212,7 +212,7 @@ see a finished v2 lesson as done.
 its `world/` holds `yard.js` (the steps and their rounds — a key step names its key `{ id, name, rule }` and the
 `module` it marks), `evidence.js` (`const POINTS = { <key id>: 'P<n>' }` and the claim of each written answer) and
 `index.js` (`export const lesson = slabLesson({ yard, evidence, text })`), all importing from
-`gameworld/slabYard/index.js` only. Its home has no « Espace d'entraînement » and no « Fiche de connaissances »
+`gameworld/slabYard/index.js` only. Its home has no « Espace d'entraînement »
 (`gameworld/worldKinds.js`); the yard's « La fiche » step is its `formalization` module. First one: `oppose-d-une-expression`.
 
 **ONE knowledge source**: what the lesson knows is the file its pack names (`knowledge`, written in
@@ -237,16 +237,17 @@ more.
 ## 2bis. Where a student lands, and a unit's last lesson (owner, 2026-11-26)
 
 - **The lesson's address is the STUDENT'S HOME of the lesson** (`features/lessonHome/LessonHome.jsx`, drawn by `LessonIndex`):
-  one plain page in the look of the teacher's lesson page — the way into the world in huge (« Entrer dans le monde de la
-  leçon » / « Continuer l'aventure »), a status line read with no world loaded, then « Aussi dans cette leçon »: « Sujets
-  de brevet », « Page de révision », « Résumé du chapitre » (each only where it exists), then « Ce que tu sauras faire ».
+  on the one screen size it is the hub screen « Le quartier » (`features/hub/HubLesson.jsx`, STUDENT_HUB.md §1quater) —
+  « Jouer la leçon » in huge, and THREE doors since 2026-12-09 (owner): « Révision », « Mon labo », « Espace brevet »
+  (each only where it exists), then « Ce que tu sauras faire ». « Résumé du chapitre » is on the chapter screen only.
 - **The world is one step further, at `?monde=1`** (`lessons/lessonEntry.js` says it, for the home, the loading screen and
   the walks). Leaving the world (`exitTo`) comes back to this home, no longer to the catalogue. A teacher's preview
   (`?apercu=eleve`) still opens the world directly; a teacher or an admin at `?monde=…` is in the same preview
   (`lessonEntry.js › teacherInWorld`, 2026-12-08: every stage of the map open, nothing written).
 - **The lesson's tools open WITH NO WORLD** (owner, 2026-11-26: « when the student enter one of this tools the world must
-  not be loaded »): « Espace d'entraînement », « Fiche de connaissances » and « Mon labo » are on the home AND on the
-  world's title screen (« they will exist in both »). From the home they are at `?outil=entrainement|fiche|labo`
+  not be loaded »): « Espace brevet » and « Mon labo » are on the home AND on the world's title screen (« they will
+  exist in both »; « Fiche de connaissances » was DELETED by the owner on 2026-12-09 — door, page, address). From the
+  home they are at `?outil=entrainement|labo`, each in the student's frame beside his nav bar (`SideFrame`)
   (`lessons/lessonEntry.js`): `gameworld/LessonToolsLoader` loads the lesson's CONTENT only, `kit/LessonTools.jsx` mounts the
   SAME screens on `kit/ToolsRuntime.js` — the same state, the same flows (`kit/lessonFlows.js`, shared with
   `WorldRuntime`), the same save and the same evidence (`kit/runtimeWiring.js`) — and no three.js. Only a GAME LEVEL needs
@@ -254,7 +255,7 @@ more.
   to the home. A brevet paper (« Espace brevet ») is sat with no world. « Ma progression », « L'échauffement » and
   « Recommencer » stay on the world's title screen only.
 - **Everything of the training space is open from the start** (owner, 2026-11-26): « Espace brevet », every rule's games
-  (`ladder.js › nodeOpen`) and every card of « Fiche de connaissances » (`KnowledgePage.jsx`), with or without the keys of
+  (`ladder.js › nodeOpen`), with or without the keys of
   the story. Inside a rule the levels still open one after the other; the summary node still waits for the first level of
   every rule; « Ensuite » still advises the story, then the game, then the papers.
 - **A unit's LAST lesson** (kind `synthesis`, « Vers le brevet ») is NOT a world: its `index.jsx` renders

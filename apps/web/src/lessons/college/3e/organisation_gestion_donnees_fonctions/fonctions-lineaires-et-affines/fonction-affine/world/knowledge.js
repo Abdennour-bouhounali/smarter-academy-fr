@@ -338,7 +338,7 @@ export const LESSON_KNOWLEDGE = {
             'f(1) = 5 \\text{ et } f(3) = 11 \\quad \\text{donnent} \\quad a = \\dfrac{11 - 5}{3 - 1} = 3 \\text{ et } b = 5 - 3 = 2',
           trap: 'Diviser une image par son nombre, comme pour une fonction linéaire',
           exam: 'Je calcule $a$, puis $b$, puis je vérifie avec la seconde image',
-          chip: 'a = \\textcolor{#e11d48}{\\dfrac{\\text{différence des images}{\\text{différence des nombres}}}}',
+          chip: 'a = \\textcolor{#e11d48}{\\dfrac{\\text{différence des images}}{\\text{différence des nombres}}}',
           quiz: [
             {
               q: '$f$ est affine, $f(1) = 5$ et $f(3) = 11$. Son coefficient $a$ est…',

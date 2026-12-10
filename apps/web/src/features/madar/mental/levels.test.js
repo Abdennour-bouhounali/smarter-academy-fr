@@ -43,6 +43,26 @@ describe('mental arithmetic « Calcul mental » — 50 levels × 3 sub-levels', 
     });
   }
 
+  it('every problem offers three different answers, exactly one of them right, none negative unless the level is', () => {
+    for (const level of MENTAL_LEVELS) {
+      for (let sub = 1; sub <= 3; sub += 1) {
+        for (const seed of [1, 2026]) {
+          for (let i = 0; i < 25; i += 1) {
+            const p = makeProblem(seed, i, { level: level.n, sub });
+            const where = `level ${level.n}/${sub} seed ${seed} #${i}: ${p.choices.join(' | ')}`;
+            expect(p.choices, where).toHaveLength(3);
+            expect(new Set(p.choices).size, where).toBe(3);
+            expect(p.choices[p.correct], where).toBe(p.answerText);
+            expect(p.choices.filter((c) => readAnswer(c) === readAnswer(p.answerText)), where).toHaveLength(1);
+            if (level.domain !== 'relatives' && !p.answerText.startsWith('−')) {
+              expect(p.choices.some((c) => c.startsWith('−')), where).toBe(false);
+            }
+          }
+        }
+      }
+    }
+  });
+
   it('gets harder: answers grow from level 1 to level 30', () => {
     const avg = (n) => {
       let s = 0;

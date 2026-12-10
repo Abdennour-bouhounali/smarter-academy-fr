@@ -60,6 +60,12 @@ import { scopeDeclarationError } from './labScope.js';
  *   MathLabDocumentService::MAX_SUMMARY_BYTES) et ne contenir que du JSON
  *   simple. Un instrument sans `summarize` n'est pas en faute : sa carte
  *   montre l'aperçu de repli (son icône et son nom).
+ * @property {() => Promise<{default: ReadonlyArray<{id: string, check: (data: object) => boolean}>}>} [loadDefis]
+ *   FACULTATIF. Les DÉFIS DE ZÉRO de l'instrument (defis/defiKit.js) : l'import
+ *   paresseux de `tools/<outil>/defis.js`, une liste de `{ id, check }` — la
+ *   phrase de chaque défi est `defis.tools.<outil>.<id>` (mathlab.json), et
+ *   `check` une fonction PURE qui lit le document. Montrés dans le look jeu de
+ *   l'élève seulement.
  */
 
 /**
@@ -183,6 +189,9 @@ export function defineMathLabTool(definition) {
   }
   if (definition.summarize !== undefined && typeof definition.summarize !== 'function') {
     throw new Error(`[mathlab] summarize doit être une fonction pour « ${definition.id} »`);
+  }
+  if (definition.loadDefis !== undefined && typeof definition.loadDefis !== 'function') {
+    throw new Error(`[mathlab] loadDefis doit être une fonction pour « ${definition.id} »`);
   }
   const scopeError = scopeDeclarationError(definition);
   if (scopeError) throw new Error(`[mathlab] « ${definition.id} » : ${scopeError}`);

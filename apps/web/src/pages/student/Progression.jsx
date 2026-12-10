@@ -1,16 +1,12 @@
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
 import { motion, MotionConfig } from 'framer-motion';
 import { TrendingUp, BookOpen, GraduationCap, SearchX } from 'lucide-react';
-import { courseLevels, getAllGrades } from '@smarter-academy/core';
-import { getStudentActivity } from '../../lessons/common/utils/progress/getStudentActivity';
-import { getFirstModuleNumber } from '../../lessons/registry';
-import { getResumeModulePath } from '../../lessons/common/utils/progress/getResumeLesson';
-import { LESSON_PROGRESS_SYNCED_EVENT } from '../../hooks/useLessonProgressSync';
-import { AuthContext } from '../../context/AuthContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
-import { useLearningProfile } from '../../lessons/common/hooks/useLearningProfile';
-import { buildProgressionTree } from '../../features/progression/buildProgressionTree';
+import { useProgressionData } from '../../features/progression/useProgressionData';
+import HubProgress from '../../features/hub/HubProgress';
+import { useHubScreen } from '../../features/hub/HubStage';
 import { applyProgressionView, DEFAULT_VIEW } from '../../features/progression/progressionView';
 import { pickWorkNow, pickNextStep } from '../../features/progression/pickWorkNow';
 import ProgressionStats from '../../features/progression/components/ProgressionStats';
@@ -38,56 +34,8 @@ export default function Progression() {
   const { t } = useTranslation('student');
   useDocumentMeta(t('progression.metaTitle'), t('progression.metaDescription'));
 
-  const { user } = useContext(AuthContext);
-  const gradeId = user?.grade || null;
-
-  // Cette page ne montre QUE la classe courante de l'élève — le même cadrage
-  // que l'accueil de l'espace, qui appelle déjà `getStudentActivity` avec
-  // `gradeId`. Ce n'est PAS la restriction contre laquelle met en garde
-  // ARCHITECTURE.md §10 (qui vise `getResumeLesson`, ce qu'on PROPOSE, pas ce
-  // qu'un tableau de bord AFFICHE). La progression reste indexée par leçon :
-  // changer de classe ne supprime rien. Un élève sans classe voit tout.
-  //
-  // L'activité est lue dans le stockage local au montage. Deux moments
-  // peuvent la rendre obsolète sans changer `gradeId` : la fusion des lignes
-  // du serveur (useLessonProgressSync, juste après le montage) et le retour
-  // sur l'onglet après avoir travaillé une leçon — le même réflexe que
-  // l'accueil de l'espace. `tick` force alors le recalcul.
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    const bump = () => setTick((n) => n + 1);
-    window.addEventListener(LESSON_PROGRESS_SYNCED_EVENT, bump);
-    window.addEventListener('focus', bump);
-    return () => {
-      window.removeEventListener(LESSON_PROGRESS_SYNCED_EVENT, bump);
-      window.removeEventListener('focus', bump);
-    };
-  }, []);
-  const activity = useMemo(
-    () => getStudentActivity(courseLevels, gradeId ? { gradeId } : undefined),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [gradeId, tick],
-  );
-  const gradeLabel = useMemo(
-    () => getAllGrades().find((g) => g.id === gradeId)?.name || null,
-    [gradeId],
-  );
-  const { profile, status, reload } = useLearningProfile();
-  // La maîtrise vient de l'API groupée par classe : on ne garde que la
-  // sienne, sinon le compteur « compétences maîtrisées » compterait des
-  // acquis invisibles sur cette page.
-  const currentMastery = useMemo(() => {
-    const all = profile?.currentMastery || [];
-    return gradeId ? all.filter((g) => g.grade === gradeId) : all;
-  }, [profile, gradeId]);
-
-  // L'arbre complet (structure + progression + maîtrise), calculé une fois
-  // par changement de données ; la vue (recherche/filtres/tri) est une
-  // projection pure par-dessus, recalculée sans retoucher l'arbre.
-  const tree = useMemo(
-    () => buildProgressionTree(courseLevels, activity, currentMastery, { gradeId, getModulePath: getResumeModulePath, getFirstModuleNumber }),
-    [activity, currentMastery, gradeId],
-  );
+  // What the page knows (activity, mastery, the tree) is read by the hook its game screen shares.
+  const { gradeEntry, gradeLabel, activity, status, reload, tree } = useProgressionData();
   const [view, setView] = useState(DEFAULT_VIEW);
   const shown = useMemo(() => applyProgressionView(tree, view), [tree, view]);
   const workNow = useMemo(() => pickWorkNow(tree, { limit: 4 }), [tree]);
@@ -95,7 +43,6 @@ export default function Progression() {
 
   const hasStarted = activity.lessons.some((l) => l.lastVisitedAt > 0);
   // His grade has no published lesson yet: an honest « no lesson yet », not an invitation to start one.
-  const gradeEntry = gradeId ? getAllGrades().find((g) => g.id === gradeId) : null;
   const noLessonYet = gradeEntry?.lessonCount === 0;
   // Its lessons are announced (coming soon) though none is published: the programme below shows them unit by unit.
   const lessonsAnnounced = noLessonYet && gradeEntry.catalogueLessonCount > 0;
@@ -123,6 +70,15 @@ export default function Progression() {
     () => tree.grades.flatMap((g) => g.fields).filter((f) => f.agg.lessons > 0).map((f) => ({ id: f.id, title: f.title, groups: f.groups.map((gr) => ({ id: gr.id, title: gr.title, kind: gr.kind })) })),
     [tree],
   );
+
+  // THE PAGE AS A GAME SCREEN (owner, 2026-12-09; STUDENT_HUB.md): a wide window opens `HubProgress` on the same data.
+  // This page stays whole — its sorts, its fine filters, « Pourquoi ? » — behind the screen's « Liste »
+  // (`?vue=classique`) and on a narrower window.
+  const hubScreen = useHubScreen();
+  const [searchParams] = useSearchParams();
+  if (hubScreen && searchParams.get('vue') !== 'classique' && !noLessonYet) {
+    return <HubProgress gradeLabel={gradeLabel} activity={activity} tree={tree} backTo="/espace/moi" plainTo="/espace/progression?vue=classique" />;
+  }
 
   return (
     <MotionConfig reducedMotion="user">

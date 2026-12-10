@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { createOdd, pick, resultOf, step } from './sim.js';
-import { makePuzzle } from './puzzle.js';
+import { createOdd, resultOf, step, toggle } from './sim.js';
+import { fits, makePuzzle, sizeOf, sumOf } from './puzzle.js';
+import { BRIDGE_LEVELS, bridgeLevelsByDomain } from './levels.js';
 import { LIVES, SCHEDULE, timeLimit } from './constants.js';
 import { maxPuzzles, maxRounds, perfectScore } from './bound.js';
 import { perHit } from '../sniper/constants.js';
 import { keyOf } from '../sniper/cards.js';
-import { LEVELS, POSITIONS, posOf } from '../sniper/levels.js';
+import { POSITIONS, posOf } from '../sniper/levels.js';
 
 const DT = 1 / 60;
 const run = (game, seconds, onEvent = () => {}) => {
@@ -15,43 +16,73 @@ const run = (game, seconds, onEvent = () => {}) => {
     for (const e of step(game, DT)) if (e) onEvent(e, game);
   }
 };
-/** Un joueur parfait et rapide : il touche « L’intrus » dès que l'énigme paraît. */
-const perfect = (game) => { if (!game.reveal) pick(game, game.puzzle.oddIndex); };
+/** Un joueur parfait et rapide : il pose les bonnes planches dès que l'énigme paraît. */
+const perfect = (game) => { let e = null; if (!game.reveal) for (const j of game.puzzle.solution) e = toggle(game, j); return e; };
+/** Il pose des planches qui ne comblent pas le vide. */
+const botch = (game) => {
+  const p = game.puzzle;
+  const bad = p.planks.map((_, j) => j).filter((j) => !p.solution.includes(j));
+  let e = null;
+  for (const j of [...p.solution.slice(0, p.k - 1), bad[0]]) e = toggle(game, j);
+  return e;
+};
 
-describe('odd one out « L’intrus »', () => {
-  it('every puzzle of every level has exactly ONE odd card, and all the others share one value', () => {
-    for (const level of LEVELS) {
+describe('« Le pont des nombres » (the game `odd`)', () => {
+  it('has 50 distinct levels in eight families', () => {
+    expect(BRIDGE_LEVELS).toHaveLength(50);
+    expect(new Set(BRIDGE_LEVELS.map((l) => l.id)).size).toBe(50);
+    expect(bridgeLevelsByDomain().flatMap((d) => d.levels)).toHaveLength(50);
+  });
+
+  it('every puzzle of every level has exactly ONE choice of k planks that fills the gap, all planks different, the gap positive and visible', () => {
+    for (const level of BRIDGE_LEVELS) {
       for (let sub = 1; sub <= 3; sub += 1) {
         for (const seed of [11, 2026]) {
-          for (const i of [0, 1, 2]) {
+          for (const i of [0, 1, 2, 3, 4, 5]) {
             const p = makePuzzle(seed, i, { level: level.n, sub });
-            const where = `level ${level.n}/${sub} seed ${seed} puzzle ${i}`;
-            expect(p.cards.length, where).toBeGreaterThanOrEqual(4);
-            expect(p.cards.length, where).toBeLessThanOrEqual(5);
-            expect(p.cards.filter((c) => c.odd), where).toHaveLength(1);
-            const keys = new Set(p.cards.filter((c) => !c.odd).map((c) => keyOf(c.value)));
-            expect(keys.size, where).toBe(1);
-            expect([...keys][0], where).toBe(keyOf(p.common.value));
-            expect(keyOf(p.cards[p.oddIndex].value), where).not.toBe(keyOf(p.common.value));
+            const where = `level ${level.n}/${sub} seed ${seed} puzzle ${i}: ${p.planks.map((x) => x.text).join(' | ')}`;
+            expect(p.planks.length, where).toBeGreaterThanOrEqual(4);
+            expect(p.planks.length, where).toBeLessThanOrEqual(6);
+            expect(p.k, where).toBe(level.k);
+            expect(new Set(p.planks.map((c) => keyOf(c.value))).size, where).toBe(p.planks.length);
+            expect(fits(p.planks, p.k, p.target), where).toEqual([p.solution]);
+            expect(keyOf(sumOf(p.solution.map((j) => p.planks[j]))), where).toBe(keyOf(p.target));
+            expect(sizeOf(p.target), where).toBeGreaterThan(0);
+            expect(sizeOf(p.target) * 4, where).toBeGreaterThanOrEqual(Math.max(...p.planks.map((c) => Math.abs(sizeOf(c.value)))));
+            for (const c of p.planks) expect(c.cut, where).toBe(sizeOf(c.value) < 0);
           }
         }
       }
     }
   });
 
-  it('the odd card scores, an equal card or the clock costs a shield, and the answer stays on screen', () => {
+  it('the bridge that fills the gap scores, a wrong bridge or the clock costs a shield, and what happened stays on screen', () => {
     const game = createOdd(5, { start: posOf(20), warmup: false });
-    const wrongIndex = game.puzzle.cards.findIndex((c) => !c.odd);
-    expect(pick(game, wrongIndex)).toMatchObject({ type: 'wrong' });
+    expect(botch(game)).toMatchObject({ type: 'wrong' });
+    expect(['short', 'long']).toContain(game.reveal.side);
     expect(game.lives).toBe(LIVES - 1);
-    expect(pick(game, game.puzzle.oddIndex)).toBeNull();
+    expect(toggle(game, 0)).toBeNull();
     run(game, SCHEDULE.revealMs / 1000 + 0.05);
     expect(game.i).toBe(1);
-    expect(pick(game, game.puzzle.oddIndex)).toMatchObject({ type: 'hit', points: perHit(20) });
+    expect(game.chosen).toEqual([]);
+    expect(perfect(game)).toMatchObject({ type: 'hit', points: perHit(20) });
     run(game, SCHEDULE.revealMs / 1000 + 0.05);
     run(game, timeLimit(game.i) + 0.05);
     expect(game.timeouts).toBe(1);
     expect(game.lives).toBe(LIVES - 2);
+  });
+
+  it('a plank laid can be taken back; the bridge is judged at the last plank only', () => {
+    const game = createOdd(8, { start: posOf(3), warmup: false });
+    const [a, b] = game.puzzle.solution;
+    expect(toggle(game, a)).toMatchObject({ type: 'lay', index: a });
+    expect(toggle(game, a)).toMatchObject({ type: 'lift', index: a });
+    expect(game.chosen).toEqual([]);
+    expect(game.reveal).toBeNull();
+    toggle(game, b);
+    expect(toggle(game, a)).toMatchObject({ type: 'hit' });
+    expect(game.reveal.chosen).toEqual([b, a]);
+    expect(toggle(game, 99)).toBeNull();
   });
 
   it('adapts every five puzzles and ends with no revive', () => {
@@ -85,7 +116,7 @@ describe('odd one out « L’intrus »', () => {
     const game = createOdd(6, { start: posOf(25) });
     expect(game.puzzle.level).toBe(23);
     for (let n = 0; n < 5; n += 1) {
-      pick(game, game.puzzle.cards.findIndex((c) => !c.odd));
+      botch(game);
       run(game, SCHEDULE.revealMs / 1000 + 0.05);
     }
     expect(game.lives).toBe(LIVES);

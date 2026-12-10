@@ -8,8 +8,9 @@
  * les points sont ceux des autres jeux de mathématiques (sniper/levels.js,
  * sniper/adapt.js) ; seuls le catalogue et l'entrée par année sont propres.
  *
- * Un problème : { tokens, answer (valeur exacte), answerText } — la réponse est
- * toujours un entier ou un décimal fini, écrit avec la virgule (« 1,2 », « −4 »).
+ * Un problème : { tokens, answer (valeur exacte), answerText, choices, correct } — la réponse est
+ * toujours un entier ou un décimal fini, écrit avec la virgule (« 1,2 », « −4 ») ; `choices` sont les trois
+ * réponses proposées (les portes de la course), `correct` le rang de la bonne.
  * `problems.test.js` relit chaque problème avec un évaluateur indépendant.
  */
 import { createRng } from '../engine/rng';
@@ -202,10 +203,38 @@ export function mentalLevelsByDomain() {
   return MENTAL_DOMAINS.map((domain) => ({ domain, levels: MENTAL_LEVELS.filter((l) => l.domain === domain) }));
 }
 
-/** Le problème i d'une graine, au niveau `level` (1…50) et au sous-niveau `sub` (1…3). */
+/** Un entier `m` compté en 10^−k, écrit avec la virgule (« 1,2 », « −4 »). */
+const scaled = (m, k) => decimalOf(rat(m, 10 ** k));
+
+/**
+ * LES TROIS RÉPONSES d'un problème (les portes devant la fusée) : la bonne et deux VOISINES — les fautes qu'on fait
+ * vraiment (une unité de trop, une dizaine oubliée, le signe, la virgule décalée). Toujours trois écritures
+ * différentes ; jamais un négatif quand le calcul n'en a pas.
+ */
+function choicesFor(rng, { answer, answerText, domain }) {
+  const k = answerText.includes(',') ? answerText.split(',')[1].length : 0;
+  const m = (answer.n * 10 ** k) / answer.d;
+  const signedOk = domain === 'relatives' || m < 0;
+  const near = [m + 1, m - 1, m + 2, m - 2];
+  if (Math.abs(m) >= 20) near.push(m + 10, m - 10);
+  if (Math.abs(m) >= 200) near.push(m + 100, m - 100);
+  if (signedOk && m !== 0) near.push(-m);
+  const texts = near.filter((x) => signedOk || x >= 0).map((x) => scaled(x, k));
+  if (k > 0 || domain === 'decimals') texts.push(scaled(m, k + 1), scaled(m * 10, k));
+  const pool = [...new Set(texts)].filter((x) => x && x !== answerText);
+  const wrong = [];
+  while (wrong.length < 2 && pool.length) wrong.push(pool.splice(rng.int(0, pool.length - 1), 1)[0]);
+  const correct = rng.int(0, wrong.length);
+  const choices = [...wrong];
+  choices.splice(correct, 0, answerText);
+  return { choices, correct };
+}
+
+/** Le problème i d'une graine, au niveau `level` (1…50) et au sous-niveau `sub` (1…3), avec ses trois réponses. */
 export function makeProblem(seed, i, { level = 1, sub = 1 } = {}) {
   const meta = mentalLevelAt(level);
   const rng = createRng((seed ^ Math.imul(i + 1, 0x9e3779b1) ^ Math.imul(meta.n * 3 + sub, 0xc2b2ae35)) >>> 0);
   const p = B[meta.build](rng, sub);
-  return { i, level: meta.n, sub, levelId: meta.id, domain: meta.domain, tokens: p.tokens, answer: p.answer, answerText: decimalOf(p.answer) };
+  const base = { i, level: meta.n, sub, levelId: meta.id, domain: meta.domain, tokens: p.tokens, answer: p.answer, answerText: decimalOf(p.answer) };
+  return { ...base, ...choicesFor(rng, base) };
 }

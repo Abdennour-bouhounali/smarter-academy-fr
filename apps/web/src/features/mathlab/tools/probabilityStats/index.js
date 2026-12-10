@@ -33,4 +33,6 @@ export const probabilityStatsTool = defineMathLabTool({
   createInitialData: createProbabilityStatsData,
   summarize: summarizeProbabilityStats,
   load: () => import('./ProbabilityStatsTool.jsx'),
+  // Les défis de Zéro de cet instrument (defis/defiKit.js) — chargés avec lui, dans le look jeu.
+  loadDefis: () => import('./defis.js'),
 });

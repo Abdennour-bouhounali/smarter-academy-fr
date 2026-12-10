@@ -53,6 +53,7 @@ import { loadKit, saveKit } from './store';
 import { LaunchSound } from './sound';
 import { Write, Sort, Place, Graph } from './gestures';
 import './launchKit.css';
+import { useSoundPrefs } from '../../../sound/useSound';
 
 const LessonLab = lazy(() => import('../lessonlab/LessonLab'));
 
@@ -210,7 +211,9 @@ export default function LaunchKit({ lessonCode, lessonTitle, onDone, onClose, in
   const [value, setValue] = useState(null);
   const [unsure, setUnsure] = useState(false);
   const [signal, setSignal] = useState(null);
-  const [sound, setSound] = useState(store0.sound ?? true);
+  // the STUDENT's effects switch (SOUND.md), the same everywhere
+  const [prefs, setPrefs] = useSoundPrefs();
+  const sound = prefs.fx;
   const [now, setNow] = useState(0);
   const [cap, setCap] = useState(null);
   const [capEnd, setCapEnd] = useState(null); // the capsule of the gate: { item, step, ex, mistake, shown }
@@ -474,8 +477,7 @@ export default function LaunchKit({ lessonCode, lessonTitle, onDone, onClose, in
   const toggleSound = () => {
     const on = !sound;
     if (on) (audio.current ??= new LaunchSound()).play('on');
-    setSound(on);
-    saveKit({ ...loadKit(), sound: on });
+    setPrefs({ fx: on });
   };
   const askClose = () => {
     if (phase === 'play' || phase === 'capsule') setQuit(true);

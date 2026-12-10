@@ -7,7 +7,14 @@
  *   - « something is left » is a soft low pair of notes (`rest`) — never a buzzer: the lab has no wrong answer;
  *   - a material has its noise: scissors (`snip`), a pencil (`pencil`), a drawer (`drawer`), the wheel of a padlock (`click`).
  * Every name an instrument plays must exist in SOUNDS (checked by lab.test.js). The switch of the lab turns everything off.
+ *
+ * SINCE 2026-12-10 (owner, on the sound audit: « fix it »): the NOTES stay played by the browser — a number has a pitch,
+ * that is the instrument of the maths —, but every MATERIAL is a real recording (public/sounds/lab/SOURCES.md, the shared
+ * `fx/` set): scissors, pencil, eraser, drawers, dice, the bench's keys. `s.rec(path, o)` plays one, its synthesised
+ * noise answering only while the file is not decoded yet. The context and the switch are the sound service's (SOUND.md).
  */
+import { audioContext, bufferOf, fxBus, playSound, preload, soundPrefs } from '../../../sound/service';
+
 const SCALE = [0, 2, 4, 7, 9]; // pentatonic: any two notes of the lab sound well together
 const N = (semi) => 261.63 * 2 ** (semi / 12);
 
@@ -71,40 +78,20 @@ export const SOUNDS = {
     s.tone({ f: N(36), t: 0.34, d: 0.7, g: 0.05 });
   },
   // ── materials ──
-  swap: (s) => {
-    s.tone({ f: 330, d: 0.22, g: 0.17, slide: 2 });
-    s.tone({ f: 660, d: 0.22, g: 0.17, slide: 0.5 });
-  },
+  swap: (s) => s.rec('ligne-express/whoosh', { g: 0.35, rate: 1.3 }, () => s.tone({ f: 330, d: 0.22, g: 0.17, slide: 2 })),
   snip: (s, side = 1) => {
-    s.noise({ d: 0.04, g: 0.2, from: 6000, to: 3500 });
-    s.noise({ t: 0.07, d: 0.05, g: 0.22, from: 5000, to: 2500 });
-    s.tone({ f: pitchOf(side), t: 0.1, d: 0.25, type: 'triangle', g: 0.2 });
+    s.rec('lab/snip', { g: 0.5 }, () => s.noise({ d: 0.04, g: 0.2, from: 6000, to: 3500 }));
+    s.tone({ f: pitchOf(side), t: 0.1, d: 0.25, type: 'triangle', g: 0.2 }); // the side's note: the count, heard
   },
-  undo: (s) => s.tone({ f: 520, d: 0.2, g: 0.16, slide: 0.55 }),
-  pencil: (s) => {
-    [0, 0.07, 0.15].forEach((t, i) => s.noise({ t, d: 0.06 + i * 0.01, g: 0.1, from: 3200 + i * 500, to: 1900 }));
-  },
-  erase: (s) => s.noise({ d: 0.22, g: 0.07, from: 900, to: 1500 }),
+  undo: (s) => s.rec('fx/close', { g: 0.4, rate: 1.15 }, () => s.tone({ f: 520, d: 0.2, g: 0.16, slide: 0.55 })),
+  pencil: (s) => s.rec('lab/pencil', { g: 0.4 }, () => s.noise({ d: 0.08, g: 0.1, from: 3200, to: 1900 })),
+  erase: (s) => s.rec('world/paper', { g: 0.4, rate: 1.2 }, () => s.noise({ d: 0.22, g: 0.07, from: 900, to: 1500 })),
   // ── the bench ──
-  ui: (s) => s.tone({ f: 620, d: 0.05, g: 0.14 }),
-  open: (s) => {
-    s.tone({ f: 110, d: 0.12, g: 0.25, slide: 0.6 });
-    s.tone({ f: N(7), t: 0.04, d: 0.12, type: 'triangle', g: 0.16 });
-    s.tone({ f: N(12), t: 0.12, d: 0.22, type: 'triangle', g: 0.16 });
-  },
-  drawer: (s) => {
-    s.noise({ d: 0.28, g: 0.12, from: 300, to: 1400 });
-    s.tone({ f: 95, t: 0.24, d: 0.1, g: 0.25, slide: 0.6 });
-  },
-  shut: (s) => {
-    s.noise({ d: 0.2, g: 0.1, from: 1200, to: 300 });
-    s.tone({ f: 85, t: 0.16, d: 0.1, g: 0.25, slide: 0.6 });
-  },
-  dice: (s) => {
-    for (let i = 0; i < 5; i += 1)
-      s.tone({ f: 500 + ((i * 337) % 600), t: i * 0.045, d: 0.035, type: 'square', g: 0.06 });
-    s.tone({ f: N(12), t: 0.26, d: 0.2, type: 'triangle', g: 0.2 });
-  },
+  ui: (s) => s.rec('fx/press', { g: 0.35 }, () => s.tone({ f: 620, d: 0.05, g: 0.14 })),
+  open: (s) => s.rec('fx/open', { g: 0.4 }, () => s.tone({ f: 110, d: 0.12, g: 0.25, slide: 0.6 })),
+  drawer: (s) => s.rec('lab/drawer', { g: 0.45 }, () => s.noise({ d: 0.28, g: 0.12, from: 300, to: 1400 })),
+  shut: (s) => s.rec('lab/shut', { g: 0.45 }, () => s.noise({ d: 0.2, g: 0.1, from: 1200, to: 300 })),
+  dice: (s) => s.rec('lab/dice', { g: 0.5 }, () => s.noise({ d: 0.2, g: 0.1, from: 3000, to: 900 })),
   quest: (s) => {
     [12, 16, 19, 24].forEach((x, i) => s.tone({ f: N(x), t: i * 0.08, d: 0.4, type: 'triangle', g: 0.2 }));
     s.tone({ f: N(36), t: 0.32, d: 0.5, g: 0.05 });
@@ -134,20 +121,22 @@ export class LabSound {
     this.log = log;
   }
 
-  /** The context is made at the first sound — always inside a gesture of the student, so no browser blocks it. */
+  /** THE page's context (the sound service's), its mix into the service's effects bus. */
   wake() {
     if (this.ctx && this.ctx.state !== 'closed') {
       if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
       return;
     }
-    const AC = typeof window !== 'undefined' ? window.AudioContext || window.webkitAudioContext : null;
-    if (!AC) return;
-    this.ctx = new AC();
+    const ctx = audioContext();
+    if (!ctx) return;
+    this.ctx = ctx;
     const comp = this.ctx.createDynamicsCompressor(); // several sounds at once (a tick, a chime, a star) never clip
     this.out = this.ctx.createGain();
     this.out.gain.value = 0.85;
     this.out.connect(comp);
-    comp.connect(this.ctx.destination);
+    comp.connect(fxBus());
+    this.comp = comp;
+    preload(['lab/snip', 'lab/pencil', 'lab/drawer', 'lab/shut', 'lab/dice', 'world/paper', 'fx/press', 'fx/open', 'fx/close']);
     const len = this.ctx.sampleRate;
     this.buf = this.ctx.createBuffer(1, len, len);
     const data = this.buf.getChannelData(0);
@@ -188,10 +177,16 @@ export class LabSound {
     src.start(now, Math.random() * 0.5, d + 0.02);
   }
 
+  /** A recording (a path under public/sounds/) into this instrument's mix; `fallback` while it is not decoded. */
+  rec(path, { g = 0.4, rate = 1 } = {}, fallback = null) {
+    if (bufferOf(path)) playSound(path, { gain: g, rate, spread: 0.04, out: this.out });
+    else fallback?.();
+  }
+
   /** Plays a sound of the palette; `p` and `q` are its numbers (the value under the hand, a divisor and its partner…). */
   play(name, p, q) {
     const make = this.palette[name];
-    if (!make) return false;
+    if (!make || !soundPrefs().fx) return false;
     try {
       this.wake();
       if (!this.ctx) return false;
@@ -206,8 +201,13 @@ export class LabSound {
     } // a sound never breaks the lab
   }
 
+  /** The page's context is the service's and stays open: only this instrument's mix leaves it. */
   dispose() {
-    if (this.ctx) this.ctx.close().catch(() => {});
+    try {
+      this.comp?.disconnect();
+    } catch {
+      /* already gone */
+    }
     this.ctx = null;
   }
 }

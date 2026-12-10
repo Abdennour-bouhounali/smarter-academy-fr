@@ -1,24 +1,24 @@
 /**
- * « L’intrus » — la simulation (pure : aucun DOM, aucune horloge).
+ * « Le pont des nombres » — la simulation (pure : aucun DOM, aucune horloge). Le jeu `odd` du serveur.
  *
- * Une énigme après l'autre ; chacune montre 4 ou 5 cartes égales sauf une.
+ * Une énigme après l'autre : un VIDE d'une longueur donnée, 4 à 6 PLANCHES. L'élève en pose `k` (2 ou 3) sur le vide
+ * — `toggle` pose une planche, ou la reprend ; à la `k`-ième le pont est jugé :
  *
- *   « L’intrus » touché          +points (ceux du niveau × multiplicateur ≤ ×4)
- *   une carte égale touchée  −1 bouclier, la série retombe
- *   le temps écoulé          −1 bouclier
+ *   le pont comble le vide pile   +points (ceux du niveau × multiplicateur ≤ ×4), Zéro traverse
+ *   trop court ou trop long       −1 bouclier, la série retombe
+ *   le temps écoulé               −1 bouclier
  *
- * Après chaque choix, la RÉPONSE reste affichée `revealMs` : ce que les cartes
- * partagent, ce que vaut « L’intrus ». Toutes les `puzzlesPerRound` énigmes, la
- * manche se clôt : parfaite → +bonus, un bouclier rendu, un sous-niveau plus
- * haut ; deux fautes → plus bas (sniper/adapt.js). Plus de bouclier : fin, sans
- * reprise (le jeu est gratuit).
+ * Après chaque pont, ce qui s'est passé reste affiché `revealMs` : SES planches, leur total, trop court ou trop long —
+ * jamais les bonnes planches. Toutes les `puzzlesPerRound` énigmes, la manche se clôt : parfaite → +bonus, un bouclier
+ * rendu, un sous-niveau plus haut ; deux fautes → plus bas (sniper/adapt.js). Plus de bouclier : fin, sans reprise.
  *
- *   step(game, dt) → événements   (puzzle, hit, wrong, timeout, roundEnd, over)
- *   pick(game, index) → événement | null
+ *   step(game, dt) → événements   (puzzle, lay, hit, wrong, timeout, roundEnd, over)
+ *   toggle(game, index) → événement | null
  */
-import { makePuzzle } from './puzzle';
+import { makePuzzle, sizeOf, sumOf } from './puzzle';
 import { LIVES, SCHEDULE, STREAK_STEP, timeLimit } from './constants';
 import { perHit } from '../sniper/constants';
+import { keyOf } from '../sniper/cards';
 import { clampPos, levelOfPos, subOfPos } from '../sniper/levels';
 import { adaptStep, warmStart } from '../sniper/adapt';
 
@@ -53,6 +53,8 @@ export function createOdd(seed, { start = 0, autopilot = false, warmup = true } 
     round: { hits: 0, faults: 0 },
     i: 0,
     t: 0,
+    // Les planches posées sur le vide, dans l'ordre où il les a posées.
+    chosen: [],
     reveal: null,
     puzzle: null,
     lastChange: null,
@@ -68,9 +70,12 @@ function loseLife(game) {
   game.lives -= 1;
 }
 
-function settle(game, picked) {
+/** Le pont est jugé : `chosen` = ses planches (null : le temps est écoulé). */
+function settle(game, chosen) {
   const p = game.puzzle;
-  const correct = picked !== null && p.cards[picked]?.odd;
+  const sum = chosen ? sumOf(chosen.map((j) => p.planks[j])) : null;
+  const correct = Boolean(sum) && keyOf(sum) === keyOf(p.target);
+  const left = SCHEDULE.revealMs / 1000;
   if (correct) {
     game.streak += 1;
     game.bestStreak = Math.max(game.bestStreak, game.streak);
@@ -79,22 +84,31 @@ function settle(game, picked) {
     game.score += points;
     game.hits += 1;
     game.round.hits += 1;
-    game.reveal = { picked, correct: true, left: SCHEDULE.revealMs / 1000 };
+    game.reveal = { chosen, sum, correct: true, left };
     return { type: 'hit', points, mult, streak: game.streak };
   }
   game.streak = 0;
   game.round.faults += 1;
-  if (picked === null) game.timeouts += 1; else game.wrong += 1;
+  if (chosen === null) game.timeouts += 1; else game.wrong += 1;
   loseLife(game);
-  game.reveal = { picked, correct: false, left: SCHEDULE.revealMs / 1000 };
-  return { type: picked === null ? 'timeout' : 'wrong', picked };
+  const side = chosen === null ? null : sizeOf(sum) < sizeOf(p.target) ? 'short' : 'long';
+  game.reveal = { chosen, sum, correct: false, side, left };
+  return { type: chosen === null ? 'timeout' : 'wrong', side };
 }
 
-/** Toucher la carte `index` de l'énigme en cours. */
-export function pick(game, index) {
+/** Poser la planche `index` sur le vide — ou la reprendre si elle y est. La `k`-ième posée, le pont est jugé. */
+export function toggle(game, index) {
   if (game.status !== 'playing' || game.reveal) return null;
-  if (index < 0 || index >= game.puzzle.cards.length) return null;
-  return settle(game, index);
+  const p = game.puzzle;
+  if (!Number.isInteger(index) || index < 0 || index >= p.planks.length) return null;
+  const at = game.chosen.indexOf(index);
+  if (at >= 0) {
+    game.chosen = game.chosen.filter((j) => j !== index);
+    return { type: 'lift', index };
+  }
+  game.chosen = [...game.chosen, index];
+  if (game.chosen.length < p.k) return { type: 'lay', index };
+  return settle(game, game.chosen);
 }
 
 function next(game, events) {
@@ -102,6 +116,7 @@ function next(game, events) {
   game.i += 1;
   game.t = 0;
   game.reveal = null;
+  game.chosen = [];
   if (game.i % per === 0) {
     const level = game.puzzle.level;
     const perfect = game.round.faults === 0 && game.round.hits === per;
@@ -142,8 +157,10 @@ export function step(game, dt) {
     return events;
   }
   game.t += dt;
-  if (game.autopilot && game.t > 1.6 + (game.i % 3) * 0.4) {
-    events.push(pick(game, game.puzzle.oddIndex));
+  if (game.autopilot) {
+    // La démonstration : elle pose les bonnes planches, une à une.
+    const want = game.puzzle.solution[game.chosen.length];
+    if (game.t > 1 + game.chosen.length * 0.7) events.push(toggle(game, want));
     return events;
   }
   if (game.t >= timeLimit(game.i)) events.push(settle(game, null));

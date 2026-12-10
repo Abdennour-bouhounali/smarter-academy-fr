@@ -5,7 +5,7 @@ import katex from 'katex';
 import { getUnitById } from '@smarter-academy/core';
 import { getBuiltLessons, lessonPackFlags, lessonsWithPack } from '../../lessons/registry';
 import { validateGeoFigure } from '../../lessons/common/components/geoFigure';
-import { keepTogether, loadUnitSummary, summaryLessons, unitSummaryPath } from './unitSummary';
+import { keepTogether, loadChapterIdeas, loadUnitSummary, summaryLessons, unitSummaryPath } from './unitSummary';
 import { hasRevision, revisionPath, toolHasContent } from '../classSession/boardLessons';
 
 /** Every revision page written, by the folder it is in — found on disk, so a page is checked before its pack names it. */
@@ -190,18 +190,43 @@ describe('« la page de révision » (REVISION_PAGE.md)', () => {
     });
   }
 
-  it('« le résumé de l’unité » exists only once every lesson of the unit is complete, the synthesis apart', () => {
-    // « Multiples et diviseurs » is complete since 2026-11-26 (its four lessons; the synthesis apart): its summary holds
-    // them in the unit's order. « Thalès » still has lessons to come: no summary yet
+  it('« le résumé de l’unité » shows what exists: a unit has one as soon as ONE lesson has its sheets (owner, 2026-12-10)', () => {
+    // its lessons in the unit's order, the synthesis (« Vers le brevet ») and the old « leçons complètes » apart
     expect(summaryLessons(getUnitById('multiples-et-diviseurs')).map((l) => l.id)).toEqual([
       'decomposer-en-facteurs-premiers',
       'trouver-le-pgcd',
       'fraction-irreductible',
       'multiples-et-diviseurs-communs',
     ]);
-    expect(summaryLessons(getUnitById('thales-et-triangles-semblables'))).toEqual([]);
+    // « Thalès » still has lessons to come: since 2026-12-10 its summary holds the two that exist
+    expect(summaryLessons(getUnitById('thales-et-triangles-semblables')).map((l) => l.id)).toEqual([
+      'triangles-semblables',
+      'thales-configuration-papillon',
+    ]);
+    for (const unit of [getUnitById('thales-et-triangles-semblables'), getUnitById('multiples-et-diviseurs')])
+      for (const lesson of summaryLessons(unit))
+        expect(lesson.kind === 'legacy' || lesson.kind === 'synthesis', lesson.id).toBe(false);
     expect(summaryLessons(null)).toEqual([]);
     expect(unitSummaryPath('multiples-et-diviseurs')).toBe('/espace/revision/unite/multiples-et-diviseurs');
+  });
+
+  it('the street’s windows: every idea of every lesson has its rule, and its chip, rule and example draw on ONE line', async () => {
+    const lessons = ruleLessons();
+    const chapter = await loadChapterIdeas(lessons);
+    for (const { id, ideas } of chapter) {
+      // the street's layout holds four windows a shop (street.js)
+      expect(ideas.length, id).toBeGreaterThan(0);
+      expect(ideas.length, id).toBeLessThanOrEqual(4);
+      for (const idea of ideas) {
+        expect(idea.title && idea.rule && idea.chip, `${id} ${idea.id}`).toBeTruthy();
+        for (const tex of [idea.chip, idea.rule, idea.example].filter(Boolean)) {
+          expect(renders(tex), `${id} ${idea.id}: ${tex}`).not.toThrow();
+          expect(tex, `${id} ${idea.id}: a window's formula is one line`).not.toMatch(/\\\\|\\begin\{/);
+        }
+        for (const text of [idea.trap, idea.hook, idea.exam].filter(Boolean))
+          for (const tex of maths(text)) expect(renders(tex), `${id} ${idea.id}: ${tex}`).not.toThrow();
+      }
+    }
   });
 
   it('every lesson with knowledge sheets gives the summary complete rows whose formulas render', async () => {

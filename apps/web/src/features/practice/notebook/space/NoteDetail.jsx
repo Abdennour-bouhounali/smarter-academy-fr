@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Star, RotateCcw, Archive, ArchiveRestore, Trash2, Printer, ExternalLink, Check, Circle, LoaderCircle, CloudOff, BookOpen, MapPin, PencilLine, CircleHelp,
@@ -18,6 +18,8 @@ import {
 } from '../noteContent';
 import ConfirmDialog from './ConfirmDialog';
 import { PrintDialog } from './PrintSheet';
+import HubNote, { HubNoteWait } from '../../../hub/HubNote';
+import { useHubScreen } from '../../../hub/HubStage';
 import {
   NOTE_TYPES, typeOf, contextTrail, sourceLinkFor, formatDate, notebookPaths,
 } from './noteMeta';
@@ -45,6 +47,8 @@ export default function NoteDetail() {
   const { token } = useContext(AuthContext);
   const base = useWorkspaceBase();
   const paths = notebookPaths(base);
+  const hubScreen = useHubScreen();
+  const [searchParams] = useSearchParams();
 
   const [note, setNote] = useState(null);
   const [missing, setMissing] = useState(false);
@@ -135,7 +139,13 @@ export default function NoteDetail() {
     }
   };
 
+  // THE NOTE AS A GAME SCREEN (owner, 2026-12-09; STUDENT_HUB.md §1ter): the student's wide window opens the book on
+  // the page he writes. The plain page stays for a narrower window, behind `?vue=classique`, and for the teacher.
+  const game = hubScreen && base === '/espace' && searchParams.get('vue') !== 'classique';
+
   if (missing) {
+    if (game) return <HubNoteWait backTo={paths.root} line={s('detail.notFound')} />;
+
     return (
       <div className="sa-page py-10">
         <BackLink />
@@ -144,6 +154,8 @@ export default function NoteDetail() {
     );
   }
   if (!note || initialHtml === null) {
+    if (game) return <HubNoteWait backTo={paths.root} />;
+
     return <div className="sa-page py-10"><BackLink /><div className="sa-ns-skeleton mt-6 !h-72" /></div>;
   }
 
@@ -157,6 +169,69 @@ export default function NoteDetail() {
     error: { Icon: CloudOff, label: t('notebook.window.statusDirty') },
   };
   const st = STATUS[status];
+
+  // The paper and the tools are mounted ONCE, whichever look draws around them.
+  const sheet = (
+    <div className="sa-nb-sheet">
+      <div style={{ display: preview ? 'none' : 'block' }}>
+        <NotebookEditor
+          ref={editorRef}
+          initialHtml={initialHtml}
+          onChange={onEditorChange}
+          onStateChange={setToolState}
+          placeholder={t('notebook.notePlaceholder')}
+          ariaLabel={s('detail.editorAria')}
+        />
+      </div>
+      {preview && (isEmptyContent(previewHtml) ? <p className="text-slate-500 text-sm">{t('notebook.window.previewEmpty')}</p> : <NotebookContent content={previewHtml} />)}
+    </div>
+  );
+  const toolbar = (
+    <NotebookToolbar
+      exec={(cmd, value) => editorRef.current?.exec(cmd, value)}
+      state={toolState}
+      preview={preview}
+      onTogglePreview={() => { if (!preview) setPreviewHtml(htmlRef.current); setPreview((p) => !p); }}
+    />
+  );
+  const saveDisabled = status === 'saving' || status === 'saved' || preview;
+  const windows = (
+    <>
+      <ConfirmDialog open={confirmDelete} title={s('detail.deleteTitle')} body={s('detail.deleteBody')} confirmLabel={s('detail.deleteConfirm')} onConfirm={remove} onCancel={() => setConfirmDelete(false)} />
+      <PrintDialog open={printOpen} sets={{ this: [{ ...note, title: title || note.title }] }} defaultMode="this" onClose={() => setPrintOpen(false)} />
+    </>
+  );
+
+  if (game) {
+    return (
+      <>
+        <HubNote
+          backTo={paths.root}
+          base={base}
+          note={note}
+          title={title}
+          onTitle={(next) => { setTitle(next); markDirty(); }}
+          noteType={noteType}
+          onNoteType={(next) => { setNoteType(next); markDirty(); }}
+          mistakeType={mistakeType}
+          onMistakeType={(next) => { setMistakeType(next); markDirty(); }}
+          mistakeTypes={MISTAKE_TYPES.map((m) => ({ id: m.id, label: t(m.labelKey) }))}
+          status={status}
+          statusLine={st}
+          error={error}
+          saveLabel={status === 'saved' ? t('notebook.window.statusSaved') : tc('save')}
+          saveDisabled={saveDisabled}
+          onSave={save}
+          onToggle={toggle}
+          onPrint={() => setPrintOpen(true)}
+          onDelete={() => setConfirmDelete(true)}
+          sheet={<div className="sa-nb-paper">{sheet}</div>}
+          toolbar={toolbar}
+        />
+        {windows}
+      </>
+    );
+  }
 
   return (
     <div className="sa-page py-8 sm:py-10" data-nb-detail={note.id}>
@@ -198,25 +273,8 @@ export default function NoteDetail() {
           />
 
           <div className="sa-ns-paper">
-            <div className="sa-nb-sheet">
-              <div style={{ display: preview ? 'none' : 'block' }}>
-                <NotebookEditor
-                  ref={editorRef}
-                  initialHtml={initialHtml}
-                  onChange={onEditorChange}
-                  onStateChange={setToolState}
-                  placeholder={t('notebook.notePlaceholder')}
-                  ariaLabel={s('detail.editorAria')}
-                />
-              </div>
-              {preview && (isEmptyContent(previewHtml) ? <p className="text-slate-500 text-sm">{t('notebook.window.previewEmpty')}</p> : <NotebookContent content={previewHtml} />)}
-            </div>
-            <NotebookToolbar
-              exec={(cmd, value) => editorRef.current?.exec(cmd, value)}
-              state={toolState}
-              preview={preview}
-              onTogglePreview={() => { if (!preview) setPreviewHtml(htmlRef.current); setPreview((p) => !p); }}
-            />
+            {sheet}
+            {toolbar}
           </div>
 
           {error && <p role="alert" className="mt-3 text-sm font-semibold text-rose-700">{error}</p>}
@@ -224,7 +282,7 @@ export default function NoteDetail() {
             <span className="sa-nb-status" data-state={status} role="status" aria-live="polite">
               {st ? <><st.Icon size={14} aria-hidden="true" fill={status === 'dirty' ? 'currentColor' : 'none'} /> {st.label}</> : <span className="opacity-0" aria-hidden="true">·</span>}
             </span>
-            <button type="button" className="sa-ns-btn sa-ns-btn--primary" onClick={save} disabled={status === 'saving' || status === 'saved' || preview} data-nb-save>
+            <button type="button" className="sa-ns-btn sa-ns-btn--primary" onClick={save} disabled={saveDisabled} data-nb-save>
               {status === 'saved' ? <><Check size={18} aria-hidden="true" /> {t('notebook.window.statusSaved')}</> : tc('save')}
             </button>
           </div>
@@ -278,8 +336,7 @@ export default function NoteDetail() {
         </aside>
       </div>
 
-      <ConfirmDialog open={confirmDelete} title={s('detail.deleteTitle')} body={s('detail.deleteBody')} confirmLabel={s('detail.deleteConfirm')} onConfirm={remove} onCancel={() => setConfirmDelete(false)} />
-      <PrintDialog open={printOpen} sets={{ this: [{ ...note, title: title || note.title }] }} defaultMode="this" onClose={() => setPrintOpen(false)} />
+      {windows}
     </div>
   );
 }

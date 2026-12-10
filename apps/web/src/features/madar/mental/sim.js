@@ -1,22 +1,22 @@
 /**
  * « Calcul mental » — la simulation (pure : aucun DOM, aucune horloge).
  *
- * Un problème après l'autre. L'élève tape la réponse (clavier ou pavé) ; la
- * réponse part TOUTE SEULE quand toutes les cases sont remplies (le nombre de
- * cases est celui de la réponse — c'est le rythme du jeu, rapide).
+ * LA COURSE DE FUSÉES. Un calcul s'affiche en haut ; trois portes arrivent sur la fusée de Zéro, chacune avec une
+ * réponse. L'élève MONTE ou DESCEND la fusée (`steer`, `aim`) pour la mettre dans le couloir de la bonne réponse ;
+ * les portes l'atteignent au bout de `timeLimit(i)` — ou tout de suite s'il FONCE (`boost`) : le temps gagné est le
+ * bonus de vitesse.
  *
- *   juste      +points du niveau × série (≤ ×4) + bonus de vitesse ; la fusée monte
- *   faux       −1 bouclier, la série retombe, la bonne réponse s'affiche
- *   temps écoulé −1 bouclier
+ *   la bonne porte     +points (ceux du niveau × multiplicateur ≤ ×4) + bonus de vitesse
+ *   une autre porte    −1 bouclier, la série retombe
  *
- * Toutes les `problemsPerRound` réponses, la manche se clôt et le niveau
- * s'adapte (sniper/adapt.js). Plus de bouclier : fin, sans reprise.
+ * Toutes les `problemsPerRound` réponses la manche se clôt : parfaite → +bonus, un bouclier rendu, un sous-niveau
+ * plus haut ; deux fautes → plus bas (sniper/adapt.js). Plus de bouclier : fin, sans reprise (le jeu est gratuit).
  *
- *   step(game, dt) → événements   (problem, hit, wrong, timeout, roundEnd, planet, over)
- *   press(game, key) → événement | null    key : '0'…'9', '−', ',', 'back', 'enter'
+ *   step(game, dt) → événements   (problem, hit, wrong, steer, roundEnd, over)
+ *   steer(game, ±1) · aim(game, couloir) · boost(game) → événement | null
  */
 import { makeProblem } from './levels';
-import { LIVES, PLANET_EVERY, SCHEDULE, STREAK_STEP, timeLimit } from './constants';
+import { LANES, LIVES, PLANET_EVERY, SCHEDULE, STREAK_STEP, timeLimit } from './constants';
 import { perHit } from '../sniper/constants';
 import { clampPos, levelOfPos, subOfPos } from '../sniper/levels';
 import { adaptStep, warmStart } from '../sniper/adapt';
@@ -52,10 +52,10 @@ export function createMental(seed, { start = 0, autopilot = false, warmup = true
     round: { hits: 0, faults: 0 },
     i: 0,
     t: 0,
-    typed: '',
+    // Le couloir de la fusée (0 en haut … LANES − 1 en bas) : elle y reste d'un calcul à l'autre.
+    lane: Math.floor(LANES / 2),
     feedback: null,
     lastChange: null,
-    autoT: 0,
   };
   game.problem = makeProblem(game.seed, 0, { level: levelOfPos(pos), sub: subOfPos(pos) });
   return game;
@@ -63,9 +63,11 @@ export function createMental(seed, { start = 0, autopilot = false, warmup = true
 
 export const timeLeft = (game) => Math.max(0, timeLimit(game.i) - game.t);
 
-function submit(game, typed) {
+/** La fusée passe la porte de son couloir : la réponse qu'elle porte est la sienne. */
+function cross(game) {
   const p = game.problem;
-  const correct = typed === p.answerText;
+  const lane = game.lane;
+  const correct = lane === p.correct;
   if (correct) {
     game.streak += 1;
     game.bestStreak = Math.max(game.bestStreak, game.streak);
@@ -75,40 +77,43 @@ function submit(game, typed) {
     game.score += points;
     game.hits += 1;
     game.round.hits += 1;
-    game.feedback = { correct: true, typed, left: SCHEDULE.feedbackMs / 1000, points, speed };
+    game.feedback = { correct: true, lane, left: SCHEDULE.feedbackMs / 1000, total: SCHEDULE.feedbackMs / 1000, points, speed };
     const event = { type: 'hit', points, mult, speed, streak: game.streak };
     if (game.hits % PLANET_EVERY === 0) event.planet = game.hits / PLANET_EVERY;
     return event;
   }
   game.streak = 0;
   game.round.faults += 1;
-  if (typed === null) game.timeouts += 1; else game.wrong += 1;
+  game.wrong += 1;
   if (!game.autopilot && !isWarmingUp(game)) game.lives -= 1;
-  // Une faute laisse le temps de LIRE la bonne réponse.
-  game.feedback = { correct: false, typed, left: (SCHEDULE.feedbackMs / 1000) * 2 };
-  return { type: typed === null ? 'timeout' : 'wrong' };
+  // Une faute cale la fusée un peu plus longtemps.
+  const total = (SCHEDULE.feedbackMs / 1000) * 2;
+  game.feedback = { correct: false, lane, left: total, total };
+  return { type: 'wrong' };
 }
 
-/** Une touche : un chiffre, le signe, la virgule, l'effacement, la validation. */
-export function press(game, key) {
+/** Changer de couloir : `to` est un couloir (0 … LANES − 1). La fusée répond toujours, même pendant un passage. */
+export function aim(game, to) {
+  if (game.status !== 'playing') return null;
+  const lane = Math.max(0, Math.min(LANES - 1, Math.round(to)));
+  if (lane === game.lane) return null;
+  game.lane = lane;
+  return { type: 'steer', lane };
+}
+
+/** Monter (−1) ou descendre (+1) d'un couloir. */
+export const steer = (game, dir) => aim(game, game.lane + Math.sign(dir));
+
+/** Foncer : la fusée rejoint les portes tout de suite — le temps gagné est le bonus de vitesse. */
+export function boost(game) {
   if (game.status !== 'playing' || game.feedback) return null;
-  const want = game.problem.answerText;
-  if (key === 'back') { game.typed = game.typed.slice(0, -1); return { type: 'typed' }; }
-  if (key === 'enter') return game.typed ? submit(game, game.typed) : null;
-  if (key === '−' && game.typed !== '') return null;
-  if (key === ',' && (game.typed.includes(',') || game.typed === '' || game.typed === '−')) return null;
-  if (!/^[0-9]$/.test(key) && key !== '−' && key !== ',') return null;
-  if (game.typed.length >= want.length) return null;
-  game.typed += key;
-  if (game.typed.length === want.length) return submit(game, game.typed);
-  return { type: 'typed' };
+  return cross(game);
 }
 
 function next(game, events) {
   const per = SCHEDULE.problemsPerRound;
   game.i += 1;
   game.t = 0;
-  game.typed = '';
   game.feedback = null;
   if (game.i % per === 0) {
     const level = game.problem.level;
@@ -151,14 +156,13 @@ export function step(game, dt) {
   }
   game.t += dt;
   if (game.autopilot) {
-    game.autoT += dt;
-    if (game.autoT > 0.32) {
-      game.autoT = 0;
-      events.push(press(game, game.problem.answerText[game.typed.length]));
-    }
+    // La démonstration : elle vise le bon couloir, puis fonce.
+    if (game.t > 0.7) events.push(aim(game, game.problem.correct));
+    if (game.t > 1.5) events.push(boost(game));
     return events.filter(Boolean);
   }
-  if (game.t >= timeLimit(game.i)) events.push(submit(game, null));
+  // Les portes arrivent à la fusée : elle passe celle de son couloir.
+  if (game.t >= timeLimit(game.i)) events.push(cross(game));
   return events;
 }
 

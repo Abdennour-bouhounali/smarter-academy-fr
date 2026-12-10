@@ -100,8 +100,21 @@ await w.run(async () => {
           !(await page.locator(`[data-k2-parcel="${r}"]`).getAttribute('class')).includes('is-right'),
           `${where}: after a wrong parcel, the right one is not marked`,
         );
+        // the reason of HIS choice is SPOKEN, not only shown (founder, 2026-12-10; SOUND.md §7)
+        const said = await page.evaluate(() => window.__k2.voice());
+        w.check(
+          said.seq.some((id) => /^why-\d+$/.test(id)),
+          `${where}: the wrong answer's reason is spoken (${said.seq.join(' ') || 'nothing'})`,
+        );
       }
       await page.locator(`[data-k2-parcel="${r}"]`).click({ force: true });
+      if (n === 0) {
+        // a quick second try: « Trouvé ! On repart. » is said (his gesture may cut the reason, never the lesson)
+        const found = await page
+          .waitForFunction(() => window.__k2.voice().seq.includes('kit-found'), null, { timeout: 15000 })
+          .then(() => true, () => false);
+        w.check(found, `${where}: the right answer after a wrong one is spoken (« Trouvé ! On repart. »)`);
+      }
       await until((i) => window.__k2.right() !== i, r, 20000);
       n += 1;
     }
@@ -447,6 +460,8 @@ await w.run(async () => {
       `voice: every line said had its text on screen to light up (${v.unread.join(' ') || 'all'})`,
     );
     w.check(v.stale.length === 0, `voice: no stale clip (${v.stale.join(' ') || 'none'})`);
+    // what a card showed with no line (a sentence built on his numbers may; a FIXED one must not — SOUND.md §7)
+    console.log(`voice: ${v.misses.length} card texts without a line${v.misses.map((t) => `\n  « ${t} »`).join('')}`);
     console.log(`voice: ${v.untimed?.length ?? '?'} lines without timings: ${(v.untimed ?? []).join(' ')}`);
   }
 

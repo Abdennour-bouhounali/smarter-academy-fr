@@ -204,7 +204,7 @@ export class DiceScene {
     this.scene.add(sun);
 
     // La table : un disque clair qui reçoit les ombres. Le fond reste celui de la page.
-    this.table = new Mesh(new CircleGeometry(3.4, 72), new MeshStandardMaterial({ color: COLORS.table, roughness: 1, metalness: 0 }));
+    this.table = new Mesh(new CircleGeometry(3.4, 72), new MeshStandardMaterial({ color: this.options?.tableColor ?? COLORS.table, roughness: 1, metalness: 0 }));
     this.table.rotation.x = -Math.PI / 2;
     this.table.receiveShadow = true;
     this.scene.add(this.table);

@@ -212,3 +212,79 @@
 .wb-btn--back:hover {
   background: #1fb4b9;
 }
+
+/* ---------- IN THE STUDENT'S FRAME (owner, 2026-12-09): the lab opened from the lesson's home lies beside his nav bar
+   and takes the home's look — the pale sky, navy text, the brand blue, keys with a thick edge. No dark panel. ---------- */
+.wb-root[data-wb-look='hub'] {
+  background: linear-gradient(180deg, #e9ecff 0%, #f6efff 55%, #fff1e8 100%);
+}
+.wb-root[data-wb-look='hub'] .wb-head,
+.wb-root[data-wb-look='hub'] .wb-rail {
+  font-family: 'Nunito', 'Ubuntu', 'Segoe UI', system-ui, sans-serif;
+}
+.wb-root[data-wb-look='hub'] .wb-head {
+  background: none;
+  border-bottom: 0;
+  padding: 14px 24px 10px;
+  gap: 12px;
+}
+.wb-root[data-wb-look='hub'] .wb-brand h2 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-shadow: 0 3px 0 #fff;
+}
+.wb-root[data-wb-look='hub'] .wb-note {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wb-root[data-wb-look='hub'] .wb-btn {
+  height: 46px;
+  border-radius: 16px;
+  background: #fff;
+  color: #16203d;
+  border: 3px solid #3b6cf6;
+  box-shadow: 0 5px 0 #3b6cf6;
+  font-weight: 700;
+  font-size: 17px;
+  white-space: nowrap;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.wb-root[data-wb-look='hub'] .wb-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #3b6cf6;
+}
+.wb-root[data-wb-look='hub'] .wb-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #3b6cf6;
+}
+.wb-root[data-wb-look='hub'] .wb-btn.is-on {
+  background: #ffd25e;
+}
+.wb-root[data-wb-look='hub'] .wb-btn--home {
+  padding: 0 18px;
+}
+.wb-root[data-wb-look='hub'] .wb-rail {
+  background: none;
+  border-right: 0;
+}
+.wb-root[data-wb-look='hub'] .wb-tool {
+  background: #fff;
+  border: 3px solid #c9d6ff;
+  border-radius: 18px;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+.wb-root[data-wb-look='hub'] .wb-tool:hover {
+  transform: translateY(-2px);
+  border-color: #3b6cf6;
+}
+.wb-root[data-wb-look='hub'] .wb-tool.is-on {
+  background: #fff;
+  border-color: #3b6cf6;
+  box-shadow: 0 5px 0 #3b6cf6;
+}

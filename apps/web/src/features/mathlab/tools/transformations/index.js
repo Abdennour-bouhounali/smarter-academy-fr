@@ -49,4 +49,6 @@ export const transformationsTool = defineMathLabTool({
   createInitialData: createTransformationsData,
   summarize: summarizeTransformations,
   load: () => import('./TransformationsTool.jsx'),
+  // Les défis de Zéro de cet instrument (defis/defiKit.js) — chargés avec lui, dans le look jeu.
+  loadDefis: () => import('./defis.js'),
 });

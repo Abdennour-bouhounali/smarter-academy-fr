@@ -21,6 +21,8 @@ import { useFeatureAccess } from '../../../../hooks/useFeatureAccess';
 import { NOTEBOOK_FEATURE, featureState } from '../../../access/featureAccess';
 import '../notebook.css';
 import './notebookSpace.css';
+import HubNotebook from '../../../hub/HubNotebook';
+import { useHubScreen } from '../../../hub/HubStage';
 
 const VIEW_ICON = { all: NotebookPen, review: RotateCcw, errors: CircleX, questions: CircleHelp, pinned: Star, archived: Archive };
 
@@ -48,7 +50,9 @@ export default function NotebookSpace() {
   useDocumentMeta(s('metaTitle'), s('metaDescription'));
   const { token } = useContext(AuthContext);
   const { openNotebook } = useNotebook();
-  const paths = notebookPaths(useWorkspaceBase());
+  const base = useWorkspaceBase();
+  const paths = notebookPaths(base);
+  const hubScreen = useHubScreen();
   const [params, setParams] = useSearchParams();
 
   const view = VIEWS.includes(params.get('view')) ? params.get('view') : 'all';
@@ -149,6 +153,50 @@ export default function NotebookSpace() {
     if (q.trim()) parts.push(`«${q.trim()}»`);
     return parts.join(' · ');
   }, [view, filters.lessonCode, facets, q]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // On a wide window the student's « Mon cahier » is a game screen (features/hub/HubNotebook, owner 2026-12-09): the same
+  // search, the same counts and the same gestures, laid out as an open exercise book. The page below stays behind
+  // « Liste » (`?vue=classique`), on a narrower window, and for a teacher's own notebook.
+  if (hubScreen && base === '/espace' && params.get('vue') !== 'classique') {
+    return (
+      <HubNotebook
+        backTo="/espace/moi"
+        plainTo={`${paths.root}?vue=classique`}
+        paths={paths}
+        base={base}
+        counts={counts}
+        view={view}
+        onView={setView}
+        q={q}
+        onQ={setQ}
+        sort={sort}
+        onSort={setSort}
+        filters={filters}
+        onFilters={setFilters}
+        onResetFilters={() => setFilters(DEFAULT_FILTERS)}
+        notes={notes}
+        meta={meta}
+        loading={loading}
+        loadingMore={loadingMore}
+        error={error}
+        actionError={actionError}
+        onRetry={refresh}
+        onMore={loadMore}
+        onAction={onCardAction}
+        onNew={newNote}
+        closeLabel={tc('close')}
+        ask={{
+          open: !!confirm,
+          title: s('detail.deleteTitle'),
+          body: s('detail.deleteBody'),
+          yes: s('detail.deleteConfirm'),
+          no: tc('cancel'),
+          confirm: confirmDelete,
+          cancel: () => setConfirm(null),
+        }}
+      />
+    );
+  }
 
   return (
     <div className="sa-page py-8 sm:py-10" data-nb-space>

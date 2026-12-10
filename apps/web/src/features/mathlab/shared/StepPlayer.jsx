@@ -12,6 +12,7 @@ import {
   subscribeDock, registerFloating, unregisterFloating, activateFloating, getActiveFloating,
   getDockPrefs, setDockPosition, setDockMinimized, clampToViewport,
 } from './floatingDock.js';
+import { useLabLook } from '../labLook.js';
 import './labKit.css';
 
 const SPEED_ORDER = ['slow', 'normal', 'fast'];
@@ -54,8 +55,51 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
  * Attributs e2e préfixés par `dataAttr` : `-player` (phase), `-mode`, `-speed`,
  * `-start`, `-next`, `-previous`, `-pause`, `-resume`, `-restart`,
  * `-reveal-all`, `-position`, `-grip`, `-minimize`.
+ *
+ * DANS LE LOOK JEU DE L'ÉLÈVE (owner, 2026-12-09, devant cette barre : « no
+ * need for : ui ux mecanisme at all ») il n'y a PAS de barre : ni modes, ni
+ * vitesse, ni pause, ni compteur, ni poignée. Une seule touche, dans le flux de
+ * la page — « ▶ Solution pas à pas » avant, « ↺ Rejouer » après — et entre les
+ * deux la solution s'écrit toute seule, ligne après ligne (`useStepReveal`
+ * y tient le défilement automatique, au rythme lent). Poignées gardées :
+ * `-player` (phase), `-start`, `-restart`, `-position`.
  */
-export default function StepPlayer({
+export default function StepPlayer(props) {
+  return useLabLook() === 'game' ? <StepKey {...props} /> : <StepDock {...props} />;
+}
+
+function StepKey({ player, stepper, dataAttr = 'data-ml-step', title = null, progress = null }) {
+  const { t } = useTranslation('mathlab');
+  const p = player ?? stepper;
+  if (!p || p.total === 0) return null;
+
+  const { cursor, total, phase } = p;
+  const attr = (suffix, value = '') => ({ [`${dataAttr}-${suffix}`]: value });
+  const shown = progress ?? { current: cursor, total };
+  const positionText = phase === 'ready'
+    ? t('kit.stepper.ready')
+    : t(phase === 'completed' ? 'kit.stepper.completed' : 'kit.stepper.position', shown);
+
+  return (
+    <div className="sa-ml-kit-go" {...attr('player', phase)}>
+      {phase === 'ready' && (
+        <button type="button" className="sa-ml-kit-go__key" onClick={p.start} {...attr('start')}>
+          <Play size={18} aria-hidden="true" />
+          {title ?? t('kit.stepper.label')}
+        </button>
+      )}
+      {phase === 'completed' && total > 1 && (
+        <button type="button" className="sa-ml-kit-go__key sa-ml-kit-go__key--again" onClick={p.restart} {...attr('restart')}>
+          <RotateCcw size={16} aria-hidden="true" />
+          {t('kit.stepper.replay')}
+        </button>
+      )}
+      <span className="sa-ml-kit-player__sr" aria-live="polite" {...attr('position', `${cursor}/${total}`)}>{positionText}</span>
+    </div>
+  );
+}
+
+function StepDock({
   player, stepper, dataAttr = 'data-ml-step', title = null, sticky = false, progress = null, blocked = false, onReveal = null,
 }) {
   const { t } = useTranslation('mathlab');

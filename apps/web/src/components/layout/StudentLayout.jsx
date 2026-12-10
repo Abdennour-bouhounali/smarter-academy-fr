@@ -10,6 +10,7 @@ import { getAllGradesSummary } from '../../utils/gradeSummary';
 import { needsName } from '../../utils/personName';
 import PageTourProvider from '../../features/tours/PageTourProvider';
 import SectionErrorBoundary from '../student/SectionErrorBoundary';
+import { useMusic } from '../../sound/useSound';
 
 /**
  * The authenticated student area's shell — a workspace (sidebar + content),
@@ -31,6 +32,10 @@ import SectionErrorBoundary from '../student/SectionErrorBoundary';
  */
 export default function StudentLayout() {
   const { user } = useContext(AuthContext);
+  // THE MUSIC OF THE STUDENT'S SPACE (founder, 2026-12-10; docs/architecture/SOUND.md): the lessons' own track, softer,
+  // claimed by the shell so it never restarts between pages; a lesson or a game takes the same player louder, the
+  // sitting silences it, and it comes back where it was when they leave.
+  useMusic('hub', { track: 'lesson', level: 0.5, base: true });
   const { isPrior, contentGutter } = useWorkspaceLayout();
   const location = useLocation();
 

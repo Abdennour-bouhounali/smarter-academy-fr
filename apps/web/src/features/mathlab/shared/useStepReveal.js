@@ -2,6 +2,14 @@ import { useEffect, useMemo, useReducer } from 'react';
 import {
   stepReducer, initialStepState, stepPhase, STEP_SPEEDS, DEFAULT_MODE, DEFAULT_SPEED,
 } from './stepPlayerModel.js';
+import { useLabLook } from '../labLook.js';
+
+/**
+ * Dans le look jeu de l'élève il n'y a plus de barre pour régler le déroulé
+ * (StepPlayer.jsx) : la solution s'écrit seule, au rythme lent — celui où
+ * une ligne a le temps d'être lue.
+ */
+const GAME_PLAY = Object.freeze({ mode: 'auto', speed: 'slow' });
 
 /** La préférence de l'élève (mode, vitesse) : une commodité par navigateur, jamais le document. */
 const PREFERENCE_KEY = 'sa-ml-step-player';
@@ -40,10 +48,11 @@ function writePreference(mode, speed) {
  * Le curseur n'est jamais sérialisé : rouvrir un document montre l'énoncé, pas la réponse.
  */
 export default function useStepReveal(total, { resetKey = null } = {}) {
+  const game = useLabLook() === 'game';
   const [state, dispatch] = useReducer(
     stepReducer,
     null,
-    () => initialStepState(total, { ...readPreference(), key: resetKey }),
+    () => initialStepState(total, { ...(game ? GAME_PLAY : readPreference()), key: resetKey }),
   );
 
   // Nouvelle question ou nouveau nombre de pas → retour à l'énoncé, PENDANT le
@@ -66,7 +75,10 @@ export default function useStepReveal(total, { resetKey = null } = {}) {
     return () => window.clearTimeout(timer);
   }, [state.playing, state.cursor, state.speed]);
 
-  useEffect(() => { writePreference(state.mode, state.speed); }, [state.mode, state.speed]);
+  // La préférence est celle de la BARRE : le look jeu, qui n'en a pas, ne l'écrit pas.
+  useEffect(() => {
+    if (!game) writePreference(state.mode, state.speed);
+  }, [game, state.mode, state.speed]);
 
   const actions = useMemo(() => ({
     start: () => dispatch({ type: 'begin' }),

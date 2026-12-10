@@ -1,0 +1,689 @@
+/* « RÉVISION » — THE DECK (RevisionDeck.jsx; owner, 2026-12-09 / 2026-12-10; REVISION_PAGE.md §4). A hub screen: the
+   stage is 1366 × 732, the colours are hub.css's, every class is prefixed `hb-dk-`. Nothing scrolls. */
+@media screen {
+  .rv--paper {
+    display: none;
+  }
+}
+.hb-s-revision .hb-hud {
+  z-index: 6;
+}
+.hb-dk-title {
+  font-size: 38px;
+  padding: 6px 4px;
+}
+.hb-dk-lesson {
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- the table: one card that turns ---------- */
+.hb-dk-table {
+  position: absolute;
+  left: 283px;
+  top: 80px;
+  width: 800px;
+  height: 500px;
+  perspective: 2200px;
+  z-index: 3;
+}
+.hb-dk-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 800px;
+  height: 402px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.3, 1.25, 0.5, 1);
+  animation: hb-dk-in 0.4s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+}
+@keyframes hb-dk-in {
+  from {
+    transform: translateX(120px) rotate(4deg);
+    opacity: 0;
+  }
+}
+.hb-dk-card.hb-turned {
+  transform: rotateY(180deg);
+}
+.hb-dk-card.hb-miss {
+  animation: hb-shake 0.3s;
+}
+.hb-dk-face {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  border: 5px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 10px 0 var(--line);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.hb-dk-face.hb-back {
+  transform: rotateY(180deg);
+  background: #fffdf5;
+}
+.hb-dk-card:not(.hb-turned) .hb-back,
+.hb-dk-card.hb-turned .hb-front {
+  pointer-events: none;
+}
+.hb-dk-face header {
+  flex: none;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--bg);
+  border-bottom: 4px solid var(--line);
+  font-weight: 700;
+  font-size: 20px;
+}
+.hb-dk-face header i {
+  font-style: normal;
+  font-size: 16px;
+  padding: 3px 13px;
+  border-radius: 99px;
+  background: var(--c);
+  color: #fff;
+  border: 3px solid var(--line);
+  flex: none;
+  white-space: nowrap;
+}
+.hb-dk-face header span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hb-dk-face header em {
+  font-style: normal;
+  font-size: 16px;
+  color: #3a4567;
+  flex: none;
+}
+.hb-dk-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 30px;
+}
+.hb-dk-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  max-height: 100%;
+}
+.hb-dk-body.hb-with-fig .hb-dk-text {
+  flex: 1.15;
+}
+.hb-dk-fig {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+}
+.hb-dk-fig svg {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+.hb-dk-body .katex {
+  font-size: 1.08em;
+}
+.hb-dk-ask {
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+.hb-dk-subject {
+  border-left: 6px solid var(--c);
+  padding: 4px 0 4px 18px;
+}
+.hb-dk-subject p,
+.hb-dk-q p {
+  font-size: 24px;
+  line-height: 1.38;
+  font-weight: 600;
+}
+.hb-dk-subject p + p {
+  margin-top: 6px;
+}
+.hb-dk-claim {
+  align-self: center;
+  max-width: 640px;
+  background: #fde4ee;
+  border: 4px solid var(--coral);
+  border-radius: 22px;
+  padding: 14px 22px;
+  rotate: -1.2deg;
+}
+.hb-dk-claim p {
+  font-size: 27px;
+  line-height: 1.3;
+  font-weight: 700;
+  text-align: center;
+}
+.hb-dk-q {
+  text-align: center;
+}
+.hb-dk-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.hb-dk-type label {
+  position: relative;
+  display: block;
+}
+.hb-dk-type input {
+  width: 170px;
+  height: 66px;
+  border: 4px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  font: inherit;
+  font-size: 32px;
+  text-align: center;
+  color: var(--ink);
+  box-shadow: inset 0 4px 0 #dfe6ff;
+  outline: none;
+  caret-color: var(--coral);
+}
+.hb-dk-type input:focus {
+  box-shadow:
+    inset 0 4px 0 #dfe6ff,
+    0 0 0 5px #c9d6ff;
+}
+.hb-dk-type small {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 70px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3a4567;
+  white-space: nowrap;
+}
+.hb-dk-type .hb-btn {
+  height: 60px;
+  font-size: 22px;
+  padding: 0 24px;
+}
+.hb-dk-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+.hb-dk-opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 560px;
+  min-height: 54px;
+  padding: 6px 16px;
+  border-radius: 18px;
+  background: #fff;
+  border: 4px solid var(--line);
+  box-shadow: 0 5px 0 var(--line);
+  font-weight: 700;
+  font-size: 22px;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.hb-dk-opt:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--line);
+}
+.hb-dk-opt kbd {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #dde5fb;
+  border: 2.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  font: inherit;
+  font-size: 17px;
+}
+.hb-dk-opt span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.hb-dk-opt.hb-tried {
+  background: #fde4ee;
+  border-color: var(--coral);
+  box-shadow: none;
+  color: #8a5a70;
+  cursor: default;
+  transform: translateY(5px);
+}
+.hb-dk-rule {
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.hb-dk-formula {
+  align-self: center;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  background: #eef2ff;
+  border: 4px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 28px;
+  font-size: 31px;
+  font-weight: 700;
+  text-align: center;
+}
+.hb-dk-right {
+  font-size: 30px;
+  font-weight: 700;
+  color: #1c8f55;
+  text-align: center;
+}
+.hb-dk-copy {
+  align-self: stretch;
+  padding: 2px 12px 2px 46px;
+  background: linear-gradient(90deg, transparent 30px, #f6b6cf 30px 33px, transparent 33px),
+    repeating-linear-gradient(transparent 0 43px, #dfe6ff 43px 45px);
+  border-radius: 10px;
+}
+.hb-dk-copy p {
+  height: 45px;
+  line-height: 45px;
+  font-size: 23px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--line-d);
+  white-space: nowrap;
+  overflow: hidden;
+  animation: hb-write 0.7s var(--dl, 0s) steps(30) backwards;
+}
+
+/* under the card: Zéro says what he thinks, and the card's own key */
+.hb-dk-foot {
+  position: absolute;
+  left: 0;
+  top: 420px;
+  width: 800px;
+  min-height: 68px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.hb-dk-zs {
+  flex: none;
+  width: 70px;
+  margin-top: -6px;
+}
+.hb-dk-foot .hb-bub {
+  flex: 1;
+  min-height: 56px;
+  font-size: 19px;
+  display: block;
+  align-self: flex-start;
+}
+.hb-dk-foot .hb-btn {
+  flex: none;
+  height: 56px;
+  font-size: 20px;
+}
+
+/* ---------- the two trays ---------- */
+.hb-dk-tray {
+  position: absolute;
+  top: 150px;
+  width: 212px;
+  height: 300px;
+  border-radius: 26px;
+  border: 4px dashed #9db3f5;
+  background: rgba(255, 255, 255, 0.55);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 10px 16px;
+  transition:
+    transform 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.hb-dk-tray.hb-again {
+  left: 40px;
+}
+.hb-dk-tray.hb-known {
+  left: 1114px;
+}
+.hb-dk-tray:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+.hb-dk-tray.hb-can {
+  border-style: solid;
+  border-color: var(--line);
+  background: #fff;
+  box-shadow: 0 7px 0 var(--line);
+}
+.hb-dk-tray.hb-can:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 11px 0 var(--line);
+}
+.hb-dk-tray.hb-can.hb-again:hover {
+  background: #fde4ee;
+}
+.hb-dk-tray.hb-can.hb-known:hover {
+  background: #dff5e6;
+}
+.hb-dk-tray b {
+  font-size: 24px;
+}
+.hb-dk-tray small {
+  font-size: 17px;
+  font-weight: 700;
+  color: #3a4567;
+  min-width: 44px;
+  text-align: center;
+  padding: 1px 12px;
+  border-radius: 99px;
+  background: #eef2ff;
+  border: 2.5px solid var(--line);
+}
+.hb-dk-pile {
+  position: relative;
+  width: 130px;
+  height: 150px;
+  margin-bottom: 10px;
+}
+.hb-dk-pile i {
+  position: absolute;
+  left: 10px;
+  bottom: calc(var(--k) * 9px);
+  width: 110px;
+  height: 74px;
+  border-radius: 12px;
+  border: 3.5px solid var(--line);
+  rotate: calc((var(--k) - 2) * 2.2deg);
+  animation: hb-fpop 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+}
+.hb-again .hb-dk-pile i {
+  background: #fde4ee;
+}
+.hb-known .hb-dk-pile i {
+  background: #dff5e6;
+}
+
+/* ---------- the road of stops ---------- */
+.hb-dk-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 596px;
+  height: 136px;
+  z-index: 2;
+}
+.hb-dk-line {
+  position: absolute;
+  left: 120px;
+  right: 60px;
+  top: 80px;
+  height: 0;
+  border-top: 5px dashed #fff;
+}
+.hb-dk-stop {
+  position: absolute;
+  top: 92px;
+  width: 0;
+  height: 0;
+}
+.hb-dk-stop::before {
+  content: '';
+  position: absolute;
+  left: -2.5px;
+  top: -20px;
+  width: 5px;
+  height: 20px;
+  background: var(--line);
+  border-radius: 3px;
+}
+.hb-dk-stop i {
+  position: absolute;
+  left: -16px;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform 0.2s;
+  z-index: 1;
+}
+.hb-dk-stop.hb-on i {
+  background: var(--sun);
+  transform: scale(1.15);
+}
+.hb-dk-stop span {
+  position: absolute;
+  left: 8px;
+  top: 3px;
+  height: 26px;
+  line-height: 26px;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 0 10px 0 16px;
+  border-radius: 0 13px 13px 0;
+}
+.hb-dk-stop.hb-on span {
+  background: #fff;
+  box-shadow: 0 0 0 2.5px var(--line);
+}
+.hb-dk-road u {
+  position: absolute;
+  top: 73px;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid #8e98cf;
+}
+.hb-dk-road u.hb-k {
+  background: var(--leaf);
+  border-color: #1c8f55;
+}
+.hb-dk-road u.hb-a {
+  background: var(--coral);
+  border-color: #c2356f;
+}
+.hb-dk-road u.hb-on {
+  box-shadow:
+    0 0 0 4px var(--sun),
+    0 0 0 6.5px var(--line);
+}
+.hb-dk-road u.hb-out {
+  opacity: 0.45;
+}
+.hb-dk-flag {
+  position: absolute;
+  top: 36px;
+  width: 5px;
+  height: 50px;
+  background: var(--ink);
+  border-radius: 3px;
+}
+.hb-dk-flag::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 30px;
+  height: 22px;
+  background: repeating-conic-gradient(var(--ink) 0 25%, #fff 0 50%) 0 0/14px 14px;
+  border: 2px solid var(--ink);
+}
+.hb-dk-z {
+  position: absolute;
+  top: -8px;
+  width: 110px;
+  transition: left 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+.hb-dk-keys {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #3a4567;
+  pointer-events: none;
+}
+.hb-dk-score {
+  position: absolute;
+  right: 28px;
+  top: -46px;
+  font-weight: 700;
+  font-size: 17px;
+  background: #fff;
+  border: 3px solid var(--line);
+  border-radius: 99px;
+  padding: 3px 14px;
+}
+.hb-dk-score small {
+  font-weight: 700;
+  color: #c2356f;
+}
+
+/* ---------- the end of the round ---------- */
+.hb-dk-end {
+  position: absolute;
+  left: 283px;
+  top: 86px;
+  width: 800px;
+  height: 486px;
+  background: #fff;
+  border: 5px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 10px 0 var(--line);
+  z-index: 3;
+  padding: 20px 30px 20px 190px;
+}
+.hb-dk-cheer {
+  position: absolute;
+  left: 26px;
+  top: 110px;
+  width: 150px;
+}
+.hb-dk-end h2 {
+  font-size: 44px;
+}
+.hb-dk-end > p {
+  font-size: 21px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.hb-dk-end ul {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 230px;
+  overflow: hidden;
+}
+.hb-dk-end li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: #eef2ff;
+}
+.hb-dk-end li b {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hb-dk-end li em {
+  font-style: normal;
+  font-weight: 700;
+  width: 96px;
+  text-align: right;
+  flex: none;
+}
+.hb-dk-bar {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.hb-dk-bar i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid #8e98cf;
+}
+.hb-dk-bar i.hb-k {
+  background: var(--leaf);
+  border-color: #1c8f55;
+}
+.hb-dk-bar i.hb-a {
+  background: var(--coral);
+  border-color: #c2356f;
+}
+.hb-dk-endkeys {
+  position: absolute;
+  left: 190px;
+  right: 30px;
+  bottom: 22px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-dk-card {
+    transition: none;
+    animation: none;
+  }
+  .hb-dk-z {
+    transition: none;
+  }
+}

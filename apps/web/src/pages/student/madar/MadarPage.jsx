@@ -2,18 +2,20 @@ import { forwardRef, useCallback, useContext, useEffect, useMemo, useRef, useSta
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MotionConfig, useReducedMotion } from 'framer-motion';
-import { Loader2 } from 'lucide-react';
 import { AuthContext } from '../../../context/AuthContext';
+import '../../../features/madar/madar.css';
+import { ZeroFace } from '../../../features/madar/components/Art';
 import { useDocumentMeta } from '../../../hooks/useDocumentMeta';
 import { useMadarScope } from '../../../features/madar/madarScope';
 import { createAudio } from '../../../features/madar/engine/audio';
+import { useSoundPrefs } from '../../../sound/useSound';
 import { playBlocker } from '../../../features/madar/madarModel';
 import GameCanvas from '../../../features/madar/components/GameCanvas';
 import DefenseCanvas from '../../../features/madar/components/DefenseCanvas';
 import ExplorerCanvas from '../../../features/madar/components/ExplorerCanvas';
 import SniperCanvas from '../../../features/madar/components/SniperCanvas';
 import SniperHud from '../../../features/madar/components/SniperHud';
-import OddBoard from '../../../features/madar/components/OddBoard';
+import BridgeBoard from '../../../features/madar/components/BridgeBoard';
 import MentalBoard from '../../../features/madar/components/MentalBoard';
 import { MATH_GAMES } from '../../../features/madar/madarModel';
 import ExplorerHud from '../../../features/madar/components/ExplorerHud';
@@ -35,8 +37,10 @@ const ATTRACT_SEED = 20261022;
 const ATTRACT_POSITION = 96;
 
 /**
- * « Madar » — la page du jeu, PLEIN ÉCRAN, hors de la coquille de l'espace
- * élève (docs/architecture/MADAR_GAME.md). Téléphone et ordinateur.
+ * « Espace jeux » — la page d'UN jeu, dans le cadre des jeux de l'espace élève, à côté de la barre
+ * (components/student/GameSpaceFrame ; plein écran sur le clic de l'élève seulement). docs/architecture/MADAR_GAME.md.
+ * Le regard est celui de l'accueil (features/madar/madar.css) : ciel lavande et pêche, cartes blanches au trait bleu.
+ * La racine est `.mg` — jamais `.hub` : le cadre des jeux s'efface devant un enfant `.hub`.
  *
  *   lobby ─► countdown ─► playing ⇄ paused
  *                            │ crash
@@ -60,9 +64,9 @@ const ATTRACT_POSITION = 96;
 const GAMES = ['orbit', 'defense', 'explorer', ...MATH_GAMES];
 const MATH = MATH_GAMES;
 /** Les jeux de mathématiques dessinés en DOM (plateau + affichage intégrés). */
-const BOARDS = { odd: OddBoard, mental: MentalBoard };
+const BOARDS = { odd: BridgeBoard, mental: MentalBoard };
 
-/** Le plateau DOM d'un jeu de mathématiques (« L’intrus », « Calcul mental »). */
+/** Le plateau DOM d'un jeu de mathématiques (« Le pont des nombres », « Calcul mental »). */
 const BoardFor = forwardRef(function BoardFor({ game, ...props }, ref) {
   const Board = BOARDS[game];
   return <Board ref={ref} {...props} />;
@@ -99,7 +103,8 @@ export default function MadarPage() {
   const touch = useMemo(() => typeof window !== 'undefined' && Boolean(window.matchMedia?.('(pointer: coarse)').matches), []);
 
   const audio = useMemo(() => createAudio(), []);
-  const [muted, setMuted] = useState(audio.muted);
+  const [soundPrefs] = useSoundPrefs(); // the account's switches: the nav bar's key and the game's agree
+  const muted = !soundPrefs.fx && !soundPrefs.music;
   useEffect(() => () => audio.dispose(), [audio]);
 
   const canvasRef = useRef(null);
@@ -127,10 +132,7 @@ export default function MadarPage() {
     return () => document.removeEventListener('visibilitychange', onVis);
   }, []);
 
-  const toggleMute = () => {
-    audio.setMuted(!muted);
-    setMuted(!muted);
-  };
+  const toggleMute = () => audio.setMuted(!muted);
 
   const play = async (level) => {
     audio.unlock();
@@ -297,19 +299,26 @@ export default function MadarPage() {
     return () => clearTimeout(id);
   }, [coach, phase, run]);
 
+  // La musique du jeu : pendant la partie seulement (décompte et jeu) ; elle se tait en pause, à la chute, au bilan.
+  const playingGame = run?.game ?? null;
+  useEffect(() => {
+    audio.music(playingGame && ['countdown', 'playing'].includes(phase) ? playingGame : null);
+  }, [audio, phase, playingGame]);
+
   if (!lobbyGame) return <Navigate to={scope.hub} replace />;
 
   if (!state) {
     return (
-      <div className="fixed inset-0 grid place-items-center bg-[#060414] text-white" data-madar-page="loading">
+      <div className="mg mg-sky fixed inset-0 grid place-items-center" data-madar-page="loading">
         {loadError ? (
-          <div className="space-y-3 text-center">
-            <p role="alert" className="font-inter text-sm text-rose-200">{loadError}</p>
-            <button type="button" onClick={load} className="rounded-2xl bg-white/10 px-5 py-3 font-inter text-sm font-bold ring-1 ring-white/20">{t('retry')}</button>
-            <button type="button" onClick={() => navigate(scope.exit)} className="block w-full font-inter text-sm text-white/60 underline">{t('back')}</button>
+          <div className="mg-card w-[min(92%,420px)] space-y-3 p-5 text-center">
+            <ZeroFace mood="hurt" size={72} className="mx-auto" />
+            <p role="alert" className="text-[15px] font-bold">{loadError}</p>
+            <button type="button" onClick={load} className="mg-btn mg-btn--go mg-btn--wide">{t('retry')}</button>
+            <button type="button" onClick={() => navigate(scope.exit)} className="mg-btn mg-btn--quiet mg-btn--wide">{t('back')}</button>
           </div>
         ) : (
-          <p className="flex items-center gap-2 font-inter text-white/70" role="status"><Loader2 size={18} className="animate-spin" aria-hidden="true" /> {t('loading')}</p>
+          <p className="flex flex-col items-center gap-2 text-[17px] font-black" role="status"><ZeroFace size={84} className="mg-bob" /> {t('loading')}</p>
         )}
       </div>
     );
@@ -323,7 +332,7 @@ export default function MadarPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="fixed inset-0 overflow-hidden bg-[#060414] text-white" data-madar-page={phase}>
+      <div className="mg mg-sky fixed inset-0 overflow-hidden" data-madar-page={phase} data-madar-game={game}>
         {BOARDS[game] ? (
           <BoardFor
             game={game}

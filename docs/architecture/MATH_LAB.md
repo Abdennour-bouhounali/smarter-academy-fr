@@ -265,6 +265,10 @@ deleted — a lab only hides the tools to make more of them.
 
 #### The pages
 
+- **The student's landing on a wide window is a game screen** (2026-12-09): `LabLanding` hands `HubLanding` →
+  `features/hub/HubAtelier` the same tools, the same lock and his saved works (STUDENT_HUB.md §1bis). What follows is
+  the plain landing: behind « Liste » (`?vue=classique`), on a narrow window and in the teacher's space. Since the same
+  day the lab view (`?lab=`), « Mes travaux » and every tool page take the game look too (§2.2).
 - **Landing** (`LabLanding`): header, « Tableau blanc » as a wide card with the
   « Commun » badge, then « Choisis ton atelier » — two `LabChoiceCard`s (icon School /
   GraduationCap, green / violet, never colour alone: name, grades line,
@@ -285,6 +289,75 @@ state could fall outside), then the classification tests. Never gate by lab
 anywhere else — not in a page, not in the shell, not in CSS. Access tiers
 (« Accès et limites ») are orthogonal: a lab decides what is *shown*, the access
 summary decides what is *open*.
+
+### 2.2 The student's game look (owner, 2026-12-09)
+
+In the student's space, on a window where the hub shows (`useHubScreen`: at least 1100 × 560), every page of the
+atelier takes the look of the hub (STUDENT_HUB.md §1bis): the lesson title screen's sky, navy text, white cards with a
+thick brand-blue border and a solid shadow, round keys, the game's font, never a dark panel. **The teacher's space, a
+narrow window and the overlay opened inside a lesson keep the plain page** — same components, same addresses.
+
+| Piece | Where | What it does |
+|---|---|---|
+| The decision | `useAtelierLook()` | `'game'` when `useWorkspaceBase()` is the student's and the window is wide, else `'plain'`; while a game page is mounted `<body>` carries `data-ml-look="game"` so a window rendered through a portal is dressed too |
+| The reading | `labLook.js` — `LabLookContext`, `useLabLook()`, `labLookAttrs(look)` | a shared piece asks the look and knows nothing of the space; imports nothing from the hub |
+| The dress | `gameLook.css`, everything under `[data-ml-look='game']` | §1 tokens · §2 the shell · §3 the shared kit · §4 windows · §5 « Mes travaux » and the lab view · §6 the défis · §7 a tool as cards laid on the sky |
+| A tool's own touches | the section « Le look jeu » at the END of its stylesheet | a tool's colours and fonts are written as tokens whose fallback is the plain value (`var(--sa-ml-c-line, #e2e8f0)`), so the look recolours it without touching its layout |
+
+Rules the look keeps: **a tool is a workspace and is never scaled** (no `transform` on its plane); every handle
+(`data-ml-*`, `data-tour`) and every function of the plain page exists in both looks, except the step bar below; the
+plain page is folded behind « Liste » (`?vue=classique`), never deleted; a list longer than its card turns pages
+(« Mes travaux »: 8 cards or 6 lines a page, `data-ml-work-pager`); the full screen comes only from the student's
+click (`data-ml-fullscreen-toggle`).
+
+**Dressed**: the tool shell, the whiteboard, the nine collège tools (grapher, solids, probability and statistics,
+algebra, trigonometry, transformations, numbers, logic, measurement), « Mes travaux », the lab view. **The four
+lycée-only tools** (vectors, sequences, conics, analysis — hidden, §1.1) receive the tokens and the shell only: no
+section « Le look jeu », no défis, never looked at in this look.
+
+#### Zéro in a tool
+
+`shared/ZeroSays.jsx` is Zéro's head beside a sentence. In the game look `LabSectionNav` gives the active section's
+description to him (same sentence, same `data-ml-section-description`); when the défi strip is on screen that
+description becomes a plain caption, so one Zéro speaks at a time.
+
+#### « Les défis de Zéro » — three per tool (owner, 2026-12-09: « a lot of them still need to be really gamifyed »)
+
+A tool may export three défis: `tool.loadDefis: () => import('./defis.js')` (tool contract, §3.1), whose default export
+is `[{ id, check(data) }]` — `check` reads the tool's DOCUMENT and returns `true` when the thing is built. The sentence
+is `mathlab.json › defis.tools.<toolId>.<id>`. All ten dressed tools have theirs (`tools/<tool>/defis.js`).
+
+- **Nothing is asked in a window**: the student keeps working in the tool; the strip under the bar (`defis/DefiStrip.jsx`,
+  `data-ml-defis`) says the first défi left, and the document is judged as he works. `MathLabToolPage` wraps the
+  tool's `onChange` and feeds a bus (`defiKit.js › createDefiBus`); `useDefis` judges after 350 ms of calm, 1.4 s at
+  most (a 3D view emits without pause).
+- **The reward is a golden gear** (« rouage d'or »), not a star: the hub keeps stars for lessons (STUDENT_HUB.md §4).
+  A won gear turns gold with a burst; the fanfare (`playMedal`) sounds only when « Le son » is on.
+- **A new document wins nothing** (`defis/defis.test.js` builds each tool's initial document and asserts it): a défi
+  never matches a default value.
+- **Where the gears live**: the student's scoped storage, key `sa_ml_defis` (`{ toolId: [ids] }`) — on this device
+  only, per account, NOT on the server, never evidence, never read by a teacher. The strip's open / folded state:
+  `sa_ml_defis_open`. The bar's key (`data-ml-defis-toggle`) shows `won/total` and folds the strip.
+- A clicked gear reads its défi again. `Planned`: gears shown on the atelier's landing; défis for the lycée tools.
+
+#### The step-by-step solution has no bar in the game look (owner, 2026-12-09, shown the bar: « no need for : ui ux mecanisme at all »)
+
+`shared/StepPlayer.jsx` renders `StepKey` in the game look and the former bar (`StepDock`, §3.4.1) in the plain one.
+`StepKey` is ONE sun-yellow key (`<dataAttr>-start`) that starts the solution; `useStepReveal` then plays it alone
+(`mode: 'auto'`, `speed: 'slow'`, the stored preference neither read nor written); at the end a key « Rejouer »
+(`<dataAttr>-restart`). The handles `-player` and `-position` stay; `-mode`, `-speed`, `-next`, `-previous`, `-pause`,
+`-grip`, `-minimize`, `-reveal-all` exist in the plain look only. The rule of §3.4.1 holds: a future step is not in the
+DOM. **Consequence**: the board's « Entraîne-toi » mode, reached through the bar, is not reachable by a student in the
+game look (the teacher keeps it).
+
+#### What was seen
+
+Looked at and played once at 1366 × 768 on a doubled API (2026-12-09). Gears really won in a browser: solids,
+probability, numbers, algebra, measurement, logic, trigonometry, transformations. Unit-tested only: the grapher's and
+the whiteboard's défis, and the checks listed in `defis.test.js`. `shared/gameLook.render.test.jsx` renders the step
+key, the section bar and the strip in both looks. NOT run: the atelier's walks (`apps/web/e2e/mathlab-*.mjs`) — they
+need a real API and a QA student, and those that drive the step bar by `-next` / `-mode` must run in the plain look
+or be rewritten for the key.
 
 ## 3. The foundation (`apps/web/src/features/mathlab/`)
 
@@ -412,6 +485,7 @@ A tool is a frozen object validated at module load by `defineMathLabTool`
 | `aliases` | **optional** — other URL segments that open the same instrument (`['nombres-calcul']` for `numberLab`). Validated like `slug`; `toolRegistry.test.js` fails if a segment or alias would open two instruments. The canonical `slug` stays the one links and saves are built from. |
 | `scopes` | **required** — `'common'` or the labs it appears in (`['moyen', 'secondaire']`), §2.1. Validated by `scopeDeclarationError`. |
 | `capabilities` | optional — `{ moyen?, secondaire? }`, what it exposes in each lab (shape owned by the tool, declared in `tools/<name>/scope.js`; `null` = everything; may carry `descriptionKey`). |
+| `loadDefis()` | **optional** — lazy `import()` of the tool's three « défis de Zéro » (`[{ id, check(data) }]`), shown in the student's game look only (§2.2). Validated as a function when present. |
 | `summarize(data)` | **optional**, pure. The tool's own summary of its state — a few hundred bytes that let « Mes travaux » draw a real preview and search the content **without loading the instrument** (§5i.2). A tool without it is not at fault: its card falls back to its icon. |
 
 The component receives `MathLabToolProps`: `initialData` (read once, without
@@ -516,6 +590,8 @@ They share one small kit rather than three copies:
 | `LabMessage` | a refusal or information line (`role="alert"` for errors) | the student never reads `NaN`, `Infinity`, a parser code or a stack trace |
 
 #### 3.4.1 Progressive solutions — the step player and the board (2026-09-30)
+
+> In the student's game look the bar described here is replaced by ONE key and the solution plays alone — §2.2.
 
 **Rule (owner, standing):** in the Math Lab a calculation, transformation,
 derivation, algorithm or worked solution is **never revealed at once**. The

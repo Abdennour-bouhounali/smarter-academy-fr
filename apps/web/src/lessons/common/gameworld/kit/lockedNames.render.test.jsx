@@ -21,7 +21,7 @@ const nodes = [
   { id: SUMMARY, levels: [run] },
 ];
 const ladder = createLadder({ nodes, generators: { k: () => null }, isRight: () => true });
-const journey = createJourney({ keys: ['first', 'second'], ladder, levels: [{ n: 1 }], stages: 2, cards: 2 });
+const journey = createJourney({ keys: ['first', 'second'], ladder, levels: [{ n: 1 }], stages: 2 });
 const lesson = {
   keys: ['first', 'second'],
   ladder,

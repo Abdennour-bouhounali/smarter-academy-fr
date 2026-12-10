@@ -43,4 +43,6 @@ export const trigonometryTool = defineMathLabTool({
   createInitialData: createTrigonometryData,
   summarize: summarizeTrigonometry,
   load: () => import('./TrigonometryTool.jsx'),
+  // Les défis de Zéro de cet instrument (defis/defiKit.js) — chargés avec lui, dans le look jeu.
+  loadDefis: () => import('./defis.js'),
 });

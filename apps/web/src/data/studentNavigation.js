@@ -9,6 +9,10 @@ import { Sun, BookOpen, Target, UserRound } from 'lucide-react';
  * (other addresses that keep the door lit). `labelKey` → i18n `nav`. A page with `feature` shows only while that
  * feature is on (`config/features.js`), one with `paid` only while payments are open — `visibleDoors` (data/doors.js)
  * is what the menus draw.
+ *
+ * `hub` (owner, 2026-12-09) is the door's own GAME SCREEN, where the game bar sends a wide window (`GameRail`): a place
+ * with a stand or a door per page. A narrower window has no such screen: that address sends it on to the door's first
+ * page (`pages/student/DoorLanding.jsx`), and its menus keep opening `path`.
  */
 export const studentDoors = [
   {
@@ -36,6 +40,7 @@ export const studentDoors = [
     labelKey: 'doors.train',
     icon: Target,
     path: '/espace/defi',
+    hub: '/espace/entrainement',
     match: ['/espace/pratique'],
     pages: [
       { labelKey: 'dailyChallenge', path: '/espace/defi', feature: 'dailyChallenge' },
@@ -49,6 +54,7 @@ export const studentDoors = [
     labelKey: 'doors.me',
     icon: UserRound,
     path: '/espace/progression',
+    hub: '/espace/moi',
     match: ['/espace/activation'],
     pages: [
       { labelKey: 'progression', path: '/espace/progression' },

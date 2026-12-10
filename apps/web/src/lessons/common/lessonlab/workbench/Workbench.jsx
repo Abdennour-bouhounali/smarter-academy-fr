@@ -25,6 +25,7 @@ import { LabSound } from '../sound';
 import { useBenchSounds } from './benchSounds';
 import { benchToolsFor, isOwnTool, lessonTitleOf } from './tools';
 import './workbench.css';
+import { useSoundPrefs } from '../../../../sound/useSound';
 
 const VIEWS = new Map();
 const viewOf = (tool) => {
@@ -34,7 +35,10 @@ const viewOf = (tool) => {
 
 // `backToLesson`: the lab was opened from INSIDE a running lesson (its header's « 🧪 Labo », owner 2026-12-08): its way
 // out says where it leads — « ← Retour à la leçon », back exactly where he was — instead of a bare ✕
-export default function Workbench({ lessonCode, lessonTitle, onClose, inline = false, backToLesson = false }) {
+// `frame`: the lab opened from the lesson's home lies in the student's frame, beside his nav bar (owner, 2026-12-09):
+// `{ full, toggleFull }` of `components/student/GameSpaceFrame › SideFrame` — its full-screen key is the frame's, and it
+// takes the home's look (`data-wb-look="hub"`, workbench.css)
+export default function Workbench({ lessonCode, lessonTitle, onClose, inline = false, backToLesson = false, frame = null }) {
   const lab = useMemo(() => benchToolsFor(lessonCode), [lessonCode]);
   const first = lab.mine[0] ?? lab.useful[0] ?? lab.all[0] ?? null;
   const [toolId, setToolId] = useState(first?.id ?? null);
@@ -44,8 +48,13 @@ export default function Workbench({ lessonCode, lessonTitle, onClose, inline = f
   const [rail, setRail] = useState(true);
   const root = useRef(null);
   const screen = useFullscreen(root);
-  // the lab's own sounds (`sound.js`), the same in every lesson — on at each visit, off with its switch
-  const [sound, setSound] = useState(true);
+  const isFull = frame ? frame.full : screen.isFullscreen;
+  const toggleFull = frame ? frame.toggleFull : () => (screen.isFullscreen ? screen.exit() : screen.request());
+  // the lab's own sounds (`sound.js`), the same in every lesson — on or off with the STUDENT's effects switch (SOUND.md),
+  // kept for his account: its key here and the nav bar's say the same thing
+  const [prefs, setPrefs] = useSoundPrefs();
+  const sound = prefs.fx;
+  const setSound = (next) => setPrefs({ fx: typeof next === 'function' ? next(sound) : next });
   const own = useRef(null);
   const play = useCallback(
     (name, a, b) => {
@@ -100,14 +109,20 @@ export default function Workbench({ lessonCode, lessonTitle, onClose, inline = f
   const page = (
     <div
       ref={root}
-      className={`wb-root${inline ? ' wb-root--inline' : ''}`}
+      className={`wb-root${inline || frame ? ' wb-root--inline' : ''}`}
+      data-wb-look={frame ? 'hub' : undefined}
       data-lesson-lab={lessonCode}
       data-wb-on={tool?.id}
       data-wb-rail={rail ? 'open' : 'hidden'}
-      data-wb-full={screen.isFullscreen ? '1' : '0'}
+      data-wb-full={isFull ? '1' : '0'}
       {...sounds.on}
     >
       <header className="wb-head">
+        {frame && (
+          <button type="button" className="wb-btn wb-btn--home" onClick={onClose} data-wb-close data-ll-close>
+            ‹ La leçon
+          </button>
+        )}
         <button
           type="button"
           className="wb-btn wb-btn--close"
@@ -144,21 +159,18 @@ export default function Workbench({ lessonCode, lessonTitle, onClose, inline = f
         >
           <RotateCcw size={18} aria-hidden="true" /> Table vide
         </button>
-        {screen.supported ? (
+        {frame || screen.supported ? (
           <button
             type="button"
             className="wb-btn wb-btn--close"
-            onClick={() => (screen.isFullscreen ? screen.exit() : screen.request())}
-            aria-label={screen.isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
-            title={screen.isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
-            aria-pressed={screen.isFullscreen}
+            onClick={toggleFull}
+            aria-label={isFull ? 'Quitter le plein écran' : 'Plein écran'}
+            title={isFull ? 'Quitter le plein écran' : 'Plein écran'}
+            aria-pressed={isFull}
             data-wb-fullscreen
+            data-game-full-toggle={frame ? '' : undefined}
           >
-            {screen.isFullscreen ? (
-              <Minimize size={20} aria-hidden="true" />
-            ) : (
-              <Maximize size={20} aria-hidden="true" />
-            )}
+            {isFull ? <Minimize size={20} aria-hidden="true" /> : <Maximize size={20} aria-hidden="true" />}
           </button>
         ) : null}
         <button
@@ -171,27 +183,29 @@ export default function Workbench({ lessonCode, lessonTitle, onClose, inline = f
         >
           {sound ? <Volume2 size={20} aria-hidden="true" /> : <VolumeX size={20} aria-hidden="true" />}
         </button>
-        <button
-          type="button"
-          className={backToLesson ? 'wb-btn wb-btn--back' : 'wb-btn wb-btn--close'}
-          onClick={() => {
-            // only the lab's OWN full screen: a lesson played in full screen stays so
-            if (document.fullscreenElement === root.current) screen.exit();
-            onClose();
-          }}
-          aria-label={backToLesson ? 'Retour à la leçon, là où tu en étais' : 'Fermer le labo'}
-          title={backToLesson ? 'Retour à la leçon, là où tu en étais' : undefined}
-          data-wb-close
-          data-ll-close
-        >
-          {backToLesson ? (
-            <>
-              <span aria-hidden="true">←</span> Retour à la leçon
-            </>
-          ) : (
-            <X size={20} aria-hidden="true" />
-          )}
-        </button>
+        {!frame && (
+          <button
+            type="button"
+            className={backToLesson ? 'wb-btn wb-btn--back' : 'wb-btn wb-btn--close'}
+            onClick={() => {
+              // only the lab's OWN full screen: a lesson played in full screen stays so
+              if (document.fullscreenElement === root.current) screen.exit();
+              onClose();
+            }}
+            aria-label={backToLesson ? 'Retour à la leçon, là où tu en étais' : 'Fermer le labo'}
+            title={backToLesson ? 'Retour à la leçon, là où tu en étais' : undefined}
+            data-wb-close
+            data-ll-close
+          >
+            {backToLesson ? (
+              <>
+                <span aria-hidden="true">←</span> Retour à la leçon
+              </>
+            ) : (
+              <X size={20} aria-hidden="true" />
+            )}
+          </button>
+        )}
       </header>
       <div className={`wb-body${rail ? '' : ' wb-body--wide'}`}>
         <nav className="wb-rail" aria-label="Les outils du labo" hidden={!rail}>
@@ -238,5 +252,5 @@ export default function Workbench({ lessonCode, lessonTitle, onClose, inline = f
       </div>
     </div>
   );
-  return inline ? page : createPortal(page, document.body);
+  return inline || frame ? page : createPortal(page, document.body);
 }

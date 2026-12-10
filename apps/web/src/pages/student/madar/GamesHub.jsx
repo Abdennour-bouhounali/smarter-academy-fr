@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import { Calculator, Fuel, Gamepad2, Loader2, Lock, Play, Sparkles, Star, Trophy } from 'lucide-react';
@@ -14,6 +14,8 @@ import HeartsRow from '../../../features/madar/components/HeartsRow';
 import RefuelStation from '../../../features/madar/components/RefuelStation';
 import ShipIcon from '../../../features/madar/components/ShipIcon';
 import TurretIcon from '../../../features/madar/components/TurretIcon';
+import HubGames from '../../../features/hub/HubGames';
+import { useHubScreen } from '../../../features/hub/HubStage';
 
 /** Une illustration par jeu — dessinée en code (SVG), comme tout le reste. */
 function Art({ game }) {
@@ -62,19 +64,17 @@ function Art({ game }) {
     );
   }
   if (game === 'odd') {
-    const cell = (x, y, label, hot) => (
-      <g key={label + x}>
-        <rect x={x} y={y} width="42" height="26" rx="7" fill="#fff" stroke={hot ? '#fbbf24' : '#34d39988'} strokeWidth={hot ? 3 : 1.5} />
-        <text x={x + 21} y={y + 17} textAnchor="middle" fontSize="11" fontWeight="800" fill="#0f172a" direction="ltr">{label}</text>
-      </g>
-    );
+    // « Le pont des nombres » : un vide de 12, deux planches (7 et 5) qui le comblent pile.
     return (
       <svg viewBox="0 0 160 100" className="h-full w-full" aria-hidden="true">
-        {cell(30, 18, '3 × 4', false)}
-        {cell(88, 18, '7 + 5', false)}
-        {cell(30, 56, '2 + 5 × 2', true)}
-        {cell(88, 56, '24 ÷ 2', false)}
-        <circle cx="51" cy="69" r="27" fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="4 3" />
+        <path d="M0 100V62h36q6 0 6 6v32ZM160 100V62h-36q-6 0-6 6v32Z" fill="#9ad5b0" stroke="#3b6cf6" strokeWidth="2.5" />
+        <path d="M42 34v-6h76v6" fill="none" stroke="#3b6cf6" strokeWidth="2" />
+        <text x="80" y="22" textAnchor="middle" fontSize="13" fontWeight="800" fill="#0f172a" direction="ltr">12</text>
+        <rect x="42" y="54" width="44" height="10" rx="3" fill="#ffd25e" stroke="#3b6cf6" strokeWidth="2.5" />
+        <rect x="86" y="54" width="32" height="10" rx="3" fill="#ffd25e" stroke="#3b6cf6" strokeWidth="2.5" />
+        <text x="64" y="50" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0f172a" direction="ltr">7</text>
+        <text x="102" y="50" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0f172a" direction="ltr">5</text>
+        <path d="M140 62V42h12l-3 5 3 5h-12" fill="#ffd25e" stroke="#3b6cf6" strokeWidth="2" strokeLinejoin="round" />
       </svg>
     );
   }
@@ -148,6 +148,58 @@ export default function GamesHub() {
   }, [token, scope.api]);
   useEffect(() => { if (token) load(); }, [token, load]);
   const onHearts = useCallback(({ hearts }) => setState((s) => (s ? { ...s, hearts } : s)), []);
+
+  // THE ROOM AS A GAME SCREEN (owner, 2026-12-09; STUDENT_HUB.md): the student's wide window opens `HubGames`, in the
+  // hub's colours, beside his nav bar (GameSpaceFrame hands the full-screen switch). This page below stays whole for a
+  // narrower window, behind `?vue=classique`, and for the teacher who plays in a class.
+  const hubScreen = useHubScreen();
+  const [searchParams] = useSearchParams();
+  const frame = useOutletContext();
+  const [shipBusy, setShipBusy] = useState(false);
+  const onShip = useCallback(async (ship) => {
+    setShipBusy(true);
+    try {
+      const data = await scope.api.chooseShip(token, ship);
+      setState((s) => (s ? { ...s, ship: data.ship, ships: data.ships } : s));
+      setError(null);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setShipBusy(false);
+    }
+  }, [scope.api, token]);
+  if (hubScreen && !scope.teacher && searchParams.get('vue') !== 'classique') {
+    return (
+      <>
+        <HubGames
+          state={state}
+          error={error}
+          backTo="/espace/entrainement"
+          gameTo={(id) => `${scope.hub}/${id}`}
+          onRefuel={() => { audio.unlock(); setRefuel(true); }}
+          onShip={onShip}
+          shipBusy={shipBusy}
+          notices={notices}
+          onDismiss={() => setNotices([])}
+          full={frame?.full ?? false}
+          onFull={frame?.toggleFull}
+        />
+        {refuel && state && (
+          <RefuelStation
+            context="base"
+            hearts={state.hearts}
+            maxHearts={state.maxHearts}
+            audio={audio}
+            canPlay={false}
+            onHearts={onHearts}
+            onClose={() => { setRefuel(false); load(); }}
+            onContinue={() => setRefuel(false)}
+            onPlay={() => setRefuel(false)}
+          />
+        )}
+      </>
+    );
+  }
 
   if (!state) {
     return (

@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Users, KeyRound, CheckCircle2, AlertCircle, LogOut, Lightbulb, BookOpen } from 'lucide-react';
@@ -19,6 +19,8 @@ import { getAllGrades, getLessonPath } from '@smarter-academy/core';
 import { LOCALE } from '../../locale';
 import SharingDisclosure from '../../components/student/SharingDisclosure';
 import { joinRequest, classroomsAwaitingConsent, visibleRecommendations } from './qismConsent';
+import HubClass from '../../features/hub/HubClass';
+import { useHubScreen } from '../../features/hub/HubStage';
 
 /**
  * « Ma classe » — la classe de l'enseignant que l'élève a rejointe, ou peut
@@ -59,6 +61,8 @@ export default function Qism() {
   const { studyContext, refresh } = useStudyContext();
   const { refresh: refreshAvailability, hiddenByClassCount } = useContentAvailability();
   const location = useLocation();
+  const hubScreen = useHubScreen();
+  const [searchParams] = useSearchParams();
 
   const [code, setCode] = useState('');
   const [pending, setPending] = useState(false);
@@ -162,6 +166,61 @@ export default function Qism() {
 
   const awaitingConsent = classroomsAwaitingConsent(studyContext);
   const awaitingSchoolConsent = (studyContext?.classrooms ?? []).filter((c) => c.schoolConsentRequired && c.schoolName);
+
+  // On a wide window « Ma classe » is a game screen (features/hub/HubClass, owner 2026-12-09): the same state, the same
+  // gestures and the same text of what is shared, laid out as a place. The page below stays behind « Liste »
+  // (`?vue=classique`) and on a narrower window.
+  if (hubScreen && searchParams.get('vue') !== 'classique') {
+    const inClass = studyContext.mode === 'classroom';
+    const alreadyThere = location.state?.alreadyMember && success === location.state?.joinedClassroom;
+    const classConsent = awaitingConsent[0];
+    const schoolConsent = awaitingSchoolConsent[0];
+    const consent = classConsent
+      ? {
+          key: String(classConsent.id),
+          title: t('qism.consentUpdate.title', { name: classConsent.name }),
+          body: t('qism.consentUpdate.body'),
+          accept: consenting === classConsent.id ? t('qism.consentUpdate.accepting') : t('qism.consentUpdate.accept'),
+          busy: consenting !== null,
+          classroom: classConsent,
+          onAccept: () => handleConsent(classConsent),
+        }
+      : schoolConsent
+        ? {
+            key: `school-${schoolConsent.id}`,
+            title: t('qism.schoolConsent.title', { school: schoolConsent.schoolName, name: schoolConsent.name }),
+            body: t('qism.schoolConsent.body'),
+            accept: consenting === `school-${schoolConsent.id}` ? t('qism.schoolConsent.accepting') : t('qism.schoolConsent.accept'),
+            busy: consenting !== null,
+            classroom: null,
+            onAccept: () => handleSchoolConsent(schoolConsent),
+          }
+        : null;
+    return (
+      <HubClass
+        backTo="/espace/moi"
+        plainTo="/espace/classe?vue=classique"
+        classrooms={
+          inClass
+            ? studyContext.classrooms.map((c) => ({
+                id: c.id,
+                name: c.name,
+                teacherName: c.teacherName,
+                gradeName: gradeName(c.grade),
+                joinedOn: c.joinedAt ? formatDate(c.joinedAt) : '',
+              }))
+            : []
+        }
+        openLine={hiddenByClassCount > 0 ? t('qism.hiddenLessons', { count: hiddenByClassCount }) : t('qism.noHiddenLessons')}
+        recommendations={recommendations}
+        consent={consent}
+        join={{ code, onCode: (raw) => setCode(formatCodeInput(raw)), onJoin: handleJoin, pending }}
+        error={error}
+        joined={success === null ? null : alreadyThere ? t('qism.errors.already_member') : t('qism.joinSuccess', { name: success })}
+        leave={{ classroom: leaving, busy, ask: setLeaving, cancel: () => setLeaving(null), confirm: handleLeave }}
+      />
+    );
+  }
 
   return (
     <div className="sa-page py-8 sm:py-10">

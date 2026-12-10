@@ -22,6 +22,7 @@ import {
   Gamepad2,
 } from 'lucide-react';
 import Fit, { cardRoom } from './Fit';
+import { goToRevision } from '../../../lessonEntry';
 import { examLevelOpen } from './journey';
 import { useLesson } from './LessonContext';
 import { SoundToggle } from './parts';
@@ -115,8 +116,7 @@ export function ExamLadder({ s, game }) {
 }
 
 /** Between two levels: the celebration (or the encouragement), then where to go. */
-export function Promotion({ o, game }) {
-  const { cards } = useLesson();
+export function Promotion({ o, game, lessonId }) {
   const r = o.result;
   const up = r.passed;
   return (
@@ -178,9 +178,7 @@ export function Promotion({ o, game }) {
               <button
                 type="button"
                 className="di-btn di-btn--primary"
-                onClick={() =>
-                  game.openKnow(cards.ofExercise?.[r.weak[0]] ?? cards.ofKey?.[r.weak[0]] ?? cards.fallback)
-                }
+                onClick={() => goToRevision(lessonId)}
                 data-di-promo-train
               >
                 <Compass size={17} /> {TX.spaces.train}
@@ -208,7 +206,7 @@ export function Promotion({ o, game }) {
 
 /** « Ma progression »: one full page — the road, the readiness, the learning points of the lesson, the next thing. `mastery` = the platform's status per learning point, when known. */
 export function ProgressPage({ s, game, mastery = null, lessonId, lessonTitle }) {
-  const { journey, rules, cards, evidence } = useLesson();
+  const { journey, rules, evidence } = useLesson();
   const [z, setZ] = useState(1);
   useEffect(() => {
     const fit = () => setZ(Math.max(1, Math.min(1.8, Math.min(window.innerWidth / 1280, window.innerHeight / 720))));
@@ -225,8 +223,8 @@ export function ProgressPage({ s, game, mastery = null, lessonId, lessonTitle })
       if (s.phase === 'title') game.start();
     } else if (step.do === 'game') game.startPractice(step.node, step.level);
     else if (step.do === 'exam') game.openSitting(step.level);
-    else if (step.do === 'train') game.openKnow(cards.ofKey[step.key]);
-    else game.openKnow();
+    // « entraîne-toi d'abord », and « tout est fait »: his revision deck (the knowledge page is gone, 2026-12-09)
+    else goToRevision(lessonId);
   };
   const label = step.do === 'exam' ? P.do.exam(step.level) : P.do[step.do];
   return (

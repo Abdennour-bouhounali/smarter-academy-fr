@@ -14,6 +14,7 @@
  *   copyOver(view, card, { draggable, later, prefix });       // over the whole place, centred, the scene veiled
  * The copy opens BY ITSELF once the sentence before it is said: `afterVoice(() => copyOver(…))`.
  */
+import { KIT_SAY, copyVoice, wrongSentence } from './feedback';
 
 /** A line of a copy → its parts, PURE: { kind: 'text', text } · { kind: 'num', value, root? } · { kind: 'pick', words }. */
 export function parseCopyLine(line) {
@@ -60,9 +61,7 @@ export const holesOf = (spec) =>
       .map((p) => (p.kind === 'pick' ? p.words[0] : p.value)),
   );
 
-/** The sentence when some holes are wrong (`rows`: the line numbers, from 1). PURE. */
-export const wrongSentence = (n, rows) =>
-  `${n === 1 ? 'Une case ne va pas' : `${n} cases ne vont pas`} : relis la ligne ${rows.join(' et la ligne ')}. Un correcteur la compterait fausse.`;
+export { wrongSentence } from './feedback';
 
 export function createCopy(d) {
   const { el, tex, on, sfx, say, afterVoice, burstAt = () => {}, shuffle, typed, prefix = 'k2' } = d;
@@ -144,7 +143,7 @@ export function createCopy(d) {
     check.onclick = () => {
       if (holes.some((h) => !h.filled())) {
         sfx.bad();
-        say('Complète toute la copie avant de la vérifier : chaque case compte au brevet.', 'bad');
+        say(KIT_SAY.copyEmpty, 'bad');
         return;
       }
       checks += 1;
@@ -155,12 +154,13 @@ export function createCopy(d) {
       });
       if (bad.length) {
         sfx.bad();
-        say(wrongSentence(bad.length, [...new Set(bad.map((h) => h.line + 1))]), 'bad');
+        const rows = [...new Set(bad.map((h) => h.line + 1))];
+        say(wrongSentence(bad.length, rows), 'bad', { voice: copyVoice(bad.length, rows) });
         return;
       }
       sfx.good();
       burstAt(card, 'Copie parfaite ✍️');
-      say('Copie parfaite : c’est exactement ce qu’un correcteur attend.', 'good');
+      say(KIT_SAY.copyOk, 'good');
       check.disabled = true;
       card.querySelectorAll(`input, .${P}-pick button`).forEach((x) => (x.disabled = true));
       afterVoice(() => done(checks === 1), 900); // what follows comes once « Copie parfaite » is said

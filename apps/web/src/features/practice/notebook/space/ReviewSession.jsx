@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Brain, Check, RotateCcw, Eye } from 'lucide-react';
 import { ArrowBack } from '../../../../components/common/DirectionalIcons';
@@ -9,6 +9,8 @@ import { fetchNotes, reviewNote } from '../../../../services/practiceService';
 import NotebookContent from '../NotebookContent';
 import { typeOf, contextTrail, notebookPaths } from './noteMeta';
 import { useWorkspaceBase } from '../../../learning/learningViewer';
+import HubReview from '../../../hub/HubReview';
+import { useHubScreen } from '../../../hub/HubStage';
 import '../notebook.css';
 import './notebookSpace.css';
 
@@ -30,7 +32,10 @@ export default function ReviewSession() {
   const r = (key, opts) => t(`notebook.space.review.${key}`, opts);
   useDocumentMeta(r('title'), t('notebook.space.metaDescription'));
   const { token } = useContext(AuthContext);
-  const paths = notebookPaths(useWorkspaceBase());
+  const base = useWorkspaceBase();
+  const paths = notebookPaths(base);
+  const hubScreen = useHubScreen();
+  const [searchParams] = useSearchParams();
   const [queue, setQueue] = useState(null);
   const [error, setError] = useState(null);
   const [index, setIndex] = useState(0);
@@ -66,6 +71,45 @@ export default function ReviewSession() {
       setBusy(false);
     }
   };
+
+  // What Zéro asks, and where the note comes from — the same in both looks.
+  const type = current ? typeOf(current) : null;
+  const trail = current ? contextTrail(current, t) : [];
+  const place = trail.filter((s) => s.kind !== 'exercise' && s.kind !== 'question').map((s) => s.label).join(' › ');
+  const prompt = !current
+    ? ''
+    : current.title
+      ? r('promptTitled', { title: current.title })
+      : place ? r('promptContext', { place }) : r('promptGeneric');
+
+  // THE REVIEW AS A GAME SCREEN (owner, 2026-12-09; STUDENT_HUB.md §1ter): the student's wide window. The page below
+  // stays for a narrower window, behind `?vue=classique`, and for the teacher.
+  if (hubScreen && base === '/espace' && searchParams.get('vue') !== 'classique') {
+    const state = queue === null ? (error ? 'error' : 'loading') : queue.length === 0 ? 'empty' : current ? 'ask' : 'done';
+
+    return (
+      <HubReview
+        backTo={paths.reviewView}
+        doneTo={paths.root}
+        state={state}
+        error={error}
+        progress={queue ? { current: index + 1, total: queue.length } : null}
+        prompt={prompt}
+        typeId={type?.id}
+        trailLine={trail.map((s) => s.label).join(' › ')}
+        answer={answer}
+        onAnswer={setAnswer}
+        revealed={revealed}
+        onReveal={() => setRevealed(true)}
+        onSkip={next}
+        note={current ? { title: current.title, content: current.content } : null}
+        busy={busy}
+        onKnown={() => answerWith('known')}
+        onAgain={() => answerWith('again')}
+        doneCount={done.known + done.again}
+      />
+    );
+  }
 
   const back = (
     <Link to={paths.reviewView} className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-violet-800 min-h-[44px]">
@@ -103,13 +147,6 @@ export default function ReviewSession() {
       </div>
     );
   }
-
-  const type = typeOf(current);
-  const trail = contextTrail(current, t);
-  const place = trail.filter((s) => s.kind !== 'exercise' && s.kind !== 'question').map((s) => s.label).join(' › ');
-  const prompt = current.title
-    ? r('promptTitled', { title: current.title })
-    : place ? r('promptContext', { place }) : r('promptGeneric');
 
   return (
     <div className="sa-page py-8 sm:py-10" data-nb-review>

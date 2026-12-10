@@ -10,7 +10,6 @@
  *   ladder  its practice ladder (`createLadder`)
  *   levels  the levels of its exam space (`createSittings`)
  *   stages  how many stages its story has
- *   cards   how many cards its knowledge map has
  */
 import { SUMMARY } from './ladder';
 import { sittingPassed, sittingStars } from './sitting';
@@ -19,7 +18,7 @@ export const emptyExam = () => ({ best: {}, fails: {}, weak: {}, sittings: 0 });
 const starsOf = (exam, n) => exam.best?.[n]?.stars ?? 0;
 export const examLevelOpen = (exam, n) => n === 1 || starsOf(exam, n - 1) > 0;
 
-export function createJourney({ keys, ladder, levels, stages, cards }) {
+export function createJourney({ keys, ladder, levels, stages }) {
   const summary = ladder.nodes.findIndex((n) => n.id === SUMMARY);
   const nodeOf = (key) => ladder.nodes.findIndex((n) => n.id === key);
 
@@ -98,7 +97,6 @@ export function createJourney({ keys, ladder, levels, stages, cards }) {
     const passed = examLevelsPassed(exam);
     const earnedCount = rows.filter((r) => r.earned).length;
     const played = ladder.practiceStars(practice);
-    const read = (know.read ?? []).length;
     const road = [
       {
         id: 'story',
@@ -112,7 +110,6 @@ export function createJourney({ keys, ladder, levels, stages, cards }) {
         label: `${played}\u00a0/\u00a0${ladder.MAX_PRACTICE_STARS}`,
       },
       { id: 'exam', done: passed / levels.length, label: `${passed}\u00a0/\u00a0${levels.length}` },
-      { id: 'know', done: read / cards, label: `${read}\u00a0/\u00a0${cards}` },
     ];
     // « Prêt pour le brevet »: only what was done as in an exam counts — first tries on paper, and the ladder. Never the game's stars.
     const tries = rows.reduce((t, r) => ({ ok: t.ok + r.exam.ok, n: t.n + r.exam.n }), { ok: 0, n: 0 });

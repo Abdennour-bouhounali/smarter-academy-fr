@@ -21,7 +21,7 @@ const FLAT_WORLDS = new Set([
 
 export const isFlatWorld = (worldId) => FLAT_WORLDS.has(worldId);
 
-/** Does this world give the kit's tools opened with no world (`?outil=entrainement`, `?outil=fiche`)? */
+/** Does this world give the kit's tools opened with no world (`?outil=entrainement`)? */
 export const worldHasKitTools = (worldId) => Boolean(worldId) && !isFlatWorld(worldId);
 
 /**
@@ -30,9 +30,3 @@ export const worldHasKitTools = (worldId) => Boolean(worldId) && !isFlatWorld(wo
  * `flags` = `lessonPackFlags(id)`.
  */
 export const lessonHasTraining = (flags) => worldHasKitTools(flags?.world) || Boolean(flags?.world && flags.training);
-
-/**
- * Does the lesson have the kit's « Fiche de connaissances »? Every world of the kit whose pack has sheets, and a FLAT
- * world's lesson once its sheets are written (`pack.knowledge` — owner, 2026-12-01).
- */
-export const lessonHasSheets = (flags) => Boolean(flags?.world && flags.knowledge);

@@ -1,4 +1,6 @@
 import { useCallback, useRef } from 'react';
+import { useLabLook } from '../labLook.js';
+import ZeroSays from './ZeroSays.jsx';
 import './labKit.css';
 
 /**
@@ -15,6 +17,8 @@ import './labKit.css';
  * suivent le SENS DE LECTURE (→ avance, ← recule), Début/Fin sautent aux
  * extrémités. L'icône n'est jamais seule : chaque puce porte son nom, et la
  * description de la section active est lue sous la barre (et en `title`).
+ * Dans le look « jeu » de l'élève (labLook.js), c'est Zéro qui dit cette
+ * description : la même phrase, le même attribut, sa tête à côté.
  *
  * @param {object} props
  * @param {Array<{id: string, icon?: import('react').ComponentType, label: string, description?: string, group?: string}>} props.sections
@@ -29,6 +33,7 @@ export default function LabSectionNav({
   sections, active, onChange, label, dataAttr = 'data-ml-section', groupLabels = null, showDescription = true,
 }) {
   const listRef = useRef(null);
+  const look = useLabLook();
   const activeSection = sections.find((section) => section.id === active) ?? sections[0];
 
   const onKeyDown = useCallback((event) => {
@@ -82,9 +87,11 @@ export default function LabSectionNav({
           })}
         </div>
       </div>
-      {showDescription && activeSection?.description && (
+      {showDescription && activeSection?.description && (look === 'game' ? (
+        <ZeroSays className="sa-ml-kit-nav__zero" data-ml-section-description>{activeSection.description}</ZeroSays>
+      ) : (
         <p className="sa-ml-kit-nav__description" data-ml-section-description>{activeSection.description}</p>
-      )}
+      ))}
     </nav>
   );
 }

@@ -28,6 +28,7 @@
  * that question is « aidée » — kept in the save, never sent as evidence; the score only goes up (no combo reset, a
  * « Rebond » after a miss, a bump costs nothing, at least one star); the convoy is a relay between teammates.
  */
+import { setSoundPrefs, soundPrefs } from '../../../../sound/service';
 import { createAudio } from '../kit2d/audio';
 import { createConsole } from '../kit2d/console';
 import { createCopy } from '../kit2d/copy';
@@ -91,7 +92,11 @@ const RECORDED = {
   tap: { g: 0.3, spread: 0.05 },
   good: { g: 0.45, spread: 0 },
   great: { g: 0.5, spread: 0 },
-  bad: { g: 0.3, spread: 0 },
+  // « Wrong Answer Buzzer » left on 2026-12-10 (its page does not say how it was made): the shared soft thump
+  bad: { g: 0.45, spread: 0, src: 'fx/wrong' },
+  pour: { g: 0.5, spread: 0.06 },
+  boom: { g: 0.35, spread: 0.08 },
+  reward: { g: 0.4, spread: 0.05, src: 'fx/reward' },
   bolt: { g: 0.4, spread: 0.06 },
   bump: { g: 0.6, spread: 0.06 },
   whoosh: { g: 0.35, spread: 0.06 },
@@ -142,8 +147,6 @@ export function mountExpress(host, lesson, opts = {}) {
       color: BIKE_COLORS.some((c) => c.id === old?.look?.color) ? old.look.color : BIKE_COLORS[0].id,
       helmet: HELMETS.some((h) => h.id === old?.look?.helmet) ? old.look.helmet : HELMETS[0].id,
     },
-    music: old?.music !== false,
-    voice: old?.voice !== false,
     noFoes: old?.noFoes === true,
     // decision 5: the answers given after opening the fiche on their question — kept quietly, never sent
     aided: Array.isArray(old?.aided) ? old.aided.slice(-40) : [],
@@ -153,6 +156,15 @@ export function mountExpress(host, lesson, opts = {}) {
     // what he knows (`learning.js`): the forms each skill was succeeded in, the mistake families met, the outings
     learn: L.learningOf(old?.learn, Object.keys(X.windows), Object.keys(X.families ?? {})),
   };
+  // 🎵 and 🗣 are the STUDENT's switches (the sound service, 2026-12-10), no longer kept in this lesson's save
+  Object.defineProperty(S, 'music', { get: () => soundPrefs().music, set: (v) => {
+      setSoundPrefs({ music: v });
+    },
+  });
+  Object.defineProperty(S, 'voice', { get: () => soundPrefs().voice, set: (v) => {
+      setSoundPrefs({ voice: v });
+    },
+  });
   const reached = S.finished ? R.SEGMENTS.length : S.stage;
   const write = () =>
     opts.onSave?.({
@@ -166,8 +178,6 @@ export function mountExpress(host, lesson, opts = {}) {
       best: S.best,
       keys: S.keys,
       look: S.look,
-      music: S.music,
-      voice: S.voice,
       noFoes: S.noFoes,
       aided: S.aided,
       badges: S.badges,
@@ -204,12 +214,12 @@ export function mountExpress(host, lesson, opts = {}) {
   };
 
   // ───────────────────────── the sound ─────────────────────────
-  let soundOn = opts.sound !== false;
+  let soundOn = opts.sound !== false && soundPrefs().fx;
   let labOn = false; // « 🧪 Labo » is open over the lesson: the evening waits, silent
   /**
    * THE SOUND is kit2d's (`kit2d/audio.js`, 2026-12-08): REAL SOUNDS (owner, 2026-12-07: « integrate real sounds effect
    * into the lesson and a real music »), recordings, CC0, found through Openverse on Freesound —
-   * `public/sounds/ligne-express/CREDITS.md`; until a file is ready — or if it never loads — its synthesised tone
+   * `public/sounds/ligne-express/SOURCES.md`; until a file is ready — or if it never loads — its synthesised tone
    * answers. The meters (`tick`, `charge`) and the lane / speed cues stay synthesised: they follow a number.
    * THE MUSIC (owner, 2026-12-07: decision 3, then « use this music background : Quiet Study Groove.wav », then « the
    * music … running from the beginning to the end with the ability to turn it off; in a mission stage like La borne,
@@ -221,7 +231,7 @@ export function mountExpress(host, lesson, opts = {}) {
   const A = createAudio({
     folder: 'ligne-express',
     recorded: RECORDED,
-    music: 'music',
+    music: 'lesson', // « Quiet Study Groove », now the shared track of every lesson (music/SOURCES.md)
     on: () => soundOn,
     musicOn: () => S.music,
     silent: () => labOn,
@@ -230,7 +240,7 @@ export function mountExpress(host, lesson, opts = {}) {
   const { tone, powder, play, buffers } = A;
   const sfx = {
     tap: () => play('tap', () => tone(660, 0.06, 'triangle', 0.05)),
-    lane: () => tone(420, 0.07, 'sine', 0.05, 0, 160),
+    lane: () => play('whoosh', () => tone(420, 0.07, 'sine', 0.05, 0, 160), 1.6),
     good: () => play('good', () => [523, 659, 784].forEach((f, i) => tone(f, 0.16, 'triangle', 0.07, i * 0.07))),
     great: () => play('great', () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.2, 'triangle', 0.08, i * 0.08))),
     bad: () => play('bad', () => tone(220, 0.28, 'sawtooth', 0.05, 0, -90)),
@@ -239,20 +249,20 @@ export function mountExpress(host, lesson, opts = {}) {
       const rate = 2 ** (Math.min(12, step) / 12);
       play('bolt', () => tone(988 * rate, 0.08, 'square', 0.035, 0, 400), rate);
     },
-    turbo: () => [392, 523, 659, 784, 1047].forEach((f, i) => tone(f, 0.16, 'sawtooth', 0.045, i * 0.06, 120)),
+    turbo: () => {
+      play('whoosh', () => tone(392, 0.3, 'sawtooth', 0.045, 0, 600), 0.75);
+      play('reward', () => {}, 1.25);
+    },
     stamp: () => {
-      tone(110, 0.16, 'square', 0.09, 0, -50);
+      play('bump', () => tone(110, 0.16, 'square', 0.09, 0, -50));
       play('stomp', () => tone(180, 0.1, 'square', 0.06));
     },
-    boom: () => tone(90 + Math.random() * 60, 0.5, 'sine', 0.05, 0, -40),
+    boom: () => play('boom', () => tone(90 + Math.random() * 60, 0.5, 'sine', 0.05, 0, -40), 0.85 + Math.random() * 0.3),
     bump: () => play('bump', () => tone(130, 0.18, 'square', 0.05, 0, -40)),
     tick: () => tone(1200, 0.03, 'square', 0.02),
     charge: (p) => tone(300 + p * 6, 0.05, 'sine', 0.03),
     // flour, not water (owner, 2026-12-08: « a water sound that does not look like farine »): a dry, soft puff
-    pour: () => {
-      powder(0.2, 1500, 0.11);
-      tone(95, 0.09, 'sine', 0.05, 0.02, -40);
-    },
+    pour: () => play('pour', () => powder(0.2, 1500, 0.11)),
     whoosh: () => play('whoosh', () => tone(200, 0.35, 'sawtooth', 0.025, 0, 500)),
     jump: () => play('jump', () => tone(520, 0.12, 'triangle', 0.05, 0, 300)),
     stomp: () => play('stomp', () => [523, 784].forEach((f, i) => tone(f, 0.12, 'triangle', 0.07, i * 0.06))),
@@ -288,7 +298,7 @@ export function mountExpress(host, lesson, opts = {}) {
     root: () => root,
     later,
     prefix: 'lx',
-    able: () => soundOn && S.voice && Boolean(X.voice),
+    able: () => S.voice && Boolean(X.voice),
     held: () => labOn,
     onPaint: () => paintVoice(),
   });
@@ -527,14 +537,11 @@ export function mountExpress(host, lesson, opts = {}) {
   });
 
   $('[data-lx-sound]').onclick = () => {
+    // 🔊 is the student's EFFECTS switch; 🎵 and 🗣 his music and voice switches — the same values everywhere
     soundOn = !soundOn;
     $('[data-lx-sound]').textContent = soundOn ? '🔊' : '🔈';
+    setSoundPrefs({ fx: soundOn });
     opts.onSound?.(soundOn);
-    if (soundOn) music.start();
-    else {
-      music.fade(0.12);
-      voice.stop();
-    }
   };
   if (X.voice)
     $('[data-lx-voice]').onclick = () => {
@@ -543,7 +550,6 @@ export function mountExpress(host, lesson, opts = {}) {
       b.classList.toggle('is-on', S.voice);
       b.classList.toggle('is-off', !S.voice);
       b.setAttribute('aria-pressed', String(S.voice));
-      write();
       if (S.voice) voice.again();
       else voice.stop();
     };
@@ -553,9 +559,7 @@ export function mountExpress(host, lesson, opts = {}) {
     b.classList.toggle('is-on', S.music);
     b.classList.toggle('is-off', !S.music);
     b.setAttribute('aria-pressed', String(S.music));
-    write();
-    if (S.music) music.start();
-    else music.fade(0.12);
+    music.start();
   };
   // his first click or key anywhere wakes the music, if the page had none before
   const wake = () => {

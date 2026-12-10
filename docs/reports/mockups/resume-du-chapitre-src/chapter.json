@@ -1,0 +1,468 @@
+[
+ {
+  "n": 1,
+  "id": "fonction-lineaire",
+  "story": "Ligne Express",
+  "title": "Fonction linéaire et proportionnalité",
+  "ideas": [
+   {
+    "id": "lineaire",
+    "title": "Reconnaître une fonction linéaire",
+    "summary": "Une fonction linéaire multiplie $x$ par un nombre fixe $a$, et rien d’autre : $f(x) = ax$. Le nombre $a$ est son coefficient. L’image de 0 est toujours 0.",
+    "rule": "f(x) = \\textcolor{#e11d48}{a} \\times x \\qquad f(0) = 0",
+    "hook": "Un seul nombre, et il multiplie $x$",
+    "example": "f(x) = 15x \\quad \\text{donc} \\quad f(4) = 15 \\times 4 = 60",
+    "trap": "Prendre $x + 15$ ou $15x + 2$ pour une fonction linéaire",
+    "exam": "Je cite l’expression : « $f(x) = ax$ avec $a = …$, donc $f$ est linéaire »",
+    "chip": "f(x) = \\textcolor{#e11d48}{a}x",
+    "quiz": [
+     {
+      "q": "Laquelle de ces fonctions est linéaire ?",
+      "options": [
+       "$f(x) = 9x$",
+       "$g(x) = x + 9$",
+       "$h(x) = 9x + 1$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "Avec $f(x) = 12x$, l’image de $5$ est…",
+      "options": [
+       "$60$",
+       "$17$",
+       "$125$"
+      ],
+      "correct": 0
+     }
+    ]
+   },
+   {
+    "id": "droite",
+    "title": "Représenter une fonction linéaire",
+    "summary": "Dans un repère, les points d’une fonction linéaire sont alignés avec l’origine : sa représentation graphique est une droite qui passe par l’origine. Pour la tracer, il suffit d’un autre point : on choisit $x$, on calcule $f(x)$.",
+    "rule": "\\text{la droite passe par } \\textcolor{#e11d48}{\\text{l’origine}} \\text{ et par le point d’abscisse } x \\text{, d’ordonnée } ax",
+    "hook": "L’origine est déjà un point : il n’en manque qu’un",
+    "example": "d(0) = 0 \\qquad d(5) = 52 \\times 5 = 260",
+    "trap": "Relier deux points sans passer par l’origine",
+    "exam": "Je calcule l’image d’un nombre, je place ce point, puis je trace la droite depuis l’origine à la règle",
+    "chip": "\\text{l’origine, puis un point de } \\textcolor{#e11d48}{a}x",
+    "quiz": [
+     {
+      "q": "La représentation graphique d’une fonction linéaire est…",
+      "options": [
+       "une droite qui passe par l’origine",
+       "une droite qui ne passe jamais par l’origine",
+       "une courbe qui monte de plus en plus vite"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "Pour tracer la droite de $f(x) = 4x$, on peut relier l’origine au point…",
+      "options": [
+       "$(3\\,;12)$",
+       "$(3\\,;7)$",
+       "$(12\\,;3)$"
+      ],
+      "correct": 0
+     }
+    ]
+   },
+   {
+    "id": "coefficient",
+    "title": "Déterminer le coefficient d’une fonction linéaire",
+    "summary": "Si l’on connaît un nombre non nul et son image, on retrouve le coefficient en divisant l’image par le nombre : comme $f(x) = ax$, on a $a = f(x) \\div x$.",
+    "rule": "a = \\textcolor{#e11d48}{f(x)} \\div x \\qquad (x \\neq 0)",
+    "hook": "L’image divisée par le nombre",
+    "example": "f(4) = 280 \\quad \\text{donc} \\quad a = 280 \\div 4 = 70",
+    "trap": "Diviser le nombre par son image, ou soustraire au lieu de diviser",
+    "exam": "J’écris $a \\times 4 = 280$, je divise, puis je vérifie en recalculant l’image",
+    "chip": "a = \\textcolor{#e11d48}{f(x)} \\div x",
+    "quiz": [
+     {
+      "q": "$f$ est linéaire et $f(5) = 40$. Son coefficient est…",
+      "options": [
+       "$8$",
+       "$35$",
+       "$200$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "$g$ est linéaire et $g(3) = 21$. Alors $g(x) =$…",
+      "options": [
+       "$7x$",
+       "$18x$",
+       "$x + 18$"
+      ],
+      "correct": 0
+     }
+    ]
+   },
+   {
+    "id": "modeliser",
+    "title": "Modéliser une situation de proportionnalité",
+    "summary": "Quand deux grandeurs sont proportionnelles, on passe de l’une à l’autre par une fonction linéaire. Son coefficient est le coefficient de proportionnalité : ce qui correspond à une unité.",
+    "rule": "\\text{pour 1 unité : } \\textcolor{#e11d48}{a} \\qquad \\text{pour } x \\text{ unités : } f(x) = \\textcolor{#e11d48}{a}x",
+    "hook": "Ce qui correspond à 1, c’est le coefficient",
+    "example": "f(x) = 40x \\qquad 40x = 520 \\Rightarrow x = 13",
+    "trap": "Utiliser une fonction linéaire quand la grandeur ne part pas de 0",
+    "exam": "J’écris « Soit $x$ … », la fonction, puis je réponds par une phrase avec l’unité",
+    "chip": "f(x) = \\textcolor{#e11d48}{a}x",
+    "quiz": [
+     {
+      "q": "Une imprimante sort 18 pages par minute. Le nombre de pages en $x$ minutes est…",
+      "options": [
+       "$18x$",
+       "$x + 18$",
+       "$18 \\div x$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "Laquelle de ces situations est une situation de proportionnalité ?",
+      "options": [
+       "la masse de farine et le nombre de louches",
+       "l’âge d’une personne et sa taille",
+       "la masse affichée, bol compris, et le nombre de louches"
+      ],
+      "correct": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "id": "fonction-affine",
+  "story": "La tour panoramique",
+  "title": "Fonction affine et sa droite",
+  "ideas": [
+   {
+    "id": "affine",
+    "title": "Reconnaître une fonction affine",
+    "summary": "Une fonction affine multiplie $x$ par un nombre $a$, puis ajoute un nombre $b$ : $f(x) = ax + b$. L’image de 0 est $b$. Quand $b = 0$, on retrouve une fonction linéaire.",
+    "rule": "f(x) = \\textcolor{#e11d48}{a} \\times x + \\textcolor{#e11d48}{b} \\qquad f(0) = b",
+    "hook": "Ce qui se répète multiplie $x$, ce qui est déjà là s’ajoute",
+    "example": "h(x) = 3x + 12 \\quad \\text{donc} \\quad h(5) = 3 \\times 5 + 12 = 27",
+    "trap": "Échanger les deux nombres : écrire $12x + 3$ au lieu de $3x + 12$",
+    "exam": "Je cite l’expression : « $f(x) = ax + b$ avec $a = …$ et $b = …$, donc $f$ est affine »",
+    "chip": "f(x) = \\textcolor{#e11d48}{a}x + \\textcolor{#e11d48}{b}",
+    "quiz": [
+     {
+      "q": "Dans $f(x) = 7x + 4$, l’image de $0$ est…",
+      "options": [
+       "$4$",
+       "$7$",
+       "$11$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "Un réservoir contient 50 L, puis un robinet ajoute 8 L chaque minute. Le volume au bout de $x$ minutes est…",
+      "options": [
+       "$8x + 50$",
+       "$50x + 8$",
+       "$58x$"
+      ],
+      "correct": 0
+     }
+    ]
+   },
+   {
+    "id": "droite",
+    "title": "Représenter une fonction affine",
+    "summary": "Dans un repère, la représentation graphique d’une fonction affine est une droite. Deux points suffisent pour la tracer : on choisit deux nombres, on calcule leurs images. Le point d’abscisse 0 a pour ordonnée $b$ : on l’appelle l’ordonnée à l’origine.",
+    "rule": "\\text{deux points : } \\textcolor{#e11d48}{f(0) = b} \\text{ et l’image d’un autre nombre}",
+    "hook": "Le départ donne un point, un calcul donne l’autre",
+    "example": "f(x) = 4x + 6 \\qquad f(0) = 6 \\qquad f(5) = 26",
+    "trap": "Faire partir la droite de l’origine alors que $b$ n’est pas 0",
+    "exam": "Je calcule deux images, je place les deux points, je trace la droite à la règle",
+    "chip": "\\text{le point d’ordonnée } \\textcolor{#e11d48}{b} \\text{, puis un autre}",
+    "quiz": [
+     {
+      "q": "La droite qui représente $f(x) = 3x + 5$ coupe l’axe des ordonnées au point…",
+      "options": [
+       "$(0\\,;5)$",
+       "$(0\\,;3)$",
+       "$(5\\,;0)$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "Pour tracer la droite de $f(x) = 2x + 1$, on peut relier $(0\\,;1)$ au point…",
+      "options": [
+       "$(3\\,;7)$",
+       "$(3\\,;6)$",
+       "$(7\\,;3)$"
+      ],
+      "correct": 0
+     }
+    ]
+   },
+   {
+    "id": "signes",
+    "title": "Lire le signe de $a$ et de $b$ sur la droite",
+    "summary": "Dans $f(x) = ax + b$, le nombre $a$ est le coefficient directeur : la droite monte quand $a$ est positif, elle descend quand $a$ est négatif. Le nombre $b$ est l’ordonnée à l’origine : la droite coupe l’axe des ordonnées au-dessus de l’origine quand $b$ est positif, en dessous quand $b$ est négatif.",
+    "rule": "\\textcolor{#e11d48}{a > 0} \\text{ : elle monte} \\qquad \\textcolor{#e11d48}{a < 0} \\text{ : elle descend}",
+    "hook": "$a$ dit le sens, $b$ dit le départ",
+    "example": "f(x) = -2x + 24 \\quad \\text{descend et part de } 24",
+    "trap": "Confondre les deux : lire le signe de $b$ sur la pente de la droite",
+    "exam": "Je regarde où la droite coupe l’axe des ordonnées, puis si elle monte ou descend de gauche à droite",
+    "chip": "\\textcolor{#e11d48}{a} \\text{ : le sens} \\qquad \\textcolor{#e11d48}{b} \\text{ : le départ}",
+    "quiz": [
+     {
+      "q": "Une droite descend de gauche à droite et coupe l’axe des ordonnées au-dessus de l’origine. Alors…",
+      "options": [
+       "$a < 0$ et $b > 0$",
+       "$a > 0$ et $b < 0$",
+       "$a < 0$ et $b < 0$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "La droite de $f(x) = 4x - 7$…",
+      "options": [
+       "monte et coupe l’axe des ordonnées sous l’origine",
+       "descend et coupe l’axe des ordonnées sous l’origine",
+       "monte et passe par l’origine"
+      ],
+      "correct": 0
+     }
+    ]
+   },
+   {
+    "id": "calcul",
+    "title": "Déterminer une fonction affine par le calcul",
+    "summary": "Si l’on connaît deux nombres et leurs images, on retrouve la fonction affine. Le coefficient $a$ est la différence des images divisée par la différence des nombres. On trouve ensuite $b$ en retirant $a$ fois un nombre de son image.",
+    "rule": "a = \\textcolor{#e11d48}{\\dfrac{f(x_2) - f(x_1)}{x_2 - x_1}} \\qquad b = f(x_1) - a \\times x_1",
+    "hook": "D’abord $a$ par les différences, ensuite $b$",
+    "example": "f(1) = 5 \\text{ et } f(3) = 11 \\quad \\text{donnent} \\quad a = \\dfrac{11 - 5}{3 - 1} = 3 \\text{ et } b = 5 - 3 = 2",
+    "trap": "Diviser une image par son nombre, comme pour une fonction linéaire",
+    "exam": "Je calcule $a$, puis $b$, puis je vérifie avec la seconde image",
+    "chip": "a = \\textcolor{#e11d48}{\\dfrac{\\text{différence des images}}{\\text{différence des nombres}}}",
+    "quiz": [
+     {
+      "q": "$f$ est affine, $f(1) = 5$ et $f(3) = 11$. Son coefficient $a$ est…",
+      "options": [
+       "$3$",
+       "$5$",
+       "$6$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "$g$ est affine, $a = 4$ et $g(2) = 13$. Alors $b$ vaut…",
+      "options": [
+       "$5$",
+       "$9$",
+       "$21$"
+      ],
+      "correct": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "id": "pourcentage-d-evolution",
+  "story": "Les affiches du vernissage",
+  "title": "Augmenter ou baisser d’un pourcentage",
+  "ideas": [
+   {
+    "id": "hausse",
+    "title": "Augmenter d’un pourcentage",
+    "summary": "Augmenter un nombre de $t\\,\\%$, c’est le multiplier par $1 + \\dfrac{t}{100}$. Ce nombre s’appelle le coefficient multiplicateur : il est plus grand que 1. L’évolution est une fonction linéaire, $x \\mapsto \\left(1 + \\dfrac{t}{100}\\right) x$.",
+    "rule": "+\\,t\\,\\% \\quad \\text{revient à} \\quad \\times \\textcolor{#e11d48}{\\left(1 + \\dfrac{t}{100}\\right)}",
+    "hook": "Le nombre entier, plus sa part : une seule multiplication",
+    "example": "+\\,20\\,\\% \\quad \\text{donc} \\quad 50 \\times 1{,}2 = 60",
+    "trap": "Écrire $1{,}8$ pour une augmentation de $8\\,\\%$ : c’est $1{,}08$",
+    "exam": "J’écris le coefficient, puis une seule multiplication : « augmenter de $20\\,\\%$ revient à multiplier par $1{,}2$ »",
+    "chip": "+\\,t\\,\\% \\quad\\rightarrow\\quad\\times \\textcolor{#e11d48}{1 + \\dfrac{t}{100}}",
+    "quiz": [
+     {
+      "q": "Augmenter de $35\\,\\%$, c’est multiplier par…",
+      "options": [
+       "$1{,}35$",
+       "$0{,}35$",
+       "$35$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "Augmenter de $5\\,\\%$, c’est multiplier par…",
+      "options": [
+       "$1{,}05$",
+       "$1{,}5$",
+       "$5$"
+      ],
+      "correct": 0
+     }
+    ]
+   },
+   {
+    "id": "baisse",
+    "title": "Diminuer d’un pourcentage",
+    "summary": "Diminuer un nombre de $t\\,\\%$, c’est le multiplier par $1 - \\dfrac{t}{100}$. Ce coefficient multiplicateur est plus petit que 1 : il dit la part qui reste.",
+    "rule": "-\\,t\\,\\% \\quad \\text{revient à} \\quad \\times \\textcolor{#e11d48}{\\left(1 - \\dfrac{t}{100}\\right)}",
+    "hook": "On multiplie par ce qui reste, pas par ce qui part",
+    "example": "-\\,20\\,\\% \\quad \\text{donc} \\quad 50 \\times 0{,}8 = 40",
+    "trap": "Multiplier par $0{,}2$ pour une baisse de $20\\,\\%$ : $0{,}2$ est la part qui part",
+    "exam": "J’écris le coefficient, puis une seule multiplication : « diminuer de $20\\,\\%$ revient à multiplier par $0{,}8$ »",
+    "chip": "-\\,t\\,\\% \\quad\\rightarrow\\quad\\times \\textcolor{#e11d48}{1 - \\dfrac{t}{100}}",
+    "quiz": [
+     {
+      "q": "Diminuer de $35\\,\\%$, c’est multiplier par…",
+      "options": [
+       "$0{,}65$",
+       "$0{,}35$",
+       "$1{,}35$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "Diminuer de $5\\,\\%$, c’est multiplier par…",
+      "options": [
+       "$0{,}95$",
+       "$0{,}5$",
+       "$0{,}05$"
+      ],
+      "correct": 0
+     }
+    ]
+   },
+   {
+    "id": "taux",
+    "title": "Retrouver le pourcentage d’évolution",
+    "summary": "Un coefficient multiplicateur plus grand que 1 est une augmentation, un coefficient plus petit que 1 est une diminution. L’écart avec 1 donne le pourcentage : $1{,}35$ dépasse 1 de $0{,}35$, c’est $+35\\,\\%$. $0{,}7$ est à $0{,}3$ sous 1, c’est $-30\\,\\%$.",
+    "rule": "\\times\\, k \\quad \\text{revient à} \\quad \\textcolor{#e11d48}{(k - 1) \\times 100}\\,\\%",
+    "hook": "Au-dessus de 1, ça monte. En dessous de 1, ça baisse",
+    "example": "\\times\\, 0{,}7 \\quad \\text{donc} \\quad 0{,}7 - 1 = -0{,}3 \\quad \\text{soit} \\quad -30\\,\\%",
+    "trap": "Lire $-70\\,\\%$ dans le coefficient $0{,}7$ : $70\\,\\%$ est ce qui reste",
+    "exam": "Je compare le coefficient à 1, puis j’écris l’écart en pourcentage, avec le mot « augmentation » ou « diminution »",
+    "chip": "\\times\\, k \\quad\\rightarrow\\quad\\textcolor{#e11d48}{(k - 1) \\times 100}\\,\\%",
+    "quiz": [
+     {
+      "q": "Multiplier par $1{,}06$, c’est…",
+      "options": [
+       "augmenter de $6\\,\\%$",
+       "augmenter de $60\\,\\%$",
+       "augmenter de $106\\,\\%$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "Multiplier par $0{,}85$, c’est…",
+      "options": [
+       "diminuer de $15\\,\\%$",
+       "diminuer de $85\\,\\%$",
+       "augmenter de $85\\,\\%$"
+      ],
+      "correct": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "id": "modeliser-avec-une-fonction",
+  "story": "En route pour la fête",
+  "title": "Choisir une fonction pour résoudre un problème",
+  "ideas": [
+   {
+    "id": "formule",
+    "title": "Exprimer une grandeur en fonction d’une autre",
+    "summary": "On choisit ce que désigne $x$, puis on sépare ce qui est fixe (compté une seule fois) de ce qui se répète à chaque unité (multiplié par $x$).",
+    "rule": "f(x) = \\textcolor{#e11d48}{a} \\times x + \\textcolor{#e11d48}{b} \\quad \\text{à chaque unité : } \\textcolor{#e11d48}{a} \\quad \\text{une seule fois : } \\textcolor{#e11d48}{b}",
+    "hook": "Une fois pour toutes : le nombre seul. À chaque fois : devant $x$",
+    "example": "f(x) = 2x + 5",
+    "trap": "Multiplier par $x$ ce qui n’est payé qu’une seule fois",
+    "exam": "J’écris « Soit $x$ … » avec son unité, puis la formule, puis je la teste sur une valeur de l’énoncé",
+    "chip": "f(x) = \\textcolor{#e11d48}{a}x + \\textcolor{#e11d48}{b}",
+    "quiz": [
+     {
+      "q": "Un plombier demande 30 € de déplacement, puis 40 € par heure. Pour $x$ heures :",
+      "options": [
+       "$40x + 30$",
+       "$30x + 40$",
+       "$70x$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "Des tomates coûtent 3 € le kilo, sans rien d’autre. Pour $x$ kg :",
+      "options": [
+       "$3x$",
+       "$x + 3$",
+       "$3x + 3$"
+      ],
+      "correct": 0
+     }
+    ]
+   },
+   {
+    "id": "comparer",
+    "title": "Comparer deux situations affines",
+    "summary": "On écrit les deux formules avec le même $x$. Sur le graphique, la droite la plus basse est le tarif le moins cher ; le point où les droites se croisent donne le même prix. Par le calcul, ce point se trouve en résolvant $f(x) = g(x)$.",
+    "rule": "f(x) = g(x) \\quad \\text{donne la valeur de } \\textcolor{#e11d48}{x} \\text{ où les deux tarifs sont égaux}",
+    "hook": "Avant le croisement, l’un ; après, l’autre",
+    "example": "2x + 5 = 3x \\Rightarrow x = 5",
+    "trap": "Annoncer qu’un tarif est « le meilleur » sans dire pour quelles valeurs de $x$",
+    "exam": "Je résous l’équation, puis je conclus en deux phrases : avant cette valeur, après cette valeur",
+    "chip": "f(x) = g(x)",
+    "quiz": [
+     {
+      "q": "$f(x) = 2x + 12$ et $g(x) = 5x$ sont égales pour :",
+      "options": [
+       "$x = 4$",
+       "$x = 12$",
+       "$x = 6$"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "Sur un graphique, la droite de $f$ est en dessous de celle de $g$ après $x = 6$. Alors, après 6 :",
+      "options": [
+       "le tarif $f$ est le moins cher",
+       "le tarif $g$ est le moins cher",
+       "les deux prix sont égaux"
+      ],
+      "correct": 0
+     }
+    ]
+   },
+   {
+    "id": "choisir",
+    "title": "Résoudre un problème avec une fonction",
+    "summary": "Le tableau répond tout de suite si la valeur y figure. Le graphique montre l’allure et donne une valeur approchée. Le calcul donne la valeur exacte, pour n’importe quel nombre.",
+    "rule": "\\text{tableau : lire} \\quad \\text{graphique : estimer} \\quad \\text{calcul : } \\textcolor{#e11d48}{\\text{être sûr}}",
+    "hook": "Je regarde d’abord si la réponse est déjà écrite",
+    "example": "30x + 250 = 610 \\Rightarrow 30x = 360 \\Rightarrow x = 12",
+    "trap": "Donner comme exacte une valeur lue sur un graphique",
+    "exam": "Je dis quel outil j’utilise, et je réponds par une phrase avec l’unité",
+    "chip": "\\text{lire, estimer, calculer}",
+    "quiz": [
+     {
+      "q": "Le tableau de $f$ donne $f(4) = 17$. Pour connaître l’image de 4, le plus rapide est :",
+      "options": [
+       "lire le tableau",
+       "tracer le graphique",
+       "résoudre une équation"
+      ],
+      "correct": 0
+     },
+     {
+      "q": "On veut la valeur exacte de $x$ telle que $4x + 7 = 95$. On choisit :",
+      "options": [
+       "le calcul",
+       "une lecture sur le graphique",
+       "un essai au hasard"
+      ],
+      "correct": 0
+     }
+    ]
+   }
+  ]
+ }
+]

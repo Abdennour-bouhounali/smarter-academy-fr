@@ -31,7 +31,7 @@
   display: flex;
   flex-direction: column-reverse;
   background: #ffffff;
-  font-family: sans-serif;
+  font-family: var(--sa-ml-font, sans-serif);
 }
 
 @media (min-width: 768px) {
@@ -106,7 +106,7 @@
   position: relative;
   min-height: 0;
   min-width: 0;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   border-radius: 0.75rem;
   overflow: hidden;
   background: #ffffff;
@@ -142,10 +142,10 @@
   font-family: 'JetBrains Mono', 'Inter', sans-serif;
   font-size: 12px;
   --mafs-bg: #ffffff;
-  --mafs-fg: #0f172a;
-  --mafs-origin-color: #334155;
-  --mafs-line-color: #cbd5e1;
-  --grid-line-subdivision-color: #eef2f7;
+  --mafs-fg: var(--sa-ml-c-ink, #0f172a);
+  --mafs-origin-color: var(--sa-ml-c-ink-2, #334155);
+  --mafs-line-color: var(--sa-ml-c-line-2, #cbd5e1);
+  --grid-line-subdivision-color: var(--sa-ml-c-soft-3, #eef2f7);
   --mafs-axis-stroke-width: 1.5px;
   --mafs-line-stroke-dash-style: 6, 4;
 }
@@ -156,10 +156,10 @@
   --grid-line-subdivision-color: transparent;
 }
 
-.sa-ml-seq__plane .mafs-axis text { fill: #475569; }
+.sa-ml-seq__plane .mafs-axis text { fill: var(--sa-ml-c-ink-3, #475569); }
 
 .sa-ml-seq__axisnames {
-  fill: #64748b;
+  fill: var(--sa-ml-c-mute, #64748b);
   font-size: 0.82rem;
 }
 
@@ -176,14 +176,14 @@
 
 .sa-ml-seq__zoombtn {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
 /* ── LE DESSIN DE LA SUITE ────────────────────────────────────────────── */
 
 .sa-ml-seq__stem {
-  stroke: #cbd5e1;
+  stroke: var(--sa-ml-c-line-2, #cbd5e1);
   stroke-width: 2;
 }
 
@@ -209,7 +209,7 @@
 }
 
 .sa-ml-seq__dot--negative { fill: #db2777; }
-.sa-ml-seq__dot--even { fill: #2563eb; }
+.sa-ml-seq__dot--even { fill: var(--sa-ml-c-blue-2, #2563eb); }
 .sa-ml-seq__dot--odd { fill: #d97706; }
 
 .sa-ml-seq__dot--current {
@@ -224,7 +224,7 @@
 }
 
 .sa-ml-seq__label {
-  fill: #475569;
+  fill: var(--sa-ml-c-ink-3, #475569);
   font-size: 0.72rem;
   font-family: 'JetBrains Mono', 'Inter', monospace;
   pointer-events: none;
@@ -242,7 +242,7 @@
 }
 
 .sa-ml-seq__boundline {
-  stroke: #94a3b8;
+  stroke: var(--sa-ml-c-mute-2, #94a3b8);
   stroke-width: 1;
   stroke-dasharray: 6 4;
 }
@@ -262,7 +262,7 @@
 /* ── LA TOILE D'ARAIGNÉE ──────────────────────────────────────────────── */
 
 .sa-ml-seq__diagonal {
-  stroke: #94a3b8;
+  stroke: var(--sa-ml-c-mute-2, #94a3b8);
   stroke-width: 1.5;
   stroke-dasharray: 5 4;
 }
@@ -327,16 +327,16 @@
 
 .sa-ml-seq__speedlabel {
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
 }
 
 .sa-ml-seq__select {
   min-height: 44px;
   padding: 0 0.5rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--sa-ml-c-line-2, #cbd5e1);
   border-radius: 0.5rem;
   background: #ffffff;
-  color: #1e293b;
+  color: var(--sa-ml-c-ink, #1e293b);
   font-family: inherit;
   font-size: 0.85rem;
 }
@@ -350,10 +350,10 @@
   gap: 0.4rem;
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--sa-ml-c-line-2, #cbd5e1);
   border-radius: 0.5rem;
   background: #ffffff;
-  color: #1e293b;
+  color: var(--sa-ml-c-ink, #1e293b);
   font-family: inherit;
   font-size: 0.86rem;
   font-weight: 600;
@@ -361,7 +361,7 @@
   transition: background 120ms ease, border-color 120ms ease;
 }
 
-.sa-ml-seq__btn:hover:not(:disabled) { background: #f1f5f9; }
+.sa-ml-seq__btn:hover:not(:disabled) { background: var(--sa-ml-c-soft-2, #f1f5f9); }
 
 .sa-ml-seq__btn:focus-visible {
   outline: 2px solid #7c3aed;
@@ -407,8 +407,8 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border-top: 1px solid var(--sa-ml-c-line, #e2e8f0);
+  background: var(--sa-ml-c-soft, #f8fafc);
 }
 
 @media (min-width: 768px) {
@@ -416,7 +416,7 @@
     flex: 0 0 22rem;
     max-height: none;
     border-top: none;
-    border-inline-start: 1px solid #e2e8f0;
+    border-inline-start: 1px solid var(--sa-ml-c-line, #e2e8f0);
   }
 }
 
@@ -437,7 +437,7 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.6rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--sa-ml-c-line, #e2e8f0);
   background: #ffffff;
 }
 
@@ -446,7 +446,7 @@
   margin: 0;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   text-align: start;
 }
 
@@ -464,7 +464,7 @@
 
 .sa-ml-seq__card {
   padding: 0.6rem 0.7rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   border-radius: 0.65rem;
   background: #ffffff;
 }
@@ -503,7 +503,7 @@
   inset-inline: -0.6rem;
   bottom: 100%;
   height: 0.6rem;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
 }
 
 /* Sur un téléphone le panneau ne fait que ~52 % de l'écran : une carte
@@ -520,7 +520,7 @@
   margin: 0 0 0.45rem;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #475569;
+  color: var(--sa-ml-c-ink-3, #475569);
   text-align: start;
 }
 
@@ -549,13 +549,13 @@
 .sa-ml-seq__initial {
   margin: 0 0 0.3rem;
   font-size: 0.9rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-seq__closed {
   margin: 0.4rem 0 0.2rem;
   padding-top: 0.4rem;
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px dashed var(--sa-ml-c-line, #e2e8f0);
   font-size: 0.9rem;
   color: #0f766e;
 }
@@ -564,11 +564,11 @@
   margin: 0;
   font-size: 1.35rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-seq__currentname { color: #7c3aed; }
-.sa-ml-seq__currenteq { color: #94a3b8; }
+.sa-ml-seq__currenteq { color: var(--sa-ml-c-mute-2, #94a3b8); }
 
 /* Le pas en trois temps (§8) : uₙ → règle → uₙ₊₁. */
 .sa-ml-seq__step {
@@ -583,10 +583,10 @@
   font-size: 0.86rem;
 }
 
-.sa-ml-seq__stepfrom { color: #64748b; }
+.sa-ml-seq__stepfrom { color: var(--sa-ml-c-mute, #64748b); }
 .sa-ml-seq__stepapplied { color: #b45309; font-weight: 700; }
 .sa-ml-seq__stepto { color: #5b21b6; font-weight: 700; }
-.sa-ml-seq__steparrow { color: #94a3b8; flex: 0 0 auto; }
+.sa-ml-seq__steparrow { color: var(--sa-ml-c-mute-2, #94a3b8); flex: 0 0 auto; }
 
 /* Le badge de comportement. La couleur ne porte JAMAIS le sens seule (§43) :
    le mot est écrit dedans. */
@@ -597,8 +597,8 @@
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 700;
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--sa-ml-c-soft-2, #f1f5f9);
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-seq__badge--increasing { background: #dcfce7; color: #166534; }
@@ -612,7 +612,7 @@
 .sa-ml-seq__trendtext {
   margin: 0 0 0.3rem;
   font-size: 0.88rem;
-  color: #1e293b;
+  color: var(--sa-ml-c-ink, #1e293b);
   text-align: start;
 }
 
@@ -620,7 +620,7 @@
   margin: 0.25rem 0 0;
   font-size: 0.78rem;
   line-height: 1.5;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   text-align: start;
 }
 
@@ -675,7 +675,7 @@
 .sa-ml-seq__empty {
   margin: 0;
   padding: 1rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   font-size: 0.85rem;
   text-align: center;
 }
@@ -702,7 +702,7 @@
   margin: 0.45rem 0 0;
   font-size: 1rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 /* ── LES PUCES ────────────────────────────────────────────────────────── */
@@ -713,10 +713,10 @@
      point d'être manquée au pouce : la QA mobile a mesuré 34 px de large. */
   min-width: 44px;
   padding: 0 0.6rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--sa-ml-c-line-2, #cbd5e1);
   border-radius: 999px;
   background: #ffffff;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 600;
@@ -724,7 +724,7 @@
   transition: background 120ms ease, border-color 120ms ease;
 }
 
-.sa-ml-seq__chip:hover { background: #f1f5f9; }
+.sa-ml-seq__chip:hover { background: var(--sa-ml-c-soft-2, #f1f5f9); }
 
 .sa-ml-seq__chip:focus-visible {
   outline: 2px solid #7c3aed;
@@ -741,7 +741,7 @@
 
 .sa-ml-seq__param {
   padding: 0.45rem 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--sa-ml-c-soft-2, #f1f5f9);
 }
 
 .sa-ml-seq__param:last-child { border-bottom: none; }
@@ -766,7 +766,7 @@
 .sa-ml-seq__label-block {
   font-size: 0.84rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   text-align: start;
 }
 
@@ -775,10 +775,10 @@
 .sa-ml-seq__field {
   min-height: 44px;
   padding: 0 0.5rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--sa-ml-c-line-2, #cbd5e1);
   border-radius: 0.5rem;
   background: #ffffff;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   font-family: 'JetBrains Mono', 'Inter', monospace;
   font-size: 0.9rem;
   text-align: left;
@@ -830,10 +830,10 @@
   min-height: 38px;
   min-width: 38px;
   padding: 0 0.5rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   border-radius: 0.4rem;
-  background: #f8fafc;
-  color: #475569;
+  background: var(--sa-ml-c-soft, #f8fafc);
+  color: var(--sa-ml-c-ink-3, #475569);
   font-family: 'JetBrains Mono', 'Inter', monospace;
   font-size: 0.78rem;
   cursor: pointer;
@@ -872,7 +872,7 @@
 .sa-ml-seq__hint {
   margin: 0.3rem 0 0;
   font-size: 0.76rem;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
   text-align: start;
 }
 
@@ -881,7 +881,7 @@
 /* ── LES SECTIONS REPLIABLES ─────────────────────────────────────────── */
 
 .sa-ml-seq__section {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   border-radius: 0.65rem;
   background: #ffffff;
   overflow: hidden;
@@ -900,7 +900,7 @@
   padding: 0 0.7rem;
   border: none;
   background: transparent;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   font-family: inherit;
   font-size: 0.86rem;
   font-weight: 700;
@@ -908,7 +908,7 @@
   cursor: pointer;
 }
 
-.sa-ml-seq__section-btn:hover { background: #f8fafc; }
+.sa-ml-seq__section-btn:hover { background: var(--sa-ml-c-soft, #f8fafc); }
 
 .sa-ml-seq__section-btn:focus-visible {
   outline: 2px solid #7c3aed;
@@ -923,7 +923,7 @@
 
 .sa-ml-seq__section-body {
   padding: 0.5rem 0.7rem 0.7rem;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--sa-ml-c-soft-2, #f1f5f9);
 }
 
 .sa-ml-seq__fieldset {
@@ -939,7 +939,7 @@
   margin-bottom: 0.3rem;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
 }
 
 .sa-ml-seq__check {
@@ -948,7 +948,7 @@
   gap: 0.45rem;
   min-height: 40px;
   font-size: 0.84rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   cursor: pointer;
 }
 
@@ -962,7 +962,7 @@
 .sa-ml-seq__secondaryparams {
   margin-top: 0.5rem;
   padding-top: 0.5rem;
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px dashed var(--sa-ml-c-line, #e2e8f0);
 }
 
 /* ── LE TABLEAU ──────────────────────────────────────────────────────── */
@@ -970,7 +970,7 @@
 .sa-ml-seq__tablewrap {
   /* §45 : le tableau DÉFILE plutôt que de comprimer ses colonnes. */
   overflow-x: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   border-radius: 0.65rem;
   background: #ffffff;
   -webkit-overflow-scrolling: touch;
@@ -984,8 +984,8 @@
 
 .sa-ml-seq__tablecaption {
   padding: 0.45rem 0.6rem;
-  border-bottom: 1px solid #e2e8f0;
-  color: #475569;
+  border-bottom: 1px solid var(--sa-ml-c-line, #e2e8f0);
+  color: var(--sa-ml-c-ink-3, #475569);
   font-size: 0.8rem;
   font-weight: 700;
   text-align: start;
@@ -993,7 +993,7 @@
 
 .sa-ml-seq__table :is(th, td) {
   padding: 0.3rem 0.5rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--sa-ml-c-soft-2, #f1f5f9);
   text-align: start;
   white-space: nowrap;
 }
@@ -1013,8 +1013,8 @@
  * lire, jamais à cliquer.
  */
 .sa-ml-seq__table thead th {
-  background: #f8fafc;
-  color: #475569;
+  background: var(--sa-ml-c-soft, #f8fafc);
+  color: var(--sa-ml-c-ink-3, #475569);
   font-weight: 700;
   pointer-events: none;
 }
@@ -1103,7 +1103,7 @@
   font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.6;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   text-align: start;
 }
 
@@ -1155,14 +1155,14 @@
   padding: 0.5rem 0.6rem;
   border-radius: 0.5rem;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
 }
 
 .sa-ml-seq__explaintext {
   margin: 0 0 0.4rem;
   font-size: 0.85rem;
   line-height: 1.6;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   text-align: start;
 }
 
@@ -1181,8 +1181,8 @@
 .sa-ml-seq__explainterm {
   padding: 0.2rem 0.45rem;
   border-radius: 0.35rem;
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--sa-ml-c-soft-2, #f1f5f9);
+  color: var(--sa-ml-c-ink-2, #334155);
   font-size: 0.8rem;
 }
 

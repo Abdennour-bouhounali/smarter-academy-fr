@@ -30,4 +30,6 @@ export const geometry3dTool = defineMathLabTool({
   createInitialData: createGeometry3DData,
   summarize: summarizeGeometry3D,
   load: () => import('./Geometry3DTool.jsx'),
+  // Les défis de Zéro de cet instrument (defis/defiKit.js) — chargés avec lui, dans le look jeu.
+  loadDefis: () => import('./defis.js'),
 });

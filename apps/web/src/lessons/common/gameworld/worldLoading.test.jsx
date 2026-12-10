@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { renderToString } from 'react-dom/server';
-import WorldLoading, { readWorldClock } from './WorldLoading';
+import WorldLoading, { nameWorldLoading, readWorldClock, worldLoadingTitle } from './WorldLoading';
 
 describe('the loading screen of a game world — one clock per lesson', () => {
   it('the bar never goes back and never reaches the end by itself', () => {
@@ -57,5 +57,45 @@ describe('what the student reads while the world arrives', () => {
     expect(html).not.toContain('data-gw-loading');
     expect(html).not.toContain('role="status"');
     expect(html).toContain('gw-loading--leaving');
+  });
+});
+
+describe('the look of the launch card goes on (owner, 2026-12-09): Zéro on his bike, the name the student has just read', () => {
+  it('draws Zéro on his cargo bike and the road under him — no gem, no night sky', () => {
+    const html = renderToString(<WorldLoading lessonId="look-a" title="Leçon" stage={1} />);
+    expect(html).toContain('gw-loading__zero');
+    expect(html).toContain('hb-zb');
+    expect(html).toContain('hb-spokes');
+    expect(html).toContain('gw-loading__road');
+    expect(html).toContain('C’est parti');
+    expect(html).not.toContain('gw-loading__gem');
+    expect(html).not.toContain('gw-loading__sky');
+  });
+
+  it('a load that gave up no longer says « C’est parti ! »', () => {
+    expect(renderToString(<WorldLoading lessonId="look-b" title="Leçon" failed />)).not.toContain('C’est parti');
+  });
+
+  it('the name a launch showed stays the title, whatever the boundaries behind know — and before they know one', () => {
+    nameWorldLoading('name-a', 'Ligne Express', 1000);
+    expect(worldLoadingTitle('name-a', undefined, 1500)).toBe('Ligne Express');
+    expect(worldLoadingTitle('name-a', 'Fonction linéaire', 2000)).toBe('Ligne Express');
+    expect(worldLoadingTitle('name-a', 'Fonction linéaire', 2000 + 61000)).toBe('Fonction linéaire'); // a visit long after
+  });
+
+  it('with no launch, the first title known is kept by the boundaries that do not know it; another lesson starts anew', () => {
+    expect(worldLoadingTitle('name-b', undefined, 5000)).toBe('');
+    expect(worldLoadingTitle('name-b', 'Thalès', 5100)).toBe('Thalès');
+    expect(worldLoadingTitle('name-b', undefined, 5200)).toBe('Thalès');
+    expect(worldLoadingTitle('name-c', undefined, 5300)).toBe('');
+  });
+
+  it('the title is sized like the launch card’s: a long name gets smaller letters, in the screen’s own unit', () => {
+    const short = renderToString(<WorldLoading lessonId="size-a" title="Thalès" />);
+    const long = renderToString(<WorldLoading lessonId="size-b" title="Fonction linéaire et proportionnalité" />);
+    const size = (html) => Number(/font-size:calc\((\d+) \* var\(--u\)\)/.exec(html)[1]);
+    expect(size(short)).toBe(104);
+    expect(size(long)).toBeLessThan(104);
+    expect(size(long)).toBeGreaterThanOrEqual(54);
   });
 });

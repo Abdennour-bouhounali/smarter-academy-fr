@@ -1,0 +1,448 @@
+/* THE PAGES BEHIND « JE M'ENTRAÎNE » AND « MOI », AS GAME SCREENS (owner, 2026-12-09: the mockup
+   docs/reports/mockups/accueil-jeu.html, screens 6 to 13, accepted) — the mockup's own rules for those screens, every
+   class and keyframe prefixed `hb-` like hub.css, which they complete (stage, hud, buttons, doors, bubble). Generated
+   once from the mockup, maintained by hand since. Positions are those of the 1366 x 732 stage. */
+.hb-pane{position:absolute;z-index:11;background:var(--cream);border:4px solid var(--line);border-radius:22px;box-shadow:0 8px 0 var(--line);
+  padding:14px 16px;display:none;color:var(--ink)}
+.hb-pane.hb-on{display:block;animation:hb-pop .3s cubic-bezier(.2,1.5,.4,1)}
+.hb-pane h3{font-size:22px;line-height:1.15}
+.hb-pane p{font-size:16px;line-height:1.3;margin-top:4px}
+.hb-pane small{font-size:14px;color:#5c6689;font-weight:700}
+.hb-pane .hb-row{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.hb-veil{position:absolute;inset:0;z-index:10;background:rgba(238,242,255,.8);display:none}
+.hb-veil.hb-on{display:block}
+.hb-veil .hb-pane{display:block;position:absolute}
+
+/* ---------- pièces communes des nouveaux écrans ---------- */
+.hb-card{position:absolute;background:var(--cream);border:4px solid var(--line);border-radius:22px;box-shadow:0 7px 0 var(--line);padding:14px 16px;color:var(--ink)}
+.hb-card h3{font-size:22px;line-height:1.15}
+.hb-card p{font-size:16px;line-height:1.32}
+.hb-mut{color:#5c6689;font-weight:500}
+.hb-lead{position:absolute;left:46px;top:76px;font-weight:700;font-size:19px;white-space:nowrap}
+.hb-tg{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:99px;border:2.5px solid var(--line);background:#eef2ff;
+  font-weight:700;font-size:14.5px;white-space:nowrap;font-style:normal}
+.hb-tg svg{width:16px;height:16px}
+.hb-tg.hb-c{background:#fde4ee;border-color:var(--coral)}.hb-tg.hb-s{background:#fff3c4;border-color:var(--sun-d)}.hb-tg.hb-g{background:#dff5e6;border-color:var(--leaf)}
+.hb-tg.hb-q{background:#cdeeee;border-color:var(--turq)}.hb-tg.hb-p{background:#e6e3fd;border-color:var(--plum)}
+.hb-sb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 14px;border-radius:13px;background:var(--cream);
+  border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:700;font-size:16px;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+.hb-sb svg{width:18px;height:18px}
+.hb-sb:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
+.hb-sb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.hb-sb.hb-y{background:var(--line);color:#fff;border-color:var(--line-d);box-shadow:0 4px 0 var(--line-d)}
+.hb-sb.hb-r{border-color:var(--coral);box-shadow:0 4px 0 var(--coral);color:#b03a6c}
+.hb-sb.hb-ghost{border-color:transparent;box-shadow:none;background:none;color:#5c6689}
+.hb-sb[disabled]{opacity:.45;pointer-events:none}
+.hb-hud h1{font-size:40px;margin-left:6px;white-space:nowrap}
+.hb-chip svg{flex:none}
+.hb-fld{height:40px;border-radius:12px;border:3px solid var(--line);background:#fff;padding:0 12px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);outline:none}
+.hb-fld:focus{background:#f3f6ff;border-color:var(--line-d)}
+.hb-fld::placeholder{color:#5c6689;font-weight:500}
+
+/* ---------- 6. je m'entraîne ---------- */
+.hb-stand{position:absolute;top:122px;width:430px;height:500px;border:5px solid var(--line);border-radius:28px;overflow:hidden;background:var(--cream);
+  box-shadow:0 10px 0 var(--line);display:block;transition:transform .16s,box-shadow .16s}
+.hb-stand:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 16px 0 var(--line)}
+.hb-stand>svg{position:absolute;left:0;top:0;width:100%;height:250px}
+.hb-stand .hb-body{position:absolute;left:0;right:0;top:250px;bottom:0;border-top:5px solid var(--line);padding:14px 20px;display:block}
+.hb-stand b{display:block;font-size:34px;line-height:1.1}
+.hb-stand .hb-t{display:block;font-size:18px;line-height:1.3;color:#5c6689;margin-top:6px}
+.hb-stand .hb-row{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.hb-stand .hb-enter{position:absolute;right:18px;bottom:16px;height:46px;padding:0 22px;border-radius:16px;background:var(--line);color:#fff;border:3px solid var(--line-d);
+  box-shadow:0 5px 0 var(--line-d);font-weight:700;font-size:20px;display:flex;align-items:center;gap:9px}
+.hb-stand .hb-enter::before{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.hb-stand.hb-sm{width:182px;height:232px;border-width:4px;border-radius:22px;box-shadow:0 7px 0 var(--line);cursor:default}
+.hb-stand.hb-sm>svg{height:118px;filter:saturate(.5) brightness(1.06)}
+.hb-stand.hb-sm .hb-body{top:118px;border-top-width:4px;padding:8px 10px;background:#eef2ff}
+.hb-stand.hb-sm b{font-size:18px}.hb-stand.hb-sm .hb-t{font-size:14.5px;margin-top:3px}
+.hb-stand.hb-sm .hb-fog{position:absolute;left:8px;top:62px;width:166px;height:80px;pointer-events:none;animation:hb-drift 9s ease-in-out infinite alternate}
+.hb-stand.hb-sm .hb-rib{position:absolute;left:10px;top:10px;background:var(--line);color:#fff;font-weight:700;font-size:15px;padding:3px 12px;border-radius:999px;rotate:-6deg}
+.hb-z-ent{position:absolute;left:1010px;top:460px;width:286px;z-index:2}
+.hb-b-ent{left:948px;top:376px;width:330px}
+/* the sign to the chapter's summary, under the small stands: Zéro and his bubble step down beside it */
+.hb-sum-sign{position:absolute;left:948px;top:374px;width:378px;height:112px;border:4px solid var(--line);border-radius:20px;background:var(--sun);
+  box-shadow:0 7px 0 var(--line);padding:9px 16px;display:flex;flex-direction:column;gap:2px;transition:transform .15s,box-shadow .15s;z-index:2}
+.hb-sum-sign:hover{transform:translateY(-4px);box-shadow:0 11px 0 var(--line)}
+.hb-sum-sign small{font-size:14px;font-weight:700;color:#5c6689}
+.hb-sum-sign b{font-size:21px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-sum-sign .hb-t{font-size:14.5px;color:#3d4766;font-weight:700}
+.hb-z-ent.hb-z-sum{left:1104px;top:520px;width:214px}
+.hb-bubble.hb-b-ent.hb-b-sum{left:930px;top:516px;width:190px;font-size:17px;padding:10px 14px}
+
+/* ---------- 7. espace jeux ---------- */
+.hb-shelf{position:absolute;font-size:16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.hb-shelf b{font-size:21px;background:var(--cream);border:3px solid var(--line);border-radius:999px;padding:1px 14px}
+.hb-gcard{position:absolute;width:276px;height:236px;border:4px solid var(--line);border-radius:22px;overflow:hidden;background:var(--cream);
+  box-shadow:0 7px 0 var(--line);display:block;transition:transform .16s cubic-bezier(.2,1.6,.4,1),box-shadow .16s}
+.hb-gcard:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 13px 0 var(--line)}
+.hb-gcard>svg{position:absolute;left:0;top:0;width:100%;height:106px}
+.hb-gcard .hb-gb{position:absolute;left:0;right:0;top:106px;bottom:0;border-top:4px solid var(--line);padding:8px 12px;display:block}
+.hb-gcard b{display:block;font-size:20px;line-height:1.15}
+.hb-gcard .hb-t{display:block;font-size:14.5px;line-height:1.2;color:#5c6689;margin-top:2px}
+.hb-gcard .hb-row{position:absolute;left:12px;right:12px;bottom:11px;display:flex;align-items:center;justify-content:space-between}
+.hb-gcard .hb-go{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:12px;background:var(--line);color:#fff;border:3px solid var(--line-d);font-weight:700;font-size:16px}
+.hb-gcard .hb-go svg{width:17px;height:17px}
+.hb-board li{list-style:none;display:flex;align-items:center;gap:10px;height:35px;margin-top:5px;padding:0 10px;border-radius:12px;background:#eef2ff;font-weight:700;font-size:17px}
+.hb-board li i{width:27px;height:27px;border-radius:50%;background:#fff;border:2.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
+.hb-board li span{margin-left:auto}
+.hb-board li.hb-me{background:#fff3c4;box-shadow:inset 0 0 0 2.5px var(--sun-d)}
+.hb-board li:nth-child(1) i{background:var(--sun)}.hb-board li:nth-child(2) i{background:#dfe6ff}.hb-board li:nth-child(3) i{background:#fbe1d8}
+.hb-ships{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.hb-ships button{border:2.5px solid var(--line);border-radius:14px;background:#eef2ff;padding:5px 2px 6px;text-align:center;font-weight:700;font-size:14.5px;line-height:1.15;display:block}
+.hb-ships button svg{width:66px;height:40px;display:block;margin:0 auto}
+.hb-ships button small{display:block;font-weight:500;font-size:13.5px;line-height:1.15;color:#5c6689}
+.hb-ships button.hb-sel{background:#fff3c4;border-color:var(--sun-d)}
+.hb-ships button.hb-lock svg{filter:grayscale(1) opacity(.45)}
+.hb-refuel .hb-pane{left:383px;top:118px;width:600px}
+.hb-refuel .hb-q{font-size:27px;font-weight:700;margin:16px 0 12px}
+.hb-refuel .hb-timer{height:12px;border-radius:99px;background:#dfe6ff;border:3px solid var(--line);overflow:hidden;margin-top:12px}
+.hb-refuel .hb-timer i{display:block;height:100%;background:var(--sun);animation:hb-drain 40s linear forwards}
+@keyframes hb-drain{from{width:100%}to{width:0}}
+.hb-refuel .hb-verdict{min-height:26px;font-weight:700;font-size:18px;margin-top:10px}
+
+/* ---------- 8. l'atelier ---------- */
+.hb-cyc{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16px}
+.hb-cyc span{background:var(--cream);border:2.5px solid var(--line);border-radius:99px;padding:2px 11px}
+.hb-cyc i{width:14px;border-top:3px dotted var(--line)}
+.hb-wb{width:100%;height:118px;border:3px solid var(--line);border-radius:14px;display:block;margin:10px 0}
+.hb-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;margin-top:16px}
+.hb-tools button{display:block;text-align:center;font-weight:700;font-size:16.5px;line-height:1.12;padding:4px 2px;border-radius:14px}
+.hb-tools button svg{width:88px;height:88px;border-radius:50%;border:3.5px solid var(--line);box-shadow:0 5px 0 var(--line);display:block;margin:0 auto 9px;
+  transition:transform .18s cubic-bezier(.2,1.6,.4,1)}
+.hb-tools button:hover svg,.hb-tools button.hb-on svg{transform:translateY(-5px) rotate(-5deg) scale(1.08)}
+.hb-tools button.hb-on{background:#eef2ff}
+.hb-tdesc{margin-top:10px;min-height:54px;background:#eef2ff;border-radius:14px;padding:8px 12px;font-size:16px;line-height:1.28}
+.hb-work{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;border:2.5px solid var(--line);border-radius:14px;background:#eef2ff}
+.hb-work svg{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--line);flex:none}
+.hb-work b{display:block;font-size:16.5px;line-height:1.15}
+.hb-work small{display:block;font-size:14px;color:#5c6689}
+.hb-work .hb-sb{margin-left:auto;height:34px;font-size:15px;padding:0 11px}
+.hb-z-atl{position:absolute;left:66px;top:480px;width:250px;z-index:2}
+.hb-b-atl{left:40px;top:408px;width:330px;font-size:18px;padding:10px 14px}
+
+/* ---------- 9. moi ---------- */
+.hb-pcard .hb-av{width:112px;height:112px;border-radius:50%;background:var(--coral);border:5px solid var(--line);display:grid;place-items:center;color:#fff;
+  font-weight:700;font-size:58px;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--sun),0 8px 0 9px var(--line);flex:none}
+.hb-pcard .hb-top{display:flex;align-items:center;gap:26px;padding:8px 6px 0 12px}
+.hb-pcard h2{font-size:32px;line-height:1.1}
+.hb-xp{height:18px;border-radius:99px;background:#dfe6ff;border:3px solid var(--line);overflow:hidden;margin-top:6px}
+.hb-xp i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--sun),var(--sun-d))}
+.hb-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.hb-stats div{background:#eef2ff;border:2.5px solid var(--line);border-radius:14px;padding:6px 12px;font-size:15px;line-height:1.2;font-weight:700}
+.hb-stats div b{display:block;font-size:27px;line-height:1.1}
+.hb-medals{display:flex;gap:14px;margin-top:8px}
+.hb-medals span{width:64px;text-align:center;display:block}
+.hb-medals svg.hb-m{width:60px;height:60px;border-radius:50%;border:3px solid var(--line);display:block;margin:0 auto}
+.hb-medals .hb-s{display:flex;justify-content:center;height:15px;margin-top:2px}
+.hb-medals .hb-s svg{width:15px;height:15px}
+.hb-medals .hb-off svg.hb-m{filter:grayscale(1) opacity(.4)}
+/* a door of the room (the accepted mockup's `.door`): it lived in hub.css with the lesson home's small doors, which
+   « Le quartier » replaced (2026-12-10) — « Moi » still opens its four pages through it */
+.hb-door{position:absolute;width:360px;height:146px;background:var(--cream);border:4px solid var(--line);border-radius:26px;
+  box-shadow:0 8px 0 var(--line);display:flex;align-items:center;gap:16px;padding:0 16px;z-index:2;color:var(--ink);
+  text-decoration:none;transition:transform .14s,box-shadow .14s}
+.hb-door:hover{transform:translate(-5px,-5px);box-shadow:5px 13px 0 var(--line)}
+.hb-door:active{transform:translate(0,5px);box-shadow:0 3px 0 var(--line)}
+.hb-door:focus-visible{outline:4px solid var(--line);outline-offset:4px}
+.hb-door .hb-mini{position:relative;width:86px;height:112px;flex:none;border-radius:43px 43px 8px 8px;border:4px solid var(--line);
+  overflow:hidden;background:radial-gradient(circle at 50% 60%,#fff,var(--c2))}
+.hb-door .hb-mini .hb-lf{position:absolute;inset:0;background:var(--c1);transform-origin:0 50%;transform:perspective(500px) rotateY(0deg);
+  transition:transform .4s cubic-bezier(.3,1.3,.5,1);display:grid;place-items:center;border-right:4px solid var(--line)}
+.hb-door .hb-mini .hb-lf svg{width:54px;height:54px}
+.hb-door:hover .hb-mini .hb-lf{transform:perspective(500px) rotateY(62deg)}
+.hb-door b{display:block;font-size:27px;line-height:1.1}
+.hb-door span.hb-t{display:block;font-size:18px;line-height:1.25;margin-top:5px;color:#5c6689}
+@media (prefers-reduced-motion:reduce){.hb-door,.hb-door .hb-mini .hb-lf{transition:none}.hb-door:hover .hb-mini .hb-lf{transform:none}}
+.hb-door.hb-q{height:168px;width:414px}
+.hb-door.hb-q b{font-size:26px}
+.hb-door.hb-q span.hb-t{font-size:17px}
+.hb-door.hb-q .hb-tg{margin-top:8px}
+.hb-z-moi{position:absolute;left:1010px;top:478px;width:270px;z-index:2}
+.hb-week{display:flex;gap:7px;margin-top:8px}
+.hb-week span{flex:1;text-align:center;font-size:13.5px;font-weight:700;color:#5c6689}
+.hb-week span i{display:block;height:34px;border-radius:12px;border:2.5px solid var(--line);background:#fff;margin-bottom:3px;position:relative}
+.hb-week span.hb-ok i{background:var(--leaf)}
+.hb-week span.hb-ok i::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:7px;margin:-6px 0 0 -7px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg)}
+.hb-week span.hb-now i{border-style:dashed}
+.hb-b-moi{left:620px;top:548px;width:360px}
+
+/* ---------- 10. ma progression ---------- */
+.hb-stt{position:absolute;width:180px;height:98px;background:var(--cream);border:4px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);
+  padding:8px 12px;font-size:14.5px;line-height:1.18;font-weight:700}
+.hb-stt b{display:block;font-size:32px;line-height:1.05}
+.hb-stt small{display:block;font-weight:500;font-size:13px;color:#5c6689;margin-top:1px}
+.hb-wk{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:9px 10px;border-radius:14px;background:#eef2ff}
+.hb-wk b{display:block;font-size:16.5px;line-height:1.18}
+.hb-wk small{display:block;font-size:14px;color:#5c6689;margin:2px 0 6px}
+.hb-wk .hb-sb{height:32px;font-size:14.5px;padding:0 10px}
+/* « À travailler maintenant »: a column — the list takes what is left and clips whole items, the « more » line and the
+   next-step key follow it instead of covering it (long titles pushed both out of the card, 2026-12-10) */
+.hb-card.hb-wn{display:flex;flex-direction:column}
+.hb-wn .hb-wklist{flex:1 1 auto;min-height:0;overflow:hidden}
+.hb-wn .hb-wk b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hb-wn .hb-wk{margin-top:8px;padding:7px 10px}
+.hb-wn .hb-wk>span:last-child{flex:1;min-width:0}
+.hb-wn .hb-wkrow{display:flex;align-items:center;gap:8px;margin-top:4px}
+.hb-wn .hb-wk small{flex:1;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-wn .hb-wk .hb-sb{flex:none}
+.hb-wn .hb-more{flex:none;font-size:15px;font-weight:700;margin-top:8px}
+.hb-wn .hb-sb.hb-next{position:static;flex:none;margin-top:10px}
+.hb-dot{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--line);flex:none;display:inline-block;background:#fff}
+.hb-dot.hb-m{background:var(--leaf)}.hb-dot.hb-r{background:var(--sun)}.hb-dot.hb-g{background:var(--coral)}.hb-dot.hb-u{background:#fff;border-style:dashed;border-color:#8a93b2}
+.hb-prow{display:flex;align-items:center;gap:8px}
+.hb-fch{height:36px;padding:0 13px;border-radius:99px;border:3px solid var(--line);background:var(--cream);font-weight:700;font-size:15.5px;white-space:nowrap}
+.hb-fch.hb-on{background:var(--line);color:#fff;border-color:var(--line-d)}
+.hb-tabs{display:flex;gap:6px;margin-top:10px}
+.hb-tabs button{flex:1;min-width:0;height:54px;border-radius:14px 14px 0 0;border:3px solid var(--line);border-bottom:0;background:#eef2ff;padding:4px 9px;
+  font-weight:700;font-size:14.5px;line-height:1.12;display:block}
+.hb-tabs button small{display:block;font-weight:500;font-size:13px;color:#5c6689}
+.hb-tabs button.hb-on{background:var(--line);color:#fff;border-color:var(--line-d)}.hb-tabs button.hb-on small{color:#dfe6ff}
+.hb-tabs button.hb-soon{opacity:.6}
+.hb-pbody{display:flex;gap:14px;border-top:4px solid var(--line);padding-top:10px;height:462px}
+.hb-pch{width:290px;flex:none}
+.hb-pch button{display:flex;align-items:center;gap:10px;width:100%;height:76px;margin-bottom:7px;padding:0 10px;border-radius:16px;border:3px solid var(--line);background:var(--cream);
+  font-weight:700;font-size:16px;line-height:1.15}
+.hb-pch button svg{width:50px;height:50px;border-radius:50%;border:3px solid var(--line);flex:none}
+.hb-pch button small{display:block;font-weight:500;font-size:13.5px;color:#5c6689;margin-top:2px}
+.hb-pch button.hb-on{background:#fff3c4;border-color:var(--sun-d);box-shadow:0 4px 0 var(--sun-d)}
+.hb-pch button.hb-dim{opacity:.4}
+.hb-mbar{display:block;height:9px;border-radius:99px;background:#dfe6ff;border:2px solid var(--line);overflow:hidden;margin-top:4px;width:150px}
+.hb-mbar i{display:block;height:100%;background:var(--coral)}
+.hb-pls{flex:1;min-width:0}
+.hb-pl{border:3px solid var(--line);border-radius:14px;margin-bottom:6px;background:var(--cream);overflow:hidden}
+.hb-pl .hb-h{display:flex;align-items:center;gap:9px;height:48px;padding:0 8px 0 10px;font-weight:700;font-size:16.5px;white-space:nowrap;cursor:pointer}
+.hb-pl .hb-h .hb-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hb-pl .hb-h .hb-pc{font-size:14.5px;width:44px;text-align:right}
+.hb-pl .hb-h .hb-dots{display:flex;gap:3px}
+.hb-pl .hb-h .hb-sb{height:32px;font-size:14.5px;padding:0 10px;width:98px}
+.hb-pl .hb-sk{display:none;padding:2px 12px 9px;font-size:15px;line-height:1.25;background:#f5f7ff;border-top:2.5px dashed #c3cdf0}
+.hb-pl.hb-open .hb-sk{display:block}
+.hb-pl .hb-sk div{display:flex;align-items:center;gap:8px;margin-top:6px}
+.hb-pl .hb-sk div em{margin-left:auto;font-style:normal;font-weight:700;font-size:13.5px;color:#5c6689}
+.hb-pl.hb-soon{opacity:.55}
+.hb-leg{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;font-size:14px;font-weight:700;margin-top:6px}
+.hb-leg span{display:flex;align-items:center;gap:6px}
+
+/* ---------- 11. mon cahier ---------- */
+.hb-nbt{position:absolute;left:40px;width:150px;height:46px;border:4px solid var(--line);border-right:0;border-radius:16px 0 0 16px;padding:0 10px;display:flex;align-items:center;
+  justify-content:space-between;font-weight:700;font-size:14.5px;white-space:nowrap;background:var(--c,#eef2ff);transition:transform .14s}
+.hb-nbt i{font-style:normal;min-width:24px;height:24px;border-radius:99px;background:#fff;border:2.5px solid var(--line);display:grid;place-items:center;font-size:13px}
+.hb-nbt:hover{transform:translateX(-5px)}
+.hb-nbt.hb-on{transform:translateX(-10px);width:160px;box-shadow:0 5px 0 var(--line)}
+.hb-nb{position:absolute;left:186px;top:80px;width:1140px;height:624px;background:#fff;border:5px solid var(--line);border-radius:14px 26px 26px 14px;
+  box-shadow:0 9px 0 var(--line),12px 0 0 -3px #dfe6ff,12px 9px 0 -3px var(--line)}
+.hb-nb::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;margin-left:-13px;
+  background:radial-gradient(circle at 50% 12px,var(--line) 0 5px,transparent 6px) 0 6px/26px 30px repeat-y,linear-gradient(90deg,transparent,#e6e9f7 45%,#e6e9f7 55%,transparent)}
+.hb-nbl,.hb-nbr{position:absolute;top:0;bottom:0;padding:14px 18px}
+.hb-nbl{left:0;width:552px}.hb-nbr{left:588px;right:0;background:repeating-linear-gradient(#fff 0 31px,#e6ecff 31px 33px) 0 78px}
+.hb-nn{display:block;width:100%;margin-top:8px;padding:8px 12px;border:3px solid var(--line);border-radius:14px;background:#fff;height:92px;position:relative}
+.hb-nn.hb-on{background:#fff3c4;border-color:var(--sun-d);box-shadow:0 4px 0 var(--sun-d)}
+.hb-nn b{display:block;font-size:17.5px;line-height:1.15;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-nn small{display:block;font-size:14px;color:#5c6689;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.hb-nn .hb-r{display:flex;gap:5px;align-items:center}
+.hb-nn .hb-r .hb-tg{height:24px;font-size:13px;padding:0 8px}
+.hb-nn .hb-r time{margin-left:auto;font-size:13px;color:#5c6689;font-weight:500}
+.hb-nbr h2{font-size:27px;line-height:1.15;outline:none}
+.hb-nbr .hb-meta{font-size:14.5px;color:#5c6689;margin-top:5px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.hb-nbr .hb-txt{margin-top:12px;font-size:19px;line-height:33px;height:264px;outline:none;overflow:hidden;font-weight:500}
+.hb-nbr .hb-txt:empty::before{content:"Ce que je veux retenir…";color:#8a93b2}
+.hb-nbr .hb-txt b{background:#fff3c4;padding:0 3px;border-radius:4px}
+.hb-nbr .hb-err{font-size:15px;line-height:1.3;background:#fde4ee;border:2.5px solid var(--coral);border-radius:12px;padding:7px 10px;margin-top:8px}
+.hb-nbr .hb-acts{position:absolute;left:18px;right:18px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap}
+.hb-nbr .hb-acts .hb-sb{height:34px;font-size:14.5px;padding:0 10px}
+.hb-nbr .hb-acts .hb-sb.hb-act{background:#fff3c4;border-color:var(--sun-d);box-shadow:0 4px 0 var(--sun-d)}
+.hb-nbf{position:absolute;left:300px;top:64px;width:240px;z-index:4}
+.hb-nbf label{display:flex;gap:7px;align-items:center;font-size:15.5px;font-weight:700;margin-top:6px;cursor:pointer}
+.hb-nbe{margin-top:40px;text-align:center;font-size:17px;line-height:1.35}
+.hb-nbe b{display:block;font-size:21px}
+
+/* ---------- 12. ma classe ---------- */
+.hb-penn{width:150px;height:118px;flex:none}
+.hb-kv{display:flex;gap:8px;font-size:17px;margin-top:7px}
+.hb-kv span{color:#5c6689;width:96px;flex:none}
+.hb-sees li{list-style:none;display:flex;gap:9px;align-items:flex-start;font-size:16px;line-height:1.28;margin-top:9px;font-weight:700}
+.hb-sees li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--leaf);border:2.5px solid var(--line);flex:none;margin-top:1px}
+.hb-sees li.hb-no::before{background:#fff}
+.hb-code{width:100%;height:74px;border:4px solid var(--line);border-radius:18px;background:#fff;font:inherit;font-weight:700;font-size:40px;letter-spacing:22px;text-align:center;
+  text-transform:uppercase;color:var(--ink);outline:none;padding-left:22px;margin-top:10px;box-shadow:inset 0 5px 0 #eef2ff}
+.hb-code:focus{background:#f3f6ff;border-color:var(--line-d)}
+.hb-code::placeholder{color:#c3cdf0}
+.hb-reco{margin-top:10px;padding:9px 12px;border-radius:14px;background:#eef2ff;font-size:15.5px;line-height:1.28}
+.hb-reco b{display:block;font-size:17px;margin:5px 0 2px}
+.hb-reco .hb-sb{height:32px;font-size:14.5px;padding:0 10px;margin-top:7px}
+.hb-z-cl{position:absolute;left:60px;top:500px;width:240px;z-index:2}
+.hb-b-cl{left:270px;top:560px;width:400px;font-size:19px}
+
+/* ---------- 13. mon compte ---------- */
+.hb-idh{display:flex;align-items:center;gap:16px}
+.hb-idh i{width:84px;height:84px;border-radius:50%;background:var(--coral);border:4px solid var(--line);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:42px;flex:none}
+.hb-idh b{display:block;font-size:27px;line-height:1.1}
+.hb-lbl{display:block;font-weight:700;font-size:16px;margin-top:16px}
+.hb-two{display:flex;gap:8px;margin-top:6px}
+.hb-two .hb-fld{flex:1;min-width:0}
+.hb-fld[readonly]{background:#eef2ff;border-color:#c3cdf0}
+.hb-grades{display:flex;gap:8px;margin-top:6px}
+.hb-grades button{flex:1;height:62px;border-radius:16px;border:3px solid var(--line);background:var(--cream);font-weight:700;font-size:22px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.hb-grades button small{display:block;font-size:12.5px;font-weight:500;color:#5c6689}
+.hb-grades button.hb-on{background:var(--line);color:#fff;border-color:var(--line-d);box-shadow:0 4px 0 var(--line-d)}.hb-grades button.hb-on small{color:#dfe6ff}
+.hb-free{margin-top:14px;padding:9px 12px;border-radius:14px;background:#dff5e6;border:2.5px solid var(--leaf);font-weight:700;font-size:15.5px;line-height:1.28}
+.hb-sw{display:flex;align-items:flex-start;gap:12px;margin-top:9px;cursor:pointer}
+.hb-sw i{width:52px;height:30px;border-radius:99px;background:#dfe6ff;border:3px solid var(--line);flex:none;position:relative;transition:background .15s}
+.hb-sw i::after{content:"";position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:2.5px solid var(--line);transition:left .18s cubic-bezier(.2,1.6,.4,1)}
+.hb-sw.hb-on i{background:var(--leaf)}.hb-sw.hb-on i::after{left:24px}
+.hb-sw b{display:block;font-size:16.5px;line-height:1.2}
+.hb-sw small{display:block;font-size:14px;line-height:1.25;color:#5c6689;font-weight:500;margin-top:2px}
+.hb-opt{display:block;width:100%;margin-top:7px;padding:8px 12px;border-radius:14px;border:3px solid #c3cdf0;background:#eef2ff;font-size:14.5px;line-height:1.25;color:#5c6689}
+.hb-opt b{display:block;font-size:16.5px;color:var(--ink)}
+.hb-opt.hb-on{border-color:var(--line);background:#fff}
+.hb-qr{width:128px;height:128px;border:4px solid var(--line);border-radius:14px;flex:none;background:#fff}
+.hb-pview .hb-pane{left:283px;top:86px;width:800px}
+.hb-bars{display:flex;align-items:flex-end;gap:12px;height:128px;margin-top:10px;padding:0 6px;border-bottom:3px solid var(--line)}
+.hb-bars span{flex:1;text-align:center;font-size:14px;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.hb-bars span i{display:block;background:var(--line);border-radius:8px 8px 0 0;margin-top:3px}
+.hb-bars span em{font-style:normal;color:#5c6689;font-weight:500;position:relative;top:24px;height:0}
+.hb-pv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:36px}
+.hb-pv div{background:#eef2ff;border-radius:12px;padding:7px 12px;font-size:15.5px;font-weight:700}
+.hb-pv div b{float:right}
+
+/* a small stand whose page is open: a stand like the big ones, no fog */
+.hb-stand.hb-sm.hb-open{cursor:pointer}
+.hb-stand.hb-sm.hb-open>svg{filter:none}
+.hb-stand.hb-sm.hb-open .hb-body{background:var(--cream)}
+
+/* « Espace jeux »: a game the teacher closed stays on its shelf, greyed; the teacher's word lies over the shelves */
+.hb-gcard.hb-shut{cursor:default}
+.hb-gcard.hb-shut>svg{filter:grayscale(1) opacity(.5)}
+.hb-gcard.hb-shut:hover{transform:none;box-shadow:0 7px 0 var(--line)}
+.hb-gcard.hb-shut .hb-t{color:#b03a6c;font-weight:700}
+.hb-ships button[disabled]{cursor:default}
+.hb-ships button:not([disabled]):hover{background:#fff;transform:translateY(-2px)}
+.hb-word{z-index:6}
+.hb-word p+p{margin-top:6px}
+.hb-btn.hb-ico{width:46px;padding:0;justify-content:center}
+
+/* « Ma progression » in the app: the real catalogue (a chapter up to 11 lessons, a lesson up to 12 savoir-faire) */
+.hb-tabs button{font-size:13.5px;padding:3px 8px;text-align:left}
+.hb-tabs button .hb-cut{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:29px;line-height:1.08}
+.hb-tabs button small{font-size:13px}
+.hb-pch button{height:var(--uh,76px);text-align:left}
+.hb-pch button .hb-cut2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hb-pch button>span{min-width:0;display:block}
+.hb-pl .hb-h{cursor:default}
+.hb-pl .hb-h button.hb-n{text-align:left;font:inherit;font-weight:700;height:100%;cursor:pointer;white-space:nowrap}
+.hb-pl .hb-h button.hb-n:hover{color:var(--line-d)}
+.hb-pager{display:flex;align-items:center;justify-content:center;gap:12px;height:34px;font-weight:700;font-size:15px}
+.hb-pager .hb-sb{height:30px;width:40px;padding:0;font-size:20px}
+.hb-sb.hb-next{position:absolute;left:14px;right:14px;bottom:14px;height:auto;min-height:44px;padding:6px 12px;white-space:normal;text-align:center;line-height:1.2}
+.hb-veil .hb-pane.hb-points{left:383px;top:96px;width:600px;max-height:560px}
+.hb-points ul{margin-top:10px;display:grid;gap:6px}
+.hb-points ul.hb-two{grid-template-columns:1fr 1fr;gap:6px 14px}
+.hb-points li{list-style:none;display:flex;align-items:flex-start;gap:8px;font-size:15.5px;line-height:1.25;padding:6px 8px;border-radius:10px;background:#f5f7ff}
+.hb-points li>span:nth-child(2){flex:1;min-width:0}
+.hb-points li em{font-style:normal;font-weight:700;font-size:13.5px;color:#5c6689;white-space:nowrap}
+.hb-points li .hb-dot{margin-top:2px}
+
+/* ---------- 12. ma classe, dans l'application ---------- */
+.hb-err{font-size:15px;line-height:1.3;background:#fde4ee;border:2.5px solid var(--coral);border-radius:12px;padding:7px 10px;margin-top:8px}
+.hb-foot{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:center;gap:10px}
+.hb-foot .hb-pager{margin-left:auto}
+.hb-btn[disabled]{opacity:.45;pointer-events:none}
+.hb-card h3.hb-cut2,.hb-reco .hb-cut2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hb-reco .hb-cut3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hb-reco b{line-height:1.2;font-size:16.5px}
+.hb-reco .hb-rrow{display:flex;align-items:center;gap:10px}
+.hb-reco .hb-rrow>div{flex:1;min-width:0}
+.hb-reco .hb-rrow .hb-sb{margin-top:0;flex:none}
+.hb-head{display:flex;align-items:center;gap:8px}
+.hb-head .hb-pager{margin-left:auto}
+.hb-pager.hb-short{gap:6px;height:30px}.hb-pager.hb-short .hb-sb{width:30px;height:26px;box-shadow:0 3px 0 var(--line)}
+.hb-seescard p{font-size:15px;line-height:1.3;margin-top:9px}
+.hb-seescard h3+p{margin-top:6px}
+.hb-seescard .hb-sees li{font-size:15.5px;margin-top:8px}
+.hb-consent h3{font-size:19px}
+.hb-consent p{font-size:15px;line-height:1.3;margin-top:5px}
+.hb-veil .hb-pane.hb-ask{left:423px;top:236px;width:520px}
+.hb-head h3{font-size:20px;white-space:nowrap}
+
+/* ---------- 13. mon compte, dans l'application ---------- */
+.hb-hide{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.hb-sw input:focus-visible+i{outline:3px solid var(--line-d);outline-offset:2px}
+.hb-sw.hb-locked{cursor:default;opacity:.65}
+.hb-one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-okline{font-size:14.5px;font-weight:700;color:#1d7a43;margin-top:8px}
+.hb-qr{display:grid;place-items:center}.hb-qr svg{display:block}
+.hb-parent p{font-size:15px;line-height:1.3;margin-top:4px}
+.hb-parent .hb-lbl{margin-top:12px}
+.hb-parent .hb-sees li{font-size:14.5px;font-weight:500;line-height:1.26;margin-top:7px}
+.hb-foot.hb-colfoot{flex-direction:column;align-items:stretch;gap:8px}
+.hb-foot.hb-colfoot .hb-sb.hb-y{height:44px}
+.hb-grades button[disabled]{opacity:.6}
+.hb-opt.hb-on{color:var(--ink);font-weight:700}
+.hb-grades button small{font-size:13.5px}
+
+/* ---------- 11. mon cahier, dans l'application ---------- */
+.hb-nbl select.hb-fch{max-width:178px;font-family:inherit;color:var(--ink)}
+.hb-nbr .hb-txt .sa-nb-content{font:inherit;color:inherit}
+.hb-nbr .hb-txt .sa-nb-content p{margin:0}
+.hb-nbe .hb-sb{display:flex;margin-left:auto;margin-right:auto;width:max-content}
+
+/* ---------- 8. l'atelier, dans l'application ---------- */
+.hb-cut3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hb-tools a{display:block;text-align:center;font-weight:700;font-size:16.5px;line-height:1.12;padding:4px 2px;border-radius:14px;color:var(--ink)}
+.hb-tools a small{font-size:13.5px;color:#5c6689;font-weight:500}
+.hb-tico{width:88px;height:88px;border-radius:50%;border:3.5px solid var(--line);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;margin:0 auto 9px;
+  background:var(--c,#eef2ff);color:var(--line);transition:transform .18s cubic-bezier(.2,1.6,.4,1)}
+.hb-tools a:hover .hb-tico,.hb-tools a.hb-on .hb-tico,.hb-tools a:focus-visible .hb-tico{transform:translateY(-5px) rotate(-5deg) scale(1.08)}
+.hb-tools a.hb-on{background:#eef2ff}
+.hb-tdesc.hb-cut3{min-height:78px}
+.hb-work b.hb-cut2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- 11bis. une note : la page où il écrit (HubNote) ---------- */
+.hb-nb.hb-nbw{left:60px;width:1262px}
+.hb-nb.hb-nbw::before{left:868px}
+.hb-nbw .hb-nbl{width:856px}
+.hb-nbw .hb-nbr{left:884px;background:none;padding-top:4px}
+.hb-ntop{display:flex;align-items:center;gap:8px;height:32px}
+.hb-ntop .sa-nb-status{margin-left:auto}
+.hb-ntop .sa-nb-status:empty{visibility:hidden}
+.hb-ntitle{display:block;width:100%;height:46px;margin-top:4px;border:0;border-bottom:3px dashed #c9d2f4;background:none;font:inherit;font-weight:700;font-size:27px;color:var(--ink);outline:none;padding:0 2px}
+.hb-ntitle:focus{border-bottom:3px solid var(--line)}
+.hb-ntitle::placeholder{color:#a0abe2}
+.hb-npaper{position:absolute;left:18px;right:18px;top:104px;bottom:138px;border:3px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.hb-npaper .sa-nb-paper{flex:1 1 auto;min-height:0}
+.hb-ntools{position:absolute;left:18px;right:18px;bottom:70px;z-index:2;border:3px solid #dfe6ff;border-radius:14px;overflow:hidden}
+.hb-ntools .sa-nb-toolbar{border-top:0}
+.hb-ntools .sa-nb-tools-secondary{display:flex}
+.hb-ntools .sa-nb-more{display:none}
+.hb-nfoot{position:absolute;left:18px;right:18px;bottom:12px;height:46px;display:flex;align-items:center;gap:12px}
+.hb-nfoot .hb-err{flex:1;margin:0;font-size:15px;line-height:1.25}
+.hb-nfoot .hb-btn{margin-left:auto}
+.hb-nbw .hb-nbr .hb-lbl{margin-top:12px;font-size:15px;color:#5c6689}
+.hb-nbw .hb-nbr select.hb-fch{display:block;width:100%;height:42px;margin-top:4px;font-family:inherit;font-size:16.5px;color:var(--ink)}
+.hb-nfrom{font-size:16.5px;line-height:1.3;margin-top:2px}
+.hb-ntrail{list-style:none}
+.hb-ntrail li{font-size:16px;line-height:1.28;font-weight:700;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hb-nbw .hb-nbr>.hb-sb{margin-top:10px}
+.hb-nbw .hb-nbr .hb-meta{display:block;line-height:1.45;margin-top:12px}
+
+/* ---------- 11ter. la révision du cahier (HubReview) ---------- */
+.hb-z-rv{position:absolute;left:44px;top:84px;width:190px;z-index:2}
+.hb-b-rv{left:236px;top:104px;width:1086px;min-height:84px;font-size:26px;line-height:1.2}
+.hb-b-rv small{display:block;font-size:15px;color:#5c6689;font-weight:700;margin-bottom:2px}
+.hb-b-rv b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hb-rv{left:40px;top:296px;width:1286px;height:408px}
+.hb-rv .hb-meta{font-size:15px;color:#5c6689;display:flex;gap:8px;align-items:center}
+.hb-rv .hb-lbl{margin-top:10px}
+.hb-rvtext{display:block;width:100%;height:214px;margin-top:6px;padding:10px 14px;resize:none;font-size:19px;line-height:1.4;font-weight:500}
+.hb-rvkeys{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:12px}
+.hb-rvtwo{display:flex;gap:14px;margin-top:10px;height:268px}
+.hb-rvtwo section{flex:1;min-width:0;border-radius:16px;padding:10px 14px;overflow:auto}
+.hb-rvtwo h3{font-size:15px;color:#5c6689;line-height:1.2;margin-bottom:4px}
+.hb-rvmine{background:#eef2ff;border:3px solid #c9d2f4}
+.hb-rvmine p{font-size:18px;line-height:1.4;white-space:pre-wrap}
+.hb-rvnote{background:#fff;border:3px solid var(--line)}
+.hb-rvnote>b{display:block;font-size:19px;margin-bottom:2px}
+.hb-rvend{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;height:100%;text-align:center}
+.hb-rvend p{font-size:20px;line-height:1.35;max-width:640px}
+.hb-rvnote .sa-nb-content{font-size:18px;line-height:1.4}
+.hb-rvnote .sa-nb-content p{margin:0}

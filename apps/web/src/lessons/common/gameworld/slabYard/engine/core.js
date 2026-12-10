@@ -15,6 +15,7 @@ import { createResources } from './resources';
 import { fromSave, keysEverOf, toSave, roundEvidence } from './rules';
 import { m, plain, clamp } from './poly';
 import { setText, tex } from './tex';
+import { audioContext, fxBus, playSound } from '../../../../../sound/service';
 const NS = 'http://www.w3.org/2000/svg';
 export const U = 44; // one metre, in pixels
 export const X = 150; // the length x, in pixels — NOT a whole number of metres, on purpose
@@ -86,15 +87,18 @@ export function line(t) {
   l.classList.add('flash');
 }
 
-// —— sound: a few notes made in the browser, no file; the pitch climbs with the combo ——
+// —— sound: recordings of the shared set (SOUND.md, 2026-12-10), a little higher as the combo climbs; the notes made in
+// the browser answer only while a file is not decoded yet ——
+function rec(path, freqs, dur, type) {
+  if (!G?.sound) return;
+  const up = 1 + Math.min(G.combo, 10) * 0.04;
+  if (!playSound(path, { gain: 0.45, rate: up, spread: 0.03 })) tone(freqs, dur, type);
+}
 function tone(freqs, dur = 0.09, type = 'triangle') {
   if (!G?.sound) return;
   try {
-    if (!ac) {
-      ac = new (window.AudioContext || window.webkitAudioContext)();
-      const mine = ac;
-      res.onDispose(() => mine.close?.().catch?.(() => {}));
-    }
+    if (!ac) ac = audioContext();
+    if (!ac) return;
     const up = 1 + Math.min(G.combo, 10) * 0.04;
     freqs.forEach((f, i) => {
       const o = ac.createOscillator(),
@@ -102,7 +106,7 @@ function tone(freqs, dur = 0.09, type = 'triangle') {
       o.type = type;
       o.frequency.value = f * up;
       o.connect(g);
-      g.connect(ac.destination);
+      g.connect(fxBus());
       const t = ac.currentTime + i * dur;
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(0.15, t + 0.01);
@@ -115,14 +119,14 @@ function tone(freqs, dur = 0.09, type = 'triangle') {
   }
 }
 export const SFX = {
-  snap: () => tone([520]),
-  pop: () => tone([660, 880], 0.06),
-  bad: () => tone([170, 130], 0.11, 'sawtooth'),
-  cut: () => tone([900, 500], 0.05, 'square'),
-  flip: () => tone([440, 620], 0.05),
-  tick: () => tone([760], 0.04),
-  wave: () => tone([523, 784], 0.1),
-  win: () => tone([523, 659, 784, 1047], 0.12),
+  snap: () => rec('fx/place', [520]),
+  pop: () => rec('fx/press', [660, 880], 0.06),
+  bad: () => rec('fx/wrong', [170, 130], 0.11, 'sawtooth'),
+  cut: () => rec('lab/snip', [900, 500], 0.05, 'square'),
+  flip: () => rec('fx/card', [440, 620], 0.05),
+  tick: () => rec('fx/press', [760], 0.04),
+  wave: () => rec('fx/right', [523, 784], 0.1),
+  win: () => rec('fx/level', [523, 659, 784, 1047], 0.12),
 };
 
 // —— Zéro, the messages, the effects ——

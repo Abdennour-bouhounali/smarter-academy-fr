@@ -33,6 +33,17 @@ describe('the four doors', () => {
     expect(door('/espace/profil/parent')).toBe('me');
   });
 
+  it('a door’s own game screen lights it, and shows no line of pages (owner, 2026-12-09)', () => {
+    expect(studentDoors.find((item) => item.id === 'train').hub).toBe('/espace/entrainement');
+    expect(studentDoors.find((item) => item.id === 'me').hub).toBe('/espace/moi');
+    expect(activeDoorId(studentDoors, '/espace/entrainement')).toBe('train');
+    expect(activeDoorId(studentDoors, '/espace/moi')).toBe('me');
+    expect(doorPagesFor(studentDoors, '/espace/entrainement')).toEqual([]);
+    expect(doorPagesFor(studentDoors, '/espace/moi')).toEqual([]);
+    // the games live behind « Je m'entraîne » again, a game's page included
+    expect(activeDoorId(studentDoors, '/espace/jeux/orbit')).toBe('train');
+  });
+
   it('lights the teacher door of an address; the account pages light none', () => {
     const door = (pathname) => activeDoorId(teacherDoors, pathname, teacherAccountLinks);
     expect(door('/enseignant')).toBe('today');

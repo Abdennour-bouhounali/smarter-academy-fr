@@ -38,6 +38,8 @@ import {
 import { mountScene, sceneOptions } from './scenes';
 import { Battery, Neon, PlaceArt, Rich, Ride, RoadMap, Roll, Strip, ZeroFace } from './parts';
 import './kinds';
+import { setSoundPrefs, soundPrefs } from '../../../../sound/service';
+import { useMusic } from '../../../../sound/useSound';
 
 /** Every − / + of a scene, whatever its kind calls it: held, it repeats (`holdRepeat.js`). */
 const HELD = '.mt-num button, .ns-move button, .sc-num button, .lk-num button, .fl-stepper button';
@@ -105,7 +107,7 @@ export default function World({ lesson, opts, host }) {
   const [charging, setCharging] = useState(false);
   const [books, setBooks] = useState({ cur: null });
   const [floats, setFloats] = useState([]);
-  const [sound, setSoundOn] = useState(opts.sound !== false);
+  const [sound, setSoundOn] = useState(opts.sound !== false && soundPrefs().fx);
   const soundRef = useRef(sound);
   soundRef.current = sound;
   const [theme, setTheme] = useState(opts.theme === 'dark' ? 'dark' : 'light');
@@ -131,7 +133,9 @@ export default function World({ lesson, opts, host }) {
     lab.current ??= new LabSound();
     lab.current.play(name, a, b);
   }, []);
-  useEffect(() => () => lab.current?.ctx?.close?.().catch?.(() => {}), []);
+  useEffect(() => () => lab.current?.dispose(), []);
+  // the music of every lesson (owner, 2026-12-10: « it must play in ALL lessons »): the shared track, low under the places
+  useMusic('tunable-world', { track: 'lesson', level: 0.35 });
   const bench = useBenchSounds(play);
 
   // —— the stage covers the whole window (the gallery's rule): scaled by its height, as wide as the window, never
@@ -692,6 +696,7 @@ export default function World({ lesson, opts, host }) {
               const on = !sound;
               setSoundOn(on);
               soundRef.current = on;
+              setSoundPrefs({ fx: on }); // the student's effects switch, the same everywhere (SOUND.md)
               plugs.current.onSound(on);
             }}
             data-tw-sound

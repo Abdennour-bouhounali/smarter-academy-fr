@@ -46,6 +46,8 @@ export const T = frAll({
   points: 'points',
   soundOn: 'Son : oui',
   soundOff: 'Son : non',
+  musicOn: 'Musique : oui',
+  musicOff: 'Musique : non',
   dark: 'Sombre',
   light: 'Clair',
   theme: 'Thème',
@@ -102,4 +104,5 @@ export const T = frAll({
   quizEnd: 'Un tampon de plus dans ton carnet du brevet.',
   again: 'Refaire le quiz',
   toMap: 'Revoir la carte',
+  summary: 'Résumé du chapitre',
 });

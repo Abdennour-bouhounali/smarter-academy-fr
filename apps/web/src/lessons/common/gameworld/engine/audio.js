@@ -1,17 +1,27 @@
 /**
- * Game sound, synthesised with WebAudio (no asset): short effects and a soft generative music loop.
+ * Game sound of the worlds (3D, the island, the great zoom, the gallery, the slab yard): recorded effects through the
+ * sound service (SOUND.md), the counting notes played by the browser, and the shared lesson track.
  * Nothing sounds before the first user gesture (`unlock()` is called from the « start » button).
  */
+import { audioContext, bufferOf, claimMusic, fxBus, preload } from '../../../../sound/service';
+
+/** The world's share of the lesson track (the service sets the rest). */
+const MUSIC_LEVEL = 0.4;
+let owners = 0;
+
 const NOTE = (semi) => 220 * 2 ** (semi / 12);
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
 /** A count that is heard: one step of the scale every two steps of the count, from `base` semitones up. */
 const CLIMB = (p, base) => NOTE(PENTA[(p >> 1) % PENTA.length] + 12 * Math.floor((p >> 1) / PENTA.length) + base);
 
 /**
- * RECORDED effects (2026-12-07): the sounds of MATERIALS are real recordings, CC0, from Openverse / Freesound
- * (public/sounds/world/CREDITS.md). The musical signals (success, fail, gate, key, star, finale…) stay synthesised:
- * they are tuned to the music. `g` is the gain; `layer`: the recording plays UNDER the synthesised note
- * (a plank keeps its climbing pitch, the count is still heard). A recording that has not loaded → the synth, as before.
+ * RECORDED effects. The sounds of MATERIALS are real recordings, CC0 (public/sounds/world/SOURCES.md, 2026-12-07); since
+ * 2026-12-10 the SIGNALS are too — right, wrong, a gate, a key, a star, the finale are the shared interface set
+ * (`fx/`, SOUND.md §3), so a right answer sounds the same in a 3D world, a 2D world, the deck and the games. `src` is the
+ * file under public/sounds/ (default `world/<name>`); `g` the gain; `layer`: the recording plays UNDER the synthesised
+ * note (a plank keeps its climbing pitch: the count is still heard); `rate(p)`: a pitch that follows a count. The
+ * counting notes (`sweep`, `spark`, the plank's note) stay played by the browser: they are an instrument of the count,
+ * like the lab's (owner, 2026-12-10). A recording not decoded yet, or that fails, falls back on the synth below.
  */
 const RECORDED = {
   jump: { g: 0.55 },
@@ -21,17 +31,23 @@ const RECORDED = {
   paper: { g: 0.7 },
   pick: { g: 0.45 },
   plank: { g: 0.3, layer: true },
+  success: { g: 0.5, src: 'fx/right' },
+  fail: { g: 0.5, src: 'fx/wrong' },
+  gate: { g: 0.45, src: 'fx/open' },
+  key: { g: 0.55, src: 'fx/level' },
+  finale: { g: 0.6, src: 'fx/medal' },
+  crystal: { g: 0.45, src: 'fx/reward' },
+  star: { g: 0.45, src: 'fx/reward', rate: (p) => 2 ** (Math.min(12, 4 * p) / 12) },
+  ui: { g: 0.35, src: 'fx/press' },
+  lane: { g: 0.25, src: 'ligne-express/whoosh', rate: () => 1.6 },
+  fall: { g: 0.6, src: 'world/wind', rate: () => 0.8 },
 };
-const SOUND_URL = (name) => `${import.meta.env?.BASE_URL ?? '/'}sounds/world/${name}.mp3`;
-/** Each file is fetched once per page, whatever the number of worlds; each audio context decodes its own copy. */
-const fetched = {};
-const fetchSound = (name) =>
-  (fetched[name] ??= fetch(SOUND_URL(name)).then((r) =>
-    r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status)),
-  ));
+const pathOf = (name) => RECORDED[name]?.src ?? `world/${name}`;
 
 export class GameAudio {
   constructor() {
+    owners += 1;
+    this.owner = `game-world-${owners}`;
     this.ctx = null;
     this.enabled = true;
     this.musicOn = false;
@@ -39,48 +55,30 @@ export class GameAudio {
     this.step = 0;
   }
 
+  /** THE page's context (the sound service's); this world's mix goes into the service's effects bus. */
   unlock() {
     if (this.ctx) {
       if (this.ctx.state === 'suspended') this.ctx.resume();
       return;
     }
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    this.ctx = new AC();
-    this.master = this.ctx.createGain();
+    const ctx = audioContext();
+    if (!ctx) return;
+    this.ctx = ctx;
+    this.master = ctx.createGain();
     this.master.gain.value = this.enabled ? 0.9 : 0;
-    this.master.connect(this.ctx.destination);
-    this.musicGain = this.ctx.createGain();
-    this.musicGain.gain.value = this.musicWanted === false ? 0 : 0.16;
-    this.musicGain.connect(this.master);
-    this.sfxGain = this.ctx.createGain();
+    this.master.connect(fxBus());
+    this.sfxGain = ctx.createGain();
     this.sfxGain.gain.value = 0.5;
     this.sfxGain.connect(this.master);
-    this.loadSamples();
-  }
-
-  /** Decodes the recordings in the background; a sound asked before its file is ready is synthesised. */
-  loadSamples() {
-    this.samples = {};
-    const ctx = this.ctx;
-    Object.keys(RECORDED).forEach((name) => {
-      fetchSound(name)
-        .then(
-          (data) => new Promise((ok, ko) => ctx.decodeAudioData(data.slice(0), ok, ko)), // slice: decoding detaches the buffer
-        )
-        .then((buf) => {
-          if (this.ctx === ctx) this.samples[name] = buf;
-        })
-        .catch(() => {}); // offline, blocked, old browser: the synth answers
-    });
+    preload(Object.keys(RECORDED).map(pathOf));
   }
 
   /** One recording, with a small change of speed each time so a repeated sound never sounds copied. */
-  sample(buf, g, spread = 0.06) {
+  sample(buf, g, spread = 0.06, rate = 1) {
     const now = this.ctx.currentTime;
     const src = this.ctx.createBufferSource();
     src.buffer = buf;
-    src.playbackRate.value = 1 + (Math.random() * 2 - 1) * spread;
+    src.playbackRate.value = rate * (1 + (Math.random() * 2 - 1) * spread);
     const v = this.ctx.createGain();
     v.gain.value = g;
     src.connect(v);
@@ -91,7 +89,7 @@ export class GameAudio {
   /** The paper mode: an exam has no music. The effects stay (a right answer still chimes). */
   setMusic(on) {
     this.musicWanted = on;
-    if (this.musicGain && this.ctx) this.musicGain.gain.setTargetAtTime(on ? 0.16 : 0, this.ctx.currentTime, 0.35);
+    this.claim?.level(on ? MUSIC_LEVEL : 0);
   }
 
   setEnabled(on) {
@@ -142,10 +140,10 @@ export class GameAudio {
   play(name, p = 0) {
     if (!this.ctx || !this.enabled) return;
     const rec = RECORDED[name];
-    const buf = rec && this.samples?.[name];
+    const buf = rec && bufferOf(pathOf(name));
     if (buf) {
       try {
-        this.sample(buf, rec.g);
+        this.sample(buf, rec.g, 0.06, rec.rate?.(p) ?? 1);
         if (!rec.layer) return;
       } catch {
         /* a sound never breaks the game: fall back to the synth below */
@@ -232,48 +230,33 @@ export class GameAudio {
     }
   }
 
-  /** A slow four-chord loop with a plucked pentatonic line; `mood` 0 (day) → 1 (night) lowers and thins it. */
+  /**
+   * THE MUSIC is the shared lesson track (« Quiet Study Groove », music/SOURCES.md; owner, 2026-12-10: « it must play in
+   * ALL lessons »), claimed from the sound service while the world plays — the loop generated here in code until
+   * 2026-12-10 is gone (a designed sound is a recording). `mood` and `fast` are kept as fields the worlds still set.
+   */
   startMusic() {
-    if (!this.ctx || this.musicOn) return;
+    if (this.musicOn) return;
     this.musicOn = true;
     this.mood = 0;
     this.fast = false;
-    const CHORDS = [
-      [0, 7, 16],
-      [-3, 4, 12],
-      [-7, 5, 12],
-      [-5, 7, 14],
-    ];
-    const tick = () => {
-      if (!this.musicOn) return;
-      const beat = this.fast ? 0.21 : 0.34;
-      const s = this.step;
-      this.step += 1;
-      const chord = CHORDS[Math.floor(s / 16) % 4];
-      if (s % 16 === 0)
-        chord.forEach((n) =>
-          this.tone({ f: NOTE(n - 12), d: beat * 16, type: 'sine', g: 0.22, out: this.musicGain, attack: 0.8 }),
-        );
-      const pattern = [0, 2, 1, 2, 0, 2, 1, 3];
-      if (s % 2 === 0 || this.fast) {
-        const n = chord[pattern[s % 8] % 3] + (pattern[s % 8] === 3 ? 12 : 0) + (s % 32 > 23 ? 12 : 0);
-        this.tone({ f: NOTE(n + 12), d: beat * 1.8, type: 'triangle', g: 0.2 - this.mood * 0.06, out: this.musicGain });
-      }
-      if (this.fast && s % 4 === 0)
-        this.tone({ f: 70, d: 0.14, type: 'sine', g: 0.5, slide: 0.5, out: this.musicGain });
-      this.timer = setTimeout(tick, beat * 1000);
-    };
-    tick();
+    this.claim = claimMusic(this.owner, { track: 'lesson', level: this.musicWanted === false ? 0 : MUSIC_LEVEL });
   }
 
   stopMusic() {
     this.musicOn = false;
-    clearTimeout(this.timer);
+    this.claim?.release();
+    this.claim = null;
   }
 
+  /** The music claim is released; the page's context is the service's and stays open. */
   dispose() {
     this.stopMusic();
-    if (this.ctx) this.ctx.close().catch(() => {});
+    try {
+      this.master?.disconnect();
+    } catch {
+      /* already gone */
+    }
     this.ctx = null;
   }
 }

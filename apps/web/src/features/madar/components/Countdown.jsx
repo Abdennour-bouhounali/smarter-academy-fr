@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Hand, Keyboard } from 'lucide-react';
+import { ZeroFace } from './Art';
+import Stage from './Stage';
 
 /**
- * 3 · 2 · 1 · C’est parti ! — et, la première fois seulement, le geste à faire
- * (un anneau qui pulse sous le vaisseau et UNE phrase). Le coach se range
- * au premier changement d'orbite et ne revient plus sur cet appareil.
+ * 3 · 2 · 1 · C’est parti ! — et, la première fois seulement, Zéro qui dit le geste à faire (UNE phrase, le but, les
+ * touches). Le coach se range au premier geste de l'élève et ne revient plus sur cet appareil.
  */
 export function Countdown({ onDone }) {
   const { t } = useTranslation('madar');
@@ -22,17 +22,17 @@ export function Countdown({ onDone }) {
   }, [n, onDone]);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-20 grid place-items-center" aria-live="assertive">
+    <div className="mg pointer-events-none absolute inset-0 z-20 grid place-items-center" aria-live="assertive">
       <AnimatePresence mode="popLayout">
         {n >= 0 && (
           <motion.p
             key={n}
-            initial={reduce ? false : { scale: 2.2, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
+            initial={reduce ? false : { scale: 2.2, opacity: 0, rotate: -8 }}
+            animate={{ scale: 1, opacity: 1, rotate: 0 }}
             exit={reduce ? undefined : { scale: 0.6, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-            className="font-space text-8xl font-black text-white drop-shadow-[0_6px_30px_rgba(251,191,36,0.6)]"
-            dir="ltr"
+            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+            className="mg-toon text-center"
+            style={{ fontSize: n === 0 ? 'min(13vw, 96px)' : 'min(22vw, 170px)' }}
           >
             {n === 0 ? t('countdown.go') : n}
           </motion.p>
@@ -60,29 +60,31 @@ export function markCoached(game = 'orbit') {
   }
 }
 
+/** Où Zéro parle, par jeu : hors du chemin de l'action (boîte de 1270 × 768). */
+const PLACE = {
+  orbit: { right: 20, top: 250 },
+  defense: { right: 20, bottom: 120 },
+  explorer: { left: '50%', top: 150, transform: 'translateX(-50%)' },
+  sniper: { right: 20, bottom: 96 },
+  // Le vide est au milieu, les planches en bas : Zéro parle à droite, au-dessus de l'autre rive.
+  odd: { right: 20, top: 150 },
+  // Dans la course, la fusée est à gauche et les portes arrivent de la droite : Zéro parle entre les deux.
+  mental: { left: 440, top: 330 },
+};
+
 export function Coach({ game = 'orbit' }) {
   const { t } = useTranslation('madar');
-  const k = game === 'defense' ? 'defense.coach' : game === 'explorer' ? 'explorer.coach' : game === 'sniper' ? 'sniper.coach' : game === 'odd' ? 'odd.coach' : game === 'mental' ? 'mental.coach' : 'coach';
-  const reduce = useReducedMotion();
-  // « Chasseur de valeurs » : la cible occupe le haut de l'écran ; le coach se place sous le champ.
-  const place = game === 'sniper'
-    ? 'bottom-[14%] lg:bottom-auto lg:top-1/2'
-    : 'top-[13%] lg:top-1/2';
+  const k = game === 'orbit' ? 'coach' : `${game}.coach`;
   return (
-    <div className={`pointer-events-none absolute inset-x-0 z-20 flex flex-col items-center gap-3 px-4 lg:inset-x-auto lg:end-10 lg:w-80 lg:-translate-y-1/2 ${place}`} data-madar-coach>
-      <motion.span
-        className="grid h-16 w-16 place-items-center rounded-full ring-4 ring-amber-300/80"
-        animate={reduce ? undefined : { scale: [1, 1.18, 1], opacity: [1, 0.6, 1] }}
-        transition={{ duration: 1.1, repeat: Infinity }}
-        aria-hidden="true"
-      >
-        <Hand size={28} className="text-amber-200" />
-      </motion.span>
-      <div className="max-w-sm rounded-2xl bg-slate-950/80 px-4 py-3 text-center ring-1 ring-amber-300/40 backdrop-blur" role="status">
-        <p className="font-space text-base font-black text-white">{t(`${k}.tap`)}</p>
-        <p className="mt-0.5 font-inter text-sm text-white/75">{t(`${k}.goal`)}</p>
-        <p className="mt-1 hidden items-center justify-center gap-1 font-inter text-xs text-white/55 sm:flex"><Keyboard size={13} aria-hidden="true" /> {t(`${k}.keys`)}</p>
+    <Stage pass className="z-20">
+      <div className="mg-rise absolute flex items-start gap-2" style={{ width: 300, ...PLACE[game], pointerEvents: 'none' }} data-madar-coach role="status">
+        <ZeroFace size={58} className="mg-bob mt-1" />
+        <div className="mg-bubble min-w-0 flex-1">
+          <p className="text-[15.5px] font-black leading-snug">{t(`${k}.tap`)}</p>
+          <p className="mt-0.5 text-[13.5px] font-bold leading-snug text-[#5c6689]">{t(`${k}.goal`)}</p>
+          <p className="mt-1.5 text-[12.5px] font-bold leading-snug text-[#2a50c8]">⌨ {t(`${k}.keys`)}</p>
+        </div>
       </div>
-    </div>
+    </Stage>
   );
 }

@@ -1,5 +1,5 @@
 import { Suspense, lazy, useContext, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { UserCircle, Mail, GraduationCap, Sparkles, LogOut, Crown, ChevronDown } from 'lucide-react';
@@ -12,6 +12,8 @@ import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { getFullName, getInitials } from '../../utils/userDisplay';
 import NameEditor from '../../components/account/NameEditor';
 import { LOCALE } from '../../locale.js';
+import HubAccount from '../../features/hub/HubAccount';
+import { useHubScreen } from '../../features/hub/HubStage';
 
 // « Parent » — le « lien parent », sans compte parent (PARENT_SPACE.md §2) :
 // chaînes du namespace à la demande `family` et QR (qrcode-generator) — carte
@@ -41,14 +43,16 @@ export default function Profil() {
   const { access } = useContentAvailability();
   const { paymentsOpen } = usePayments();
   const navigate = useNavigate();
+  const hubScreen = useHubScreen();
+  const [searchParams] = useSearchParams();
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
   const allGrades = getAllGrades();
   const currentGrade = allGrades.find((g) => g.id === user?.grade);
 
-  const handleGradeChange = async (e) => {
-    const newGrade = e.target.value;
+  const handleGradeChange = (e) => changeGrade(e.target.value);
+  const changeGrade = async (newGrade) => {
     if (!newGrade || newGrade === user?.grade) return;
     setSaving(true);
     setSaved(false);
@@ -112,6 +116,27 @@ export default function Profil() {
   })();
 
   const initials = getInitials(user);
+
+  // On a wide window « Mon compte » is a game screen (features/hub/HubAccount, owner 2026-12-09): the same account, the
+  // same parent link and the same settings, laid out as three cards of his room. The page below stays behind « Liste »
+  // (`?vue=classique`) and on a narrower window.
+  if (hubScreen && searchParams.get('vue') !== 'classique') {
+    return (
+      <HubAccount
+        backTo="/espace/moi"
+        plainTo="/espace/profil?vue=classique"
+        viewTo="/espace/profil/parent"
+        user={user}
+        grades={allGrades}
+        onGrade={changeGrade}
+        gradeBusy={saving}
+        gradeSaved={saved}
+        plan={plan}
+        planLink={plan.free ? null : { to: '/espace/activation', label: t('home.premiumLockedCta') }}
+        onLogout={handleLogout}
+      />
+    );
+  }
 
   return (
     <div className="sa-page py-8 sm:py-10">

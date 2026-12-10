@@ -19,6 +19,7 @@ import {
 import { draftKeyFor, readDraft, useNoteDraft } from './useNoteDraft';
 import { contextLabels, contextOfNote } from './noteContext';
 import { useNotebookDrag } from './useNotebookDrag';
+import { useNotebookLook } from './notebookLook';
 import FeatureLockedPanel from '../../../components/access/FeatureLockedPanel';
 import QuotaMeter from '../../../components/access/QuotaMeter';
 import { useFeatureAccess, refreshFeatureAccess, reportRefusal } from '../../../hooks/useFeatureAccess';
@@ -102,6 +103,8 @@ export default function NotebookWindow({
   const { t: tc } = useTranslation('common');
   const { user, token } = useContext(AuthContext);
   const reduceMotion = useReducedMotion();
+  // the student's notebook wears the game's look (notebookGame.css) ; the teacher's stays plain
+  const look = useNotebookLook();
   // « Accès et limites » : de quoi DESSINER le compteur et le cadenas. Le
   // serveur reste l'autorité — une note refusée revient en 403 avec son quota.
   const { summary: accessSummary } = useFeatureAccess();
@@ -123,7 +126,24 @@ export default function NotebookWindow({
   const isPhone = useMediaQuery(PHONE_QUERY);
   // Petit ET pas téléphone : la place manque en hauteur, le pied se resserre.
   const compact = size === 'small' && !isPhone;
-  const { offset, dragging, reclamp, handleProps } = useNotebookDrag(panelRef, { enabled: open });
+  // THE STUDENT'S TWO SIZES (owner, 2026-12-09: « this must be the small version, he could extend it to cover the main
+  // space, no need for the smaller version »): the page he opens (`large`), and `full` — the whole main space, the
+  // nav bar left visible. The corner size (`small`) is the plain look's only.
+  const full = size === 'full';
+  const { offset, dragging, reclamp, handleProps } = useNotebookDrag(panelRef, { enabled: open && !full });
+  const [mainLeft, setMainLeft] = useState(0);
+  useEffect(() => {
+    if (!open || !full) return undefined;
+    // where the main space starts: the right edge of the nav bar, when a bar is on screen (none in a world, on a phone)
+    const measure = () => {
+      const box = document.querySelector('aside.sa-workspace-sidebar')?.getBoundingClientRect();
+      setMainLeft(box && box.width > 0 && box.height > 0 ? Math.max(0, Math.round(box.right)) : 0);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+
+    return () => window.removeEventListener('resize', measure);
+  }, [open, full]);
   const [noteId, setNoteId] = useState(note?.id ?? null);
   const [mistakeType, setMistakeType] = useState(note?.mistakeType ?? null);
   const [status, setStatus] = useState('idle'); // idle | dirty | saving | saved | error
@@ -404,15 +424,18 @@ export default function NotebookWindow({
     <AnimatePresence>
       {open && (
         <>
+          {/* the page behind takes a light shade while he writes — a look only: it stays readable and clickable */}
+          {look === 'game' && <motion.div key="nb-shade" className="sa-nb-shade" aria-hidden="true" {...outerMotion} />}
           <motion.section
             key="nb-window"
             ref={panelRef}
             className="sa-nb-window"
             data-size={size}
+            data-nb-look={look}
             data-dragging={dragging || undefined}
             role="dialog"
             aria-label={w('dialogLabel')}
-            style={{ x: offset.x, y: offset.y }}
+            style={{ x: full ? 0 : offset.x, y: full ? 0 : offset.y, '--nb-main-left': `${mainLeft}px` }}
             {...outerMotion}
           >
           <motion.div className="sa-nb-frame" {...frameMotion}>
@@ -420,24 +443,38 @@ export default function NotebookWindow({
 
             {/* L'en-tête est la POIGNÉE : on saisit le titre ou le vide, les
                 boutons restent des boutons (useNotebookDrag les ignore). */}
-            <header className="sa-nb-header" title={w('dragHint')} {...handleProps}>
+            <header className="sa-nb-header" title={full ? undefined : w('dragHint')} {...(full ? {} : handleProps)}>
               <h2 className="sa-nb-title">
                 <NotebookPen size={20} aria-hidden="true" />
                 <span>{w('title')}</span>
               </h2>
               <GripHorizontal size={16} className="sa-nb-grip" aria-hidden="true" />
               <div className="sa-nb-header-actions">
-                <button
-                  type="button"
-                  className="sa-nb-icon-btn sa-nb-size-toggle"
-                  onClick={() => changeSize(size === 'small' ? 'large' : 'small')}
-                  title={size === 'small' ? w('enlarge') : w('shrink')}
-                  aria-label={size === 'small' ? w('enlarge') : w('shrink')}
-                  aria-pressed={size === 'large'}
-                >
-                  {size === 'small' ? <Maximize2 size={18} aria-hidden="true" /> : <Minimize2 size={18} aria-hidden="true" />}
-                  <span className="sr-only">{size === 'small' ? w('sizeSmall') : w('sizeLarge')}</span>
-                </button>
+                {look === 'game' ? (
+                  <button
+                    type="button"
+                    className="sa-nb-icon-btn sa-nb-size-toggle"
+                    onClick={() => changeSize(full ? 'large' : 'full')}
+                    title={full ? w('shrink') : w('enlarge')}
+                    aria-label={full ? w('shrink') : w('enlarge')}
+                    aria-pressed={full}
+                    data-nb-size-toggle
+                  >
+                    {full ? <Minimize2 size={18} aria-hidden="true" /> : <Maximize2 size={18} aria-hidden="true" />}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="sa-nb-icon-btn sa-nb-size-toggle"
+                    onClick={() => changeSize(size === 'small' ? 'large' : 'small')}
+                    title={size === 'small' ? w('enlarge') : w('shrink')}
+                    aria-label={size === 'small' ? w('enlarge') : w('shrink')}
+                    aria-pressed={size === 'large'}
+                  >
+                    {size === 'small' ? <Maximize2 size={18} aria-hidden="true" /> : <Minimize2 size={18} aria-hidden="true" />}
+                    <span className="sr-only">{size === 'small' ? w('sizeSmall') : w('sizeLarge')}</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   className="sa-nb-icon-btn sa-nb-icon-btn--danger"

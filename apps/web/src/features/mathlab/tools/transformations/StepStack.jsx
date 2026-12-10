@@ -193,7 +193,7 @@ function StepEditor({ step, onUpdate, vertexCount, t }) {
           onChange={(vy) => update({ vy })} testId="vy"
         />
         <p className="sa-ml-tr__editorhint" dir="ltr">
-          <VectorColumn vector={{ x: step.vx, y: step.vy }} name="\\vec{v}" />
+          <VectorColumn vector={{ x: step.vx, y: step.vy }} name={'\\vec{v}'} />
         </p>
       </div>
     );

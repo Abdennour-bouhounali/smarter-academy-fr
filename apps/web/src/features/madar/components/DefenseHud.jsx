@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Gem, Pause, Volume2, VolumeX } from 'lucide-react';
+import { Recycle } from 'lucide-react';
 import { PLANET_HEALTH } from '../defense/constants';
 import { waveInfo } from '../defense/render';
 import { formatScore } from '../madarModel';
 import HeartsRow from './HeartsRow';
+import { RunKeys } from './Hud';
+import Stage from './Stage';
 
 /**
- * L'affichage de « Défense de la planète » : le score, la vague et le temps avant la
- * suivante, les cristaux (la monnaie des tourelles), la santé de la planète,
- * les cœurs ; une bannière à chaque vague (avec « Boss ! » quand un boss vient).
- * Il lit `statsRef` à son propre rythme et ne re-rend que si une valeur change.
+ * L'affichage de « Défense de la planète », sur les côtés (le plateau garde tout le centre) : à gauche le score et les
+ * points de recyclage (ce qui paie les machines) ; à droite les vies, la planète (propre sur 20) et la vague avec le
+ * temps avant la suivante ; au centre, une bannière à chaque vague (« Une épave ! » quand il en vient une).
+ * Il lit `statsRef` à son propre rythme et ne se re-rend que si une valeur change.
  */
 export default function DefenseHud({ statsRef, hearts, maxHearts, muted, onToggleMute, onPause }) {
   const { t } = useTranslation('madar');
@@ -40,56 +42,60 @@ export default function DefenseHud({ statsRef, hearts, maxHearts, muted, onToggl
 
   useEffect(() => {
     if (!banner) return undefined;
-    const id = setTimeout(() => setBanner(null), 2200);
+    const id = setTimeout(() => setBanner(null), 2400);
     return () => clearTimeout(id);
   }, [banner]);
 
-  const iconBtn = 'grid h-11 w-11 place-items-center rounded-2xl bg-white/10 text-white ring-1 ring-white/15 backdrop-blur transition hover:bg-white/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60';
-  const ratio = s.health / PLANET_HEALTH;
+  const ratio = Math.max(0, s.health / PLANET_HEALTH);
+  const tone = ratio > 0.5 ? '#2fbf71' : ratio > 0.25 ? '#f2b84b' : '#e86fa3';
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 px-3 pt-[max(10px,env(safe-area-inset-top))] sm:px-6" data-madar-hud="defense">
-      <div className="flex items-start justify-between gap-2">
-        <div className="pointer-events-auto flex items-center gap-2">
-          <button type="button" onClick={onPause} className={iconBtn} aria-label={t('hud.pause')} data-action="pause"><Pause size={20} aria-hidden="true" /></button>
-          <button type="button" onClick={onToggleMute} className={iconBtn} aria-label={muted ? t('sound.unmute') : t('sound.mute')} aria-pressed={muted}>
-            {muted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
-          </button>
-        </div>
-        <div className="flex flex-col items-center">
-          <p className="font-space text-3xl font-black tabular-nums text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:text-4xl" dir="ltr" data-score={s.score}>{formatScore(s.score)}</p>
-          <p className="whitespace-nowrap font-inter text-xs font-semibold text-white/75 sm:text-sm" data-wave={s.wave}>
-            {s.wave > 0 ? t('defense.hud.wave', { n: s.wave }) : t('defense.hud.ready')}
-            <span className="text-white/50"> · {t('defense.hud.next', { s: s.nextIn })}</span>
-          </p>
-        </div>
-        <div className="rounded-2xl bg-white/10 px-2.5 py-2 ring-1 ring-white/15 backdrop-blur"><HeartsRow hearts={hearts} max={maxHearts} size={16} /></div>
+    <Stage pass className="z-20" data-madar-hud="defense">
+      <RunKeys muted={muted} onToggleMute={onToggleMute} onPause={onPause} className="absolute left-5 top-3.5" />
+
+      <div className="mg-plate absolute left-5 top-[74px] w-[176px]">
+        <small>{t('hud.score')}</small>
+        <b data-score={s.score}>{formatScore(s.score)}</b>
+      </div>
+      <div className="mg-plate absolute left-5 top-[150px] w-[176px]" data-crystals={s.crystals}>
+        <small>{t('defense.hud.crystals')}</small>
+        <b className="!flex items-center gap-1.5 !text-[26px] text-[#14703f]"><Recycle size={22} strokeWidth={2.8} aria-hidden="true" />{s.crystals}</b>
       </div>
 
-      <div className="mx-auto mt-2 flex max-w-md items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-400/15 px-3 py-1 font-space text-base font-black text-cyan-100 ring-1 ring-cyan-300/30" data-crystals={s.crystals}>
-          <Gem size={15} aria-hidden="true" /> <span dir="ltr">{s.crystals}</span>
-          <span className="sr-only">{t('defense.hud.crystals')}</span>
-        </span>
-        <div className="flex-1" role="meter" aria-valuemin={0} aria-valuemax={PLANET_HEALTH} aria-valuenow={s.health} aria-label={t('defense.hud.health')}>
-          <div className="h-2.5 overflow-hidden rounded-full bg-white/10 ring-1 ring-white/10">
-            <div className={`h-full rounded-full transition-all ${ratio > 0.5 ? 'bg-emerald-400' : ratio > 0.25 ? 'bg-amber-400' : 'bg-rose-500'}`} style={{ width: `${ratio * 100}%` }} />
-          </div>
+      <div className="mg-chip absolute right-5 top-3.5"><HeartsRow hearts={hearts} max={maxHearts} size={20} /></div>
+
+      <div className="mg-plate absolute right-5 top-[74px] w-[210px]">
+        <small>{t('defense.hud.health')}</small>
+        <div className="mt-1 flex items-center gap-2" role="meter" aria-valuemin={0} aria-valuemax={PLANET_HEALTH} aria-valuenow={s.health} aria-label={t('defense.hud.health')}>
+          <span className="block h-4 flex-1 overflow-hidden rounded-full border-2 border-solid border-[#3b6cf6] bg-white">
+            <span className="block h-full rounded-full transition-all duration-300" style={{ width: `${ratio * 100}%`, background: tone }} />
+          </span>
+          <span className="mg-num text-[14px] font-black">{s.health}{' / '}{PLANET_HEALTH}</span>
         </div>
-        <span className="font-space text-xs font-bold text-white/70" dir="ltr">{s.health}/{PLANET_HEALTH}</span>
+        <p className="mt-2 text-[19px] font-black leading-tight" data-wave={s.wave}>{s.wave > 0 ? t('defense.hud.wave', { n: s.wave }) : t('defense.hud.ready')}</p>
+        <p className="text-[12.5px] font-bold text-[#5c6689]">{t('defense.hud.next', { s: s.nextIn })}</p>
       </div>
 
       <AnimatePresence>
         {banner && (
-          <motion.div key={banner.wave} initial={reduce ? false : { opacity: 0, y: -12, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }}
-            className="mx-auto mt-4 w-fit rounded-2xl bg-black/45 px-5 py-2 text-center ring-1 ring-white/15 backdrop-blur" role="status">
-            <p className="font-space text-xl font-black text-white">{t('defense.hud.wave', { n: banner.wave })}</p>
-            <p className="font-inter text-xs text-white/75">
-              {t('defense.hud.enemies', { n: banner.enemies })}{banner.boss && <span className="ms-1 font-bold text-rose-300">· {t('defense.hud.boss')}</span>}
+          <motion.div
+            key={banner.wave}
+            initial={reduce ? false : { opacity: 0, y: -24, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 20 }}
+            className="mg-banner absolute left-1/2 top-4"
+            style={{ marginLeft: -150, width: 300, pointerEvents: 'none' }}
+            role="status"
+          >
+            <p className="text-[22px] leading-tight">{t('defense.hud.wave', { n: banner.wave })}</p>
+            <p className="mt-0.5 text-[14px] font-bold text-[#5c6689]">
+              {t('defense.hud.enemies', { n: banner.enemies })}
+              {banner.boss && <span className="ms-1 font-black text-[#b02e6c]">· {t('defense.hud.boss')}</span>}
             </p>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </Stage>
   );
 }

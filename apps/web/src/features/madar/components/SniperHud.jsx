@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Pause, Shield, TrendingDown, TrendingUp, Volume2, VolumeX } from 'lucide-react';
+import { Flame, Shield, TrendingDown, TrendingUp } from 'lucide-react';
 import { LIVES } from '../sniper/constants';
 import { formatScore } from '../madarModel';
+import { RunKeys } from './Hud';
 import MathTokens from './MathTokens';
+import Stage from './Stage';
 
 /** La manche d'échauffement : on gagne d'abord, une faute ne coûte rien. */
 export function WarmupChip() {
   const { t } = useTranslation('madar');
   return (
-    <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-2.5 py-0.5 font-inter text-xs font-bold text-emerald-100 ring-1 ring-emerald-300/30" data-warmup>
-      🔥 {t('sniper.hud.warmup')}
+    <p className="mg-tag mg-tag--leaf !whitespace-normal !px-3 !py-1 !text-[12.5px] !leading-snug" data-warmup>
+      <Flame size={14} strokeWidth={2.8} className="shrink-0" aria-hidden="true" /> {t('sniper.hud.warmup')}
     </p>
   );
 }
@@ -19,12 +21,33 @@ export function WarmupChip() {
 /** A / B / C — le sous-niveau. */
 export const SUB_LETTERS = ['A', 'B', 'C'];
 
+/** Le palier qui change : une bannière, toujours sur un ton qui encourage. */
+export function LevelBanner({ change, className = '', style }) {
+  const { t } = useTranslation('madar');
+  const reduce = useReducedMotion();
+  const up = change.kind === 'up';
+  return (
+    <motion.p
+      initial={reduce ? false : { opacity: 0, y: -14, scale: 0.9 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 20 }}
+      className={`mg-banner !flex items-center justify-center gap-2 !px-5 !py-2 text-[16px] ${className}`}
+      style={{ borderColor: up ? '#2fbf71' : '#3b6cf6', boxShadow: `0 6px 0 ${up ? '#2fbf71' : '#3b6cf6'}`, pointerEvents: 'none', ...style }}
+      role="status"
+      data-level-change={change.kind}
+    >
+      {up ? <TrendingUp size={19} strokeWidth={3} className="shrink-0 text-[#14703f]" aria-hidden="true" /> : <TrendingDown size={19} strokeWidth={3} className="shrink-0 text-[#2a50c8]" aria-hidden="true" />}
+      {t(up ? 'sniper.hud.levelUp' : 'sniper.hud.levelDown', { n: change.level, sub: SUB_LETTERS[change.sub - 1] })}
+    </motion.p>
+  );
+}
+
 /**
- * L'affichage de « Chasseur de valeurs » : la CIBLE au centre, sur une carte blanche
- * (les maths se lisent noir sur blanc) avec sa consigne selon le niveau
- * (« Touche ce qui vaut », « … dont la solution est », « … pour x = … »), le score, les boucliers, le
- * multiplicateur, le niveau (1…50 · A/B/C) et son nom. Quand le niveau change,
- * une bannière le dit — toujours sur un ton qui encourage.
+ * L'affichage de « Chasseur de valeurs » : la CIBLE en haut au centre, sur une grande carte (les maths se lisent
+ * bleu nuit sur blanc) avec sa consigne selon le niveau (« Attrape ce qui vaut », « … dont la solution est »,
+ * « … pour x = … ») ; à gauche le score, la série et le palier (1…50 · A/B/C) avec son nom ; à droite les trois
+ * boucliers de l'observatoire. Quand le palier change, une bannière le dit — toujours sur un ton qui encourage.
  * Il lit `statsRef` à son rythme et ne re-rend que si une valeur change.
  */
 export default function SniperHud({ statsRef, muted, onToggleMute, onPause }) {
@@ -57,30 +80,48 @@ export default function SniperHud({ statsRef, muted, onToggleMute, onPause }) {
     return () => clearTimeout(id);
   }, [banner]);
 
-  const iconBtn = 'grid h-11 w-11 place-items-center rounded-2xl bg-white/10 text-white ring-1 ring-white/15 backdrop-blur transition hover:bg-white/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60';
   const prompt = s.mode === 'solution' ? t('sniper.hud.targetSolution') : s.mode === 'at' ? t('sniper.hud.targetAt', { x: s.at < 0 ? `−${-s.at}` : s.at }) : t('sniper.hud.target');
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 px-3 pt-[max(10px,env(safe-area-inset-top))] sm:px-6" data-madar-hud="sniper">
-      <div className="flex items-start justify-between gap-2">
-        <div className="pointer-events-auto flex items-center gap-2">
-          <button type="button" onClick={onPause} className={iconBtn} aria-label={t('hud.pause')} data-action="pause"><Pause size={20} aria-hidden="true" /></button>
-          <button type="button" onClick={onToggleMute} className={iconBtn} aria-label={muted ? t('sound.unmute') : t('sound.mute')} aria-pressed={muted}>
-            {muted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
-          </button>
-        </div>
-        <div className="flex flex-col items-center">
-          <p className="font-space text-3xl font-black tabular-nums text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:text-4xl" dir="ltr" data-score={s.score}>{formatScore(s.score)}</p>
-          {s.mult > 1 && <p className="font-space text-sm font-black text-amber-300" dir="ltr" data-mult={s.mult}>×{s.mult}</p>}
-        </div>
-        <div className="flex items-center gap-1 rounded-2xl bg-white/10 px-2.5 py-2 ring-1 ring-white/15 backdrop-blur" role="meter" aria-valuemin={0} aria-valuemax={LIVES} aria-valuenow={s.lives} aria-label={t('sniper.hud.shields')} data-lives={s.lives}>
-          {Array.from({ length: LIVES }, (_, i) => (
-            <Shield key={i} size={18} aria-hidden="true" className={i < s.lives ? 'fill-cyan-300 text-cyan-200' : 'text-white/25'} />
-          ))}
-        </div>
+    <Stage pass className="z-20" data-madar-hud="sniper">
+      <RunKeys muted={muted} onToggleMute={onToggleMute} onPause={onPause} className="absolute left-5 top-3.5" />
+
+      <div className="mg-plate absolute left-5 top-[74px] w-[186px]">
+        <small>{t('hud.score')}</small>
+        <b className="mg-num" dir="ltr" data-score={s.score}>{formatScore(s.score)}</b>
+        <AnimatePresence>
+          {s.mult > 1 && (
+            <motion.span
+              key={s.mult}
+              initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ opacity: 0, scale: 0.6 }}
+              transition={{ type: 'spring', stiffness: 500, damping: 16 }}
+              className="mg-tag mg-tag--plum mt-1.5 !text-[15px]"
+              dir="ltr"
+              data-mult={s.mult}
+            >
+              {t('hud.series', { n: s.mult })}
+            </motion.span>
+          )}
+        </AnimatePresence>
       </div>
 
-      <div className="mx-auto mt-2 flex max-w-lg flex-col items-center" aria-live="polite">
+      {s.levelId && (
+        <div className="mg-plate absolute left-5 top-[176px] w-[186px]" data-sniper-level={`${s.level}-${s.sub}`}>
+          <small>{t('sniper.hud.level', { n: s.level, sub: SUB_LETTERS[s.sub - 1] })}</small>
+          <p className="mt-0.5 text-[13.5px] font-extrabold leading-snug text-[#16203d]">{t(`sniper.levels.${s.levelId}`)}</p>
+        </div>
+      )}
+
+      <div className="mg-chip absolute right-5 top-3.5 !gap-1.5" role="meter" aria-valuemin={0} aria-valuemax={LIVES} aria-valuenow={s.lives} aria-label={t('sniper.hud.shields')} data-lives={s.lives}>
+        {Array.from({ length: LIVES }, (_, i) => (
+          <Shield key={i} size={22} strokeWidth={2.6} aria-hidden="true" className={i < s.lives ? 'fill-[#19a3a8] text-[#3b6cf6]' : 'fill-white text-[#c3cdf0]'} />
+        ))}
+      </div>
+      {s.warming && <div className="absolute right-5 top-[74px] w-[186px] text-right"><WarmupChip /></div>}
+
+      <div className="absolute left-1/2 top-3.5 flex w-[620px] -translate-x-1/2 flex-col items-center" style={{ pointerEvents: 'none' }} aria-live="polite">
         <AnimatePresence mode="popLayout">
           {s.target && (
             <motion.div
@@ -89,38 +130,18 @@ export default function SniperHud({ statsRef, muted, onToggleMute, onPause }) {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, scale: 0.9 }}
               transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-              className="flex items-center gap-3 rounded-2xl bg-white px-4 py-2 text-slate-950 shadow-[0_10px_40px_-10px_rgba(253,230,138,0.6)] ring-4 ring-amber-300/70"
+              className="mg-card mg-card--sun flex min-h-[78px] items-center gap-4 !bg-white px-6 py-2"
               data-sniper-target
             >
-              <span className="max-w-[9rem] font-inter text-xs font-bold leading-tight text-slate-500 sm:max-w-none sm:text-sm">{prompt}</span>
-              <MathTokens tokens={s.target.tokens} className="font-space text-2xl font-black sm:text-4xl" />
+              <span className="max-w-[230px] text-[15px] font-extrabold leading-tight text-[#5c6689]">{prompt}</span>
+              <MathTokens tokens={s.target.tokens} className="mg-num text-[40px] font-black text-[#16203d]" />
             </motion.div>
           )}
         </AnimatePresence>
-        {s.levelId && (
-          <p className="mt-1.5 font-inter text-xs font-semibold text-white/75" data-sniper-level={`${s.level}-${s.sub}`}>
-            <span className="rounded-md bg-white/10 px-1.5 py-0.5 font-space text-[11px] font-black text-amber-200">{t('sniper.hud.level', { n: s.level, sub: SUB_LETTERS[s.sub - 1] })}</span>
-            <span className="ms-1.5">{t(`sniper.levels.${s.levelId}`)}</span>
-          </p>
-        )}
-        {s.warming && <WarmupChip />}
         <AnimatePresence>
-          {banner && (
-            <motion.p
-              key={`${banner.id}-${banner.kind}`}
-              initial={reduce ? false : { opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-inter text-sm font-bold ring-1 backdrop-blur ${banner.kind === 'up' ? 'bg-emerald-400/20 text-emerald-100 ring-emerald-300/40' : 'bg-sky-400/15 text-sky-100 ring-sky-300/30'}`}
-              role="status"
-              data-level-change={banner.kind}
-            >
-              {banner.kind === 'up' ? <TrendingUp size={15} aria-hidden="true" /> : <TrendingDown size={15} aria-hidden="true" />}
-              {t(banner.kind === 'up' ? 'sniper.hud.levelUp' : 'sniper.hud.levelDown', { n: banner.level, sub: SUB_LETTERS[banner.sub - 1] })}
-            </motion.p>
-          )}
+          {banner && <LevelBanner key={`${banner.id}-${banner.kind}`} change={banner} className="mt-4" />}
         </AnimatePresence>
       </div>
-    </div>
+    </Stage>
   );
 }

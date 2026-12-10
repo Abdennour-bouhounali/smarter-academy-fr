@@ -5476,6 +5476,12 @@
       "title": "Tu n’as encore créé aucun travail",
       "body": "Commence par explorer un des outils et crée ton premier travail — il est enregistré automatiquement."
     },
+    "pager": {
+      "label": "Les pages de tes travaux",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {{page}} sur {{count}}"
+    },
     "noResults": {
       "title": "Aucun travail ne correspond à ta recherche.",
       "body": "Essaie un autre mot, ou efface la recherche et les filtres pour revoir tous tes travaux.",
@@ -5572,6 +5578,73 @@
     "panel": {
       "hide": "Masquer",
       "show": "Afficher"
+    }
+  },
+  "defis": {
+    "label": "Les défis de Zéro",
+    "show": "Montrer les défis de Zéro",
+    "hide": "Ranger les défis de Zéro",
+    "count_one": "{{count}} rouage d’or sur {{total}}",
+    "count_other": "{{count}} rouages d’or sur {{total}}",
+    "tag": "Défi {{number}}",
+    "tagDone": "Défi {{number}} réussi",
+    "gearOpen": "Défi {{number}} : à relever",
+    "gearDone": "Défi {{number}} : rouage d’or gagné",
+    "won": "Défi réussi !",
+    "wonGear": "Un rouage d’or de plus pour ton atelier.",
+    "wonAll": "Tu as tous les rouages d’or de cet outil !",
+    "allDone": "Tous les rouages d’or de cet outil sont à toi. À toi d’inventer la suite !",
+    "tools": {
+      "whiteboard": {
+        "deux-formes": "Dessine un rectangle et un cercle sur le tableau.",
+        "une-fleche": "Relie deux formes par une flèche.",
+        "un-mot": "Écris un mot sur le tableau."
+      },
+      "functionGrapher": {
+        "par-l-origine": "Trace une droite qui passe par l’origine du repère.",
+        "deux-paralleles": "Trace deux droites parallèles, sans qu’elles se confondent.",
+        "croisement-2-3": "Trace deux droites qui se coupent au point (2 ; 3)."
+      },
+      "geometry3d": {
+        "cube-27": "Fabrique un cube dont le volume vaut 27.",
+        "pave-30": "Fabrique un pavé droit dont le volume vaut 30.",
+        "boule-5": "Fabrique une boule dont le diamètre vaut 5."
+      },
+      "probabilityStats": {
+        "mille-lancers": "Lance la pièce au moins 1 000 fois et regarde la fréquence se calmer.",
+        "deux-des": "Lance deux dés au moins 500 fois et repère la somme qui sort le plus.",
+        "moyenne-12": "Dans « Statistique descriptive », écris cinq notes, pas toutes égales, dont la moyenne vaut 12."
+      },
+      "algebra": {
+        "isoler-x": "Résous l’équation pas à pas, jusqu’à la ligne « x = … ».",
+        "solution-5": "Écris une équation dont la solution est 5, puis résous-la en deux opérations au moins.",
+        "droite-qui-descend": "Dans « Fonctions », règle une droite qui descend et qui coupe l’axe des ordonnées en 3."
+      },
+      "trigonometry": {
+        "cotes-egaux": "Règle le triangle rectangle pour que les deux côtés de l’angle droit aient la même longueur.",
+        "trois-quatre-cinq": "Fabrique le triangle rectangle dont les côtés mesurent 3, 4 et 5.",
+        "trois-reussites": "Réussis trois questions de « Entraîne-toi »."
+      },
+      "transformations": {
+        "symetrie-axiale": "Fais subir une symétrie axiale à la figure.",
+        "aller-retour": "Enchaîne deux transformations qui ramènent la figure exactement à sa place.",
+        "une-reussite": "Réussis une question de « Entraîne-toi »."
+      },
+      "numberLab": {
+        "premier-100": "Dans « Explorer », tape un nombre premier plus grand que 100.",
+        "pgcd-15": "Dans « PGCD et PPCM », trouve deux nombres différents dont le PGCD vaut 15.",
+        "cinq-quarts": "Sur « La droite graduée », place un point sur cinq quarts."
+      },
+      "logic": {
+        "un-contre-exemple": "Trouve un contre-exemple à l’affirmation affichée.",
+        "une-autre-affirmation": "Choisis une autre affirmation et trouve son contre-exemple.",
+        "trois-reussites": "Réussis trois questions de l’entraînement."
+      },
+      "measurement": {
+        "trois-mesures": "Note trois mesures différentes dans une même enquête.",
+        "une-regle": "Trouve la règle d’une enquête et mets-la à l’épreuve.",
+        "deux-enquetes": "Mène deux enquêtes jusqu’à leur règle."
+      }
     }
   }
 }

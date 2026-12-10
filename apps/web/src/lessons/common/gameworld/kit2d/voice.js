@@ -310,7 +310,7 @@ export function createVoice({
           if (t !== this.token) return;
           const src = a.createBufferSource();
           src.buffer = buf;
-          src.connect(a.destination);
+          src.connect(A.voiceOut ? A.voiceOut(a) : a.destination);
           src.onended = () => {
             if (t !== this.token) return;
             this.src = null;

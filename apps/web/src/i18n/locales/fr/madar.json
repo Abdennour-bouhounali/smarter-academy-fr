@@ -1,7 +1,7 @@
 {
   "title": "Orbite",
   "pageTitle": "Espace jeux",
-  "tagline": "Tourne autour des planètes, attrape les étoiles et évite les rochers.",
+  "tagline": "Zéro fait la tournée des planètes : attrape les étoiles et évite les cailloux.",
   "back": "Retour à mon espace",
   "loading": "On prépare la fusée…",
   "retry": "Réessayer",
@@ -26,7 +26,6 @@
     "noHeartsTitle": "Tu n’as plus de vies",
     "noHeartsBody": "Chaque bonne réponse à la station de ravitaillement te rend une vie.",
     "controls": "Touche l’écran ou appuie sur Espace pour changer d’orbite.",
-    "controlsShort": "Une touche = changer d’orbite",
     "independent": "Rejoins une classe pour te mesurer à tes camarades chaque semaine."
   },
   "board": {
@@ -38,11 +37,12 @@
     "notRanked": "Termine une partie pour entrer au classement",
     "participants_one": "{{count}} joueur",
     "participants_other": "{{count}} joueurs",
-    "teacher": "Professeur"
+    "teacher": "Professeur",
+    "rankScore": "n° {{rank}} · {{score}}"
   },
   "ships": {
     "title": "Le hangar",
-    "subtitle": "Des vaisseaux à débloquer en allant loin et en répondant juste",
+    "subtitle": "Des fusées à débloquer en allant loin et en répondant juste",
     "names": {
       "sahm": "Flèche",
       "saqr": "Faucon",
@@ -56,26 +56,32 @@
     "locked": "Verrouillé",
     "ruleBest": "Record de {{n}}",
     "ruleRefuel": "{{n}} bonnes réponses",
-    "unlockedTitle": "Nouveau vaisseau !",
-    "unlockedBody": "Tu as débloqué le vaisseau « {{name}} ». Choisis-le dans le hangar.",
-    "fly": "Le piloter"
+    "unlockedTitle": "Nouvelle fusée !",
+    "unlockedBody": "Tu as débloqué la fusée « {{name}} ». Choisis-la dans le hangar.",
+    "fly": "La piloter"
   },
   "hud": {
     "score": "Score",
     "pause": "Pause",
-    "shield": "Bouclier actif",
-    "sector": "Secteur {{n}}"
+    "shield": "Bulle de protection",
+    "tour": "Tournée",
+    "lap": "Tour {{n}} sur 5",
+    "delivered": "Planète livrée : {{name}} !",
+    "heading": "Prochaine tournée : {{name}}",
+    "sameAgain": "Encore une tournée dans l’espace lointain !",
+    "series": "Série × {{n}}"
   },
   "pause": {
     "title": "Pause",
     "resume": "Reprendre",
-    "quit": "Terminer la partie"
+    "quit": "Terminer la partie",
+    "body": "Zéro t’attend. Reprends quand tu veux."
   },
   "coach": {
-    "tap": "Touche l’écran pour changer d’orbite",
-    "keys": "Sur ordinateur : Espace ou ↑ ↓",
-    "goal": "Évite les rochers et attrape les étoiles ⭐",
-    "comet": "Attention : la comète rouge saute sur l’autre orbite"
+    "tap": "Clique, ou appuie sur Espace, pour changer d’orbite",
+    "keys": "Espace, ↑ ou ↓",
+    "goal": "Attrape les étoiles, évite les cailloux. La comète rose saute d’une orbite à l’autre : son trait rose te prévient.",
+    "comet": "Attention : la comète rose saute sur l’autre orbite"
   },
   "countdown": {
     "go": "C’est parti !"
@@ -92,10 +98,10 @@
     "deep": "Espace lointain"
   },
   "crash": {
-    "title": "Collision !",
+    "title": "Aïe, un caillou !",
     "subtitle": "Score atteint : {{score}}",
-    "revive": "Continuer la partie",
-    "reviveByRefuel": "Résoudre un exercice pour continuer",
+    "revive": "Repartir",
+    "reviveByRefuel": "Résoudre un exercice pour repartir",
     "end": "Terminer la partie",
     "revivesLeft_one": "Tu peux encore continuer {{count}} fois",
     "revivesLeft_other": "Tu peux encore continuer {{count}} fois",
@@ -108,30 +114,30 @@
     "stars": "Étoiles",
     "near": "Frôlements",
     "combo": "Plus longue série",
-    "sector": "Planète la plus lointaine",
+    "sector": "Planète atteinte",
     "best": "Ton record : {{n}}",
     "toBeat": "Il te manque {{n}} pour battre ton record",
     "rankUp": "Tu montes à la place {{n}} de ta classe",
     "rank": "Ta place cette semaine : {{n}}",
     "again": "Rejouer",
     "refuel": "Station de ravitaillement",
-    "home": "La base",
+    "home": "La piste de départ",
     "saving": "On enregistre ta partie…",
     "saveFailed": "Impossible d’enregistrer la partie.",
     "flagged": "Ton score a été ramené au maximum possible pour la durée de la partie."
   },
   "refuel": {
     "title": "Station de ravitaillement",
-    "subtitle": "Chaque bonne réponse = une vie ❤️",
+    "subtitle": "Chaque bonne réponse = une vie",
     "forRevive": "Réponds juste pour continuer ta partie",
     "skill": "Savoir-faire",
     "check": "Vérifier",
     "checking": "On vérifie…",
     "next": "Un autre exercice",
-    "backToBase": "Retour à la base",
+    "backToBase": "Quitter la station",
     "continueFlight": "Reprendre la partie",
     "play": "Décoller",
-    "correct": "Juste ! +{{n}} ❤️",
+    "correct": "Juste ! Une vie de plus.",
     "correctNoHeart": "Juste !",
     "partial": "Presque !",
     "wrong": "Pas cette fois",
@@ -166,7 +172,7 @@
     "hearts_full": "Tes vies sont au complet. À toi de jouer !",
     "nothing_to_refuel": "Pas d’exercice disponible pour l’instant. Travaille une leçon, puis reviens.",
     "already_answered": "Tu as déjà répondu à cet exercice.",
-    "ship_locked": "Ce vaisseau est encore verrouillé.",
+    "ship_locked": "Cette fusée est encore verrouillée.",
     "not_found": "Partie introuvable.",
     "game_disabled": "Ton professeur a fermé ce jeu pour la classe.",
     "level_locked": "Termine d’abord le palier précédent.",
@@ -309,7 +315,7 @@
       "enabled": "Jeux ouverts",
       "explorer": "L’explorateur",
       "sniper": "Chasseur de valeurs",
-      "odd": "L’intrus",
+      "odd": "Le pont des nombres",
       "mental": "Calcul mental"
     },
     "space": {
@@ -337,8 +343,8 @@
     }
   },
   "adjust": {
-    "gave_one": "Ton professeur t’a donné {{count}} vie ❤️",
-    "gave_other": "Ton professeur t’a donné {{count}} vies ❤️",
+    "gave_one": "Ton professeur t’a donné {{count}} vie",
+    "gave_other": "Ton professeur t’a donné {{count}} vies",
     "took_one": "Ton professeur t’a retiré {{count}} vie",
     "took_other": "Ton professeur t’a retiré {{count}} vies",
     "warned": "Un message de ton professeur",
@@ -353,104 +359,134 @@
     "label": "Choisis ton jeu",
     "orbit": {
       "name": "Saut d’orbite",
-      "tagline": "Tourne autour des planètes, attrape les étoiles et évite les rochers.",
-      "skill": "Réflexes et concentration"
+      "tagline": "Zéro fait la tournée des planètes : change d’orbite pour attraper les étoiles et éviter les cailloux.",
+      "skill": "Réflexes et concentration",
+      "story": "Je livre des colis de planète en planète ! Cinq tours, et la planète est livrée. Les habitants me lancent des étoiles pour dire merci : attrape-les, et évite les cailloux.",
+      "play": "Décoller",
+      "keys": "Espace, ↑ ou ↓ (ou un clic) : changer d’orbite",
+      "over": "Tournée terminée"
     },
     "defense": {
       "name": "Défense de la planète",
-      "tagline": "Place tes tourelles, améliore-les et résiste aux vagues d’envahisseurs.",
-      "skill": "Organisation et stratégie"
+      "tagline": "Des déchets de l’espace dérivent vers la planète. Installe des machines de tri, améliore-les et tiens vague après vague.",
+      "skill": "Organisation et stratégie",
+      "story": "Des déchets de l’espace dérivent vers notre planète ! Installe mes machines de tri sur les plots, améliore-les avec les points de recyclage, et ne laisse rien tomber sur la planète.",
+      "play": "Protéger la planète",
+      "keys": "Clique un plot · 1 à 5 : installer · U : améliorer · S : démonter",
+      "over": "Nettoyage terminé"
     },
     "closed": "Ton professeur a fermé ce jeu",
     "explorer": {
       "name": "L’explorateur",
-      "tagline": "Cours et saute de planète en planète, ramasse les cristaux et évite les créatures jusqu’à ta fusée.",
-      "skill": "Adresse, timing et choix du chemin"
+      "tagline": "Sortie de sciences sur la Lune, sur Mars et dans la nébuleuse : ramasse les cristaux, évite les bestioles et rejoins la fusée avant la fin du chrono.",
+      "skill": "Adresse, timing et choix du chemin",
+      "story": "Sortie de sciences ! On ramasse des cristaux pour le labo du collège. Saute sur les bestioles vertes, évite celles qui piquent, passe par la balise et rejoins la fusée.",
+      "play": "Partir en sortie",
+      "keys": "→ avancer · ← reculer · Espace : sauter (appui long = plus haut)",
+      "over": "Sortie terminée"
     },
     "sniper": {
       "name": "Chasseur de valeurs",
-      "tagline": "Des astéroïdes tombent, chacun avec un calcul. Touche ceux qui valent la cible et méfie-toi des pièges — cinquante paliers qui s’adaptent à toi.",
-      "skill": "Observation et calcul, de l’addition à la trigonométrie"
+      "tagline": "Pluie de météorites sur l’observatoire : chacune porte un calcul. Attrape celles qui valent la cible, laisse filer les pièges — cinquante paliers qui s’adaptent à toi.",
+      "skill": "Observation et calcul, de l’addition à la trigonométrie",
+      "story": "Pluie de météorites sur l’observatoire du club de sciences ! Chacune porte un calcul. Mon rayon n’attrape que celles qui valent la cible : clique-les, et laisse filer les autres.",
+      "play": "Ouvrir l’observatoire",
+      "keys": "Clique les météorites qui valent la cible",
+      "over": "Observation terminée"
     },
     "closedForYou": "Ton professeur a fermé ce jeu pour toi",
     "odd": {
-      "name": "L’intrus",
-      "tagline": "Des cartes toutes égales, sauf une. Trouve ce qu’elles ont en commun, puis touche l’intrus avant la fin du temps — cinquante paliers qui s’adaptent à toi.",
-      "skill": "Observation : voir ce qui est commun"
+      "name": "Le pont des nombres",
+      "tagline": "Un vide à franchir, des planches qui portent un nombre : pose celles qui le comblent pile, et Zéro traverse d’île en île — cinquante paliers qui s’adaptent à toi.",
+      "skill": "Composer un nombre : sommes, différences, fractions",
+      "story": "Je dois traverser ! Le vide mesure un nombre, chaque planche aussi. Pose celles qui le comblent pile — elles sont dessinées à l’échelle, alors regarde bien ce qui reste.",
+      "play": "Construire le pont",
+      "keys": "Clique une planche, ou touches 1 à 6",
+      "over": "Traversée terminée"
     },
     "mental": {
       "name": "Calcul mental",
-      "tagline": "Additions, soustractions, multiplications et divisions… de 2 + 1 à 2 569 + 176. Réponds vite pour faire voler ta fusée de planète en planète !",
-      "skill": "Calcul mental rapide et exact"
+      "tagline": "Course de fusées : le calcul s’affiche en haut, trois réponses foncent sur toi. Monte ou descends pour passer la bonne porte, de 2 + 1 à 2 569 + 176 !",
+      "skill": "Calcul mental rapide et exact",
+      "story": "Course de fusées ! Je file à toute vitesse : le calcul est en haut, trois portes arrivent. Monte ou descends ma fusée pour passer la bonne — et fonce pour le turbo.",
+      "play": "Prendre le départ",
+      "keys": "↑ ↓ : changer de couloir · → ou Espace : foncer",
+      "over": "Course terminée"
     }
   },
   "defense": {
     "hud": {
       "wave": "Vague {{n}}",
-      "ready": "Prépare-toi",
+      "ready": "Prépare tes machines",
       "next": "Suivante dans {{s}} s",
-      "crystals": "Cristaux",
-      "health": "Santé de la planète",
-      "enemies": "Envahisseurs : {{n}}",
-      "boss": "Boss !"
+      "crystals": "Points de recyclage",
+      "health": "Planète propre",
+      "enemies": "Déchets : {{n}}",
+      "boss": "une épave !"
     },
     "menu": {
-      "build": "Construire une tourelle",
+      "build": "Installer une machine",
       "level": "Rang {{n}}",
       "upgrade": "Améliorer",
       "max": "Rang maximal",
-      "sell": "Vendre",
+      "sell": "Démonter",
       "close": "Fermer",
-      "slowmo": "Le temps ralentit tant que le menu est ouvert"
+      "slowmo": "Le temps ralentit tant que tu choisis"
     },
     "turrets": {
-      "title": "Les tourelles",
-      "subtitle": "Des tourelles à débloquer en tenant plus de vagues et en répondant juste",
+      "title": "Les machines de tri",
+      "subtitle": "À débloquer en tenant plus de vagues et en répondant juste",
       "ruleWave": "Vague {{n}}",
       "laser": {
         "name": "Laser",
-        "desc": "Un rayon continu sur l’envahisseur le plus proche de la planète."
+        "desc": "Un rayon continu qui découpe le déchet le plus proche de la planète.",
+        "short": "Découpe le déchet le plus proche de la planète"
       },
       "frost": {
         "name": "Givre",
-        "desc": "Ralentit tous les envahisseurs à sa portée et les abîme un peu."
+        "desc": "Givre tous les déchets à sa portée : ils ralentissent, et s’abîment un peu.",
+        "short": "Ralentit tous les déchets à sa portée"
       },
       "pulse": {
         "name": "Onde",
-        "desc": "Une onde qui frappe d’un coup tout ce qui est à portée."
+        "desc": "Une onde qui broie d’un coup tout ce qui est à sa portée.",
+        "short": "Broie d’un coup tout ce qui est près d’elle"
       },
       "rail": {
         "name": "Canon",
-        "desc": "Un tir lointain et puissant sur l’envahisseur le plus résistant à portée."
+        "desc": "Un tir lointain et puissant sur le déchet le plus solide à sa portée.",
+        "short": "Tire loin et fort sur le plus solide"
       },
       "tesla": {
         "name": "Éclair",
-        "desc": "Une décharge qui saute d’un envahisseur à l’autre."
-      }
+        "desc": "Une décharge qui saute d’un déchet à l’autre.",
+        "short": "Un éclair qui saute d’un déchet à l’autre"
+      },
+      "ready": "Prête"
     },
     "coach": {
-      "tap": "Touche un cercle vide pour construire une tourelle",
-      "goal": "Les flèches rouges montrent d’où vient la prochaine vague",
-      "keys": "Sur ordinateur : 1 à 5 pour construire, U pour améliorer, S pour vendre"
+      "tap": "Clique un plot vide : je viens y poser une machine",
+      "goal": "Les chevrons roses montrent d’où viendra la prochaine vague de déchets.",
+      "keys": "1 à 5 : installer · U : améliorer · S : démonter"
     },
     "crash": {
-      "title": "La planète est tombée !",
+      "title": "La planète est sous les déchets !",
       "subtitle": "Tu as tenu jusqu’à la vague {{wave}} · score {{score}}",
-      "revive": "Bouclier d’urgence",
-      "reviveByRefuel": "Résoudre un exercice pour activer le bouclier"
+      "revive": "Grand nettoyage",
+      "reviveByRefuel": "Résoudre un exercice pour lancer le grand nettoyage"
     },
     "results": {
       "wave": "Vague",
-      "kills": "Envahisseurs abattus",
+      "kills": "Déchets recyclés",
       "bestWave": "Vague la plus lointaine : {{n}}",
-      "turretsUnlocked": "Nouvelle tourelle !",
-      "turretsUnlockedBody": "Tu as débloqué la tourelle « {{name}} »."
+      "turretsUnlocked": "Nouvelle machine !",
+      "turretsUnlockedBody": "Tu as débloqué la machine « {{name}} »."
     },
     "board": {
       "wave": "V{{n}}"
     },
     "lobby": {
-      "bestWave": "Vague la plus lointaine",
+      "bestWave": "Meilleure vague",
       "map": "La même carte pour toute la classe cette semaine"
     }
   },
@@ -464,7 +500,7 @@
     "categories": {
       "fun": {
         "title": "Jeux d’adresse",
-        "subtitle": "Chaque partie coûte une vie ❤️ — et les vies se gagnent en répondant juste."
+        "subtitle": "Chaque partie coûte une vie — et les vies se gagnent en répondant juste."
       },
       "math": {
         "title": "Jeux de maths",
@@ -473,7 +509,7 @@
     }
   },
   "explorer": {
-    "levelName": "Palier {{n}}",
+    "levelName": "Sortie {{n}}",
     "stars": "Étoiles",
     "progress": "Progression vers la fusée",
     "worlds": {
@@ -485,53 +521,54 @@
       "forward": "Avancer",
       "back": "Reculer",
       "jump": "Sauter",
-      "hint": "→ pour avancer, Espace pour sauter (appuie longtemps pour sauter plus haut)"
+      "hint": "→ pour avancer, Espace pour sauter (garde appuyé pour sauter plus haut)"
     },
     "coach": {
-      "tap": "Avance vers la droite et saute par-dessus les obstacles",
-      "goal": "Saute sur les créatures vertes pour les éliminer, et évite celles qui ont des piquants",
-      "keys": "Sur ordinateur : → pour avancer, ← pour reculer, Espace pour sauter"
+      "tap": "Avance vers la droite et saute par-dessus les trous",
+      "goal": "Saute sur les bestioles vertes et les drones. Évite ce qui est rose : les pics, les mares et les bestioles à piquants.",
+      "keys": "→ avancer · ← reculer · Espace sauter (plus longtemps = plus haut)"
     },
     "map": {
-      "title": "Carte des paliers",
+      "title": "Les sorties de sciences",
       "locked": "Verrouillé",
       "stars": "Étoiles : {{n}} sur 3",
-      "rules": "Termine un palier pour ouvrir le suivant. Une étoile pour arriver, une pour ramasser tous les cristaux, une pour finir sans perdre.",
-      "cost": "Chaque essai de palier"
+      "rules": "Termine une sortie pour ouvrir la suivante. Une étoile pour atteindre la fusée, une pour ramasser tous les cristaux, une pour finir sans reprise.",
+      "cost": "Chaque essai",
+      "go": "Sortie {{n}}"
     },
     "results": {
       "won": "Tu as atteint la fusée !",
-      "failed": "Palier non terminé",
-      "star1": "★ Atteindre la fusée",
-      "star2": "★ Ramasser tous les cristaux",
-      "star3": "★ Finir sans perdre",
+      "failed": "Sortie non terminée",
+      "star1": "Atteindre la fusée",
+      "star2": "Ramasser tous les cristaux",
+      "star3": "Finir sans reprise",
       "crystals": "Cristaux",
-      "unlocked": "Palier {{n}} débloqué !",
-      "next": "Palier {{n}}",
-      "retry": "Rejouer le palier",
-      "map": "La carte"
+      "unlocked": "Sortie {{n}} débloquée !",
+      "next": "Sortie {{n}}",
+      "retry": "Refaire la sortie",
+      "map": "Les sorties"
     },
     "crash": {
-      "title": "Aïe !",
-      "subtitle": "Palier {{level}} · score {{score}}",
+      "title": "Aïe, Zéro est tombé !",
+      "subtitle": "Sortie {{level}} · score {{score}}",
       "revive": "Repartir de la dernière balise",
       "reviveByRefuel": "Résoudre un exercice et repartir de la dernière balise"
     },
     "board": {
-      "level": "P{{n}}"
+      "level": "S{{n}}"
     }
   },
   "sniper": {
     "free": "Gratuit",
     "hud": {
-      "target": "Touche ce qui vaut",
+      "target": "Attrape ce qui vaut",
       "shields": "Boucliers",
-      "targetSolution": "Touche les équations dont la solution est",
-      "targetAt": "Touche ce qui vaut, pour x = {{x}}",
+      "targetSolution": "Attrape les équations dont la solution est",
+      "targetAt": "Attrape ce qui vaut, pour x = {{x}}",
       "level": "Palier {{n}} {{sub}}",
       "levelUp": "Bravo ! Tu passes au palier {{n}} {{sub}}",
       "levelDown": "On s’entraîne un peu au palier {{n}} {{sub}}",
-      "warmup": "Manche de chauffe — tes erreurs ne coûtent pas de bouclier"
+      "warmup": "Manche de chauffe : tes erreurs ne coûtent pas de bouclier"
     },
     "levels": {
       "add": "Addition",
@@ -586,22 +623,21 @@
       "trigRel": "Relations trigonométriques"
     },
     "coach": {
-      "tap": "Touche les astéroïdes qui valent la cible",
-      "goal": "Attention : certains ressemblent à la cible sans la valoir",
-      "keys": "Sur ordinateur : clique avec la souris"
+      "tap": "Clique les météorites qui valent la cible",
+      "goal": "Attention : certaines ressemblent à la cible sans la valoir. Laisse-les tomber.",
+      "keys": "Un piège touché ou une bonne météorite qui passe : un bouclier en moins"
     },
     "lobby": {
       "bestRound": "Manche la plus lointaine",
       "bestLevel": "Meilleur palier",
       "levelShort": "Palier",
-      "freeHint": "Ne coûte aucune vie. Trois boucliers, et chaque manche sans erreur t’en rend un.",
       "youAre": "Ta position",
       "adaptHint": "Chaque partie commence par une manche de chauffe facile, puis s’adapte à toi : une manche sans erreur te fait monter d’un cran, une manche avec deux erreurs te fait redescendre d’un cran pour t’entraîner.",
       "map": "Carte des cinquante paliers — paliers ouverts : {{n}}"
     },
     "results": {
       "round": "Manche",
-      "hits": "Touchés",
+      "hits": "Météorites attrapées",
       "accuracy": "Précision",
       "again": "Rejouer",
       "level": {
@@ -625,43 +661,116 @@
       "literal": "Calcul littéral",
       "equations": "Équations",
       "trig": "Trigonométrie"
+    },
+    "fx": {
+      "missed": "Une bonne est passée !"
     }
   },
   "odd": {
     "hud": {
-      "question": "Où est l’intrus ?",
-      "hintValue": "Toutes sont égales, sauf une",
-      "hintSolution": "Toutes ont la même solution, sauf une",
-      "hintAt": "Toutes ont la même valeur pour x = {{x}}, sauf une"
+      "question": "Le vide mesure",
+      "ask_one": "Pose {{count}} planche qui le comble pile",
+      "ask_other": "Pose {{count}} planches qui le comblent pile",
+      "tide": "Marée",
+      "cut": "à scier",
+      "lift": "Reprendre la planche {{plank}}"
     },
     "reveal": {
-      "correct": "Trouvé !",
-      "wrong": "Pas celle-ci",
-      "timeout": "Temps écoulé",
-      "value": "Toutes valent",
-      "solution": "Toutes ont pour solution",
-      "at": "Toutes valent, pour x = {{x}},",
-      "odd": "L’intrus"
+      "correct": "Pile !",
+      "short": "Trop court :",
+      "long": "Trop long :",
+      "shortTag": "Il manque un bout",
+      "longTag": "Ça dépasse",
+      "own": "tes planches font",
+      "timeout": "Trop tard : la marée est montée !"
     },
     "coach": {
-      "tap": "Touche la carte qui ne ressemble pas aux autres",
-      "goal": "Pas de cible écrite : découvre toi-même ce que les cartes ont en commun",
-      "keys": "Sur ordinateur : les touches 1 à 5"
+      "tap": "Clique les planches qui comblent le vide, pile",
+      "goal": "Les planches sont à l’échelle : pose-en une et regarde ce qui reste. Une planche rose est à scier : elle retire sa longueur.",
+      "keys": "Au clavier : 1 à 6 · Retour arrière : reprendre"
+    },
+    "results": {
+      "hits": "Ponts réussis"
+    },
+    "domains": {
+      "two": "Deux planches",
+      "three": "Trois planches",
+      "products": "Produits et quotients",
+      "decimals": "Nombres décimaux",
+      "fractions": "Fractions",
+      "cuts": "Planches à scier",
+      "powers": "Carrés et racines",
+      "mixed": "Planches à calculer"
+    },
+    "levels": {
+      "two10": "Deux planches, jusqu’à 10",
+      "two20": "Deux planches, jusqu’à 20",
+      "two50": "Deux planches, jusqu’à 50",
+      "two100": "Deux planches, jusqu’à 100",
+      "twoTens": "Deux planches en dizaines entières",
+      "two1000": "Deux planches, jusqu’à 1 000",
+      "three20": "Trois planches, jusqu’à 20",
+      "three50": "Trois planches, jusqu’à 50",
+      "three100": "Trois planches, jusqu’à 100",
+      "threeTens": "Trois planches en dizaines entières",
+      "three500": "Trois planches, jusqu’à 500",
+      "three1000": "Trois planches, jusqu’à 1 000",
+      "mulSmall": "Planches-produits : petites tables",
+      "mulTables": "Planches-produits : toutes les tables",
+      "mulAndNumber": "Un produit et un nombre",
+      "divPlank": "Planches-quotients",
+      "mulDivMix": "Produits et quotients mêlés",
+      "mulThree": "Trois planches-produits",
+      "decTenths": "Deux décimaux au dixième",
+      "decToWhole": "Compléter jusqu’à un entier",
+      "decThree": "Trois décimaux au dixième",
+      "decHundredths": "Deux décimaux au centième",
+      "decMixed": "Dixièmes et centièmes mêlés",
+      "decBig": "Grands décimaux",
+      "decThreeMixed": "Trois décimaux mêlés",
+      "fracSame": "Fractions de même dénominateur",
+      "fracHalves": "Demis, quarts et huitièmes",
+      "fracMultiple": "Un dénominateur multiple de l’autre",
+      "fracWhole": "Un entier et une fraction",
+      "fracThreeSame": "Trois fractions de même dénominateur",
+      "fracUnlike": "Dénominateurs différents",
+      "fracUnlike2": "Dénominateurs différents, plus grands",
+      "fracThreeMixed": "Trois fractions mêlées",
+      "cutOne": "Une planche et une coupe",
+      "cutBig": "Une grande planche et une coupe",
+      "cutThree": "Deux planches et une coupe",
+      "cutTwo": "Une planche et deux coupes",
+      "cutDec": "Couper un décimal",
+      "cutFrac": "Couper une fraction",
+      "cutMix": "Planches et coupes mêlées",
+      "squares": "Planches-carrés",
+      "cubesPow2": "Cubes et puissances de 2",
+      "roots": "Planches-racines",
+      "squaresRoots": "Carrés, racines et nombres",
+      "pow10": "Puissances de 10",
+      "percentPlank": "Planches-pourcentages",
+      "fracOfPlank": "Fraction d’un nombre",
+      "prioPlank": "La multiplication d’abord",
+      "allThree": "Trois planches à calculer",
+      "champion": "Le défi du champion"
     }
   },
   "mental": {
     "hud": {
-      "answer": "Ta réponse",
-      "erase": "Effacer",
-      "wrong": "Pas cette fois",
-      "timeout": "Temps écoulé",
-      "planet": "Destination atteinte : {{planet}} !",
-      "streak": "{{n}} d’affilée — vitesse lumière !"
+      "wrong": "Pas cette porte : ta fusée cale.",
+      "planet": "Étape gagnée : {{planet}} !",
+      "streak": "{{n}} d’affilée : pleine vitesse !",
+      "right": "Juste ! Coup d’accélérateur.",
+      "turbo": "Turbo",
+      "steerIt": "↑ ↓ : choisis le couloir · → : fonce",
+      "up": "Monter d’un couloir",
+      "down": "Descendre d’un couloir",
+      "boost": "Foncer"
     },
     "coach": {
-      "tap": "Écris la réponse en chiffres",
-      "goal": "Elle part toute seule quand les cases sont pleines — chaque bonne réponse fait monter ta fusée",
-      "keys": "Sur ordinateur : tape au clavier"
+      "tap": "Monte ou descends ta fusée avec ↑ et ↓ pour viser la bonne réponse",
+      "goal": "Le calcul est en haut, trois réponses arrivent sur toi. Appuie sur → pour foncer : plus tu fonces tôt, plus le bonus est gros.",
+      "keys": "À la souris : clique la porte de la bonne réponse"
     },
     "domains": {
       "addSub": "Addition et soustraction",
@@ -725,6 +834,9 @@
       "powers": "Puissances",
       "chain": "Chaînes de calculs",
       "champion": "Le défi du champion"
+    },
+    "results": {
+      "hits": "Réponses justes"
     }
   },
   "teacherPlay": {
@@ -734,5 +846,9 @@
     "standing": "Votre place dans la classe cette semaine : {{rank}} · {{best}}",
     "notYet": "Vous n’avez pas encore joué avec cette classe — défiez vos élèves !",
     "back": "Gestion des jeux"
+  },
+  "screen": {
+    "full": "Plein écran",
+    "leave": "Quitter le plein écran"
   }
 }

@@ -118,7 +118,9 @@ describe('a v2 lesson (a world in its pack) is resumed on its home, never on a m
 
   it('the resume link and the progression tree read the world-aware path', () => {
     expect(readFileSync(resolve(srcRoot, 'lessons/common/utils/progress/getResumeLesson.js'), 'utf8')).toMatch(/resumePath: getResumeModulePath\(/);
-    for (const page of ['pages/student/StudentHome.jsx', 'pages/student/Progression.jsx']) {
+    // the progression tree is read in ONE place since 2026-12-09 — `useProgressionData`, which the plain page
+    // « Ma progression » and its game screen both use
+    for (const page of ['pages/student/StudentHome.jsx', 'features/progression/useProgressionData.js']) {
       expect(readFileSync(resolve(srcRoot, page), 'utf8'), page).toMatch(/getModulePath: getResumeModulePath/);
     }
   });

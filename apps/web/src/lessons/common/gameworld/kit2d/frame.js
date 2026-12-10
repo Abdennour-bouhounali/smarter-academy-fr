@@ -146,7 +146,18 @@ export function createZeroCard({ box, frame, stage, fx, V, tex, on, prefix = 'k2
     if (o.queue) voice.then(ids);
     else if (!same) voice.play(ids, LEAD);
     const p = box.querySelector('p');
-    p.innerHTML = tex(text);
+    // a line said in PIECES (a copy's verdict, `copyVoice`): each piece's `screen` is a part of the card, wrapped in
+    // its own span so its words light up as said (founder, 2026-12-10 — the pieces had no clip before that day)
+    let html = '';
+    let rest = text;
+    for (const id of o.voice ?? []) {
+      const part = V.lines[id]?.screen;
+      const at = part && part !== text ? rest.indexOf(part) : -1;
+      if (at < 0) continue;
+      html += `${tex(rest.slice(0, at))}<span data-${P}-read="${id}">${tex(part)}</span>`;
+      rest = rest.slice(at + part.length);
+    }
+    p.innerHTML = html + tex(rest);
     p.removeAttribute(`data-${P}-tok`);
     // the card reads the lines whose screen is this very text (its words light up as he says them)
     p.setAttribute(

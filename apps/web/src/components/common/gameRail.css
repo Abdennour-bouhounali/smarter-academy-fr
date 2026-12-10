@@ -1,0 +1,294 @@
+/* THE STUDENT'S RAIL AS A PART OF THE GAME (GameRail.jsx; the accepted mockup: docs/reports/mockups/accueil-jeu.html) —
+   a road, one stop per door, Zéro at the stop the student is in. The lesson's title-screen colours; every class is
+   `gr-`. 96 px wide like the plain rail (`RAIL_WIDTH`). */
+.gr-rail {
+  --gr-ink: #16203d;
+  --gr-line: #3b6cf6;
+  --gr-line-d: #2a50c8;
+  --gr-sun: #ffd25e;
+  --gr-top: 78px;
+  --gr-step: 128px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 40;
+  width: 96px;
+  color: var(--gr-ink);
+  font-family: 'Nunito', 'Ubuntu', 'Segoe UI', system-ui, sans-serif;
+  /* beside a plain page the rail carries the lesson's sky itself */
+  background: linear-gradient(#cfd9ff, #ffe3d3 62%, #fff1e0);
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.8, 0.5);
+}
+/* on a hub screen the scene runs under the rail (hub.css): a veil of light keeps the stops readable on it */
+body:has(.hub) .gr-rail {
+  background: none;
+}
+body:has(.hub) .gr-rail::before {
+  content: '';
+  position: absolute;
+  inset: 0 -28px 0 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.55) 62%, rgba(255, 255, 255, 0));
+}
+/* a lesson is launched: the rail rides off, the launch card takes the window (HubStage) */
+body[data-hub-launching] .gr-rail {
+  transform: translateX(-160px);
+}
+.gr-rail :where(a, button) {
+  text-decoration: none;
+}
+.gr-road {
+  position: absolute;
+  left: 33px;
+  top: 62px;
+  width: 30px;
+  height: calc(var(--gr-top) - 62px + var(--gr-n) * var(--gr-step) - 40px);
+  border-radius: 15px;
+  background: #e6e9f7;
+  border: 3px solid #aab3d6;
+}
+.gr-road::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  bottom: 8px;
+  margin-left: -1.5px;
+  border-left: 3px dashed #fff;
+}
+.gr-logo {
+  position: absolute;
+  left: 26px;
+  top: 9px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #fff;
+  border: 3px solid var(--gr-line);
+  box-shadow: 0 4px 0 var(--gr-line);
+  display: grid;
+  place-items: center;
+}
+.gr-logo img {
+  width: 30px;
+  height: 30px;
+}
+.gr-stop {
+  position: absolute;
+  left: 0;
+  top: calc(var(--gr-top) + var(--k) * var(--gr-step));
+  width: 96px;
+  height: 100px;
+  display: block;
+  color: var(--gr-ink);
+}
+.gr-pic {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3.5px solid var(--gr-line);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 5px 0 var(--gr-line);
+  display: block;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 1.6, 0.4, 1),
+    box-shadow 0.18s;
+}
+.gr-pic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gr-pic.gr-plain {
+  display: grid;
+  place-items: center;
+  color: var(--gr-line);
+}
+.gr-pic.gr-plain svg {
+  width: 30px;
+  height: 30px;
+}
+.gr-me .gr-pic {
+  left: 20px;
+  top: 4px;
+  width: 56px;
+  height: 56px;
+  background: #e86fa3;
+  color: #fff;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+}
+.gr-stop b {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 73px;
+  display: block;
+  padding: 2px 1px 3px;
+  border: 2.5px solid var(--gr-line);
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.gr-stop em {
+  position: absolute;
+  right: 2px;
+  top: -8px;
+  z-index: 2;
+  height: 23px;
+  min-width: 26px;
+  padding: 0 6px;
+  border: 2.5px solid var(--gr-line);
+  border-radius: 99px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.gr-stop:hover .gr-pic {
+  transform: translateY(-4px) rotate(-5deg) scale(1.08);
+  box-shadow: 0 9px 0 var(--gr-line);
+}
+.gr-stop.gr-on .gr-pic {
+  box-shadow:
+    0 0 0 4px var(--gr-sun),
+    0 0 0 7px var(--gr-line),
+    0 7px 0 7px var(--gr-line-d);
+}
+.gr-stop.gr-on b {
+  background: var(--gr-line);
+  color: #fff;
+  border-color: var(--gr-line-d);
+}
+.gr-stop:focus-visible,
+.gr-tools :where(a, button):focus-visible {
+  outline: 4px dashed var(--gr-ink);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+/* Zéro waits at the stop the student is in, and rides to the next one */
+.gr-zero {
+  position: absolute;
+  left: -6px;
+  top: calc(var(--gr-top) - 16px + var(--gr-at) * var(--gr-step));
+  z-index: 3;
+  width: 42px;
+  pointer-events: none;
+  transition: top 0.55s cubic-bezier(0.5, 1.5, 0.5, 1);
+}
+.gr-zero svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: gr-bob 0.7s ease-in-out infinite alternate;
+}
+@keyframes gr-bob {
+  to {
+    transform: translateY(-3px);
+  }
+}
+/* the tools under the road: the bell, the page's visit, the account */
+.gr-tools {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.gr-tool {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border: 3px solid var(--gr-line);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 0 var(--gr-line);
+  display: grid;
+  place-items: center;
+  color: var(--gr-line);
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.gr-tool:hover:not(:disabled) {
+  transform: translateY(-3px) rotate(-12deg);
+}
+.gr-tool:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+/* a short window: the stops come closer — as far apart as the window allows, the tools stay clear of them */
+@media (max-height: 740px) {
+  .gr-rail {
+    --gr-top: 66px;
+    --gr-step: clamp(96px, calc((100vh - 316px) / (var(--gr-n) - 1)), 124px);
+  }
+  .gr-road {
+    top: 56px;
+  }
+  .gr-tools {
+    bottom: 8px;
+    gap: 8px;
+  }
+  .gr-tool {
+    width: 40px;
+    height: 40px;
+  }
+  /* the stop above is 12 px nearer: Zéro waits lower, clear of its name */
+  .gr-zero {
+    top: calc(var(--gr-top) - 4px + var(--gr-at) * var(--gr-step));
+  }
+}
+@media (max-height: 620px) {
+  .gr-rail {
+    --gr-step: 84px;
+  }
+  .gr-pic {
+    left: 23px;
+    width: 50px;
+    height: 50px;
+  }
+  .gr-me .gr-pic {
+    left: 25px;
+    width: 46px;
+    height: 46px;
+    font-size: 23px;
+  }
+  .gr-stop b {
+    top: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gr-rail,
+  .gr-pic,
+  .gr-zero,
+  .gr-tool {
+    transition: none;
+  }
+  .gr-zero svg {
+    animation: none;
+  }
+}
+.gr-stop em.gr-life {
+  border-color: #e86fa3;
+  color: #b03a6c;
+}

@@ -26,4 +26,6 @@ export const whiteboardTool = defineMathLabTool({
   createInitialData: createWhiteboardData,
   summarize: summarizeWhiteboard,
   load: () => import('./WhiteboardTool.jsx'),
+  // Les défis de Zéro de cet instrument (defis/defiKit.js) — chargés avec lui, dans le look jeu.
+  loadDefis: () => import('./defis.js'),
 });

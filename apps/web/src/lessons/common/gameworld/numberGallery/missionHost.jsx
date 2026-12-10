@@ -39,7 +39,7 @@ function MissionHost({ stop, memory, soundOn, onDone, api }) {
     },
     [soundOn],
   );
-  useEffect(() => () => own.current?.ctx?.close?.().catch?.(() => {}), []);
+  useEffect(() => () => own.current?.dispose(), []);
   const sounds = useBenchSounds(play);
   const [mission] = useState(() => ({ stop, api, onDone, play }));
   return (

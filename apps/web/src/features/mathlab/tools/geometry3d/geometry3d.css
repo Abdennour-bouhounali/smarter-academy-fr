@@ -24,9 +24,9 @@
   flex: 0 0 auto;
   min-height: 0;
   max-height: 48%;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--sa-ml-c-line, #e2e8f0);
   background: #ffffff;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--sa-ml-font, 'Inter', sans-serif);
 }
 
 @media (min-width: 768px) {
@@ -34,7 +34,7 @@
     flex: 0 0 18rem;
     max-height: none;
     border-top: 0;
-    border-inline-end: 1px solid #e2e8f0;
+    border-inline-end: 1px solid var(--sa-ml-c-line, #e2e8f0);
   }
 }
 
@@ -68,15 +68,15 @@
 
 .sa-ml-g3d__heading {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--sa-ml-font-display, 'Space Grotesk', sans-serif);
   font-weight: 700;
   font-size: 0.9375rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-g3d__heading--sub {
   font-size: 0.8125rem;
-  color: #475569;
+  color: var(--sa-ml-c-ink-3, #475569);
   margin-bottom: 0.375rem;
 }
 
@@ -87,30 +87,30 @@
 .sa-ml-g3d__field-label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
 }
 
 .sa-ml-g3d__symbol {
   font-family: 'JetBrains Mono', monospace;
   font-weight: 700;
-  color: #1d4ed8;
+  color: var(--sa-ml-c-blue-d, #1d4ed8);
 }
 
 .sa-ml-g3d__select {
   width: 100%;
   min-height: 2.75rem;
   padding: 0 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   border-radius: 0.75rem;
-  background: #f8fafc;
-  font-family: 'Inter', sans-serif;
+  background: var(--sa-ml-c-soft, #f8fafc);
+  font-family: var(--sa-ml-font, 'Inter', sans-serif);
   font-size: 1rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   cursor: pointer;
 }
 
-.sa-ml-g3d__select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); background: #ffffff; }
+.sa-ml-g3d__select:focus { outline: none; border-color: var(--sa-ml-c-blue, #3b82f6); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); background: #ffffff; }
 
 /* ── Les dimensions : un curseur et un champ, toujours d'accord ─────────── */
 
@@ -129,27 +129,27 @@
   width: 5.5rem;
   min-height: 2.5rem;
   padding: 0 0.5rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--sa-ml-c-line, #e2e8f0);
   border-radius: 0.5rem;
   font-family: 'JetBrains Mono', monospace;
   font-size: 1rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   background: #ffffff;
   text-align: center;
 }
 
-.sa-ml-g3d__number:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+.sa-ml-g3d__number:focus { outline: none; border-color: var(--sa-ml-c-blue, #3b82f6); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
 .sa-ml-g3d__number--invalid { border-color: #fda4af; }
 
 .sa-ml-g3d__slider {
   width: 100%;
   min-height: 2.5rem;
-  accent-color: #2563eb;
+  accent-color: var(--sa-ml-c-blue-2, #2563eb);
   cursor: pointer;
 }
 
-.sa-ml-g3d__slider:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; border-radius: 0.5rem; }
+.sa-ml-g3d__slider:focus-visible { outline: 2px solid var(--sa-ml-c-blue, #3b82f6); outline-offset: 2px; border-radius: 0.5rem; }
 
 .sa-ml-g3d__error {
   margin: 0;
@@ -162,7 +162,7 @@
   margin: 0.25rem 0 0;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
 }
 
 /* ── Les options ───────────────────────────────────────────────────────── */
@@ -175,12 +175,12 @@
   gap: 0.5rem;
   min-height: 2.5rem;
   font-size: 0.9375rem;
-  color: #334155;
+  color: var(--sa-ml-c-ink-2, #334155);
   cursor: pointer;
 }
 
-.sa-ml-g3d__toggle input { width: 1.125rem; height: 1.125rem; accent-color: #2563eb; }
-.sa-ml-g3d__toggle input:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.sa-ml-g3d__toggle input { width: 1.125rem; height: 1.125rem; accent-color: var(--sa-ml-c-blue-2, #2563eb); }
+.sa-ml-g3d__toggle input:focus-visible { outline: 2px solid var(--sa-ml-c-blue, #3b82f6); outline-offset: 2px; }
 
 /* ── Les mesures ───────────────────────────────────────────────────────── */
 
@@ -188,10 +188,10 @@
 
 .sa-ml-g3d__info-shape {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--sa-ml-font, 'Inter', sans-serif);
   font-weight: 700;
   font-size: 1rem;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
 }
 
 .sa-ml-g3d__info-list { display: flex; flex-direction: column; gap: 0.375rem; margin: 0; }
@@ -204,7 +204,7 @@
   margin: 0;
 }
 
-.sa-ml-g3d__info-row dt { font-size: 0.8125rem; font-weight: 600; color: #64748b; min-width: 4.5rem; }
+.sa-ml-g3d__info-row dt { font-size: 0.8125rem; font-weight: 600; color: var(--sa-ml-c-mute, #64748b); min-width: 4.5rem; }
 .sa-ml-g3d__info-row dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; min-width: 0; }
 
 .sa-ml-g3d__info-row--measure {
@@ -212,21 +212,21 @@
   gap: 0.125rem;
   padding: 0.5rem 0.625rem;
   border-radius: 0.75rem;
-  background: #f8fafc;
+  background: var(--sa-ml-c-soft, #f8fafc);
 }
 
 .sa-ml-g3d__info-row--measure dd { flex-direction: column; align-items: flex-start; gap: 0.125rem; }
 
-.sa-ml-g3d__formula { font-size: 0.9375rem; color: #334155; }
-.sa-ml-g3d__formula--values { font-size: 0.875rem; color: #64748b; }
-.sa-ml-g3d__result { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.375rem; font-size: 0.9375rem; color: #334155; }
+.sa-ml-g3d__formula { font-size: 0.9375rem; color: var(--sa-ml-c-ink-2, #334155); }
+.sa-ml-g3d__formula--values { font-size: 0.875rem; color: var(--sa-ml-c-mute, #64748b); }
+.sa-ml-g3d__result { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.375rem; font-size: 0.9375rem; color: var(--sa-ml-c-ink-2, #334155); }
 
 .sa-ml-g3d__value {
   display: inline-block;
   font-family: 'JetBrains Mono', monospace;
   font-size: 1rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sa-ml-c-ink, #0f172a);
   unicode-bidi: isolate;
 }
 
@@ -234,7 +234,7 @@
   margin: 0;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: #64748b;
+  color: var(--sa-ml-c-mute, #64748b);
 }
 
 .sa-ml-g3d__face-name { font-weight: 700; color: #b45309; }
@@ -293,8 +293,8 @@
 .sa-ml-g3d__label--axis { font-style: italic; font-size: 0.9375rem; }
 .sa-ml-g3d__label--axis-x { color: #dc2626; }
 .sa-ml-g3d__label--axis-y { color: #16a34a; }
-.sa-ml-g3d__label--axis-z { color: #2563eb; }
-.sa-ml-g3d__label--origin { font-family: 'Inter', sans-serif; font-style: italic; font-size: 0.9375rem; color: #334155; }
+.sa-ml-g3d__label--axis-z { color: var(--sa-ml-c-blue-2, #2563eb); }
+.sa-ml-g3d__label--origin { font-family: var(--sa-ml-font, 'Inter', sans-serif); font-style: italic; font-size: 0.9375rem; color: var(--sa-ml-c-ink-2, #334155); }
 
 .sa-ml-g3d__unsupported {
   position: absolute;
@@ -305,10 +305,10 @@
   margin: 0;
   padding: 1rem 2rem;
   text-align: center;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--sa-ml-font, 'Inter', sans-serif);
   font-size: 0.9375rem;
-  color: #475569;
-  background: #f8fafc;
+  color: var(--sa-ml-c-ink-3, #475569);
+  background: var(--sa-ml-c-soft, #f8fafc);
 }
 
 /* Les boutons de vue : discrets, dans le coin bas (à gauche — la fenêtre est LTR). */
@@ -335,8 +335,36 @@
   border-radius: 9999px;
   background: rgba(15, 23, 42, 0.82);
   color: #ffffff;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--sa-ml-font, 'Inter', sans-serif);
   font-size: 0.875rem;
   white-space: nowrap;
   pointer-events: none;
+}
+
+/* ── Le look jeu (l'élève, grande fenêtre ; gameLook.css pose les jetons et les gabarits) ──
+   Le solide et son panneau restent où ils sont ; les champs et les cartes de mesure prennent
+   le bord bleu du hub. Jamais de panneau sombre : l'indice de glisser est pâle. */
+[data-ml-look='game'] .sa-ml-g3d__panel { border-inline-end: 3px solid #c9d6ff; }
+[data-ml-look='game'] .sa-ml-g3d__heading { font-size: 1.05rem; font-weight: 800; }
+[data-ml-look='game'] .sa-ml-g3d__heading--sub { font-size: 0.875rem; color: var(--ml-mute); }
+[data-ml-look='game'] .sa-ml-g3d__field-label { font-weight: 800; }
+[data-ml-look='game'] .sa-ml-g3d__select,
+[data-ml-look='game'] .sa-ml-g3d__number {
+  border: var(--ml-field-b);
+  border-radius: var(--ml-key-r);
+  background: #fff;
+  font-weight: 700;
+}
+[data-ml-look='game'] .sa-ml-g3d__select { border-color: var(--ml-line); box-shadow: var(--ml-key-sh-pale); }
+[data-ml-look='game'] .sa-ml-g3d__select:focus-visible,
+[data-ml-look='game'] .sa-ml-g3d__number:focus-visible { border-color: var(--ml-line); outline: 3px solid #c9d6ff; outline-offset: 0; }
+[data-ml-look='game'] .sa-ml-g3d__info-row--measure { border: var(--ml-card-b); border-radius: 14px; background: #fff; }
+[data-ml-look='game'] .sa-ml-g3d__view { background: transparent; box-shadow: none; }
+[data-ml-look='game'] .sa-ml-g3d__label--measure { box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.3); }
+[data-ml-look='game'] .sa-ml-g3d__draghint {
+  border: 2.5px solid var(--ml-line);
+  background: #fff;
+  box-shadow: var(--ml-key-sh);
+  color: var(--ml-ink);
+  font-weight: 800;
 }

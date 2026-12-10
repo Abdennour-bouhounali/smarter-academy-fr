@@ -2,34 +2,39 @@
  * THE STUDENT'S HOME OF A LESSON (owner, 2026-11-26: « when the student clicks on the lesson button instead of taking him
  * directly to the world home lesson → make it redirect to a new page like the teacher », then « like the one used on the
  * teacher account simple »; LESSON_V2.md §2). One calm page in the look of the teacher's lesson page: the way into the
- * lesson's world, in huge; where he stands (read with no world loaded); then, in order of importance, what the lesson has
- * beside its world — « Espace d'entraînement », « Fiche de connaissances », « Page de révision », « Mon labo »,
- * « Résumé du chapitre » — and what he will know how to do. Three of them are doors of the world too (the training
- * space, the sheets, the lab — owner: « they will exist in both »): from here each opens with NO world loaded.
+ * lesson's world, in huge; where he stands (read with no world loaded); then what the lesson has beside its world, and
+ * what he will know how to do.
+ *
+ * THREE DOORS, no more (owner, 2026-12-09): « Révision » (the deck, `features/revision/RevisionDeck`), « Mon labo » and
+ * « Espace brevet » — the last two are doors of the world too, and from here each opens with NO world loaded.
+ * « Fiche de connaissances » is gone from the platform, and « Résumé du chapitre » lives on the chapter's screen only.
  * « Ma progression », « L'échauffement » and « Recommencer » stay on the world's title screen only.
  * Nothing here names a lesson; it sends nothing.
+ *
+ * SINCE 2026-12-09 (owner: « build it in the app », after the mockup `docs/reports/mockups/accueil-jeu.html`) a window
+ * wide enough shows this home as THE DOOR OF THE LESSON, in the lesson's own look (`features/hub/HubLesson`,
+ * docs/architecture/STUDENT_HUB.md): the same doors, the same facts, the same handles. The plain page below stays for a
+ * narrower window.
  */
 import { Link } from 'react-router-dom';
 import {
-  BookOpen,
   BookOpenCheck,
   ChevronRight,
   FileText,
   FlaskConical,
   Gamepad2,
   ListChecks,
-  Table2,
 } from 'lucide-react';
-import { getLessonById, getUnitOfLesson } from '@smarter-academy/core';
+import { getLessonById } from '@smarter-academy/core';
 import MathLabel from '../../lessons/common/components/MathLabel';
 import { anySave } from '../../lessons/common/gameworld/kit/saveSync';
 import { toolPath, worldPath } from '../../lessons/lessonEntry';
-import { hasPackPart } from '../../lessons/lessonPack';
 import { lessonPackFlags } from '../../lessons/registry';
 import { lessonHasTraining } from '../../lessons/common/gameworld/worldKinds';
 import { useCatalogueHref } from '../../components/student/catalogueLink';
 import { hasRevision, revisionPath } from '../classSession/boardLessons';
-import { summaryLessons, unitSummaryPath } from '../revision/unitSummary';
+import HubLesson from '../hub/HubLesson';
+import { useHubScreen } from '../hub/HubStage';
 
 const L = {
   chapter: 'Chapitre',
@@ -41,16 +46,12 @@ const L = {
   story: (n, of) => `L’aventure : ${n} étape${n > 1 ? 's' : ''} sur ${of}`,
   mastered: (n, of) => `Savoir-faire maîtrisés : ${n} sur ${of}`,
   also: 'Aussi dans cette leçon',
-  practice: 'Espace d’entraînement',
+  practice: 'Espace brevet',
   practiceHint: 'Des sujets comme au brevet, sur ta feuille, et des jeux pour t’entraîner sur chaque règle.',
-  know: 'Fiche de connaissances',
-  knowHint: 'Les règles de la leçon, en cartes : la règle, un exemple, le piège.',
   lab: 'Mon labo',
   labHint: 'Des instruments pour essayer librement. Rien n’est noté.',
-  revision: 'Page de révision',
-  revisionHint: 'Toute la leçon sur une page : les règles, des exemples, les pièges, un quiz. À lire ou à imprimer.',
-  summary: 'Résumé du chapitre',
-  summaryHint: 'Les règles de toutes les leçons du chapitre, en tableaux.',
+  revision: 'Révision',
+  revisionHint: 'Toute la leçon en cartes à retourner : la règle, comme au brevet, le piège, à toi.',
   skills: 'Ce que tu sauras faire',
   minutes: (n) => `~${n} min`,
 };
@@ -64,34 +65,18 @@ export default function LessonHome({
   masteryStatusById = {},
 }) {
   const catalogueHref = useCatalogueHref();
+  const hub = useHubScreen();
   const started = anySave(config.id) || completedModules.length > 0;
   const steps = config.modules?.length ?? 0;
   const points = getLessonById(config.id)?.learningPoints ?? [];
   const mastered = points.filter((lp) => masteryStatusById[lp.id] === 'mastered').length;
-  const unit = getUnitOfLesson(config.id);
   const chapterTo = config.unit
     ? `/courses/${config.level}/${config.grade}/${config.chapter}/units/${config.unit}`
     : catalogueHref({ level: config.level, grade: config.grade, chapter: config.chapter });
   // the doors of the kit's tools open only where the lesson has their content: a training space (`pack.training` on a
-  // flat world), knowledge sheets (`pack.knowledge`)
+  // flat world)
   const training = lessonHasTraining(lessonPackFlags(config.id));
   const doors = [
-    // three doors of the WORLD are here too (owner, 2026-11-26: « they will exist in both »): from here each one opens
-    // WITH NO WORLD loaded (`?outil=…`); all three are open to a student who never played
-    training && {
-      id: 'entrainement',
-      to: toolPath(basePath, 'entrainement'),
-      Icon: FileText,
-      name: L.practice,
-      hint: L.practiceHint,
-    },
-    hasPackPart(config.id, 'knowledge') && {
-      id: 'fiche',
-      to: toolPath(basePath, 'fiche'),
-      Icon: BookOpen,
-      name: L.know,
-      hint: L.knowHint,
-    },
     hasRevision(config.id) && {
       id: 'revision',
       to: revisionPath(config.id),
@@ -100,15 +85,32 @@ export default function LessonHome({
       hint: L.revisionHint,
     },
     { id: 'labo', to: toolPath(basePath, 'labo'), Icon: FlaskConical, name: L.lab, hint: L.labHint },
-    unit &&
-      summaryLessons(unit).length > 0 && {
-        id: 'summary',
-        to: unitSummaryPath(unit.id),
-        Icon: Table2,
-        name: L.summary,
-        hint: L.summaryHint,
-      },
+    training && {
+      id: 'entrainement',
+      to: toolPath(basePath, 'entrainement'),
+      Icon: FileText,
+      name: L.practice,
+      hint: L.practiceHint,
+    },
   ].filter(Boolean);
+
+  if (hub) {
+    return (
+      <div className={offsetClass}>
+        <HubLesson
+          config={config}
+          chapterTo={chapterTo}
+          enterTo={worldPath(basePath)}
+          started={started}
+          steps={steps}
+          doneSteps={Math.min(completedModules.length, steps)}
+          mastered={mastered}
+          points={points.length}
+          doors={doors}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className={`min-h-screen flex flex-col ${offsetClass} bg-slate-50`} data-lesson-home={config.id}>

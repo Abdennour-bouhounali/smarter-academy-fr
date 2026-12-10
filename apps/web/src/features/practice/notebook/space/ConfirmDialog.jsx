@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { TriangleAlert } from 'lucide-react';
+import { useNotebookLook } from '../notebookLook';
 
 /**
  * « Supprimer cette note ? » — une confirmation VRAIMENT modale : le geste est
@@ -12,6 +13,7 @@ export default function ConfirmDialog({ open, title, body, confirmLabel, danger 
   const { t: tc } = useTranslation('common');
   const cancelRef = useRef(null);
   const previouslyFocused = useRef(null);
+  const look = useNotebookLook();
 
   useEffect(() => {
     if (!open) return undefined;
@@ -32,7 +34,7 @@ export default function ConfirmDialog({ open, title, body, confirmLabel, danger 
   if (!open) return null;
 
   return createPortal(
-    <div className="sa-ns-confirm-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onCancel?.(); }}>
+    <div className="sa-ns-confirm-backdrop" data-nb-look={look} onMouseDown={(e) => { if (e.target === e.currentTarget) onCancel?.(); }}>
       <div className="sa-ns-confirm" role="alertdialog" aria-modal="true" aria-labelledby="sa-ns-confirm-title" aria-describedby="sa-ns-confirm-body">
         <div className="flex items-start gap-3">
           <span className="mt-0.5 inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-rose-50 text-rose-600">

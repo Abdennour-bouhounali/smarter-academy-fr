@@ -8,6 +8,8 @@
  *     --out apps/web/public/sounds/cake-frame/voice/double-distributivite [--count]
  * (`--count` makes nothing: the lines and the characters it would send — Cloud TTS, free under 1 M a month).
  */
+import { feedbackLines } from '../../../../../../common/gameworld/kit2d/feedback';
+
 const line = (say, screen = say) => ({ say, screen });
 
 /** A sentence of the screen as it is SPOKEN: the formulas read aloud, the signs said, no emoji. PURE. */
@@ -68,8 +70,10 @@ const SHOWN = /(Q0?|How|Small|Btn)$|^goal/;
 
 export function voiceOf(X) {
   const lines = {
+    ...feedbackLines(X, spoken),
     hello: said(X.hello),
-    hook: line(`${spoken(X.hook.ask)} ${X.hook.answers.map(([, l]) => spoken(l)).join(' ? ')} ?`, X.hook.ask),
+    // the question alone: its answers are buttons, never read (owner, 2026-12-09)
+    hook: line(spoken(X.hook.say ?? X.hook.ask), X.hook.ask),
     'hook-after': said(X.hook.after),
     'check-intro': said(X.check.intro),
     'rush-copy': said(X.hook.closeSay),

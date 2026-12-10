@@ -1,16 +1,20 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { createSniper, isWarmingUp, multiplierFor, resultOf, step, tap } from '../sniper/sim';
 import { createSniperRenderer } from '../sniper/render';
 import { valueTokens } from '../sniper/cards';
 import { levelOfPos, subOfPos } from '../sniper/levels';
 import { buzz } from '../engine/audio';
+import { C } from '../art/palette.js';
 
 /**
  * Le canevas de « Chasseur de valeurs » : la boucle, le toucher, le rendu. Le jeu est
  * une simulation pure (sniper/sim.js) ; ce composant l'avance, la dessine et
  * traduit ses événements en sons, éclats, vibrations — et en RETOUR LISIBLE :
- * un piège touché montre ce qu'il valait vraiment, une carte égale qui tombe
- * montre « = » la cible. Le jeu ne dit jamais la règle ; il montre la valeur.
+ * un piège touché montre ce que SA météorite valait vraiment. Une bonne météorite
+ * qui passe soulève la poussière de la colline et Zéro le dit, sans réécrire
+ * l'expression : une faute ne montre jamais la bonne réponse (règle du
+ * propriétaire). Le jeu ne dit jamais la règle ; il montre la valeur.
  *
  *   mode="attract"  la partie se joue seule derrière l'accueil
  *   mode="play"     la partie de l'élève, sur les cibles de la semaine (graine du serveur)
@@ -26,10 +30,11 @@ const SniperCanvas = forwardRef(function SniperCanvas({
   const gameRef = useRef(null);
   const rendererRef = useRef(null);
   const fxRef = useRef(null);
+  const { t } = useTranslation('madar');
   const live = useRef({});
-  live.current = { paused, reduced, onOver, onTap };
+  live.current = { paused, reduced, onOver, onTap, t };
 
-  const freshFx = () => ({ effects: [], floaters: [], shake: 0, flash: 0, groundHit: 0, aim: -Math.PI / 2 });
+  const freshFx = () => ({ effects: [], floaters: [], shake: 0, flash: 0, groundHit: 0, aim: -Math.PI / 2, joy: 0, ouch: 0 });
 
   useEffect(() => {
     gameRef.current = createSniper(seed ?? 1, { autopilot: mode === 'attract', start });
@@ -85,6 +90,8 @@ const SniperCanvas = forwardRef(function SniperCanvas({
       fx.shake *= Math.pow(0.001, real);
       fx.flash *= Math.pow(0.01, real);
       fx.groundHit = Math.max(0, fx.groundHit - real * 2);
+      fx.joy = Math.max(0, fx.joy - real);
+      fx.ouch = Math.max(0, fx.ouch - real);
 
       renderer.draw(game, fx, { time, reduced: isReduced });
       if (statsRef) {
@@ -126,10 +133,13 @@ const SniperCanvas = forwardRef(function SniperCanvas({
         if (!b) break;
         const [cx, cy] = renderer.cannon();
         fx.aim = Math.atan2(b.y - cy, b.x - cx);
-        fx.effects.push({ type: 'laser', x: b.x, y: b.y, life: 0.16, max: 0.16 });
-        fx.effects.push({ type: 'burst', x: b.x, y: b.y, size: 60, seed: Math.random() * 6, life: 0.45, max: 0.45 });
+        fx.effects.push({ type: 'laser', x: b.x, y: b.y, life: 0.22, max: 0.22 });
+        fx.effects.push({ type: 'burst', x: b.x, y: b.y, size: 70, seed: Math.random() * 6, life: 0.55, max: 0.55 });
+        fx.joy = 0.6;
+        fx.ouch = 0;
         if (play) {
-          fx.floaters.push({ x: b.x, y: b.y - 20, text: e.mult > 1 ? `+${e.points} ×${e.mult}` : `+${e.points}`, color: '#fde68a', life: 0.8, max: 0.8, big: e.mult > 1 });
+          fx.floaters.push({ x: b.x, y: b.y - 20, text: e.mult > 1 ? `+${e.points} ×${e.mult}` : `+${e.points}`, color: e.mult > 1 ? C.turq : C.lineD, life: 0.9, max: 0.9, big: e.mult > 1 });
+          audio?.bolt(1.5);
           audio?.star(Math.min(5, e.streak));
           if (e.streak > 0 && e.streak % 5 === 0) audio?.multiplier(e.mult);
           buzz(8);
@@ -141,8 +151,10 @@ const SniperCanvas = forwardRef(function SniperCanvas({
         const b = boxes.get(e.id) ?? (c ? renderer.cardBox(c, game.t) : null);
         if (!b) break;
         fx.effects.push({ type: 'shatter', x: b.x, y: b.y, size: 50, seed: Math.random() * 6, life: 0.5, max: 0.5 });
-        // Ce que le piège valait vraiment : voir, pas lire une règle.
-        fx.floaters.push({ x: b.x, y: b.y, tokens: valueTokens(e.value), prefix: '=', color: '#7f1d1d', fill: '#fee2e2', stroke: 'rgba(220,38,38,0.6)', life: 1.6, max: 1.6 });
+        // Ce que SON piège valait vraiment : voir, pas lire une règle.
+        fx.floaters.push({ x: b.x, y: b.y, tokens: valueTokens(e.value), prefix: '=', color: C.ink, fill: C.blush, stroke: C.coral, life: 1.6, max: 1.6 });
+        fx.ouch = 0.8;
+        fx.joy = 0;
         if (!isReduced) { fx.shake = 10; fx.flash = 0.18; }
         audio?.shieldBreak();
         buzz([30, 30, 30]);
@@ -152,9 +164,14 @@ const SniperCanvas = forwardRef(function SniperCanvas({
         const b = boxes.get(e.id);
         if (!b) break;
         fx.groundHit = 1;
-        // La carte égale qui est tombée : elle reste un instant, marquée « = ».
-        fx.floaters.push({ x: b.x, y: Math.min(b.y, renderer.layout().ground - 30), tokens: e.tokens, prefix: '=', color: '#14532d', fill: '#dcfce7', stroke: 'rgba(22,163,74,0.7)', life: 1.6, max: 1.6 });
+        // Une bonne météorite est passée : la poussière de la colline, un mot de Zéro — jamais son expression.
+        const gy = renderer.layout().ground;
+        fx.effects.push({ type: 'dust', x: b.x, y: gy, life: 0.7, max: 0.7 });
+        fx.ouch = 0.8;
+        fx.joy = 0;
         if (play) {
+          fx.floaters.push({ x: b.x, y: gy - 34, text: live.current.t('sniper.fx.missed'), color: C.coral, life: 1.3, max: 1.3 });
+          audio?.bump();
           if (!isReduced) { fx.shake = 14; fx.flash = 0.2; }
           audio?.shieldBreak();
           buzz(40);
@@ -168,7 +185,8 @@ const SniperCanvas = forwardRef(function SniperCanvas({
         if (play && e.perfect) {
           const { field } = renderer.layout();
           fx.effects.push({ type: 'ring', x: renderer.cannon()[0], y: renderer.cannon()[1] - 20, size: field * 0.25, life: 0.9, max: 0.9 });
-          fx.floaters.push({ x: renderer.cannon()[0], y: renderer.layout().ground - 60, text: `+${e.bonus} ✓`, color: '#86efac', life: 1.4, max: 1.4, big: true });
+          fx.floaters.push({ x: renderer.cannon()[0], y: renderer.layout().ground - 96, text: `+${e.bonus} ✓`, color: C.leaf, life: 1.4, max: 1.4, big: true });
+          fx.joy = 1.4;
           audio?.multiplier(3);
         }
         break;
@@ -179,6 +197,7 @@ const SniperCanvas = forwardRef(function SniperCanvas({
         if (play) {
           fx.shake = 20;
           fx.flash = 0.45;
+          fx.ouch = 3;
           audio?.crash();
           buzz([80, 50, 120]);
         }

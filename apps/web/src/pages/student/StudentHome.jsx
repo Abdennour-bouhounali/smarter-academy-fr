@@ -1,5 +1,5 @@
 import { lazy, Suspense, useContext, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, MotionConfig } from 'framer-motion';
 import { Compass } from 'lucide-react';
@@ -30,6 +30,8 @@ import NoLessonYet from '../../components/student/NoLessonYet';
 import SectionErrorBoundary from '../../components/student/SectionErrorBoundary';
 import TodaySection from '../../features/home/components/TodayLesson';
 import { isFeatureOn } from '../../config/features';
+import HubHome from '../../features/hub/HubHome';
+import { useHubScreen } from '../../features/hub/HubStage';
 
 // « Ma boussole » sur l'accueil (YEAR_COMPASS.md §6bis) : un lot PARESSEUX — réseau + calendrier n'entrent
 // pas dans le lot de l'accueil ; la page s'affiche, puis la section arrive.
@@ -53,6 +55,11 @@ function localToday() {
  *   tout le reste                → replié sous « Plus », jamais supprimé : quatre repères, la tranche
  *                                  du programme, les leçons récentes, mes espaces, premium, autres classes.
  *
+ * DEPUIS LE 2026-12-09 (propriétaire : « build it in the app », après la maquette `docs/reports/mockups/accueil-jeu.html`),
+ * une fenêtre assez large ouvre sur L'ACCUEIL DU JEU (`features/hub/HubHome`, docs/architecture/STUDENT_HUB.md) : une
+ * seule chose à faire, « Continuer ». La page ci-dessous reste entière derrière « Plus » (`?vue=classique`), sur une
+ * fenêtre étroite, et tant que « Ma boussole » mène l'accueil.
+ *
  * La page N'INVENTE rien : la reprise vient de getResumeLesson (toutes classes, ARCHITECTURE.md §10),
  * l'activité de getStudentActivity, la maîtrise du profil serveur (useLearningProfile), l'arbre des
  * mêmes modules que « Ma progression », l'état de Ma boussole du serveur (GET /compass).
@@ -72,6 +79,9 @@ export default function StudentHome() {
   // L'état de « Ma boussole » (serveur). Une erreur réseau laisse l'accueil sans la jauge (état `off`), jamais vide.
   // The compass off (config/features.js): never asked for — the home opens at once in its `off` state.
   const compassOn = isFeatureOn('compass');
+  const hubScreen = useHubScreen();
+  const [searchParams] = useSearchParams();
+  const hubHome = hubScreen && !compassOn && searchParams.get('vue') !== 'classique';
   const [compass, setCompass] = useState(null);
   const [compassLoaded, setCompassLoaded] = useState(!compassOn);
   useEffect(() => {
@@ -139,9 +149,39 @@ export default function StudentHome() {
   });
   const skeleton = <div className="h-64 animate-pulse rounded-3xl bg-white/70" aria-hidden="true" />;
 
+  // L'accueil du jeu : la même reprise, la même classe ; tout le reste de cette page est derrière « Plus ».
+  if (hubHome) {
+    const resume = continueCourse ?? firstLesson;
+    return (
+      <HubHome
+        name={user?.firstName || getDisplayName(user)}
+        gradeId={gradeId}
+        gradeLabel={grade?.shortName || gradeId || ''}
+        classLine={
+          classroom
+            ? t('compassHome.classChip', { name: classroom.name, teacher: classroom.teacherName ?? '' })
+            : grade?.name || null
+        }
+        resume={resume}
+        moreTo="/espace?vue=classique"
+        mapTo="/espace/cours"
+        refresh={tick}
+      />
+    );
+  }
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="sa-page py-8 sm:py-10" aria-busy={!compassLoaded} data-student-home>
+        {hubScreen && !compassOn && (
+          <Link
+            to="/espace"
+            className="mb-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-nav-line bg-white px-4 text-sm font-bold text-nav-accent hover:bg-nav-accent-soft"
+            data-home-back-to-hub
+          >
+            ‹ {t('home.backToGame')}
+          </Link>
+        )}
         <motion.div {...enter(0)} className="mb-6 sm:mb-7">
           <HomeGreeting name={getDisplayName(user)} gradeName={grade?.name || null} />
         </motion.div>

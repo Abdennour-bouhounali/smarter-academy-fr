@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Printer } from 'lucide-react';
 import NotebookContent from '../NotebookContent';
 import { typeOf, contextTrail, formatDate } from './noteMeta';
+import { useNotebookLook } from '../notebookLook';
 
 /**
  * L'impression : un DOCUMENT, pas une capture d'écran.
@@ -88,6 +89,7 @@ export function PrintDialog({ open, sets, defaultMode, subtitle, onClose }) {
   const [context, setContext] = useState(true);
   const [date, setDate] = useState(true);
   const [job, setJob] = useState(null);
+  const look = useNotebookLook();
 
   useEffect(() => { if (open) setMode(defaultMode ?? modes[0]); }, [open, defaultMode]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -108,7 +110,7 @@ export function PrintDialog({ open, sets, defaultMode, subtitle, onClose }) {
   };
 
   return createPortal(
-    <div className="sa-ns-confirm-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }}>
+    <div className="sa-ns-confirm-backdrop" data-nb-look={look} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }}>
       <div className="sa-ns-confirm" role="dialog" aria-modal="true" aria-labelledby="sa-ns-print-title" style={{ borderColor: '#ddd6fe' }}>
         <p id="sa-ns-print-title" className="font-extrabold text-slate-900 inline-flex items-center gap-2">
           <Printer size={18} aria-hidden="true" /> {p('title')}

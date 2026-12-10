@@ -21,6 +21,8 @@ export const SCHEDULE = Object.freeze({
 });
 
 export const LIVES = 3;
+/** Les couloirs de la course : une réponse par couloir. */
+export const LANES = 3;
 export const STREAK_STEP = 5;
 /** Une planète de plus toutes les PLANET_EVERY bonnes réponses. */
 export const PLANET_EVERY = 10;

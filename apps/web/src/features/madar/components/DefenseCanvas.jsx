@@ -3,16 +3,20 @@ import { build, createDefense, nextWaveIn, revive, scoreOf, sell, step, upgrade 
 import { createDefenseRenderer } from '../defense/render';
 import { SLOTS } from '../defense/constants';
 import { buzz } from '../engine/audio';
+import { C } from '../art/palette';
 
-/** Le rayon de toucher d'un emplacement (unités du plateau) : ≥ 44 px au téléphone. */
+/** Le rayon de toucher d'un plot (unités du plateau) : ≥ 44 px au téléphone. */
 const HIT_R = 0.11;
-/** Le menu de construction ouvert, le temps ralentit : on réfléchit sans subir. */
+/** Le menu d'un plot ouvert, le temps ralentit : on réfléchit sans subir. */
 const SLOW_MO = 0.3;
+/** Ce que le rendu anime en plus du monde : éclats, mots, et Zéro qui file poser une machine (`courier`, `born`). */
+const newFx = () => ({ effects: [], floaters: [], shake: 0, flash: 0, planetHit: 0, courier: null, born: new Map() });
 
 /**
  * Le canevas de « Défense de la planète » : la boucle, le toucher, le rendu. Le monde
  * est une simulation pure (defense/sim.js) ; ce composant l'avance, la
- * dessine, et traduit ses événements en sons, éclats et vibrations.
+ * dessine, et traduit ses événements en sons, éclats et vibrations — un déchet
+ * recyclé tinte, une machine posée claque, la planète touchée cogne.
  *
  *   mode="attract"  la partie se joue seule (pilote automatique) derrière l'accueil
  *   mode="play"     la partie de l'élève, sur la carte de la semaine (graine du serveur)
@@ -28,13 +32,13 @@ const DefenseCanvas = forwardRef(function DefenseCanvas({
   const canvasRef = useRef(null);
   const gameRef = useRef(null);
   const rendererRef = useRef(null);
-  const fxRef = useRef({ effects: [], floaters: [], shake: 0, flash: 0, planetHit: 0 });
+  const fxRef = useRef(newFx());
   const live = useRef({});
   live.current = { paused, reduced, selected, onFall, onSelect };
 
   useEffect(() => {
     gameRef.current = createDefense(seed ?? 1, { unlocked: mode === 'attract' ? undefined : unlocked, autopilot: mode === 'attract' });
-    fxRef.current = { effects: [], floaters: [], shake: 0, flash: 0, planetHit: 0 };
+    fxRef.current = newFx();
     // `unlocked` ne recrée pas la partie : il est lu à la création, puis mis à jour ci-dessous.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seed, mode]);
@@ -46,23 +50,36 @@ const DefenseCanvas = forwardRef(function DefenseCanvas({
   useImperativeHandle(ref, () => ({
     build(slotId, type) {
       const ok = build(gameRef.current, slotId, type);
-      if (ok) { audio?.shield(); buzz(10); }
+      if (ok) {
+        // Zéro file jusqu'au plot, la machine se pose en rebondissant.
+        fxRef.current.courier = { slot: slotId, t: 0 };
+        fxRef.current.born.set(slotId, 0.3);
+        audio?.whoosh(1.3);
+        audio?.plank();
+        buzz(10);
+      }
       return ok;
     },
     upgrade(slotId) {
       const ok = upgrade(gameRef.current, slotId);
-      if (ok) { audio?.multiplier(2); buzz(10); }
+      if (ok) {
+        fxRef.current.born.set(slotId, 0.3);
+        audio?.bolt(1.2);
+        audio?.great();
+        buzz(10);
+      }
       return ok;
     },
     sell(slotId) {
       const ok = sell(gameRef.current, slotId);
-      if (ok) audio?.flip(0);
+      if (ok) { audio?.crumble(); audio?.pick(1); }
       return ok;
     },
     revive() {
       const game = gameRef.current;
       if (game && revive(game)) {
-        fxRef.current.effects.push({ type: 'pulse', x: 0, y: 0, range: 0.55, life: 0.8, max: 0.8 });
+        fxRef.current.effects.push({ type: 'pulse', x: 0, y: 0, range: 0.55, life: 0.8, max: 0.8, colour: C.turq });
+        audio?.shield();
       }
     },
     game: () => gameRef.current,
@@ -89,6 +106,7 @@ const DefenseCanvas = forwardRef(function DefenseCanvas({
     let last = performance.now();
     let time = 0;
     let fallReported = false;
+    let lastWave = 0;
 
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
@@ -113,6 +131,18 @@ const DefenseCanvas = forwardRef(function DefenseCanvas({
         } else {
           fallReported = false;
         }
+        if (game.wave !== lastWave) {
+          if (mode === 'play' && game.wave > lastWave) audio?.bell(1);
+          lastWave = game.wave;
+        }
+      }
+      if (fx.courier) {
+        fx.courier.t += real;
+        if (fx.courier.t > 1.1) fx.courier = null;
+      }
+      for (const [id, left] of fx.born) {
+        if (left - real <= 0) fx.born.delete(id);
+        else fx.born.set(id, left - real);
       }
       for (const e of fx.effects) e.life -= real;
       fx.effects = fx.effects.filter((e) => e.life > 0);
@@ -135,15 +165,16 @@ const DefenseCanvas = forwardRef(function DefenseCanvas({
       const play = mode === 'play';
       switch (e.type) {
         case 'kill':
-          fx.effects.push({ type: 'burst', x: e.x, y: e.y, size: e.kind === 'boss' ? 0.25 : 0.08, color: '#fde68a', life: 0.35, max: 0.35 });
+          fx.effects.push({ type: 'burst', x: e.x, y: e.y, size: e.kind === 'boss' ? 0.25 : 0.08, life: 0.4, max: 0.4 });
           if (play) {
-            fx.floaters.push({ x: e.x, y: e.y, text: `+${e.points}`, color: '#fde68a', life: 0.7, max: 0.7, big: e.kind === 'boss' });
-            audio?.star(1 + (e.points % 5));
+            fx.floaters.push({ x: e.x, y: e.y, text: `+${e.points}`, color: C.ink, life: 0.7, max: 0.7, big: e.kind === 'boss' });
+            if (e.kind === 'boss') audio?.great();
+            else audio?.pick(1 + (e.points % 5));
           }
           break;
         case 'rail':
           fx.effects.push({ ...e, life: 0.25, max: 0.25 });
-          if (play) audio?.flip(1);
+          if (play) audio?.bolt(0.8);
           break;
         case 'tesla':
           fx.effects.push({ ...e, life: 0.18, max: 0.18 });
@@ -154,12 +185,12 @@ const DefenseCanvas = forwardRef(function DefenseCanvas({
         case 'planetHit':
           fx.planetHit = 0.8;
           if (play && !isReduced) { fx.shake = Math.min(18, 4 + e.damage * 2); fx.flash = 0.12; }
-          if (play) { audio?.shieldBreak(); buzz(25); }
+          if (play) { audio?.bump(); buzz(25); }
           break;
         case 'waveCleared':
           if (play) {
-            fx.floaters.push({ x: 0, y: -0.3, text: `+${e.points}`, color: '#86efac', life: 1.2, max: 1.2, big: true });
-            audio?.multiplier(3);
+            fx.floaters.push({ x: 0, y: -0.3, text: `+${e.points}`, color: '#14703f', life: 1.2, max: 1.2, big: true });
+            audio?.great();
           }
           break;
         case 'boss':
@@ -197,7 +228,7 @@ const DefenseCanvas = forwardRef(function DefenseCanvas({
       if (d < bd) { bd = d; best = s.id; }
     }
     live.current.onSelect?.(best);
-    if (best) audio?.flip(0);
+    if (best) audio?.tap();
   };
 
   return (

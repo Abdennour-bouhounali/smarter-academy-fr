@@ -9,14 +9,75 @@
 > and the week (Monday → Sunday) are counted in the school time zone (`MadarConfig::timezone()` =
 > `config('app.school_timezone')`, `Europe/Paris` by default). Not true here: the refuel station draws from
 > `content/practice`, which is EMPTY, so it has nothing to serve; the maths-game level families were cut for the Algerian
-> middle-school years, not the French programme. `/espace/madar` no longer exists (the space is `/espace/jeux`). No walk
-> has checked the games in French.
+> middle-school years, not the French programme. `/espace/madar` no longer exists (the space is `/espace/jeux`).
+>
+> **Status (2026-12-09).** The six games, the lobby, the countdown, the HUDs, the sheets, the results and the refuel
+> station were REDRAWN in the look of the student's hub, and each game was given a story led by Zéro: §0, which is
+> authoritative for the look, the stories and the feedback. The server's contract, the rules and the difficulty did not
+> change, with one exception the owner asked for: the explorer's jump (§15). Looked at in a browser at 1366×768 with
+> the API doubled in the page; NOT played by the owner since; phones not looked at; sounds never heard (headless).
+
+## 0. The look and the six stories (2026-12-09)
+
+Owner, 2026-12-09: « upgrade totally the games of the games space to suit the new global design : even the story of the
+game ». The look is the student hub's (`STUDENT_HUB.md`, mockup `docs/reports/mockups/accueil-jeu.html`).
+
+**The look — nothing dark.** A pale sky (`#cfd9ff → #ffe3d3 → #fff1e0`), navy text (`#16203d`), the brand blue
+(`#3b6cf6` / `#2a50c8`) for EVERY outline, pale decor, white cards with a thick blue border and a flat blue shadow, the
+font `'Nunito','Ubuntu','Segoe UI',system-ui,sans-serif`. No dusk, no dark panel, no neon on black, no glow. Rose
+(`#e86fa3`, `#ff8fb1`) means danger, turquoise and leaf green mean good, sun yellow is the main action.
+
+| Piece | Where | What it is |
+|---|---|---|
+| the palette | `features/madar/art/palette.js` (`C`, `FONT`, `rgba`) | the only place a colour of a game is named |
+| the style sheet | `features/madar/madar.css` | the `mg-…` classes: `mg-card`, `mg-chip`, `mg-tag`, `mg-plate`, `mg-banner`, `mg-key`, `mg-btn`, `mg-bubble`, `mg-veil`, `mg-sheet`, and the motions `mg-bob`, `mg-float`, `mg-pop`, `mg-shake`, `mg-pulse`, `mg-caret`, `mg-warp` (stilled by `prefers-reduced-motion`) |
+| the stage | `components/Stage.jsx` | a design box of at least 1270 × 768 — the room a game has beside the nav bar at 1366×768 — scaled to fill its parent exactly, so nothing scrolls on a laptop; under 760 px it becomes a scrolling column. `pass` lets the gestures through to the canvas under a HUD |
+| the drawings | `art/sprites.js` (a cache of SVG drawn once, stamped on the canvas), `art/space.js` (sky, stars, far planets, plates, floating texts), `art/zero.js` (Zéro: pilot, walker, faces), `art/defenseArt.js`, `art/boardingArt.js`, `components/Art.jsx` (`Zero`, `ZeroFace` in the DOM) | every drawing is code — canvas, inline SVG, DOM —, never an image file |
+| the run keys | `components/Hud.jsx › RunKeys` | pause, sound and full screen, top left of every run |
+
+**Zéro leads.** He pilots, walks, watches or speaks in every game, and a first-run bubble (`Countdown.jsx › Coach`,
+once per device and per game) says what to do, why, and the keys.
+
+**The six stories.** The vocabulary of the server — lives, refuelling, ships, shields — keeps its meaning.
+
+| Game | Story | What the old words became |
+|---|---|---|
+| `orbit` « Saut d’orbite » | Zéro does the round of the planets on his rocket: he changes orbit to catch the stars and avoid the pebbles | obstacles = pebbles, belts and a rose comet; a crash = « Aïe, un caillou ! » |
+| `defense` « Défense de la planète » | space junk drifts toward the planet; the student installs sorting machines and holds wave after wave | turrets = « machines de tri » (Laser, Givre, Onde, Canon, Éclair); enemies = junk, a boss = a wreck; crystals = « points de recyclage »; planet health = « planète propre »; the emergency shield = « grand nettoyage » |
+| `explorer` « L’explorateur » | a science outing on the Moon, on Mars and in the nebula: pick the crystals, avoid the critters, reach the rocket before the clock ends | a level = « sortie »; enemies = critters and drones; lava = rose pools |
+| `sniper` « Chasseur de valeurs » | a shower of meteorites over the science club's observatory; each carries a calculation, the telescope catches those worth the target | the cannon = the observatory's telescope; asteroids = meteorites |
+| `odd` « Le pont des nombres » (since 2026-12-10; it replaced « L’intrus », §16ter) | Zéro crosses from island to island: a gap of a written length, planks that each carry a number, drawn to the gap's scale; the planks that fill it exactly make the bridge | a puzzle = a gap; a negative number = a plank « à scier »; the time bar = the tide; a timeout = the tide is up |
+| `mental` « Calcul mental » | a rocket race: Zéro's rocket speeds along three lanes, the calculation is on top, three answers come at him as gates; he goes up or down to cross the right one (since 2026-12-10, §16quater) | an answer = a gate in a lane; the time bar = the distance left to the gates; ten good gates = a stage, to the next planet |
+
+**Feedback — a wrong answer never shows the right one** (owner's rule for every game look, 2026-12-02). It is a rule of
+what the SCREEN shows; the simulations and their timings are untouched.
+
+| Game | After a mistake the screen shows | It never shows |
+|---|---|---|
+| `sniper` | a trap hit: what HIS meteorite is worth; a good meteorite that lands: dust and « Une bonne est passée ! » | which expression was the good one, or its value |
+| `odd` | HIS bridge, too short (a hole, « Il manque un bout ») or too long (« Ça dépasse »), « Trop court : tes planches font N », then his planks fall in the water; a timeout: « Trop tard : la marée est montée ! » | which planks filled the gap (the board never holds the solution in the DOM) |
+| `mental` | the gate HE crossed turns rose, the rocket stalls in it, « Pas cette porte : ta fusée cale. »; the two other gates fade, unmarked | which of the two other gates was right |
+| the refuel station | **still the server's correction** (§5) — the answer key and one sentence | — (open: the owner has not said whether the rule reaches the station) |
+
+**No number is typed in the games' space any more** (2026-12-10): « Calcul mental » is steered (↑ ↓, →) and the bridge is built by picking planks (1–6). Both have on-screen keys or buttons for the mouse and the finger.
+
+**Steering never sticks.** In « L’explorateur » a key's release is heard wherever the focus is, and every held key is
+forgotten on pause or under a sheet, when the tab is hidden and when the window loses focus (`ExplorerCanvas.jsx`).
+
+**Full screen from inside the game** (owner, 2026-12-09). `components/FullKey.jsx` reads the frame's outlet context
+(`{ full, toggleFull }`, `components/student/GameSpaceFrame.jsx`) and draws the key in the lobby (with its label), in
+`RunKeys` during a run and on the veil of a sheet; pressed, it turns sun yellow and reads « Quitter le plein écran ».
+While a game draws its own key, `madar.css` hides the frame's corner key (`.gs-frame:has([data-madar-full]) > .gs-full`).
+Outside a frame — the teacher's own play — no key is drawn.
+
+**Sounds** (`engine/audio.js`): recorded CC0 effects already in the repository (`public/sounds/…`) with a synthesized
+fallback, a synthesized music per game, and the noise of the movement. Mute is kept per device.
 
 ## 1. What it is, and what it is not
 
-Madar is a **game space** of four games in two families (since 2026-10-23):
+Madar is a **game space** of six games in two families (since 2026-10-23):
 - **« Jeux d’adresse »** (fun): the one-tap orbit runner « Saut d’orbite », the tower defense « Défense de la planète » (§14) and the multi-level platformer « L’explorateur » (§15). They are joined to learning by one rule: **hearts are earned by answering the student's own skills (savoir-faire) correctly.**
-- **« Jeux de maths »** (maths): « Chasseur de valeurs » (§16), « L’intrus » (§16ter) and « Calcul mental » (§16quater), where the maths IS the gameplay. A maths game is **free**: it costs no heart and has no revive. It adapts to the student over 50 levels.
+- **« Jeux de maths »** (maths): « Chasseur de valeurs » (§16), « Le pont des nombres » (§16ter) and « Calcul mental » (§16quater), where the maths IS the gameplay. A maths game is **free**: it costs no heart and has no revive. It adapts to the student over 50 levels.
 
 The teacher can close any game for the whole class or for **one student** (§16bis).
 
@@ -62,8 +123,8 @@ Madar is **not** a second exercise engine. Questions are references into `conten
   - **Stars** add points × a multiplier, which rises every 5 stars in a row up to ×4. A missed star resets the multiplier.
   - A rare **shield** absorbs one hit.
 - **Near miss** (« Frôlements » on the results screen): +10 points for leaving an obstacle's lane less than 0.28 s before reaching it.
-- **Sectors.** Every five laps the planet changes: Mercure → Vénus → Terre → Mars → Jupiter → Saturne → Uranus → Neptune → Espace lointain. A banner announces it and the background hue shifts.
-- **Camera.** The ship stays at the **bottom** of the orbit, within thumb reach, and the world turns. The world is mirrored (`mirrorX`): what is coming arrives from the right and moves down to the ship, whose nose points right — the page's reading direction (locked by `render.test.js`).
+- **Sectors.** Every five laps the planet changes: Mercure → Vénus → Terre → Mars → Jupiter → Saturne → Uranus → Neptune → Espace lointain. A banner announces it and the planet's pale colour changes.
+- **Camera.** The ship stays at the **bottom** of the orbit, within thumb reach, and the world turns. What is coming arrives from the **LEFT** and slides down to the ship; Zéro flies to the left, as the game always did (owner, 2026-12-09: « make the robot turning the other side as it was »). The world is not mirrored; `render.test.js` locks the direction.
 
 ### Code layers
 
@@ -71,14 +132,14 @@ The engine is **pure**: `engine/world.js` has no DOM and no clock. `step(world, 
 
 - `GameCanvas.jsx` runs the loop with `requestAnimationFrame`.
 - `engine/render.js` draws it on a 2D canvas, all drawn in code:
-  - starfield parallax, nebula, a planet per sector, lanes, rocks, belts, comets, stars, shields;
-  - the ship and its trail;
+  - the pale sky, far planets, a planet per sector, lanes, pebbles, belts, the rose comet, stars, shields;
+  - Zéro on his rocket (`art/zero.js › zeroPilot`, the chosen ship's hull) and its flame;
   - particles, shake and flash.
-- `engine/audio.js` synthesizes the sounds with WebAudio. There are no audio files, and the mute choice is stored per device in `localStorage`.
+- `engine/audio.js` plays the sounds (§0): recorded effects with a synthesized fallback, a synthesized music. The mute choice is stored per device in `localStorage`.
 - `buzz()` vibrates phones.
 
 Rendering rules:
-- **No `shadowBlur`.** Glows are pre-rendered sprites drawn additively.
+- **No `shadowBlur`, no glow.** A drawing is an SVG built once and stamped (`art/sprites.js`); outlines are the brand blue.
 - The canvas sets `ctx.direction = 'ltr'` explicitly, so canvas text always reads left to right whatever the page.
 - Reduced motion (`useReducedMotion`) removes shake and flash and thins the particles.
 - A hidden tab pauses the run, so a student never dies while away.
@@ -147,7 +208,7 @@ The question is served **without its answer key** (`ChallengeQuestionPresenter::
 
 Every judged answer becomes **ordinary learning evidence**: practice weight, `attemptId = evidence_attempt_id`, `sourceId = madar:{uuid}`.
 
-On screen the question sits on a **white card** in the middle of the dark game. Maths reads best black on white.
+On screen the question sits on a **white card** on the pale sky, like every card of the space (§0). `MadarPage` and the hub's room mount `components/RefuelStation` with the same props: its signature is a contract.
 
 **Why this question** (owner, 2026-10-23). At the bottom of the card, one line says why the selector chose the question: `refuel.reason`, which is `madar_refuels.reason` (`ChallengeQuestionSelector::REASON_*`). The sentence is always true to the reason:
 
@@ -224,7 +285,7 @@ The tab shows the last 20 changes and whether the student has seen each one.
 
 ## 6. Ships
 
-The rules live in `MadarShips::CATALOGUE`. The look lives in `engine/ships.js`: hull path, cockpit and colours, drawn on the canvas in flight and as SVG in `ShipIcon.jsx`.
+The rules live in `MadarShips::CATALOGUE`. The look lives in `engine/ships.js` (hull path, cockpit, pale colours) and is drawn as SVG by `ShipIcon.jsx` (hangar, ranking, « Calcul mental »'s racers) and, in flight, with Zéro aboard (`art/zero.js`). The hangar's pictures face right; in « Saut d’orbite » the same rocket flies left.
 
 | id | Name | Unlocks at |
 |---|---|---|
@@ -308,11 +369,11 @@ Refusals carry a closed `reason` (`MadarException`): 404 `not_found`; 409 `run_c
 
 ## 11. Screens and responsiveness
 
-The game pages (`/espace/jeux`, `/espace/jeux/:game`) are full screen and **outside `StudentLayout`**: no sidebar, no tab bar.
-- **Phone, portrait (390×844):** title, then the visible orbit, then one column (launch panel, leaderboard, hangar). Buttons are at least 52–68 px. Sheets stick to the bottom on phones and are centred from `sm`. The refuel buttons are sticky at the bottom.
-- **Laptop (1366×768):** the launch column on the start side, the leaderboard and hangar on the end side, the orbit in the middle.
+The game pages (`/espace/jeux`, `/espace/jeux/:game`) open INSIDE the student's shell, beside its nav bar, under `components/student/GameSpaceFrame.jsx`; they take the whole screen only when the student presses « Plein écran » (owner, 2026-12-09; STUDENT_HUB.md §2bis). The teacher's own play (`/enseignant/classes/:classId/jeux`) keeps the full window.
+- **Laptop (1366×768) — the one size looked at.** Every screen is a `Stage` (§0): the lobby has the launch column on the left, the game's picture (or its attract mode) in the middle, the ranking and the hangar on the right; nothing scrolls.
+- **Phone (< 760 px):** the stage becomes one scrolling column; sheets stick to the bottom. NOT looked at since the redo of 2026-12-09.
 - **Orbit radius:** `min(0.36·w, 0.34·h)`, so both lanes and the ship fit at both sizes.
-- **Colours:** dark space for the game world, a deliberate exception to the light challenge pages; the question card is white. Every number is in `dir="ltr"` and every name in `<bdi>`. The « −1 ❤️ » cost is the `CostBadge` component, with fixed left-to-right order.
+- **Colours:** the hub's pale look everywhere (§0) — the former « dark space » exception is gone. Every name is in `<bdi>`. The « −1 ❤️ » cost is the `CostBadge` component. A counter « x / y » is written with non-breaking spaces (`unbreakableCounters.test.js`).
 
 ## 12. Frontend files
 
@@ -320,16 +381,19 @@ The game pages (`/espace/jeux`, `/espace/jeux/:game`) are full screen and **outs
 services/madarService.js, services/teacher/madarService.js
 features/madar/engine/   constants.js (PHYSICS mirror, lanes, sectors) · rng.js · world.js (pure sim) · bound.js (server bound mirror)
                          render.js (canvas) · fx.js (particles, floaters, shake) · audio.js (WebAudio + buzz) · ships.js
+features/madar/art/      palette.js · sprites.js · space.js · zero.js · defenseArt.js   (the look, §0)
+features/madar/madar.css                     the `mg-…` classes (§0)
 features/madar/madarModel.js                 pure UI helpers (score format, crash options, rank movement, next ship, play blocker)
-features/madar/components/                   GameCanvas, Hud, Lobby, Leaderboard, ShipBay, ShipIcon, HeartsRow, CostBadge, Panel,
-                                             Sheet, CrashSheet, PauseSheet, Results, RefuelStation, Countdown (+ Coach)
+features/madar/components/                   Stage, Art, FullKey, GameCanvas, Hud (+ RunKeys), Lobby, Leaderboard, ShipBay, ShipIcon,
+                                             HeartsRow, CostBadge, Panel, Sheet, CrashSheet, PauseSheet, Results, RefuelStation,
+                                             Countdown (+ Coach)
 pages/student/madar/MadarPage.jsx            the state machine (lazy route /espace/jeux/:game)
 features/teacher/madar/MadarTab.jsx          class tab (reuses Toggle from dailyChallenge/ClassChallengeSettings)
 pages/teacher/MadarDisplayPage.jsx           board display (own <Suspense>)
 i18n/locales/fr/madar.json                   ON-DEMAND namespace (BUNDLE_BOUNDARIES.md); nav labels in `nav`, tab label in `teacher`
 ```
 
-Entry cost: two nav strings, one tab label and one error key. Everything else is in lazy chunks (`MadarPage` ≈ 70 KB raw).
+Entry cost: two nav strings, one tab label and one error key. Everything else is in lazy chunks (`MadarPage` ≈ 200 KB raw with the six games and their drawings, 2026-12-09).
 
 ## 13. Tests that own this document
 
@@ -356,6 +420,9 @@ The second game of the space, a tower defense that trains **planning and strateg
 
 ### How it plays
 
+On screen since 2026-12-09 the story is a clean-up (§0): the « ships » below are pieces of space junk, the turrets are
+sorting machines, crystals are « points de recyclage ». The ids, the rules and the numbers are unchanged.
+
 - **The board.** Ships come from the edge and spiral toward the planet. The student taps one of **14 slots**, on two rings, to build a turret, then taps it again to upgrade (levels 1–3) or sell it (60 % refund).
 - **Slow motion.** The menu sits at the bottom of the screen, and time runs at 30 % while it is open.
 - **Laptop shortcuts:** `1–5` build, `U` upgrade, `S` sell, `Esc` close.
@@ -372,7 +439,7 @@ The second game of the space, a tower defense that trains **planning and strateg
   - shield: beam weapons do only half damage, so the student needs a pulse or a rail;
   - a **boss** every 5 waves.
 - **Waves follow a FIXED schedule.** Wave 1 starts at 4 s; wave k+1 starts after wave k's spawn window (10 + k s, at most 22) plus 5 s. Nobody can speed it up.
-- **Telegraphed entries.** Red chevrons show **where** the next wave will come from during the 5-second gap, so placement is a real decision.
+- **Telegraphed entries.** Coral chevrons show **where** the next wave will come from during the 5-second gap, so placement is a real decision.
 - **Score** = points for enemies destroyed (scout 5, swarm 2, tank 15, shield 10, boss 150) + 100 × k when wave k is **completed**. Destroyed enemies also give **crystals**, the currency for turrets (150 at the start, plus a bonus per wave). The game ends when the planet's health (20) reaches 0.
 - **Emergency shield:** health back to 10, nearby enemies destroyed with no points, 2 s of grace. Costs one heart, at most 2 per game.
 - **The weekly map.** The server seed is `crc32("defense|c{class}|{week}")`, so **the whole class plays the same map all week** and the ranking compares like with like. An independent student gets their own map per week.
@@ -423,7 +490,7 @@ A rule of `null` means "always open". It is checked with `array_key_exists`, not
 
 ### Frontend
 
-- `features/madar/defense/`: `constants.js` (schedule mirror, slots, enemies, turrets), `sim.js` (pure simulation and the attract-mode bot), `bound.js`, `render.js` (canvas).
+- `features/madar/defense/`: `constants.js` (schedule mirror, slots, enemies, turrets), `sim.js` (pure simulation and the attract-mode bot), `bound.js`, `render.js` (canvas; its drawings are `art/defenseArt.js`).
 - `components/DefenseCanvas.jsx`, `DefenseHud.jsx` (score, wave, next-wave timer, crystals, planet health, wave banner), `BuildMenu.jsx`, `TurretIcon.jsx`, `TurretBay.jsx`.
 - `MadarPage` runs both games through the same state machine.
 - **Balance**, measured with the bot and no emergency shields: it survives 5 to 11 waves, 1.5–3.5 minutes. A student who places turrets toward the entries does better.
@@ -432,7 +499,7 @@ A rule of `null` means "always open". It is checked with `array_key_exists`, not
 
 ### The student space: `/espace/jeux`
 
-`GamesHub` is full screen. It holds what the games **share**:
+`GamesHub` holds what the games **share** (on a wide window it draws them as the hub's room, `features/hub/HubGames`, STUDENT_HUB.md §1bis; the page described here is behind « Liste » and on a narrow window):
 - the hearts and their daily rule, and today's runs out of the cap;
 - the refuel station (`RefuelStation`, `base` context);
 - the teacher's heart messages (`AdjustmentNotice`).
@@ -462,10 +529,10 @@ The same panel is the « Espace jeux » tab on each class page.
 
 ### « L’explorateur » — the platformer
 
-This is **an original game in the platformer genre**. No character, name or graphic is taken from an existing game. The hero is an astronaut, and the level runs **left to right**, the page's reading direction: → moves forward (`explorer/render.js`, `INPUT_KEYS` in `explorer/sim.js`). A run is one level. There are **12 levels in 3 worlds** (the Moon 1–4, Mars 5–8 with lava, the Nebula 9–12).
+This is **an original game in the platformer genre**. No character, name or graphic is taken from an existing game. The hero is Zéro on a science outing (§0; a level is a « sortie » on screen), and the level runs **left to right**, the page's reading direction: → moves forward (`explorer/render.js`, `INPUT_KEYS` in `explorer/sim.js`). A run is one level. There are **12 levels in 3 worlds** (the Moon 1–4, Mars 5–8 with lava, the Nebula 9–12).
 
 **In a level:**
-- run, and a variable-height jump (with grace time and jump buffering);
+- run, and a variable-height jump (with grace time and jump buffering). A full jump rises **4.8 tiles** (`jumpVelocity` 24, `gravity` 60 — it was 18, 2.7 tiles): the owner asked on 2026-12-09 that Zéro be able to get on top of the rows of blocks, which stand 4 tiles above the ground. The number is written in `scripts/games/build-explorer-levels.mjs`, which generates `levels.json`. The server reads `runSpeed`, the cards and the scoring, never the jump; pits and gaps are easier than before;
 - **crystal blocks** to hit from below (+10);
 - a **shield block** (protects from one hit);
 - free crystals;
@@ -510,7 +577,7 @@ The **next level unlocks** when the previous one is completed (`madar_level_prog
 **Teacher:** in Explorer mode the table shows total stars and levels completed out of 12.
 
 **Frontend:**
-- `features/madar/explorer/`: `sim.js` (pure physics), `render.js` (canvas, x growing to the right, 3 world themes, astronaut, enemies, blocks, rocket, parallax), `bot.js` (the bot behind the lobby), `solver.js` (the proof);
+- `features/madar/explorer/`: `sim.js` (pure physics), `render.js` (canvas, x growing to the right, 3 pale world themes, Zéro — a compact walker whose legs follow the step phase, arms up while he rises, out while he falls, a squash on landing —, critters, blocks, rocket, parallax), `bot.js` (the bot behind the lobby), `solver.js` (the proof);
 - `components/ExplorerCanvas.jsx`, `ExplorerHud.jsx`, `TouchControls.jsx`, `LevelMap.jsx`, `ExplorerResults.jsx`;
 - `pages/student/madar/GamesHub.jsx`, `pages/teacher/TeacherGamesPage.jsx`.
 
@@ -523,18 +590,18 @@ The **next level unlocks** when the previous one is completed (`madar_level_prog
 **Goal: observation.** The student sees an expression and recognises its value.
 
 **How it plays:**
-- **The board.** Asteroids fall from the top, each carrying an expression on a **white plate** (black on white). The TARGET (a value) sits in the HUD on a white card.
-- **Hitting.** The student taps only the asteroids **equal** to the target. A cannon on the planet fires at the card.
+- **The board.** Meteorites fall from the top over the science club's observatory (§0), each carrying an expression on a **white plate** (navy on white). The TARGET (a value) sits in the HUD on a white card, « Attrape ce qui vaut ».
+- **Hitting.** The student taps only the meteorites **equal** to the target. The observatory's telescope turns and sends a beam at the card; Zéro, beside the dome, cheers or winces.
 - **Gestures.** One gesture: tap or click. It is played on phones and laptops (§11).
 - **A round** = one target and **8 cards**, 3 or 4 of them equal. The rest are **traps**: the real mistakes of 11–13-year-olds.
 
-**Feedback shows the value; it never states the rule:**
+**Feedback never states the rule, and never shows the right answer after a mistake** (§0, since 2026-12-09):
 
 | Event | Effect |
 |---|---|
 | equal card hit | + (10 + 2 × (level − 1)) × multiplier (×1 → ×4, one step every 5 hits in a row) |
-| trap hit | −1 shield, the streak drops, and the card shows « = » **what it is really worth** (red plate) |
-| equal card that lands | −1 shield, it shows « = » the target (green plate) |
+| trap hit | −1 shield, the streak drops, and the card shows « = » **what it is really worth** (rose plate) — HIS card's own value |
+| equal card that lands | −1 shield, a puff of dust and « Une bonne est passée ! » — the expression and its value are NOT shown |
 | trap that lands | nothing: well seen |
 | perfect round (all equal cards hit, no fault) | + 3 × the level's points, and one shield back (3 at most) |
 
@@ -661,14 +728,14 @@ The score bound is multiplied by 1.1, plus 100. Anything above is clamped and fl
   - `sim.js`: the pure simulation, `step` / `tap`, the position changing round after round, plus the attract-mode autopilot;
   - `bound.js`;
   - `mathDraw.js`: maths on the canvas — stacked fractions, a drawn radical, exponents, written piece by piece from left to right (`ctx.direction = 'ltr'`);
-  - `render.js`: asteroids, plates, the cannon, the ground;
+  - `render.js`: the sky, meteorites and their plates, the hill and its village, the observatory and its telescope, Zéro;
   - tests `cards.test.js` and `sim.test.js`.
 - Components:
   - `SniperCanvas.jsx`: `dir="ltr"` canvas, loop, tap, feedback, level change;
   - `SniperHud.jsx`: target card with its prompt, score, 3 shields, multiplier, « Palier n A/B/C », the level-change banner;
   - `MathTokens.jsx`: the same expression in DOM, `dir="ltr"`, `role="math"`;
   - `MathLevelMap.jsx`: the student's position, a bar over 150 sub-levels, the map of the 11 families with open and closed levels.
-- The lobby shows « Gratuit » instead of the cost. The coach sits under the field so it does not cover the target.
+- The lobby shows « Gratuit » instead of the cost. The coach sits at the bottom right, clear of the target; in « Le pont des nombres » at the right, above the far shore, in « Calcul mental » between the rocket and the gates (`Countdown.jsx › PLACE`).
 - API: `SniperScoring.php` (positions, entry, bound, settle), `MadarMathProgress`, `MadarRun::GAME_SNIPER / CATEGORIES / FREE_GAMES`, `MadarService::sniperView / mathProgress / levelChange`. Migration `2026_10_23_000003`.
 
 **Future maths games reuse this framework**: the same 50 levels, positions, adaptation and progress table, with `game` as the key.
@@ -702,27 +769,58 @@ The class-wide switch (`madar_class_settings.disabled_games`) is unchanged. On t
 - a game closed for one student only (other students unaffected, the class closure wins, reopening);
 - the refusals: outsider, unknown game, another teacher.
 
-## 16ter. « L’intrus » — the odd one out, the second maths game (2026-10-23)
+## 16ter. « Le pont des nombres » — the second maths game (2026-12-10; it replaced « L’intrus »)
 
-**Goal: observation one step further.** No target is written. The student must SEE what the cards share.
+**Why.** « L’intrus » (2026-10-23: four or five tickets, all equal except one, no target written) was judged too hard
+by the owner on 2026-12-09: « this game and so defficult, think outside the box and remplace it with another amazing
+game ». Its screen (`OddBoard.jsx`), its drawings (`art/boardingArt.js`) and its puzzles are deleted. The game's id on
+the server stays **`odd`** — the route `/espace/jeux/odd`, the runs, the positions and the leaderboard are unchanged.
+
+**Goal: compose a number.** A gap has a written length; the student picks the planks that fill it EXACTLY. It is the
+reverse of « Calcul mental »: the result is given, the parts are to be found.
 
 **How it plays:**
-- **The puzzle.** 4 or 5 white cards are all equal except ONE, « l’intrus ». The student taps the odd one out before the time bar runs out: 15 s, then less and less, never under 7 s.
-- **The reveal.** After each pick the answer stays on screen for 1.2 s (`reveal_ms`):
-  - « Toutes valent 3 » (or « Toutes ont pour solution … » / « Toutes valent, pour x = …, … », depending on the level's mode);
-  - the odd card marked « L’intrus » with its value (9);
-  - a wrongly picked card shows its own value.
-- **Shields.** A wrong pick or a timeout costs one of 3 shields. There is no revive; the game is free.
-- **Controls.** Tap or click a card; on a laptop, the keys 1–5.
-- **The board** is DOM, not a canvas: real text, big tap targets, `MathTokens` for the maths.
+- **The puzzle.** Zéro stands on the left shore. The gap's length is written on top and above the gap. On the quay,
+  4 to 6 planks each carry a number. **Exactly one** choice of `k` planks (2, later 3) fills the gap.
+- **To scale.** ONE scale serves the gap and every plank (`BridgeBoard.jsx › layoutOf`): a plank twice as long carries
+  a number twice as big. Each plank picked is laid on the gap at once, so the student SEES what is left to fill.
+- **A plank « à scier ».** A negative number is a rose, hatched plank: it removes its length from the end of the
+  bridge (the relatives' levels). The removed part is drawn hatched.
+- **Judged at the last plank.** A plank laid can be taken back (click it again, or Backspace) until the `k`-th is laid.
+  - **exact:** « Pile ! 32 − 15 = 17 », Zéro walks across, the next island slides in from the right;
+  - **too short / too long:** the bridge shows it, « Trop court : tes planches font 60 », the planks fall in the
+    water; the right planks are never shown (§0);
+  - **a timeout:** the tide rises, « Trop tard : la marée est montée ! ».
+- **The clock is wide:** 25 s, then less and less, never under 12 s (`odd/constants.js`; the server does not use it).
+- **Shields.** A wrong bridge or a timeout costs one of 3 shields. No revive; the game is free. The warm-up round is
+  free (§16).
+- **Controls.** Click a plank; on a laptop the keys 1–6, Backspace takes the last plank back.
+- **The board** is DOM, not a canvas: real text, real buttons, `MathTokens` for the maths.
 
-**The same 50 levels.**
-- Each puzzle is built from the « Chasseur de valeurs » deck (`odd/puzzle.js` → `makeRound`): the cards equal to the round's target, plus ONE trap, the typical mistake that looks like the others.
-- Its truth is therefore the deck's, re-read by `cards.test.js`. `odd/sim.test.js` checks every level × sub-level: exactly one odd card, and all the others share the round's value.
-- The student has their **own position in this game** (`madar_math_progress`, `game = 'odd'`), with the same entry by year and the same map.
+### Its own 50 levels (`odd/levels.js`)
+
+| Family | Levels |
+|---|---|
+| Deux planches | sums to 10, 20, 50, 100; whole tens; to 1 000 |
+| Trois planches | the same, three planks |
+| Produits et quotients | planks that carry « 3 × 4 » or « 24 ÷ 6 »; a product and a number; three products |
+| Nombres décimaux | tenths; completing to a whole number; hundredths; mixed; three planks |
+| Fractions | same denominator; halves, quarters, eighths; one denominator a multiple of the other; a whole and a fraction; unlike denominators; three fractions |
+| Planches à scier | a plank and a cut; a big plank; two planks and a cut; a plank and two cuts; a decimal, a fraction; mixed |
+| Carrés et racines | squares; cubes and powers of 2; square roots; mixed; a × 10ᵏ |
+| Planches à calculer | « 25 % de 80 »; a fraction of a number; « 4 + 3 × 5 »; three planks; level 50 « Le défi du champion » |
+
+- **A puzzle** (`odd/puzzle.js › makePuzzle(seed, i, {level, sub})`): planks of distinct exact values (rationals of
+  `sniper/cards.js`), a positive gap never more than four times shorter than the longest plank (so it shows at scale),
+  and exactly one `k`-subset whose sum is the gap. Sub-levels A / B / C: bigger numbers, one more plank on the quay.
+- The **positions** (0…149), the **entry by year** and the **points** are still `sniper`'s (`config/madar.php ›
+  sniper`): the server only knows a level's number. `MathLevelMap` takes `catalog="odd"` for this game's 8 families.
+- The student keeps their **own position in this game** (`madar_math_progress`, `game = 'odd'`). A position reached
+  in « L’intrus » is kept as a number: it now names a level of the bridge. [NOT CHECKED: no real student had one.]
 - Adaptation runs **every 5 puzzles** (`puzzles_per_round`), with the same rules (`sniper/adapt.js`).
 
-**Server bound (`OddScoring`, mirrored by `odd/bound.js`).** A puzzle cannot be solved faster than `min_puzzle_ms` (1 s), because the client shows the answer for 1.2 s:
+**Server bound (`OddScoring`, mirrored by `odd/bound.js`) — unchanged.** A puzzle cannot be solved faster than
+`min_puzzle_ms` (1 s), because the client holds what happened for 1.2 s (`reveal_ms`):
 
 ```text
 puzzles          ≤ ⌊T / 1 s⌋ + 1
@@ -731,15 +829,20 @@ level of puzzle i ≤ level(s0 + ⌊i / 5⌋)
 score            ≤ Σ puzzles of points(level) × 4  +  Σ rounds of 3 × points(level)
 ```
 
-The positions, the entry by year and the points come from `SniperScoring`: the maths games share their 50 levels.
 - `finish {score, stars = hits, wave = rounds, position, peak}`.
 - Config: `config/madar.php › odd`, mirrored by `odd/constants.js`.
 
 **Code:**
-- `features/madar/odd/`: `constants.js`, `puzzle.js`, `sim.js` (`pick` / `step`, reveal, rounds, autopilot), `bound.js`, `sim.test.js`;
-- `components/OddBoard.jsx`: board, HUD, timer, reveal, keyboard;
-- API: `OddScoring.php`, `MadarRun::GAME_ODD`, `MadarRun::isMath()`, `MadarService::mathView / mathScoring`;
-- test `MadarOddTest`.
+- `features/madar/odd/`: `levels.js` (the catalogue and the plank makers), `puzzle.js` (`makePuzzle`, `fits`,
+  `sumOf`, `sizeOf`), `sim.js` (`toggle` / `step`, the reveal, rounds, autopilot), `constants.js`, `bound.js`,
+  `sim.test.js` (50 levels × 3 sub-levels × 2 seeds × 6 puzzles: one exact choice, distinct planks, a visible gap;
+  the rules; the server bound);
+- `components/BridgeBoard.jsx`: the two shores and the water, the gap's measure, the bridge to scale, the quay,
+  Zéro (`art/zero.js › zeroWalker`) who crosses, the HUD, the « Marée » timer, the keyboard;
+- API (unchanged): `OddScoring.php`, `MadarRun::GAME_ODD`, `MadarRun::isMath()`, `MadarService::mathView / mathScoring`;
+  test `MadarOddTest`.
+- **Not seen / not done:** a phone; a whole game played by a person; the teacher's « Défie ton professeur » with this
+  game (the teacher's table shows a level's number only, so it needs no name). [NOT CHECKED]
 
 The generalisation for any maths game: `MadarRun::isMath`, `mathView(game)` in `GET /madar › {sniper, odd}`, and the teacher's `mathLevel` for both games.
 
@@ -747,19 +850,29 @@ The generalisation for any maths game: `MadarRun::isMath`, `mathView(game)` in `
 
 **Goal: fast, exact mental arithmetic, all four operations.** The owner's range: from « 2 + 1 » to « 2569 + 176 », from « 2 × 3 » to « 11 × 25 ».
 
-**How it plays:**
-- **A problem** sits in a white card inside a **time ring**: 12 s, then less and less, never under 6 s.
-- **Answering.** The student types the answer on the on-screen **keypad** (thumb on a phone) or the keyboard (laptop: digits, `-`, `,`, Backspace, Enter).
-- **The slots.** Boxes show how many characters the answer has. The answer is **sent by itself** when they are full, so the game is fast.
+**How it plays (since 2026-12-10 — the owner: « the robot with the rocket must be speeding and the question appear in
+the top and the student move the robot up down to chose the correct answer »; typing is gone):**
+- **The calculation** sits on top, in a white card under a **time bar**: 12 s, then less and less, never under 6 s.
+- **Three gates** come at Zéro's rocket from the right, one per lane, each with an answer: the right one and two
+  NEIGHBOURS — the mistakes really made (one unit off, a ten forgotten, the sign, the comma shifted;
+  `mental/levels.js › choicesFor`). Never a negative answer when the calculation has none.
+- **Steering.** ↑ / ↓ (or Z / S, or a click in a lane, or the on-screen keys) move the rocket one lane; it stays in
+  its lane from one calculation to the next. Steering never sticks: it answers even while a gate is crossed.
+- **Crossing.** The gates reach the rocket when the bar is empty, and it crosses the one of its lane — or at once if
+  he DASHES (→, Space, Enter, the « Foncer » key, or a click on a gate, which aims and dashes).
+- There is no timeout any more: the rocket is always in a lane.
 
 **What makes it fun, without ever stating a rule:**
-- a **rocket** climbs one step per correct answer toward the next planet, with a new planet every 10 correct answers (« Destination atteinte : Mars ! »);
-- the stars scroll faster as the streak grows; « 🔥 n · ×m »; « n d’affilée — vitesse lumière ! » every 5 in a row;
-- a **speed bonus** « ⚡ » from the time left;
-- a wrong answer shakes the card and shows the right answer for 1.4 s, long enough to read it.
+- the rocket **speeds**: six rows of speed lines rush past, faster as the streak grows; its flame always burns and
+  grows with the streak;
+- a **stage** (§0): ten good gates lead to the next planet (the dots at the top right); « 🔥 n · ×m »; a banner every
+  5 in a row;
+- a **speed bonus**, shown as a « Turbo » tag, from the time left when the gate is crossed;
+- a wrong gate stalls the rocket in it for 1.4 s; that gate turns rose, the two others fade unmarked — the right
+  answer is NOT shown (§0).
 
 **Shields and adaptation.**
-- 3 shields; a wrong answer or a timeout costs one. There is no revive, and the game is free.
+- 3 shields; a wrong gate costs one. There is no revive, and the game is free.
 - The level adapts every 5 answers (`sniper/adapt.js`), with the same rules as the other maths games.
 
 ### Its own 50 levels (`mental/levels.js`)
@@ -782,12 +895,12 @@ The game has its own ladder, 3 sub-levels each, in 9 families:
 - **Entry by year** (`config/madar.php › mental.entry`; the web mirror `MENTAL_ENTRY` is gone from the tree — [NOT CHECKED 2026-11-22] where the web reads it now): `6e` → 3, `5e` → 7, `4e` → 11, `3e` → 15 (the Algerian years' entries, renamed). Every easier level is open, so « 2 + 1 » can always be replayed.
 - **Warm-up.** Like every maths game, it opens two levels lower with a free first round (§16).
 - **Answers** are always an integer or a finite decimal, written with the comma (« 1,2 », « −4 »).
-- **Tests:** `mental/levels.test.js` re-reads every problem (50 levels × 3 sub-levels × 4 seeds × 25) with an independent evaluator, and checks that answers grow from level 1 to 28.
+- **Tests:** `mental/levels.test.js` re-reads every problem (50 levels × 3 sub-levels × 4 seeds × 25) with an independent evaluator, checks that answers grow from level 1 to 28, and that every problem offers three different answers, exactly one right.
 
 ### Server bound
 
-It is the « L’intrus » bound (`OddScoring`) with `config/madar.php › mental`:
-- a problem ≥ 700 ms (`min_puzzle_ms`): the client shows the result 0.7 s, 1.4 s after a fault;
+It is the bound of the game `odd` (`OddScoring`) with `config/madar.php › mental`:
+- a problem ≥ 700 ms (`min_puzzle_ms`): the client holds the verdict 0.7 s, 1.4 s after a fault;
 - 5 problems per round;
 - plus a speed bonus of at most 1 × the level's points per problem (`speed_factor`).
 
@@ -798,12 +911,12 @@ The positions (0…149) and points come from `SniperScoring`.
 ### Code
 
 - `features/madar/mental/`:
-  - `levels.js`: the catalogue, the generators, `makeProblem(seed, i, {level, sub})`, `MENTAL_ENTRY`;
+  - `levels.js`: the catalogue, the generators, `makeProblem(seed, i, {level, sub})` and its three answers;
   - `constants.js`;
-  - `sim.js`: `press` / `step`, auto-submit, feedback, rounds, autopilot;
+  - `sim.js`: `steer` / `aim` / `boost` / `step`, the lane, feedback, rounds, autopilot;
   - `bound.js`;
   - tests `levels.test.js` and `sim.test.js`.
-- `components/MentalBoard.jsx`: rocket, stars, time ring, slots, keypad, keyboard, banners.
+- `components/MentalBoard.jsx`: the three lanes and their speed lines, Zéro's rocket and its flame, the gates, the calculation and its time bar, the stage's dots and planet, the on-screen keys, the keyboard, the banners.
 - `MathLevelMap` takes `catalog="mental"`, so the map shows this game's own 9 families.
 - Server:
   - API: `MadarRun::GAME_MENTAL`; `mathScoring()` returns `OddScoring` with `config('madar.mental')`;
@@ -858,7 +971,7 @@ PATCH  /teacher/classrooms/{id}/madar/play/ship               {ship}
 - The class tab shows « Votre place dans la classe cette semaine : n · score » and the button « Jouer avec ma classe et défier mes élèves ».
 
 **Frontend.**
-- The SAME pages (`GamesHub`, `MadarPage`) serve `/enseignant/classes/:classId/jeux` and `/enseignant/classes/:classId/jeux/:game`, full screen.
+- The SAME pages (`GamesHub`, `MadarPage`) serve `/enseignant/classes/:classId/jeux` and `/enseignant/classes/:classId/jeux/:game`, in the whole window (no frame, so no full-screen key, §0).
 - `features/madar/madarScope.js › useMadarScope()` picks the API (`services/madarService.js › madarApi(classId)`), the hub address and the exit.
 - The hub shows the class and the teacher's rule (« Professeur : vous jouez sans vies… »).
 - `Leaderboard` and the board display show the « Professeur » badge.

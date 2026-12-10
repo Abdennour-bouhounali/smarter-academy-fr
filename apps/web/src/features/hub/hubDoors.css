@@ -1,0 +1,146 @@
+/* THE DOORS OF A LESSON (owner, 2026-12-09 / 2026-12-10; STUDENT_HUB.md §1quater) — the lesson home « Le quartier », and
+   what the pages behind its doors share: Zéro standing, his bubble, a gear, the small living pictures of a billboard.
+   Same rules as hub.css: every class and keyframe is prefixed `hb-`, the stage is 1366 × 732. */
+
+/* ---------- Zéro standing: he points, walks, cheers ---------- */
+.hb-zw{display:block;width:100%;height:auto;overflow:visible}
+.hb-zwb{animation:hb-bob 1.5s ease-in-out infinite alternate}
+.hb-arf{transform-origin:86px 92px;animation:hb-point 1.1s ease-in-out infinite alternate}
+@keyframes hb-point{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+.hb-zw.hb-cheer .hb-arf{animation:hb-cheer .28s ease-in-out 6 alternate}
+.hb-zw.hb-cheer .hb-arb{transform-origin:40px 92px;animation:hb-cheer2 .28s ease-in-out 6 alternate}
+@keyframes hb-cheer{from{transform:rotate(-30deg)}to{transform:rotate(-62deg)}}
+@keyframes hb-cheer2{from{transform:rotate(60deg)}to{transform:rotate(110deg)}}
+.hb-zw.hb-cheer .hb-zwb{animation:hb-hop .28s ease-out 6 alternate}
+@keyframes hb-hop{to{transform:translateY(-12px)}}
+.hb-zw.hb-walk .hb-lgf{transform-origin:70px 128px;animation:hb-step .32s ease-in-out infinite alternate}
+.hb-zw.hb-walk .hb-lgb{transform-origin:54px 128px;animation:hb-step .32s ease-in-out infinite alternate-reverse}
+@keyframes hb-step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.hb-gear{transform-box:fill-box;transform-origin:center;animation:hb-spin 3.4s linear infinite}
+.hb-pulse{animation:hb-beat .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.hb-flagw{transform-box:fill-box;transform-origin:0 50%;animation:hb-flagw 1.1s ease-in-out infinite alternate}
+@keyframes hb-flagw{from{transform:skewY(-5deg) scaleX(.94)}to{transform:skewY(6deg)}}
+.hb-puff{transform-box:fill-box;transform-origin:center;animation:hb-puff 2.6s ease-out infinite}
+@keyframes hb-puff{from{transform:translateY(0) scale(.5);opacity:.95}to{transform:translateY(-40px) scale(1.5);opacity:0}}
+@keyframes hb-qdisc{to{transform:scale(1.1)}}
+@keyframes hb-shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes hb-fpop{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@keyframes hb-fr{from{transform:translateX(110px);opacity:0}}
+@keyframes hb-fl{from{transform:translateX(-110px);opacity:0}}
+
+/* Zéro's bubble on a page: it says what he thinks of the last gesture (pale green: right, pale pink: not yet) */
+.hb-bub{position:relative;background:#fff;border:3.5px solid var(--line);border-radius:18px;padding:9px 15px;font-size:18px;line-height:1.3;font-weight:700}
+.hb-bub::before{content:"";position:absolute;left:-11px;top:17px;width:16px;height:16px;background:inherit;border-left:3.5px solid;border-bottom:3.5px solid;
+  border-color:inherit;transform:rotate(45deg)}
+.hb-bub.hb-no{background:#fde4ee;border-color:var(--coral);animation:hb-shake .3s}
+.hb-bub.hb-yes{background:#dff5e6;border-color:var(--leaf);animation:hb-pop .3s cubic-bezier(.2,1.5,.4,1)}
+
+/* the full-screen key of a page behind a door (components/student/DoorFrame.jsx): a key of the hud */
+.hb-btn.hb-sq{width:46px;padding:0;justify-content:center}
+.hb-btn.hb-sq svg{width:22px;height:22px}
+
+/* ---------- a billboard's living picture: 320 × 180, scaled by --s ---------- */
+.hb-bw{display:block;position:relative;width:calc(320px*var(--s,1));height:calc(180px*var(--s,1));overflow:hidden;border-radius:12px;background:#fff}
+.hb-bw>.hb-pv{transform:scale(var(--s,1));transform-origin:0 0}
+.hb-pv{position:relative;width:320px;height:180px;background:#fff;overflow:hidden;text-align:left;color:var(--ink)}
+.hb-pv .katex{font-size:1em}
+.hb-pvs .hb-ph{position:absolute;left:10px;right:10px;top:9px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden}
+.hb-pvs .hb-ph i{font-style:normal;font-size:13px;padding:1px 9px;border-radius:99px;background:#dde5fb;border:2px solid var(--line);flex:none}
+.hb-pvs .hb-ph span{overflow:hidden;text-overflow:ellipsis}
+.hb-pvs .hb-pfm{position:absolute;left:10px;right:10px;top:46px;height:98px;border-radius:14px;background:#eef2ff;border:2.5px solid var(--line);display:grid;place-items:center;
+  padding:0 10px;font-size:21px;font-weight:700;text-align:center;line-height:1.25;overflow:hidden;animation:hb-fpop .4s .1s cubic-bezier(.2,1.5,.4,1) backwards}
+.hb-pvs .hb-pdots{position:absolute;left:0;right:0;top:156px;display:flex;justify-content:center;gap:7px}
+.hb-pvs .hb-pdots u{width:10px;height:10px;border-radius:50%;background:#dfe6ff}.hb-pvs .hb-pdots u.hb-on{background:var(--line)}
+.hb-pv-wait{position:absolute;inset:46px 10px 36px;border-radius:14px;background:#eef2ff;border:2.5px dashed #c3cdf0}
+.hb-pvl>span:first-child,.hb-pvl>span:first-child svg{position:absolute;inset:0;width:100%;height:100%}
+.hb-pcap{position:absolute;left:8px;right:8px;top:10px;text-align:center;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  animation:hb-fpop .4s cubic-bezier(.2,1.5,.4,1) backwards}
+.hb-pico{position:absolute;left:104px;top:56px;width:112px;height:84px;display:grid;place-items:center;font-size:46px;line-height:1;
+  animation:hb-fpop .45s .15s cubic-bezier(.2,1.5,.4,1) backwards}
+.hb-pvc{padding:10px 14px 0 30px;background:linear-gradient(90deg,transparent 21px,#f6b6cf 21px 23px,transparent 23px),repeating-linear-gradient(#fff 0 25px,#dfe6ff 25px 26.5px)}
+.hb-pvc .hb-ch1{font-size:12.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#5c6689;height:18px}
+.hb-pvc p{font-size:15px;line-height:26.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-pvc .hb-pq{font-weight:700;white-space:normal;max-height:53px}
+.hb-pvc .hb-hw{color:var(--line-d);font-style:italic;font-weight:700;padding-left:10px;animation:hb-write 1.3s var(--dl,0s) steps(26) backwards}
+@keyframes hb-write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hb-pvc .hb-mk{position:absolute;right:9px;top:8px;padding:1px 9px 2px;border:3px solid var(--coral);border-radius:9px;color:#c2356f;font-weight:700;font-size:15px;rotate:7deg;
+  background:rgba(255,255,255,.85)}
+
+/* ---------- « Le quartier » : the lesson seen from above ---------- */
+.hb-q-lay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hb-q-lay [data-q]{pointer-events:auto;cursor:pointer}
+.hb-q-b{transition:transform .2s cubic-bezier(.2,1.5,.4,1)}
+.hb-q-b:hover,[data-hot="revision"] .hb-q-b[data-q="revision"],[data-hot="labo"] .hb-q-b[data-q="labo"],
+[data-hot="entrainement"] .hb-q-b[data-q="entrainement"],[data-hot="depot"] .hb-q-b[data-q="depot"]{transform:translateY(-7px)}
+.hb-q-z{position:absolute;left:0;top:0;width:96px;pointer-events:none;z-index:4;transform-origin:48px 77px}
+.hb-q-disc{animation:hb-qdisc 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.hb-s-lecon .hb-q-play{left:433px;top:78px;width:500px;z-index:6}
+.hb-s-lecon .hb-hud{z-index:7}
+.hb-q-title{font-size:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px;padding:6px 4px}
+.hb-q-notion{max-width:330px;overflow:hidden;text-overflow:ellipsis}
+.hb-q-play .hb-play{font-size:38px;white-space:nowrap}
+.hb-q-bb{position:absolute;width:254px;background:#fff;border:4px solid var(--line);border-radius:22px;box-shadow:0 7px 0 var(--line);padding:8px 8px 10px;z-index:5;display:block;
+  transition:transform .2s cubic-bezier(.2,1.5,.4,1)}
+.hb-q-bb:hover,.hb-q-bb:focus-visible,.hb-q-bb.hb-hot{transform:translateY(-6px) rotate(-1deg);z-index:6}
+.hb-q-bb .hb-bw{--s:.72;border:2.5px solid #c3cdf0;margin:0 auto;transition:transform .2s cubic-bezier(.2,1.5,.4,1),box-shadow .2s}
+.hb-q-bb:hover .hb-bw,.hb-q-bb.hb-hot .hb-bw{transform:scale(1.14);box-shadow:0 0 0 4px var(--line),0 14px 24px rgba(22,32,61,.22)}
+.hb-q-bb b.hb-n{display:flex;align-items:center;gap:8px;font-size:23px;line-height:1.1;margin:9px 4px 0}
+.hb-q-bb b.hb-n i{width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid var(--line);flex:none}
+.hb-q-bb .hb-go{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--line);color:#fff;border:3px solid var(--line-d);box-shadow:0 4px 0 var(--line-d);
+  display:grid;place-items:center;font-size:25px;line-height:1;padding-bottom:4px;transition:transform .18s cubic-bezier(.2,1.6,.4,1)}
+.hb-q-bb:hover .hb-go,.hb-q-bb.hb-hot .hb-go{transform:translateX(4px) scale(1.1)}
+.hb-q-bb .hb-p{display:block;margin:5px 4px 0;font-size:16px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-q-bb .hb-p small{display:block;font-size:14.5px;font-weight:500;color:#3a4567;overflow:hidden;text-overflow:ellipsis}
+.hb-q-radio{position:absolute;left:36px;top:478px;width:270px;z-index:5}
+.hb-q-say{position:relative;min-height:66px}
+.hb-q-say>span{position:absolute;left:-6px;top:-8px;width:74px}
+.hb-q-say .hb-bub{margin-left:70px;font-size:16.5px;min-height:62px}
+.hb-q-say .hb-bub::before{top:22px}
+.hb-q-radio .hb-chip{margin-top:12px;height:42px;font-size:16px}
+.hb-q-radio .hb-steps span{width:17px;height:17px;border-width:2.5px}
+.hb-q-radio p{margin-top:10px;font-size:14.5px;font-weight:700;color:#3a4567;line-height:1.3}
+.hb-stage.hb-launching .hb-q-bb,.hb-stage.hb-launching .hb-q-radio{opacity:0;transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.hb-gear,.hb-puff,.hb-flagw,.hb-pulse,.hb-zwb,.hb-arf{animation:none}}
+
+/* ---------- « Espace brevet »: the staircase (HubBrevet.jsx) ---------- */
+.hb-br-title{font-size:38px;padding:6px 4px}
+.hb-br-lesson{max-width:400px;overflow:hidden;text-overflow:ellipsis}
+.hb-br-side{position:absolute;left:28px;top:96px;width:286px;z-index:3;display:flex;flex-direction:column;gap:12px}
+.hb-br-say{display:flex;align-items:flex-start;gap:10px}
+.hb-br-face{flex:none;width:62px;margin-top:-4px}
+.hb-br-say .hb-bub{flex:1;font-size:18px;line-height:1.3}
+.hb-br-rule{font-size:16px;font-weight:700;line-height:1.3;background:rgba(255,255,255,.78);border-radius:14px;padding:8px 12px;color:var(--ink)}
+.hb-br-focus{border-left:5px solid var(--coral)}
+.hb-br-go{height:60px;font-size:20px;justify-content:center;animation:hb-br-call 1.1s ease-in-out infinite alternate}
+@keyframes hb-br-call{to{box-shadow:0 5px 0 var(--line),0 0 0 7px rgba(255,210,94,.55)}}
+.hb-br-stairs{position:absolute;inset:0;z-index:2;list-style:none;margin:0;padding:0}
+.hb-br-step{position:absolute;width:196px;list-style:none;animation:hb-br-rise .5s calc(var(--i)*.08s) cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes hb-br-rise{from{transform:translateY(60px);opacity:0}}
+.hb-br-block{position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(#fff,#e7ecff);border:4px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
+.hb-br-block::before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:18px;background:#c9d6ff;border:4px solid var(--line);border-radius:14px}
+.hb-br-step.hb-passed .hb-br-block::before{background:#b9ecd0}
+.hb-br-step.hb-next .hb-br-block::before{background:var(--sun)}
+.hb-br-sheet{position:absolute;left:6px;bottom:calc(100% + 6px);width:124px;min-height:154px;z-index:1;background:#fff;border:4px solid var(--line);border-radius:16px;
+  box-shadow:0 6px 0 var(--line);padding:22px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;rotate:-2deg;
+  transition:transform .14s,box-shadow .14s}
+.hb-br-step:nth-child(even) .hb-br-sheet{rotate:1.6deg}
+.hb-br-sheet:hover:not(:disabled){transform:translateY(-6px);box-shadow:0 12px 0 var(--line)}
+.hb-br-sheet:disabled{cursor:default;background:#f3f5fd;box-shadow:0 4px 0 #9db3f5;border-color:#9db3f5;color:#5b6690}
+.hb-br-n{position:absolute;left:50%;top:-20px;translate:-50%;width:40px;height:40px;border-radius:50%;background:var(--line);color:#fff;border:3px solid #fff;
+  box-shadow:0 0 0 3px var(--line);display:grid;place-items:center;font-size:20px}
+.hb-br-step.hb-passed .hb-br-n{background:var(--leaf);box-shadow:0 0 0 3px #1c8f55}
+.hb-br-step.hb-locked .hb-br-n{background:#fff;box-shadow:0 0 0 3px #9db3f5}
+.hb-br-sheet strong{font-size:15px;line-height:1.15;font-weight:700;min-height:34px;display:grid;place-items:center}
+.hb-br-sheet small{font-size:12.5px;font-weight:700;color:#3a4567;line-height:1.2}
+.hb-br-stars{display:flex;gap:1px;font-size:19px;line-height:1}
+.hb-br-stars i{font-style:normal;color:#d5dcf3}
+.hb-br-stars i.hb-on{color:var(--sun-d)}
+.hb-br-sheet em{font-style:normal;font-weight:700;font-size:15px}
+.hb-br-sheet em.hb-br-none{font-size:12px;color:#5b6690}
+.hb-br-step.hb-next .hb-br-sheet{background:#fffbe9}
+.hb-br-z{position:absolute;width:66px;z-index:3;transition:left .6s,top .6s;pointer-events:none}
+.hb-br-top{position:absolute;width:5px;height:200px;background:var(--ink);border-radius:3px;z-index:1}
+.hb-br-top b{position:absolute;left:5px;top:4px;height:44px;padding:0 16px;display:grid;place-items:center;background:#fff;border:3px solid var(--line);border-left:0;border-radius:0 12px 12px 0;
+  font-size:17px;transform-origin:left center;animation:hb-flagw 2.4s ease-in-out infinite alternate}
+.hb-br-top.hb-won b{background:var(--sun)}
+@media (prefers-reduced-motion:reduce){.hb-br-go,.hb-br-step{animation:none}}

@@ -6,7 +6,7 @@
  * « La page de révision » is NOT a door here any more (owner and council, 2026-11-26): it is outside the world, so its door is
  * on the student's home of the lesson (`features/lessonHome`), where leaving the world comes back.
  */
-import { RotateCcw, Map as MapIcon, BookOpen, Trophy, FlaskConical, Backpack } from 'lucide-react';
+import { RotateCcw, Map as MapIcon, Trophy, FlaskConical, Backpack } from 'lucide-react';
 import { KT, TX } from './text';
 import { useLesson } from './LessonContext';
 
@@ -22,11 +22,6 @@ export default function Title({ s, game, world, lessonTitle, onBegin, onRestart,
           {s.hasSave ? KT.resume : KT.start}
         </button>
         <div className="di-row di-row--wrap di-title__doors">
-          {!notYet.includes('know') && (
-            <button type="button" className="di-btn di-btn--map" onClick={() => game.openKnow()} data-di-know-open>
-              <BookOpen size={18} /> {TX.know.open}
-            </button>
-          )}
           {!notYet.includes('map') && (
             <button type="button" className="di-btn di-btn--map" onClick={() => game.openMap()} data-di-map>
               <MapIcon size={18} /> {TX.hub.open}

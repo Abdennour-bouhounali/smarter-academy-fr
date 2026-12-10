@@ -16,7 +16,7 @@ import WorldLoading from '../gameworld/WorldLoading';
 import { TeacherPanelSkeleton } from '../../../features/classSession/TeacherSkeletons';
 import { useCatalogueHref } from '../../../components/student/catalogueLink';
 import { opensWorldNow, teacherInWorld, toolAsked } from '../../lessonEntry';
-import { lessonHasSheets, lessonHasTraining, worldHasKitTools } from '../gameworld/worldKinds';
+import { lessonHasTraining, worldHasKitTools } from '../gameworld/worldKinds';
 
 // The game world and the teacher's tools are lazy chunks, never in the entry bundle (three.js).
 const LessonGameWorld = lazy(() => import('../gameworld/LessonGameWorld'));
@@ -158,8 +158,7 @@ export default function LessonIndex({ config, basePath }) {
   const tool =
     asked === 'labo' ||
     worldHasKitTools(worldId) ||
-    (asked === 'entrainement' && lessonHasTraining(pack)) ||
-    (asked === 'fiche' && lessonHasSheets(pack))
+    (asked === 'entrainement' && lessonHasTraining(pack))
       ? asked
       : null;
   if (tool) {

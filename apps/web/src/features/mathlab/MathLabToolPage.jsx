@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useContext, useEffect, useMemo, useState }
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Loader2 } from 'lucide-react';
+import { ArrowBack } from '../../components/common/DirectionalIcons';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { AuthContext } from '../../context/AuthContext';
 import { fetchMathLabFileBlob } from '../../services/mathLabService';
@@ -13,6 +14,10 @@ import { useWorkspaceBase } from '../learning/learningViewer';
 import { readMathLabLaunch } from './openMathLab';
 import { useMathLabDocument } from './useMathLabDocument';
 import MathLabShell from './MathLabShell';
+import { labLookAttrs, useLabLook } from './labLook';
+import { useAtelierLook } from './useAtelierLook';
+import ZeroSays from './shared/ZeroSays';
+import { createDefiBus } from './defis/defiKit';
 import FeatureLockedPanel from '../../components/access/FeatureLockedPanel';
 import { useFeatureAccess } from '../../hooks/useFeatureAccess';
 import { featureState, toolFeatureKey } from '../access/featureAccess';
@@ -55,8 +60,27 @@ function ToolGate({ tool, documentId, labHome }) {
   const { t } = useTranslation('mathlab');
   const { summary } = useFeatureAccess();
   const access = featureState(summary, toolFeatureKey(tool.id));
+  const look = useAtelierLook();
 
   if (access.known && !access.allowed) {
+    // Dans le look jeu, la page fermée prend le cadre de « Mes travaux » : la touche de retour et le
+    // nom de l'instrument sur le ciel, l'explication dans la carte.
+    if (look === 'game') {
+      return (
+        <div className="sa-ml-works" {...labLookAttrs(look)} data-ml-tool-locked={tool.id}>
+          <header className="sa-ml-bar">
+            <Link to={labHome} className="sa-ml-btn">
+              <ArrowBack size={18} aria-hidden="true" /> {t('shell.backToLab')}
+            </Link>
+            <h1 className="sa-ml-toolname">{t(tool.labelKey)}</h1>
+          </header>
+          <section className="sa-ml-works__card sa-ml-works__card--locked">
+            <FeatureLockedPanel reason={access.reason} />
+          </section>
+        </div>
+      );
+    }
+
     return (
       <div className="sa-page py-10" data-ml-tool-locked={tool.id}>
         <h1 className="font-space font-bold text-2xl text-slate-900 mb-4">{t(tool.labelKey)}</h1>
@@ -102,6 +126,15 @@ function ToolPage({ tool, documentId }) {
   const [toolApi, setToolApi] = useState(null);
   const ToolComponent = lazyToolComponent(tool);
 
+  // Le document que l'instrument vient de changer part aussi vers la bande des défis (defis/defiKit.js) —
+  // par un fil, sans état : la page ne se re-rend pas à chaque geste.
+  const defiBus = useMemo(createDefiBus, []);
+  const { updateData } = model;
+  const changeData = useCallback((data) => {
+    updateData(data);
+    defiBus.emit(data);
+  }, [updateData, defiBus]);
+
   // Les fichiers du document (serveur) et le panneau qui les montre. La
   // coquille et l'outil lisent la même liste ; l'outil reçoit aussi de quoi
   // lire les octets pour recharger ses images.
@@ -136,38 +169,28 @@ function ToolPage({ tool, documentId }) {
       onToggleFiles={toggleFiles}
       notice={notice}
       onNoticeDismiss={dismissNotice}
+      defiBus={defiBus}
       banner={model.refusal
         ? <FeatureLockedPanel compact reason={model.refusal.reason} quota={model.refusal.quota} resource="documents" />
         : null}
     >
       {model.status === 'loading' && (
-        <div className="sa-ml-placeholder" aria-busy="true" data-ml-loading>
-          <Loader2 size={22} className="animate-spin text-blue-500" aria-hidden="true" />
-          <span>{t('shell.loading')}</span>
-        </div>
+        <LoadingPlaceholder />
       )}
       {model.status === 'error' && (
-        <div className="sa-ml-placeholder" role="alert" data-ml-error>
-          <p className="font-space font-bold text-slate-900">
-            {model.error?.status === 404 ? t('shell.notFound') : t('shell.loadError')}
-          </p>
-          <Link to={labHome} className="sa-ml-btn sa-ml-btn--primary mt-2">{t('shell.backToLab')}</Link>
-        </div>
+        <ErrorPlaceholder labHome={labHome}>
+          {model.error?.status === 404 ? t('shell.notFound') : t('shell.loadError')}
+        </ErrorPlaceholder>
       )}
       {model.status === 'ready' && (
         <Suspense
-          fallback={(
-            <div className="sa-ml-placeholder" aria-busy="true" data-ml-loading>
-              <Loader2 size={22} className="animate-spin text-blue-500" aria-hidden="true" />
-              <span>{t('shell.loading')}</span>
-            </div>
-          )}
+          fallback={<LoadingPlaceholder />}
         >
           <ToolComponent
             key={model.loadKey}
             initialData={model.document.data}
             title={model.title}
-            onChange={model.updateData}
+            onChange={changeData}
             onReady={setToolApi}
             scope={scope}
             capabilities={capabilities}
@@ -177,5 +200,42 @@ function ToolPage({ tool, documentId }) {
         </Suspense>
       )}
     </MathLabShell>
+  );
+}
+
+/**
+ * Ce que l'espace de travail montre en attendant l'instrument, et s'il manque.
+ * Rendus DANS la coquille : ils lisent son look (labLook.js) — dans le look
+ * « jeu », c'est Zéro qui dit la phrase.
+ */
+function LoadingPlaceholder() {
+  const { t } = useTranslation('mathlab');
+  const look = useLabLook();
+
+  return (
+    <div className="sa-ml-placeholder" aria-busy="true" data-ml-loading>
+      {look === 'game' ? (
+        <ZeroSays as="span">{t('shell.loading')}</ZeroSays>
+      ) : (
+        <>
+          <Loader2 size={22} className="animate-spin text-blue-500" aria-hidden="true" />
+          <span>{t('shell.loading')}</span>
+        </>
+      )}
+    </div>
+  );
+}
+
+function ErrorPlaceholder({ labHome, children }) {
+  const { t } = useTranslation('mathlab');
+  const look = useLabLook();
+
+  return (
+    <div className="sa-ml-placeholder" role="alert" data-ml-error>
+      {look === 'game'
+        ? <ZeroSays>{children}</ZeroSays>
+        : <p className="font-space font-bold text-slate-900">{children}</p>}
+      <Link to={labHome} className="sa-ml-btn sa-ml-btn--primary mt-2">{t('shell.backToLab')}</Link>
+    </div>
   );
 }

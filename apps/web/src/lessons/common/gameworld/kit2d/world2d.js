@@ -35,6 +35,7 @@
  */
 import { numbersOf } from '../vault/rules';
 import { tex } from '../slabYard/engine/tex';
+import { setSoundPrefs, soundPrefs } from '../../../../sound/service';
 import { createAudio } from './audio';
 import { createConsole, estimate, placeShell, reasonsBox } from './console';
 import { copyOver, createCopy } from './copy';
@@ -53,6 +54,7 @@ import {
 import * as G from './graph';
 import * as L from './learning';
 import { openMap } from './map';
+import { KIT_SAY } from './feedback';
 import { checkReport, fr, gatesOf, shuffle, typed } from './num';
 import {
   createFx,
@@ -80,16 +82,24 @@ const FOES = runFoes('k2');
 const DEFAULT_SCRIPT = ['row', 'hop', 'zig', 'gate', 'hop', 'ramp', 'wave', 'gate', 'row'];
 
 /** The default recorded effects of a world (its folder may have none: the synthesised tones answer). */
+/**
+ * The recorded effects of a kit2d world (2026-12-10: SOUND.md §3). A world with no recordings of its own plays the SHARED
+ * ones — the interface set `fx/` and Ligne Express's ride sounds —, so no world falls back on synthesised beeps; a world
+ * that has its own passes `spec.recorded` (a name without `src` is read from its own folder).
+ */
 export const RECORDED = {
-  tap: { g: 0.3, spread: 0.05 },
-  good: { g: 0.45, spread: 0 },
-  great: { g: 0.5, spread: 0 },
-  bad: { g: 0.3, spread: 0 },
-  jump: { g: 0.35, spread: 0.06 },
-  whoosh: { g: 0.35, spread: 0.06 },
-  page: { g: 0.5, spread: 0.05 },
-  bonus: { g: 0.4, spread: 0.06 },
-  bump: { g: 0.6, spread: 0.06 },
+  tap: { g: 0.35, spread: 0.05, src: 'fx/press' },
+  good: { g: 0.45, spread: 0, src: 'fx/right' },
+  great: { g: 0.5, spread: 0, src: 'fx/level' },
+  bad: { g: 0.45, spread: 0, src: 'fx/wrong' },
+  jump: { g: 0.4, spread: 0.06, src: 'ligne-express/jump' },
+  whoosh: { g: 0.35, spread: 0.06, src: 'ligne-express/whoosh' },
+  page: { g: 0.5, spread: 0.05, src: 'ligne-express/page' },
+  bonus: { g: 0.4, spread: 0.06, src: 'fx/reward' },
+  bump: { g: 0.6, spread: 0.06, src: 'ligne-express/bump' },
+  bolt: { g: 0.45, spread: 0, src: 'ligne-express/bolt' },
+  stomp: { g: 0.5, spread: 0.05, src: 'ligne-express/stomp' },
+  bell: { g: 0.45, spread: 0.03, src: 'ligne-express/bell' },
 };
 
 /** What a story must hold before a world plays it → [sentences]; [] when it can be played. PURE. */
@@ -148,13 +158,21 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     check: old?.check ?? null,
     stars: old?.stars ?? 0,
     keys: Array.isArray(old?.keys) ? old.keys.filter((k) => KEYS.includes(k)) : [],
-    music: old?.music !== false,
-    voice: old?.voice !== false,
     noFoes: old?.noFoes === true,
     bolts: Number.isFinite(old?.bolts) ? old.bolts : 0,
     aided: Array.isArray(old?.aided) ? old.aided.slice(-40) : [],
     learn: L.learningOf(old?.learn, KEYS, Object.keys(X.families ?? {})),
   };
+  // 🎵 and 🗣 are the STUDENT's switches (the sound service), the same values in every lesson and outside them; they are
+  // not kept in the lesson's save any more (2026-12-10). Not enumerable: `write()` never saves them.
+  Object.defineProperty(S, 'music', { get: () => soundPrefs().music, set: (v) => {
+      setSoundPrefs({ music: v });
+    },
+  });
+  Object.defineProperty(S, 'voice', { get: () => soundPrefs().voice, set: (v) => {
+      setSoundPrefs({ voice: v });
+    },
+  });
   const reached = S.finished ? SEGMENTS.length : S.stage;
   const write = () => opts.onSave?.({ v: 1, k2: 1, ...S });
   let ficheSeen = false;
@@ -182,12 +200,12 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   };
 
   // ───────────────────────── the sound and the voice ─────────────────────────
-  let soundOn = opts.sound !== false;
+  let soundOn = opts.sound !== false && soundPrefs().fx;
   let labOn = false;
   const A = createAudio({
     folder: spec.sounds ?? spec.id,
-    recorded: spec.recorded ?? RECORDED,
-    music: spec.music === undefined ? 'music' : spec.music,
+    recorded: { ...RECORDED, ...(spec.recorded ?? {}) },
+    music: spec.music === undefined ? 'lesson' : spec.music,
     on: () => soundOn,
     musicOn: () => S.music,
     silent: () => labOn,
@@ -204,16 +222,19 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     bonus: () => play('bonus', () => tone(988, 0.08, 'square', 0.035, 0, 400)),
     bump: () => play('bump', () => tone(130, 0.18, 'square', 0.05, 0, -40)),
     // the ride's and the test run's sounds (Ligne Express's own, kit2d/ride.js)
-    lane: () => tone(420, 0.07, 'sine', 0.05, 0, 160),
+    lane: () => play('whoosh', () => tone(420, 0.07, 'sine', 0.05, 0, 160), 1.6),
     bolt: (step = 0) => {
       const rate = 2 ** (Math.min(12, step) / 12);
       play('bolt', () => tone(988 * rate, 0.08, 'square', 0.035, 0, 400), rate);
     },
-    turbo: () => [392, 523, 659, 784, 1047].forEach((f, i) => tone(f, 0.16, 'sawtooth', 0.045, i * 0.06, 120)),
+    turbo: () => {
+      play('whoosh', () => tone(392, 0.3, 'sawtooth', 0.045, 0, 600), 0.75);
+      play('bonus', () => {}, 1.25);
+    },
     stomp: () => play('stomp', () => [523, 784].forEach((f, i) => tone(f, 0.12, 'triangle', 0.07, i * 0.06))),
     bell: () => play('bell', () => [1568, 1568].forEach((f, i) => tone(f, 0.25, 'sine', 0.04, i * 0.18))),
-    up: () => tone(520, 0.12, 'triangle', 0.05, 0, 300),
-    down: () => tone(520, 0.12, 'triangle', 0.05, 0, -200),
+    up: () => play('tap', () => tone(520, 0.12, 'triangle', 0.05, 0, 300), 1.25),
+    down: () => play('tap', () => tone(520, 0.12, 'triangle', 0.05, 0, -200), 0.8),
     ...(spec.sfx?.({ tone, play, powder: A.powder }) ?? {}),
   };
   const LINES = X.voice?.lines ?? {};
@@ -226,7 +247,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     root: () => root,
     later,
     prefix: P,
-    able: () => soundOn && S.voice && Boolean(X.voice),
+    able: () => S.voice && Boolean(X.voice),
     held: () => labOn,
     onPaint: () => card.paintVoice(),
   });
@@ -513,27 +534,21 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     b.setAttribute('aria-pressed', String(on0));
   };
   $(`[data-${P}-sound]`).onclick = () => {
+    // 🔊 is the student's EFFECTS switch (the music has 🎵, the voice 🗣): the same value everywhere
     soundOn = !soundOn;
     $(`[data-${P}-sound]`).textContent = soundOn ? '🔊' : '🔈';
+    setSoundPrefs({ fx: soundOn });
     opts.onSound?.(soundOn);
-    if (soundOn) A.music.start();
-    else {
-      A.music.fade(0.12);
-      voice.stop();
-    }
   };
   $(`[data-${P}-music]`).onclick = () => {
     S.music = !S.music;
     toggle(`[data-${P}-music]`, S.music);
-    write();
-    if (S.music) A.music.start();
-    else A.music.fade(0.12);
+    A.music.start();
   };
   if (X.voice)
     $(`[data-${P}-voice]`).onclick = () => {
       S.voice = !S.voice;
       toggle(`[data-${P}-voice]`, S.voice);
-      write();
       if (S.voice) voice.again();
       else voice.stop();
     };
@@ -688,7 +703,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
           sfx.tap();
           S.learn = L.opened(S.learn, id);
           write();
-          say(X.hook.after ?? 'Noté ! On verra à la fin si tu avais raison.', '');
+          say(X.hook.after ?? KIT_SAY.hookAfter, '');
           afterVoice(() => startStage('check', () => go(checkScene())), 600);
         };
         row.appendChild(b);
@@ -740,10 +755,10 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         onAnswer: (i, ok, g, tries) => {
           const r = book.answer(i, ok);
           if (tries > 1) {
-            say(ok ? 'Trouvé ! On repart.' : g.why, ok ? 'good' : 'bad');
+            say(ok ? KIT_SAY.found : g.why, ok ? 'good' : 'bad');
             return;
           }
-          if (ok) say(r.rebound ? 'Rebond ! Bien repris.' : 'Bonne réponse ! On repart.', 'good');
+          if (ok) say(r.rebound ? KIT_SAY.rebound : KIT_SAY.ok, 'good');
           else say(g.why, 'bad');
         },
         onEnd: () => {
@@ -1063,7 +1078,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         opts.onExit?.();
       };
       sfx.great();
-      say('Bravo, tu as fini la leçon !', 'good');
+      say(KIT_SAY.end, 'good');
     },
   });
 

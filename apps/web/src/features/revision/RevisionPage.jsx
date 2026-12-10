@@ -5,11 +5,11 @@
  *
  * It is a SELF-CHECK: nothing is sent to the server and nothing counts as progress. The steps a reader ticks stay in
  * his browser. The teacher sees this sheet (`/enseignant/revision/:lessonId`, under the lesson's tools header); the
- * student (`/espace/revision/:lessonId`) sees the SAME content in the 2D game look (`RevisionArcade.jsx`), with this
- * sheet kept in the page for the paper.
+ * student (`/espace/revision/:lessonId`) revises with THE DECK (`RevisionDeck.jsx` — owner, 2026-12-09: one mode,
+ * slides), with this sheet kept in the page for the paper.
  */
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { getLessonById, getLessonPath } from '@smarter-academy/core';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { usePackPart } from '../../lessons/lessonPack';
@@ -19,7 +19,8 @@ import LessonAccessGate from '../../lessons/common/components/LessonAccessGate';
 import { LessonToolPage } from '../classSession/LessonToolsBar';
 import RevisionBlock from './RevisionBlock';
 import RevisionQuiz from './RevisionQuiz';
-import RevisionArcade from './RevisionArcade';
+import RevisionDeck from './RevisionDeck';
+import { useDeck } from './useDeck';
 import { readSteps, writeSteps } from './revisionSteps';
 import './revision.css';
 
@@ -120,6 +121,9 @@ export default function RevisionPage({ teacher = false }) {
   const { lessonId } = useParams();
   const title = getLessonById(lessonId)?.title ?? lessonId;
   const data = usePackPart(lessonId, 'revision');
+  const deck = useDeck(teacher ? null : lessonId);
+  const [params] = useSearchParams();
+  const startStop = Number.parseInt(params.get('arret') ?? '', 10) || null;
   useDocumentMeta(`${L.revision} — ${title}`);
 
   const empty = <p className="rv-empty">{data === undefined ? L.loading : L.none}</p>;
@@ -137,8 +141,8 @@ export default function RevisionPage({ teacher = false }) {
     <LessonAccessGate lessonId={lessonId} title={title}>
       {data ? (
         <>
-          {/* the student's page is the 2D game look; the plain sheet stays in the page for the PAPER only */}
-          <RevisionArcade key={lessonId} lessonId={lessonId} data={data} />
+          {/* the student's page is the deck; the plain sheet stays in the page for the PAPER only */}
+          {deck && <RevisionDeck key={lessonId} lessonId={lessonId} deck={deck} startStop={startStop} />}
           {sheet}
         </>
       ) : (

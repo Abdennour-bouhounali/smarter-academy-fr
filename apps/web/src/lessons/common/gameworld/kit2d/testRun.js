@@ -21,6 +21,7 @@
  * The world draws its rider from `world` and its decor; the parcels, the road's foes and their states are the kit's
  * (`rideCss.js`). PURE parts: `stretchPlan`, `createAnswerBook`.
  */
+import { KIT_SAY } from './feedback';
 import { GRAVITY, JUMP, LANES, ZX } from './ride';
 
 /** Zéro's size on the screen: half his width, and how high his head is over the ground. */
@@ -165,15 +166,11 @@ export function createParcelRun(env, { segment, count, item, counter, onAnswer, 
     // the question is read when its answers fly in, after « Bonne réponse ! » if he is still saying it; the first
     // time, how to catch a parcel
     if (i === 0)
-      say(
-        env.hint ??
-          'Les colis roulent avec toi : prends ton temps. Place-toi dessous et saute pour attraper ta réponse !',
-        '',
-        {
-          voice: [wave.voice, 'run-hint'].filter(Boolean),
-          queue: true,
-        },
-      );
+      say(env.hint ?? KIT_SAY.runHint, '', {
+        // Ligne Express names its own line `run-hint`; a kit2d lesson the kit's (`feedback.js`): a lesson has one, the other is skipped
+        voice: [wave.voice, 'run-hint', 'kit-runHint'].filter(Boolean),
+        queue: true,
+      });
     else if (wave.voice) env.voice.then([wave.voice]);
   };
   /** The parcels ride along: in from the right, then a slow sway beside him; a dropped one falls behind. */

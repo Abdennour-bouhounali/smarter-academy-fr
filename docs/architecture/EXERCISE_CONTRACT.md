@@ -707,7 +707,8 @@ Who decides:
   - The student sees the setting but cannot change it: `PATCH /me/settings` answers 422
     with `managed_by_teacher`.
 - **Independent student:** the student, on « Réglages », a WINDOW rather than a page (owner,
-  2026-10-06). `features/settings/SettingsButton.jsx` opens `StudentSettingsPanel.jsx` in the
+  2026-10-06; its state is the hook `features/settings/useStudentSettings.js`, which the game screen « Mon compte »
+  draws as a card of its own, STUDENT_HUB.md §1bis). `features/settings/SettingsButton.jsx` opens `StudentSettingsPanel.jsx` in the
   shared `Modal`, through `GET/PATCH /me/settings`. It opens from the gear next to logout in
   the desktop sidebar, from the profile page, and from the exam hub's header; there is no
   route. The phone top bar has no gear, because it squeezed the bar. Future settings

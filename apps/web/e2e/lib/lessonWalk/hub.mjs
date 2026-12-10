@@ -18,8 +18,6 @@ export async function hubWalk(L, D, opts) {
   const titles = Object.fromEntries(KEYS.map((k) => [k, L.lesson.rules[k].title]));
   const root = L.lesson.practiceMap.root;
   const edges = L.lesson.practiceMap.edges.map((e) => e[2]).filter(Boolean);
-  const knowFirst =
-    L.lesson.knowledge?.graph?.nodes?.find((n) => n.id === L.lesson.knowledge.graph.root)?.title ?? null;
   const story = typeof L.lesson.story.text?.title === 'string' ? L.lesson.story.text.title.replace(/^.*?:\s*/, '') : '';
   const DISK_LADDER = ladderFromDisk(bankOnDisk(L.grade, L.id));
   const TOP = { exit: ['.di-top a.di-icon', '[data-di-exit]'], sound: true };
@@ -151,19 +149,6 @@ export async function hubWalk(L, D, opts) {
         `${what}: its way out comes back to the title screen`,
       );
     };
-    await page.click('[data-di-know-open]');
-    await page.waitForSelector('[data-di-know]');
-    await page.waitForTimeout(800);
-    {
-      const k = await page.textContent('[data-di-know]');
-      expect(
-        !knowFirst || k.includes(knowFirst) || (L.config?.title && k.includes(L.config.title)),
-        `« Fiche de connaissances » opens on the lesson's own first card (« ${knowFirst} »)`,
-      );
-    }
-    await shot(page, 'door-know', { exit: ['[data-di-know-close]'], sound: true, numbers: true });
-    await page.click('[data-di-know-close]');
-    await backToTitle('« Fiche de connaissances »');
     await page.click('[data-di-progress-open]');
     await page.waitForSelector('[data-di-progress]');
     await page.waitForTimeout(500);
@@ -278,18 +263,6 @@ export async function hubWalk(L, D, opts) {
     await shot(page, 'hub-exam', { exit: ['[data-di-map-close]'], numbers: true });
     await page.click('[data-di-space="game"]');
     await page.waitForSelector('.di-map');
-    await page.click('[data-di-hub-know]');
-    await page.waitForSelector('[data-di-know]');
-    expect(
-      (await st(page)).overlay === 'know' && (await page.locator('[data-di-mapcard]').count()) === 0,
-      "the hub's « Fiche de connaissances » opens the knowledge page in place of the hub",
-    );
-    await page.click('[data-di-know-hub]');
-    await page.waitForSelector('[data-di-mapcard]');
-    expect(
-      (await st(page)).overlay === 'map' && (await page.locator('[data-di-know]').count()) === 0,
-      '…and its « Espace d’entraînement » comes back to the hub',
-    );
     // the hub reopens on « Espace brevet » (the first space): the game's levels are one tab away
     await page.click('[data-di-space="game"]');
     await page.waitForSelector('[data-di-node]');

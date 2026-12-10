@@ -5,10 +5,10 @@
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { Star, X, Volume2, VolumeX } from 'lucide-react';
-import { scopedStorage as storage } from '../../../../utils/storage';
 import MathText from '../../components/MathText';
 import { KT } from './text';
 import Fit, { cardRoom } from './Fit';
+import { setSoundPrefs } from '../../../../sound/service';
 
 export const M = ({ children }) => (
   <span dir="ltr" className="di-math">
@@ -112,11 +112,7 @@ export function SoundToggle({ game }) {
   const on = useSyncExternalStore(game.subscribe, () => game.getState().sound);
   const toggle = () => {
     game.setSound(!on);
-    try {
-      storage.setItem('smarter_world_sound', on ? '0' : '1');
-    } catch {
-      /* noop */
-    }
+    setSoundPrefs({ fx: !on }); // the student's effects switch, the same everywhere (src/sound, SOUND.md)
   };
   return (
     <button

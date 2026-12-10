@@ -9,7 +9,11 @@ import { useWorkspaceBase } from '../learning/learningViewer';
 import { useFullscreen } from '../../lessons/common/classroom/useFullscreen';
 import { fullscreenAction } from './overlay/overlayState.js';
 import AttachmentsPanel from './attachments/AttachmentsPanel';
+import { LabLookContext, labLookAttrs } from './labLook';
+import { useAtelierLook } from './useAtelierLook';
+import { DefiKey, DefiStrip, useDefis } from './defis/DefiStrip';
 import './mathlab.css';
+import './gameLook.css';
 
 /**
  * La COQUILLE commune à tous les instruments de l’atelier : une barre (retour,
@@ -21,14 +25,26 @@ import './mathlab.css';
  * confirmation avant « Tout effacer » — avec les textes de l'outil s'il en
  * fournit (`tools.<id>.clearTitle` / `clearBody`), ceux de la coquille
  * sinon. Un instrument qui n'exporte pas d'image n'a simplement pas ce bouton.
+ *
+ * LE LOOK (2026-12-09) : dans l'espace de l'élève, sur une fenêtre large, la
+ * coquille prend le look « jeu » du hub — `data-ml-look="game"` sur sa racine,
+ * et tout ce que `gameLook.css` range dessous : le ciel de l'écran-titre, la
+ * barre devenue une ligne de touches, l'espace de travail une carte au bord
+ * bleu. Mêmes éléments, mêmes poignées, mêmes gestes : seul l'habit change, et
+ * l'outil garde SA mise en page (il n'est jamais mis à l'échelle). L'enseignant
+ * et une fenêtre étroite gardent la page claire (`useAtelierLook`).
  */
 export default function MathLabShell({
   tool, scope = null, labHome: labHomeProp = null, title, onTitleChange, saveState, isPersisted, onSave, toolApi, children,
   attachments = null, filesOpen = false, onToggleFiles = null, notice = null, onNoticeDismiss = null, banner = null,
+  defiBus = null,
 }) {
   const { t } = useTranslation('mathlab');
   const rootRef = useRef(null);
   const barRef = useRef(null);
+  const look = useAtelierLook();
+  // Les défis de Zéro (defis/defiKit.js) : dans le look jeu seulement, et si l'instrument en propose.
+  const game = useDefis({ tool, bus: defiBus, enabled: look === 'game' && Boolean(defiBus) });
   const [confirmClear, setConfirmClear] = useState(false);
   const [gridOn, setGridOn] = useState(false);
   const [exporting, setExporting] = useState(false);
@@ -125,11 +141,13 @@ export default function MathLabShell({
   }, []);
 
   return (
+    <LabLookContext.Provider value={look}>
     <div
       ref={rootRef}
       className={`sa-ml-tool${wide ? ' sa-ml-tool--wide' : ''}`}
       data-ml-tool={tool.id}
       data-ml-fullscreen={wide ? (isFullscreen ? 'browser' : 'app') : undefined}
+      {...labLookAttrs(look)}
     >
       <header ref={barRef} className="sa-ml-bar">
         <Link
@@ -230,6 +248,7 @@ export default function MathLabShell({
               <Trash2 size={18} aria-hidden="true" />
             </button>
           )}
+          {game && <DefiKey game={game} />}
           <button
             type="button"
             className="sa-ml-btn sa-ml-btn--icon"
@@ -263,6 +282,8 @@ export default function MathLabShell({
         <AttachmentsPanel attachments={attachments} capability={toolApi.attachments} onClose={onToggleFiles} />
       )}
 
+      {game?.open && <DefiStrip tool={tool} game={game} />}
+
       <div className="sa-ml-workspace">{children}</div>
 
       <ConfirmDialog
@@ -274,6 +295,7 @@ export default function MathLabShell({
         onConfirm={() => { setConfirmClear(false); toolApi?.clear?.(); }}
       />
     </div>
+    </LabLookContext.Provider>
   );
 }
 

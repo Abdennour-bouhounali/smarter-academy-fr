@@ -5,6 +5,9 @@ import { dirname, resolve } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = readFileSync(resolve(here, 'Progression.jsx'), 'utf8');
+// Since 2026-12-09 the page's data (activity, mastery, the tree) is read by a hook its game screen shares: the framing
+// lives there, and the page reads it.
+const data = readFileSync(resolve(here, '../../features/progression/useProgressionData.js'), 'utf8');
 
 // Le catalogue arabe : c'est lui qui porte désormais les libellés.
 const studentAr = JSON.parse(
@@ -29,18 +32,19 @@ const stats = readFileSync(resolve(here, '../../features/progression/components/
  */
 describe('Ma progression est cadrée sur la classe de l’élève', () => {
   it('l’activité est demandée pour la classe courante', () => {
-    expect(src).toMatch(/getStudentActivity\(\s*courseLevels,\s*gradeId \? \{ gradeId \} : undefined/);
+    expect(data).toMatch(/getStudentActivity\(\s*courseLevels,\s*gradeId \? \{ gradeId \} : undefined/);
+    expect(src).toMatch(/= useProgressionData\(\)/);
   });
 
   it('la classe vient de AuthContext, pas d’un état local', () => {
-    expect(src).toMatch(/const \{ user \} = useContext\(AuthContext\)/);
-    expect(src).toMatch(/const gradeId = user\?\.grade \|\| null/);
+    expect(data).toMatch(/const \{ user \} = useContext\(AuthContext\)/);
+    expect(data).toMatch(/const gradeId = user\?\.grade \|\| null/);
   });
 
   it('la maîtrise est filtrée sur la même classe', () => {
     // Sinon le compteur « compétences maîtrisées » compterait des acquis
     // invisibles sur la page.
-    expect(src).toMatch(/all\.filter\(\(g\) => g\.grade === gradeId\)/);
+    expect(data).toMatch(/all\.filter\(\(g\) => g\.grade === gradeId\)/);
   });
 
   it('le cadrage est le même que celui de l’accueil de l’espace', () => {
@@ -50,8 +54,8 @@ describe('Ma progression est cadrée sur la classe de l’élève', () => {
   it('un élève sans classe voit tout, plutôt qu’une page vide', () => {
     // `gradeId ? … : undefined` — un compte neuf (grade null) n'est pas
     // enfermé dans un cadre qui n'existe pas encore.
-    expect(src).toMatch(/gradeId \? \{ gradeId \} : undefined/);
-    expect(src).toMatch(/gradeId \? all\.filter/);
+    expect(data).toMatch(/gradeId \? \{ gradeId \} : undefined/);
+    expect(data).toMatch(/gradeId \? all\.filter/);
   });
 
   it('l’interface annonce la classe affichée', () => {

@@ -176,7 +176,7 @@ export function QuizEnd({ unit, right, missed }) {
   );
 }
 
-export function Quiz({ unit, play, onPoints, onMap }) {
+export function Quiz({ unit, play, onPoints, onMap, onSummary = null }) {
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState(null);
   const [right, setRight] = useState(0);
@@ -222,6 +222,11 @@ export function Quiz({ unit, play, onPoints, onMap }) {
           <Key kind="go" onClick={onMap}>
             {T.toMap}
           </Key>
+          {onSummary && (
+            <Key onClick={onSummary} data-vb-summary>
+              {T.summary}
+            </Key>
+          )}
         </Bar>
         <Confetti run={round + 1} />
       </>

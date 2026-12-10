@@ -58,4 +58,6 @@ export const numberLabTool = defineMathLabTool({
   createInitialData: createNumberLabData,
   summarize: summarizeNumberLab,
   load: () => import('./NumberLabTool.jsx'),
+  // Les défis de Zéro de cet instrument (defis/defiKit.js) — chargés avec lui, dans le look jeu.
+  loadDefis: () => import('./defis.js'),
 });

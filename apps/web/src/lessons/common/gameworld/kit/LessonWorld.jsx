@@ -30,14 +30,12 @@ import { levelAsked } from '../../../lessonEntry';
 import { X, Maximize2, Minimize2, ArrowUp, Star, Gem, BookOpen } from 'lucide-react';
 import { useLesson } from './LessonContext';
 import { KT } from './text';
-import { scopedStorage as storage } from '../../../../utils/storage';
 import { readSave, writeSave, schedulePush } from './saveSync';
 import { runtimeCallbacks, useRuntimeFlush } from './runtimeWiring';
 import { AuthContext } from '../../../../context/AuthContext';
 import { usePhoneScreen } from '../engine/phoneScreen';
 import TurnPhone from '../../../../components/common/TurnPhone';
 import { launchDone } from '../../launchkit/store';
-import KnowledgePage from './KnowledgePage';
 import ExamSitting from './ExamSitting';
 import { Promotion, ProgressPage } from './Spaces';
 import { PaperChip } from './Paper';
@@ -51,6 +49,7 @@ import Result from './Result';
 import End from './End';
 import './examSitting.css';
 import './styles';
+import { soundPrefs } from '../../../../sound/service';
 
 const hasWebGL = () => {
   try {
@@ -107,7 +106,7 @@ export default function LessonWorld({
     let g;
     const { storyEnd, ...plugs } = runtimeCallbacks({ config, lesson, tokenRef, previewRef, onModuleRef });
     try {
-      const sound = storage.getItem('smarter_world_sound') !== '0';
+      const sound = soundPrefs().fx; // the student's effects switch (src/sound, SOUND.md)
       const save = readSave(config.id);
       if (!previewRef.current) storyEnd(save);
       g = new world.Game(canvas.current, {
@@ -410,12 +409,11 @@ function Shell({ world, game, rootRef, exitTo, basePath, config, onRestart, mast
       {o && world.overlay?.(o, s, game)}
       {o?.type === 'tablet' && <Tablet id={o.key} mine={s.rules?.[o.key]} onClose={() => game.closeTablet()} fresh />}
       {o?.type === 'rules' && <RulesSheet keys={s.keys} sel={o.key} mine={s.rules} onClose={() => game.closeRules()} />}
-      {s.paper && o?.type !== 'know' && o?.type !== 'sitting' && <PaperChip className="di-pchip--float" />}
+      {s.paper && o?.type !== 'sitting' && <PaperChip className="di-pchip--float" />}
       {world.Over && <world.Over s={s} game={game} />}
       {o?.type === 'map' && (
         <PracticeHub key={`map-${o.sel ?? ''}-${o.space ?? ''}`} s={s} game={game} sel={o.sel} space0={o.space} />
       )}
-      {o?.type === 'know' && <KnowledgePage s={s} game={game} sel={o.sel} />}
       {o?.type === 'sitting' && (
         <ExamSitting
           key={`sit-${o.level}-${o.n}`}
@@ -434,7 +432,7 @@ function Shell({ world, game, rootRef, exitTo, basePath, config, onRestart, mast
           onHandIn={(subject, answers) => game.handInSitting(subject, answers)}
         />
       )}
-      {o?.type === 'promotion' && <Promotion o={o} game={game} />}
+      {o?.type === 'promotion' && <Promotion o={o} game={game} lessonId={config.id} />}
       {o?.type === 'progress' && (
         <ProgressPage s={s} game={game} mastery={mastery} lessonId={config.id} lessonTitle={config.title} />
       )}

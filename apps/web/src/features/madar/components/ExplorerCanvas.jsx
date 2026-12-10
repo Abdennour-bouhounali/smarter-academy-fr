@@ -3,6 +3,7 @@ import { INPUT_KEYS, createExplorer, progressOf, resultOf, revive, scoreOf, step
 import { createExplorerRenderer } from '../explorer/render';
 import { botInput } from '../explorer/bot';
 import { buzz } from '../engine/audio';
+import { C } from '../art/palette';
 
 /** La hauteur réservée en bas aux commandes tactiles (px), quand elles sont affichées. */
 const TOUCH_RESERVE = 150;
@@ -11,11 +12,12 @@ const TOUCH_RESERVE = 150;
  * Le canevas de « L’explorateur » : la boucle, le clavier, le rendu. Les commandes
  * tactiles (TouchControls) écrivent dans `touchRef` par la poignée impérative.
  *
- *   mode="attract"  un pilote automatique parcourt le palier derrière la carte des paliers
- *   mode="play"     la partie de l'élève (le palier choisi)
+ *   mode="attract"  un pilote automatique parcourt la sortie derrière la carte des sorties
+ *   mode="play"     la partie de l'élève (la sortie choisie)
  *
- * Clavier, dans le sens du palier (de gauche à droite) : → ou D avance,
- * ← ou A recule, Espace / ↑ / W saute (garder appuyé saute plus haut).
+ * Clavier, dans le sens de la sortie (de gauche à droite) : → ou D avance,
+ * ← ou A recule, Espace / ↑ / W saute (garder appuyé saute plus haut). Une touche ne reste JAMAIS collée : relâcher
+ * la relâche toujours (où que soit le focus), et la pause, la perte du focus ou l'onglet caché les relâchent toutes.
  */
 const ExplorerCanvas = forwardRef(function ExplorerCanvas({
   mode = 'play', level = 1, paused = false, reduced = false, touch = false, audio, statsRef, onDeath, onWin,
@@ -56,6 +58,8 @@ const ExplorerCanvas = forwardRef(function ExplorerCanvas({
     let last = performance.now();
     let time = 0;
     let reported = null;
+    let stepAt = 0;
+    let stepAlt = false;
 
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
@@ -72,6 +76,12 @@ const ExplorerCanvas = forwardRef(function ExplorerCanvas({
           jump: keys.current.jump || touchInput.current.jump,
         };
         for (const e of step(g, dt, input)) handle(e, fx);
+        // Ses pas, quand il court au sol.
+        if (mode === 'play' && g.status === 'running' && g.player.onGround && Math.abs(g.player.vx) > 1 && time - stepAt > 0.24) {
+          stepAt = time;
+          stepAlt = !stepAlt;
+          audio?.step(stepAlt);
+        }
         if (g.status === 'dead') {
           if (mode === 'attract') {
             revive(g);
@@ -100,53 +110,57 @@ const ExplorerCanvas = forwardRef(function ExplorerCanvas({
       }
     };
 
-    function burst(fx, x, y, color, n = 10) {
+    function burst(fx, x, y, color, n = 10, star = false) {
       const count = live.current.reduced ? Math.ceil(n / 3) : n;
       for (let i = 0; i < count; i++) {
         const a = Math.random() * Math.PI * 2;
-        fx.particles.push({ x, y, vx: Math.cos(a) * 4, vy: Math.sin(a) * 4 - 3, life: 0.5, max: 0.5, color });
+        fx.particles.push({ x, y, vx: Math.cos(a) * 4, vy: Math.sin(a) * 4 - 3, life: 0.55, max: 0.55, color, star: star && i % 2 === 0 });
       }
     }
+
+    const g0 = () => gameRef.current;
 
     function handle(e, fx) {
       const play = mode === 'play';
       switch (e.type) {
         case 'crystal':
-          burst(fx, e.x, e.y, '#67e8f9', 6);
-          if (play) { fx.floaters.push({ x: e.x, y: e.y - 0.4, text: `+${e.points}`, color: '#a5f3fc', life: 0.6, max: 0.6 }); audio?.star(1 + (Math.floor(e.x) % 6)); }
+          burst(fx, e.x, e.y, C.turq, 6, true);
+          if (play) { fx.floaters.push({ x: e.x, y: e.y - 0.4, text: `+${e.points}`, color: '#0f7f84', life: 0.6, max: 0.6 }); audio?.pick(1 + (Math.floor(e.x) % 6)); }
           break;
         case 'block':
-          burst(fx, e.x + 0.5, e.y, '#fde68a', 8);
-          if (play) { fx.floaters.push({ x: e.x + 0.5, y: e.y - 0.6, text: `+${e.points}`, color: '#fde68a', life: 0.7, max: 0.7 }); audio?.star(4); buzz(8); }
+          burst(fx, e.x + 0.5, e.y, C.sun, 8, true);
+          if (play) { fx.floaters.push({ x: e.x + 0.5, y: e.y - 0.6, text: `+${e.points}`, color: C.ink, life: 0.7, max: 0.7 }); audio?.bolt(1.3); audio?.pick(4); buzz(8); }
           break;
         case 'power':
-          burst(fx, e.x + 0.5, e.y, '#a5f3fc', 14);
+          burst(fx, e.x + 0.5, e.y, C.turq, 14, true);
           if (play) { audio?.shield(); buzz(15); }
           break;
         case 'stomp':
-          burst(fx, e.x, e.y, '#bbf7d0', 10);
-          if (play) { fx.floaters.push({ x: e.x, y: e.y - 0.6, text: `+${e.points}`, color: '#86efac', life: 0.7, max: 0.7 }); audio?.near(); buzz(12); }
+          burst(fx, e.x, e.y, C.leaf, 10);
+          if (play) { fx.floaters.push({ x: e.x, y: e.y - 0.6, text: `+${e.points}`, color: '#14703f', life: 0.7, max: 0.7 }); audio?.stomp(); buzz(12); }
           break;
         case 'jump':
-          if (play) audio?.flip(1);
+          if (play) audio?.jump();
           break;
         case 'spring':
-          if (play) { audio?.multiplier(2); buzz(10); }
+          if (play) { audio?.whoosh(1.5); audio?.jump(); buzz(10); }
           break;
         case 'bump':
-          if (play) audio?.flip(0);
+          if (play) audio?.plank();
           break;
         case 'checkpoint':
-          if (play) { audio?.heart(); fx.floaters.push({ x: e.x + 0.5, y: e.y - 1.5, text: '✓', color: '#34d399', life: 1, max: 1 }); }
+          burst(fx, e.x + 0.5, e.y - 0.6, C.leaf, 10, true);
+          if (play) { audio?.bell(1.2); fx.floaters.push({ x: e.x + 0.5, y: e.y - 1.9, text: '✓', color: '#14703f', life: 1, max: 1 }); }
           break;
         case 'shieldBreak':
           if (play) { audio?.shieldBreak(); buzz([20, 30, 20]); fx.shake = 8; }
           break;
         case 'death':
-          burst(fx, e.x + 0.4, e.y + 0.4, '#f8fafc', 20);
+          burst(fx, e.x + 0.4, e.y + 0.4, C.rose, 16);
           if (play) { audio?.crash(); buzz([60, 40, 90]); fx.shake = 14; }
           break;
         case 'won':
+          burst(fx, e.x ?? g0().player.x, (e.y ?? g0().player.y) - 1, C.sun, 24, true);
           if (play) { audio?.record(); buzz([20, 40, 20, 40, 60]); }
           break;
         default:
@@ -159,28 +173,42 @@ const ExplorerCanvas = forwardRef(function ExplorerCanvas({
 
   useEffect(() => {
     if (mode !== 'play') return undefined;
-    // Le palier avance vers la DROITE de l'écran (INPUT_KEYS).
-    const set = (down) => (e) => {
+    // La sortie avance vers la DROITE de l'écran (INPUT_KEYS).
+    const onDown = (e) => {
       const part = INPUT_KEYS[e.key];
       if (!part) return;
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (tag === 'BUTTON' && e.key === ' ') return;
       e.preventDefault();
-      keys.current = { ...keys.current, [part]: down };
+      keys.current = { ...keys.current, [part]: true };
     };
-    const onDown = set(true);
-    const onUp = set(false);
+    // Relâcher relâche TOUJOURS, où que soit le focus : sinon Zéro courrait tout seul.
+    const onUp = (e) => {
+      const part = INPUT_KEYS[e.key];
+      if (part) keys.current = { ...keys.current, [part]: false };
+    };
     const clear = () => { keys.current = { forward: false, back: false, jump: false }; };
+    const onHide = () => { if (document.hidden) clear(); };
     window.addEventListener('keydown', onDown);
     window.addEventListener('keyup', onUp);
     window.addEventListener('blur', clear);
+    document.addEventListener('visibilitychange', onHide);
     return () => {
       window.removeEventListener('keydown', onDown);
       window.removeEventListener('keyup', onUp);
       window.removeEventListener('blur', clear);
+      document.removeEventListener('visibilitychange', onHide);
     };
   }, [mode]);
+
+  // En pause (ou sur une feuille), plus aucune touche n'est tenue : à la reprise, Zéro attend le geste de l'élève.
+  useEffect(() => {
+    if (paused) {
+      keys.current = { forward: false, back: false, jump: false };
+      touchInput.current = { forward: false, back: false, jump: false };
+    }
+  }, [paused]);
 
   return (
     <div ref={hostRef} className="absolute inset-0 touch-none select-none" data-madar-canvas={`explorer-${mode}`}>

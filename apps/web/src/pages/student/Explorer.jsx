@@ -1,4 +1,5 @@
 import { useContext, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Star, Compass } from 'lucide-react';
@@ -9,7 +10,18 @@ import CatalogueViewToolbar from '../../components/student/CatalogueViewToolbar'
 import { useCatalogueView } from '../../components/student/catalogueView';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import GradeLessonSearch, { filterLessonsByQuery } from '../../components/student/GradeLessonSearch';
+import HubIsles from '../../features/hub/HubIsles';
+import HubMap from '../../features/hub/HubMap';
+import { useHubScreen } from '../../features/hub/HubStage';
+import { unitsOfGrade } from '../../features/hub/hubData';
+import { getStudentActivity } from '../../lessons/common/utils/progress/getStudentActivity';
 
+/**
+ * « Explorer ». SINCE 2026-12-09 (owner: « build it in the app », after the mockup `docs/reports/mockups/accueil-jeu.html`)
+ * a window wide enough shows the classes as ISLANDS (`features/hub/HubIsles`) and a class as its MAP
+ * (`?classe=<id>`, `features/hub/HubMap`) — docs/architecture/STUDENT_HUB.md. The plain explorer below stays whole behind
+ * « Liste » (`?vue=liste`), and on a narrower window.
+ */
 export default function Explorer() {
   const { t } = useTranslation('student');
   useDocumentMeta(t('explorer.metaTitle'), t('explorer.metaDescription'));
@@ -21,8 +33,14 @@ export default function Explorer() {
 
   // Sans classe (enseignant) : la première classe qui a des leçons publiées, sinon la première dont les leçons sont
   // annoncées (3e, toutes « coming soon » depuis le 2026-11-22), sinon la première.
+  // the islands are the page; a class's map is asked by `?classe=`, the plain explorer by `?vue=liste`
+  const hubScreen = useHubScreen();
+  const [searchParams] = useSearchParams();
+  const askedGrade = allGrades.find((g) => g.id === searchParams.get('classe')) ?? null;
+  const listAsked = searchParams.get('vue') === 'liste';
   const [selectedGradeId, setSelectedGradeId] = useState(
-    user?.grade
+    askedGrade?.id
+      || user?.grade
       || (allGrades.find((g) => g.lessonCount > 0) ?? allGrades.find((g) => g.catalogueLessonCount > 0) ?? allGrades[0])?.id,
   );
   const [activeChapter, setActiveChapter] = useState('all');
@@ -60,8 +78,53 @@ export default function Explorer() {
     [gradeData, searchQuery],
   );
 
+  const showHub = hubScreen && !listAsked && user?.role === 'student';
+  const doneByGrade = useMemo(() => {
+    if (!showHub) return {};
+    const counts = {};
+    for (const row of getStudentActivity(courseLevels).lessons) {
+      if (row.progressPercent >= 100) counts[row.grade.id] = (counts[row.grade.id] ?? 0) + 1;
+    }
+    return counts;
+  }, [showHub]);
+  if (showHub && askedGrade && askedGrade.id !== user?.grade) {
+    const asked = courseLevels.find((l) => l.id === askedGrade.levelId)?.grades.find((g) => g.id === askedGrade.id);
+    if (asked && unitsOfGrade(asked).length > 0 && unitsOfGrade(asked).length <= 18) {
+      return (
+        <HubMap
+          gradeData={asked}
+          gradeLabel={asked.id}
+          mine={false}
+          listTo={`/espace/explorer?vue=liste&classe=${asked.id}`}
+          islesTo="/espace/explorer"
+        />
+      );
+    }
+  }
+  if (showHub) {
+    return (
+      <HubIsles
+        grades={allGrades}
+        myGradeId={user?.grade ?? null}
+        mapTo={(id) => `/espace/explorer?classe=${id}`}
+        myMapTo="/espace/cours"
+        listTo="/espace/explorer?vue=liste"
+        doneByGrade={doneByGrade}
+      />
+    );
+  }
+
   return (
     <div className="sa-page py-8 sm:py-10">
+      {hubScreen && user?.role === 'student' && (
+        <Link
+          to="/espace/explorer"
+          className="mb-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-nav-line bg-white px-4 text-sm font-bold text-nav-accent hover:bg-nav-accent-soft"
+          data-explorer-back-to-isles
+        >
+          ‹ {t('explorer.backToIsles')}
+        </Link>
+      )}
       <div className="mb-8">
         <p className="font-mono-jetbrains text-blue-500 text-xs font-semibold tracking-widest uppercase mb-2 flex items-center gap-1.5">
           <Compass size={13} /> {t('explorer.eyebrow')}

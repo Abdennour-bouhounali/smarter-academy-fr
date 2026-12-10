@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import FullKey from './FullKey';
 
 /**
- * Une feuille modale de « Espace jeux » : collée en bas sur téléphone (à portée de
- * pouce), centrée sur ordinateur. Le focus entre dans la feuille ; Échap
- * appelle `onEscape` s'il existe.
+ * Une feuille de « Espace jeux » (pause, chute, bilan) : une carte blanche au centre, sur un voile clair qui laisse voir
+ * le jeu. Le focus entre dans la feuille ; Échap appelle `onEscape` s'il existe. `wide` : le bilan. `side` : la feuille
+ * se range à droite, quand ce qu'il faut voir est au centre (la planète sous les déchets). La touche du plein écran
+ * (`FullKey`) reste dans le coin du voile.
  */
-export default function Sheet({ labelledBy, onEscape, children, tone = 'default', ...rest }) {
+export default function Sheet({ labelledBy, onEscape, children, tone = 'default', wide = false, side = false, ...rest }) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   useEffect(() => {
@@ -19,18 +21,19 @@ export default function Sheet({ labelledBy, onEscape, children, tone = 'default'
   }, [onEscape]);
 
   return (
-    <div className="absolute inset-0 z-30 flex items-end justify-center bg-slate-950/40 backdrop-blur-[2px] sm:items-center sm:p-6">
+    <div className="mg mg-veil" style={side ? { justifyContent: 'flex-end', paddingRight: 64 } : undefined}>
+      {/* Sous le voile, les touches du jeu ne répondent plus : le plein écran garde la sienne ici. */}
+      <FullKey className="!absolute right-5 top-3.5" />
       <motion.div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
-        initial={reduce ? false : { y: 60, opacity: 0, scale: 0.98 }}
+        initial={reduce ? false : { y: 40, opacity: 0, scale: 0.96 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
-        transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-        className={`relative max-h-[94dvh] w-full max-w-md overflow-y-auto rounded-t-[32px] p-5 pb-[max(20px,env(safe-area-inset-bottom))] text-white shadow-2xl ring-1 backdrop-blur-xl sm:rounded-[32px] sm:p-6 ${
-          tone === 'danger' ? 'bg-gradient-to-b from-rose-950/90 to-slate-950/95 ring-rose-300/20' : 'bg-slate-950/85 ring-white/12'
-        }`}
+        transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+        className={`mg-card mg-sheet relative ${tone === 'danger' ? 'mg-card--coral' : ''}`}
+        style={wide ? { maxWidth: 760 } : undefined}
         {...rest}
       >
         {children}
@@ -39,5 +42,5 @@ export default function Sheet({ labelledBy, onEscape, children, tone = 'default'
   );
 }
 
-export const primaryBtn = 'flex min-h-[60px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-300 to-orange-500 px-6 font-space text-lg font-black text-slate-950 shadow-[0_10px_30px_-10px_rgba(251,146,60,0.8)] transition hover:brightness-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-200 disabled:opacity-50';
-export const secondaryBtn = 'flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-white/10 px-5 font-inter text-sm font-bold text-white ring-1 ring-white/15 transition hover:bg-white/15 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/50 disabled:opacity-50';
+export const primaryBtn = 'mg-btn mg-btn--go mg-btn--big mg-btn--wide';
+export const secondaryBtn = 'mg-btn mg-btn--wide';

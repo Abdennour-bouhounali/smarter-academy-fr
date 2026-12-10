@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { rng, int, pick, shuffle } from './random';
 import { createLadder, buildWave, gatePoints, SUMMARY, MAX_WAVES, waveBack } from './ladder';
 import { nodeNudge } from './mapNudge';
-import { createTrainer, SESSION, sessionStars } from './trainer';
+import { createTrainer, SESSION } from './trainer';
 import {
   answered,
   forgotten,
@@ -173,7 +173,7 @@ const BANK = {
 };
 const sittings = createBankSittings({ lesson: 'toy', levels, load: async (code, n) => BANK[n] });
 const keyOf = { g_toy_P1: 'tens', g_toy_P2: 'odd' };
-const journey = createJourney({ keys: ['tens', 'odd'], ladder, levels, stages: 3, cards: 5 });
+const journey = createJourney({ keys: ['tens', 'odd'], ladder, levels, stages: 3 });
 
 describe('kit/random', () => {
   it('replays the same sequence for the same seed', () => {
@@ -268,7 +268,6 @@ describe('kit/trainer — with a toy lesson', () => {
     expect(trainer.makeSession(rng(1), 'card').map((q) => q.format)).toEqual(SESSION);
     expect(trainer.makeSession(rng(1), 'card')[0].tag).toBe('a');
     expect(trainer.makeSession(rng(1), 'unknown-card')[0].tag).toBe('mix');
-    expect([0, 2, 4, 6].map(sessionStars)).toEqual([0, 1, 2, 3]);
   });
 });
 
@@ -509,9 +508,9 @@ describe('kit/journey — with a toy lesson', () => {
   });
 
   it('shows the road with the numbers of THIS lesson and gives one next step', () => {
-    const p = journey.lessonProgress({ stage: 1, openKeys: ['tens'], practice: played, know: { read: ['a'] } });
+    const p = journey.lessonProgress({ stage: 1, openKeys: ['tens'], practice: played });
     const nbsp = (label) => label.replace(/ /g, String.fromCharCode(160));
-    expect(p.road.map((r) => r.label)).toEqual(['1 / 3', '1 / 2', '2 / 12', '0 / 2', '1 / 5'].map(nbsp));
+    expect(p.road.map((r) => r.label)).toEqual(['1 / 3', '1 / 2', '2 / 12', '0 / 2'].map(nbsp));
     expect(p.rows.map((r) => r.game.max)).toEqual([6, 3]);
     expect(journey.nextStep({ stage: 0 })).toEqual({ do: 'story' });
     expect(journey.nextStep({ stage: 3, openKeys: ['tens', 'odd'], practice: {} })).toMatchObject({

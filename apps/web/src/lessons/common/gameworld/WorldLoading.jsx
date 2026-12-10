@@ -2,6 +2,11 @@
  * THE LOADING SCREEN OF A GAME WORLD — ONE screen from the student's click to the world's title (owner, 2026-11-21:
  * « the user never feels: is there a problem with my laptop or my internet »).
  *
+ * ITS LOOK is the hub's launch card going on (owner, 2026-12-09: « the old loading lesson must be replaced by the new
+ * one, robot on the vélo »): the pale burst, the lesson's name in big letters, Zéro pedalling his cargo bike — the bar
+ * and its sentence take the place of the card's pill. Laid out like the card, in the units of a 1366 × 768 screen
+ * (`--u`, worldLoading.css). The name a launch has just shown (the story's) stays the title (`nameWorldLoading`).
+ *
  * It is mounted by EVERY boundary a lesson crosses, one after the other (`lessons/LessonWaiting`, the lesson home,
  * `LessonGameWorld`, `kit/LessonWorld` while the scene is built). So that the student sees one screen and not five:
  *   - the look is the same everywhere, and it covers the WHOLE window like the world will (a portal on the body: the
@@ -14,11 +19,14 @@
  *     the 3D scene.
  * A wait that lasts is NAMED, calmly: a slow network after a few seconds, a lost connection at once (and the load goes
  * on by itself when it is back — `LessonGameWorld`), a way to try again when it lasts very long or has failed.
- * Light on purpose — React and a style sheet: the route boundary shows it, so it is in the entry bundle.
+ * Light on purpose — React, a style sheet and Zéro's drawing (`features/hub/zeroBike.js`, one SVG string): the route
+ * boundary shows it, so it is in the entry bundle. Never import the hub's scenes or its style sheet here.
  */
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { mathToPlain } from '../../../utils/mathPlain';
+import { titleSize } from '../../../features/hub/titleSize';
+import { zb } from '../../../features/hub/zeroBike';
 import './worldLoading.css';
 
 const T = {
@@ -33,7 +41,11 @@ const T = {
   offline: 'La connexion à Internet est coupée. On reprendra tout seuls dès qu’elle revient.',
   failed: 'Le monde n’a pas pu se charger. Vérifie ta connexion à Internet, puis réessaie.',
   retry: 'Réessaie',
+  go: 'C’est parti\u00a0!',
 };
+
+/** Zéro on his bike, drawn once (a string). */
+const ZERO = zb();
 
 /** Where the bar stands when stage n has begun; the last entry is the end, reached only by the world itself. */
 const FLOORS = [0.03, 0.14, 0.24, 0.74, 0.9, 1];
@@ -58,6 +70,26 @@ export function readWorldClock(lessonId, stage, at = now()) {
   const crept = floor + (cap - floor) * (1 - Math.exp(-(at - clock.stageAt) / CREEP_MS));
   clock.shown = Math.max(clock.shown, crept);
   return { stage: clock.stage, shown: clock.shown, elapsed: at - clock.startedAt };
+}
+
+/** A name stays the screen's title while its lesson loads, and a minute after it was last read. */
+const NAME_MS = 60000;
+const named = { lessonId: null, title: '', at: 0 };
+
+/**
+ * The name the student has just read on the launch card (the story's, `features/hub/useLaunch`) is the one this screen
+ * goes on showing — whatever title the boundaries behind it know, and before any of them knows one.
+ */
+export function nameWorldLoading(lessonId, title, at = now()) {
+  if (lessonId && title) Object.assign(named, { lessonId, title, at });
+}
+
+/** The title to show: the name already given to this lesson's load, else `title` — which becomes that name. */
+export function worldLoadingTitle(lessonId, title, at = now()) {
+  if (named.lessonId === lessonId && at - named.at < NAME_MS) named.at = at;
+  else if (title) Object.assign(named, { lessonId, title, at });
+  else return '';
+  return named.title;
 }
 
 /** An empty line keeps its height: nothing jumps when the title or a note arrives. */
@@ -98,6 +130,7 @@ export default function WorldLoading({ lessonId, title, stage = 0, failed = fals
   const note = failed ? null : offline ? T.offline : view.elapsed > SLOW_AFTER_MS ? T.slow : null;
   const canRetry = failed || view.elapsed > RETRY_AFTER_MS;
   const mark = leaving ? {} : { 'data-gw-loading': failed ? 'failed' : view.stage };
+  const name = mathToPlain(worldLoadingTitle(lessonId, title));
 
   const screen = (
     <div
@@ -108,41 +141,43 @@ export default function WorldLoading({ lessonId, title, stage = 0, failed = fals
       style={{ '--gw-t': `${-phase}s` }}
       {...mark}
     >
-      <div className="gw-loading__sky" aria-hidden="true" />
+      <div className="gw-loading__burst" aria-hidden="true" />
       <div className="gw-loading__box">
-        <svg className="gw-loading__art" viewBox="0 0 200 200" aria-hidden="true">
-          <circle className="gw-loading__halo" cx="100" cy="100" r="62" />
-          <g className="gw-loading__orbit">
-            <circle cx="100" cy="22" r="5" />
-            <circle cx="167.5" cy="139" r="4" />
-            <circle cx="32.5" cy="139" r="3.2" />
-          </g>
-          <g className="gw-loading__gem">
-            <path className="gw-loading__gem-top" d="M100 58 L132 92 L100 104 L68 92 Z" />
-            <path className="gw-loading__gem-left" d="M68 92 L100 104 L100 146 Z" />
-            <path className="gw-loading__gem-right" d="M132 92 L100 104 L100 146 Z" />
-            <path className="gw-loading__gem-shine" d="M100 58 L112 92 L100 104 L88 92 Z" />
-          </g>
-        </svg>
-        <p className="gw-loading__lesson">{title ? mathToPlain(title) : NBSP}</p>
-        {failed ? (
-          <p className="gw-loading__text">{T.failed}</p>
-        ) : (
-          <>
-            <div className="gw-loading__bar" aria-hidden="true">
-              <i style={{ width: `${Math.round(view.shown * 1000) / 10}%` }} />
-            </div>
-            <p className="gw-loading__text">{T.stages[view.stage]}</p>
-          </>
-        )}
-        <p className="gw-loading__note" data-gw-note={note ? (offline ? 'offline' : 'slow') : undefined}>
-          {note || NBSP}
+        <p
+          className="gw-loading__lesson"
+          style={{ fontSize: `calc(${titleSize(name, { max: 104, min: 54, width: 1200 })} * var(--u))` }}
+        >
+          {name || NBSP}
         </p>
-        {canRetry && !leaving && (
-          <button type="button" className="gw-loading__retry" onClick={() => window.location.reload()} data-gw-retry>
-            {T.retry}
-          </button>
+        <div className="gw-loading__road" aria-hidden="true">
+          <i />
+        </div>
+        <div className="gw-loading__zero" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ZERO }} />
+        {!failed && (
+          <p className="gw-loading__go" aria-hidden="true">
+            {T.go}
+          </p>
         )}
+        <div className="gw-loading__foot">
+          {failed ? (
+            <p className="gw-loading__text">{T.failed}</p>
+          ) : (
+            <>
+              <div className="gw-loading__bar" aria-hidden="true">
+                <i style={{ width: `${Math.round(view.shown * 1000) / 10}%` }} />
+              </div>
+              <p className="gw-loading__text">{T.stages[view.stage]}</p>
+            </>
+          )}
+          <p className="gw-loading__note" data-gw-note={note ? (offline ? 'offline' : 'slow') : undefined}>
+            {note || NBSP}
+          </p>
+          {canRetry && !leaving && (
+            <button type="button" className="gw-loading__retry" onClick={() => window.location.reload()} data-gw-retry>
+              {T.retry}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

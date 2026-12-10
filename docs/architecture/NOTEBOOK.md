@@ -142,6 +142,16 @@ App
         └── Mon cahier (NotebookSpace / NoteDetail)       retrouve, rouvre, révise
 ```
 
+Depuis le 2026-12-09, sur une fenêtre large, l'ÉLÈVE voit « Mon cahier » comme un écran de jeu : `NotebookSpace` garde
+tout son état et ses requêtes, et les donne à `features/hub/HubNotebook`, qui dessine (six onglets, un livre : quatre
+notes par page à gauche, la note ouverte à droite). La page décrite ici reste derrière « Liste » (`?vue=classique`), sur
+une fenêtre étroite et dans l'espace de l'enseignant (STUDENT_HUB.md §1bis). La page d'UNE note et la révision sont
+elles aussi des écrans de jeu pour l'élève (`HubNote`, `HubReview`), et le cahier FLOTTANT de l'élève porte l'allure du
+jeu (`notebookGame.css`, attribut `data-nb-look="game"` donné par `notebookLook.js`) : deux tailles — la page qu'il
+ouvre, puis « étendu » sur tout l'espace principal, la barre de navigation restant visible —, plus de petite taille, et
+un léger voile sur la page derrière, qui ne prend aucun clic. Le cahier de l'enseignant ne change pas : allure sobre,
+petit / grand, pas de voile (STUDENT_HUB.md §1ter).
+
 **Chargement (2026-09-25).** `NotebookProvider` est dans le lot d'entrée
 (au-dessus du routeur) ; `NotebookWindow` n'y est plus : elle est chargée
 paresseusement (`lazy()` + `<Suspense>`), car elle embarque l'éditeur et

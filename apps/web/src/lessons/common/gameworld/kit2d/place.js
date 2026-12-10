@@ -19,6 +19,7 @@
  *   askChoice / askEstimate / showGesture   a choice between reasons (dealt anew), an estimate by eye, a gesture
  * Every class it writes is `<prefix>-…` AND `k2-…` (kit2d.css gives the base look, the world dresses it).
  */
+import { KIT_SAY } from './feedback';
 import { dropSnap, glide } from './snap';
 
 export function placeKit({ prefix, w: W, h: H }) {
@@ -162,7 +163,7 @@ export function placeKit({ prefix, w: W, h: H }) {
       const v = f.value();
       if (v === null) {
         ctx.sfx.bad();
-        ctx.say('Tape un nombre : le clavier écrit dans la case.', 'bad');
+        ctx.say(KIT_SAY.typeNumber, 'bad');
         return;
       }
       tries += 1;
@@ -188,7 +189,7 @@ export function placeKit({ prefix, w: W, h: H }) {
         if (verdict.say) ctx.say(verdict.say, 'bad');
         return;
       }
-      ctx.say(verdict?.say ?? 'Ce nombre ne colle pas. Regarde la scène, puis corrige ta case.', 'bad');
+      ctx.say(verdict?.say ?? KIT_SAY.numberOff, 'bad');
       f.input.select();
     };
     go.onclick = check;

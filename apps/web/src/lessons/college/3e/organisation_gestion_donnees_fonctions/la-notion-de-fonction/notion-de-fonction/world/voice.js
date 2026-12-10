@@ -9,6 +9,8 @@
  *     --out apps/web/public/sounds/food-truck/voice/notion-de-fonction [--count]
  * (`--count` makes nothing: the lines and the characters it would send — Cloud TTS, free under 1 M a month).
  */
+import { feedbackLines } from '../../../../../../common/gameworld/kit2d/feedback';
+
 const line = (say, screen = say) => ({ say, screen });
 
 /** A sentence of the screen as it is SPOKEN: the formulas read aloud, the signs said, no emoji. PURE. */
@@ -33,6 +35,8 @@ export function spoken(text) {
       .replace(/\\[a-zA-Z]+/g, ' ')
       .replace(/[{}]/g, '')
       .replace(/(\d)\s*x\b/g, '$1 x')
+      // a number times a letter is said apart: « 6d » was read « Cydé » (2026-12-10)
+      .replace(/(\d)([a-wyz])\b/g, '$1 $2')
       .replace(/\bax\b/g, 'a x')
       .replace(/\s*=\s*\?/g, ' égale combien ')
       .replace(/\bUN SEUL\b/g, 'un seul')
@@ -69,8 +73,10 @@ const SHOWN = /(Q0?|How|Small|Watch)$|^goal/;
 
 export function voiceOf(X) {
   const lines = {
+    ...feedbackLines(X, spoken),
     hello: said(X.hello),
-    hook: line(`${spoken(X.hook.ask)} ${X.hook.answers.map(([, l]) => spoken(l)).join(' ? ')} ?`, X.hook.ask),
+    // the question alone: its answers are buttons, never read (owner, 2026-12-09)
+    hook: line(spoken(X.hook.say ?? X.hook.ask), X.hook.ask),
     'hook-after': said(X.hook.after),
     'check-intro': said(X.check.intro),
     'rush-copy': said(X.hook.closeSay),
@@ -90,5 +96,8 @@ export function voiceOf(X) {
   for (const [place, talk] of Object.entries(X.talk ?? {}))
     for (const [id, text] of Object.entries(talk))
       if (typeof text === 'string' && text && !SHOWN.test(id)) lines[`${SHORT[place] ?? place}-${id}`] = said(text);
+  // shown by the console, and ALSO Zéro's feedback after a wrong writing (`foodTruck/places/ecran.js`): spoken there
+  // (founder, 2026-12-10: every sentence on his card is spoken)
+  if (X.talk?.ecran?.writeQ) lines['ec-writeQ'] = said(X.talk.ecran.writeQ);
   return { model: 'cloud-tts', voice: 'fr-FR-Chirp3-HD-Puck', style: '', dir: 'notion-de-fonction', lines };
 }
