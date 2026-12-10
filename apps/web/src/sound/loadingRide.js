@@ -2,20 +2,22 @@
  * THE RIDE OF A LOADING LESSON (founder, 2026-12-10: « add a separate sound effect when loading the lesson, the vélo is
  * moving with the robot, the music goes to the background and returns after the load »; SOUND.md §4bis).
  *
- * From the hub's launch card to the world's first screen Zéro pedals his cargo bike: the bike's bell rings once, the road
- * rolls under him (a recorded whoosh looped low, a soft lowpass: tyres on a road), the music steps back (`lowerMusic`).
+ * From the hub's launch card to the world's first screen Zéro pedals his cargo bike: the bike's bell rings once, his
+ * wheel's freewheel turns under him (a recorded bicycle wheel, looped low), the music steps back (`lowerMusic`).
  * When the world is there a last whoosh says « C'est parti ! », the road stops and the music comes back.
  *
  * A lesson crosses several boundaries that each mount the loading screen, one after the other: the ride is COUNTED, and
  * a release waits a moment before stopping (`GAP_MS`) — a screen handing over to the next never rings the bell twice.
- * Real recordings only (ligne-express/bell, world/wind, ligne-express/whoosh — their SOURCES.md). Silent with the effects
+ * Real recordings only (ligne-express/bell, ligne-express/freewheel, ligne-express/whoosh — their SOURCES.md). Silent with the effects
  * switched off, before his first gesture, and without a browser; the music is lowered all the same.
  */
 import { audioContext, bufferOf, fxBus, lowerMusic, playSound, preload, soundPrefs } from './service';
 
-export const RIDE = { bell: 'ligne-express/bell', road: 'world/wind', go: 'ligne-express/whoosh' };
+export const RIDE = { bell: 'ligne-express/bell', road: 'ligne-express/freewheel', go: 'ligne-express/whoosh' };
 export const GAP_MS = 450;
-const ROAD_GAIN = 0.16;
+const ROAD_GAIN = 0.22;
+/** The mp3's own padding at each end is left out of the loop, so the wheel turns without a click. */
+const LOOP_EDGE = 0.03;
 
 let riders = 0;
 let stopTimer = null;
@@ -31,15 +33,18 @@ function rollRoad() {
     const src = a.createBufferSource();
     src.buffer = buf;
     src.loop = true;
-    src.playbackRate.value = 0.72;
+    src.loopStart = LOOP_EDGE;
+    src.loopEnd = Math.max(LOOP_EDGE * 2, buf.duration - LOOP_EDGE);
+    // a little slower than recorded: a cargo bike, loaded
+    src.playbackRate.value = 0.9;
     const tone = a.createBiquadFilter();
     tone.type = 'lowpass';
-    tone.frequency.value = 900;
+    tone.frequency.value = 5000;
     const gain = a.createGain();
     gain.gain.setValueAtTime(0, a.currentTime);
     gain.gain.linearRampToValueAtTime(ROAD_GAIN, a.currentTime + 0.6);
     src.connect(tone).connect(gain).connect(out);
-    src.start();
+    src.start(0, LOOP_EDGE);
     road = { src, gain, a };
   } catch {
     road = null;
