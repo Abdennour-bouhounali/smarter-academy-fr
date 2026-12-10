@@ -28,7 +28,7 @@ describe('the road of « difference-de-deux-carres »: an exchange, a pond, a sq
     expect(ROOMS.map((id) => place(id).module)).toEqual([1, 2, 3]);
     expect(lesson.road).toBe(ROAD);
     // the world it played before stays playable
-    expect(lesson.keep).toEqual({ dalles: 'slab-yard' });
+    expect(lesson.keep).toEqual({ reglable: 'tunable-world', dalles: 'slab-yard' });
     // the tablet of each rule: the yard's worked examples and its sentence
     expect(lesson.rules['somme-difference'].math).toEqual(['(x + 5)(x - 5) = x^2 - 25']);
     expect(lesson.rules.carres.math).toHaveLength(2);

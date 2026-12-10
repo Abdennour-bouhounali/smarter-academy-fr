@@ -25,4 +25,5 @@ export const WORLDS = {
   'orchard-day': () => import('./orchardDay/OrchardDay'),
   'bd-festival': () => import('./bdFestival/BdFestival'),
   'cake-frame': () => import('./cakeFrame/CakeFrame'),
+  'judo-tournament': () => import('./judoTournament/JudoTournament'),
 };

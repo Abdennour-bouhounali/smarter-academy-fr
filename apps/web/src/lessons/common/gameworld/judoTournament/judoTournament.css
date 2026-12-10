@@ -1,0 +1,232 @@
+/* « Le tournoi de judo » — the world's own look over kit2d.css (classes `jd-…` of its drawings, `k2-…` of the kit).
+   The tatami is pale yellow with a brand-blue edge, the warm-up zone pale blue, what is ADDED pale green; RED only
+   for what leaves (the square that sticks out, the films). Consoles and cards stay light. */
+.k2-root[data-world='judo-tournament'] {
+  --k2-handle: #3b6cf6;
+}
+
+/* ── the people ── */
+.jd-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+
+/* ── mats ── */
+.jd-mats rect {
+  fill: #fff3c9;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.jd-seams path {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 1;
+  opacity: 0.45;
+}
+.jd-mats.is-strip rect {
+  fill: #dfe9ff;
+}
+.jd-mats.is-zone rect {
+  fill: #e3eefc;
+}
+.jd-mats.is-moved rect {
+  fill: #d3e3fb;
+}
+.jd-mats.is-add rect {
+  fill: #dff3e4;
+  stroke: #2e9d5b;
+}
+.jd-mats.is-add .jd-seams path {
+  stroke: #2e9d5b;
+}
+.jd-mats.is-over rect {
+  fill: #fde3e8;
+  stroke: #e0405e;
+}
+.jd-mats.is-over .jd-seams path,
+.jd-mats.is-film .jd-seams path {
+  stroke: #e0405e;
+}
+.jd-mats.is-film rect {
+  fill: rgba(224, 64, 94, 0.22);
+  stroke: #e0405e;
+  stroke-dasharray: 8 5;
+}
+.jd-mats.is-post rect {
+  fill: #fff;
+  stroke: #e0405e;
+}
+.jd-mats.is-post .jd-seams path {
+  stroke: #e0405e;
+}
+.jd-cross {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.jd-twice {
+  fill: rgba(224, 64, 94, 0.45);
+  stroke: #b3203d;
+  stroke-width: 3;
+}
+.jd-keep {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.jd-hole {
+  fill: none;
+  stroke: #9aa6c4;
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+.jd-outline {
+  fill: rgba(59, 108, 246, 0.05);
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 10 7;
+}
+.jd-block,
+.jd-joint {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 10 7;
+}
+.jd-x2 {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.jd-grab[data-jd-piece],
+.jd-handle[data-jd-piece] {
+  cursor: grab;
+}
+.jd-grab[data-jd-piece] rect {
+  stroke-width: 3.5;
+}
+
+/* ── rulers and side lengths ── */
+.jd-ruler {
+  fill: none;
+  stroke: #5a6788;
+  stroke-width: 2;
+}
+.jd-side {
+  font-size: 19px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #f3f1ea;
+  stroke-width: 4px;
+}
+.jd-side--s {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #5a6788;
+}
+
+/* ── the trolley, the jury, the rack ── */
+.jd-trolley > rect {
+  fill: #e9edf5;
+  stroke: #5a6788;
+  stroke-width: 2.5;
+}
+.jd-trolley__bar {
+  fill: none;
+  stroke: #5a6788;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jd-trolley circle {
+  fill: #fff;
+  stroke: #5a6788;
+  stroke-width: 3;
+}
+.jd-jury rect {
+  fill: #f1e7d6;
+  stroke: #cdbf9f;
+  stroke-width: 2.5;
+}
+.jd-rack rect {
+  fill: #f8f9fc;
+  stroke: #c9d3ea;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 6;
+}
+
+/* ── a square's corner he drags ── */
+.jd-handle circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.jd-handle path {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ── the formula line (top, centred) and Mme Marchand's sheet ── */
+.k2-root[data-world='judo-tournament'] .jd-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.k2-root[data-world='judo-tournament'] .jd-sheet {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fffdf4;
+  border: 2px solid #e2d6a8;
+  border-radius: 6px;
+  padding: 8px 16px 10px;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-2deg);
+  box-shadow: 0 3px 0 rgba(22, 32, 61, 0.08);
+}
+.k2-root[data-world='judo-tournament'] .jd-sheet::before {
+  content: 'la feuille';
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5a6788;
+}
+
+/* ── the fiche's live lab ── */
+.jd-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  color: #16203d;
+}
+.jd-lab input {
+  width: 3.2em;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+.jd-lab small {
+  color: #5a6788;
+}
+.jd-lab__out p {
+  margin: 4px 0;
+  font-size: 19px;
+}

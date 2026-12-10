@@ -722,6 +722,52 @@ question: a cake (x + 3) by (x + 2), Léo says its area is x² + 6 — is he rig
   - no repair card;
   - « Mon labo » keeps the lesson's earlier atelier; it is not redrawn as the pastry shop.
 
+### « Le tournoi de judo » (`judo-tournament`, 2026-12-10 — NOT played by the owner)
+
+**« Le tournoi de judo »** (`gameworld/judoTournament/`, 2026-12-10, on kit2d and its `place.js`, lesson
+`difference-de-deux-carres`; NOT played by the owner). Saturday, the collège's judo club hosts a tournament: Zéro helps
+Mme Marchand, the coach, lay the tatamis. A tatami is made of MATS of 1 m by 1 m — an area in m² is a number of mats,
+and a strip of mats is moved by hand; a side measures x metres, x a length nobody knows. The same mats laid another way
+are the same area: a product on one side, a difference of two squares on the other. The opening question: the square
+tatami of side x becomes a rectangle 3 m longer and 3 m narrower, Hugo says it takes as many mats — is he right? It is
+proved at the end as a brevet copy (x² − 9: 9 mats fewer, whatever x). Design:
+`docs/reports/DESIGN_2D_DIFFERENCE_DE_DEUX_CARRES.md`.
+
+| Place | Unknown | Objects | Gesture (real mouse; magnetic) |
+|---|---|---|---|
+| `tatami` « Le tatami » (module 1, window `somme-difference`) | the product of a sum by a difference | the square tatami of side x, its strip of 3 on the right, the jury's table, a trolley | he carries the strip under the tatami (it turns as it goes down): a square of 3 by 3 sticks out; he carries that square onto the trolley; he types the mats that left (9) and chooses the rectangle's area |
+| `echauffement` « L’échauffement » (module 2, window `factoriser`) | the two squares of a difference, then its product | a zone of side x with a square first-aid post in its corner, the coach's sheet (x² − 16), a round handle on the post's corner; then a lattice of squares x² | he drags the post's corner one metre at a time until the post takes 16 m² (a wrong post is told by its own area); the mats are laid again as ONE rectangle and he chooses its sides; for 4x² − 49 he drags the BIG square's corner until it holds four squares x², then types the post's side (7) |
+| `finale` « La finale » (module 3, window `carres`, beyond the programme) | the square of a sum, of a difference | the square tatami in a dashed outline of side x + 3, a rack with a strip and a corner; then red films | he builds the square with COPIES from the rack — two strips and a corner — and says « C’est construit » (a hole in the corner or a side not edged is told as HIS); he types 6 and 9; then he lays a red film on each strip that leaves: they overlap on the corner |
+
+- Beats (`places/common.js` = kit2d `placeKit`):
+  - vivre;
+  - dire;
+  - prévoir: the mats of another strip, the side of another post, the x of another square (with its sign), typed
+    before the scene shows it. A miss is told by HIS number, and a new case is dealt only after his miss is said;
+  - varier: the tatami of side 2x (four squares x²), the sheet x² + 16 (a square ADDED beside the square: a sum),
+    Hugo's x² − 6, his (x − 4)(x − 4), his (x + 5)² = x² + 25;
+  - écrire: the brevet copy, then the window.
+- The formula line is a plate at the top, centred (`jd-formula`); the coach's sheet is a plate too (`jd-sheet`).
+- The fiche's live labs (`labs.js › labOf`): `somme-difference` ((x + n)(x − n) developed), `factoriser` (x² − n²
+  written as two squares, then as a product), `carres` ((x + n)² and (x − n)²), n typed from 1 to 12.
+- The ride, the stage start and the parcel run are kit2d's. The garden's road (« Le monde réglable », kind `plot`)
+  stays at `?monde=reglable`, the slab yard at `?monde=dalles`.
+- The lesson has NO `flat` part in its blueprint: its pack and `world/index.js` were wired by hand (`story: STORY`,
+  `keep`).
+- Files:
+  - in `gameworld/judoTournament/`: `engine.js`; `field.js` (the drawings, plus `diffOf`, `squareOf`, `productOf`,
+    `polyAt`, `polyTex`, `rootOf`); `art.js` (the hook's picture); `labs.js`;
+    `places/{common,tatami,echauffement,finale}.js`; `judoTournament.css`; `judoTournament.test.js`;
+  - in the lesson: the story `<lesson>/world/story.js`, `world/voice.js`, `world/story.test.js`; its own revision deck
+    `<lesson>/deck.js` and `deck.test.js`;
+  - the voice: `apps/web/public/sounds/judo-tournament/voice/difference-de-deux-carres/` (165 clips, Chirp 3 HD Puck).
+- Walk: `E2E_BASE=http://localhost:5173 node apps/web/e2e/judo-tournament.mjs <outDir>`. `JD_FROM=tatami`,
+  `echauffement`, `finale`, `rush` or `teacher` starts there; `JD_NOVOICE=1` skips the checks that need the clips.
+- Gaps (Planned):
+  - no repair card;
+  - « Mon labo » keeps the lesson's earlier atelier (« L’atelier des deux carrés »); it is not redrawn as the gymnasium;
+  - « Espace brevet » serves the lesson's earlier bank, unchanged.
+
 ### « La journée au verger » (`orchard-day`, 2026-12-09 — NOT played by the owner)
 
 **« La journée au verger »** (`gameworld/orchardDay/`, 2026-12-09, on kit2d and its `place.js`, lesson
