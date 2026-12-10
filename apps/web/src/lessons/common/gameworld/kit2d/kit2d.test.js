@@ -102,7 +102,9 @@ describe('kit2d — the brevet copy', () => {
     expect(holeRight({ kind: 'pick', words: ['est', 'n’est pas'] }, 'n’est pas', typed)).toBe(false);
     expect(holeRight({ kind: 'pick', words: ['est', 'n’est pas'] }, null, typed)).toBe(false);
     const s = wrongSentence(2, [1, 3]);
-    expect(s).toBe('2 cases ne vont pas : relis la ligne 1 et la ligne 3. Un correcteur la compterait fausse.');
+    expect(s).toBe(
+      '2 cases ne vont pas : relis la ligne 1 et la ligne 3. Un correcteur ne lui donnerait pas les points.',
+    );
     expect(s).not.toMatch(/3,5|est/);
   });
 });
@@ -384,7 +386,7 @@ describe('the feedback Zéro says aloud (owner, 2026-12-09: « the feedback must
     expect(ids).toEqual(['copy-bad-2', 'copy-row-3', 'copy-and-5', 'copy-fault']);
     const lines = feedbackLines({}, (t) => t);
     expect(ids.map((id) => lines[id].say).join(' ')).toBe(
-      '2 cases ne vont pas. Relis la ligne 3 et la ligne 5 Un correcteur la compterait fausse.',
+      '2 cases ne vont pas. Relis la ligne 3 et la ligne 5 Un correcteur ne lui donnerait pas les points.',
     );
     expect(copyVoice(13, [1])).toEqual([]);
   });

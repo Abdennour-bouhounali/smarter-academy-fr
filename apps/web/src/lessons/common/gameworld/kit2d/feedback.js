@@ -24,7 +24,7 @@ const MAX = 12;
 
 /** The sentence when some holes are wrong (`rows`: the line numbers, from 1). PURE. */
 export const wrongSentence = (n, rows) =>
-  `${n === 1 ? 'Une case ne va pas' : `${n} cases ne vont pas`} : relis la ligne ${rows.join(' et la ligne ')}. Un correcteur la compterait fausse.`;
+  `${n === 1 ? 'Une case ne va pas' : `${n} cases ne vont pas`} : relis la ligne ${rows.join(' et la ligne ')}. Un correcteur ne lui donnerait pas les points.`;
 
 /** The line ids that SAY `wrongSentence(n, rows)` one after the other. PURE. */
 export const copyVoice = (n, rows) =>
@@ -78,6 +78,9 @@ export function feedbackLines(X, spoken) {
     lines[`copy-row-${n}`] = { say: `Relis la ligne ${n}`, screen: `relis la ligne ${n}` };
     lines[`copy-and-${n}`] = { say: `et la ligne ${n}`, screen: `et la ligne ${n}` };
   }
-  lines['copy-fault'] = { say: 'Un correcteur la compterait fausse.', screen: 'Un correcteur la compterait fausse.' };
+  lines['copy-fault'] = {
+    say: 'Un correcteur ne lui donnerait pas les points.',
+    screen: 'Un correcteur ne lui donnerait pas les points.',
+  };
   return lines;
 }
