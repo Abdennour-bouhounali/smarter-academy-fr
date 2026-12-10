@@ -7,13 +7,4 @@ export * from '../slabYard';
 export { VAULT_SKIN } from './skin';
 export { sorter, gauge, priority, balance, dials, mirror, plate, C } from './locks';
 export * as V from './math';
-export {
-  fractionOf,
-  solutionOf,
-  rootsOf,
-  squareRootsOf,
-  numbersOf,
-  makeWave,
-  isRight,
-  runOf,
-} from './rules';
+export { fractionOf, solutionOf, rootsOf, squareRootsOf, numbersOf, makeWave, isRight, runOf } from './rules';

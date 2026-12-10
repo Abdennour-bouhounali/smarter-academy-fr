@@ -38,7 +38,14 @@ const viewOf = (tool) => {
 // `frame`: the lab opened from the lesson's home lies in the student's frame, beside his nav bar (owner, 2026-12-09):
 // `{ full, toggleFull }` of `components/student/GameSpaceFrame › SideFrame` — its full-screen key is the frame's, and it
 // takes the home's look (`data-wb-look="hub"`, workbench.css)
-export default function Workbench({ lessonCode, lessonTitle, onClose, inline = false, backToLesson = false, frame = null }) {
+export default function Workbench({
+  lessonCode,
+  lessonTitle,
+  onClose,
+  inline = false,
+  backToLesson = false,
+  frame = null,
+}) {
   const lab = useMemo(() => benchToolsFor(lessonCode), [lessonCode]);
   const first = lab.mine[0] ?? lab.useful[0] ?? lab.all[0] ?? null;
   const [toolId, setToolId] = useState(first?.id ?? null);

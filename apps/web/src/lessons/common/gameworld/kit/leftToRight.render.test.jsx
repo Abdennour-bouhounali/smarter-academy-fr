@@ -88,8 +88,7 @@ describe('the screens of the kit carry no right-to-left and no Arabic', () => {
   });
 
   it('« next » points right: no screen draws a left arrow after « next »', () => {
-    for (const f of ['Paper.jsx', 'Spaces.jsx'])
-      expect(read(`./${f}`), f).not.toMatch(/ArrowLeft/);
+    for (const f of ['Paper.jsx', 'Spaces.jsx']) expect(read(`./${f}`), f).not.toMatch(/ArrowLeft/);
   });
 });
 

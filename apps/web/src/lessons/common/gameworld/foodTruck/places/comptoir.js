@@ -97,7 +97,8 @@ export default {
       let things = '';
       // inside the window: Zéro and Léa behind the counter, the ledge in front of their feet
       things += zeroSvg(320, 424, 0.98);
-      if (leaVisible()) things += personSvg(560, 424, { name: '', shirt: '#f08a8a', hair: '#5a3522', apron: true, s: 0.86 });
+      if (leaVisible())
+        things += personSvg(560, 424, { name: '', shirt: '#f08a8a', hair: '#5a3522', apron: true, s: 0.86 });
       things += st.extra;
       // the ledge in front of every foot behind the counter (Clara's too), the name above the head
       things += `<rect x="238" y="410" width="414" height="16" rx="5" fill="#e9d6bb" stroke="#d3bb98" stroke-width="2"/>`;
@@ -115,7 +116,8 @@ export default {
       // the pieces: the board's tiles (always there: he carries COPIES), the posts' tiles, the ticket
       let pieces = S.tiles.map((t, i) => tileSvg(TILE_AT[i][0], TILE_AT[i][1], opLabel(t), { id: t.id })).join('');
       st.posts.forEach((id, i) => {
-        if (id) pieces += tileSvg(T0.posts[i][0], T0.posts[i][1], opLabel(tiles[id]), { id: `post${i}`, cls: 'is-set' });
+        if (id)
+          pieces += tileSvg(T0.posts[i][0], T0.posts[i][1], opLabel(tiles[id]), { id: `post${i}`, cls: 'is-set' });
       });
       if (st.ticket && st.x !== null)
         pieces += ticketSvg(CUSTOMER.ticket[0], CUSTOMER.ticket[1], ['commande', `${st.x} wraps`], { id: 'ticket' });
@@ -192,10 +194,16 @@ export default {
         }
         if (/^post\d$/.test(id) && !st.lock) {
           const i = Number(id.slice(4));
-          return { at: TILL_AT.posts[i], svg: (x, y) => tileSvg(x, y, opLabel(tiles[st.posts[i]]), { cls: 'is-held' }) };
+          return {
+            at: TILL_AT.posts[i],
+            svg: (x, y) => tileSvg(x, y, opLabel(tiles[st.posts[i]]), { cls: 'is-held' }),
+          };
         }
         if (id === 'ticket' && st.ticket)
-          return { at: CUSTOMER.ticket, svg: (x, y) => ticketSvg(x, y, ['commande', `${st.x} wraps`], { cls: 'is-held' }) };
+          return {
+            at: CUSTOMER.ticket,
+            svg: (x, y) => ticketSvg(x, y, ['commande', `${st.x} wraps`], { cls: 'is-held' }),
+          };
         return null;
       },
       targets: (id) =>
@@ -472,7 +480,14 @@ export default {
 
     // ── VARIER 3: Clara adds before she multiplies ──
     const clara = (next) => {
-      st.extra = personSvg(560, 424, { name: '', key: 'Clara', shirt: '#e58a5b', hair: '#2f2a33', apron: true, s: 0.86 });
+      st.extra = personSvg(560, 424, {
+        name: '',
+        key: 'Clara',
+        shirt: '#e58a5b',
+        hair: '#2f2a33',
+        apron: true,
+        s: 0.86,
+      });
       paint();
       sc.plate('clara', `Clara : $(${S.clara.x} + 3) \\times 4 = ${S.clara.says}$ €`, 760, 230, 'ft-plate--sign is-no');
       ctx.say(T.clara);
@@ -504,4 +519,3 @@ export default {
     beats([vivre, dire, predict, why, crepes, trap, clara, ecrire]).start();
   },
 };
-

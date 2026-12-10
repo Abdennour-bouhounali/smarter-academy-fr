@@ -40,7 +40,14 @@ function Screens({ game, config, mastery, frame, tool }) {
   return (
     <div className="di-root di-root--tools" data-lesson-tools={tool} data-gameworld={lessonPackFlags(config.id).world}>
       {o?.type === 'map' && (
-        <PracticeHub key={`map-${o.sel ?? ''}-${o.space ?? ''}`} s={s} game={game} sel={o.sel} space0={o.space} gameOnly />
+        <PracticeHub
+          key={`map-${o.sel ?? ''}-${o.space ?? ''}`}
+          s={s}
+          game={game}
+          sel={o.sel}
+          space0={o.space}
+          gameOnly
+        />
       )}
       {o?.type === 'sitting' && (
         <ExamSitting
@@ -75,7 +82,17 @@ function Screens({ game, config, mastery, frame, tool }) {
 }
 
 /** `tool`: 'entrainement' (lessonEntry.js › TOOLS); `frame`: `{ full, toggleFull }` of the student's frame. */
-export default function LessonTools({ tool, lesson, config, basePath, exitTo, onModule, completedModules, mastery, frame }) {
+export default function LessonTools({
+  tool,
+  lesson,
+  config,
+  basePath,
+  exitTo,
+  onModule,
+  completedModules,
+  mastery,
+  frame,
+}) {
   const navigate = useNavigate();
   const auth = useContext(AuthContext);
   const tokenRef = useRef(null);

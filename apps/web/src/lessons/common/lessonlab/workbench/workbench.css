@@ -253,7 +253,9 @@
   font-weight: 700;
   font-size: 17px;
   white-space: nowrap;
-  transition: transform 0.12s, box-shadow 0.12s;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
 }
 .wb-root[data-wb-look='hub'] .wb-btn:hover {
   transform: translateY(-3px);
@@ -277,7 +279,10 @@
   background: #fff;
   border: 3px solid #c9d6ff;
   border-radius: 18px;
-  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    border-color 0.12s;
 }
 .wb-root[data-wb-look='hub'] .wb-tool:hover {
   transform: translateY(-2px);

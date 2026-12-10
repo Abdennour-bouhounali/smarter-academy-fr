@@ -29,13 +29,6 @@ export const productOf = (p, q, c = 1) => ({ a2: c * c, a1: c * (p + q), a0: p *
 export const diffOf = (b, c = 1) => productOf(b, -b, c);
 /** (cx + b)² = c²x² + 2cb·x + b² (b may be negative). */
 export const squareOf = (b, c = 1) => productOf(b, b, c);
-/** a2·x² + a1·x + a0 at x = v. */
-export const polyAt = ({ a2 = 0, a1 = 0, a0 = 0 }, v) => a2 * v * v + a1 * v + a0;
-/** The whole number whose square is n, or null (16 → 4, 10 → null). */
-export const rootOf = (n) => {
-  const r = Math.round(Math.sqrt(n));
-  return n >= 0 && r * r === n ? r : null;
-};
 /** a2·x² + a1·x + a0 written as on paper, in LaTeX: « x^2 - 9 », « 4x^2 - 12x + 9 ». */
 export function polyTex({ a2 = 0, a1 = 0, a0 = 0 }) {
   const terms = [];
@@ -126,10 +119,10 @@ export function matsSvg(x, y, w, h, { cls = '', cols = 0, rows = 0, id = '' } = 
 /** A ruler along a side with its length written: horizontal above the side, or vertical on its left. */
 export const rulerH = (x1, x2, y, text) =>
   `<path d="M${x1} ${y}H${x2}M${x1} ${y - 6}v12M${x2} ${y - 6}v12" class="jd-ruler"/><text x="${(x1 + x2) / 2}" y="${y - 9}" text-anchor="middle" class="jd-side">${text}</text>`;
-export const rulerV = (y1, y2, x, text) =>
+const rulerV = (y1, y2, x, text) =>
   `<path d="M${x} ${y1}V${y2}M${x - 6} ${y1}h12M${x - 6} ${y2}h12" class="jd-ruler"/><text x="${x - 12}" y="${(y1 + y2) / 2 + 6}" text-anchor="end" class="jd-side">${text}</text>`;
 /** The trolley of the storeroom; `load`: an SVG drawn on its deck (the mats that go back). */
-export const TROLLEY = [800, 500];
+const TROLLEY = [800, 500];
 export const trolleySvg = (load = '', label = 'le chariot') =>
   `<g class="jd-trolley"><rect x="${TROLLEY[0] - 80}" y="${TROLLEY[1] - 16}" width="160" height="22" rx="8"/>
     <path d="M${TROLLEY[0] + 80} ${TROLLEY[1] - 10}h22v-70" class="jd-trolley__bar"/>
@@ -220,7 +213,7 @@ export function zoneSvg({ c, side = 'x', rebuilt = false }) {
   return out;
 }
 /** The first-aid post: a square of c by c mats (every mat seen), a cross on it. */
-export function postSvg(c) {
+function postSvg(c) {
   const [x, y] = postHandle(c);
   const w = c * U;
   return `${matsSvg(x, y, w, w, { cls: 'is-post', cols: c, rows: c, id: 'post' })}

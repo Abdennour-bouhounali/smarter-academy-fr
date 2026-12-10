@@ -40,7 +40,12 @@ export default function LessonToolsLoader({ tool, config, exitTo, ...props }) {
       <SideFrame name="labo" ownKey={hasBench(config.id)}>
         {(frame) => (
           <Suspense fallback={<Waiting />}>
-            <LessonLab lessonCode={config.id} lessonTitle={config.title} onClose={() => navigate(exitTo)} frame={frame} />
+            <LessonLab
+              lessonCode={config.id}
+              lessonTitle={config.title}
+              onClose={() => navigate(exitTo)}
+              frame={frame}
+            />
           </Suspense>
         )}
       </SideFrame>

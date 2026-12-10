@@ -1,7 +1,7 @@
 // KIT2D — the pure parts of the shared machinery of the flat worlds (GAME_WORLD.md « kit2d »).
 import { describe, expect, it } from 'vitest';
-import { askParts, holeRight, holesOf, parseCopyLine, wrongSentence } from './copy';
-import { KIT_SAY, copyVoice, feedbackLines, feedbackTexts } from './feedback';
+import { askParts, holeRight, holesOf, parseCopyLine } from './copy';
+import { KIT_SAY, copyVoice, feedbackLines, feedbackTexts, wrongSentence } from './feedback';
 import { ghost, graph, nowPoint, stepMark } from './graph';
 import { spotsFor, stopStates } from './map';
 import { checkReport, fr, gatesOf, reachable, shuffle, typed } from './num';

@@ -92,7 +92,13 @@ export default {
           ['ant', 'un antécédent'],
         ]) {
           const on = st.tags[k];
-          const at = on === null ? WORDS.tags[k] : [[640, 168], [808, 168]][on].map((v, j) => (j ? v + 64 : v));
+          const at =
+            on === null
+              ? WORDS.tags[k]
+              : [
+                  [640, 168],
+                  [808, 168],
+                ][on].map((v, j) => (j ? v + 64 : v));
           pieces += tagSvg(at[0], at[1], label, { id: `w-${k}`, cls: on === null ? '' : 'is-set' });
         }
       if (st.machine)
@@ -123,7 +129,13 @@ export default {
         if (/^w-/.test(id) && st.onTag) {
           const k = id.slice(2);
           const label = k === 'image' ? 'l’image' : 'un antécédent';
-          const at = st.tags[k] === null ? WORDS.tags[k] : [[640, 232], [808, 232]][st.tags[k]];
+          const at =
+            st.tags[k] === null
+              ? WORDS.tags[k]
+              : [
+                  [640, 232],
+                  [808, 232],
+                ][st.tags[k]];
           return { at, svg: (x, y) => tagSvg(x, y, label, { cls: 'is-held' }) };
         }
         if (/^card\d$/.test(id) && st.onCard) {

@@ -157,11 +157,15 @@ export function mountExpress(host, lesson, opts = {}) {
     learn: L.learningOf(old?.learn, Object.keys(X.windows), Object.keys(X.families ?? {})),
   };
   // 🎵 and 🗣 are the STUDENT's switches (the sound service, 2026-12-10), no longer kept in this lesson's save
-  Object.defineProperty(S, 'music', { get: () => soundPrefs().music, set: (v) => {
+  Object.defineProperty(S, 'music', {
+    get: () => soundPrefs().music,
+    set: (v) => {
       setSoundPrefs({ music: v });
     },
   });
-  Object.defineProperty(S, 'voice', { get: () => soundPrefs().voice, set: (v) => {
+  Object.defineProperty(S, 'voice', {
+    get: () => soundPrefs().voice,
+    set: (v) => {
       setSoundPrefs({ voice: v });
     },
   });
@@ -257,7 +261,8 @@ export function mountExpress(host, lesson, opts = {}) {
       play('bump', () => tone(110, 0.16, 'square', 0.09, 0, -50));
       play('stomp', () => tone(180, 0.1, 'square', 0.06));
     },
-    boom: () => play('boom', () => tone(90 + Math.random() * 60, 0.5, 'sine', 0.05, 0, -40), 0.85 + Math.random() * 0.3),
+    boom: () =>
+      play('boom', () => tone(90 + Math.random() * 60, 0.5, 'sine', 0.05, 0, -40), 0.85 + Math.random() * 0.3),
     bump: () => play('bump', () => tone(130, 0.18, 'square', 0.05, 0, -40)),
     tick: () => tone(1200, 0.03, 'square', 0.02),
     charge: (p) => tone(300 + p * 6, 0.05, 'sine', 0.03),

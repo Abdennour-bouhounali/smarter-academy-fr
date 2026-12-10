@@ -78,7 +78,8 @@ export const SOUNDS = {
     s.tone({ f: N(36), t: 0.34, d: 0.7, g: 0.05 });
   },
   // ── materials ──
-  swap: (s) => s.rec('ligne-express/whoosh', { g: 0.35, rate: 1.3 }, () => s.tone({ f: 330, d: 0.22, g: 0.17, slide: 2 })),
+  swap: (s) =>
+    s.rec('ligne-express/whoosh', { g: 0.35, rate: 1.3 }, () => s.tone({ f: 330, d: 0.22, g: 0.17, slide: 2 })),
   snip: (s, side = 1) => {
     s.rec('lab/snip', { g: 0.5 }, () => s.noise({ d: 0.04, g: 0.2, from: 6000, to: 3500 }));
     s.tone({ f: pitchOf(side), t: 0.1, d: 0.25, type: 'triangle', g: 0.2 }); // the side's note: the count, heard
@@ -136,7 +137,17 @@ export class LabSound {
     this.out.connect(comp);
     comp.connect(fxBus());
     this.comp = comp;
-    preload(['lab/snip', 'lab/pencil', 'lab/drawer', 'lab/shut', 'lab/dice', 'world/paper', 'fx/press', 'fx/open', 'fx/close']);
+    preload([
+      'lab/snip',
+      'lab/pencil',
+      'lab/drawer',
+      'lab/shut',
+      'lab/dice',
+      'world/paper',
+      'fx/press',
+      'fx/open',
+      'fx/close',
+    ]);
     const len = this.ctx.sampleRate;
     this.buf = this.ctx.createBuffer(1, len, len);
     const data = this.buf.getChannelData(0);

@@ -17,8 +17,26 @@ import { askChoice, askEstimate, askNumber, beats, carry, clearVerdict, scene, s
 const g = (x) => 4 * x + 3;
 /** The screen's line: where its two holes and its KaTeX pieces sit (viewBox units). */
 export const LINE = {
-  paren: { holes: [[640, 168], [808, 168]], tex: [['$g\\Big($', 572], ['$\\Big)\\;=$', 724]] },
-  arrow: { holes: [[640, 168], [808, 168]], tex: [['$g\\;:$', 572], ['$\\longmapsto$', 724]] },
+  paren: {
+    holes: [
+      [640, 168],
+      [808, 168],
+    ],
+    tex: [
+      ['$g\\Big($', 572],
+      ['$\\Big)\\;=$', 724],
+    ],
+  },
+  arrow: {
+    holes: [
+      [640, 168],
+      [808, 168],
+    ],
+    tex: [
+      ['$g\\;:$', 572],
+      ['$\\longmapsto$', 724],
+    ],
+  },
 };
 /** What HIS two holes say: 'right', 'swap' or 'other'. PURE. */
 export function writingOf(holes, x, y) {
@@ -27,7 +45,13 @@ export function writingOf(holes, x, y) {
   return 'other';
 }
 
-const RECEIPT = { at: [450, 400], chips: [[450, 400], [450, 470]] };
+const RECEIPT = {
+  at: [450, 400],
+  chips: [
+    [450, 400],
+    [450, 470],
+  ],
+};
 const BIN = [880, 580];
 const PAIR_AT = [
   [520, 470],

@@ -61,8 +61,6 @@ export const holesOf = (spec) =>
       .map((p) => (p.kind === 'pick' ? p.words[0] : p.value)),
   );
 
-export { wrongSentence } from './feedback';
-
 export function createCopy(d) {
   const { el, tex, on, sfx, say, afterVoice, burstAt = () => {}, shuffle, typed, prefix = 'k2' } = d;
   const P = prefix;

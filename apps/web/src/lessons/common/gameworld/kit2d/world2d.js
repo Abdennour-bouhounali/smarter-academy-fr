@@ -165,11 +165,15 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   };
   // 🎵 and 🗣 are the STUDENT's switches (the sound service), the same values in every lesson and outside them; they are
   // not kept in the lesson's save any more (2026-12-10). Not enumerable: `write()` never saves them.
-  Object.defineProperty(S, 'music', { get: () => soundPrefs().music, set: (v) => {
+  Object.defineProperty(S, 'music', {
+    get: () => soundPrefs().music,
+    set: (v) => {
       setSoundPrefs({ music: v });
     },
   });
-  Object.defineProperty(S, 'voice', { get: () => soundPrefs().voice, set: (v) => {
+  Object.defineProperty(S, 'voice', {
+    get: () => soundPrefs().voice,
+    set: (v) => {
       setSoundPrefs({ voice: v });
     },
   });

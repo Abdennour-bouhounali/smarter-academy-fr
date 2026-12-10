@@ -76,16 +76,18 @@ export default function PracticeHub({ s, game, sel: selFrom, space0, gameOnly = 
               <h2>{TX.hub.title}</h2>
               <div className="di-spaces" role="tablist">
                 {/* « Espace brevet » first, and the space the hub opens on (owner, 2026-11-26) */}
-                {!gameOnly && <button
-                  type="button"
-                  role="tab"
-                  aria-selected={space === 'exam'}
-                  className={space === 'exam' ? 'is-on' : ''}
-                  onClick={() => setSpace('exam')}
-                  data-di-space="exam"
-                >
-                  <FileText size={16} /> {TX.spaces.exam}
-                </button>}
+                {!gameOnly && (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={space === 'exam'}
+                    className={space === 'exam' ? 'is-on' : ''}
+                    onClick={() => setSpace('exam')}
+                    data-di-space="exam"
+                  >
+                    <FileText size={16} /> {TX.spaces.exam}
+                  </button>
+                )}
                 <button
                   type="button"
                   role="tab"
