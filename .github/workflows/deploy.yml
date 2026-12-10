@@ -572,16 +572,20 @@ jobs:
           # file or directory" — the first run of this step, 2026-09-25).
           before="$(mktemp -p storage/app)"; after="$(mktemp -p storage/app)"
           trap 'rm -f "$before" "$after"' EXIT
-          php artisan smarter:lesson-inventory --tiers-only | sort > "$before"
+          # ONE order for sort and join: bytes, on the lesson code alone. In
+          # the server's locale `sort` ordered the whole line and `join` the
+          # first field, and they disagreed on « 6e/angles » ("join: … is not
+          # sorted", the deploy of 2026-12-10).
+          php artisan smarter:lesson-inventory --tiers-only | LC_ALL=C sort -k1,1 > "$before"
 
           php artisan smarter:import-curriculum --from-json="$sync/curriculum-export.json"
           php artisan smarter:import-content-registry --from-json="$sync/content-registry-export.json"
           php artisan smarter:prune-retired-learning-points --from-json="$sync/curriculum-export.json"
 
-          php artisan smarter:lesson-inventory --tiers-only | sort > "$after"
+          php artisan smarter:lesson-inventory --tiers-only | LC_ALL=C sort -k1,1 > "$after"
           # Only lessons present on BOTH sides are compared: a lesson created
           # (born free) or pruned by the sync is not a tier change.
-          changed="$(join "$before" "$after" | awk '$2 != $3')"
+          changed="$(LC_ALL=C join "$before" "$after" | awk '$2 != $3')"
           if [ -n "$changed" ]; then
             echo "The curriculum sync CHANGED the tier of existing lessons (code, before, after):" >&2
             printf '%s\n' "$changed" >&2
