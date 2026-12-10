@@ -1,7 +1,7 @@
 /**
  * THE ISLANDS OF THE CLASSES (the hub's screen « 2 bis »; owner, 2026-12-09) — the whole collège on one sea: an island per
- * class, Zéro's boat moored at the student's own. An island opens the map of its class (`HubMap`). The plain explorer
- * stays behind « Liste ».
+ * class, Zéro's boat moored at the student's own. An island opens the map of its class (`HubMap`). Since
+ * 2026-12-10 the student has no way to the plain explorer.
  */
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
@@ -14,7 +14,6 @@ const T = {
   sub: 'Ton niveau est ton point de départ, et rien ne t’empêche de regarder plus loin.',
   back: (grade) => `‹ Mon île de ${grade}`,
   mine: 'Ton île',
-  list: 'Liste',
   explore: 'À explorer',
   soon: 'Bientôt',
   done: (n) => `${n} leçon${n > 1 ? 's' : ''} finie${n > 1 ? 's' : ''}`,
@@ -26,7 +25,7 @@ const T = {
  * @param {(gradeId: string) => string} mapTo  the address of a class's map
  * @param {Record<string, number>} doneByGrade  lessons finished in each class
  */
-export default function HubIsles({ grades, myGradeId, mapTo, myMapTo, listTo, doneByGrade = {} }) {
+export default function HubIsles({ grades, myGradeId, mapTo, myMapTo, doneByGrade = {} }) {
   const berths = grades.map((grade, k) => isleBerth(k, grade.id === myGradeId));
   const scene = useMemo(
     () => seaBands('hb-g-sea2') + islesScene(grades.map((_, k) => [isleBerth(k).x, isleBerth(k).y])),
@@ -45,9 +44,6 @@ export default function HubIsles({ grades, myGradeId, mapTo, myMapTo, listTo, do
           </Link>
         )}
         <span className="hb-sp" />
-        <Link className="hb-btn" to={listTo} data-hub-list>
-          {T.list}
-        </Link>
       </div>
       <h1 className="hb-toon hb-pop" style={{ '--d': 80 }}>
         {T.title(grades[0]?.id ?? '', grades[grades.length - 1]?.id ?? '')}

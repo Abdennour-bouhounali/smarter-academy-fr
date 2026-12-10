@@ -115,6 +115,7 @@ function AccountMenu({ account, identity, links, access, onLogout, placement, ex
         <div
           role="menu"
           data-account-menu-panel
+          data-skin-window="menu"
           className={`absolute z-50 w-64 rounded-2xl border border-nav-line bg-white p-2 shadow-lg ${
             placement === 'rail' ? 'bottom-0 start-full ms-3' : 'end-0 top-full mt-2'
           }`}

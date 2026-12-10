@@ -1,0 +1,28 @@
+/**
+ * Remembers, on this device, that the last space opened here was a STUDENT's — so the screens shown BEFORE the account
+ * is known (the page's boot splash in index.html, the router's and the guard's waiting screens) are already in his
+ * game's colours, never white (owner, 2026-12-10: « the student must never see the white style in loading »). Not a
+ * right, not a role: a colour. Written by the student's shell, forgotten when another space opens or he signs out.
+ */
+const KEY = 'sa_student_skin';
+export const rememberSkin = () => {
+  try {
+    localStorage.setItem(KEY, '1');
+  } catch {
+    /* a closed storage: the first screens stay plain */
+  }
+};
+export const forgetSkin = () => {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* noop */
+  }
+};
+export const skinRemembered = () => {
+  try {
+    return localStorage.getItem(KEY) === '1';
+  } catch {
+    return false;
+  }
+};

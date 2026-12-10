@@ -1,0 +1,57 @@
+/* THE STUDENT'S WAITING SCREEN (StudentWaiting.jsx) — the lesson's sky and Zéro, wherever a page of his space is still
+   on its way. Light on purpose: it is in the entry bundle. Classes `sw-`. */
+.sw-wait {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(#e2e8ff, #fff0e7 64%, #fff7ee);
+}
+.sw-wait[data-fill='main'] {
+  min-height: calc(100vh - 0px);
+}
+.sw-zero {
+  width: 104px;
+  height: 104px;
+  overflow: visible;
+}
+.sw-road {
+  width: 150px;
+  height: 8px;
+  margin-top: 14px;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, #3b6cf6 0 22px, transparent 22px 36px);
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sw-zero {
+    animation: sw-bob 1.1s ease-in-out infinite;
+  }
+  .sw-road {
+    animation: sw-run 0.7s linear infinite;
+  }
+}
+@keyframes sw-bob {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes sw-run {
+  to {
+    background-position: -36px 0;
+  }
+}
+
+/* ── the ground of his space (the skin's, here because it must be in the first download: studentSkin.css): the lesson's sky at its first hour, paler so a text stays readable on it. On the whole
+   <main>, page or no page: while a page is on its way the bar never stands beside a white space ── */
+body[data-student-skin] .sa-workspace-main,
+body[data-student-skin] [data-skin-ground] {
+  background: linear-gradient(#e2e8ff, #fff0e7 64%, #fff7ee) fixed;
+}
+body[data-student-skin] .sa-workspace-main > .sa-page :is(h1, h2).font-space,
+body[data-student-skin] [data-skin-ground] :is(h1, h2) {
+  font-family: var(--sk-face);
+  font-weight: 800;
+  color: var(--sk-ink);
+}

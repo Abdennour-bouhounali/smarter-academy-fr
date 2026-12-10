@@ -16,6 +16,9 @@ import { X } from 'lucide-react';
  * `position: fixed`, et la boîte se centre dans la carte au lieu de l'écran,
  * son fond gris ne couvrant que la carte. Sa hauteur est bornée à l'écran :
  * l'en-tête et le pied restent visibles, seul le contenu défile.
+ *
+ * `data-skin-*` : dans l'espace de l'élève la boîte prend les couleurs du jeu
+ * (features/hub/studentSkin.css) ; ailleurs ces attributs ne font rien.
  */
 export default function Modal({ open, onClose, title, children, footer, size = 'md', closeLabel }) {
   const panelRef = useRef(null);
@@ -50,6 +53,7 @@ export default function Modal({ open, onClose, title, children, footer, size = '
   const dialog = (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+      data-skin-veil
       onMouseDown={(event) => {
         // onMouseDown et non onClick : sinon un glissement commencé DANS la
         // boîte et relâché sur le fond la fermerait.
@@ -62,9 +66,10 @@ export default function Modal({ open, onClose, title, children, footer, size = '
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
+        data-skin-window="dialog"
         className={`flex max-h-[calc(100dvh-2rem)] w-full ${width} flex-col rounded-2xl bg-white shadow-xl outline-none`}
       >
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 px-5 py-4" data-skin-head>
           <h2 className="font-space text-lg font-bold text-slate-900">{title}</h2>
           <button
             type="button"
@@ -78,7 +83,7 @@ export default function Modal({ open, onClose, title, children, footer, size = '
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 font-inter text-sm text-slate-700">{children}</div>
 
-        {footer && <div className="flex shrink-0 justify-end gap-2 border-t border-slate-200 px-5 py-3">{footer}</div>}
+        {footer && <div className="flex shrink-0 justify-end gap-2 border-t border-slate-200 px-5 py-3" data-skin-foot>{footer}</div>}
       </div>
     </div>
   );

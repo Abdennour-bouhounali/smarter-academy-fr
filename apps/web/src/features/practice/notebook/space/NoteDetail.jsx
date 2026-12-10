@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Star, RotateCcw, Archive, ArchiveRestore, Trash2, Printer, ExternalLink, Check, Circle, LoaderCircle, CloudOff, BookOpen, MapPin, PencilLine, CircleHelp,
@@ -48,7 +48,6 @@ export default function NoteDetail() {
   const base = useWorkspaceBase();
   const paths = notebookPaths(base);
   const hubScreen = useHubScreen();
-  const [searchParams] = useSearchParams();
 
   const [note, setNote] = useState(null);
   const [missing, setMissing] = useState(false);
@@ -141,7 +140,7 @@ export default function NoteDetail() {
 
   // THE NOTE AS A GAME SCREEN (owner, 2026-12-09; STUDENT_HUB.md §1ter): the student's wide window opens the book on
   // the page he writes. The plain page stays for a narrower window, behind `?vue=classique`, and for the teacher.
-  const game = hubScreen && base === '/espace' && searchParams.get('vue') !== 'classique';
+  const game = hubScreen && base === '/espace';
 
   if (missing) {
     if (game) return <HubNoteWait backTo={paths.root} line={s('detail.notFound')} />;

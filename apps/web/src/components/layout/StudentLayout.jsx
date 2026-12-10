@@ -11,6 +11,8 @@ import { needsName } from '../../utils/personName';
 import PageTourProvider from '../../features/tours/PageTourProvider';
 import SectionErrorBoundary from '../student/SectionErrorBoundary';
 import { useMusic } from '../../sound/useSound';
+import { useStudentSkin } from '../../features/hub/useStudentSkin';
+import StudentWaiting from '../../features/hub/StudentWaiting';
 
 /**
  * The authenticated student area's shell — a workspace (sidebar + content),
@@ -36,6 +38,8 @@ export default function StudentLayout() {
   // claimed by the shell so it never restarts between pages; a lesson or a game takes the same player louder, the
   // sitting silences it, and it comes back where it was when they leave.
   useMusic('hub', { track: 'lesson', level: 0.5, base: true });
+  // the lesson's colours on his plain pages and on every window over them (features/hub/studentSkin.css)
+  useStudentSkin();
   const { isPrior, contentGutter } = useWorkspaceLayout();
   const location = useLocation();
 
@@ -80,7 +84,7 @@ export default function StudentLayout() {
         {/* Les pages sont des lots paresseux (App.jsx) : cette frontière
             garde la coquille — barre, navigation — à l'écran pendant
             qu'une page arrive, au lieu du repli plein écran du routeur. */}
-        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+        <Suspense fallback={<StudentWaiting fill="main" />}>
           <DoorTabs account="student" doors={studentDoors} />
           {/* A page that crashes leaves the bar and the doors standing; another address renders again. */}
           <SectionErrorBoundary scope="page" resetKey={location.pathname}>

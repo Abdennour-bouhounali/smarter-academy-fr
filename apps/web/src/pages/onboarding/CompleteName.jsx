@@ -7,6 +7,7 @@ import { ArrowForward } from '../../components/common/DirectionalIcons';
 import PersonNameFields from '../../components/auth/PersonNameFields';
 import { AuthContext } from '../../context/AuthContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
+import { useStudentSkin } from '../../features/hub/useStudentSkin';
 import { needsName, normalizeName, personNameErrors } from '../../utils/personName';
 
 /**
@@ -41,6 +42,8 @@ export default function CompleteName() {
   const location = useLocation();
   const from = location.state?.from || null;
   const isTeacher = user?.role === 'teacher';
+  // a student's first screen is already in his game's colours; a teacher's keeps the plain page
+  useStudentSkin(!isTeacher);
 
   const [names, setNames] = useState({ firstName: user?.firstName || '', lastName: user?.lastName || '' });
   const [errors, setErrors] = useState({});
@@ -75,7 +78,7 @@ export default function CompleteName() {
   const gradient = isTeacher ? 'linear-gradient(135deg, #0F766E, #14B8A6)' : '#3B5BDB';
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden" data-skin-ground={isTeacher ? undefined : ''}>
       {/* Decorative, direction-neutral (see Login.jsx). */}
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/20 blur-3xl pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-teal-400/20 blur-3xl pointer-events-none" />
@@ -103,7 +106,7 @@ export default function CompleteName() {
         transition={{ delay: 0.1 }}
         className="sm:mx-auto sm:w-full sm:max-w-lg z-10"
       >
-        <form className="glass-card p-6 sm:p-8 space-y-6" onSubmit={handleSubmit} noValidate>
+        <form className="glass-card sk-card p-6 sm:p-8 space-y-6" onSubmit={handleSubmit} noValidate>
           {errorMsg && (
             <div role="alert" className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
               {errorMsg}

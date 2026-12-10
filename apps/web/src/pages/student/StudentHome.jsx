@@ -1,5 +1,5 @@
 import { lazy, Suspense, useContext, useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, MotionConfig } from 'framer-motion';
 import { Compass } from 'lucide-react';
@@ -80,8 +80,7 @@ export default function StudentHome() {
   // The compass off (config/features.js): never asked for — the home opens at once in its `off` state.
   const compassOn = isFeatureOn('compass');
   const hubScreen = useHubScreen();
-  const [searchParams] = useSearchParams();
-  const hubHome = hubScreen && !compassOn && searchParams.get('vue') !== 'classique';
+  const hubHome = hubScreen && !compassOn;
   const [compass, setCompass] = useState(null);
   const [compassLoaded, setCompassLoaded] = useState(!compassOn);
   useEffect(() => {
@@ -163,7 +162,6 @@ export default function StudentHome() {
             : grade?.name || null
         }
         resume={resume}
-        moreTo="/espace?vue=classique"
         mapTo="/espace/cours"
         refresh={tick}
       />

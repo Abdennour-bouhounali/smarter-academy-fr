@@ -1,7 +1,7 @@
 import { useContext, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Compass, BookOpen } from 'lucide-react';
+import { Compass } from 'lucide-react';
 import { courseLevels, getAllGrades } from '@smarter-academy/core';
 import { AuthContext } from '../../context/AuthContext';
 import CatalogueBrowser from '../../components/student/CatalogueBrowser';
@@ -12,6 +12,7 @@ import GradeLessonSearch, { filterLessonsByQuery } from '../../components/studen
 import { usePrefetchLessonRuntime } from '../../lessons/common/lessonRuntimeLoader';
 import NoLessonYet from '../../components/student/NoLessonYet';
 import HubMap from '../../features/hub/HubMap';
+import { zHead } from '../../features/hub/zeroBike';
 import { useHubScreen } from '../../features/hub/HubStage';
 import { unitsOfGrade } from '../../features/hub/hubData';
 import { getResumeLesson } from '../../lessons/common/utils/progress/getResumeLesson';
@@ -19,8 +20,7 @@ import { getResumeLesson } from '../../lessons/common/utils/progress/getResumeLe
 /**
  * « Mes leçons ». SINCE 2026-12-09 (owner: « build it in the app », after the mockup `docs/reports/mockups/accueil-jeu.html`)
  * a window wide enough opens on THE MAP of the student's class (`features/hub/HubMap`, docs/architecture/STUDENT_HUB.md).
- * The catalogue below stays whole behind the map's « Liste » (`?vue=liste`), for a theme asked by the address
- * (`?chapter=`), and on a narrower window.
+ * Since 2026-12-10 the student has no way from the map to the catalogue below: it is what a narrower window gets.
  */
 export default function MesCours() {
   // Cette page mène à des leçons : leur runtime partagé arrive pendant
@@ -39,11 +39,10 @@ export default function MesCours() {
   const level = grade ? courseLevels.find((l) => l.id === grade.levelId) : null;
   const gradeData = level ? level.grades.find((g) => g.id === grade.id) : null;
   const activeChapter = gradeData?.chapters.some((c) => c.id === requestedChapter) ? requestedChapter : 'all';
-  // the map is the page; the list is asked for (`?vue=liste`), or implied by a theme (`?chapter=`)
+  // the map is the student's page on a hub screen, whatever the address asks (owner, 2026-12-10: « the student do not
+  // need the old style anymore »); the list below is what a narrower window gets
   const hubScreen = useHubScreen();
-  const listAsked = searchParams.get('vue') === 'liste' || searchParams.has('chapter');
-  const setActiveChapter = (id) =>
-    setSearchParams(id === 'all' ? (hubScreen ? { vue: 'liste' } : {}) : { chapter: id }, { replace: true });
+  const setActiveChapter = (id) => setSearchParams(id === 'all' ? {} : { chapter: id }, { replace: true });
 
 
   const lessons = useMemo(() => {
@@ -69,7 +68,7 @@ export default function MesCours() {
     [gradeData, searchQuery],
   );
 
-  const showMap = hubScreen && !listAsked && Boolean(gradeData) && unitsOfGrade(gradeData).length <= 18;
+  const showMap = hubScreen && Boolean(gradeData) && unitsOfGrade(gradeData).length <= 18;
   const resume = useMemo(() => (showMap ? getResumeLesson(courseLevels) : null), [showMap]);
   if (showMap && gradeData.chapters.some((c) => c.lessons.length > 0)) {
     return (
@@ -78,7 +77,6 @@ export default function MesCours() {
         gradeLabel={grade.id}
         mine
         resume={resume}
-        listTo="/espace/cours?vue=liste"
         islesTo="/espace/explorer"
       />
     );
@@ -87,11 +85,11 @@ export default function MesCours() {
   if (!grade || !gradeData) {
     return (
       <div className="sa-page py-10 text-center">
-        <div className="glass-card p-10">
-          <BookOpen size={32} className="mx-auto mb-4 text-slate-300" />
+        <div className="glass-card sk-card mx-auto max-w-xl p-10" data-courses-no-grade>
+          <svg className="sk-zero" viewBox="-52 -62 104 104" aria-hidden="true" dangerouslySetInnerHTML={{ __html: zHead(0, 0, 0) }} />
           <h1 className="font-space font-bold text-xl text-slate-800 mb-2">{t('courses.noGradeTitle')}</h1>
           <p className="font-inter text-slate-500 text-sm mb-6">{t('courses.noGradeBody')}</p>
-          <Link to="/espace/profil" className="btn-primary text-sm inline-flex">{t('courses.goToProfile')}</Link>
+          <Link to="/espace/profil" className="btn-primary sk-btn text-sm inline-flex">{t('courses.goToProfile')}</Link>
         </div>
       </div>
     );
@@ -99,15 +97,6 @@ export default function MesCours() {
 
   return (
     <div className="sa-page py-8 sm:py-10">
-      {hubScreen && (
-        <Link
-          to="/espace/cours"
-          className="mb-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-nav-line bg-white px-4 text-sm font-bold text-nav-accent hover:bg-nav-accent-soft"
-          data-courses-back-to-map
-        >
-          ‹ {t('courses.backToMap')}
-        </Link>
-      )}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <p className="font-mono-jetbrains text-blue-500 text-xs font-semibold tracking-widest uppercase mb-2">

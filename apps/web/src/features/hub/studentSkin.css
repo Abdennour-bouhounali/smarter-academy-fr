@@ -1,0 +1,176 @@
+/* THE STUDENT'S SKIN — the lesson's title-screen colours on what is NOT a hub screen (owner, 2026-12-10: « fix the
+   remaining pages and windows that are still on the old style »): the plain pages of his space, and every window that
+   opens over them (settings, notifications, the account's menu, the page's visit, a dialog). Colours only: no rule,
+   no request, no sentence lives here. Loaded when his space first opens (useStudentSkin), out of the first download;
+   the ground of his space, which must never be white, is in studentWaiting.css (entry). Active while `body[data-student-skin]` is set (useStudentSkin.js) — the teacher's,
+   the school's, the parent's and the admin's spaces never carry it. Classes `sk-`; a window is marked in its own
+   component with `data-skin-window` (STUDENT_HUB.md §2ter). */
+body[data-student-skin] {
+  --sk-ink: #16203d;
+  --sk-line: #3b6cf6;
+  --sk-line-d: #2a50c8;
+  --sk-pale: #c9d6ff;
+  --sk-sun: #ffd25e;
+  --sk-face: 'Nunito', 'Ubuntu', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* a plain page's own cards and headings (a lesson's `.sa-page` is never a direct child of the shell's <main>) */
+body[data-student-skin] .sa-workspace-main > .sa-page :is(h1, h2, h3) {
+  font-family: var(--sk-face);
+  font-weight: 800;
+  color: var(--sk-ink);
+}
+body[data-student-skin] .sa-workspace-main > .sa-page .glass-card:not(.sk-card) {
+  background: #fff;
+  border: 2px solid var(--sk-pale);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--sk-pale);
+  backdrop-filter: none;
+}
+body[data-student-skin] .sa-workspace-main > .sa-page a.glass-card:not(.sk-card):hover {
+  border-color: var(--sk-line);
+  box-shadow: 0 4px 0 var(--sk-line);
+}
+
+/* ── a card and a key, for a page that says one thing (an empty state, a choice) ── */
+body[data-student-skin] .sk-card {
+  background: #fff;
+  border: 3px solid var(--sk-line);
+  border-radius: 24px;
+  box-shadow: 0 7px 0 var(--sk-line);
+  color: var(--sk-ink);
+  font-family: var(--sk-face);
+  backdrop-filter: none;
+}
+body[data-student-skin] .sk-card :is(h1, h2, h3, p) {
+  font-family: var(--sk-face);
+}
+body[data-student-skin] .sk-card :is(h1, h2, h3) {
+  color: var(--sk-ink);
+  font-weight: 800;
+}
+body[data-student-skin] .sk-card p {
+  color: #46527a;
+  font-weight: 600;
+}
+body[data-student-skin] :is(.sk-btn, [data-skin-window] [data-skin-go]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 3px solid var(--sk-line-d);
+  border-radius: 16px;
+  /* !important: a key of the page's visit sets its colour inline */
+  background: var(--sk-line) !important;
+  box-shadow: 0 5px 0 var(--sk-line-d);
+  color: #fff;
+  font-family: var(--sk-face);
+  font-size: 17px;
+  font-weight: 800;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+body[data-student-skin] :is(.sk-btn, [data-skin-window] [data-skin-go]):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--sk-line-d);
+}
+body[data-student-skin] :is(.sk-btn, [data-skin-window] [data-skin-go]):active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--sk-line-d);
+}
+/* a row he picks (a class to choose): a white key that lifts */
+body[data-student-skin] .sk-row {
+  background: #fff;
+  border: 3px solid var(--sk-line);
+  border-radius: 20px;
+  box-shadow: 0 5px 0 var(--sk-line);
+  color: var(--sk-ink);
+  font-family: var(--sk-face);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+body[data-student-skin] .sk-row:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--sk-line);
+}
+body[data-student-skin] .sk-row:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--sk-line);
+}
+body[data-student-skin] .sk-row [data-skin-badge] {
+  background: var(--sk-sun) !important;
+  color: var(--sk-ink);
+  border: 3px solid var(--sk-line);
+  box-shadow: none;
+}
+body[data-student-skin] .sk-zero {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 10px;
+  display: block;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-student-skin] .sk-zero {
+    animation: sk-bob 2.6s ease-in-out infinite;
+  }
+}
+@keyframes sk-bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ── a window over the page ── */
+body[data-student-skin] [data-skin-veil] {
+  background: rgba(46, 58, 120, 0.42);
+}
+body[data-student-skin] [data-skin-window] {
+  background: #fff;
+  border: 3px solid var(--sk-line);
+  border-radius: 22px;
+  box-shadow:
+    0 7px 0 var(--sk-line),
+    0 22px 44px rgba(22, 32, 61, 0.28);
+  color: var(--sk-ink);
+  font-family: var(--sk-face);
+}
+body[data-student-skin] [data-skin-window] :is(h2, h3, p, span, label, button, a, li) {
+  font-family: var(--sk-face);
+}
+body[data-student-skin] [data-skin-window] :is(h2, h3, [data-skin-title]) {
+  color: var(--sk-ink);
+  font-weight: 800;
+}
+body[data-student-skin] [data-skin-window] > [data-skin-head] {
+  border-bottom: 3px solid #e3eaff;
+}
+body[data-student-skin] [data-skin-window] > [data-skin-foot] {
+  border-top: 3px solid #e3eaff;
+}
+/* what a window frames inside itself: a pale line of the same blue, never a grey hairline */
+body[data-student-skin] [data-skin-window] :is(section, label).rounded-2xl,
+body[data-student-skin] [data-skin-window] :is(section, label).rounded-xl {
+  box-shadow: none;
+  border: 2px solid var(--sk-pale);
+}
+body[data-student-skin] [data-skin-window] label.rounded-xl:hover {
+  background: #f1f5ff;
+}
+body[data-student-skin] [data-skin-window] input[type='checkbox'] {
+  accent-color: var(--sk-line);
+}
+body[data-student-skin] [data-skin-window] [data-skin-row]:hover {
+  background: #f1f5ff;
+}
+body[data-student-skin] [data-skin-window='tour'] [data-skin-go] {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 13px;
+  font-size: 15px;
+  box-shadow: 0 4px 0 var(--sk-line-d);
+}

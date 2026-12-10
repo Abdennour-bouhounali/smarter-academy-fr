@@ -35,7 +35,6 @@ const T = {
   title: 'Ma progression',
   back: '‹ Moi',
   grade: (name) => `Ton niveau : ${name}`,
-  plain: 'Liste',
   done: (n) => `leçon${s(n)} terminée${s(n)}`,
   doing: (n) => `leçon${s(n)} en cours`,
   mastered: (n) => `savoir-faire maîtrisé${s(n)}`,
@@ -77,9 +76,8 @@ const PIP = { not_started: 'todo', in_progress: 'now', done: 'done' };
 /**
  * @param {{ gradeLabel: string|null, activity: object, tree: object }} data  what `useProgressionData` read
  * @param {string} backTo   « Moi »
- * @param {string} plainTo  the plain page, with its sorts and its explanations (`?vue=classique`)
  */
-export default function HubProgress({ gradeLabel, activity, tree, backTo, plainTo }) {
+export default function HubProgress({ gradeLabel, activity, tree, backTo }) {
   const { t } = useTranslation('student');
   const scene = useMemo(() => roomScene(0), []);
   const [filter, setFilter] = useState('all');
@@ -140,9 +138,6 @@ export default function HubProgress({ gradeLabel, activity, tree, backTo, plainT
         <h1 className="hb-toon">{T.title}</h1>
         <span className="hb-sp" />
         {gradeLabel && <span className="hb-chip">{T.grade(gradeLabel)}</span>}
-        <Link className="hb-btn" to={plainTo} data-hub-list>
-          {T.plain}
-        </Link>
       </div>
 
       <div className="hb-stt hb-pop" style={{ left: 40, top: 84, '--d': 120 }}>

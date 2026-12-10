@@ -9,16 +9,18 @@ and « Moi », the level and the lives the first build had left out: « continue
 
 The screens a student meets around his lessons — the way to a lesson (this section) and the pages behind
 « Je m'entraîne » and « Moi » (§1bis) —, drawn like a game and wired to the real catalogue and his real progress.
-Each one REPLACES the plain page at the same address on a window wide enough; the plain page is still there, one tap
-away (« plier, ne jamais supprimer »).
+Each one REPLACES the plain page at the same address on a window wide enough. **Since 2026-12-10 the student has no way
+back to a plain page** (owner: « the student do not need the old style anymore, it will be used for the teacher only »):
+the keys « Liste », « Plus » and « Détails » are deleted, and `?vue=liste` / `?vue=classique` no longer open a plain page
+for him. The plain pages stay whole for the teacher and for a narrower window.
 
-| Screen | Address | Component | The plain page behind it |
+| Screen | Address | Component | The plain page (teacher, narrow window) |
 |---|---|---|---|
-| Home — one thing to do, « Continuer » | `/espace` | `HubHome` (from `pages/student/StudentHome.jsx`) | « Plus » → `/espace?vue=classique` |
-| Map of his class — a place per chapter, one road | `/espace/cours` | `HubMap` (from `MesCours.jsx`) | « Liste » → `?vue=liste`; a theme asked by the address (`?chapter=`) opens the list too |
-| Islands of the classes | `/espace/explorer` | `HubIsles` (from `Explorer.jsx`) | « Liste » → `?vue=liste` |
-| Map of another class | `/espace/explorer?classe=<id>` | `HubMap` | « Liste » → `?vue=liste&classe=<id>` |
-| A chapter — its lessons are levels on a garland | `/courses/:level/:grade/:theme/units/:unit` | `HubChapter` (from `pages/UnitPage.jsx`, student only) | « Détails » → `?vue=liste` (goals, challenge, savoir-faire, prerequisites) |
+| Home — one thing to do, « Continuer » | `/espace` | `HubHome` (from `pages/student/StudentHome.jsx`) | `StudentHome`'s own page |
+| Map of his class — a place per chapter, one road | `/espace/cours` | `HubMap` (from `MesCours.jsx`) | the catalogue |
+| Islands of the classes | `/espace/explorer` | `HubIsles` (from `Explorer.jsx`) | the explorer |
+| Map of another class | `/espace/explorer?classe=<id>` | `HubMap` | the explorer on that class |
+| A chapter — its lessons are levels on a garland | `/courses/:level/:grade/:theme/units/:unit` | `HubChapter` (from `pages/UnitPage.jsx`, student only) | the chapter page (goals, challenge, savoir-faire, prerequisites) — the teacher's |
 | A lesson's home — « Le quartier »: the way in and three doors (§1quater) | the lesson's address | `HubLesson` (from `features/lessonHome/LessonHome.jsx`) | none: same doors, same facts |
 
 Who sees the hub: `HubStage › useHubScreen()` — a window at least 1100 × 560 px. A narrower one (a phone, a tablet
@@ -34,7 +36,7 @@ no rule, no request and no consent sentence exists twice. Where a card had its l
 both looks call (`features/progression/useProgressionData`, `features/family/useParentLink`,
 `features/settings/useStudentSettings`, `features/hub/useGamesState`).
 
-| Screen | Address | Component (from) | What it shows | Behind « Liste » / what keeps its own page |
+| Screen | Address | Component (from) | What it shows | What keeps its own page |
 |---|---|---|---|---|
 | « Je m'entraîne » | `/espace/entrainement` | `HubTrain` (`pages/student/TrainHome.jsx`) | a stand per page of the door: the games (lives, the games counted, his record) and the atelier (its tools counted) big; the daily challenge and the riddles' lab small, under their fog with « Bientôt » while their feature is off (`config/features.js`); under them a sign « Résumé du chapitre » to the street of the chapter he visited last (since 2026-12-10, `[data-hub-stand="summary"]`, REVISION_PAGE.md §5), Zéro and his bubble step down beside it | a narrow window is sent to the door's first plain page |
 | « Espace jeux » | `/espace/jeux` | `HubGames` (`pages/student/madar/GamesHub.jsx`) | the six games on two shelves (maths first), lives, today's games, the refuelling station, the week's ranking, the hangar | a game: `/espace/jeux/:game`, its own page (MADAR_GAME.md) |
@@ -45,8 +47,8 @@ both looks call (`features/progression/useProgressionData`, `features/family/use
 | « Ma classe » | `/espace/classe` | `HubClass` (`pages/student/Qism.jsx`) | joined: the class, its open line, the teacher's advice two at a time, what the teacher sees, leaving (asked twice); alone: the code, TYPED (six characters, the button waits for them), what a class changes; a consent asked by the server, in the page's own sentences | — |
 | « Mon compte » | `/espace/profil` | `HubAccount` (`pages/student/Profil.jsx`) | identity (the name is changed by typing), his class among the four, his plan; the parent link (create, QR code, copy, share, renew, revoke); the settings (sound, practice levels — locked when a teacher manages them) | « Ce que voit ton parent » (`/espace/profil/parent`) |
 
-Every plain page stays at the same address with `?vue=classique` (« Liste » on the screen), and is what a narrow window
-gets. Nothing scrolls: a list longer than its card turns pages (`hb-pager`), a text longer than its line is cut with its
+Every plain page stays at the same address for the teacher and a narrow window; the student on a wide one never meets
+it (no « Liste » key since 2026-12-10). Nothing scrolls: a list longer than its card turns pages (`hb-pager`), a text longer than its line is cut with its
 whole in `title`.
 
 **The level** is the hub's own rule (`hubData › levelOf`, NOT decided by the owner): level n starts at 10·n·(n − 1)
@@ -136,6 +138,30 @@ REVISION_PAGE.md §5); none of these pages opens over the window.
   opens after 3.3 s (if the world is not there yet, the loading screen goes on with the same look, §2bis). The hub
   draws the way IN only; the student lands on the lesson's own first screen. Less motion asked
   (`prefers-reduced-motion`), or a modified click: the plain link.
+
+## 2ter. The student's skin and his waiting screens (owner, 2026-12-10)
+
+His words: « fix the remaining pages and windows that are still on the old style … », then « the student must never see
+the white style in loading or the nav bar appear while the main space is white at any point of navigation ».
+
+- **The skin** — `features/hub/studentSkin.css`, switched on by `useStudentSkin()` (`body[data-student-skin]`; the
+  student's shell, « Choisis ton niveau », the name step of a student). Colours only, classes `sk-`: the ground of his
+  space is the lesson's sky at its first hour (the whole `<main>`, page or no page), a plain page's cards and headings take
+  the game's face and blue lines, and EVERY window over his pages is dressed the same — a component marks its window with
+  `data-skin-window` (`dialog`: the shared `Modal`, so « Réglages » and every confirmation; `panel`: the notifications;
+  `menu`: the account's menu; `tour`: the page's visit), its veil `data-skin-veil`, its head and foot, its main key
+  `data-skin-go`. Outside his space the marks do nothing: the teacher's, school's, parent's and admin's look is unchanged.
+- **The empty states** — « Mes leçons » with no class (or a class the catalogue does not hold) is a card with Zéro's head
+  and one key to « Mon compte »; « Choisis ton niveau » is Zéro, « Bienvenue, Prénom ! » and the four classes as keys.
+- **No white wait** — `StudentWaiting` (Zéro bobbing over a running road on the sky) is the fallback of the shell's own
+  boundary (beside the bar), of the router's and of the route guard's while the account is read; a lesson's own long load
+  keeps `WorldLoading`. The boundaries that run before the account is known follow the LAST space this device opened
+  (`features/hub/skinMemory.js`, `localStorage` `sa_student_skin`: a colour, never a right — set by the skin, forgotten at
+  sign-out and when another role opens its space), and so does the page's boot splash (an inline script in `index.html`).
+- Checked 2026-12-10 at 1366 × 768 on a doubled API: the settings, the bell, the account's menu, the page's visit, the
+  catalogue, the empty « Mes leçons », « Choisis ton niveau », the boot splash with the app's code held back; nine
+  addresses with `?vue=liste` / `?vue=classique` land on their game screen with no key to a plain page. NOT seen: a
+  confirmation dialog of the class page, the parent's view in detail, a phone.
 
 ## 2bis. The game bar and the loading screen (2026-12-09)
 
@@ -233,7 +259,7 @@ Effets, Musique, Voix). A stop of the rail sounds « press »; a page in `SideFr
 - **A wider window than 1366 : 732** shows plain bands at the sides of a street or meadow scene.
 - **The pages of §1bis were looked at once**, at 1366 × 768 on a doubled API, each as a still picture: the two landings,
   the games' room, the atelier, the progression, the notebook, the class (joined, alone, a consent asked), the account
-  (no parent link, a link), a plain page behind « Liste », a narrow window sent to the plain page. NOT played in a
+  (no parent link, a link), a narrow window sent to the plain page. NOT played in a
   browser: typing the class code, changing the name, turning a page, the notebook's filters, the two « are you sure »
   windows, the real full screen of the games. Their tests render each state (`features/hub/hubPages.test.jsx`,
   `hubAccountPages.test.jsx`).

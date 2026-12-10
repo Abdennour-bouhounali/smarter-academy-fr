@@ -1,8 +1,8 @@
 /**
  * A CHAPTER (the hub's third screen; owner, 2026-12-09) — the lessons of a chapter are LEVELS hanging from a garland over
  * the lesson's street, in playing order, « Vers le brevet » last. The garland is lit as far as the student went; the
- * level to play now is the big one. A level opens the lesson's door (`HubLesson`). What the plain chapter page holds —
- * its goals, its challenge, each lesson's savoir-faire and prerequisites — stays one tap away behind « Détails ».
+ * level to play now is the big one. A level opens the lesson's door (`HubLesson`). Since 2026-12-10 the student has no
+ * way to the plain chapter page (its goals, its challenge, each lesson's savoir-faire and prerequisites): the teacher's.
  */
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
@@ -16,7 +16,6 @@ import { useStoryNames } from './useStoryName';
 
 const T = {
   done: (n, of) => `${n} leçon${n > 1 ? 's' : ''} finie${n > 1 ? 's' : ''} sur ${of}`,
-  details: 'Détails',
   summary: 'Résumé du chapitre',
   brevet: 'Vers le brevet',
   brevetHint: 'Révision rapide du chapitre',
@@ -31,7 +30,7 @@ const T = {
   zeroSoon: 'Je prépare encore ce chapitre.',
 };
 
-export default function HubChapter({ unit, backTo, backLabel, detailsTo, summaryTo = null }) {
+export default function HubChapter({ unit, backTo, backLabel, summaryTo = null }) {
   const stateOf = useLessonState();
   const lessons = useMemo(() => lessonsOfUnit(unit), [unit]);
   const states = lessons.map(stateOf);
@@ -82,9 +81,6 @@ export default function HubChapter({ unit, backTo, backLabel, detailsTo, summary
             {T.summary}
           </Link>
         )}
-        <Link className="hb-btn" to={detailsTo} data-unit-details>
-          {T.details}
-        </Link>
       </div>
 
       <div data-unit-levels>

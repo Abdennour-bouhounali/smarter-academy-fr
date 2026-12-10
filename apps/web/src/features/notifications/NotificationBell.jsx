@@ -127,6 +127,7 @@ export default function NotificationBell({ className = '', align = 'start', dire
       {open && (
         <div
           className={`absolute z-50 w-72 max-w-[calc(100vw-2rem)] rounded-xl bg-white p-2 shadow-xl ring-1 ring-slate-200 ${align === 'end' ? 'end-0' : 'start-0'} ${direction === 'up' ? 'bottom-full mb-2' : 'top-full mt-2'}`}
+          data-skin-window="panel"
           role="dialog"
           aria-label={t('notifications.title')}
           data-notification-panel

@@ -12,6 +12,8 @@
  *                         'lesson' | null (null = silence: the brevet blanc sitting)
  *   say(url, { place })   Zéro outside lessons: one clip at a time, the music lowered under it; resolves at its end
  *   duck(on)              the music lowered while a voice speaks (a lesson's voice tells it through its claim's level)
+ *   lowerMusic(on)        the music in the background while a lesson LOADS (sound/loadingRide.js) — whatever claim is on
+ *                         top, so a lesson that claims its music before its world is built is lowered too
  *
  * The browser plays nothing before the student's first gesture: the service listens for it ONCE for the whole page, and
  * the first click starts what should be playing. Every call is safe without a browser, without a file, without a
@@ -39,6 +41,8 @@ const TRACKS = { lesson: 'music/lesson' };
 const TRACK_LEVEL = { lesson: 0.85 };
 /** Under Zéro's voice outside lessons the music drops to this share of its level. */
 export const DUCK = 0.25;
+/** While a lesson loads the music steps back to this share of its level, under the ride (founder, 2026-12-10). */
+export const LOWERED = 0.3;
 /** The shared interface effects (fx/SOURCES.md) and their gain. */
 const FX = { press: 0.35, place: 0.4, open: 0.4, close: 0.4, card: 0.45, right: 0.45, wrong: 0.5, level: 0.5, reward: 0.4, medal: 0.45 };
 
@@ -169,6 +173,7 @@ export const fx = (name, o = {}) => playSound(`fx/${name}`, { gain: FX[name] ?? 
 const claims = [];
 const players = {};
 let ducked = false;
+let lowered = false;
 let fader = null;
 /** Made by the browser's `Audio`; a test passes its own (`__setMediaFactory`). */
 let makeMedia = (src) => {
@@ -190,7 +195,7 @@ export function musicTarget(track) {
   const c = topClaim();
   if (!c || c.track !== track) return 0;
   if (!P.musicIn(soundPrefs(), c.place)) return 0;
-  return (TRACK_LEVEL[track] ?? 1) * c.level * (ducked ? DUCK : 1);
+  return (TRACK_LEVEL[track] ?? 1) * c.level * (ducked ? DUCK : 1) * (lowered ? LOWERED : 1);
 }
 function player(track) {
   if (!players[track]) {
@@ -256,6 +261,12 @@ export function claimMusic(owner, { track = 'lesson', place = null, level = 1, b
 export function duck(on) {
   if (ducked === on) return;
   ducked = on;
+  updateMusic();
+}
+/** The music in the background (true) or back (false); the fader carries it both ways. */
+export function lowerMusic(on) {
+  if (lowered === on) return;
+  lowered = on;
   updateMusic();
 }
 
@@ -351,6 +362,7 @@ export function __reset() {
   claims.length = 0;
   Object.keys(players).forEach((k) => delete players[k]);
   ducked = false;
+  lowered = false;
   prefs = null;
   gestured = false;
   waiting.clear();

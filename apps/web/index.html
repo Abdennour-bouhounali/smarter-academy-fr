@@ -136,6 +136,17 @@
       <p style="color: #64748b; font-weight: 500;">Chargement de Smarter Academy…</p>
     </div>
   </div>
+  <!-- A device that last opened a STUDENT's space boots in his game's colours, never on a white page
+       (src/features/hub/skinMemory.js; owner, 2026-12-10). A colour, not a right. -->
+  <script>
+    try {
+      if (localStorage.getItem('sa_student_skin') === '1') {
+        var splash = document.getElementById('root').firstElementChild;
+        splash.style.background = 'linear-gradient(#e2e8ff, #fff0e7 64%, #fff7ee)';
+        splash.querySelector('p').style.color = '#16203d';
+      }
+    } catch (e) {}
+  </script>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

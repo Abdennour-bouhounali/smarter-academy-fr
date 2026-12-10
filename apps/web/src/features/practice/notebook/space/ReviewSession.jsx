@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Brain, Check, RotateCcw, Eye } from 'lucide-react';
 import { ArrowBack } from '../../../../components/common/DirectionalIcons';
@@ -35,7 +35,6 @@ export default function ReviewSession() {
   const base = useWorkspaceBase();
   const paths = notebookPaths(base);
   const hubScreen = useHubScreen();
-  const [searchParams] = useSearchParams();
   const [queue, setQueue] = useState(null);
   const [error, setError] = useState(null);
   const [index, setIndex] = useState(0);
@@ -84,7 +83,7 @@ export default function ReviewSession() {
 
   // THE REVIEW AS A GAME SCREEN (owner, 2026-12-09; STUDENT_HUB.md §1ter): the student's wide window. The page below
   // stays for a narrower window, behind `?vue=classique`, and for the teacher.
-  if (hubScreen && base === '/espace' && searchParams.get('vue') !== 'classique') {
+  if (hubScreen && base === '/espace') {
     const state = queue === null ? (error ? 'error' : 'loading') : queue.length === 0 ? 'empty' : current ? 'ask' : 'done';
 
     return (

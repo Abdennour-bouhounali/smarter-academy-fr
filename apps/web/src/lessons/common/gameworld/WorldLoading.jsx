@@ -117,6 +117,21 @@ export default function WorldLoading({ lessonId, title, stage = 0, failed = fals
     return () => clearInterval(id);
   }, [lessonId, stage, failed, leaving]);
 
+  // the ride's sound: the bell, the road under him, the music in the background — until the world is there (loadingRide)
+  // (its code is fetched here, never in the first download: this screen is in the entry bundle)
+  useEffect(() => {
+    if (failed || leaving) return undefined;
+    let gone = false;
+    let end = null;
+    import('../../../sound/loadingRide').then(({ startRide }) => {
+      if (!gone) end = startRide();
+    });
+    return () => {
+      gone = true;
+      end?.();
+    };
+  }, [failed, leaving]);
+
   useEffect(() => {
     const sync = () => setOffline(isOffline());
     window.addEventListener('online', sync);

@@ -12,6 +12,8 @@ import { needsName } from '../../utils/personName';
 import { postAuthPath } from '../../features/classJoin/pendingClassJoin';
 import { getDisplayName } from '../../utils/userDisplay';
 import { isFeatureOn } from '../../config/features';
+import { useStudentSkin } from '../../features/hub/useStudentSkin';
+import { zHead } from '../../features/hub/zeroBike';
 
 const GRADES_BY_LEVEL = getAllGrades().reduce((groups, grade) => {
   (groups[grade.levelTitle] ??= []).push(grade);
@@ -49,6 +51,7 @@ export default function ChooseGrade() {
   const { t } = useTranslation('common');
   const { t: ts } = useTranslation('student');
   useDocumentMeta(ts('chooseGrade.metaTitle'), ts('chooseGrade.metaDescription'));
+  useStudentSkin();
   const { user, updateGrade } = useContext(AuthContext);
   const navigate = useNavigate();
   const [selecting, setSelecting] = useState(null);
@@ -82,26 +85,22 @@ export default function ChooseGrade() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Decorative, direction-neutral (see Login.jsx). */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/20 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-teal-400/20 blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8 relative overflow-hidden" data-skin-ground>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mx-auto w-full max-w-lg z-10 text-center mb-8"
+        className="mx-auto w-full max-w-3xl z-10 text-center mb-6"
       >
-        <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-white mb-5 shadow-lg shadow-blue-500/25" style={{ background: LEVEL_GRADIENT.college }}>
-          <GraduationCap size={26} />
-        </div>
+        {/* Zéro welcomes him: the first screen of his space is already the game (studentSkin.css) */}
+        <svg className="sk-zero" width="96" height="96" viewBox="-52 -62 104 104" aria-hidden="true" dangerouslySetInnerHTML={{ __html: zHead(0, 0, 0) }} />
         {hasGrades && (
           <p className="inline-flex items-center rounded-full bg-nav-accent-soft px-3 py-1 text-xs font-semibold text-nav-accent mb-3">
             {ts('chooseGrade.step')}
           </p>
         )}
         <h1 className="font-bold text-2xl sm:text-3xl text-slate-900">
-          {t('chooseGradeWelcome')} {getDisplayName(user)} 👋
+          {t('chooseGradeWelcome', { name: getDisplayName(user) })} 👋
         </h1>
         {hasGrades && (
           <p className="mt-3 text-base text-slate-500 text-balance">
@@ -114,7 +113,7 @@ export default function ChooseGrade() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="mx-auto w-full max-w-lg z-10"
+        className="mx-auto w-full max-w-3xl z-10"
       >
         {error && (
           <div role="alert" className="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
@@ -132,7 +131,7 @@ export default function ChooseGrade() {
                   <h2 className="text-sm font-bold text-slate-500 whitespace-nowrap">{levelTitle}</h2>
                   <span className="h-px flex-1 bg-slate-200" aria-hidden="true" />
                 </div>
-                <div className="space-y-3">
+                <div className="grid gap-4 sm:grid-cols-2">
                   {grades.map((g) => {
                     const badge = GRADE_BADGE[g.id];
                     const soon = g.curriculumStatus === 'not_supplied' || g.lessonCount === 0;
@@ -144,12 +143,13 @@ export default function ChooseGrade() {
                         onClick={() => handleSelect(g.id)}
                         disabled={selecting !== null}
                         aria-busy={busy}
-                        className="group w-full flex items-center gap-3 sm:gap-4 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 text-start shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-nav-accent focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60"
+                        className="sk-row group w-full flex items-center gap-3 sm:gap-4 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 text-start shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-nav-accent focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60"
                       >
                         <span
                           className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 flex-col items-center justify-center rounded-xl sm:rounded-2xl text-white shadow-md"
                           style={{ background: LEVEL_GRADIENT[g.levelId] ?? LEVEL_GRADIENT.college }}
                           aria-hidden="true"
+                          data-skin-badge
                         >
                           {badge ? (
                             <span className="text-xl sm:text-2xl font-bold leading-none">{badge}</span>
@@ -162,7 +162,7 @@ export default function ChooseGrade() {
                           <span className="block text-[17px] sm:text-lg font-bold text-slate-900 whitespace-nowrap">
                             {g.name}
                           </span>
-                          <span className="mt-1 flex items-center gap-1.5 text-[13px] sm:text-sm whitespace-nowrap">
+                          <span className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[13px] sm:text-sm">
                             {soon ? (
                               <>
                                 <Clock size={14} className="shrink-0 text-amber-500" aria-hidden="true" />
@@ -204,7 +204,7 @@ export default function ChooseGrade() {
           // getAllGrades().length check), so this button is the one path
           // back in for a student who lands here directly (e.g. a stale
           // bookmark/tab) while grade is still null.
-          <div className="glass-card p-6 sm:p-8 text-center">
+          <div className="glass-card sk-card p-6 sm:p-8 text-center">
             <p className="font-bold text-lg text-slate-800 mb-2">
               {t('chooseGradeComingSoonTitle')}
             </p>

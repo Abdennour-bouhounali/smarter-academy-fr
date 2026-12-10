@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Link, useOutletContext, useSearchParams } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import { Calculator, Fuel, Gamepad2, Loader2, Lock, Play, Sparkles, Star, Trophy } from 'lucide-react';
@@ -153,7 +153,6 @@ export default function GamesHub() {
   // hub's colours, beside his nav bar (GameSpaceFrame hands the full-screen switch). This page below stays whole for a
   // narrower window, behind `?vue=classique`, and for the teacher who plays in a class.
   const hubScreen = useHubScreen();
-  const [searchParams] = useSearchParams();
   const frame = useOutletContext();
   const [shipBusy, setShipBusy] = useState(false);
   const onShip = useCallback(async (ship) => {
@@ -168,7 +167,7 @@ export default function GamesHub() {
       setShipBusy(false);
     }
   }, [scope.api, token]);
-  if (hubScreen && !scope.teacher && searchParams.get('vue') !== 'classique') {
+  if (hubScreen && !scope.teacher) {
     return (
       <>
         <HubGames

@@ -1,5 +1,5 @@
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, Compass, Wand2, ListChecks, Landmark, Lock, ChevronDown, Flag } from 'lucide-react';
 import { getUnitById, getLessonById } from '@smarter-academy/core';
@@ -367,7 +367,6 @@ export default function UnitPage() {
   const { isTeacher, usesWorkspaceShell } = useLearningViewer();
   const [openRequest, setOpenRequest] = useState(null);
   const hubScreen = useHubScreen();
-  const [searchParams] = useSearchParams();
   const { user } = useContext(AuthContext);
 
   if (!unit || unit.levelId !== levelId || unit.gradeId !== gradeId || unit.chapterId !== chapterId)
@@ -399,7 +398,7 @@ export default function UnitPage() {
 
   // The student's chapter as a game screen; « Détails » (`?vue=liste`) opens the page below.
   const hubStudent = hubScreen && !isTeacher && usesWorkspaceShell;
-  if (hubStudent && searchParams.get('vue') !== 'liste') {
+  if (hubStudent) {
     // back to the map of the chapter's class: his own (« Mes leçons »), or the one he explores
     const own = user?.grade === gradeId;
     return (
@@ -408,7 +407,6 @@ export default function UnitPage() {
           unit={unit}
           backTo={own ? '/espace/cours' : `/espace/explorer?classe=${gradeId}`}
           backLabel={t('unit.hubBack', { grade: gradeId })}
-          detailsTo={`${unit.path}?vue=liste`}
           summaryTo={summaryLessons(unit).length > 0 ? unitSummaryPath(unit.id, 'espace') : null}
         />
       </div>

@@ -1,4 +1,5 @@
 import { createContext, useState, useEffect } from 'react';
+import { forgetSkin } from '../features/hub/skinMemory';
 import { fetchCurrentUser, logout as logoutRequest, updateGrade as updateGradeRequest, updateProfile as updateProfileRequest } from '../services/authService';
 import { storage, migrateLegacyStorageToUser } from '../utils/storage';
 import { setCurrentUserId } from '../utils/authUserId';
@@ -52,6 +53,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
+    forgetSkin(); // the next screens of this device are plain again (features/hub/skinMemory)
     const currentToken = token;
     // The last study-time beat must leave while the token is still valid
     // (docs/architecture/PARENT_SPACE.md §3) — bounded, never throws.

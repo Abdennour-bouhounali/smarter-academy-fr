@@ -17,7 +17,7 @@ import NotebookContent from '../practice/notebook/NotebookContent';
 import { NOTE_TYPES, SORTS, VIEWS, contextTrail, formatDate, sourceLinkFor, timeAgo, typeOf } from '../practice/notebook/space/noteMeta';
 import './hubPages.css';
 
-const T = { back: '‹ Moi', plain: 'Liste', edit: 'Modifier la note', none: 'Aucune note ouverte', noneLine: 'Choisis une note à gauche, ou écris-en une nouvelle.', page: (k, n) => `${k}/${n}`, pageAria: (k, n) => `Page ${k} sur ${n}`, prev: 'Notes précédentes', next: 'Notes suivantes' };
+const T = { back: '‹ Moi', edit: 'Modifier la note', none: 'Aucune note ouverte', noneLine: 'Choisis une note à gauche, ou écris-en une nouvelle.', page: (k, n) => `${k}/${n}`, pageAria: (k, n) => `Page ${k} sur ${n}`, prev: 'Notes précédentes', next: 'Notes suivantes' };
 const TAB_COLOUR = { all: '#eef2ff', review: '#fff3c4', errors: '#fde4ee', questions: '#e6e3fd', pinned: '#fbeed2', archived: '#dff5e6' };
 const TYPE_TAG = { erreur: 'hb-c', question: 'hb-p', resume: 'hb-q', rappel: 'hb-s', astuce: 'hb-g' };
 const EMPTY = { all: 'all', review: 'review', errors: 'errors', questions: 'questions', pinned: 'pinned', archived: 'archived' };
@@ -32,7 +32,6 @@ const titleOf = (note, fallback) => {
 
 /**
  * @param {string} backTo  « Moi »
- * @param {string} plainTo  the plain page
  * @param {{ review: string, note: (id) => string }} paths  the notebook's addresses
  * @param {string} base     the reader's space (`/espace`)
  * @param {object|null} counts  notes per view
@@ -48,7 +47,7 @@ const titleOf = (note, fallback) => {
  * @param {string} closeLabel  « Fermer »
  * @param {{ open: boolean, title: string, body: string, yes: string, no: string, confirm: () => void, cancel: () => void }} ask  the window before a note is deleted
  */
-export default function HubNotebook({ backTo, plainTo, paths, base, counts, view, onView, q, onQ, sort, onSort, filters, onFilters, onResetFilters, notes, meta, loading, loadingMore, error, actionError, onRetry, onMore, onAction, onNew, ask, closeLabel }) {
+export default function HubNotebook({ backTo, paths, base, counts, view, onView, q, onQ, sort, onSort, filters, onFilters, onResetFilters, notes, meta, loading, loadingMore, error, actionError, onRetry, onMore, onAction, onNew, ask, closeLabel }) {
   const { t } = useTranslation('student');
   const s = (key, opts) => t(`notebook.space.${key}`, opts);
   const scene = useMemo(() => roomScene(0), []);
@@ -95,9 +94,6 @@ export default function HubNotebook({ backTo, plainTo, paths, base, counts, view
         </Link>
         <h1 className="hb-toon">{s('title')}</h1>
         <span className="hb-sp" />
-        <Link className="hb-btn" to={plainTo} data-hub-list>
-          {T.plain}
-        </Link>
         {counts?.review > 0 && (
           <Link className="hb-btn" to={paths.review} data-nb-review-start>
             {s('review.start')}

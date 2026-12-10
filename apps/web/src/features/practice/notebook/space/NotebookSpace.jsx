@@ -157,11 +157,10 @@ export default function NotebookSpace() {
   // On a wide window the student's « Mon cahier » is a game screen (features/hub/HubNotebook, owner 2026-12-09): the same
   // search, the same counts and the same gestures, laid out as an open exercise book. The page below stays behind
   // « Liste » (`?vue=classique`), on a narrower window, and for a teacher's own notebook.
-  if (hubScreen && base === '/espace' && params.get('vue') !== 'classique') {
+  if (hubScreen && base === '/espace') {
     return (
       <HubNotebook
         backTo="/espace/moi"
-        plainTo={`${paths.root}?vue=classique`}
         paths={paths}
         base={base}
         counts={counts}

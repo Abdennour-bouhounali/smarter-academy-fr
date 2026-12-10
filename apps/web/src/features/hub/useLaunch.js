@@ -39,9 +39,15 @@ export function useLaunch() {
       if (timer.current) return;
       if (lessonId) preloadWorld(lessonId);
       setLaunching(true);
+      // Zéro rides from the card on: the loading screen takes the same ride over (sound/loadingRide.js)
+      let endRide = null;
+      import('../../sound/loadingRide').then(({ startRide }) => {
+        endRide = startRide();
+      });
       timer.current = window.setTimeout(() => {
         nameWorldLoading(lessonId, title);
         navigate(to);
+        endRide?.();
       }, LAUNCH_MS);
     },
     [navigate],

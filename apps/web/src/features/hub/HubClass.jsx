@@ -18,7 +18,6 @@ import './hubPages.css';
 
 const T = {
   back: '‹ Moi',
-  plain: 'Liste',
   sees: 'Ce que ton professeur voit',
   joinedOn: 'Rejointe le',
   change: 'Ce que change une classe',
@@ -62,7 +61,6 @@ function Pager({ at, pages, setPage, short = false }) {
 
 /**
  * @param {string} backTo   « Moi »
- * @param {string} plainTo  the plain page
  * @param {{ id: number|string, name: string, teacherName: string, gradeName: string, joinedOn: string }[]} classrooms  empty when he works alone
  * @param {string} openLine  what his class leaves open (« Toutes les leçons te sont ouvertes. »)
  * @param {object[]} recommendations  his teacher's advice, as `visibleRecommendations` returns it
@@ -73,7 +71,7 @@ function Pager({ at, pages, setPage, short = false }) {
  * @param {string|null} joined   the sentence of a class just joined
  * @param {{ classroom: object|null, busy: boolean, ask: (classroom) => void, cancel: () => void, confirm: () => void }} leave
  */
-export default function HubClass({ backTo, plainTo, classrooms = [], openLine, recommendations = [], consent = null, join, error = null, joined = null, leave }) {
+export default function HubClass({ backTo, classrooms = [], openLine, recommendations = [], consent = null, join, error = null, joined = null, leave }) {
   const { t } = useTranslation('student');
   const scene = useMemo(() => streetBands() + streetScene(88, 13, 1120, 210, 70), []);
   const inClass = classrooms.length > 0;
@@ -158,9 +156,6 @@ export default function HubClass({ backTo, plainTo, classrooms = [], openLine, r
         </Link>
         <h1 className="hb-toon">{t('qism.title')}</h1>
         <span className="hb-sp" />
-        <Link className="hb-btn" to={plainTo} data-hub-list>
-          {T.plain}
-        </Link>
       </div>
 
       {inClass ? (

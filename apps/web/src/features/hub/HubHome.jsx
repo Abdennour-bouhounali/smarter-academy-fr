@@ -1,7 +1,7 @@
 /**
  * THE STUDENT'S HOME (the hub's first screen; owner, 2026-12-09) — one obvious thing to do: « Continuer ». The lesson he
  * is in is a poster of its street, Zéro arrives on his bike, the trail below says where he comes from and what is next,
- * and the map of his class is one tap away. Everything the plain home offered stays behind « Plus » (`moreTo`).
+ * and the map of his class is one tap away. Since 2026-12-10 the student has no way to the plain home (owner: « the student do not need the old style anymore »).
  * The page invents nothing: the lesson comes from `getResumeLesson` (StudentHome), the states from `useLessonState`.
  */
 import { useEffect, useMemo } from 'react';
@@ -24,7 +24,6 @@ const T = {
   next: 'Ta prochaine leçon',
   resume: 'Continuer',
   start: 'Commencer',
-  more: 'Plus',
   map: (grade) => `La carte de ${grade}`,
   done: (n) => (n > 0 ? `${n} leçon${n > 1 ? 's' : ''} finie${n > 1 ? 's' : ''}` : 'Ton voyage commence'),
   doing: (n) => (n > 0 ? `${n} leçon${n > 1 ? 's' : ''} en cours` : ''),
@@ -35,7 +34,7 @@ const T = {
   noneHint: 'Regarde la carte : tu y verras ce qui arrive.',
 };
 
-export default function HubHome({ name, gradeId, gradeLabel, classLine, resume, moreTo, mapTo, refresh = 0 }) {
+export default function HubHome({ name, gradeId, gradeLabel, classLine, resume, mapTo, refresh = 0 }) {
   const stateOf = useLessonState();
   const { launching, launch } = useLaunch();
   const scene = useMemo(() => homeBands() + homeScene(), []);
@@ -99,9 +98,6 @@ export default function HubHome({ name, gradeId, gradeLabel, classLine, resume, 
       <Scene html={scene} />
       <div className="hb-hud">
         <span className="hb-sp" />
-        <Link className="hb-btn" to={moreTo} data-home-more>
-          {T.more}
-        </Link>
       </div>
       <div className="hb-greet">
         <h1 className="hb-toon hb-hello hb-pop" style={{ '--d': 100 }}>

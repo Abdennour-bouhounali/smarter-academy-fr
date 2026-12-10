@@ -224,7 +224,7 @@ export default function TourOverlay({ tour, onFinish, onSkip, onAbandon }) {
           data-tour-spotlight
         />
       ) : (
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[95] bg-slate-900/45" />
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[95] bg-slate-900/45" data-skin-veil />
       )}
 
       <div
@@ -237,6 +237,7 @@ export default function TourOverlay({ tour, onFinish, onSkip, onAbandon }) {
         className={`fixed z-[96] w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl bg-white p-4 text-start shadow-2xl ring-1 ring-slate-200 outline-none ${motion}`}
         style={{ top: place.top, left: place.left }}
         data-tour-card
+        data-skin-window="tour"
       >
         <div className="mb-1.5 flex items-center justify-between gap-2">
           <p className="font-inter text-[11px] font-semibold text-nav-accent">
@@ -288,6 +289,7 @@ export default function TourOverlay({ tour, onFinish, onSkip, onAbandon }) {
               className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 font-inter text-xs font-semibold text-white shadow-sm"
               style={{ background: '#3B5BDB' }}
               data-tour-next={isLast ? 'finish' : 'next'}
+              data-skin-go
             >
               {isLast ? t('ui.finish') : t('ui.next')}
               {!isLast && <ChevronForward size={14} aria-hidden="true" />}

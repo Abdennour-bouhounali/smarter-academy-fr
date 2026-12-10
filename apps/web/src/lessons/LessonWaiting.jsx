@@ -7,6 +7,7 @@
 import { useLearningViewer } from '../features/learning/learningViewer';
 import { lessonPackFlags } from './registry';
 import WorldLoading from './common/gameworld/WorldLoading';
+import { WaitingFor } from '../features/hub/StudentWaiting';
 import { opensWorldNow, teacherInWorld } from './lessonEntry';
 
 /** Will this lesson's home be its game world for whoever is looking? Same answer as `LessonIndex`, known before it loads. */
@@ -22,5 +23,5 @@ export function useOpensWorld(lessonId) {
 
 export default function LessonWaiting({ lessonId, title }) {
   const world = useOpensWorld(lessonId);
-  return world ? <WorldLoading lessonId={lessonId} title={title} /> : <div className="min-h-screen bg-slate-50" />;
+  return world ? <WorldLoading lessonId={lessonId} title={title} /> : <WaitingFor plain={<div className="min-h-screen bg-slate-50" />} />;
 }

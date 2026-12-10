@@ -2,7 +2,8 @@
  * THE MAP OF A CLASS (the hub's second screen; owner, 2026-12-09) — an island, one road, a place per chapter of the year
  * in the order of the progression. A place says how far its chapter is (a ring, a dot per lesson), shows its lessons when
  * pointed at, and opens the chapter. Zéro stands at the chapter of the lesson to continue. The search lights the places
- * that hold the word; « Liste » opens the plain catalogue, which stays whole behind the map.
+ * that hold the word (since 2026-12-10 the student has no way to
+ * the plain catalogue).
  * Used for the student's own class (« Mes leçons ») and for any other class he explores.
  */
 import { useMemo, useState } from 'react';
@@ -23,7 +24,6 @@ const T = {
   othersLabel: 'Voir les autres classes',
   back: 'Les classes',
   search: 'Chercher une leçon',
-  list: 'Liste',
   soon: 'Bientôt',
   resume: 'Continuer',
   enter: 'Entrer dans ce monde',
@@ -38,7 +38,7 @@ const LOUPE =
   '<svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
 const CARD_ROWS = 6;
 
-export default function HubMap({ gradeData, gradeLabel, mine, resume = null, listTo, islesTo }) {
+export default function HubMap({ gradeData, gradeLabel, mine, resume = null, islesTo }) {
   const stateOf = useLessonState();
   const { launching, launch } = useLaunch();
   const [query, setQuery] = useState('');
@@ -105,9 +105,6 @@ export default function HubMap({ gradeData, gradeLabel, mine, resume = null, lis
           />
         </label>
         <span className="hb-sp" />
-        <Link className="hb-btn" to={listTo} data-hub-list>
-          {T.list}
-        </Link>
       </div>
 
       <div data-tour="catalogue.list" data-hub-places>

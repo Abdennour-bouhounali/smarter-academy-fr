@@ -33,11 +33,10 @@ export default function Explorer() {
 
   // Sans classe (enseignant) : la première classe qui a des leçons publiées, sinon la première dont les leçons sont
   // annoncées (3e, toutes « coming soon » depuis le 2026-11-22), sinon la première.
-  // the islands are the page; a class's map is asked by `?classe=`, the plain explorer by `?vue=liste`
+  // the islands are the page; a class's map is asked by `?classe=`, the plain explorer is the teacher's and a narrower window's
   const hubScreen = useHubScreen();
   const [searchParams] = useSearchParams();
   const askedGrade = allGrades.find((g) => g.id === searchParams.get('classe')) ?? null;
-  const listAsked = searchParams.get('vue') === 'liste';
   const [selectedGradeId, setSelectedGradeId] = useState(
     askedGrade?.id
       || user?.grade
@@ -78,7 +77,7 @@ export default function Explorer() {
     [gradeData, searchQuery],
   );
 
-  const showHub = hubScreen && !listAsked && user?.role === 'student';
+  const showHub = hubScreen && user?.role === 'student';
   const doneByGrade = useMemo(() => {
     if (!showHub) return {};
     const counts = {};
@@ -95,7 +94,6 @@ export default function Explorer() {
           gradeData={asked}
           gradeLabel={asked.id}
           mine={false}
-          listTo={`/espace/explorer?vue=liste&classe=${asked.id}`}
           islesTo="/espace/explorer"
         />
       );
@@ -108,7 +106,6 @@ export default function Explorer() {
         myGradeId={user?.grade ?? null}
         mapTo={(id) => `/espace/explorer?classe=${id}`}
         myMapTo="/espace/cours"
-        listTo="/espace/explorer?vue=liste"
         doneByGrade={doneByGrade}
       />
     );

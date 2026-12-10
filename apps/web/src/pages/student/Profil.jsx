@@ -1,5 +1,5 @@
 import { Suspense, lazy, useContext, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { UserCircle, Mail, GraduationCap, Sparkles, LogOut, Crown, ChevronDown } from 'lucide-react';
@@ -44,7 +44,6 @@ export default function Profil() {
   const { paymentsOpen } = usePayments();
   const navigate = useNavigate();
   const hubScreen = useHubScreen();
-  const [searchParams] = useSearchParams();
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
@@ -120,11 +119,10 @@ export default function Profil() {
   // On a wide window « Mon compte » is a game screen (features/hub/HubAccount, owner 2026-12-09): the same account, the
   // same parent link and the same settings, laid out as three cards of his room. The page below stays behind « Liste »
   // (`?vue=classique`) and on a narrower window.
-  if (hubScreen && searchParams.get('vue') !== 'classique') {
+  if (hubScreen) {
     return (
       <HubAccount
         backTo="/espace/moi"
-        plainTo="/espace/profil?vue=classique"
         viewTo="/espace/profil/parent"
         user={user}
         grades={allGrades}

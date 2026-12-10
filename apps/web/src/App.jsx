@@ -221,6 +221,7 @@ import { useLessonProgressSync } from './hooks/useLessonProgressSync';
 import { useLessonRoutes } from './lessons/lessonRouteBoundary';
 import { preloadNamespace } from './i18n/index.js';
 import StudyTimeTracker from './features/studyTime/StudyTimeTracker';
+import { WaitingFor } from './features/hub/StudentWaiting';
 
 // ---- PREMIÈRE SPÉCIALITÉ ----
 
@@ -271,10 +272,11 @@ export default function App() {
               AUTOUR du routeur : la coquille (barre de navigation, pied de
               page) est rendue par les layouts à l'intérieur de chaque route,
               et un repli neutre évite un écran blanc pendant le téléchargement
-              du lot de la page. Les leçons ont en plus leur propre <Suspense>
+              du lot de la page (pour un élève : le ciel de sa leçon et Zéro,
+              features/hub/StudentWaiting). Les leçons ont en plus leur propre <Suspense>
               (frontière de routes, puis celui que buildLessonRoutes pose autour
               de leur contenu) : la coquille reste à l'écran. */}
-                    <Suspense fallback={<div className="min-h-screen bg-[#FAFAFA]" />}>
+                    <Suspense fallback={<WaitingFor plain={<div className="min-h-screen bg-[#FAFAFA]" />} />}>
                       <AppRoutes />
                     </Suspense>
                   </Router>

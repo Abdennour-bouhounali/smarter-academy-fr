@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useState } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Users, KeyRound, CheckCircle2, AlertCircle, LogOut, Lightbulb, BookOpen } from 'lucide-react';
@@ -62,7 +62,6 @@ export default function Qism() {
   const { refresh: refreshAvailability, hiddenByClassCount } = useContentAvailability();
   const location = useLocation();
   const hubScreen = useHubScreen();
-  const [searchParams] = useSearchParams();
 
   const [code, setCode] = useState('');
   const [pending, setPending] = useState(false);
@@ -170,7 +169,7 @@ export default function Qism() {
   // On a wide window « Ma classe » is a game screen (features/hub/HubClass, owner 2026-12-09): the same state, the same
   // gestures and the same text of what is shared, laid out as a place. The page below stays behind « Liste »
   // (`?vue=classique`) and on a narrower window.
-  if (hubScreen && searchParams.get('vue') !== 'classique') {
+  if (hubScreen) {
     const inClass = studyContext.mode === 'classroom';
     const alreadyThere = location.state?.alreadyMember && success === location.state?.joinedClassroom;
     const classConsent = awaitingConsent[0];
@@ -199,7 +198,6 @@ export default function Qism() {
     return (
       <HubClass
         backTo="/espace/moi"
-        plainTo="/espace/classe?vue=classique"
         classrooms={
           inClass
             ? studyContext.classrooms.map((c) => ({

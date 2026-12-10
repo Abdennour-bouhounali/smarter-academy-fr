@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
 import { motion, MotionConfig } from 'framer-motion';
 import { TrendingUp, BookOpen, GraduationCap, SearchX } from 'lucide-react';
@@ -75,9 +74,8 @@ export default function Progression() {
   // This page stays whole — its sorts, its fine filters, « Pourquoi ? » — behind the screen's « Liste »
   // (`?vue=classique`) and on a narrower window.
   const hubScreen = useHubScreen();
-  const [searchParams] = useSearchParams();
-  if (hubScreen && searchParams.get('vue') !== 'classique' && !noLessonYet) {
-    return <HubProgress gradeLabel={gradeLabel} activity={activity} tree={tree} backTo="/espace/moi" plainTo="/espace/progression?vue=classique" />;
+  if (hubScreen && !noLessonYet) {
+    return <HubProgress gradeLabel={gradeLabel} activity={activity} tree={tree} backTo="/espace/moi" />;
   }
 
   return (

@@ -20,7 +20,7 @@ import { useStudentSettings } from '../settings/useStudentSettings';
 import { LOCALE } from '../../locale.js';
 import './hubPages.css';
 
-const T = { back: '‹ Moi', plain: 'Liste' };
+const T = { back: '‹ Moi' };
 const day = (iso) => new Date(iso).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', numberingSystem: 'latn' });
 
 /** His first name and his name: read, then typed in place (the same rule and the same request as NameEditor). */
@@ -276,7 +276,6 @@ function SettingsCard() {
 
 /**
  * @param {string} backTo   « Moi »
- * @param {string} plainTo  the plain page
  * @param {string} viewTo   « Ce que voit ton parent »
  * @param {object} user     the account (AuthContext)
  * @param {{ id: string, name: string }[]} grades  the grades he may choose
@@ -287,7 +286,7 @@ function SettingsCard() {
  * @param {{ to: string, label: string }|null} planLink  where a code is entered, when payments are open
  * @param {() => void} onLogout
  */
-export default function HubAccount({ backTo, plainTo, viewTo, user, grades, onGrade, gradeBusy, gradeSaved, plan, planLink = null, onLogout }) {
+export default function HubAccount({ backTo, viewTo, user, grades, onGrade, gradeBusy, gradeSaved, plan, planLink = null, onLogout }) {
   const { t } = useTranslation('student');
   const scene = useMemo(() => roomScene(0), []);
   return (
@@ -299,9 +298,6 @@ export default function HubAccount({ backTo, plainTo, viewTo, user, grades, onGr
         </Link>
         <h1 className="hb-toon">{t('profile.title')}</h1>
         <span className="hb-sp" />
-        <Link className="hb-btn" to={plainTo} data-hub-list>
-          {T.plain}
-        </Link>
         <button type="button" className="hb-btn" onClick={onLogout} data-hub-logout>
           {t('profile.logout')}
         </button>

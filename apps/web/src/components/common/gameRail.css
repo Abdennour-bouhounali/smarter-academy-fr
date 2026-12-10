@@ -236,8 +236,10 @@ body[data-hub-launching] .gr-rail {
   opacity: 0.45;
   cursor: default;
 }
-/* a short window: the stops come closer — as far apart as the window allows, the tools stay clear of them */
-@media (max-height: 740px) {
+/* a short window: the stops come closer — as far apart as the window allows, the tools stay clear of them. 800 px,
+   not 740: at 768 the four tools of a page with a visit (sound, bell, visit, account) stood on the name of « Moi »
+   (seen 2026-12-10) */
+@media (max-height: 800px) {
   .gr-rail {
     --gr-top: 66px;
     --gr-step: clamp(96px, calc((100vh - 316px) / (var(--gr-n) - 1)), 124px);

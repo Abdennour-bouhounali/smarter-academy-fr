@@ -88,6 +88,16 @@ material sounds (snip, pencil, drawer, shut, dice). Who maps what:
 All the claims are the same track, so going from the hub into a lesson changes the volume of ONE player: the music never
 restarts.
 
+**The ride of a loading lesson** (founder, 2026-12-10: « a separate sound effect when loading the lesson, the vélo is
+moving with the robot, the music goes to the background and returns after the load »; `src/sound/loadingRide.js`): from
+the hub's launch card (`useLaunch`) to the world's first screen (`gameworld/WorldLoading`) the bike's bell rings once
+(`ligne-express/bell`), the road rolls under Zéro (`world/wind` looped low through a lowpass, 0.16), and the music steps
+back to 0.3 of its level (`lowerMusic`, applied over WHATEVER claim is on top, so a lesson that claims its music before its
+world is built is lowered too). When the world is there: a whoosh (`ligne-express/whoosh`), the road stops, the music
+comes back through the fader. The ride is counted across the loading screens a lesson crosses; a release waits 450 ms, so a
+hand-over never rings twice. Effects off: no ride, the music is lowered all the same. Not heard by the founder; the road
+is a recorded whoosh standing for tyres, not a recording of a bike (none in the repository).
+
 ## 6. Synthesis that remains, and why
 
 - **Safety nets**: a tone answers while a recording decodes (`fallback`), in kit2d, Ligne Express, the slab yard, the lab.

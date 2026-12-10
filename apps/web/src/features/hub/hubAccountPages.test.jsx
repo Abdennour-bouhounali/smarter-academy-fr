@@ -43,12 +43,13 @@ beforeAll(() => i18n.loadNamespaces(['family', 'mathlab']));
 describe('« Ma progression » as a place', () => {
   const activity = getStudentActivity(courseLevels, { gradeId: '3e' });
   const tree = buildProgressionTree(courseLevels, activity, [], { gradeId: '3e', getModulePath: () => '/lecon', getFirstModuleNumber: () => 1 });
-  const html = draw(<HubProgress gradeLabel="Troisième" activity={activity} tree={tree} backTo="/espace/moi" plainTo="/espace/progression?vue=classique" />);
+  const html = draw(<HubProgress gradeLabel="Troisième" activity={activity} tree={tree} backTo="/espace/moi" />);
 
-  it('is the progression page’s screen, with its way back and its plain list', () => {
+  it('is the progression page’s screen, with its way back and NO way to the plain list (owner, 2026-12-10)', () => {
     expect(html).toContain('data-progression-page');
     expect(tagWith(html, 'data-hub-back')).toContain('href="/espace/moi"');
-    expect(tagWith(html, 'data-hub-list')).toContain('href="/espace/progression?vue=classique"');
+    expect(html).not.toContain('data-hub-list');
+    expect(html).not.toContain('vue=classique');
   });
 
   it('a tab per theme of his grade, and nothing longer than a page of lessons', () => {
@@ -74,7 +75,7 @@ describe('« Ma classe » as a place', () => {
     { id: 2, kind: 'recommend_practice', learningPoint: { title: 'Calculer le coefficient' }, lessonPath: null },
     { id: 3, kind: 'review_prerequisite', lesson: { title: 'Lire une fonction' }, lessonPath: '/lecon/c' },
   ];
-  const base = { backTo: '/espace/moi', plainTo: '/espace/classe?vue=classique', openLine: 'Toutes les leçons te sont ouvertes.', join, leave };
+  const base = { backTo: '/espace/moi', openLine: 'Toutes les leçons te sont ouvertes.', join, leave };
   const shared = ['progress', 'mastery', 'answers', 'notebook'].map((item) => t(`student:qism.sharing.items.${item}`));
 
   it('in a class: its name, his teacher, what stays open, and no code to type', () => {
@@ -142,7 +143,6 @@ describe('« Mon compte » as a place', () => {
   const grades = ['6e', '5e', '4e', '3e'].map((id) => ({ id, name: id }));
   const props = {
     backTo: '/espace/moi',
-    plainTo: '/espace/profil?vue=classique',
     viewTo: '/espace/profil/parent',
     user,
     grades,
@@ -227,7 +227,6 @@ describe('« Mon cahier » as a place', () => {
   const paths = notebookPaths('/espace');
   const props = {
     backTo: '/espace/moi',
-    plainTo: '/espace/cahier?vue=classique',
     paths,
     base: '/espace',
     counts: { all: 6, review: 2, errors: 1, questions: 0, pinned: 1, archived: 0 },
