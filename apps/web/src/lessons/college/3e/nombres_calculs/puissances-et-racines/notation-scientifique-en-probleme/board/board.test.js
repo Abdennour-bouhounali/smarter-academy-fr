@@ -304,7 +304,7 @@ describe('Très grand, très petit — the script of the lesson on the board', (
     for (const x of own)
       expect(flat.includes(texOf({ m: x[0], e: x[1] })), `${texOf({ m: x[0], e: x[1] })} in the bank`).toBe(false);
     // the headline numbers (100 or more) stand in no bank sheet and no story
-    const stories = storiesOf();
+    const stories = storiesOf({ unitOf: 'notation-scientifique-en-probleme' });
     for (const n of [4700000, 30000]) expect(collisions(bank, [n], { stories }).clear, `${n}`).toBe(true);
   });
 });

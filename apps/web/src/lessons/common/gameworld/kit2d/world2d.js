@@ -802,7 +802,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         testRun(
           'check',
           C.questions,
-          (i) => `Question ${i + 1} / ${C.questions.length}`,
+          (i) => `Question ${i + 1} / ${C.questions.length}`,
           (firsts) => {
             const rep = checkReport(C.questions, firsts);
             S.check = rep;
@@ -1025,7 +1025,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         testRun(
           'rush',
           Q.questions,
-          (i) => `Question ${i + 1} / ${Q.questions.length}`,
+          (i) => `Question ${i + 1} / ${Q.questions.length}`,
           (firsts) => {
             right = firsts.filter(Boolean).length;
             Q.questions.forEach((q, i) => firsts[i] && q.key && learn.ok(q.key, 'choose'));
@@ -1059,7 +1059,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       const c = cardEl(
         'end',
         `<div class="${P}-card__tag">🏁 ${tex(X.title)}</div><div class="${P}-stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
-        ${right === null ? '' : `<p>${right} / ${X.rush.questions.length} du premier coup sur la route.</p>`}
+        ${right === null ? '' : `<p>${right} / ${X.rush.questions.length} du premier coup sur la route.</p>`}
         ${hookPair()}
         <div class="${P}-end-keys">${KEYS.map((k) => {
           const w = X.windows[k];

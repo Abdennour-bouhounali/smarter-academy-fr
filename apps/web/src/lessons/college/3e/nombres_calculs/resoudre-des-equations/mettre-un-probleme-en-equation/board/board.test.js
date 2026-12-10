@@ -179,7 +179,7 @@ describe('Mettre un problème en équation — the script of the lesson on the b
 
   it('uses numbers of its own: none of the exercise bank, none of the island', () => {
     const bank = readBank('mettre-un-probleme-en-equation');
-    const stories = storiesOf();
+    const stories = storiesOf({ unitOf: 'mettre-un-probleme-en-equation' });
     const island = readFileSync(new URL('../world/yard.js', import.meta.url), 'utf8');
     // every equation of the board: no line of the bank holds its two constants together
     for (const [b, d] of [

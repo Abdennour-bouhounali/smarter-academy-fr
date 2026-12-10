@@ -229,7 +229,7 @@ describe('Lire une fonction — the script of the lesson on the board', () => {
         texts.some((t) => t.includes(e)),
         e,
       ).toBe(false);
-    expect(collisions(bank, [4, 9], { stories: storiesOf() }).named).toBeFalsy();
+    expect(collisions(bank, [4, 9], { stories: storiesOf({ unitOf: 'lire-une-fonction' }) }).named).toBeFalsy();
   });
 });
 

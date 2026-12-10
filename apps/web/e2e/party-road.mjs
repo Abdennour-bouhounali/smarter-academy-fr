@@ -217,7 +217,7 @@ await w.run(async () => {
     await until(() => window.__k2.voice().now !== null, null, 8000);
     const word1 = (await page.evaluate(() => window.__k2.voice())).now;
     const lit = await page.evaluate(() => Boolean(document.querySelector('[data-k2-read] .k2-w.is-now')));
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(1500); // past a comma's pause after a short first word (« Noé, » 0–0.74 s, next word at 1.06 s)
     const word2 = (await page.evaluate(() => window.__k2.voice())).now;
     w.check(
       lit && word1 && word2 && word1 !== word2,

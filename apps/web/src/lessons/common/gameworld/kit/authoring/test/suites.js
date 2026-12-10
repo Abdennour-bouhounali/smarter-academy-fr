@@ -555,8 +555,10 @@ export function describeStory(opts) {
       for (const n of headline) for (const s of others) expect(alone(n).test(s.text), `${n} in ${s.file}`).toBe(false);
       for (const n of opts.notInBank ?? (boss ? [boss.a] : []))
         for (const s of bank.sheets) expect(alone(n).test(s.text), `${n} in ${s.file}`).toBe(false);
-      // an island's name is its own: in no other lesson's story
-      const theirs = new Set(others.flatMap((s) => islandNamesIn(s.text)));
+      // an island's name is its own: in no other lesson's story — of the WHOLE platform (the numbers above are
+      // compared within the unit, `bank.js › storiesOf`)
+      const everyOther = storiesOf().filter((s) => !s.file.includes(`/${id}/world/`));
+      const theirs = new Set(everyOther.flatMap((s) => islandNamesIn(s.text)));
       for (const island of story.islands) expect(theirs.has(island.name), island.name).toBe(false);
     });
 

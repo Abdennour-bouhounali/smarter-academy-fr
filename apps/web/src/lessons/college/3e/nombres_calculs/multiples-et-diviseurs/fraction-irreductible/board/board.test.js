@@ -285,7 +285,7 @@ describe('Rendre une fraction irréductible — the script of the lesson on the 
       'multiples-et-diviseurs-communs',
       'thales-configuration-papillon',
     ].map((id) => readBank(id));
-    const stories = storiesOf();
+    const stories = storiesOf({ unitOf: 'fraction-irreductible' });
     const own = [
       BOARD.factors.lit,
       BOARD.factors.whole,

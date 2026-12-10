@@ -1,5 +1,5 @@
 /**
- * « L’atelier des séries » — the mathematics and the words of `tools/SeriesAtelier.jsx` (3e `etendue-d-une-serie`:
+ * « L’atelier des séries » — the mathematics and the words of `tools/SeriesAtelier.jsx` (the 3e lesson on the range of a series:
  * the range P1, the mean and the median P2, two series compared P3). Pure: nothing here draws, plays or keeps.
  *   numText / numTex        a number the French way (decimal comma, thousands set apart by a thin no-break space)
  *   rangeOf, meanOf, medianOf, sortedOf, indicatorsOf   the indicators of ONE series (a list of numbers)

@@ -923,7 +923,7 @@ export function mountExpress(host, lesson, opts = {}) {
             segment: 'check',
             count: C.questions.length,
             item: (i) => ({ q: C.questions[i].q, gates: R.gatesOf(C.questions[i], rand), voice: `check-q${i + 1}` }),
-            counter: (i) => `Question ${i + 1} / ${C.questions.length}`,
+            counter: (i) => `Question ${i + 1} / ${C.questions.length}`,
             onAnswer: (i, ok, g, tries) => {
               // only his first try is counted; after a miss he keeps choosing until he catches the right parcel
               if (tries > 1) {
@@ -1168,7 +1168,7 @@ export function mountExpress(host, lesson, opts = {}) {
         let first = true;
         const card = el(`<div class="lx-card lx-card--center lx-sortcard" data-lx-card="rush-sort">
           ${head(2, 'le tri')}
-          <h2>Linéaire ou pas ? <small>${k + 1} / ${list.length}</small></h2>
+          <h2>Linéaire ou pas ? <small>${k + 1} / ${list.length}</small></h2>
           <p class="lx-sortcard__text" data-lx-sort-text>${tex(s.text)}</p>
           <div class="lx-row lx-row--center" data-lx-sort-row></div>
           <div class="lx-sortcard__why" data-lx-sort-why></div></div>`);
@@ -1299,7 +1299,7 @@ export function mountExpress(host, lesson, opts = {}) {
                 gates: w.o.map((text, k) => ({ text, right: k === w.a, why: w.why[k] })),
               };
             },
-            counter: (i) => `Commande ${i + 1} / ${Q.kinds.length}`,
+            counter: (i) => `Commande ${i + 1} / ${Q.kinds.length}`,
             onAnswer: (i, ok, g, tries) => {
               const c = stage.querySelector('[data-lx-combo]');
               // only his first try scores; after a miss he keeps choosing until he catches the right parcel
@@ -1383,7 +1383,7 @@ export function mountExpress(host, lesson, opts = {}) {
     const card = el(`<div class="lx-card lx-card--center lx-end" data-lx-card="end">
       <div class="lx-card__tag">🌙 Fin de la soirée</div>
       <div class="lx-stars">${[0, 1, 2].map((k) => `<span class="${k < stars ? 'is-on' : ''}" style="animation-delay:${k * 0.2}s">★</span>`).join('')}</div>
-      <div class="lx-end__stats"><span><b>${right} / ${X.rush.kinds.length}</b> commandes</span><span><b>${R.fr(score)}</b> pt</span><span><b>⚡ ${R.fr(S.bolts)}</b> éclairs</span></div>
+      <div class="lx-end__stats"><span><b>${right} / ${X.rush.kinds.length}</b> commandes</span><span><b>${R.fr(score)}</b> pt</span><span><b>⚡ ${R.fr(S.bolts)}</b> éclairs</span></div>
       <div class="lx-badges" data-lx-badges>${BADGES.map((b) => `<span class="${S.badges.includes(b.id) ? 'is-on' : ''}" data-lx-badge="${b.id}" title="${b.name} — ${b.how}"><i>${b.icon}</i><small>${b.name}</small></span>`).join('')}</div>
       ${endNotes()}
       <p class="lx-end__lead">Les 4 fenêtres de la leçon — clique pour en revoir une :</p>
@@ -1474,7 +1474,7 @@ export function mountExpress(host, lesson, opts = {}) {
     ask('');
     say('');
     const card = el(`<div class="lx-card lx-card--center lx-order" data-lx-card="delivered">
-      <div class="lx-card__tag">📦 Commande n° ${PLACES.indexOf(segment) + 1} / ${PLACES.length}</div>
+      <div class="lx-card__tag">📦 Commande n° ${PLACES.indexOf(segment) + 1} / ${PLACES.length}</div>
       <h2>${tex(order.title ?? here.name)}</h2>
       ${order.note ? `<p>${tex(order.note)}</p>` : ''}
       <div class="lx-carnet" data-lx-carnet>${PLACES.map((id) => {
@@ -1599,7 +1599,7 @@ export function mountExpress(host, lesson, opts = {}) {
                 gates: w.o.map((text, n) => ({ text, right: n === w.a, why: w.why[n] })),
               };
             },
-            counter: (i) => `Question ${i + 1} / ${plan.length}`,
+            counter: (i) => `Question ${i + 1} / ${plan.length}`,
             onAnswer: (i, ok, g, tries) => {
               if (tries === 1) firsts[i] = ok;
               say(ok ? (tries === 1 ? 'Livré !' : 'Trouvé ! Commande livrée.') : g.why, ok ? 'good' : 'bad');

@@ -193,7 +193,7 @@ export function depotScene(ctx) {
     a = null;
     firstFace = true;
     box.querySelector('[data-lx-face="order"]').innerHTML = tex(
-      `<small>📦 Commande ${orderK + 1} / ${D.faces.length}</small><p>${o.order}</p>`,
+      `<small>📦 Commande ${orderK + 1} / ${D.faces.length}</small><p>${o.order}</p>`,
     );
     mark.innerHTML =
       o.face === 'point'

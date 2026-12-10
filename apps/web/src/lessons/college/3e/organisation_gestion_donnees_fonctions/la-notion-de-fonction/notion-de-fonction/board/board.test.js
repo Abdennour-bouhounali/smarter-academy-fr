@@ -226,7 +226,7 @@ describe('La notion de fonction — the script of the lesson on the board', () =
         texts.some((t) => t.includes(e)),
         e,
       ).toBe(false);
-    const stories = storiesOf();
+    const stories = storiesOf({ unitOf: 'notion-de-fonction' });
     expect(collisions(bank, [125], { stories }).clear).toBe(true);
     expect(collisions(bank, [7, 6], { stories }).named).toBeFalsy();
   });

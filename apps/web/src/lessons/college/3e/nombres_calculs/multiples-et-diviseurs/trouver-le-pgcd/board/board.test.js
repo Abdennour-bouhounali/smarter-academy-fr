@@ -238,7 +238,7 @@ describe('Trouver le PGCD de deux nombres — the script of the lesson on the bo
     const bank = readBank('trouver-le-pgcd');
     const earlier = readBank('decomposer-en-facteurs-premiers');
     const flat = [...bank.sheets, ...earlier.sheets].map((x) => x.text.replace(/\\\\,| | /g, '')).join('\n');
-    const stories = storiesOf();
+    const stories = storiesOf({ unitOf: 'trouver-le-pgcd' });
     const own = [
       ...[BOARD.factors.a, BOARD.factors.b, ...BOARD.factors.options, BOARD.euclid.a, BOARD.euclid.b],
       ...FACTS.euclid.numbers,

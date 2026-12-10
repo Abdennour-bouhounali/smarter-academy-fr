@@ -283,7 +283,7 @@ describe('Résoudre une équation produit nul — the written memo', () => {
       .map((f) => readFileSync(new URL(f, import.meta.url), 'utf8'))
       .join('\n');
     expect(island).not.toMatch(/\b225\b/);
-    expect(collisions(readBank('equation-produit-nul'), [225], { stories: storiesOf() }).clear).toBe(true);
+    expect(collisions(readBank('equation-produit-nul'), [225], { stories: storiesOf({ unitOf: 'equation-produit-nul' }) }).clear).toBe(true);
     expect(JSON.stringify(MEMO)).not.toMatch(/x\^2 = 36|x\^2 - 36/);
     expect(zerosOf((x) => x * x - N.k * x)).toEqual([0, 3]);
     // each drawing answers nothing: the tile is not drawn with the rectangle's area, nor the square with its triple

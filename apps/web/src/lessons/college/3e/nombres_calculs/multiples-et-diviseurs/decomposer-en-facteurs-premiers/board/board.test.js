@@ -217,7 +217,7 @@ describe('Décomposer un nombre en facteurs premiers — the script of the lesso
   it('uses numbers of its own: none of the exercise bank, none of a story', () => {
     const bank = readBank('decomposer-en-facteurs-premiers');
     const flat = bank.sheets.map((x) => x.text.replace(/\\,| | /g, '')).join('\n');
-    const stories = storiesOf();
+    const stories = storiesOf({ unitOf: 'decomposer-en-facteurs-premiers' });
     const own = [
       BOARD.situation.a,
       BOARD.row.n,

@@ -332,7 +332,7 @@ describe('Multiples communs — the script of the lesson on the board', () => {
   it('uses numbers of its own: none of the exercise banks, none of a story', () => {
     const bank = readBank('multiples-et-diviseurs-communs');
     const earlier = ['decomposer-en-facteurs-premiers', 'trouver-le-pgcd'].map((id) => readBank(id));
-    const stories = storiesOf();
+    const stories = storiesOf({ unitOf: 'multiples-et-diviseurs-communs' });
     const own = [
       325,
       BOARD.factors.lacking,

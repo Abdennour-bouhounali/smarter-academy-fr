@@ -228,7 +228,7 @@ describe('Résoudre des problèmes avec des fractions — the script of the less
 
   it('uses numbers of its own: none of the exercise bank, none of the island', () => {
     const bank = readBank('calculer-avec-des-fractions');
-    const stories = storiesOf();
+    const stories = storiesOf({ unitOf: 'calculer-avec-des-fractions' });
     const island = readFileSync(new URL('../world/yard.js', import.meta.url), 'utf8');
     // a headline number (100 or more) stands in no bank sheet and no story
     for (const n of [BOARD.caisse.total, 105, 147, 175, MEMO_BOARD.cuve.volume])

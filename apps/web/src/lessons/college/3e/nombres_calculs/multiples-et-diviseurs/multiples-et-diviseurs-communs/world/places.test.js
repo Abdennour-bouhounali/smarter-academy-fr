@@ -116,7 +116,7 @@ describe('the numbers are clear of the unit’s banks', () => {
     'trouver-le-pgcd',
     'fraction-irreductible',
   ].map((id) => readBank(id));
-  const stories = storiesOf();
+  const stories = storiesOf({ unitOf: 'multiples-et-diviseurs-communs' });
   const sets = [
     ...scenes.flatMap((p) => p.scene.goals.flatMap((g) => g.pool)),
     W.pilier,

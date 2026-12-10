@@ -347,7 +347,7 @@ export function gpsScene(ctx) {
         });
         if (best)
           setPhone(
-            `Points sur la règle : <b>${best.hits} / ${best.r.dots.length}</b><br/>trajet ${best.r.speed.label}`,
+            `Points sur la règle : <b>${best.hits} / ${best.r.dots.length}</b><br/>trajet ${best.r.speed.label}`,
           );
       });
       on(c, 'pointerup', () => {

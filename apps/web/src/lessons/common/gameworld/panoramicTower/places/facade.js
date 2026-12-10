@@ -423,7 +423,7 @@ export default {
         paint();
         goals(
           [{ text: T.signsGoal(S.signsNeed), done: got >= S.signsNeed }],
-          `Les trajets lus : ${got} / ${S.signsNeed}`,
+          `Les trajets lus : ${got} / ${S.signsNeed}`,
         );
         sh.setDock(
           question(ctx, T.signsQ, T.signsHow),
@@ -437,7 +437,7 @@ export default {
                 ctx.sfx.good();
                 if (k === 0) ctx.learn.ok('signes', 'read');
                 if (got >= S.signsNeed) {
-                  goals([{ text: T.signsGoal(S.signsNeed), done: true }], `Les trajets lus : ${got} / ${S.signsNeed}`);
+                  goals([{ text: T.signsGoal(S.signsNeed), done: true }], `Les trajets lus : ${got} / ${S.signsNeed}`);
                   ctx.say(T.signsDone, 'good');
                   ctx.afterVoice(next, 900);
                   return;

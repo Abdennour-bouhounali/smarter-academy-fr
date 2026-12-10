@@ -14,7 +14,6 @@ export const WORLDS = {
   'number-gallery': () => import('./numberGallery/NumberGallery'),
   'tunable-world': () => import('./tunable/Tunable'),
   'ligne-express': () => import('./ligneExpress/LigneExpress'),
-  'nile-pyramids': () => import('./nilePyramids/NilePyramids'),
   'science-stand': () => import('./scienceStand/ScienceStand'),
   'party-road': () => import('./partyRoad/PartyRoad'),
   'panoramic-tower': () => import('./panoramicTower/PanoramicTower'),
@@ -26,4 +25,5 @@ export const WORLDS = {
   'bd-festival': () => import('./bdFestival/BdFestival'),
   'cake-frame': () => import('./cakeFrame/CakeFrame'),
   'judo-tournament': () => import('./judoTournament/JudoTournament'),
+  'nile-pyramids': () => import('./nilePyramids/NilePyramids'),
 };

@@ -240,7 +240,7 @@ describe('Trouver un antécédent par le calcul — the script of the lesson on 
         texts.some((t) => t.includes(e)),
         e,
       ).toBe(false);
-    expect(collisions(bank, [8, 61], { stories: storiesOf() }).named).toBeFalsy();
+    expect(collisions(bank, [8, 61], { stories: storiesOf({ unitOf: 'antecedent-par-le-calcul' }) }).named).toBeFalsy();
   });
 });
 

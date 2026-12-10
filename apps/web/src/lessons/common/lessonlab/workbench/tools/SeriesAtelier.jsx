@@ -1,5 +1,5 @@
 /**
- * « L’ATELIER DES SÉRIES » — the workbench's tool of the 3e lesson `etendue-d-une-serie` (`tools.js`, id
+ * « L’ATELIER DES SÉRIES » — the workbench's tool of the 3e lesson on the range of a series (`tools.js`, id
  * `series-atelier`). ONE series of a real situation (or his own, « À moi ») seen in three linked views at once:
  *   the raw values      he TYPES a value (click, write, Entrée), adds one, takes one away — or a table of counts;
  *   the chart           one bar per value, each DRAGGED up or down (↑ ↓ too); a table is a bar chart of counts;

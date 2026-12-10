@@ -172,20 +172,32 @@ const writtenOf = (s) =>
     .join('\n');
 const sheetsWith = (bank, n) => bank.sheets.filter((s) => alone(n).test(writtenOf(s))).map((s) => s.file);
 
-/** Every `world/story.js` of the lessons, but `exceptId`'s: { file, text }. */
-export function storiesOf({ exceptId = null } = {}) {
+/**
+ * The `world/story.js` files a lesson's numbers are compared with: { file, text }. With `exceptId` (the lesson itself
+ * left out) or `unitOf` (the lesson itself kept), the stories of that lesson's UNIT only — founder, 2026-12-10: « same
+ * chapter only ». The defect this guards is lessons of ONE unit running into each other's numbers (lesson-v2 defect
+ * D12); compared with every story of the platform, the eleven kit2d stories of 2026-12-08…10 collided with the older
+ * lessons on several hundred lines and no free pair of small numbers was left. With no id: every story.
+ */
+export function storiesOf({ exceptId = null, unitOf = null } = {}) {
   const out = [];
+  const folders = new Map();
   const walk = (dir) => {
     for (const name of readdirSync(dir)) {
       const path = join(dir, name);
       if (statSync(path).isDirectory()) {
+        folders.set(name, path);
         if (name !== 'node_modules') walk(path);
       } else if (name === 'story.js' && dir.endsWith('/world')) out.push(path);
     }
   };
   // no lesson folder exists before the first French lesson: no story to compare with
   if (existsSync(join(LESSONS, 'college'))) walk(join(LESSONS, 'college'));
+  const id = exceptId ?? unitOf;
+  // the lesson's folder <unit>/<lesson> (a lesson may have no story of its own)
+  const unit = id && folders.has(id) ? `${dirname(folders.get(id))}/` : null;
   return out
+    .filter((file) => !unit || file.startsWith(unit))
     .filter((file) => !exceptId || !file.includes(`/${exceptId}/world/`))
     .sort()
     .map((file) => ({ file: relative(LESSONS, file), text: readFileSync(file, 'utf8') }));

@@ -523,7 +523,7 @@ export function rideScene(K, toId, then) {
       // THE STAGE STARTS: its landmark on the pavement, the sign comes in, and he brakes in front of it
       if (dist > LEN - 1000 && !sign) {
         sign = el(
-          `<div class="${P}-arrive" data-${P}-arrive><span>${target.icon}</span>${target.name}<small>⚡ ${got} / ${worth}${bumps === 0 ? ' · sans accroc !' : ''}</small></div>`,
+          `<div class="${P}-arrive" data-${P}-arrive><span>${target.icon}</span>${target.name}<small>⚡ ${got} / ${worth}${bumps === 0 ? ' · sans accroc !' : ''}</small></div>`,
         );
         stage.appendChild(sign);
         K.land.set(toId, HX + LEN + 240 - dist);
