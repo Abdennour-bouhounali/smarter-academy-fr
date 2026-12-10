@@ -678,8 +678,6 @@ export async function formatted(file, text) {
 export async function scaffold(root, code, { world, dryRun = false } = {}) {
   const info = findLesson(root, code);
   if (!info) throw new Error(`« ${code} » is in no catalogue of packages/core/curriculum/fr/`);
-  if (info.kind && info.kind !== 'lesson')
-    throw new Error(`« ${code} » is a ${info.kind}, not a lesson: a unit's last lesson is built on the mission isle`);
   const worlds = knownWorlds(root);
   if (!world) throw new Error(`--world <id> is required (one of: ${worlds.join(', ')})`);
   if (!worlds.includes(world))

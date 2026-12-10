@@ -21,6 +21,7 @@ const LESSONS = [
   { n: 5, id: 'l5', title: 'Vers le brevet', sub: 'toute l’unité, vite : quatre écrans, deux exercices, un quiz, le coffre' },
 ];
 const page = (title, body) => `<!doctype html>
+<!-- « Vers le brevet » / « Bilan » (a chapter's last lesson), shown in this page, was deleted 2026-12-10 by the founder: history. -->
 <html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">

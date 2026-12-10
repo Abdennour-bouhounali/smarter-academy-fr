@@ -10,8 +10,8 @@ const BOOK = /manuel|livre|\bp\.\s*\d|\bpages?\s*\d/i;
 
 describe.each(Object.entries(UNIT_MISSIONS))('unit mission content « %s »', (unitId, m) => {
   const unit = getUnitById(unitId);
-  const ids = [...unit.lessons, ...(unit.synthesis ? [unit.synthesis] : [])].map((l) => l.id);
-  it('exists in the catalogue, and every lesson (and the synthesis) has a station icon and a short label', () => {
+  const ids = unit.lessons.map((l) => l.id);
+  it('exists in the catalogue, and every lesson has a station icon and a short label', () => {
     expect(unit).toBeTruthy();
     ids.forEach((id) => { expect(m.icons[id], id).toBeTruthy(); expect(m.short[id], id).toBeTruthy(); });
     Object.keys({ ...m.icons, ...m.short }).forEach((id) => expect(ids).toContain(id));
@@ -27,7 +27,7 @@ describe.each(Object.entries(UNIT_MISSIONS))('unit mission content « %s »', (u
     const text = JSON.stringify({ c: m.challenge, h: m.history, k: m.keys, s: m.short });
     expect(BOOK.test(text)).toBe(false);
   });
-  it('the stations follow the catalogue order (lessons, then the synthesis) — the path and the e2e read this order', () => {
+  it('the stations follow the catalogue order — the path and the e2e read this order', () => {
     expect(Object.keys(m.icons)).toEqual(ids);
   });
   it('five keys, in the order of the lessons (a unit of three or four lessons hands two keys in one lesson)', () => {

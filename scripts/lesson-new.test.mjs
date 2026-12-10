@@ -33,7 +33,6 @@ function fixture() {
     lessons: [
       lesson('deja-la', 0, 'available'),
       lesson('lecon-neuve', 1, 'coming_soon'),
-      { ...lesson('synthese', 2, 'coming_soon'), kind: 'synthesis' },
     ],
   });
   json('units_9z_2026_2027.json', {
@@ -117,12 +116,11 @@ describe('lesson:new — the skeleton of a lesson', () => {
     await expect(scaffold(root, 'deja-la', { world: 'divisor-isles' })).rejects.toThrow(/exists already/);
   });
 
-  it('refuses an unknown world, a missing world, an unknown code and a synthesis', async () => {
+  it('refuses an unknown world, a missing world and an unknown code', async () => {
     const root = fixture();
     await expect(scaffold(root, 'lecon-neuve', { world: 'nulle-part' })).rejects.toThrow(/unknown world/);
     await expect(scaffold(root, 'lecon-neuve', {})).rejects.toThrow(/--world/);
     await expect(scaffold(root, 'nulle-part', { world: 'divisor-isles' })).rejects.toThrow(/no catalogue/);
-    await expect(scaffold(root, 'synthese', { world: 'divisor-isles' })).rejects.toThrow(/synthesis/);
   });
 
   it('every file it writes is valid JavaScript (JSX), formatted by the tree’s Prettier', async () => {

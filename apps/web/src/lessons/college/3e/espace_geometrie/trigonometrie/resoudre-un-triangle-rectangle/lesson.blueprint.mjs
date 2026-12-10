@@ -274,7 +274,7 @@ export default {
     ],
     brevet:
       'on cite le triangle rectangle avant chaque calcul, on nomme le théorème de Pythagore ou le quotient utilisé, on écrit l’égalité avec les lettres puis avec les nombres, et l’on donne chaque résultat arrondi comme demandé, avec son unité.',
-    next: 'La leçon suivante : « Vers le brevet », la révision rapide du chapitre.',
+    next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
     // « Le monde réglable »: the chapter's story, « Le parc dans les arbres » — the park raises its great mast

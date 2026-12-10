@@ -1372,7 +1372,7 @@
   line-height: 1;
 }
 
-/* —— one round in a box (SlabRound.jsx): Zéro's line, the board, the written line —— */
+/* —— one round in a box (engine/core.js › mountRound): Zéro's line, the board, the written line —— */
 .sy-root.sy-root--round {
   position: relative;
   inset: auto;
@@ -1405,7 +1405,7 @@
 .sy-root.sy-root--round #line {
   font-size: 1.2rem;
 }
-/* A BOARD MOUNTED ALONE (the lab, « Vers le brevet », the revision lesson): the formula that translates the situation is
+/* A BOARD MOUNTED ALONE (the lab, the revision lesson): the formula that translates the situation is
    read FIRST — at the top, centred, never at the bottom left (owner, 2026-12-02) */
 .sy-root.sy-root--round .round {
   grid-template-rows: 52px auto minmax(0, 1fr);

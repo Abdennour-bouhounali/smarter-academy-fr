@@ -4,7 +4,9 @@
 > definition of done. Imported from the Algerian platform (DZ dev `7f4cef1c`) on 2026-11-22; the kit and the worlds
 > speak French since 2026-11-23. A lesson lives in `apps/web/src/lessons/college/<grade>/<theme>/<unit>/<lesson>/`.
 > Built today (3e, from the packs): 30 lessons on a FLAT world — 29 on `tunable-world`, `fonction-lineaire` on
-> `ligne-express` —, 5 on a 3D world (`divisor-isles` ×3, `nile-pyramids` ×2) and nine units' « Vers le brevet ».
+> `ligne-express` —, 5 on a 3D world (`divisor-isles` ×3, `nile-pyramids` ×2). The units' « Vers le brevet » (kind
+> `synthesis`, nine built) were DELETED by the founder on 2026-12-10 (« delete Vers le brevet totaly »): no French
+> lesson has another kind than `lesson`; a unit is revised in « La rue du chapitre » (REVISION_PAGE.md §5).
 > Examples below that name an Algerian lesson are not in this repository (`git show 049380e`). **A 2D lesson game is
 > held to the standard of `GAME_WORLD.md` §0** (2026-12-08): its principles, its shared machinery, what belongs to
 > the prototype « Ligne Express » alone, and its checklist (§3 below).
@@ -234,7 +236,7 @@ no exposure stream to audit) and `apps/web/scripts/lesson-v2-status.mjs` (« the
 retirement ledger) read the pack the same way since 2026-11-23 (`isV2Lesson`); no script looks at `routes.jsx` any
 more.
 
-## 2bis. Where a student lands, and a unit's last lesson (owner, 2026-11-26)
+## 2bis. Where a student lands (owner, 2026-11-26)
 
 - **The lesson's address is the STUDENT'S HOME of the lesson** (`features/lessonHome/LessonHome.jsx`, drawn by `LessonIndex`):
   on the one screen size it is the hub screen « Le quartier » (`features/hub/HubLesson.jsx`, STUDENT_HUB.md §1quater) —
@@ -258,16 +260,9 @@ more.
   (`ladder.js › nodeOpen`), with or without the keys of
   the story. Inside a rule the levels still open one after the other; the summary node still waits for the first level of
   every rule; « Ensuite » still advises the story, then the game, then the papers.
-- **A unit's LAST lesson** (kind `synthesis`, « Vers le brevet ») is NOT a world: its `index.jsx` renders
-  `features/versLeBrevet/VersLeBrevet` with the unit's own content (`brevet.js` in its folder) — a rapid revision of the
-  unit, in two presentations. It is a revision, **never evidence**: `validate-lessons` asks it for one `practice_lab`
-  module and does NOT ask that its learning point be assessed. The feature names NO unit (2026-12-01): what a unit draws
-  comes with its `brevet.js` — each lesson's manipulation (`lessons[].Manip`, props `{ tell, win, theme, sound }`; with
-  `oneAtATime: true`, « En une page » mounts it only behind its « Jouer », one at a time), each solved exercise's picture
-  (`solved[].picture.draw`, props: its data and `shown`), where the map puts tiles and lines (`map`); a solved line may
-  offer `options` (the student chooses the next line). Built for « Multiples et diviseurs » (its manipulations and pictures
-  in its folder, `manips.jsx`) and « Développer et factoriser » (the slab yard's gestures through `SlabRound`, a control
-  table as picture, its numbers checked by code in `brevet.test.js` / `algebra.js`).
+- **No unit has a LAST lesson of its own any more**: the kind `synthesis` (« Vers le brevet » in 3e, « Bilan » in 6e–4e)
+  and its feature `features/versLeBrevet` were DELETED by the founder on 2026-12-10, with the nine built ones; a unit is
+  revised in « La rue du chapitre » (REVISION_PAGE.md §5) and each lesson's « Révision » deck and « Espace brevet ».
 
 ## 3. Is a lesson done? — the status script and the definition of done
 
@@ -276,11 +271,12 @@ npm run status:lesson-v2                      # every lesson that has a pack
 npm run status:lesson-v2 -- --lesson <id>     # one lesson, part by part; exit 1 unless it prints ✅
 ```
 
-**A unit's LAST lesson** (the integration lesson) is a v2 lesson of another kind: its pack names the world
+**A unit's LAST lesson** (the integration lesson — Algerian heritage: NO French lesson has one since the founder deleted
+the end-of-unit lessons on 2026-12-10; the machinery below stays unused) is a v2 lesson of another kind: its pack names the world
 `mission-isle`. Its `world/` holds `index.js` (`keys: []`, `missions`, `bank`, `recap`, `sittings`, `journey`, `text`),
 `sitting.js` (the bank, as it is) and `text.js`; its situations are data files of `missions/`, each with its test. No
 forge, no trainer, no knowledge map, no instrument: the status script prints those parts ➖. Its Algerian model was
-built on the BEM's integration situation; what the French one rests on (the brevet) is not decided (plan §5, 2G).
+built on the BEM's integration situation; there is no French one.
 
 **Absolute rule of the owner (2026-11-29, given on the Algerian « أدمج تعلّماتي », and it holds for any integration situation built here):** every exercise is BUILT — the things its statement names (the sun, the shadow, the tower, the child with a stick…) are objects of the scene that the student manipulates to solve it; a statement on paper with a figure beside it is not a mission. **The statement stays complete, exactly as an exam gives it (owner, 2026-11-29: « the student sees the exercise exactly like the exam, with all the numbers, and support that with the world of the exercise »)**: every number of the exercise is written in its statement, readable at any moment; the world builds those same things WITH those same numbers and supports the solving — he acts to see and understand, never to fetch a datum the statement withholds.
 
@@ -359,11 +355,10 @@ A lesson's rules are written ONCE, in two plain files of its folder, and a progr
   choice, if the student detects this he will always choose it »). The lesson's data keeps its own order (the right
   option's index is what tests and walks name); the RENDERER shuffles: the warm-up's pallets and the report's questions
   (`slabYard/engine`), the bet's tiles (`core.js`, since that day), « Teste ta mémoire » (`kit/KnowledgePage.jsx`), the
-  revision page's quiz (`features/revision/RevisionQuiz.jsx`), the solved lines and the quiz of « Vers le brevet »
-  (`features/versLeBrevet/After.jsx`). A new component that shows choices shuffles them too.
-- **A board mounted alone (the lab, « Vers le brevet », the revision lesson, a round over the island) reads its formula
+  revision page's quiz (`features/revision/RevisionQuiz.jsx`). A new component that shows choices shuffles them too.
+- **A board mounted alone (the lab, the revision lesson, a round over the island) reads its formula
   FIRST**: the line that translates the situation is at the top, centred — never at the bottom left (owner, 2026-12-02;
-  `slabYard.css › .sy-root--round`, `features/versLeBrevet/slabManip.css`).
+  `slabYard.css › .sy-root--round`).
 - **Then PUBLISH, always** (owner, 2026-12-02: « the lessons are still Bientôt, always publish the lessons always »).
   « Bientôt » is the DATABASE's word (`coming_soon` / `draft`), not the catalogue's: after a backup of the local base,
   `node packages/core/curriculum/exportCurriculum.mjs`, `node packages/core/curriculum/exportContentRegistry.mjs`, then

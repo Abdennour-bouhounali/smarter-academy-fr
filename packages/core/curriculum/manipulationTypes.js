@@ -1096,17 +1096,13 @@ export function isManipulationType(type) {
 /** Les natures de ressource qu'une leçon peut déclarer dans `resources[]`. */
 export const RESOURCE_KINDS = Object.freeze(['manipulation', 'method', 'situation', 'example']);
 
-/** Les natures de leçon. `synthesis` = « أدمج تعلّماتي », la synthèse d'unité. */
-export const LESSON_KINDS = Object.freeze(['lesson', 'synthesis']);
-
 /**
- * Les étapes exigées selon la nature. Une synthèse n'a ni découverte ni
- * formalisation : elle mobilise ce que les leçons ont enseigné.
+ * Les natures de leçon. La synthèse d'unité (`synthesis`, « Vers le brevet » / « Bilan » en France) a été supprimée
+ * par le fondateur le 2026-12-10 : une unité se révise dans « La rue du chapitre ».
  */
+export const LESSON_KINDS = Object.freeze(['lesson']);
+
+/** Les étapes exigées selon la nature. */
 export const REQUIRED_STAGES_BY_KIND = Object.freeze({
   lesson: ['trigger', 'discovery', 'formalization', 'practice_lab', 'evaluation'],
-  // « أدمج تعلّماتي » de l'unité 1 s'ouvre sur ses entraînements (2026-10-13) : pas de `trigger`.
-  // France, owner 2026-11-26: a unit's last lesson « Vers le brevet » is a RAPID REVISION of the unit, never evidence —
-  // it has no evaluation stage (its quiz is a self-check, nothing is sent).
-  synthesis: ['practice_lab'],
 });

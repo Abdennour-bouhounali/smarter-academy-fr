@@ -284,7 +284,7 @@ export const REVISION = {
         {
           kind: 'task',
           title: 'Exercice 7',
-          level: 'Vers le brevet',
+          level: 'Comme au brevet',
           body: [
             { p: 'On donne $D = (x + 1)(x - 7) - x(x - 2)$.' },
             { p: '1) Développe $(x + 1)(x - 7)$. 2) Déduis-en que $D = -4x - 7$. 3) Calcule $D$ pour $x = -2$.' },

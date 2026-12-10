@@ -60,7 +60,6 @@ const T = {
   none: 'Aucune leçon ne correspond',
   noneLine: 'Essaie un autre mot ou choisis « Toutes ».',
   noChapter: 'Aucun chapitre pour l’instant.',
-  brevet: 'révision rapide du chapitre',
   legendNote: 'Chaque savoir-faire est évalué d’après tes vraies réponses aux tests de fin de leçon, pas d’après une moyenne.',
   last: 'Dernière activité :',
   noPoint: 'Aucun savoir-faire de cette leçon n’est encore évalué. Termine le test de fin de leçon pour voir tes résultats ici.',
@@ -298,10 +297,9 @@ export default function HubProgress({ gradeLabel, activity, tree, backTo }) {
             {rows.map((node) => (
               <div className="hb-pl" key={node.id} data-hub-lesson={node.id}>
                 <div className="hb-h">
-                  <Art html={(node.isSynthesis ? pip.brevet() : pip[PIP[node.activityState]]()).replace('<svg', '<svg width="20" height="20"')} style={{ display: 'contents' }} />
+                  <Art html={pip[PIP[node.activityState]]().replace('<svg', '<svg width="20" height="20"')} style={{ display: 'contents' }} />
                   <button type="button" className="hb-n" onClick={() => setOpenId(node.id)} aria-haspopup="dialog" title={T.points(node.points.length)}>
                     <MathLabel>{node.lesson.title}</MathLabel>
-                    {node.isSynthesis && <span className="hb-mut"> {T.brevet}</span>}
                   </button>
                   {node.points.length <= 6 ? (
                     <span className="hb-dots" aria-hidden="true">

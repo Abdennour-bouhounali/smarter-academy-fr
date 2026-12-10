@@ -293,7 +293,7 @@ export const REVISION = {
         {
           kind: 'task',
           title: 'Exercice 7',
-          level: 'Vers le brevet',
+          level: 'Comme au brevet',
           body: [
             {
               p: 'Programme A : choisir un nombre ; ajouter 3 ; multiplier par le nombre de départ ; ajouter 2. Programme B : choisir un nombre ; ajouter 1 ; multiplier par le nombre de départ augmenté de 2.',
@@ -402,5 +402,5 @@ export const REVISION = {
       why: 'Avec 4 : 22 d’un côté, 20 de l’autre. Avec 2 et 3, les deux côtés sont égaux.',
     },
   ],
-  next: 'La leçon suivante : « Vers le brevet », la révision de toute l’unité « Développer et factoriser ».',
+  next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
 };

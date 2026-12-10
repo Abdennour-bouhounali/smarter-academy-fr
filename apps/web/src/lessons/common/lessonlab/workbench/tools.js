@@ -25,7 +25,6 @@ const UNIT_1 = [
   'trouver-le-pgcd',
   'fraction-irreductible',
   'multiples-et-diviseurs-communs',
-  'vers-le-brevet-multiples-et-diviseurs',
 ];
 const THALES = ['thales-configuration-papillon', 'triangles-semblables'];
 const UNIT_2 = [
@@ -33,36 +32,18 @@ const UNIT_2 = [
   'double-distributivite',
   'difference-de-deux-carres',
   'prouver-avec-le-calcul-litteral',
-  'vers-le-brevet-developper-et-factoriser',
 ];
 const UNIT_4 = [
   'calculer-avec-des-fractions',
   'mettre-un-probleme-en-equation',
   'equation-produit-nul',
   'equation-x-carre-egal-a',
-  'vers-le-brevet-resoudre-des-equations',
 ];
-const UNIT_3 = [
-  'puissances-d-exposant-negatif',
-  'notation-scientifique-en-probleme',
-  'racine-carree-en-probleme',
-  'vers-le-brevet-puissances-et-racines',
-];
-const UNIT_5 = [
-  'notion-de-fonction',
-  'lire-une-fonction',
-  'antecedent-par-le-calcul',
-  'vers-le-brevet-la-notion-de-fonction',
-];
+const UNIT_3 = ['puissances-d-exposant-negatif', 'notation-scientifique-en-probleme', 'racine-carree-en-probleme'];
+const UNIT_5 = ['notion-de-fonction', 'lire-une-fonction', 'antecedent-par-le-calcul'];
 // « Fonctions linéaires et affines » has no atelier of its own yet: the three function ateliers serve it, so its lab
 // (opened from the lesson's header too — owner, 2026-12-08) is the workbench, not the instruments of unit 1
-const UNIT_8 = [
-  'modeliser-avec-une-fonction',
-  'fonction-lineaire',
-  'fonction-affine',
-  'pourcentage-d-evolution',
-  'vers-le-brevet-fonctions-lineaires-et-affines',
-];
+const UNIT_8 = ['modeliser-avec-une-fonction', 'fonction-lineaire', 'fonction-affine', 'pourcentage-d-evolution'];
 const FUNCTIONS = [...UNIT_5, ...UNIT_8];
 const NATIVE = [
   // the unit « Puissances et racine carrée »: the Grand Zoom's objects, free (tools/ZoomLab.jsx)
@@ -243,7 +224,7 @@ const NATIVE = [
   {
     id: 'trig-atelier',
     lesson: 'cosinus-sinus-tangente',
-    also: ['calculer-un-angle', 'resoudre-un-triangle-rectangle', 'vers-le-brevet-trigonometrie'],
+    also: ['calculer-un-angle', 'resoudre-un-triangle-rectangle'],
     serves: [],
     icon: '📐',
     name: 'L’atelier du triangle rectangle',
@@ -286,7 +267,7 @@ const NATIVE = [
   {
     id: 'series-atelier',
     lesson: 'etendue-d-une-serie',
-    serves: ['vers-le-brevet-statistiques-et-probabilites'],
+    serves: [],
     icon: '📊',
     name: 'L’atelier des séries',
     hint: 'Tape ou tire tes valeurs, regarde-les se ranger : étendue, moyenne et médiane bougent avec elles. Compare deux séries, trouve une série mystère.',

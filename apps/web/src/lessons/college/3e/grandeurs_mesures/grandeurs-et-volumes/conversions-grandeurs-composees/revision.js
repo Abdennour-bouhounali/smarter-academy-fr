@@ -327,5 +327,5 @@ export const REVISION = {
       why: 'Le m² est la plus grande unité : il en faut moins.',
     },
   ],
-  next: 'La leçon suivante : « Vers le brevet — Vitesses, débits et volumes ».',
+  next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
 };

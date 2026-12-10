@@ -90,7 +90,7 @@ bank:
 
 ## Lessons 2–5
 
-Lessons 2, 3 and 4 are designed and built (sections below); lesson 5 (the unit's synthesis) is not designed yet. Port sources are in `docs/curriculum/net-3e/fr_dz_table.json` and the plan's log of 2026-11-23.
+Lessons 2, 3 and 4 are designed and built (sections below); lesson 5 (the unit's synthesis, built later as « Vers le brevet ») was deleted 2026-12-10 by the founder. Port sources are in `docs/curriculum/net-3e/fr_dz_table.json` and the plan's log of 2026-11-23.
 
 ## Lesson 2 — `trouver-le-pgcd` — « Trouver le PGCD de deux nombres »
 

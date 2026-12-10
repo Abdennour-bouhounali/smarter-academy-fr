@@ -337,7 +337,7 @@ export const REVISION = {
         {
           kind: 'task',
           title: 'Exercice 8',
-          level: 'Vers le brevet',
+          level: 'Comme au brevet',
           body: [
             { p: '1) Décompose 756 en produit de facteurs premiers.' },
             {

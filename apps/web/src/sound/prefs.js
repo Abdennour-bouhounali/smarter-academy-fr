@@ -8,8 +8,9 @@
  *   voiceAt { place: bool }  outside lessons Zéro speaks only where the student turned it on, place by place; ONE place
  *           speaks by default, « Aujourd'hui » (owner, 2026-12-10: « for Aujourd'hui only but in other places he can
  *           turn them on but only that chosen place not globally »). In a lesson the master switch alone decides.
- *   musicAt { place: bool }  a place whose music is OFF until he turns it on there: the brevet pages (owner, 2026-12-10:
- *           « the music does not play by default but the student can turn it on/off »)
+ *   musicAt { place: bool }  his music choice for one place (a claim's `place`); a place absent here plays when the music
+ *           switch is on. No place waits for his word today: the one that did, « Vers le brevet », was deleted by the
+ *           founder on 2026-12-10.
  *
  * Kept for his ACCOUNT on THIS device (the scoped storage: `u_<id>_sa_sound`), never sent to the server.
  */
@@ -17,8 +18,8 @@ export const PREF_KEY = 'sa_sound';
 
 /** Outside lessons, where Zéro may speak — and whether he does before the student says anything. */
 const VOICE_PLACES = { today: true, lessonHome: false, chapter: false, deck: false, brevet: false, games: false };
-/** Places whose music waits for the student's word. */
-const MUSIC_PLACES = { brevet: false };
+/** Places whose music waits for the student's word (none since « Vers le brevet » was deleted, 2026-12-10). */
+const MUSIC_PLACES = {};
 
 export const DEFAULTS = Object.freeze({ fx: true, music: true, voice: true, voiceAt: {}, musicAt: {} });
 
@@ -31,7 +32,7 @@ const LEGACY = [
   { key: 'smarter_world_sound', off: '0', mutes: ['fx', 'music'] }, // the worlds (kit, kit2d, Ligne Express, slab yard)
   { key: 'madar.muted', off: '1', mutes: ['fx', 'music'] }, // « Espace jeux »
   { key: 'sa:revision:sound', off: '0', mutes: ['fx'] }, // the revision deck
-  { key: 'vb-sound', off: 'off', mutes: ['fx'] }, // « Vers le brevet »
+  { key: 'vb-sound', off: 'off', mutes: ['fx'] }, // « Vers le brevet » (deleted 2026-12-10): his choice still migrates
   { key: 'smarter_effects_enabled', off: '0', mutes: ['fx'] }, // exercises, medals, old lessons, class session, riddles
 ];
 
@@ -53,7 +54,7 @@ export function normalise(raw) {
 
 /**
  * The choices a student had before this system, read from the old keys — in his account's storage (`scoped`: the worlds
- * kept theirs there) or in the device's (`raw`: the deck, the games, « Vers le brevet », the exercises).
+ * kept theirs there) or in the device's (`raw`: the deck, the games, the deleted « Vers le brevet », the exercises).
  */
 export function fromLegacy(raw, scoped = null) {
   const p = normalise({});

@@ -240,7 +240,7 @@ export default {
     ],
     brevet:
       'un problème de tarifs se rédige en trois temps — les deux formules avec le même $x$, l’équation ou la lecture du graphique, puis une conclusion qui dit pour quelles valeurs chaque tarif est le plus avantageux.',
-    next: 'La dernière étape du chapitre : « Vers le brevet », la révision rapide des fonctions linéaires et affines.',
+    next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
     // « En route pour la fête » on kit2d since 2026-12-08 (its story: world/story.js — the blue taxi, the dance floor,

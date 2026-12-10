@@ -62,7 +62,7 @@ describe('what a v2 lesson is — its lesson.pack.js, never a marker in routes.j
   });
 
   it('an integration lesson is recognised by its world « mission-isle »', () => {
-    const dir = lesson('vers-le-brevet', {
+    const dir = lesson('lecon-integration', {
       'lesson.config.js': '',
       'lesson.pack.js':
         "export const LESSON_PACK = { id: 'x', world: { id: 'mission-isle', content: () => import('./world') } };",

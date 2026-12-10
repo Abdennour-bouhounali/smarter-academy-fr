@@ -83,5 +83,3 @@ export { story, quiz, sprint, forge, written, brevet, fiche } from './engine/pan
 export { arcade, arcadeBreak } from './engine/arcade';
 // the lesson object the platform reads
 export { slabLesson } from './engine/rules';
-// one round in a box, for a page that is not the yard (a unit's last lesson)
-export { default as SlabRound } from './SlabRound';

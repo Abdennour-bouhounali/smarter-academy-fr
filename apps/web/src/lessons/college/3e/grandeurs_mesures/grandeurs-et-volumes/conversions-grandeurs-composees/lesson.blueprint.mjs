@@ -245,7 +245,7 @@ export default {
     ],
     brevet:
       'on écrit ce que la grandeur signifie (tant de kilomètres en une heure), on convertit chaque mesure en indiquant l’égalité utilisée, on calcule, puis on donne le résultat avec sa nouvelle unité.',
-    next: 'La leçon suivante : « Vers le brevet — Vitesses, débits et volumes ».',
+    next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
     // « Le monde réglable »: the chapter's story, « Le centre aquatique » — the opening day (its road:

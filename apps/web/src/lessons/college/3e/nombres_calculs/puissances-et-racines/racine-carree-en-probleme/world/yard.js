@@ -262,10 +262,6 @@ export const YARD = {
   },
   method:
     'La méthode : le carré de la longueur, sa racine carrée — la valeur exacte —, puis la valeur approchée que la question demande.',
-  next: {
-    title: 'Vers le brevet — Puissances et racine carrée',
-    path: '/courses/college/3e/nombres_calculs/vers-le-brevet-puissances-et-racines',
-  },
   goals: [
     'donner la valeur exacte puis une valeur approchée du côté d’un carré',
     'calculer une longueur avec Pythagore et la racine carrée',

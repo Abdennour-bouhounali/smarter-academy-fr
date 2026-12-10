@@ -29,10 +29,9 @@ const T = {
   enter: 'Entrer dans ce monde',
   again: 'Reprendre ce monde',
   notYet: 'Zéro prépare encore ce monde.',
-  brevet: 'révision rapide du chapitre',
   more: (n) => `${n} autre${n > 1 ? 's' : ''} leçon${n > 1 ? 's' : ''}`,
   state: { done: 'finie', now: 'en cours', todo: 'à jouer', soon: 'bientôt' },
-  legend: { done: 'finie', now: 'en cours', todo: 'à jouer', soon: 'bientôt', brevet: 'Vers le brevet, en fin de chapitre' },
+  legend: { done: 'finie', now: 'en cours', todo: 'à jouer', soon: 'bientôt' },
 };
 const LOUPE =
   '<svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
@@ -172,10 +171,6 @@ export default function HubMap({ gradeData, gradeLabel, mine, resume = null, isl
             {T.legend[kind]}
           </span>
         ))}
-        <span style={{ gridColumn: '1 / 3' }}>
-          <Art html={pip.brevet()} style={{ display: 'contents' }} />
-          {T.legend.brevet}
-        </span>
       </div>
 
       <div
@@ -204,13 +199,11 @@ export default function HubMap({ gradeData, gradeLabel, mine, resume = null, isl
                   <li key={lesson.id}>
                     <Art html={pip[card.pips[i]]()} style={{ display: 'contents' }} />
                     <span>
-                      <MathLabel>{lesson.kind === 'synthesis' ? 'Vers le brevet' : lesson.title}</MathLabel>
+                      <MathLabel>{lesson.title}</MathLabel>
                       <small>
-                        {lesson.kind === 'synthesis' && card.states[i].kind !== 'soon'
-                          ? T.brevet
-                          : card.states[i].kind === 'now'
-                            ? stepLine(card.states[i].done, card.states[i].total).toLowerCase()
-                            : T.state[card.states[i].kind]}
+                        {card.states[i].kind === 'now'
+                          ? stepLine(card.states[i].done, card.states[i].total).toLowerCase()
+                          : T.state[card.states[i].kind]}
                       </small>
                     </span>
                   </li>

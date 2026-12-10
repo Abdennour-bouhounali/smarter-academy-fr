@@ -116,13 +116,12 @@ const KEPT = {
   // the oracles of « L’atelier des séries »: its test checks the displayed means and the riddles with them (2026-12-08)
   'apps/web/src/lessons/common/lessonlab/workbench/seriesAtelier.js#sumOf': 'the series atelier’s test oracle',
   'apps/web/src/lessons/common/lessonlab/workbench/seriesAtelier.js#solved': 'the series atelier’s test oracle',
-  // the slab yard's lesson-side API (GAME_WORLD.md « The slab yard »): lessons 2–4 of « Développer et factoriser » and
-  // the unit's last lesson (`SlabRound`) import from it — each export a lesson does not use yet stays (2026-12-01)
+  // the slab yard's lesson-side API (GAME_WORLD.md « The slab yard »): lessons 2–4 of « Développer et factoriser »
+  // import from it — each export a lesson does not use yet stays (2026-12-01)
   'apps/web/src/lessons/common/gameworld/slabYard/index.js':
     'the slab yard’s lesson-side API, for the unit’s next lessons',
   'apps/web/src/lessons/common/gameworld/slabYard/engine/gestures.js':
     'the slab yard’s rounds with the hands: lesson 1 plays three, the unit’s next lessons the others',
-  'apps/web/src/lessons/common/gameworld/slabYard/SlabRound.jsx': 'one round in a box, for the unit’s last lesson',
   // what that kept API re-exports from the engine and no lesson imports yet (2026-12-03)
   'apps/web/src/lessons/common/gameworld/slabYard/engine/core.js#bench': SLAB_API,
   'apps/web/src/lessons/common/gameworld/slabYard/engine/core.js#wallet': SLAB_API,
@@ -148,11 +147,12 @@ const KEPT = {
     'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
   'packages/core/algebra.js#intersectionOfAffine':
     'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
-  // the oracle of « Vers le brevet — Développer et factoriser »: its test evaluates every expression the page writes (2026-12-01)
-  'apps/web/src/lessons/college/3e/nombres_calculs/developper-et-factoriser/vers-le-brevet-developper-et-factoriser/algebra.js#value':
-    'the test of the unit’s last lesson checks every written equality with it',
-  'apps/web/src/lessons/college/3e/nombres_calculs/developper-et-factoriser/vers-le-brevet-developper-et-factoriser/algebra.js#identical':
-    'the test of the unit’s last lesson checks every written equality with it',
+  // the vault's balance lock: its only user, « Vers le brevet — Résoudre des équations », was deleted with every
+  // end-of-unit lesson by the founder on 2026-12-10
+  'apps/web/src/lessons/common/gameworld/vault/index.js#balance':
+    'its only lesson deleted 2026-12-10, deletion of the lock awaits the owner’s word',
+  'apps/web/src/lessons/common/gameworld/vault/locks.js#balance':
+    'its only lesson deleted 2026-12-10, deletion of the lock awaits the owner’s word',
   // the forge test of `triangles-semblables` reads the rounds the forges' cases are built from (2026-11-27)
   'apps/web/src/lessons/college/3e/espace_geometrie/thales-et-triangles-semblables/triangles-semblables/world/forges.js#PAIR_CASES':
     'the forge test checks every case against the design’s rounds',

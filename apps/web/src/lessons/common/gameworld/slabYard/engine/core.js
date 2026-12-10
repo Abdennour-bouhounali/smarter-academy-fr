@@ -5,8 +5,8 @@
  * stars / keys / gems, the map, the flow, the save (through the platform's plugs), and the drawing helpers.
  * The hand gestures are in `gestures.js`, the panels (quiz, forge, written answers, exam sheet, revision) in `panels.js`.
  *
- * It is IMPERATIVE (SVG and DOM, as a 3D world's Game.js is): React only gives it a root element (`SlabYard.jsx`,
- * `SlabRound.jsx`) and takes it back. ONE engine is live at a time: `mountYard` / `mountRound` fill the module's state,
+ * It is IMPERATIVE (SVG and DOM, as a 3D world's Game.js is): React only gives it a root element (`SlabYard.jsx`)
+ * and takes it back. ONE engine is live at a time: `mountYard` / `mountRound` fill the module's state,
  * `dispose()` stops every timer, listener, animation and sound it started and empties that state — a second lesson
  * opened in the same tab starts from nothing. Nothing here touches `document.body`, `localStorage` or the router.
  */
@@ -1587,7 +1587,7 @@ export function mountYard(host, lesson, opts = {}) {
 }
 
 /**
- * Mounts ONE round into `host` (`SlabRound.jsx`): the board, Zéro's line above it, the written line below — no map,
+ * Mounts ONE round into `host` (a sheet over another flat world: the island, the gallery…): the board, Zéro's line above it, the written line below — no map,
  * no save, no evidence. `onDone({ moves, miss, msg })` when the round is solved. `onSay(text, mood)`: what Zéro says
  * goes to the page instead (a sentence with its `$…$`; mood '' · 'sad' · 'ok') and his strip is not drawn — the board
  * gets its height. Returns { dispose, solve, setTheme, setSound } (the theme and the sound are live).

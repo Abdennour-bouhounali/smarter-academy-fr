@@ -45,12 +45,12 @@ function buildLesson(lesson, { levelId, gradeId, topicTitle }) {
   return {
     id: lesson.code,
     // A lesson's title is always the platform's own (`titleSource: 'editorial'`); what the official text calls the
-    // topic it comes from stays beside it, word for word (null for a synthesis, which has no topic).
+    // topic it comes from stays beside it, word for word (null when it has no topic).
     title: lesson.title,
     officialTopicTitle: topicTitle ?? null,
     titleSource: lesson.titleSource ?? 'editorial',
-    // 'lesson' (un درس) ou 'synthesis' (« أدمج تعلّماتي » : la synthèse
-    // d'unité, jamais comptée parmi les leçons de l'unité).
+    // 'lesson' (un درس); an old chapter is built apart with 'legacy' (below). The end-of-unit kind 'synthesis'
+    // (« Vers le brevet », « Bilan ») was deleted by the founder on 2026-12-10.
     kind: lesson.kind ?? 'lesson',
     unitId: lesson.unitId ?? null,
     description: lesson.description,
@@ -142,7 +142,7 @@ export function buildUnitPath({ levelId, gradeId, chapterId, unitCode }) {
 
 /**
  * Une unité (séquence) : le niveau entre le thème et la leçon. Elle porte
- * ses leçons DANS L'ORDRE et, à part, sa synthèse. Les intitulés viennent
+ * ses leçons DANS L'ORDRE. Les intitulés viennent
  * de fr/units_<g>_2026_2027.json.
  */
 function buildUnit(unit, lessonsOfUnit, { levelId, gradeId }) {
@@ -162,8 +162,7 @@ function buildUnit(unit, lessonsOfUnit, { levelId, gradeId }) {
     order: unit.order,
     chapterId: unit.chapterId,
     path: buildUnitPath({ levelId, gradeId, chapterId: unit.chapterId, unitCode: unit.code }),
-    lessons: built.filter((l) => l.kind !== 'synthesis'),
-    synthesis: built.find((l) => l.kind === 'synthesis') ?? null,
+    lessons: built,
   };
 }
 

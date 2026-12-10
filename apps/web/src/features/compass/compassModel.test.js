@@ -25,11 +25,10 @@ describe('année et pointeur', () => {
     expect(def).toEqual({ pointer: 'l2', source: 'default' });
     expect(resolvePointer({ profile: { mode: 'lesson', lesson: 'inconnue' }, year, today: TODAY }).source).toBe('default');
   });
-  it('propose des leçons autour du pointeur, une seule suggérée, jamais une synthèse', () => {
+  it('propose des leçons autour du pointeur, une seule suggérée', () => {
     const choices = pointerChoices(year, resolvePointer({ profile: null, year, today: TODAY }).pointer);
     expect(choices.length).toBeGreaterThan(2);
     expect(choices.filter((c) => c.suggested)).toHaveLength(1);
-    expect(choices.some((c) => c.code === 'syn')).toBe(false);
     expect(choices.find((c) => c.code === 'l1').title).toBe('Leçon l1');
   });
 });
@@ -57,7 +56,7 @@ describe('rapport et semaine', () => {
     expect(r.priority.band).toBe(BANDS.START);
     expect(r.priority.homeLesson.code).toBe('l2');
   });
-  it('la semaine v0 a 3 tâches au plus, la priorité d’abord, la préparation d’une leçon (jamais d’une synthèse) en dernier', () => {
+  it('la semaine v0 a 3 tâches au plus, la priorité d’abord, la préparation de la leçon suivante en dernier', () => {
     const r = reportOf({ ...session, bands }, availability);
     const tasks = weekV0(r, year, 'l2');
     expect(tasks.length).toBeLessThanOrEqual(3);

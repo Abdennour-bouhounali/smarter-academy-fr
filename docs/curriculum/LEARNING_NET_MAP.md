@@ -4,7 +4,7 @@
 > Contrat et règles : [`docs/architecture/LEARNING_NET.md`](../architecture/LEARNING_NET.md).
 > Données : `packages/core/curriculum/fr/net/`.
 
-**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **44** leçons publiées · **246** leçons prévues (55 unités).
+**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **35** leçons publiées · **200** leçons prévues (55 unités).
 
 Légende des liens : `requires` (requiert) — prérequis, lien de révision ; `extends` (prolonge) — même notion plus loin dans la spirale, la leçon n’enseigne QUE la valeur ajoutée ; `consolidates` (consolide) — le programme répète l’item, la leçon le rappelle sans le reconstruire.
 
@@ -1618,84 +1618,68 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 2 | `fractions-decimales-et-ecriture-a-virgule` — Dixièmes, centièmes, millièmes : la virgule | prévue | `6e.m1.r01` `6e.m1.r02` `6e.m1.r06` `6e.m1.r04` |
 | 3 | `placer-et-comparer-des-decimaux` — Placer et comparer des nombres décimaux | prévue | `6e.m1.r09` `6e.m1.r10` |
 | 4 | `encadrer-et-arrondir-un-decimal` — Encadrer et arrondir un nombre décimal | prévue | `6e.m1.r13` `6e.m1.r11` |
-| 5 | `bilan-nombres-entiers-et-decimaux` — Bilan — Nombres entiers et nombres décimaux | synthèse | — |
-| 6 | `tracer-des-perpendiculaires-et-des-paralleles` — Angles droits, perpendiculaires et parallèles | prévue | `6e.m4.r01` |
-| 7 | `distance-et-milieu-d-un-segment` — Distance entre deux points et milieu d’un segment | prévue | `6e.m4.r04` `6e.m4.r05` `6e.m3.r04` |
-| 8 | `cercle-et-disque` — Le cercle et le disque, des points à la même distance | prévue | `6e.m4.r06` `6e.m4.r07` `6e.m4.r08` |
-| 9 | `bilan-droites-distances-et-cercles` — Bilan — Droites, distances et cercles | synthèse | — |
-| 10 | `additionner-et-soustraire-des-decimaux` — Additionner et soustraire des décimaux | prévue | `6e.m1.r14` |
-| 11 | `multiplier-par-10-ou-par-0-1` — Multiplier par 10, 100, 1 000 et par 0,1, 0,01, 0,001 | prévue | `6e.m1.r03` `6e.m1.r15` |
-| 12 | `multiplier-deux-decimaux` — Multiplier deux nombres décimaux | prévue | `6e.m1.r16` `6e.m1.r17` |
-| 13 | `problemes-de-multiplication-et-priorites` — Problèmes de multiplication et calculs enchaînés | prévue | `6e.m1.r18` |
-| 14 | `bilan-additionner-et-multiplier-des-decimaux` — Bilan — Additionner et multiplier des décimaux | synthèse | — |
-| 15 | `mesurer-et-construire-un-angle` — Mesurer et construire un angle au rapporteur | prévue | `6e.m3.r01` |
-| 16 | `nommer-et-classer-les-angles` — Nommer et classer les angles | prévue | `6e.m4.r12` |
-| 17 | `angles-opposes-adjacents-supplementaires` — Angles adjacents, opposés par le sommet, supplémentaires | prévue | `6e.m4.r12` |
-| 18 | `bissectrice-d-un-angle` — La bissectrice d’un angle | prévue | `6e.m4.r13` `6e.m4.r14` |
-| 19 | `bilan-les-angles-et-la-bissectrice` — Bilan — Les angles | synthèse | — |
-| 20 | `poser-une-division-euclidienne` — La division euclidienne | prévue | `6e.m1.r21` `6e.m1.r26` |
-| 21 | `problemes-de-division-euclidienne` — Problèmes de partage et de paquets | prévue | `6e.m1.r22` |
-| 22 | `poser-une-division-decimale` — Diviser un décimal par un entier | prévue | `6e.m1.r19` `6e.m1.r20` |
-| 23 | `bilan-division-euclidienne-et-division-decimale` — Bilan — Diviser des entiers et des décimaux | synthèse | — |
-| 24 | `reconnaitre-une-situation-de-proportionnalite` — Reconnaître une situation de proportionnalité | prévue | `6e.m2.r09` `6e.m2.r10` `6e.m2.r11` `6e.m2.r12` |
-| 25 | `resoudre-un-probleme-de-proportionnalite` — Résoudre un problème de proportionnalité | prévue | `6e.m2.r13` |
-| 26 | `tableau-de-proportionnalite` — Le tableau de proportionnalité | prévue | `6e.m2.r14` |
-| 27 | `utiliser-une-echelle-graphique` — Lire un plan avec une échelle graphique | prévue | `6e.m2.r15` |
-| 28 | `bilan-proportionnalite-et-echelles` — Bilan — La proportionnalité | synthèse | — |
-| 29 | `convertir-des-longueurs` — Les unités de longueur | prévue | `6e.m3.r02` `6e.m3.r03` |
-| 30 | `perimetre-du-disque` — Le périmètre d’un disque et le nombre π | prévue | `6e.m3.r05` `6e.m3.r06` `6e.m3.r07` |
-| 31 | `perimetre-de-figures-composees` — Périmètres de figures composées | prévue | `6e.m3.r08` `6e.m3.r09` |
-| 32 | `comparer-et-mesurer-des-aires` — Comparer et mesurer des aires | prévue | `6e.m3.r10` `6e.m3.r11` `6e.m3.r12` |
-| 33 | `aire-du-rectangle-et-du-carre` — L’aire du rectangle et du carré | prévue | `6e.m3.r15` |
-| 34 | `convertir-des-aires` — Convertir des aires | prévue | `6e.m3.r13` `6e.m3.r14` |
-| 35 | `bilan-perimetres-et-aires` — Bilan — Périmètres et aires | synthèse | — |
-| 36 | `fraction-et-division` — Une fraction, c’est une division | prévue | `6e.m1.r23` `6e.m1.r28` `6e.m1.r25` |
-| 37 | `completer-une-multiplication-a-trou` — Le nombre qui manque : b × … = a | prévue | `6e.m1.r29` `6e.m1.r32` `6e.m1.r12` |
-| 38 | `placer-des-fractions-sur-une-demi-droite` — Graduer et placer des fractions | prévue | `6e.m1.r30` `6e.m1.r31` |
-| 39 | `bilan-fractions-et-quotients` — Bilan — Fractions et quotients | synthèse | — |
-| 40 | `mediatrice-d-un-segment` — La médiatrice d’un segment | prévue | `6e.m4.r09` `6e.m4.r10` |
-| 41 | `problemes-de-mediatrice` — Trouver un point à égale distance | prévue | `6e.m4.r11` |
-| 42 | `construire-un-triangle-de-mesures-donnees` — Construire un triangle | prévue | `6e.m4.r15` |
-| 43 | `angles-d-un-triangle-et-angle-plat` — La somme des angles d’un triangle | prévue | `6e.m4.r17` |
-| 44 | `angles-des-triangles-particuliers` — Les angles des triangles particuliers | prévue | `6e.m4.r16` |
-| 45 | `mediatrices-concourantes-d-un-triangle` — Le cercle qui passe par les trois sommets | prévue | `6e.m4.r18` |
-| 46 | `bilan-mediatrice-et-triangles` — Bilan — Médiatrice et triangles | synthèse | — |
-| 47 | `prendre-une-fraction-d-un-nombre` — Prendre une fraction d’un nombre | prévue | `6e.m1.r27` `6e.m1.r33` |
-| 48 | `ecrire-des-fractions-egales` — Des fractions égales | prévue | `6e.m1.r34` `6e.m1.r26` |
-| 49 | `ranger-des-fractions-et-des-nombres-mixtes` — Comparer et ranger des fractions | prévue | `6e.m1.r35` `6e.m1.r08` |
-| 50 | `additionner-et-soustraire-des-fractions-simples` — Additionner et soustraire des fractions | prévue | `6e.m1.r36` `6e.m1.r24` |
-| 51 | `multiplier-une-fraction-par-un-entier` — Fraction fois entier, et problèmes de fractions | prévue | `6e.m1.r37` `6e.m1.r38` |
-| 52 | `lire-et-appliquer-un-pourcentage` — Les pourcentages | prévue | `6e.m1.r07` `6e.m1.r39` `6e.m1.r40` `6e.m1.r41` `6e.m1.r08` |
-| 53 | `bilan-fractions-et-pourcentages` — Bilan — Calculer avec des fractions et des pourcentages | synthèse | — |
-| 54 | `trouver-les-axes-de-symetrie` — Les axes de symétrie d’une figure | prévue | `6e.m4.r03` |
-| 55 | `symetrique-d-un-point` — Le symétrique d’un point | prévue | `6e.m4.r19` |
-| 56 | `construire-le-symetrique-d-une-figure` — Construire le symétrique d’une figure | prévue | `6e.m4.r20` |
-| 57 | `quadrilateres-particuliers` — Rectangle, carré, losange | prévue | `6e.m4.r02` `6e.m4.r03` |
-| 58 | `bilan-symetrie-par-rapport-a-une-droite` — Bilan — La symétrie axiale | synthèse | — |
-| 59 | `lire-et-construire-des-diagrammes` — Lire un tableau, un diagramme, une courbe | prévue | `6e.m2.r01` |
-| 60 | `recueillir-des-donnees-dans-un-tableau` — Enquêter et ranger des données dans un tableau | prévue | `6e.m2.r02` `6e.m2.r03` `6e.m2.r04` |
-| 61 | `filtrer-les-donnees-d-un-tableau` — Choisir en filtrant un tableau | prévue | `6e.m2.r05` |
-| 62 | `echelle-des-probabilites` — Du certain à l’impossible : l’échelle des probabilités | prévue | `6e.m2.r06` |
-| 63 | `calculer-une-probabilite-simple` — Calculer une probabilité | prévue | `6e.m2.r07` |
-| 64 | `comparer-frequence-et-probabilite` — Le hasard à l’épreuve : répéter une expérience | prévue | `6e.m2.r08` |
-| 65 | `bilan-donnees-tableaux-et-hasard` — Bilan — Données et probabilités | synthèse | — |
-| 66 | `calculer-un-horaire-ou-une-duree` — Calculer un horaire ou une durée | prévue | `6e.m3.r19` `6e.m3.r20` `6e.m3.r21` |
-| 67 | `convertir-des-durees` — Convertir des durées | prévue | `6e.m3.r23` `6e.m3.r22` |
-| 68 | `trajets-a-vitesse-constante` — Voyager à vitesse constante | prévue | `6e.m3.r22` `6e.m2.r13` |
-| 69 | `bilan-horaires-et-durees` — Bilan — Horaires et durées | synthèse | — |
-| 70 | `schematiser-un-probleme-en-barres` — Représenter un problème par des barres | prévue | `6e.m1.r42` |
-| 71 | `trouver-des-nombres-inconnus` — Plusieurs nombres inconnus | prévue | `6e.m1.r42` `6e.m1.r29` |
-| 72 | `motifs-qui-grandissent` — Des motifs qui grandissent | prévue | `6e.m1.r43` |
-| 73 | `bilan-schemas-en-barres-et-motifs` — Bilan — Problèmes à nombres inconnus | synthèse | — |
-| 74 | `reconnaitre-les-solides` — Reconnaître les solides | prévue | `6e.m4.r21` |
-| 75 | `volume-en-centimetres-cubes` — Le volume en centimètres cubes | prévue | `6e.m3.r16` `6e.m3.r17` `6e.m3.r18` |
-| 76 | `vues-d-un-assemblage-de-cubes` — Un assemblage de cubes vu de face, de dessus, de côté | prévue | `6e.m4.r22` |
-| 77 | `patron-et-perspective-du-pave` — Patron et perspective d’un pavé droit | prévue | `6e.m4.r22` `6e.m4.r21` |
-| 78 | `bilan-solides-cubes-et-volumes` — Bilan — Solides et volumes | synthèse | — |
-| 79 | `instructions-et-sequences` — Instructions et séquences | prévue | `6e.m5.r01` `6e.m5.r02` |
-| 80 | `repeter-une-sequence` — Répéter une séquence d’instructions | prévue | `6e.m5.r03` |
-| 81 | `programmer-un-chemin` — Programmer un chemin | prévue | `6e.m5.r04` |
-| 82 | `bilan-instructions-sequences-et-chemins` — Bilan — Premiers pas en programmation | synthèse | — |
+| 5 | `tracer-des-perpendiculaires-et-des-paralleles` — Angles droits, perpendiculaires et parallèles | prévue | `6e.m4.r01` |
+| 6 | `distance-et-milieu-d-un-segment` — Distance entre deux points et milieu d’un segment | prévue | `6e.m4.r04` `6e.m4.r05` `6e.m3.r04` |
+| 7 | `cercle-et-disque` — Le cercle et le disque, des points à la même distance | prévue | `6e.m4.r06` `6e.m4.r07` `6e.m4.r08` |
+| 8 | `additionner-et-soustraire-des-decimaux` — Additionner et soustraire des décimaux | prévue | `6e.m1.r14` |
+| 9 | `multiplier-par-10-ou-par-0-1` — Multiplier par 10, 100, 1 000 et par 0,1, 0,01, 0,001 | prévue | `6e.m1.r03` `6e.m1.r15` |
+| 10 | `multiplier-deux-decimaux` — Multiplier deux nombres décimaux | prévue | `6e.m1.r16` `6e.m1.r17` |
+| 11 | `problemes-de-multiplication-et-priorites` — Problèmes de multiplication et calculs enchaînés | prévue | `6e.m1.r18` |
+| 12 | `mesurer-et-construire-un-angle` — Mesurer et construire un angle au rapporteur | prévue | `6e.m3.r01` |
+| 13 | `nommer-et-classer-les-angles` — Nommer et classer les angles | prévue | `6e.m4.r12` |
+| 14 | `angles-opposes-adjacents-supplementaires` — Angles adjacents, opposés par le sommet, supplémentaires | prévue | `6e.m4.r12` |
+| 15 | `bissectrice-d-un-angle` — La bissectrice d’un angle | prévue | `6e.m4.r13` `6e.m4.r14` |
+| 16 | `poser-une-division-euclidienne` — La division euclidienne | prévue | `6e.m1.r21` `6e.m1.r26` |
+| 17 | `problemes-de-division-euclidienne` — Problèmes de partage et de paquets | prévue | `6e.m1.r22` |
+| 18 | `poser-une-division-decimale` — Diviser un décimal par un entier | prévue | `6e.m1.r19` `6e.m1.r20` |
+| 19 | `reconnaitre-une-situation-de-proportionnalite` — Reconnaître une situation de proportionnalité | prévue | `6e.m2.r09` `6e.m2.r10` `6e.m2.r11` `6e.m2.r12` |
+| 20 | `resoudre-un-probleme-de-proportionnalite` — Résoudre un problème de proportionnalité | prévue | `6e.m2.r13` |
+| 21 | `tableau-de-proportionnalite` — Le tableau de proportionnalité | prévue | `6e.m2.r14` |
+| 22 | `utiliser-une-echelle-graphique` — Lire un plan avec une échelle graphique | prévue | `6e.m2.r15` |
+| 23 | `convertir-des-longueurs` — Les unités de longueur | prévue | `6e.m3.r02` `6e.m3.r03` |
+| 24 | `perimetre-du-disque` — Le périmètre d’un disque et le nombre π | prévue | `6e.m3.r05` `6e.m3.r06` `6e.m3.r07` |
+| 25 | `perimetre-de-figures-composees` — Périmètres de figures composées | prévue | `6e.m3.r08` `6e.m3.r09` |
+| 26 | `comparer-et-mesurer-des-aires` — Comparer et mesurer des aires | prévue | `6e.m3.r10` `6e.m3.r11` `6e.m3.r12` |
+| 27 | `aire-du-rectangle-et-du-carre` — L’aire du rectangle et du carré | prévue | `6e.m3.r15` |
+| 28 | `convertir-des-aires` — Convertir des aires | prévue | `6e.m3.r13` `6e.m3.r14` |
+| 29 | `fraction-et-division` — Une fraction, c’est une division | prévue | `6e.m1.r23` `6e.m1.r28` `6e.m1.r25` |
+| 30 | `completer-une-multiplication-a-trou` — Le nombre qui manque : b × … = a | prévue | `6e.m1.r29` `6e.m1.r32` `6e.m1.r12` |
+| 31 | `placer-des-fractions-sur-une-demi-droite` — Graduer et placer des fractions | prévue | `6e.m1.r30` `6e.m1.r31` |
+| 32 | `mediatrice-d-un-segment` — La médiatrice d’un segment | prévue | `6e.m4.r09` `6e.m4.r10` |
+| 33 | `problemes-de-mediatrice` — Trouver un point à égale distance | prévue | `6e.m4.r11` |
+| 34 | `construire-un-triangle-de-mesures-donnees` — Construire un triangle | prévue | `6e.m4.r15` |
+| 35 | `angles-d-un-triangle-et-angle-plat` — La somme des angles d’un triangle | prévue | `6e.m4.r17` |
+| 36 | `angles-des-triangles-particuliers` — Les angles des triangles particuliers | prévue | `6e.m4.r16` |
+| 37 | `mediatrices-concourantes-d-un-triangle` — Le cercle qui passe par les trois sommets | prévue | `6e.m4.r18` |
+| 38 | `prendre-une-fraction-d-un-nombre` — Prendre une fraction d’un nombre | prévue | `6e.m1.r27` `6e.m1.r33` |
+| 39 | `ecrire-des-fractions-egales` — Des fractions égales | prévue | `6e.m1.r34` `6e.m1.r26` |
+| 40 | `ranger-des-fractions-et-des-nombres-mixtes` — Comparer et ranger des fractions | prévue | `6e.m1.r35` `6e.m1.r08` |
+| 41 | `additionner-et-soustraire-des-fractions-simples` — Additionner et soustraire des fractions | prévue | `6e.m1.r36` `6e.m1.r24` |
+| 42 | `multiplier-une-fraction-par-un-entier` — Fraction fois entier, et problèmes de fractions | prévue | `6e.m1.r37` `6e.m1.r38` |
+| 43 | `lire-et-appliquer-un-pourcentage` — Les pourcentages | prévue | `6e.m1.r07` `6e.m1.r39` `6e.m1.r40` `6e.m1.r41` `6e.m1.r08` |
+| 44 | `trouver-les-axes-de-symetrie` — Les axes de symétrie d’une figure | prévue | `6e.m4.r03` |
+| 45 | `symetrique-d-un-point` — Le symétrique d’un point | prévue | `6e.m4.r19` |
+| 46 | `construire-le-symetrique-d-une-figure` — Construire le symétrique d’une figure | prévue | `6e.m4.r20` |
+| 47 | `quadrilateres-particuliers` — Rectangle, carré, losange | prévue | `6e.m4.r02` `6e.m4.r03` |
+| 48 | `lire-et-construire-des-diagrammes` — Lire un tableau, un diagramme, une courbe | prévue | `6e.m2.r01` |
+| 49 | `recueillir-des-donnees-dans-un-tableau` — Enquêter et ranger des données dans un tableau | prévue | `6e.m2.r02` `6e.m2.r03` `6e.m2.r04` |
+| 50 | `filtrer-les-donnees-d-un-tableau` — Choisir en filtrant un tableau | prévue | `6e.m2.r05` |
+| 51 | `echelle-des-probabilites` — Du certain à l’impossible : l’échelle des probabilités | prévue | `6e.m2.r06` |
+| 52 | `calculer-une-probabilite-simple` — Calculer une probabilité | prévue | `6e.m2.r07` |
+| 53 | `comparer-frequence-et-probabilite` — Le hasard à l’épreuve : répéter une expérience | prévue | `6e.m2.r08` |
+| 54 | `calculer-un-horaire-ou-une-duree` — Calculer un horaire ou une durée | prévue | `6e.m3.r19` `6e.m3.r20` `6e.m3.r21` |
+| 55 | `convertir-des-durees` — Convertir des durées | prévue | `6e.m3.r23` `6e.m3.r22` |
+| 56 | `trajets-a-vitesse-constante` — Voyager à vitesse constante | prévue | `6e.m3.r22` `6e.m2.r13` |
+| 57 | `schematiser-un-probleme-en-barres` — Représenter un problème par des barres | prévue | `6e.m1.r42` |
+| 58 | `trouver-des-nombres-inconnus` — Plusieurs nombres inconnus | prévue | `6e.m1.r42` `6e.m1.r29` |
+| 59 | `motifs-qui-grandissent` — Des motifs qui grandissent | prévue | `6e.m1.r43` |
+| 60 | `reconnaitre-les-solides` — Reconnaître les solides | prévue | `6e.m4.r21` |
+| 61 | `volume-en-centimetres-cubes` — Le volume en centimètres cubes | prévue | `6e.m3.r16` `6e.m3.r17` `6e.m3.r18` |
+| 62 | `vues-d-un-assemblage-de-cubes` — Un assemblage de cubes vu de face, de dessus, de côté | prévue | `6e.m4.r22` |
+| 63 | `patron-et-perspective-du-pave` — Patron et perspective d’un pavé droit | prévue | `6e.m4.r22` `6e.m4.r21` |
+| 64 | `instructions-et-sequences` — Instructions et séquences | prévue | `6e.m5.r01` `6e.m5.r02` |
+| 65 | `repeter-une-sequence` — Répéter une séquence d’instructions | prévue | `6e.m5.r03` |
+| 66 | `programmer-un-chemin` — Programmer un chemin | prévue | `6e.m5.r04` |
 
 ### Cinquième
 
@@ -1706,78 +1690,65 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 3 | `diviser-par-un-decimal` — Diviser par un nombre décimal | prévue | `5e.m1.r03` `5e.m1.r02` |
 | 4 | `multiples-diviseurs-division-euclidienne` — Multiple, diviseur, divisible : trois façons de dire la même chose | prévue | `5e.m1.r08` |
 | 5 | `criteres-par-3-et-9-et-diviseurs` — Les critères par 3 et par 9, et la liste des diviseurs | prévue | `5e.m1.r09` `5e.m1.r10` |
-| 6 | `bilan-operations-et-divisibilite` — Bilan — Opérations, multiples et diviseurs | synthèse | — |
-| 7 | `du-pliage-au-demi-tour` — Du pliage au demi-tour | prévue | `5e.m4.r03` `5e.m4.r07` |
-| 8 | `ce-que-conserve-le-demi-tour` — Ce que conserve le demi-tour | prévue | `5e.m4.r03` |
-| 9 | `nommer-et-mesurer-des-angles` — Angles voisins, angles opposés : nommer les angles d’une figure | prévue | `5e.m4.r08` `5e.m3.r07` |
-| 10 | `angles-alternes-internes-et-correspondants` — Deux parallèles et une sécante | prévue | `5e.m4.r02` |
-| 11 | `prouver-que-deux-droites-sont-paralleles` — Prouver que deux droites sont parallèles | prévue | `5e.m4.r02` |
-| 12 | `bilan-demi-tour-et-angles` — Bilan — Demi-tour et angles | synthèse | — |
-| 13 | `ecritures-d-une-fraction` — Un nombre, plusieurs écritures | prévue | `5e.m1.r26` `5e.m1.r25` `5e.m1.r27` `5e.m1.r29` |
-| 14 | `comparer-des-fractions` — Comparer des fractions | prévue | `5e.m1.r21` |
-| 15 | `additionner-des-fractions` — Additionner et soustraire des fractions | prévue | `5e.m1.r22` `5e.m1.r24` |
-| 16 | `problemes-de-fractions-en-barres` — Des problèmes de parts avec des barres | prévue | `5e.m1.r23` `5e.m1.r28` |
-| 17 | `bilan-fractions-ecrire-comparer-additionner` — Bilan — Fractions : écrire, comparer, additionner | synthèse | — |
-| 18 | `somme-des-angles-d-un-triangle` — Pourquoi 180° ? La somme des angles d’un triangle | prévue | `5e.m4.r10` `5e.m4.r09` |
-| 19 | `construire-un-triangle-avec-peu-de-donnees` — Construire un triangle avec peu de données | prévue | `5e.m4.r11` |
-| 20 | `cercle-circonscrit-a-un-triangle` — Le cercle qui passe par les trois sommets | prévue | `5e.m4.r12` |
-| 21 | `hauteurs-et-aire-d-un-triangle` — Hauteurs et aire d’un triangle | prévue | `5e.m3.r04` `5e.m4.r13` |
-| 22 | `medianes-et-aires-egales` — Les médianes partagent en aires égales | prévue | `5e.m4.r14` `5e.m4.r15` `5e.m4.r16` |
-| 23 | `bilan-triangles-et-droites-remarquables` — Bilan — Triangles : angles, constructions, droites remarquables | synthèse | — |
-| 24 | `effectifs-et-frequences` — Enquêter et compter : effectifs et fréquences | prévue | `5e.m2.r05` `5e.m2.r01` |
-| 25 | `lire-et-representer-des-donnees` — Lire, critiquer et construire un diagramme | prévue | `5e.m2.r02` `5e.m2.r03` |
-| 26 | `moyenne-d-une-serie` — La moyenne d’une série | prévue | `5e.m2.r06` |
-| 27 | `experiences-aleatoires-et-evenements` — Le hasard : expériences, issues, évènements | prévue | `5e.m2.r07` `5e.m2.r08` `5e.m2.r09` |
-| 28 | `une-chance-sur-quatre` — Une chance sur quatre : attribuer une probabilité | prévue | `5e.m2.r10` |
-| 29 | `repeter-une-experience-aleatoire` — Lancer vingt fois : fréquences et hasard | prévue | `5e.m2.r11` |
-| 30 | `bilan-donnees-et-hasard` — Bilan — Données et hasard | synthèse | — |
-| 31 | `decouvrir-les-nombres-relatifs` — Au-dessous de zéro : les nombres relatifs | prévue | `5e.m1.r11` `5e.m1.r13` `5e.m1.r14` `5e.m1.r12` |
-| 32 | `comparer-des-nombres-relatifs` — Comparer et ranger des nombres relatifs | prévue | `5e.m1.r15` |
-| 33 | `additionner-des-relatifs` — Additionner des nombres relatifs | prévue | `5e.m1.r16` |
-| 34 | `soustraire-des-relatifs` — Soustraire un nombre relatif | prévue | `5e.m1.r17` `5e.m1.r18` |
-| 35 | `enchainer-additions-et-soustractions-de-relatifs` — Des suites d’additions et de soustractions | prévue | `5e.m1.r19` `5e.m1.r18` `5e.m1.r20` |
-| 36 | `bilan-nombres-relatifs-et-sommes` — Bilan — Nombres relatifs | synthèse | — |
-| 37 | `definir-le-parallelogramme` — Le parallélogramme : des côtés opposés parallèles | prévue | `5e.m4.r18` |
-| 38 | `proprietes-du-parallelogramme` — Diagonales et côtés : les propriétés du parallélogramme | prévue | `5e.m4.r19` |
-| 39 | `rectangle-losange-carre` — Rectangle, losange, carré : des parallélogrammes particuliers | prévue | `5e.m4.r20` `5e.m4.r17` |
-| 40 | `aire-du-parallelogramme` — Aire du parallélogramme et de figures complexes | prévue | `5e.m3.r05` `5e.m4.r17` |
-| 41 | `convertir-des-aires-sur-une-carte` — Unités d’aire et cartes à l’échelle | prévue | `5e.m3.r06` |
-| 42 | `bilan-parallelogrammes-et-aires` — Bilan — Parallélogrammes et aires | synthèse | — |
-| 43 | `carre-et-cube-d-un-nombre` — Carré et cube d’un nombre | prévue | `5e.m1.r30` `5e.m1.r31` |
-| 44 | `motifs-et-formules` — Des motifs qui grandissent : écrire une formule | prévue | `5e.m1.r33` `5e.m1.r34` |
-| 45 | `valeur-d-une-expression-avec-puissances` — Remplacer la lettre : la valeur d’une expression | prévue | `5e.m1.r01` `5e.m1.r32` |
-| 46 | `developper-et-factoriser-avec-k` — Développer et factoriser avec k(a + b) | prévue | `5e.m1.r36` `5e.m1.r37` |
-| 47 | `reduire-une-expression-litterale` — Réduire une expression littérale | prévue | `5e.m1.r38` |
-| 48 | `conjecturer-puis-demontrer` — Conjecturer, puis démontrer avec des lettres | prévue | `5e.m1.r39` `5e.m1.r40` |
-| 49 | `bilan-puissances-et-calcul-litteral` — Bilan — Puissances et calcul littéral | synthèse | — |
-| 50 | `proportionnel-ou-pas` — Proportionnel ou pas ? | prévue | `5e.m2.r12` `5e.m2.r15` |
-| 51 | `coefficient-de-proportionnalite` — Le coefficient : prix unitaire et échelle | prévue | `5e.m2.r13` `5e.m2.r14` |
-| 52 | `vitesse-moyenne-et-durees` — Vitesse moyenne et durées | prévue | `5e.m2.r13` |
-| 53 | `proportions-et-pourcentages` — Proportions et pourcentages | prévue | `5e.m2.r04` |
-| 54 | `bilan-proportionnalite-et-pourcentages` — Bilan — Proportionnalité et pourcentages | synthèse | — |
-| 55 | `tester-une-egalite` — Vraie ou fausse ? Tester une égalité | prévue | `5e.m1.r35` |
-| 56 | `nombre-cache-et-lettre-inconnue` — Le nombre caché : mettre en équation | prévue | `5e.m1.r41` |
-| 57 | `resoudre-par-operation-inverse` — Résoudre x + b = c et ax = c | prévue | `5e.m1.r42` |
-| 58 | `problemes-et-equations-simples` — Résoudre un problème avec une équation | prévue | `5e.m1.r41` `5e.m1.r42` |
-| 59 | `bilan-premieres-equations` — Bilan — Premières équations | synthèse | — |
-| 60 | `en-fonction-de` — Une grandeur en fonction d’une autre | prévue | `5e.m2.r16` `5e.m2.r17` |
-| 61 | `de-la-formule-au-tableau` — D’une formule à un tableau de valeurs | prévue | `5e.m2.r21` `5e.m2.r20` |
-| 62 | `reperer-et-placer-des-points` — Se repérer dans le plan et placer des points | prévue | `5e.m4.r01` `5e.m2.r18` |
-| 63 | `lire-un-graphique-cartesien` — Lire et interpréter un graphique | prévue | `5e.m2.r19` |
-| 64 | `reconnaitre-la-proportionnalite-sur-un-graphique` — Proportionnalité et graphique | prévue | `5e.m2.r22` `5e.m2.r14` `5e.m2.r15` |
-| 65 | `bilan-grandeurs-en-fonction` — Bilan — Une grandeur en fonction d’une autre | synthèse | — |
-| 66 | `vues-d-empilements-de-cubes` — Vues d’un empilement de cubes | prévue | `5e.m4.r04` |
-| 67 | `perspective-cavaliere` — La perspective cavalière | prévue | `5e.m4.r05` |
-| 68 | `patrons-de-solides-droits` — Patrons du pavé, du prisme et du cylindre | prévue | `5e.m4.r06` |
-| 69 | `volume-du-pave-et-du-prisme` — Volume du cube, du pavé et du prisme droit | prévue | `5e.m3.r01` `5e.m4.r04` |
-| 70 | `litres-et-centimetres-cubes` — Litres et centimètres cubes | prévue | `5e.m3.r03` |
-| 71 | `disque-et-cylindre` — Aire du disque et volume du cylindre | prévue | `5e.m3.r02` |
-| 72 | `bilan-solides-et-volumes` — Bilan — Solides et volumes | synthèse | — |
-| 73 | `sequencer-des-instructions` — Des instructions dans le bon ordre | prévue | `5e.m5.r02` |
-| 74 | `entrees-et-sorties-d-un-programme` — Entrées et sorties d’un programme | prévue | `5e.m5.r03` `5e.m5.r01` |
-| 75 | `formules-en-blocs` — Une formule en blocs | prévue | `5e.m5.r04` `5e.m5.r05` `5e.m5.r06` |
-| 76 | `boucle-repeter-et-parametres` — Répéter n fois : la boucle | prévue | `5e.m5.r08` `5e.m5.r07` |
-| 77 | `bilan-programmer-sequences-et-boucles` — Bilan — Programmer : séquences, formules, boucles | synthèse | — |
+| 6 | `du-pliage-au-demi-tour` — Du pliage au demi-tour | prévue | `5e.m4.r03` `5e.m4.r07` |
+| 7 | `ce-que-conserve-le-demi-tour` — Ce que conserve le demi-tour | prévue | `5e.m4.r03` |
+| 8 | `nommer-et-mesurer-des-angles` — Angles voisins, angles opposés : nommer les angles d’une figure | prévue | `5e.m4.r08` `5e.m3.r07` |
+| 9 | `angles-alternes-internes-et-correspondants` — Deux parallèles et une sécante | prévue | `5e.m4.r02` |
+| 10 | `prouver-que-deux-droites-sont-paralleles` — Prouver que deux droites sont parallèles | prévue | `5e.m4.r02` |
+| 11 | `ecritures-d-une-fraction` — Un nombre, plusieurs écritures | prévue | `5e.m1.r26` `5e.m1.r25` `5e.m1.r27` `5e.m1.r29` |
+| 12 | `comparer-des-fractions` — Comparer des fractions | prévue | `5e.m1.r21` |
+| 13 | `additionner-des-fractions` — Additionner et soustraire des fractions | prévue | `5e.m1.r22` `5e.m1.r24` |
+| 14 | `problemes-de-fractions-en-barres` — Des problèmes de parts avec des barres | prévue | `5e.m1.r23` `5e.m1.r28` |
+| 15 | `somme-des-angles-d-un-triangle` — Pourquoi 180° ? La somme des angles d’un triangle | prévue | `5e.m4.r10` `5e.m4.r09` |
+| 16 | `construire-un-triangle-avec-peu-de-donnees` — Construire un triangle avec peu de données | prévue | `5e.m4.r11` |
+| 17 | `cercle-circonscrit-a-un-triangle` — Le cercle qui passe par les trois sommets | prévue | `5e.m4.r12` |
+| 18 | `hauteurs-et-aire-d-un-triangle` — Hauteurs et aire d’un triangle | prévue | `5e.m3.r04` `5e.m4.r13` |
+| 19 | `medianes-et-aires-egales` — Les médianes partagent en aires égales | prévue | `5e.m4.r14` `5e.m4.r15` `5e.m4.r16` |
+| 20 | `effectifs-et-frequences` — Enquêter et compter : effectifs et fréquences | prévue | `5e.m2.r05` `5e.m2.r01` |
+| 21 | `lire-et-representer-des-donnees` — Lire, critiquer et construire un diagramme | prévue | `5e.m2.r02` `5e.m2.r03` |
+| 22 | `moyenne-d-une-serie` — La moyenne d’une série | prévue | `5e.m2.r06` |
+| 23 | `experiences-aleatoires-et-evenements` — Le hasard : expériences, issues, évènements | prévue | `5e.m2.r07` `5e.m2.r08` `5e.m2.r09` |
+| 24 | `une-chance-sur-quatre` — Une chance sur quatre : attribuer une probabilité | prévue | `5e.m2.r10` |
+| 25 | `repeter-une-experience-aleatoire` — Lancer vingt fois : fréquences et hasard | prévue | `5e.m2.r11` |
+| 26 | `decouvrir-les-nombres-relatifs` — Au-dessous de zéro : les nombres relatifs | prévue | `5e.m1.r11` `5e.m1.r13` `5e.m1.r14` `5e.m1.r12` |
+| 27 | `comparer-des-nombres-relatifs` — Comparer et ranger des nombres relatifs | prévue | `5e.m1.r15` |
+| 28 | `additionner-des-relatifs` — Additionner des nombres relatifs | prévue | `5e.m1.r16` |
+| 29 | `soustraire-des-relatifs` — Soustraire un nombre relatif | prévue | `5e.m1.r17` `5e.m1.r18` |
+| 30 | `enchainer-additions-et-soustractions-de-relatifs` — Des suites d’additions et de soustractions | prévue | `5e.m1.r19` `5e.m1.r18` `5e.m1.r20` |
+| 31 | `definir-le-parallelogramme` — Le parallélogramme : des côtés opposés parallèles | prévue | `5e.m4.r18` |
+| 32 | `proprietes-du-parallelogramme` — Diagonales et côtés : les propriétés du parallélogramme | prévue | `5e.m4.r19` |
+| 33 | `rectangle-losange-carre` — Rectangle, losange, carré : des parallélogrammes particuliers | prévue | `5e.m4.r20` `5e.m4.r17` |
+| 34 | `aire-du-parallelogramme` — Aire du parallélogramme et de figures complexes | prévue | `5e.m3.r05` `5e.m4.r17` |
+| 35 | `convertir-des-aires-sur-une-carte` — Unités d’aire et cartes à l’échelle | prévue | `5e.m3.r06` |
+| 36 | `carre-et-cube-d-un-nombre` — Carré et cube d’un nombre | prévue | `5e.m1.r30` `5e.m1.r31` |
+| 37 | `motifs-et-formules` — Des motifs qui grandissent : écrire une formule | prévue | `5e.m1.r33` `5e.m1.r34` |
+| 38 | `valeur-d-une-expression-avec-puissances` — Remplacer la lettre : la valeur d’une expression | prévue | `5e.m1.r01` `5e.m1.r32` |
+| 39 | `developper-et-factoriser-avec-k` — Développer et factoriser avec k(a + b) | prévue | `5e.m1.r36` `5e.m1.r37` |
+| 40 | `reduire-une-expression-litterale` — Réduire une expression littérale | prévue | `5e.m1.r38` |
+| 41 | `conjecturer-puis-demontrer` — Conjecturer, puis démontrer avec des lettres | prévue | `5e.m1.r39` `5e.m1.r40` |
+| 42 | `proportionnel-ou-pas` — Proportionnel ou pas ? | prévue | `5e.m2.r12` `5e.m2.r15` |
+| 43 | `coefficient-de-proportionnalite` — Le coefficient : prix unitaire et échelle | prévue | `5e.m2.r13` `5e.m2.r14` |
+| 44 | `vitesse-moyenne-et-durees` — Vitesse moyenne et durées | prévue | `5e.m2.r13` |
+| 45 | `proportions-et-pourcentages` — Proportions et pourcentages | prévue | `5e.m2.r04` |
+| 46 | `tester-une-egalite` — Vraie ou fausse ? Tester une égalité | prévue | `5e.m1.r35` |
+| 47 | `nombre-cache-et-lettre-inconnue` — Le nombre caché : mettre en équation | prévue | `5e.m1.r41` |
+| 48 | `resoudre-par-operation-inverse` — Résoudre x + b = c et ax = c | prévue | `5e.m1.r42` |
+| 49 | `problemes-et-equations-simples` — Résoudre un problème avec une équation | prévue | `5e.m1.r41` `5e.m1.r42` |
+| 50 | `en-fonction-de` — Une grandeur en fonction d’une autre | prévue | `5e.m2.r16` `5e.m2.r17` |
+| 51 | `de-la-formule-au-tableau` — D’une formule à un tableau de valeurs | prévue | `5e.m2.r21` `5e.m2.r20` |
+| 52 | `reperer-et-placer-des-points` — Se repérer dans le plan et placer des points | prévue | `5e.m4.r01` `5e.m2.r18` |
+| 53 | `lire-un-graphique-cartesien` — Lire et interpréter un graphique | prévue | `5e.m2.r19` |
+| 54 | `reconnaitre-la-proportionnalite-sur-un-graphique` — Proportionnalité et graphique | prévue | `5e.m2.r22` `5e.m2.r14` `5e.m2.r15` |
+| 55 | `vues-d-empilements-de-cubes` — Vues d’un empilement de cubes | prévue | `5e.m4.r04` |
+| 56 | `perspective-cavaliere` — La perspective cavalière | prévue | `5e.m4.r05` |
+| 57 | `patrons-de-solides-droits` — Patrons du pavé, du prisme et du cylindre | prévue | `5e.m4.r06` |
+| 58 | `volume-du-pave-et-du-prisme` — Volume du cube, du pavé et du prisme droit | prévue | `5e.m3.r01` `5e.m4.r04` |
+| 59 | `litres-et-centimetres-cubes` — Litres et centimètres cubes | prévue | `5e.m3.r03` |
+| 60 | `disque-et-cylindre` — Aire du disque et volume du cylindre | prévue | `5e.m3.r02` |
+| 61 | `sequencer-des-instructions` — Des instructions dans le bon ordre | prévue | `5e.m5.r02` |
+| 62 | `entrees-et-sorties-d-un-programme` — Entrées et sorties d’un programme | prévue | `5e.m5.r03` `5e.m5.r01` |
+| 63 | `formules-en-blocs` — Une formule en blocs | prévue | `5e.m5.r04` `5e.m5.r05` `5e.m5.r06` |
+| 64 | `boucle-repeter-et-parametres` — Répéter n fois : la boucle | prévue | `5e.m5.r08` `5e.m5.r07` |
 
 ### Quatrième
 
@@ -1789,71 +1760,58 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 4 | `multiplier-des-fractions` — Multiplier des fractions | prévue | `4e.m1.r01` `4e.m1.r24` |
 | 5 | `inverse-et-division` — Diviser par une fraction : l’inverse | prévue | `4e.m1.r23` `4e.m1.r01` `4e.m1.r24` |
 | 6 | `fractions-en-probleme` — Fractions de fractions : des problèmes de partage | prévue | `4e.m1.r25` `4e.m1.r01` |
-| 7 | `bilan-relatifs-et-fractions` — Bilan — Relatifs et fractions : multiplier et diviser | synthèse | — |
-| 8 | `carres-parfaits-et-racine-carree` — La racine carrée d’un nombre | prévue | `4e.m1.r15` `4e.m1.r05` |
-| 9 | `encadrer-une-racine-carree` — Encadrer et approcher une racine carrée | prévue | `4e.m1.r18` `4e.m1.r26` |
-| 10 | `pythagore-calculer-une-longueur` — Le théorème de Pythagore : calculer une longueur | prévue | `4e.m4.r05` `4e.m1.r27` |
-| 11 | `reciproque-de-pythagore` — Prouver qu’un triangle est rectangle | prévue | `4e.m4.r05` |
-| 12 | `bilan-racine-carree-et-pythagore` — Bilan — Racine carrée et théorème de Pythagore | synthèse | — |
-| 13 | `structure-d-une-expression` — Somme ou produit ? La structure d’une expression | prévue | `4e.m1.r09` `4e.m1.r10` |
-| 14 | `developper-avec-la-distributivite` — Développer avec la distributivité | prévue | `4e.m1.r10` |
-| 15 | `factoriser-avec-la-distributivite` — Factoriser une somme | prévue | `4e.m1.r10` |
-| 16 | `programmes-de-calcul-equivalents` — Prouver que deux programmes de calcul sont équivalents | prévue | `4e.m1.r11` `4e.m1.r30` |
-| 17 | `resoudre-une-equation` — Résoudre une équation du premier degré | prévue | `4e.m1.r31` `4e.m1.r13` |
-| 18 | `choisir-une-inconnue` — Choisir une inconnue et écrire l’équation | prévue | `4e.m1.r12` `4e.m1.r13` |
-| 19 | `bilan-calcul-litteral-et-equations` — Bilan — Calcul littéral et équations | synthèse | — |
-| 20 | `diagramme-circulaire` — Lire et construire un diagramme circulaire | prévue | `4e.m2.r01` `4e.m2.r13` |
-| 21 | `mediane-d-une-serie` — La médiane d’une série | prévue | `4e.m2.r02` `4e.m2.r13` |
-| 22 | `vocabulaire-des-probabilites` — Expérience aléatoire, issues, événements | prévue | `4e.m2.r03` `4e.m2.r14` |
-| 23 | `calculer-une-probabilite` — Calculer une probabilité | prévue | `4e.m2.r05` `4e.m2.r15` |
-| 24 | `evenement-contraire` — L’événement contraire | prévue | `4e.m2.r04` `4e.m2.r05` |
-| 25 | `bilan-diagrammes-mediane-et-probabilites` — Bilan — Diagrammes, médiane et probabilités | synthèse | — |
-| 26 | `construire-un-triangle` — Construire un triangle à partir de trois mesures | prévue | `4e.m4.r12` |
-| 27 | `cas-d-egalite-des-triangles` — Reconnaître des triangles égaux | prévue | `4e.m4.r03` `4e.m4.r09` |
-| 28 | `protocole-de-construction` — Écrire un programme de construction | prévue | `4e.m4.r11` `4e.m4.r09` |
-| 29 | `bilan-triangles-egaux-et-constructions` — Bilan — Triangles égaux et constructions | synthèse | — |
-| 30 | `liste-des-nombres-premiers` — Les nombres premiers jusqu’à 100 | prévue | `4e.m1.r29` |
-| 31 | `casser-un-entier-en-facteurs-premiers` — Casser un entier en facteurs premiers | prévue | `4e.m1.r06` |
-| 32 | `simplifier-avec-les-nombres-premiers` — Fractions égales et simplification | prévue | `4e.m1.r07` |
-| 33 | `partager-en-paquets-identiques` — Partager en paquets identiques | prévue | `4e.m1.r08` |
-| 34 | `bilan-nombres-premiers-et-divisibilite` — Bilan — Nombres premiers et divisibilité | synthèse | — |
-| 35 | `proportionnalite-sur-un-graphique` — Reconnaître la proportionnalité sur un graphique | prévue | `4e.m2.r06` |
-| 36 | `quatrieme-proportionnelle` — Calculer une quatrième proportionnelle | prévue | `4e.m2.r07` |
-| 37 | `formule-de-proportionnalite` — Utiliser une formule de proportionnalité | prévue | `4e.m2.r08` |
-| 38 | `vitesses-et-debits` — Vitesse, débit, énergie : des grandeurs composées | prévue | `4e.m3.r02` `4e.m3.r04` |
-| 39 | `changer-d-unite-de-vitesse-ou-de-debit` — Changer d’unité : km/h, m/s, L/min | prévue | `4e.m3.r03` `4e.m3.r04` |
-| 40 | `bilan-proportionnalite-et-grandeurs-composees` — Bilan — Proportionnalité et grandeurs composées | synthèse | — |
-| 41 | `volume-pyramide-et-cone` — Volume d’une pyramide et d’un cône | prévue | `4e.m3.r01` `4e.m3.r07` |
-| 42 | `patrons-de-pyramides-et-de-cones` — Pyramides et cônes : perspective et patron | prévue | `4e.m4.r02` |
-| 43 | `se-reperer-dans-un-pave` — Se repérer dans un pavé droit | prévue | `4e.m4.r01` `4e.m4.r10` |
-| 44 | `bilan-pyramides-cones-et-reperage` — Bilan — Pyramides, cônes et repérage dans l’espace | synthèse | — |
-| 45 | `ordonner-des-blocs` — Ordonner des blocs pour tracer une figure | prévue | `4e.m5.r04` `4e.m5.r05` `4e.m5.r06` |
-| 46 | `conditions-si-alors` — Si … alors : un script qui décide | prévue | `4e.m5.r02` `4e.m5.r06` |
-| 47 | `variables-dans-un-script` — Une variable dans un programme | prévue | `4e.m5.r03` |
-| 48 | `lutins-et-evenements` — Déclencher un script par un événement | prévue | `4e.m5.r01` |
-| 49 | `blocs-personnalises-et-boucles` — Blocs personnalisés et boucle « répéter jusqu’à » | prévue | `4e.m5.r07` `4e.m5.r08` `4e.m5.r09` `4e.m5.r10` |
-| 50 | `bilan-programmer-des-lutins` — Bilan — Programmer : boucles, conditions et variables | synthèse | — |
-| 51 | `puissances-d-un-nombre` — Écrire un produit répété avec une puissance | prévue | `4e.m1.r04` |
-| 52 | `puissances-de-dix` — Puissances de 10 et préfixes | prévue | `4e.m1.r02` `4e.m1.r14` |
-| 53 | `notation-scientifique` — Écrire et comparer en notation scientifique | prévue | `4e.m1.r03` `4e.m1.r16` |
-| 54 | `ordres-de-grandeur` — Ordres de grandeur : de l’atome à la Lune | prévue | `4e.m1.r19` `4e.m1.r28` |
-| 55 | `bilan-puissances-et-ordres-de-grandeur` — Bilan — Puissances et ordres de grandeur | synthèse | — |
-| 56 | `agrandir-reduire-une-figure` — Agrandir ou réduire une figure | prévue | `4e.m3.r08` `4e.m2.r09` |
-| 57 | `effet-d-un-agrandissement` — Aires et volumes d’un agrandissement | prévue | `4e.m3.r05` `4e.m1.r27` |
-| 58 | `thales-triangles-emboites` — Le théorème de Thalès dans des triangles emboîtés | prévue | `4e.m4.r04` `4e.m2.r09` |
-| 59 | `parallelisme-par-thales` — Démontrer que deux droites sont parallèles | prévue | `4e.m4.r04` |
-| 60 | `cosinus-d-un-angle` — Le cosinus d’un angle aigu | prévue | `4e.m4.r06` |
-| 61 | `angle-avec-le-cosinus` — Calculer un angle avec le cosinus | prévue | `4e.m4.r06` |
-| 62 | `bilan-agrandissements-thales-et-cosinus` — Bilan — Agrandissements, Thalès et cosinus | synthèse | — |
-| 63 | `formule-d-une-dependance` — Exprimer une grandeur par une formule | prévue | `4e.m2.r10` `4e.m2.r16` |
-| 64 | `representer-une-dependance` — Tracer le graphique d’une dépendance | prévue | `4e.m2.r11` `4e.m2.r16` |
-| 65 | `lire-un-graphique` — Lire un graphique dans les deux sens | prévue | `4e.m2.r12` |
-| 66 | `bilan-une-grandeur-en-fonction-d-une-autre` — Bilan — Une grandeur en fonction d’une autre | synthèse | — |
-| 67 | `translater-une-figure` — Faire glisser une figure : la translation | prévue | `4e.m4.r07` |
-| 68 | `ce-que-conserve-une-translation` — Ce qu’une translation conserve | prévue | `4e.m3.r06` `4e.m4.r14` `4e.m4.r09` |
-| 69 | `translation-et-parallelogramme` — Translation et parallélogramme | prévue | `4e.m4.r13` `4e.m4.r09` |
-| 70 | `frises-et-pavages` — Translations dans les frises et les pavages | prévue | `4e.m4.r08` |
-| 71 | `bilan-translations-et-frises` — Bilan — Translations | synthèse | — |
+| 7 | `carres-parfaits-et-racine-carree` — La racine carrée d’un nombre | prévue | `4e.m1.r15` `4e.m1.r05` |
+| 8 | `encadrer-une-racine-carree` — Encadrer et approcher une racine carrée | prévue | `4e.m1.r18` `4e.m1.r26` |
+| 9 | `pythagore-calculer-une-longueur` — Le théorème de Pythagore : calculer une longueur | prévue | `4e.m4.r05` `4e.m1.r27` |
+| 10 | `reciproque-de-pythagore` — Prouver qu’un triangle est rectangle | prévue | `4e.m4.r05` |
+| 11 | `structure-d-une-expression` — Somme ou produit ? La structure d’une expression | prévue | `4e.m1.r09` `4e.m1.r10` |
+| 12 | `developper-avec-la-distributivite` — Développer avec la distributivité | prévue | `4e.m1.r10` |
+| 13 | `factoriser-avec-la-distributivite` — Factoriser une somme | prévue | `4e.m1.r10` |
+| 14 | `programmes-de-calcul-equivalents` — Prouver que deux programmes de calcul sont équivalents | prévue | `4e.m1.r11` `4e.m1.r30` |
+| 15 | `resoudre-une-equation` — Résoudre une équation du premier degré | prévue | `4e.m1.r31` `4e.m1.r13` |
+| 16 | `choisir-une-inconnue` — Choisir une inconnue et écrire l’équation | prévue | `4e.m1.r12` `4e.m1.r13` |
+| 17 | `diagramme-circulaire` — Lire et construire un diagramme circulaire | prévue | `4e.m2.r01` `4e.m2.r13` |
+| 18 | `mediane-d-une-serie` — La médiane d’une série | prévue | `4e.m2.r02` `4e.m2.r13` |
+| 19 | `vocabulaire-des-probabilites` — Expérience aléatoire, issues, événements | prévue | `4e.m2.r03` `4e.m2.r14` |
+| 20 | `calculer-une-probabilite` — Calculer une probabilité | prévue | `4e.m2.r05` `4e.m2.r15` |
+| 21 | `evenement-contraire` — L’événement contraire | prévue | `4e.m2.r04` `4e.m2.r05` |
+| 22 | `construire-un-triangle` — Construire un triangle à partir de trois mesures | prévue | `4e.m4.r12` |
+| 23 | `cas-d-egalite-des-triangles` — Reconnaître des triangles égaux | prévue | `4e.m4.r03` `4e.m4.r09` |
+| 24 | `protocole-de-construction` — Écrire un programme de construction | prévue | `4e.m4.r11` `4e.m4.r09` |
+| 25 | `liste-des-nombres-premiers` — Les nombres premiers jusqu’à 100 | prévue | `4e.m1.r29` |
+| 26 | `casser-un-entier-en-facteurs-premiers` — Casser un entier en facteurs premiers | prévue | `4e.m1.r06` |
+| 27 | `simplifier-avec-les-nombres-premiers` — Fractions égales et simplification | prévue | `4e.m1.r07` |
+| 28 | `partager-en-paquets-identiques` — Partager en paquets identiques | prévue | `4e.m1.r08` |
+| 29 | `proportionnalite-sur-un-graphique` — Reconnaître la proportionnalité sur un graphique | prévue | `4e.m2.r06` |
+| 30 | `quatrieme-proportionnelle` — Calculer une quatrième proportionnelle | prévue | `4e.m2.r07` |
+| 31 | `formule-de-proportionnalite` — Utiliser une formule de proportionnalité | prévue | `4e.m2.r08` |
+| 32 | `vitesses-et-debits` — Vitesse, débit, énergie : des grandeurs composées | prévue | `4e.m3.r02` `4e.m3.r04` |
+| 33 | `changer-d-unite-de-vitesse-ou-de-debit` — Changer d’unité : km/h, m/s, L/min | prévue | `4e.m3.r03` `4e.m3.r04` |
+| 34 | `volume-pyramide-et-cone` — Volume d’une pyramide et d’un cône | prévue | `4e.m3.r01` `4e.m3.r07` |
+| 35 | `patrons-de-pyramides-et-de-cones` — Pyramides et cônes : perspective et patron | prévue | `4e.m4.r02` |
+| 36 | `se-reperer-dans-un-pave` — Se repérer dans un pavé droit | prévue | `4e.m4.r01` `4e.m4.r10` |
+| 37 | `ordonner-des-blocs` — Ordonner des blocs pour tracer une figure | prévue | `4e.m5.r04` `4e.m5.r05` `4e.m5.r06` |
+| 38 | `conditions-si-alors` — Si … alors : un script qui décide | prévue | `4e.m5.r02` `4e.m5.r06` |
+| 39 | `variables-dans-un-script` — Une variable dans un programme | prévue | `4e.m5.r03` |
+| 40 | `lutins-et-evenements` — Déclencher un script par un événement | prévue | `4e.m5.r01` |
+| 41 | `blocs-personnalises-et-boucles` — Blocs personnalisés et boucle « répéter jusqu’à » | prévue | `4e.m5.r07` `4e.m5.r08` `4e.m5.r09` `4e.m5.r10` |
+| 42 | `puissances-d-un-nombre` — Écrire un produit répété avec une puissance | prévue | `4e.m1.r04` |
+| 43 | `puissances-de-dix` — Puissances de 10 et préfixes | prévue | `4e.m1.r02` `4e.m1.r14` |
+| 44 | `notation-scientifique` — Écrire et comparer en notation scientifique | prévue | `4e.m1.r03` `4e.m1.r16` |
+| 45 | `ordres-de-grandeur` — Ordres de grandeur : de l’atome à la Lune | prévue | `4e.m1.r19` `4e.m1.r28` |
+| 46 | `agrandir-reduire-une-figure` — Agrandir ou réduire une figure | prévue | `4e.m3.r08` `4e.m2.r09` |
+| 47 | `effet-d-un-agrandissement` — Aires et volumes d’un agrandissement | prévue | `4e.m3.r05` `4e.m1.r27` |
+| 48 | `thales-triangles-emboites` — Le théorème de Thalès dans des triangles emboîtés | prévue | `4e.m4.r04` `4e.m2.r09` |
+| 49 | `parallelisme-par-thales` — Démontrer que deux droites sont parallèles | prévue | `4e.m4.r04` |
+| 50 | `cosinus-d-un-angle` — Le cosinus d’un angle aigu | prévue | `4e.m4.r06` |
+| 51 | `angle-avec-le-cosinus` — Calculer un angle avec le cosinus | prévue | `4e.m4.r06` |
+| 52 | `formule-d-une-dependance` — Exprimer une grandeur par une formule | prévue | `4e.m2.r10` `4e.m2.r16` |
+| 53 | `representer-une-dependance` — Tracer le graphique d’une dépendance | prévue | `4e.m2.r11` `4e.m2.r16` |
+| 54 | `lire-un-graphique` — Lire un graphique dans les deux sens | prévue | `4e.m2.r12` |
+| 55 | `translater-une-figure` — Faire glisser une figure : la translation | prévue | `4e.m4.r07` |
+| 56 | `ce-que-conserve-une-translation` — Ce qu’une translation conserve | prévue | `4e.m3.r06` `4e.m4.r14` `4e.m4.r09` |
+| 57 | `translation-et-parallelogramme` — Translation et parallélogramme | prévue | `4e.m4.r13` `4e.m4.r09` |
+| 58 | `frises-et-pavages` — Translations dans les frises et les pavages | prévue | `4e.m4.r08` |
 
 ### Troisième
 
@@ -1863,60 +1821,47 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 2 | `trouver-le-pgcd` — Trouver le PGCD de deux nombres | publiée | `3e.m1.r07` |
 | 3 | `fraction-irreductible` — Rendre une fraction irréductible | publiée | `3e.m1.r06` |
 | 4 | `multiples-et-diviseurs-communs` — Engrenages et rendez-vous : quand deux rythmes se retrouvent | publiée | `3e.m1.r07` |
-| 5 | `vers-le-brevet-multiples-et-diviseurs` — Vers le brevet — Multiples et diviseurs | synthèse | — |
-| 6 | `oppose-d-une-expression` — L’opposé d’une expression et les parenthèses | publiée | `3e.m1.r09` |
-| 7 | `double-distributivite` — Développer un produit de deux sommes | publiée | `3e.m1.r10` `3e.m1.r11` |
-| 8 | `difference-de-deux-carres` — Factoriser une différence de deux carrés | publiée | `3e.m1.r12` |
-| 9 | `prouver-avec-le-calcul-litteral` — Prouver avec des lettres : programmes de calcul | publiée | `3e.m1.r08` |
-| 10 | `vers-le-brevet-developper-et-factoriser` — Vers le brevet — Développer et factoriser | synthèse | — |
-| 11 | `triangles-semblables` — Reconnaître des triangles semblables | publiée | `3e.m4.r04` `3e.m2.r09` |
-| 12 | `thales-configuration-papillon` — Thalès dans le papillon | publiée | `3e.m4.r05` `3e.m2.r09` |
-| 13 | `reciproque-de-thales` — Prouver que deux droites sont parallèles | prévue | `3e.m4.r05` |
-| 14 | `vers-le-brevet-thales-et-triangles-semblables` — Vers le brevet — Thalès et triangles semblables | synthèse | — |
-| 15 | `calculer-avec-des-fractions` — Résoudre des problèmes avec des fractions | publiée | `3e.m1.r01` |
-| 16 | `mettre-un-probleme-en-equation` — Mettre un problème en équation | publiée | `3e.m1.r13` |
-| 17 | `equation-produit-nul` — Résoudre une équation produit nul | publiée | `3e.m1.r14` |
-| 18 | `equation-x-carre-egal-a` — Résoudre l’équation x² = a | publiée | `3e.m1.r15` |
-| 19 | `vers-le-brevet-resoudre-des-equations` — Vers le brevet — Résoudre des équations | synthèse | — |
-| 20 | `notion-de-fonction` — Qu’est-ce qu’une fonction ? Image et antécédent | publiée | `3e.m2.r10` `3e.m2.r11` |
-| 21 | `lire-une-fonction` — Lire une fonction dans un tableau ou sur une courbe | publiée | `3e.m2.r12` `3e.m2.r11` `3e.m2.r13` |
-| 22 | `antecedent-par-le-calcul` — Trouver un antécédent par le calcul | publiée | `3e.m2.r14` |
-| 23 | `vers-le-brevet-la-notion-de-fonction` — Vers le brevet — La notion de fonction | synthèse | — |
-| 24 | `puissances-d-exposant-negatif` — Les puissances d’exposant négatif | publiée | `3e.m1.r02` |
-| 25 | `notation-scientifique-en-probleme` — Très grand, très petit : la notation scientifique | publiée | `3e.m1.r03` |
-| 26 | `racine-carree-en-probleme` — Utiliser la racine carrée pour calculer une longueur | publiée | `3e.m1.r04` |
-| 27 | `vers-le-brevet-puissances-et-racines` — Vers le brevet — Puissances et racine carrée | synthèse | — |
-| 28 | `cosinus-sinus-tangente` — Cosinus, sinus et tangente d’un angle | publiée | `3e.m4.r06` |
-| 29 | `calculer-un-angle` — Calculer un angle dans un triangle rectangle | publiée | `3e.m4.r06` |
-| 30 | `resoudre-un-triangle-rectangle` — Résoudre un triangle rectangle | publiée | `3e.m4.r06` |
-| 31 | `vers-le-brevet-trigonometrie` — Vers le brevet — Trigonométrie | synthèse | — |
-| 32 | `fonction-lineaire` — Fonction linéaire et proportionnalité | publiée | `3e.m2.r15` `3e.m2.r08` |
-| 33 | `fonction-affine` — Fonction affine et sa droite | publiée | `3e.m2.r16` `3e.m2.r17` |
-| 34 | `pourcentage-d-evolution` — Augmenter ou baisser d’un pourcentage | publiée | `3e.m2.r07` |
-| 35 | `modeliser-avec-une-fonction` — Choisir une fonction pour résoudre un problème | publiée | `3e.m2.r18` `3e.m2.r19` |
-| 36 | `vers-le-brevet-fonctions-lineaires-et-affines` — Vers le brevet — Fonctions linéaires et affines | synthèse | — |
-| 37 | `etendue-d-une-serie` — Comparer des séries : moyenne, médiane, étendue | publiée | `3e.m2.r01` `3e.m2.r03` |
-| 38 | `histogramme` — Lire et tracer un histogramme | publiée | `3e.m2.r02` `3e.m2.r03` |
-| 39 | `probabilite-une-epreuve` — Calculer une probabilité en comptant les issues | publiée | `3e.m2.r04` |
-| 40 | `probabilite-deux-epreuves` — Deux tirages : le tableau à double entrée | publiée | `3e.m2.r05` |
-| 41 | `frequence-et-probabilite` — Simuler le hasard : fréquences et probabilité | publiée | `3e.m2.r06` |
-| 42 | `vers-le-brevet-statistiques-et-probabilites` — Vers le brevet — Statistiques et probabilités | synthèse | — |
-| 43 | `programmer-des-blocs-personnalises` — Découper un programme en blocs | prévue | `3e.m5.r01` `3e.m5.r02` |
-| 44 | `boucles-et-conditions` — Boucles « jusqu’à » et conditions | prévue | `3e.m5.r03` |
-| 45 | `scripts-en-parallele` — Faire interagir des lutins | prévue | `3e.m5.r04` |
-| 46 | `vers-le-brevet-programmer-avec-des-blocs` — Vers le brevet — Programmer : blocs, boucles et scripts | synthèse | — |
-| 47 | `rotation` — Faire tourner une figure : la rotation | prévue | `3e.m4.r07` `3e.m3.r06` |
-| 48 | `homothetie` — Agrandir depuis un point : l’homothétie | prévue | `3e.m4.r08` |
-| 49 | `effet-d-une-homothetie` — Longueurs, aires et volumes après une homothétie | prévue | `3e.m3.r07` `3e.m4.r08` |
-| 50 | `frises-pavages-rosaces` — Frises, pavages et rosaces | prévue | `3e.m4.r09` |
-| 51 | `demontrer-en-geometrie` — Rédiger une démonstration en géométrie | prévue | `3e.m4.r10` |
-| 52 | `vers-le-brevet-rotations-et-homotheties` — Vers le brevet — Rotations et homothéties | synthèse | — |
-| 53 | `volume-boule-et-assemblages` — Volume d’une boule et de solides assemblés | publiée | `3e.m3.r01` `3e.m3.r02` |
-| 54 | `grandeurs-composees` — Vitesse, débit, masse volumique | publiée | `3e.m3.r03` `3e.m3.r05` |
-| 55 | `conversions-grandeurs-composees` — Convertir des vitesses, des débits et des volumes | publiée | `3e.m3.r04` `3e.m3.r05` |
-| 56 | `vers-le-brevet-grandeurs-et-volumes` — Vers le brevet — Vitesses, débits et volumes | synthèse | — |
-| 57 | `se-reperer-sur-une-sphere` — Se repérer sur une sphère : latitude et longitude | prévue | `3e.m4.r01` |
-| 58 | `representations-des-solides` — Patrons, perspective et vues d’un solide | prévue | `3e.m4.r02` |
-| 59 | `sections-planes` — Couper un solide : les sections planes | prévue | `3e.m4.r03` |
-| 60 | `vers-le-brevet-representer-l-espace` — Vers le brevet — Représenter l’espace | synthèse | — |
+| 5 | `oppose-d-une-expression` — L’opposé d’une expression et les parenthèses | publiée | `3e.m1.r09` |
+| 6 | `double-distributivite` — Développer un produit de deux sommes | publiée | `3e.m1.r10` `3e.m1.r11` |
+| 7 | `difference-de-deux-carres` — Factoriser une différence de deux carrés | publiée | `3e.m1.r12` |
+| 8 | `prouver-avec-le-calcul-litteral` — Prouver avec des lettres : programmes de calcul | publiée | `3e.m1.r08` |
+| 9 | `triangles-semblables` — Reconnaître des triangles semblables | publiée | `3e.m4.r04` `3e.m2.r09` |
+| 10 | `thales-configuration-papillon` — Thalès dans le papillon | publiée | `3e.m4.r05` `3e.m2.r09` |
+| 11 | `reciproque-de-thales` — Prouver que deux droites sont parallèles | prévue | `3e.m4.r05` |
+| 12 | `calculer-avec-des-fractions` — Résoudre des problèmes avec des fractions | publiée | `3e.m1.r01` |
+| 13 | `mettre-un-probleme-en-equation` — Mettre un problème en équation | publiée | `3e.m1.r13` |
+| 14 | `equation-produit-nul` — Résoudre une équation produit nul | publiée | `3e.m1.r14` |
+| 15 | `equation-x-carre-egal-a` — Résoudre l’équation x² = a | publiée | `3e.m1.r15` |
+| 16 | `notion-de-fonction` — Qu’est-ce qu’une fonction ? Image et antécédent | publiée | `3e.m2.r10` `3e.m2.r11` |
+| 17 | `lire-une-fonction` — Lire une fonction dans un tableau ou sur une courbe | publiée | `3e.m2.r12` `3e.m2.r11` `3e.m2.r13` |
+| 18 | `antecedent-par-le-calcul` — Trouver un antécédent par le calcul | publiée | `3e.m2.r14` |
+| 19 | `puissances-d-exposant-negatif` — Les puissances d’exposant négatif | publiée | `3e.m1.r02` |
+| 20 | `notation-scientifique-en-probleme` — Très grand, très petit : la notation scientifique | publiée | `3e.m1.r03` |
+| 21 | `racine-carree-en-probleme` — Utiliser la racine carrée pour calculer une longueur | publiée | `3e.m1.r04` |
+| 22 | `cosinus-sinus-tangente` — Cosinus, sinus et tangente d’un angle | publiée | `3e.m4.r06` |
+| 23 | `calculer-un-angle` — Calculer un angle dans un triangle rectangle | publiée | `3e.m4.r06` |
+| 24 | `resoudre-un-triangle-rectangle` — Résoudre un triangle rectangle | publiée | `3e.m4.r06` |
+| 25 | `fonction-lineaire` — Fonction linéaire et proportionnalité | publiée | `3e.m2.r15` `3e.m2.r08` |
+| 26 | `fonction-affine` — Fonction affine et sa droite | publiée | `3e.m2.r16` `3e.m2.r17` |
+| 27 | `pourcentage-d-evolution` — Augmenter ou baisser d’un pourcentage | publiée | `3e.m2.r07` |
+| 28 | `modeliser-avec-une-fonction` — Choisir une fonction pour résoudre un problème | publiée | `3e.m2.r18` `3e.m2.r19` |
+| 29 | `etendue-d-une-serie` — Comparer des séries : moyenne, médiane, étendue | publiée | `3e.m2.r01` `3e.m2.r03` |
+| 30 | `histogramme` — Lire et tracer un histogramme | publiée | `3e.m2.r02` `3e.m2.r03` |
+| 31 | `probabilite-une-epreuve` — Calculer une probabilité en comptant les issues | publiée | `3e.m2.r04` |
+| 32 | `probabilite-deux-epreuves` — Deux tirages : le tableau à double entrée | publiée | `3e.m2.r05` |
+| 33 | `frequence-et-probabilite` — Simuler le hasard : fréquences et probabilité | publiée | `3e.m2.r06` |
+| 34 | `programmer-des-blocs-personnalises` — Découper un programme en blocs | prévue | `3e.m5.r01` `3e.m5.r02` |
+| 35 | `boucles-et-conditions` — Boucles « jusqu’à » et conditions | prévue | `3e.m5.r03` |
+| 36 | `scripts-en-parallele` — Faire interagir des lutins | prévue | `3e.m5.r04` |
+| 37 | `rotation` — Faire tourner une figure : la rotation | prévue | `3e.m4.r07` `3e.m3.r06` |
+| 38 | `homothetie` — Agrandir depuis un point : l’homothétie | prévue | `3e.m4.r08` |
+| 39 | `effet-d-une-homothetie` — Longueurs, aires et volumes après une homothétie | prévue | `3e.m3.r07` `3e.m4.r08` |
+| 40 | `frises-pavages-rosaces` — Frises, pavages et rosaces | prévue | `3e.m4.r09` |
+| 41 | `demontrer-en-geometrie` — Rédiger une démonstration en géométrie | prévue | `3e.m4.r10` |
+| 42 | `volume-boule-et-assemblages` — Volume d’une boule et de solides assemblés | publiée | `3e.m3.r01` `3e.m3.r02` |
+| 43 | `grandeurs-composees` — Vitesse, débit, masse volumique | publiée | `3e.m3.r03` `3e.m3.r05` |
+| 44 | `conversions-grandeurs-composees` — Convertir des vitesses, des débits et des volumes | publiée | `3e.m3.r04` `3e.m3.r05` |
+| 45 | `se-reperer-sur-une-sphere` — Se repérer sur une sphère : latitude et longitude | prévue | `3e.m4.r01` |
+| 46 | `representations-des-solides` — Patrons, perspective et vues d’un solide | prévue | `3e.m4.r02` |
+| 47 | `sections-planes` — Couper un solide : les sections planes | prévue | `3e.m4.r03` |
 

@@ -11,8 +11,8 @@ export const unitsOfGrade = (gradeData) =>
     .flatMap((theme) => (theme.units ?? []).map((unit) => ({ ...unit, themeId: theme.id })))
     .sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
 
-/** A chapter's lessons in playing order, « Vers le brevet » last. */
-export const lessonsOfUnit = (unit) => [...(unit?.lessons ?? []), ...(unit?.synthesis ? [unit.synthesis] : [])];
+/** A chapter's lessons in playing order. */
+export const lessonsOfUnit = (unit) => unit?.lessons ?? [];
 
 /* ---------- pictures ---------- */
 // The medal of a chapter: its own picture where one was drawn (the validated mockup), else its theme's. A chapter is
@@ -42,7 +42,7 @@ const THEME_ICON = {
 };
 export const unitIcon = (unit) => ownIcon(unit?.id) ?? THEME_ICON[unit?.themeId ?? unit?.chapterId] ?? 'city';
 
-// The medal of a lesson: its world's picture where one was drawn, else its chapter's; « Vers le brevet » has its flag.
+// The medal of a lesson: its world's picture where one was drawn, else its chapter's.
 const WORLD_ICON = {
   'ligne-express': 'express',
   'party-road': 'party',
@@ -54,22 +54,16 @@ const WORLD_ICON = {
   'nile-pyramids': 'pyramid',
   'divisor-isles': 'gears',
 };
-export const lessonIcon = (lesson, worldId, unit) =>
-  lesson?.kind === 'synthesis' ? 'brevet' : (WORLD_ICON[worldId] ?? unitIcon(unit));
+export const lessonIcon = (lesson, worldId, unit) => WORLD_ICON[worldId] ?? unitIcon(unit);
 
 /* ---------- states ---------- */
 /**
- * The state of a chapter from the states of its lessons (`states[i].kind`: `soon` | `todo` | `now` | `done`, the last one
- * being « Vers le brevet » when the chapter has one).
+ * The state of a chapter from the states of its lessons (`states[i].kind`: `soon` | `todo` | `now` | `done`).
  * @returns {{ pips: string[], done: number, total: number, open: boolean, started: boolean, frac: number }}
  *   `pips`: one dot per lesson for the map (`hubArt › pip`); `open`: at least one lesson can be played.
  */
 export function unitSummary(lessons, states) {
-  const pips = lessons.map((lesson, i) => {
-    const kind = states[i]?.kind ?? 'soon';
-    if (lesson.kind === 'synthesis') return kind === 'soon' ? 'brevetsoon' : kind === 'done' ? 'done' : 'brevet';
-    return kind;
-  });
+  const pips = lessons.map((_, i) => states[i]?.kind ?? 'soon');
   const playable = states.filter((s) => s && s.kind !== 'soon');
   const done = playable.filter((s) => s.kind === 'done').length;
   const started = playable.some((s) => s.kind === 'now' || s.kind === 'done');

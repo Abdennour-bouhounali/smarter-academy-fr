@@ -320,7 +320,7 @@ export const REVISION = {
         {
           kind: 'task',
           title: 'Exercice 7',
-          level: 'Vers le brevet',
+          level: 'Comme au brevet',
           body: [
             {
               p: 'Un professeur a $1{\\,}080$ feuilles blanches et 756 feuilles de couleur. Il veut faire des paquets identiques qui utilisent toutes les feuilles.',

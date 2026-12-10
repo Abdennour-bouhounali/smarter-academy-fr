@@ -327,5 +327,5 @@ export const REVISION = {
       why: '$f(7) = 29$ : la lecture est approchée. $4x + 1 = 30$ donne $4x = 29$, puis $x = 7{,}25$.',
     },
   ],
-  next: 'Vers le brevet : la révision rapide de tout le chapitre.',
+  next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
 };

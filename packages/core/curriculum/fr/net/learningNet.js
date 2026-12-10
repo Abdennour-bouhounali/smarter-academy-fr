@@ -123,12 +123,12 @@ export function createLearningNet({ programme, net, lessonFiles, unitFiles, weig
 
   /**
    * La leçon d'ACCUEIL d'un item : la première leçon (ordre du cursus) qui le
-   * déclare. C'est là qu'on renvoie un élève qui bute sur cet item. Les leçons
-   * de synthèse ne sont jamais l'accueil d'un item. `null` for a stub (its grade has no lesson) and for an unknown id.
+   * déclare. C'est là qu'on renvoie un élève qui bute sur cet item. `null` for a stub (its grade has no lesson) and for
+   * an unknown id.
    */
   function homeLessonOf(itemId) {
     if (isStub(itemId)) return null;
-    return LESSONS.find((l) => l.kind !== 'synthesis' && l.programmeItems.includes(itemId)) ?? null;
+    return LESSONS.find((l) => l.programmeItems.includes(itemId)) ?? null;
   }
 
   /** Les leçons (existantes ou prévues) qui déclarent l'item, dans l'ordre du cursus. */

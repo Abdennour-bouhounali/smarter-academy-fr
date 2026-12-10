@@ -126,7 +126,7 @@ describe('« la page de révision » (REVISION_PAGE.md)', () => {
     expect(lessonsWithPack('revision')).toContain('trouver-le-pgcd');
     expect(hasRevision('trouver-le-pgcd')).toBe(true);
     expect(toolHasContent('trouver-le-pgcd', 'revision')).toBe(true);
-    expect(hasRevision('vers-le-brevet-multiples-et-diviseurs')).toBe(false);
+    expect(hasRevision('reciproque-de-thales')).toBe(false);
     expect(revisionPath('trouver-le-pgcd')).toBe('/espace/revision/trouver-le-pgcd');
     expect(revisionPath('trouver-le-pgcd', 'enseignant')).toBe('/enseignant/revision/trouver-le-pgcd');
   });
@@ -191,7 +191,7 @@ describe('« la page de révision » (REVISION_PAGE.md)', () => {
   }
 
   it('« le résumé de l’unité » shows what exists: a unit has one as soon as ONE lesson has its sheets (owner, 2026-12-10)', () => {
-    // its lessons in the unit's order, the synthesis (« Vers le brevet ») and the old « leçons complètes » apart
+    // its lessons in the unit's order, the old « leçons complètes » apart
     expect(summaryLessons(getUnitById('multiples-et-diviseurs')).map((l) => l.id)).toEqual([
       'decomposer-en-facteurs-premiers',
       'trouver-le-pgcd',
@@ -204,8 +204,7 @@ describe('« la page de révision » (REVISION_PAGE.md)', () => {
       'thales-configuration-papillon',
     ]);
     for (const unit of [getUnitById('thales-et-triangles-semblables'), getUnitById('multiples-et-diviseurs')])
-      for (const lesson of summaryLessons(unit))
-        expect(lesson.kind === 'legacy' || lesson.kind === 'synthesis', lesson.id).toBe(false);
+      for (const lesson of summaryLessons(unit)) expect(lesson.kind === 'legacy', lesson.id).toBe(false);
     expect(summaryLessons(null)).toEqual([]);
     expect(unitSummaryPath('multiples-et-diviseurs')).toBe('/espace/revision/unite/multiples-et-diviseurs');
   });

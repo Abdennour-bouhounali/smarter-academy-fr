@@ -20,7 +20,7 @@ describe('groupLessonsByUnit', () => {
     expect(groups.units.map((u) => u.id)).toEqual(['u1']);
     const unitIds = new Set(groups.units.flatMap((u) => {
       const unit = unitById(u.id);
-      return [...unit.lessons.map((l) => l.id), ...(unit.synthesis ? [unit.synthesis.id] : [])];
+      return unit.lessons.map((l) => l.id);
     }));
     expect(groups.rest.some((l) => unitIds.has(l.id))).toBe(false);
     expect(groups.rest.length + unitIds.size).toBe(chapter1.lessons.length);
@@ -30,7 +30,7 @@ describe('groupLessonsByUnit', () => {
     const all = grade.chapters.flatMap((c) => c.lessons);
     const groups = groupLessonsByUnit(grade.chapters, all);
     expect(groups.units.length).toBe(grade.chapters.reduce((n, c) => n + (c.units?.length ?? 0), 0));
-    const unitLessonCount = groups.units.reduce((n, u) => n + u.lessons.length + (u.synthesis ? 1 : 0), 0);
+    const unitLessonCount = groups.units.reduce((n, u) => n + u.lessons.length, 0);
     expect(groups.rest.length).toBe(all.length - unitLessonCount);
   });
 });

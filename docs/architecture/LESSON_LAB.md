@@ -86,8 +86,8 @@ on the workbench (they remain the first lab's, §1–§7).
   situations (a car, a cheetah, an ant, a tap, a pump, a leak, a tablecloth, a stamp, a sheet, an aquarium, a box). A
   volume offers four pairs of units only (it stops at 10⁶). Plain too: bars and a grid, no drag.
   Since 2026-12-08 a twenty-fourth, `series-atelier` « L’atelier des séries » (`workbench/seriesAtelier.js`,
-  `tools/SeriesAtelier.jsx`, `tools/seriesPictures.jsx`), for `etendue-d-une-serie` (it serves the chapter's « Vers le
-  brevet »), at the level of « L’atelier des machines »: ONE series seen in three LINKED views at once — the raw values
+  `tools/SeriesAtelier.jsx`, `tools/seriesPictures.jsx`), for `etendue-d-une-serie`,
+  at the level of « L’atelier des machines »: ONE series seen in three LINKED views at once — the raw values
   (each TYPED: click, write, Entrée; « + une valeur », × to take one away; 2 to 12 values), a chart with one bar per
   value DRAGGED up or down (↑ ↓ too; `data-lab-drag`), and the ordered line whose chips SLIDE into order as he changes
   them (and on arrival); a value under the hand lights in all three. Four tabs choose the indicator drawn live: the

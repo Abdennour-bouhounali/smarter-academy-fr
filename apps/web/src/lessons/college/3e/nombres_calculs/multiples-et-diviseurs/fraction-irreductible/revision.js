@@ -349,7 +349,7 @@ export const REVISION = {
         {
           kind: 'task',
           title: 'Exercice 7',
-          level: 'Vers le brevet',
+          level: 'Comme au brevet',
           body: [
             {
               p: 'Un libraire a 836 romans et 741 bandes dessinées. Il veut faire des paquets identiques qui utilisent tous les livres.',

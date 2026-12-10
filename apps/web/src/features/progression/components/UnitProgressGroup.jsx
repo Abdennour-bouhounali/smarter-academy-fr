@@ -47,7 +47,6 @@ export default function UnitProgressGroup({ group, defaultOpen = false, profileS
             {group.subtitle && <span className="block text-xs text-slate-500 mt-0.5 line-clamp-2">{group.subtitle}</span>}
             <span className="block text-[11px] font-mono-jetbrains text-slate-500 mt-1">
               {t('progression.curriculum.unitLessons', { count: group.lessonCount })}
-              {group.hasSynthesis ? ` + ${t('unit.synthesisTitle')}` : ''}
               {built && ` · ${t('progression.curriculum.lessonsDone', { done: group.agg.done, total: group.lessons.length })}`}
               {group.comingSoon > 0 && ` · ${t('progression.curriculum.comingSoonLessons', { count: group.comingSoon })}`}
             </span>

@@ -1,6 +1,10 @@
 > **LIVE since 2026-11-30, NOT validated by the owner.** The data now lives in `packages/core/curriculum/fr/` (items in
 > `net/official_programme_college.json`, links and threads in `net/learning_net_college.json`, `lessons_6e` / `units_6e` /
 > `programme_6e_2026_2027.json`); `draft/` is kept as the record of what was reviewed. What the merge changed: (h) below.
+> **2026-12-10: the founder deleted the end-of-unit lessons** (« delete Vers le brevet totaly », then « Yes, delete all »):
+> every lesson of kind `synthesis` left the catalogue and its unit's `synthesisLessonCode` went with it; their codes are
+> never reused. Rows below that describe them (in *italics*, or marked « deleted ») are history. The live 6e catalogue: 16 units, 66 lessons,
+> 211 learning points (the draft files below keep their 82 lessons as a record).
 
 # 6e mathematics — the net DRAFT (2026-11-30)
 
@@ -233,9 +237,9 @@ The order of the units is the **platform’s**: the official texts fix what is t
 | | |
 |---|---|
 | Programme items | **107**: m1 43, m2 15, m3 23, m4 22, m5 4 · 82 « objectifs » + 25 « automatismes » · every one declared by at least one lesson |
-| Units | 16 — 6 with 3 lessons, 6 with 4 lessons, 4 with 6 lessons (plus the synthesis) |
-| Lessons | 82 = 66 lessons + 16 « Bilan » syntheses |
-| Learning points | 226 = 210 in the 66 lessons (2 to 5 each, mean 3.2) + 16 integrating points, one per synthesis; **18** of them beyond the programme, in 9 lessons |
+| Units | 16 — 6 with 3 lessons, 6 with 4 lessons, 4 with 6 lessons |
+| Lessons | 66 (82 until the 16 « Bilan » syntheses were deleted on 2026-12-10) |
+| Learning points | 210 in the 66 lessons when drafted (2 to 5 each, mean 3.2), **18** of them beyond the programme, in 9 lessons; 211 since the merge (§(h)); the 16 integrating points were deleted with the syntheses on 2026-12-10 |
 | Links | 160: 154 `requires`, 6 `extends`, 0 `consolidates` — all weighted: **114 core, 46 support** |
 | Threads | 17 (12 live threads receive 6e members, 5 new) |
 | Lesson pairs checked against the net | 138 (none unexplained) |
@@ -254,7 +258,7 @@ The order of the units is the **platform’s**: the official texts fix what is t
   home of `6e.m1.r08` (mixed numbers), and `lire-et-appliquer-un-pourcentage` declares it too (the percentage writing);
   `trouver-des-nombres-inconnus` declares `6e.m1.r29` (fill-in equalities); `quadrilateres-particuliers` declares `6e.m4.r03`;
   `patron-et-perspective-du-pave` declares `6e.m4.r21`–`r22`; `trajets-a-vitesse-constante` declares `6e.m2.r13`.
-- Units hold 3 to 6 lessons plus their synthesis (4 to 7 in all, the rule of `catalogue.test.js`).
+- Units hold 3 to 6 lessons (until 2026-12-10 each also had a synthesis, now deleted).
 - Every point is written from the item and its « exemple de réussite » (exemples 6e 2025), with the official examples’ numbers where they
   help (3,7 × 2,9; 295 roses; 6 + 24 × 5 allumettes; 42 % de glucides; la chèvre et sa corde de 8 m). A lesson’s own context and numbers
   are for the lesson to invent; these are only the pitch.
@@ -284,7 +288,7 @@ symmetric point is defined by it); fractions before probability; the pre-algebra
 fractions and patterns are sure.
 
 **Learning points, syntheses, weights, threads**
-- A synthesis is a « Bilan » (no exam closes 6e): one integrating point « Résoudre un problème qui mobilise les capacités de l’unité … »,
+- *(deleted 2026-12-10)* A synthesis was a « Bilan » (no exam closes 6e): one integrating point « Résoudre un problème qui mobilise les capacités de l’unité … »,
   its prerequisites the last point of each lesson of the unit (sometimes a beyond-programme point, since those come last).
 - Weight rule (`LEARNING_NET.md` §2.4): `core` when a student cannot pass the exercises of the target while failing the source; `support`
   otherwise, with the reason. When unsure: support. 6e is not yet a weighted grade, and its first items (numeration, codes,
@@ -420,4 +424,4 @@ built on the 2019–2020 texts (R1 §2.1): the second is covered (beyond), the f
   only the tests by 2, 5 and 10 (programme_maths_c3_2025.txt l. 304, 559); the tests by 3 and 9 are a 5e objective of the
   2026 text (l. 445), and the national test at the start of 5e (September 2026) still assesses « les critères de
   divisibilité par 2, 3, 5, 9 et 10 » (R1; `_txt/eva5e_2026_maths.txt` l. 388). R2 rates the point « occasional ». The
-  unit's « Bilan » now needs P5 (the last point). This makes 19 beyond-programme points in 10 lessons.
+  unit's « Bilan » then needed P5 (deleted 2026-12-10). This makes 19 beyond-programme points in 10 lessons.

@@ -1,7 +1,8 @@
 # 3e — « Thalès et triangles semblables » — design of the unit's lessons
 
 The unit `thales-et-triangles-semblables` (chapter `espace_geometrie`) has four lessons: `triangles-semblables`,
-`thales-configuration-papillon`, `reciproque-de-thales`, `vers-le-brevet-thales-et-triangles-semblables`. They are
+`thales-configuration-papillon`, `reciproque-de-thales`, `vers-le-brevet-thales-et-triangles-semblables` (deleted
+2026-12-10 by the founder, with every end-of-unit lesson: the unit now has three). They are
 played on the world « Les pyramides » (`nile-pyramids`), designed and built FIRST in the Algerian platform
 (`../smarter-academy-dz`, branch `feat/thales-pyramids`, `docs/reports/PYRAMIDS_WORLD_PLAN.md`) — « Test 2 » of
 `docs/TWO_PLATFORMS_PLAN.md` §7. **Only lesson 2 is designed here** (the first French lesson on the world, as test 2
@@ -296,7 +297,7 @@ cards; the kind `scale` and the claim `scale` (ported, unused); the leg « k » 
 - `reciproque-de-thales`: dock 1 « Le champ du Nil » at the next flood — he stakes a NEW canal, parallel only when the
   ratios are equal AND the points stand in the same order; a butterfly stake on the wrong side is the trap; it builds on
   K1's crooked rounds (the contrapositive) and extends K1's sentence.
-- `vers-le-brevet-thales-et-triangles-semblables`: no key; the docks become mission docks with brevet problems.
+- `vers-le-brevet-thales-et-triangles-semblables` (deleted 2026-12-10 by the founder): no key; the docks become mission docks with brevet problems.
 
 ### 8bis. Port maps of lessons 1 and 3 (step P, 2026-11-26 — read-only inventories of `../smarter-academy-dz`; nothing built)
 

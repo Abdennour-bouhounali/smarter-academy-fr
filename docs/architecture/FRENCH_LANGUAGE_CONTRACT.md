@@ -94,7 +94,7 @@ The game world (step 1C fixes these with the worlds' own sentences):
 | world `divisor-isles` | أرخبيل القواسم | **L'archipel des diviseurs** |
 | world `mission-isle` | جزيرة المهمّات | **L'île des missions** |
 | world `root-courts` | قصر الساحات | **Le palais des dalles** (NOT « le palais des cours » — « cours » reads as lessons): its rooms are « salles », its measuring rod the « toise » |
-| synthesis lesson | أدمج تعلّماتي | **Vers le brevet** |
+| synthesis lesson | أدمج تعلّماتي | **none** — « Vers le brevet », the French end-of-unit lesson, was deleted by the founder on 2026-12-10 (a unit is revised in « La rue du chapitre »); « Vers le brevet » names nothing on the platform any more |
 
 Games glossary: **an in-game level is a « palier »** (« Palier 12 », « Carte des paliers ») — the same word as a step of
 the practice space.

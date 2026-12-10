@@ -59,16 +59,8 @@ describe('the workbench’s tools', () => {
       expect.arrayContaining(['share-atelier', 'equation-atelier', 'zero-product-atelier']),
     );
   });
-  it('the end-of-unit lessons meet their unit’s ateliers again', () => {
-    expect(benchToolsFor('vers-le-brevet-multiples-et-diviseurs').useful.length).toBe(4);
-    expect(benchToolsFor('vers-le-brevet-la-notion-de-fonction').useful.length).toBe(3);
-  });
-  it('« Comparer des séries » opens « L’atelier des séries », under its chapter’s domain; its « Vers le brevet » meets it again', () => {
+  it('« Comparer des séries » opens « L’atelier des séries », under its chapter’s domain', () => {
     expect(benchToolsFor('etendue-d-une-serie').mine.map((t) => t.id)).toEqual(['series-atelier']);
-    expect(hasBench('vers-le-brevet-statistiques-et-probabilites')).toBe(true);
-    expect(benchToolsFor('vers-le-brevet-statistiques-et-probabilites').useful.map((t) => t.id)).toContain(
-      'series-atelier',
-    );
     const own = benchToolsFor('etendue-d-une-serie').gallery.find((g) =>
       g.tools.some((t) => t.id === 'series-atelier'),
     );

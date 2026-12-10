@@ -28,11 +28,10 @@ describe('the hub reads the catalogue', () => {
     }
   });
 
-  it('puts « Vers le brevet » last and gives it its flag', () => {
-    const unit = unitsOfGrade(grades.find((g) => g.id === '3e')).find((u) => u.synthesis);
+  it('gives a lesson its world’s medal, else its chapter’s', () => {
+    const unit = unitsOfGrade(grades.find((g) => g.id === '3e'))[0];
     const lessons = lessonsOfUnit(unit);
-    expect(lessons[lessons.length - 1].kind).toBe('synthesis');
-    expect(lessonIcon(lessons[lessons.length - 1], null, unit)).toBe('brevet');
+    expect(lessonIcon(lessons[0], 'ligne-express', unit)).toBe('express');
     expect(ico(lessonIcon(lessons[0], 'a-world-with-no-picture', unit))).toMatch(/^<svg viewBox/);
     expect(() => ico('nothing')).toThrow();
   });
@@ -78,7 +77,7 @@ describe('a chapter', () => {
   });
 
   it('summarises its lessons: dots, what is done, what is next', () => {
-    const lessons = [{ kind: 'lesson' }, { kind: 'lesson' }, { kind: 'lesson' }, { kind: 'synthesis' }];
+    const lessons = [{ kind: 'lesson' }, { kind: 'lesson' }, { kind: 'lesson' }, { kind: 'lesson' }];
     const states = [
       { kind: 'done', percent: 100 },
       { kind: 'now', percent: 40 },
@@ -86,13 +85,13 @@ describe('a chapter', () => {
       { kind: 'todo', percent: 0 },
     ];
     const s = unitSummary(lessons, states);
-    expect(s.pips).toEqual(['done', 'now', 'soon', 'brevet']);
+    expect(s.pips).toEqual(['done', 'now', 'soon', 'todo']);
     expect(s.done).toBe(1);
     expect(s.open).toBe(true);
     expect(s.frac).toBeCloseTo(0.35);
     expect(nextLessonIndex(states)).toBe(1);
     expect(nextLessonIndex([{ kind: 'done' }, { kind: 'soon' }])).toBe(null);
-    expect(unitSummary(lessons.slice(2), [{ kind: 'soon' }, { kind: 'soon' }])).toMatchObject({ open: false, pips: ['soon', 'brevetsoon'] });
+    expect(unitSummary(lessons.slice(2), [{ kind: 'soon' }, { kind: 'soon' }])).toMatchObject({ open: false, pips: ['soon', 'soon'] });
   });
 });
 

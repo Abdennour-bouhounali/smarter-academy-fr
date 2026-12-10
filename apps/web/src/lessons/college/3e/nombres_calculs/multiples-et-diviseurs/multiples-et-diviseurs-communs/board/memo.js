@@ -264,5 +264,5 @@ export const MEMO = {
     'Une équipe D de 4 jours rejoint les équipes de 12, 17 et 18 jours : le jour de rendez-vous change-t-il ? Pourquoi ?',
   ],
   extendCheck: { sevenEleven: 77, sevenTwentyOne: 21, commonSixEight: [24, 48, 72, 96], withFourth: 613 },
-  next: 'La séance suivante : « Rendre une fraction irréductible » — diviser ses deux termes par leur PGCD.',
+  next: 'Fin du chapitre : sa révision est le « Résumé du chapitre », dont les tableaux s’impriment.',
 };

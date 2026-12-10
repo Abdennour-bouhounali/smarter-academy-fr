@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Trophy, Landmark, Clock } from 'lucide-react';
+import { ChevronDown, Trophy, Clock } from 'lucide-react';
 import { ArrowForward } from '../../../components/common/DirectionalIcons';
 import { LearningPointCard } from '../../../lessons/common/components/LearningPointMastery';
 import MasteryChips from './MasteryChips';
@@ -75,11 +75,6 @@ export default function LessonProgressRow({ node, profileStatus, onExplain }) {
               <Link to={node.lesson.path} className="font-space font-bold text-slate-900 text-base hover:text-nav-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-nav-accent rounded">
                 <MathLabel>{node.lesson.title}</MathLabel>
               </Link>
-              {node.isSynthesis && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 text-amber-800 px-2 py-0.5 text-[11px] font-mono-jetbrains font-bold">
-                  <Landmark size={11} aria-hidden="true" /> {t('progression.curriculum.synthesisTag')}
-                </span>
-              )}
             </div>
 
             <PathProgress percent={node.progressPercent} className="mt-2 max-w-xs" />

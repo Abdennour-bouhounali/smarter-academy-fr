@@ -6,13 +6,20 @@
 >
 > **The four grades are LIVE** (`packages/core/curriculum/fr/`), written from `docs/curriculum/officiel/` and NOT yet
 > validated by the owner (`verified: false`; one review sheet per grade, `docs/curriculum/net-<grade>/REVIEW.md`):
-> - **3e** since 2026-11-22: 55 items (2020 text), 13 units, 60 lessons (47 + 13 « Vers le brevet » syntheses), 170
->   learning points (unit 1 « Multiples et diviseurs » reshaped by the owner on 2026-11-23);
-> - **4e** since 2026-11-30: 79 items (2020 text, each with `in2026`), 13 units, 71 lessons (58 + 13 « Bilan »), 208 points;
-> - **5e** since 2026-11-30: 99 items (2026 cycle 4 text, in force in 5e), 13 units, 77 lessons (64 + 13 « Bilan »), 226 points;
-> - **6e** since 2026-11-30: 107 items (2025 cycle 3 text), 16 units, 82 lessons (66 + 16 « Bilan »), 227 points.
-> Totals: 340 items, 598 links (every one weighted core / support), 23 threads, 55 units, 290 lessons (7 built and
-> `available`, the rest `coming_soon`), 831 learning points. A 5e / 6e item keeps the official `heading` it is printed
+> - **3e** since 2026-11-22: 55 items (2020 text), 13 units, 47 lessons, 157 learning points (unit 1 « Multiples et
+>   diviseurs » reshaped by the owner on 2026-11-23);
+> - **4e** since 2026-11-30: 79 items (2020 text, each with `in2026`), 13 units, 58 lessons, 195 points;
+> - **5e** since 2026-11-30: 99 items (2026 cycle 4 text, in force in 5e), 13 units, 64 lessons, 213 points;
+> - **6e** since 2026-11-30: 107 items (2025 cycle 3 text), 16 units, 66 lessons, 211 points.
+> Totals: 340 items, 598 links (every one weighted core / support), 23 threads, 55 units, 235 lessons (35 built and
+> `available` on 2026-12-10, the rest `coming_soon`), 776 learning points.
+> **2026-12-10 — the end-of-unit lessons are DELETED** (the founder: « delete Vers le brevet totaly », then « Yes, delete
+> all »): the 55 lessons of kind `synthesis` — 3e's 13 « Vers le brevet — … » (9 built), the 42 « Bilan — … » of 6e, 5e,
+> 4e (none built) — left the catalogue, and `synthesisLessonCode` left the units. Their codes are NEVER reused. Their nine
+> built lessons' points are kept in the `retired` record of `learning_points.lock.json`
+> (`npm run generate:lp-lock -- --retire=<code>`). Their database
+> rows: archived locally by the coordinator; in production every deploy runs `smarter:prune-retired-learning-points`, which
+> DELETES a catalogue-absent lesson no student ever touched (archived or not) and archives one with history. A 5e / 6e item keeps the official `heading` it is printed
 > under and its `kind` (objectif / automatisme / cadrage), and `parts`, `automatismes`, `formulas`, `officialDomain` where
 > the text has them. What the sections below do not say yet:
 > - a **stub** (`stub: true`) is a real prerequisite whose own grade has no lesson: it has NO home lesson
@@ -67,7 +74,7 @@ The net solves four problems with one structure:
 |---|---|---|---|
 | Official programme | `net/official_programme_college.json` | `grades` (6e–3e), `domains` (the five thèmes, `verified: false`), `segments`, `items`, verbatim, with their source | 4 grades, 5 domains, 20 segments, 340 items (2026-11-30) |
 | The net | `net/learning_net_college.json` | `linkTypes`, `threads`, `links` between items, a link into a classified grade carrying a **weight** (§2.4) | 23 threads, 598 links (2026-11-30) |
-| The lessons | `{lessons,units,programme}_<grade>_2026_2027.json` | every lesson and unit, each lesson's `programmeItems` | 55 units, 290 lessons; every grade `curriculumStatus: 'lessons_planned'` |
+| The lessons | `{lessons,units,programme}_<grade>_2026_2027.json` | every lesson and unit, each lesson's `programmeItems` | 55 units, 235 lessons; every grade `curriculumStatus: 'lessons_planned'` |
 
 Resolver (pure, tested): `net/learningNet.js`. `createLearningNet({ programme, net, lessonFiles, unitFiles,
 weightedGrades })` builds a net from any data (the tests use neutral fixtures); the module also exports the net built
@@ -109,8 +116,7 @@ not a tested one).
 
 Invariants (`net/learningNet.test.js`, on fixtures): both ends exist and differ; never backwards in time (grade, then
 segment of `from` ≤ those of `to`); no cycle, all types together; the added value / the note is present; every item
-in exactly one thread; every item has a home lesson; lesson codes unique; a lesson declares items of its own grade, a
-synthesis none, and a unit's synthesis comes last; no « renvoi en avant » between two published lessons of the same
+in exactly one thread; every item has a home lesson; lesson codes unique; a lesson declares items of its own grade; no « renvoi en avant » between two published lessons of the same
 grade; the catalogue does not contradict the net (§5, with a closed list `KNOWN` of explained gaps).
 
 ### 2.3 Threads and lessons
@@ -120,7 +126,7 @@ written yet.
 
 **Lessons.** The resolver reports `status: 'available'` for a published lesson and `'planned'` for a `coming_soon`
 one. A lesson may list several items and several lessons may share one. The **home lesson** of an item is the first
-lesson in curriculum order (grade, then `order`) that declares it, synthesis excluded: a struggling student is sent
+lesson in curriculum order (grade, then `order`) that declares it: a struggling student is sent
 there. Lesson-level fields (`code`, `unitId`, `order`, `kind`, `programmeItems`, `pointsToLearn`,
 `prerequisiteLessonCodes`, `pointPrerequisites`, `status`) are those of the catalogue `[NOT CHECKED 2026-11-22]` for
 the exact list: the French files are empty, so no entry shows it.
@@ -186,8 +192,8 @@ teacher's insights (`LEARNING_ARCHITECTURE.md`).
 
 - `scripts/learning-net-queue.mjs` writes `docs/curriculum/GENERATION_QUEUE.md` and `generation-queue.json`: Phase A,
   what the anchor grade (the last of `GRADES`, i.e. 3e) needs NOW, unit by unit, its direct prerequisites at the most
-  recent year; then phases B… the whole upstream chain of every lesson, from the anchor down; a synthesis right after
-  its unit's last lesson; the « renvois en avant » listed. Empty today.
+  recent year; then phases B… the whole upstream chain of every lesson, from the anchor down; the « renvois en avant »
+  listed. Its size is written at the top of the generated file.
 - **Fix a transcription:** edit the item's `text`; never its id. **Add a link:** append to `links`, then
   `npx vitest run curriculum/fr/net` in `packages/core`. **Re-scope a lesson:** edit its `programmeItems`. **Weigh a
   link:** set `weight` (and `weightNote` for a support); when unsure, it is support.

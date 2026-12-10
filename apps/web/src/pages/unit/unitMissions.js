@@ -23,7 +23,7 @@ export const unitMissionOf = (unitId) => UNIT_MISSIONS[unitId] ?? null;
 
 /**
  * L'état de l'unité pour CET élève, à partir de la progression de chaque leçon (pure, testée) :
- *   lessons : [{ id, done, available }] dans l'ordre (leçons puis synthèse) → { done, current, keysEarned, finished }
+ *   lessons : [{ id, done, available }] dans l'ordre des leçons → { done, current, keysEarned, finished }
  *   `current` : la première leçon ouverte non terminée (sinon null : l'unité est finie).
  */
 export function unitState(lessons, mission) {

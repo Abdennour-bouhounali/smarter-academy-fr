@@ -51,7 +51,7 @@ function render(ui, url, user) {
 describe('3e — a catalogue of coming-soon lessons and its first published one', () => {
   it('has 13 units, every lesson coming soon but the published one, and a lesson path for that one only', () => {
     expect(units).toHaveLength(13);
-    expect(lessons).toHaveLength(60);
+    expect(lessons).toHaveLength(47);
     expect(PUBLISHED).toContain(FIRST);
     expect(lessons.filter((l) => l.status === 'available').map((l) => l.id).sort()).toEqual([...PUBLISHED].sort());
     for (const l of lessons) {
@@ -71,7 +71,7 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
     for (const unit of units) {
       const html = render(<UnitPage />, unit.path, user);
       expect(html, unit.id).toContain(`data-unit="${unit.id}"`);
-      for (const l of [...unit.lessons, unit.synthesis]) {
+      for (const l of unit.lessons) {
         if (PUBLISHED.includes(l.id) || LEGACY.includes(l.id)) {
           expect(html, l.id).not.toContain(`data-lesson-draft="${l.id}"`);
           expect(html, l.id).toContain(`href="${l.path}"`);
@@ -131,8 +131,8 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
     const shown = applyProgressionView(tree, DEFAULT_VIEW);
     const groups = shown.grades.flatMap((g) => g.fields.flatMap((f) => f.groups));
     expect(groups.map((g) => g.id).sort()).toEqual(units.map((u) => u.id).sort());
-    // « n lessons + the synthesis · n + 1 in preparation ».
-    for (const g of groups) expect(g.comingSoon, g.id).toBe(g.lessonCount + (g.hasSynthesis ? 1 : 0));
+    // « n lessons · n in preparation ».
+    for (const g of groups) expect(g.comingSoon, g.id).toBe(g.lessonCount);
   });
 
   it('class session cards: an announced earlier lesson has its code and no link; a published one links', () => {

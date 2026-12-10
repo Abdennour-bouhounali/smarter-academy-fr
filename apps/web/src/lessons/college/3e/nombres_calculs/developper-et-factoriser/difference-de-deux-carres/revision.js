@@ -285,7 +285,7 @@ export const REVISION = {
         {
           kind: 'task',
           title: 'Exercice 7',
-          level: 'Vers le brevet',
+          level: 'Comme au brevet',
           body: [
             { p: 'On donne $F = (x - 2)^2 - 9$.' },
             {

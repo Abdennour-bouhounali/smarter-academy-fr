@@ -508,10 +508,6 @@ export const ROAD = {
   method: fr(
     'La méthode : je cherche le plus petit multiple commun non nul (les listes, ou les briques avec leur plus grand exposant), puis je reviens à l’histoire : une heure, un jour, des passages.',
   ),
-  next: {
-    title: 'Vers le brevet — Multiples et diviseurs',
-    path: '/courses/college/3e/nombres_calculs/vers-le-brevet-multiples-et-diviseurs',
-  },
   places: [
     bus,
     beacons,

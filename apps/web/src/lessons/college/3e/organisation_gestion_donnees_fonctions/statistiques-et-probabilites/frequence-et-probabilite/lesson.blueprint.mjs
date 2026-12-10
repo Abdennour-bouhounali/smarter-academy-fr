@@ -244,7 +244,7 @@ export default {
     ],
     brevet:
       'on écrit le calcul de la fréquence — le nombre de sorties divisé par le nombre d’essais —, on la compare à la probabilité, et l’on conclut par une phrase prudente : « sans doute », « on peut penser que ».',
-    next: 'La leçon suivante : « Vers le brevet », la révision rapide de tout le chapitre.',
+    next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
     // « Le monde réglable »: ONE story for the chapter, « La fête du collège » (its road: world/places.js — the maths

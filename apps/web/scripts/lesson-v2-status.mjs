@@ -116,7 +116,8 @@ async function statusOf(entry) {
 
   add('pack: lesson.pack.js, its flags in the generated index', has('lesson.pack.js') && Boolean(entry.pack));
   add('S2 world: named in the pack', Boolean(flags.world), flags.world ?? 'no world');
-  // THE LAST LESSON OF A UNIT (« Vers le brevet », world « mission-isle », docs/reports/INTEGRATION_LESSON_PLAN.md) is not a
+  // THE LAST LESSON OF A UNIT (world « mission-isle », docs/reports/INTEGRATION_LESSON_PLAN.md — inherited; the French
+  // « Vers le brevet » was deleted on 2026-12-10, no French lesson mounts the island) is not a
   // lesson of keys: no forge, no trainer, no knowledge map, no instrument. It is judged on its missions (data files of
   // `missions/`, each with its test), its island's content, its bank, its walk — and, like every lesson, on the board
   // and the class test.

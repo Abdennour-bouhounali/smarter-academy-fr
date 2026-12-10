@@ -37,6 +37,14 @@ describe('learning_points.lock.json', () => {
     expect(broken, HOW).toEqual([]);
   });
 
+  it('never gives a retired lesson’s code to a lesson again, and keeps its points on record', () => {
+    for (const [code, entry] of Object.entries(lock.retired)) {
+      expect(byCode.has(code), `${code} was retired on ${entry.retiredOn}`).toBe(false);
+      expect(lock.lessons[code], code).toBeUndefined();
+      expect(entry.points.length, code).toBeGreaterThan(0);
+    }
+  });
+
   it('locks every lesson of the catalogue and every one of its points (no point left out of the lock)', () => {
     const missing = catalogue.flatMap((l) => {
       const entry = lock.lessons[l.code];

@@ -202,7 +202,7 @@ export function parseLessonConfig(lessonDir) {
         .filter((e) => typeof e.term === 'string')
     : [];
 
-  // Phase 8 : la NATURE de la leçon ('lesson' | 'synthesis') et ses RESSOURCES
+  // Phase 8 : la NATURE de la leçon ('lesson'; la synthèse a été supprimée le 2026-12-10) et ses RESSOURCES
   // déclarées (manipulations, méthodes, situation) — des littéraux, comme tout
   // le reste, pour que validate-lessons.mjs et l'export du registre les lisent.
   const kindValue = literalValue(propOf(configNode, 'kind'));

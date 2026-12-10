@@ -220,7 +220,7 @@ export default {
     ],
     brevet:
       'on donne les deux solutions d’une équation, mais une seule réponse à un problème de longueur — en disant pourquoi on écarte l’autre.',
-    next: 'L’unité se termine par « Vers le brevet » : la révision rapide de ses quatre leçons.',
+    next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
     // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the film club's square screen, two

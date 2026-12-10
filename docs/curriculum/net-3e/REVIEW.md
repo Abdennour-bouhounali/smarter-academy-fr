@@ -1,5 +1,9 @@
 # 3e mathematics — the reviewed net (2026-11-22)
 
+> **2026-12-10: the founder deleted the end-of-unit lessons** (« delete Vers le brevet totaly », then « Yes, delete all »):
+> every lesson of kind `synthesis` left the catalogue and its unit's `synthesisLessonCode` went with it; their codes are
+> never reused. Rows below that describe them (in *italics*, or marked « deleted ») are history. Today: 13 units, 47 lessons, 157 learning points.
+
 **Status:** LIVE since 2026-11-22. This document is the review of the 3e net; the data itself lives in
 `packages/core/curriculum/fr/` (one source of truth) and every lesson is `coming_soon` until it is built.
 **Sources:** only the official texts in `docs/curriculum/officiel/` (their `README.md` says which applies when). No
@@ -13,7 +17,7 @@ textbook, no website, no memory of a textbook's chapters.
 | `packages/core/curriculum/fr/net/horizon_2028.json` | the 19 « horizon 2028 » items (what the 2026 programme adds to 3e), with their 21 links and their `attachesTo` — NOT loaded by the resolver |
 | `packages/core/curriculum/fr/net/learning_net_college.json` | the threads and the live links (`requires` / `extends` / `consolidates`): 115 into 3e items since 2026-11-30 (113 before), every one weighted `core` or `support` |
 | `packages/core/curriculum/fr/units_3e_2026_2027.json` | 13 teaching units, in the platform's year order |
-| `packages/core/curriculum/fr/lessons_3e_2026_2027.json` | 60 lessons: 47 lessons of discovery + 13 « Vers le brevet » syntheses |
+| `packages/core/curriculum/fr/lessons_3e_2026_2027.json` | 47 lessons of discovery (the 13 « Vers le brevet » syntheses were deleted on 2026-12-10) |
 | `packages/core/curriculum/fr/programme_3e_2026_2027.json` | one official topic per thème (the segments `3e.m1`…`3e.m5`), what each lesson's `sourceTopicId` names |
 | `packages/core/curriculum/fr/learning_points.lock.json` | the learning points of every lesson, in order (append-only once a lesson is built; `npm run generate:lp-lock`) |
 | `fr_dz_table.json` (this folder) | 59 rows pairing a 3e lesson with an Algerian 4AM / 3AM lesson |
@@ -168,8 +172,8 @@ fractions » moves to unit 4. **Beyond the programme**: the 2020 3e text names n
 | Programme items | **74**: 55 taught in 3e in 2026-2027 (thème A 15, B 19, C 7, D 10, E 4) · 19 horizon 2028. The 53 former stubs (4e 43, 5e 9, 6e 1) are full items since 2026-11-30, reviewed in `net-4e/`, `net-5e/`, `net-6e/` |
 | How the 55 fare in 2026 | 19 kept · 20 changed · 16 absent (leave 3e in 2028) |
 | Units | 13 |
-| Lessons | 60 = 47 lessons + 13 syntheses |
-| Learning points | 170 = 157 in the 47 lessons (3 or 4 each, mean 3.3) + 13 integrating points, one per synthesis (166 until the four R3 extras of 2026-11-30, section (f)) |
+| Lessons | 47 (60 until the 13 syntheses were deleted on 2026-12-10) |
+| Learning points | 157 in the 47 lessons (3 or 4 each, mean 3.3), the four R3 extras of 2026-11-30 included (section (f)); the 13 integrating points of the syntheses were deleted with them on 2026-12-10 |
 | Links | 136 (115 live + 21 into horizon items): 94 `requires`, 33 `extends`, 9 `consolidates` — all into 3e items, so all weighted: **97 core, 39 support** (2026-11-30: `5e.m2.r06 → 3e.m2.r03` and `5e.m3.r02 → 3e.m3.r02` added when the 5e stubs became full items — `net-5e/REVIEW.md` (h)) |
 | Threads | 17 |
 | Lesson pairs checked against the net | 45 (none unexplained) |
@@ -191,7 +195,7 @@ fractions » moves to unit 4. **Beyond the programme**: the 2020 3e text names n
 - « Volume d'une boule » and « volumes d'assemblages » share one lesson (the first alone is two points).
 - The demonstration item (`3e.m4.r10`) gets a lesson of its own, « Rédiger une démonstration en géométrie », at the end of the transformations unit.
 - Statistics and probability form one unit (two notions of the same thème; statistics alone would be two lessons).
-- Units count 3 to 5 lessons plus their synthesis (4 to 6 in all); the rule « 3 to 7 lessons » was read as including the synthesis.
+- Units count 3 to 5 lessons (until 2026-12-10 each also had a synthesis, now deleted).
 
 **Where a notion sits**
 - The effect of transformations on lengths, areas and volumes (thème C) is taught inside the rotations-and-homotheties unit (thème D), because it cannot be built before the transformations and a link may not go from thème D back to thème C in the same grade (net invariant).
@@ -207,7 +211,7 @@ fractions » moves to unit 4. **Beyond the programme**: the 2020 3e text names n
 
 **Learning points, syntheses, weights**
 - Every point is written from a « ce que sait faire » bullet or an « exemple de réussite », infinitive first. Points that re-use a 4e capability (e.g. the complementary event, the order of the ratios of Thales) are recalls inside the 3e lesson, never a lesson of their own.
-- A synthesis carries **one** integrating point (« Résoudre un problème au format du brevet qui mobilise les capacités de l'unité … ») whose prerequisites are the last point of each lesson of its unit — the Algerian practice (3AM unit 1). It adds no capability. The « 2 to 5 points » rule is applied to the 46 lessons only.
+- *(deleted 2026-12-10)* A synthesis carried **one** integrating point (« Résoudre un problème au format du brevet qui mobilise les capacités de l'unité … ») whose prerequisites are the last point of each lesson of its unit — the Algerian practice (3AM unit 1). It adds no capability. The « 2 to 5 points » rule is applied to the 46 lessons only.
 - Weight rule used: `core` when a student cannot pass the target's exercises while failing the source; `support` otherwise, with the reason. When unsure: support. Every 3e item has at least one core prerequisite.
 - `prerequisiteLessonCodes` are computed, not chosen: the home lessons of the net links into the lesson's items that come earlier in the year, plus the lessons named by its point prerequisites.
 
@@ -268,8 +272,8 @@ two-stage probability, the multiplier coefficient and quotient quantities.
 The owner's rule of 2026-11-30: every 3e point that `docs/curriculum/recherche/R3_non_officiel_4e_3e.md` (§3) rates
 « very common » or « common » enters the net as `beyondProgramme` — APPENDED as the last point of the lesson R3 names
 (none of them is a built lesson; every lesson stays within 5 points, so no new lesson was needed). The note of each, in
-`lessons_3e_2026_2027.json`, says where the official texts place it and the R3 evidence. Each unit's « Vers le brevet »
-now needs the new last point (the convention: the last point of each lesson of the unit).
+`lessons_3e_2026_2027.json`, says where the official texts place it and the R3 evidence. (Each unit's « Vers le brevet »
+then needed the new last point; those lessons were deleted on 2026-12-10.)
 
 | R3 point (rating) | Lesson → point | Where the official texts place it |
 |---|---|---|

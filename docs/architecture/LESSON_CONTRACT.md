@@ -184,15 +184,16 @@ export const LESSON_CONFIG = {
 
 - **`unit`** (optional) — the unit code; must match the catalogue. Lesson folders live under
   `lessons/college/<grade>/<theme>/<unit>/<lesson>/`.
-- **`kind`** (`'lesson'` default | `'synthesis'`) — a synthesis lesson is never counted as a lesson; its required stages
-  come from `REQUIRED_STAGES_BY_KIND`. The catalogue must declare the same `kind`.
+- **`kind`** (`'lesson'`, the default and the only one: `LESSON_KINDS`) — its required stages come from
+  `REQUIRED_STAGES_BY_KIND`. The catalogue must declare the same `kind`. (The end-of-unit kind `'synthesis'` was deleted
+  by the founder on 2026-12-10.)
 - **`resources`** (literal array, optional) — `{ kind: 'manipulation'|'method'|'situation'|'example', code, type?, title,
   module, learningPointIds }`, plus beginner/advanced levels for a manipulation (`manipulationLevels.js`).
   `validate-lessons.mjs` still enforces kinds, types from `MANIPULATION_TYPES` (`manipulationTypes.js`), module numbers
   and learning-point ownership, although the lab components those types named are deleted.
   `exportContentRegistry.mjs` → `smarter:import-content-registry` mirrors resources into `lesson_resources`.
 - **Prerequisites are pedagogical** — `prerequisiteLessonCodes` and `pointPrerequisites` never lock anything.
-- **`programmeItems`** — every non-synthesis lesson of `lessons_<grade>_*.json` lists the official programme items it
+- **`programmeItems`** — every lesson of `lessons_<grade>_*.json` lists the official programme items it
   teaches. Contract: `LEARNING_NET.md`.
 
 ## Déverrouillage séquentiel — les trois règles qui ne se négocient pas

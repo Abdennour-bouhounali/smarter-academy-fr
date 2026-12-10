@@ -262,5 +262,5 @@ export const MEMO = frAll({
     'Combien de nombres entiers de 1 à 100 ont une racine carrée entière ?',
   ],
   extendCheck: { between200: [14, 15], diagonalSquare: 2, wholeRoots: 10 },
-  next: 'La séance suivante : « Vers le brevet — Puissances et racine carrée », la révision rapide du chapitre.',
+  next: 'Fin du chapitre : sa révision est le « Résumé du chapitre », dont les tableaux s’impriment.',
 });

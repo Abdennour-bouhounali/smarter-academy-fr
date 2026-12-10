@@ -280,5 +280,5 @@ export const MEMO = {
     'Par $x \\mapsto 5x + 3$, quel nombre est son propre antécédent ?',
   ],
   extendCheck: { squareMinus4: [], zeros: [-4, 0.5, 4], fixed: -0.75 },
-  next: 'La séance suivante : « Vers le brevet — La notion de fonction ».',
+  next: 'Fin du chapitre : sa révision est le « Résumé du chapitre », dont les tableaux s’impriment.',
 };

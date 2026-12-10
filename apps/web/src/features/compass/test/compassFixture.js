@@ -1,5 +1,5 @@
 // A neutral net, calendar and progression for the compass tests (the delivered ones are EMPTY until Stage 2,
-// FRANCE_REBUILD_PLAN.md §4bis): two grades, five items, four lessons of 3e and a synthesis, ten teaching weeks.
+// FRANCE_REBUILD_PLAN.md §4bis): two grades, five items, three lessons of 3e, ten teaching weeks.
 // Used through the `vi.mock` factories below, which bind the core modules to this fixture.
 const item = (id) => ({ id, segment: id.slice(0, 5), grade: id.split('.')[0], number: Number(id.slice(-2)), text: `Compétence ${id}` });
 
@@ -24,8 +24,7 @@ export const NET_INPUT = {
       lessons: [
         { code: 'l1', order: 0, kind: 'lesson', title: 'Leçon l1', programmeItems: ['3e.m1.r01'] },
         { code: 'l2', order: 1, kind: 'lesson', title: 'Leçon l2', programmeItems: ['3e.m1.r02'] },
-        { code: 'syn', order: 2, kind: 'synthesis', title: 'Synthèse', programmeItems: [] },
-        { code: 'l3', order: 3, kind: 'lesson', title: 'Leçon l3', programmeItems: ['3e.m1.r03'] },
+        { code: 'l3', order: 2, kind: 'lesson', title: 'Leçon l3', programmeItems: ['3e.m1.r03'] },
       ],
     },
   ],
@@ -35,7 +34,7 @@ export const NET_INPUT = {
 const monday = (i) => new Date(Date.UTC(2026, 8, 7 + 7 * i)).toISOString().slice(0, 10);
 const friday = (i) => new Date(Date.UTC(2026, 8, 11 + 7 * i)).toISOString().slice(0, 10);
 const WEEKS = Array.from({ length: 10 }, (_, i) => ({ id: `w${i + 1}`, term: 1, from: monday(i), to: friday(i) }));
-const LESSONS_BY_WEEK = [['l1'], [], ['l2'], ['syn', 'l3']];
+const LESSONS_BY_WEEK = [['l1'], [], ['l2'], ['l3']];
 
 export const CALENDAR = {
   start: '2026-09-01',

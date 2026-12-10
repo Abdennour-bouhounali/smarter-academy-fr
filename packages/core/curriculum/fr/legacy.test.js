@@ -31,7 +31,7 @@ describe('the legacy catalogue — fr/legacy_lessons_2026_2027.json', () => {
     expect(wrong).toEqual([]);
   });
 
-  it('lets an old chapter stand only for LESSONS of its grade (never a synthesis, never another grade)', () => {
+  it('lets an old chapter stand only for LESSONS of its grade (a net lesson, never another grade)', () => {
     const wrong = legacy.lessons.flatMap((l) =>
       (l.covers ?? [])
         .filter((code) => netLesson(l.grade, code)?.kind !== 'lesson')
@@ -76,13 +76,10 @@ describe('a ported legacy lesson in the catalogue (coursesData.js)', () => {
     expect(unit.lessons.findIndex((l) => l.id === code)).toBeLessThan(legacyFirst === -1 ? Infinity : legacyFirst);
   });
 
-  it('is never a lesson of the learning net, of the lock of learning points, nor a synthesis', () => {
+  it('is never a lesson of the learning net, nor of the lock of learning points', () => {
     const codes = new Set(entries.map((e) => e.code));
     expect(NET_LESSONS.filter((l) => codes.has(l.code)).map((l) => l.code)).toEqual([]);
     expect(Object.keys(lock.lessons).filter((c) => codes.has(c))).toEqual([]);
-    for (const grade of allCourseLevels.flatMap((l) => l.grades)) {
-      for (const chapter of grade.chapters) for (const unit of chapter.units) expect(unit.synthesis?.kind).not.toBe('legacy');
-    }
   });
 
   it('enters the catalogue while live, leaves it once retired', () => {

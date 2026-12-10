@@ -38,19 +38,11 @@ export function resolvePointer({ profile, year, today }) {
   return { pointer: year ? defaultPointer(year.calendar, year.progression, today) : null, source: 'default' };
 }
 
-/** Les leçons à proposer dans « Où en est ta classe ? » autour du pointeur suggéré (synthèses exclues). */
+/** Les leçons à proposer dans « Où en est ta classe ? » autour du pointeur suggéré. */
 export function pointerChoices(year, suggested, before = 4, after = 1) {
   if (!year) return [];
-  const order = year.progression.weeks.flatMap((w) => w.lessons)
-    .filter((code) => getLesson(code)?.kind !== 'synthesis');
-  let at = suggested ? order.indexOf(suggested) : -1;
-  if (at < 0 && suggested) {
-    // un pointeur sur une synthèse : la dernière leçon qui la précède
-    const flat = year.progression.weeks.flatMap((w) => w.lessons);
-    const idx = flat.indexOf(suggested);
-    at = order.indexOf(flat.slice(0, idx).filter((c) => order.includes(c)).at(-1));
-  }
-  at = Math.max(0, at);
+  const order = year.progression.weeks.flatMap((w) => w.lessons);
+  const at = Math.max(0, suggested ? order.indexOf(suggested) : -1);
   const pick = order[at];
   return order.slice(Math.max(0, at - before), at + after + 1).map((code) => ({
     code, title: getLesson(code)?.title ?? code, suggested: code === pick,
@@ -104,7 +96,7 @@ export function weekV0(report, year, pointer) {
   const tasks = [];
   if (report.priority) tasks.push({ kind: 'revise', item: report.priority });
   if (report.also[0]) tasks.push({ kind: 'revise', item: report.also[0] });
-  const next = year ? upcomingLessons(year.progression, pointer, 1).find((c) => getLesson(c)?.kind !== 'synthesis') : null;
+  const next = year ? (upcomingLessons(year.progression, pointer, 1)[0] ?? null) : null;
   const lesson = next ? getLesson(next) : null;
   if (lesson) tasks.push({ kind: 'prepare', lesson: { code: lesson.code, title: lesson.title } });
   return tasks.slice(0, 3);

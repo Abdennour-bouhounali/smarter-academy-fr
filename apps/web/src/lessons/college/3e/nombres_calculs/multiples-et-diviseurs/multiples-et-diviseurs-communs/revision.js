@@ -384,7 +384,7 @@ export const REVISION = {
         {
           kind: 'task',
           title: 'Exercice 7',
-          level: 'Vers le brevet',
+          level: 'Comme au brevet',
           body: [
             {
               p: 'Un fleuriste a 63 roses et 77 tulipes. Deux phares émettent un éclat, l’un toutes les 63 s, l’autre toutes les 77 s ; ils éclatent ensemble à 21 h 00 min 00 s.',
@@ -505,5 +505,5 @@ export const REVISION = {
       why: '12 et 19 n’ont aucun facteur commun : $12 \\times 19 = 228$.',
     },
   ],
-  next: 'La leçon suivante : « Vers le brevet — Multiples et diviseurs ».',
+  next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
 };

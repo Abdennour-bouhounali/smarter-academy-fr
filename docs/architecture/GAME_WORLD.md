@@ -33,8 +33,8 @@ travels from the prototype is part A (its principles) and part B (its shared mac
 
 **What it covers.** Every lesson played in a FLAT world (`worldKinds.js › isFlatWorld`): today `ligne-express` and
 `tunable-world` (29 lessons), and any flat world built later. NOT the 3D worlds (`divisor-isles`, `nile-pyramids`),
-NOT the legacy lessons, NOT a unit's « Vers le brevet » (a revision, LESSON_V2.md §2bis) — though A16 and A17 hold
-there too.
+NOT the legacy lessons. (A unit's « Vers le brevet », a revision with no world, was excluded too; that lesson kind was
+deleted by the founder on 2026-12-10.)
 
 ### A. The principles every 2D lesson game obeys
 
@@ -888,7 +888,7 @@ hovering robot. The teacher sees his card instead (`CLASS_SESSION.md` §2).
 
 - Switch: `world: { id, content }` in the lesson's PACK (`lesson.pack.js`, `LESSON_V2.md` §1). Worlds:
   `gameworld/worlds.js › WORLDS` — `divisor-isles` (`divisorIsles/`, the islands and their bridges), `mission-isle`
-  (`missionIsle/`, a unit's last lesson), `root-courts` (`rootCourts/`, square courts and their side). A FLAT world (no three.js):
+  (`missionIsle/`, Algerian heritage: no French lesson mounts it), `root-courts` (`rootCourts/`, square courts and their side). A FLAT world (no three.js):
   `slab-yard` (`slabYard/`, « Le chantier des dalles », §2ter-4).
 - Mount: `lessons/common/components/LessonIndex.jsx` renders the world for a STUDENT of any lesson whose pack names a
   world, and for the teacher's preview — a teacher or an admin at `?apercu=eleve` OR at the world's own address
@@ -1186,8 +1186,9 @@ three mistakes end the day. Money is written in euros through the web's one help
 
 ## 2ter-2. A second world: « L’île des missions » (`gameworld/missionIsle/`, 2026-11-20)
 
-The world of a unit's LAST lesson (its Algerian plan, built on the integration situation of the Algerian end-of-collège exam, was deleted on
-2026-11-22: `git show 049380e:docs/reports/INTEGRATION_LESSON_PLAN.md`; what the French one rests on is not decided). It extends the same runtime
+The world of a unit's LAST lesson on the Algerian platform (its plan, built on the integration situation of the Algerian end-of-collège exam, was deleted on
+2026-11-22: `git show 049380e:docs/reports/INTEGRATION_LESSON_PLAN.md`; no French lesson mounts it: the founder deleted
+the end-of-unit lessons on 2026-12-10). It extends the same runtime
 (`kit/WorldRuntime.js`) and the same shell (`kit/LessonWorld.jsx`), and is registered in `worlds.js › WORLDS`
 as `mission-isle`. What differs from « L’archipel des diviseurs »: one island (the oasis depot, `divisorIsles/Depot.js`, the
 only file it takes from the other world), no road, no key, no title screen, the robot does not walk — the phase is
@@ -1505,7 +1506,6 @@ connaissances » door, and `?outil=entrainement|fiche` lands on the home (`Lesso
 | File | What |
 |---|---|
 | `SlabYard.jsx` | the world's default export: a full-window portal (`.sy-shell`, `data-gameworld="slab-yard"`, the body's overflow hidden), the plugs of `kit/runtimeWiring.js › runtimeCallbacks` + `useRuntimeFlush`, mount and dispose of the engine. In a teacher's PREVIEW the yard starts from nothing and nothing is written or sent; « Démo ▸ » shows in development and in a preview only |
-| `SlabRound.jsx` | ONE round in a box (`<SlabRound round={() => flipper(…)} onDone={…} />`): the board, Zéro's line, the written line — no map, no save, no evidence (for a unit's last lesson) |
 | `engine/core.js` | the imperative engine: the screen, Zéro, the sound (the worlds' `smarter_world_sound`), stars / keys / gems, the map, the flow step → rounds → reward, the drawing helpers. `mountYard(host, lesson, opts)` / `mountRound(host, round, opts)` fill the module's state; `dispose()` stops every timer, listener, animation and the audio, and empties it — ONE engine is live at a time. Nothing touches `document.body`, `localStorage` or the router. `window.__chantier` (development only) is the walk's handle |
 | `engine/gestures.js`, `engine/panels.js` | the rounds: `cover` `order` `stretch` `cutter` `flipper` `subtract` `multiply` `canceller` `corner` `namer` `cheater` (+ the forge drawings `cancelTest`, `terraceTest`, `holesMsg`); `story` `quiz` `sprint` `forge` `written` `brevet` `fiche` |
 | `engine/resources.js` | the bookkeeping `dispose` relies on (timers, intervals, window listeners, clean-ups) — pure, tested |
@@ -3743,7 +3743,7 @@ The world of 3e unit « Puissances et racine carrée », built after the owner p
 (`docs/reports/mockups/puissances-et-racines-jeu.html`) and said « now build the lessons of the chapter » — with his two
 notes: Zéro must be ON TOP, the first to touch an answer (a jetpack, not a balloon), and the square-root machine had to be
 better. Lessons on it: `puissances-d-exposant-negatif` and `notation-scientifique-en-probleme` (built, walked, NOT yet
-played by him); `racine-carree-en-probleme` and the unit's « Vers le brevet » are NOT built. SINCE 2026-12-05 the chapter's three
+played by him); `racine-carree-en-probleme` is NOT built (the unit's « Vers le brevet » was deleted on 2026-12-10). SINCE 2026-12-05 the chapter's three
 world lessons play in « Le monde réglable » (« Le labo de sciences », below); this climb stays at `?monde=zoom`.
 
 - **Its own engine**, `gameworld/grandZoom/engine.js` (`mountZoom`), on the slab yard's SHELL like the island
@@ -3796,7 +3796,8 @@ world lessons play in « Le monde réglable » (« Le labo de sciences », below
 The world of 3e unit « La notion de fonction », built from the page the owner judged
 (`docs/reports/mockups/la-notion-de-fonction-jeu.html`): a shopping mall of three floors, Zéro on a scooter, and the
 number on his chest screen is the number in play. Lessons on it: `notion-de-fonction`, `lire-une-fonction`,
-`antecedent-par-le-calcul` (built, walked, NOT yet played by him); the unit's « Vers le brevet » has no world.
+`antecedent-par-le-calcul` (built, walked, NOT yet played by him); the unit's « Vers le brevet » (no world) was deleted
+by the founder on 2026-12-10.
 
 - **Its own engine**, `gameworld/numberGallery/engine.js` (`mountGallery`), on the slab yard's SHELL like the island
   and the great zoom (`numberGallery/NumberGallery.jsx`). The chrome is the island's (`il-…`, `riddleIsle.css`); what
@@ -5467,7 +5468,7 @@ named on the formula line, and computes every answer with its own trigonometry; 
 and it checks that no height is written after a miss): 1302 checks green at 1366×768. The walk's fit check
 (`e2e/tunable-world.mjs`) skips the SVG KaTeX draws for a root sign: it is 400 em wide and clipped by its own span.
 
-The unit's last lesson, `vers-le-brevet-trigonometrie` (built 2026-12-05, NOT played by the owner), has NO world: it is
+**[Deleted 2026-12-10 by the founder, with every end-of-unit lesson: the paragraph below is history.]** The unit's last lesson, `vers-le-brevet-trigonometrie` (built 2026-12-05, NOT played by the owner), had NO world: it is
 the rapid revision of the unit on `features/versLeBrevet` (the chapter on one screen, three lessons' cards, two solved
 exercises — a footbridge, a chairlift and its ski run, two right triangles on one height —, a quiz of nine). Its three
 boards are its own (`manips.jsx`, classes `tg-`): the two sides a line compares, touched on the triangle (the angle
@@ -5602,7 +5603,7 @@ Lab: `convert-atelier` (LESSON_LAB.md). NOT written: the class board; the three 
 each place, after which it checks « ≠ » on the board and that the right answer is nowhere on the screen): 1583 checks
 green at 1366×768.
 
-The unit's last lesson, `vers-le-brevet-grandeurs-et-volumes` (built 2026-12-05, NOT played by the owner), has NO
+**[Deleted 2026-12-10 by the founder, with every end-of-unit lesson: the paragraph below is history.]** The unit's last lesson, `vers-le-brevet-grandeurs-et-volumes` (built 2026-12-05, NOT played by the owner), had NO
 world: it is the rapid revision of the unit on `features/versLeBrevet` (the chapter on one screen, three lessons' cards,
 two solved exercises — a rain tank made of a cylinder under a half-ball, emptied by a tap; a train, its speed in km/h
 and in m/s, a tunnel —, a quiz of nine). Its three boards are its own (`manips.jsx`, classes `gv-`): the volume of a
@@ -5621,7 +5622,8 @@ Its three world lessons left the vertical climb of « Le Grand Zoom » for this 
 `?monde=zoom` (`flat.keep: { zoom: 'grand-zoom' }`). One story, on foot (`travel: 'walk'`): the collège's science
 club prepares its open day; the host is « Inès, du club sciences ». The three kinds below share the lab's backdrop
 (bleed `lab`, `.tw-app[data-tw-bleed='lab']` in `lens.css`, classes `ln-…`) and the director of `rate`
-(`rate/director.js`, their rules passed as `R`). « Vers le brevet » of the chapter is untouched.
+(`rate/director.js`, their rules passed as `R`). (« Vers le brevet » of the chapter was untouched; it was deleted with
+every end-of-unit lesson on 2026-12-10.)
 
 #### The kind `lens` — the optics bench (`tunable/lens/`)
 

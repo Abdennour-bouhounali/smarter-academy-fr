@@ -253,5 +253,5 @@ export const MEMO = frAll({
     'Écris une équation $x^2 = a$ dont les solutions sont $-0{,}3$ et $0{,}3$.',
   ],
   extendCheck: { shifted: [-1, 7], single: 0, ownA: 0.09 },
-  next: 'La séance suivante : « Vers le brevet » — la révision rapide de l’unité « Résoudre des équations ».',
+  next: 'Fin du chapitre : sa révision est le « Résumé du chapitre », dont les tableaux s’impriment.',
 });

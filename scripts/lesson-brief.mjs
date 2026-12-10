@@ -133,7 +133,6 @@ for (const code of codes) {
   say();
   say(
     `${lesson.grade} · unit ${unitInfo?.number ?? '?'} « ${unitInfo?.title ?? lesson.unit} » (\`${lesson.unit}\`) · lesson ${unit.findIndex((l) => l.code === code) + 1} of ${unit.length}` +
-      (lesson.kind === 'synthesis' ? ' (the unit’s synthesis)' : '') +
       (where
         ? ` · term ${where.term}, week ${where.week}`
         : ' · not placed in the year yet (the calendar is not written)') +
@@ -142,7 +141,6 @@ for (const code of codes) {
   say();
 
   say('## What it must teach (the programme items — the only content that binds)');
-  if (!lesson.programmeItems.length) say('- no programme item: a synthesis mobilises the capabilities of its unit.');
   for (const id of lesson.programmeItems) say(`- \`${id}\` — ${official(id)}`);
   say();
   say('Learning points (the ids STAY — append-only, learning_points.lock.json):');

@@ -2,7 +2,7 @@
   "_comment": [
     "The lessons of 3e — every one `coming_soon` until it is built.",
     "A lesson = one sitting of about 45 minutes on a game world; 2 to 5 learning points (`pointsToLearn`), ids `3e_<code>_P<n>` in that order — APPEND-ONLY, guarded by learning_points.lock.json.",
-    "A synthesis (`kind: \"synthesis\"`) declares no programme item and one integrating point that adds no capability beyond its unit (DZ practice, e.g. 3AM unit 1).",
+    "Every lesson is a `lesson`: the end-of-unit lessons (`kind: \"synthesis\"`, « Vers le brevet — … » in 3e, « Bilan — … » in 6e–4e) were deleted by the founder on 2026-12-10 — their codes are never reused; a unit is revised in « La rue du chapitre ».",
     "`prerequisiteLessonCodes`: 3e lessons only — the home lessons of the net links into the lesson’s items that come earlier, plus the lessons named by its point prerequisites.",
     "`beyondProgramme` (optional): the points of a lesson that go beyond the strict wording of the official text, by a decision of the owner — `points` (P<n> of the lesson), `decidedBy`, `decidedOn` (YYYY-MM-DD), `note` (what goes beyond and why). The lesson still declares the official item it serves; no official sentence is ever written for it."
   ],
@@ -181,44 +181,11 @@
       "status": "available"
     },
     {
-      "code": "vers-le-brevet-multiples-et-diviseurs",
-      "sourceTopicId": null,
-      "chapterId": "nombres_calculs",
-      "unitId": "multiples-et-diviseurs",
-      "order": 4,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Multiples et diviseurs",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots des quatre leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "decomposer-en-facteurs-premiers",
-        "trouver-le-pgcd",
-        "fraction-irreductible",
-        "multiples-et-diviseurs-communs"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Multiples et diviseurs »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_decomposer-en-facteurs-premiers_P3",
-          "3e_trouver-le-pgcd_P4",
-          "3e_fraction-irreductible_P4",
-          "3e_multiples-et-diviseurs-communs_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "available"
-    },
-    {
       "code": "oppose-d-une-expression",
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "developper-et-factoriser",
-      "order": 5,
+      "order": 4,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -250,7 +217,7 @@
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "developper-et-factoriser",
-      "order": 6,
+      "order": 5,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -287,7 +254,7 @@
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "developper-et-factoriser",
-      "order": 7,
+      "order": 6,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -335,7 +302,7 @@
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "developper-et-factoriser",
-      "order": 8,
+      "order": 7,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -367,44 +334,11 @@
       "status": "available"
     },
     {
-      "code": "vers-le-brevet-developper-et-factoriser",
-      "sourceTopicId": null,
-      "chapterId": "nombres_calculs",
-      "unitId": "developper-et-factoriser",
-      "order": 9,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Développer et factoriser",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "oppose-d-une-expression",
-        "double-distributivite",
-        "difference-de-deux-carres",
-        "prouver-avec-le-calcul-litteral"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Développer et factoriser »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_oppose-d-une-expression_P3",
-          "3e_double-distributivite_P4",
-          "3e_difference-de-deux-carres_P4",
-          "3e_prouver-avec-le-calcul-litteral_P4"
-        ]
-      },
-      "programmeItems": [],
-      "status": "available"
-    },
-    {
       "code": "triangles-semblables",
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "thales-et-triangles-semblables",
-      "order": 10,
+      "order": 8,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -439,7 +373,7 @@
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "thales-et-triangles-semblables",
-      "order": 11,
+      "order": 9,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -472,7 +406,7 @@
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "thales-et-triangles-semblables",
-      "order": 12,
+      "order": 10,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -515,42 +449,11 @@
       }
     },
     {
-      "code": "vers-le-brevet-thales-et-triangles-semblables",
-      "sourceTopicId": null,
-      "chapterId": "espace_geometrie",
-      "unitId": "thales-et-triangles-semblables",
-      "order": 13,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Thalès et triangles semblables",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "triangles-semblables",
-        "thales-configuration-papillon",
-        "reciproque-de-thales"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Thalès et triangles semblables »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_triangles-semblables_P4",
-          "3e_thales-configuration-papillon_P3",
-          "3e_reciproque-de-thales_P4"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "calculer-avec-des-fractions",
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "resoudre-des-equations",
-      "order": 14,
+      "order": 11,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -584,7 +487,7 @@
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "resoudre-des-equations",
-      "order": 15,
+      "order": 12,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -619,7 +522,7 @@
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "resoudre-des-equations",
-      "order": 16,
+      "order": 13,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -657,7 +560,7 @@
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "resoudre-des-equations",
-      "order": 17,
+      "order": 14,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -687,44 +590,11 @@
       "status": "available"
     },
     {
-      "code": "vers-le-brevet-resoudre-des-equations",
-      "sourceTopicId": null,
-      "chapterId": "nombres_calculs",
-      "unitId": "resoudre-des-equations",
-      "order": 18,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Résoudre des équations",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "calculer-avec-des-fractions",
-        "mettre-un-probleme-en-equation",
-        "equation-produit-nul",
-        "equation-x-carre-egal-a"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Résoudre des équations »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_calculer-avec-des-fractions_P3",
-          "3e_mettre-un-probleme-en-equation_P3",
-          "3e_equation-produit-nul_P3",
-          "3e_equation-x-carre-egal-a_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "available"
-    },
-    {
       "code": "notion-de-fonction",
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "la-notion-de-fonction",
-      "order": 19,
+      "order": 15,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -757,7 +627,7 @@
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "la-notion-de-fonction",
-      "order": 20,
+      "order": 16,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -801,7 +671,7 @@
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "la-notion-de-fonction",
-      "order": 21,
+      "order": 17,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -837,42 +707,11 @@
       "status": "available"
     },
     {
-      "code": "vers-le-brevet-la-notion-de-fonction",
-      "sourceTopicId": null,
-      "chapterId": "organisation_gestion_donnees_fonctions",
-      "unitId": "la-notion-de-fonction",
-      "order": 22,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — La notion de fonction",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "notion-de-fonction",
-        "lire-une-fonction",
-        "antecedent-par-le-calcul"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « La notion de fonction »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_notion-de-fonction_P3",
-          "3e_lire-une-fonction_P4",
-          "3e_antecedent-par-le-calcul_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "available"
-    },
-    {
       "code": "puissances-d-exposant-negatif",
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "puissances-et-racines",
-      "order": 23,
+      "order": 18,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -917,7 +756,7 @@
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "puissances-et-racines",
-      "order": 24,
+      "order": 19,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -952,7 +791,7 @@
       "sourceTopicId": "3e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "puissances-et-racines",
-      "order": 25,
+      "order": 20,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -980,42 +819,11 @@
       "status": "available"
     },
     {
-      "code": "vers-le-brevet-puissances-et-racines",
-      "sourceTopicId": null,
-      "chapterId": "nombres_calculs",
-      "unitId": "puissances-et-racines",
-      "order": 26,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Puissances et racine carrée",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "puissances-d-exposant-negatif",
-        "notation-scientifique-en-probleme",
-        "racine-carree-en-probleme"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Puissances et racine carrée »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_puissances-d-exposant-negatif_P4",
-          "3e_notation-scientifique-en-probleme_P3",
-          "3e_racine-carree-en-probleme_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "available"
-    },
-    {
       "code": "cosinus-sinus-tangente",
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "trigonometrie",
-      "order": 27,
+      "order": 21,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1051,7 +859,7 @@
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "trigonometrie",
-      "order": 28,
+      "order": 22,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1088,7 +896,7 @@
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "trigonometrie",
-      "order": 29,
+      "order": 23,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1123,42 +931,11 @@
       "status": "available"
     },
     {
-      "code": "vers-le-brevet-trigonometrie",
-      "sourceTopicId": null,
-      "chapterId": "espace_geometrie",
-      "unitId": "trigonometrie",
-      "order": 30,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Trigonométrie",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "cosinus-sinus-tangente",
-        "calculer-un-angle",
-        "resoudre-un-triangle-rectangle"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Trigonométrie »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_cosinus-sinus-tangente_P4",
-          "3e_calculer-un-angle_P3",
-          "3e_resoudre-un-triangle-rectangle_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "available"
-    },
-    {
       "code": "fonction-lineaire",
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "fonctions-lineaires-et-affines",
-      "order": 31,
+      "order": 24,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1200,7 +977,7 @@
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "fonctions-lineaires-et-affines",
-      "order": 32,
+      "order": 25,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1252,7 +1029,7 @@
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "fonctions-lineaires-et-affines",
-      "order": 33,
+      "order": 26,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1285,7 +1062,7 @@
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "fonctions-lineaires-et-affines",
-      "order": 34,
+      "order": 27,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1321,44 +1098,11 @@
       "status": "available"
     },
     {
-      "code": "vers-le-brevet-fonctions-lineaires-et-affines",
-      "sourceTopicId": null,
-      "chapterId": "organisation_gestion_donnees_fonctions",
-      "unitId": "fonctions-lineaires-et-affines",
-      "order": 35,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Fonctions linéaires et affines",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "fonction-lineaire",
-        "fonction-affine",
-        "pourcentage-d-evolution",
-        "modeliser-avec-une-fonction"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Fonctions linéaires et affines »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_fonction-lineaire_P4",
-          "3e_fonction-affine_P4",
-          "3e_pourcentage-d-evolution_P3",
-          "3e_modeliser-avec-une-fonction_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "available"
-    },
-    {
       "code": "etendue-d-une-serie",
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "statistiques-et-probabilites",
-      "order": 36,
+      "order": 28,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1389,7 +1133,7 @@
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "statistiques-et-probabilites",
-      "order": 37,
+      "order": 29,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1422,7 +1166,7 @@
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "statistiques-et-probabilites",
-      "order": 38,
+      "order": 30,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1454,7 +1198,7 @@
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "statistiques-et-probabilites",
-      "order": 39,
+      "order": 31,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1490,7 +1234,7 @@
       "sourceTopicId": "3e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "statistiques-et-probabilites",
-      "order": 40,
+      "order": 32,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1522,46 +1266,11 @@
       "status": "available"
     },
     {
-      "code": "vers-le-brevet-statistiques-et-probabilites",
-      "sourceTopicId": null,
-      "chapterId": "organisation_gestion_donnees_fonctions",
-      "unitId": "statistiques-et-probabilites",
-      "order": 41,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Statistiques et probabilités",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "etendue-d-une-serie",
-        "histogramme",
-        "probabilite-une-epreuve",
-        "probabilite-deux-epreuves",
-        "frequence-et-probabilite"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Statistiques et probabilités »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_etendue-d-une-serie_P3",
-          "3e_histogramme_P3",
-          "3e_probabilite-une-epreuve_P3",
-          "3e_probabilite-deux-epreuves_P3",
-          "3e_frequence-et-probabilite_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "available"
-    },
-    {
       "code": "programmer-des-blocs-personnalises",
       "sourceTopicId": "3e.m5",
       "chapterId": "algorithmique_programmation",
       "unitId": "programmer-avec-des-blocs",
-      "order": 42,
+      "order": 33,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1594,7 +1303,7 @@
       "sourceTopicId": "3e.m5",
       "chapterId": "algorithmique_programmation",
       "unitId": "programmer-avec-des-blocs",
-      "order": 43,
+      "order": 34,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1633,7 +1342,7 @@
       "sourceTopicId": "3e.m5",
       "chapterId": "algorithmique_programmation",
       "unitId": "programmer-avec-des-blocs",
-      "order": 44,
+      "order": 35,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1661,42 +1370,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "vers-le-brevet-programmer-avec-des-blocs",
-      "sourceTopicId": null,
-      "chapterId": "algorithmique_programmation",
-      "unitId": "programmer-avec-des-blocs",
-      "order": 45,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Programmer : blocs, boucles et scripts",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "programmer-des-blocs-personnalises",
-        "boucles-et-conditions",
-        "scripts-en-parallele"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Programmer : blocs, boucles et scripts »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_programmer-des-blocs-personnalises_P3",
-          "3e_boucles-et-conditions_P4",
-          "3e_scripts-en-parallele_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "rotation",
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "rotations-et-homotheties",
-      "order": 46,
+      "order": 36,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1729,7 +1407,7 @@
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "rotations-et-homotheties",
-      "order": 47,
+      "order": 37,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1764,7 +1442,7 @@
       "sourceTopicId": "3e.m3",
       "chapterId": "espace_geometrie",
       "unitId": "rotations-et-homotheties",
-      "order": 48,
+      "order": 38,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1808,7 +1486,7 @@
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "rotations-et-homotheties",
-      "order": 49,
+      "order": 39,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1848,7 +1526,7 @@
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "rotations-et-homotheties",
-      "order": 50,
+      "order": 40,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1883,46 +1561,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "vers-le-brevet-rotations-et-homotheties",
-      "sourceTopicId": null,
-      "chapterId": "espace_geometrie",
-      "unitId": "rotations-et-homotheties",
-      "order": 51,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Rotations et homothéties",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "rotation",
-        "homothetie",
-        "effet-d-une-homothetie",
-        "frises-pavages-rosaces",
-        "demontrer-en-geometrie"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Rotations et homothéties »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_rotation_P3",
-          "3e_homothetie_P3",
-          "3e_effet-d-une-homothetie_P4",
-          "3e_frises-pavages-rosaces_P3",
-          "3e_demontrer-en-geometrie_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "volume-boule-et-assemblages",
       "sourceTopicId": "3e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "grandeurs-et-volumes",
-      "order": 52,
+      "order": 41,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1957,7 +1600,7 @@
       "sourceTopicId": "3e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "grandeurs-et-volumes",
-      "order": 53,
+      "order": 42,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1990,7 +1633,7 @@
       "sourceTopicId": "3e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "grandeurs-et-volumes",
-      "order": 54,
+      "order": 43,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2021,42 +1664,11 @@
       "status": "available"
     },
     {
-      "code": "vers-le-brevet-grandeurs-et-volumes",
-      "sourceTopicId": null,
-      "chapterId": "grandeurs_mesures",
-      "unitId": "grandeurs-et-volumes",
-      "order": 55,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Vitesses, débits et volumes",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "volume-boule-et-assemblages",
-        "grandeurs-composees",
-        "conversions-grandeurs-composees"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Vitesses, débits et volumes »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_volume-boule-et-assemblages_P4",
-          "3e_grandeurs-composees_P3",
-          "3e_conversions-grandeurs-composees_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "available"
-    },
-    {
       "code": "se-reperer-sur-une-sphere",
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "representer-l-espace",
-      "order": 56,
+      "order": 44,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2088,7 +1700,7 @@
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "representer-l-espace",
-      "order": 57,
+      "order": 45,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2117,7 +1729,7 @@
       "sourceTopicId": "3e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "representer-l-espace",
-      "order": 58,
+      "order": 46,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2143,37 +1755,6 @@
       "programmeItems": [
         "3e.m4.r03"
       ],
-      "status": "coming_soon"
-    },
-    {
-      "code": "vers-le-brevet-representer-l-espace",
-      "sourceTopicId": null,
-      "chapterId": "espace_geometrie",
-      "unitId": "representer-l-espace",
-      "order": 59,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Vers le brevet — Représenter l’espace",
-      "description": "Problèmes au format du brevet : questions d’automatismes sans calculatrice, puis exercices de raisonnement à justifier, qui mobilisent ce que l’unité a appris.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "se-reperer-sur-une-sphere",
-        "representations-des-solides",
-        "sections-planes"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème au format du brevet qui mobilise les capacités de l’unité « Représenter l’espace »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "3e_se-reperer-sur-une-sphere_P3",
-          "3e_representations-des-solides_P3",
-          "3e_sections-planes_P4"
-        ]
-      },
-      "programmeItems": [],
       "status": "coming_soon"
     }
   ]

@@ -448,7 +448,7 @@ export const REVISION = {
         {
           kind: 'task',
           title: 'Exercice 7',
-          level: 'Vers le brevet',
+          level: 'Comme au brevet',
           body: [
             {
               p: 'Sur la figure, $(AE)$ et $(BF)$ se coupent en $O$, avec $(AB) \\parallel (EF)$. On donne $OA = 4{,}8$, $OE = 7{,}2$, $OB = 4$, $AB = 5{,}6$ et $BF = 10$.',

@@ -16,7 +16,7 @@ const byCode = new Map(lessons3e.lessons.map((l) => [l.code, l]));
 const TYPES = ['same', 'same-maths-other-method', 'partial'];
 
 describe('FR ↔ DZ table — the French side', () => {
-  it('pairs each row with a French lesson (not a synthesis), once, with points of that lesson', () => {
+  it('pairs each row with a French lesson of the catalogue, once, with points of that lesson', () => {
     const seen = new Set();
     for (const r of table.rows) {
       const key = `${r.fr}>${r.dz}`;

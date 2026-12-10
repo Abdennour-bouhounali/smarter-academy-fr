@@ -18,7 +18,7 @@ import { groupLessonsByChapter, unitByLessonId } from './catalogueView';
  *
  *   recherche active → les résultats à plat, chacun avec son unité ;
  *   'units'          → cartes d'unité, puis leçons hors unité (défaut) ;
- *   'chapters'       → thème → chapitre → leçons + synthèse, tout déplié ;
+ *   'chapters'       → thème → chapitre → leçons, tout déplié ;
  *   'all'            → toutes les leçons à plat, chacune avec son unité.
  *
  * @param {Array}  chapters      les thèmes visibles (un seul, ou tous)

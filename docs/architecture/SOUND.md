@@ -43,17 +43,19 @@ rejected: `docs/reports/sound-audit/index.html` (untracked).
 storage (`u_<id>_`). Defaults: effects ON, music ON, voice ON (founder, 2026-12-10, answer 7: « exactly »).
 
 - **Places**: outside the lessons Zéro speaks only on « Aujourd'hui » (`VOICE_PLACES.today: true`); any other place
-  speaks only when he turns it on THERE (`voiceAt.<place>`), never globally (answer 6). The brevet's music is OFF until he
-  turns it on in « Vers le brevet » (`MUSIC_PLACES.brevet: false`, answer 5 — read as the brevet place only, §8).
+  speaks only when he turns it on THERE (`voiceAt.<place>`), never globally (answer 6). `musicAt.<place>` keeps his music
+  choice for one place; NO place waits for his word today (`MUSIC_PLACES` is empty): the one that did, « Vers le
+  brevet » (answer 5, §8), was deleted with its lesson kind by the founder on 2026-12-10.
 - **Migration**, once, on first read: `smarter_world_sound '0'` → effects and music off; `madar.muted '1'` → effects and
-  music off; `sa:revision:sound '0'`, `vb-sound 'off'`, `smarter_effects_enabled '0'` → effects off. Anyone who had
+  music off; `sa:revision:sound '0'`, `vb-sound 'off'` (the deleted « Vers le brevet »'s key, still migrated),
+  `smarter_effects_enabled '0'` → effects off. Anyone who had
   turned a sound off keeps it off.
 - **Mirrors** written on each save, for code that is never edited: `smarter_effects_enabled` (raw storage — the frozen
   legacy lessons read it) and the scoped `smarter_world_sound`.
 - **Where he sets them**: the nav bar's key (`src/sound/SoundKey.jsx`, in the student rail's tools: three switches),
   the 🔊 / 🎵 / 🗣 keys of a lesson world (kit2d, Ligne Express, the tunable world, the slab yard, the lab, the launch
-  kit), the games' mute key (effects + music), the deck's and the brevet's sound keys, the brevet's « Musique » key
-  (its place), « Mon compte »'s sound line (`useEffectsPreference`).
+  kit), the games' mute key (effects + music), the deck's sound key, « Mon compte »'s sound line
+  (`useEffectsPreference`).
 
 ## 4. The shared interface effects (`public/sounds/fx/`)
 
@@ -70,7 +72,6 @@ material sounds (snip, pencil, drawer, shut, dice). Who maps what:
 | « Espace jeux » `features/madar/engine/audio.js` | tap→press, good→right, great→level, bad→wrong, record→medal, sector→reward, the rest from `ligne-express/` and `world/` |
 | pages outside the worlds `lessons/common/utils/playEffect.js` | pop→open, correct→right, wrong / over / notyet→wrong, tick / tooth / stepTick→press, step / spark→reward, flag→level, win→medal, slide→close |
 | the deck `features/revision/deckSound.js` | flip→card, tick→press, known / ok→right, again / no→wrong, ride→place, win→level |
-| « Vers le brevet » `parts.jsx` | tap→press, good→right, bad→wrong, win→level |
 | medals `features/practice/medals/medalSound.js` | medal (slower for silver and bronze) |
 
 ## 5. Music, place by place
@@ -82,7 +83,6 @@ material sounds (snip, pencil, drawer, shut, dice). Who maps what:
 | a 3D world (`engine/audio.js`), the tunable world, the launch kit | their claims, 0.3–0.4 | × 0.85 |
 | a game of « Espace jeux » | `claimMusic('games')` while a game runs, 0.5 | × 0.85 |
 | a legacy lesson | `LegacyLessonPage`: 0.5 | × 0.85 |
-| « Vers le brevet » | `useMusic('brevet', { place: 'brevet' })`, OFF until his « Musique » key there | 0.6 × 0.85 |
 | the brevet blanc sitting | `useMusic('sitting', { track: null })`: silence | — |
 
 All the claims are the same track, so going from the hub into a lesson changes the volume of ONE player: the music never
@@ -119,7 +119,7 @@ hand-over never rings twice. Effects off: no ride, the music is lowered all the 
   no line (`voice().misses`) — a sentence built on his own numbers may stay text, a fixed one may not.
 - **Outside the lessons**, « Aujourd'hui » (`src/sound/hubVoice.js`): « Salut ! Ta leçon en cours : <titre>. On reprend où
   on en était ? » — ASSEMBLED from whole clips: the greeting, the poster's tag, the lesson's catalogue title, Zéro's
-  bubble (`public/sounds/hub/voice/`, script `scripts/voice/hub-voice.mjs`: 113 clips, 3,242 characters, 2026-12-10).
+  bubble (`public/sounds/hub/voice/`, script `scripts/voice/hub-voice.mjs`: 104 clips, 2,875 characters, 2026-12-10).
   Said once per visit for the same facts, 0.7 s after the page settles, at once if he has already touched the app, else
   at his first gesture. A lesson whose title clip is missing (made available after the last generation) is skipped with
   its tag: run the script again (only new lines are sent). The name is never a part.
@@ -129,7 +129,8 @@ hand-over never rings twice. Effects off: no ride, the music is lowered all the 
 ## 8. Open — the founder decides
 
 - Answer 5 (« the music dose not play by defeault but the student can tun it on/off ») was read as the **brevet place
-  only**; if he meant the music everywhere, the default `music: true` becomes false.
+  only** — the place of « Vers le brevet », deleted on 2026-12-10, so today it applies nowhere; if he meant the music
+  everywhere, the default `music: true` becomes false; whether it should now hold for « Espace brevet » is his question.
 - Answer 2 was not given: Ligne Express keeps its arranged kalimba effects; the shared « right » is the played
   glockenspiel.
 - The per-lesson 🎵 / 🗣 choices saved by the old worlds are no longer read: a student who had turned a lesson's

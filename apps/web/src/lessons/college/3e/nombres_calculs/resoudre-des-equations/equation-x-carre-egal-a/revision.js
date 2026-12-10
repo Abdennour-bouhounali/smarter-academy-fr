@@ -295,5 +295,5 @@ export const REVISION = {
       why: 'On divise par 5 : $x^2 = 9$, donc $x = 3$ ou $x = -3$.',
     },
   ],
-  next: 'L’unité se termine par « Vers le brevet » : la révision rapide de ses quatre leçons.',
+  next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
 };

@@ -1,4 +1,4 @@
-import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getLessonProgress } from '../../lessons/common/utils/progress/getLessonProgress';
@@ -157,8 +157,7 @@ function LessonWindow({ lesson, n, total, icon, status, unmet, onOpenLesson, ava
   const [more, setMore] = useState(false);
   const goals = lesson.learningPoints ?? [];
   const shown = more ? goals : goals.slice(0, 3);
-  // une synthèse (`toolsOwned`) n'apporte aucun outil nouveau : ses clés sont celles de l'unité, déjà sur la page (et la fenêtre défilait)
-  const tools = config?.mission?.toolsOwned ? [] : (config?.mission?.tools ?? []);
+  const tools = config?.mission?.tools ?? [];
   const statusText = status === 'done' ? t('unit.mission.statusDone') : status === 'now' ? t('unit.mission.statusNow') : t('unit.mission.statusLater');
   const button = status === 'done' ? t('unit.mission.redo') : status === 'now' ? t('unit.mission.continue') : t('unit.mission.open');
   return (
@@ -224,7 +223,7 @@ function LessonWindow({ lesson, n, total, icon, status, unmet, onOpenLesson, ava
 export default function UnitMissionView({ unit, mission }) {
   const { t } = useTranslation('student');
   const { isLessonClosed, isLessonHiddenByClass } = useContentAvailability();
-  const all = useMemo(() => [...unit.lessons, ...(unit.synthesis ? [unit.synthesis] : [])], [unit]);
+  const all = unit.lessons;
   const rows = all.map((l) => {
     const available = l.status === 'available' && !isLessonClosed(l.id) && !isLessonHiddenByClass(l.id);
     const { progressPercent } = available ? getLessonProgress(l.id, getTotalModules(l.id)) : { progressPercent: 0 };

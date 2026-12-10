@@ -11,7 +11,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { queue } = JSON.parse(readFileSync(join(ROOT, 'docs/curriculum/generation-queue.json'), 'utf8'));
 
 describe('the generation queue', () => {
-  it('holds every planned lesson once, the anchor grade in the order of the units of its year, each synthesis closing its unit', () => {
+  it('holds every planned lesson once, the anchor grade in the order of the units of its year', () => {
     const planned = LESSONS.filter((l) => l.status === 'planned');
     expect(queue.map((q) => q.code).sort()).toEqual(planned.map((l) => l.code).sort());
     const anchor = GRADES.at(-1).id;
@@ -19,17 +19,6 @@ describe('the generation queue', () => {
     const ranks = queue.filter((q) => q.grade === anchor).map((q) => unitRank.get(q.unit));
     expect(ranks.length).toBeGreaterThan(0);
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
-    for (const u of UNITS) {
-      const ofUnit = queue.filter((q) => q.unit === u.code);
-      // a unit whose synthesis is BUILT (the first one, 2026-11-26) has nothing left to close: it is out of the queue
-      const synthesisPlanned = planned.some((l) => l.code === u.synthesisLessonCode);
-      if (synthesisPlanned) expect(ofUnit.at(-1)?.code, u.code).toBe(u.synthesisLessonCode);
-      else
-        expect(
-          ofUnit.map((q) => q.code),
-          u.code,
-        ).not.toContain(u.synthesisLessonCode);
-    }
   });
 
   it('is written in French, never in Arabic', () => {

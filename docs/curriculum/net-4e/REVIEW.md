@@ -1,5 +1,9 @@
 # 4e mathematics — the reviewed net (2026-11-30)
 
+> **2026-12-10: the founder deleted the end-of-unit lessons** (« delete Vers le brevet totaly », then « Yes, delete all »):
+> every lesson of kind `synthesis` left the catalogue and its unit's `synthesisLessonCode` went with it; their codes are
+> never reused. Rows below that describe them (in *italics*, or marked « deleted ») are history. Today: 13 units, 58 lessons, 195 learning points.
+
 **Status:** LIVE since 2026-11-30, NOT yet validated by the owner. This document is the review of the 4e net; the data
 lives in `packages/core/curriculum/fr/` (one source of truth) and every lesson is `coming_soon` until it is built.
 **Sources:** the official items come from the official texts in `docs/curriculum/officiel/` only (2020 text, in force in
@@ -15,7 +19,7 @@ The year order and the lesson titles are the platform's own; no textbook order w
 | `packages/core/curriculum/fr/net/horizon_2027.json` | the 44 « horizon 2027 » items (what the 2026 programme adds to 4e from 2027-2028), their 44 links, their `attachesTo` — NOT loaded by the resolver |
 | `packages/core/curriculum/fr/net/learning_net_college.json` | the threads (17, none new) and the live links: 90 into 4e items, every one weighted |
 | `packages/core/curriculum/fr/units_4e_2026_2027.json` | 13 teaching units, in the platform's year order |
-| `packages/core/curriculum/fr/lessons_4e_2026_2027.json` | 71 lessons: 58 lessons + 13 « Bilan » syntheses |
+| `packages/core/curriculum/fr/lessons_4e_2026_2027.json` | 58 lessons (the 13 « Bilan » syntheses were deleted on 2026-12-10) |
 | `packages/core/curriculum/fr/programme_4e_2026_2027.json` | one official topic per thème (the segments `4e.m1`…`4e.m5`) |
 | `docs/curriculum/net-4e/draft/links_pending.json` | 43 links from 5e / 6e items: **merged into the live net on 2026-11-30** when 5e and 6e went live (no duplicate; the file stays as the record) |
 
@@ -188,8 +192,8 @@ first 3e units need (primes, distributivity, equations) is taught before the spr
 | Programme items | **79** taught in 4e in 2026-2027 (thème A 31, B 16, C 8, D 14, E 10) · 44 horizon 2027 · 10 stubs left (5e 9, 6e 1) |
 | How the 79 fare in 2026 | 33 kept · 11 changed · 19 moved · 16 absent (35 leave 4e in 2027-2028, see (e)) |
 | Units | 13 |
-| Lessons | 71 = 58 lessons + 13 « Bilan » syntheses |
-| Learning points | 208 = 195 in the 58 lessons (3 or 4 each, mean 3.4) + 13 integrating points; 3 of them beyond the programme |
+| Lessons | 58 (71 until the 13 « Bilan » syntheses were deleted on 2026-12-10) |
+| Learning points | 195 in the 58 lessons (3 or 4 each, mean 3.4), 3 of them beyond the programme; the 13 integrating points were deleted with the syntheses on 2026-12-10 |
 | Links into 4e items | 90 live (82 `requires`, 7 `extends`, 1 `consolidates`): **69 core, 21 support**; 16 of them start from a live 5e / 6e stub. Plus 44 into horizon items and 43 pending (5e / 6e drafts) |
 | Links from 4e into 3e | 56, unchanged |
 | Threads | 17 (the 36 new items joined existing threads; none created) |
@@ -239,7 +243,7 @@ R3's 4e table has no point rated « very common ».
 6. **The protocol of construction** (`4e.m4.r11`) is taught in unit 5, when the students know the equality cases and
    Pythagoras but not yet Thalès, the cosine or the translation that the item also lists; the lesson justifies its steps
    with what is known then.
-7. **A « Bilan » per unit** (code `bilan-<unit>`): a rapid revision, as the owner defined it for « Vers le brevet », but
+7. *(deleted 2026-12-10)* **A « Bilan » per unit** (code `bilan-<unit>`): a rapid revision, as the owner defined it for « Vers le brevet », but
    without the brevet format.
 8. **Links from the live 5e / 6e stubs** (16) were written where true; the stubs kept their 2020 wording. The 5e draft
    reuses the nine stub ids with partly different texts (`replacesStub`): when 5e goes live, each of these 16 links must
@@ -340,7 +344,7 @@ percentage changes, set notation and two-stage experiments; the year must be re-
 
 ## (f) Open questions for the owner
 
-1. **The size of the year**: 58 lessons + 13 bilans = 71 (3e: 47 + 13 = 60). 4e has 79 items against 55 in 3e. Should
+1. **The size of the year**: 58 lessons (3e: 47). 4e has 79 items against 55 in 3e. Should
    some lessons merge (e.g. the two lessons on the cosine, or `liste-des-nombres-premiers` with
    `casser-un-entier-en-facteurs-premiers`)?
 2. **Niveau 3 of algorithmique** (§d 1): keep the lesson `blocs-personnalises-et-boucles` in 4e as an optional « pour

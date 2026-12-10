@@ -29,7 +29,6 @@ the interface is French and reads left to right (since 2026-11-22), and no real 
 |---|---|---|
 | What comes next: both platforms together, the lean lesson pipeline, the two tests | [`TWO_PLATFORMS_PLAN.md`](./TWO_PLATFORMS_PLAN.md) | a plan, not run |
 | The rebuild: steps, decisions, log | [`FRANCE_REBUILD_PLAN.md`](./FRANCE_REBUILD_PLAN.md) | current |
-| A unit's last lesson « Vers le brevet », in 2D: the path, what is built once, what waits for the owner | [`reports/VERS_LE_BREVET_PLAN.md`](./reports/VERS_LE_BREVET_PLAN.md) (the three looks: [`reports/mockups/vers-le-brevet-2d.html`](./reports/mockups/vers-le-brevet-2d.html)) | a plan, not validated |
 | French language, register, typography, direction, formats, content and culture rules | [`architecture/FRENCH_LANGUAGE_CONTRACT.md`](./architecture/FRENCH_LANGUAGE_CONTRACT.md) | current — applied (the web is French since 2026-11-22) |
 | The whole system (apps, API domains, auth, grades) | [`architecture/ARCHITECTURE.md`](./architecture/ARCHITECTURE.md) | imported, corrected |
 | The LEGACY lessons (old chapters run as they were until v2 replaces them): layout, seams, replacement rule, port / retire scripts, checks | [`architecture/LEGACY_LESSONS.md`](./architecture/LEGACY_LESSONS.md) | current — 2 pilots ported (2026-11-30) |
@@ -74,6 +73,7 @@ the interface is French and reads left to right (since 2026-11-22), and no real 
 | Philosophy of the first French product | [`architecture/CLAUDE.md`](./architecture/CLAUDE.md) | history — its technical sections are wrong (its banner says which) |
 | Working on a lesson (pipeline, briefs, ledger of defects) | the project skill [`.claude/skills/lesson-v2/`](../.claude/skills/lesson-v2/SKILL.md) | still the Algerian skill: adapted before the first French lesson (plan §8) |
 
+Several mockups show a chapter's last lesson « Vers le brevet »: history, deleted 2026-12-10 by the founder.
 Mockups kept beside the plans they illustrate: `reports/mockups/` (`navigation-look.html`, the `roots-world-*` trials
 of `rootCourts`, `oasis-world.html`).
 
@@ -88,8 +88,8 @@ edited by hand: sources and the shared kit in `reports/mockups/jeux-src/`, then 
 - **Official French sources**: [`curriculum/officiel/`](./curriculum/officiel/) — its `README.md` says which text
   applies to which grade and year, with the quotes that prove it. Lessons and learning points are defined from these
   texts and from nothing else.
-- **The 3e net**: live in `packages/core/curriculum/fr/` since 2026-11-22 (60 lessons, all `coming_soon`; 6e, 5e, 4e
-  still empty). [`curriculum/net-3e/`](./curriculum/net-3e/) holds `REVIEW.md` — the sheet the owner validates: the
+- **The 3e net**: live in `packages/core/curriculum/fr/` since 2026-11-22 (47 lessons, 35 of them `available` on 2026-12-10;
+  6e, 5e and 4e are live too, see `LEARNING_NET.md`). [`curriculum/net-3e/`](./curriculum/net-3e/) holds `REVIEW.md` — the sheet the owner validates: the
   units, lessons and learning points with the official page of each, and what the 2028 programme changes — and
   `fr_dz_table.json`, which Algerian lesson teaches the same learning point. State and rules:
   [`architecture/LEARNING_NET.md`](./architecture/LEARNING_NET.md).

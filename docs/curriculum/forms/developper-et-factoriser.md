@@ -108,6 +108,9 @@ status            proposed
 
 ## 5. `vers-le-brevet-developper-et-factoriser` — Vers le brevet
 
+> **Deleted 2026-12-10 by the founder**, with every end-of-unit lesson (« delete Vers le brevet totaly »). The section
+> below is history.
+
 ```
 form              already decided by the owner for this kind of lesson: a rapid revision of the unit, in 2D
                   (LESSON_V2.md §2bis). No council.

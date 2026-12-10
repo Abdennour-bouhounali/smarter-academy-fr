@@ -310,8 +310,8 @@ describe('the lesson object and the modules', () => {
     expect(bet('k3').o[bet('k3').a]).toBe('non, elle est réfutée');
     expect(bet('k4').o[bet('k4').a]).toBe('un multiple de 3');
   });
-  it('the next lesson is the unit’s « Vers le brevet »', () => {
-    expect(YARD.next.path).toBe('/courses/college/3e/nombres_calculs/vers-le-brevet-developper-et-factoriser');
+  it('names no next lesson: it is the unit’s last (its « Vers le brevet » was deleted by the founder, 2026-12-10)', () => {
+    expect(YARD.next).toBeUndefined();
   });
   it('every round of this folder registers a solver, and ends through `finish`', () => {
     for (const file of ['machine.js', 'twins.js', 'claim.js', 'integers.js']) {

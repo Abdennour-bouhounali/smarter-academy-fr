@@ -477,7 +477,7 @@ export const REVISION = {
         {
           kind: 'task',
           title: 'Exercice 7',
-          level: 'Vers le brevet',
+          level: 'Comme au brevet',
           body: [
             {
               p: 'Dans $ABC$, $\\widehat{A} = 40^\\circ$, $\\widehat{B} = 75^\\circ$, $AB = 10$, $BC = 14$ et $CA = 16$. Dans $DEF$, $\\widehat{D} = 75^\\circ$, $\\widehat{F} = 65^\\circ$ et $DE = 40$. Montre que les triangles sont semblables, puis calcule $EF$ et $FD$.',

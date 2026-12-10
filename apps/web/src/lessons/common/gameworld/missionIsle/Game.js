@@ -1,5 +1,6 @@
 /**
- * « L’île des missions » — THE WORLD OF A UNIT'S LAST LESSON (« Vers le brevet », `INTEGRATION_LESSON_PLAN.md` §4): one island,
+ * « L’île des missions » — THE WORLD OF A UNIT'S LAST LESSON (inherited from Algeria, `INTEGRATION_LESSON_PLAN.md` §4; no French
+ * lesson mounts it: the French end-of-unit lesson « Vers le brevet » was deleted by the founder on 2026-12-10): one island,
  * the orchard cooperative's depot, and nothing to forge. The lesson gives its missions as DATA (`lesson.missions`); this world shows
  * them from the island's home, plays the one he opens (the scenes are the depot's: `divisorIsles/Depot.js`), keeps
  * what he finished (stars, coins) in his save, and opens the lesson's exam sitting (the bank, the kit's screen).

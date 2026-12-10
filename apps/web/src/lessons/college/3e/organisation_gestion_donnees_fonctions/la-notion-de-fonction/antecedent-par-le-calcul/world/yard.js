@@ -444,10 +444,6 @@ export const YARD = {
   hello: 'Troisième étage de la galerie. Tiens *→* pour avancer, *↑* *↓* pour changer d’étage.',
   method:
     'La méthode : chercher un antécédent, c’est résoudre une équation ; pour un produit, chaque facteur nul donne un antécédent de $0$ ; une lecture se vérifie en calculant l’image du nombre lu.',
-  next: {
-    title: 'Vers le brevet — La notion de fonction',
-    path: '/courses/college/3e/organisation_gestion_donnees_fonctions/vers-le-brevet-la-notion-de-fonction',
-  },
   goals: [
     'trouver l’antécédent d’un nombre par une fonction affine',
     'trouver les antécédents de 0 par un produit',

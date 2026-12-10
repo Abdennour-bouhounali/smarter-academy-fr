@@ -79,7 +79,7 @@ export function MemoOverview({ header }) {
       <div className="flex flex-wrap items-start gap-4">
         {header.icon && <span className="text-5xl leading-none" aria-hidden="true">{header.icon}</span>}
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-nav-accent">{t('title')}{header.kind === 'synthesis' ? ` · ${t('overview.synthesis')}` : ''}</p>
+          <p className="text-xs font-extrabold uppercase tracking-widest text-nav-accent">{t('title')}</p>
           <h1 className="mt-1 font-space text-2xl font-extrabold leading-tight text-slate-900 sm:text-3xl" data-memo-title><MathLabel>{header.title}</MathLabel></h1>
           {header.description && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600"><M>{header.description}</M></p>}
         </div>

@@ -24,12 +24,12 @@ function lesson(code, { unitId = null, kind = 'lesson', status = 'available', ti
 
 const fractions = lesson('fractions', { unitId: 'u1', title: 'Les fractions' });
 const ops = lesson('ops', { unitId: 'u1', title: 'Opérations sur les fractions' });
-const synth = lesson('synth', { unitId: 'u1', kind: 'synthesis', title: 'Vers le brevet', points: 2 });
+const probs = lesson('probs', { unitId: 'u1', title: 'Problèmes à étapes', points: 2 });
 const loose = lesson('loose', { title: 'Leçon de géométrie', points: 2 });
 const soon = lesson('soon', { title: 'Bientôt', status: 'coming_soon' });
 
-const unit1 = { id: 'u1', number: 1, title: 'Nombres rationnels', subtitle: null, order: 0, chapterId: 'f1', path: '/u/u1', lessons: [fractions, ops], synthesis: synth };
-const field1 = { id: 'f1', title: 'Nombres et calculs', subtitle: 'Algèbre', order: 0, units: [unit1], lessons: [fractions, ops, synth] };
+const unit1 = { id: 'u1', number: 1, title: 'Nombres rationnels', subtitle: null, order: 0, chapterId: 'f1', path: '/u/u1', lessons: [fractions, ops, probs] };
+const field1 = { id: 'f1', title: 'Nombres et calculs', subtitle: 'Algèbre', order: 0, units: [unit1], lessons: [fractions, ops, probs] };
 const field2 = { id: 'f2', title: 'Espace et géométrie', subtitle: null, order: 1, units: [], lessons: [loose, soon] };
 const field3 = { id: 'f3', title: 'Organisation et gestion de données', subtitle: null, order: 2, units: [], lessons: [soon] };
 
@@ -48,7 +48,7 @@ const activity = {
   lessons: [
     entry(fractions, { progressPercent: 50, lastVisitedAt: NOW - DAY, modules: [1, 2] }),
     entry(ops, { progressPercent: 100, lastVisitedAt: NOW - 3 * DAY, modules: [1, 2, 3, 4] }),
-    entry(synth),
+    entry(probs),
     entry(loose, { progressPercent: 25, lastVisitedAt: NOW - 10 * DAY, modules: [1] }),
   ],
 };
@@ -80,7 +80,7 @@ describe('buildProgressionTree — la hiérarchie officielle, sans aplatissement
     const f1 = g.fields[0];
     expect(f1.groups).toHaveLength(1);
     expect(f1.groups[0].kind).toBe('unit');
-    expect(f1.groups[0].lessons.map((l) => l.id)).toEqual(['fractions', 'ops', 'synth']);
+    expect(f1.groups[0].lessons.map((l) => l.id)).toEqual(['fractions', 'ops', 'probs']);
     expect(f1.groups[0].lessons[0].points.map((p) => p.code)).toEqual(['4am_fractions_P1', '4am_fractions_P2', '4am_fractions_P3']);
   });
 
@@ -115,7 +115,6 @@ describe('buildProgressionTree — la hiérarchie officielle, sans aplatissement
 
   it('une leçon sans aucune preuve n’a que des points non évalués', () => {
     const s = tree.grades[0].fields[0].groups[0].lessons[2];
-    expect(s.isSynthesis).toBe(true);
     expect(s.counts).toEqual({ mastered: 0, reinforce: 0, gap: 0, unassessed: 2 });
     expect(s.assessed).toBe(0);
     expect(s.activityState).toBe('not_started');
@@ -140,7 +139,7 @@ describe('buildProgressionTree — la hiérarchie officielle, sans aplatissement
     const [fr, ops2, s] = tree.grades[0].fields[0].groups[0].lessons;
     expect(fr.cta).toEqual({ kind: 'continue', path: '/courses/moyen/4am/ch/fractions/m3' });
     expect(ops2.cta).toEqual({ kind: 'reviewGaps', path: ops.path });
-    expect(s.cta).toEqual({ kind: 'start', path: synth.path });
+    expect(s.cta).toEqual({ kind: 'start', path: probs.path });
   });
 
   it('sans registre, « continuer » retombe sur l’index de la leçon', () => {
@@ -197,7 +196,7 @@ describe('applyProgressionView — recherche, filtres et tri gardent le contexte
 
   it('un titre de thème ou de chapitre qui correspond garde toutes ses leçons, points complets', () => {
     const v = applyProgressionView(tree, { ...DEFAULT_VIEW, query: 'rationnels' });
-    expect(lessonsOf(v)).toEqual(['f1/u1/fractions', 'f1/u1/ops', 'f1/u1/synth']);
+    expect(lessonsOf(v)).toEqual(['f1/u1/fractions', 'f1/u1/ops', 'f1/u1/probs']);
     expect(v.grades[0].fields[0].groups[0].lessons[0].visiblePoints).toHaveLength(3);
     expect(v.grades[0].fields[0].groups[0].lessons[0].forceOpen).toBe(false);
   });
@@ -209,7 +208,7 @@ describe('applyProgressionView — recherche, filtres et tri gardent le contexte
     const fr = v.grades[0].fields[0].groups[0].lessons[0];
     expect(fr.visiblePoints.map((p) => p.state)).toEqual(['gap', 'reinforce']);
     expect(fr.forceOpen).toBe(true);
-    // La synthèse (tout non évalué) et la leçon hors unité (rien d'évalué)
+    // La leçon sans preuve (tout non évalué) et la leçon hors unité (rien d'évalué)
     // sortent — et leur thème avec elles quand il se vide.
     expect(v.grades[0].fields.map((f) => f.id)).toEqual(['f1']);
   });
@@ -222,22 +221,22 @@ describe('applyProgressionView — recherche, filtres et tri gardent le contexte
   it('les filtres avancés se combinent (thème, état de point, état de leçon)', () => {
     expect(lessonsOf(applyProgressionView(tree, { ...DEFAULT_VIEW, fieldId: 'f2' }))).toEqual(['f2/f2__other/loose']);
     const v = applyProgressionView(tree, { ...DEFAULT_VIEW, masteryStates: ['unassessed'] });
-    expect(lessonsOf(v)).toEqual(['f1/u1/fractions', 'f1/u1/synth', 'f2/f2__other/loose']);
+    expect(lessonsOf(v)).toEqual(['f1/u1/fractions', 'f1/u1/probs', 'f2/f2__other/loose']);
     expect(v.grades[0].fields[0].groups[0].lessons[0].visiblePoints.map((p) => p.state)).toEqual(['unassessed']);
     // « À travailler » ∩ { mastered } = ∅ : rien ne passe.
     expect(applyProgressionView(tree, { ...DEFAULT_VIEW, filter: 'work', masteryStates: ['mastered'] }).matched).toBe(0);
-    expect(lessonsOf(applyProgressionView(tree, { ...DEFAULT_VIEW, activityStates: ['not_started'] }))).toEqual(['f1/u1/synth']);
+    expect(lessonsOf(applyProgressionView(tree, { ...DEFAULT_VIEW, activityStates: ['not_started'] }))).toEqual(['f1/u1/probs']);
   });
 
   it('le tri « Dernière activité » ordonne les leçons dans leur unité, et les unités dans leur thème', () => {
     const v = applyProgressionView(tree, { ...DEFAULT_VIEW, sort: 'recent' });
-    expect(v.grades[0].fields[0].groups[0].lessons.map((l) => l.id)).toEqual(['fractions', 'ops', 'synth']);
+    expect(v.grades[0].fields[0].groups[0].lessons.map((l) => l.id)).toEqual(['fractions', 'ops', 'probs']);
     expect(v.grades[0].fields.map((f) => f.id)).toEqual(['f1', 'f2', 'f3']);
     const o = applyProgressionView(tree, { ...DEFAULT_VIEW, sort: 'oldest' });
     expect(o.grades[0].fields.map((f) => f.id)).toEqual(['f2', 'f1', 'f3']);
-    expect(o.grades[0].fields.find((f) => f.id === 'f1').groups[0].lessons.map((l) => l.id)).toEqual(['ops', 'fractions', 'synth']);
+    expect(o.grades[0].fields.find((f) => f.id === 'f1').groups[0].lessons.map((l) => l.id)).toEqual(['ops', 'fractions', 'probs']);
     const p = applyProgressionView(tree, { ...DEFAULT_VIEW, sort: 'progress' });
-    expect(p.grades[0].fields[0].groups[0].lessons.map((l) => l.id)).toEqual(['ops', 'fractions', 'synth']);
+    expect(p.grades[0].fields[0].groups[0].lessons.map((l) => l.id)).toEqual(['ops', 'fractions', 'probs']);
   });
 
   it('une recherche sans résultat ne rend aucun nœud, mais dit combien il y en avait', () => {

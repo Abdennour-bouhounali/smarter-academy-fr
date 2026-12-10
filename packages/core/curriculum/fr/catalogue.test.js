@@ -52,13 +52,8 @@ describe.each(GRADES.map(([l, u]) => [l.grade, l, u]))('lesson files (%s)', (gra
     }
   });
 
-  it('gives a lesson 2 to 5 learning points and at least one item of its grade; a synthesis one point and no item', () => {
+  it('gives a lesson 2 to 5 learning points and at least one item of its grade', () => {
     for (const l of lessons) {
-      if (l.kind === 'synthesis') {
-        expect(l.programmeItems, l.code).toEqual([]);
-        expect(l.pointsToLearn, l.code).toHaveLength(1);
-        continue;
-      }
       expect(l.kind, l.code).toBe('lesson');
       expect(l.programmeItems.length, l.code).toBeGreaterThanOrEqual(1);
       for (const id of l.programmeItems) expect(getItem(id)?.grade, `${l.code} › ${id}`).toBe(grade);
@@ -93,7 +88,7 @@ describe.each(GRADES.map(([l, u]) => [l.grade, l, u]))('lesson files (%s)', (gra
           expect(Number(m[2]) >= 1 && Number(m[2]) <= target.pointsToLearn.length, `${l.code}.${key} ← ${id}`).toBe(true);
           const earlier = target.order < l.order || (target.code === l.code && Number(m[2]) < n);
           expect(earlier, `${l.code}.${key} ← ${id} is not earlier`).toBe(true);
-          if (target.code !== l.code && l.kind !== 'synthesis') expect(l.prerequisiteLessonCodes, `${l.code} ← ${target.code}`).toContain(target.code);
+          if (target.code !== l.code) expect(l.prerequisiteLessonCodes, `${l.code} ← ${target.code}`).toContain(target.code);
         }
       }
     }
@@ -116,13 +111,11 @@ describe.each(GRADES.map(([l, u]) => [l.grade, l, u]))('lesson files (%s)', (gra
     }
   });
 
-  it('ends every unit with exactly one synthesis, 3 to 6 lessons before it, contiguous in the year', () => {
+  it('gives every unit 3 to 6 lessons, contiguous in the year', () => {
     for (const u of unitFile.units) {
       const ls = lessons.filter((l) => l.unitId === u.code).sort((a, b) => a.order - b.order);
-      expect(ls.filter((l) => l.kind === 'synthesis'), u.code).toHaveLength(1);
-      expect(ls.at(-1)).toMatchObject({ kind: 'synthesis', code: u.synthesisLessonCode });
-      expect(ls.length, u.code).toBeGreaterThanOrEqual(4);
-      expect(ls.length, u.code).toBeLessThanOrEqual(7);
+      expect(ls.length, u.code).toBeGreaterThanOrEqual(3);
+      expect(ls.length, u.code).toBeLessThanOrEqual(6);
       expect(u.objectives.length, u.code).toBeGreaterThanOrEqual(3);
       expect(u.objectives.length, u.code).toBeLessThanOrEqual(5);
       expect(Boolean(u.title && u.subtitle), u.code).toBe(true);
@@ -153,11 +146,10 @@ describe('the four catalogues together', () => {
 });
 
 describe('the 3e catalogue', () => {
-  it('holds 13 units and 60 lessons (47 + 13 syntheses), 170 learning points', () => {
+  it('holds 13 units and 47 lessons, 157 learning points', () => {
     expect(units3e.units).toHaveLength(13);
-    expect(lessons3e.lessons).toHaveLength(60);
-    expect(lessons3e.lessons.filter((l) => l.kind === 'synthesis')).toHaveLength(13);
-    expect(lessons3e.lessons.reduce((n, l) => n + l.pointsToLearn.length, 0)).toBe(170);
+    expect(lessons3e.lessons).toHaveLength(47);
+    expect(lessons3e.lessons.reduce((n, l) => n + l.pointsToLearn.length, 0)).toBe(157);
   });
 
   it('marks the PGCD as going beyond the 2020 programme, by the owner’s decision of 2026-11-23 (item 3e.m1.r07)', () => {
@@ -188,41 +180,18 @@ describe('the 3e catalogue', () => {
       expect(l.beyondProgramme.note, code).toMatch(/R3/);
     }
   });
-
-  it('closes every unit with its « Vers le brevet », whose point needs the last point of each lesson of the unit', () => {
-    for (const u of units3e.units) {
-      const syn = lessons3e.lessons.find((l) => l.code === u.synthesisLessonCode);
-      const own = lessons3e.lessons.filter((l) => l.unitId === u.code && l.kind === 'lesson');
-      expect(syn.pointPrerequisites.P1, u.code).toEqual(own.map((l) => `3e_${l.code}_P${l.pointsToLearn.length}`));
-    }
-  });
 });
 
 describe.each([
-  ['6e', lessons6e, units6e, { units: 16, lessons: 82, points: 227, items: 107 }, /R2/],
-  ['5e', lessons5e, units5e, { units: 13, lessons: 77, points: 226, items: 99 }, /R2/],
+  ['6e', lessons6e, units6e, { units: 16, lessons: 66, points: 211, items: 107 }, /R2/],
+  ['5e', lessons5e, units5e, { units: 13, lessons: 64, points: 213, items: 99 }, /R2/],
 ])('the %s catalogue', (grade, lessonFile, unitFile, n, research) => {
   const lessons = lessonFile.lessons;
 
-  it(`holds ${n.units} units and ${n.lessons} lessons (${n.lessons - n.units} + ${n.units} syntheses), ${n.points} learning points`, () => {
+  it(`holds ${n.units} units and ${n.lessons} lessons, ${n.points} learning points`, () => {
     expect(unitFile.units).toHaveLength(n.units);
     expect(lessons).toHaveLength(n.lessons);
-    expect(lessons.filter((l) => l.kind === 'synthesis')).toHaveLength(n.units);
     expect(lessons.reduce((k, l) => k + l.pointsToLearn.length, 0)).toBe(n.points);
-  });
-
-  it('closes every unit with its « Bilan », a rapid revision whose point needs the last point of each lesson of the unit', () => {
-    for (const u of unitFile.units) {
-      const syn = lessons.find((l) => l.code === u.synthesisLessonCode);
-      expect(syn.code, u.code).toBe(`bilan-${u.code}`);
-      expect(syn.title, u.code).toBe(`Bilan — ${u.title}`);
-      expect(syn.description, u.code).toBe(
-        'Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.',
-      );
-      expect(syn.pointsToLearn, u.code).toEqual([`Résoudre un problème qui mobilise les capacités de l’unité « ${u.title} »`]);
-      const own = lessons.filter((l) => l.unitId === u.code && l.kind === 'lesson');
-      expect(syn.pointPrerequisites.P1, u.code).toEqual(own.map((l) => `${grade}_${l.code}_P${l.pointsToLearn.length}`));
-    }
   });
 
   it(`declares every ${grade} item of the programme in at least one lesson, every lesson still to build`, () => {
@@ -284,25 +253,10 @@ describe('the 6e and 5e catalogues — their beyond-programme points', () => {
 describe('the 4e catalogue', () => {
   const lessons = lessons4e.lessons;
 
-  it('holds 13 units and 71 lessons (58 + 13 syntheses), 208 learning points', () => {
+  it('holds 13 units and 58 lessons, 195 learning points', () => {
     expect(units4e.units).toHaveLength(13);
-    expect(lessons).toHaveLength(71);
-    expect(lessons.filter((l) => l.kind === 'synthesis')).toHaveLength(13);
-    expect(lessons.reduce((n, l) => n + l.pointsToLearn.length, 0)).toBe(208);
-  });
-
-  it('closes every unit with its « Bilan », a rapid revision whose point needs the last point of each lesson of the unit', () => {
-    for (const u of units4e.units) {
-      const syn = lessons.find((l) => l.code === u.synthesisLessonCode);
-      expect(syn.code, u.code).toBe(`bilan-${u.code}`);
-      expect(syn.title, u.code).toBe(`Bilan — ${u.title}`);
-      expect(syn.description, u.code).toBe(
-        'Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.',
-      );
-      expect(syn.pointsToLearn, u.code).toEqual([`Résoudre un problème qui mobilise les capacités de l’unité « ${u.title} »`]);
-      const own = lessons.filter((l) => l.unitId === u.code && l.kind === 'lesson');
-      expect(syn.pointPrerequisites.P1, u.code).toEqual(own.map((l) => `4e_${l.code}_P${l.pointsToLearn.length}`));
-    }
+    expect(lessons).toHaveLength(58);
+    expect(lessons.reduce((n, l) => n + l.pointsToLearn.length, 0)).toBe(195);
   });
 
   it('declares every 4e item of the programme in at least one lesson, every lesson still to build', () => {

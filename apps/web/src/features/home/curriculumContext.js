@@ -67,7 +67,6 @@ export function indexCurriculum(courseLevels) {
         const unitOf = new Map();
         for (const unit of chapter.units || []) {
           for (const l of unit.lessons || []) unitOf.set(l.id, unit);
-          if (unit.synthesis) unitOf.set(unit.synthesis.id, unit);
         }
         for (const lesson of chapter.lessons || []) {
           map.set(lesson.id, { level, grade, field: chapter, unit: unitOf.get(lesson.id) || null });

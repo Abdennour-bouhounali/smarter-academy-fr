@@ -381,5 +381,5 @@ export const REVISION = {
       why: 'Il appartient aux deux triangles : connu dans l’un, il est connu dans l’autre.',
     },
   ],
-  next: 'La leçon suivante : « Vers le brevet », la révision rapide du chapitre.',
+  next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
 };

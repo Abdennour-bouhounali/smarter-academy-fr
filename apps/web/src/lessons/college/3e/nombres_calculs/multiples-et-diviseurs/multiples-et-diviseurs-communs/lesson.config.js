@@ -41,7 +41,7 @@ export const LESSON_CONFIG = {
     ],
     exclude: [
       'Une notation abrégée du plus petit multiple commun (aucun texte officiel déposé n’en nomme une : les mots en toutes lettres)',
-      'La relation entre le PGCD, le plus petit multiple commun et le produit de deux nombres (leçon suivante du chapitre)',
+      'La relation entre le PGCD, le plus petit multiple commun et le produit de deux nombres',
       'La somme de fractions et le dénominateur commun (5e–4e)',
     ],
   },

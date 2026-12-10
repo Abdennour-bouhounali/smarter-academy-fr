@@ -95,7 +95,6 @@ function buildLessonNode(lesson, ctx) {
   return {
     id: lesson.id,
     lesson,
-    isSynthesis: lesson.kind === 'synthesis',
     order: ctx.order++,
     progressPercent: entry.progressPercent,
     lastVisitedAt: entry.lastVisitedAt,
@@ -141,13 +140,10 @@ export function aggregateLessons(lessonNodes) {
 }
 
 function buildUnitNode(unit, ctx, index) {
-  // Les leçons de l'unité dans l'ordre du manuel, puis sa synthèse (« Vers le
-  // brevet »), qui a ses modules et ses points comme toute leçon, mais
-  // n'est pas comptée parmi les leçons de l'unité (règle de buildDzUnit).
-  const catalogueLessons = [...unit.lessons, ...(unit.synthesis ? [unit.synthesis] : [])];
+  // Les leçons de l'unité dans l'ordre du cursus.
   const lessons = [];
   let comingSoon = 0;
-  for (const l of catalogueLessons) {
+  for (const l of unit.lessons) {
     const node = buildLessonNode(l, ctx);
     if (node) lessons.push(node);
     else comingSoon += 1;
@@ -161,7 +157,6 @@ function buildUnitNode(unit, ctx, index) {
     path: unit.path,
     order: index,
     lessonCount: unit.lessons.length,
-    hasSynthesis: Boolean(unit.synthesis),
     lessons,
     comingSoon,
     agg: aggregateLessons(lessons),
@@ -186,7 +181,6 @@ function buildOtherGroup(chapter, restLessons, ctx, index) {
     path: null,
     order: index,
     lessonCount: restLessons.length,
-    hasSynthesis: false,
     lessons,
     comingSoon,
     agg: aggregateLessons(lessons),
@@ -198,7 +192,6 @@ function buildFieldNode(chapter, ctx, index) {
   const inUnit = new Set(units.flatMap((u) => [...u.lessons.map((l) => l.id)]));
   for (const u of chapter.units || []) {
     for (const l of u.lessons) inUnit.add(l.id);
-    if (u.synthesis) inUnit.add(u.synthesis.id);
   }
   const rest = (chapter.lessons || []).filter((l) => !inUnit.has(l.id));
   const groups = [...units];

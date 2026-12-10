@@ -36,7 +36,7 @@ function itemsOfLessons(codes, net) {
   const out = [];
   for (const code of codes) {
     const l = net.getLesson(code);
-    if (!l || l.kind === 'synthesis') continue;
+    if (!l) continue;
     for (const id of l.programmeItems ?? []) if (!out.includes(id)) out.push(id);
   }
   return out;

@@ -352,5 +352,5 @@ export const REVISION = {
       why: '$171$ est très loin des $100$ fois attendues.',
     },
   ],
-  next: 'La leçon suivante : « Vers le brevet », la révision rapide de tout le chapitre.',
+  next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
 };

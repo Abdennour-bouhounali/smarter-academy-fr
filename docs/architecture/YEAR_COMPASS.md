@@ -104,7 +104,7 @@ is the French 2026/2027, until Stage 2D (`check-year-calendar.mjs`). `validateSc
 
 On a date, for a grade, with a pointer (§5), `buildScope({ progression, pointer })` returns `targets` = rule B then rule A:
 
-- **Rule A — taught so far:** the programme items of the non-synthesis lessons up to the pointer (`taughtLessons`), the
+- **Rule A — taught so far:** the programme items of the lessons up to the pointer (`taughtLessons`), the
   **10 most recent** (`recentTaught`); older ones are left to the plan's mini-checks.
 - **Rule B — coming next:** for the lessons of the next 3 class weeks (`upcomingLessons`), their **prerequisites** in the
   net (`prereqsOf`: `requires`, then `extends`, then `consolidates`), **at most 4**, never the coming lessons' own items.

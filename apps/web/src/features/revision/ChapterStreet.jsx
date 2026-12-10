@@ -338,8 +338,8 @@ export default function ChapterStreet({ unit }) {
   const [full, toggleFull] = useGameFull();
   const stateOf = useLessonState();
   const { isLessonLocked } = useContentAvailability();
-  // the street's lessons: the chapter's, its synthesis (« Vers le brevet ») apart — it teaches no rule
-  const lessons = useMemo(() => (unit?.lessons ?? []).filter((l) => l.kind !== 'synthesis'), [unit]);
+  // the street's lessons: the chapter's
+  const lessons = useMemo(() => unit?.lessons ?? [], [unit]);
   const ids = useMemo(() => lessons.map((l) => l.id), [lessons]);
   const stories = useStoryNames(ids);
 

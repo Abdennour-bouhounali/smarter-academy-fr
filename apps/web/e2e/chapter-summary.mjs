@@ -1,16 +1,15 @@
 // « LA RUE DU CHAPITRE » — the student's « Résumé du chapitre » (owner, 2026-12-10; REVISION_PAGE.md §5): opened from
 // the chapter's screen, a shop per lesson, an idea opened in place (its method put back in order, its doors), the game
-// « Trouve les intrus », the full-screen key, the printed sheet, the doors to the lessons; then its two other doors —
-// the end of « Vers le brevet » and « Je m'entraîne ». The server is doubled in the browser.
+// « Trouve les intrus », the full-screen key, the printed sheet, the doors to the lessons; then its other door,
+// « Je m'entraîne ». The server is doubled in the browser.
 //   E2E_BASE=http://localhost:<port> E2E_SIZE=1366x768 node apps/web/e2e/chapter-summary.mjs <outDir> \
-//     [--unit=<unit>] [--chapter=<chapter>] [--brevet=<its « Vers le brevet » lesson, or none>] [--short]
+//     [--unit=<unit>] [--chapter=<chapter>] [--short]
 // `--short`: the street, its ideas, the game and the paper only (the look at another chapter).
 import { BASE, createWalk } from './lib/walk.mjs';
 
 const arg = (name, dflt) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? dflt;
 const UNIT = arg('unit', 'fonctions-lineaires-et-affines');
 const CHAPTER = arg('chapter', 'organisation_gestion_donnees_fonctions');
-const BREVET = arg('brevet', UNIT === 'fonctions-lineaires-et-affines' ? 'vers-le-brevet-fonctions-lineaires-et-affines' : 'none');
 const SHORT = process.argv.includes('--short');
 const unitUrl = `${BASE}/courses/college/3e/${CHAPTER}/units/${UNIT}`;
 // HIS trays, for the default chapter: the first idea of « Fonction linéaire » known, a card of its third to see again
@@ -201,21 +200,4 @@ await w.run(async () => {
   await page.click('[data-hub-stand="summary"]');
   await page.waitForSelector('[data-chapter-street]');
   w.expect(true, '…and it opens its street');
-
-  if (BREVET !== 'none') {
-    await page.goto(`${BASE}/courses/college/3e/${CHAPTER}/${BREVET}?etape=3`);
-    await page.waitForSelector('.vb-quiz', { timeout: 20000 });
-    for (let q = 0; q < 40; q += 1) {
-      if (!(await page.locator('.vb-quiz').count())) break;
-      await page.locator('.vb-quiz .vb-choice').first().click();
-      await page.waitForTimeout(250);
-      await page.click('.vb-actions .vb-key');
-      await page.waitForTimeout(250);
-    }
-    await page.waitForSelector('[data-vb-summary]', { timeout: 20000 });
-    await page.screenshot({ path: `${w.out}/brevet-end.png` });
-    await page.click('[data-vb-summary]');
-    await page.waitForSelector('[data-chapter-street]');
-    w.expect(true, 'the end of « Vers le brevet » opens the chapter’s street');
-  }
 });

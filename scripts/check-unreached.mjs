@@ -29,9 +29,10 @@ const KEPT = {
   // The v2 lesson path that no French lesson mounts yet (FRANCE_REBUILD_PLAN.md §4bis): these are reached only THROUGH
   // a lesson's own files. The check below fails on a kept file that becomes reached, so each line must be removed when
   // the first lesson mounts it. The first lesson (`decomposer-en-facteurs-premiers`, 2026-11-23) reached the route
-  // builder, the home, its progress hooks and the teacher's card; the mission helpers wait for a unit's last lesson.
-  'lessons/common/gameworld/missions/lots.js': 'mission data helpers of a synthesis lesson — no lesson yet',
-  'lessons/common/gameworld/missions/words.js': 'mission data helpers of a synthesis lesson — no lesson yet',
+  // builder, the home, its progress hooks and the teacher's card; the mission helpers belong to the inherited mission-isle
+  // world, which no French lesson mounts (the French end-of-unit lesson was deleted by the founder on 2026-12-10).
+  'lessons/common/gameworld/missions/lots.js': 'mission data helpers of the mission-isle world — no French lesson mounts it',
+  'lessons/common/gameworld/missions/words.js': 'mission data helpers of the mission-isle world — no French lesson mounts it',
   // Read by a script, not by the app.
   'lessons/common/components/statementFigure.js': 'imported by scripts/validate-exercises.mjs',
 };

@@ -22,7 +22,7 @@ function lesson(code, { unitId = null, kind = 'lesson', status = 'available', ti
 const a = lesson('a', { unitId: 'u1', title: 'Leçon A' });
 const b = lesson('b', { unitId: 'u1', title: 'Leçon B' });
 const c = lesson('c', { title: 'Leçon C' });
-const unit1 = { id: 'u1', number: 1, title: 'Chapitre 1', subtitle: null, order: 0, chapterId: 'f1', path: '/u/u1', lessons: [a, b], synthesis: null };
+const unit1 = { id: 'u1', number: 1, title: 'Chapitre 1', subtitle: null, order: 0, chapterId: 'f1', path: '/u/u1', lessons: [a, b] };
 const field1 = { id: 'f1', title: 'Nombres et calculs', subtitle: null, order: 0, units: [unit1], lessons: [a, b] };
 const field2 = { id: 'f2', title: 'Espace et géométrie', subtitle: null, order: 1, units: [], lessons: [c] };
 const grade = { id: '4am', name: '3e', chapters: [field1, field2] };

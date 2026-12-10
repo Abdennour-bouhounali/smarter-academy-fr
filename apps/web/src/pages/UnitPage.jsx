@@ -1,7 +1,7 @@
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BookOpen, Compass, Wand2, ListChecks, Landmark, Lock, ChevronDown, Flag } from 'lucide-react';
+import { BookOpen, Compass, Wand2, ListChecks, Lock, ChevronDown, Flag } from 'lucide-react';
 import { getUnitById, getLessonById } from '@smarter-academy/core';
 import { getLessonProgress } from '../lessons/common/utils/progress/getLessonProgress';
 import { getTotalModules, isLessonBuilt } from '../lessons/registry';
@@ -32,7 +32,7 @@ import { AuthContext } from '../context/AuthContext';
  * THE PAGE OF A UNIT (chapitre) — the level between the thème and the leçon.
  *
  * Short on purpose (owner, 2026-11-16: « small content »): the unit's name and how far it is, then ONE LINE per lesson
- * in the order of the progression — the synthesis « Vers le brevet » last. What the unit opens with (its goals, its
+ * in the order of the progression. What the unit opens with (its goals, its
  * challenge, its historical aside) and what a lesson holds (its savoir-faire and their mastery, its prerequisites — shown,
  * never blocking — its labs, its étapes for the teacher) are folded, one tap away: reduced, never deleted.
  *
@@ -99,7 +99,6 @@ function LessonBlock({ lesson, index, mastery, next, t, openRequest }) {
   const manipulations = resources.filter((r) => r.kind === 'manipulation');
   const methods = resources.filter((r) => r.kind === 'method');
   const prereqLessons = (lesson.prerequisiteLessonCodes ?? []).map((code) => getLessonById(code)).filter(Boolean);
-  const isSynthesis = lesson.kind === 'synthesis';
   // A LEGACY lesson (an old chapter, run as it was — docs/architecture/LEGACY_LESSONS.md): a normal openable row, FIRST in
   // the unit, tagged « Leçon complète », its progress counted in modules.
   const isLegacy = lesson.kind === 'legacy';
@@ -134,11 +133,7 @@ function LessonBlock({ lesson, index, mastery, next, t, openRequest }) {
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 p-4">
         <StatusDot kind={kind === 'start' && !next ? 'idle' : kind} size="h-10 w-10 text-base">
-          {kind === 'done' || kind === 'now' ? null : isSynthesis ? (
-            <Landmark className="h-4 w-4 text-nav-muted" />
-          ) : (
-            <span className="text-nav-ink">{index}</span>
-          )}
+          {kind === 'done' || kind === 'now' ? null : <span className="text-nav-ink">{index}</span>}
         </StatusDot>
         <div className="min-w-0 flex-1 basis-60">
           <h3 className="flex flex-wrap items-center gap-2 font-space text-base font-bold leading-snug text-nav-ink">
@@ -167,10 +162,7 @@ function LessonBlock({ lesson, index, mastery, next, t, openRequest }) {
               </span>
             )}
           </h3>
-          <p className="mt-0.5 font-inter text-xs font-semibold text-nav-muted">
-            {isSynthesis && `${t('unit.synthesisTag')} · `}
-            {facts.join(' · ')}
-          </p>
+          <p className="mt-0.5 font-inter text-xs font-semibold text-nav-muted">{facts.join(' · ')}</p>
         </div>
         {revision && (
           <Link to={revisionPath(lesson.id, 'enseignant')} className={SECONDARY} data-unit-revision={lesson.id}>
@@ -356,7 +348,7 @@ export default function UnitPage() {
   const unit = getUnitById(unitId);
   // …les textes des labs seulement si une leçon de l'unité a encore des pages de module, et, pour l'ÉLÈVE, le code du
   // monde de jeu de ses leçons v2 (three.js + le monde) une fois la page affichée (BUNDLE_BOUNDARIES.md « World preload »).
-  const unitLessonIds = [...(unit?.lessons ?? []), ...(unit?.synthesis ? [unit.synthesis] : [])].map((l) => l.id);
+  const unitLessonIds = (unit?.lessons ?? []).map((l) => l.id);
   usePrefetchLessonRuntime(unitLessonIds);
   usePrefetchWorlds(unitLessonIds, !useLearningViewer().freeNavigation);
   // Le profil de CETTE unité seulement (`?unit=`, Mastery V2).
@@ -418,9 +410,8 @@ export default function UnitPage() {
     l.status === 'available' && getLessonProgress(l.id, getTotalModules(l.id)).progressPercent >= 100;
   const done = lessons.filter(isDone).length;
   // The lesson to open NOW: the first one available and not finished. A teacher has none (he is not a learner here).
-  const all = unit.synthesis ? [...lessons, unit.synthesis] : lessons;
-  const nextId = isTeacher ? null : (all.find((l) => l.status === 'available' && !isDone(l))?.id ?? null);
-  const nextLesson = all.find((l) => l.id === nextId) ?? null;
+  const nextId = isTeacher ? null : (lessons.find((l) => l.status === 'available' && !isDone(l))?.id ?? null);
+  const nextLesson = lessons.find((l) => l.id === nextId) ?? null;
   const FOLD = 'rounded-2xl border border-nav-line bg-white';
   const FOLD_HEAD =
     'flex min-h-[48px] cursor-pointer list-none items-center gap-2 px-4 font-inter text-sm font-bold text-nav-ink [&::-webkit-details-marker]:hidden';
@@ -550,8 +541,8 @@ export default function UnitPage() {
         {nextLesson && (
           <NowCard
             lesson={nextLesson}
-            n={all.indexOf(nextLesson) + 1}
-            total={all.length}
+            n={lessons.indexOf(nextLesson) + 1}
+            total={lessons.length}
             first={done === 0 && getLessonProgress(nextLesson.id, getTotalModules(nextLesson.id)).progressPercent === 0}
             t={t}
             onDetails={() => setOpenRequest({ id: nextLesson.id, at: Date.now() })}
@@ -573,16 +564,6 @@ export default function UnitPage() {
               openRequest={openRequest}
             />
           ))}
-          {unit.synthesis && (
-            <LessonBlock
-              lesson={unit.synthesis}
-              index={lessons.length + 1}
-              mastery={mastery}
-              next={unit.synthesis.id === nextId}
-              t={t}
-              openRequest={openRequest}
-            />
-          )}
         </section>
       </main>
     </div>

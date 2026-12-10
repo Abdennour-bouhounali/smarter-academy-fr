@@ -1,6 +1,10 @@
 > **LIVE since 2026-11-30, NOT validated by the owner.** The data now lives in `packages/core/curriculum/fr/` (items in
 > `net/official_programme_college.json`, links and threads in `net/learning_net_college.json`, `lessons_5e` / `units_5e` /
 > `programme_5e_2026_2027.json`); `draft/` is kept as the record of what was reviewed. What the merge changed: (h) below.
+> **2026-12-10: the founder deleted the end-of-unit lessons** (« delete Vers le brevet totaly », then « Yes, delete all »):
+> every lesson of kind `synthesis` left the catalogue and its unit's `synthesisLessonCode` went with it; their codes are
+> never reused. Rows below that describe them (in *italics*, or marked « deleted ») are history. The live 5e catalogue: 13 units, 64 lessons,
+> 213 learning points (the draft files below keep their 77 lessons as a record).
 
 # 5e mathematics — the draft net (2026-11-30)
 
@@ -206,9 +210,9 @@ Syntheses are in *italics*; they declare no programme item. « **beyond** Pn » 
 | | |
 |---|---|
 | Programme items | **99** taught in 5e (segment m1 42, m2 22, m3 7, m4 20, m5 8), all declared by at least one lesson; 9 of them replace a live stub (`replacesStub`) |
-| Units | 13, of 4 to 6 lessons plus their « Bilan » |
-| Lessons | 77 = 64 lessons + 13 syntheses |
-| Learning points | 226 = 213 in the 64 lessons (2 to 5 each, mean 3.3) + 13 integrating points, one per synthesis; **8 of the 213 are beyond the programme**, in 7 lessons |
+| Units | 13, of 4 to 6 lessons |
+| Lessons | 64 (77 until the 13 syntheses were deleted on 2026-12-10) |
+| Learning points | 213 in the 64 lessons (2 to 5 each, mean 3.3); **8 of them are beyond the programme**, in 7 lessons; the 13 integrating points were deleted with the syntheses on 2026-12-10 |
 | Links | 188 into 5e items — 72 from 6e items, 116 from 5e items: 142 `requires`, 35 `extends`, 11 `consolidates`; **152 core, 36 support** |
 | Threads | 17: 14 live threads reused, 2 shared with the 6e draft (`calcul-entiers-decimaux`, `longueurs-perimetres-aires`), 1 new (`nombres-relatifs`) |
 | Lesson pairs checked against the net | 101 (none unexplained) |
@@ -238,7 +242,7 @@ Syntheses are in *italics*; they declare no programme item. « **beyond** Pn » 
 
 **Learning points, syntheses, weights**
 - Every point is written from an objective or from the companion’s « exemples de réussite », infinitive first, with the objects and a tiny example. Points beyond the programme are always the LAST points of their lesson.
-- A synthesis carries one point (« Résoudre un problème qui mobilise les capacités de l’unité « … » »), whose prerequisites are the last point of each lesson of the unit; code `bilan-<unit>`, title « Bilan — <unit> ».
+- *(deleted 2026-12-10)* A synthesis carried one point (« Résoudre un problème qui mobilise les capacités de l’unité « … » »), whose prerequisites are the last point of each lesson of the unit; code `bilan-<unit>`, title « Bilan — <unit> ».
 - `prerequisiteLessonCodes` are computed: the home lessons of the 5e links into the lesson’s items that come earlier, plus the lessons named by its point prerequisites.
 - Weight rule: `core` when a student cannot pass the target’s exercises while failing the source; otherwise `support` with its reason. When unsure: support.
 - Threads: the nine live 5e ids keep their live thread. Where no live thread fits, the 5e items join the threads of the 6e draft (designed in parallel) with the same id, title and domain: `calcul-entiers-decimaux` (operations, priorities, distributivity, tables) and `longueurs-perimetres-aires` (triangle and parallelogram areas, area conversions). Triangles and quadrilaterals join the live `geometrie-raisonnement` (« Angles, figures et démonstration »), as 6e did with its triangles; it holds 15 of the 5e items — the alternative is two new threads `triangles` and `quadrilateres`. One new thread: `nombres-relatifs` (4e will extend it with products and quotients).
@@ -317,9 +321,9 @@ known. That the 2026 4e test still asks for primes and for durations is one more
 
 ## (f) Open questions for the owner
 
-1. **Size.** 77 lessons (64 + 13 syntheses) is a little above the 55–75 range announced. The cheapest cuts, if wanted:
+1. **Size.** 64 lessons (77 before the 13 syntheses were deleted on 2026-12-10), inside the 55–75 range announced. The cheapest cuts, if wanted:
    merge `reduire-une-expression-litterale` into `developper-et-factoriser-avec-k`, and `litres-et-centimetres-cubes`
-   into `volume-du-pave-et-du-prisme` (→ 75). Kept apart here because each is a full 45-minute sitting.
+   into `volume-du-pave-et-du-prisme` (→ 62). Kept apart here because each is a full 45-minute sitting.
 2. **The cross product** (`coefficient-de-proportionnalite` P4) rests on R2’s weakest evidence (« common (habit; not
    confirmed) », inferred). Keep it, or drop it as « occasional »?
 3. **Durations** are joined to average speed (one lesson, two official + two extra points). Would you rather have a lesson

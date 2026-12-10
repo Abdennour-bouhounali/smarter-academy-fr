@@ -69,10 +69,10 @@ const grades = allCourseLevels.flatMap((level) =>
         // by the catalogue. The importer creates a new lesson `free` and
         // never rewrites the tier of an existing one.
         order: lessonIndex,
-        // Rattachement à l'unité, nature (leçon / synthèse) et prérequis
+        // Rattachement à l'unité, nature (leçon / ancien chapitre) et prérequis
         // pédagogiques inter-leçons. No textbook reference: there is no textbook layer.
         unitCode: lesson.unitId ?? null,
-        // 'lesson', 'synthesis', or 'legacy' — an old chapter of the old site, playable until v2 lessons replace it
+        // 'lesson' or 'legacy' — an old chapter of the old site, playable until v2 lessons replace it
         // (legacyLessons.js, docs/architecture/LEGACY_LESSONS.md): imported `published` like any available lesson.
         kind: lesson.kind ?? 'lesson',
         titleSource: lesson.titleSource ?? 'editorial',

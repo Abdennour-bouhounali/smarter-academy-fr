@@ -91,9 +91,8 @@ const FIXTURE_LESSONS = [
     lessons: [
       lesson('a6', 0, ['6e.m1.r01'], { unitId: 'u6' }),
       lesson('b6', 1, ['6e.m1.r02'], { unitId: 'u6', prerequisiteLessonCodes: ['a6'] }),
-      lesson('s6', 2, [], { unitId: 'u6', kind: 'synthesis' }),
-      lesson('c6', 3, ['6e.m2.r02']),
-      lesson('d6', 4, ['6e.m2.r01', '6e.m2.r02']),
+      lesson('c6', 2, ['6e.m2.r02']),
+      lesson('d6', 3, ['6e.m2.r01', '6e.m2.r02']),
     ],
   },
   {
@@ -106,7 +105,7 @@ const FIXTURE_LESSONS = [
   },
 ];
 const FIXTURE_UNITS = [
-  { grade: '6e', units: [{ code: 'u6', chapterId: 'nombres_calculs', order: 0, number: 1, title: 'Unité 6e', synthesisLessonCode: 's6' }] },
+  { grade: '6e', units: [{ code: 'u6', chapterId: 'nombres_calculs', order: 0, number: 1, title: 'Unité 6e' }] },
   { grade: '5e', units: [] },
 ];
 /** The stub rules, as a list of violations (so a test can show they bite on a broken net). */
@@ -224,18 +223,16 @@ describe.each([
       for (const l of N.LESSONS) expect(l.code).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     });
 
-    it('fait déclarer à chaque leçon des items de sa classe, une synthèse n’en déclarant aucun', () => {
+    it('fait déclarer à chaque leçon des items de sa classe', () => {
       for (const l of N.LESSONS) {
-        if (l.kind === 'synthesis') expect(l.programmeItems, l.code).toEqual([]);
         for (const id of l.programmeItems) expect(gradeOf(id), `${l.code} › ${id}`).toBe(l.grade);
       }
     });
 
-    it('range chaque leçon d’une unité dans la classe de l’unité, sa synthèse en dernier', () => {
+    it('range chaque leçon d’une unité dans la classe de l’unité', () => {
       for (const u of N.UNITS) {
         const lessons = N.LESSONS.filter((l) => l.unit === u.code);
         for (const l of lessons) expect(l.grade).toBe(u.grade);
-        if (u.synthesisLessonCode) expect(lessons.at(-1)).toMatchObject({ code: u.synthesisLessonCode, kind: 'synthesis' });
       }
     });
 
@@ -282,7 +279,7 @@ describe.each([
     });
 
     it('ne donne comme outil qu’une compétence ANTÉRIEURE, quatre au plus', () => {
-      for (const l of N.LESSONS.filter((x) => x.kind !== 'synthesis')) {
+      for (const l of N.LESSONS) {
         expect(N.toolsForLesson(l.code).length).toBeLessThanOrEqual(4);
         for (const t of N.toolsForLesson(l.code, { max: 9 })) {
           if (t.lesson) {
@@ -315,7 +312,7 @@ describe.each([
     });
 
     it('garde le poids le plus fort quand un item est atteint par deux liens', () => {
-      for (const l of N.LESSONS.filter((x) => N.WEIGHTED_GRADES.includes(x.grade) && x.kind !== 'synthesis')) {
+      for (const l of N.LESSONS.filter((x) => N.WEIGHTED_GRADES.includes(x.grade))) {
         for (const reached of N.reviewLinksForLesson(l.code).flatMap((g) => g.items)) {
           const weights = l.programmeItems.flatMap((own) => N.linksInto(own)).filter((k) => k.from === reached.id).map((k) => k.weight);
           expect(reached.weight, `${l.code} ← ${reached.id}`).toBe(weights.includes('core') ? 'core' : 'support');
@@ -345,7 +342,6 @@ describe.each([
     it('explique chaque paire de leçons liée dans le catalogue, sauf une liste fermée d’écarts connus', () => {
       const pairs = new Set();
       for (const l of catalogue) {
-        if (l.kind === 'synthesis') continue;
         for (const b of l.prerequisiteLessonCodes ?? []) pairs.add(`${l.code}<${b}`);
         for (const list of Object.values(l.pointPrerequisites ?? {})) {
           for (const lp of list) {
@@ -361,7 +357,7 @@ describe.each([
 });
 
 describe('the delivered net (6e, 5e, 4e, 3e)', () => {
-  it('holds the four grades: 107 + 99 + 79 + 55 items, no stub, 82 + 77 + 71 + 60 lessons in 16 + 13 + 13 + 13 units (those of the catalogue published)', () => {
+  it('holds the four grades: 107 + 99 + 79 + 55 items, no stub, 66 + 64 + 58 + 47 lessons in 16 + 13 + 13 + 13 units (those of the catalogue published)', () => {
     expect(net).toMatchObject({ version: 1 });
     expect(typeof net.builtOn).toBe('string');
     expect(Object.keys(net.linkTypes)).toEqual(['requires', 'extends', 'consolidates']);
@@ -378,8 +374,8 @@ describe('the delivered net (6e, 5e, 4e, 3e)', () => {
     expect(delivered.LINKS).toHaveLength(598);
     expect(delivered.UNITS).toHaveLength(55);
     expect(['6e', '5e', '4e', '3e'].map((g) => delivered.UNITS.filter((u) => u.grade === g).length)).toEqual([16, 13, 13, 13]);
-    expect(delivered.LESSONS).toHaveLength(290);
-    expect(['6e', '5e', '4e', '3e'].map((g) => delivered.LESSONS.filter((l) => l.grade === g).length)).toEqual([82, 77, 71, 60]);
+    expect(delivered.LESSONS).toHaveLength(235);
+    expect(['6e', '5e', '4e', '3e'].map((g) => delivered.LESSONS.filter((l) => l.grade === g).length)).toEqual([66, 64, 58, 47]);
     // the net publishes exactly the lessons the catalogue marks `available` (the first, 2026-11-23:
     // `decomposer-en-facteurs-premiers`); every other one is planned
     const published = [...lessons6e.lessons, ...lessons5e.lessons, ...lessons4e.lessons, ...lessons3e.lessons]
@@ -389,7 +385,7 @@ describe('the delivered net (6e, 5e, 4e, 3e)', () => {
     expect(delivered.LESSONS.filter((l) => l.status === 'available').map((l) => l.code).sort()).toEqual(
       [...published].sort(),
     );
-    expect(delivered.LESSONS.filter((l) => l.status === 'planned')).toHaveLength(290 - published.length);
+    expect(delivered.LESSONS.filter((l) => l.status === 'planned')).toHaveLength(235 - published.length);
     expect(delivered.WEIGHTED_GRADES).toEqual(['3e']);
   });
 

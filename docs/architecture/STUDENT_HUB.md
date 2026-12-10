@@ -83,8 +83,7 @@ connaissances » is DELETED (its door on the home and on a world's title screen,
 its trainer `kit/Trainer.jsx`, its address `?outil=fiche`; the knowledge DATA stays — it feeds the revision page and
 the chapter's summary — and so does a 2D world's own « 📘 Fiche »; the teacher's knowledge board
 `features/classSession/KnowledgeBoard.jsx` is NOT touched: his to decide); « Résumé du chapitre » left the lesson home
-and lives on the chapter screen (`HubChapter › summaryTo`) — since 2026-12-10 also at the end of the chapter's « Vers
-le brevet » and in « Je m'entraîne » (§1bis), as the hub screen « La rue du chapitre » (`features/revision/ChapterStreet.jsx`,
+and lives on the chapter screen (`HubChapter › summaryTo`) — since 2026-12-10 also in « Je m'entraîne » (§1bis), as the hub screen « La rue du chapitre » (`features/revision/ChapterStreet.jsx`,
 REVISION_PAGE.md §5); none of these pages opens over the window.
 
 - **The home is « Le quartier »** (his choice among three, 2026-12-10; `HubLesson.jsx`, art in `doorArt.js`, styles
@@ -202,7 +201,8 @@ the white style in loading or the nav bar appear while the main space is white a
   `hubArt.js` nor `hub.css`.
 
 Nothing in the hub names a lesson. Two small tables choose a medal: by CHAPTER (`hubData › UNIT_ICON`, else its theme's)
-and by WORLD (`WORLD_ICON`, else the chapter's); « Vers le brevet » has its flag.
+and by WORLD (`WORLD_ICON`, else the chapter's). (« Vers le brevet » had a flag, its pips on the map and its legend
+line; all deleted with the lesson kind by the founder on 2026-12-10.)
 
 ## 3. Handles kept, handles added
 

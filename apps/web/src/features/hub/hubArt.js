@@ -18,8 +18,6 @@ export const pip={
   now:()=>`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#e86fa3"/><circle cx="12" cy="12" r="9" fill="none" stroke="${INK}" stroke-width="2.5"/></svg>`,
   todo:()=>`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff" stroke="${INK}" stroke-width="2.5"/></svg>`,
   soon:()=>`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#8a93b2" stroke-width="2.5" stroke-dasharray="4 3.5"/></svg>`,
-  brevet:()=>`<svg viewBox="0 0 24 24"><path d="M6 22V3" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M6 4h14l-4 5 4 5H6z" fill="#19a3a8" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
-  brevetsoon:()=>`<svg viewBox="0 0 24 24" opacity=".5"><path d="M6 22V3" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M6 4h14l-4 5 4 5H6z" fill="#ddd" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/></svg>`
 };
 export function rng(seed){return()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296}
 export function skyline(w,base,minH,maxH,seed,fill,win){
@@ -137,10 +135,6 @@ const I={
   <rect x="14" y="26" width="32" height="44" rx="2" fill="${CREAM}" stroke="${INK}" stroke-width="3" transform="rotate(-5 30 48)"/><circle cx="29" cy="42" r="8" fill="#19a3a8" transform="rotate(-5 30 48)"/><path d="M20 58h20M20 64h14" stroke="${INK}" stroke-width="3" stroke-linecap="round" transform="rotate(-5 30 48)"/>
   <rect x="50" y="18" width="38" height="54" rx="2" fill="#e86fa3" stroke="${INK}" stroke-width="3" transform="rotate(4 69 45)"/>
   <path d="M58 60L68 42L74 50L82 30" fill="none" stroke="${CREAM}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(4 69 45)"/><path d="M75 29h8v8" fill="none" stroke="${CREAM}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(4 69 45)"/>`,
- brevet:`<rect width="100" height="100" fill="#cdeeee"/><circle cx="50" cy="128" r="60" fill="#a9e0e1"/>
-  <path d="M28 90V16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
-  <path d="M28 18H80L70 36L80 54H28Z" fill="${CREAM}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-  <g fill="${INK}"><rect x="30" y="20" width="11" height="11"/><rect x="52" y="20" width="11" height="11"/><rect x="41" y="31" width="11" height="11"/><rect x="63" y="31" width="9" height="11"/><rect x="30" y="42" width="11" height="10"/><rect x="52" y="42" width="11" height="10"/></g>`,
 };
 I.express = I.express.replace('ZB', zb('', 'x="12" y="34" width="76" height="62"'));
 /** The picture of a place or a level (viewBox 100); an unknown name is a mistake of the caller: it throws. */

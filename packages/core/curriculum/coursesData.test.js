@@ -58,7 +58,6 @@ const FIXTURE = [
           prerequisiteLessonCodes: ['lecon-a'],
         }),
         lesson('lecon-a', { chapterId: 'd1', unitId: 'u1', sourceTopicId: 't1', order: 0, status: 'available' }),
-        lesson('synthese-u1', { chapterId: 'd1', unitId: 'u1', sourceTopicId: 't1', order: 2, kind: 'synthesis' }),
         lesson('lecon-c', { chapterId: 'd2', sourceTopicId: 't3', durationMinutes: null }),
       ],
     },
@@ -117,7 +116,7 @@ describe('getAllGrades', () => {
 
   it('counts the announced lessons apart: the four grades have their year announced (since 2026-11-30)', () => {
     expect(grades.map((g) => [g.id, g.catalogueLessonCount])).toEqual([
-      ['6e', 82 + LEGACY('6e')], ['5e', 77 + LEGACY('5e')], ['4e', 71 + LEGACY('4e')], ['3e', 60 + LEGACY('3e')],
+      ['6e', 66 + LEGACY('6e')], ['5e', 64 + LEGACY('5e')], ['4e', 58 + LEGACY('4e')], ['3e', 47 + LEGACY('3e')],
     ]);
   });
 
@@ -175,7 +174,7 @@ describe('the delivered catalogue', () => {
     }
   });
 
-  it.each(DELIVERED)('builds every %s lesson and unit of the files, each unit under its thème, its synthesis apart', (id, lessonFile, unitFile) => {
+  it.each(DELIVERED)('builds every %s lesson and unit of the files, each unit under its thème', (id, lessonFile, unitFile) => {
     const g = allCourseLevels.flatMap((l) => l.grades).find((x) => x.id === id);
     const built = netOnly(g.chapters.flatMap((c) => c.lessons));
     const units = g.chapters.flatMap((c) => c.units);
@@ -185,8 +184,7 @@ describe('the delivered catalogue', () => {
       for (const u of chapter.units) {
         const ofUnit = lessonFile.lessons.filter((l) => l.unitId === u.id);
         expect(ofUnit.every((l) => l.chapterId === chapter.id), u.id).toBe(true);
-        expect(u.synthesis?.kind, u.id).toBe('synthesis');
-        expect(netOnly(u.lessons).length + 1, u.id).toBe(ofUnit.length);
+        expect(netOnly(u.lessons).length, u.id).toBe(ofUnit.length);
       }
     }
     const lpIds = built.flatMap((l) => l.learningPoints.map((p) => p.id));
@@ -289,19 +287,18 @@ describe('buildCourseLevels — the rules of the builder (fixture)', () => {
 
   it('sorts lessons by `order`, titles a lesson by its own title, keeps the official topic title beside it', () => {
     const d1 = grade5e.chapters.find((c) => c.id === 'd1');
-    expect(d1.lessons.map((l) => l.id)).toEqual(['lecon-a', 'lecon-b', 'synthese-u1']);
+    expect(d1.lessons.map((l) => l.id)).toEqual(['lecon-a', 'lecon-b']);
     expect(d1.lessons.map((l) => [l.title, l.officialTopicTitle, l.titleSource])).toEqual([
-      ['Leçon lecon-a', 'Sujet 1', 'editorial'], ['Leçon B', 'Sujet 2', 'editorial'], ['Leçon synthese-u1', 'Sujet 1', 'editorial'],
+      ['Leçon lecon-a', 'Sujet 1', 'editorial'], ['Leçon B', 'Sujet 2', 'editorial'],
     ]);
   });
 
-  it('grafts units on their chapter without moving the lessons, the synthesis apart', () => {
+  it('grafts units on their chapter without moving the lessons', () => {
     const d1 = grade5e.chapters.find((c) => c.id === 'd1');
     const [unit] = d1.units;
     expect(unit).toMatchObject({ id: 'u1', number: 1, title: 'Unité 1', objectives: ['Objectif 1'], chapterId: 'd1' });
     for (const l of unit.lessons) expect(d1.lessons).toContain(l);
     expect(unit.lessons.map((l) => l.id)).toEqual(['lecon-a', 'lecon-b']);
-    expect(unit.synthesis.id).toBe('synthese-u1');
     expect(unit.path).toBe(buildUnitPath({ levelId: 'college', gradeId: '5e', chapterId: 'd1', unitCode: 'u1' }));
     expect(unit.path).toBe(`/courses/college/5e/d1/${UNIT_PATH_SEGMENT}/u1`);
     expect(grade5e.chapters.find((c) => c.id === 'd2').units).toEqual([]);

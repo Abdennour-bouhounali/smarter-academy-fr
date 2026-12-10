@@ -109,7 +109,7 @@ function LessonMemo() {
   const memo = useMemo(() => {
     if (!available || !sources || config?.id !== lessonId) return null;
     const unit = getUnitOfLesson(lessonId);
-    const unitLessons = unit ? [...unit.lessons, ...(unit.synthesis ? [unit.synthesis] : [])] : [];
+    const unitLessons = unit ? unit.lessons : [];
     return buildLessonMemo({ lesson, config, unit, ...sources, lessonById: getLessonById, unitLessons });
   }, [available, sources, lessonId, lesson, config]);
 

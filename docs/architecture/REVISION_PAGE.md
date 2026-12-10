@@ -15,7 +15,8 @@ is also behind the tier gate (`LessonAccessGate`).
 
 ## 2. Writing a lesson's page — REQUIRED of every lesson with a game world (owner, 2026-11-26)
 A lesson that teaches rules in a game world is NOT done without it: `revision.test.js` fails and `status:lesson-v2`
-prints ❌. A unit's synthesis lesson has none.
+prints ❌. (A unit's end-of-unit lesson « Vers le brevet » had none; that lesson kind was deleted by the founder on
+2026-12-10.)
 
 One file `revision.js` in the lesson's folder (`export const REVISION`), named in its pack
 (`revision: () => import('./revision.js').then((m) => m.REVISION)`), then `npm run generate:lesson-index`.
@@ -93,8 +94,7 @@ sheet: two columns, small text, NO exercise and no quiz, only the first two work
 lessons' knowledge sheets (`unitSummary.js`): nothing is written for the summary, no mathematics is added.
 
 **When a unit has one (owner, 2026-12-10: « show what exists »).** As soon as ONE of its lessons is complete — a game
-world and knowledge sheets (`summaryLessons`, `hasSheets`); the synthesis (« Vers le brevet ») and the old « leçons
-complètes » are never among them. On 2026-12-10 the ten 3e units with built lessons have it.
+world and knowledge sheets (`summaryLessons`, `hasSheets`); the old « leçons complètes » are never among them. On 2026-12-10 the ten 3e units with built lessons have it.
 
 **The teacher** keeps ONE page of tables (`UnitSummaryPage.jsx › Sheet`): one table per lesson, every lesson with sheets.
 
@@ -102,7 +102,7 @@ complètes » are never among them. On 2026-12-10 the ten 3e units with built le
 tested by `street.test.js`) — his choice C of the three propositions (`docs/reports/mockups/resume-du-chapitre-propositions.html`):
 - a hub screen (HubStage, the hub's pale sky and colours) beside the nav bar; the whole screen only on its key; nothing
   scrolls at 1366×768;
-- ONE SHOP PER LESSON of the chapter, the synthesis apart, in the chapter's order (one to six fit; five and more are
+- ONE SHOP PER LESSON of the chapter, in the chapter's order (one to six fit; five and more are
   « narrow »). Its sign: the lesson's TITLE big (« the title of the lesson is more important » than the story's name),
   measured to fit its sign, the story's name small under it (`useStoryNames`). Its windows: the lesson's ideas (the
   knowledge items that have a `memo.rule`, four at most), one a row, the idea's title and its `memo.chip` on ONE line
@@ -130,8 +130,7 @@ tested by `street.test.js`) — his choice C of the three propositions (`docs/re
 - its print key prints the TABLES (the teacher's `Sheet`, kept in the page as `rv--paper`, hidden on screen).
 
 **Its doors** (owner, 2026-12-10): the chapter's screen (`HubChapter › [data-unit-summary-link]`, and the plain unit
-page), the end of the chapter's « Vers le brevet » (`versLeBrevet › After.jsx › Quiz` and the page mode's end,
-`[data-vb-summary]`), and « Je m'entraîne » (a sign under the small stands, `HubTrain › [data-hub-stand="summary"]`, to the
+page) and « Je m'entraîne » (a sign under the small stands, `HubTrain › [data-hub-stand="summary"]`, to the
 chapter of the lesson he visited last, else the first of the year with a summary — `chapterToRevise`).
 
 Walk: `apps/web/e2e/chapter-summary.mjs` (its doors, an idea, the method, the game, the full screen, the paper; `--unit=…

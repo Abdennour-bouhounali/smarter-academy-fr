@@ -322,5 +322,5 @@ export const REVISION = {
       why: 'Seule l’écriture avec le symbole est exacte ; les deux autres sont approchées.',
     },
   ],
-  next: 'Vers le brevet : la révision rapide de tout le chapitre.',
+  next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
 };

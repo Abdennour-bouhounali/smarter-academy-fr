@@ -21,19 +21,16 @@ The lesson codes, titles and learning points are in `packages/core/curriculum/fr
    - Les puissances d’exposant négatif
    - Très grand, très petit : la notation scientifique
    - Utiliser la racine carrée pour calculer une longueur
-   - Vers le brevet
 2. **La notion de fonction** (`la-notion-de-fonction`) → `docs/reports/mockups/la-notion-de-fonction-jeu.html`
    - Qu’est-ce qu’une fonction ? Image et antécédent
    - Lire une fonction dans un tableau ou sur une courbe
    - Trouver un antécédent par le calcul
-   - Vers le brevet
 3. **Fonctions linéaires et affines** (`fonctions-lineaires-et-affines`) →
    `docs/reports/mockups/fonctions-lineaires-et-affines-jeu.html`
    - Fonction linéaire et proportionnalité
    - Fonction affine et sa droite
    - Augmenter ou baisser d’un pourcentage
    - Choisir une fonction pour résoudre un problème
-   - Vers le brevet
 4. **Statistiques et probabilités** (`statistiques-et-probabilites`) →
    `docs/reports/mockups/statistiques-et-probabilites-jeu.html`
    - Comparer des séries : moyenne, médiane, étendue
@@ -41,7 +38,6 @@ The lesson codes, titles and learning points are in `packages/core/curriculum/fr
    - Calculer une probabilité en comptant les issues
    - Deux tirages : le tableau à double entrée
    - Simuler le hasard : fréquences et probabilité
-   - Vers le brevet
 
 ## Read these first (they are the level to reach, and the mistakes not to repeat)
 
@@ -83,8 +79,7 @@ One file = one chapter, and it must contain, playable and in this order:
 6. **The lab inside the world.** Where in this world the student opens « Mon labo », and what the chapter's free tool is
    (the lesson's machine with his own numbers, nothing scored). Show it playable. Its formula sits at the top, centred.
 7. **The written moment and the landmarks.** Where the answers that count are written (paper format, a sheet over the
-   world), where the exam sheet (« Défi brevet ») and the revision sheet live in this world, and what « Vers le
-   brevet » looks like here.
+   world), and where the exam sheet (« Défi brevet ») and the revision sheet live in this world.
 8. **The rewards and the map.** Stars, keys (three per lesson), gems, what the map of the chapter looks like, what the
    end of a lesson looks like.
 9. **« Comment ça marche »** — after the playable part, a readable section in the same file: annotated pictures (inline

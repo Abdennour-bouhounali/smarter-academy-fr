@@ -231,7 +231,7 @@ export default {
     ],
     brevet:
       'on te donne une figure avec un triangle rectangle et on te demande une longueur « au dixième près » ou « au millimètre près » : écris l’égalité de Pythagore, la valeur exacte, puis la valeur approchée avec son unité.',
-    next: 'Vers le brevet : la révision rapide de tout le chapitre.',
+    next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
     // « Le stand du club sciences » since 2026-12-08 (kit2d; its story: world/story.js); « Le monde réglable »

@@ -281,10 +281,6 @@ export const YARD = {
   },
   hello:
     'Bienvenue sur l’île aux énigmes ! Plus loin, une machine miroir demande une aire, et attend toutes les clés qui la donnent. Avance avec *→*, saute avec *↑*.',
-  next: {
-    title: 'Vers le brevet — Résoudre des équations',
-    path: '/courses/college/3e/nombres_calculs/vers-le-brevet-resoudre-des-equations',
-  },
   goals: [
     'dire combien de solutions a une équation x² = a',
     'donner les deux solutions quand a est positif',

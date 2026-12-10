@@ -242,7 +242,7 @@ export default {
     ],
     brevet:
       'on te donne une fonction et on te demande « l’antécédent de … » ou « pour quelle valeur de $x$ … » : écris l’équation $f(x) = …$, résous-la ligne par ligne, et vérifie. Quand on te dit qu’on a lu une valeur sur le graphique, calcule l’image du nombre lu pour conclure.',
-    next: 'Vers le brevet : la révision rapide de tout le chapitre.',
+    next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
     // « Une semaine à la neige » since 2026-12-09 (kit2d, gameworld/snowWeek/); the road stays at `?monde=reglable`, the gallery at `?monde=galerie`

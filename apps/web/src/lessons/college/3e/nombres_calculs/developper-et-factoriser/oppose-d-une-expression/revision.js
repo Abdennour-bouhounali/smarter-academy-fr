@@ -225,7 +225,7 @@ export const REVISION = {
         {
           kind: 'task',
           title: 'Exercice 6',
-          level: 'Vers le brevet',
+          level: 'Comme au brevet',
           body: [
             { p: 'On donne $A = 14x - (5x + 9) - 2(3x - 8)$.' },
             { list: ['Développe et réduis $A$.', 'Calcule $A$ pour $x = 4$.'] },

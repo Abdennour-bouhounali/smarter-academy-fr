@@ -30,13 +30,12 @@ const net = createLearningNet({
       lessons: [
         { code: 'l1', order: 0, kind: 'lesson', title: 'Leçon l1', programmeItems: ['5e.m1.r01'], status: 'available' },
         { code: 'l2', order: 1, kind: 'lesson', title: 'Leçon l2', programmeItems: ['5e.m1.r02'] },
-        { code: 'syn', order: 2, kind: 'synthesis', title: 'Synthèse', programmeItems: ['5e.m1.r02'] },
       ],
     },
   ],
   unitFiles: [],
 });
-const progression = { weeks: [{ week: 'w01', lessons: ['l1'] }, { week: 'w02', lessons: ['l2'] }, { week: 'w03', lessons: ['syn'] }] };
+const progression = { weeks: [{ week: 'w01', lessons: ['l1'] }, { week: 'w02', lessons: ['l2'] }] };
 
 describe('prereqsOf', () => {
   it('donne les prérequis directs du réseau, `requires` d’abord, sans doublon ni l’item lui-même', () => {
@@ -50,9 +49,9 @@ describe('buildScope', () => {
   it('règle A : les items des leçons vues ; règle B : les prérequis des leçons à venir, jamais elles-mêmes', () => {
     const s = buildScope({ progression, pointer: 'l1', net });
     expect(s.taughtLessons).toEqual(['l1']);
-    expect(s.upcomingLessons).toEqual(['l2', 'syn']);
+    expect(s.upcomingLessons).toEqual(['l2']);
     expect(s.ruleA).toEqual(['5e.m1.r01']);
-    // a synthesis brings no item; 5e.m1.r01 is already in rule A
+    // 5e.m1.r01 is already in rule A
     expect(s.upcomingItems).toEqual(['5e.m1.r02']);
     expect(s.ruleB).toEqual(['6e.m1.r03']);
     expect(s.targets).toEqual(['6e.m1.r03', '5e.m1.r01']);

@@ -13,6 +13,6 @@
 export function groupLessonsByUnit(chapters, lessons) {
   const units = (chapters ?? []).flatMap((c) => c.units ?? []);
   if (units.length === 0) return null;
-  const inUnit = new Set(units.flatMap((u) => [...u.lessons.map((l) => l.id), u.synthesis?.id].filter(Boolean)));
+  const inUnit = new Set(units.flatMap((u) => u.lessons.map((l) => l.id)));
   return { units, rest: (lessons ?? []).filter((l) => !inUnit.has(l.id)) };
 }

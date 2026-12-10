@@ -31,15 +31,11 @@ describe('readCatalogueView', () => {
 });
 
 describe('groupLessonsByChapter', () => {
-  it('montre chaque leçon du niveau exactement une fois, unité par unité, synthèse en dernier', () => {
+  it('montre chaque leçon du niveau exactement une fois, unité par unité', () => {
     const sections = groupLessonsByChapter(grade.chapters, allLessons);
     const shown = sections.flatMap((s) => s.blocks.flatMap((b) => b.lessons.map((l) => l.id)));
     expect(new Set(shown).size).toBe(shown.length);
     expect(shown.length).toBe(allLessons.length);
-
-    for (const block of sections.flatMap((s) => s.blocks).filter((b) => b.unit?.synthesis)) {
-      expect(block.lessons.at(-1).id).toBe(block.unit.synthesis.id);
-    }
   });
 
   it('ne garde que les leçons visibles et efface les unités vides', () => {
@@ -61,10 +57,9 @@ describe('groupLessonsByChapter', () => {
 });
 
 describe('unitByLessonId', () => {
-  it('rattache leçons et synthèse à leur unité', () => {
+  it('rattache les leçons à leur unité', () => {
     const map = unitByLessonId(grade.chapters);
     const unit = grade.chapters[0].units[0];
     expect(map.get(unit.lessons[0].id)?.id).toBe(unit.id);
-    if (unit.synthesis) expect(map.get(unit.synthesis.id)?.id).toBe(unit.id);
   });
 });

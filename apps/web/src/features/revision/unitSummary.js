@@ -1,7 +1,6 @@
 /**
  * « le résumé de l’unité » (REVISION_PAGE.md §5–§6): the rules of a unit's lessons, READ from the knowledge sheets each
- * lesson's pack already has — nothing is written for the summary. The unit's last lesson (the synthesis, « Vers le
- * brevet ») teaches no rule and is left out (owner, 2026-11-26). Since 2026-12-10 (owner: « show what exists ») a unit
+ * lesson's pack already has — nothing is written for the summary. Since 2026-12-10 (owner: « show what exists ») a unit
  * has its summary as soon as ONE of its lessons is complete — its game world and its sheets; the lessons still to
  * come are a shop with its shutter down in the student's street (`street.js`) and are not in the teacher's tables.
  */

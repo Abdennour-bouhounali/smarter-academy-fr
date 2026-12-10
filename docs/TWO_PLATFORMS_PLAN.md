@@ -106,7 +106,7 @@ decomposition is painful). **Target: under 1.2 M tokens** (measured DZ lessons: 
 
 **Test 2 — Thalès, a new world, both platforms.**
 France: unit `thales-et-triangles-semblables` — `triangles-semblables`, `thales-configuration-papillon`,
-`reciproque-de-thales`, then the brevet synthesis. DZ: unit `khassiyat-talis` (4AM) — `talis-hisab-atwal`,
+`reciproque-de-thales` (its brevet synthesis was deleted 2026-12-10 by the founder). DZ: unit `khassiyat-talis` (4AM) — `talis-hisab-atwal`,
 `aksiya-talis`, `inshaat-talis`, `wadiya-idmajiya-talis`; today old-style lessons with banks and NO game world.
 1. Ask the owner for the permission to build in DZ and how (a branch there, or patches he applies).
 2. Design the WORLD once for both programmes (its mechanic, its gesture, what makes a ratio necessary), then the

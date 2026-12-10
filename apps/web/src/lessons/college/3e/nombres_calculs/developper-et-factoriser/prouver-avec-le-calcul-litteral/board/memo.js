@@ -293,5 +293,5 @@ export const MEMO = frAll({
     'Prouve que la somme de deux entiers impairs qui se suivent est un multiple de 4, puis cherche ce qu’il en est de trois.',
     'Montre que le produit de deux entiers qui se suivent est toujours pair.',
   ],
-  next: 'La séance suivante : « Vers le brevet » — la révision rapide de tout le chapitre.',
+  next: 'Fin du chapitre : sa révision est le « Résumé du chapitre », dont les tableaux s’impriment.',
 });

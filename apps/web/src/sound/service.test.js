@@ -96,15 +96,15 @@ describe('the sound service: the music', () => {
     expect(musicTarget('hub')).toBeGreaterThan(0);
   });
 
-  it('the music switch silences it everywhere; a brevet place waits for his word', () => {
+  it('the music switch silences it everywhere; a place he turned off stays silent', () => {
     claimMusic('hub', { track: 'hub' });
     setSoundPrefs({ music: false });
     expect(musicTarget('hub')).toBe(0);
     setSoundPrefs({ music: true });
-    claimMusic('brevet', { track: 'hub', place: 'brevet' });
-    expect(musicTarget('hub')).toBe(0);
-    setSoundPrefs({ musicAt: { brevet: true } });
+    claimMusic('deck', { track: 'hub', place: 'deck' });
     expect(musicTarget('hub')).toBeGreaterThan(0);
+    setSoundPrefs({ musicAt: { deck: false } });
+    expect(musicTarget('hub')).toBe(0);
   });
 
   it('ducks under the voice and comes back', () => {

@@ -51,18 +51,18 @@ export function useCatalogueView() {
   return [view, setView];
 }
 
-/** L'unité de chaque leçon visible (synthèse comprise), par identifiant. */
+/** L'unité de chaque leçon visible, par identifiant. */
 export function unitByLessonId(chapters) {
   const map = new Map();
   for (const unit of (chapters ?? []).flatMap((c) => c.units ?? [])) {
-    for (const l of [...unit.lessons, unit.synthesis].filter(Boolean)) map.set(l.id, unit);
+    for (const l of unit.lessons) map.set(l.id, unit);
   }
   return map;
 }
 
 /**
  * La vue « Par thème » : pour chaque thème visible, ses unités dans
- * l'ordre du manuel — chacune avec ses leçons PUIS sa synthèse — et enfin
+ * l'ordre du manuel — chacune avec ses leçons — et enfin
  * les leçons hors unité (`unit: null`). Seules les leçons de `lessons`
  * apparaissent ; un thème ou une unité sans leçon visible disparaît.
  *
@@ -73,7 +73,7 @@ export function groupLessonsByChapter(chapters, lessons) {
   return (chapters ?? []).map((chapter) => {
     const inUnit = new Set();
     const blocks = (chapter.units ?? []).map((unit) => {
-      const own = [...unit.lessons, unit.synthesis].filter(Boolean);
+      const own = unit.lessons;
       own.forEach((l) => inUnit.add(l.id));
       return { unit, lessons: own.filter((l) => visible.has(l.id)) };
     });

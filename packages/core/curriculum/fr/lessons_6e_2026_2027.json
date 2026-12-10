@@ -2,7 +2,7 @@
   "_comment": [
     "The lessons of 6e (the 2025 cycle 3 programme, « Sixième ») — every one `coming_soon` until it is built. Review sheet: docs/curriculum/net-6e/REVIEW.md.",
     "A lesson = one sitting of about 45 minutes on a game world; 2 to 5 learning points (`pointsToLearn`), ids `6e_<code>_P<n>` in that order — APPEND-ONLY, guarded by learning_points.lock.json.",
-    "A synthesis (`kind: \"synthesis\"`, code `bilan-<unit>`) declares no programme item and one integrating point that adds no capability beyond its unit.",
+    "Every lesson is a `lesson`: the end-of-unit lessons (`kind: \"synthesis\"`, « Vers le brevet — … » in 3e, « Bilan — … » in 6e–4e) were deleted by the founder on 2026-12-10 — their codes are never reused; a unit is revised in « La rue du chapitre ».",
     "`prerequisiteLessonCodes`: 6e lessons only — the home lessons of the net links into the lesson’s items that come earlier, plus the lessons named by its point prerequisites.",
     "`beyondProgramme`: the points that go beyond the official 6e text, by the owner’s decision of 2026-11-30 (points some teachers still teach in 6e), sourced in docs/curriculum/recherche/R2_non_officiel_6e_5e.md (and R1 for the national tests); always the LAST points of their lesson, which still declares the official item it serves."
   ],
@@ -163,44 +163,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-nombres-entiers-et-decimaux",
-      "sourceTopicId": null,
-      "chapterId": "nombres_calculs",
-      "unitId": "nombres-entiers-et-decimaux",
-      "order": 4,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Nombres entiers et nombres décimaux",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "lire-et-ecrire-les-grands-nombres",
-        "fractions-decimales-et-ecriture-a-virgule",
-        "placer-et-comparer-des-decimaux",
-        "encadrer-et-arrondir-un-decimal"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Nombres entiers et nombres décimaux »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_lire-et-ecrire-les-grands-nombres_P3",
-          "6e_fractions-decimales-et-ecriture-a-virgule_P4",
-          "6e_placer-et-comparer-des-decimaux_P3",
-          "6e_encadrer-et-arrondir-un-decimal_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "tracer-des-perpendiculaires-et-des-paralleles",
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "droites-distances-et-cercles",
-      "order": 5,
+      "order": 4,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -247,7 +214,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "droites-distances-et-cercles",
-      "order": 6,
+      "order": 5,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -281,7 +248,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "droites-distances-et-cercles",
-      "order": 7,
+      "order": 6,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -320,42 +287,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-droites-distances-et-cercles",
-      "sourceTopicId": null,
-      "chapterId": "espace_geometrie",
-      "unitId": "droites-distances-et-cercles",
-      "order": 8,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Droites, distances et cercles",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "tracer-des-perpendiculaires-et-des-paralleles",
-        "distance-et-milieu-d-un-segment",
-        "cercle-et-disque"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Droites, distances et cercles »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_tracer-des-perpendiculaires-et-des-paralleles_P4",
-          "6e_distance-et-milieu-d-un-segment_P3",
-          "6e_cercle-et-disque_P4"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "additionner-et-soustraire-des-decimaux",
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "additionner-et-multiplier-des-decimaux",
-      "order": 9,
+      "order": 7,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -395,7 +331,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "additionner-et-multiplier-des-decimaux",
-      "order": 10,
+      "order": 8,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -435,7 +371,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "additionner-et-multiplier-des-decimaux",
-      "order": 11,
+      "order": 9,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -476,7 +412,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "additionner-et-multiplier-des-decimaux",
-      "order": 12,
+      "order": 10,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -524,44 +460,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-additionner-et-multiplier-des-decimaux",
-      "sourceTopicId": null,
-      "chapterId": "nombres_calculs",
-      "unitId": "additionner-et-multiplier-des-decimaux",
-      "order": 13,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Additionner et multiplier des décimaux",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "additionner-et-soustraire-des-decimaux",
-        "multiplier-par-10-ou-par-0-1",
-        "multiplier-deux-decimaux",
-        "problemes-de-multiplication-et-priorites"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Additionner et multiplier des décimaux »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_additionner-et-soustraire-des-decimaux_P3",
-          "6e_multiplier-par-10-ou-par-0-1_P3",
-          "6e_multiplier-deux-decimaux_P3",
-          "6e_problemes-de-multiplication-et-priorites_P4"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "mesurer-et-construire-un-angle",
       "sourceTopicId": "6e.m3",
       "chapterId": "espace_geometrie",
       "unitId": "les-angles-et-la-bissectrice",
-      "order": 14,
+      "order": 11,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -593,7 +496,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "les-angles-et-la-bissectrice",
-      "order": 15,
+      "order": 12,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -629,7 +532,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "les-angles-et-la-bissectrice",
-      "order": 16,
+      "order": 13,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -675,7 +578,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "les-angles-et-la-bissectrice",
-      "order": 17,
+      "order": 14,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -712,44 +615,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-les-angles-et-la-bissectrice",
-      "sourceTopicId": null,
-      "chapterId": "espace_geometrie",
-      "unitId": "les-angles-et-la-bissectrice",
-      "order": 18,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Les angles",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "mesurer-et-construire-un-angle",
-        "nommer-et-classer-les-angles",
-        "angles-opposes-adjacents-supplementaires",
-        "bissectrice-d-un-angle"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Les angles »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_mesurer-et-construire-un-angle_P3",
-          "6e_nommer-et-classer-les-angles_P3",
-          "6e_angles-opposes-adjacents-supplementaires_P4",
-          "6e_bissectrice-d-un-angle_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "poser-une-division-euclidienne",
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "division-euclidienne-et-division-decimale",
-      "order": 19,
+      "order": 15,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -798,7 +668,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "division-euclidienne-et-division-decimale",
-      "order": 20,
+      "order": 16,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -835,7 +705,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "division-euclidienne-et-division-decimale",
-      "order": 21,
+      "order": 17,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -885,42 +755,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-division-euclidienne-et-division-decimale",
-      "sourceTopicId": null,
-      "chapterId": "nombres_calculs",
-      "unitId": "division-euclidienne-et-division-decimale",
-      "order": 22,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Diviser des entiers et des décimaux",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "poser-une-division-euclidienne",
-        "problemes-de-division-euclidienne",
-        "poser-une-division-decimale"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Diviser des entiers et des décimaux »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_poser-une-division-euclidienne_P5",
-          "6e_problemes-de-division-euclidienne_P3",
-          "6e_poser-une-division-decimale_P4"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "reconnaitre-une-situation-de-proportionnalite",
       "sourceTopicId": "6e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "proportionnalite-et-echelles",
-      "order": 23,
+      "order": 18,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -959,7 +798,7 @@
       "sourceTopicId": "6e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "proportionnalite-et-echelles",
-      "order": 24,
+      "order": 19,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1006,7 +845,7 @@
       "sourceTopicId": "6e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "proportionnalite-et-echelles",
-      "order": 25,
+      "order": 20,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1044,7 +883,7 @@
       "sourceTopicId": "6e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "proportionnalite-et-echelles",
-      "order": 26,
+      "order": 21,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1079,44 +918,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-proportionnalite-et-echelles",
-      "sourceTopicId": null,
-      "chapterId": "organisation_gestion_donnees_fonctions",
-      "unitId": "proportionnalite-et-echelles",
-      "order": 27,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — La proportionnalité",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "reconnaitre-une-situation-de-proportionnalite",
-        "resoudre-un-probleme-de-proportionnalite",
-        "tableau-de-proportionnalite",
-        "utiliser-une-echelle-graphique"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « La proportionnalité »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_reconnaitre-une-situation-de-proportionnalite_P4",
-          "6e_resoudre-un-probleme-de-proportionnalite_P4",
-          "6e_tableau-de-proportionnalite_P3",
-          "6e_utiliser-une-echelle-graphique_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "convertir-des-longueurs",
       "sourceTopicId": "6e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "perimetres-et-aires",
-      "order": 28,
+      "order": 22,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1155,7 +961,7 @@
       "sourceTopicId": "6e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "perimetres-et-aires",
-      "order": 29,
+      "order": 23,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1195,7 +1001,7 @@
       "sourceTopicId": "6e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "perimetres-et-aires",
-      "order": 30,
+      "order": 24,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1232,7 +1038,7 @@
       "sourceTopicId": "6e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "perimetres-et-aires",
-      "order": 31,
+      "order": 25,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1270,7 +1076,7 @@
       "sourceTopicId": "6e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "perimetres-et-aires",
-      "order": 32,
+      "order": 26,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1310,7 +1116,7 @@
       "sourceTopicId": "6e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "perimetres-et-aires",
-      "order": 33,
+      "order": 27,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1350,48 +1156,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-perimetres-et-aires",
-      "sourceTopicId": null,
-      "chapterId": "grandeurs_mesures",
-      "unitId": "perimetres-et-aires",
-      "order": 34,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Périmètres et aires",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "convertir-des-longueurs",
-        "perimetre-du-disque",
-        "perimetre-de-figures-composees",
-        "comparer-et-mesurer-des-aires",
-        "aire-du-rectangle-et-du-carre",
-        "convertir-des-aires"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Périmètres et aires »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_convertir-des-longueurs_P3",
-          "6e_perimetre-du-disque_P3",
-          "6e_perimetre-de-figures-composees_P2",
-          "6e_comparer-et-mesurer-des-aires_P4",
-          "6e_aire-du-rectangle-et-du-carre_P3",
-          "6e_convertir-des-aires_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "fraction-et-division",
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "fractions-et-quotients",
-      "order": 35,
+      "order": 28,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1429,7 +1198,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "fractions-et-quotients",
-      "order": 36,
+      "order": 29,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1472,7 +1241,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "fractions-et-quotients",
-      "order": 37,
+      "order": 30,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1508,42 +1277,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-fractions-et-quotients",
-      "sourceTopicId": null,
-      "chapterId": "nombres_calculs",
-      "unitId": "fractions-et-quotients",
-      "order": 38,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Fractions et quotients",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "fraction-et-division",
-        "completer-une-multiplication-a-trou",
-        "placer-des-fractions-sur-une-demi-droite"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Fractions et quotients »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_fraction-et-division_P3",
-          "6e_completer-une-multiplication-a-trou_P3",
-          "6e_placer-des-fractions-sur-une-demi-droite_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "mediatrice-d-un-segment",
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "mediatrice-et-triangles",
-      "order": 39,
+      "order": 31,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1584,7 +1322,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "mediatrice-et-triangles",
-      "order": 40,
+      "order": 32,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1624,7 +1362,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "mediatrice-et-triangles",
-      "order": 41,
+      "order": 33,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1682,7 +1420,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "mediatrice-et-triangles",
-      "order": 42,
+      "order": 34,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1721,7 +1459,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "mediatrice-et-triangles",
-      "order": 43,
+      "order": 35,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1765,7 +1503,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "mediatrice-et-triangles",
-      "order": 44,
+      "order": 36,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1810,48 +1548,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-mediatrice-et-triangles",
-      "sourceTopicId": null,
-      "chapterId": "espace_geometrie",
-      "unitId": "mediatrice-et-triangles",
-      "order": 45,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Médiatrice et triangles",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "mediatrice-d-un-segment",
-        "problemes-de-mediatrice",
-        "construire-un-triangle-de-mesures-donnees",
-        "angles-d-un-triangle-et-angle-plat",
-        "angles-des-triangles-particuliers",
-        "mediatrices-concourantes-d-un-triangle"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Médiatrice et triangles »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_mediatrice-d-un-segment_P3",
-          "6e_problemes-de-mediatrice_P3",
-          "6e_construire-un-triangle-de-mesures-donnees_P5",
-          "6e_angles-d-un-triangle-et-angle-plat_P3",
-          "6e_angles-des-triangles-particuliers_P4",
-          "6e_mediatrices-concourantes-d-un-triangle_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "prendre-une-fraction-d-un-nombre",
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "fractions-et-pourcentages",
-      "order": 46,
+      "order": 37,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1891,7 +1592,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "fractions-et-pourcentages",
-      "order": 47,
+      "order": 38,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1931,7 +1632,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "fractions-et-pourcentages",
-      "order": 48,
+      "order": 39,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -1981,7 +1682,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "fractions-et-pourcentages",
-      "order": 49,
+      "order": 40,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2026,7 +1727,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "fractions-et-pourcentages",
-      "order": 50,
+      "order": 41,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2066,7 +1767,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "fractions-et-pourcentages",
-      "order": 51,
+      "order": 42,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2114,48 +1815,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-fractions-et-pourcentages",
-      "sourceTopicId": null,
-      "chapterId": "nombres_calculs",
-      "unitId": "fractions-et-pourcentages",
-      "order": 52,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Calculer avec des fractions et des pourcentages",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "prendre-une-fraction-d-un-nombre",
-        "ecrire-des-fractions-egales",
-        "ranger-des-fractions-et-des-nombres-mixtes",
-        "additionner-et-soustraire-des-fractions-simples",
-        "multiplier-une-fraction-par-un-entier",
-        "lire-et-appliquer-un-pourcentage"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Calculer avec des fractions et des pourcentages »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_prendre-une-fraction-d-un-nombre_P3",
-          "6e_ecrire-des-fractions-egales_P3",
-          "6e_ranger-des-fractions-et-des-nombres-mixtes_P4",
-          "6e_additionner-et-soustraire-des-fractions-simples_P4",
-          "6e_multiplier-une-fraction-par-un-entier_P3",
-          "6e_lire-et-appliquer-un-pourcentage_P4"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "trouver-les-axes-de-symetrie",
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "symetrie-par-rapport-a-une-droite",
-      "order": 53,
+      "order": 43,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2192,7 +1856,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "symetrie-par-rapport-a-une-droite",
-      "order": 54,
+      "order": 44,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2226,7 +1890,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "symetrie-par-rapport-a-une-droite",
-      "order": 55,
+      "order": 45,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2267,7 +1931,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "symetrie-par-rapport-a-une-droite",
-      "order": 56,
+      "order": 46,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2322,44 +1986,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-symetrie-par-rapport-a-une-droite",
-      "sourceTopicId": null,
-      "chapterId": "espace_geometrie",
-      "unitId": "symetrie-par-rapport-a-une-droite",
-      "order": 57,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — La symétrie axiale",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "trouver-les-axes-de-symetrie",
-        "symetrique-d-un-point",
-        "construire-le-symetrique-d-une-figure",
-        "quadrilateres-particuliers"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « La symétrie axiale »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_trouver-les-axes-de-symetrie_P3",
-          "6e_symetrique-d-un-point_P2",
-          "6e_construire-le-symetrique-d-une-figure_P3",
-          "6e_quadrilateres-particuliers_P4"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "lire-et-construire-des-diagrammes",
       "sourceTopicId": "6e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "donnees-tableaux-et-hasard",
-      "order": 58,
+      "order": 47,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2405,7 +2036,7 @@
       "sourceTopicId": "6e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "donnees-tableaux-et-hasard",
-      "order": 59,
+      "order": 48,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2444,7 +2075,7 @@
       "sourceTopicId": "6e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "donnees-tableaux-et-hasard",
-      "order": 60,
+      "order": 49,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2479,7 +2110,7 @@
       "sourceTopicId": "6e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "donnees-tableaux-et-hasard",
-      "order": 61,
+      "order": 50,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2518,7 +2149,7 @@
       "sourceTopicId": "6e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "donnees-tableaux-et-hasard",
-      "order": 62,
+      "order": 51,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2560,7 +2191,7 @@
       "sourceTopicId": "6e.m2",
       "chapterId": "organisation_gestion_donnees_fonctions",
       "unitId": "donnees-tableaux-et-hasard",
-      "order": 63,
+      "order": 52,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2591,48 +2222,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-donnees-tableaux-et-hasard",
-      "sourceTopicId": null,
-      "chapterId": "organisation_gestion_donnees_fonctions",
-      "unitId": "donnees-tableaux-et-hasard",
-      "order": 64,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Données et probabilités",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "lire-et-construire-des-diagrammes",
-        "recueillir-des-donnees-dans-un-tableau",
-        "filtrer-les-donnees-d-un-tableau",
-        "echelle-des-probabilites",
-        "calculer-une-probabilite-simple",
-        "comparer-frequence-et-probabilite"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Données et probabilités »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_lire-et-construire-des-diagrammes_P3",
-          "6e_recueillir-des-donnees-dans-un-tableau_P3",
-          "6e_filtrer-les-donnees-d-un-tableau_P2",
-          "6e_echelle-des-probabilites_P3",
-          "6e_calculer-une-probabilite-simple_P3",
-          "6e_comparer-frequence-et-probabilite_P2"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "calculer-un-horaire-ou-une-duree",
       "sourceTopicId": "6e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "horaires-et-durees",
-      "order": 65,
+      "order": 53,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2664,7 +2258,7 @@
       "sourceTopicId": "6e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "horaires-et-durees",
-      "order": 66,
+      "order": 54,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2707,7 +2301,7 @@
       "sourceTopicId": "6e.m3",
       "chapterId": "grandeurs_mesures",
       "unitId": "horaires-et-durees",
-      "order": 67,
+      "order": 55,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2762,42 +2356,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-horaires-et-durees",
-      "sourceTopicId": null,
-      "chapterId": "grandeurs_mesures",
-      "unitId": "horaires-et-durees",
-      "order": 68,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Horaires et durées",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "calculer-un-horaire-ou-une-duree",
-        "convertir-des-durees",
-        "trajets-a-vitesse-constante"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Horaires et durées »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_calculer-un-horaire-ou-une-duree_P3",
-          "6e_convertir-des-durees_P3",
-          "6e_trajets-a-vitesse-constante_P4"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "schematiser-un-probleme-en-barres",
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "schemas-en-barres-et-motifs",
-      "order": 69,
+      "order": 56,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2835,7 +2398,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "schemas-en-barres-et-motifs",
-      "order": 70,
+      "order": 57,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2878,7 +2441,7 @@
       "sourceTopicId": "6e.m1",
       "chapterId": "nombres_calculs",
       "unitId": "schemas-en-barres-et-motifs",
-      "order": 71,
+      "order": 58,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2909,42 +2472,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-schemas-en-barres-et-motifs",
-      "sourceTopicId": null,
-      "chapterId": "nombres_calculs",
-      "unitId": "schemas-en-barres-et-motifs",
-      "order": 72,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Problèmes à nombres inconnus",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "schematiser-un-probleme-en-barres",
-        "trouver-des-nombres-inconnus",
-        "motifs-qui-grandissent"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Problèmes à nombres inconnus »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_schematiser-un-probleme-en-barres_P3",
-          "6e_trouver-des-nombres-inconnus_P3",
-          "6e_motifs-qui-grandissent_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "reconnaitre-les-solides",
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "solides-cubes-et-volumes",
-      "order": 73,
+      "order": 59,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -2972,7 +2504,7 @@
       "sourceTopicId": "6e.m3",
       "chapterId": "espace_geometrie",
       "unitId": "solides-cubes-et-volumes",
-      "order": 74,
+      "order": 60,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -3011,7 +2543,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "solides-cubes-et-volumes",
-      "order": 75,
+      "order": 61,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -3047,7 +2579,7 @@
       "sourceTopicId": "6e.m4",
       "chapterId": "espace_geometrie",
       "unitId": "solides-cubes-et-volumes",
-      "order": 76,
+      "order": 62,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -3093,44 +2625,11 @@
       "status": "coming_soon"
     },
     {
-      "code": "bilan-solides-cubes-et-volumes",
-      "sourceTopicId": null,
-      "chapterId": "espace_geometrie",
-      "unitId": "solides-cubes-et-volumes",
-      "order": 77,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Solides et volumes",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "reconnaitre-les-solides",
-        "volume-en-centimetres-cubes",
-        "vues-d-un-assemblage-de-cubes",
-        "patron-et-perspective-du-pave"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Solides et volumes »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_reconnaitre-les-solides_P2",
-          "6e_volume-en-centimetres-cubes_P3",
-          "6e_vues-d-un-assemblage-de-cubes_P3",
-          "6e_patron-et-perspective-du-pave_P3"
-        ]
-      },
-      "programmeItems": [],
-      "status": "coming_soon"
-    },
-    {
       "code": "instructions-et-sequences",
       "sourceTopicId": "6e.m5",
       "chapterId": "algorithmique_programmation",
       "unitId": "instructions-sequences-et-chemins",
-      "order": 78,
+      "order": 63,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -3163,7 +2662,7 @@
       "sourceTopicId": "6e.m5",
       "chapterId": "algorithmique_programmation",
       "unitId": "instructions-sequences-et-chemins",
-      "order": 79,
+      "order": 64,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -3198,7 +2697,7 @@
       "sourceTopicId": "6e.m5",
       "chapterId": "algorithmique_programmation",
       "unitId": "instructions-sequences-et-chemins",
-      "order": 80,
+      "order": 65,
       "kind": "lesson",
       "decompositionType": "editorial_lesson",
       "decisionStatus": "draft",
@@ -3231,37 +2730,6 @@
       "programmeItems": [
         "6e.m5.r04"
       ],
-      "status": "coming_soon"
-    },
-    {
-      "code": "bilan-instructions-sequences-et-chemins",
-      "sourceTopicId": null,
-      "chapterId": "algorithmique_programmation",
-      "unitId": "instructions-sequences-et-chemins",
-      "order": 81,
-      "kind": "synthesis",
-      "decompositionType": "editorial_synthesis",
-      "decisionStatus": "draft",
-      "titleSource": "editorial",
-      "title": "Bilan — Premiers pas en programmation",
-      "description": "Une révision rapide de tout le chapitre : les idées, les règles, les pièges et les mots de ses leçons, une manipulation pour chacune, deux exercices résolus et un quiz.",
-      "prerequisites": [],
-      "prerequisiteLessonCodes": [
-        "instructions-et-sequences",
-        "repeter-une-sequence",
-        "programmer-un-chemin"
-      ],
-      "pointsToLearn": [
-        "Résoudre un problème qui mobilise les capacités de l’unité « Premiers pas en programmation »"
-      ],
-      "pointPrerequisites": {
-        "P1": [
-          "6e_instructions-et-sequences_P3",
-          "6e_repeter-une-sequence_P2",
-          "6e_programmer-un-chemin_P3"
-        ]
-      },
-      "programmeItems": [],
       "status": "coming_soon"
     }
   ]

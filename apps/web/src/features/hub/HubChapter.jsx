@@ -1,6 +1,6 @@
 /**
  * A CHAPTER (the hub's third screen; owner, 2026-12-09) — the lessons of a chapter are LEVELS hanging from a garland over
- * the lesson's street, in playing order, « Vers le brevet » last. The garland is lit as far as the student went; the
+ * the lesson's street, in playing order. The garland is lit as far as the student went; the
  * level to play now is the big one. A level opens the lesson's door (`HubLesson`). Since 2026-12-10 the student has no
  * way to the plain chapter page (its goals, its challenge, each lesson's savoir-faire and prerequisites): the teacher's.
  */
@@ -17,13 +17,11 @@ import { useStoryNames } from './useStoryName';
 const T = {
   done: (n, of) => `${n} leçon${n > 1 ? 's' : ''} finie${n > 1 ? 's' : ''} sur ${of}`,
   summary: 'Résumé du chapitre',
-  brevet: 'Vers le brevet',
-  brevetHint: 'Révision rapide du chapitre',
   legacy: 'Leçon complète',
   finished: 'Finie',
   soon: 'Bientôt',
   hidden: 'Masquée par ton professeur',
-  cta: { done: 'Rejouer', now: 'Continuer', todo: 'Jouer', brevet: 'Réviser' },
+  cta: { done: 'Rejouer', now: 'Continuer', todo: 'Jouer' },
   zeroNow: (name) => `On en est à « ${name} ».`,
   zeroFirst: (name) => `On commence par « ${name} » ?`,
   zeroDone: 'Chapitre fini. Bravo !',
@@ -41,8 +39,7 @@ export default function HubChapter({ unit, backTo, backLabel, summaryTo = null }
   // a story's name is a level's name only when each level has its own (three lessons of one story keep their titles)
   const named = lessons.filter((lesson) => stories[lesson.id]);
   const useStories = named.length > 0 && new Set(named.map((lesson) => stories[lesson.id])).size === named.length;
-  const nameOf = (lesson) =>
-    lesson.kind === 'synthesis' ? T.brevet : useStories && stories[lesson.id] ? stories[lesson.id] : lesson.title;
+  const nameOf = (lesson) => (useStories && stories[lesson.id] ? stories[lesson.id] : lesson.title);
 
   const scene = useMemo(() => {
     const nowRow = now === null ? null : layout.levels[now].row;
@@ -57,9 +54,9 @@ export default function HubChapter({ unit, backTo, backLabel, summaryTo = null }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [layout, now]);
 
-  const playable = lessons.filter((lesson, i) => lesson.kind !== 'synthesis' && states[i].kind !== 'soon');
-  const finished = lessons.filter((lesson, i) => lesson.kind !== 'synthesis' && states[i].kind === 'done').length;
-  const total = lessons.filter((lesson) => lesson.kind !== 'synthesis').length;
+  const playable = states.filter((state) => state.kind !== 'soon');
+  const finished = states.filter((state) => state.kind === 'done').length;
+  const total = lessons.length;
   const oneRow = layout.rows.length === 1;
 
   return (
@@ -88,18 +85,17 @@ export default function HubChapter({ unit, backTo, backLabel, summaryTo = null }
           const level = layout.levels[k];
           if (!level) return null;
           const state = states[k];
-          const brevet = lesson.kind === 'synthesis';
           const kind = state.kind === 'soon' ? 'soon' : k === now ? 'now' : state.kind === 'done' ? 'done' : 'todo';
           const cls = `hb-lvl hb-${kind}${level.small ? ' hb-small' : ''}`;
           const style = { left: level.x, top: level.y, '--r': `${level.r}px`, '--d': 200 + k * 110 };
           const name = nameOf(lesson);
-          const under = brevet ? T.brevetHint : useStories && stories[lesson.id] ? lesson.title : lesson.kind === 'legacy' ? T.legacy : '';
+          const under = useStories && stories[lesson.id] ? lesson.title : lesson.kind === 'legacy' ? T.legacy : '';
           const body = (
             <>
               <span className="hb-cord" />
               {kind === 'now' && <span className="hb-glow" />}
               <Art className="hb-lmed" html={ico(lessonIcon(lesson, lessonPackFlags(lesson.id).world, unit))} />
-              {!brevet && <span className="hb-num">{k + 1}</span>}
+              <span className="hb-num">{k + 1}</span>
               {state.kind === 'done' && <span className="hb-ok" />}
               <span className="hb-lplate" style={{ left: -layout.plate / 2, width: layout.plate }}>
                 <b>
@@ -122,7 +118,7 @@ export default function HubChapter({ unit, backTo, backLabel, summaryTo = null }
                 {state.kind === 'soon' && <em>{state.hidden ? T.hidden : T.soon}</em>}
                 {state.kind !== 'soon' && (
                   <span className="hb-cta">
-                    <span>{brevet ? T.cta.brevet : state.kind === 'done' ? T.cta.done : state.kind === 'now' ? T.cta.now : T.cta.todo}</span>
+                    <span>{state.kind === 'done' ? T.cta.done : state.kind === 'now' ? T.cta.now : T.cta.todo}</span>
                   </span>
                 )}
               </span>

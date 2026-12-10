@@ -69,12 +69,12 @@ describe('the student’s sound choices', () => {
     expect([voiceIn(off, 'today'), voiceIn(off, 'deck'), voiceIn(off, undefined)]).toEqual([false, false, false]);
   });
 
-  it('the brevet pages keep their music off until he turns it on there', () => {
+  it('a place plays the music unless he turned it off there; the music switch decides first', () => {
     const p = normalise({});
-    expect(musicIn(p, 'brevet')).toBe(false);
+    expect(musicIn(p, 'deck')).toBe(true);
     expect(musicIn(p, undefined)).toBe(true);
-    expect(musicIn(apply(p, { musicAt: { brevet: true } }), 'brevet')).toBe(true);
-    expect(musicIn(apply(p, { music: false, musicAt: { brevet: true } }), 'brevet')).toBe(false);
+    expect(musicIn(apply(p, { musicAt: { deck: false } }), 'deck')).toBe(false);
+    expect(musicIn(apply(p, { music: false, musicAt: { deck: true } }), 'deck')).toBe(false);
   });
 
   it('a change never touches the old set', () => {

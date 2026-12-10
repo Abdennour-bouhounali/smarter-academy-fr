@@ -11,8 +11,8 @@
  *
  * Phases B… — le reste : depuis chaque leçon de chaque classe, de l'ancrage à la première, TOUTE la chaîne de ses
  * prérequis (requires / extends / consolidates, fermeture transitive), de la plus ancienne à la plus récente. Les
- * leçons ISOLÉES (aucun lien entrant ni sortant hors de leur propre leçon) passent en dernier. Une synthèse entre dans
- * la file juste après la dernière leçon de son unité.
+ * leçons ISOLÉES (aucun lien entrant ni sortant hors de leur propre leçon) passent en dernier. (La synthèse d'unité
+ * — « Vers le brevet », « Bilan » — a été supprimée par le fondateur le 2026-12-10 : il n'y en a plus à placer.)
  *
  *   node scripts/learning-net-queue.mjs            # écrit docs/curriculum/GENERATION_QUEUE.md + .json
  *   node scripts/learning-net-queue.mjs --check    # échoue si la file écrite n'est plus à jour
@@ -63,25 +63,13 @@ function upstreamPlanned(lesson) {
 }
 
 const planned = LESSONS.filter((l) => l.status === 'planned');
-const plannedByUnit = new Map();
-for (const l of planned) (plannedByUnit.get(l.unit) ?? plannedByUnit.set(l.unit, []).get(l.unit)).push(l);
 
 const queue = [];
 const done = new Set();
-function queueSynthesisIfComplete(unit) {
-  const items = plannedByUnit.get(unit) ?? [];
-  const syn = items.find((l) => l.kind === 'synthesis');
-  if (syn && !done.has(syn.code) && items.every((l) => l.kind === 'synthesis' || done.has(l.code))) {
-    done.add(syn.code);
-    queue.push({ code: syn.code, grade: syn.grade, unit, title: syn.title, kind: 'synthesis', trigger: `unité ${unit} complète`, via: [] });
-  }
-}
 function push(lesson, trigger, via = []) {
-  if (done.has(lesson.code) || lesson.status !== 'planned' || lesson.kind === 'synthesis') return;
+  if (done.has(lesson.code) || lesson.status !== 'planned') return;
   done.add(lesson.code);
   queue.push({ code: lesson.code, grade: lesson.grade, unit: lesson.unit, title: lesson.title, kind: lesson.kind, trigger, via });
-  // La synthèse suit la dernière leçon de son unité.
-  queueSynthesisIfComplete(lesson.unit);
 }
 
 const isIsolated = (l) => l.programmeItems.every((id) => !touched.has(id)); // sans item = isolée aussi
@@ -98,7 +86,7 @@ for (const u of anchorUnits) {
   const start = queue.length;
   // Direct earlier-grade prerequisites that are stubs: their grade has no lesson yet, so nothing to generate for them.
   const stubGrades = new Set();
-  for (const anchor of LESSONS.filter((l) => l.grade === ANCHOR && l.unit === u.code && l.kind !== 'synthesis')) {
+  for (const anchor of LESSONS.filter((l) => l.grade === ANCHOR && l.unit === u.code)) {
     const needed = new Map();
     for (const it of anchor.programmeItems) {
       for (const from of into.get(it) ?? []) {
@@ -113,24 +101,19 @@ for (const u of anchorUnits) {
       .sort((a, b) => GRADE_N[a.lesson.grade] - GRADE_N[b.lesson.grade] || pos.get(a.lesson.code) - pos.get(b.lesson.code))
       .forEach((n) => push(n.lesson, anchor.code, n.via));
   }
-  // a unit whose lessons are ALL published pushes nothing above, so nothing called its synthesis: it enters here, in its
-  // unit's turn — never at the end of the queue (first met 2026-11-26: « Multiples et diviseurs », its four lessons built)
-  queueSynthesisIfComplete(u.code);
   phases.push({ grade: 'now', unit: u, from: start, to: queue.length, stubGrades: [...stubGrades].sort((a, b) => GRADE_N[b] - GRADE_N[a]) });
 }
 for (const g of GRADES.map((x) => x.id).reverse()) {
   const start = queue.length;
-  for (const anchor of LESSONS.filter((l) => l.grade === g && l.kind !== 'synthesis')) {
+  for (const anchor of LESSONS.filter((l) => l.grade === g)) {
     if (anchor.status === 'planned' && isIsolated(anchor)) continue;
     for (const up of upstreamPlanned(anchor)) push(up.lesson, anchor.code, up.via);
     if (anchor.status === 'planned') push(anchor, anchor.code);
   }
-  // Une unité de la classe dont toutes les leçons sont publiées n'appelle plus `push` : sa synthèse entre ici.
-  for (const [unit, items] of plannedByUnit) if (items.some((l) => l.kind === 'synthesis' && l.grade === g)) queueSynthesisIfComplete(unit);
   phases.push({ grade: g, from: start, to: queue.length });
 }
 const isoStart = queue.length;
-for (const l of planned.filter((x) => x.kind !== 'synthesis')) push(l, 'isolée');
+for (const l of planned) push(l, 'isolée');
 phases.push({ grade: 'isolated', from: isoStart, to: queue.length });
 // Garde-fou : toute leçon prévue est dans la file, exactement une fois.
 const missing = planned.filter((l) => !done.has(l.code)).map((l) => l.code);
@@ -142,15 +125,15 @@ const lines = [
   '> **Généré** par `scripts/learning-net-queue.mjs` depuis le réseau des compétences — ne pas éditer à la main.',
   `> **Phase A d’abord** : ce dont l’élève de la classe d’ancrage (${ANCHOR ? gradeLabel.get(ANCHOR) : '—'}) a besoin MAINTENANT — ses unités dans`,
   '> l’ordre du catalogue ; pour chaque leçon, ses prérequis DIRECTS des classes antérieures, pris dans la classe la plus récente.',
-  '> Ensuite : les chaînes complètes des leçons, de la classe d’ancrage à la première ; les leçons isolées en dernier ; chaque',
-  '> synthèse juste après la dernière leçon de son unité. Contrat : `docs/architecture/LEARNING_NET.md` §4.',
+  '> Ensuite : les chaînes complètes des leçons, de la classe d’ancrage à la première ; les leçons isolées en dernier.',
+  '> Contrat : `docs/architecture/LEARNING_NET.md` §4.',
   '',
 ];
 if (LESSONS.length === 0) {
   lines.push('**File vide.** Le catalogue du collège ne porte encore aucune leçon (ni publiée ni prévue) : rien à générer. '
     + 'La file se remplit d’elle-même quand les leçons et le réseau sont écrits.', '');
 }
-lines.push(`**${queue.length}** leçons à générer (${queue.filter((q) => q.kind === 'synthesis').length} synthèses).`, '');
+lines.push(`**${queue.length}** leçons à générer.`, '');
 const PHASE_TITLE = { isolated: 'Dernière phase — leçons isolées' };
 for (const [i, g] of GRADES.map((x) => x.id).reverse().entries()) {
   PHASE_TITLE[g] = `Phase ${String.fromCharCode(66 + i)} — depuis les leçons de ${gradeLabel.get(g)}`;
@@ -160,7 +143,7 @@ const renderRows = (p) => {
   lines.push('| # | leçon | classe | unité | déclenchée par |', '|---:|---|---|---|---|');
   for (let i = p.from; i < p.to; i += 1) {
     const q = queue[i];
-    lines.push(`| ${i + 1} | \`${q.code}\` — ${q.title.replace(/\$/g, '')}${q.kind === 'synthesis' ? ' _(synthèse)_' : ''} | ${gradeLabel.get(q.grade)} | \`${q.unit}\` | ${q.trigger === 'isolée' || q.kind === 'synthesis' ? q.trigger : `\`${q.trigger}\``} |`);
+    lines.push(`| ${i + 1} | \`${q.code}\` — ${q.title.replace(/\$/g, '')} | ${gradeLabel.get(q.grade)} | \`${q.unit}\` | ${q.trigger === 'isolée' ? q.trigger : `\`${q.trigger}\``} |`);
   }
   lines.push('');
 };

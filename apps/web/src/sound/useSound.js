@@ -12,8 +12,8 @@ export function useSoundPrefs() {
 }
 
 /**
- * The music this page wants while it is mounted: `track` 'lesson' | null (silence), `place` a place whose music
- * waits for his word (`brevet`), `base` a claim under every other (the shell's hub loop). Released when the page leaves: what was under it comes back.
+ * The music this page wants while it is mounted: `track` 'lesson' | null (silence), `place` a place with its own music
+ * choice (`musicAt`; none today), `base` a claim under every other (the shell's hub loop). Released when the page leaves: what was under it comes back.
  */
 export function useMusic(owner, { track = 'lesson', place = null, level = 1, on = true, base = false } = {}) {
   const claim = useRef(null);

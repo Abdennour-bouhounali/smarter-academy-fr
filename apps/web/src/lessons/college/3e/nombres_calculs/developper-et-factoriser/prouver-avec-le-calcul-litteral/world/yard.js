@@ -618,10 +618,6 @@ export const YARD = {
   world: 'Le chantier des dalles',
   hello:
     'Deux apprentis, deux recettes pour compter les dalles. Donnent-elles toujours pareil ? Clique la première étape.',
-  next: {
-    title: 'Vers le brevet',
-    path: '/courses/college/3e/nombres_calculs/vers-le-brevet-developper-et-factoriser',
-  },
   goals: [
     'écrire un programme de calcul avec une lettre',
     'prouver que deux programmes donnent toujours le même résultat',

@@ -332,5 +332,5 @@ export const REVISION = {
       why: 'Le calcul donne $4x = 88$, donc $x = 22$, sans approximation.',
     },
   ],
-  next: 'La dernière étape du chapitre : « Vers le brevet », la révision rapide des fonctions linéaires et affines.',
+  next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
 };

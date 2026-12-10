@@ -329,9 +329,9 @@ function renderLesson(code) {
   panel.innerHTML = `
     <div class="crumb">${esc(G[l.g])} · <span class="mono">${code}</span> <span class="pill ${l.st}">${l.st === 'a' ? 'publiée' : 'prévue'}</span></div>
     <h2>${esc(l.t)}</h2>
-    <div class="group"><h3>Items du programme dans cette leçon</h3>${l.items.length ? `<ul class="rel">${l.items.map((id) => itemRow(id, 'r', '').replace(/<span class="tag r">[^<]*<\/span>/, `<span class="tag">${esc(G[DATA.items[id].g])}</span>`)).join('')}</ul>` : '<p class="empty">Leçon de synthèse : aucun item nouveau.</p>'}</div>
+    <div class="group"><h3>Items du programme dans cette leçon</h3>${l.items.length ? `<ul class="rel">${l.items.map((id) => itemRow(id, 'r', '').replace(/<span class="tag r">[^<]*<\/span>/, `<span class="tag">${esc(G[DATA.items[id].g])}</span>`)).join('')}</ul>` : '<p class="empty">Aucun item du programme.</p>'}</div>
     <div class="group"><h3>À revoir avant de commencer</h3>${l.rev.length ? l.rev.map(([c, ids]) => `${c ? lessonLine(c) : ''}<ul class="rel">${ids.map((id) => itemRow(id, 'r', '')).join('')}</ul>`).join('') : '<p class="empty">Rien avant cette leçon dans le programme.</p>'}</div>
-    <div class="group"><h3>Leçons de l’unité</h3><ul class="rel">${unitLessons.map(([c, x]) => `<li><button type="button" data-lesson="${c}"><span class="mono">${x.k === 's' ? '∑' : '·'}</span><span${c === code ? ' style="font-weight:600"' : ''}>${esc(x.t)}</span></button></li>`).join('')}</ul></div>`;
+    <div class="group"><h3>Leçons de l’unité</h3><ul class="rel">${unitLessons.map(([c, x]) => `<li><button type="button" data-lesson="${c}"><span class="mono">·</span><span${c === code ? ' style="font-weight:600"' : ''}>${esc(x.t)}</span></button></li>`).join('')}</ul></div>`;
 }
 function renderIntro() {
   const empty = Object.keys(DATA.items).length === 0;

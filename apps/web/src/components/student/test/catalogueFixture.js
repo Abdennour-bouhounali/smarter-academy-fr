@@ -1,5 +1,5 @@
 // A neutral catalogue for the tests of this folder (the shipped French catalogue is empty until its lessons exist):
-// one grade, two thèmes, one unit of two lessons and a synthesis, and one lesson outside any unit.
+// one grade, two thèmes, one unit of two lessons, and one lesson outside any unit.
 // By path, not the barrel: a test may mock the barrel with this very fixture.
 import { buildCourseLevels } from '@smarter-academy/core/curriculum/coursesData.js';
 
@@ -23,7 +23,6 @@ export const fixtureLevels = buildCourseLevels([
       lessons: [
         lesson('lecon-a', { chapterId: 'd1', unitId: 'u1', sourceTopicId: 't1', order: 0 }),
         lesson('lecon-b', { chapterId: 'd1', unitId: 'u1', sourceTopicId: 't2', order: 1 }),
-        lesson('synthese-u1', { chapterId: 'd1', unitId: 'u1', sourceTopicId: 't1', order: 2, kind: 'synthesis' }),
         lesson('lecon-c', { chapterId: 'd2', sourceTopicId: 't3', order: 0 }),
       ],
     },

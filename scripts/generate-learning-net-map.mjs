@@ -127,7 +127,7 @@ for (const g of GRADES) {
   out('| # | leçon | statut | items |');
   out('|---:|---|---|---|');
   gradeLessons.forEach((l, k) => {
-    const status = l.kind === 'synthesis' ? 'synthèse' : l.status === 'available' ? 'publiée' : 'prévue';
+    const status = l.status === 'available' ? 'publiée' : 'prévue';
     out(`| ${k + 1} | \`${l.code}\` — ${plain(l.title)} | ${status} | ${l.programmeItems.map((id) => `\`${id}\``).join(' ') || '—'} |`);
   });
   out();
@@ -148,7 +148,7 @@ const data = {
   }])),
   links: LINKS.map((k) => [k.from, k.to, k.type[0], plain(k.addedValue ?? k.note ?? '')]),
   lessons: Object.fromEntries(LESSONS.map((l) => [l.code, {
-    g: l.grade, u: l.unit, t: plain(l.title), k: l.kind === 'synthesis' ? 's' : 'l', st: l.status === 'available' ? 'a' : 'p',
+    g: l.grade, u: l.unit, t: plain(l.title), st: l.status === 'available' ? 'a' : 'p',
     items: l.programmeItems,
     rev: reviewLinksForLesson(l.code).map((gr) => [gr.lesson?.code ?? null, gr.items.map((i) => i.id)]),
   }])),
@@ -175,7 +175,7 @@ W.push('- **support** — it helps, explains or serves a proof, but the lesson c
 W.push('');
 W.push(`Classified links: **${classified.length}** (${classified.filter((k) => k.weight === 'core').length} core, ${classified.filter((k) => k.weight === 'support').length} support). Classified grades: ${WEIGHTED_GRADES.join(', ') || 'none'}.`);
 for (const unit of UNITS.filter((u) => WEIGHTED_GRADES.includes(u.grade))) {
-  const unitLessons = LESSONS.filter((l) => l.unit === unit.code && l.kind !== 'synthesis');
+  const unitLessons = LESSONS.filter((l) => l.unit === unit.code);
   if (!unitLessons.length) continue;
   W.push('', `## ${unit.title}`);
   for (const lesson of unitLessons) {
