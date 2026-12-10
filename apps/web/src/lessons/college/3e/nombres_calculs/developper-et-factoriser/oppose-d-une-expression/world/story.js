@@ -197,8 +197,12 @@ const STORY0 = {
           w('Il fallait écrire 3x − 5', 'Là, ce sont les cartons qui resteraient sur la table.', 'last'),
         ],
         copy: {
-          ask: 'Écris sans parenthèses l’opposé de $B = 6x - 1$.',
-          lines: ['$-B = -(6x - 1) =$ [[−6x|6x]] [[+ 1|− 1]]', 'Vérification : $B + (-B) =$ [[0]]'],
+          ask: 'Un livreur dépose par erreur 6 cartons de $x$ albums au stand ; il manque 2 albums dans l’un d’eux. On note $B = 6x - 2$ ce qui est arrivé sur la table. 1) Écrire sans parenthèses l’opposé de $B$, le bon de retour. 2) Justifier que la table est vide après le retour. 3) Un carton contient $x = 20$ albums : combien d’albums repartent ?',
+          lines: [
+            '$-B = -(6x - 2) =$ [[−6x|6x]] [[+ 2|− 2]]',
+            '$B + (-B) = 6x - 2 - 6x + 2 =$ [[0]] : la somme d’une expression et de son opposé est [[nulle|positive|négative]].',
+            'Pour $x = 20$ : $B = 6 \\times 20 - 2 =$ [[118]]. Il repart [[118]] albums.',
+          ],
         },
       },
     },
@@ -244,8 +248,13 @@ const STORY0 = {
           ),
         ],
         copy: {
-          ask: 'Développe et réduis $A = 12x - (7x + 4)$.',
-          lines: ['$A = 12x$ [[− 7x|+ 7x]] [[− 4|+ 4]]', '$A =$ [[5]]$x -$ [[4]]'],
+          ask: 'Dimanche matin, le stand a $9x + 12$ albums. Le collège emporte sa commande : $4x + 5$ albums. On note $A$ le nombre d’albums qui restent. 1) Justifier que $A = 9x + 12 - (4x + 5)$. 2) Développer et réduire $A$. 3) Calculer $A$ pour $x = 20$.',
+          lines: [
+            'Les albums du collège [[partent|arrivent]] : on les soustrait, $A = 9x + 12 - (4x + 5)$.',
+            '$A = 9x + 12$ [[− 4x|+ 4x]] [[− 5|+ 5]]',
+            '$A =$ [[5]]$x +$ [[7]]',
+            'Pour $x = 20$ : $A =$ [[107]]. Il reste [[107]] albums.',
+          ],
         },
       },
     },
@@ -284,11 +293,13 @@ const STORY0 = {
           w('Il fallait écrire −3x − 2', 'Le jeton multiplie aussi le 2 : il passe sur chaque terme.', 'first'),
         ],
         copy: {
-          ask: 'Développe $A = -5(2x + 3)$, puis $B = -2(x - 4)$.',
+          ask: 'Le stand a $16x$ albums. Quatre stands voisins reprennent chacun leur prêt : 3 cartons où il manque 2 albums, soit $3x - 2$ albums. On note $A$ le nombre d’albums qui restent. 1) Justifier que $A = 16x - 4(3x - 2)$. 2) Développer et réduire $A$. 3) Calculer $A$ pour $x = 20$.',
           lines: [
-            '$-5 \\times 2x =$ [[-10]]$x$ et $-5 \\times 3 =$ [[-15]]',
-            '$A =$ [[−10x − 15|−10x + 15|10x − 15]]',
-            '$B = -2x$ [[+ 8|− 8]]',
+            'Quatre prêts de $3x - 2$ albums [[partent|arrivent]] : $A = 16x - 4(3x - 2)$.',
+            '$-4 \\times 3x =$ [[-12]]$x$ et $-4 \\times (-2) =$ [[8]]',
+            '$A = 16x$ [[− 12x|+ 12x]] [[+ 8|− 8]]',
+            '$A =$ [[4]]$x +$ [[8]]',
+            'Pour $x = 20$ : $A =$ [[88]]. Il reste [[88]] albums.',
           ],
         },
       },

@@ -52,7 +52,10 @@ describe('the story', () => {
     // Hugo's −3x + 5 sent against 3x + 5
     expect(exprOf(cancelled([...piecesOf(3, 5), ...piecesOf(-3, 5)]))).toEqual({ a: 0, b: 10 });
     expect(S.write.filter((c) => c.right).map((c) => c.text)).toEqual(['$-A = -3x - 5$']);
-    expect(holesOf(S.copy)).toEqual(['−6x', '+ 1', '0']);
+    // the copy: a delivery 6x − 2 sent back, x = 20
+    expect(neg({ a: 6, b: -2 })).toEqual({ a: -6, b: 2 });
+    expect(holesOf(S.copy)).toEqual(['−6x', '+ 2', '0', 'nulle', String(6 * 20 - 2), String(6 * 20 - 2)]);
+    expect(6 * 20 - 2).toBe(118);
   });
   it('the order: 7x + 4 − (2x + 3) = 5x + 1; the predicted albums 6, 5, 7; Hugo’s 8x − (3x − 7) is 5x + 7', () => {
     const S = place('commande').set;
@@ -63,8 +66,12 @@ describe('the story', () => {
     for (const c of [{ stock: S.stock, order: S.order }, ...S.predict])
       expect(c.stock.a + c.order.a, JSON.stringify(c)).toBeLessThanOrEqual(9);
     expect(sub({ a: 8, b: 0 }, { a: 3, b: -7 })).toEqual({ a: 5, b: 7 });
-    expect(holesOf(S.copy)).toEqual(['− 7x', '− 4', '5', '4']);
-    expect(sub({ a: 12, b: 0 }, { a: 7, b: 4 })).toEqual({ a: 5, b: -4 });
+    // the copy: 9x + 12 − (4x + 5) = 5x + 7, 107 albums for x = 20
+    const left = sub({ a: 9, b: 12 }, { a: 4, b: 5 });
+    expect(left).toEqual({ a: 5, b: 7 });
+    const n = left.a * 20 + left.b;
+    expect(n).toBe(9 * 20 + 12 - (4 * 20 + 5));
+    expect(holesOf(S.copy)).toEqual(['partent', '− 4x', '− 5', '5', '7', String(n), String(n)]);
   });
   it('the stands: −3(2x + 5) = −6x − 15; the predicted numbers 15, 14, 12; Hugo’s −3(x − 2) is −3x + 6', () => {
     const S = place('stands').set;
@@ -73,10 +80,21 @@ describe('the story', () => {
     expect(S.predict.map((c) => times(c.k, c.e).b)).toEqual([15, 14, 12]);
     for (const c of S.predict) expect(c.k).toBeLessThan(0);
     expect(times(-3, { a: 1, b: -2 })).toEqual({ a: -3, b: 6 });
-    expect(holesOf(S.copy)).toEqual(['-10', '-15', '−10x − 15', '+ 8']);
-    expect([times(-5, { a: 2, b: 3 }), times(-2, { a: 1, b: -4 })]).toEqual([
-      { a: -10, b: -15 },
-      { a: -2, b: 8 },
+    // the copy: 16x − 4(3x − 2) = 4x + 8, 88 albums for x = 20
+    const back = times(-4, { a: 3, b: -2 });
+    expect(back).toEqual({ a: -12, b: 8 });
+    const n = (16 + back.a) * 20 + back.b;
+    expect(n).toBe(16 * 20 - 4 * (3 * 20 - 2));
+    expect(holesOf(S.copy)).toEqual([
+      'partent',
+      '-12',
+      '8',
+      '− 12x',
+      '+ 8',
+      String(16 + back.a),
+      String(back.b),
+      String(n),
+      String(n),
     ]);
   });
   it('the windows’ examples are right; each lab is one the world draws', () => {
