@@ -29,6 +29,11 @@ export const productOf = (p, q, c = 1) => ({ a2: c * c, a1: c * (p + q), a0: p *
 export const diffOf = (b, c = 1) => productOf(b, -b, c);
 /** (cx + b)² = c²x² + 2cb·x + b² (b may be negative). */
 export const squareOf = (b, c = 1) => productOf(b, b, c);
+/** The whole number whose square is n, or null (16 → 4, 10 → null). */
+export const rootOf = (n) => {
+  const r = Math.round(Math.sqrt(n));
+  return n >= 0 && r * r === n ? r : null;
+};
 /** a2·x² + a1·x + a0 written as on paper, in LaTeX: « x^2 - 9 », « 4x^2 - 12x + 9 ». */
 export function polyTex({ a2 = 0, a1 = 0, a0 = 0 }) {
   const terms = [];

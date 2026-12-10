@@ -30,6 +30,7 @@ import {
   sumTex,
   swapSvg,
   zoneSvg,
+  rootOf,
 } from './field';
 import { labLines } from './labs';
 
@@ -64,6 +65,7 @@ describe('the tatami’s arithmetic', () => {
       '4x^2 - 49',
     ]);
     expect([sumTex(3), sumTex(-2), sumTex(7, 2)]).toEqual(['x + 3', 'x - 2', '2x + 7']);
+    expect([rootOf(16), rootOf(49), rootOf(10)]).toEqual([4, 7, null]);
     // the two forms agree for every x: the mats are only moved
     const polyAt = ({ a2 = 0, a1 = 0, a0 = 0 }, v) => a2 * v * v + a1 * v + a0;
     for (let x = 4; x <= 12; x++) {

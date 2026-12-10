@@ -76,9 +76,13 @@ const KIT2D = 'kit2d’s API for the 2D lessons (GAME_WORLD.md §0); the next le
 const KEPT = {
   // test-only on purpose (2026-12-10): the sound service's hooks for its unit tests (docs/architecture/SOUND.md §9)
   'apps/web/src/sound/service.js#__reset': 'forgets every claim and choice between two tests (service.test.js)',
+  'apps/web/src/lessons/common/gameworld/judoTournament/field.js#rootOf':
+    'the side of a square post, by which the story of difference-de-deux-carres re-computes its numbers (story.test.js)',
   'apps/web/src/sound/service.js#__gesture': 'stands for his first click in a test (service.test.js, hubVoice.test.js)',
-  'apps/web/src/sound/service.js#__setMediaFactory': 'a fake music player in Node, where there is no Audio (service.test.js)',
-  'apps/web/src/lessons/common/gameworld/kit2d/audio.js#soundUrl': 'a world folder’s sound address, checked by the kit’s test',
+  'apps/web/src/sound/service.js#__setMediaFactory':
+    'a fake music player in Node, where there is no Audio (service.test.js)',
+  'apps/web/src/lessons/common/gameworld/kit2d/audio.js#soundUrl':
+    'a world folder’s sound address, checked by the kit’s test',
   // test-only on purpose (2026-12-09): what the kit2d lessons' tests compute or guard with
   'apps/web/src/lessons/college/3e/organisation_gestion_donnees_fonctions/fonctions-lineaires-et-affines/fonction-affine/world/story.js#HOOK':
     'the story’s numbers, re-computed by its test (story.test.js)',
