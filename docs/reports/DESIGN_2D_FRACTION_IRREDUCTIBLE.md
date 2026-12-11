@@ -106,12 +106,12 @@ $\dfrac{2}{3}$, $\dfrac{32}{80}$ → $\dfrac{2}{5}$.
 - Tim again: « $\dfrac{12}{18} = \dfrac{10}{16}$ : j'enlève 2 en haut et en bas. » The two walls are drawn one under
   the other: the painted parts do not end at the same place. He drags the marker to where 10 of 16 ends.
 
-**ÉCRIRE — the copy.** « La fresque du gymnase compte 168 carreaux ; 96 sont peints. 1) Décompose 96 et 168 en
+**ÉCRIRE — the copy.** « La fresque du gymnase compte 336 carreaux ; 280 sont peints. 1) Décompose 280 et 336 en
 produits de facteurs premiers. 2) Quelle fraction du mur est peinte ? Donne-la sous forme simplifiée au maximum. »
 
-- « 96 = 2 × 2 × 2 × 2 × 2 × [[3]] et 168 = 2 × 2 × 2 × 3 × [[7]] »
-- « On barre 2 × 2 × 2 × [[3]] en haut et en bas. »
-- « 96/168 = [[4]]/[[7]] » (the two factors 2 left on top make 4)
+- « 280 = 2 × 2 × 2 × 5 × [[7]] et 336 = 2 × 2 × 2 × 2 × 3 × [[7]] »
+- « On barre 2 × 2 × 2 × [[7]] en haut et en bas. »
+- « 280/336 = [[5]]/[[6]] » (the factors 2 and 3 left below make 6; 168, the first choice, belongs to the class board of `decomposer-en-facteurs-premiers`)
 
 ## Place 2 — « Le mur qui tient » (`tient`, key `K.stays`)
 
@@ -306,7 +306,7 @@ premiers » and « Trouver le PGCD » (both link to this chapter's lessons).
 ## The numbers — all recomputed
 
 Simplified: 12/18 = 2/3 · 72/120 = 3/5 (PGCD 24) · 40/56 = 5/7 · 27/63 = 3/7 · 50/75 = 2/3 · 32/80 = 2/5 ·
-132/220 = 3/5 · 13/39 = 1/3 · 96/168 = 4/7 (PGCD 24; 96 = 2⁵·3, 168 = 2³·3·7) · 21/35 = 3/5 · 22/33 = 2/3 ·
+132/220 = 3/5 · 13/39 = 1/3 · 280/336 = 5/6 (PGCD 56; 280 = 2³·5·7, 336 = 2⁴·3·7) · 21/35 = 3/5 · 22/33 = 2/3 ·
 51/68 = 3/4 (17) · 26/91 = 2/7 (13) · 22/55 = 2/5 · 33/77 = 3/7 · 40/64 = 5/8 (8) · 221/323 = 13/19 (17;
 221 = 13·17, 323 = 17·19) · 56/88 = 7/11 (8) · 45/81 = 5/9 (9) · 60/96 = 5/8 (12) · 75/125 = 3/5 (25) ·
 187/253 = 17/23 (11) · 342/570 = 3/5 (114; 342 = 2·3²·19, 570 = 2·3·5·19) · 132/198 = 2/3 (66) · 154/231 = 2/3 (77) ·
@@ -320,13 +320,33 @@ Euclid: 323 = 1 × 221 + 102, 221 = 2 × 102 + 17, 102 = 6 × 17 + 0 · 253 = 1 
 198 = 1 × 132 + 66, 132 = 2 × 66 + 0 · 231 = 1 × 154 + 77, 154 = 2 × 77 + 0. 64 = 3 × 21 + 1.
 
 Calculations: 1/4 + 5/12 = 8/12 = 2/3 · 3/8 × 2/3 = 6/24 = 1/4 · 1/6 + 1/3 = 3/6 = 1/2 · 1/12 + 1/4 = 4/12 = 1/3 ·
-3/20 + 1/4 = 8/20 = 2/5 · 5/14 × 7/10 = 35/140 = 1/4 · 5/6 − 1/2 = 2/6 = 1/3 · 9/14 × 7/12 = 63/168 = 3/8 ·
+3/20 + 1/4 = 8/20 = 2/5 · 5/14 × 7/10 = 35/140 = 1/4 · 5/6 − 1/2 = 2/6 = 1/3 · 9/14 × 7/12 = 3/8 (by 3 and by 7, before multiplying) ·
 5/6 × 3/10 = 15/60 = 1/4 · 3/4 − 1/4 = 2/4 = 1/2 · 1/2 + 1/6 = 4/6 = 2/3 · 2/7 + 3/7 = 5/7.
 
 **Not taken from the bank** (its six pairs: 18;45 · 30;42 · 52;78 · 90;405 · 105;135 · 198;330; and its fractions
 14/21, 45/75, 34/51, 140/220, 119/153, 252/420, 1/4 + 1/12, 1/6 + 3/10, 2/3 + 7/12 × 4/21). **The chapter's other
-stories** (D12): NOT checked yet; check every pair against the three other stories before writing `story.js`, and
-replace a colliding pair by one of the same kind.
+stories** (D12): checked at the build, which replaced every pair another story holds. What is played instead of the
+numbers written above:
+
+| Here above | Built |
+|---|---|
+| 12/18, the first wall (and Tim's 10/16) | 24/42 = 4/7 (Tim: 20/38) |
+| 15/28 · the counter-examples 15/25, 14/28 | 20/33 · 25/35, 18/36 |
+| the easels 21/35, 51/68 | 28/35 (7), 51/85 (17) |
+| 40/64 · 56/88 · the prediction 32/80 | 40/72 = 5/9 (8) · 48/88 = 6/11 (8) · 36/90 = 2/5 |
+| the copy of « tient »: 21/40, 33/77 | 27/50, 44/77 = 4/7 |
+| Tim's 60/96 = 30/48 | 48/108 = 12/27 (divided by 4; the PGCD is 12) |
+| the window's exam 7/15 + 1/3 | 3/10 + 1/2 = 4/5 |
+| check-up 10/15 | 20/35 = 4/7 (divided by 5) |
+| last round, the road: 10/15, 18/24 | 36/45 = 4/5, 24/54 (6) |
+| last round, the notebooks: 18/30, 24/40, 12/20, 35/49 | 54/99 = 6/11, 60/80 = 6/8, 63/84 (claimed 2/3), 45/63 = 5/7 |
+| the calculations 1/12 + 1/4, 9/14 × 7/12 | 1/12 + 2/3 = 3/4, 9/10 × 5/12 = 3/8 |
+| the second copy of « equipes » | 3/4 − 5/8 × 2/5 = 1/2 |
+| the lines of the four copies | no line prints the answer of another hole: a number that comes back is a hole each time (228 and 114 in Euclid's lines, the factors 3, 5, 7, 11); the copy of « equipes » names its two steps in words (the product simplified, then the subtraction before simplifying) — `world/story.test.js` checks every copy |
+| « la peinture n'a pas bougé », told after a wrong reason | the contour of the paint stays, dashed, while the wall is regrouped: the reasons send him to it |
+
+No pair of the story (both numbers ≥ 10) is in the lesson's exercise bank, its class test or another story of the
+chapter: `world/story.test.js` reads all three.
 
 ## The voice
 

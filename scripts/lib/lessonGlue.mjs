@@ -140,6 +140,18 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « L’atelier des nichoirs » on kit2d (no three.js)',
   },
+  'mural-wall': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « La fresque du préau » on kit2d (no three.js)',
+  },
+  'automata-museum': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le musée des automates » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

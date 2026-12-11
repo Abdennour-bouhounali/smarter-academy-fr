@@ -1,11 +1,11 @@
 /**
  * 3e — « Rendre une fraction irréductible » (lesson 3 of the chapter « Multiples et diviseurs », programme item
- * `3e.m1.r06`). A v2 lesson: the student plays it in the world « L’archipel des diviseurs » (`lesson.pack.js`, `world/`),
- * built from the French net's learning points (`npm run lesson:brief -- fraction-irreductible`) and the design
- * `docs/reports/UNIT_3E_MULTIPLES_ET_DIVISEURS_DESIGN.md` (lesson 3, version 2). It has NO module page: the `modules`
- * below are DATA — their ids and numbers are how progress is stored (the world marks them, `onModule`;
- * `world/story.js › MODULE_KEYS` says which keys each one needs), every report reads them, and their addresses redirect
- * to the lesson's home. The points: P2 ← K1 `simplifier-facteurs`, P1 ← K2 `irreductible`, P4 ← K3
+ * `3e.m1.r06`). A v2 lesson: since 2026-12-11 the student plays it in its own flat world « La fresque du préau »
+ * (`mural-wall`, kit2d — `lesson.pack.js`, `world/`), built from the French net's learning points
+ * (`npm run lesson:brief -- fraction-irreductible`) and the design `docs/reports/DESIGN_2D_FRACTION_IRREDUCTIBLE.md`. It
+ * has NO module page: the `modules` below are DATA — their ids and numbers are how progress is stored (the world marks
+ * module n when its n-th place is done, `world/story.js › places[].module`; `world/keys.js › MODULE_KEYS` says which keys
+ * each one needs), every report reads them, and their addresses redirect to the lesson's home. The points: P2 ← K1 `simplifier-facteurs`, P1 ← K2 `irreductible`, P4 ← K3
  * `diviser-par-le-pgcd`, P3 ← K4 `resultat-irreductible`.
  * DRAFT (`.draft`): renamed `lesson.config.js` by `npm run lesson:assemble`.
  */
@@ -75,14 +75,14 @@ export const LESSON_CONFIG = {
       slug: 'simplifier-par-les-facteurs-premiers',
       path: `${LESSON_BASE_PATH}/simplifier-par-les-facteurs-premiers`,
       title: 'Simplifier avec les facteurs premiers',
-      desc: 'Un pont éclairé, sa pancarte écrite de trois façons : des planches premières sur les deux bandes.',
+      desc: 'Le mur du préau : un pochoir regroupe les carreaux, la part peinte ne bouge pas ; puis les facteurs se barrent sur des cartes.',
       stage: 'trigger',
       teachesLearningPointIds: ['3e_fraction-irreductible_P2'],
       color: 'indigo',
       style: 'featured',
       estimatedMin: 12,
       difficulty: 2,
-      actionText: 'Je pose des planches',
+      actionText: 'Je pose un pochoir',
     },
     {
       id: '02',
@@ -90,14 +90,14 @@ export const LESSON_CONFIG = {
       slug: 'fraction-irreductible',
       path: `${LESSON_BASE_PATH}/fraction-irreductible`,
       title: 'La fraction irréductible',
-      desc: 'Un pont que seule la planche de 1 tient : sa pancarte ne change plus.',
+      desc: 'Le mur qui tient : tous les pochoirs essayés, aucun ne regroupe le haut et le bas.',
       stage: 'discovery',
       teachesLearningPointIds: ['3e_fraction-irreductible_P1'],
       color: 'violet',
       style: 'featured',
       estimatedMin: 10,
       difficulty: 2,
-      actionText: 'J’essaie toutes les planches',
+      actionText: 'J’essaie tous les pochoirs',
     },
     {
       id: '03',
@@ -105,14 +105,14 @@ export const LESSON_CONFIG = {
       slug: 'diviser-par-le-pgcd',
       path: `${LESSON_BASE_PATH}/diviser-par-le-pgcd`,
       title: 'En une étape, par le PGCD',
-      desc: 'Un long pont, une bourse, le carnet de l’atelier : une seule planche pour tout réécrire.',
+      desc: 'Le grand pochoir : une seule pose pour finir, sa taille trouvée avec les divisions d’Euclide.',
       stage: 'discovery',
       teachesLearningPointIds: ['3e_fraction-irreductible_P4'],
       color: 'emerald',
       style: 'featured',
       estimatedMin: 12,
       difficulty: 3,
-      actionText: 'Je fabrique la planche',
+      actionText: 'Je règle le pochoir',
     },
     {
       id: '04',
@@ -120,24 +120,26 @@ export const LESSON_CONFIG = {
       slug: 'le-resultat-d-un-calcul',
       path: `${LESSON_BASE_PATH}/le-resultat-d-un-calcul`,
       title: 'Le résultat d’un calcul',
-      desc: 'Deux équipes éclairent un pont chacune de son côté : la somme de leurs parts.',
+      desc: 'Les deux équipes : la somme de deux parts peintes, puis une part d’une part, écrites le plus simplement.',
       stage: 'practice_lab',
       teachesLearningPointIds: ['3e_fraction-irreductible_P3'],
       color: 'amber',
       style: 'featured',
       estimatedMin: 10,
       difficulty: 3,
-      actionText: 'Je lis la pancarte',
+      actionText: 'Je calcule la part',
     },
-    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the final mission of the world
-    // (world/story.js › PROBLEM_MODULE): the keeper's plaque, a product to engrave in irreducible form, two blank plaques.
+    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the opening question of the
+    // world, proved at the end as a brevet copy (world/story.js › hook.problem): 132 painted tiles of 198 or 154 of 231,
+    // which class painted the bigger share? kit2d marks modules 0 to 4 only: no beat marks this one (as in
+    // `decomposer-en-facteurs-premiers`). Its slug is an address: kept.
     {
       id: '05',
       number: 5,
       slug: 'la-plaque-du-gardien',
       path: `${LESSON_BASE_PATH}/la-plaque-du-gardien`,
       title: 'Problème de la leçon',
-      desc: 'La plaque du gardien : la part des lanternes rouges, gravée sous forme irréductible.',
+      desc: 'Les murs de la 3eA et de la 3eB : quelle classe a peint la plus grande part de son mur ?',
       stage: 'practice_lab',
       track: 'problem',
       teachesLearningPointIds: [
@@ -150,7 +152,7 @@ export const LESSON_CONFIG = {
       style: 'featured',
       estimatedMin: 6,
       difficulty: 3,
-      actionText: 'Je grave la plaque',
+      actionText: 'Je compare les deux murs',
     },
     {
       id: '06',

@@ -12,7 +12,7 @@
  */
 import { int, pick } from '../../../../../../common/gameworld/kit/random';
 import { buildWave as wave, createLadder, SUMMARY } from '../../../../../../common/gameworld/kit/ladder';
-import { K } from './story';
+import { K } from './keys';
 import { divisorsOf, fracTex as F, frAll, gcd, pgcdTex as P, powTex, powersOf } from './math';
 
 /** Is gate value n right for this wave? ONE definition, used to build the wave, to judge the student and by the tests. */
@@ -273,7 +273,7 @@ export const { waveOf } = ladder;
  * styles/practice.css › .di-node) and met the second's (2026-11-26 walk, hub: « no label of the mind map covers another »).
  */
 export const PRACTICE_MAP = {
-  root: 'Les ponts du gardien',
+  root: 'La fresque du préau',
   positions: {
     root: [50, 7],
     [K.strike]: [46, 40],
@@ -283,10 +283,10 @@ export const PRACTICE_MAP = {
     [EXAM]: [19, 36],
   },
   edges: [
-    ['root', K.strike, 'Les pancartes'],
+    ['root', K.strike, 'Les pochoirs'],
     [K.strike, K.stays, null],
     [K.stays, K.pgcd, null],
-    [K.pgcd, K.result, 'L’atelier du forgeron'],
-    [K.result, EXAM, 'La jetée du gardien'],
+    [K.pgcd, K.result, 'La feuille d’Euclide'],
+    [K.result, EXAM, 'Les deux équipes'],
   ],
 };

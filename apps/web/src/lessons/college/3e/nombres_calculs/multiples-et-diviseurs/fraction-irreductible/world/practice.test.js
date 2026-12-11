@@ -3,7 +3,7 @@
 // and the hub tells no rule.
 import { describe, it, expect } from 'vitest';
 import { rng } from '../../../../../../common/gameworld/kit/random';
-import { SUMMARY, waveBack } from '../../../../../../common/gameworld/kit/ladder';
+import { SUMMARY } from '../../../../../../common/gameworld/kit/ladder';
 import {
   agreementErrors,
   said,
@@ -14,7 +14,7 @@ import { gcd } from './math';
 import { KEYS } from './journey';
 import { TEXT } from './text';
 import { PRACTICE_MAP, PRACTICE_NODES, isRight, ladder } from './practice';
-import { STORY, TABLETS } from './story';
+import { TABLETS } from './keys';
 import { LESSON_KNOWLEDGE } from './knowledge';
 
 const waves = function* (runs = 40) {
@@ -31,21 +31,6 @@ describe('fraction-irreductible — the practice ladder', () => {
     expect(PRACTICE_NODES.map((n) => n.id)).toEqual([...KEYS, SUMMARY]);
     expect(PRACTICE_NODES.map((n) => n.levels.length)).toEqual([1, 1, 2, 2, 2]);
     for (const n of PRACTICE_NODES) expect(TEXT.levels[n.id], n.id).toHaveLength(n.levels.length);
-  });
-
-  it('a run fits the rail (one gate per story wave), and a wrong gate never asks for a gate the rail lacks', () => {
-    // the rail's gates are the story dash's waves (divisorIsles/Game.js › seg.gates): 6 here. 2026-11-26 walk: a wrong
-    // gate pushed a 7th wave onto 6 gates — « reading 'arches' », the run crashed
-    const gates = STORY.dashWaves.length;
-    for (const [i, node] of PRACTICE_NODES.entries())
-      for (const [l, level] of node.levels.entries()) {
-        if (level.game) continue;
-        let n = ladder.makeRun(rng(i * 7 + l + 1), i, l).length;
-        expect(n, `${node.id}:${l + 1}`).toBeLessThanOrEqual(gates);
-        // every mistake the run allows: a wave comes back only onto a free gate
-        while (waveBack(n, gates)) n += 1;
-        expect(n).toBeLessThanOrEqual(gates);
-      }
   });
 
   it('every wave is fair, its numbers at most 100, its guidance a true sentence for each gate', () => {

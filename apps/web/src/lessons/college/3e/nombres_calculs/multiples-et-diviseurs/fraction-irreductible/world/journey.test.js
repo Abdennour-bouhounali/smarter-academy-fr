@@ -1,12 +1,13 @@
 // The road and the knowledge map of fraction-irreductible: the shared checks of the map (authoring kit), then the lesson's
 // own — the modules of the config against the keys that complete them (they fail until `lesson.config.js` is written),
-// the memo quizzes computed, and no card that names the final mission's numbers.
+// the memo quizzes computed, and no card that names the last problem's numbers.
 import { describe, it, expect } from 'vitest';
 import { describeKnowledge, stringsIn } from '../../../../../../common/gameworld/kit/authoring/test/suites.js';
 import { LESSON_CONFIG } from '../lesson.config';
 import { NUMBERS, gcd } from './math';
 import { CARDS, KNOWLEDGE } from './knowledge';
-import { K, MODULE_KEYS, STORY } from './story';
+import { K, MODULE_KEYS } from './keys';
+import { CLASS_A, CLASS_B, STORY } from './story';
 import { KEYS, journey } from './journey';
 import { PLAN_OF } from './trainer';
 import { evidence } from './evidence';
@@ -23,7 +24,9 @@ describe('fraction-irreductible — the road and its modules', () => {
     expect(journey).toBeTruthy();
     expect(KNOWLEDGE.graph.nodes.length).toBeLessThanOrEqual(15);
     expect(Object.keys(PLAN_OF).sort()).toEqual(KNOWLEDGE.graph.nodes.map((n) => n.id).sort());
-    expect(STORY.segments.length).toBe(STORY.islands.length - 1);
+    // the flat world's places: one per key, in the order of the road, each marking its module
+    expect(STORY.places.map((p) => p.key)).toEqual(KEYS);
+    expect(STORY.places.map((p) => p.module)).toEqual([1, 2, 3, 4]);
   });
 
   it('each key proves the point of its own learning: P2 ← K1, P1 ← K2, P4 ← K3, P3 ← K4', () => {
@@ -85,11 +88,12 @@ describe('fraction-irreductible — the road and its modules', () => {
     expect(ST.gap).toBe(246);
   });
 
-  it('the map is the lesson’s own: no card names the final mission (3/34, 85/87, 255, 2 958, 5/58)', () => {
+  it('the map is the lesson’s own: no card names the world’s last problem (132/198, 154/231)', () => {
+    const last = [...CLASS_A, ...CLASS_B];
+    expect(last).toEqual([132, 198, 154, 231]);
     for (const s of stringsIn(KNOWLEDGE)) {
-      const flat = s.replace(/\\,| | /g, '');
-      for (const n of [255, 2958, 85, 87, 986, 174]) expect(flat, s).not.toMatch(new RegExp(`(?<![0-9])${n}(?![0-9])`));
-      expect(flat, s).not.toMatch(/dfrac\{3\}\{34\}|dfrac\{5\}\{58\}/);
+      const flat = s.replace(/\\,|\u00a0|\u202f/g, '');
+      for (const n of last) expect(flat, s).not.toMatch(new RegExp(`(?<![0-9])${n}(?![0-9])`));
     }
     expect(CARDS.ofKey).toEqual({
       [K.strike]: 'facteurs',

@@ -1,10 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { SCRIPT, BOARD, KEYS, FACTS } from './script';
 import { MEMO } from './memo';
+import { lesson } from '../world/index.js';
+import { LESSON_PACK } from '../lesson.pack';
 import { MOMENTS } from '../../../../../../../features/classSession/boardLessons';
 import { openingFacts, partKeys } from '../../../../../../../features/classSession/lessonMemos';
 import {
   askWords,
+  boardAskOf,
+  situationProof,
   groupsOf,
   ladderStart,
   ladderLay,
@@ -315,32 +319,25 @@ describe('Rendre une fraction irréductible — the script of the lesson on the 
 });
 
 describe('Rendre une fraction irréductible — the tablets of the student’s world', () => {
-  // the world is written by another agent at the same time: when its story exists, the board reads ITS tablets (one
-  // wording); until then the scaffold's stub throws on every read, and this check waits
-  const story = Object.values(import.meta.glob('../world/story.js', { eager: true }))[0];
-  const rules = (() => {
-    try {
-      return KEYS.every((k) => story?.TABLETS?.[k]) ? story.TABLETS : null;
-    } catch {
-      return null;
+  // the board reads the world's own tablets (one wording): `world/keys.js`, handed to the platform as `lesson.rules`
+  const rules = lesson.rules;
+  it('keeps the plank bridge of its opening, though the student plays another world', () => {
+    expect(LESSON_PACK.world.id).toBe('mural-wall');
+    expect(situationProof(steps[0], boardAskOf(lesson, LESSON_PACK.world.id))).toBe('bridge');
+  });
+  it('every tablet the board names exists in the world, with its title, its lines and its recalled words', () => {
+    for (const id of KEYS) {
+      expect(rules[id].title, id).toBeTruthy();
+      expect(rules[id].lines.length, id).toBeGreaterThan(0);
     }
-  })();
-  it.skipIf(!rules)(
-    'every tablet the board names exists in the world, with its title, its lines and its recalled words',
-    () => {
-      for (const id of KEYS) {
-        expect(rules[id].title, id).toBeTruthy();
-        expect(rules[id].lines.length, id).toBeGreaterThan(0);
-      }
-      expect(names.every((s) => s.recall?.length)).toBe(true);
-      for (const n of names) {
-        const t = rules[n.tablet];
-        // « Qui s’en souvient ? » blanks the tablet's LINES and list only (LessonBoard.jsx › Name), never its title
-        const text = [...t.lines, ...(t.list ?? [])].join(' ');
-        for (const w of n.recall) expect(text, `${n.tablet}: « ${w} » in its lines`).toContain(w);
-      }
-    },
-  );
+    expect(names.every((s) => s.recall?.length)).toBe(true);
+    for (const n of names) {
+      const t = rules[n.tablet];
+      // « Qui s’en souvient ? » blanks the tablet's LINES and list only (LessonBoard.jsx › Name), never its title
+      const text = [...t.lines, ...(t.list ?? [])].join(' ');
+      for (const w of n.recall) expect(text, `${n.tablet}: « ${w} » in its lines`).toContain(w);
+    }
+  });
 });
 
 describe('Rendre une fraction irréductible — the written memo', () => {

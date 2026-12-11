@@ -435,14 +435,14 @@ export const REVISION = {
       why: '$76 = 19 \\times 4$ et $133 = 19 \\times 7$ : le PGCD est 19, et $\\dfrac{76}{133} = \\dfrac{4}{7}$.',
     },
     {
-      q: 'On divise $\\dfrac{56}{98}$ par 2 et on obtient $\\dfrac{28}{49}$. Est-ce fini ?',
+      q: 'On divise $\\dfrac{98}{154}$ par 2 et on obtient $\\dfrac{49}{77}$. Est-ce fini ?',
       options: [
         'Oui, la fraction est finie',
         'Non : 2 divise encore les deux termes',
         'Non : 7 divise encore les deux termes',
       ],
       correct: 2,
-      why: '49 est impair, mais 28 et 49 sont dans la table de 7 : $\\dfrac{28}{49} = \\dfrac{4}{7}$.',
+      why: '49 et 77 sont impairs, mais ils sont tous les deux dans la table de 7 : $\\dfrac{49}{77} = \\dfrac{7}{11}$.',
     },
     {
       q: '$\\dfrac{7}{15} \\times \\dfrac{9}{14}$ sous forme irréductible :',

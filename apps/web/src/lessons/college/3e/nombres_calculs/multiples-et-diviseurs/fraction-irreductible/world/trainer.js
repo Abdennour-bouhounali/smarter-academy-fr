@@ -16,12 +16,12 @@
 import { explain, waveSay } from '../../../../../../common/gameworld/divisorIsles/strings';
 import { int, pick, shuffle } from '../../../../../../common/gameworld/kit/random';
 import { createTrainer } from '../../../../../../common/gameworld/kit/trainer';
-import { K } from './story';
+import { K } from './keys';
 import { isRight, waveOf } from './practice';
 import { NUMBERS, fr, fracTex as F, gcd, nb, pgcdTex as P, powTex, powersOf, tx } from './math';
 
 const { strike: ST, stays: SY, pgcd: PG, result: RS } = NUMBERS;
-/** The numbers the lesson's road, forges and mission show: a trainer draw never lands on one of them. */
+/** The numbers of the lesson's sheets (`math.js › NUMBERS`): a trainer draw never lands on one of them. */
 export const RESERVED = new Set([
   ST.gap,
   ST.mark,

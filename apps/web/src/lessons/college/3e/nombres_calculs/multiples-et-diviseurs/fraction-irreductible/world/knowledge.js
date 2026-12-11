@@ -5,11 +5,11 @@
  * Written with the lesson's own numbers (`NUMBERS` of math.js, never retyped). The memo items carry the ids of the four
  * KEYS, which is what `pack.coach` and the board's knowledge card name. A card is open when its key is held (`requires`
  * is always a key); a card with `notebook` shows the memo sheet of its key. Card kinds: only those of `kit/text.js`. No
- * card names the final mission's numbers (3/34, 85/87, 255/2 958, 5/58). Every option of a memo quiz is computed by
+ * card names the numbers of the world's last problem (132/198, 154/231). Every option of a memo quiz is computed by
  * `journey.test.js`.
  */
 import { NUMBERS, frAll, fracTex as F, gcd, nb, pgcdTex as P, powTex, powersOf, tx } from './math';
-import { K } from './story';
+import { K } from './keys';
 
 /** What CHANGES in a rule of the memo sheet (red). */
 const R = (x) => `\\textcolor{#e11d48}{${x}}`;
@@ -31,10 +31,10 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'concept',
       lane: 'center',
       requires: K.strike,
-      title: 'La part éclairée du pont',
+      title: 'La part peinte du mur',
       subtitle: 'une fraction, plusieurs écritures',
       context: {
-        text: `Un pont de ${tx(ST.gap)} cases, les ${tx(ST.mark)} premières éclairées : la pancarte écrit $${F(N1, D1)}$. Chaque planche qui tient écrit la même part avec des nombres plus petits.`,
+        text: `Un mur de ${tx(ST.gap)} carreaux, dont ${tx(ST.mark)} peints : la part peinte est $${F(N1, D1)}$. Chaque pochoir qui marche écrit la même part avec des nombres plus petits.`,
       },
       reveals: ['rappel', 'facteurs'],
     },
@@ -85,7 +85,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       lane: 'end',
       requires: K.strike,
       title: `${tx(N1)} sur ${tx(D1)}`,
-      subtitle: 'les planches 2 et 3 tiennent',
+      subtitle: 'les pochoirs de 2 et de 3 marchent',
       context: {
         formula: `$${F(N1, D1)} = ${F(dec(N1), dec(D1))} = ${F(23, 41)}$`,
         text: `Les facteurs premiers communs sont 2 et 3, une fois chacun : il reste $${F(23, 41)}$.`,
@@ -133,7 +133,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       subtitle: `$${P(SY.mark, SY.gap)} = 1$`,
       context: {
         formula: `$${SY.mark} = 5 \\times 13$ et $${SY.gap} = 2^{5} \\times 3$`,
-        text: 'Aucune planche sauf 1 ne tenait le pont : la pancarte est restée la même.',
+        text: 'Aucun facteur premier commun : aucun pochoir ne regroupe les deux nombres.',
       },
       reveals: [],
     },
@@ -175,7 +175,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       subtitle: `$${P(tx(PG.mark), tx(PG.gap))} = ${PG.plank}$`,
       context: {
         formula: `$${F(PG.mark, PG.gap)} = ${F(PG.mark / PG.plank, PG.gap / PG.plank)}$`,
-        text: `La bourse ne payait que les planches de ${PG.plank} : une division, et la pancarte est irréductible.`,
+        text: `Un seul pochoir de ${PG.plank} : une division, et la fraction est irréductible.`,
       },
       reveals: [],
     },
@@ -230,7 +230,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       subtitle: `$= ${F(RS_MARK / G_RS, RS.gap / G_RS)}$`,
       context: {
         formula: `$${F(...RS.crews[0])} + ${F(...RS.crews[1])} = ${F(RS_MARK, RS.gap)} = ${F(RS_MARK / G_RS, RS.gap / G_RS)}$`,
-        text: `Les deux équipes ont éclairé ${RS_MARK} cases sur ${RS.gap} : la planche ${G_RS} tient le pont.`,
+        text: `Les deux équipes ont peint ${RS_MARK} carreaux sur ${RS.gap} : le pochoir de ${G_RS} marche encore.`,
       },
       reveals: [],
     },

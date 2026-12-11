@@ -1,0 +1,421 @@
+/* « La fresque du préau » — the world's own look over kit2d.css (classes `mw-…` of its drawings, `k2-…` of the kit).
+   The wall is pale plaster; the painted tiles are a light brand blue (the teams: blue and a pale orange); a stencil, a
+   prime card, an easel are white with a brand-blue edge; RED only for the tiles that do not fit a group. */
+.k2-root[data-world='mural-wall'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='mural-wall'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── the people, the captions ── */
+.mw-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.mw-caption {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.mw-team-a {
+  fill: #2f5bd8;
+}
+.mw-team-b {
+  fill: #b5622a;
+}
+
+/* ── the wall ── */
+.mw-wall__bg {
+  fill: #fdfcf9;
+}
+.mw-wall__frame {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.mw-paint {
+  pointer-events: none;
+}
+.mw-paint.is-prep {
+  fill: #dbe5fd;
+}
+.mw-joint {
+  fill: none;
+  stroke: #5b7fe0;
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+.mw-joint.is-thin {
+  stroke-width: 1;
+}
+.mw-wall__bg,
+.mw-wall__frame {
+  pointer-events: none;
+}
+.mw-paint[data-mw-cell] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.mw-paint[data-mw-cell]:hover {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+@keyframes mw-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.mw-left {
+  fill: rgba(224, 64, 94, 0.28);
+  stroke: #e0405e;
+  stroke-width: 2.5;
+  animation: mw-blink 0.7s ease-in-out infinite;
+  pointer-events: none;
+}
+.mw-left-count {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #b3213f;
+}
+.mw-count {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #16203d;
+}
+
+/* ── a stencil of the rack, the adjustable one ── */
+.mw-slot {
+  fill: #f8f5ec;
+  stroke: #e2dccb;
+  stroke-width: 2;
+}
+.mw-stencil__box {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.mw-stencil text {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.mw-stencil__holes rect {
+  fill: #dbe5fd;
+  stroke: #8fb0fb;
+  stroke-width: 1.2;
+}
+.mw-stencil.is-small text {
+  font-size: 18px;
+}
+.mw-stencil[data-mw-piece] {
+  cursor: grab;
+}
+.mw-stencil[data-mw-piece]:hover .mw-stencil__box,
+.mw-stencil.is-lifted .mw-stencil__box {
+  stroke-width: 4;
+  filter: drop-shadow(0 5px 5px rgba(22, 32, 61, 0.22));
+}
+/* the stencil the world is trying on the wall (a prediction played) */
+.mw-stencil.is-now .mw-stencil__box {
+  fill: #dbe5fd;
+  stroke-width: 4;
+}
+.mw-stencil.is-off {
+  opacity: 0.5;
+}
+.mw-big .mw-stencil__box {
+  stroke-width: 3.5;
+}
+
+/* ── the prime cards ── */
+.mw-cards__bar {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.mw-card rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.mw-card text {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.mw-card[data-mw-card] {
+  cursor: pointer;
+}
+.mw-card[data-mw-card]:hover rect {
+  stroke-width: 4;
+}
+.mw-card.is-sel rect {
+  fill: #dbe5fd;
+  stroke-width: 4;
+}
+/* a refused pair stays marked until his next press */
+.mw-card.is-no rect {
+  fill: #fde8ec;
+  stroke: #e0405e;
+  stroke-width: 4;
+}
+.mw-card.is-struck {
+  opacity: 0.45;
+}
+.mw-card.is-struck rect {
+  fill: #eef1f7;
+}
+.mw-card__strike {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* ── the easels and the rails ── */
+.mw-easel__legs {
+  fill: none;
+  stroke: #c7a67c;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.mw-easel__count {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.mw-easel[data-mw-piece] {
+  cursor: grab;
+}
+.mw-easel[data-mw-piece]:hover .mw-wall__frame,
+.mw-easel.is-lifted .mw-wall__frame {
+  stroke-width: 4.5;
+}
+.mw-easel.is-flash .mw-wall__frame {
+  stroke: #e0405e;
+}
+.mw-rail rect {
+  fill: rgba(59, 108, 246, 0.05);
+  stroke: #9fb5ef;
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+.mw-rail text {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #2f4a9c;
+}
+
+/* ── the lists of place 2 ── */
+.mw-list rect:first-child {
+  fill: rgba(255, 255, 255, 0.75);
+  stroke: #c9d6f5;
+  stroke-width: 2;
+}
+.mw-list__name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #1f2a52;
+}
+.mw-list__none {
+  font-size: 14px;
+  fill: #7d8bb0;
+}
+
+/* ── Euclid's sheet ── */
+.mw-sheet rect {
+  fill: #fffdf6;
+  stroke: #d9c99b;
+  stroke-width: 2;
+}
+.mw-sheet path {
+  stroke: #d9c99b;
+  stroke-width: 2;
+  fill: none;
+}
+
+/* ── Tim's marker ── */
+.mw-marker path {
+  stroke: #e0405e;
+  stroke-width: 4;
+  fill: none;
+}
+.mw-marker .mw-marker__head {
+  fill: #e0405e;
+}
+.mw-marker[data-mw-piece] {
+  cursor: ew-resize;
+}
+.mw-was {
+  fill: none;
+  stroke: #e0572f;
+  stroke-width: 4;
+  stroke-dasharray: 9 7;
+  stroke-linecap: round;
+}
+.mw-end {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+
+/* ── the teams' place: the prepared rows, the rain, the gutter ── */
+.mw-bracket path {
+  fill: none;
+  stroke: #4a5578;
+  stroke-width: 2.5;
+}
+.mw-bracket text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.mw-cloud path {
+  fill: #eef2fb;
+  stroke: #8d9bc0;
+  stroke-width: 3;
+}
+.mw-cloud[data-mw-piece] {
+  cursor: pointer;
+}
+@keyframes mw-fall {
+  from {
+    transform: translateY(-40px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(260px);
+    opacity: 0.2;
+  }
+}
+.mw-drop {
+  stroke: #5b9ae6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+  animation: mw-fall 0.7s linear infinite;
+}
+.mw-washed {
+  stroke: #5b7fe0;
+  stroke-width: 1.8;
+}
+.mw-gutter .mw-gutter__box {
+  fill: #cfe1fb;
+  stroke: #5b9ae6;
+  stroke-width: 2.5;
+}
+.mw-gutter text {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mw-drop,
+  .mw-left {
+    animation: none;
+  }
+}
+
+/* ── the plates over the scene: the formula line, the rack's name, the word, the sheet's lines ── */
+.k2-root[data-world='mural-wall'] .mw-formula {
+  font-size: 19px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 5px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='mural-wall'] .mw-rule {
+  font-size: 14px;
+  font-weight: 800;
+  color: #16203d;
+}
+.k2-root[data-world='mural-wall'] .mw-word {
+  font-size: 34px;
+  font-weight: 900;
+  color: #2f4a9c;
+  background: #fff;
+  border: 3px solid #3b6cf6;
+  border-radius: 14px;
+  padding: 10px 28px;
+}
+.k2-root[data-world='mural-wall'] .mw-sheetline {
+  font-size: 18px;
+  color: #16203d;
+  white-space: nowrap;
+}
+
+/* ── the console: a fraction in two boxes, a verdict between two buttons ── */
+.mw-frac {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 140px;
+  margin: 0 auto;
+}
+.mw-frac input {
+  text-align: center;
+}
+.mw-frac .k2-field__hint {
+  white-space: nowrap;
+}
+/* a fraction inside a sentence: the lines make room for it */
+.k2-root[data-world='mural-wall'] .k2-dock p:has(.mfrac),
+.k2-root[data-world='mural-wall'] .k2-card p:has(.mfrac) {
+  line-height: 2;
+}
+.k2-root[data-world='mural-wall'] [data-k2-card='rush-sort'] p:has(.mfrac) {
+  margin: 10px 0;
+}
+.mw-frac .k2-field__label,
+.mw-frac .k2-field__unit {
+  display: none;
+}
+.mw-frac .k2-field:first-child .k2-field__hint {
+  display: none;
+}
+.mw-frac__bar {
+  height: 3px;
+  background: #16203d;
+  border-radius: 2px;
+}
+.mw-frac.is-no input {
+  border-color: #e0405e;
+}
+.mw-frac.is-ok input {
+  border-color: #2e9d5b;
+}
+.mw-two {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* what he announced stays marked while the stencils play */
+.k2-root[data-world='mural-wall'] .mw-two button.is-wrong {
+  color: #b3213f;
+  background: #fde8ec;
+  border-color: #e0405e;
+  opacity: 1;
+}
+.k2-root[data-world='mural-wall'] .mw-two button.is-right {
+  color: #14532d;
+  background: #dcf5e6;
+  border-color: #2e9d5b;
+  opacity: 1;
+}
+
+/* the copy's holes hold a prime factor (three digits at most): narrower than the kit's, so « 16 = 2 × 2 × 2 × 2 et
+   45 = 3 × 3 × 5 » stays on one line and the page keeps clear of Zéro's card */
+.k2-root[data-world='mural-wall'] .k2-copy .k2-hole {
+  width: 64px;
+}

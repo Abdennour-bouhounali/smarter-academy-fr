@@ -1,42 +1,19 @@
 /**
- * The arithmetic of lesson `fraction-irreductible` — PURE. The PGCD, the divisors, Euclid's divisions, the French
- * agreement of a counted noun, the world's noun tables and French typography (`fr`, `frAll`) are the authoring kit's
- * (`kit/authoring/numbers.js`), RE-EXPORTED here, never copied (only those an app file imports: D52); what a MARKED
- * STRETCH does (a plank holds when it fills the gap AND puts a joint on the post) is the world's
- * (`divisorIsles/mark.js`); the prime factors of n are the world's (`divisorIsles/factorLadder.js`); the French
- * writing of a whole number is the core's (`formatFr` « 1 786 », `texFr` « 1\,786 »).
+ * The arithmetic of lesson `fraction-irreductible` — PURE. The PGCD, the divisors and French typography (`fr`, `frAll`)
+ * are the authoring kit's (`kit/authoring/numbers.js`), RE-EXPORTED here, never copied (only those an app file imports:
+ * D52); the prime factors of n are `divisorIsles/factorLadder.js`'s; the French writing of a whole number is the core's
+ * (`formatFr` « 1 786 », `texFr` « 1\,786 »).
  *
- * What is this lesson's own: its NUMBERS (ONE place — the story, the tablets, the knowledge page, the trainer, the
- * forges and the tests read them), the writing of a fraction and of a decomposition as LaTeX (`fracTex`, `powTex` —
- * `powersOf` / `powTex` are lesson 1's and lesson 2's, a candidate for the kit, reported not moved) and the sign of a
- * marked bridge with French thousands (`signOf`: the world's `signTex` writes « 1786 » plain).
- *
- * The numbers are the design's (`docs/reports/UNIT_3E_MULTIPLES_ET_DIVISEURS_DESIGN.md`, lesson 3, « Numbers »), each
- * proved by `fraction-irreductible-proof.mjs` and checked CLEAR against the five 3e banks and every French story.
+ * What is this lesson's own: the NUMBERS its knowledge sheets and its trainer read (ONE place), the writing of a fraction
+ * and of a decomposition as LaTeX (`fracTex`, `powTex`). The numbers are those of the 3D road this lesson left on
+ * 2026-12-11 (bridges of « L'archipel des diviseurs », the words of the comments below): the sheets, the trainer's
+ * reserved numbers and the quizzes keep them. The flat world's own numbers are in `story.js`, the two never mixed.
  */
 import { formatFr, texFr } from '@smarter-academy/core';
 import { primeFactors } from '../../../../../../common/gameworld/divisorIsles/factorLadder';
-import { markVerdict, signChain } from '../../../../../../common/gameworld/divisorIsles/mark';
 
-// only what an app file of the lesson imports (defects.md D52): the forges agent adds what its forges need
-export {
-  CELLS,
-  COINS,
-  ROWS,
-  coinsLeft,
-  commonDivisors,
-  counted,
-  divisorsOf,
-  euclid,
-  fr,
-  frAll,
-  gcd,
-  listFr,
-  pgcdTex,
-  planksOf,
-  range,
-} from '../../../../../../common/gameworld/kit/authoring/numbers';
-export { markVerdict, signChain };
+// only what an app file of the lesson imports (defects.md D52)
+export { divisorsOf, fr, frAll, gcd, pgcdTex } from '../../../../../../common/gameworld/kit/authoring/numbers';
 
 export const NUMBERS = {
   /**
@@ -160,13 +137,6 @@ export const nb = (n) => formatFr(n);
 export const tx = (n) => (typeof n === 'number' ? texFr(n) : n);
 /** A fraction as LaTeX (inside `$…$`): `\dfrac{722}{1\,786}`. */
 export const fracTex = (n, d) => `\\dfrac{${tx(n)}}{${tx(d)}}`;
-/** The irreducible form of n/d: [p, q]. */
-export const reduce = (n, d, g = gcd(n, d)) => [n / g, d / g];
-
-function gcd(a, b) {
-  return b ? gcd(b, a % b) : a;
-}
-
 /** The decomposition of n with its powers: [{ p, e }], primes increasing — 588 → [{ p: 2, e: 2 }, { p: 3, e: 1 }, { p: 7, e: 2 }]. */
 export function powersOf(n) {
   const out = [];
@@ -179,13 +149,3 @@ export function powersOf(n) {
 }
 /** [{ p, e }] as LaTeX: « 2^{2} \times 3 \times 7^{2} » (an exponent 1 is not written). */
 export const powTex = (fs) => fs.map(({ p, e }) => (e === 1 ? tx(p) : `${tx(p)}^{${e}}`)).join(' \\times ');
-
-/**
- * The sign of a marked bridge, with French thousands: `\dfrac{138}{246} = \dfrac{69}{123}` — from the planks that held, in
- * his order; a stretch lit in two strokes opens on its sum, `\dfrac{65}{78} + \dfrac{4}{78} = \dfrac{69}{78} = …`.
- */
-export function signOf(seg, held = []) {
-  const chain = signChain(seg.a, seg.mark, held);
-  const head = seg.strokes?.length > 1 ? [seg.strokes.map((s) => fracTex(s, seg.a)).join(' + ')] : [];
-  return [...head, ...chain.map(([n, d]) => fracTex(n, d))].join(' = ');
-}

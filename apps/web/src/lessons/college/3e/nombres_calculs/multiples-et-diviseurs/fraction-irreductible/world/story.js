@@ -1,573 +1,773 @@
 /**
- * THE STORY of lesson « Rendre une fraction irréductible » in the world « L’archipel des diviseurs » — what the world's
- * mechanic plays (`divisorIsles/Game.js`): its islands and bridges, the waves of its gate dash, its words, and what
- * happens on the way. The design is `docs/reports/UNIT_3E_MULTIPLES_ET_DIVISEURS_DESIGN.md`, lesson 3 (version 2).
- * Every bridge of the road is a BRIDGE WITH A MARKED STRETCH (`divisorIsles/mark.js`): its first cells are lit and a
- * lantern post stands where they end; the bridge IS the fraction « the lit stretch over the whole bridge », and its
- * sign writes it. A plank holds only when it fills the gap AND a joint falls on the post; the sign is then rewritten in
- * planks — the same stretch, another writing.
- *
- *   A → B   246 cases, 138 lit, planks 2, 3, 5, 7 on A. 2 holds (69/123) and 3 holds (46/82); 5 and 7 do not fill 246.
- *           THE MIRROR OF B (K1) OPENS ONLY WHEN THE SIGN HOLDS BOTH WRITINGS (`writings`): arriving without them, the
- *           instruction sends him back to A; rebuilding there opens the mirror as soon as the second plank holds.
- *   B → C   96 cases, 65 lit, planks 2, 3, 5, 13, 1 on B: only 1 holds, the sign stays 65/96. THE MIRROR OF C (K2) OPENS
- *           ONLY ONCE 2, 3, 5 AND 13 HAVE EACH BEEN FIRED (`fired`, read in the world's log).
- *   C → D   a marked CONVOY OF ONE: 1 786 cases, 722 lit, a purse of 93, C's workshop (1 … 1 786, typed) whose bench is
- *           lesson 2's notebook: only 38 is paid. D: the mirror of K3.
- *   D → E   78 cases lit in TWO strokes, 65 then 4 (5/6 + 2/39), planks 2, 3, 6, 13 on D: only 3 holds, 69/78 = 23/26.
- *           THE MIRROR OF E (K4) OPENS ONLY ONCE 13 AND 3 HAVE BOTH BEEN FIRED.
- *   E → F   the gate dash (its waves use the four keys).
- *   F → G   THE FINAL MISSION, the keeper's PLAQUE (`story.mission`, GAME_WORLD.md « The plaque »): the product
- *           3/34 × 85/87 to engrave in irreducible form, two blank plaques per run, then a walk back to the quay of E;
- *           the standing road `jetee` stays shut until the right plaque. G is the finale.
- * The keys are forged in order: no later mirror opens before the one before (`forgeAt`). The hooks receive the game and
- * use its commands; they hold no mechanic. The convoy's bench is the forges agent's spec (`inquiries.js › NOTEBOOK_BENCH`).
+ * « La fresque du préau » — the STORY of `fraction-irreductible` in its flat world `mural-wall` (kit2d): everything the
+ * engine plays, nothing it draws. Design: docs/reports/DESIGN_2D_FRACTION_IRREDUCTIBLE.md. The collège paints a mural on
+ * the long wall of its covered playground, a frieze of equal tiles (« carreaux »); some are painted. The share painted is
+ * « painted tiles over the wall's tiles ». A STENCIL (« pochoir ») of p tiles regroups them p by p: the wall is redrawn
+ * with bigger tiles, the paint does not move, the two numbers get smaller. Zéro walks along the wall through four places,
+ * always forward (one per key, `keys.js › K`):
+ *   1 « Le pochoir »       (P2, K.strike) a stencil carried onto the wall; prime cards struck in pairs, top and bottom;
+ *   2 « Le mur qui tient » (P1, K.stays)  every stencil tried, small walls sorted: can it still be regrouped, and why;
+ *   3 « Le grand pochoir » (P4, K.pgcd)   the size of the ONE stencil that finishes in one go; Euclid's sheet;
+ *   4 « Les deux équipes » (P3, K.result) two teams' fractions of a wall whose size he chooses; a rain; a product.
+ * The opening question — 132 painted of 198 or 154 of 231, the bigger share? — is proved at the end as a brevet copy
+ * (both are 2/3). Every number is computed again by `story.test.js` with its own oracle. Rules: a wrong answer is told by
+ * HIS value, never followed by the right one; no clock; choices dealt anew. « Simplifier » is used from place 1 (a 4e
+ * word); « irréductible » is born at the end of place 2, stated by its window. French typography is set by `deep()` below.
  */
-import { NOTEBOOK_BENCH } from './inquiries';
-import {
-  CELLS,
-  COINS,
-  NUMBERS,
-  coinsLeft,
-  counted,
-  fr,
-  frAll,
-  fracTex as F,
-  gcd,
-  markVerdict,
-  nb,
-  planksOf,
-  signOf,
-  tx,
-} from './math';
+import { K } from './keys';
+import { voiceOf } from './voice';
 
-const { strike: ST, stays: SY, pgcd: PG, result: RS, mission: MI } = NUMBERS;
-const sum = (xs) => xs.reduce((n, x) => n + x, 0);
-const RS_MARK = sum(RS.strokes);
-const P = (a, b) => `\\mathrm{PGCD}(${a} ; ${b})`;
+/** French punctuation outside the formulas (narrow no-break space before ? ! ;, no-break space in « », before :). PURE. */
+const frPunct = (s) =>
+  s
+    .split(/(\$[^$]*\$)/)
+    .map((part, i) =>
+      i % 2
+        ? part
+        : part
+            .replace(/ ([?!;])/g, ' $1')
+            .replace(/ :/g, ' :')
+            .replace(/« /g, '« ')
+            .replace(/ »/g, ' »'),
+    )
+    .join('');
+const deep = (v) =>
+  typeof v === 'string'
+    ? frPunct(v)
+    : typeof v === 'function'
+      ? (...a) => deep(v(...a))
+      : Array.isArray(v)
+        ? v.map(deep)
+        : v && typeof v === 'object'
+          ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)]))
+          : v;
 
-/** The four keys, in the order of the road. */
-export const K = {
-  strike: 'simplifier-facteurs',
-  stays: 'irreductible',
-  pgcd: 'diviser-par-le-pgcd',
-  result: 'resultat-irreductible',
-};
-const KEY_ORDER = [K.strike, K.stays, K.pgcd, K.result];
+const r = (text) => ({ text, right: true });
+const w = (text, why, family) => ({ text, why, ...(family ? { family } : {}) });
+const s = (k) => (k > 1 ? 's' : '');
+const F = (a, b) => `\\dfrac{${a}}{${b}}`;
 
-/**
- * The lesson's modules (its config keeps them as DATA: progress, the reports and the compass read their numbers) and
- * the keys their learning points need — P2 ← K1, P1 ← K2, P4 ← K3, P3 ← K4; module 5 is the final mission.
- * `journey.test.js` checks this table against the config. Modules 0 and 6 teach no learning point.
- */
-export const MODULE_KEYS = {
-  1: [K.strike],
-  2: [K.stays],
-  3: [K.pgcd],
-  4: [K.result],
-  5: [K.strike, K.stays, K.pgcd, K.result],
-};
-/** Module 5 is the lesson's problem: done when the right plaque is engraved. */
-const PROBLEM_MODULE = '5';
-/** The key just sealed completes the modules that teach it and need nothing he does not hold yet. */
-function completeModules(game, key) {
-  const held = [...game.state.keys, key];
-  for (const [m, keys] of Object.entries(MODULE_KEYS))
-    if (m !== PROBLEM_MODULE && keys.includes(key) && keys.every((k) => held.includes(k))) game.onModule(m);
-}
-const missing = (game, key) => !game.state.keys.includes(key);
-/** After a key: the planks of the island behind leave his hands, and the instruction says the step he is on now. */
-function roadOn(game) {
-  if (game.state.held != null) game.take(null);
-  game.refreshObjective();
-}
-
-const ISLANDS = [
-  { id: 'A', name: 'Le ponton des signaux', R: 9.5, theme: 'meadow', turn: 0 },
-  { id: 'B', name: 'L’île des hirondelles', R: 9, theme: 'meadow', turn: 0.35 },
-  { id: 'C', name: 'L’île du forgeron', R: 9.5, theme: 'crystal', turn: -0.35, feature: 'anvil' },
-  { id: 'D', name: 'L’île des roseaux', R: 9.5, theme: 'pine', turn: 0.3 },
-  { id: 'E', name: 'L’île des cormorans', R: 10, theme: 'autumn', turn: -0.3 },
-  { id: 'F', name: 'La jetée du gardien', R: 9.5, theme: 'stone', turn: 0.25 },
-  { id: 'G', name: 'Le phare des brumes', R: 12, theme: 'snow', turn: 0 },
+/** The numbers of the story, re-computed by `story.test.js`. */
+// the opening question: the two classes' walls [painted, tiles]
+export const CLASS_A = [132, 198];
+export const CLASS_B = [154, 231];
+// place 1: the wall regrouped by hand, the wall whose prime cards are struck, the predictions, the cards alone, Tim's walls
+export const FREE_WALL = [24, 42];
+export const CARDS_WALL = [72, 120];
+export const STRIKE_PREDICT = [
+  [40, 56],
+  [27, 63],
+  [50, 75],
+  [36, 90],
 ];
-/** The island whose mirror forges each key (its index in ISLANDS). */
-const ISLAND_OF = { [K.strike]: 1, [K.stays]: 2, [K.pgcd]: 3, [K.result]: 4 };
-
-/** The workshop of C: he TYPES the plank's length (1 … the whole gap), open from the start; `bench` — the notebook. */
-const workshop = (max, bench) => ({ min: 1, max, open: true, typed: true, ...(bench ? { bench } : {}) });
-
-const SEGMENTS = [
-  {
-    id: `m${ST.gap}`,
-    kind: 'bridge',
-    a: ST.gap,
-    mark: ST.mark,
-    len: 13,
-    moulds: ST.moulds,
-    predict: false,
-    holdsWith: ST.plank,
-  },
-  {
-    id: `m${SY.gap}`,
-    kind: 'bridge',
-    a: SY.gap,
-    mark: SY.mark,
-    len: 12.5,
-    moulds: SY.moulds,
-    predict: false,
-    holdsWith: SY.plank,
-  },
-  {
-    id: `m${PG.gap}`,
-    kind: 'bridge',
-    a: PG.gap,
-    mark: PG.mark,
-    len: 22,
-    moulds: [],
-    predict: false,
-    holdsWith: PG.plank,
-    convoy: 'carnet',
-    workshop: workshop(PG.gap, NOTEBOOK_BENCH),
-  },
-  {
-    id: `m${RS.gap}`,
-    kind: 'bridge',
-    a: RS.gap,
-    mark: RS_MARK,
-    strokes: RS.strokes,
-    len: 12.5,
-    moulds: RS.moulds,
-    predict: false,
-    holdsWith: RS.plank,
-  },
-  { id: 'dash', kind: 'rail', len: 300 },
-  // the road out of the plaque's island (F → G): a standing bridge (a gap of 0), shut until the plaque is engraved
-  { id: 'jetee', kind: 'bridge', a: 0, len: 14, standing: true, moulds: [], predict: false, holdsWith: 1 },
+export const CARDS_ONLY = [132, 220];
+export const TIM_DIGIT = [13, 39];
+export const TIM_MINUS = { his: [20, 38], true: [24, 42] };
+// place 2: the wall that resists, the easels, the predictions, the neighbours
+export const STAYS_WALL = [9, 16];
+export const EASELS = [
+  [20, 33],
+  [28, 35],
+  [25, 36],
+  [22, 33],
+  [51, 85],
 ];
-/** The purse of the bridge that has one (a convoy of ONE bridge: how the world gives a bridge a purse). */
-const CONVOYS = { carnet: { purse: PG.purse } };
+export const STAYS_PREDICT = [
+  [33, 56],
+  [26, 91],
+  [49, 64],
+  [22, 55],
+];
+export const NEIGHBOURS = [14, 15];
+// place 3: the one stencil, Euclid's wall, the predictions, the second Euclid, the wall of PGCD 1
+export const ONE_WALL = [40, 72];
+export const EUCLID_WALL = [221, 323];
+export const ONE_PREDICT = [
+  [48, 88],
+  [45, 81],
+  [60, 96],
+  [75, 125],
+];
+export const EUCLID2 = [187, 253];
+export const PGCD1 = [64, 81];
+// place 4: the two teams' fractions, the product, the predictions, the rain, the cards' product, Tim's sum
+export const TEAMS = { a: [1, 4], b: [5, 12] };
+export const PREPARED = { of: [3, 8], wall: [2, 3], n: 24 };
+export const RESULT_PREDICT = [
+  { op: '+', x: [1, 6], y: [1, 3] },
+  { op: '+', x: [1, 12], y: [2, 3] },
+  { op: '+', x: [3, 20], y: [1, 4] },
+  { op: '×', x: [5, 14], y: [7, 10] },
+];
+export const RAIN = { painted: [5, 6], washed: [1, 2], n: 6 };
+export const CARDS_PRODUCT = { x: [9, 10], y: [5, 12] };
+export const TIM_SUM = [6, 16];
 
-const SEG = Object.fromEntries(['strike', 'stays', 'pgcd', 'result'].map((k, i) => [k, SEGMENTS[i]]));
-
-/** The planks that held a bridge (`game.markSigns`, saved with the world) — [] on a game that has none. */
-const heldOn = (game, seg) => {
-  const s = game.markSigns;
-  const list = s && typeof s === 'object' ? s[seg.id] : null;
-  return Array.isArray(list) ? list : [];
-};
-/** How many writings A's sign holds beyond its cells: both planks of A that hold (2 and 3) → 2. */
-const writings = (game) => new Set(heldOn(game, SEG.strike)).size;
-/** Has the plank p been fired on the bridge of a cells (a try of his, held or not, never the mirror's)? */
-const fired = (game, a, p) => (game.log ?? []).some((x) => x.a === a && x.b === p && !x.mirror);
-/** A key's mirror may open: K1 waits for both writings, K2 for 2, 3, 5 and 13, K4 for 13 and 3; the others for nothing. */
-const ready = (game, key) => {
-  if (key === K.strike) return writings(game) >= ST.holders.length;
-  if (key === K.stays) return SY.tried.every((p) => fired(game, SY.gap, p));
-  if (key === K.result) return RS.tried.every((p) => fired(game, RS.gap, p));
-  return true;
-};
-/** The mirror to open on island k: the FIRST key he does not hold, if its island is k or behind him and it is ready. */
-function forgeAt(game, k) {
-  const key = KEY_ORDER.find((x) => missing(game, x));
-  if (!key || ISLAND_OF[key] > k || !ready(game, key)) return null;
-  return key;
-}
-
-/** « 246 cases, les 138 premières éclairées » — or, lit in two strokes, « 78 cases, éclairées en deux fois : 65 puis 4 ». */
-const bridgeWords = (seg) =>
-  seg.strokes
-    ? `${counted(seg.a, CELLS)}, éclairées en deux fois : ${nb(seg.strokes[0])} puis ${nb(seg.strokes[1])}`
-    : `${counted(seg.a, CELLS)}, les ${nb(seg.mark)} premières éclairées`;
-/** The rule of a marked bridge, said as what the world does (never as a rule of fractions). */
-const HOLDS = 'Il tient s’il est rempli et si le poteau tombe sur un joint.';
-/** « Une pièce par planche : 93 pièces. » */
-const purseWords = (n) => `Une pièce par planche : ${counted(n, COINS)}.`;
-
-/** The story's own words, laid over the world's (`divisorIsles/strings.js`); every sentence takes French typography. */
-const TEXT = frAll({
-  title: 'L’archipel des diviseurs : la jetée du gardien',
-  subtitle:
-    'Chaque pont a des cases éclairées, un poteau de lanterne et une pancarte qui écrit la part éclairée. Avec le robot Zéro, construis les ponts du gardien et lis leurs pancartes.',
-  objective: {
-    // island A: nothing in hand; planks in hand; the bridge standing with ONE writing; with both
-    pickA: `Prends des planches ici pour le pont : ${bridgeWords(SEG.strike)}. ${HOLDS} Longueurs : ${ST.moulds.join(', ')}.`,
-    pickB: `Prends des planches pour le pont : ${bridgeWords(SEG.stays)}. ${HOLDS} Longueurs : ${SY.moulds.join(', ')}.`,
-    pickD: `Prends des planches pour le pont : ${bridgeWords(SEG.result)}. ${HOLDS} Longueurs : ${RS.moulds.join(', ')}.`,
-    carry: (seg, b, left) =>
-      `Planches de ${nb(b)} en main : construis le pont (${bridgeWords(seg)}) à la plateforme de lumière. ${HOLDS}${left == null ? '' : ` ${purseWords(left)}`}`,
-    // after the first hold on A: the writing again with the other plank that holds
-    other: (tex) =>
-      `La pancarte écrit $${tex}$. Une autre planche de cette île tient aussi : prends-la, reconstruis le pont, puis compare.`,
-    crossA: (tex) =>
-      `La pancarte écrit $${tex}$ : la même part éclairée, de trois façons. Traverse vers « ${ISLANDS[1].name} ».`,
-    backA: `Retourne à la plateforme de « ${ISLANDS[0].name} » : reconstruis son pont avec une autre planche qui tient aussi.`,
-    backB: `Retourne à la plateforme de « ${ISLANDS[1].name} » : essaie aussi les planches que tu n’as pas posées.`,
-    backD: `Retourne à la plateforme de « ${ISLANDS[3].name} » : essaie aussi les planches que tu n’as pas posées.`,
-    // C's workshop, nothing in hand
-    make: (seg, left) =>
-      `Fabrique à l’atelier une planche pour le pont : ${bridgeWords(seg)}. ${HOLDS} ${purseWords(left)} Un carnet t’y aide.`,
-    board: `Monte sur le glisseur de lumière jusqu’à « ${ISLANDS[5].name} »`,
-    // the plaque: the WHOLE instruction (it stays on screen)
-    plaque: `Grave sur la plaque du gardien la part des lanternes rouges, $${F(MI.calc.x, MI.calc.y)} \\times ${F(MI.calc.z, MI.calc.w)}$, sous forme irréductible. Deux plaques vierges.`,
-    plaqueBack: `Plus de plaque vierge. Retourne au quai de « ${ISLANDS[4].name} » : le gardien t’en donne deux nouvelles.`,
-    plaqueCross: `La plaque est gravée, la jetée s’allume. Traverse vers « ${ISLANDS[6].name} ».`,
-    end: 'Rallume le phare des brumes',
+const STORY0 = {
+  title: 'La fresque du préau',
+  // a typed number that counts no tiles (an empty box has the kit's own sentence): said, no try counted
+  whole: {
+    comma: 'Tape un nombre entier : la virgule ne sert pas ici.',
+    zero: 'Tape un nombre entier plus grand que 0.',
   },
-  say: {
-    hello: `Je suis Zéro ! Un pont de ${counted(ST.gap, CELLS)}, les ${nb(ST.mark)} premières éclairées, un poteau de lanterne au bout. Choisis des planches, puis lis la pancarte du pont.`,
-    // a bridge of A held: what its sign writes now
-    firstWriting: (tex) => `Le pont tient, le poteau est sur un joint ! La pancarte écrit $${tex}$.`,
-    twoWritings: (tex) =>
-      `La pancarte écrit maintenant $${tex}$ : la part éclairée n’a pas changé, seulement son écriture.`,
-    backA: `Avant le miroir : retourne à « ${ISLANDS[0].name} » et reconstruis son pont avec une autre planche qui tient aussi.`,
-    backB: `Avant le miroir : retourne à « ${ISLANDS[1].name} » et essaie aussi les planches que tu n’as pas posées.`,
-    backD: `Avant le miroir : retourne à « ${ISLANDS[3].name} » et essaie aussi les planches que tu n’as pas posées.`,
-    // what waits on the next island (said once the tablet before is closed, or on arrival)
-    stays: `Nouveau pont : ${counted(SY.gap, CELLS)}, les ${nb(SY.mark)} premières éclairées. Essaie les planches de l’île, toutes, et lis la pancarte.`,
-    holdB: (tex) => `La planche ${SY.plank} tient le pont, et la pancarte reste $${tex}$.`,
-    pgcd: `Un pont long : ${counted(PG.gap, CELLS)}, les ${nb(PG.mark)} premières éclairées, et ${counted(PG.purse, COINS)} dans la bourse. Fabrique ta planche à l’atelier de l’île.`,
-    result: `Un pont éclairé en deux fois : ${counted(RS.gap, CELLS)}, ${nb(RS.strokes[0])} d’abord, ${nb(RS.strokes[1])} ensuite. Les équipes de Léa et de Hugo ont chacune éclairé leur part.`,
-    // C's bridge held: how many planks, the coins left, the sign
-    holdShop: (a, b, left, tex) =>
-      `${planksOf(a / b, nb(b))} : ${nb(a)} cases, le poteau est sur un joint, ${coinsLeft(left)}. La pancarte : $${tex}$.`,
-    holdD: (b, tex) => `La planche ${b} tient le pont : la pancarte écrit $${tex}$.`,
-    f: 'Le glisseur de lumière est prêt. Lis la phrase, et passe par la porte qui la vérifie.',
-    plaque: `Le gardien du phare te tend deux plaques vierges. Grave sur l’une la part des lanternes rouges, sous forme irréductible.`,
-    plaqueOk: `La plaque est gravée : la jetée s’allume. Le phare des brumes t’attend.`,
-    end: 'Le phare des brumes brille de nouveau. Merci !',
+  subtitle: 'Un mur de carreaux peint par le collège',
+  lead: '🎨 La fresque du préau',
+  hello:
+    'Aujourd’hui, le collège peint une fresque sur le grand mur du préau : un mur de carreaux, dont certains sont peints.',
+  // ── l’accroche: ONE real problem, answered by instinct, proved at the end ──
+  hook: {
+    ask: `La 3eA a peint ${CLASS_A[0]} carreaux sur ${CLASS_A[1]}, la 3eB ${CLASS_B[0]} sur ${CLASS_B[1]}. Quelle classe a peint la plus grande part de son mur ?`,
+    answers: [
+      ['a', 'La 3eA'],
+      ['b', 'La 3eB'],
+      ['meme', 'La même part'],
+    ],
+    after: 'Réponse notée. La preuve viendra à la fin, devant les deux murs. En route pour le préau !',
+    right: 'meme',
+    key: K.pgcd,
+    // the end card: what he proved, beside his first answer (kit2d/world2d.js › hookPair, `hook.proved`)
+    proved: 'La même part : 2 sur 3',
+    // what the question's picture draws (the world's `art.hook`): the two walls' numbers, nothing of the answer
+    walls: [
+      { name: 'La 3eA', painted: CLASS_A[0], tiles: CLASS_A[1] },
+      { name: 'La 3eB', painted: CLASS_B[0], tiles: CLASS_B[1] },
+    ],
+    closeSay: 'Dernière étape : les murs de la 3eA et de la 3eB, comme au brevet. Tu as tout pour conclure.',
+    problem: {
+      ask: `La 3eA a peint ${CLASS_A[0]} carreaux sur ${CLASS_A[1]}, la 3eB ${CLASS_B[0]} sur ${CLASS_B[1]}. 1) Rends chaque fraction irréductible. 2) Quelle classe a peint la plus grande part de son mur ? Justifie.`,
+      lines: [
+        `$\\text{PGCD}(${CLASS_A[1]} ; ${CLASS_A[0]}) =$ [[66]] : $${F(...CLASS_A)}$, c’est [[2]] sur [[3]].`,
+        `$\\text{PGCD}(${CLASS_B[1]} ; ${CLASS_B[0]}) =$ [[77]] : $${F(...CLASS_B)}$, c’est [[2]] sur [[3]].`,
+        'Les deux classes ont peint [[la même part|des parts différentes]] de leur mur.',
+      ],
+    },
   },
-  /** The workshop's bench: the notebook of C. */
-  workshop: {
-    bench: 'Le carnet de l’atelier',
-    benchSub: 'Il calcule pour toi ; la longueur de la planche, c’est toi qui la choisis',
-  },
-  /** The card on the right (kit/Instruction.jsx › Recall): what matters from the island before. */
-  recall: {
-    sign: (tex) => `Pancarte du pont : $${tex}$`,
-    // what a plank did on a marked bridge (`didOf`)
-    plank: (b, did) =>
-      did === 'holds'
-        ? `Planche ${nb(b)} : le pont tient`
-        : did === 'post'
-          ? `Planche ${nb(b)} : le pont est rempli, le poteau est au milieu d’une planche`
-          : did === 'coins'
-            ? `Planche ${nb(b)} : pas assez de pièces`
-            : `Planche ${nb(b)} : le pont n’est pas rempli`,
-  },
-  end: { text: 'Tu as rallumé le phare des brumes, et forgé toi-même les quatre clés de la leçon.' },
-});
-
-/** What a plank b did on a marked bridge (with its purse): it held, it missed the post, the coins, or it did not fill. */
-export function didOf(seg, b, purse = Infinity) {
-  const v = markVerdict(seg.a, seg.mark, b);
-  if (v.q > purse) return 'coins';
-  if (!v.fills) return 'open';
-  return v.joint ? 'holds' : 'post';
-}
-/** The planks he fired on a bridge, in the order he first tried them (the last two): never the mirror's. */
-function triedOn(game, a) {
-  const order = [];
-  for (const x of game.log ?? []) if (x.a === a && !x.mirror && !order.includes(x.b)) order.push(x.b);
-  return order.slice(-2);
-}
-
-/**
- * The gate dash (after island E: the four keys are forged): one sentence, three gates, exactly one right, each with its
- * guidance (`why`). Each gate is a NUMBER (the missing term of a fraction), and every wrong one a belief a student
- * holds: a factor struck once, a term not divided, a result simplified once, a fraction judged by 2, 3 and 5.
- */
-const wave = (say, gates, test, why) => ({ say: fr(say), gates, test, why: frAll(why) });
-const DASH_WAVES = [
-  wave(
-    `$\\dfrac{2 \\times 41 \\times 3}{2^{2} \\times 3 \\times 23} = \\dfrac{41}{\\square}$`,
-    [46, 92, 23],
-    (n) => n === 46,
-    {
-      right: '2 et 3 sont dans les deux termes : $2^{2} \\times 3 \\times 23 \\div (2 \\times 3) = 2 \\times 23 = 46$.',
-      wrong: {
-        92: 'Le dénominateur $2^{2} \\times 3 \\times 23 = 276$ perd 2 et 3 : $276 \\div 6 = 46$, et non 92.',
-        23: 'Le 2 n’est qu’une fois dans le numérateur : on ne barre pas $2^{2}$, mais un seul 2.',
+  // ── the check-up: what the lesson stands on, the easy questions first; never evidence ──
+  check: {
+    title: 'Le check-up',
+    intro: 'Avant de peindre, on vérifie ce que tu sais déjà : fractions égales, décomposition, PGCD.',
+    topics: {
+      egales: { name: 'Fractions égales' },
+      premiers: {
+        name: 'Décomposer en facteurs premiers',
+        path: '/courses/college/3e/nombres_calculs/decomposer-en-facteurs-premiers',
       },
+      pgcd: { name: 'Trouver le PGCD', path: '/courses/college/3e/nombres_calculs/trouver-le-pgcd' },
     },
-  ),
-  wave(`$\\dfrac{39}{\\square}$ est irréductible`, [50, 52, 65], (n) => gcd(39, n) === 1, {
-    right: '$39 = 3 \\times 13$ et $50 = 2 \\times 5^{2}$ : aucun facteur premier commun.',
-    wrong: {
-      52: '$39 = 13 \\times 3$ et $52 = 13 \\times 4$ : 13 est commun.',
-      65: '$39 = 13 \\times 3$ et $65 = 13 \\times 5$ : 13 est commun.',
-    },
-  }),
-  wave(`Le numérateur de $\\dfrac{289}{663}$ rendu irréductible`, [17, 289, 39], (n) => n === 17, {
-    right: '$289 \\div 17 = 17$ et $663 \\div 17 = 39$ : $\\dfrac{289}{663} = \\dfrac{17}{39}$.',
-    wrong: {
-      289: 'On divise aussi le numérateur : $289 \\div 17 = 17$.',
-      39: '39 est le nouveau dénominateur : $663 \\div 17 = 39$.',
-    },
-  }),
-  wave(
-    `$\\dfrac{2^{2} \\times 13 \\times 19}{2^{3} \\times 13^{2}} = \\dfrac{19}{\\square}$`,
-    [26, 52, 104],
-    (n) => n === 26,
-    {
-      right:
-        '2 deux fois et 13 une fois sont communs : $2^{3} \\times 13^{2} \\div (2^{2} \\times 13) = 2 \\times 13 = 26$.',
-      wrong: {
-        52: 'Avec 52, on n’a barré que $2 \\times 13$ : il reste un 2 commun, $\\dfrac{38}{52}$ se simplifie encore.',
-        104: 'Avec 104, on n’a barré que 13 : $\\dfrac{76}{104}$ se simplifie encore par 4.',
+    questions: [
+      {
+        topic: 'egales',
+        q: '$\\dfrac{3}{4}$ et $\\dfrac{6}{8}$ sont-elles égales ?',
+        right: 'Oui',
+        wrong: [
+          ['Non : 6 et 8 sont plus grands', 'De plus grands nombres ne disent pas toujours une plus grande part.'],
+          ['On ne peut pas savoir', 'On peut : coupe chaque quart en deux, puis compte les parts.'],
+        ],
       },
-    },
-  ),
-  wave(`$\\dfrac{10}{23} \\times \\dfrac{17}{20} = \\dfrac{17}{\\square}$`, [46, 230, 92], (n) => n === 46, {
-    right: '$\\dfrac{10 \\times 17}{23 \\times 20} = \\dfrac{170}{460}$, et 10 est commun : $\\dfrac{17}{46}$.',
-    wrong: {
-      230: '230 est le dénominateur de $\\dfrac{85}{230}$ : une seule simplification, par 2, et 5 reste commun.',
-      92: '92 est le dénominateur de $\\dfrac{34}{92}$ : une seule simplification, par 5, et 2 reste commun.',
-    },
-  }),
-  wave(`Le numérateur de $\\dfrac{319}{551}$ rendu irréductible`, [11, 319, 29], (n) => n === 11, {
-    right: '$319 = 11 \\times 29$ et $551 = 19 \\times 29$ : on barre 29, il reste $\\dfrac{11}{19}$.',
-    wrong: {
-      319: 'Aucune règle de 2, 3 ou 5 ne s’applique, mais 29 divise 319 et 551.',
-      29: '29 est le facteur barré : il reste 11 au numérateur.',
-    },
-  }),
-];
-
-/** The tablet of each rule: its name comes AFTER the student forged it. `notes` are plain text (no formula). */
-const tablet = (t) => ({ ...t, title: fr(t.title), lines: t.lines.map(fr), notes: (t.notes ?? []).map(fr) });
-const dec = (n, d) => `\\dfrac{${n}}{${d}}`;
-export const TABLETS = {
-  [K.strike]: tablet({
-    icon: '🪜',
-    title: 'Simplifier avec les facteurs premiers',
-    lines: [
-      'On décompose le numérateur et le dénominateur en facteurs premiers, puis on barre chaque facteur premier commun, autant de fois qu’il est dans les deux.',
-      'Ce qui reste écrit la même fraction avec des nombres plus petits.',
+      {
+        topic: 'egales',
+        q: 'Par quel nombre a-t-on divisé pour passer de $\\dfrac{20}{35}$ à $\\dfrac{4}{7}$ ?',
+        right: '5',
+        wrong: [
+          ['2', '20 divisé par 2 donne 10, pas 4.'],
+          ['3', '20 ne se divise pas par 3.'],
+        ],
+      },
+      {
+        topic: 'egales',
+        q: '$\\dfrac{2}{7} + \\dfrac{3}{7}$ vaut…',
+        right: '$\\dfrac{5}{7}$',
+        wrong: [
+          [
+            '$\\dfrac{5}{14}$',
+            'Les septièmes restent des septièmes : on n’ajoute pas les dénominateurs.',
+            'haut-plus-bas',
+          ],
+          ['$\\dfrac{6}{7}$', '2 et 3 ne font pas 6.'],
+        ],
+      },
+      {
+        topic: 'premiers',
+        q: 'La décomposition de 60 en facteurs premiers est…',
+        right: '$2^2 \\times 3 \\times 5$',
+        wrong: [
+          ['$6 \\times 10$', '6 et 10 ne sont pas premiers.'],
+          ['$2 \\times 3 \\times 5$', 'Ce produit donne 30.'],
+        ],
+      },
+      {
+        topic: 'pgcd',
+        q: '$\\text{PGCD}(8 ; 12)$ vaut…',
+        right: '4',
+        wrong: [
+          ['2', '2 divise 8 et 12, mais un diviseur commun plus grand existe.'],
+          ['24', '24 est un multiple de 8 et 12, pas un diviseur.'],
+        ],
+      },
     ],
-    math: [
-      `${F(ST.mark, ST.gap)} = ${dec('2 \\times 3 \\times 23', '2 \\times 3 \\times 41')}`,
-      `${dec('2 \\times 3 \\times 23', '2 \\times 3 \\times 41')} = ${F(23, 41)}`,
-    ],
-    notes: ['Deux 2 dans 52 et deux 2 dans 76 : on barre 2 deux fois, et il reste 13 sur 19'],
-  }),
-  [K.stays]: tablet({
-    icon: '🔒',
-    title: 'La fraction irréductible',
-    lines: [
-      'Une fraction est irréductible quand son numérateur et son dénominateur n’ont aucun facteur premier commun, c’est-à-dire quand leur PGCD est 1.',
-      `Sur le pont, seule la planche de 1 tenait : $${P(SY.mark, SY.gap)} = 1$.`,
-    ],
-    math: [`${SY.mark} = 5 \\times 13`, `${SY.gap} = 2^{5} \\times 3`],
-    notes: ['Ni 2, ni 3, ni 5 ne divisent 238 et 287, et pourtant 7 les divise tous les deux'],
-  }),
-  [K.pgcd]: tablet({
-    icon: '🎯',
-    title: 'Diviser par le PGCD',
-    lines: [
-      'On divise le numérateur et le dénominateur par leur PGCD : on obtient tout de suite la fraction irréductible.',
-      `$${P(tx(PG.mark), tx(PG.gap))} = ${PG.plank}$, donc $${F(PG.mark, PG.gap)} = ${dec(`${tx(PG.mark)} \\div ${PG.plank}`, `${tx(PG.gap)} \\div ${PG.plank}`)} = ${F(PG.mark / PG.plank, PG.gap / PG.plank)}$.`,
-    ],
-    math: [
-      `${PG.mark} = ${PG.plank} \\times ${PG.mark / PG.plank}`,
-      `${tx(PG.gap)} = ${PG.plank} \\times ${PG.gap / PG.plank}`,
-    ],
-    notes: ['Diviser par 2 ou par 19 ne suffit pas : il reste un facteur commun, une seule étape ne finit pas'],
-  }),
-  [K.result]: tablet({
-    icon: '🧾',
-    title: 'Le résultat d’un calcul',
-    lines: [
-      'Même avec des fractions irréductibles, le résultat peut ne pas l’être : on cherche un facteur premier commun à ses deux termes et on simplifie.',
-      'Dans un produit, on peut barrer avant de multiplier.',
-    ],
-    math: [
-      `${F(...RS.crews[0])} + ${F(...RS.crews[1])} = ${F(RS_MARK, RS.gap)} = ${F(RS_MARK / RS.plank, RS.gap / RS.plank)}`,
-      `${dec('3 \\times 3', 23)} \\times ${dec('2 \\times 23', '3 \\times 3 \\times 7')} = ${F(2, 7)}`,
-    ],
-    notes: ['Les deux fractions de départ sont irréductibles, mais leur somme se simplifie par 3'],
-  }),
-};
-
-export const STORY = {
-  islands: ISLANDS,
-  segments: SEGMENTS,
-  dashWaves: DASH_WAVES,
-  text: TEXT,
-  /** The purse of the convoy of one bridge: a coin per plank, whatever its length. */
-  convoys: CONVOYS,
-
-  /**
-   * The WHOLE instruction of the moment (it stays on screen): the bridge — its cells, its lit stretch, when it holds —
-   * the planks of the island or the workshop, the purse; on A, after a hold, what the sign wrote and what to do next; on
-   * B, C, E and the rail, the way back while a mirror's planks were not all fired. null: the world's own.
-   */
-  objective(game, seg) {
-    const o = game.T.objective;
-    const i = game.segs.indexOf(seg);
-    const b = game.state.held;
-    if (seg.id === 'jetee')
-      return game.flags.mission ? o.plaqueCross : game.missionWalkBack() ? o.plaqueBack : o.plaque;
-    if (seg.kind === 'rail') return missing(game, K.result) && !ready(game, K.result) ? o.backD : null;
-    if (seg.kind !== 'bridge') return null;
-    if (i === 0) {
-      if (!seg.complete) return b == null ? o.pickA : o.carry(seg, b, null);
-      const held = heldOn(game, seg);
-      const tex = signOf(seg, held);
-      if (writings(game) >= ST.holders.length) return o.crossA(tex);
-      return o.other(tex);
-    }
-    // the way back: A's sign holds one writing; B's planks were not all fired; D's likewise
-    if (i === 1 && !seg.complete && (!game.segs[0].complete || !ready(game, K.strike))) return o.backA;
-    if (i === 2 && missing(game, K.stays) && !ready(game, K.stays)) return o.backB;
-    if (seg.complete) return null;
-    if (i === 1) return b == null ? o.pickB : o.carry(seg, b, null);
-    if (i === 3) return b == null ? o.pickD : o.carry(seg, b, null);
-    const left = game.purseOf?.(seg)?.left ?? CONVOYS[seg.convoy]?.purse ?? null;
-    return b == null ? o.make(seg, left) : o.carry(seg, b, left);
   },
-  /** The card on the right: the sign of the bridge just crossed, and what his last planks did there. */
-  recall(game, k) {
-    const R = game.T.recall;
-    const before = game.segs[k - 1];
-    if (!before || before.kind !== 'bridge' || !before.mark) return null;
-    const purse = CONVOYS[before.convoy]?.purse ?? Infinity;
-    return [
-      R.sign(signOf(before, heldOn(game, before))),
-      ...triedOn(game, before.a).map((b) => R.plank(b, didOf(before, b, purse))),
-    ];
-  },
-
-  /** What the story does on arriving at island k. No rule is told: each one is forged in the mirror of an island. */
-  onArrive(game, k) {
-    const { say } = game.T;
-    const key = forgeAt(game, k);
-    if (key) {
-      game.openForge(key);
-      return;
-    }
-    // a mirror still waits for its planks: back to the bridge before
-    const first = KEY_ORDER.find((x) => missing(game, x));
-    if (first && ISLAND_OF[first] <= k) {
-      game.say(first === K.strike ? say.backA : first === K.stays ? say.backB : say.backD, 9);
-      return;
-    }
-    if (k === 5) game.say(say.plaque, 10);
-  },
-  /**
-   * What the story does once the tablet of a key is closed: the modules it completes are done, then the road goes on.
-   * A mirror opened behind him (K1, K2, K4: on the island before, by a hold or a miss) leaves him there with that
-   * island's planks in hand, his stage already the next island — so no `arrive` will drop them or say the step:
-   * `roadOn` drops them and writes the instruction again (2026-11-26: on C he still held B's 5 and read « Retourne à
-   * B »; the workshop then saw a plank in hand).
-   */
-  afterKey: {
-    [K.strike]: (game) => {
-      completeModules(game, K.strike);
-      roadOn(game);
-      game.say(game.T.say.stays, 9);
-    },
-    [K.stays]: (game) => {
-      completeModules(game, K.stays);
-      roadOn(game);
-      game.say(game.T.say.pgcd, 9);
-    },
-    [K.pgcd]: (game) => {
-      completeModules(game, K.pgcd);
-      roadOn(game);
-      game.say(game.T.say.result, 9);
-    },
-    [K.result]: (game) => {
-      game.flags.key4 = true;
-      completeModules(game, K.result);
-      roadOn(game);
-      game.say(game.T.say.f, 8);
-      game.save();
-    },
-  },
-  /** The forge the story is waiting for, when the page was closed in front of its mirror. */
-  pendingForge(game) {
-    return forgeAt(game, game.state.stage);
-  },
-  /** A bridge held: the story's own sentence — what its sign writes now; a mirror waiting behind him opens at once. */
-  onHold(game, seg, b) {
-    const { say } = game.T;
-    const i = game.segs.indexOf(seg);
-    const tex = signOf(seg, heldOn(game, seg));
-    const reopen = (key) => {
-      if (game.state.stage > i && missing(game, key) && forgeAt(game, game.state.stage) === key) game.openForge(key);
-    };
-    if (i === 0) {
-      if (writings(game) < ST.holders.length) {
-        game.say(say.firstWriting(tex), 9);
-        return true;
-      }
-      game.say(say.twoWritings(tex), 9);
-      reopen(K.strike);
-      return true;
-    }
-    if (i === 1) {
-      game.say(say.holdB(tex), 9);
-      reopen(K.stays);
-      return true;
-    }
-    if (i === 2) {
-      game.say(say.holdShop(seg.a, b, game.purseOf?.(seg)?.left ?? 0, tex), 10);
-      return true;
-    }
-    if (i === 3) {
-      game.say(say.holdD(b, tex), 9);
-      reopen(K.result);
-      return true;
-    }
-    return false;
-  },
-  /**
-   * A try that did NOT hold (`Game.js › missed`): the mirror of C (K2) or of E (K4) that waits behind him for the planks
-   * of B or D opens as soon as the last of them is fired — a plank that fails is in the log as well as one that holds.
-   */
-  onMiss(game, seg) {
-    const i = game.segs.indexOf(seg);
-    const key = i === 1 ? K.stays : i === 3 ? K.result : null;
-    if (key && game.state.stage > i && missing(game, key) && forgeAt(game, game.state.stage) === key)
-      game.openForge(key);
-  },
-  /**
-   * THE PLAQUE (kit: `story.mission`, a variant — GAME_WORLD.md « The plaque »): the board stands on F and opens the
-   * standing road F → G once the right plaque is engraved; two blank plaques a run, then the walk back to E's quay.
-   */
-  mission: {
-    prompt: 'Lire la plaque du gardien',
-    title: 'La plaque du gardien',
-    // two lines (gate B, 2026-11-26: three lines pushed the panel over the mission card and cut its fraction)
-    lead: [
-      `Les $${F(MI.calc.z, MI.calc.w)}$ des lanternes sont allumées, et les $${F(MI.calc.x, MI.calc.y)}$ des allumées sont rouges.`,
-      `Grave la part des rouges, $${F(MI.calc.x, MI.calc.y)} \\times ${F(MI.calc.z, MI.calc.w)}$, sous forme irréductible.`,
-    ].map(fr),
-    at: 5,
-    opens: 'jetee',
-    plaques: MI.plaques,
-    refill: { at: 4 },
-    write: { calc: MI.calc, p: MI.answer[0], q: MI.answer[1] },
-    jetty: MI.jetty,
-    objective: (game) => (game.missionWalkBack() ? game.T.objective.plaqueBack : game.T.objective.plaque),
-    // the refusals: never a number, never a plank, never a count
-    check: (values, writing) =>
-      writing.kind === 'ok'
-        ? 'ok'
-        : fr(
-            writing.kind === 'empty' || writing.kind === 'nan'
-              ? 'Écris une fraction : un numérateur et un dénominateur.'
-              : writing.kind === 'other'
-                ? 'Ce n’est pas la part des lanternes rouges.'
-                : 'Le gardien refuse : cette fraction s’écrit encore avec des nombres plus petits.',
+  // ── the places, in order; `key`: the window each one opens; `module`: the pack's module it completes ──
+  places: [
+    {
+      id: 'pochoir',
+      name: 'Le pochoir',
+      icon: '🖌️',
+      key: K.strike,
+      module: 1,
+      set: {
+        free: FREE_WALL,
+        cards: CARDS_WALL,
+        predict: STRIKE_PREDICT,
+        alone: CARDS_ONLY,
+        timDigit: TIM_DIGIT,
+        timMinus: TIM_MINUS,
+        regroup: [
+          r('ne change pas : seuls les carreaux grandissent'),
+          w('est divisée par 3', 'Les pointillés gardent le contour d’avant : compare-le avec la peinture.'),
+          w('triple', 'Compare la peinture avec les pointillés : ils gardent son contour d’avant.'),
+        ],
+        which: [
+          r('Un facteur premier présent en haut et en bas'),
+          w(
+            'N’importe quel facteur du bas',
+            '5 divise 120 mais pas 72 : les carreaux peints ne se regroupent pas par 5.',
+            'un-seul-cote',
           ),
-    text: {
-      check: fr('Graver la plaque'),
-      later: fr('Plus tard'),
-      plaques: (left, of) => fr(`Plaques vierges : ${left} sur ${of}`),
-      spent: fr(`Le gardien n’a plus de plaque vierge. Retourne au quai de « ${ISLANDS[4].name} », puis reviens.`),
+          w(
+            'Le même nombre retiré en haut et en bas',
+            '$72 - 2$ sur $120 - 2$ : la part peinte changerait.',
+            'soustrait',
+          ),
+        ],
+        digit: [
+          r('Il a barré un chiffre, pas un facteur'),
+          w('Il a barré le bon facteur', '13 n’a pas de facteur 3 : 13 est premier.', 'chiffre'),
+          w(
+            'Rien : 13 sur 39 vaut bien 1 sur 9',
+            'Un neuvième de 39 carreaux ne tombe pas juste : ce n’est pas cette part.',
+            'chiffre',
+          ),
+        ],
+        copy: {
+          ask: 'La fresque du gymnase compte 336 carreaux ; 280 sont peints. 1) Décompose 280 et 336 en produits de facteurs premiers, du plus petit au plus grand. 2) Quelle fraction du mur est peinte ? Simplifie-la au maximum.',
+          lines: [
+            '$280 = 2 \\times 2 \\times 2 \\times$ [[5]] $\\times$ [[7]] et $336 = 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times$ [[7]]',
+            'On barre $2 \\times 2 \\times 2 \\times$ [[7]] en haut et en bas.',
+            'La fraction peinte est $\\dfrac{280}{336}$, c’est [[5]] sur [[6]].',
+          ],
+        },
+      },
     },
-    onSolved: (game) => game.onModule(PROBLEM_MODULE),
+    {
+      id: 'tient',
+      name: 'Le mur qui tient',
+      icon: '🧱',
+      key: K.stays,
+      module: 2,
+      set: {
+        wall: STAYS_WALL,
+        easels: EASELS,
+        predict: STAYS_PREDICT,
+        neighbours: NEIGHBOURS,
+        when: [
+          r('le haut et le bas n’ont aucun facteur premier commun'),
+          w('le haut est un nombre premier', '7 sur 14 : 7 est premier, et le mur se regroupe par 7.', 'premier-seul'),
+          w('les deux nombres sont impairs', '25 sur 35 : deux impairs, et le mur se regroupe par 5.'),
+        ],
+        why: [
+          r('$20 = 2 \\times 2 \\times 5$ et $33 = 3 \\times 11$ : aucun facteur commun'),
+          w('Parce que 20 est pair et 33 impair', '6 sur 15 : un pair, un impair, et le mur se regroupe par 3.'),
+          w('Parce que 20 est plus petit que 33', '18 sur 36 : 18 est plus petit, et le mur se regroupe par 2.'),
+        ],
+        timWall: [27, 64],
+        tim: [
+          r('27 n’a que des facteurs 3 et 64 n’a que des facteurs 2 : aucun facteur commun'),
+          w('Il a raison : on divise par 3', '$64 = 3 \\times 21 + 1$ : 3 ne divise pas 64.', 'un-seul-cote'),
+          w(
+            'Il a raison : on divise par 2',
+            '27 n’est pas un nombre pair : il ne se divise pas par 2.',
+            'un-seul-cote',
+          ),
+        ],
+        copy: {
+          ask: 'On donne trois fractions de murs : 27 sur 50, 44 sur 77 et 16 sur 45. 1) Décompose leurs numérateurs et leurs dénominateurs, du plus petit facteur au plus grand. 2) Laquelle n’est pas irréductible ? Simplifie-la.',
+          lines: [
+            '$27 =$ [[3]] $\\times$ [[3]] $\\times$ [[3]] et $50 =$ [[2]] $\\times$ [[5]] $\\times$ [[5]].',
+            '$44 =$ [[2]] $\\times$ [[2]] $\\times$ [[11]] et $77 =$ [[7]] $\\times$ [[11]].',
+            '$16 =$ [[2]] $\\times$ [[2]] $\\times$ [[2]] $\\times$ [[2]] et $45 =$ [[3]] $\\times$ [[3]] $\\times$ [[5]].',
+            'Seule $\\dfrac{44}{77}$ [[n’est pas|est]] irréductible : divisée par [[11]], c’est [[4]] sur [[7]].',
+          ],
+        },
+      },
+    },
+    {
+      id: 'grand',
+      name: 'Le grand pochoir',
+      icon: '🎯',
+      key: K.pgcd,
+      module: 3,
+      set: {
+        wall: ONE_WALL,
+        euclid: EUCLID_WALL,
+        predict: ONE_PREDICT,
+        euclid2: EUCLID2,
+        one: PGCD1,
+        timBy: { of: [48, 108], his: [12, 27] },
+        gives: [
+          r('la fraction irréductible, en une étape'),
+          w(
+            'une fraction qu’il faut encore simplifier',
+            'Regarde le mur après le pochoir de 8 : quel pochoir marcherait encore ?',
+          ),
+          w('une autre part du mur', 'Regrouper ne déplace pas la peinture.'),
+        ],
+        four: [
+          r('4 est un diviseur commun, mais pas le plus grand'),
+          w('4 ne divise pas 72', '$72 = 4 \\times 18$ : 4 divise 72.'),
+          w('Il fallait un pochoir de 2', 'Un pochoir de 2 laisse 20 sur 36 : plus de carreaux encore.', 'pas-fini'),
+        ],
+        tim: [
+          r('Il a divisé par 4, pas par le PGCD : 12 et 27 se divisent encore'),
+          w('Il s’est trompé de division', '$48 \\div 4 = 12$ et $108 \\div 4 = 27$ : le calcul est bon.'),
+          w('Rien : c’est irréductible', '12 et 27 sont tous les deux dans la table de 3.', 'pas-fini'),
+        ],
+        copy: {
+          ask: 'La fresque de la cour compte 570 carreaux, dont 342 sont peints. 1) Calcule $\\text{PGCD}(570 ; 342)$ avec l’algorithme d’Euclide. 2) Donne la fraction peinte sous forme irréductible.',
+          lines: [
+            '$570 = 1 \\times 342 +$ [[228]] ; $342 = 1 \\times$ [[228]] $+$ [[114]]',
+            '[[228]] $= 2 \\times$ [[114]] $+ 0$ : le PGCD est [[114]].',
+            '$\\dfrac{342}{570}$, c’est [[3]] sur [[5]].',
+          ],
+        },
+      },
+    },
+    {
+      id: 'equipes',
+      name: 'Les deux équipes',
+      icon: '🧑‍🎨',
+      key: K.result,
+      module: 4,
+      set: {
+        teams: TEAMS,
+        prepared: PREPARED,
+        predict: RESULT_PREDICT,
+        rain: RAIN,
+        cards: CARDS_PRODUCT,
+        tim: TIM_SUM,
+        form: [
+          r('sous forme irréductible'),
+          w(
+            'avec le plus grand dénominateur possible',
+            'On trouve toujours un dénominateur plus grand : on ne s’arrêterait jamais.',
+            'non-simplifie',
+          ),
+          w('toujours sur 100', '2 sur 3 ne s’écrit pas avec un nombre entier sur 100.'),
+        ],
+        before: [
+          r('Avant de multiplier : les nombres restent petits'),
+          w('Jamais : un produit est déjà simple', '6 sur 24 se regroupe encore.', 'non-simplifie'),
+          w('Seulement si les dénominateurs sont égaux', 'C’est la règle d’une somme, pas d’un produit.'),
+        ],
+        timWhy: [
+          r('Il a ajouté les hauts et les bas'),
+          w(
+            'Il a oublié de simplifier',
+            '6 sur 16 simplifié donne 3 sur 8 : toujours pas la part peinte.',
+            'haut-plus-bas',
+          ),
+          w('Rien', 'Sur les deux murs, la peinture ne s’arrête pas au même endroit.', 'haut-plus-bas'),
+        ],
+        copy: {
+          ask: 'Calcule $B = \\dfrac{3}{4} - \\dfrac{5}{8} \\times \\dfrac{2}{5}$ et donne le résultat sous forme irréductible. Détaille les étapes.',
+          lines: [
+            'D’abord le produit, simplifié : [[1]] sur [[4]].',
+            'Puis la soustraction, avant de simplifier : $B$, c’est [[2]] sur [[4]].',
+            'Sous forme irréductible, $B$ vaut [[1]] sur [[2]].',
+          ],
+        },
+      },
+    },
+  ],
+  // ── the windows: what he has just lived, stated (A7), in the order of the keys ──
+  windows: {
+    [K.strike]: {
+      icon: '🪜',
+      title: 'Simplifier avec les facteurs premiers',
+      idea: 'Regrouper les carreaux ne change pas la part peinte : on décompose le haut et le bas, puis on barre chaque facteur premier commun.',
+      formula: '\\dfrac{72}{120} = \\dfrac{2^3 \\times 3^2}{2^3 \\times 3 \\times 5} = \\dfrac{3}{5}',
+      method: [
+        'Je décompose le numérateur et le dénominateur en facteurs premiers.',
+        'Je barre un facteur en haut et le même en bas, autant de fois qu’il est dans les deux.',
+        'Je multiplie ce qui reste.',
+      ],
+      trap: 'Barrer un chiffre, ou retirer le même nombre en haut et en bas : la part changerait.',
+      exam: {
+        ask: 'Simplifie $\\dfrac{84}{126}$ avec les facteurs premiers.',
+        answer: [
+          '$84 = 2 \\times 2 \\times 3 \\times 7$ et $126 = 2 \\times 3 \\times 3 \\times 7$.',
+          'On barre 2, 3 et 7 : $\\dfrac{84}{126} = \\dfrac{2}{3}$.',
+        ],
+      },
+      short: 'barrer les facteurs premiers communs',
+      lab: { kind: 'strike', first: [72, 120] },
+    },
+    [K.stays]: {
+      icon: '🔒',
+      title: 'La fraction irréductible',
+      idea: 'Une fraction est irréductible quand son numérateur et son dénominateur n’ont aucun facteur premier commun : leur PGCD est 1.',
+      formula: '\\mathrm{PGCD}(20 ; 33) = 1',
+      method: [
+        'Je décompose le numérateur et le dénominateur.',
+        'Je cherche un facteur premier commun aux deux.',
+        'Aucun ? La fraction est irréductible.',
+      ],
+      trap: '« Irréductible » ne demande pas des nombres premiers : 20 et 33 ne le sont pas.',
+      exam: {
+        ask: '$\\dfrac{25}{42}$ est-elle irréductible ? Justifie.',
+        answer: [
+          '$25 = 5 \\times 5$ et $42 = 2 \\times 3 \\times 7$.',
+          'Aucun facteur commun : elle est irréductible.',
+        ],
+      },
+      short: 'aucun facteur premier commun',
+      lab: { kind: 'stays', first: [20, 33] },
+    },
+    [K.pgcd]: {
+      icon: '🎯',
+      title: 'Diviser par le PGCD',
+      idea: 'En divisant le numérateur et le dénominateur par leur PGCD, on obtient la fraction irréductible en une seule étape.',
+      formula: '\\dfrac{40}{72} = \\dfrac{40 \\div 8}{72 \\div 8} = \\dfrac{5}{9}',
+      method: [
+        'Je calcule le PGCD, par exemple avec l’algorithme d’Euclide.',
+        'Je divise le numérateur et le dénominateur par ce PGCD.',
+        'La fraction obtenue est irréductible.',
+      ],
+      trap: 'Un diviseur commun qui n’est pas le plus grand ne finit pas : il faut recommencer.',
+      exam: {
+        ask: 'Rends $\\dfrac{108}{156}$ irréductible en une étape.',
+        answer: [
+          '$\\text{PGCD}(156 ; 108)$ : $156 = 1 \\times 108 + 48$, $108 = 2 \\times 48 + 12$, $48 = 4 \\times 12 + 0$.',
+          'Le PGCD est 12 : $\\dfrac{108}{156} = \\dfrac{9}{13}$.',
+        ],
+      },
+      short: 'diviser par le PGCD, en une étape',
+      lab: { kind: 'pgcd', first: [40, 72] },
+    },
+    [K.result]: {
+      icon: '🧾',
+      title: 'Le résultat d’un calcul',
+      idea: 'Le résultat d’un calcul avec des fractions se donne sous forme irréductible ; dans un produit, on simplifie avant de multiplier.',
+      formula: '\\dfrac{1}{4} + \\dfrac{5}{12} = \\dfrac{8}{12} = \\dfrac{2}{3}',
+      method: [
+        'Somme : même dénominateur, puis j’ajoute les numérateurs.',
+        'Produit : je barre un facteur en haut et le même en bas avant de multiplier.',
+        'Je cherche un facteur commun au résultat, et je simplifie.',
+      ],
+      trap: 'Ajouter les hauts et les bas, ou laisser $\\dfrac{8}{12}$ sans simplifier.',
+      exam: {
+        ask: 'Calcule $\\dfrac{3}{10} + \\dfrac{1}{2}$.',
+        answer: [
+          '$\\dfrac{1}{2} = \\dfrac{5}{10}$, donc $\\dfrac{3}{10} + \\dfrac{5}{10} = \\dfrac{8}{10}$.',
+          'On simplifie par 2 : $\\dfrac{4}{5}$.',
+        ],
+      },
+      short: 'un résultat toujours irréductible',
+      lab: { kind: 'result', first: [8, 12] },
+    },
+  },
+  // ── the mistake families (A8) ──
+  families: {
+    chiffre: { name: 'Un chiffre barré au lieu d’un facteur : $\\dfrac{13}{39}$ lu $\\dfrac{1}{9}$' },
+    soustrait: { name: 'Le même nombre retiré en haut et en bas' },
+    'un-seul-cote': { name: 'Un facteur présent d’un seul côté pris pour un facteur commun' },
+    'pas-fini': { name: 'Une simplification arrêtée avant le PGCD' },
+    'premier-seul': { name: 'Croire qu’une fraction irréductible demande des nombres premiers' },
+    'haut-plus-bas': { name: 'Les numérateurs et les dénominateurs ajoutés' },
+    'non-simplifie': { name: 'Un résultat laissé sans être simplifié' },
+  },
+  // ── the last round: on the road, the sort, the opening problem written ──
+  rush: {
+    title: 'La dernière épreuve',
+    intro: 'Cinq questions sur la route, quatre carnets à trier, puis les murs de la 3eA et de la 3eB.',
+    questions: [
+      {
+        key: K.strike,
+        q: 'Simplifie la fraction $\\dfrac{36}{45}$.',
+        right: '$\\dfrac{4}{5}$',
+        wrong: [
+          ['$\\dfrac{9}{5}$', '36 divisé par 9 ne donne pas 9.'],
+          ['$\\dfrac{4}{45}$', 'Le haut a été divisé, mais pas le bas.'],
+        ],
+      },
+      {
+        key: K.stays,
+        q: '$\\dfrac{9}{20}$ est-elle irréductible ?',
+        right: 'Oui',
+        wrong: [
+          ['Non : on divise par 3', '3 divise 9, mais pas 20.'],
+          ['Non : on divise par 2', '2 divise 20, mais pas 9.'],
+        ],
+      },
+      {
+        key: K.pgcd,
+        q: 'Pour rendre $\\dfrac{24}{54}$ irréductible en une étape, on divise par…',
+        right: '6',
+        wrong: [
+          ['2', 'Après 2, il reste 12 sur 27 : pas fini.'],
+          ['3', 'Après 3, il reste 8 sur 18 : pas fini.'],
+        ],
+      },
+      {
+        key: K.result,
+        q: '$\\dfrac{1}{2} + \\dfrac{1}{6}$ vaut…',
+        right: '$\\dfrac{2}{3}$',
+        wrong: [
+          [
+            '$\\dfrac{2}{8}$',
+            'Les demis et les sixièmes ne sont pas des huitièmes : on n’ajoute pas les dénominateurs.',
+          ],
+          ['$\\dfrac{4}{6}$', '4 et 6 sont pairs : ce n’est pas fini.'],
+        ],
+      },
+      {
+        key: K.strike,
+        q: '$\\dfrac{2^2 \\times 5}{2 \\times 5 \\times 7}$ vaut…',
+        right: '$\\dfrac{2}{7}$',
+        wrong: [
+          ['$\\dfrac{4}{7}$', 'Un 2 a disparu en bas, mais pas en haut.'],
+          ['$\\dfrac{2}{35}$', 'Un 5 a disparu en haut, mais pas en bas.'],
+        ],
+      },
+    ],
+    // four notebooks: a simplification, its verdict — each choice a reason (never a bare verdict)
+    sort: [
+      {
+        key: K.stays,
+        text: '📓 $\\dfrac{54}{99} = \\dfrac{6}{11}$. Cette simplification est…',
+        choices: [
+          r('irréductible'),
+          w('encore simplifiable', 'Par quel nombre ? 2 et 3 divisent 6, mais pas 11.', 'pas-fini'),
+          w('pas la même part', '54 et 99 divisés par 9 donnent bien 6 et 11.'),
+        ],
+      },
+      {
+        key: K.pgcd,
+        text: '📓 $\\dfrac{60}{80} = \\dfrac{6}{8}$. Cette simplification est…',
+        choices: [
+          r('encore simplifiable'),
+          w('irréductible', '6 et 8 sont pairs tous les deux.', 'pas-fini'),
+          w('pas la même part', '60 et 80 divisés par 10 donnent bien 6 et 8.'),
+        ],
+      },
+      {
+        key: K.strike,
+        text: '📓 $\\dfrac{63}{84} = \\dfrac{2}{3}$. Cette simplification est…',
+        choices: [
+          r('pas la même part'),
+          w('irréductible', 'Divise 63 et 84 par 21 : que trouves-tu ?'),
+          w('encore simplifiable', 'Par quel nombre ? 2 et 3 sont premiers et différents.'),
+        ],
+      },
+      {
+        key: K.strike,
+        text: '📓 $\\dfrac{45}{63} = \\dfrac{5}{7}$. Cette simplification est…',
+        choices: [
+          r('irréductible'),
+          w('encore simplifiable', 'Par quel nombre ? 5 et 7 sont premiers et différents.', 'pas-fini'),
+          w('pas la même part', '45 et 63 divisés par 9 donnent bien 5 et 7.'),
+        ],
+      },
+    ],
+  },
+  // ── the places' fixed sentences (each one is a line of the voice; a function is built on HIS numbers: text only) ──
+  talk: {
+    pochoir: {
+      hello: 'Voici le mur du préau. Mme Roche : « Un pochoir regroupe les carreaux du mur. »',
+      goalRegroup: 'Regrouper les carreaux',
+      goalStrike: 'Barrer les facteurs',
+      rule: 'Les pochoirs',
+      first: 'Pose un pochoir sur le mur : il regroupe les carreaux, et la peinture ne bouge pas.',
+      regroupQ: 'Regroupe les carreaux tant qu’un pochoir marche.',
+      regroupHow: 'Glisse un pochoir sur le mur, ou clique dessus.',
+      badPainted: (k, p) => `Les ${k} carreaux peints ne se regroupent pas par ${p}.`,
+      badWall: (n, p) => `Les ${n} carreaux du mur ne se regroupent pas par ${p}.`,
+      works: (k, n) =>
+        `Les carreaux sont regroupés : le mur a maintenant ${n} grand${s(n)} carreau${n > 1 ? 'x' : ''}, dont ${k} peint${s(k)}.`,
+      end: 'Plus aucun pochoir ne marche : 4 grands carreaux peints sur 7. La part peinte n’a pas bougé.',
+      cards: 'Sur ce mur de 120 carreaux, les cartes montrent les facteurs premiers de 72 et de 120.',
+      strikeQ: 'Barre un facteur du haut et le même facteur du bas.',
+      strikeHow: 'Clique sur une carte, puis sur la même dans l’autre ligne.',
+      pairNo: (a, b) => `Un ${a} en haut et un ${b} en bas : ce n’est pas le même facteur.`,
+      pairOk: (p) => `Le facteur ${p} est barré en haut et en bas : le mur se regroupe par ${p}.`,
+      struck: 'Plus aucun facteur commun : il reste 3 en haut et 5 en bas, 3 sur 5.',
+      dire: 'Le premier mur, sa peinture entourée de pointillés. Le pochoir de 3 arrive.',
+      dire1Q: 'Quand on regroupe les carreaux par 3, la part peinte…',
+      named1: 'Oui. Regrouper change les nombres, jamais la part peinte.',
+      dire2Q: 'Sur ces cartes, quel facteur peut-on barrer ?',
+      named2: 'Oui. Un facteur premier commun, une fois en haut et une fois en bas : cela s’appelle simplifier.',
+      predict: 'D’autres murs arrivent. Annonce la fraction simplifiée AVANT de barrer.',
+      predictQ: (f) => `${f} : que reste-t-il quand tout est barré ?`,
+      predictSmall: 'tape le haut, puis le bas',
+      predMore: (a, b) => `${a} sur ${b} se regroupe encore. Regarde les cartes, puis un autre mur arrive.`,
+      predNo: (a, b) => `${a} sur ${b}, ce n’est pas la part peinte. Regarde les cartes, puis un autre mur arrive.`,
+      predOk: 'Les cartes barrées donnent ta fraction : bien vu !',
+      alone: 'Plus de mur cette fois : seulement les cartes de 132 et de 220.',
+      aloneOk: 'Il reste 3 en haut et 5 en bas : 3 sur 5.',
+      tim1: 'Tim écrit : « $\\dfrac{13}{39} = \\dfrac{1}{9}$, je barre les 3. »',
+      tim1Q: 'Qu’a fait Tim ?',
+      tim1Ok: 'Oui. On barre un facteur, jamais un chiffre : 13 sur 39, c’est 1 sur 3.',
+      tim2: 'Tim encore : « 24 sur 42, j’enlève 4 en haut et en bas : 20 sur 38. »',
+      tim2Q: 'Sur le mur de Tim, glisse le repère là où finissent 20 carreaux peints.',
+      tim2How: 'Glisse le repère rouge, ou clique sur un joint.',
+      tim2No: (j) => `Le repère est au joint ${j} : compte les carreaux de Tim avant ce joint.`,
+      tim2Ok: 'Sur le mur de Tim, la peinture s’arrête avant : retirer le même nombre change la part.',
+      copy: 'Dernière étape : la fresque du gymnase, comme au brevet.',
+    },
+    tient: {
+      hello: 'Ce mur a 16 carreaux, dont 9 sont peints. Essaie tous les pochoirs.',
+      goalTry: 'Essayer tous les pochoirs',
+      goalSort: 'Trier les murs',
+      rule: 'Les pochoirs',
+      tryQ: 'Pose chaque pochoir sur le mur.',
+      tryHow: 'Glisse un pochoir sur le mur, ou clique dessus.',
+      topOnly: (p) => `Le pochoir de ${p} regroupe les carreaux peints, mais pas tout le mur.`,
+      wallOnly: (p) => `Le pochoir de ${p} regroupe tout le mur, mais pas les carreaux peints.`,
+      neither: (p) => `Le pochoir de ${p} ne regroupe ni les carreaux peints, ni tout le mur.`,
+      none: 'Aucun pochoir ne marche des deux côtés : ce mur ne se regroupe plus.',
+      sort: 'Cinq murs sur des chevalets. Un pochoir de plus arrive : celui de 17.',
+      sortQ: 'Pose chaque mur sur le rail qui convient.',
+      sortHow: 'Glisse un mur vers un rail.',
+      sortBack: (a, b) => `Aucun pochoir ne regroupe ${a} sur ${b} des deux côtés : ce mur ne va pas sur ce rail.`,
+      sortRegroup: (p, a, b) => `Le pochoir de ${p} regroupe ${a} sur ${b} : ce mur ne va pas sur ce rail.`,
+      sorted: 'Deux murs tiennent : 20 sur 33 et 25 sur 36. Les trois autres se regroupent encore.',
+      dire: 'Regarde les murs qui tiennent : leurs nombres ne sont pas premiers.',
+      dire1Q: 'Un mur ne se regroupe plus quand…',
+      named1: 'Oui. Sans facteur premier commun, aucun pochoir ne marche des deux côtés.',
+      dire2Q: '20 et 33 ne sont pas premiers. Pourquoi 20 sur 33 ne se regroupe-t-il plus ?',
+      named2: 'Oui. Ce sont les facteurs communs qui comptent, pas les nombres eux-mêmes.',
+      predict: 'D’autres murs. Annonce s’ils tiennent AVANT d’essayer les pochoirs.',
+      predictQ: (f) => `${f} : ce mur se regroupe-t-il encore ?`,
+      encoreBtn: 'Il se regroupe encore',
+      plusBtn: 'Il ne se regroupe plus',
+      predHeld: (p, a, b) => `Le pochoir de ${p} regroupe ${a} sur ${b}. Un autre mur arrive.`,
+      predGone: (a, b) => `Aucun pochoir ne regroupe ${a} sur ${b} des deux côtés. Un autre mur arrive.`,
+      predOk: 'Les pochoirs confirment ton annonce : bien vu !',
+      next: 'Deux nombres qui se suivent : 14 carreaux peints sur 15.',
+      nextQ: 'Quel est le PGCD de 14 et 15 ?',
+      nextNo: (v) => `${v} ne divise pas 14 et 15 en même temps.`,
+      nextOk: '14, c’est 2 fois 7 ; 15, c’est 3 fois 5 : le PGCD est 1, ce mur tient.',
+      tim: 'Tim, devant $\\dfrac{27}{64}$ : « Les nombres sont grands, ça se simplifie sûrement. »',
+      timQ: 'Que réponds-tu à Tim ?',
+      timOk: 'Oui. De grands nombres peuvent n’avoir aucun facteur commun.',
+      word: 'Une fraction qui ne se simplifie plus est irréductible. Son haut et son bas ont pour PGCD 1.',
+      copy: 'Dernière étape : trois murs à vérifier, comme au brevet.',
+    },
+    grand: {
+      hello: 'Ce mur a 72 carreaux, dont 40 sont peints. Mme Roche n’a le temps que pour UNE pose.',
+      goalOne: 'Finir en une pose',
+      goalEuclid: 'Quand on ne voit rien',
+      rule: 'Les pochoirs',
+      sizeQ: 'Règle le pochoir pour finir en une seule pose.',
+      sizeSmall: 'tape la taille du pochoir',
+      sizeOne: 'Un pochoir de 1 carreau ne regroupe rien.',
+      sizeBig: (v, k) => `Un pochoir de ${v} carreaux, c’est trop : il n’y a que ${k} carreaux peints.`,
+      badPainted: (k, v) => `Les ${k} carreaux peints ne se regroupent pas par ${v}.`,
+      badWall: (n, v) => `Les ${n} carreaux du mur ne se regroupent pas par ${v}.`,
+      notDone: (a, b) => `${a} sur ${b} se regroupe encore. À la prochaine pose, on repart du mur entier.`,
+      done8: '5 sur 9, et plus aucun pochoir ne marche : 8 est le PGCD de 40 et 72.',
+      second: 'Ce mur a 323 carreaux, dont 221 sont peints. Essaie les pochoirs du présentoir.',
+      rackQ: 'Pose les pochoirs du présentoir sur le mur.',
+      rackHow: 'Glisse un pochoir sur le mur, ou clique dessus.',
+      sheet: 'Aucun autre pochoir ne marche. Mme Roche déplie la feuille des divisions d’Euclide.',
+      restQ: (a, q, b) => `$${a} = ${q} \\times ${b} +$ … Quel est le reste ?`,
+      restSmall: 'tape le reste',
+      restNo: (v) => `Avec le reste ${v}, l’égalité ne tombe pas juste.`,
+      restBig: (v, b) => `Un reste est toujours plus petit que ${b} : ${v} est trop grand.`,
+      euclidQ: 'Quelle taille de pochoir finit en une pose ?',
+      euclidDone: '13 sur 19 : le dernier reste non nul donnait la bonne taille.',
+      dire: 'Regarde le mur : avec le pochoir de 8, une seule pose a suffi.',
+      dire1Q: 'Diviser le haut et le bas par leur PGCD donne…',
+      named1: 'Oui. Le PGCD finit le travail en une étape.',
+      dire2Q: 'Avec un pochoir de 4 sur $\\dfrac{40}{72}$, on obtient $\\dfrac{10}{18}$. Pourquoi n’est-ce pas fini ?',
+      named2: 'Oui. Un diviseur commun plus petit que le PGCD laisse un facteur commun.',
+      predict: 'D’autres murs. Annonce la taille du pochoir AVANT de le poser.',
+      predictQ: (f) => `${f} : quelle taille de pochoir finit en une pose ?`,
+      predMore: (v, a, b) => `Avec ${v}, il reste ${a} sur ${b} : un pochoir marche encore. Un autre mur arrive.`,
+      predNo: (v) => `${v} ne divise pas les deux nombres. Regarde, puis un autre mur arrive.`,
+      predOk: 'Un seul passage a fini le mur : bien vu !',
+      euclid2: 'Pour 187 sur 253, la feuille est déjà remplie.',
+      euclid2Q: 'Quel est le PGCD de 187 et 253 ?',
+      euclid2Small: 'lis la feuille, tape le nombre',
+      euclid2No: (v) => `${v} n’est pas le dernier reste non nul de la feuille.`,
+      euclid2Ok: 'PGCD 11 : 187 sur 253, c’est 17 sur 23.',
+      one: 'Et 64 sur 81 ? Décompose-les dans ta tête.',
+      oneQ: 'Quel est le PGCD de 64 et 81 ?',
+      oneNo: (v) => `${v} ne divise pas 64 et 81 en même temps.`,
+      oneOk: 'Le seul pochoir est celui de 1 carreau : cette fraction est déjà irréductible.',
+      tim: 'Tim écrit : « $\\dfrac{48}{108} = \\dfrac{12}{27}$, terminé. »',
+      timQ: 'Qu’a fait Tim ?',
+      timOk: 'Oui. 4 divise 48 et 108, mais le PGCD est 12.',
+      copy: 'Dernière étape : la fresque de la cour, comme au brevet.',
+    },
+    equipes: {
+      hello: 'Un mur nu pour deux équipes. Rayan peint un quart du mur, Clara cinq douzièmes.',
+      goalSum: 'Une somme de deux parts',
+      goalProduct: 'Une part d’une part',
+      rule: 'Les pochoirs',
+      sizeQ: 'Combien de carreaux pour ce mur ? Chaque équipe peint des carreaux entiers.',
+      sizeSmall: 'tape le nombre de carreaux, 60 au plus',
+      sizeRange: 'Ce mur-ci a 60 carreaux au plus.',
+      notQuarter: (n) => `Un quart de ${n} carreau${n > 1 ? 'x' : ''} ne tombe pas juste.`,
+      notTwelfths: (n, q) =>
+        `Un quart, c’est ${q} carreau${q > 1 ? 'x' : ''}. Mais cinq douzièmes de ${n} carreaux ne tombent pas juste.`,
+      painted: (a, b, n) => `Rayan peint ${a} carreau${a > 1 ? 'x' : ''}, Clara ${b} : ${a + b} sur ${n} en tout.`,
+      badPainted: (k, p) => `Les ${k} carreaux peints ne se regroupent pas par ${p}.`,
+      badWall: (n, p) => `Les ${n} carreaux du mur ne se regroupent pas par ${p}.`,
+      simpleQ: 'Écris la part peinte le plus simplement : regroupe les carreaux.',
+      simpleHow: 'Glisse un pochoir sur le mur, ou clique dessus.',
+      sumOk: 'La part des deux équipes ensemble : 2 sur 3.',
+      second: 'Les deux tiers de ce mur sont préparés. L’équipe en peint les trois huitièmes.',
+      paintQ: 'Sur chaque rangée de 8 carreaux préparés, peins-en 3.',
+      paintHow: 'Clique sur les carreaux préparés.',
+      notReady: 'Ce carreau n’est pas préparé : on ne peint que sur les deux tiers préparés.',
+      rowFull: 'Cette rangée a déjà ses 3 carreaux peints sur 8.',
+      product: '6 carreaux peints sur 24 : trois huitièmes des deux tiers.',
+      productQ: '6 sur 24 : écris cette part le plus simplement.',
+      notSame: (a, b) => `${a} sur ${b}, ce n’est pas la part peinte.`,
+      notSimple: (a, b) => `${a} sur ${b} dit la bonne part, mais elle se simplifie encore.`,
+      productOk: 'Un quart du mur est peint.',
+      shortcut: 'Plus court : barre les facteurs communs AVANT de multiplier.',
+      strikeQ: 'Barre un facteur du haut et le même facteur du bas.',
+      strikeHow: 'Clique sur une carte, puis sur la même dans l’autre ligne.',
+      pairNo: (a, b) => `Un ${a} en haut et un ${b} en bas : ce n’est pas le même facteur.`,
+      shortcutOk: 'Même résultat, avec de petits nombres : 1 sur 4.',
+      dire: 'Regarde la somme des deux équipes : 8 sur 12, c’est aussi 2 sur 3.',
+      dire1Q: 'Un résultat en fraction se donne…',
+      named1: 'Oui. Un résultat irréductible se compare et se lit mieux.',
+      dire2Q: 'Dans un produit comme celui-ci, quand simplifie-t-on ?',
+      named2: 'Oui. Barrer avant de multiplier évite de grands nombres.',
+      predict: 'D’autres calculs. Annonce la part, la plus simple possible.',
+      predictQ: (f) => `${f} : quelle part du mur, écrite le plus simplement ?`,
+      predictSmall: 'tape le haut, puis le bas',
+      predSimple: (a, b) =>
+        `${a} sur ${b} dit la bonne part, mais se simplifie encore. Regarde, puis un autre calcul arrive.`,
+      predAdded: (a, b) => `${a} sur ${b}, ce n’est pas la part peinte. Regarde, puis un autre calcul arrive.`,
+      predOk: 'Le mur confirme ta fraction : bien vu !',
+      predOkCards: 'Les cartes barrées donnent ta fraction : bien vu !',
+      rain: 'Cinq sixièmes du mur sont peints. La pluie va abîmer la moitié du mur.',
+      rainQ: 'Fais tomber la pluie : clique sur le nuage.',
+      rainFell: 'La pluie a lavé 3 carreaux : leur peinture a coulé dans le caniveau.',
+      rainAskQ: 'Quelle part du mur reste peinte, écrite le plus simplement ?',
+      rainOk: 'Il reste 2 carreaux peints sur 6 : un tiers du mur.',
+      cards: 'Un produit plus gros, avec les cartes seulement.',
+      cardsOk: 'Il reste 3 en haut et 8 en bas : 3 sur 8.',
+      tim: 'Tim écrit : « un quart plus cinq douzièmes, c’est 6 sur 16. »',
+      timQ: 'Qu’a fait Tim ?',
+      timOk: 'Oui. Sur le vrai mur de 12 carreaux, 8 sont peints, pas 6 sur 16.',
+      copy: 'Dernière étape : un calcul complet, comme au brevet.',
+    },
   },
 };
+
+export const STORY = deep(STORY0);
+STORY.voice = voiceOf(STORY);

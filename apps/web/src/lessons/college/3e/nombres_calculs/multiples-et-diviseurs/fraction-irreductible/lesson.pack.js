@@ -8,8 +8,10 @@ export const LESSON_PACK = {
   id: 'fraction-irreductible',
   // PAUSED (owner, 2026-11-18): phones are not built for now — the lesson is for the laptop and the tablet.
   phone: false,
-  // the student's game world: the unit's world, played with this lesson's story and content
-  world: { id: 'divisor-isles', content: () => import('./world').then((m) => m.lesson) },
+  // the FLAT world « La fresque du préau » on kit2d (no three.js), played with this lesson's story (world/story.js)
+  world: { id: 'mural-wall', content: () => import('./world').then((m) => m.lesson) },
+  // its world's content carries the kit's « Espace d’entraînement » (world/practice.js, sitting.js, journey.js)
+  training: true,
   // the lesson's knowledge sheets — the board's knowledge card, the rule the exam coach reminds (LESSON_V2.md §2)
   knowledge: () => import('./world/knowledge.js').then((m) => m.LESSON_KNOWLEDGE),
   // the exam coach: the knowledge sheet behind each learning point (savoir-faire) of the lesson (world/evidence.js ›

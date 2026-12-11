@@ -25,4 +25,6 @@ export const WORLDS = {
   'schoolbag-day': () => import('./schoolbagDay/SchoolbagDay'),
   'honey-harvest': () => import('./honeyHarvest/HoneyHarvest'),
   'nest-boxes': () => import('./nestBoxes/NestBoxes'),
+  'mural-wall': () => import('./muralWall/MuralWall'),
+  'automata-museum': () => import('./automataMuseum/AutomataMuseum'),
 };

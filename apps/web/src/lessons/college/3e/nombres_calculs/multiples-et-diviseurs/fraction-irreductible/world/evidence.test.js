@@ -5,7 +5,9 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { verifyClaim } from '../../../../../../common/gameworld/kit/claims';
 import { rng } from '../../../../../../common/gameworld/kit/random';
+import { numbersOf } from '../../../../../../common/gameworld/vault/rules';
 import { describeEvidence } from '../../../../../../common/gameworld/kit/authoring/test/suites.js';
 import { LESSON_CONFIG } from '../lesson.config';
 import { KNOWLEDGE } from './knowledge';
@@ -122,5 +124,29 @@ describe(`${ID} — its own evidence`, () => {
         expect(trainerEvidence(q, solution(q), { firstTry: false, helped: false })).toBe(null);
         expect(trainerEvidence(q, solution(q), { firstTry: true, helped: true })).toBe(null);
       }
+  });
+});
+
+// THE WORLD'S ANSWERS (« La fresque du préau », kit2d): a first try in the written format is sent as ONE whole number
+// (`kit2d/world2d.js › evidence`, `vault/rules.js › numbersOf`); this lesson's payload names its point by the key. A
+// FRACTION he types in the world is never sent (two numbers); the exam sitting and the trainer send those.
+describe(`${ID} — what the flat world sends`, () => {
+  // [key, expected] as the places send them: the size of the one stencil (8), the PGCD read on Euclid's sheets (17, 11),
+  // the PGCD of 64 and 81 (1), the PGCD of 14 and 15 (1)
+  const SENT = [
+    ['diviser-par-le-pgcd', 8, 'P4'],
+    ['diviser-par-le-pgcd', 17, 'P4'],
+    ['diviser-par-le-pgcd', 11, 'P4'],
+    ['diviser-par-le-pgcd', 1, 'P4'],
+    ['irreductible', 1, 'P1'],
+  ];
+  it('each answer reaches its key’s point; right is true, his other value is false', () => {
+    for (const [key, x, point] of SENT) {
+      const right = evidence.payloadOf(ID, 'trainer', numbersOf(key, [x])([x]), 'a1');
+      expect(right.learningPoint, key).toBe(`3e_${ID}_${point}`);
+      expect(verifyClaim(right.claim), `${key} ${x}`).toBe(true);
+      const wrong = evidence.payloadOf(ID, 'trainer', numbersOf(key, [x])([x + 1]), 'a1');
+      expect(verifyClaim(wrong.claim), `${key} ${x + 1}`).toBe(false);
+    }
   });
 });
