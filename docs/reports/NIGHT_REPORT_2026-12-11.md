@@ -384,3 +384,18 @@ Checked: the world's unit tests, lint, format; `honey-harvest.mjs` from the work
 the voice checks: 817 checks, 0 FAIL, three of them new, for these points; the workshop's screens looked at. Zéro's
 sentences did not change, so no clip was re-made. Open: the board's test of this lesson is red while the story of
 `fraction-irreductible`, in progress, uses 168 (my design page's number); that story is changing it.
+
+## A second look at the chapter's lessons, and the shared kit
+
+A walk says that a lesson can be played; it does not say that a hint is true. Four readers (maths, game logic, the
+founder's rules, wiring), each finding then challenged by another reader, found 38 faults in « L'atelier des nichoirs »
+before its commit and 33 in « La récolte du rucher », already on `dev`. Both lists are being corrected.
+
+- **Shared kit** (`8dd75ff3`): what a scene plans dies when he leaves it by the map; the old place could speak in the
+  next one. Checked on two whole walks: `schoolbag-day` 988 checks, 0 FAIL (before the last small edit, the end of a test
+  run); `ligne-express` 1 315 checks, 0 FAIL (final code).
+- **Class board** (`8dd75ff3`): « Décomposer en facteurs premiers » had lost its plank bridges when it changed world; a
+  test guards them. The board was not opened in a browser.
+- **The machine** (`a3838928`, `9e5751e4`): his new rule, several heavy jobs at once when the machine allows it.
+  Measured: three at once empty the battery by about 1 % a minute with the charger in; it went from 59 % to 21 %, and the
+  heavy jobs were stopped until 30 %.
