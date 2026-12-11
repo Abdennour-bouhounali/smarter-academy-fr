@@ -1,0 +1,505 @@
+/* « L’atelier des nichoirs » — the world's own look over kit2d.css (classes `nx-…` of its drawings, `k2-…` of the kit).
+   Wood is pale (battens, plywood, cartons), every shape he handles has a brand-blue edge; RED only for what is left over
+   (an offcut, the pieces that stay in a tray). Consoles and cards stay light. */
+.k2-root[data-world='nest-boxes'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='nest-boxes'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* what he typed, judged: the field itself says which number is meant (a line of the panel has two) */
+.k2-root[data-world='nest-boxes'] .k2-field.is-no input {
+  border-color: #e0405e;
+  background: #fde8ec;
+}
+.k2-root[data-world='nest-boxes'] .k2-field.is-ok input {
+  border-color: #1aa3a3;
+  background: #e4f6f6;
+}
+
+/* ── the people ── */
+.nx-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.nx-zero {
+  pointer-events: none;
+}
+@keyframes nx-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── la scie: the ruler, the battens, the stop, the marks, the board ── */
+.nx-ruler rect {
+  fill: #fff8e6;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.nx-ruler path {
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.nx-ruler text {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.nx-ruler .nx-ruler__unit {
+  font-size: 14px;
+}
+.nx-wood {
+  fill: #f1dcb4;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.nx-wood.is-alt {
+  fill: #e8cd9c;
+}
+.nx-offcut {
+  fill: #ffd9df;
+  stroke: #e0405e;
+  stroke-width: 2.4;
+  animation: nx-blink 0.7s ease-in-out infinite;
+}
+.nx-batten__len {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.nx-batten__sawn {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #f7efdf;
+  stroke-width: 5px;
+}
+.nx-batten__sawn .is-off {
+  fill: #b3213f;
+}
+.nx-batten__sawn .is-none {
+  fill: #17703d;
+}
+.nx-stop__line {
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  pointer-events: none;
+}
+.nx-stop__zone {
+  fill: transparent;
+}
+.nx-stop__knob {
+  fill: #dfe9ff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.nx-stop text {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.nx-stop.is-live [data-nx-handle] {
+  cursor: ew-resize;
+}
+.nx-stop.is-live .nx-stop__knob {
+  fill: #3b6cf6;
+}
+.nx-stop.is-live text {
+  fill: #fff;
+}
+.nx-mark rect {
+  fill: #eef3ff;
+  stroke: #9fb5ef;
+  stroke-width: 1.5;
+}
+.nx-mark text {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.nx-board > rect {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.nx-board__title {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.nx-board__hook {
+  fill: #9fb5ef;
+}
+.nx-board__empty {
+  fill: none;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.nx-tag rect {
+  fill: #fff6e2;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.nx-tag text {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── les sachets: the trays, the screws and hooks, the bags, the dial ── */
+.nx-tray > rect {
+  fill: #fbf7ee;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.nx-tray__name {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.nx-screw rect {
+  fill: #3b6cf6;
+}
+.nx-screw path {
+  stroke: #3b6cf6;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.nx-hook path {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.nx-hook circle {
+  fill: #3b6cf6;
+}
+.nx-screw.is-left rect,
+.nx-hook.is-left circle {
+  fill: #e0405e;
+}
+.nx-screw.is-left path,
+.nx-hook.is-left path {
+  stroke: #e0405e;
+}
+.nx-tray.is-left .is-left {
+  animation: nx-blink 0.7s ease-in-out infinite;
+}
+/* a piece on its road between a tray and a bag (or back) */
+@keyframes nx-fly {
+  from {
+    transform: translate(var(--nx-ax), var(--nx-ay)) scale(1);
+  }
+  to {
+    transform: translate(var(--nx-bx), var(--nx-by)) scale(var(--nx-k));
+  }
+}
+.nx-fly {
+  pointer-events: none;
+  animation: nx-fly 0.4s ease-in-out both;
+}
+.nx-table {
+  fill: #f7efdf;
+  stroke: #e9dcc2;
+  stroke-width: 2;
+}
+.nx-bag > path:first-child {
+  fill: #ffffff;
+  stroke: #9fb5ef;
+  stroke-width: 2;
+}
+.nx-bag.is-lit > path:first-child {
+  stroke: #3b6cf6;
+}
+.nx-bag__zip {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.nx-bag__count {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.nx-dialrow {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.nx-dialrow .k2-field {
+  flex: 1;
+}
+.k2-btn.nx-dial {
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  height: 48px;
+  margin-bottom: 20px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+.k2-btn.nx-dial .katex {
+  display: block;
+  line-height: 1;
+}
+
+/* ── les cartons: the cartons, the prime cards, the tray « commun », the stacks and their levels ── */
+.nx-carton > rect:first-child {
+  fill: #f4e6cc;
+  stroke: #d9c19a;
+  stroke-width: 2;
+}
+.nx-carton__flap {
+  stroke: #d9c19a;
+  stroke-width: 2;
+}
+.nx-carton__label {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.nx-carton__name {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.nx-card rect {
+  fill: #fff6e2;
+  stroke: #3b6cf6;
+  stroke-width: 2.4;
+}
+.nx-card text {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.nx-card.is-small text {
+  font-size: 20px;
+}
+.nx-card[data-nx-piece] {
+  cursor: grab;
+}
+.nx-card[data-nx-piece]:hover rect,
+.nx-card.is-lifted rect,
+.nx-card.is-picked rect {
+  fill: #dfe9ff;
+  stroke-width: 3.5;
+}
+.nx-card.is-paired {
+  opacity: 0.3;
+}
+.nx-card.is-common rect {
+  fill: #dfe9ff;
+}
+.nx-common > rect {
+  fill: #f3f6fc;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+.nx-common text {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.nx-stacks__floor {
+  stroke: #9fb5ef;
+  stroke-width: 3;
+}
+.nx-stacks__none,
+.nx-stacks__name {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #5a6788;
+}
+.nx-stacks__p {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.nx-level__zone {
+  fill: transparent;
+}
+.nx-level.is-live .nx-level__zone {
+  cursor: ns-resize;
+}
+.nx-level__line {
+  stroke: #3b6cf6;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.nx-level__line.is-unset {
+  stroke: #9fb5ef;
+  stroke-dasharray: 6 6;
+}
+.nx-level__knob {
+  fill: #3b6cf6;
+}
+.nx-level__h {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #fff;
+  pointer-events: none;
+}
+.nx-level.is-ok .nx-level__line {
+  stroke: #1f9d55;
+}
+.nx-level.is-ok .nx-level__knob {
+  fill: #1f9d55;
+}
+.nx-level.is-no .nx-level__line {
+  stroke: #e0405e;
+}
+.nx-level.is-no .nx-level__knob {
+  fill: #e0405e;
+}
+
+/* ── le panneau: the plywood, the squares, the strip, the template, the sheet ── */
+.nx-ply {
+  fill: #f3e2c0;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.nx-square rect {
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.nx-square.is-k0 rect {
+  fill: #e8d0a2;
+}
+.nx-square.is-k1 rect {
+  fill: #ecd9b2;
+}
+.nx-square.is-k2 rect {
+  fill: #e3c894;
+}
+.nx-square.is-k3 rect {
+  fill: #efdfbf;
+}
+.nx-square text {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.nx-square {
+  cursor: pointer;
+}
+.nx-square__grid {
+  stroke: #3b6cf6;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
+.nx-strip {
+  fill: rgba(59, 108, 246, 0.06);
+  stroke: #9fb5ef;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.nx-strip.is-live {
+  fill: rgba(255, 201, 74, 0.25);
+  stroke: #3b6cf6;
+  cursor: pointer;
+}
+.nx-side {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.nx-template rect {
+  fill: rgba(223, 233, 255, 0.85);
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+}
+.nx-template text {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.nx-template[data-nx-piece] {
+  cursor: grab;
+}
+.nx-template.is-lifted rect {
+  fill: rgba(223, 233, 255, 0.95);
+}
+.nx-sheet rect {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.nx-sheet__title {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.nx-lineform {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.nx-lineform .k2-field input {
+  width: 64px;
+}
+.nx-lineform .k2-field__unit {
+  font-size: 20px;
+}
+.nx-lineform .k2-field__label,
+.nx-lineform .k2-field__hint {
+  display: none;
+}
+
+/* ── the plates over the scene: the formula line, the sheet's lines ── */
+.k2-root[data-world='nest-boxes'] .nx-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='nest-boxes'] .nx-formula:empty,
+.k2-root[data-world='nest-boxes'] .nx-line:empty {
+  display: none;
+}
+.k2-root[data-world='nest-boxes'] .nx-line {
+  font-size: 19px;
+  font-weight: 700;
+  color: #16203d;
+}
+
+/* ── the fiche's lab ── */
+.nx-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  color: #16203d;
+}
+.nx-lab input {
+  width: 4em;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+.nx-lab small {
+  color: #5a6788;
+}

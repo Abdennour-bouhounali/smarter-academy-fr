@@ -51,33 +51,6 @@ export function differences(a, b) {
   return steps;
 }
 
-// ───────────────────────── a convoy of the islands: which planks build its road ─────────────────────────
-
-/**
- * What a plank b does on the road of a convoy, gap after gap, as the world plays it: the coins run out first (a coin per
- * plank laid), else a piece is left, else it fills and the next gap is tried. `laid(a)` says whether he really laid b on
- * the gap a (from the world's log): the road stops at the first gap he did not try. → [{ a, did: 'fills'|'open'|'coins' }]
- */
-export function roadOf(gaps, purse, b, laid = () => true) {
-  const on = [];
-  let left = purse;
-  for (const a of gaps) {
-    if (!laid(a)) break;
-    const q = Math.floor(a / b);
-    if (q > left) {
-      on.push({ a, did: 'coins' });
-      break;
-    }
-    if (a % b) {
-      on.push({ a, did: 'open' });
-      break;
-    }
-    on.push({ a, did: 'fills' });
-    left -= q;
-  }
-  return on;
-}
-
 // ───────────────────────── the formulas (LaTeX, inside `$…$`; two backslashes in a JS string) ─────────────────────────
 
 /** « PGCD(a ; b) » as LaTeX. */
@@ -157,8 +130,6 @@ export function counted(n, [one, many]) {
 export const COINS = ['pièce', 'pièces'];
 /** The planks of a bridge: « 1 planche », « 21 planches ». */
 export const PLANKS = ['planche', 'planches'];
-/** Euclid's divisions: « 1 division », « 4 divisions ». */
-export const DIVISIONS = ['division', 'divisions'];
 /** The subtractions: « 1 soustraction », « 31 soustractions ». */
 export const SUBTRACTIONS = ['soustraction', 'soustractions'];
 /** The rows of a notebook: « 1 ligne », « 31 lignes ». */

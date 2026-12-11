@@ -108,7 +108,7 @@ both battens at HIS length, then the board is shown (15). Cases dealt after it: 
 - 24 cm and 72 cm: the whole small batten works. « 24 divise 72 : le PGCD est 24. »
 - Maël says « Le PGCD de 36 et 60, c'est 6 : 6 divise les deux. » « Qu'a fait Maël ? » Right: « 6 est un diviseur
   commun, mais pas le plus grand. » Wrong: « 6 ne divise pas 60. » (« 60 = 6 × 10 : 6 divise 60. »), « Rien : un
-  diviseur commun suffit. » (« Le PGCD est le plus grand des diviseurs communs. »).
+  diviseur commun suffit. » (« 36 et 60 ont plusieurs diviseurs communs : leur PGCD n'est pas n'importe lequel. »).
 
 **ÉCRIRE — the copy.** « Pour les perchoirs, Zoé coupe deux baguettes de 54 cm et 90 cm en morceaux de même longueur,
 sans chute. 1) Écris les diviseurs de 54. 2) Écris les diviseurs communs de 54 et 90. 3) Quelle est la plus grande
@@ -123,27 +123,31 @@ longueur possible ? Combien de morceaux obtient-elle ? »
 **The unknown:** the number of identical bags that uses everything — then the greatest one.
 
 **The scene:** the assembly table. Left: a tray of screws (« vis ») and a tray of hooks (« crochets »), each piece
-drawn. Centre: the row of bags. A dial sets the number of bags (typed, or its − / + held). Top: the formula line.
+drawn. Each tray's label says what is in it now. Centre: the row of bags. A dial sets the number of bags (typed, or its − / + held). Top: the formula line.
 
 **VIVRE, goal 1 — « Un sachet par nichoir ».** 30 screws and 18 hooks. « Choisis le nombre de sachets, puis
 distribue : tout doit partir, et tous les sachets doivent être identiques. » He sets a number and presses
-« Distribuer »: the pieces fly one by one, in turn, into the bags.
+« Distribuer »: the pieces travel from their tray to the bags, a full round at a time (one piece for each bag; a long
+deal sends several rounds together).
 
 - It works (1, 2, 3 or 6): nothing is left, the bags are identical, the line writes $30 = 6 \times 5$ and
   $18 = 6 \times 3$.
 - It does not (5: the screws go, 6 each, but 3 hooks stay in the tray; 9: the hooks go, 3 screws stay): what is left
-  blinks, « Il reste 3 crochets : 5 ne divise pas 18. », everything comes back.
+  blinks in its tray, counted (« Reste : 3 crochets »), « Il reste 3 crochets : 5 ne divise pas 18. ». **Everything stays
+  as it is until his next gesture**: the pieces then travel back to their trays, in front of him. No timer clears a try
+  (founder, 2026-12-11) — the same for a sawn batten, a typed line of the panel and a missed prediction, whose next case
+  comes on his button.
 - The goal ends with 6 bags, the most possible.
 
 **VIVRE, goal 2 — « Le plus de nichoirs possible ».** 45 screws and 30 hooks. He finds 15 bags, then types what one
 bag holds: 3 screws and 2 hooks. The line: $45 = 15 \times 3$, $30 = 15 \times 2$.
 
-**DIRE**
+**DIRE** — over the delivery the questions name, 30 screws and 18 hooks back on the table in their 6 bags.
 
-1. « Le nombre de sachets doit… » Right: « diviser à la fois le nombre de vis et le nombre de crochets. » Wrong:
+1. « Avec 30 vis et 18 crochets, le nombre de sachets doit… » Right: « diviser à la fois le nombre de vis et le nombre de crochets. » Wrong:
    « diviser le nombre total de pièces. » (« 4 divise 48, mais 30 vis en 4 sachets laissent 2 vis. »), « être plus
    petit que 18. » (« 5 est plus petit que 18 et laisse 3 crochets. »).
-2. « Le plus grand nombre de sachets, c'est… » Right: « le PGCD de 30 et 18. » Wrong: « le plus petit des deux
+2. « Avec 30 vis et 18 crochets, le plus grand nombre de sachets, c'est… » Right: « le PGCD de 30 et 18. » Wrong: « le plus petit des deux
    nombres, 18. » (« 30 vis en 18 sachets laissent 12 vis. »), « leur différence, 12. » (« 30 vis en 12 sachets
    laissent 6 vis. »).
 
@@ -156,18 +160,18 @@ of bags, then shows the answer (10). Cases dealt after it: 40 and 16 → 8, 36 a
 - 48 screws and 32 hooks, another question: « Zoé veut les sachets les plus légers possible. Combien de pièces par
   sachet ? » The most bags (16) give the lightest bag: 3 + 2 = 5 pieces. He types 5.
 - Maël says « 30 vis et 18 crochets : je fais 18 sachets, un crochet dans chacun. » « Qu'a fait Maël ? » Right:
-  « 18 ne divise pas 30 : il reste 12 vis. » Wrong: « Il a trop de sachets : il en faut moins de 10. » (« Le nombre
-  de sachets n'a pas de limite fixe : il doit diviser 30 et 18. »), « Rien : chaque sachet a son crochet. » (« Les
+  « 18 ne divise pas 30 : il reste 12 vis. » Wrong: « Il a trop de sachets : il en faut moins de 10. » (« Avec 45
+  vis et 30 crochets, on a fait 15 sachets : il n'y a pas de limite fixe. »), « Rien : chaque sachet a son crochet. » (« Les
   vis aussi doivent être partagées sans reste. »).
 
-**ÉCRIRE — the copy.** « Le club reçoit 84 vis et 60 crochets. Il prépare des sachets identiques en utilisant tout.
+**ÉCRIRE — the copy.** « Le club reçoit 96 vis et 84 crochets. Il prépare des sachets identiques en utilisant tout.
 
 1. Peut-il faire 6 sachets ? Justifie. 2) Combien de sachets peut-il faire, au plus ? 3) Que contient alors chaque
    sachet ? »
 
-- « 84 = 6 × [[14]] et 60 = 6 × [[10]] : 6 sachets, c'est [[possible|impossible]]. »
-- « Le plus grand nombre de sachets est PGCD(84 ; 60) = [[12]]. »
-- « Chaque sachet contient 84 ÷ 12 = [[7]] vis et 60 ÷ 12 = [[5]] crochets. »
+- « 96 = 6 × [[16]] et 84 = 6 × [[14]] : 6 sachets, c'est [[possible|impossible]]. »
+- « Le plus grand nombre de sachets est PGCD(96 ; 84) = [[12]]. »
+- « Chaque sachet contient 96 ÷ 12 = [[8]] vis et 84 ÷ 12 = [[7]] crochets. »
 
 ## Place 3 — « Les cartons » (`cartons`, module 3, key `K.factors`)
 
@@ -193,8 +197,9 @@ one on each card, do the same.)
 **VIVRE, goal 2 — « Avec des puissances ».** $504 = 2^3 \times 3^2 \times 7$ and $540 = 2^2 \times 3^3 \times 5$. The
 cards are now stacked by prime, the two stacks of one prime side by side. For each prime he drags the level line to
 the height BOTH stacks reach: 2 for the factor 2, 2 for the factor 3, 0 for 5 and for 7. The line:
-$\text{PGCD}(504 ; 540) = 2^2 \times 3^2 = 36$. A level set above the smaller stack is kept and answered: « Le carton
-de droite n'a que deux facteurs 2 : il ne peut pas en donner trois. »
+$\text{PGCD}(504 ; 540) = 2^2 \times 3^2 = 36$. A level set above the smaller stack is kept and answered by HIS
+height: « Le carton de droite n'a pas 3 facteurs 2 : il ne peut pas en donner autant. » « J'ai fini » judges every
+column, a line he never touched counting as 0 — so 5 and 7 need no gesture, only the idea that they stay out.
 
 **DIRE**
 
@@ -202,10 +207,10 @@ de droite n'a que deux facteurs 2 : il ne peut pas en donner trois. »
    exposants. » Wrong: « $2^3$ : le plus grand. » (« $2^3 = 8$ ne divise pas 540. »), « $2^5$ : on additionne. »
    (« $2^5 = 32$ ne divise ni 504 ni 540. »).
 2. « Et le facteur 7, présent d'un seul côté ? » Right: « On ne le garde pas : 7 ne divise pas 540. » Wrong: « On le
-   garde une fois. » (« 540 = 7 × 77 + 1 : 7 ne divise pas 540. »), « On garde 5 à sa place. » (« 5 ne divise pas 504. »).
+   garde une fois. » (« Avec un facteur 7, le partage de 540 laisserait un reste de 1. »), « On garde 5 à sa place. » (« 5 ne divise pas 504. »).
 
 **PRÉVOIR.** « $A = 2^2 \times 3 \times 5^2$ et $B = 2 \times 3^2 \times 5$. Quel est leur PGCD ? » He types the
-number; the cards pair by themselves, then the tray is read: $2 \times 3 \times 5 = 30$. Cases dealt after it:
+number; the cards pair by themselves into the tray, $2 \times 3 \times 5$; « = 30 » is written only when he had found it. Cases dealt after it:
 $2^3 \times 5$ and $2^2 \times 5^2$ → 20 · $2 \times 3^2$ and $2^2 \times 3 \times 7$ → 6 · $3^2 \times 7$ and
 $3 \times 7 \times 11$ → 21.
 
@@ -218,15 +223,13 @@ $3 \times 7 \times 11$ → 21.
   exposants : 216 ne divise ni 504 ni 540. » Wrong: « Il a oublié le 5 et le 7. » (« 5 et 7 ne sont pas communs : on
   ne les garde pas. »), « Rien : c'est le PGCD. » (« $2^3 \times 3^3 = 216$, et 504 = 216 × 2 + 72. »).
 
-**ÉCRIRE — the copy.** « Un magasin offre au club 720 vis et 840 crochets. On donne $720 = 2^4 \times 3^2 \times 5$ et
-$840 = 2^3 \times 3 \times 5 \times 7$. 1) Écris le PGCD de 720 et 840 en produit de facteurs premiers. 2) Calcule-le. 3) Combien de sachets identiques, au plus, et que contient chacun ? »
+**ÉCRIRE — the copy.** « Un magasin offre au club 960 vis et 1 080 crochets. On donne $960 = 2^6 \times 3 \times 5$ et
+$1\,080 = 2^3 \times 3^3 \times 5$. 1) Écris le PGCD de 960 et 1 080 en produit de facteurs premiers. 2) Calcule-le. 3) Combien de sachets identiques, au plus, et que contient chacun ? »
 
-- « PGCD(720 ; 840) = $2^{[[3]]} \times 3 \times$ [[5]] »
-- « PGCD(720 ; 840) = [[120]] »
-- « 120 sachets de 720 ÷ 120 = [[6]] vis et 840 ÷ 120 = [[7]] crochets. »
-
-If an exponent cannot be a hole of the page, the first line becomes « Le facteur 2 est gardé [[3]] fois, le facteur 3
-[[1]] fois, le facteur 5 [[1]] fois. »
+- « Dans le PGCD : le 2, gardé [[3]] fois ; le 3, [[1]] fois ; le 5, [[1]] fois. » (an exponent cannot be a hole of the
+  page)
+- « PGCD(960 ; 1 080) = [[120]] »
+- « Chaque sachet contient [[8]] vis et [[9]] crochets. »
 
 ## Place 4 — « Le panneau » (`panneau`, module 4, key `K.euclide`)
 
@@ -248,7 +251,7 @@ découpe le plus grand carré possible. » He carries the template onto the pane
   plus. »
 
 **VIVRE, goal 2 — « Écris la coupe avant la scie ».** Panel of 72 cm by 42 cm. For each cut he types the number of
-squares and what is left, then the saw runs HIS line; a remainder that is not smaller than the square's side is sawn
+squares and what is left, then the saw runs HIS line, which stays on the panel until he changes it; a remainder that is not smaller than the square's side is sawn
 once more in front of him (« Il reste 42 cm : un carré de 30 passe encore. »). The sheet: $72 = 1 \times 42 + 30$,
 $42 = 1 \times 30 + 12$, $30 = 2 \times 12 + 6$, $12 = 2 \times 6 + 0$. The side: 6 cm.
 
@@ -313,12 +316,12 @@ is a plain name.
 
 ## The last round
 
-1. **The parcel run — five questions:** PGCD(12 ; 20) (4 ; wrong 2, 6) · the PGCD of $2^2 \times 3$ and
-   $2 \times 3^2$ (6 ; wrong 12, 36) · after $58 = 3 \times 16 + 10$, the next division ($16 = 1 \times 10 + 6$ ;
+1. **The parcel run — five questions:** PGCD(12 ; 20) (4 ; wrong 2, 6) · the PGCD of $2^2 \times 7$ and
+   $2 \times 7^2$ (14 ; wrong 28, 196) · after $58 = 3 \times 16 + 10$, the next division ($16 = 1 \times 10 + 6$ ;
    wrong: $58 = 5 \times 10 + 8$, $10 = 0 \times 16 + 10$) · 40 screws and 25 hooks, the most identical bags (5 ;
    wrong 8, 1) · PGCD(17 ; 51) (17 ; wrong 1, 3).
-2. **The sort — four notebooks**, three trays (« juste », « un diviseur commun, mais pas le plus grand », « ne divise
-   pas les deux ») : PGCD(33 ; 44) = 11 (juste) · PGCD(48 ; 80) = 8 (pas le plus grand : 16 marche) ·
+2. **The sort — four notebooks**, « Que penses-tu de 12 ? », three answers (« C'est bien le PGCD », « C'est un diviseur
+   commun, mais pas le plus grand », « Il ne divise pas les deux nombres ») : PGCD(33 ; 44) = 11 (juste) · PGCD(48 ; 80) = 8 (pas le plus grand : 16 marche) ·
    PGCD(36 ; 54) = 12 (12 ne divise pas 54) · PGCD(28 ; 70) = 14 (juste).
 3. **The opening problem as a brevet copy:** « M. Brunet découpe un panneau de 105 cm sur 75 cm en carrés identiques,
    les plus grands possible, sans chute. 1) Écris les divisions de l'algorithme d'Euclide. 2) Quel est le côté d'un
@@ -339,15 +342,15 @@ Common divisors: 20 and 30 → 1, 2, 5, 10 · 36 and 60 → 1, 2, 3, 4, 6, 12 ·
 
 PGCD: (20 ; 30) 10 · (36 ; 60) 12 · (45 ; 75) 15 · (28 ; 42) 14 · (27 ; 45) 9 · (32 ; 40) 8 · (35 ; 48) 1 ·
 (24 ; 72) 24 · (54 ; 90) 18 = 54 ÷ 3 = 90 ÷ 5 · (30 ; 18) 6 · (45 ; 30) 15 · (50 ; 20) 10 · (40 ; 16) 8 ·
-(36 ; 27) 9 · (55 ; 33) 11 · (35 ; 24) 1 · (48 ; 32) 16 · (84 ; 60) 12, 84 = 12 × 7, 60 = 12 × 5 · (126 ; 90) 18,
+(36 ; 27) 9 · (55 ; 33) 11 · (35 ; 24) 1 · (48 ; 32) 16 · (96 ; 84) 12, 96 = 12 × 8, 84 = 12 × 7 · (126 ; 90) 18,
 126 = 18 × 7, 90 = 18 × 5 · (504 ; 540) 36 · (300 ; 90) 30 · (40 ; 100) 20 · (18 ; 84) 6 · (63 ; 231) 21 ·
-(28 ; 15) 1 · (30 ; 300) 30 · (720 ; 840) 120, 720 = 120 × 6, 840 = 120 × 7 · (40 ; 24) 8 · (72 ; 42) 6 ·
+(28 ; 15) 1 · (30 ; 300) 30 · (960 ; 1 080) 120, 960 = 120 × 8, 1 080 = 120 × 9 · (40 ; 24) 8 · (72 ; 42) 6 ·
 (91 ; 63) 7 · (85 ; 34) 17 · (99 ; 36) 9 · (76 ; 32) 4 · (1 078 ; 322) 14 · (49 ; 20) 1 · (132 ; 84) 12 ·
-(105 ; 75) 15 · (12 ; 20) 4 · (40 ; 25) 5 · (17 ; 51) 17 · (33 ; 44) 11 · (48 ; 80) 16 · (36 ; 54) 18 · (28 ; 70) 14.
+(105 ; 75) 15 · (12 ; 20) 4 · (28 ; 98) 14 · (40 ; 25) 5 · (17 ; 51) 17 · (33 ; 44) 11 · (48 ; 80) 16 · (36 ; 54) 18 · (28 ; 70) 14.
 
 Decompositions: 126 = 2·3²·7 · 90 = 2·3²·5 · 504 = 2³·3²·7 · 540 = 2²·3³·5 · 300 = 2²·3·5² · 40 = 2³·5 ·
 100 = 2²·5² · 18 = 2·3² · 84 = 2²·3·7 · 63 = 3²·7 · 231 = 3·7·11 · 28 = 2²·7 · 15 = 3·5 · 30 = 2·3·5 ·
-720 = 2⁴·3²·5 · 840 = 2³·3·5·7 · 2³·3³ = 216.
+960 = 2⁶·3·5 · 1 080 = 2³·3³·5 · 2³·3³ = 216.
 
 Euclid's lines: 85 = 2 × 34 + 17, 34 = 2 × 17 + 0 · 99 = 2 × 36 + 27, 36 = 1 × 27 + 9, 27 = 3 × 9 + 0 ·
 76 = 2 × 32 + 12, 32 = 2 × 12 + 8, 12 = 1 × 8 + 4, 8 = 2 × 4 + 0 · the others are written in their place.
@@ -361,8 +364,10 @@ Remainders said on screen: 30 by 4 → 2 · 36 by 5 → 1 · 18 by 5 → 3 · 30
 12;18 · 39;65 · 42;70 · 49;63 · 51;85 · 77;121 · 78;117 · 87;203 · 104;156 · 120;150 · 132;156 · 156;180 · 156;234 ·
 162;216 · 165;275 · 180;240 · 180;252 · 189;315 · 190;247 · 207;276 · 224;336 · 270;360 · 288;432 · 294;420 ·
 330;462 · 350;560 · 364;546 · 390;480 · 528;594 · 714;935. **The chapter's other stories** (D12): before writing
-`story.js`, check every pair of this page against the three other stories of the chapter, comments included — NOT
-checked yet against the first lesson's new story, which was still being built when this page was written.
+`story.js`, check every pair of this page against the three other stories of the chapter, comments included. Since
+2026-12-11 `world/story.test.js` does it at every run: the story's pairs against the bank, the other stories and the
+lesson's class test. It moved pairs of this page: 84 ; 60, 720 ; 840,
+12 ; 18, and the first window's 32 ; 48.
 
 ## The voice
 

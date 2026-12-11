@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import {
   CELLS,
   COINS,
-  DIVISIONS,
   PLANKS,
   ROWS,
   SUBTRACTIONS,
@@ -22,7 +21,6 @@ import {
   planksFill,
   planksOf,
   range,
-  roadOf,
   subTex,
 } from './numbers';
 
@@ -59,15 +57,6 @@ describe('authoring/numbers.js — the arithmetic', () => {
       [1, 39],
       [4, 0],
     ]);
-  });
-
-  it('a convoy: what a plank does gap after gap', () => {
-    expect(roadOf([152, 95, 57], Infinity, 8)).toEqual([
-      { a: 152, did: 'fills' },
-      { a: 95, did: 'open' },
-    ]);
-    expect(roadOf([259, 185], 12, 1)).toEqual([{ a: 259, did: 'coins' }]);
-    expect(roadOf([259, 185], 12, 37, (a) => a === 259)).toEqual([{ a: 259, did: 'fills' }]);
   });
 });
 
@@ -120,7 +109,6 @@ describe('authoring/numbers.js — the French agreement', () => {
   it('every table of the world agrees with 1 and with 2 and more', () => {
     const forms = (t) => [1, 2, 31].map((n) => counted(n, t).replace(NB, ' '));
     expect(forms(PLANKS)).toEqual(['1 planche', '2 planches', '31 planches']);
-    expect(forms(DIVISIONS)).toEqual(['1 division', '2 divisions', '31 divisions']);
     expect(forms(SUBTRACTIONS)).toEqual(['1 soustraction', '2 soustractions', '31 soustractions']);
     expect(forms(ROWS)).toEqual(['1 ligne', '2 lignes', '31 lignes']);
     expect(forms(CELLS)).toEqual(['1 case', '2 cases', '31 cases']);

@@ -11,7 +11,7 @@
  */
 import { int, pick } from '../../../../../../common/gameworld/kit/random';
 import { buildWave as wave, createLadder, SUMMARY } from '../../../../../../common/gameworld/kit/ladder';
-import { K } from './story';
+import { K } from './keys';
 import { commonDivisors, commonPowers, counted, euclid, frAll, gcd, pgcdTex as P, powTex, powersOf } from './math';
 
 /** Is gate value n right for this wave? ONE definition, used to build the wave, to judge the student and by the tests. */
@@ -357,7 +357,7 @@ export const { waveOf } = ladder;
  * (`practice.test.js` lists the words they must not hold). Laid as lesson 1's (walked), not walked for these names.
  */
 export const PRACTICE_MAP = {
-  root: 'Deux fossés, une planche',
+  root: 'L’atelier des nichoirs',
   positions: {
     root: [50, 7],
     [K.common]: [50, 40],
@@ -367,10 +367,10 @@ export const PRACTICE_MAP = {
     [EXAM]: [19, 36],
   },
   edges: [
-    ['root', K.common, 'Les premiers fossés'],
+    ['root', K.common, 'La scie'],
     [K.common, K.lots, null],
     [K.lots, K.factors, null],
-    [K.factors, K.euclide, 'Les fossés immenses'],
-    [K.euclide, EXAM, 'La jetée du phare'],
+    [K.factors, K.euclide, 'Les grands panneaux'],
+    [K.euclide, EXAM, 'Le panneau des toits'],
   ],
 };

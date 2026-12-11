@@ -134,6 +134,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La récolte du rucher » on kit2d (no three.js)',
   },
+  'nest-boxes': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « L’atelier des nichoirs » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

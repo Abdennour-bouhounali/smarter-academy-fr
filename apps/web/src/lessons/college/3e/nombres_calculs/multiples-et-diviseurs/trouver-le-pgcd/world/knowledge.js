@@ -5,8 +5,7 @@
  * Written with the lesson's own numbers (`NUMBERS` of math.js, never retyped) and its decompositions (math.js). The memo
  * items carry the ids of the four KEYS, which is what `pack.coach` and the board's knowledge card name. A card is open
  * when its key is held (`requires` is always a key); a card with `notebook` shows the memo sheet of its key. Card kinds:
- * only those of `kit/text.js`. No card names the final mission's numbers (1 462, 946, 86): the mission stays the
- * mission's. Every option of a memo quiz is computed by `journey.test.js`.
+ * only those of `kit/text.js`. No card names the trainer's reserved numbers (1 462, 946, 86). Every option of a memo quiz is computed by `journey.test.js`.
  */
 import { NUMBERS, commonDivisors, commonPowers, euclid, frAll, gcd, listFr, nb, powTex, powersOf, tx } from './math';
 
@@ -44,9 +43,9 @@ export const KNOWLEDGE_GRAPH = frAll({
       lane: 'center',
       requires: 'diviseurs-communs',
       title: 'Le PGCD de deux nombres',
-      subtitle: 'une planche pour deux fossés',
+      subtitle: 'une longueur pour deux tasseaux',
       context: {
-        text: `Une seule longueur de planche doit remplir deux fossés : elle divise les deux nombres. La plus longue, $${P(T1, T2)} = ${G_TW}$, construit les deux ponts avec le moins de planches.`,
+        text: `Une seule longueur de morceau doit couper deux tasseaux sans chute : elle divise les deux nombres. La plus longue, $${P(T1, T2)} = ${G_TW}$, donne le moins de morceaux.`,
       },
       reveals: ['rappel', 'diviseurs-communs'],
     },
@@ -96,7 +95,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'diviseurs-communs',
-      title: `Les fossés de ${T1} et ${T2}`,
+      title: `Les tasseaux de ${T1} et ${T2} cm`,
       subtitle: `$${P(T1, T2)} = ${G_TW}$`,
       context: {
         formula: `$${T1} = ${G_TW} \\times ${T1 / G_TW}$, $${T2} = ${G_TW} \\times ${T2 / G_TW}$`,
@@ -218,7 +217,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'euclide',
-      title: `Les fossés de ${nb(E1)} et ${nb(E2)}`,
+      title: `Les nombres ${nb(E1)} et ${nb(E2)}`,
       subtitle: `${EU_ROWS.length} divisions`,
       context: {
         formula: EU_ROWS.map((s) => `$${row(s)}$`).join(', '),
@@ -269,7 +268,7 @@ export const LESSON_KNOWLEDGE = {
           'Un diviseur commun de deux nombres divise l’un et l’autre ; le plus grand des diviseurs communs est leur PGCD.',
         memo: {
           rule: `d \\text{ divise } a \\text{ et } b\\ \\Rightarrow\\ d \\leqslant ${R('\\mathrm{PGCD}(a ; b)')}`,
-          hook: 'La plus longue planche qui remplit les deux fossés',
+          hook: 'La plus grande longueur qui coupe les deux tasseaux sans chute',
           example: `${P(T1, T2)} = ${G_TW}`,
           trap: 'Prendre la différence des deux nombres, ou un diviseur commun qui n’est pas le plus grand',
           exam: 'J’écris les diviseurs de chaque nombre, j’entoure ceux qui sont dans les deux listes, je garde le plus grand',

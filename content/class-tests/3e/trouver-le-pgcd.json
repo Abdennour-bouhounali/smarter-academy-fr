@@ -144,12 +144,12 @@
       "item": "3e.m1.r07",
       "pairOf": "s9",
       "kind": "number",
-      "text": "Quel est le plus grand nombre qui divise à la fois 32 et 48 ?",
+      "text": "Quel est le plus grand nombre qui divise à la fois 48 et 64 ?",
       "answer": 16,
       "check": {
         "type": "pgcd",
-        "a": 32,
-        "b": 48
+        "a": 48,
+        "b": 64
       }
     },
     {
@@ -157,16 +157,16 @@
       "item": "3e.m1.r07",
       "pairOf": "s10",
       "kind": "choice",
-      "text": "On range 24 billes rouges et 40 billes bleues dans des sachets identiques, sans qu’il reste rien. Combien de sachets peut-on faire, au plus ?",
-      "options": ["4", "8", "16"],
+      "text": "On range 32 billes rouges et 56 billes bleues dans des sachets identiques, sans qu’il reste rien. Combien de sachets peut-on faire, au plus ?",
+      "options": ["4", "8", "24"],
       "answer": 1,
       "check": {
         "type": "lots",
-        "a": 24,
-        "b": 40,
+        "a": 32,
+        "b": 56,
         "wrong": {
           "4": "common, not the greatest",
-          "16": "the difference"
+          "24": "the difference"
         }
       }
     },
@@ -246,11 +246,11 @@
       "id": "e8",
       "item": "3e.m1.r07",
       "kind": "number",
-      "text": "Combien de diviseurs communs ont 20 et 50 ?",
+      "text": "Combien de diviseurs communs ont 30 et 50 ?",
       "answer": 4,
       "check": {
         "type": "commonCount",
-        "a": 20,
+        "a": 30,
         "b": 50
       }
     }
@@ -356,13 +356,13 @@
       "id": "p8",
       "item": "3e.m1.r07",
       "kind": "truefalse",
-      "text": "$\\text{PGCD}(17 ; 51) = 17$",
+      "text": "$\\text{PGCD}(19 ; 76) = 19$",
       "answer": true,
       "check": {
         "type": "pgcdEquals",
-        "a": 17,
-        "b": 51,
-        "value": 17
+        "a": 19,
+        "b": 76,
+        "value": 19
       }
     }
   ]

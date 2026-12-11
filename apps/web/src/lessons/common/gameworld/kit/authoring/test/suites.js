@@ -27,7 +27,7 @@ import { rng } from '../../random';
 import { keysOfPoints } from '../../bankSitting';
 import { allQuestions, forgotten } from '../../sitting';
 import { boxesOf, pairKey, partsOf } from '../forgeBlocks';
-import { CELLS, COINS, DIVISIONS, PLANKS, ROWS, SUBTRACTIONS, gcd, range } from '../numbers';
+import { CELLS, COINS, PLANKS, ROWS, SUBTRACTIONS, gcd, range } from '../numbers';
 import { alone, bankPairs, islandNamesIn, linesWithBoth, pairLines, readBank, storiesOf } from './bank.js';
 // the one rule of a bridge with a marked stretch (pure, no three.js): the islands' stories are what this suite reads
 import { markVerdict } from '../../../divisorIsles/mark.js';
@@ -274,7 +274,16 @@ export const trueEqualities = (text) =>
 export const BIDI = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/;
 
 /** The tables of the world's counted nouns that every sentence is read against (numbers.js; the tiles of the palace). */
-export const NOUNS = [COINS, PLANKS, DIVISIONS, SUBTRACTIONS, ROWS, CELLS, ['dalle', 'dalles'], ['caisse', 'caisses']];
+export const NOUNS = [
+  COINS,
+  PLANKS,
+  ['division', 'divisions'],
+  SUBTRACTIONS,
+  ROWS,
+  CELLS,
+  ['dalle', 'dalles'],
+  ['caisse', 'caisses'],
+];
 
 const escape = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /**

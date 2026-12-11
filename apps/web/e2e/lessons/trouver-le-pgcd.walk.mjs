@@ -1,10 +1,10 @@
-// The walks of the second French lesson `trouver-le-pgcd` (3e, « Trouver le PGCD de deux nombres », world
-// `divisor-isles`) — a DESCRIPTOR for lib/lessonWalk (README there): only what the lesson's files cannot say — the walk's
-// own arithmetic of each verdict, and the words no screen may show before their tablet. Written from the design's « walk's
-// outline » (docs/reports/UNIT_3E_MULTIPLES_ET_DIVISEURS_DESIGN.md › Lesson 2), BEFORE the forges existed: the boxes of
-// each last step (`use`) are the names the design and the kit's blocks give them (`divisionRow`, `pgcdBox`, `powerBox`)
-// and must be checked against `world/forges.js` on the first run.
-// Run: E2E_SIZE=1366x768 node apps/web/e2e/lesson.mjs trouver-le-pgcd [story|hub|trainer|board|launch|sitting|all] [outDir]
+// The walks of the second French lesson `trouver-le-pgcd` (3e, « Trouver le PGCD de deux nombres ») OUTSIDE its story — a
+// DESCRIPTOR for lib/lessonWalk (README there): only what the lesson's files cannot say, the walk's own arithmetic.
+// The STORY is walked by e2e/nest-boxes.mjs: since 2026-12-11 the lesson plays in the flat world `nest-boxes`
+// (« L'atelier des nichoirs »), which has no 3D road, no forge and no dash, so this file holds none of their entries and
+// the parts `story` and `all` of e2e/lesson.mjs do not apply to it. The part `launch` starts on an island of a 3D road:
+// it does not apply either; its entry is kept as the record of the two tools.
+// Run: E2E_SIZE=1366x768 node apps/web/e2e/lesson.mjs trouver-le-pgcd [hub|board|sitting] [outDir]
 import { getItem } from '@smarter-academy/core/curriculum/fr/net/learningNet.js';
 import { gcd, common, divisions, isPrime, primeFactorsOf } from '../lib/lessonWalk/experiments.mjs';
 
@@ -84,30 +84,7 @@ function statementTrue(text) {
   return null;
 }
 
-/** A gate of the story's dash, of a practice wave or of a trainer tap: the walk's reading of the sentence. */
-function dashTrue(say, n) {
-  const t = clean(say);
-  let m = t.match(/diviseur commun de (\d+) et (\d+)/);
-  if (m) return n > 1 && Number(m[1]) % n === 0 && Number(m[2]) % n === 0;
-  m = t.match(/^Le plus de .+ identiques avec (\d+) .+ et (\d+) /);
-  if (m) return n === gcd(Number(m[1]), Number(m[2]));
-  const P = pgcds(t);
-  // « PGCD(a ; b) = PGCD(b ; □) »: the equality holds with n
-  if (P.length === 2) return n >= 1 && gcd(P[1][0], n) === gcd(...P[0]);
-  if (P.length === 1) return n === gcd(...P[0]);
-  return null;
-}
 const isGcd = (x, n) => n === gcd(x.a, x.b);
-/** Row i of Euclid's divisions as the kit's `divisionRow(i)` names its boxes: a_i = b_i × q_i + r_i. */
-const rows = (A, B) =>
-  Object.fromEntries(
-    divisions(A, B).flatMap((d, k) => [
-      [`a${k + 1}`, d.a],
-      [`b${k + 1}`, d.b],
-      [`q${k + 1}`, d.q],
-      [`r${k + 1}`, d.r],
-    ]),
-  );
 /** A decomposition [{ p, e }] of n, computed here. */
 const powersOf = (n) => {
   const out = [];
@@ -118,74 +95,9 @@ const powersOf = (n) => {
   }
   return out;
 };
-/** The two numbers of a case, whatever the forge names them (a pair: A, B; a sharing: nA, nB). */
-const two = (c) => [c.A ?? c.nA ?? c.a, c.B ?? c.nB ?? c.b];
-
 export default {
   id: 'trouver-le-pgcd',
   uid: 9310,
-  // the words of each key's name (its tablet's title is added by the library) — the design's « no rule told before its
-  // seal » table; case-sensitive substrings
-  forbidden: {
-    // (« la plus longue planche » is one of its own tiles — the mirror shows it as a choice; the benches keep « plus longue »)
-    'diviseurs-communs': ['commun', 'PGCD', 'plus grand'],
-    'lots-identiques': ['lots identiques', 'le plus de paniers'],
-    // the words of a forge's RIGHT tile (« les facteurs premiers communs », « son plus petit exposant », « le dernier
-    // reste qui n’est pas 0 ») are on its own tiles board, as choices: they are kept out of the benches (`benchForbidden`)
-    'pgcd-facteurs': ['facteurs communs'],
-    euclide: ['Euclide', 'algorithme'],
-  },
-  // what the two benches (the sheet at C, the division notebook at E) never say while a key is left
-  benchForbidden: ['plus petit exposant', 'dernier reste', 'reste qui n’est pas 0', 'plus longue', 'le plus de'],
-  // the convoys (story.js › CONVOYS): « jumeaux » 90 / 54 (15 coins), « grands » 1 736 / 980 (193), « euclide »
-  // 52 015 / 31 209 (807), « jetee » 1 462 / 946 (55). A first plank refused by the second gap on « jumeaux » and
-  // « euclide » (the library computes it: 45, then 515); the purse run out on « jumeaux » (3), « grands » (7) and
-  // « jetee » (2) — never on « euclide » (its only plank under 65 is 1: 807 planks). A reload on island B (inside the
-  // first convoy). The design's outline tried 27, 9, 14, 20 806 and 43: the library chooses its own wrong planks.
-  story: { wrongFirst: ['jumeaux', 'euclide'], purseOut: ['jumeaux', 'grands', 'jetee'], reloadOn: 1 },
-  // a sharing has no bridge to carry (A10): its log never says « planche »
-  notBridge: ['lots-identiques'],
-  truth: {
-    // a plank on two gaps with a purse: it builds both bridges with the fewest planks exactly when it is their PGCD
-    'diviseurs-communs': (c) => c.d === gcd(...two(c)),
-    // a sharing: k baskets leave no fruit (`deal`), k is the most (`most`), each basket holds x and y (`lot`)
-    'lots-identiques': (c) => {
-      const [a, b] = two(c);
-      const k = c.k ?? c.d;
-      const shares = a % k === 0 && b % k === 0;
-      if (c.kind === 'most') return k === gcd(a, b);
-      if (c.kind === 'lot') return shares && c.x * k === a && c.y * k === b;
-      return shares;
-    },
-    'pgcd-facteurs': (c) => c.d === gcd(...two(c)),
-    euclide: (c) => c.d === gcd(...two(c)),
-  },
-  use: {
-    // (75 ; 45): the planks that fill both, smallest first, then the one to make
-    'diviseurs-communs': (c) => {
-      const [a, b] = two(c);
-      return { ...Object.fromEntries(common(a, b).map((d, i) => [`d${i + 1}`, d])), g: gcd(a, b) };
-    },
-    // 35 apples and 56 pears: the most baskets, then what one holds
-    'lots-identiques': (c) => {
-      const [a, b] = two(c);
-      const g = gcd(a, b);
-      return { k: g, x: a / g, y: b / g };
-    },
-    // 2⁴ × 3³ × 5 and 2² × 3⁴ × 7: the exponent of each common prime (`powerBox`, « e<p> »), then the value
-    'pgcd-facteurs': (c) => {
-      const [a, b] = two(c);
-      const g = gcd(a, b);
-      return { ...Object.fromEntries(powersOf(g).map((f) => [`e${f.p}`, f.e])), g };
-    },
-    // (1 073 ; 957): row 1's quotient and remainder (its pair is printed), rows 2 and 3 whole, then the PGCD
-    euclide: (c) => {
-      const [a, b] = two(c);
-      const { a1, b1, ...boxes } = rows(Math.max(a, b), Math.min(a, b));
-      return { ...boxes, g: gcd(a, b) };
-    },
-  },
-  dash: dashTrue,
   // the practice waves (world/practice.js) and the trainer's taps
   gate: {
     common: (x, n) => n > 1 && x.a % n === 0 && x.b % n === 0,

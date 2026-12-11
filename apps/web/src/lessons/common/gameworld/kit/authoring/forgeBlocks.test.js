@@ -11,7 +11,6 @@ import {
   firstBreak,
   firstWrong,
   fractionBox,
-  fromLog,
   fromRounds,
   gather,
   givenDivision,
@@ -73,7 +72,12 @@ const forge = {
   key: 'toy',
   ...J,
   caseId: idOf,
-  evidence: fromLog({ of: 'farq', gaps: [152, 95, 57], make: caseOf, lived: [19], caseId: idOf }),
+  evidence: gather({
+    own: (row) => row.of === 'farq',
+    fromRow: (row) => ([152, 95, 57].includes(row.a) ? [caseOf(152, 95, row.b)] : []),
+    lived: [caseOf(152, 95, 19)],
+    caseId: idOf,
+  }),
   predictCases: noPredictions,
   attacks: attacksOf({ ...J, caseId: idOf, pool: POOL, hard: [caseOf(66, 24, 14), caseOf(66, 24, 6)] }),
 };

@@ -1,10 +1,11 @@
 /**
  * 3e — « Trouver le PGCD de deux nombres » (lesson 2 of the chapter « Multiples et diviseurs », programme item
- * `3e.m1.r07`). A v2 lesson: the student plays it in the world « L’archipel des diviseurs » (`lesson.pack.js`, `world/`),
- * built from the French net's learning points (`npm run lesson:brief -- trouver-le-pgcd`) and the design
- * `docs/reports/UNIT_3E_MULTIPLES_ET_DIVISEURS_DESIGN.md` (lesson 2). It has NO module page: the `modules` below are DATA
- * — their ids and numbers are how progress is stored (the world marks them, `onModule`; `world/story.js › MODULE_KEYS`
- * says which keys each one needs), every report reads them, and their addresses redirect to the lesson's home.
+ * `3e.m1.r07`). A v2 lesson: since 2026-12-11 the student plays it in its own flat world « L’atelier des nichoirs »
+ * (`nest-boxes`, kit2d; `lesson.pack.js`, `world/`), built from the French net's learning points
+ * (`npm run lesson:brief -- trouver-le-pgcd`) and the design `docs/reports/DESIGN_2D_TROUVER_LE_PGCD.md`. It has NO
+ * module page: the `modules` below are DATA — their ids and numbers are how progress is stored (the world marks them;
+ * `world/keys.js › MODULE_KEYS` says which keys each one needs), every report reads them, and their addresses redirect
+ * to the lesson's home.
  * DRAFT (`.draft`): renamed `lesson.config.js` by `npm run lesson:assemble`.
  */
 export const LESSON_BASE_PATH = '/courses/college/3e/nombres_calculs/trouver-le-pgcd';
@@ -73,14 +74,14 @@ export const LESSON_CONFIG = {
       slug: 'diviseurs-communs',
       path: `${LESSON_BASE_PATH}/diviseurs-communs`,
       title: 'Diviseurs communs et PGCD',
-      desc: 'Une seule longueur de planche pour deux fossés, et une pièce par planche : la plus longue qui remplit les deux.',
+      desc: 'Deux tasseaux coupés en morceaux de même longueur, sans chute : toutes les longueurs, puis la plus grande.',
       stage: 'trigger',
       teachesLearningPointIds: ['3e_trouver-le-pgcd_P1'],
       color: 'indigo',
       style: 'featured',
       estimatedMin: 12,
       difficulty: 2,
-      actionText: 'Je cherche la planche',
+      actionText: 'Je règle la scie',
     },
     {
       id: '02',
@@ -88,14 +89,14 @@ export const LESSON_CONFIG = {
       slug: 'lots-identiques',
       path: `${LESSON_BASE_PATH}/lots-identiques`,
       title: 'Partager en lots identiques',
-      desc: 'Des pommes et des poires en paniers identiques, sans qu’il reste un fruit.',
+      desc: 'Des vis et des crochets en sachets identiques, sans qu’il reste une pièce : le plus de sachets possible.',
       stage: 'discovery',
       teachesLearningPointIds: ['3e_trouver-le-pgcd_P4'],
       color: 'violet',
       style: 'featured',
       estimatedMin: 8,
       difficulty: 2,
-      actionText: 'Je remplis les paniers',
+      actionText: 'Je remplis les sachets',
     },
     {
       id: '03',
@@ -103,7 +104,7 @@ export const LESSON_CONFIG = {
       slug: 'par-les-facteurs-premiers',
       path: `${LESSON_BASE_PATH}/par-les-facteurs-premiers`,
       title: 'Le PGCD par les facteurs premiers',
-      desc: 'Deux longs fossés, leurs décompositions au tableur : lire la planche sur les deux produits.',
+      desc: 'Les étiquettes de deux cartons en facteurs premiers : les paires communes, au plus petit exposant.',
       stage: 'discovery',
       teachesLearningPointIds: ['3e_trouver-le-pgcd_P2'],
       color: 'emerald',
@@ -118,7 +119,7 @@ export const LESSON_CONFIG = {
       slug: 'algorithme-d-euclide',
       path: `${LESSON_BASE_PATH}/algorithme-d-euclide`,
       title: 'L’algorithme d’Euclide',
-      desc: 'Des fossés trop longs pour le tableur : des divisions enchaînées jusqu’au reste 0.',
+      desc: 'Un panneau découpé en plus grands carrés, encore et encore : des divisions enchaînées jusqu’au reste 0.',
       stage: 'practice_lab',
       teachesLearningPointIds: ['3e_trouver-le-pgcd_P3'],
       color: 'amber',
@@ -127,15 +128,15 @@ export const LESSON_CONFIG = {
       difficulty: 3,
       actionText: 'J’enchaîne les divisions',
     },
-    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the final mission of the world
-    // (world/story.js › PROBLEM_MODULE): the jetty of the lighthouse, two stretches, one plank he makes, 55 coins.
+    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the last round's brevet copy
+    // (the opening question proved): the roofs cut from a panel of 105 cm by 75 cm. Its slug is DATA, kept.
     {
       id: '05',
       number: 5,
       slug: 'la-jetee-du-phare',
       path: `${LESSON_BASE_PATH}/la-jetee-du-phare`,
       title: 'Problème de la leçon',
-      desc: 'La jetée du phare : une seule planche pour deux tronçons, avec la méthode de son choix.',
+      desc: 'Les toits des nichoirs : les plus grands carrés identiques dans un panneau de 105 cm sur 75 cm.',
       stage: 'practice_lab',
       track: 'problem',
       teachesLearningPointIds: ['3e_trouver-le-pgcd_P1', '3e_trouver-le-pgcd_P3'],

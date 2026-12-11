@@ -399,3 +399,26 @@ before its commit and 33 in « La récolte du rucher », already on `dev`. Both 
 - **The machine** (`a3838928`, `9e5751e4`): his new rule, several heavy jobs at once when the machine allows it.
   Measured: three at once empty the battery by about 1 % a minute with the charger in; it went from 59 % to 21 %, and the
   heavy jobs were stopped until 30 %.
+
+## Task D, lesson 2 — `trouver-le-pgcd` plays in its own flat world, « L'atelier des nichoirs » (`nest-boxes`)
+
+A technology class makes nest boxes: a saw whose stop he sets (common divisors), identical bags of screws and hooks
+(sharing), two cartons whose prime cards are paired (the PGCD by prime factors), a panel cut in the largest squares
+(Euclid). The old islands road of this lesson is deleted with its forges and their tests.
+
+**Checked**
+
+- The agent's walk `nest-boxes.mjs` at 1366×768, voice on: 1 138 checks, 0 FAIL. I read its log and looked at 27 of its
+  screens; I did not run the walk a second time, to spare the battery, and no file it plays changed after it.
+- All checks on a separate copy holding `dev` and this lesson only: web suite 9 768 passed, **1 red**; scripts 190
+  passed, 1 skipped; lint, `check:lessons`, `check:unused`, `check:unreached`, `check:format` green.
+- The red test: the story's pair 34 ; 85 stands in the OLD story of `fraction-irreductible`, which its new story
+  replaces. The test was not touched; so this commit is pushed together with that lesson's.
+- 38 findings of the review corrected. Four lines of the bank hold two numbers of the story without
+  pairing them; the test names them as exceptions (read by hand).
+- Four questions of the lesson's class test changed, because they asked numbers of the story (e1, e2, e8, p8).
+- Local publish: backup `backups/smart-academy-db_2026-12-11_before-nest-boxes.sql`; five modules updated; health gate
+  and activation drift green.
+- Voice: 202 lines, 10 832 characters, plus 2 144 for the corrections (the agent's numbers).
+
+**Not checked**: nobody has played it by hand or heard its clips; the class board was not opened in a browser.

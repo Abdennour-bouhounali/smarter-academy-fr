@@ -105,7 +105,7 @@ await w.run(async () => {
   for (const [name, unit, id] of [
     ['ligne-express', 'organisation_gestion_donnees_fonctions', 'fonction-lineaire'],
     ['food-truck', 'organisation_gestion_donnees_fonctions', 'notion-de-fonction'],
-    ['divisor-isles', 'nombres_calculs', 'trouver-le-pgcd'],
+    ['divisor-isles', 'nombres_calculs', 'fraction-irreductible'],
   ]) {
     r = await visit(name, lessonUrl(unit, id), async () => {
       await page.click('[data-lesson-home-enter]').catch(() => {});

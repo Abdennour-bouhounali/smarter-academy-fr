@@ -8,8 +8,10 @@ export const LESSON_PACK = {
   id: 'trouver-le-pgcd',
   // PAUSED (owner, 2026-11-18): phones are not built for now — the lesson is for the laptop and the tablet.
   phone: false,
-  // the student's game world: the unit's world, played with this lesson's story and content
-  world: { id: 'divisor-isles', content: () => import('./world').then((m) => m.lesson) },
+  // the student's game world: its own flat world « L’atelier des nichoirs » (kit2d), played with this lesson's story
+  world: { id: 'nest-boxes', content: () => import('./world').then((m) => m.lesson) },
+  // « Espace d’entraînement »: the practice ladder and the trainer (`world/index.js › ladder`, `trainer`)
+  training: true,
   // the lesson's knowledge sheets — the board's knowledge card, the rule the exam coach reminds. They live in the
   // world's folder and are the lesson's ONLY knowledge (the world's « carte des connaissances » too, LESSON_V2.md §2).
   knowledge: () => import('./world/knowledge.js').then((m) => m.LESSON_KNOWLEDGE),

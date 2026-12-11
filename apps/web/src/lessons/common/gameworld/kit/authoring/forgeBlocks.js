@@ -14,7 +14,7 @@
  *   const J = judge({ slots: [NEXT, STOP, MAKE], right: { next: 'sr', stop: 'zero', make: 'last' },
  *     says: (rule, c) => iqRun(rule, c.A, c.B).made === c.d });
  *   const forge = { key: 'iqlidis', ...J, caseId: plankId, predictCases: noPredictions,
- *     evidence: fromLog({ of: 'iqlidis', gaps: [1833, 546], make: iqCase, lived: [39], caseId: plankId }),
+ *     evidence: gather({ own: (r) => r.of === 'iqlidis', fromRow: rowCase, lived: [iqCase(1833, 546, 39)], caseId: plankId }),
  *     attacks: attacksOf({ ...J, caseId: plankId, pool: pairPool({ A: [6, 40], B: (a) => [a + 1, 60],
  *       d: (a, b) => [1, b], make: iqCase, exclude: BANK_PAIRS }), hard: [iqCase(63, 45, 18), iqCase(63, 45, 9)] }),
  *     use: { make: makerOf(pairsOutside(IQ_USE, BANK_PAIRS), (A, B) => ({ A, B, rows: euclid(A, B) })),
@@ -182,21 +182,6 @@ export const gather =
     const facts = lived.filter((f) => !his.some((c) => caseId(c) === caseId(f)));
     return [...his, ...facts, ...uniq.filter((c) => c.mirror)];
   };
-
-/**
- * `gather` for a key met on a CONVOY: every plank b he fired on one of its `gaps` is ONE case `make(A, B, b)` of the
- * pair (`pair`, default the first two gaps); `lived` = the planks the story guarantees he crossed with.
- *
- *   // three gaps 152, 95, 57 (the third the first minus the second), each plank asked of 152 and 95; he crossed with 19
- *   evidence: fromLog({ of: 'farq', gaps: [152, 95, 57], make: farqCase, lived: [19], caseId: farqId }),
- */
-export const fromLog = ({ of, gaps, pair = gaps.slice(0, 2), make, lived = [], caseId }) =>
-  gather({
-    own: (row) => row.of === of,
-    fromRow: (row) => (gaps.includes(row.a) ? [make(pair[0], pair[1], row.b)] : []),
-    lived: lived.map((d) => make(pair[0], pair[1], d)),
-    caseId,
-  });
 
 /**
  * The evidence of a forge that KEEPS its experiment in the mirror (`inquiry`): what the experiment handed back, round by

@@ -1,46 +1,29 @@
 /**
- * The arithmetic of lesson `trouver-le-pgcd` — PURE. The PGCD, the divisors, Euclid's divisions, a convoy's road, the
- * French agreement of a counted noun, the world's noun tables and French typography (`fr`, `frAll`) are the authoring
- * kit's (`kit/authoring/numbers.js`), RE-EXPORTED here, never copied (only those an app file imports: D52); the prime
- * factors of n are the world's (`divisorIsles/factorLadder.js`); the longest prime the spreadsheet of the islands
- * reaches is the world's too (`divisorIsles/sheet.js`); the French writing of a whole number is the core's (`formatFr`
- * « 52 015 », `texFr` « 52\,015 »).
+ * The arithmetic of lesson `trouver-le-pgcd` — PURE. The PGCD, the common divisors, Euclid's divisions, the French
+ * agreement of a counted noun and French typography (`fr`, `frAll`) are the authoring kit's (`kit/authoring/numbers.js`),
+ * RE-EXPORTED here, never copied (only those an app file imports: D52); the prime factors of n are the world's
+ * (`divisorIsles/factorLadder.js`); the French writing of a whole number is the core's (`formatFr` « 52 015 »).
  *
- * What is this lesson's own: its NUMBERS (ONE place — the story, the tablets, the knowledge page, the trainer, the forges
- * and the tests read them) and the writing of a decomposition with its powers as LaTeX (`powersOf`, `powTex`: the same
- * as lesson 1's math.js — a candidate for the kit, reported, not moved: not this brief's).
+ * What is this lesson's own: the NUMBERS of its knowledge page and its trainer (the flat world's own numbers are in
+ * `story.js`) and the writing of a decomposition with its powers as LaTeX (`powersOf`, `powTex`).
  */
 import { formatFr, texFr } from '@smarter-academy/core';
 import { primeFactors } from '../../../../../../common/gameworld/divisorIsles/factorLadder';
-import { MAX_LINES, primesUpTo } from '../../../../../../common/gameworld/divisorIsles/sheet';
 
-// only what an app file of the lesson imports (defects.md D52): the forges agent adds what its forges need
 export {
-  CELLS,
-  COINS,
-  DIVISIONS,
-  PLANKS,
-  ROWS,
-  coinsLeft,
   commonDivisors,
   counted,
-  divisorsOf,
   euclid,
   fr,
   frAll,
   gcd,
   listFr,
   pgcdTex,
-  planksOf,
-  range,
-  roadOf,
 } from '../../../../../../common/gameworld/kit/authoring/numbers';
 
 /**
- * THE NUMBERS of the lesson (`docs/reports/UNIT_3E_MULTIPLES_ET_DIVISEURS_DESIGN.md`, lesson 2 « Numbers »), each checked
- * against lesson 1's bank and every French story by the design's collision check (`check.mjs`, all CLEAR — the script
- * `lesson-bank-numbers.mjs` refuses a lesson with no bank yet). Four convoys: two gaps, ONE plank length made at the head
- * island's workshop (typed), a coin per plank laid. No purse is exact: each pays the PGCD and not the next common plank.
+ * THE NUMBERS of the knowledge page and the trainer, each clear of the lesson's bank. They were the gaps of the former
+ * 3D road (« twins », « deal », « mission »…): a `purse` and a `plank` are what its bridges took, read by no screen now.
  */
 export const NUMBERS = {
   /**
@@ -92,9 +75,6 @@ export const NUMBERS = {
    */
   mission: { gaps: [1462, 946], purse: 55, plank: 86 },
 };
-
-/** The longest prime the spreadsheet of the islands writes a line for (its 24 lines: 2 … 89). */
-export const SHEET_LAST = primesUpTo(1000)[MAX_LINES - 1];
 
 // ───────────────────────── writing numbers and decompositions ─────────────────────────
 

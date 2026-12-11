@@ -1,338 +1,559 @@
-// THE STORY of trouver-le-pgcd: the shared checks (authoring kit), then what is this road's own — four convoys whose
-// purses pay the PGCD and not the next common plank, the WHOLE instruction of every step, the card on the right, the
-// forges on their islands, the final mission as a convoy that ends the story, and no default of the pilot's store.
-import { describe, it, expect } from 'vitest';
-import {
-  agreementErrors,
-  buildersOf,
-  describeStory,
-  stringsIn,
-  typographyErrors,
-} from '../../../../../../common/gameworld/kit/authoring/test/suites.js';
-import { T as WORLD } from '../../../../../../common/gameworld/divisorIsles/strings';
-import { isPrime, primeFactors } from '../../../../../../common/gameworld/divisorIsles/factorLadder';
-import { NUMBERS, SHEET_LAST, commonDivisors, euclid, gcd } from './math';
-import { K, MODULE_KEYS, STORY, TABLETS } from './story';
+// The story of « L’atelier des nichoirs »: playable by kit2d, its numbers re-computed by an oracle of its own (divisors
+// by trial, the PGCD as the greatest of them, Euclid's lines by its own loop), its windows in the order of the keys, its
+// words born where the lesson names them, its cards short, its voice clean.
+import { describe, expect, it } from 'vitest';
+import { holesOf } from '../../../../../../common/gameworld/kit2d/copy';
+import { storyErrors } from '../../../../../../common/gameworld/kit2d/world2d';
+import { cutsOf, euclid as worldEuclid } from '../../../../../../common/gameworld/nestBoxes/field';
+import { LAB_RANGE, labLines } from '../../../../../../common/gameworld/nestBoxes/labs';
+import cartonsSrc from '../../../../../../common/gameworld/nestBoxes/places/cartons.js?raw';
+import panneauSrc from '../../../../../../common/gameworld/nestBoxes/places/panneau.js?raw';
+import sachetsSrc from '../../../../../../common/gameworld/nestBoxes/places/sachets.js?raw';
+import scieSrc from '../../../../../../common/gameworld/nestBoxes/places/scie.js?raw';
 import { KEYS } from './journey';
+import { BAGS, CARTONS, HOOK_PANEL, PANELS, SAW, STORY } from './story';
+import { spoken } from './voice';
+import classTest from '../../../../../../../../../../content/class-tests/3e/trouver-le-pgcd.json';
+import {
+  bankPairs,
+  linesWithBoth,
+  pairLines,
+  readBank,
+  storiesOf,
+} from '../../../../../../common/gameworld/kit/authoring/test/bank';
 
-const ID = 'trouver-le-pgcd';
-const T = STORY.text;
-const { twins: TW, factors: FC, euclide: EU, mission: MI } = NUMBERS;
-const CONVOYS = ['jumeaux', 'grands', 'euclide', 'jetee'];
-const GAPS = [TW.gaps, FC.gaps, EU.gaps, MI.gaps];
-/** The island where each key's forge opens (the design page's road) — what the hooks of story.js must do. */
-const FORGE_ISLAND = { [K.common]: 2, [K.lots]: 2, [K.factors]: 4, [K.euclide]: 6 };
-
-/**
- * A game the story's hooks read: the segments, the keys held, the plank in hand, the purse of each convoy (the coins its
- * standing bridges took), and the world's commands — what `Game.js` gives them (`convoyOf`, `convoyTail`, `purseOf`).
- */
-function fake({ stage = 0, keys = [], held = null, log = [] } = {}) {
-  const segs = STORY.segments.map((s, index) => ({ ...s, index, complete: false, builtWith: null }));
-  const opened = [];
-  const said = [];
-  const modules = [];
-  const convoyOf = (seg) => (seg?.convoy ? segs.filter((s) => s.convoy === seg.convoy) : null);
-  return {
-    T,
-    state: { stage, keys: [...keys], held },
-    segs,
-    isl: STORY.islands,
-    flags: {},
-    log,
-    opened,
-    said,
-    modules,
-    convoyOf,
-    convoyTail: (seg) => Boolean(convoyOf(seg)) && convoyOf(seg)[0] !== seg,
-    purseOf(seg) {
-      const of = STORY.convoys[seg?.convoy]?.purse;
-      if (of == null) return null;
-      const paid = convoyOf(seg)
-        .filter((s) => s.complete)
-        .reduce((n, s) => n + s.a / s.builtWith, 0);
-      return { of, left: of - paid, n: 2 };
-    },
-    openForge: (k) => opened.push(k),
-    say: (s) => said.push(s),
-    onModule: (m) => modules.push(m),
-    refreshObjective() {},
-    save() {},
+// ── AN ORACLE OF ITS OWN: nothing of the world's or the lesson's code ──
+const divisors = (n) => {
+  const out = [];
+  for (let d = 1; d <= n; d += 1) if (n % d === 0) out.push(d);
+  return out;
+};
+const common = (a, b) => divisors(a).filter((d) => b % d === 0);
+/** The PGCD as its name says: the greatest of the common divisors. */
+const pgcd = (a, b) => common(a, b).at(-1);
+const factors = (n) => {
+  const out = [];
+  let m = n;
+  for (let d = 2; m > 1; d += 1)
+    while (m % d === 0) {
+      out.push(d);
+      m /= d;
+    }
+  return out;
+};
+const pow = (n) => {
+  const out = {};
+  for (const p of factors(n)) out[p] = (out[p] ?? 0) + 1;
+  return out;
+};
+/** Euclid's lines [a, b, q, r] down to the remainder 0, by subtracting b as long as it fits. */
+const lines = (a, b) => {
+  const out = [];
+  let [x, y] = [a, b];
+  while (y > 0) {
+    let q = 0;
+    let r = x;
+    while (r >= y) {
+      r -= y;
+      q += 1;
+    }
+    out.push([x, y, q, r]);
+    [x, y] = [y, r];
+  }
+  return out;
+};
+const right = (list) => list.filter((c) => c.right).map((c) => c.text.replace(/[\u00a0\u202f]/g, ' '));
+const place = (id) => STORY.places.find((p) => p.id === id);
+/** Every text of a part of the story (a function is called on small plain numbers). */
+const textsOf = (part) => {
+  const out = [];
+  const walk = (v) => {
+    if (typeof v === 'string') out.push(v);
+    else if (typeof v === 'function') out.push(String(v(12, 34, 5, 6)));
+    else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => k !== 'formula' && walk(x));
   };
-}
+  walk(part);
+  return out;
+};
+/** The talk of a place up to (not including) one of its keys, in the order it is written. */
+const talkBefore = (id, key) => {
+  const entries = Object.entries(STORY.talk[id]);
+  return Object.fromEntries(
+    entries.slice(
+      0,
+      entries.findIndex(([k]) => k === key),
+    ),
+  );
+};
 
-/** Sentences the story's functions build, with the arguments the road gives them (0, 1, 2 and 11+ where they count). */
-const BUILT = [
-  ...CONVOYS.map((c) => T.objective.make(c)),
-  ...CONVOYS.flatMap((c, i) => [
-    T.objective.carry(c, 1, 0),
-    T.objective.carry(c, 18, 1),
-    T.objective.carry(c, 2, GAPS[i][0]),
-  ]),
-  T.objective.tail(TW.gaps[1], TW.plank, 7),
-  T.objective.tail(EU.gaps[1], EU.plank, 802),
-  T.objective.convoyBack(STORY.islands[0].name),
-  ...GAPS.map(([, b]) => T.say.tailAsk(b)),
-  T.say.headOk(TW.gaps[0], TW.plank, 10, TW.gaps[1]),
-  T.say.headOk(EU.gaps[0], EU.plank, 802, EU.gaps[1]),
-  T.say.tailOk(TW.gaps[1], TW.plank, 7),
-  T.say.tailOk(MI.gaps[1], MI.plank, 27),
-  T.say.tailOk(FC.gaps[1], 1, 0),
-  T.say.gap(1),
-  T.say.gap(36),
-  T.say.gapShort(9),
-  T.say.convoyBack(STORY.islands[2].name, 1),
-  T.say.convoyBack(STORY.islands[4].name, 10403),
-  T.say.convoyReset(52015),
-  T.say.crafted(10403),
-  T.recall.bridge(1736, 28, 62),
-  T.recall.first(EU.gaps[0], EU.plank),
-  T.recall.paid(1, 14),
-  T.recall.paid(5, 0),
-  T.recall.plank(9, [
-    { a: 90, did: 'fills' },
-    { a: 54, did: 'coins' },
-  ]),
-  T.recall.plank(27, [{ a: 90, did: 'open' }]),
-];
-
-/** The words of each key's name and of what it states: none in a sentence played before its forge, nor in a name. */
-const KEY1 = /commun|PGCD|plus grand|plus long|diviseur(?!s\s*:)/i;
-const KEY2 = /identique|panier|partag/i;
-const KEY3 = /exposant|plus petit|commun/i;
-const KEY4 = /dernier reste|n’est pas 0|non nul|algorithme|Euclide/i;
-const opening = [
-  T.title,
-  T.subtitle,
-  T.say.hello,
-  T.objective.make('jumeaux'),
-  T.objective.carry('jumeaux', 27, 15),
-  T.objective.carry('jumeaux', 9, 5),
-  T.objective.tail(54, 9, 5),
-  T.objective.convoyBack(STORY.islands[0].name),
-  T.say.tailAsk(54),
-  T.say.headOk(90, 9, 5, 54),
-  T.say.headOk(90, 18, 10, 54),
-  T.say.tailOk(54, 18, 7),
-  T.say.gap(9),
-  T.say.convoyBack(STORY.islands[0].name, 0),
-  T.say.crafted(18),
-  T.recall.first(90, 18),
-  T.recall.paid(5, 10),
-  T.recall.plank(18, [
-    { a: 90, did: 'fills' },
-    { a: 54, did: 'fills' },
-  ]),
-];
-const toKey3 = [
-  T.say.grands,
-  T.objective.make('grands'),
-  T.objective.carry('grands', 14, 193),
-  T.objective.tail(980, 28, 131),
-  T.say.tailAsk(980),
-  T.say.headOk(1736, 14, 69, 980),
-  T.say.tailOk(980, 28, 96),
-  T.recall.first(1736, 28),
-  T.recall.plank(14, [
-    { a: 1736, did: 'fills' },
-    { a: 980, did: 'coins' },
-  ]),
-];
-const toKey4 = [
-  T.say.euclide,
-  T.objective.make('euclide'),
-  T.objective.carry('euclide', 20806, 807),
-  T.objective.tail(31209, 10403, 802),
-  T.say.tailAsk(31209),
-  T.say.headOk(52015, 10403, 802, 31209),
-  T.say.tailOk(31209, 10403, 799),
-  T.recall.plank(20806, [{ a: 52015, did: 'open' }]),
-];
-
-describeStory({
-  id: ID,
-  story: STORY,
-  tablets: TABLETS,
-  keys: KEYS,
-  sentences: BUILT,
-  before: {
-    [K.common]: { words: KEY1, lines: opening },
-    [K.lots]: { words: KEY2, lines: opening },
-    [K.factors]: { words: KEY3, lines: toKey3 },
-    [K.euclide]: { words: KEY4, lines: [...opening, ...toKey3, ...toKey4] },
-  },
-});
-
-describe('trouver-le-pgcd — its own road', () => {
-  it('four convoys, the design’s numbers: each purse pays the PGCD and not the next common plank', () => {
-    expect(STORY.segments.map((s) => s.a)).toEqual([90, 54, 1736, 980, 52015, 31209, undefined, 1462, 946]);
-    expect(STORY.segments.map((s) => s.convoy ?? null)).toEqual([
-      'jumeaux',
-      'jumeaux',
-      'grands',
-      'grands',
-      'euclide',
-      'euclide',
-      null,
-      'jetee',
-      'jetee',
+describe('the story', () => {
+  it('holds everything a kit2d world needs', () => {
+    expect(storyErrors(STORY)).toEqual([]);
+  });
+  it('four places, four windows in the order of the keys, the modules 1 to 4', () => {
+    expect(STORY.places.map((p) => p.id)).toEqual(['scie', 'sachets', 'cartons', 'panneau']);
+    expect(STORY.places.map((p) => p.key)).toEqual(KEYS);
+    expect(Object.keys(STORY.windows)).toEqual(KEYS);
+    expect(STORY.places.map((p) => p.module)).toEqual([1, 2, 3, 4]);
+    for (const p of STORY.places) expect(p.name.length, p.name).toBeLessThanOrEqual(14);
+  });
+  it('the opening question: a panel of 105 by 75 cut into squares of 15 cm, 35 roofs; 25 and 5 are not it', () => {
+    const [a, b] = HOOK_PANEL;
+    expect(lines(a, b)).toEqual([
+      [105, 75, 1, 30],
+      [75, 30, 2, 15],
+      [30, 15, 2, 0],
     ]);
-    for (const [i, gaps] of GAPS.entries()) {
-      const purse = STORY.convoys[CONVOYS[i]].purse;
-      const g = gcd(...gaps);
-      expect(STORY.segments.find((s) => s.convoy === CONVOYS[i]).holdsWith).toBe(g);
-      // the PGCD builds both within the purse; the next common plank (the longest below it) needs more coins
-      expect(buildersOf(gaps, purse)).toEqual([g]);
-      const next = commonDivisors(...gaps)
-        .filter((d) => d < g)
-        .at(-1);
+    expect(pgcd(a, b)).toBe(15);
+    expect((a / 15) * (b / 15)).toBe(35);
+    expect([b % 25, a % 25]).toEqual([0, 5]); // 25 divides 75, leaves 5 cm on 105
+    expect(common(a, b)).toEqual([1, 3, 5, 15]); // 5 divides both, not the greatest
+    expect(STORY.hook.right).toBe('c15');
+    expect(STORY.hook.answers.map(([, t]) => t)).toEqual(['5 cm', '15 cm', '25 cm']);
+    expect(STORY.hook.panel).toEqual({ a, b });
+    expect(holesOf(STORY.hook.problem)).toEqual(['30', '2', '0', '15', '35']);
+  });
+  it('la scie: 20 and 30, then 36 and 60; the predictions; 35 and 48, 24 and 72; Zoé’s 54 and 90', () => {
+    const S = place('scie').set;
+    expect(common(...SAW.first)).toEqual([1, 2, 5, 10]);
+    expect([30 % 4, 20 % 4]).toEqual([2, 0]); // 4 works for 20 only: 2 cm of offcut on 30
+    expect(common(...SAW.all)).toEqual([1, 2, 3, 4, 6, 12]);
+    expect(STORY.talk.scie.longest).toContain('10 cm');
+    expect(STORY.talk.scie.dire2Q).toContain('1, 2, 3, 4, 6, 12');
+    for (const d of common(...SAW.all)) expect(12 % d).toBe(0); // each length of the board divides 12
+    expect(SAW.predict.map(([a, b]) => pgcd(a, b))).toEqual([15, 14, 9, 8]);
+    expect(pgcd(...SAW.coprime)).toBe(1);
+    expect(common(...SAW.coprime)).toEqual([1]);
+    expect(pgcd(...SAW.divides)).toBe(24);
+    expect(SAW.divides[1] % SAW.divides[0]).toBe(0);
+    // Maël's 6: a common divisor of 36 and 60, not the greatest; 60 = 6 × 10
+    expect(common(36, 60)).toContain(SAW.mael);
+    expect(pgcd(36, 60)).toBeGreaterThan(SAW.mael);
+    expect(6 * 10).toBe(60);
+    // the reasons: 5 divides 60 and leaves 1 cm on 36; 1 and 3 are on the board; 5 is not
+    expect([60 % 5, 36 % 5]).toEqual([0, 1]);
+    expect(common(36, 60)).toEqual(expect.arrayContaining([1, 3]));
+    expect(common(36, 60)).not.toContain(5);
+    expect(right(S.maelSays)).toEqual(['6 est un diviseur commun, mais pas le plus grand']);
+    // the copy: 54 and 90
+    expect(divisors(54)).toEqual([1, 2, 3, 6, 9, 18, 27, 54]);
+    expect(common(...SAW.copy)).toEqual([1, 2, 3, 6, 9, 18]);
+    expect([54 / 18, 90 / 18, 54 / 18 + 90 / 18]).toEqual([3, 5, 8]);
+    expect(holesOf(S.copy)).toEqual(['9', '18', '18', '18', '8']);
+  });
+  it('les sachets: 30 and 18 into 6 bags, 45 and 30 into 15 of 3 + 2; the predictions; 35 and 24; 48 and 32', () => {
+    const S = place('sachets').set;
+    const [v, c] = BAGS.first;
+    expect(common(v, c)).toEqual([1, 2, 3, 6]);
+    expect([v / 6, c / 6]).toEqual([5, 3]);
+    expect([c % 5, v % 9]).toEqual([3, 3]); // 5 bags leave 3 hooks, 9 leave 3 screws
+    expect(pgcd(...BAGS.most)).toBe(15);
+    expect([45 / 15, 30 / 15]).toEqual([3, 2]);
+    expect(STORY.talk.sachets.holdOk).toContain('3 vis et 2 crochets');
+    expect(BAGS.predict.map(([a, b]) => pgcd(a, b))).toEqual([10, 8, 9, 11]);
+    expect(pgcd(...BAGS.coprime)).toBe(1);
+    const g = pgcd(...BAGS.light);
+    expect([g, 48 / g, 32 / g, (48 + 32) / g]).toEqual([16, 3, 2, 5]);
+    // the reasons: 4 divides 48 = 30 + 18, but 30 screws in 4 bags leave 2; 30 in 18 leave 12; 30 in 12 leave 6
+    expect([(v + c) % 4, v % 4, c % 5, v % 18, v % 12]).toEqual([0, 2, 3, 12, 6]);
+    expect(right(S.mostIs)).toEqual(['le PGCD de 30 et 18']);
+    expect(v % BAGS.mael).toBe(12);
+    // the copy: 96 and 84
+    const [a, b] = BAGS.copy;
+    expect([a / 6, b / 6]).toEqual([16, 14]);
+    expect(pgcd(a, b)).toBe(12);
+    expect([a / 12, b / 12]).toEqual([8, 7]);
+    expect(holesOf(S.copy)).toEqual(['16', '14', 'possible', '12', '8', '7']);
+  });
+  it('les cartons: 126 and 90 pair into 18; 504 and 540 level at 2² × 3² = 36; the predictions; the copy', () => {
+    const S = place('cartons').set;
+    const [a, b] = CARTONS.pairs;
+    expect([factors(a), factors(b)]).toEqual([
+      [2, 3, 3, 7],
+      [2, 3, 3, 5],
+    ]);
+    expect(pgcd(a, b)).toBe(18);
+    expect([a / 18, b / 18, pgcd(7, 5)]).toEqual([7, 5, 1]);
+    const [x, y] = CARTONS.powers;
+    expect([pow(x), pow(y)]).toEqual([
+      { 2: 3, 3: 2, 7: 1 },
+      { 2: 2, 3: 3, 5: 1 },
+    ]);
+    expect(pgcd(x, y)).toBe(2 ** 2 * 3 ** 2);
+    // the reasons: 2³ = 8 does not divide 540; 2⁵ = 32 divides neither; 540 = 7 × 77 + 1; 5 does not divide 504
+    expect([y % 8, x % 32, y % 32, 7 * 77 + 1, x % 5]).toEqual([4, 24, 28, 540, 4]);
+    // Maël's 2³ × 3³ = 216: 504 = 216 × 2 + 72, and 216 does not divide 540
+    expect([2 ** 3 * 3 ** 3, 216 * 2 + 72, y % 216 === 0]).toEqual([216, 504, false]);
+    expect(right(S.exponent)).toEqual(['$2^2$ : le plus petit des deux exposants']);
+    // the predictions: 300 = 2² × 3 × 5² and 90 = 2 × 3² × 5 → 30; 40, 100 → 20; 18, 84 → 6; 63, 231 → 21
+    expect(CARTONS.predict.map(([p, q]) => [pow(p), pow(q)])).toEqual([
+      [
+        { 2: 2, 3: 1, 5: 2 },
+        { 2: 1, 3: 2, 5: 1 },
+      ],
+      [
+        { 2: 3, 5: 1 },
+        { 2: 2, 5: 2 },
+      ],
+      [
+        { 2: 1, 3: 2 },
+        { 2: 2, 3: 1, 7: 1 },
+      ],
+      [
+        { 3: 2, 7: 1 },
+        { 3: 1, 7: 1, 11: 1 },
+      ],
+    ]);
+    expect(CARTONS.predict.map(([p, q]) => pgcd(p, q))).toEqual([30, 20, 6, 21]);
+    expect([pow(28), pow(15), pgcd(...CARTONS.coprime)]).toEqual([{ 2: 2, 7: 1 }, { 3: 1, 5: 1 }, 1]);
+    expect(pgcd(...CARTONS.divides)).toBe(30);
+    // the copy: 960 = 2⁶ × 3 × 5, 1 080 = 2³ × 3³ × 5 → 2³ × 3 × 5 = 120: 8 screws and 9 hooks
+    const [m, n] = CARTONS.copy;
+    expect([pow(m), pow(n)]).toEqual([
+      { 2: 6, 3: 1, 5: 1 },
+      { 2: 3, 3: 3, 5: 1 },
+    ]);
+    expect(pgcd(m, n)).toBe(2 ** 3 * 3 * 5);
+    expect([m / 120, n / 120]).toEqual([8, 9]);
+    expect(holesOf(S.copy)).toEqual(['3', '1', '1', '120', '8', '9']);
+  });
+  it('le panneau: Euclid’s lines of every panel; 15 squares of 8 cm; the predictions; 1 078 and 322; 49 and 20', () => {
+    const S = place('panneau').set;
+    expect(lines(...PANELS.first)).toEqual([
+      [40, 24, 1, 16],
+      [24, 16, 1, 8],
+      [16, 8, 2, 0],
+    ]);
+    expect((40 / 8) * (24 / 8)).toBe(15);
+    expect(STORY.talk.panneau.proof).toContain('15 carrés de 8 cm');
+    expect(lines(...PANELS.typed)).toEqual([
+      [72, 42, 1, 30],
+      [42, 30, 1, 12],
+      [30, 12, 2, 6],
+      [12, 6, 2, 0],
+    ]);
+    expect([(72 / 6) * (42 / 6), 42 % 30]).toEqual([84, 12]);
+    expect(PANELS.predict.map(([a, b]) => pgcd(a, b))).toEqual([7, 17, 9, 4]);
+    expect(PANELS.predict.map(([a, b]) => lines(a, b).length)).toEqual([3, 2, 3, 4]);
+    expect(lines(...PANELS.numbers)).toEqual([
+      [1078, 322, 3, 112],
+      [322, 112, 2, 98],
+      [112, 98, 1, 14],
+      [98, 14, 7, 0],
+    ]);
+    expect(pgcd(...PANELS.numbers)).toBe(14);
+    expect(lines(...PANELS.coprime)).toEqual([
+      [49, 20, 2, 9],
+      [20, 9, 2, 2],
+      [9, 2, 4, 1],
+      [2, 1, 2, 0],
+    ]);
+    // the copy: 132 and 84 → 12, 11 × 7 = 77 squares
+    expect(lines(...PANELS.copy)).toEqual([
+      [132, 84, 1, 48],
+      [84, 48, 1, 36],
+      [48, 36, 1, 12],
+      [36, 12, 3, 0],
+    ]);
+    expect([132 / 12, 84 / 12, (132 / 12) * (84 / 12)]).toEqual([11, 7, 77]);
+    expect(holesOf(S.copy)).toEqual(['48', '36', '12', '3', '12', '77']);
+    expect(right(S.which)).toEqual(['le dernier reste non nul : le côté du dernier carré']);
+  });
+  it('the world’s saw cuts what the oracle computes: one square per unit of each quotient, of the divisor’s side', () => {
+    const all = [
+      HOOK_PANEL,
+      PANELS.first,
+      PANELS.typed,
+      ...PANELS.predict,
+      PANELS.coprime,
+      PANELS.numbers,
+      PANELS.copy,
+    ];
+    for (const [a, b] of all) {
+      const L = lines(a, b);
       expect(
-        gaps.reduce((n, a) => n + a / next, 0),
-        CONVOYS[i],
-      ).toBeGreaterThan(purse);
-      // no purse is exact: (a + b) ÷ coins is not a plank that builds
-      const sum = gaps[0] + gaps[1];
-      expect(sum % purse === 0 && buildersOf(gaps, purse).includes(sum / purse), CONVOYS[i]).toBe(false);
+        worldEuclid(a, b).map(({ a: x, b: y, q, r }) => [x, y, q, r]),
+        `${a} × ${b}`,
+      ).toEqual(L);
+      if (a > 200) continue;
+      const sq = cutsOf(a, b);
+      expect(sq.length, `${a} × ${b}`).toBe(L.reduce((s, [, , q]) => s + q, 0));
+      for (const s of sq) expect(s.s, `${a} × ${b}`).toBe(L[s.k][1]);
+      // the squares fill the panel exactly
+      expect(sq.reduce((s, x) => s + x.s * x.s, 0)).toBe(a * b);
     }
-    // the purses' window: 18 needs 8 coins of 15, 9 needs 16; 28 needs 97 of 193, 14 needs 194; 10 403 needs 8 of 807,
-    // 103 needs 808; 86 needs 28 of 55, 43 needs 56
-    expect([90 / 18 + 54 / 18, 90 / 9 + 54 / 9]).toEqual([8, 16]);
-    expect([1736 / 28 + 980 / 28, 1736 / 14 + 980 / 14]).toEqual([97, 194]);
-    expect([52015 / 10403 + 31209 / 10403, 52015 / 103 + 31209 / 103]).toEqual([8, 808]);
-    expect([1462 / 86 + 946 / 86, 1462 / 43 + 946 / 43]).toEqual([28, 56]);
   });
-
-  it('the decompositions and the notebook the benches write; the spreadsheet cannot reach 10 403', () => {
-    expect(primeFactors(1736)).toEqual([2, 2, 2, 7, 31]);
-    expect(primeFactors(980)).toEqual([2, 2, 5, 7, 7]);
-    expect(primeFactors(52015)).toEqual([5, 101, 103]);
-    expect(primeFactors(31209)).toEqual([3, 101, 103]);
-    expect(primeFactors(1462)).toEqual([2, 17, 43]);
-    expect(primeFactors(946)).toEqual([2, 11, 43]);
-    expect(euclid(52015, 31209).map((s) => [s.a, s.b, s.q, s.r])).toEqual([
-      [52015, 31209, 1, 20806],
-      [31209, 20806, 1, 10403],
-      [20806, 10403, 2, 0],
+  it('the check-up and the last round compute', () => {
+    expect([42 / 6, divisors(13).length, 47 % 6, 47 - 6, 2 ** 3 * 3, 3 * 5 ** 2]).toEqual([7, 2, 5, 41, 24, 75]);
+    expect(factors(45)).toEqual([3, 3, 5]);
+    expect([pgcd(12, 20), 20 % 6]).toEqual([4, 2]);
+    expect([2 ** 2 * 7, 2 * 7 ** 2, pgcd(28, 98), 98 % 28, 28 * 7]).toEqual([28, 98, 14, 14, 196]);
+    expect([3 * 16 + 10, 1 * 10 + 6]).toEqual([58, 16]);
+    expect(lines(58, 16).slice(0, 2)).toEqual([
+      [58, 16, 3, 10],
+      [16, 10, 1, 6],
     ]);
-    expect(SHEET_LAST).toBe(89);
-    expect(isPrime(101) && 101 > SHEET_LAST).toBe(true);
-    // the final mission: every error of the lesson is refused by the world
-    for (const b of [516, 430, 5, 946]) expect(1462 % b, String(b)).not.toBe(0);
-    expect(1462 % 43 === 0 && 946 % 43 === 0).toBe(true);
+    expect([pgcd(40, 25), 25 % 8, pgcd(17, 51), 17 * 3]).toEqual([5, 1, 17, 51]);
+    // the four notebooks
+    expect([pgcd(33, 44), pgcd(48, 80), pgcd(36, 54), pgcd(28, 70)]).toEqual([11, 16, 18, 14]);
+    expect([48 % 8, 80 % 8, 54 % 12]).toEqual([0, 0, 6]);
+    expect(STORY.rush.sort.map((s) => right(s.choices)[0])).toEqual([
+      'C’est bien le PGCD',
+      'C’est un diviseur commun, mais pas le plus grand',
+      'Il ne divise pas les deux nombres',
+      'C’est bien le PGCD',
+    ]);
   });
-
-  it('the workshops: on the first island of each convoy (an anvil), typed, up to the longer gap — no store', () => {
-    const heads = STORY.segments.filter((s) => s.workshop);
-    expect(heads.map((s) => s.a)).toEqual([90, 1736, 52015, 1462]);
-    for (const s of heads) {
-      expect(s.workshop).toMatchObject({ min: 1, max: Math.max(...GAPS[CONVOYS.indexOf(s.convoy)]), typed: true });
-      expect(STORY.islands[STORY.segments.indexOf(s)].feature, s.id).toBe('anvil');
+  it('no pair of the story stands in the bank, in another story of the platform, or in the lesson’s class test', () => {
+    const { check, rush } = STORY;
+    const story = {
+      hook: [HOOK_PANEL],
+      scie: [SAW.first, SAW.all, ...SAW.predict, SAW.coprime, SAW.divides, SAW.copy],
+      sachets: [BAGS.first, BAGS.most, ...BAGS.predict, BAGS.coprime, BAGS.light, BAGS.copy],
+      cartons: [CARTONS.pairs, CARTONS.powers, ...CARTONS.predict, CARTONS.coprime, CARTONS.divides, CARTONS.copy],
+      panneau: [PANELS.first, PANELS.typed, ...PANELS.predict, PANELS.numbers, PANELS.coprime, PANELS.copy],
+      // the windows' examples, the last round: their texts are checked below to hold these numbers
+      windows: [
+        [56, 72],
+        [60, 45],
+        [280, 100],
+        [95, 57],
+      ],
+      rush: [
+        [12, 20],
+        [28, 98],
+        [58, 16],
+        [40, 25],
+        [17, 51],
+      ],
+      sort: [
+        [33, 44],
+        [48, 80],
+        [36, 54],
+        [28, 70],
+      ],
+    };
+    expect(check.questions).toHaveLength(5); // the check-up asks one number at a time: no pair
+    expect(Object.keys(rush)).toContain('sort');
+    const written = `${textsOf(STORY.windows).join(' ')} ${textsOf(rush).join(' ')}`.replace(/\D+/g, ' ');
+    for (const [a, b] of [...story.windows.filter(([x]) => x !== 280), ...story.rush, ...story.sort])
+      for (const x of [a, b]) expect(` ${written} `, `${a} ; ${b}`).toContain(` ${x} `);
+    const bank = readBank('trouver-le-pgcd');
+    const named = bankPairs(bank);
+    const others = storiesOf({ exceptId: 'trouver-le-pgcd' });
+    // a line of the bank that holds both numbers without pairing them (read one by one, 2026-12-11): two marks of one
+    // axis, a length 1,50 m by 1,20 m, the division 52 = 20 × 2 + 12, the divisors of 51
+    const readByHand = ['20;30', '20;50', '12;20', '17;51'];
+    const valueIn = (x) => (Array.isArray(x) ? x.reduce((v, [p, e]) => v * p ** e, 1) : x);
+    const inTest = new Set(
+      ['start', 'end', 'pool']
+        .flatMap((k) => classTest[k])
+        .filter((q) => q.check.a && q.check.b)
+        .map((q) => [valueIn(q.check.a), valueIn(q.check.b)].sort((x, y) => x - y).join(';')),
+    );
+    expect(inTest.size).toBeGreaterThan(12);
+    const met = new Set();
+    for (const [where, list] of Object.entries(story))
+      for (const pair of list) {
+        const [x, y] = [...pair].sort((p, q) => p - q);
+        const key = `${x};${y}`;
+        expect(met.has(key), `${where} ${key}: played twice`).toBe(false);
+        met.add(key);
+        expect(named.has(key), `${where} ${key}: a pair of the bank`).toBe(false);
+        if (!readByHand.includes(key)) expect(linesWithBoth(bank, x, y), `${where} ${key}: the bank`).toEqual([]);
+        expect(
+          others.flatMap((o) => pairLines(o.text, x, y).map((l) => `${o.file}: ${l.trim().slice(0, 100)}`)),
+          `${where} ${key}: another story`,
+        ).toEqual([]);
+        expect(inTest.has(key), `${where} ${key}: the class test`).toBe(false);
+      }
+  });
+  it('the class test’s pairs compute: the PGCD, the lots and their traps, the number of common divisors', () => {
+    const all = ['start', 'end', 'pool'].flatMap((k) => classTest[k]);
+    const by = (id) => all.find((q) => q.id === id);
+    for (const q of all) {
+      const { type, a, b, value } = q.check;
+      if (type === 'pgcd' || type === 'euclid') expect(q.answer, q.id).toBe(pgcd(a, b));
+      if (type === 'pgcdEquals') expect(q.answer, q.id).toBe(pgcd(a, b) === value);
+      if (type === 'commonCount') expect(q.answer, q.id).toBe(common(a, b).length);
+      if (type === 'lots') expect(Number.parseInt(q.options[q.answer], 10), q.id).toBe(pgcd(a, b));
     }
-    // K1 and the final mission have NO bench (the lists are his, on paper); K3 and K4 get the forges agent's benches
-    expect(heads[0].workshop.bench).toBeUndefined();
-    expect(heads[3].workshop.bench).toBeUndefined();
-    expect(STORY.segments.some((s) => s.boss)).toBe(false);
-    expect(STORY.islands).toHaveLength(10);
+    expect(by('e1')).toMatchObject({ check: { a: 48, b: 64 }, answer: 16 });
+    expect(by('e2').options.map((o) => Number.parseInt(o, 10))).toEqual([4, 8, 56 - 32]);
+    expect(by('p8')).toMatchObject({ check: { a: 19, b: 76 }, answer: true });
   });
-
-  it('the WHOLE instruction of every bridge, from the hooks, short enough for the card (212)', () => {
-    const seen = [];
-    STORY.segments.forEach((seg, i) => {
-      for (const held of [null, seg.holdsWith, 1]) {
-        const game = fake({ stage: i, keys: KEYS, held });
-        const o = STORY.objective(game, game.segs[i]);
-        if (seg.kind !== 'bridge') expect(o, seg.id).toBe(null);
-        else {
-          expect(o, `${seg.id} ${held}`).toBeTruthy();
-          seen.push(o);
+  it('the windows compute: their formulas, their examples', () => {
+    expect([pgcd(36, 60), 30 / 6, 18 / 6, pgcd(504, 540)]).toEqual([12, 5, 3, 36]);
+    expect(common(56, 72)).toEqual([1, 2, 4, 8]);
+    expect([pgcd(60, 45), 60 / 15, 45 / 15]).toEqual([15, 4, 3]);
+    expect([pgcd(2 ** 3 * 5 * 7, 2 ** 2 * 5 ** 2), 2 ** 2 * 5]).toEqual([20, 20]);
+    expect(lines(95, 57)).toEqual([
+      [95, 57, 1, 38],
+      [57, 38, 1, 19],
+      [38, 19, 2, 0],
+    ]);
+  });
+  it('the lab answers with the oracle’s PGCD, for every pair it is given', () => {
+    const W = STORY.windows;
+    for (const key of KEYS) expect(W[key].lab.first).toHaveLength(2);
+    expect(LAB_RANGE).toEqual([1, 9999]);
+    for (let a = 1; a <= 60; a += 1)
+      for (let b = 1; b <= 60; b += 7) {
+        const g = pgcd(a, b);
+        expect(labLines(W[KEYS[0]].lab, a, b).at(-1), `${a} ; ${b}`).toMatch(new RegExp(`= ${g}\\$$`));
+        expect(labLines(W[KEYS[2]].lab, a, b).at(-1), `${a} ; ${b}`).toMatch(new RegExp(`= ${g}\\$$`));
+        expect(labLines(W[KEYS[3]].lab, a, b).at(-1), `${a} ; ${b}`).toBe(
+          // one division only: there is no remainder but 0 to read
+          Math.max(a, b) % Math.min(a, b) === 0
+            ? `Reste 0 dès la première division : le PGCD est le diviseur, ${g}.`
+            : `Dernier reste non nul : ${g}.`,
+        );
+        expect(labLines(W[KEYS[1]].lab, a, b)[0], `${a} ; ${b}`).toContain(`Au plus ${g} lot`);
+      }
+  });
+  it('every question has ONE right answer and two wrong ones, each with its reason', () => {
+    for (const q of [...STORY.check.questions, ...STORY.rush.questions]) {
+      expect(q.wrong, q.q).toHaveLength(2);
+      for (const [t, why] of q.wrong) {
+        expect(t, q.q).not.toBe(q.right);
+        expect(why.length, q.q).toBeGreaterThan(10);
+      }
+    }
+    const lists = [
+      ...STORY.rush.sort.map((s) => [s.text, s.choices]),
+      ...STORY.places.flatMap((p) =>
+        Object.entries(p.set)
+          .filter(([, v]) => Array.isArray(v) && v[0]?.text)
+          .map(([k, v]) => [`${p.id}.${k}`, v]),
+      ),
+    ];
+    expect(lists.length).toBeGreaterThanOrEqual(15);
+    for (const [name, list] of lists) {
+      expect(right(list), name).toHaveLength(1);
+      for (const c of list.filter((x) => !x.right)) expect(c.why.length, `${name}: ${c.text}`).toBeGreaterThan(10);
+    }
+    for (const [name, list] of lists)
+      for (const c of list) if (c.family) expect(Object.keys(STORY.families), name).toContain(c.family);
+    // every family is met somewhere (« reste-trop-grand » is the panel's typed lines: its source names it)
+    const met = new Set(lists.flatMap(([, list]) => list.map((c) => c.family)).filter(Boolean));
+    for (const f of Object.keys(STORY.families)) if (f !== 'reste-trop-grand') expect(met, f).toContain(f);
+    expect(panneauSrc).toContain("'reste-trop-grand'");
+  });
+  it('« diviseur commun » and « PGCD » are born at the end of the saw’s DIRE, « algorithme d’Euclide » on the panel', () => {
+    const before = [STORY.hello, STORY.hook.ask, STORY.hook.after, ...textsOf(STORY.check)];
+    const born1 = [
+      ...before,
+      ...textsOf(talkBefore('scie', 'named1')),
+      ...textsOf(place('scie').set.board),
+      ...textsOf(place('scie').set.notice),
+    ];
+    for (const t of born1) expect(t, t).not.toMatch(/diviseurs? communs?|PGCD/i);
+    expect(STORY.talk.scie.named1).toMatch(/diviseur commun/);
+    for (const t of textsOf(talkBefore('scie', 'named2'))) expect(t, t).not.toMatch(/PGCD/);
+    expect(STORY.talk.scie.named2).toMatch(/s’appelle le PGCD/);
+    const born2 = [
+      ...born1,
+      ...textsOf(STORY.talk.scie),
+      ...textsOf(STORY.talk.sachets),
+      ...textsOf(STORY.talk.cartons),
+    ];
+    for (const t of [...born2, ...textsOf(talkBefore('panneau', 'euclide'))]) expect(t, t).not.toMatch(/Euclide/);
+    expect(STORY.talk.panneau.euclide).toMatch(/s’appellent l’algorithme d’Euclide/);
+  });
+  it('every sentence of a place’s talk is used by the place, and the place asks for none that is not written', () => {
+    for (const [id, src] of [
+      ['scie', scieSrc],
+      ['sachets', sachetsSrc],
+      ['cartons', cartonsSrc],
+      ['panneau', panneauSrc],
+    ]) {
+      const used = new Set([...src.matchAll(/\bT\.([A-Za-z0-9]+)/g)].map((m) => m[1]));
+      const written = Object.keys(STORY.talk[id]);
+      expect(
+        written.filter((k) => !used.has(k)),
+        `${id}: written, never said`,
+      ).toEqual([]);
+      expect(
+        [...used].filter((k) => !written.includes(k)),
+        `${id}: said, never written`,
+      ).toEqual([]);
+    }
+  });
+  it('every formula of the story is KaTeX: no bare calculation outside the dollars', () => {
+    for (const t of textsOf({ ...STORY, voice: null })) {
+      const plain = t.split(/\$[^$]*\$/).join(' ');
+      expect(plain, t).not.toMatch(/\d\s*[=×÷]\s*\d|\d\s+[-+]\s+\d|\\[a-z]+/);
+      expect(t.split('$').length % 2, t).toBe(1);
+    }
+  });
+  it('never the word « faux »', () => {
+    expect(/\bfaux\b|\bfausse\b/i.test(JSON.stringify({ ...STORY, voice: null }))).toBe(false);
+  });
+  it('a card is four lines at most: ≤ 150 characters, and a formula of Zéro’s card is short and has one « = »', () => {
+    for (const talk of Object.values(STORY.talk))
+      for (const [k, v] of Object.entries(talk)) {
+        // the console's questions (…Q) show a formula of the case in their own card: they are not Zéro's
+        const t = typeof v === 'function' ? String(v(84, 12, 5, 6)) : v;
+        expect(t.length, k).toBeLessThanOrEqual(150);
+        if (/Q$/.test(k)) continue;
+        // the card's text column is about 218 px: a chain is cut, one formula per « = »
+        for (const [, f] of t.matchAll(/\$([^$]*)\$/g)) {
+          const shown = f
+            .replace(/\\times/g, '×')
+            .replace(/\\,/g, '')
+            .replace(/\s+/g, ' ')
+            .replace(/[{}]/g, '');
+          expect((f.match(/=/g) ?? []).length, `${k}: ${f}`).toBeLessThanOrEqual(1);
+          expect(shown.length, `${k}: ${f}`).toBeLessThanOrEqual(18);
         }
       }
-    });
-    // a refused second bridge: back to the workshop
-    const stuck = fake({ stage: 1, held: 27 });
-    stuck.flags.convoyStuck = 'g54';
-    expect(STORY.objective(stuck, stuck.segs[1])).toBe(T.objective.convoyBack(STORY.islands[0].name));
-    for (const o of [...seen, T.objective.board, T.objective.end]) {
-      expect([...o].length, o).toBeLessThanOrEqual(212);
-      expect(typographyErrors(o), o).toEqual([]);
-      expect(agreementErrors(o), o).toEqual([]);
-    }
-    // the instruction states the constraint: the two gaps, the purse — and, at E, why the spreadsheet is not enough
-    expect(T.objective.make('jumeaux')).toMatch(/90 cases puis 54.*15 pièces/);
-    expect(T.objective.make('euclide')).toContain(`${SHEET_LAST}`);
   });
+  it('French typography: a no-break space before « : », « ? », « ! » outside the formulas', () => {
+    for (const t of textsOf({ ...STORY, voice: null })) {
+      const plain = t.split(/\$[^$]*\$/).join(' ');
+      expect(plain, t).not.toMatch(/ [:?!;]/);
+    }
+  });
+});
 
-  it('the card on the right: the first bridge and its coins, then what each plank did on the convoy', () => {
-    const game = fake({
-      log: [
-        { a: 90, b: 27 },
-        { a: 90, b: 9 },
-        { a: 54, b: 9 },
-        { a: 90, b: 18 },
-        { a: 54, b: 18 },
-        { a: 90, b: 6, mirror: true },
-      ],
-    });
-    game.segs[0].complete = true;
-    game.segs[0].builtWith = 18;
-    expect(STORY.recall(game, 1)).toEqual([T.recall.first(90, 18), T.recall.paid(5, 10)]);
-    expect(STORY.recall(game, 2)).toEqual([
-      T.recall.plank(27, [{ a: 90, did: 'open' }]),
-      T.recall.plank(9, [
-        { a: 90, did: 'fills' },
-        { a: 54, did: 'coins' },
+describe('the voice', () => {
+  const vl = Object.entries(STORY.voice.lines);
+  it('every fixed sentence is voiced, read aloud without a formula sign, at most 150 characters on screen', () => {
+    expect(vl.length).toBeGreaterThan(80);
+    for (const [id, l] of vl) {
+      expect(l.say, id).toBeTruthy();
+      expect(l.say, id).not.toMatch(/[$\\{}=<>+×÷−€&_;²^[\]§]|TODO|undefined|\d-\d|\bM\.\s|%|PGCD\s*\(/);
+      expect(l.screen, id).toBeTruthy();
+    }
+    for (const [id, l] of vl.filter(([i]) => /^(sc|sa|ca|pa)-/.test(i)))
+      expect(l.screen.length, id).toBeLessThanOrEqual(150);
+  });
+  it('what the console only SHOWS has no line: a question, its how-to, a goal, a button, a label, the rule plate', () => {
+    const ids = vl.map(([id]) => id);
+    for (const id of ['sc-sawHow', 'sc-dire1Q', 'sc-goalCut', 'sc-sawLabel', 'sa-dealBtn', 'ca-rule', 'pa-lineHow'])
+      expect(ids).not.toContain(id);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        'sc-hello',
+        'sc-named2',
+        'sa-six',
+        'ca-proof',
+        'pa-euclide',
+        'rush-copy',
+        'hook',
+        'win-euclide-trap',
       ]),
-      T.recall.plank(18, [
-        { a: 90, did: 'fills' },
-        { a: 54, did: 'fills' },
-      ]),
-    ]);
-    expect(STORY.recall(game, 7)).toBe(null);
-    expect(STORY.recall(fake(), 1)).toBe(null);
+    );
   });
-
-  it('each forge opens on its island; island C holds two mirrors, the second after the first tablet', () => {
-    for (const [key, k] of Object.entries(FORGE_ISLAND)) {
-      const before = KEYS.slice(0, KEYS.indexOf(key));
-      const game = fake({ stage: k, keys: before });
-      STORY.onArrive(game, k);
-      expect(game.opened, key).toEqual([key]);
-      expect(STORY.pendingForge(game)).toBe(key);
-    }
-    const game = fake({ stage: 2, keys: [] });
-    STORY.afterKey[K.common](game);
-    expect(game.opened).toEqual([K.lots]);
-  });
-
-  it('the modules a key completes; the problem is marked when the jetty’s second bridge holds', () => {
-    const game = fake();
-    for (const key of KEYS) {
-      STORY.afterKey[key](game);
-      game.state.keys = [...game.state.keys, key];
-    }
-    expect(game.modules).toEqual(['1', '2', '3', '4']);
-    expect(Object.keys(MODULE_KEYS)).toEqual(['1', '2', '3', '4', '5']);
-    const [head, tail] = [7, 8];
-    game.segs[head].complete = true;
-    game.segs[head].builtWith = 86;
-    expect(STORY.onHold(game, game.segs[head], 86)).toBe(true);
-    expect(game.modules).not.toContain('5');
-    game.segs[tail].complete = true;
-    game.segs[tail].builtWith = 86;
-    expect(STORY.onHold(game, game.segs[tail], 86)).toBe(true);
-    expect(game.modules.at(-1)).toBe('5');
-    expect(game.said.at(-1)).toBe(T.say.tailOk(946, 86, 55 - 17 - 11));
-  });
-
-  it('no default of the pilot’s world is left on screen: its store, its moulds of 756, its four guardians', () => {
-    const shown = stringsIn({ objective: T.objective, say: T.say, recall: T.recall, workshop: T.workshop });
-    for (const s of shown) expect(s, s).not.toMatch(/756|cristaux|gardien|stèle/);
-    for (const k of ['hello', 'end', 'gap', 'convoyBack', 'convoyReset', 'convoyOnly'])
-      expect(T.say[k]).not.toBe(WORLD.say[k]);
-    for (const k of ['board', 'end', 'convoyBack']) expect(T.objective[k]).not.toBe(WORLD.objective[k]);
-    expect(T.workshop.bench).not.toBe(WORLD.workshop.bench);
-    // the final mission names no method and no « PGCD »: the constraint only
-    expect(T.say.jetty).not.toMatch(/PGCD|commun|Euclide|exposant/);
-    expect(T.objective.make('jetee')).not.toMatch(/PGCD|commun|Euclide|exposant/);
+  it('a formula is read the way it is said: « le PGCD de », « est égal à », « divisé par », a colon is a pause', () => {
+    expect(spoken('$\\text{PGCD}(36 ; 60) = 12$')).toBe('le PGCD de 36 et 60 est égal à 12');
+    expect(spoken('Le plus grand est PGCD(84 ; 60).')).toBe('Le plus grand est le PGCD de 84 et 60.');
+    expect(spoken('$40 = 1 \\times 24 + 16$')).toBe('40 est égal à 1 fois 24 plus 16');
+    expect(spoken('$84 \\div 12 = 7$')).toBe('84 divisé par 12 est égal à 7');
+    expect(spoken('$1\\,078 = 3 \\times 322 + 112$')).toBe('1078 est égal à 3 fois 322 plus 112');
+    expect(spoken('$504 = 2^3 \\times 3^2 \\times 7$')).toBe('504 est égal à 2 au cube fois 3 au carré fois 7');
+    expect(spoken('Le PGCD est 12 : 6 le divise.')).toBe('Le PGCD est 12. 6 le divise.');
+    expect(spoken('M. Brunet scie. 1) Écris. 2) Calcule.')).toBe('Monsieur Brunet scie. Un: Écris. Deux: Calcule.');
+    expect(spoken('Annonce-le AVANT 🪚 !')).toBe('Annonce-le avant!');
   });
 });

@@ -24,4 +24,5 @@ export const WORLDS = {
   'nile-pyramids': () => import('./nilePyramids/NilePyramids'),
   'schoolbag-day': () => import('./schoolbagDay/SchoolbagDay'),
   'honey-harvest': () => import('./honeyHarvest/HoneyHarvest'),
+  'nest-boxes': () => import('./nestBoxes/NestBoxes'),
 };
