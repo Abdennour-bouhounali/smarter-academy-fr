@@ -1,5 +1,6 @@
 // The walks of the first French lesson `decomposer-en-facteurs-premiers` (3e, « Décomposer un nombre en facteurs
-// premiers », world `divisor-isles`) — a DESCRIPTOR for lib/lessonWalk (README there): only what the lesson's files
+// premiers »): the STORY is walked by e2e/honey-harvest.mjs since 2026-12-11; its story, forge and dash entries below
+// describe the former road of `divisor-isles`. A DESCRIPTOR for lib/lessonWalk (README there): only what the lesson's files
 // cannot say — the walk's own arithmetic of each verdict, and the words no screen may show before their tablet.
 // Run: E2E_SIZE=1366x768 node apps/web/e2e/lesson.mjs decomposer-en-facteurs-premiers [story|hub|trainer|board|launch|sitting|all] [outDir]
 import { getItem } from '@smarter-academy/core/curriculum/fr/net/learningNet.js';

@@ -1,9 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { SCRIPT, BOARD, KEYS, FACTS, sheets } from './script';
 import { MEMO } from './memo';
+import { LESSON_PACK } from '../lesson.pack';
 import { MOMENTS } from '../../../../../../../features/classSession/boardLessons';
 import { openingFacts, partKeys } from '../../../../../../../features/classSession/lessonMemos';
 import {
+  boardAskOf,
+  situationProof,
   groupsOf,
   ladderStart,
   ladderLay,
@@ -240,6 +243,10 @@ describe('Décomposer un nombre en facteurs premiers — the tablets of the stud
   const index = Object.values(import.meta.glob('../world/index.js', { eager: true }))[0];
   const story = Object.values(import.meta.glob('../world/story.js', { eager: true }))[0];
   const rules = index?.lesson?.rules ?? index?.rules ?? story?.TABLETS ?? null;
+  it('keeps the plank bridge of its opening, though the student plays another world', () => {
+    expect(LESSON_PACK.world.id).not.toBe('divisor-isles');
+    expect(situationProof(steps[0], boardAskOf(index.lesson, LESSON_PACK.world.id))).toBe('bridge');
+  });
   it.skipIf(!rules)('every tablet the board names exists in the world, with its title and its lines', () => {
     for (const id of KEYS) {
       expect(rules[id], id).toBeTruthy();

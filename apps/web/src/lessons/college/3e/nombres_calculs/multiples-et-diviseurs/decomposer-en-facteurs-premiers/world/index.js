@@ -41,4 +41,7 @@ export const lesson = {
   /** « La carte des connaissances » : { graph, modules, positions }. */
   knowledge: KNOWLEDGE,
   text: TEXT,
+  // the class board tells the plank story of its own: its bridges are drawn whatever the student's world
+  // (`features/classSession/lessonScripts.js › boardAskOf`)
+  boardAsk: 'bridge',
 };

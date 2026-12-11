@@ -1,6 +1,6 @@
 /**
  * KIT2D — THE DOM'S SMALL TOOLS (GAME_WORLD.md « kit2d »): one element from a string, and a LIFE — the timers and the
- * listeners of one mounted world, all undone by `dispose()`. Names no lesson and no world.
+ * listeners of one mounted world, all undone by `dispose()` — and its TURNS, one per scene. Names no lesson and no world.
  */
 
 /** One element from its markup (the first one). */
@@ -40,6 +40,24 @@ export function createLife() {
       timers.clear();
       offs.forEach((off) => off());
       offs.length = 0;
+    },
+  };
+}
+
+/**
+ * The turns of a world's scenes: what a scene has planned dies with it. `bound(fn)` runs `fn` only while the scene it was
+ * made in is still on screen; `next()` is called at each change of scene. Without it, a place left by the map went on
+ * talking in the next one (2026-12-11).
+ */
+export function createTurns() {
+  let turn = 0;
+  return {
+    next() {
+      turn += 1;
+    },
+    bound(fn) {
+      const mine = turn;
+      return (...args) => (mine === turn ? fn(...args) : undefined);
     },
   };
 }

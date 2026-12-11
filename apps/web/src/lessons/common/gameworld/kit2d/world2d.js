@@ -67,7 +67,7 @@ import { report as soundReport, setSoundPrefs, soundPrefs } from '../../../../so
 import { createAudio } from './audio';
 import { createConsole, estimate, placeShell, reasonsBox } from './console';
 import { copyOver, createCopy } from './copy';
-import { el, createLife } from './dom';
+import { el, createLife, createTurns } from './dom';
 import { openFiche } from './fiche';
 import {
   createModal,
@@ -204,6 +204,9 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   const rand = Math.random;
   const life = createLife();
   const { later, on } = life;
+  // what a scene plans (a timer, the end of a sentence) dies when he leaves it
+  const turns = createTurns();
+  const sceneLater = (fn, ms) => later(turns.bound(fn), ms);
 
   // ───────────────────────── the save ─────────────────────────
   const old = savedOf(opts.save, P);
@@ -312,6 +315,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     onPaint: () => card.paintVoice(),
   });
   const { voice, afterVoice } = V;
+  const sceneAfterVoice = (fn, min) => afterVoice(turns.bound(fn), min);
 
   // ───────────────────────── the frame ─────────────────────────
   const root = el(`<div class="${P}-root" data-${P}-root data-world="${spec.id ?? ''}">
@@ -384,7 +388,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     on,
     sfx,
     say,
-    afterVoice,
+    afterVoice: sceneAfterVoice,
     shuffle: (l) => shuffle(l, rand),
     typed,
     prefix: P,
@@ -676,7 +680,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       const repair = own?.repair ?? spec.repair;
       if (!r.repair || !repair?.can?.(family)) return false;
       stage.inert = true;
-      afterVoice(() => {
+      sceneAfterVoice(() => {
         stage.inert = false;
         M.open({ back: () => then?.(true) });
         modal.appendChild(
@@ -695,6 +699,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   // ───────────────────────── changing scene ─────────────────────────
   const go = (next) => {
     scene?.leave?.();
+    turns.next();
+    stage.inert = false;
     run = null;
     stage.innerHTML = '';
     $(`[data-${P}-gates]`).innerHTML = '';
@@ -753,7 +759,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     stageStart(
       { P, stage, el, fx, later, sfx, FW: F.width },
       ROUTE.find((r) => r.id === id),
-      then,
+      turns.bound(then),
     );
   const cardEl = (data, html) => el(`<div class="${P}-card ${P}-card--center" data-${P}-card="${data}">${html}</div>`);
 
@@ -794,7 +800,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
           S.learn = L.opened(S.learn, id);
           write();
           say(X.hook.after ?? KIT_SAY.hookAfter, '');
-          afterVoice(() => startStage('check', () => go(SCENES.check())), 600);
+          sceneAfterVoice(() => startStage('check', () => go(SCENES.check())), 600);
         };
         row.appendChild(b);
       });
@@ -821,8 +827,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     ask,
     say,
     voice,
-    afterVoice,
-    later,
+    afterVoice: sceneAfterVoice,
+    later: sceneLater,
     sfx,
     fresh,
     gain,
@@ -998,7 +1004,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     stage,
     ask,
     say,
-    afterVoice,
+    afterVoice: sceneAfterVoice,
     touch: V.touch, // a place's handle that stands for his gesture marks it: what follows cuts Zéro by HIS choice
     toast,
     sfx,
@@ -1006,7 +1012,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     el,
     tex,
     on,
-    later,
+    later: sceneLater,
     prefix: P,
     shuffle: (list) => shuffle(list, rand),
     field,
@@ -1024,7 +1030,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   ctx.estimate = (text, options, data, pick) => estimate(ctx, text, options, data, pick);
   /** The copy opens BY ITSELF once the sentence before it is said, centred over the veiled place (A15). */
   ctx.copyAfterVoice = (view, specCopy, done) =>
-    afterVoice(() => {
+    sceneAfterVoice(() => {
       const c = brevetCopy(specCopy, (firstTry) => {
         c.remove();
         view.classList.remove('is-copying');
@@ -1103,7 +1109,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
             reasonsBox(ctx, s.choices, `rush-sort-${k}`, (first) => {
               if (first && s.key) learn.ok(s.key, 'decide');
               k += 1;
-              afterVoice(one, 700);
+              sceneAfterVoice(one, 700);
             }),
           );
           stage.appendChild(c);

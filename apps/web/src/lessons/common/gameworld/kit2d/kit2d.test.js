@@ -7,6 +7,7 @@ import { spotsFor, stopStates } from './map';
 import { checkReport, fr, gatesOf, reachable, shuffle, typed } from './num';
 import { createAnswerBook, stretchPlan } from './testRun';
 import { clipStale, normWord, timeline } from './voice';
+import { createTurns } from './dom';
 import { dropSnap, glide, snapRotate } from './snap';
 import { hourAt } from './city2d';
 import { RECORDED, recordedOf, savedOf, sceneHour, stopsOf, storyErrors } from './world2d';
@@ -18,6 +19,20 @@ const seeded = (seed) => {
     return s / 4294967296;
   };
 };
+
+describe('kit2d — what a scene plans dies with it', () => {
+  it('runs a plan while its scene is on screen, never once he has left it', () => {
+    const turns = createTurns();
+    const said = [];
+    const old = turns.bound((x) => said.push(`old ${x}`));
+    old(1);
+    turns.next();
+    const fresh = turns.bound((x) => said.push(`new ${x}`));
+    old(2);
+    fresh(3);
+    expect(said).toEqual(['old 1', 'new 3']);
+  });
+});
 
 describe('kit2d — numbers and orders', () => {
   it('writes and reads French numbers', () => {
