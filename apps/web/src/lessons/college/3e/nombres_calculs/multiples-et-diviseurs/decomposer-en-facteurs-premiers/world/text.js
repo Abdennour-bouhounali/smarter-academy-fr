@@ -2,16 +2,19 @@
 import { frAll } from './math';
 
 export const TEXT = frAll({
+  /** The title bar and the opening card (`kit2d/world2d.js`): the LESSON's title, the story's name beside it. */
+  title: 'Décomposer un nombre en facteurs premiers',
+  subtitle: 'La récolte du rucher',
   /**
-   * One name per level of the practice ladder, by node — each says a place of the story or what ITS waves ask
+   * One name per level of the practice ladder, by node — each says a place of the story « La récolte du rucher » or what ITS waves ask
    * (`practice.js › PRACTICE_NODES`). The hub lists them before the node's key is forged: a name never states the rule
    * nor the key's name (no « facteur premier », « puissance », « s’arrêter », « tableur » — `practice.test.js`).
    */
   levels: {
-    'plus-petit-premier': ['Course : les fossés de 60 et 72', 'Course : le morceau qui manque'],
-    puissances: ['Course : l’île des enclumes', 'Course : lire un produit'],
-    arret: ['Course : 91 et 97', 'Course : un nombre qui ne se casse pas'],
-    tableur: ['Course : l’île des lanternes'],
+    'plus-petit-premier': ['Course : l’atelier des séparateurs', 'Course : le morceau qui manque'],
+    puissances: ['Course : l’étiqueteuse', 'Course : lire un produit'],
+    arret: ['Course : l’étal, 91 et 97', 'Course : un nombre qui ne se casse pas'],
+    tableur: ['Course : le bureau de la coopérative'],
     exam: ['Course : tout le chemin', 'Course : au rythme du brevet'],
   },
   /** The real-world worlds of the lesson's cases: none. */

@@ -1,0 +1,414 @@
+/**
+ * « La récolte du rucher » — place 1, « L’atelier » (P1: decompose by trying 2, 3, 5, 7… in order). The club's packing
+ * table: the shelf of SEPARATORS (2, 3, 5, 7, 11, 13) on the left, the LOT in the middle, the rail of labels at the top.
+ * VIVRE: he carries a separator onto the lot (a click does the same) — the pots fall in equal parts and one part is the
+ * new lot, or the pots left over blink and the lot comes back whole; 60 in any order, then 84 in the order of the shelf
+ * (a bigger one while a smaller one still works: « Le 2 marche encore »). DIRE (no 4 on the shelf; when it is over),
+ * PRÉVOIR (the first separator that works for 91, typed, then the shelf plays its tries; a new lot after a miss), VARIER
+ * (495 in cartons; Inès's labels ranged under his; Sacha's 60 = 4 × 15), ÉCRIRE (a brevet copy), the window. The words
+ * « facteur premier » and « décomposition » are born in that window: here it is « séparateur » and « étiquette ».
+ */
+import {
+  LOT_C,
+  SHELF,
+  isPrime,
+  labelSvg,
+  lotSvg,
+  productTex,
+  railSvg,
+  separatorSvg,
+  shelfAt,
+  texN,
+  houseSvg,
+  who,
+  zeroSvg,
+} from '../field';
+import { askChoice, askNumber, beats, carry, clearVerdict, scene, showGesture } from './common';
+
+const SEP = { w: 140, h: 60 };
+/** Inès's beat: his labels, the slots under them, hers. */
+const inesX = (i) => 360 + i * 110;
+const INES_Y = { his: 210, slot: 300, hers: 440 };
+/** How long one try of the shelf is shown when the shelf plays alone. */
+const STEP = 900;
+
+export default {
+  enter(ctx) {
+    const T = ctx.story.talk.atelier;
+    const S = ctx.place.set;
+    const KEY = ctx.place.key;
+    const sc = scene(ctx, { id: ctx.place.id, art: houseSvg() });
+    const { sh } = sc;
+    const st = {
+      n0: null, // the lot he started from
+      n: null, // the lot on the table now
+      labels: [], // the sharings done, in HIS order
+      split: null, // { p }: the pots falling in p parts
+      pick: false, // the part that becomes the new lot is lit
+      mode: null, // 'free' | 'order' | 'ines' | null (the shelf does not answer)
+      busy: false,
+      formula: '',
+      his: [], // Inès's beat: his labels, in order
+      hers: [], // Inès's labels: { v, slot }
+      extra: '', // a person who comes for a beat (Inès, Sacha)
+      onDone: null,
+    };
+    // what the walk reads (apps/web/e2e/honey-harvest.mjs)
+    sh.view.hhState = () => ({
+      n: st.n,
+      labels: [...st.labels],
+      mode: st.mode,
+      busy: st.busy,
+      hers: st.hers.map((h) => h.slot),
+    });
+
+    const formulaOf = () =>
+      st.labels.length ? `$${texN(st.n0)} = ${productTex(st.labels)}${st.n > 1 ? ` \\times ${texN(st.n)}` : ''}$` : '';
+    const paint = () => {
+      const live = st.mode === 'free' || st.mode === 'order';
+      let things = SHELF.map((p, i) => {
+        const [x, y] = shelfAt(i);
+        return `<rect class="hh-slot" x="${x - 4}" y="${y - 4}" width="${SEP.w + 8}" height="${SEP.h + 8}" rx="11"/>`;
+      }).join('');
+      if (st.n !== null) things += lotSvg(st.n, st.split, { pick: st.pick });
+      if (st.mode !== 'ines') things += railSvg(st.labels);
+      if (st.mode === 'ines') {
+        things += `<text class="hh-caption" x="${inesX(0) - 50}" y="${INES_Y.his + 6}" text-anchor="end">Toi</text><text class="hh-caption" x="${inesX(0) - 50}" y="${INES_Y.hers + 6}" text-anchor="end">Inès</text>`;
+        things += st.his.map((v, i) => labelSvg(inesX(i), INES_Y.his, String(v))).join('');
+        things += st.his
+          .map((_, i) =>
+            st.hers.some((h) => h.slot === i)
+              ? ''
+              : `<rect class="hh-place" x="${inesX(i) - 30}" y="${INES_Y.slot - 30}" width="60" height="60" rx="12"/>`,
+          )
+          .join('');
+      }
+      things += who('Mme Castel', 236, 704) + zeroSvg(330, 706, 0.82);
+      if (st.extra) things += who(st.extra, 430, 704);
+      sc.set('things', things);
+      let pieces = SHELF.map((p, i) => {
+        const [x, y] = shelfAt(i);
+        return separatorSvg(x, y, p, { ...SEP, piece: live ? `sep-${p}` : '', cls: live ? '' : 'is-off' });
+      }).join('');
+      if (st.mode === 'ines')
+        pieces += st.hers
+          .map((h, i) =>
+            h.slot === null
+              ? labelSvg(inesX(i), INES_Y.hers, String(h.v), { piece: `ines-${i}` })
+              : labelSvg(inesX(h.slot), INES_Y.slot, String(h.v), { cls: 'is-set' }),
+          )
+          .join('');
+      sc.set('pieces', pieces);
+      sc.plate('formula', st.formula, 480, 30, 'hh-formula');
+      sc.plate('rule', T.rule, 97, 112, 'hh-rule');
+    };
+
+    // ── a separator on the lot: equal parts, or the pots left over ──
+    const share = (p) => {
+      if (st.busy || st.n === null || st.n <= 1 || !(st.mode === 'free' || st.mode === 'order')) return false;
+      ctx.touch?.();
+      clearVerdict(ctx);
+      if (st.mode === 'order') {
+        const q = SHELF.find((x) => x < p && st.n % x === 0);
+        if (q) {
+          ctx.sfx.bad();
+          ctx.say(T.order(q), 'bad');
+          ctx.learn.miss('ordre', {});
+          return true;
+        }
+      }
+      st.busy = true;
+      st.split = { p };
+      if (st.n % p) {
+        st.pick = false;
+        paint();
+        ctx.sfx.bad();
+        ctx.say(T.left(st.n % p, p), 'bad');
+        ctx.later(() => {
+          st.split = null;
+          st.busy = false;
+          paint();
+        }, 1700);
+        return true;
+      }
+      const k = st.n / p;
+      st.pick = true;
+      paint();
+      ctx.sfx.good();
+      ctx.say(T.works(p, k), 'good');
+      ctx.later(() => {
+        st.labels.push(p);
+        st.n = k;
+        st.split = null;
+        st.pick = false;
+        st.busy = false;
+        st.formula = formulaOf();
+        paint();
+        if (k === 1) st.onDone?.();
+      }, 1200);
+      return true;
+    };
+    /** Inès's label i laid in the slot under his label `slot`. */
+    const lay = (i, slot) => {
+      const h = st.hers[i];
+      if (!h || h.slot !== null) return false;
+      ctx.touch?.();
+      clearVerdict(ctx);
+      if (st.his[slot] !== h.v || st.hers.some((x) => x.slot === slot)) {
+        ctx.sfx.bad();
+        ctx.say(T.inesNo, 'bad');
+        return false;
+      }
+      h.slot = slot;
+      ctx.sfx.tap?.();
+      paint();
+      if (st.hers.every((x) => x.slot !== null)) st.onDone?.();
+      return true;
+    };
+    carry(ctx, sc, {
+      radius: 330,
+      piece: (id) => {
+        const [kind, v] = id.split('-');
+        if (kind === 'sep' && (st.mode === 'free' || st.mode === 'order') && !st.busy) {
+          const p = Number(v);
+          const [x, y] = shelfAt(SHELF.indexOf(p));
+          return {
+            at: [x + SEP.w / 2, y + SEP.h / 2],
+            svg: (cx, cy) => separatorSvg(cx - SEP.w / 2, cy - SEP.h / 2, p, { ...SEP, cls: 'is-lifted' }),
+          };
+        }
+        if (kind === 'ines' && st.mode === 'ines' && st.hers[Number(v)]?.slot === null) {
+          const i = Number(v);
+          return {
+            at: [inesX(i), INES_Y.hers],
+            svg: (cx, cy) => labelSvg(cx, cy, String(st.hers[i].v), { cls: 'is-lifted' }),
+          };
+        }
+        return null;
+      },
+      targets: (id) =>
+        id.startsWith('sep') ? [{ c: LOT_C }] : st.his.map((_, i) => ({ c: [inesX(i), INES_Y.slot], slot: i, r: 60 })),
+      drop: (id, slot) => (id.startsWith('sep') ? share(Number(id.slice(4))) : lay(Number(id.slice(5)), slot.slot)),
+      click: (id) => {
+        if (id.startsWith('sep')) share(Number(id.slice(4)));
+        else {
+          const i = Number(id.slice(5));
+          const slot = st.his.findIndex((v, k) => v === st.hers[i].v && !st.hers.some((x) => x.slot === k));
+          lay(i, slot);
+        }
+      },
+    });
+
+    const goals = (k) =>
+      sh.goals(
+        [
+          { text: T.goalShare, done: k > 0 },
+          { text: T.goalOrder, done: k > 1 },
+        ],
+        ctx.place.name,
+      );
+    /** A new lot on the table, shared by his hand in `mode`; `done` once a single pot is left per part. */
+    const lot = (k, mode, done) => {
+      st.n0 = k;
+      st.n = k;
+      st.labels = [];
+      st.formula = `$${texN(k)}$`;
+      st.mode = mode;
+      st.onDone = () => {
+        st.onDone = null;
+        st.mode = null;
+        sh.setDock();
+        paint();
+        done();
+      };
+      paint();
+      showGesture(ctx, sh, T.shareQ(k), T.shareHow);
+    };
+
+    // ── VIVRE: 60 pots in any order; then 84 in the order of the shelf ──
+    const live = (next) => {
+      sh.goals(null);
+      st.n = S.lots.free;
+      paint();
+      ctx.say(T.hello);
+      ctx.afterVoice(() => {
+        goals(0);
+        ctx.say(T.first);
+        lot(S.lots.free, 'free', () => {
+          goals(1);
+          ctx.say(T.one, 'good');
+          ctx.afterVoice(next, 700);
+        });
+      }, 300);
+    };
+    const ordered = (next) => {
+      st.n = S.lots.order;
+      st.labels = [];
+      st.formula = '';
+      paint();
+      ctx.say(T.castel);
+      ctx.afterVoice(
+        () =>
+          lot(S.lots.order, 'order', () => {
+            goals(2);
+            ctx.say(T.ordered, 'good');
+            ctx.afterVoice(next, 700);
+          }),
+        300,
+      );
+    };
+
+    // ── DIRE: why no 4 on the shelf; when it is over ──
+    const dire = (next) => {
+      sh.goals(null);
+      ctx.say(T.dire);
+      askChoice(ctx, sh, { q: T.dire1Q, id: 'at-dire1', list: S.why4, key: KEY, form: 'explain' }, () => {
+        ctx.say(T.named1, 'good');
+        ctx.afterVoice(() => {
+          askChoice(ctx, sh, { q: T.dire2Q, id: 'at-dire2', list: S.when, key: KEY, form: 'explain' }, () => {
+            ctx.say(T.named2, 'good');
+            ctx.afterVoice(next, 700);
+          });
+        }, 500);
+      });
+    };
+
+    // ── PRÉVOIR: the first separator that works, typed; then the shelf plays its tries ──
+    /** The shelf tries 2, 3, 5… on the lot by itself, up to the first that works → its length in ms. */
+    const play = (k) => {
+      const tries = SHELF.slice(0, SHELF.findIndex((p) => k % p === 0) + 1);
+      tries.forEach((p, i) =>
+        ctx.later(() => {
+          st.split = { p };
+          st.pick = k % p === 0;
+          paint();
+          if (k % p) ctx.sfx.tap?.();
+          else ctx.sfx.good();
+        }, i * STEP),
+      );
+      return tries.length * STEP;
+    };
+    const predict = (next) => {
+      let k = 0;
+      const deal = () => {
+        const c = S.predict[k % S.predict.length];
+        const right = SHELF.find((p) => c % p === 0);
+        st.n0 = c;
+        st.n = c;
+        st.labels = [];
+        st.split = null;
+        st.pick = false;
+        st.formula = `$${texN(c)}$`;
+        paint();
+        askNumber(
+          ctx,
+          sh,
+          {
+            q: T.predictQ(c),
+            small: T.predictSmall,
+            id: `at-pred-${k}`,
+            key: KEY,
+            form: 'predict',
+            ev: [KEY, right],
+            judge: (v) => {
+              const ms = play(c);
+              if (v === right) {
+                ctx.later(() => ctx.afterVoice(next, 600), ms + 400);
+                return true;
+              }
+              ctx.later(
+                () =>
+                  ctx.afterVoice(() => {
+                    k += 1;
+                    deal();
+                  }, 900),
+                ms + 400,
+              );
+              if (!SHELF.includes(v))
+                return { say: T.predShelf(v), next: true, family: isPrime(v) ? undefined : 'compose' };
+              if (c % v === 0) return { say: T.predLate(v), next: true, family: 'ordre' };
+              return { say: T.predNot(v, c), next: true };
+            },
+          },
+          () => ctx.say(T.predOk, 'good'),
+        );
+      };
+      ctx.say(T.predict);
+      ctx.afterVoice(deal, 300);
+    };
+
+    // ── VARIER: 495 in cartons, in the order of the shelf ──
+    const big = (next) => {
+      st.split = null;
+      st.pick = false;
+      st.n = S.lots.big;
+      st.labels = [];
+      st.formula = '';
+      paint();
+      ctx.say(T.big);
+      ctx.afterVoice(
+        () =>
+          lot(S.lots.big, 'order', () => {
+            ctx.say(T.bigOk, 'good');
+            ctx.afterVoice(next, 700);
+          }),
+        300,
+      );
+    };
+
+    // ── VARIER: Inès began with 5 — her labels ranged under his ──
+    const ines = (next) => {
+      st.n = null;
+      st.his = [...S.ines].sort((a, b) => a - b);
+      st.hers = S.ines.map((v) => ({ v, slot: null }));
+      st.mode = 'ines';
+      st.extra = 'Inès';
+      st.formula = `$60 = ${productTex(S.ines)}$`;
+      paint();
+      ctx.say(T.ines);
+      st.onDone = () => {
+        st.onDone = null;
+        st.formula = `$60 = ${productTex(st.his)}$`;
+        paint();
+        sh.setDock();
+        ctx.say(T.inesOk, 'good');
+        ctx.afterVoice(next, 800);
+      };
+      // his hand may be quicker than the voice: the question is shown only while a label is still to range
+      ctx.afterVoice(() => st.hers.some((h) => h.slot === null) && showGesture(ctx, sh, T.inesQ, T.inesHow), 300);
+    };
+
+    // ── VARIER: Sacha's « 60 = 4 × 15 » ──
+    const sacha = (next) => {
+      st.mode = null;
+      st.extra = 'Sacha';
+      st.n = 60;
+      st.formula = '$60 = 4 \\times 15$';
+      paint();
+      ctx.say(T.sacha);
+      ctx.afterVoice(() => {
+        askChoice(ctx, sh, { q: T.sachaQ, id: 'at-sacha', list: S.sacha, key: KEY, form: 'decide' }, () => {
+          ctx.say(T.sachaOk, 'good');
+          ctx.afterVoice(() => {
+            st.extra = '';
+            paint();
+            next();
+          }, 800);
+        });
+      }, 400);
+    };
+
+    // ── ÉCRIRE ──
+    const ecrire = () => {
+      sh.setDock();
+      ctx.say(T.copy);
+      ctx.copyAfterVoice(sh.view, S.copy, (first) => {
+        if (first) ctx.learn.ok(KEY, 'write');
+        ctx.windowOf(KEY, () => ctx.finish());
+      });
+    };
+
+    paint();
+    beats([live, ordered, dire, predict, big, ines, sacha, ecrire]).start();
+  },
+};

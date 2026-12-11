@@ -1,0 +1,389 @@
+/* « La récolte du rucher » — the world's own look over kit2d.css (classes `hh-…` of its drawings, `k2-…` of the kit).
+   A pot is honey yellow with a brand-blue lid; a separator, a label, a tray are pale cardboard with a brand-blue edge;
+   RED only for what is left over (the pots that blink). Consoles and cards stay light. */
+.k2-root[data-world='honey-harvest'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='honey-harvest'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── the people, the captions ── */
+.hh-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.hh-caption {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+
+/* ── a pot of honey ── */
+.hh-pot {
+  pointer-events: none;
+}
+.hh-pot rect {
+  fill: #f7d774;
+  stroke: #3b6cf6;
+  stroke-width: 1.6;
+}
+.hh-pot .hh-pot__lid {
+  fill: #3b6cf6;
+  stroke: none;
+}
+.hh-pot.is-pick rect:first-child {
+  fill: #ffc94a;
+}
+.hh-pot.is-full rect:first-child {
+  fill: #ffd35c;
+}
+@keyframes hh-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.hh-pot.is-left rect:first-child {
+  fill: #ffd9df;
+  stroke: #e0405e;
+  stroke-width: 2.4;
+}
+.hh-pot.is-left .hh-pot__lid {
+  fill: #e0405e;
+}
+.hh-pot.is-left {
+  animation: hh-blink 0.7s ease-in-out infinite;
+}
+.hh-group {
+  fill: rgba(59, 108, 246, 0.05);
+  stroke: #9fb5ef;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.hh-group.is-pick {
+  fill: rgba(255, 201, 74, 0.18);
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+.hh-rest {
+  fill: rgba(224, 64, 94, 0.06);
+  stroke: #e0405e;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+/* ── a carton ── */
+.hh-carton rect {
+  fill: #f1dfbf;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.hh-carton.is-pick rect {
+  fill: #ffe7a8;
+  stroke-width: 3.5;
+}
+.hh-carton .hh-carton__flap {
+  fill: none;
+  stroke: #c9ab7c;
+  stroke-width: 2;
+}
+.hh-carton text {
+  font-weight: 900;
+  fill: #16203d;
+}
+.hh-carton__label {
+  fill: #fffaf0;
+  stroke: #c9ab7c;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.hh-carton__count {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── a separator of the shelf ── */
+.hh-slot {
+  fill: #f8f1e1;
+  stroke: #e2d4b6;
+  stroke-width: 2;
+}
+.hh-sep .hh-sep__box {
+  fill: #fff6e2;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.hh-sep .hh-sep__cells rect {
+  fill: #f1dfbf;
+  stroke: #c9ab7c;
+  stroke-width: 1.2;
+}
+.hh-sep text {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.hh-sep[data-hh-piece] {
+  cursor: grab;
+}
+.hh-sep[data-hh-piece]:hover .hh-sep__box,
+.hh-sep.is-lifted .hh-sep__box {
+  stroke-width: 4;
+  filter: drop-shadow(0 5px 5px rgba(22, 32, 61, 0.22));
+}
+.hh-sep.is-off {
+  opacity: 0.55;
+}
+
+/* ── a label (a hexagonal tag), a pile of labels ── */
+.hh-label polygon {
+  fill: #fff8dc;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.hh-label .hh-label__under {
+  fill: #f6ecc8;
+  stroke: #9fb5ef;
+}
+.hh-label text {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.hh-label .hh-label__sup {
+  font-size: 16px;
+  fill: #3b6cf6;
+}
+.hh-label.is-small text {
+  font-size: 18px;
+}
+.hh-label.is-set polygon {
+  fill: #dff3e4;
+}
+.hh-label__badge circle {
+  fill: #3b6cf6;
+}
+.hh-label__badge text {
+  font-size: 14px;
+  fill: #fff;
+}
+.hh-label[data-hh-piece] {
+  cursor: grab;
+}
+.hh-label[data-hh-piece]:hover polygon,
+.hh-label.is-lifted polygon {
+  stroke-width: 4;
+  filter: drop-shadow(0 5px 5px rgba(22, 32, 61, 0.22));
+}
+.hh-place {
+  fill: #fff;
+  stroke: #9fb5ef;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.hh-tray path {
+  fill: #f1e4c6;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+
+/* ── l’étal: the display, the line of the square, the handle, the tries ── */
+.hh-frame {
+  fill: #fffaf0;
+  stroke: #c9ab7c;
+  stroke-width: 2;
+}
+.hh-square-line {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 3;
+  stroke-dasharray: 10 7;
+}
+.hh-handle__rail {
+  stroke: #c9d4f2;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.hh-handle circle {
+  fill: #9fb5ef;
+}
+.hh-handle text {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.hh-handle__zone {
+  fill: transparent;
+}
+.hh-handle.is-live .hh-handle__zone {
+  cursor: pointer;
+}
+.hh-handle.is-live .hh-handle__zone:hover {
+  fill: rgba(59, 108, 246, 0.07);
+}
+.hh-handle__knob rect {
+  fill: #3b6cf6;
+}
+.hh-handle__knob text {
+  fill: #fff;
+}
+.hh-handle.is-live .hh-handle__knob {
+  cursor: ns-resize;
+}
+.hh-tries rect {
+  fill: #fff;
+  stroke: #d6dcec;
+  stroke-width: 1.5;
+}
+.hh-tries text {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.hh-tries .hh-tries__head {
+  font-size: 14px;
+  fill: #4a5578;
+}
+.hh-tries .is-full rect {
+  fill: #dff3e4;
+  stroke: #2e9d5b;
+}
+
+/* ── le bureau: the spreadsheet, the program ── */
+.hh-sheet__bar {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 1.5;
+}
+.hh-sheet__fx {
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 800;
+  fill: #5a6788;
+}
+/* the formula of the bar: a plate of KaTeX laid from its left edge (field.js › FX_AT) */
+.k2-root[data-world='honey-harvest'] .hh-fx {
+  translate: 0 -50%;
+  font-size: 16px;
+  font-weight: 400;
+}
+.hh-sheet__colname,
+.hh-sheet__n {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #5a6788;
+}
+.hh-sheet__num {
+  fill: #eef1f7;
+  stroke: #d6dcec;
+}
+.hh-cell rect {
+  fill: #fff;
+  stroke: #d6dcec;
+  stroke-width: 1;
+}
+.hh-cell text {
+  font-size: 16px;
+  font-weight: 700;
+  fill: #16203d;
+}
+.hh-cell.is-head rect {
+  fill: #eef1f7;
+}
+.hh-cell.is-head text {
+  font-weight: 900;
+}
+.hh-cell.is-number rect {
+  fill: #fff6e2;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.hh-cell.is-number text {
+  font-weight: 900;
+}
+.hh-cell.is-zero rect {
+  fill: #ffe9a8;
+}
+.hh-cell.is-zero text {
+  font-weight: 900;
+}
+.hh-cell.is-lit rect {
+  fill: #dfe9ff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.hh-cell {
+  cursor: pointer;
+}
+.hh-cell.is-empty {
+  cursor: s-resize;
+}
+.hh-fill {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 2;
+  cursor: ns-resize;
+}
+.hh-program rect {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.hh-program text {
+  font-family: ui-monospace, monospace;
+  font-size: 13.5px;
+  fill: #16203d;
+}
+.hh-program text.is-lit {
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+.hh-program .hh-program__var {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+/* ── the plates over the scene: the formula line, the shelf's name ── */
+.k2-root[data-world='honey-harvest'] .hh-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='honey-harvest'] .hh-rule {
+  font-size: 14px;
+  font-weight: 800;
+  color: #16203d;
+}
+
+/* ── the fiche's lab ── */
+.hh-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  color: #16203d;
+}
+.hh-lab input {
+  width: 4em;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+.hh-lab small {
+  color: #5a6788;
+}

@@ -8,8 +8,11 @@ export const LESSON_PACK = {
   id: 'decomposer-en-facteurs-premiers',
   // PAUSED (owner, 2026-11-18): phones are not built for now — the lesson is for the laptop and the tablet.
   phone: false,
-  // the student's game world: the unit's world, played with this lesson's story and content
-  world: { id: 'divisor-isles', content: () => import('./world').then((m) => m.lesson) },
+  // the FLAT world « La récolte du rucher » on kit2d (no three.js), played with this lesson's story
+  // (world/story.js); the unit's 3D world `divisor-isles` stays for the chapter's three other lessons
+  world: { id: 'honey-harvest', content: () => import('./world').then((m) => m.lesson) },
+  // its world's content carries the kit's « Espace d’entraînement » (world/practice.js, sitting.js, journey.js)
+  training: true,
   // the lesson's knowledge sheets — the board's knowledge card, the rule the exam coach reminds. They live in the
   // world's folder and are the lesson's ONLY knowledge (the world's « carte des connaissances » too, LESSON_V2.md §2).
   knowledge: () => import('./world/knowledge.js').then((m) => m.LESSON_KNOWLEDGE),

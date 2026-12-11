@@ -45,7 +45,7 @@ export const SMALL = (() => {
 })();
 /** Keeps the bridges that are not in the evidence yet. */
 const fresh = (rows) => (c) => !rows.some((row) => sameCase(row, c));
-export const pickWith = (rand) => (list) => list[Math.floor(rand() * list.length)];
+const pickWith = (rand) => (list) => list[Math.floor(rand() * list.length)];
 
 /** A length in cells, after « de »: « 7 cases », « 15 cases » (« un fossé de 15 cases »). */
 export const cellsOf = (n) => counted(n, CELLS);

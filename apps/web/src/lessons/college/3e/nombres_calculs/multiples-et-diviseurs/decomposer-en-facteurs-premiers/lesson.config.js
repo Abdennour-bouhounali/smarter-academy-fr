@@ -1,10 +1,13 @@
 /**
  * 3e — « Décomposer un nombre en facteurs premiers » (lesson 1 of the chapter « Multiples et diviseurs », programme item
- * `3e.m1.r05`). A v2 lesson: the student plays it in the world « L’archipel des diviseurs » (`lesson.pack.js`, `world/`),
- * built from the French net's learning points (`npm run lesson:brief -- decomposer-en-facteurs-premiers`) and the design
- * `docs/reports/UNIT_3E_MULTIPLES_ET_DIVISEURS_DESIGN.md` (lesson 1). It has NO module page: the `modules` below are DATA
- * — their ids and numbers are how progress is stored (the world marks them, `onModule`; `world/story.js › MODULE_KEYS`
- * says which keys each one needs), every report reads them, and their addresses redirect to the lesson's home.
+ * `3e.m1.r05`). A v2 lesson: since 2026-12-11 the student plays it in its own flat world « La récolte du rucher »
+ * (`honey-harvest`, kit2d — `lesson.pack.js`, `world/`), built from the French net's learning points
+ * (`npm run lesson:brief -- decomposer-en-facteurs-premiers`) and the design
+ * `docs/reports/DESIGN_2D_DECOMPOSER_EN_FACTEURS_PREMIERS.md`; the unit's 3D world « L’archipel des diviseurs » stays for
+ * the chapter's three other lessons. It has NO module page: the `modules` below are DATA — their ids and numbers are how
+ * progress is stored (the world marks them: module n when its n-th place is done, `world/story.js › places[].module`;
+ * `world/keys.js › MODULE_KEYS` says which keys each one needs), every report reads them, and their addresses redirect
+ * to the lesson's home.
  */
 export const LESSON_BASE_PATH = '/courses/college/3e/nombres_calculs/decomposer-en-facteurs-premiers';
 
@@ -72,7 +75,7 @@ export const LESSON_CONFIG = {
       slug: 'diviser-dans-l-ordre',
       path: `${LESSON_BASE_PATH}/diviser-dans-l-ordre`,
       title: 'Diviser par 2, 3, 5, 7… dans l’ordre',
-      desc: 'Des planches sur un fossé, puis une échelle de divisions jusqu’au quotient 1.',
+      desc: 'L’atelier du rucher : un lot de pots partagé par 2, 3, 5, 7… dans l’ordre de l’étagère, jusqu’à un pot par part.',
       stage: 'trigger',
       teachesLearningPointIds: ['3e_decomposer-en-facteurs-premiers_P1'],
       color: 'indigo',
@@ -87,7 +90,7 @@ export const LESSON_CONFIG = {
       slug: 'avec-des-puissances',
       path: `${LESSON_BASE_PATH}/avec-des-puissances`,
       title: 'Écrire avec des puissances',
-      desc: 'Un facteur qui revient s’écrit une fois, avec son exposant, et la décomposition se lit.',
+      desc: 'L’étiqueteuse : les étiquettes égales s’empilent, l’exposant les compte, et un carton se lit sans l’ouvrir.',
       stage: 'discovery',
       teachesLearningPointIds: ['3e_decomposer-en-facteurs-premiers_P1', '3e_decomposer-en-facteurs-premiers_P2'],
       color: 'violet',
@@ -102,7 +105,7 @@ export const LESSON_CONFIG = {
       slug: 'savoir-s-arreter',
       path: `${LESSON_BASE_PATH}/savoir-s-arreter`,
       title: 'Savoir quand un nombre est premier',
-      desc: 'Jusqu’où essayer les divisions avant de dire qu’un nombre est premier.',
+      desc: 'L’étal de la fête : des pots en rangées pleines, et la ligne du carré qui dit jusqu’où essayer.',
       stage: 'discovery',
       teachesLearningPointIds: ['3e_decomposer-en-facteurs-premiers_P1'],
       color: 'emerald',
@@ -117,7 +120,7 @@ export const LESSON_CONFIG = {
       slug: 'grands-nombres',
       path: `${LESSON_BASE_PATH}/grands-nombres`,
       title: 'Les grands nombres avec un outil',
-      desc: 'Un tableur ou un programme calcule les restes ; on lit, on divise, on recommence.',
+      desc: 'Le bureau de la coopérative : un tableur ou un programme calcule les restes ; on lit le premier 0, on divise, on recommence.',
       stage: 'practice_lab',
       teachesLearningPointIds: ['3e_decomposer-en-facteurs-premiers_P1', '3e_decomposer-en-facteurs-premiers_P3'],
       color: 'amber',
@@ -126,15 +129,17 @@ export const LESSON_CONFIG = {
       difficulty: 3,
       actionText: 'J’utilise le tableur',
     },
-    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the store of the world's last
-    // bridge (world/story.js › PROBLEM_MODULE): a gap given as 2³ × 3² × 7 cases, planks of 36 or of 48.
+    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the opening question of the
+    // world, proved at the end as a brevet copy (world/story.js › hook.problem): which apiary's pots, 3 136 or 3 150,
+    // make a full square (3 136 = 2⁶ × 7² = 56²). kit2d marks modules 0 to 4 only: no beat marks this one (as in
+    // `histogramme`).
     {
       id: '05',
       number: 5,
       slug: 'dernier-pont',
       path: `${LESSON_BASE_PATH}/dernier-pont`,
       title: 'Problème de la leçon',
-      desc: 'Le dernier pont : quelles planches remplissent un fossé donné par sa décomposition ?',
+      desc: 'Le grand carré de la fête du miel : quel rucher peut former un carré plein de pots ?',
       stage: 'practice_lab',
       track: 'problem',
       teachesLearningPointIds: ['3e_decomposer-en-facteurs-premiers_P1', '3e_decomposer-en-facteurs-premiers_P2'],

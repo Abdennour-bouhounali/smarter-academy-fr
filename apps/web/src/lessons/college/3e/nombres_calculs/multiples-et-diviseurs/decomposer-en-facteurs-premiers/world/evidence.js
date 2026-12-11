@@ -12,7 +12,12 @@
  * serves is asked under key 4 (P3): a key proves one point (`createEvidence`), and the design's « P3 ← keys 3 and 4 »
  * is carried by key 4's questions.
  *
- * THE RULE OF A CLAIM: the claim is TRUE exactly when the lesson's `check` (world/trainer.js) accepts the WHOLE answer.
+ * THE FLAT WORLD (« La récolte du rucher », kit2d, since 2026-12-11): a FIRST try of a typed number on a stop he had not
+ * passed (the first separator, a carton's pots, an exponent, the last prime to try, the row of the first 0) is sent by
+ * the kit as ONE whole-number claim under its key (`kit2d/world2d.js › evidence`, `vault/rules.js › numbersOf`); an
+ * answer given after the fiche was opened is « aidée » and never sent. `payloadOf` names its point by the key (POINTS).
+ *
+ * THE RULE OF A TRAINER CLAIM: the claim is TRUE exactly when the lesson's `check` (world/trainer.js) accepts the WHOLE answer.
  *   decompose, big   « n = [ ] × [ ] × [ ] » — `factorization` of n, the typed primes sorted and grouped with their
  *                    exponents (any order is accepted, as by `check`); a box empty or not a whole number: no factor.
  *   powers           « n = 2 [ ] × 3 [ ] × … » — `factorization` of n with the printed primes and the typed exponents.

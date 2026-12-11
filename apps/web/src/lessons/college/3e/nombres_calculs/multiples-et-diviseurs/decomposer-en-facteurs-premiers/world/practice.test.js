@@ -10,7 +10,7 @@ import {
   typographyErrors,
 } from '../../../../../../common/gameworld/kit/authoring/test/suites.js';
 import { BOSS_A, isPrime, valueOfPowers } from './math';
-import { K } from './story';
+import { K } from './keys';
 import { KEYS } from './journey';
 import { TEXT } from './text';
 import { PRACTICE_MAP, PRACTICE_NODES, isRight, ladder, lastPrimeOf } from './practice';

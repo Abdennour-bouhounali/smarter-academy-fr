@@ -128,6 +128,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La pesée des cartables » on kit2d (no three.js)',
   },
+  'honey-harvest': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « La récolte du rucher » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

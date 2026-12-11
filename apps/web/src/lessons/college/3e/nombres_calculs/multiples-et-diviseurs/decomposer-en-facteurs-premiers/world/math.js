@@ -5,21 +5,13 @@
  * whole number is the core's (`formatFr` « 2 431 », `texFr` « 2\,431 »). All are RE-EXPORTED here, never copied.
  *
  * What is this lesson's own: its NUMBERS (ONE place — the story, the tablets, the knowledge page, the trainer and the
- * tests read them) and the writing of a decomposition (with its powers, as LaTeX or as plain text with superscripts).
+ * tests read them) and the writing of a decomposition (with its powers, as LaTeX).
  * `fr` / `frAll` — French typography laid on a sentence — are the authoring kit's (`numbers.js`), re-exported.
  */
 import { formatFr, texFr } from '@smarter-academy/core';
 import { isPrime, primeFactors } from '../../../../../../common/gameworld/divisorIsles/factorLadder';
 
-export {
-  CELLS,
-  PLANKS,
-  counted,
-  fr,
-  frAll,
-  listFr,
-  planksOf,
-} from '../../../../../../common/gameworld/kit/authoring/numbers';
+export { fr, frAll, listFr } from '../../../../../../common/gameworld/kit/authoring/numbers';
 export { isPrime, primeFactors };
 
 /**
@@ -87,12 +79,6 @@ export const valueOfPowers = (fs) => fs.reduce((v, { p, e }) => v * p ** e, 1);
 export const powTex = (fs) => fs.map(({ p, e }) => (e === 1 ? tx(p) : `${tx(p)}^{${e}}`)).join(' \\times ');
 /** A product of factors written out as LaTeX: « 2 \times 2 \times 3 ». */
 export const productTex = (xs) => xs.map(tx).join(' \\times ');
-
-const SUPERSCRIPT = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
-/** An exponent as superscript digits, for a PLAIN string (a screen that does not render LaTeX): 12 → « ¹² ». */
-export const sup = (e) => [...String(e)].map((d) => SUPERSCRIPT[d]).join('');
-/** [{ p, e }] as plain text: « 2³ × 3² × 7 ». */
-export const powText = (fs) => fs.map(({ p, e }) => (e === 1 ? nb(p) : `${nb(p)}${sup(e)}`)).join(' × ');
 
 /** The largest number whose square does not pass n: where the trial divisions may stop (97 → 9). */
 export const stopOf = (n) => Math.floor(Math.sqrt(n + 0.5));

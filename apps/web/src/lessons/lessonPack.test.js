@@ -39,7 +39,13 @@ describe('the pack of a lesson — the ONE place where it says what it gives the
         // checkRoad`): its frame reads no yard, no rules and no keysFromModules, so a lesson there owes its road instead
         const parts = isFlatWorld(flags.world)
           ? [
-              ...(flags.world === 'tunable-world' ? ['road'] : ['yard', 'rules', 'keysFromModules']),
+              // … and a lesson of the 3D family rebuilt on kit2d (`honey-harvest`, 2026-12-11) writes its content by
+              // hand: no yard — the world plays its `story`, the training space its own `trainer`
+              ...(flags.world === 'tunable-world'
+                ? ['road']
+                : lesson.yard
+                  ? ['yard', 'rules', 'keysFromModules']
+                  : ['story', 'trainer', 'rules', 'keysFromModules']),
               'keys',
               'evidence',
               'text',

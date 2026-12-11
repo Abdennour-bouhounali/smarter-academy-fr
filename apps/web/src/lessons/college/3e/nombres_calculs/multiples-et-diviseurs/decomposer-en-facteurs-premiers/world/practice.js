@@ -14,7 +14,7 @@
  */
 import { int, pick, shuffle } from '../../../../../../common/gameworld/kit/random';
 import { buildWave as wave, createLadder, SUMMARY } from '../../../../../../common/gameworld/kit/ladder';
-import { K } from './story';
+import { K } from './keys';
 import { BOSS_A, frAll, isPrime, powTex, powersOf, productTex, smallestPrime, stopOf, tx, valueOfPowers } from './math';
 
 /** The largest prime p with p × p ⩽ n — the last division to try before saying n is prime. */

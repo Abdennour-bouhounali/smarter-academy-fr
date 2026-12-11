@@ -1,428 +1,689 @@
 /**
- * THE STORY of lesson « Décomposer un nombre en facteurs premiers » in the world « L’archipel des diviseurs » — what the
- * world's mechanic plays (`divisorIsles/Game.js`): its islands and gaps, the waves of its gate dash, its words, and what
- * happens on the way. The design is `docs/reports/UNIT_3E_MULTIPLES_ET_DIVISEURS_DESIGN.md`, lesson 1. ONE road: he
- * arrives with planks, every gap is one of the lesson's numbers (`math.js › NUMBERS`), and each key opens on what the road
- * has just put in his hands. No rule is told on the islands: each one is forged in the mirror of an island.
- *
- *   A → B → C   60 cases (moulds 9, 4, 2), then 72 (moulds 5, 9, 3): planks of his choice — a composite plank holds too.
- *               C: the mirror of key 1 `plus-petit-premier` (the ladder, mode `factor`, on 60, 72, 495).
- *   C → D       1 400 cases, moulds 3, 6, 8: only 8 holds — and a plank of 8 is three planks of 2 end to end.
- *               D: the mirror of key 2 `puissances` (no experiment: his own ladders of key 1).
- *   D → E       91 cases, no mould: the island's workshop makes planks up to 90 cases; 7, 13 (and 1) hold — the number
- *               that looks prime. E: the mirror of key 3 `arret` (the experiment `pairs` on 91, 97, 221).
- *   E → F       97 cases, the workshop makes planks up to 96 cases: only planks of 1 hold — 97 is prime, and his new key
- *               says which lengths he had to try before knowing it.
- *               F: the mirror of key 4 `tableur` (the experiment `sheet` on 2 431, 4 641, 3 127) — BEFORE the gap of
- *               2 431 cases, too long to try by hand.
- *   F → G       2 431 cases, the workshop (up to 2 430): 11, 13, 17 and their products hold.
- *   G → H       the gate dash (its waves use the four keys, all forged).
- *   H → I       the last bridge, the lesson's problem: a gap announced ONLY as « 2³ × 3² × 7 cases », the store offers 36
- *               and 48. 36 = 2² × 3² fits in it (14 planks); 48 = 2⁴ × 3 does not — « the same primes are there, so it
- *               divides » is the error the lesson fights.
- * Every number is in `NUMBERS` (math.js); the sentences and the tablets are written from it. The hooks receive the game
- * and use its commands; they hold no mechanic.
+ * « La récolte du rucher » — the STORY of `decomposer-en-facteurs-premiers` in its flat world `honey-harvest` (kit2d):
+ * everything the engine plays, nothing it draws. Design: docs/reports/DESIGN_2D_DECOMPOSER_EN_FACTEURS_PREMIERS.md.
+ * The collège's beehive club packs its harvest for Saturday's honey fair: a lot of pots is shared into identical
+ * cartons with a SEPARATOR of 2, 3, 5, 7, 11 or 13 compartments. Zéro walks with the club through four places, always
+ * forward (one per key, `keys.js › K`):
+ *   1 « L’atelier »      (P1, K.ladder) a separator carried onto the lot: equal parts, or pots left over — in the
+ *                         order of the shelf, again while it works, down to one pot;
+ *   2 « L’étiqueteuse »  (P2, K.powers) equal labels piled: the exponent counts them; a carton opened box by box; two
+ *                         identical trays build a square (196 = 14 × 14; 72 cannot);
+ *   3 « L’étal »         (P1, K.stop) n pots in full rows: a handle sets the rows; past « la ligne du carré » every
+ *                         rectangle is one already tried, lying down;
+ *   4 « Le bureau »      (P3, K.tool) a spreadsheet of remainders: the first 0 of the column, then again on the quotient.
+ * The opening question — Le Moulin (3 150) or La Colline (3 136) for a full square of pots — is proved at the end as a
+ * brevet copy (3 136 = 2⁶ × 7² = 56²). Every number is computed again by `story.test.js` with its own oracle. Rules: a
+ * wrong answer is told by HIS value, never followed by the right one; no clock; choices dealt anew. The words « facteur
+ * premier » and « décomposé » are born in the atelier's DIRE, « exposant » in the étiqueteuse's (the window states them
+ * after the place's copy). French typography is set by `deep()` below.
  */
-import {
-  BOSS_A,
-  CELLS,
-  NUMBERS,
-  counted,
-  frAll,
-  fr,
-  isPrime,
-  listFr,
-  nb,
-  planksOf,
-  powTex,
-  powersOf,
-  productTex,
-  tx,
-} from './math';
+import { K } from './keys';
+import { voiceOf } from './voice';
 
-export { NUMBERS };
+/** French punctuation outside the formulas (narrow no-break space before ? ! ;, no-break space in « », before :). PURE. */
+const frPunct = (s) =>
+  s
+    .split(/(\$[^$]*\$)/)
+    .map((part, i) =>
+      i % 2
+        ? part
+        : part
+            .replace(/ ([?!;])/g, '\u202f$1')
+            .replace(/ :/g, '\u00a0:')
+            .replace(/« /g, '«\u00a0')
+            .replace(/ »/g, '\u00a0»'),
+    )
+    .join('');
+const deep = (v) =>
+  typeof v === 'string'
+    ? frPunct(v)
+    : typeof v === 'function'
+      ? (...a) => deep(v(...a))
+      : Array.isArray(v)
+        ? v.map(deep)
+        : v && typeof v === 'object'
+          ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)]))
+          : v;
 
-/** The four keys, in the order of the road. */
-export const K = { ladder: 'plus-petit-premier', powers: 'puissances', stop: 'arret', tool: 'tableur' };
+const r = (text) => ({ text, right: true });
+const w = (text, why, family) => ({ text, why, ...(family ? { family } : {}) });
+/** A number of four digits or more as a sentence writes it: a narrow no-break space between the thousands. */
+const n = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const s = (k) => (k > 1 ? 's' : '');
 
-const [R60, R72, R1400, R91, R97, R2431] = NUMBERS.road;
-const B = NUMBERS.boss;
-const BOSS_POW = powersOf(BOSS_A);
-/** The last bridge's gap as the store, the mission and the robot announce it: its decomposition, never its value. */
-const BOSS_TEX = powTex(BOSS_POW);
-const BOSS_TEXT = '2³ × 3² × 7';
-
-/**
- * The lesson's modules (its config keeps them as DATA: progress, the reports and the compass read their numbers) and the
- * keys their learning points need — P1 ← keys 1 and 3, P2 ← key 2, P3 ← keys 3 and 4. `journey.test.js` checks this
- * table against the config. Modules 0 and 6 teach no learning point; module 5 is the last bridge.
- */
-export const MODULE_KEYS = {
-  1: [K.ladder],
-  2: [K.ladder, K.powers],
-  3: [K.ladder, K.stop],
-  4: [K.stop, K.tool],
-  5: [K.ladder, K.powers],
-};
-/** Module 5 is the lesson's problem: done when the store of the last bridge is paid. */
-const PROBLEM_MODULE = '5';
-/** The key just sealed completes the modules that teach it and need nothing he does not hold yet. */
-function completeModules(game, key) {
-  const held = [...game.state.keys, key];
-  for (const [m, keys] of Object.entries(MODULE_KEYS))
-    if (m !== PROBLEM_MODULE && keys.includes(key) && keys.every((k) => held.includes(k))) game.onModule(m);
-}
-
-const missing = (game, key) => !game.state.keys.includes(key);
-const bridge = (id, a, len, holdsWith, extra = {}) => ({
-  id,
-  kind: 'bridge',
-  a,
-  len,
-  moulds: [],
-  predict: false,
-  holdsWith,
-  ...extra,
-});
-/** The workshop of an island: it works from the start, he TYPES the plank's length (1 … max). */
-const workshop = (max) => ({ min: 1, max, open: true, typed: true });
-
-const ISLANDS = [
-  { id: 'A', name: 'Le quai des charpentiers', R: 9, theme: 'meadow', turn: 0 },
-  { id: 'B', name: 'L’île des galets', R: 8, theme: 'meadow', turn: 0.38 },
-  { id: 'C', name: 'L’île du miroir clair', R: 9.5, theme: 'crystal', turn: -0.42 },
-  { id: 'D', name: 'L’île des enclumes', R: 9.5, theme: 'crystal', turn: 0.4, feature: 'anvil' },
-  { id: 'E', name: 'L’île des cerfs-volants', R: 9.5, theme: 'pine', turn: -0.35, feature: 'anvil' },
-  { id: 'F', name: 'L’île des lanternes', R: 9.5, theme: 'pine', turn: 0.3, feature: 'anvil' },
-  { id: 'G', name: 'L’île des mouettes', R: 10.5, theme: 'autumn', turn: -0.3 },
-  { id: 'H', name: 'L’île des voiles', R: 9, theme: 'stone', turn: 0.25 },
-  { id: 'I', name: 'Le cap du phare', R: 12, theme: 'snow', turn: 0 },
+/** The numbers of the story, re-computed by `story.test.js`. */
+// the opening question: the two apiaries
+export const COLLINE = 3136;
+export const MOULIN = 3150;
+// place 1: the lot shared in any order, the lot shared in the shelf's order, the big lot (cartons); the predictions
+export const LOTS = { free: 60, order: 84, big: 495 };
+export const ATELIER_PREDICT = [91, 85, 143, 119];
+export const INES = [5, 3, 2, 2];
+// place 2: the labels piled; the carton; the predictions [p, e]; the big lot; the trays
+export const PILE = [2, 2, 2, 3, 3];
+export const CARTON = [
+  { p: 2, e: 2 },
+  { p: 3, e: 2 },
+  { p: 5, e: 1 },
 ];
-const SEGMENTS = [
-  bridge(`g${R60.a}`, R60.a, 15, R60.plank, { moulds: R60.moulds }),
-  bridge(`g${R72.a}`, R72.a, 16, R72.plank, { moulds: R72.moulds }),
-  // the long gaps are drawn as a strip of light (no tick per cell past 200 cells: Game.js › buildBridge)
-  bridge(`g${R1400.a}`, R1400.a, 22, R1400.plank, { moulds: R1400.moulds }),
-  bridge(`g${R91.a}`, R91.a, 16, R91.plank, { workshop: workshop(R91.workshop) }),
-  bridge(`g${R97.a}`, R97.a, 16, R97.plank, { workshop: workshop(R97.workshop) }),
-  bridge(`g${R2431.a}`, R2431.a, 24, R2431.plank, { workshop: workshop(R2431.workshop) }),
-  { id: 'dash', kind: 'rail', len: 300 },
-  {
-    id: `g${BOSS_A}`,
-    kind: 'bridge',
-    a: BOSS_A,
-    len: 26,
-    moulds: [],
-    holdsWith: B.plank,
-    // the gap is ANNOUNCED by its decomposition, never by its count (the world's `boss.label`: the sign over the gap
-    // « 2³ × 3² × 7 cases », the store's template « 2³ × 3² × 7 = 36 × [ ] » and the world's equation all write it)
-    boss: { options: B.options, price: B.price, label: { text: BOSS_TEXT, tex: BOSS_TEX } },
+export const POWERS_PREDICT = [
+  [2, 3],
+  [3, 2],
+  [2, 4],
+  [5, 2],
+];
+export const BIG_LABELS = [2, 2, 2, 5, 5, 7];
+export const TRAYS = { square: [2, 2, 7, 7], odd: [2, 2, 2, 3, 3] };
+// place 3: the display's lots; the predictions; Sacha's lot
+export const ETAL = { first: 91, prime: 97, sacha: 221 };
+export const ETAL_PREDICT = [127, 101, 173, 53];
+// place 4: the spreadsheet's lot, the predictions, the program, Sacha's sheet (read to line 47)
+export const SHEET_N = 2431;
+export const SHEET_PREDICT = [3553, 5083, 2093];
+export const PROGRAM_N = 4641;
+export const SACHA_SHEET = { n: 3127, read: 47 };
+
+const STORY0 = {
+  title: 'La récolte du rucher',
+  subtitle: 'Une journée avec le club apiculture du collège',
+  lead: '🍯 La récolte du rucher',
+  hello: 'Samedi, c’est la fête du miel ! Aujourd’hui, le club du collège prépare les pots de la récolte.',
+  // ── l’accroche: ONE real problem, answered by instinct, proved at the end ──
+  hook: {
+    ask: `Samedi, la fête du miel veut un grand carré de pots sur la place : autant de rangées que de pots par rangée, sans pot en trop. Le rucher du Moulin a ${n(MOULIN)} pots, celui de la Colline ${n(COLLINE)}. Lequel peut former le carré ?`,
+    answers: [
+      ['moulin', `Le Moulin (${n(MOULIN)})`],
+      ['colline', `La Colline (${n(COLLINE)})`],
+      ['aucun', 'Aucun des deux'],
+    ],
+    after: 'Réponse notée. On la prouvera ensemble à la fin de la journée. En route pour la miellerie !',
+    right: 'colline',
+    key: K.powers,
+    // the end card: what he proved, beside his first answer (kit2d/world2d.js › hookPair, `hook.proved`)
+    proved: '$3\\,136 = 56 \\times 56$',
+    // what the question's picture draws (the world's `art.hook`): the two apiaries' lots, nothing of the answer
+    lots: [
+      { name: 'Le Moulin', pots: MOULIN },
+      { name: 'La Colline', pots: COLLINE },
+    ],
+    closeSay: 'Dernière étape : le grand carré de la fête du miel, comme au brevet. Tu as tout pour conclure.',
+    problem: {
+      ask: `La fête du miel veut un carré plein de pots. Le rucher de la Colline a ${n(COLLINE)} pots, celui du Moulin $3\\,150 = 2 \\times 3^2 \\times 5^2 \\times 7$. 1) Décompose ${n(COLLINE)} avec des puissances. 2) Quel rucher peut former le carré ? Justifie.`,
+      lines: [
+        // three rows, each on ONE line of the page: taller, Zéro's card would cover « Vérifier ma copie »
+        'Dans $3\\,136$, le facteur 2 revient [[6]] fois et le facteur 7 [[2]] fois.',
+        'Deux paquets identiques : chacun vaut $2 \\times 2 \\times 2 \\times 7 =$ [[56]], donc $3\\,136 = 56 \\times$ [[56]].',
+        'Dans $3\\,150$, les facteurs 2 et 7 sont [[seuls|en double]] : le carré est pour [[la Colline|le Moulin]].',
+      ],
+    },
   },
-];
-
-/**
- * The gate dash (after island G: the four keys are forged): one sentence, three gates, exactly one right, each with its
- * guidance (`why`, read by the world's `explain`). Mental arithmetic — every number at most 100 — and no pair of the
- * exercise bank (`story.test.js`).
- */
-const wave = (say, gates, test, why) => ({ say: fr(say), gates, test, why: frAll(why) });
-const DASH_WAVES = [
-  wave('Le plus petit nombre premier qui divise 91', [3, 7, 13], (n) => n === 7, {
-    right: '$91 = 7 \\times 13$ : ni 2, ni 3, ni 5 ne divisent 91, 7 le divise.',
-    wrong: {
-      3: '$91 = 3 \\times 30 + 1$ : 3 ne divise pas 91.',
-      13: '13 divise 91, mais 7 aussi, et 7 est plus petit.',
+  // ── the check-up: what the lesson stands on, the easy questions first; never evidence. No topic has a built lesson
+  //    to send him to (5e and 4e are not built): a topic without `path` shows its name alone ──
+  check: {
+    title: 'Le check-up',
+    intro:
+      'Avant la miellerie, on vérifie ce que tu sais déjà : diviseurs, nombres premiers, critères de divisibilité.',
+    topics: {
+      diviseurs: { name: 'Diviseurs et multiples' },
+      premiers: { name: 'Nombres premiers' },
+      criteres: { name: 'Critères de divisibilité' },
     },
-  }),
-  wave('$2^3 \\times 3 = \\square$', [18, 24, 12], (n) => n === 24, {
-    right: '$2^3 = 2 \\times 2 \\times 2 = 8$, et $8 \\times 3 = 24$.',
-    wrong: {
-      18: '$18 = 2 \\times 3 \\times 3$ : ici, c’est 2 qui revient trois fois.',
-      12: '$12 = 2 \\times 2 \\times 3$ : il manque un 2.',
-    },
-  }),
-  wave('$60 = 2^2 \\times \\square \\times 5$', [3, 6, 9], (n) => 4 * n * 5 === 60, {
-    right: '$2^2 \\times 3 \\times 5 = 4 \\times 15 = 60$.',
-    wrong: { 6: '$4 \\times 6 \\times 5 = 120$, et non 60.', 9: '$4 \\times 9 \\times 5 = 180$, et non 60.' },
-  }),
-  wave('Le dernier nombre premier à essayer pour savoir si 89 est premier', [5, 7, 11], (n) => n === 7, {
-    right: '$7 \\times 7 = 49$ ne dépasse pas 89, et $11 \\times 11 = 121$ le dépasse : on s’arrête à 7.',
-    wrong: {
-      5: 'Après 5 vient 7, et $7 \\times 7 = 49$ ne dépasse pas 89 : il faut encore essayer 7.',
-      11: '$11 \\times 11 = 121$ dépasse 89 : inutile d’essayer 11.',
-    },
-  }),
-  wave('Un nombre premier', [51, 57, 59], (n) => isPrime(n), {
-    right: '59 : ni 2, ni 3, ni 5, ni 7 ne le divisent, et $11 \\times 11 = 121$ dépasse 59.',
-    wrong: { 51: '$51 = 3 \\times 17$ : 51 n’est pas premier.', 57: '$57 = 3 \\times 19$ : 57 n’est pas premier.' },
-  }),
-  wave('$72 = 2^{\\square} \\times 3^2$', [2, 3, 4], (n) => 2 ** n * 9 === 72, {
-    right: '$72 = 8 \\times 9 = 2^3 \\times 3^2$.',
-    wrong: {
-      2: '$2^2 \\times 3^2 = 4 \\times 9 = 36$, et non 72.',
-      4: '$2^4 \\times 3^2 = 16 \\times 9 = 144$, et non 72.',
-    },
-  }),
-  wave('Le plus petit nombre premier qui divise 85', [3, 5, 17], (n) => n === 5, {
-    right: '$85 = 5 \\times 17$ : 2 et 3 ne divisent pas 85, 5 le divise.',
-    wrong: {
-      3: '$85 = 3 \\times 28 + 1$ : 3 ne divise pas 85.',
-      17: '17 divise 85, mais 5 aussi, et 5 est plus petit.',
-    },
-  }),
-  wave('$2 \\times 3^2 \\times 5 = \\square$', [30, 45, 90], (n) => n === 90, {
-    right: '$3^2 = 9$, et $2 \\times 9 \\times 5 = 90$.',
-    wrong: {
-      30: '$30 = 2 \\times 3 \\times 5$ : ici, 3 revient deux fois.',
-      45: '$45 = 3^2 \\times 5$ : il manque le facteur 2.',
-    },
-  }),
-];
-
-/**
- * The tablet of each rule: its name comes AFTER the student forged it. `lines` go through MathText; `math` are formulas
- * whose equality the story suite re-computes (it reads products, not powers: the powers stand in the lines); `notes` are
- * plain text (no `$`).
- */
-const tablet = (t) => ({ ...t, lines: t.lines.map(fr), notes: (t.notes ?? []).map(fr) });
-export const TABLETS = {
-  [K.ladder]: tablet({
-    icon: '🪜',
-    title: 'Décomposer en facteurs premiers',
-    lines: [
-      'On divise par le plus petit nombre premier qui divise le nombre, de nouveau tant qu’il le divise, puis par le nombre premier suivant, jusqu’au quotient 1.',
-      'Les diviseurs obtenus sont les facteurs premiers du nombre : leur produit redonne le nombre.',
+    questions: [
+      {
+        topic: 'diviseurs',
+        q: '5 divise-t-il 35 ?',
+        right: 'Oui',
+        wrong: [
+          ['Non', 'Le partage de 35 en 5 tombe juste, sans reste.'],
+          ['On ne peut pas savoir', 'Il suffit de diviser 35 par 5 et de regarder le reste.'],
+        ],
+      },
+      {
+        topic: 'premiers',
+        q: 'Lequel est un nombre premier ?',
+        right: '23',
+        wrong: [
+          ['21', '21 se divise par 3 et par 7.'],
+          ['27', '27 se divise par 3.'],
+        ],
+      },
+      {
+        topic: 'criteres',
+        q: '51 est-il divisible par 3 ?',
+        right: 'Oui',
+        wrong: [
+          ['Non : 51 est impair', 'Être impair n’empêche pas d’être divisible par 3.'],
+          ['Non : 51 ne finit pas par 3', 'Pour 3, on regarde la somme des chiffres.'],
+        ],
+      },
+      {
+        topic: 'premiers',
+        q: 'Combien de diviseurs a un nombre premier ?',
+        right: '2',
+        wrong: [
+          ['1', 'Le nombre 1 n’a qu’un diviseur, et il n’est pas premier.'],
+          ['3', 'Un nombre premier n’a que 1 et lui-même comme diviseurs.'],
+        ],
+      },
+      {
+        topic: 'criteres',
+        q: 'Lequel divise 132 ?',
+        right: '11',
+        wrong: [
+          ['5', '132 ne finit ni par 0 ni par 5.'],
+          ['9', 'La somme des chiffres de 132 est 6, qui n’est pas un multiple de 9.'],
+        ],
+      },
     ],
-    math: [`${tx(60)} = ${productTex([2, 2, 3, 5])}`, `${tx(495)} = ${productTex([3, 3, 5, 11])}`],
-    notes: ['72 : on divise par 2 trois fois (36, 18, 9), puis par 3 deux fois (3, 1)'],
-  }),
-  [K.powers]: tablet({
-    icon: '🔢',
-    title: 'Écrire avec des puissances',
-    lines: [
-      'Un facteur premier qui revient plusieurs fois s’écrit une seule fois, avec en exposant le nombre de fois : $2 \\times 2 \\times 2 = 2^3$.',
-      `On range les facteurs du plus petit au plus grand : $72 = ${powTex(powersOf(72))}$ et $${tx(1400)} = ${powTex(powersOf(1400))}$.`,
+  },
+  // ── the places, in order; `key`: the window each one opens; `module`: the pack's module it completes ──
+  places: [
+    {
+      id: 'atelier',
+      name: 'L’atelier',
+      icon: '📦',
+      key: K.ladder,
+      module: 1,
+      set: {
+        lots: LOTS,
+        predict: ATELIER_PREDICT,
+        ines: INES,
+        why4: [
+          r('Partager en 4, c’est partager en 2, puis encore en 2'),
+          w('4 est trop grand pour un lot', '5 et 7 sont plus grands, et ils sont sur l’étagère.'),
+          w('4 ne divise jamais un nombre', '4 divise 60 : $60 = 4 \\times 15$.', 'compose'),
+        ],
+        when: [
+          r('Quand il reste 1 pot : toutes les étiquettes sont des nombres premiers'),
+          w('Dès qu’un partage ne tombe pas juste', 'On passe alors au séparateur suivant.'),
+          w('Quand on a utilisé 2, 3, 5 et 7', 'Certains lots demandent 11 ou 13, d’autres seulement 2.'),
+        ],
+        sacha: [
+          r('4 et 15 ne sont pas premiers : il faut continuer'),
+          w('Il a mal calculé : $4 \\times 15$ ne fait pas 60', '$4 \\times 15 = 60$ : le calcul est bon.', 'produit'),
+          w(
+            'Rien : un produit suffit',
+            'Une décomposition en facteurs premiers ne garde que des nombres premiers.',
+            'compose',
+          ),
+        ],
+        copy: {
+          ask: 'Un apiculteur conditionne 780 pots. 1) Décompose 780 en produit de facteurs premiers. 2) Peut-il faire 13 cartons identiques ? Justifie. 3) Combien de pots par carton ?',
+          lines: [
+            // the chain is cut in two rows of the page: a formula never breaks
+            '$780 = 2 \\times$ [[390]] $= 2 \\times 2 \\times$ [[195]]',
+            '$= 2 \\times 2 \\times 3 \\times$ [[65]] $= 2 \\times 2 \\times 3 \\times 5 \\times$ [[13]]',
+            '13 est un [[facteur|multiple]] de la décomposition : le partage en 13 cartons tombe [[juste|à côté]].',
+            'Chaque carton contient $780 \\div 13 =$ [[60]] pots.',
+          ],
+        },
+      },
+    },
+    {
+      id: 'etiquettes',
+      name: 'L’étiqueteuse',
+      icon: '🏷️',
+      key: K.powers,
+      module: 2,
+      set: {
+        pile: PILE,
+        carton: CARTON,
+        predict: POWERS_PREDICT,
+        big: BIG_LABELS,
+        trays: TRAYS,
+        exponent: [
+          r('Le nombre de fois où le facteur revient'),
+          w(
+            'Le nombre par lequel on multiplie le facteur',
+            '$2^3 = 2 \\times 2 \\times 2 = 8$, alors que $2 \\times 3 = 6$.',
+            'exposant-fois',
+          ),
+          w('Le nombre de facteurs différents', '72 a deux facteurs différents, 2 et 3, et l’exposant de 2 est 3.'),
+        ],
+        sacha: [
+          r('Il a compté $3^3$ comme $3 \\times 3$ : il manque un 3'),
+          w('Il a oublié de multiplier par 2', '$2 \\times 9 = 18$ : le 2 est bien compté.', 'produit'),
+          w('Rien : $2 \\times 3^3 = 18$', '$3^3 = 27$, donc $2 \\times 27 = 54$.', 'exposant-fois'),
+        ],
+        copy: {
+          ask: 'La coopérative étiquette ses palettes avec des puissances. 1) Écris $1\\,400 = 2 \\times 2 \\times 2 \\times 5 \\times 5 \\times 7$ avec des puissances. 2) Une palette porte l’étiquette $2^4 \\times 3 \\times 5^2$. Combien de pots ? 3) Laquelle des deux palettes est la plus grosse ?',
+          lines: [
+            'Dans $1\\,400$, le facteur 2 revient [[3]] fois, le facteur 5 [[2]] fois et le facteur 7 [[1]] fois.',
+            '$2^4 =$ [[16]] et $5^2 =$ [[25]] : la palette compte $16 \\times 3 \\times 25 =$ [[1200]] pots.',
+            'La palette de $1\\,400$ pots est la plus [[grosse|petite]].',
+          ],
+        },
+      },
+    },
+    {
+      id: 'etal',
+      name: 'L’étal',
+      icon: '🧺',
+      key: K.stop,
+      module: 3,
+      set: {
+        lots: ETAL,
+        predict: ETAL_PREDICT,
+        why97: [
+          r('Avec 11 rangées il y aurait moins de 11 colonnes : ce rectangle, couché, est déjà essayé'),
+          w('Parce que 7 est le dernier nombre premier', '11, 13 et 17 sont premiers aussi.'),
+          w(
+            'Parce qu’on a fait quatre essais',
+            'Pour 127, il faut aussi essayer 11 : $11 \\times 11 = 121$ ne dépasse pas 127.',
+            'arret-tot',
+          ),
+        ],
+        sacha: [
+          r('$11 \\times 11 = 121$ et $13 \\times 13 = 169$ ne dépassent pas 221 : il fallait essayer 11 et 13'),
+          w(
+            'Rien : après 7, on peut conclure',
+            'Pour 221, le carré de 11 et celui de 13 restent en dessous.',
+            'arret-tot',
+          ),
+          w('Il fallait essayer 4, 6, 8 et 9', 'Si 2 et 3 ne divisent pas, 4, 6, 8 et 9 non plus.', 'compose'),
+        ],
+        copy: {
+          ask: 'Sur l’étal, Malo veut ranger 143 pots en rangées pleines, Inès 149. 1) 143 est-il premier ? 2) Pour 149, jusqu’à quel nombre premier faut-il essayer ? Justifie. 3) Conclus pour 149.',
+          lines: [
+            '$143 = 11 \\times$ [[13]] : 143 [[n’est pas|est]] premier.',
+            'Pour 149, j’essaie 2, 3, 5, 7 et [[11]] : $13 \\times 13 =$ [[169]] dépasse 149.',
+            'Aucune division ne tombe juste : 149 [[est|n’est pas]] premier.',
+          ],
+        },
+      },
+    },
+    {
+      id: 'bureau',
+      name: 'Le bureau',
+      icon: '📊',
+      key: K.tool,
+      module: 4,
+      set: {
+        n: SHEET_N,
+        predict: SHEET_PREDICT,
+        program: PROGRAM_N,
+        sachaSheet: SACHA_SHEET,
+        zero: [
+          r('Le diviseur de cette ligne divise le nombre'),
+          w('Le nombre est premier', 'Un nombre premier n’a un reste 0 qu’avec lui-même.'),
+          w('Le quotient vaut 0', 'Le reste et le quotient sont deux nombres différents.', 'reste-quotient'),
+        ],
+        sacha: [
+          r(`$53 \\times 53 = 2\\,809$ ne dépasse pas ${n(3127)} : il fallait lire jusqu’à la ligne du 53`),
+          w(
+            'Rien : 47 lignes suffisent toujours',
+            'Tout dépend du nombre : on lit tant que le carré du diviseur ne le dépasse pas.',
+            'arret-tot',
+          ),
+          w(
+            'Un tableur ne trouve pas ces diviseurs',
+            'Il calcule chaque reste sans erreur : il faut lire assez de lignes.',
+          ),
+        ],
+        copy: {
+          ask: `Un tableur donne les restes de ${n(6409)}. 1) Lis le premier diviseur premier de ${n(6409)}. 2) Le tableur recommence avec le quotient 493 : son premier reste nul est sous le diviseur 17. Termine. 3) Écris la décomposition.`,
+          table: {
+            head: ['Diviseur', '2', '3', '5', '7', '11', '13', '17'],
+            rows: [['Reste', '1', '1', '4', '4', '7', '0', '0']],
+          },
+          lines: [
+            'Le premier reste nul est sous le diviseur [[13]] : $6\\,409 = 13 \\times$ [[493]].',
+            '$493 = 17 \\times$ [[29]], et 29 est [[premier|composé]].',
+            '$6\\,409 = 13 \\times 17 \\times 29$ : la décomposition a [[3]] facteurs premiers.',
+          ],
+        },
+      },
+    },
+  ],
+  // ── the windows: what he has just lived, stated (A7), in the order of the keys ──
+  windows: {
+    [K.ladder]: {
+      icon: '🪜',
+      title: 'Décomposer en facteurs premiers',
+      idea: 'Un nombre premier n’a que deux diviseurs : 1 et lui-même. Décomposer un nombre, c’est l’écrire comme un produit de facteurs premiers.',
+      formula: '60 = 2 \\times 2 \\times 3 \\times 5',
+      method: [
+        'J’essaie 2, puis 3, 5, 7… dans l’ordre.',
+        'Je reprends le même tant qu’il divise.',
+        'Je m’arrête au quotient 1.',
+      ],
+      trap: '$60 = 4 \\times 15$ est un produit, pas une décomposition : 4 et 15 ne sont pas premiers.',
+      exam: {
+        ask: 'Décompose 126 en produit de facteurs premiers.',
+        answer: [
+          '$126 = 2 \\times 63$, puis $63 = 3 \\times 21$ et $21 = 3 \\times 7$.',
+          '$126 = 2 \\times 3 \\times 3 \\times 7$',
+        ],
+      },
+      short: 'diviser par 2, 3, 5, 7… dans l’ordre',
+      lab: { kind: 'decompose', first: 60 },
+    },
+    [K.powers]: {
+      icon: '🔢',
+      title: 'Écrire avec des puissances',
+      idea: 'Un facteur premier qui revient s’écrit une seule fois, avec un exposant : le nombre de fois où il revient.',
+      formula: '72 = 2^3 \\times 3^2',
+      method: [
+        'Je regroupe les facteurs égaux.',
+        'J’écris chaque facteur avec son exposant, du plus petit au plus grand.',
+        'Un facteur seul n’a pas d’exposant écrit.',
+      ],
+      trap: '$2^3$ vaut $2 \\times 2 \\times 2 = 8$, et non $2 \\times 3 = 6$.',
+      exam: {
+        ask: 'Écris 360 avec des puissances.',
+        answer: ['$360 = 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5$', '$360 = 2^3 \\times 3^2 \\times 5$'],
+      },
+      short: 'un facteur qui revient prend un exposant',
+      lab: { kind: 'powers', first: 72 },
+    },
+    [K.stop]: {
+      icon: '🛑',
+      title: 'Savoir où s’arrêter',
+      idea: 'Pour savoir si un nombre est premier, j’essaie les nombres premiers tant que leur carré ne dépasse pas ce nombre. Si aucun ne le divise, il est premier.',
+      formula: '11 \\times 11 = 121 > 97',
+      method: [
+        'J’essaie 2, 3, 5, 7… dans l’ordre.',
+        'Je m’arrête quand le carré du diviseur dépasse le nombre.',
+        'Aucune division juste : le nombre est premier.',
+      ],
+      trap: 'S’arrêter après 7 pour 221 : $13 \\times 13 = 169$ ne dépasse pas 221.',
+      exam: {
+        ask: '139 est-il premier ?',
+        answer: ['2, 3, 5, 7 et 11 ne divisent pas 139.', '$13 \\times 13 = 169$ dépasse 139 : 139 est premier.'],
+      },
+      short: 'essayer tant que le carré ne dépasse pas',
+      lab: { kind: 'stop', first: 97 },
+    },
+    [K.tool]: {
+      icon: '📊',
+      title: 'Un outil pour les grands nombres',
+      idea: 'Un tableur calcule les restes de la division par chaque nombre premier. La première ligne où le reste est 0 donne un diviseur : on divise, puis on recommence.',
+      formula: '2\\,431 = 11 \\times 13 \\times 17',
+      method: [
+        'Je lis la première ligne où le reste est 0.',
+        'Je divise, puis je recommence avec le quotient.',
+        'Je lis tant que le carré du diviseur ne dépasse pas le nombre.',
+      ],
+      trap: `Lire le reste comme un quotient, ou s’arrêter trop tôt : pour ${n(3127)}, il faut aller jusqu’à 53.`,
+      exam: {
+        ask: `Le tableur donne pour ${n(1147)} les restes 1, 1, 2, 6, 3, 3, 8, 7, 20, 16 et 0, de 2 à 31. Conclus.`,
+        answer: [
+          'Reste 0 à la ligne du 31 : $1\\,147 = 31 \\times 37$.',
+          '37 est premier : la décomposition est finie.',
+        ],
+      },
+      short: 'le premier reste 0, puis recommencer',
+      lab: { kind: 'sheet', first: SHEET_N },
+    },
+  },
+  // ── the mistake families (A8) ──
+  families: {
+    ordre: { name: 'Un séparateur plus grand pris alors qu’un plus petit divise encore' },
+    compose: { name: 'Un facteur qui n’est pas premier gardé, ou essayé' },
+    'exposant-fois': { name: 'Un exposant lu comme un produit : $2^3$ pris pour $2 \\times 3$' },
+    'arret-tot': { name: 'Un nombre dit premier avant d’avoir essayé jusqu’au carré' },
+    'reste-quotient': { name: 'Le reste pris pour le quotient' },
+    produit: { name: 'Un produit qui ne redonne pas le nombre' },
+  },
+  // ── the last round: on the road, the sort, the opening problem written ──
+  rush: {
+    title: 'La dernière épreuve',
+    intro: 'Cinq questions sur la route, quatre carnets à trier, puis le grand carré de la fête.',
+    questions: [
+      {
+        key: K.ladder,
+        q: 'Le plus petit nombre premier qui divise 119 est…',
+        right: '7',
+        wrong: [
+          ['17', '17 divise 119, mais un nombre premier plus petit le divise aussi.'],
+          ['3', 'La somme des chiffres de 119 est 11 : 3 ne le divise pas.'],
+        ],
+      },
+      {
+        key: K.powers,
+        q: '$2^3$ vaut…',
+        right: '$8$',
+        wrong: [
+          ['$6$', '$6$, c’est $2 \\times 3$.'],
+          ['$9$', '$9$, c’est $3^2$.'],
+        ],
+      },
+      {
+        key: K.powers,
+        q: '$2^2 \\times 3 \\times 5$ vaut…',
+        right: '$60$',
+        wrong: [
+          ['$30$', '$30$, c’est $2 \\times 3 \\times 5$ : il y manque un 2.'],
+          ['$120$', '$120$ compte trois facteurs 2.'],
+        ],
+      },
+      {
+        key: K.stop,
+        q: 'Pour savoir si 101 est premier, le dernier nombre premier à essayer est…',
+        right: '7',
+        wrong: [
+          ['11', '$11 \\times 11 = 121$ dépasse 101.'],
+          ['101', 'On s’arrête bien avant : dès que le carré dépasse 101.'],
+        ],
+      },
+      {
+        key: K.tool,
+        q: 'Dans un tableur, un reste 0 à la ligne du 13 veut dire que…',
+        right: '13 divise le nombre',
+        wrong: [
+          ['le nombre est premier', 'Un reste 0 trouve un diviseur du nombre.'],
+          ['le quotient est 13', 'Le reste et le quotient sont deux nombres différents.'],
+        ],
+      },
     ],
-    math: [`${productTex([2, 2, 2, 3, 3])} = 72`, `${productTex([2, 2, 2, 5, 5, 7])} = ${tx(1400)}`],
-    notes: ['2³ = 2 × 2 × 2 = 8, et non 2 × 3 = 6'],
-  }),
-  [K.stop]: tablet({
-    icon: '🛑',
-    title: 'Savoir où s’arrêter',
-    lines: [
-      'Pour savoir si $n$ est premier, on essaie les divisions par 2, 3, 5, 7… tant que le carré du diviseur ne dépasse pas $n$.',
-      'Si aucune ne tombe juste, $n$ est premier : un diviseur plus grand aurait un partenaire plus petit, déjà essayé.',
+    // four notebooks: a line, its verdict — each choice a reason (never a bare verdict)
+    sort: [
+      {
+        key: K.powers,
+        text: '📓 $84 = 2^2 \\times 3 \\times 7$. Cette décomposition est…',
+        choices: [
+          r('terminée'),
+          w('à continuer', 'Ses facteurs 2, 3 et 7 sont tous premiers.', 'compose'),
+          w('le produit ne redonne pas le nombre', '$4 \\times 3 \\times 7$ redonne bien 84.', 'produit'),
+        ],
+      },
+      {
+        key: K.ladder,
+        text: '📓 $90 = 2 \\times 45$. Cette décomposition est…',
+        choices: [
+          r('à continuer'),
+          w('terminée', '45 n’est pas premier.', 'compose'),
+          w('le produit ne redonne pas le nombre', '$2 \\times 45$ redonne bien 90.', 'produit'),
+        ],
+      },
+      {
+        key: K.powers,
+        text: '📓 $56 = 2^3 \\times 9$. Cette décomposition est…',
+        choices: [
+          r('le produit ne redonne pas le nombre'),
+          w('terminée', 'Calcule d’abord $2^3 \\times 9$.', 'produit'),
+          w('à continuer', 'Avant de continuer, calcule $2^3 \\times 9$.', 'produit'),
+        ],
+      },
+      {
+        key: K.powers,
+        text: '📓 $50 = 2 \\times 5^2$. Cette décomposition est…',
+        choices: [
+          r('terminée'),
+          w('à continuer', 'Ses facteurs 2 et 5 sont premiers.', 'compose'),
+          w('le produit ne redonne pas le nombre', '$2 \\times 25$ redonne bien 50.', 'produit'),
+        ],
+      },
     ],
-    math: ['91 = 7 \\times 13', '11 \\times 11 = 121'],
-    notes: ['97 est premier : ni 2, ni 3, ni 5, ni 7 ne le divisent, et 11 × 11 = 121 dépasse 97'],
-  }),
-  [K.tool]: tablet({
-    icon: '📊',
-    title: 'Un outil pour les grands nombres',
-    lines: [
-      'Pour un grand nombre, un tableur ou un programme calcule les restes de ses divisions par 2, 3, 5, 7, 11… : on lit la première ligne où le reste est 0.',
-      'On divise, puis on recommence sur le quotient ; quand aucun reste n’est 0 jusqu’au carré, le quotient est premier.',
-    ],
-    math: [`${tx(2431)} = ${productTex([11, 13, 17])}`, `${tx(4641)} = ${productTex([3, 7, 13, 17])}`],
-    notes: [`${nb(3127)} = 53 × 59 : la ligne de 53 montre le reste 0`],
-  }),
+  },
+  // ── the places' fixed sentences (each one is a line of the voice; a function is built on HIS numbers: text only) ──
+  talk: {
+    atelier: {
+      hello:
+        'Voici la miellerie du club. Mme Castel prépare la fête du miel : chaque lot de pots se partage en cartons identiques.',
+      goalShare: 'Partager le lot',
+      goalOrder: 'Dans l’ordre de l’étagère',
+      rule: 'L’étagère des séparateurs',
+      first: 'Pose un séparateur sur le lot : il le partage en parts égales.',
+      shareQ: (k) => `Un lot de ${k} pots. Pose un séparateur sur le lot.`,
+      shareHow: 'Glisse un séparateur sur le lot, ou clique dessus.',
+      left: (rest, p) => `Il reste ${rest} pot${s(rest)} : le partage en ${p} ne tombe pas juste.`,
+      works: (p, k) => `Le partage en ${p} tombe juste : ${p} parts de ${k} pot${s(k)}. Une part devient le lot.`,
+      one: 'Il ne reste qu’un pot par part : le lot est entièrement partagé !',
+      castel:
+        'Mme Castel : « Pour ne rien oublier, on essaie les séparateurs dans l’ordre de l’étagère. Et on reprend le même tant qu’il marche. »',
+      order: (q) => `Le ${q} marche encore : finis avec lui d’abord.`,
+      ordered: 'Dans l’ordre de l’étagère, rien n’est oublié !',
+      dire: 'Regarde l’étagère : 2, 3, 5, 7, 11 et 13. Pas de 4, pas de 6.',
+      dire1Q: 'Pourquoi n’y a-t-il pas de séparateur à 4 sur l’étagère ?',
+      named1:
+        'Oui. Un partage en 4, ce sont deux partages en 2 : l’étagère garde les séparateurs qui ne se partagent pas.',
+      dire2Q: 'Quand a-t-on fini ?',
+      named2: 'Oui ! Toutes les étiquettes sont premières : le lot est décomposé en facteurs premiers.',
+      predict: 'Un nouveau lot arrive. Annonce le premier séparateur qui marche AVANT de le poser.',
+      predictQ: (k) => `Quel est le premier séparateur qui marche pour ${k} pots ?`,
+      predictSmall: 'tape le nombre',
+      predNot: (v, k) =>
+        `Le partage de ${k} en ${v} ne tombe pas juste. Regarde l’étagère essayer, puis un autre lot arrive.`,
+      predLate: (v) =>
+        `${v} marche, mais un séparateur plus petit marche avant lui. Regarde, puis un autre lot arrive.`,
+      predShelf: (v) => `${v} n’est pas sur l’étagère. Regarde l’étagère essayer, puis un autre lot arrive.`,
+      predOk: 'L’étagère essaie dans l’ordre : bien vu !',
+      big: 'Un gros lot : 495 pots, en carton. Même méthode, dans l’ordre de l’étagère.',
+      bigOk: 'Le 2 laissait un pot : le lot de 495 commence par 3.',
+      ines: 'Inès a partagé 60 pots elle aussi, mais elle a commencé par 5.',
+      inesQ: 'Range les étiquettes d’Inès dans l’ordre, sous les tiennes.',
+      inesHow: 'Glisse chaque étiquette sous la même, ou clique dessus.',
+      inesNo: 'Cette place attend une autre étiquette.',
+      inesOk: 'Les mêmes quatre étiquettes ! L’ordre des partages ne change pas le résultat.',
+      sacha: 'Sacha écrit : « $60 = 4 \\times 15$ : c’est décomposé. »',
+      sachaQ: 'Qu’a fait Sacha ?',
+      sachaOk: 'Oui. 4 et 15 se partagent encore : il faut continuer jusqu’au bout.',
+      copy: 'Dernière étape de l’atelier : un apiculteur et ses cartons, comme au brevet.',
+    },
+    etiquettes: {
+      hello: 'Voici l’étiqueteuse. Inès colle sur chaque carton les étiquettes de ses partages.',
+      goalPile: 'Empiler les étiquettes',
+      goalOpen: 'Ouvrir un carton',
+      first: 'Les étiquettes de 72 sont en vrac : empile les étiquettes égales.',
+      pileQ: 'Pose une étiquette sur une autre qui porte le même nombre.',
+      pileHow: 'Glisse une pile sur une autre, ou clique dessus.',
+      pileNo: 'Une pile ne garde que des étiquettes égales.',
+      pileFull: 'Cette pile n’a plus de jumelle sur l’établi.',
+      piled: 'Deux piles : trois 2 et deux 3. Le petit nombre en haut compte les étiquettes de la pile.',
+      carton: 'Un carton fermé arrive, avec son étiquette en piles.',
+      openQ: 'Tire chaque pile hors de l’étiquette pour la déplier.',
+      openHow: 'Glisse une pile vers l’établi, ou clique dessus.',
+      opened: 'Toutes les piles sont dépliées sur l’établi.',
+      potsQ: 'Combien de pots dans ce carton ?',
+      potsSmall: 'tape le nombre',
+      potsForgot: (v) => `Avec ${v}, une étiquette dépliée n’est pas comptée.`,
+      potsTimes: (v) => `Avec ${v}, la pile de deux 3 compterait pour 6. Déplie-la : deux étiquettes 3.`,
+      potsNo: (v) => `Le produit des étiquettes dépliées ne donne pas ${v}.`,
+      potsOk: 'Oui : 180 pots. Chaque étiquette dépliée est un partage du carton.',
+      dire: 'Le petit nombre en haut d’une pile s’appelle un exposant.',
+      direQ: 'Que compte l’exposant ?',
+      named: 'Oui ! L’exposant compte combien de fois le facteur revient.',
+      predict: 'Des cartons fermés : annonce le nombre de pots AVANT de les ouvrir.',
+      predictQ: (t) => `Combien de pots dans un carton étiqueté ${t} ?`,
+      predictSmall: 'tape le nombre',
+      predTimes: (v) => `${v} pots ? Le carton s’ouvre : compte ses boîtes. Un autre carton arrive.`,
+      predNo: (v) => `${v} pots ? Le carton s’ouvre : compte. Un autre carton arrive.`,
+      predOk: 'Le carton s’ouvre : bien vu !',
+      big: `Le lot de ${n(1400)} pots a six étiquettes : 2, 2, 2, 5, 5 et 7. Empile-les.`,
+      expQ: (p) => `Quel exposant porte le facteur ${p} ?`,
+      expSmall: 'tape le nombre',
+      expNo: (v, p) => `Avec ${v}, la pile de ${p} n’a pas autant d’étiquettes.`,
+      seven: 'Le 7 est seul : on n’écrit pas d’exposant.',
+      sacha: 'Sacha lit « $2 \\times 3^3$ » et annonce 18 pots.',
+      sachaQ: 'Qu’a fait Sacha ?',
+      sachaOk: 'Oui. $3^3$, ce sont trois 3 : $3^3 = 27$ et $2 \\times 27 = 54$ pots.',
+      trays: 'Mme Castel veut deux plateaux identiques pour la fête.',
+      traysQ: 'Partage les étiquettes de 196 en deux plateaux qui portent les mêmes.',
+      traysHow: 'Glisse chaque étiquette sur un plateau, ou clique dessus.',
+      traysNo: 'Les deux plateaux ne portent pas les mêmes étiquettes : elles reviennent sur l’établi.',
+      traysOk: 'Chaque plateau porte 2 et 7 : $196 = 14 \\times 14$, un carré plein !',
+      odd: 'Et 72 ? Ses étiquettes : 2, 2, 2, 3 et 3.',
+      oddQ: 'Partage les étiquettes de 72 en deux plateaux qui portent les mêmes.',
+      oddNo: 'Un 2 reste sans partenaire : 72 ne forme pas un carré plein.',
+      copy: 'Dernière étape de l’étiqueteuse : les palettes de la coopérative, comme au brevet.',
+    },
+    etal: {
+      hello: 'Voici l’étal de la fête. Malo range les pots en rangées pleines : autant de pots dans chaque rangée.',
+      goalFull: 'Des rangées pleines',
+      goalHow: 'Jusqu’où essayer ?',
+      first: 'Règle le nombre de rangées avec la poignée : 91 pots doivent remplir chaque rangée.',
+      rowsQ: (k) => `Range ${k} pots en rangées pleines.`,
+      rowsHow: 'Glisse la poignée, ou clique sur un nombre de rangées.',
+      rest: (rows, rest) => `Avec ${rows} rangées, il reste ${rest} pot${s(rest)}.`,
+      full: (rows, c) => `${rows} rangées de ${c} pots : c’est plein !`,
+      prime: 'Inès apporte 97 pots. Essaie les séparateurs de l’étagère, dans l’ordre.',
+      notYet: 'Essaie d’abord les rangées plus petites.',
+      crossed: 'Ce rectangle, couché, a moins de 11 rangées : tu l’as déjà essayé.',
+      prime97: '97 ne se range qu’en une seule file : 97 est premier.',
+      dire: 'Regarde la ligne du carré : avec 11 rangées, le rectangle la dépasse.',
+      direQ: 'Pourquoi peut-on s’arrêter après 7 pour 97 ?',
+      named: 'Oui ! Au-delà de la ligne du carré, chaque rectangle est un rectangle déjà essayé, couché.',
+      predict: 'D’autres lots arrivent. Annonce jusqu’où essayer AVANT de ranger.',
+      predictQ: (k) => `Pour ${k} pots, jusqu’à quel séparateur faut-il essayer ?`,
+      predictSmall: 'tape le nombre',
+      predFar: (v, k) => `${v} rangées dépassent la ligne du carré pour ${k} pots. Regarde, puis un autre lot arrive.`,
+      predShort: (v, k) =>
+        `Après ${v}, un séparateur dont le carré ne dépasse pas ${k} reste à essayer. Regarde, puis un autre lot arrive.`,
+      predShelf: (v) => `${v} n’est pas sur l’étagère. Regarde, puis un autre lot arrive.`,
+      predOk: 'Tout est essayé jusqu’à la ligne du carré : bien vu !',
+      sacha: 'Sacha, avec 221 pots : « J’ai essayé 2, 3, 5 et 7 : 221 est premier. »',
+      sachaQ: 'Qu’en penses-tu ?',
+      sachaOk: 'Oui. Le carré de 11 et celui de 13 restent sous 221 : il faut les essayer.',
+      set13Q: 'Essaie 11 rangées, puis 13 rangées pour les 221 pots.',
+      set13How: 'Glisse la poignée.',
+      full221: 'Pleines ! $221 = 13 \\times 17$ : Sacha s’était arrêté trop tôt.',
+      copy: 'Dernière étape de l’étal : Malo et Inès, comme au brevet.',
+    },
+    bureau: {
+      hello: 'Voici le bureau de la coopérative. Ici, les très grands lots se partagent avec un tableur.',
+      goalFill: 'Remplir la colonne',
+      goalRead: 'Lire le premier 0',
+      first: 'La formule de B3 calcule le reste de la division du nombre par le diviseur de sa ligne.',
+      b1Q: `Tape ${n(SHEET_N)} dans la cellule B1.`,
+      b1Small: 'tape le nombre',
+      b1No: 'Ce n’est pas le nombre du lot de Mme Castel.',
+      fillQ: 'Tire la poignée de recopie vers le bas.',
+      fillHow: 'Glisse le petit carré bleu, ou clique sur une case vide de la colonne B.',
+      pickQ: 'Clique sur la première ligne dont le reste est 0.',
+      pickHow: 'Clique sur une ligne remplie.',
+      pickNot: (d, rest) => `À la ligne du ${d}, le reste est ${rest} : le partage ne tombe pas juste.`,
+      pickLater: (d) => `${d} divise, mais une ligne plus haute a déjà un reste 0.`,
+      pickEmpty: 'Cette ligne n’est pas encore calculée : tire la poignée jusque-là.',
+      divided: (d, q) => `Reste 0 à la ligne du ${d} : le tableur divise, et ${q} va dans B1.`,
+      primeQ: 'Plus aucun reste 0 jusqu’au carré : que dis-tu de 17 ?',
+      primeBtn: '17 est premier',
+      primeEarly: 'Remplis la colonne jusqu’à la ligne du carré d’abord.',
+      primeOk: 'Oui ! 17 est premier : le lot est entièrement partagé.',
+      dire: 'Regarde les 0 de la colonne B.',
+      direQ: 'Que dit un reste 0 ?',
+      named: 'Oui ! Un reste 0 : le diviseur de cette ligne divise le nombre.',
+      predict: 'D’autres grands lots. Annonce la ligne du premier 0 AVANT de remplir.',
+      predictQ: (k) => `Pour ${k}, à quelle ligne le reste sera-t-il 0 en premier ?`,
+      predictSmall: 'tape le diviseur de la ligne',
+      predNot: (v) => `À la ligne du ${v}, le reste n’est pas 0. Regarde, puis un autre lot arrive.`,
+      predLate: (v) => `${v} divise, mais une ligne plus haute donne 0 avant. Regarde, puis un autre lot arrive.`,
+      predNoLine: (v) => `${v} n’est pas dans la colonne A. Regarde, puis un autre lot arrive.`,
+      predOk: 'La colonne se remplit : bien vu !',
+      program: `Le même travail, écrit comme un programme. Suis-le avec ${n(PROGRAM_N)}.`,
+      programQ: 'Lance le programme et regarde d, N et la liste.',
+      stepBtn: 'Pas à pas ▶',
+      runBtn: 'Jusqu’au bout ▶▶',
+      programOk: 'Facteurs : 3, 7, 13 et 17. Le programme fait les mêmes essais que le tableur.',
+      sacha: `Sacha lit le tableur de ${n(3127)} jusqu’à la ligne du 47, ne voit aucun 0, et dit : « premier ».`,
+      sachaQ: 'Qu’a fait Sacha ?',
+      sachaOk: `Oui. $53 \\times 53 = 2\\,809$ ne dépasse pas ${n(3127)} : il faut lire la ligne du 53.`,
+      fill53Q: 'Remplis la colonne jusqu’à la ligne du 53.',
+      found53: `Reste 0 à la ligne du 53 : ${n(3127)} se partage en 53 et 59.`,
+      copy: 'Dernière étape du bureau : un tableur, comme au brevet.',
+    },
+  },
 };
 
-const cellsLeft = (r) => counted(r, ['case vide', 'cases vides']);
-/** « 9, 4 ou 2 » — the moulds of an island, one of which he takes. */
-const orList = (xs) => (xs.length < 2 ? String(xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} ou ${xs.at(-1)}`);
-
-/** The story's own words, laid over the world's (`divisorIsles/strings.js`); every sentence takes French typography. */
-const TEXT = frAll({
-  title: 'L’archipel des diviseurs : le cap du phare',
-  // he carries PLANKS (« Tu portes des planches de 9 ») and the store sells planks (« Planches de 36 »): the world's
-  // pilot words « le moule 48 », « la réserve des moules » are not this story's
-  prompt: { boss: 'Ouvre la réserve du dernier pont' },
-  predict: { cancel: 'Je change de planches' },
-  verdict: {
-    holds: (b, a) => `Les planches de ${b} remplissent exactement ${a} : le pont tient`,
-    open: (b, a) => `Les planches de ${b} ne remplissent pas ${a} : le pont ne tient pas`,
-  },
-  subtitle:
-    'La tempête a cassé les ponts jusqu’au phare du cap. Avec le robot Zéro, remplis chaque fossé de planches : certains nombres se cassent en morceaux plus petits, d’autres ne se cassent pas.',
-  objective: {
-    // the first two islands: a gap, the moulds of the island, the planks he carries
-    pick: (a, moulds) =>
-      `Un fossé de ${counted(a, CELLS)}. Prends un moule sur un socle (${orList(moulds)}), puis construis le pont au socle lumineux : les planches doivent remplir le fossé exactement.`,
-    carry: (a, b) =>
-      `Tu portes des planches de ${b}. Construis le pont au socle lumineux : il tient si elles remplissent exactement les ${nb(a)} cases. Un autre moule ? Change-le sur son socle.`,
-    // the island of 1 400 cases (after key 1)
-    long: (moulds) =>
-      `Un long fossé : ${nb(R1400.a)} cases. Trois moules, ${listFr(moulds)} : un seul remplit le fossé exactement. Trouve-le, puis construis le pont au socle lumineux.`,
-    // the islands with a workshop: the gap, the longest plank it makes, what he carries
-    make91: `${R91.a} cases, et aucun moule sur cette île. L’atelier fabrique des planches de ${R91.workshop} cases au plus : quelle longueur remplit exactement ${R91.a} cases ? Fabrique-la, puis construis le pont.`,
-    make97: `${R97.a} cases. L’atelier fabrique des planches de ${R97.workshop} cases au plus. Quelles longueurs dois-tu essayer pour savoir lesquelles remplissent ${R97.a} ? Fabrique ta planche, puis construis le pont.`,
-    // the island of 2 431 cases: before key 4 (the mirror opens), then with it
-    wait2431: `${nb(R2431.a)} cases : bien trop long pour essayer chaque planche à la main. Le miroir de l’île s’ouvre.`,
-    make2431: `${nb(R2431.a)} cases, trop long pour la main. Avec ta clé, trouve une longueur qui le remplit, fabrique-la à l’atelier (${nb(R2431.workshop)} cases au plus), puis construis le pont.`,
-    carryMade: (a, b) =>
-      `Planches de ${b} en main : construis le pont au socle lumineux. Si elles ne remplissent pas les ${nb(a)} cases, fabrique une autre longueur à l’atelier.`,
-    board: 'Monte sur le glisseur de lumière jusqu’à l’île des voiles',
-    bossGo: `Va au socle lumineux et choisis les planches qui remplissent les $${BOSS_TEX}$ cases du dernier pont`,
-    bossCross: 'Le dernier pont tient : traverse jusqu’au phare !',
-    end: 'Rallume le phare du cap',
-  },
-  say: {
-    hello:
-      'Je suis Zéro ! La tempête a cassé les ponts jusqu’au phare. Prends un moule sur un socle, puis viens au socle lumineux, près du fossé.',
-    b72: `Encore un fossé : ${R72.a} cases. Lequel de ces moules le remplit ?`,
-    // what waits after each forge
-    afterLadder: `Un long fossé t’attend : ${nb(R1400.a)} cases, et trois moules.`,
-    afterPowers: `Plus de moules ici : l’atelier de l’île fabrique la planche que tu veux. ${R91.a} cases à remplir.`,
-    afterStop: `${R97.a} cases, maintenant. Ta nouvelle clé te dit quelles longueurs essayer.`,
-    afterTool: `À toi : ${nb(R2431.a)} cases. L’atelier fabrique la longueur que ta clé t’aura donnée.`,
-    // said by the world after two refusals on a bridge with a workshop (the pilot's sentence named its gap of 7)
-    anvilOpen: 'L’atelier de l’île est ouvert : fabrique une planche de la longueur que tu choisis.',
-    f: 'Le glisseur de lumière est prêt. Lis la phrase, et passe par la porte qui la vérifie.',
-    boss: `Voici le dernier pont : $${BOSS_TEX}$ cases jusqu’au phare. Dans la réserve, deux sortes de planches : ${listFr(B.options)}.`,
-    bossFail: (b, r) =>
-      `Il reste ${cellsLeft(r)} : les planches de ${b} ne remplissent pas le pont. $${b} = ${powTex(powersOf(b))}$ : compare ses exposants à ceux du pont, puis essaie l’autre planche.`,
-    bossOk: `${planksOf(BOSS_A / B.plank, B.plank)} et aucune case vide : $${BOSS_TEX} = ${B.plank} \\times ${BOSS_A / B.plank}$. Le dernier pont tient !`,
-    end: 'Le phare du cap brille de nouveau. Merci !',
-    // a bridge held: its equality as the world laid it
-    held: (a, b, q) => `${planksOf(q, b)}, et aucune case vide : $${tx(a)} = ${b} \\times ${tx(q)}$.`,
-    held1400: (b, q) =>
-      `${planksOf(q, b)}, et aucune case vide : $${tx(R1400.a)} = ${b} \\times ${q}$. Et une planche de 8, c’est trois planches de 2 bout à bout.`,
-    held91: (b, q) =>
-      b === 1
-        ? `${planksOf(q, b)} : le pont tient, mais ${R91.a} n’est pas cassé en morceaux plus grands que 1.`
-        : `${planksOf(q, b)} : $${R91.a} = ${b} \\times ${q}$. ${R91.a} se casse donc en morceaux plus petits.`,
-    held97: (q) => `${planksOf(q, 1)} : aucune autre longueur de l’atelier ne remplit ${R97.a} cases.`,
-  },
-  workshop: {
-    // a typed length longer than this island's workshop makes (its `max` is not always the gap: 90 for 91 cases)
-    tooLong: (b, max) =>
-      `Ici, l’atelier fabrique des planches de ${nb(max)} cases au plus : ${nb(b)}, c’est trop long.`,
-  },
-  /** The card on the right (kit/Instruction.jsx › Recall): what matters from the island before. */
-  recall: {
-    bridge: (a, b, q) => `Le fossé précédent : $${tx(a)} = ${b} \\times ${tx(q)}$`,
-    eight: '$8 = 2 \\times 2 \\times 2$',
-  },
-  boss: {
-    title: 'La réserve du dernier pont',
-    mission: `Ta mission : le dernier pont mesure ${BOSS_TEXT} cases. Choisis les planches qui le remplissent exactement, construis-le, puis paie ses planches.`,
-    choose: `Lesquelles remplissent exactement les ${BOSS_TEXT} cases ? Décompose ${listFr(B.options)} dans ton cahier, puis choisis.`,
-    steps: ['Choisis des planches et calcule', 'Construis le pont', 'Paie'],
-    price: `Prix d’une planche : ${B.price} €`,
-    // the store's compute step, with the label (`boss.label`): ONE box, the number of planks — worked out from the
-    // decompositions, never from a division of the gap's count (which is not shown)
-    divide: (b) => `Planches de ${b} : combien en faut-il pour remplir exactement le pont ?`,
-    costAsk: (b, q) =>
-      `Le pont tient : ${planksOf(q, b)}. Une planche coûte ${B.price} €. Combien paies-tu à la réserve ?`,
-    unit: '€',
-    err: {
-      long: (b, q) => `${planksOf(q, b)}, cela fait ${counted(b * q, CELLS)} : plus long que le pont !`,
-      short: (b, q) => `${planksOf(q, b)}, cela fait ${counted(b * q, CELLS)} : le pont n’est pas rempli.`,
-      count: 'Écris le nombre de planches.',
-      sum: (b, q, r) => `Vérifie : $${b} \\times ${q} + ${r} = ${b * q + r}$, et le pont fait $${BOSS_TEX}$ cases.`,
-    },
-  },
-  end: { text: 'Tu as rallumé le phare du cap, et forgé toi-même les quatre clés de la leçon.' },
-});
-
-/** The bridge he is building (a segment of the road), by its gap. */
-const isGap = (seg, r) => seg.a === r.a && !seg.boss;
-
-export const STORY = {
-  islands: ISLANDS,
-  segments: SEGMENTS,
-  dashWaves: DASH_WAVES,
-  text: TEXT,
-  /** No convoy on this road: every bridge is built with the planks of its own island. */
-  convoys: {},
-
-  /**
-   * The instruction of the moment — the WHOLE instruction (it stays on screen): the gap, what the island offers (its
-   * moulds, or its workshop and the longest plank it makes), the planks he carries. null: the world's own (a bridge built,
-   * the rail, the store).
-   */
-  objective(game, seg) {
-    const o = game.T.objective;
-    if (seg.complete || seg.kind !== 'bridge' || seg.boss) return null;
-    const b = game.state.held;
-    if (isGap(seg, R2431) && missing(game, K.tool)) return o.wait2431;
-    if (seg.workshop) {
-      if (b != null) return o.carryMade(seg.a, b);
-      if (isGap(seg, R91)) return o.make91;
-      if (isGap(seg, R97)) return o.make97;
-      return o.make2431;
-    }
-    if (b != null) return o.carry(seg.a, b);
-    if (isGap(seg, R1400)) return o.long(seg.moulds);
-    return o.pick(seg.a, seg.moulds);
-  },
-  /** The card on the right: the bridge just crossed, as an equality (and, after 1 400, what a plank of 8 is made of). */
-  recall(game, k) {
-    const R = game.T.recall;
-    const before = game.segs[k - 1];
-    if (!before || before.kind !== 'bridge' || !before.complete) return null;
-    const b = before.builtWith ?? before.holdsWith;
-    const line = R.bridge(before.a, b, before.a / b);
-    return before.a === R1400.a && b === 8 ? [line, R.eight] : [line];
-  },
-
-  /** What the story does on arriving at island k. No rule is told: each one is forged in the mirror of an island. */
-  onArrive(game, k) {
-    const { say } = game.T;
-    if (k === 1) game.say(say.b72, 7);
-    if (k === 2 && missing(game, K.ladder)) game.openForge(K.ladder);
-    if (k === 3 && missing(game, K.powers)) game.openForge(K.powers);
-    if (k === 4 && missing(game, K.stop)) game.openForge(K.stop);
-    if (k === 5 && missing(game, K.tool)) game.openForge(K.tool);
-    if (k === 6) game.say(say.f, 8);
-    if (k === 7) game.say(say.boss, 9);
-  },
-  /** What the story does once the tablet of a key is closed: the modules it completes are done, then the road goes on. */
-  afterKey: {
-    [K.ladder]: (game) => {
-      completeModules(game, K.ladder);
-      game.refreshObjective();
-      game.say(game.T.say.afterLadder, 8);
-    },
-    [K.powers]: (game) => {
-      completeModules(game, K.powers);
-      game.refreshObjective();
-      game.say(game.T.say.afterPowers, 8);
-    },
-    [K.stop]: (game) => {
-      completeModules(game, K.stop);
-      game.refreshObjective();
-      game.say(game.T.say.afterStop, 8);
-    },
-    // the last key: the store of the last bridge opens with it (`flags.key4`, Game.js › actAltar)
-    [K.tool]: (game) => {
-      game.flags.key4 = true;
-      completeModules(game, K.tool);
-      game.refreshObjective();
-      game.say(game.T.say.afterTool, 8);
-      game.save();
-    },
-  },
-  /** The forge the story is waiting for, when the page was closed in front of its mirror. */
-  pendingForge(game) {
-    const { stage } = game.state;
-    if (stage === 2 && missing(game, K.ladder)) return K.ladder;
-    if (stage === 3 && missing(game, K.powers)) return K.powers;
-    if (stage === 4 && missing(game, K.stop)) return K.stop;
-    if (stage === 5 && missing(game, K.tool)) return K.tool;
-    return null;
-  },
-  /** A bridge held: the story's own sentence for it — its equality, and on 1 400, 91 and 97 the fact it carries. */
-  onHold(game, seg, b, q = seg.a / b) {
-    const { say } = game.T;
-    if (seg.boss) return false;
-    if (seg.a === R1400.a) game.say(say.held1400(b, q), 9);
-    else if (seg.a === R91.a) game.say(say.held91(b, q), 9);
-    else if (seg.a === R97.a) game.say(say.held97(q), 9);
-    else game.say(say.held(seg.a, b, q), 7);
-    return true;
-  },
-  // the last bridge is the lesson's problem (module 5: decompose two planks and read the gap's decomposition)
-  onBossPaid: (game) => game.onModule(PROBLEM_MODULE),
-};
+export const STORY = deep(STORY0);
+STORY.voice = voiceOf(STORY);

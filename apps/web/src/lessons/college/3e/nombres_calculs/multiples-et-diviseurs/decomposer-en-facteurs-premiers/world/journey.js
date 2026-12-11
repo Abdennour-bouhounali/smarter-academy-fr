@@ -7,7 +7,8 @@ import { createJourney } from '../../../../../../common/gameworld/kit/journey';
 import { KNOWLEDGE_GRAPH } from './knowledge';
 import { ladder } from './practice';
 import { LEVELS } from './sitting';
-import { K, STORY } from './story';
+import { K } from './keys';
+import { STORY } from './story';
 
 /** The four rules of the lesson, in the order the story gives them. */
 export const KEYS = [K.ladder, K.powers, K.stop, K.tool];
@@ -16,6 +17,7 @@ export const journey = createJourney({
   keys: KEYS,
   ladder,
   levels: LEVELS,
-  stages: STORY.segments.length,
+  // the flat world's stops (kit2d/world2d.js › stopsOf): the check-up, each place of the story, the last round
+  stages: STORY.places.length + 2,
   cards: KNOWLEDGE_GRAPH.nodes.length,
 });

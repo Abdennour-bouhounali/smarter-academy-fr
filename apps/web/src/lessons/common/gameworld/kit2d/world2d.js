@@ -58,6 +58,8 @@
  * A SCENE may carry, besides { id, enter, update, key, keyUp, tap, leave, lanes, run, place }: `quiet` (the music at its
  * place level; default: a place of the story), `rider` (Zéro on his bike drawn; default: not in a place of the story),
  * `hour` ([hour, seconds]; default `sceneHour`).
+ * The end card sets his opening answer beside the one the closing copy proved; a story may add `hook.proved` (a short
+ * KaTeX line, e.g. « $3\,136 = 56 \times 56$ ») printed small under « Tu l’as prouvé » (2026-12-11, `honey-harvest`).
  */
 import { numbersOf } from '../vault/rules';
 import { tex } from '../slabYard/engine/tex';
@@ -1136,7 +1138,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     const first = label(S.learn.opening);
     const last = label(S.learn.closing);
     if (!first || !last) return '';
-    return `<div class="${P}-end-pair" data-${P}-end-pair><span><small>Au début, tu pensais</small><b>${tex(first)}</b></span><span>→</span><span><small>Tu l’as prouvé</small><b>${tex(last)}</b></span></div>`;
+    return `<div class="${P}-end-pair" data-${P}-end-pair><span><small>Au début, tu pensais</small><b>${tex(first)}</b></span><span>→</span><span><small>Tu l’as prouvé</small><b>${tex(last)}</b>${X.hook.proved ? `<small>${tex(X.hook.proved)}</small>` : ''}</span></div>`;
   };
   const endScene = (right = null) => ({
     id: 'end',

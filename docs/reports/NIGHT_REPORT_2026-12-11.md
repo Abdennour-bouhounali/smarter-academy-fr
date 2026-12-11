@@ -308,6 +308,8 @@ walk of « Le cadre extensible » photographs the very step of the founder's pic
 - The four lessons' tests and the reader's: 372 passed.
 - The walk `cake-frame.mjs` at 1366×768: 713 checks, 0 FAIL, before the guard was added; run again with it from the
   cake step (609 checks, 0 FAIL), where the card of the picture is seen on four lines inside its box.
+- After the commit, the three other walks with the new guard: `judo-tournament` 776 checks, `talent-show` 938,
+  `bd-festival` 689, 0 FAIL each. CI green on `df5cd98a`.
 - 348 fixed sentences of the four lessons measured in a real card: none wider than its column.
 - Voice: 80 clips made again with `--missing` (about 8 300 characters), after a first run that re-made 46 clips of
   `double-distributivite` (5 007 characters), 38 of them for nothing — a plain run re-makes every clip the local ear
@@ -317,6 +319,51 @@ walk of « Le cadre extensible » photographs the very step of the founder's pic
 
 - No ear heard the clips: the local checker writes « x » where the voice says « ixe », so it marks most formula clips
   « WRONG »; I compared its transcript with the text by script, and read the doubtful ones.
-- The walks of the three other lessons (`judo-tournament`, `talent-show`, `bd-festival`) were not run again.
 - Thirty cards of the chapter are taller than four lines; they were so before, and are not cut. Not swept.
 - The readers of the other chapters (function notation « f(x) », equations) keep their own rules.
+
+## Task D, lesson 1 — `decomposer-en-facteurs-premiers` plays in its own flat world, « La récolte du rucher » (`honey-harvest`)
+
+**Built by** one Opus agent from `docs/reports/DESIGN_2D_DECOMPOSER_EN_FACTEURS_PREMIERS.md`; reviewed, walked and
+checked by the main session.
+
+**The story.** The collège's beehive club packs its harvest for the honey fair. Four places for the four keys: the
+workshop (separators of 2, 3, 5, 7, 11, 13 share a lot of pots), the labeller (the same labels piled into powers), the
+stall (rows of pots, and where to stop trying), the office (a spreadsheet of remainders, then the same work as a
+program). The opening question — which apiary can set a full square of pots, 3 150 or 3 136 — is proved at the end:
+3 136 = 56 × 56.
+
+**The bridge for the 3D family.** This lesson's content was written by hand for the 3D world. Its `world/index.js`
+now gives the flat shell what it reads (`story`, `keys`, `rules`, `keysFromModules`, the ladder, the trainer, the
+sittings, the evidence); the forges and inquiries of the 3D road are deleted with their tests. The chapter's three
+other lessons still open `divisor-isles`, and follow this way when their turn comes.
+
+**Changed outside the lesson:** one line each in `worlds.js`, `worldKinds.js`, `worldKinds.test.js`; the glue of
+`scripts/lib/lessonGlue.mjs`; `kit2d/world2d.js` — a story may give `hook.proved`, a short line printed under « Tu
+l'as prouvé »; `divisorIsles/ruleForge.js` — `pickWith` is private, its only reader being deleted;
+`lessons/lessonPack.test.js` — a flat-world lesson with no yard must carry `story` and `trainer` instead.
+
+**Checked**
+
+- My own walk `honey-harvest.mjs` at 1366×768: 939 checks, 0 FAIL (the agent's: the same). I looked at the four
+  places' screens.
+- The whole web suite: 695 files, 9 779 tests passed. Scripts: 191. Lint, `check:lessons` (entry 206.4 KB of 212),
+  `check:unused`, `check:unreached`, `check:format`: green.
+- Local publish: backup `backups/smart-academy-db_2026-12-11_before-honey-harvest.sql`; the curriculum import had
+  nothing to change; the content registry updated this lesson's five modules; health gate and activation drift green.
+- Voice: 192 lines, 10 522 characters in all, plus 868 for a second pass (the agent's numbers, not re-counted by me).
+
+**Fixed at review**
+
+- The title bar named the story twice; it now shows the lesson's title, then the story's name.
+- One test was red (`lessonPack.test.js` asked for a `yard`): see above.
+
+**Not checked, and weak points**
+
+- No hand played it and no ear heard it. Five clips are « heard wrong » by the local checker, all homophones.
+- After a wrong prediction in the office, the sheet is played and its row of remainder 0 lights up before a new lot
+  is dealt: the design asks for the prediction to be run, but the right row is then visible.
+- The 14 × 14 square of pots overlaps the bench's drawing; the loose pots of the stall stand in neat rows.
+- The old walk `e2e/lessons/decomposer-en-facteurs-premiers.walk.mjs` still describes the 3D road; not run, not
+  deleted. `CLAUDE.md` and `GAME_WORLD.md` still say this lesson plays in `divisor-isles` (the brief says not to
+  extend them).

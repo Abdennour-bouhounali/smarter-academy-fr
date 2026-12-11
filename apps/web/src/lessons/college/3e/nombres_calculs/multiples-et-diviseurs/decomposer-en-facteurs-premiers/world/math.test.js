@@ -2,31 +2,15 @@
 // trial divisions stop, and the French typography laid on a sentence.
 import { describe, it, expect } from 'vitest';
 import { typographyErrors } from '../../../../../../common/gameworld/kit/authoring/test/suites.js';
-import {
-  fr,
-  frAll,
-  isPrime,
-  nb,
-  powText,
-  powTex,
-  powersOf,
-  primeFactors,
-  stopOf,
-  sup,
-  triedPrimes,
-  tx,
-  valueOfPowers,
-} from './math';
+import { fr, frAll, isPrime, nb, powTex, powersOf, primeFactors, stopOf, triedPrimes, tx, valueOfPowers } from './math';
 
 describe('decomposer-en-facteurs-premiers — math.js', () => {
-  it('a decomposition with its powers, as LaTeX and as plain text, and back to its value', () => {
+  it('a decomposition with its powers, as LaTeX, and back to its value', () => {
     expect(powersOf(72)).toEqual([
       { p: 2, e: 3 },
       { p: 3, e: 2 },
     ]);
     expect(powTex(powersOf(1400))).toBe('2^{3} \\times 5^{2} \\times 7');
-    expect(powText(powersOf(504))).toBe('2³ × 3² × 7');
-    expect(sup(12)).toBe('¹²');
     for (let n = 2; n <= 5000; n += 1) {
       expect(valueOfPowers(powersOf(n))).toBe(n);
       for (const { p, e } of powersOf(n)) {
