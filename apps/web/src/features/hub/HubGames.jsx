@@ -52,6 +52,8 @@ function statOf(id, state) {
   if (id === 'orbit') return T.record(formatScore(state.best ?? 0));
   if (id === 'defense') return T.wave(state.defense?.bestWave ?? 0);
   if (id === 'explorer') return T.stars(state.explorer?.totalStars ?? 0, state.explorer?.maxStars ?? 36);
+  // « Les rails de Zéro » : la plus longue course, en mètres (MADAR_GAME.md §16ter)
+  if (id === 'odd') return T.record(`${formatScore(state.odd?.best ?? 0)}\u00a0m`);
   return T.level(state[id]?.level ?? 1);
 }
 

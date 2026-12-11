@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { Lock } from 'lucide-react';
 import { POSITIONS, levelOfPos, levelsByDomain, subOfPos } from '../sniper/levels';
 import { mentalLevelsByDomain } from '../mental/levels';
-import { bridgeLevelsByDomain } from '../odd/levels';
 import { SUB_LETTERS } from './SniperHud';
 
 /**
@@ -10,11 +9,11 @@ import { SUB_LETTERS } from './SniperHud';
  * sous-paliers), puis la carte des familles, TOUTE visible (rien à déplier, rien ne défile). Un palier ouvert se rejoue
  * d'un clic ; un palier fermé attend (on l'ouvre en y arrivant, le jeu s'adapte tout seul).
  *
- * `progress` : `GET /madar › sniper | odd | mental` — position, unlockedUpTo, entryLevel.
- * `catalog` : `sniper` (les 50 paliers de « Chasseur de valeurs »), `mental` (ceux du calcul mental) ou `odd` (ceux du
- * « Pont des nombres ») — chaque jeu a les siens, sur les mêmes 150 positions.
+ * `progress` : `GET /madar › sniper | mental` — position, unlockedUpTo, entryLevel.
+ * `catalog` : `sniper` (les 50 paliers de « Chasseur de valeurs ») ou `mental` (ceux du calcul mental) — chaque jeu a les
+ * siens, sur les mêmes 150 positions. « Les rails de Zéro » (`odd`) n'a pas de carte : RunnerRecords.
  */
-const CATALOGS = { sniper: levelsByDomain, mental: mentalLevelsByDomain, odd: bridgeLevelsByDomain };
+const CATALOGS = { sniper: levelsByDomain, mental: mentalLevelsByDomain };
 export default function MathLevelMap({ progress, catalog = 'sniper', disabled, onPlay }) {
   const { t } = useTranslation('madar');
   const ns = CATALOGS[catalog] ? catalog : 'sniper';

@@ -23,7 +23,6 @@ const KEPT = {
   'features/madar/defense/bound.js': 'test helper',
   'features/madar/engine/bound.js': 'test helper',
   'features/madar/mental/bound.js': 'test helper',
-  'features/madar/odd/bound.js': 'test helper',
   'features/madar/sniper/bound.js': 'test helper',
   'features/madar/explorer/solver.js': 'test helper',
   // The v2 lesson path that no French lesson mounts yet (FRANCE_REBUILD_PLAN.md §4bis): these are reached only THROUGH

@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, forwardRef, lazy, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MotionConfig, useReducedMotion } from 'framer-motion';
@@ -15,7 +15,6 @@ import DefenseCanvas from '../../../features/madar/components/DefenseCanvas';
 import ExplorerCanvas from '../../../features/madar/components/ExplorerCanvas';
 import SniperCanvas from '../../../features/madar/components/SniperCanvas';
 import SniperHud from '../../../features/madar/components/SniperHud';
-import BridgeBoard from '../../../features/madar/components/BridgeBoard';
 import MentalBoard from '../../../features/madar/components/MentalBoard';
 import { MATH_GAMES } from '../../../features/madar/madarModel';
 import ExplorerHud from '../../../features/madar/components/ExplorerHud';
@@ -54,22 +53,32 @@ const ATTRACT_POSITION = 96;
  * question d'approvisionnement et le classement ; cette page ne fait que les
  * montrer et jouer.
  *
- * Quatre jeux, la même machine : « Le saut d’orbite » (GameCanvas), « La défense de la planète »
+ * Six jeux, la même machine : « Le saut d’orbite » (GameCanvas), « La défense de la planète »
  * (DefenseCanvas + menu de construction), « L’explorateur » (ExplorerCanvas,
- * niveaux, commandes tactiles) et « Le chasseur de valeurs » (SniperCanvas — le jeu de
- * mathématiques, gratuit, sans reprise : la fin des boucliers mène au bilan). Le jeu vient de l'URL (/espace/jeux/:game) ;
+ * niveaux, commandes tactiles), « Le chasseur de valeurs » (SniperCanvas), « Les rails de Zéro » (RunnerBoard) et
+ * « Calcul mental » (MentalBoard) — les trois derniers sont les jeux de mathématiques, gratuits, sans reprise payée :
+ * leur fin mène au bilan (« Les rails de Zéro » offre lui-même un « Continuer » gratuit). Le jeu vient de l'URL (/espace/jeux/:game) ;
  * pendant une partie, c'est le jeu de la partie (`run.game`). La salle
  * elle-même (le choix du jeu) est GamesHub.
  */
 const GAMES = ['orbit', 'defense', 'explorer', ...MATH_GAMES];
 const MATH = MATH_GAMES;
-/** Les jeux de mathématiques dessinés en DOM (plateau + affichage intégrés). */
-const BOARDS = { odd: BridgeBoard, mental: MentalBoard };
+/**
+ * « Les rails de Zéro » (le jeu `odd`, MADAR_GAME.md §16ter) se charge à part, au premier passage sur sa page : son
+ * canevas et sa simulation ne pèsent ni sur l'entrée de l'application ni sur les autres jeux.
+ */
+const RunnerBoard = lazy(() => import('../../../features/madar/components/RunnerBoard'));
+/** Les jeux de mathématiques qui portent leur propre affichage (plateau + affichage intégrés). */
+const BOARDS = { odd: RunnerBoard, mental: MentalBoard };
 
-/** Le plateau DOM d'un jeu de mathématiques (« Le pont des nombres », « Calcul mental »). */
+/** Le plateau d'un jeu de mathématiques (« Les rails de Zéro », « Calcul mental »). */
 const BoardFor = forwardRef(function BoardFor({ game, ...props }, ref) {
   const Board = BOARDS[game];
-  return <Board ref={ref} {...props} />;
+  return (
+    <Suspense fallback={null}>
+      <Board ref={ref} {...props} />
+    </Suspense>
+  );
 });
 
 export default function MadarPage() {

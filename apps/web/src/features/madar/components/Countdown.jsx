@@ -66,8 +66,8 @@ const PLACE = {
   defense: { right: 20, bottom: 120 },
   explorer: { left: '50%', top: 150, transform: 'translateX(-50%)' },
   sniper: { right: 20, bottom: 96 },
-  // Le vide est au milieu, les planches en bas : Zéro parle à droite, au-dessus de l'autre rive.
-  odd: { right: 20, top: 150 },
+  // Les rails filent au milieu, les records en haut à droite, les flèches en bas à droite : Zéro parle entre les deux.
+  odd: { right: 20, top: 236 },
   // Dans la course, la fusée est à gauche et les portes arrivent de la droite : Zéro parle entre les deux.
   mental: { left: 440, top: 330 },
 };

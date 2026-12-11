@@ -11,6 +11,7 @@ import MathLabel from '../../lessons/common/components/MathLabel';
 import { worldPath } from '../../lessons/lessonEntry';
 import { lessonPackFlags } from '../../lessons/registry';
 import HubStage, { Art, LaunchCard, Scene, Zero } from './HubStage';
+import HubWelcome from './HubWelcome';
 import { homeBands, homeScene, ico, lessonPoster, pip } from './hubArt';
 import { lessonIcon, lessonsOfUnit, stepLine, titleSize, unitsOfGrade } from './hubData';
 import { useLaunch } from './useLaunch';
@@ -178,6 +179,7 @@ export default function HubHome({ name, gradeId, gradeLabel, classLine, resume, 
       <div className="hb-bubble hb-b-home hb-pop" style={{ '--d': 1900 }}>
         {!lesson ? T.zeroNone : started ? T.zeroBack : T.zeroNew}
       </div>
+      <HubWelcome />
     </HubStage>
   );
 }

@@ -4,6 +4,7 @@ import { Fuel, Rocket, Volume2, VolumeX } from 'lucide-react';
 import { ArrowBack } from '../../../components/common/DirectionalIcons';
 import { MATH_GAMES, formatScore, isFreeGame, nextShipGoal, playBlocker } from '../madarModel';
 import MathLevelMap from './MathLevelMap';
+import RunnerRecords from './RunnerRecords';
 import CostBadge from './CostBadge';
 import AdjustmentNotice from './AdjustmentNotice';
 import { Zero } from './Art';
@@ -25,7 +26,7 @@ import TurretIcon from './TurretIcon';
  *   à gauche   le titre, ZÉRO qui raconte la mission (l'histoire du jeu : ce qu'on attrape, ce qu'on évite, pourquoi),
  *              puis la carte de départ — records, bouton de départ (−1 vie, ou « gratuit » pour un jeu de maths),
  *              station de ravitaillement, touches ;
- *   au centre  le jeu qui tourne (ou la carte des 50 paliers d'un jeu de maths) ;
+ *   au centre  le jeu qui tourne (ou la carte des 50 paliers d'un jeu de maths ; pour « Les rails de Zéro », ses records) ;
  *   à droite   le classement de la semaine, puis la collection (fusées, machines).
  * Les vies et la station de ravitaillement sont communes aux jeux.
  */
@@ -43,7 +44,11 @@ export default function Lobby({ state, game = 'orbit', busy, error, muted, onTog
   const canRefuel = state.available && state.hearts < state.maxHearts;
   const nextLevel = isExplorer ? state.explorer?.levels?.find((l) => l.unlocked && !l.completed)?.n ?? null : null;
 
-  const stats = isMath ? [
+  const stats = game === 'odd' ? [
+    ['odd.lobby.best', `${formatScore(math?.best)}\u00a0m`],
+    ['sniper.lobby.bestLevel', math?.bestLevel ?? 1],
+    ['lobby.weekBest', `${formatScore(math?.weekBest)}\u00a0m`],
+  ] : isMath ? [
     ['lobby.best', formatScore(math?.best)],
     ['sniper.lobby.bestLevel', math?.bestLevel ?? 1],
     ['lobby.weekBest', formatScore(math?.weekBest)],
@@ -164,7 +169,8 @@ export default function Lobby({ state, game = 'orbit', busy, error, muted, onTog
 
         {/* ── Au centre : le jeu qui tourne, ou la carte des paliers ── */}
         <div className="mg-lobby__mid">
-          {isMath && <MathLevelMap progress={math} catalog={game === 'sniper' ? 'sniper' : game} disabled={Boolean(blocker) || busy} onPlay={onPlay} />}
+          {game === 'odd' && <RunnerRecords progress={math} />}
+          {isMath && game !== 'odd' && <MathLevelMap progress={math} catalog={game} disabled={Boolean(blocker) || busy} onPlay={onPlay} />}
         </div>
 
         {/* ── À droite : le classement, la collection ── */}

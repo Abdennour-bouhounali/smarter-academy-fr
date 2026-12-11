@@ -46,7 +46,7 @@ once per device and per game) says what to do, why, and the keys.
 | `defense` « Défense de la planète » | space junk drifts toward the planet; the student installs sorting machines and holds wave after wave | turrets = « machines de tri » (Laser, Givre, Onde, Canon, Éclair); enemies = junk, a boss = a wreck; crystals = « points de recyclage »; planet health = « planète propre »; the emergency shield = « grand nettoyage » |
 | `explorer` « L’explorateur » | a science outing on the Moon, on Mars and in the nebula: pick the crystals, avoid the critters, reach the rocket before the clock ends | a level = « sortie »; enemies = critters and drones; lava = rose pools |
 | `sniper` « Chasseur de valeurs » | a shower of meteorites over the science club's observatory; each carries a calculation, the telescope catches those worth the target | the cannon = the observatory's telescope; asteroids = meteorites |
-| `odd` « Le pont des nombres » (since 2026-12-10; it replaced « L’intrus », §16ter) | Zéro crosses from island to island: a gap of a written length, planks that each carry a number, drawn to the gap's scale; the planks that fill it exactly make the bridge | a puzzle = a gap; a negative number = a plank « à scier »; the time bar = the tide; a timeout = the tide is up |
+| `odd` « Les rails de Zéro » (since 2026-12-10; it replaced « Le pont des nombres », which had replaced « L’intrus », §16ter) | an endless run on three rails between trains in a pale city at golden hour, faster and faster, Gaston the line's guard at his heels; a jetpack lifts him into the sky; a sign asks a question — a rule, a calculation, or a statement to judge « Vrai » / « Faux » — fitted to his grade, and the gates over the rails carry the answers | a puzzle = a gate; a round = three gates; the score = the distance in metres |
 | `mental` « Calcul mental » | a rocket race: Zéro's rocket speeds along three lanes, the calculation is on top, three answers come at him as gates; he goes up or down to cross the right one (since 2026-12-10, §16quater) | an answer = a gate in a lane; the time bar = the distance left to the gates; ten good gates = a stage, to the next planet |
 
 **Feedback — a wrong answer never shows the right one** (owner's rule for every game look, 2026-12-02). It is a rule of
@@ -55,11 +55,11 @@ what the SCREEN shows; the simulations and their timings are untouched.
 | Game | After a mistake the screen shows | It never shows |
 |---|---|---|
 | `sniper` | a trap hit: what HIS meteorite is worth; a good meteorite that lands: dust and « Une bonne est passée ! » | which expression was the good one, or its value |
-| `odd` | HIS bridge, too short (a hole, « Il manque un bout ») or too long (« Ça dépasse »), « Trop court : tes planches font N », then his planks fall in the water; a timeout: « Trop tard : la marée est montée ! » | which planks filled the gap (the board never holds the solution in the DOM) |
+| `odd` | only the card of the gate HE ran through turns rose, with « Pas celle-là : » and why HIS answer is wrong — the slip it comes from (« 180 : le produit du haut, sans diviser par 12 ») or the rule it breaks (`runner/rules.js › whyNot`, built so that it never writes the right answer; a statement's reason never says « vrai » or « faux »); the other cards stay plain; the multiplier drops one step | which gate was right |
 | `mental` | the gate HE crossed turns rose, the rocket stalls in it, « Pas cette porte : ta fusée cale. »; the two other gates fade, unmarked | which of the two other gates was right |
 | the refuel station | **still the server's correction** (§5) — the answer key and one sentence | — (open: the owner has not said whether the rule reaches the station) |
 
-**No number is typed in the games' space any more** (2026-12-10): « Calcul mental » is steered (↑ ↓, →) and the bridge is built by picking planks (1–6). Both have on-screen keys or buttons for the mouse and the finger.
+**No number is typed in the games' space any more** (2026-12-10): « Calcul mental » is steered (↑ ↓, →) and « Les rails de Zéro » too (← → ↑ ↓, a swipe). Both have on-screen keys for the mouse and the finger.
 
 **Steering never sticks.** In « L’explorateur » a key's release is heard wherever the focus is, and every held key is
 forgotten on pause or under a sheet, when the tab is hidden and when the window loses focus (`ExplorerCanvas.jsx`).
@@ -77,7 +77,7 @@ fallback, a synthesized music per game, and the noise of the movement. Mute is k
 
 Madar is a **game space** of six games in two families (since 2026-10-23):
 - **« Jeux d’adresse »** (fun): the one-tap orbit runner « Saut d’orbite », the tower defense « Défense de la planète » (§14) and the multi-level platformer « L’explorateur » (§15). They are joined to learning by one rule: **hearts are earned by answering the student's own skills (savoir-faire) correctly.**
-- **« Jeux de maths »** (maths): « Chasseur de valeurs » (§16), « Le pont des nombres » (§16ter) and « Calcul mental » (§16quater), where the maths IS the gameplay. A maths game is **free**: it costs no heart and has no revive. It adapts to the student over 50 levels.
+- **« Jeux de maths »** (maths): « Chasseur de valeurs » (§16), « Les rails de Zéro » (§16ter) and « Calcul mental » (§16quater), where the maths IS the gameplay. A maths game is **free**: it costs no heart and has no paid revive (« Les rails de Zéro » gives one free « Continuer » per run, on the device only). It adapts to the student over 50 levels.
 
 The teacher can close any game for the whole class or for **one student** (§16bis).
 
@@ -508,7 +508,7 @@ The cards are grouped in **two sections**, from `GET /madar › games[].category
 - « Jeux de maths » (`math`), on top: free, with a « Gratuit » badge (`games[].free`), adapted to the student's level (§16);
 - « Jeux d’adresse » (`fun`), below: each run costs a heart.
 
-Each game is a card with a code-drawn illustration, the skill it trains, a short description, the record (orbit score, defense wave, explorer stars, sniper score) and the week's rank. Clicking a card opens `/espace/jeux/:game` (`orbit | defense | explorer | sniper | odd | mental`). That page is `MadarPage`: the same state machine, with the game taken from the URL, and « Espace jeux » as the back link.
+Each game is a card with a code-drawn illustration, the skill it trains, a short description, the record (orbit score, defense wave, explorer stars, sniper score, the runner's longest run in metres) and the week's rank. Clicking a card opens `/espace/jeux/:game` (`orbit | defense | explorer | sniper | odd | mental`). That page is `MadarPage`: the same state machine, with the game taken from the URL, and « Espace jeux » as the back link.
 
 - A game the teacher closed stays visible but **locked**: « Ton professeur a fermé ce jeu » for the class, « Ton professeur a fermé ce jeu pour toi » for this student only (`games[].closedBy`: `class | student`).
 - The old `/espace/madar` has no route any more.
@@ -735,7 +735,7 @@ The score bound is multiplied by 1.1, plus 100. Anything above is clamped and fl
   - `SniperHud.jsx`: target card with its prompt, score, 3 shields, multiplier, « Palier n A/B/C », the level-change banner;
   - `MathTokens.jsx`: the same expression in DOM, `dir="ltr"`, `role="math"`;
   - `MathLevelMap.jsx`: the student's position, a bar over 150 sub-levels, the map of the 11 families with open and closed levels.
-- The lobby shows « Gratuit » instead of the cost. The coach sits at the bottom right, clear of the target; in « Le pont des nombres » at the right, above the far shore, in « Calcul mental » between the rocket and the gates (`Countdown.jsx › PLACE`).
+- The lobby shows « Gratuit » instead of the cost. The coach sits at the bottom right, clear of the target; in « Les rails de Zéro » at the right, between the records and the arrow keys, in « Calcul mental » between the rocket and the gates (`Countdown.jsx › PLACE`).
 - API: `SniperScoring.php` (positions, entry, bound, settle), `MadarMathProgress`, `MadarRun::GAME_SNIPER / CATEGORIES / FREE_GAMES`, `MadarService::sniperView / mathProgress / levelChange`. Migration `2026_10_23_000003`.
 
 **Future maths games reuse this framework**: the same 50 levels, positions, adaptation and progress table, with `game` as the key.
@@ -769,82 +769,138 @@ The class-wide switch (`madar_class_settings.disabled_games`) is unchanged. On t
 - a game closed for one student only (other students unaffected, the class closure wins, reopening);
 - the refusals: outsider, unknown game, another teacher.
 
-## 16ter. « Le pont des nombres » — the second maths game (2026-12-10; it replaced « L’intrus »)
+## 16ter. « Les rails de Zéro » — the second maths game (2026-12-10; it replaced « Le pont des nombres »)
 
-**Why.** « L’intrus » (2026-10-23: four or five tickets, all equal except one, no target written) was judged too hard
-by the owner on 2026-12-09: « this game and so defficult, think outside the box and remplace it with another amazing
-game ». Its screen (`OddBoard.jsx`), its drawings (`art/boardingArt.js`) and its puzzles are deleted. The game's id on
-the server stays **`odd`** — the route `/espace/jeux/odd`, the runs, the positions and the leaderboard are unchanged.
+**Why.** The founder, 2026-12-10: « remplace the game : le pont de nombre par : subway like the known one, zero will be
+the person who run, it must be the best game ever », then « the robot must speed up with time like the subway game, the
+guard is running after him, add the parts where the robot goes to the sky ». An endless runner of that GENRE, with
+nothing of the known game's name, characters, art, music or look. The bridge's screen (`BridgeBoard.jsx`) and its folder
+`features/madar/odd/` (levels, puzzles, sim, bound and their test) are deleted. The game's id on the server stays
+**`odd`** — the route `/espace/jeux/odd`, the runs, the positions and the leaderboard are unchanged, and so is the API.
 
-**Goal: compose a number.** A gap has a written length; the student picks the planks that fill it EXACTLY. It is the
-reverse of « Calcul mental »: the result is given, the parts are to be found.
+**How it plays** (`runner/sim.js`, pure, stepped at 120 Hz; drawn on a canvas by `runner/render.js`, a pseudo-3D camera
+behind Zéro, no three.js):
+- **Three rails.** ← → (or Q / D, A / D, a swipe of 36 px, the arrow pad bottom right) change rail: ONE press = ONE
+  rail, a held key does not repeat, so the steering never sticks; the slide takes 0.17 s and the body leans. ↑ (Z, W,
+  Space, a swipe up) jumps (apex ≈ 1.95 m, ≈ 0.68 s), ↓ rolls (in the air: down at once). Escape or P pauses.
+- **Obstacles.** Parked trains (sometimes with a ramp up to their roof, coins on top), trains coming the other way
+  (they wake 78 m ahead and sound their horn), low barriers to jump, high boards to roll under. A hit from the FRONT
+  stops the run; a lane change into a train's SIDE is a stumble (Zéro is sent back to his rail).
+- **The speed rises with time** (`constants.js › SPEED`): 10.5 m/s (38 km/h) at the start, a smooth curve to a cap of
+  26 m/s (94 km/h). The time between two patterns of the rails shrinks with it (`track.js › gapAt`), the camera's view
+  widens, streaks on the gravel thicken and multiply, and « Plus vite ! N km/h » is said every 10 km/h. **No footstep
+  sound** (founder, 2026-12-10: « annoying »): the sim emits no stride and nothing plays one, at any speed, with no tick
+  in its place (`runner/sounds.js`, `sounds.test.js`). A speed gauge sits under the coins.
+- **Gaston, the line's guard** (`constants.js › GUARD`; drawn in code from behind: a stocky guard in a pale mint jacket
+  with a yellow band, a round cap, a brass hand bell he rings; Boulon, his little robot dog on a wheel, at his heels).
+  He starts close behind Zéro and falls back while the run is clean (off the screen after ≈ 6 m). A stumble brings him
+  right back (« Gaston le gardien te rattrape ! », his bell, a chip « Gaston te suit »); a SECOND stumble while he is
+  still close and Zéro is caught (« Attrapé ! Gaston t’a rattrapé »). Out of sight, he forgets the first stumble
+  (« Semé ! »). After any fall he comes up to Zéro. He is drawn a step to the side of Zéro's rail, never over him, and
+  not behind the lobby (the autopilot runs alone there).
+- **Power-ups**: the magnet (10 s), ×2 (14 s), « Super saut » — springs under his shoes for 12 s, a jump of ≈ 3.3 m
+  that lands on a train's roof — and « Envol », a **sky section**: a jetpack lifts him to 7.2 m for 10 s, over the
+  trains, among clouds, the city below; a road of coins in the air changes rail, so he steers up there; no maths gate
+  is left under the flight; in its last 1.6 s he glides down onto a stretch of rails cleared for the landing, then 1.4 s
+  with no hit.
+- **Coins, points, combo.** Coins in lines and arcs; points = distance × multiplier + coins + tricks; jumps over,
+  rolls under and near misses chain into a combo (3.2 s window).
+- **A fall.** The run stops, Zéro falls with dizzy stars; ONE free « Continuer » per run (7 s to take it; the rails ahead
+  are cleared, 2.2 s with no hit) — no heart, no payment of any kind, nothing asked of the server — then the results.
+- **The maths gates** (`MATHS_ON` in `constants.js`; the founder may switch them off): a sign ahead asks a
+  question; cards over the rails carry the answers; the gate is judged by the rail he runs through. A statement to judge
+  has « Vrai » and « Faux » over two rails and a BARRIER on the third. Right: 10 coins burst out, the multiplier goes up
+  one step (×8 at most) and Gaston drops back one step. Wrong: the multiplier goes down one step, Gaston comes one step
+  closer, and only HIS card is coloured, with why his number does not follow the rule (§0).
+- **Every gate is answered** (founder, 2026-12-10: « currently the student could ignore totally the questions and keep
+  playing »; `constants.js › GATES`, `GUARD`, `sim.js › guardStep`). Passing the barrier, or over the gate, is a miss
+  too: only Gaston's bell says it, no word. A gate's step does NOT fade — only a right gate takes one back, and right
+  gates bank nothing ahead. Three steps and Zéro is caught (a stumble counts for one; two stumbles in a row still catch
+  him). Simulated, after the warm-up: every gate missed, 29 s; a rail picked blindly, 51 s; right four times in five,
+  still running after five minutes in 85 % of the runs.
+  What protects a slower student: the first minute, no gate moves Gaston; the sign is up at least 5 s, 7 s for a long
+  question (`rules.js › isLong`); no train and no obstacle on any rail for the 3 s before a gate; two misses among the
+  last three gates bring easier questions at once. After the first minute a gate comes about every 10 s.
+- **The results** say « Tes portes 14 / 17 » and, for each miss, why HIS choice fails — never the right answer; for an
+  ignored gate, that he did not choose (`RunnerMisses.jsx`).
+- **The screen**: the game opens beside the nav bar (`Stage`), full screen only on the student's click (its key in
+  `RunKeys`, inside the game). One music, effects through `engine/audio.js` → `sound/service.js` (existing recordings
+  only: jump, whoosh, stomp, pick, bump, bell, good, bad; no footstep; no new file). The sign, its cards and the reason
+  of a miss are typeset by KaTeX (`components/RunnerTex.jsx`, `runner/tex.js › toLatex`: French words in `\text{}`,
+  × ÷ − as commands, the decimal comma `{,}`); the canvas draws the cards over the rails with `sniper/mathDraw`.
 
-**How it plays:**
-- **The puzzle.** Zéro stands on the left shore. The gap's length is written on top and above the gap. On the quay,
-  4 to 6 planks each carry a number. **Exactly one** choice of `k` planks (2, later 3) fills the gap.
-- **To scale.** ONE scale serves the gap and every plank (`BridgeBoard.jsx › layoutOf`): a plank twice as long carries
-  a number twice as big. Each plank picked is laid on the gap at once, so the student SEES what is left to fill.
-- **A plank « à scier ».** A negative number is a rose, hatched plank: it removes its length from the end of the
-  bridge (the relatives' levels). The removed part is drawn hatched.
-- **Judged at the last plank.** A plank laid can be taken back (click it again, or Backspace) until the `k`-th is laid.
-  - **exact:** « Pile ! 32 − 15 = 17 », Zéro walks across, the next island slides in from the right;
-  - **too short / too long:** the bridge shows it, « Trop court : tes planches font 60 », the planks fall in the
-    water; the right planks are never shown (§0);
-  - **a timeout:** the tide rises, « Trop tard : la marée est montée ! ».
-- **The clock is wide:** 25 s, then less and less, never under 12 s (`odd/constants.js`; the server does not use it).
-- **Shields.** A wrong bridge or a timeout costs one of 3 shields. No revive; the game is free. The warm-up round is
-  free (§16).
-- **Controls.** Click a plank; on a laptop the keys 1–6, Backspace takes the last plank back.
-- **The board** is DOM, not a canvas: real text, real buttons, `MathTokens` for the maths.
+### The questions of the gates (`runner/rules.js`) — fitted to his grade (2026-12-10)
 
-### Its own 50 levels (`odd/levels.js`)
+The founder, 2026-12-10: vary the questions (multiplication, simple fractions, simplifying a calculation with a
+fraction, multiples, true / false statements) and fit them to the student's grade. Every family is tagged with a
+**grade**: 0 (primary), 6, 5, 4, 3 (`GRADES`). Two forms:
+- **pick** — a rule or a calculation; three cards, EXACTLY one right, three DISTINCT values shuffled over the rails.
+  A calculation's two wrong cards are **real slips**, each with its own reason (`slip(value, why)`).
+- **tf** — a statement; « Vrai » and « Faux » (in that order) on two rails, the third free. The reason shown after a
+  miss is a fact that settles the statement (« 91 = 7 × 13 », « f(0) = 3 : une fonction linéaire donne f(0) = 0 »),
+  never the words « vrai » / « faux » — with two answers, any reason of course implies the other one.
 
-| Family | Levels |
-|---|---|
-| Deux planches | sums to 10, 20, 50, 100; whole tens; to 1 000 |
-| Trois planches | the same, three planks |
-| Produits et quotients | planks that carry « 3 × 4 » or « 24 ÷ 6 »; a product and a number; three products |
-| Nombres décimaux | tenths; completing to a whole number; hundredths; mixed; three planks |
-| Fractions | same denominator; halves, quarters, eighths; one denominator a multiple of the other; a whole and a fraction; unlike denominators; three fractions |
-| Planches à scier | a plank and a cut; a big plank; two planks and a cut; a plank and two cuts; a decimal, a fraction; mixed |
-| Carrés et racines | squares; cubes and powers of 2; square roots; mixed; a × 10ᵏ |
-| Planches à calculer | « 25 % de 80 »; a fraction of a number; « 4 + 3 × 5 »; three planks; level 50 « Le défi du champion » |
+| Grade | Rules and calculations (pick) | Statements (tf) |
+|---|---|---|
+| 0 primary | even, odd, multiples of 10 and 5, greater than an integer, between two tens; **tables** (7 × 8; slips: a group too many / too few, the sum); **halves** (the half of 48; slips: the double, only the tens or only the units halved) | `tf0`: a product of the tables, a half, two numbers with the same digits (305 / 350) |
+| 6e | multiples of 3, 9, 4, 6, 7, divisors of a number (« multiplyer » read by the coordinator as multiples and divisors), greater than a decimal, greater than / equal to ½; **products** (25 × 4, 125 × 8, 99 × 3; slips + a zero too many); **fracOf** (¾ de 20; slips: Q ÷ q — the × p forgotten, p × Q — the ÷ q forgotten); **biggerFrac** (same denominator, same numerator, ½ as yardstick) | `tf6`: 2,7 > 2,65, a fraction of a quantity, « 7 est un diviseur de 84 », 3,5 × 10 = 3,50 |
+| 5e | negatives, comparing relatives, a decimal written as a fraction, between ⅓ and ½; **simplifyCalc** (3 × 4 × 5 × 3 over 12; slips: the whole product, a factor forgotten, divided by a part of 12 only) | `tf5`: order of relatives, a sum of relatives, equal fractions (× or + the same number), priorities |
+| 4e | square of an integer, powers of 2, powers of ten, scientific notation; **fracProduct** (⅔ × 6, ⅔ × ¾; slips: the ÷ forgotten, the denominator multiplied too, the quotient, adding tops and bottoms); **powRule** (aᵐ × aⁿ, (aᵐ)ⁿ; slips: exponents multiplied / added, the base multiplied, a product) | `tf4`: aⁿ, 10⁻ᵏ, (−a)², aᵐ × aⁿ |
+| 3e | primes; **imageOf** (f(x) = mx + p, f(k); slips: p forgotten, p added before multiplying, mx read m + x); **sqrtOf** (√n, √(a² + b²); slips: the half, a neighbour, a + b) | `tf3`: linear function, affine function (« 2x est affine »), an image, roots (√(9 + 16) = 3 + 4), primes, scientific notation |
 
-- **A puzzle** (`odd/puzzle.js › makePuzzle(seed, i, {level, sub})`): planks of distinct exact values (rationals of
-  `sniper/cards.js`), a positive gap never more than four times shorter than the longest plank (so it shows at scale),
-  and exactly one `k`-subset whose sum is the gap. Sub-levels A / B / C: bigger numbers, one more plank on the quay.
-- The **positions** (0…149), the **entry by year** and the **points** are still `sniper`'s (`config/madar.php ›
-  sniper`): the server only knows a level's number. `MathLevelMap` takes `catalog="odd"` for this game's 8 families.
-- The student keeps their **own position in this game** (`madar_math_progress`, `game = 'odd'`). A position reached
-  in « L’intrus » is kept as a number: it now names a level of the bridge. [NOT CHECKED: no real student had one.]
-- Adaptation runs **every 5 puzzles** (`puzzles_per_round`), with the same rules (`sniper/adapt.js`).
+**The split** (`GRADE_SPLIT`, ONE constant): a question comes from the grades BELOW his 90 % of the time, from HIS
+grade 10 % of the time, never from above. The founder said it for a 3e student; for 6e, 5e and 4e it is the
+coordinator's reading; a 6e's « below » is the primary alone; among the grades below, one is drawn evenly (our
+choice). His grade is read from the profile (`user.grade` '6e'…'3e', `gradeOfUser`; no grade — a teacher — plays as
+a 3e). Inside the grade drawn, the server's level (1…50, adapted every three gates) sets the difficulty: the sizes of
+the numbers and the harder variants. A statement family weighs twice a rule in the draw. Never the same family twice
+in a row; French typography (`intText`: narrow no-break space, « − », decimal comma). A draw is refused when the
+reason of a wrong card would show the right answer.
 
-**Server bound (`OddScoring`, mirrored by `odd/bound.js`) — unchanged.** A puzzle cannot be solved faster than
-`min_puzzle_ms` (1 s), because the client holds what happened for 1.2 s (`reveal_ms`):
+`rules.test.js` checks, over every grade × 50 levels × several seeds: the split (6 000 draws per grade: own share
+between 8 and 12 %, every grade below drawn, none above); every question's grade; every pick answer re-computed by an
+oracle written apart from `rules.js`; every statement's truth re-computed from its numbers (the linear / affine forms
+by evaluating the function); both truths met in each statement family; no reason showing the right answer, no
+« vrai » / « faux » in a reason; every sign, card and reason typeset by KaTeX in strict mode.
 
-```text
-puzzles          ≤ ⌊T / 1 s⌋ + 1
-rounds           ≤ ⌊puzzles / 5⌋
-level of puzzle i ≤ level(s0 + ⌊i / 5⌋)
-score            ≤ Σ puzzles of points(level) × 4  +  Σ rounds of 3 × points(level)
-```
+- The **positions** (0…149), the **entry by year** and the **points** are `sniper`'s; the student keeps their own
+  position in this game (`madar_math_progress`, `game = 'odd'`) — a level number from the bridge names a level of the
+  rules now [NOT CHECKED: no real student had one]. Adaptation runs **every 3 gates** (`sniper/adapt.js`, the same
+  rules as the other maths games), with the warm-up drop of `warmStart`; two misses among three gates close the round at
+  once and take one whole level off — three positions, the most the server allows a round.
+- The lobby has no level map for this game: its middle card is `RunnerRecords.jsx` (the device's records, the level of
+  the signs, the four moves).
 
-- `finish {score, stars = hits, wave = rounds, position, peak}`.
-- Config: `config/madar.php › odd`, mirrored by `odd/constants.js`.
+**Server bound (`OddScoring`) — unchanged, API untouched.** The score sent is the **distance in metres**. The bound grows
+by at least 4 × 10 points a second (`min_puzzle_ms` 1 s, `max_multiplier` 4, `points_base` 10) and the run never goes
+faster than 26 m/s, so any run fits it; the rounds (one per 3 gates, or on the second miss, gates about 10 s apart) stay under
+`⌊(T + 1) / 5⌋`. `sim.test.js` checks both against a mirror of the server's formula.
+
+- `finish {score = distance, stars = right gates, wave = rounds, position, peak}`.
+- The server keeps the best distance (card, lobby, leaderboard, all « N m »). **Coins and points have no field on the
+  server**: they are kept on the device, per student (`runner/store.js`, `localStorage › madar.runner.<userId>`: best
+  points, most coins in one run, all coins), shown in the lobby and the results.
 
 **Code:**
-- `features/madar/odd/`: `levels.js` (the catalogue and the plank makers), `puzzle.js` (`makePuzzle`, `fits`,
-  `sumOf`, `sizeOf`), `sim.js` (`toggle` / `step`, the reveal, rounds, autopilot), `constants.js`, `bound.js`,
-  `sim.test.js` (50 levels × 3 sub-levels × 2 seeds × 6 puzzles: one exact choice, distinct planks, a visible gap;
-  the rules; the server bound);
-- `components/BridgeBoard.jsx`: the two shores and the water, the gap's measure, the bridge to scale, the quay,
-  Zéro (`art/zero.js › zeroWalker`) who crosses, the HUD, the « Marée » timer, the keyboard;
-- API (unchanged): `OddScoring.php`, `MadarRun::GAME_ODD`, `MadarRun::isMath()`, `MadarService::mathView / mathScoring`;
-  test `MadarOddTest`.
-- **Not seen / not done:** a phone; a whole game played by a person; the teacher's « Défie ton professeur » with this
-  game (the teacher's table shows a level's number only, so it needs no name). [NOT CHECKED]
+- `features/madar/runner/`: `constants.js` (units, speed curve, body, trains, barriers, powers, GUARD), `rules.js` and
+  `rules.test.js`, `track.js` (patterns, gates, culling), `sim.js` (gestures, physics, the guard, the sky section,
+  gates, rounds, autopilot / bot, `resultOf`) and `sim.test.js` (steering, jump, barriers, trains and ramps, the guard,
+  one continue, gates and rounds within the server's bounds, the sky section, the springs, the speed curve and the
+  rails' density, the steps of the gates and the three simulated players, the reading time, the clear approach, a 6e's gates, a bot of 16 seeds × 180 s without a crash, determinism), `tex.js`
+  (tokens → LaTeX), `sounds.js` and `sounds.test.js` (each event's sound; no stride), `render.js` (the city, the rails,
+  trains, Zéro, Gaston and Boulon, clouds, particles), `store.js`;
+- `components/RunnerBoard.jsx` (loaded lazily by `MadarPage`: the canvas, the keyboard and the swipe, the HUD, the
+  sign, the « Continuer » sheet; a dev-only hook `window.__runner` for walks), `components/RunnerRecords.jsx`,
+  `components/RunnerTex.jsx` (KaTeX);
+- the lobby, results, leaderboard, hub card (`GamesHub.jsx`, `features/hub/HubGames.jsx`, `hubArtPages.js`) read the
+  best distance in metres.
+- **Checked** in browser walks at 1366×768 (a doubled API, a script outside the tree): lobby, countdown, running, a jump, a roof, a gate and
+  its verdict, the sky section, the landing, the guard after a stumble, « Attrapé ! », « Continuer », the pause, the
+  results; 60 fps in headless Chromium. **Not seen / not done:** a phone; a whole run played by a person; the sounds
+  heard; the teacher's « Défie ton professeur » (the teacher's tables still show « Manche N » for this game); the
+  API was not re-run. [NOT CHECKED]
 
-The generalisation for any maths game: `MadarRun::isMath`, `mathView(game)` in `GET /madar › {sniper, odd}`, and the teacher's `mathLevel` for both games.
+The generalisation for any maths game: `MadarRun::isMath`, `mathView(game)` in `GET /madar › {sniper, odd, mental}`, and the teacher's `mathLevel` for the maths games.
 
 ## 16quater. « Calcul mental » — mental arithmetic, the third maths game (2026-10-23)
 

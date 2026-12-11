@@ -64,17 +64,26 @@ function Art({ game }) {
     );
   }
   if (game === 'odd') {
-    // « Le pont des nombres » : un vide de 12, deux planches (7 et 5) qui le comblent pile.
+    // « Les rails de Zéro » : trois voies qui filent vers l'horizon, un wagon, des pièces, Zéro de dos qui court.
     return (
       <svg viewBox="0 0 160 100" className="h-full w-full" aria-hidden="true">
-        <path d="M0 100V62h36q6 0 6 6v32ZM160 100V62h-36q-6 0-6 6v32Z" fill="#9ad5b0" stroke="#3b6cf6" strokeWidth="2.5" />
-        <path d="M42 34v-6h76v6" fill="none" stroke="#3b6cf6" strokeWidth="2" />
-        <text x="80" y="22" textAnchor="middle" fontSize="13" fontWeight="800" fill="#0f172a" direction="ltr">12</text>
-        <rect x="42" y="54" width="44" height="10" rx="3" fill="#ffd25e" stroke="#3b6cf6" strokeWidth="2.5" />
-        <rect x="86" y="54" width="32" height="10" rx="3" fill="#ffd25e" stroke="#3b6cf6" strokeWidth="2.5" />
-        <text x="64" y="50" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0f172a" direction="ltr">7</text>
-        <text x="102" y="50" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0f172a" direction="ltr">5</text>
-        <path d="M140 62V42h12l-3 5 3 5h-12" fill="#ffd25e" stroke="#3b6cf6" strokeWidth="2" strokeLinejoin="round" />
+        <rect width="160" height="100" fill="#f6e3ec" />
+        <circle cx="122" cy="30" r="13" fill="#ffd9a8" />
+        <path d="M0 46h18V30h14v16h10V24h16v22h44V32h14v14h12V28h16v18h16v6H0Z" fill="#e8dcf3" />
+        <path d="M0 52h160v48H0Z" fill="#f3e4d6" />
+        <path d="M70 52L6 100M78 52L48 100M82 52L112 100M90 52L154 100" stroke="#3b6cf6" strokeWidth="2.5" />
+        <path d="M66 54L22 92h22l28-38Z" fill="#3b6cf6" />
+        <path d="M30 80h14v-6H34ZM40 70h12v-5h-8Z" fill="#cfe0ff" />
+        <circle cx="96" cy="64" r="3.5" fill="#ffd25e" stroke="#3b6cf6" strokeWidth="1.5" />
+        <circle cx="101" cy="72" r="4.2" fill="#ffd25e" stroke="#3b6cf6" strokeWidth="1.5" />
+        <circle cx="107" cy="82" r="5" fill="#ffd25e" stroke="#3b6cf6" strokeWidth="1.5" />
+        <ellipse cx="80" cy="96" rx="11" ry="3" fill="#16203d" opacity=".15" />
+        <rect x="74" y="80" width="5" height="13" rx="2.5" fill="#16203d" />
+        <rect x="81" y="78" width="5" height="11" rx="2.5" fill="#16203d" transform="rotate(-18 83 84)" />
+        <rect x="71" y="62" width="18" height="20" rx="7" fill="#ffffff" stroke="#3b6cf6" strokeWidth="2.5" />
+        <circle cx="80" cy="56" r="8" fill="#ffffff" stroke="#3b6cf6" strokeWidth="2.5" />
+        <path d="M80 48v-4" stroke="#3b6cf6" strokeWidth="2" />
+        <circle cx="80" cy="43" r="2" fill="#f2b84b" />
       </svg>
     );
   }
@@ -214,7 +223,7 @@ export default function GamesHub() {
     defense: { stat: state.defense?.bestWave ?? 0, statLabel: t('defense.lobby.bestWave'), rank: state.defense?.competition?.me?.rank },
     explorer: { stat: `${state.explorer?.totalStars ?? 0}/${state.explorer?.maxStars ?? 36}`, statLabel: t('explorer.stars'), rank: state.explorer?.competition?.me?.rank, star: true },
     sniper: { stat: `${state.sniper?.level ?? 1}/50`, statLabel: t('sniper.lobby.levelShort'), rank: state.sniper?.competition?.me?.rank },
-    odd: { stat: `${state.odd?.level ?? 1}/50`, statLabel: t('sniper.lobby.levelShort'), rank: state.odd?.competition?.me?.rank },
+    odd: { stat: t('odd.board.distance', { m: formatScore(state.odd?.best) }), statLabel: t('odd.lobby.best'), rank: state.odd?.competition?.me?.rank },
     mental: { stat: `${state.mental?.level ?? 1}/50`, statLabel: t('sniper.lobby.levelShort'), rank: state.mental?.competition?.me?.rank },
   };
   const groups = gamesByCategory((state.games ?? []).filter((g) => meta[g.id]));

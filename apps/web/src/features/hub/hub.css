@@ -384,3 +384,12 @@ main:has(.hub) > [data-door-tabs]{display:none}
   body:has([data-rail-look='game']) .sa-workspace-main .hub{margin-left:calc(-1*var(--sa-sidebar-w,0px));width:calc(100% + var(--sa-sidebar-w,0px))}
 }
 .hb-s-carte .hb-hud h1{white-space:nowrap}
+
+/* ---------- « Bonjour ! ▶ Entrer » (HubWelcome.jsx): a card over a pale veil that lets every click through ---------- */
+.hb-welcome{position:absolute;inset:0;z-index:7;display:grid;place-items:center;pointer-events:none;
+  background:rgba(238,242,255,.62);transition:opacity .22s}
+.hb-welcome-card{width:430px;padding:30px 36px 40px;text-align:center;pointer-events:auto;background:var(--cream);border:5px solid var(--line);
+  border-radius:36px;box-shadow:0 12px 0 var(--line);animation:hb-pop .5s cubic-bezier(.2,1.5,.4,1) backwards .25s;transition:transform .22s}
+.hb-welcome-card .hb-toon{font-size:58px;margin-bottom:22px}
+.hb-welcome.hb-leaving{opacity:0}
+.hb-welcome.hb-leaving .hb-welcome-card{transform:scale(.92);pointer-events:none}

@@ -1,7 +1,7 @@
 /**
  * La borne du serveur pour « Calcul mental » — MIROIR de
  * apps/api/app/Domain/Madar/OddScoring.php avec config('madar.mental') (sans la
- * tolérance ni la marge) : la même borne que « Le pont des nombres » (le jeu `odd`), plus le bonus de vitesse.
+ * tolérance ni la marge) : la borne des puzzles du jeu `odd` (OddScoring), plus le bonus de vitesse.
  */
 import { SCHEDULE } from './constants';
 import { perHit } from '../sniper/constants';

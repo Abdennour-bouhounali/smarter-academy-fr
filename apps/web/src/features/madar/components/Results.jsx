@@ -7,6 +7,7 @@ import { formatScore, rankMovement } from '../madarModel';
 import { Zero } from './Art';
 import CostBadge from './CostBadge';
 import HeartsRow from './HeartsRow';
+import RunnerMisses from './RunnerMisses';
 import Sheet, { primaryBtn, secondaryBtn } from './Sheet';
 import ShipIcon from './ShipIcon';
 import TurretIcon from './TurretIcon';
@@ -68,7 +69,13 @@ export default function Results({ game = 'orbit', local, result, saving, error, 
   const unlocked = result?.unlocked ?? [];
   const toBeat = result && !newBest && result.best > score ? result.best - score : null;
 
-  const tiles = free ? [
+  const runner = game === 'odd';
+  const tiles = runner ? [
+    ['odd.results.coins', formatScore(local.coins ?? 0)],
+    ['odd.results.points', formatScore(local.points ?? 0)],
+    ['odd.results.gates', `${local.hits ?? 0}\u00a0/\u00a0${local.gates ?? 0}`],
+    ['odd.results.combo', local.bestCombo ?? 0],
+  ] : free ? [
     ['sniper.results.round', result?.run?.wave ?? local.round],
     [`${game}.results.hits`, local.hits],
     ['sniper.results.accuracy', local.accuracy == null ? '—' : `${Math.round(local.accuracy * 100)} %`],
@@ -99,8 +106,8 @@ export default function Results({ game = 'orbit', local, result, saving, error, 
               {t('results.newBest')}
             </motion.p>
           )}
-          <p className="mg-toon mg-num mt-2 text-[64px]" data-final-score={score}>{formatScore(shown)}</p>
-          <p className="mt-2 text-[12.5px] font-black uppercase tracking-wider text-[#5c6689]">{t('results.score')}</p>
+          <p className="mg-toon mg-num mt-2 text-[64px]" data-final-score={score}>{formatScore(shown)}{runner && <span className="text-[34px]">{'\u00a0m'}</span>}</p>
+          <p className="mt-2 text-[12.5px] font-black uppercase tracking-wider text-[#5c6689]">{t(runner ? 'odd.results.distance' : 'results.score')}</p>
           <span className="mg-chip mg-chip--flat mt-3"><HeartsRow hearts={hearts} max={maxHearts} size={20} /></span>
         </div>
 
@@ -113,6 +120,7 @@ export default function Results({ game = 'orbit', local, result, saving, error, 
               </div>
             ))}
           </dl>
+          {runner && <RunnerMisses misses={local.misses} />}
 
           <div className="mt-2.5 min-h-[22px] space-y-1 text-center text-[13.5px] font-bold" aria-live="polite">
             {saving && <p className="inline-flex items-center gap-2 text-[#5c6689]"><Loader2 size={14} className="mg-spin" aria-hidden="true" />{t('results.saving')}</p>}
@@ -121,6 +129,8 @@ export default function Results({ game = 'orbit', local, result, saving, error, 
             {movement?.kind === 'same' && <p className="text-[#5c6689]">{t('results.rank', { n: movement.to })}</p>}
             {toBeat !== null && <p className="text-[#5c6689]">{t('results.toBeat', { n: formatScore(toBeat) })}</p>}
             {result?.run?.flagged && <p className="text-[12px] text-[#5c6689]">{t('results.flagged')}</p>}
+            {runner && local.record?.points && <p className="font-black text-[#14703f]" data-runner-record="points">{t('odd.results.recordPoints')}</p>}
+            {runner && local.record?.coins && <p className="font-black text-[#14703f]" data-runner-record="coins">{t('odd.results.recordCoins')}</p>}
             {free && result?.level && (
               <p className={`inline-flex items-center gap-1.5 font-black ${result.level.change === 'up' ? 'text-[#14703f]' : 'text-[#16203d]'}`} data-level-result={result.level.change}>
                 {t(`sniper.results.level.${result.level.change}`, {

@@ -396,13 +396,13 @@
     },
     "closedForYou": "Ton professeur a fermé ce jeu pour toi",
     "odd": {
-      "name": "Le pont des nombres",
-      "tagline": "Un vide à franchir, des planches qui portent un nombre : pose celles qui le comblent pile, et Zéro traverse d’île en île — cinquante paliers qui s’adaptent à toi.",
-      "skill": "Composer un nombre : sommes, différences, fractions",
-      "story": "Je dois traverser ! Le vide mesure un nombre, chaque planche aussi. Pose celles qui le comblent pile — elles sont dessinées à l’échelle, alors regarde bien ce qui reste.",
-      "play": "Construire le pont",
-      "keys": "Clique une planche, ou touches 1 à 6",
-      "over": "Traversée terminée"
+      "name": "Les rails de Zéro",
+      "tagline": "Zéro court sur les rails de la ville au soleil couchant, de plus en plus vite, et Gaston le gardien lui court après ! Change de voie, saute, roule, grimpe sur les wagons, envole-toi au-dessus des trains. Un panneau pose une question — une règle, un calcul, vrai ou faux, à ton niveau : passe sous la bonne réponse.",
+      "skill": "Calculer et juger vite : tables, fractions, multiples, puissances, fonctions",
+      "story": "À moi les rails ! Je cours entre les trains, et Gaston le gardien me suit avec sa cloche. Guide-moi d’une voie à l’autre, fais-moi sauter et rouler ; un réacteur m’emporte dans le ciel. Quand un panneau pose une question, choisis la porte de la bonne réponse.",
+      "play": "Prendre les rails",
+      "keys": "← → : changer de voie · ↑ : sauter · ↓ : rouler · ou glisse le doigt",
+      "over": "Course terminée"
     },
     "mental": {
       "name": "Calcul mental",
@@ -668,91 +668,80 @@
   },
   "odd": {
     "hud": {
-      "question": "Le vide mesure",
-      "ask_one": "Pose {{count}} planche qui le comble pile",
-      "ask_other": "Pose {{count}} planches qui le comblent pile",
-      "tide": "Marée",
-      "cut": "à scier",
-      "lift": "Reprendre la planche {{plank}}"
+      "points": "Points",
+      "combo": "série ×{{n}}",
+      "milestone": "{{m}} m !",
+      "gate": "Panneau",
+      "statement": "Vrai ou faux ?",
+      "pick": "Passe sous la bonne porte",
+      "judge": "Passe sous « Vrai » ou sous « Faux »",
+      "yes": "Bonne porte ! +{{n}} pièces, multiplicateur en hausse",
+      "wrong": "Pas celle-là :",
+      "freeLane": "barrière",
+      "left": "Voie de gauche",
+      "right": "Voie de droite",
+      "up": "Sauter",
+      "down": "Rouler",
+      "speed": "Vitesse",
+      "faster": "Plus vite ! {{kmh}} km/h"
     },
-    "reveal": {
-      "correct": "Pile !",
-      "short": "Trop court :",
-      "long": "Trop long :",
-      "shortTag": "Il manque un bout",
-      "longTag": "Ça dépasse",
-      "own": "tes planches font",
-      "timeout": "Trop tard : la marée est montée !"
+    "trick": {
+      "near": "Frôlé !",
+      "jump": "Beau saut !",
+      "roll": "Glissade !",
+      "bump": "Aïe, le flanc du wagon !"
+    },
+    "power": {
+      "magnet": "Aimant",
+      "jetpack": "Envol",
+      "double": "Points ×2",
+      "spring": "Super saut"
+    },
+    "crash": {
+      "train": "Bang, un wagon !",
+      "oncoming": "Un train arrivait en face !",
+      "low": "La barrière basse t’a fait trébucher",
+      "bar": "La barrière haute t’a arrêté",
+      "side": "Deux coups de flanc de suite !",
+      "subtitle": "Tu as couru {{m}} m. Tu repars d’ici ?",
+      "continue": "Continuer",
+      "once": "Un seul « Continuer » par course.",
+      "caught": "Attrapé ! Gaston t’a rattrapé"
     },
     "coach": {
-      "tap": "Clique les planches qui comblent le vide, pile",
-      "goal": "Les planches sont à l’échelle : pose-en une et regarde ce qui reste. Une planche rose est à scier : elle retire sa longueur.",
-      "keys": "Au clavier : 1 à 6 · Retour arrière : reprendre"
+      "tap": "← → change de voie, ↑ saute, ↓ roule",
+      "goal": "Évite les trains et les barrières. À chaque panneau, passe sous la bonne réponse : Gaston le gardien recule. Une réponse ratée ou une porte évitée, et il se rapproche ! Si tu cognes un wagon, il te rattrape : ne cogne pas deux fois !",
+      "keys": "Aussi Z Q S D ou W A S D · Échap : pause · au doigt, glisse"
+    },
+    "lobby": {
+      "best": "Plus longue course",
+      "coins": "Record de pièces",
+      "records": "Tes records sur cet appareil",
+      "points": "Record de points",
+      "total": "Pièces ramassées en tout",
+      "signs": "Les panneaux",
+      "signsHint": "Les questions des panneaux suivent ta classe et ton niveau : elles montent quand tu choisis juste."
     },
     "results": {
-      "hits": "Ponts réussis"
+      "distance": "mètres parcourus",
+      "coins": "Pièces",
+      "points": "Points",
+      "gates": "Tes portes",
+      "combo": "Plus longue série",
+      "recordPoints": "Nouveau record de points !",
+      "recordCoins": "Nouveau record de pièces !",
+      "misses": "Les portes ratées",
+      "noChoice": "tu es passé sans choisir",
+      "morePrev": "Portes précédentes",
+      "moreNext": "Portes suivantes"
     },
-    "domains": {
-      "two": "Deux planches",
-      "three": "Trois planches",
-      "products": "Produits et quotients",
-      "decimals": "Nombres décimaux",
-      "fractions": "Fractions",
-      "cuts": "Planches à scier",
-      "powers": "Carrés et racines",
-      "mixed": "Planches à calculer"
+    "board": {
+      "distance": "{{m}} m"
     },
-    "levels": {
-      "two10": "Deux planches, jusqu’à 10",
-      "two20": "Deux planches, jusqu’à 20",
-      "two50": "Deux planches, jusqu’à 50",
-      "two100": "Deux planches, jusqu’à 100",
-      "twoTens": "Deux planches en dizaines entières",
-      "two1000": "Deux planches, jusqu’à 1 000",
-      "three20": "Trois planches, jusqu’à 20",
-      "three50": "Trois planches, jusqu’à 50",
-      "three100": "Trois planches, jusqu’à 100",
-      "threeTens": "Trois planches en dizaines entières",
-      "three500": "Trois planches, jusqu’à 500",
-      "three1000": "Trois planches, jusqu’à 1 000",
-      "mulSmall": "Planches-produits : petites tables",
-      "mulTables": "Planches-produits : toutes les tables",
-      "mulAndNumber": "Un produit et un nombre",
-      "divPlank": "Planches-quotients",
-      "mulDivMix": "Produits et quotients mêlés",
-      "mulThree": "Trois planches-produits",
-      "decTenths": "Deux décimaux au dixième",
-      "decToWhole": "Compléter jusqu’à un entier",
-      "decThree": "Trois décimaux au dixième",
-      "decHundredths": "Deux décimaux au centième",
-      "decMixed": "Dixièmes et centièmes mêlés",
-      "decBig": "Grands décimaux",
-      "decThreeMixed": "Trois décimaux mêlés",
-      "fracSame": "Fractions de même dénominateur",
-      "fracHalves": "Demis, quarts et huitièmes",
-      "fracMultiple": "Un dénominateur multiple de l’autre",
-      "fracWhole": "Un entier et une fraction",
-      "fracThreeSame": "Trois fractions de même dénominateur",
-      "fracUnlike": "Dénominateurs différents",
-      "fracUnlike2": "Dénominateurs différents, plus grands",
-      "fracThreeMixed": "Trois fractions mêlées",
-      "cutOne": "Une planche et une coupe",
-      "cutBig": "Une grande planche et une coupe",
-      "cutThree": "Deux planches et une coupe",
-      "cutTwo": "Une planche et deux coupes",
-      "cutDec": "Couper un décimal",
-      "cutFrac": "Couper une fraction",
-      "cutMix": "Planches et coupes mêlées",
-      "squares": "Planches-carrés",
-      "cubesPow2": "Cubes et puissances de 2",
-      "roots": "Planches-racines",
-      "squaresRoots": "Carrés, racines et nombres",
-      "pow10": "Puissances de 10",
-      "percentPlank": "Planches-pourcentages",
-      "fracOfPlank": "Fraction d’un nombre",
-      "prioPlank": "La multiplication d’abord",
-      "allThree": "Trois planches à calculer",
-      "champion": "Le défi du champion"
+    "guard": {
+      "near": "Gaston le gardien te rattrape !",
+      "lost": "Semé ! Gaston est loin",
+      "chip": "Gaston te suit"
     }
   },
   "mental": {

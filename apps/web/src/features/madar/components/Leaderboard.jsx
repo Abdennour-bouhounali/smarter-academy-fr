@@ -52,12 +52,12 @@ export default function Leaderboard({ competition, classroom, game = 'orbit' }) 
                 {row.isTeacher && <span className="mg-tag mg-tag--plum" data-teacher-row>{t('board.teacher')}</span>}
                 {row.isMe && <span className="mg-tag mg-tag--sun">{t('board.me')}</span>}
               </span>
-              {game !== 'orbit' && row.wave != null && (
+              {game !== 'orbit' && game !== 'odd' && row.wave != null && (
                 <span className="mg-tag">
-                  {game === 'explorer' ? t('explorer.board.level', { n: row.wave }) : ['sniper', 'odd', 'mental'].includes(game) ? t('sniper.board.round', { n: row.wave }) : t('defense.board.wave', { n: row.wave })}
+                  {game === 'explorer' ? t('explorer.board.level', { n: row.wave }) : ['sniper', 'mental'].includes(game) ? t('sniper.board.round', { n: row.wave }) : t('defense.board.wave', { n: row.wave })}
                 </span>
               )}
-              <span className="mg-num text-[15px] font-black">{formatScore(row.best)}</span>
+              <span className="mg-num text-[15px] font-black">{game === 'odd' ? t('odd.board.distance', { m: formatScore(row.best) }) : formatScore(row.best)}</span>
             </li>
           ))}
         </ol>
