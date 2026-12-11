@@ -6,14 +6,12 @@ import {
   boxesOf,
   byId,
   differenceBox,
-  divisionRow,
   fills,
   firstBreak,
   firstWrong,
   fractionBox,
   fromRounds,
   gather,
-  givenDivision,
   givenFraction,
   givenPower,
   hard,
@@ -189,13 +187,11 @@ describe('authoring/forgeBlocks.js — the cases', () => {
 describe('authoring/forgeBlocks.js — the last step', () => {
   it('template lines: a box has a name, a label and a width; a given number is a string', () => {
     expect(subtractionRow(2).tokens.map((t) => t.slot ?? t)).toEqual(['x2', '−', 'y2', '=', 'd2']);
-    expect(divisionRow(3).tokens.map((t) => t.slot ?? t)).toEqual(['a3', '=', 'b3', '×', 'q3', '+', 'r3']);
-    expect(givenDivision(962, 296).tokens.map((t) => t.slot ?? t)).toEqual(['962', '=', '296', '×', 'q', '+', 'r']);
     expect(differenceBox(92, 69).tokens.map((t) => t.slot ?? t)).toEqual(['92 − 69', '=', 'd']);
     expect(pgcdBox(92, 69).tokens.map((t) => t.slot ?? t)).toEqual(['PGCD(92 ; 69)', '=', 'g']);
     expect(pgcdPairBox(92, 69).tokens.map((t) => t.slot ?? t)).toEqual(['PGCD(92 ; 69)', '=', 'PGCD(69 ;', 'p', ')']);
     expect(line(['Carnet des soustractions :'])).toEqual({ dir: 'ltr', tokens: ['Carnet des soustractions :'] });
-    expect(divisionRow(2, { w: 4 }).tokens[0]).toEqual({ slot: 'a2', label: 'le dividende', w: 4 });
+    expect(subtractionRow(2, 4).tokens[0]).toEqual({ slot: 'x2', label: 'le plus grand nombre', w: 4 });
   });
 
   it('a power in its own shape: its boxes are read base first, then exponent, like any other box', () => {

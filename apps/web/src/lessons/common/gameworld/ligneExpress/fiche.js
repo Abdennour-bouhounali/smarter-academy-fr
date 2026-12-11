@@ -405,7 +405,7 @@ function situationsBench() {
 }
 
 /** French typography outside the formulas: a no-break space before « : ; ! ? » and inside « » (PURE). */
-export const nb = (s) =>
+const nb = (s) =>
   typeof s === 'string'
     ? s
         .split(/(\$[^$]*\$)/)

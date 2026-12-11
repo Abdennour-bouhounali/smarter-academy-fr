@@ -8,8 +8,8 @@ lessons 4–7 RE-EXPORT `numbers.js` (their copies are deleted) and lesson 6's `
 
 | File                              | Side   | What it gives                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | --------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `numbers.js`                      | app    | the PGCD, divisors, `euclid`, `differences`, `roadOf` (a convoy's road), LaTeX (`pgcdTex`, `divTex`, `divisionTex`, `subTex`), `listFr` (« 1, 2 et 4 »), `fr` / `frAll` (French typography laid on a sentence, or on every sentence of a text object), `counted(n, [singular, plural])` (French agreement: 0 and 1 singular; a no-break space after the number; thousands separated by U+202F, the core's `formatFr`) and the world's noun tables (`COINS`, `PLANKS`, `ROWS`, `CELLS`…), `planks`, `planksFill`, `planksOf`, `emptyCells`, `coinsLeft`                                                                                                                                                                                                                       |
-| `forgeBlocks.js`                  | app    | `judge` (tiles → `slots`, `says`, `isTheRule`), `noPredictions`, `pairCase` / `plankCase`, `pairPool`, `gather` / `fromLog` / `fromRounds` (evidence), `firstBreak` / `hard` / `attacksOf` (attacks), the last step's lines (`givenDivision`, `divisionRow`, `subtractionRow`, `differenceBox`, `pgcdBox`, `pgcdPairBox`, `line`; a fraction over a real bar: `fractionBox`, `givenFraction`; a decimal box « 77,5 »: `decimalBox`; a choice of written options: `choiceBox`, and a ratio of segment names `ratioChoice`; `boxesOf` — the boxes of a line), `makerOf`, `pairsOutside`, `firstWrong`                                                                                                                                                                          |
+| `numbers.js`                      | app    | the PGCD, divisors, `euclid`, `differences`, `roadOf` (a convoy's road), LaTeX (`pgcdTex`, `divTex`, `divisionTex`, `subTex`), `listFr` (« 1, 2 et 4 »), `fr` / `frAll` (French typography laid on a sentence, or on every sentence of a text object), `counted(n, [singular, plural])` (French agreement: 0 and 1 singular; a no-break space after the number; thousands separated by U+202F, the core's `formatFr`) and the world's noun tables (`COINS`, `PLANKS`, `ROWS`, `CELLS`…), `planks`, `planksFill`, `planksOf`, `emptyCells`                                                                                                                                                                                                                                    |
+| `forgeBlocks.js`                  | app    | `judge` (tiles → `slots`, `says`, `isTheRule`), `noPredictions`, `pairCase` / `plankCase`, `pairPool`, `gather` / `fromLog` / `fromRounds` (evidence), `firstBreak` / `hard` / `attacksOf` (attacks), the last step's lines (`subtractionRow`, `differenceBox`, `pgcdBox`, `pgcdPairBox`, `line`; a fraction over a real bar: `fractionBox`, `givenFraction`; a decimal box « 77,5 »: `decimalBox`; a choice of written options: `choiceBox`, and a ratio of segment names `ratioChoice`; `boxesOf` — the boxes of a line), `makerOf`, `pairsOutside`, `firstWrong`                                                                                                                                                                          |
 | `test/suites.js`                  | vitest | `describeStory`, `describeForges`, `describeExperiments`, `describeEvidence`, `describeTrainer`, `describeKnowledge`, `describeLimits` (+ `PROVEN_LIMITS`), `describeSitting`; helpers `said` (since 2026-11-23 also: every number of four digits or more grouped, `thousandsErrors`; every variable written one way, `variableErrors`), `plain`, `trueEqualities`, `agreementErrors`, `typographyErrors` (kinds `milliers` and `variable` added the same day; and its kept alias `looseComma`), `thousandsErrors`, `variableErrors`, `BIDI`, `stringsIn`, `allRules` (every rule a forge's tiles write), `buildersOf` (the planks that build a road; marked gaps too), `holdsOn`, `convoyBuilders`, `storeHolders`, `fractionOf`, `answersOnLine`, `valueOf`, `pointErrors` |
 | `test/bank.js`                    | Node   | `readBank(id)` (each sheet's `text`, and its `body` without the textbook's metadata: source, page, minutes), `bankPairs`, `pairLines`, `collisions`, `bankNumbers` (every number the bank writes: whole, decimal « 7,5 » / `7{,}5`, fraction « 5/6 » / `\dfrac`), `alone`, `valueOf`, `shown`, `storiesOf`, `islandNamesIn`                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `scripts/lesson-bank-numbers.mjs` | CLI    | `node scripts/lesson-bank-numbers.mjs <id> [--check 119,85 1833,546 57.5,77.5 1/38 …] [--js] [--numbers]` — a decimal is given with a POINT (the comma separates a group)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
@@ -34,7 +34,7 @@ The kit names no lesson and no world's key: the lesson is always the argument. `
 
 ```js
 // math.js
-export { gcd, euclid, differences, listFr, counted, COINS, ROWS, planksFill, coinsLeft } from '<kit>/authoring/numbers';
+export { gcd, euclid, differences, listFr, counted, COINS, ROWS, planksFill } from '<kit>/authoring/numbers';
 export const NUMBERS = { tarh: { gaps: [259, 185], purse: 12, plank: 37 }, boss: { lanes: [1176, 868], plank: 28 } };
 ```
 
@@ -49,8 +49,6 @@ import {
   plankCase,
   makerOf,
   pairsOutside,
-  givenDivision,
-  divisionRow,
   pgcdBox,
   firstWrong,
 } from '<kit>/authoring/forgeBlocks';
@@ -76,17 +74,8 @@ const iqForge = {
   }),
   use: {
     make: makerOf(pairsOutside(IQ_USE, BANK_PAIRS), (A, B) => ({ A, B, rows: euclid(A, B), g: gcd(A, B) })),
-    lines: (c) => [
-      givenDivision(c.A, c.B, { q: 'q1', r: 'r1', rw: 3 }),
-      divisionRow(2),
-      divisionRow(3),
-      pgcdBox(c.A, c.B),
-    ],
-    check: (c, v) =>
-      firstWrong([
-        ['row1', +v.q1 === c.rows[0].q && +v.r1 === c.rows[0].r],
-        [+v.g ? 'pgcd' : 'zero', +v.g === c.g],
-      ]),
+    lines: (c) => [pgcdBox(c.A, c.B)],
+    check: (c, v) => firstWrong([[+v.g ? 'pgcd' : 'zero', +v.g === c.g]]),
   },
   ruleText,
   explain,

@@ -5,7 +5,6 @@ import {
   PLANKS,
   ROWS,
   SUBTRACTIONS,
-  coinsLeft,
   commonDivisors,
   counted,
   differences,
@@ -114,14 +113,9 @@ describe('authoring/numbers.js — the French agreement', () => {
     expect(forms(CELLS)).toEqual(['1 case', '2 cases', '31 cases']);
   });
 
-  it('the sentences of the world: planks, coins left, empty cells, planks that fill', () => {
+  it('the sentences of the world: planks, empty cells, planks that fill', () => {
     const plain = (s) => s.replaceAll(NB, ' ');
     expect([planks(1), planks(2), planks(444)].map(plain)).toEqual(['1 planche', '2 planches', '444 planches']);
-    expect([coinsLeft(0), coinsLeft(1), coinsLeft(14)].map(plain)).toEqual([
-      'et la bourse est vide',
-      'et il reste 1 pièce dans la bourse',
-      'et il reste 14 pièces dans la bourse',
-    ]);
     expect([0, 1, 2, 28].map(emptyCells).map(plain)).toEqual([
       'il reste 0 case vide',
       'il reste 1 case vide',

@@ -139,8 +139,6 @@ export const CELLS = ['case', 'cases'];
 
 /** « 12 planches » — the planks two bridges take (the tag of a case in the mirror's log). */
 export const planks = (q) => counted(q, PLANKS);
-/** What is left in the purse: « et il reste 11 pièces dans la bourse », « et la bourse est vide ». */
-export const coinsLeft = (n) => (n > 0 ? `et il reste ${counted(n, COINS)} dans la bourse` : 'et la bourse est vide');
 
 /** The empty cells a plank leaves, with the agreement of the adjective: « il reste 1 case vide », « il reste 2 cases vides ». */
 export const emptyCells = (r) => `il reste ${counted(r, ['case vide', 'cases vides'])}`;

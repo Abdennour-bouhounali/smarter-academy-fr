@@ -18,8 +18,7 @@
  *     attacks: attacksOf({ ...J, caseId: plankId, pool: pairPool({ A: [6, 40], B: (a) => [a + 1, 60],
  *       d: (a, b) => [1, b], make: iqCase, exclude: BANK_PAIRS }), hard: [iqCase(63, 45, 18), iqCase(63, 45, 9)] }),
  *     use: { make: makerOf(pairsOutside(IQ_USE, BANK_PAIRS), (A, B) => ({ A, B, rows: euclid(A, B) })),
- *       lines: (c) => [givenDivision(c.A, c.B, { q: 'q1', r: 'r1', rw: 3 }), divisionRow(2), divisionRow(3),
- *         pgcdBox(c.A, c.B)], check: … }, ruleText, explain, chip, nudge, text };
+ *       lines: (c) => [pgcdBox(c.A, c.B)], check: … }, ruleText, explain, chip, nudge, text };
  *
  * Every block is tested in `authoring/forgeBlocks.test.js`; the whole forge by the suite `describeForges`
  * (`authoring/test/suites.js`).
@@ -233,20 +232,6 @@ export const subtractionRow = (i, w = 3) =>
     '=',
     slot(`d${i}`, 'la différence', w),
   ]);
-/** « □ = □ × □ + □ » — row i of Euclid's algorithm, typed whole. */
-export const divisionRow = (i, { w = 3, qw = 2 } = {}) =>
-  line([
-    slot(`a${i}`, 'le dividende', w),
-    '=',
-    slot(`b${i}`, 'le plus petit nombre', w),
-    '×',
-    slot(`q${i}`, 'le quotient', qw),
-    '+',
-    slot(`r${i}`, 'le reste', w),
-  ]);
-/** « A = B × □ + □ » — the division of A by B, its quotient and remainder typed. */
-export const givenDivision = (A, B, { q = 'q', r = 'r', qw = 2, rw = 2 } = {}) =>
-  line([String(A), '=', String(B), '×', slot(q, 'le quotient', qw), '+', slot(r, 'le reste', rw)]);
 /** « A − B = □ ». */
 export const differenceBox = (A, B, { name = 'd', w = 2 } = {}) =>
   line([`${A} − ${B}`, '=', slot(name, 'la différence', w)]);

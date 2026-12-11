@@ -2,10 +2,11 @@
  * « La récolte du rucher » — place 4, « Le bureau » (P3: a tool for big numbers). The cooperative's computer: a
  * spreadsheet — B1 holds the number, column A the primes, column B the remainder (`=MOD(B$1;A3)` copied down). VIVRE: he
  * types 2 431 in B1, drags the fill handle down (a click on an empty cell of B fills down to it), clicks the first row
- * whose remainder is 0: the sheet divides and the quotient goes to B1; again; 17 is prime once filled past the square
- * line. DIRE (what a remainder 0 says), PRÉVOIR (the row of the first 0 for 3 553, typed; the column fills; a new lot
- * after a miss), VARIER (the same work as a program, step by step, on 4 641; Sacha read 3 127 to line 47 only),
- * ÉCRIRE (a brevet copy with its table), the window.
+ * whose remainder is 0: the sheet divides, the quotient goes to B1 and the filled cells are computed again, as a real
+ * sheet does (what he filled stays); again; 17 is prime: no 0 up to the square line. DIRE (what a remainder 0 says),
+ * PRÉVOIR (the row of the first 0 for 3 553, typed; the column fills; a new lot after a miss), VARIER (the same work as
+ * a program, step by step, on 4 641; Sacha read 3 127 to line 47 only), ÉCRIRE (a brevet copy with its table), the
+ * window.
  */
 import {
   DIVISORS,
@@ -29,8 +30,6 @@ import { askChoice, askNumber, beats, clearVerdict, scene, showGesture, slide, t
 
 /** How long the column takes per row when it fills by itself. */
 const ROW_MS = 110;
-/** The rows of divisors whose square does not pass n. */
-const rowsTo = (n) => DIVISORS.filter((d) => d * d <= n).length;
 
 export default {
   enter(ctx) {
@@ -101,7 +100,7 @@ export default {
         // the click this gesture's release may dispatch is not a pick — only it: it comes in the same input, a few ms
         // after; a guard held for 120 ms also ate his NEXT click when it came quickly (the walk's, 2026-12-11), and a
         // gesture whose cell was redrawn under the pointer dispatches no click at all to clear a flag
-        st.slidAt = performance.now();
+        st.slidAt = ctx.now();
         st.onFill?.();
       },
     });
@@ -131,7 +130,6 @@ export default {
       const q = st.N / d;
       st.chain.push(d);
       st.N = q;
-      st.filled = 0;
       st.lit = null;
       st.formula = chainTex();
       ctx.sfx.good();
@@ -140,7 +138,7 @@ export default {
       st.onPick?.(d, q);
     };
     tap(ctx, sc, 'cell', (id) => {
-      if (performance.now() - st.slidAt < 40) return;
+      if (ctx.now() - st.slidAt < 40) return;
       const k = Number(id.slice(1));
       if (k >= 3) pick(DIVISORS[k - 3]);
     });
@@ -159,19 +157,16 @@ export default {
       if (z !== null && DIVISORS.indexOf(z) < st.filled) showGesture(ctx, sh, T.pickQ, T.pickHow);
       else showGesture(ctx, sh, T.fillQ, T.fillHow);
     };
-    /** The prime left in B1: concluded by the button once the column is filled to the square line. */
+    /**
+     * The prime left in B1, concluded by the button. The column is filled past its square line already: what he filled
+     * stays, he has just clicked the row of 13, and 13 × 13 is more than 17 (`story.test.js` checks it on the lot).
+     */
     const primeLeft = (done) => {
       const btn = ctx.button(T.primeBtn, 'bu-prime', 'k2-btn--go');
       const q = ctx.el(`<div class="hh-q k2-q"><p>${ctx.tex(T.primeQ)}</p></div>`);
       sh.setDock(q, btn);
       btn.onclick = () => {
         ctx.touch?.();
-        if (st.filled < rowsTo(st.N)) {
-          ctx.sfx.bad();
-          ctx.say(T.primeEarly, 'bad');
-          ctx.learn.miss('arret-tot', {});
-          return;
-        }
         btn.disabled = true;
         st.chain.push(st.N);
         st.N = 1;
@@ -257,15 +252,20 @@ export default {
     };
     const predict = (next) => {
       let k = 0;
-      const deal = () => {
-        const c = S.predict[k % S.predict.length];
-        const right = firstZero(c, DIVISORS);
-        st.N = c;
+      const lotNow = () => S.predict[k % S.predict.length];
+      /** The lot k in B1, its column empty: nothing of the lot before. */
+      const bring = () => {
+        st.N = lotNow();
         st.N0 = null;
         st.filled = 0;
         st.lit = null;
         st.formula = '';
         paint();
+      };
+      const deal = () => {
+        const c = lotNow();
+        const right = firstZero(c, DIVISORS);
+        bring();
         askNumber(
           ctx,
           sh,
@@ -303,6 +303,7 @@ export default {
           () => ctx.say(T.predOk, 'good'),
         );
       };
+      bring();
       ctx.say(T.predict);
       ctx.afterVoice(deal, 300);
     };
@@ -365,6 +366,8 @@ export default {
       st.N0 = n;
       st.chain = [];
       st.filled = DIVISORS.indexOf(read) + 1;
+      st.lit = null;
+      st.formula = ''; // not the line of the program's number
       st.extra = 'Sacha';
       paint();
       ctx.say(T.sacha);
