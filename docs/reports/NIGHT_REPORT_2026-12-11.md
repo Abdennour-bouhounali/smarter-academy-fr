@@ -160,3 +160,47 @@ I looked at the screenshots of every place myself, at 1366×768.
 - The charger: the level fell from 100 % to 63 % in about an hour of walks while the status said « Charging ».
 
 **Battery:** 63 %, charging.
+
+## Task C.1 — Ligne Express on the kit's runner (`60849ae2`)
+
+**What moved**
+
+- **Deleted:** Ligne Express's private engine, `ligneExpress/engine.js` (1 870 lines), and `ligneExpress/map.js`
+  (31 lines).
+- **Now:** the world mounts the kit's `mountWorld2d`, like every other 2D world. The frame, sound, voice, windows,
+  map, pause, lab host, road, rides, test runs, save and loop are the kit's.
+- **Kept as its own:** `ligneExpress/evening.js` (1 068 lines): the title card and the bike's look, the depot's
+  radio, its check-up, the order slips, the last round in three parts, the end card, the badges, the outings. Its
+  five places and its stylesheet are untouched. No sentence changed, no voice clip regenerated.
+- **The kit's runner** (`kit2d/world2d.js`, 1 190 → 1 317 lines) gains optional spec keys, absent for every other
+  world and named in its head comment: `save`, a function `recorded`, `route`, `hourOf`, `map`, `words`,
+  `landmarkOf`, `moodCheers`, `holdBrakes`, `own(K)`.
+
+An Opus agent coded it. A network cut ended the agent before its report (the machine slept from about 03:53 to
+08:15), so I read its whole diff and re-ran everything myself.
+
+**Checks**
+
+| Check                                                              | Result                                   |
+| ------------------------------------------------------------------ | ---------------------------------------- |
+| `ligne-express.mjs`, whole, voice on, 1366×768 (my run)            | 1 315 ok, 0 FAIL, 790 s                  |
+| `judo-tournament.mjs`, whole, voice off (another world, same kit)  | 772 ok, 0 FAIL                           |
+| unit tests of kit2d, Ligne Express, `fonction-lineaire`, the sound | 191 passed                               |
+| ESLint and Prettier on the changed files                           | clean                                    |
+| `check:unreached`                                                  | green                                    |
+| `check:unused`                                                     | green for my files (three exports fixed) |
+
+I looked at the screenshots of the title card, a place, the map, a brevet page, a delivery, the last round and the
+end card.
+
+**What you should know**
+
+- **The walk was already red before the refactor.** It had not run since the sound system and the unbreakable
+  counters (2026-12-09 / 10). Four checks read what those changed: the no-break spaces around « / », the list of
+  recordings decoded, and 🗣 kept with the student's sound switches. They are brought up to date; none is loosened.
+- **Seen, not changed:** in the last round's written problem, Zéro's card (four lines with the voice keys) covers
+  the left end of the page's tag « Comme au brevet ». The old engine placed it the same way.
+- **Walks and the other session:** a save in the shared tree reloads the shared dev server's pages and kills a walk.
+  I now run walks on my own server (port 5191, no reload), restarted after each edit.
+
+**Battery:** 86 %, « Charging » (it fell from 100 % in 45 minutes of walks, as last night).
