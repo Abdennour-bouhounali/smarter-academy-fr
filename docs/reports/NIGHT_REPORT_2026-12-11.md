@@ -78,6 +78,8 @@ the other thirteen kit2d walks were not re-run after this edit.
 
 ## Task B — `histogramme` plays in its own flat world, « La pesée des cartables » (`schoolbag-day`)
 
+Commit `89bbb2f6`, pushed to `dev`.
+
 **What was built**
 
 - **The world** `gameworld/schoolbagDay/` on kit2d (about 3 100 lines with its test): the day the class delegates
