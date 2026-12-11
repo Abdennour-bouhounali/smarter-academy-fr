@@ -5,15 +5,13 @@
  * the method, the trap, the brevet question with its model answer (hidden until he asks: he tries first), and a LIVE
  * LAB where he changes the numbers himself (`lab.kind`: machine, line, ratio, situations). A window he has not lived
  * yet stays locked. `openFiche(modal, o)` → { dispose }.
- * Since 2026-12-08 the window's frame is kit2d's (`kit2d/fiche.js`), drawn with this world's prefix `lx`; the four LIVE
- * LABS below (`lab.kind`: machine, line, ratio, situations) are this lesson's chapter's, and stay here.
+ * Since 2026-12-08 the window's frame is kit2d's (`kit2d/fiche.js`), drawn with this world's prefix `lx`, opened by
+ * kit2d's runner (2026-12-11); the four LIVE LABS below (`lab.kind`: machine, line, ratio, situations) are this lesson's
+ * chapter's, and stay here: `labOf(box, lab, key, { el, tex, on, sfx })` is the runner's `spec.labOf`.
  */
-import { openFiche as kitFiche } from '../kit2d/fiche';
 import { fr } from './rules';
 
-export function openFiche(modal, o) {
-  const { tex, el, on, sfx } = o;
-
+export function labOf(box, data, key, { el, tex, on, sfx }) {
   // ───────────────────────── the live labs: he changes the numbers ─────────────────────────
   const slider = (label, min, max, value, step = 1) =>
     el(
@@ -155,10 +153,5 @@ export function openFiche(modal, o) {
     }
   }
 
-  return kitFiche(modal, {
-    ...o,
-    prefix: 'lx',
-    lockedText: 'Cette fenêtre s’ouvrira quand tu l’auras vécue, plus loin dans la soirée.',
-    labOf: (box, L) => lab(box, L),
-  });
+  lab(box, data);
 }

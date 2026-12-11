@@ -106,7 +106,7 @@ export function openFiche(modal, o) {
     if (typeof lab === 'function') {
       box.innerHTML = `<div class="${P}-fiche__labtag">🧪 À toi d’essayer</div>`;
       lab(box, { el, tex, on, sfx });
-    } else o.labOf?.(box, lab, key);
+    } else o.labOf?.(box, lab, key, { el, tex, on, sfx });
   }
 
   show(start && windows[start] ? start : keys[0]);

@@ -268,8 +268,10 @@ piece taking the world's class prefix, drawings and sound folder as parameters; 
 **The extraction — what is done, what is left** (2026-12-08). Done: the pieces above are in `kit2d/`, Ligne Express
 imports them (prefix `lx`) — its unit tests pass; its walk `apps/web/e2e/ligne-express.mjs` was NOT run after the move.
 Left (`Planned`): Ligne Express's lab host, `holdWorld` and `fit` onto kit2d. Done on 2026-12-08 (A20): its ride, its
-stage start and its parcel run ARE kit2d's (`ligneExpress/engine.js` calls `rideScene`, `stageStart`,
-`createParcelRun`, `createCity`); its ride calculations are deleted (A14).
+stage start and its parcel run ARE kit2d's; its ride calculations are deleted (A14). Done on 2026-12-11: its private
+engine `ligneExpress/engine.js` is DELETED — the evening is played by kit2d's runner `mountWorld2d`, through the
+optional spec keys named in the head comment of `kit2d/world2d.js`; what is the evening's own is
+`ligneExpress/evening.js` and `places/`; the walk ran after the move (1 315 ok, 0 FAIL).
 Done since (2026-12-08, the pilot « Le stand du club sciences »): `lessonGlue.mjs` has the entry `science-stand`
 (`story: true`: the lesson's `world/index.js` imports `STORY` and passes `story`), `tunableLesson` passes `story`,
 `generate-voice.mjs` reads `STORY.voice` (and `--count` prints the lines and characters without making anything; `--missing` keeps to the lines the lesson cannot play, `--list` names them), and

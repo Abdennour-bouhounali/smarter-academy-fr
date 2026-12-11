@@ -8,7 +8,8 @@ import { checkReport, fr, gatesOf, reachable, shuffle, typed } from './num';
 import { createAnswerBook, stretchPlan } from './testRun';
 import { clipStale, normWord, timeline } from './voice';
 import { dropSnap, glide, snapRotate } from './snap';
-import { storyErrors } from './world2d';
+import { hourAt } from './city2d';
+import { RECORDED, recordedOf, savedOf, sceneHour, stopsOf, storyErrors } from './world2d';
 
 const seeded = (seed) => {
   let s = seed >>> 0;
@@ -303,9 +304,67 @@ describe('kit2d — a story a world can play', () => {
   });
 });
 
+describe('kit2d — a world that keeps its own scenes (the runner’s optional spec keys, 2026-12-11)', () => {
+  const story = {
+    check: { title: 'Le check-up' },
+    places: [
+      { id: 'p1', icon: '🅰️', name: 'Un', key: 'k1', module: 1 },
+      { id: 'p2', icon: '🅱️', name: 'Deux' },
+    ],
+    rush: {},
+  };
+  it('the stops: the story’s places between the check-up and the last round, or the world’s own route', () => {
+    const own = stopsOf(story);
+    expect(own.SEGMENTS).toEqual(['check', 'p1', 'p2', 'rush']);
+    expect(own.ROUTE[0]).toEqual({ id: 'check', icon: '🩺', name: 'Le check-up' });
+    expect(own.ROUTE.at(-1)).toEqual({ id: 'rush', icon: '🏁', name: 'La dernière épreuve' });
+    expect(own.PLACES).toBe(story.places);
+    const route = [
+      { id: 'check', icon: '🩺', name: 'Check-up' },
+      { id: 'a', icon: '🔌', name: 'A', key: 'k' },
+      { id: 'b', icon: '🏭', name: 'B' },
+      { id: 'rush', icon: '🏁', name: 'Fin' },
+    ];
+    const its = stopsOf(story, route);
+    expect(its.SEGMENTS).toEqual(['check', 'a', 'b', 'rush']);
+    expect(its.ROUTE).toBe(route);
+    expect(its.PLACES.map((p) => p.id)).toEqual(['a', 'b']);
+  });
+  it('the save is the world’s when its tag is the prefix (never another world’s)', () => {
+    const k2 = { v: 1, k2: 1, stage: 2 };
+    const lx = { v: 1, lx: 1, stage: 3 };
+    expect(savedOf(k2)).toBe(k2);
+    expect(savedOf(lx, 'lx')).toBe(lx);
+    expect(savedOf(lx)).toBeNull();
+    expect(savedOf(k2, 'lx')).toBeNull();
+    expect(savedOf({ v: 2, k2: 1 })).toBeNull();
+    expect(savedOf(null)).toBeNull();
+  });
+  it('the recordings: the kit’s set and the world’s, or the world’s alone when it is a function', () => {
+    expect(recordedOf({})).toEqual(RECORDED);
+    expect(recordedOf({ recorded: { tap: { g: 0.3 } } })).toEqual({ ...RECORDED, tap: { g: 0.3 } });
+    const mine = { tap: { g: 0.3 }, boom: { g: 0.35 } };
+    expect(recordedOf({ recorded: (kit) => (kit === RECORDED ? mine : null) })).toBe(mine);
+  });
+  it('the hour of a scene: its stop’s (a ride: where it goes), else the stop he reached; its own when it says one', () => {
+    const segments = ['check', 'a', 'b', 'c', 'd', 'e', 'rush'];
+    // the kit's default spreads seven stops over the six hours of the evening
+    expect(sceneHour({ id: 'check' }, { segments })).toEqual([hourAt(0, 7), 1.5]);
+    expect(sceneHour({ id: 'd' }, { segments })).toEqual([hourAt(4, 7), 1.5]);
+    expect(sceneHour({ id: 'ride', place: 'b', lanes: true }, { segments })).toEqual([hourAt(2, 7), 18]);
+    expect(sceneHour({ id: 'intro', lanes: true }, { segments, stage: 3 })).toEqual([hourAt(3, 7), 18]);
+    expect(sceneHour({ id: 'end' }, { segments, stage: 9 })).toEqual([hourAt(6, 7), 1.5]);
+    // a world whose hour IS the stop's index (Ligne Express)
+    expect(sceneHour({ id: 'd' }, { segments, hourOf: (i) => i })).toEqual([4, 1.5]);
+    expect(sceneHour({ id: 'ride', place: 'rush', lanes: true }, { segments, hourOf: (i) => i })).toEqual([6, 18]);
+    // a scene that says its own hour (the title card: at once)
+    expect(sceneHour({ id: 'intro', lanes: true, hour: [2, 0] }, { segments, stage: 5 })).toEqual([2, 0]);
+  });
+});
+
 describe('kit2d — its users load', () => {
-  it('Ligne Express’s engine and kit2d’s runner load on the kit (no DOM is mounted here)', async () => {
-    const lx = await import('../ligneExpress/engine');
+  it('Ligne Express’s evening and kit2d’s runner load on the kit (no DOM is mounted here)', async () => {
+    const lx = await import('../ligneExpress/evening');
     const kit = await import('./index');
     expect(typeof lx.mountExpress).toBe('function');
     expect(typeof kit.mountWorld2d).toBe('function');

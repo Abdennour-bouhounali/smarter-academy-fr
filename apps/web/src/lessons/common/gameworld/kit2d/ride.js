@@ -23,7 +23,6 @@
  * only the questions differ »).
  */
 import { worthOf, fill as fillTurbo, TURBO_NEED, TURBO_TIME } from './tracks';
-import { injectRideCss } from './rideCss';
 import { fr } from './num';
 
 /** The three lanes of the road (the y of his wheels or his feet), where he rides across, the jump, the gravity. */
@@ -34,8 +33,6 @@ export const JUMP = 1000;
 export const GRAVITY = 2600;
 /** A ride's length (owner, 2026-12-06: « double and a bit » the first rides): ~23 s at its own pace. */
 export const RIDE_LEN = 7000;
-
-export { injectRideCss };
 
 /** The speed he sets and the turbo meter under it (bottom right of the road). */
 export const speedHtml = (P) => `<div class="${P}-speed" data-${P}-speed>

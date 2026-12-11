@@ -2,8 +2,6 @@
  * « LIGNE EXPRESS » — its rides' own scripts and its badges. The formations, the tracks, the worth and the turbo are
  * kit2d's (`kit2d/tracks.js`, 2026-12-08: the road between stages is the same game in every 2D world).
  */
-import { trackOf as kitTrackOf } from '../kit2d/tracks';
-
 /** Each ride's own script (the stop it goes TO): what it plays, in order, again from the start if the road is longer. */
 export const SCRIPTS = {
   borne: ['row', 'hop', 'zig', 'gate', 'hop', 'ramp', 'wave', 'gate', 'row'],
@@ -13,10 +11,6 @@ export const SCRIPTS = {
   depot: ['wave', 'pad', 'hop', 'car', 'gate', 'zig', 'ramp', 'row', 'bots'],
   rush: ['pad', 'ramp', 'car', 'bots', 'jackpot', 'gate', 'ramp', 'car', 'wave'],
 };
-
-/** The things of the ride to `toId` (its own script), `len` px long; `stops`: the red lights (px). */
-export const trackOf = (toId, len, stops = [], rand = Math.random) =>
-  kitTrackOf(SCRIPTS[toId] ?? SCRIPTS.borne, len, stops, rand);
 
 /**
  * THE BADGES of the evening (kept in the save, shown on the last card): feats of the road and of the lesson — never a

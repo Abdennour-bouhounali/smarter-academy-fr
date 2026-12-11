@@ -2,9 +2,8 @@
  * « LIGNE EXPRESS » — THE RULES, PURE (GAME_WORLD.md « Ligne Express »): what the world answers to what he sets.
  * Every verdict on a wrong answer says what HIS number does, never the right one (owner, 2026-12-02: a wrong answer must
  * never reveal the right one; what he sets is what the world shows, and it stays). The answers that count are claims the
- * server re-computes (`vault/rules.js › numbersOf`).
+ * server re-computes: kit2d's runner sends them (`kit2d/world2d.js › evidence`, `vault/rules.js › numbersOf`).
  */
-import { numbersOf } from '../vault/rules';
 
 /** The evening's segments, in the order he rides them; a save's `stage` is an index of this list. */
 export const SEGMENTS = ['check', 'borne', 'gps', 'convoi', 'crepe', 'depot', 'rush'];
@@ -177,9 +176,6 @@ export function ladlesVerdict(per, need, n) {
 export const MAX_LADLES = 40;
 
 // ───────────────────────── the answers that count ─────────────────────────
-
-/** A first try of a station, as the claim the server re-computes: the expected number and the number he wrote. */
-export const evidenceOf = (key, expected, value) => numbersOf(key, [expected])([value]);
 
 /**
  * What a right answer of the rush earns (owner, 2026-12-07, decision 6: no combo reset). The multiplier grows with

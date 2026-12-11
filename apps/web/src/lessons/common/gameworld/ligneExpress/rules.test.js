@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { verifyClaim } from '../kit/claims';
 import { seeded } from '../kit2d/rideArt';
 import { reachable } from '../kit2d/num';
+import { numbersOf } from '../vault/rules';
 import * as R from './rules';
+
+/** A first try of a stop, as kit2d's runner sends it (`kit2d/world2d.js › evidence`): the claim the server re-computes. */
+const evidenceOf = (key, expected, value) => numbersOf(key, [expected])([value]);
 
 describe('Ligne Express — the rules', () => {
   it('the map opens what he did and where he is, never ahead; a teacher opens all', () => {
@@ -168,12 +172,12 @@ describe('Ligne Express — the rules', () => {
   });
 
   it('a first try is a claim the server checks: the right number holds, another does not', () => {
-    expect(verifyClaim(R.evidenceOf('lineaire', 68, 68).claim)).toBe(true);
-    expect(verifyClaim(R.evidenceOf('lineaire', 68, 70).claim)).toBe(false);
-    expect(verifyClaim(R.evidenceOf('droite', 510, 510).claim)).toBe(true);
-    expect(verifyClaim(R.evidenceOf('coefficient', 7, 7).claim)).toBe(true);
-    expect(verifyClaim(R.evidenceOf('modeliser', 13, 12).claim)).toBe(false);
-    expect(R.evidenceOf('modeliser', 13, 13).key).toBe('modeliser');
+    expect(verifyClaim(evidenceOf('lineaire', 68, 68).claim)).toBe(true);
+    expect(verifyClaim(evidenceOf('lineaire', 68, 70).claim)).toBe(false);
+    expect(verifyClaim(evidenceOf('droite', 510, 510).claim)).toBe(true);
+    expect(verifyClaim(evidenceOf('coefficient', 7, 7).claim)).toBe(true);
+    expect(verifyClaim(evidenceOf('modeliser', 13, 12).claim)).toBe(false);
+    expect(evidenceOf('modeliser', 13, 13).key).toBe('modeliser');
   });
 
   // round 2 (owner, 2026-12-06): free play on each place

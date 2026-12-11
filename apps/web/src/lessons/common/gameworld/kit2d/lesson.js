@@ -4,7 +4,7 @@
  * `storyLesson` is the lesson object of the slab-yard family (`vault/rules.js › vaultLesson`: the keys and their rules,
  * the training space, the knowledge sheets — read from the lesson's `yard`) PLUS what its world plays:
  *   story    the lesson's `world/story.js › STORY`, played by `kit2d › mountWorld2d` in the lesson's own world;
- *   express  the lesson's `world/express.js › EXPRESS`, played by « Ligne Express » (`ligneExpress/engine.js`).
+ *   express  the lesson's `world/express.js › EXPRESS`, played by « Ligne Express » (`ligneExpress/evening.js`).
  * A lesson has ONE world (founder, 2026-12-10): no road of a former world, nothing kept behind another address.
  */
 import { vaultLesson } from '../vault/rules';

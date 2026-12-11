@@ -107,7 +107,8 @@ await w.run(async () => {
       (k) =>
         window.__lx.run()?.phase === 'choose' &&
         document.querySelectorAll('.lx-parcel.is-ready').length === 3 &&
-        document.querySelector('[data-lx-ask]').innerText.includes(`${k} /`),
+        // the counter's « / » is held by no-break spaces (« 1 / 8 », 2026-12-09: counters unbreakable)
+        new RegExp(`(^|\\D)${k}\\s/`).test(document.querySelector('[data-lx-ask]').innerText),
       n,
     );
   const catchParcel = async (k) => {
@@ -243,7 +244,8 @@ await w.run(async () => {
       if (at.s === id) {
         w.check(!sawCalc, `ride to ${id}: no red light, nothing to type on the road (pure play)`);
         w.check(
-          /⚡ \d+ \/ \d+/.test(sign ?? ''),
+          // the haul's « / » is held by no-break spaces (« ⚡ 37 / 55 », 2026-12-09: counters unbreakable)
+          /⚡\s\d+\s\/\s\d+/.test(sign ?? ''),
           `ride to ${id}: he brakes at the stop's landmark, the sign counts his haul (${sign})`,
         );
         const hour = await page.evaluate(() => window.__lx.eve());
@@ -316,7 +318,7 @@ await w.run(async () => {
   await w.shot(page, '02-check-intro');
   await btn('check-start');
   await until(
-    () => window.__lx.run()?.phase === 'run' && document.querySelector('[data-lx-ask]').innerText.includes('1 /'),
+    () => window.__lx.run()?.phase === 'run' && /(^|\D)1\s\//.test(document.querySelector('[data-lx-ask]').innerText),
   );
   w.check(await page.locator('[data-lx-speed]').isHidden(), 'test: no speed control');
   await page.keyboard.press('ArrowRight');
@@ -480,11 +482,14 @@ await w.run(async () => {
     'borne: no « hold » button — he acts on the plug',
   );
   w.check((await page.locator('[data-lx-cell]').count()) === 100, 'borne: the pack is 100 cells, one a percent');
-  // owner, 2026-12-07: « real sounds effect … and a real music » — the CC0 recordings are fetched and decoded (the flour's « pour » left on 2026-12-08: a dry puff made in code)
+  // owner, 2026-12-07: « real sounds effect … and a real music » — the CC0 recordings are fetched and decoded. Since
+  // 2026-12-10 (SOUND.md) the music is the sound service's track, no decoded recording of the world (it is checked by
+  // `musicOn` and `musicGain`), and every recording the world lists is decoded on its first sound (boom, pour, reward
+  // with the others)
   const recorded = await page.evaluate(() => window.__lx.state().recorded);
   w.check(
-    recorded.join(',') === 'bad,bell,bolt,bump,good,great,jump,music,page,stomp,tap,whoosh',
-    `sound: the 11 recorded effects and the music are decoded (${recorded.join(', ')})`,
+    recorded.join(',') === 'bad,bell,bolt,boom,bump,good,great,jump,page,pour,reward,stomp,tap,whoosh',
+    `sound: the 14 recorded effects are decoded (${recorded.join(', ')})`,
   );
   const inPlace = await page.evaluate(() => window.__lx.state());
   w.check(
@@ -531,7 +536,10 @@ await w.run(async () => {
   );
   await click('[data-lx-voice]');
   await until(() => window.__lx.voice().state === 'speaking', null, 5000);
-  w.check((await saved())?.voice === true, 'voice: 🗣 on again, he speaks; the choice is saved');
+  // since 2026-12-10 (SOUND.md) 🗣 is the STUDENT's voice switch, kept with his sound switches (`sa_sound`), not in
+  // the lesson's save
+  const switches = await page.evaluate((uid) => JSON.parse(localStorage.getItem(`u_${uid}_sa_sound`) ?? 'null'), UID);
+  w.check(switches?.voice === true, 'voice: 🗣 on again, he speaks; the choice is saved');
   // owner, 2026-12-07: « 🗺️ Le plan » replaced the strip — the student opens what he did and where he is, never ahead
   w.check(
     (await page.locator('[data-lx-map-here]').innerText()).includes('La borne'),

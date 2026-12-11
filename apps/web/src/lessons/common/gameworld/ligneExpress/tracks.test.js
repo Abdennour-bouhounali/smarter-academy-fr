@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { seeded } from '../kit2d/rideArt';
 import { EVENING } from '../kit2d/city';
 import * as R from './rules';
-import { fill, FORMATIONS, SPAN, TURBO_NEED, WORTH, worthOf } from '../kit2d/tracks';
-import { BADGES, SCRIPTS, trackOf } from './tracks';
+import { fill, FORMATIONS, SPAN, trackOf as kitTrackOf, TURBO_NEED, WORTH, worthOf } from '../kit2d/tracks';
+import { BADGES, SCRIPTS } from './tracks';
+
+/** The things of the ride to `toId`, as kit2d's runner lays them: the kit's track of the ride's own script. */
+const trackOf = (toId, len, stops, rand) => kitTrackOf(SCRIPTS[toId], len, stops, rand);
 
 const LEN = 7000;
 const STOPS = [0.34 * LEN, 0.67 * LEN];

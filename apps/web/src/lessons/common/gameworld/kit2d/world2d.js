@@ -12,7 +12,8 @@
  *           art: { face → svg or () → svg (Zéro's card), faceBox? (its viewBox), hook?(story) → svg (the opening
  *                  question's situation, drawn in its card; viewBox hookBox ?? '0 0 400 180') },
  *           scripts?: { <stop>: [formation, …] } (each road's string of formations, kit2d/tracks.js),
- *           places: { <id>: { enter(ctx), leave?() } }, labOf?(box, lab, key) (a window's live lab in the fiche) }
+ *           places: { <id>: { enter(ctx), leave?() } }, labOf?(box, lab, key, kit) (a window's live lab in the fiche),
+ *           … and the optional keys below }
  * THE ROAD IS NOT THE WORLD'S (owner, 2026-12-08: « exactly like the prototype only the questions differ »): the ride,
  * the stage starts and the test runs are Ligne Express's, with its city, its Zéro on his cargo bike, its obstacles and
  * its parcels on balloons (`ride.js`, `testRun.js`, `city2d.js`); a world brings only its places and its questions.
@@ -30,12 +31,37 @@
  * audio, el, tex, on, later, shuffle, field, button, draggable, shell(o) (kit2d's place layout), reasons, estimate,
  * brevetCopy, copyAfterVoice(view, spec, done), windowOf(key, then), learn { seen, ok, miss, level }, evidence(first,
  * key, expected, value), fresh(), graph (kit2d/graph.js), finish() (the place is done: the next ride), prefix.
- * Dev hooks (`opts.demo`): `window.__k2` — scene(), jump(id), rideTo(id), ride(), run(), lane(i), boost(i), voice(),
- * state(), holes(), right(), map(preview), learn().
+ * Dev hooks (`opts.demo`): `window.__<prefix>` (`__k2`) — scene(), jump(id), rideTo(id), ride(), run(), lane(i),
+ * boost(i), voice(), state(), holes(), right(), map(preview), learn().
+ *
+ * A WORLD THAT KEEPS ITS OWN SCENES (Ligne Express, the prototype the runner was born from, 2026-12-11: « move Ligne
+ * Express onto kit2d's mountWorld2d, keep its places and look, delete its private engine »). Each key is optional; absent,
+ * the runner plays exactly as above.
+ *   save(old) → { … }    the world's own fields of the save (read from the last save, or `null`), kept in `S` and saved
+ *                        with it. The save's tag is the prefix: `{ v: 1, <prefix>: 1, … }` (`savedOf`)
+ *   recorded             may be a FUNCTION (the kit's set) → the world's set, which then REPLACES it (`recordedOf`)
+ *   route(story) → [{ id, icon, name, key? }]   the stops in order, 'check' first and 'rush' last, when the story
+ *                        does not list its places (`stopsOf`); `key` is the skill whose bars the map draws
+ *   hourOf(i, n)         the evening's hour of stop i of n (default `city2d.js › hourAt`; `sceneHour`)
+ *   map: { spots, title, notes }   « 🗺️ Le plan »'s drawing and words (`kit2d/map.js`)
+ *   words: { plan, locked, noFoes }   the map button's title, a locked window's line, the pause's « sans obstacles »
+ *   landmarkOf(id) → svg | null   the landmark a stop stands behind on the pavement (default: none)
+ *   moodCheers           Zéro's card said `good` / `bad` makes every Zéro on screen smile or wince (`cheer`)
+ *   holdBrakes           a window, the pause or the lab BRAKES the road to a stop behind it (the speed comes back when
+ *                        it closes) instead of freezing it
+ *   own(K) → { scenes, badge(id), route(id), repair, hooks }   the world's own parts, built once on the runner's
+ *                        handle `K` (ctx, plus story, S, write, opts, lesson, frame, $, modal, M, A, V, fx, road,
+ *                        world, city, cheer, gain, setBolts, fiche, go, advance, rideScene, parcelRun, SCENES, here,
+ *                        scene, FW). `scenes` REPLACE or add to the runner's (intro, hook, check, rush, end, a stop's
+ *                        id); `badge` and `route` are what the rides call; `repair` stands for `spec.repair`; `hooks`
+ *                        join the dev hooks.
+ * A SCENE may carry, besides { id, enter, update, key, keyUp, tap, leave, lanes, run, place }: `quiet` (the music at its
+ * place level; default: a place of the story), `rider` (Zéro on his bike drawn; default: not in a place of the story),
+ * `hour` ([hour, seconds]; default `sceneHour`).
  */
 import { numbersOf } from '../vault/rules';
 import { tex } from '../slabYard/engine/tex';
-import { setSoundPrefs, soundPrefs } from '../../../../sound/service';
+import { report as soundReport, setSoundPrefs, soundPrefs } from '../../../../sound/service';
 import { createAudio } from './audio';
 import { createConsole, estimate, placeShell, reasonsBox } from './console';
 import { copyOver, createCopy } from './copy';
@@ -102,6 +128,39 @@ export const RECORDED = {
   bell: { g: 0.45, spread: 0.03, src: 'ligne-express/bell' },
 };
 
+/** The recorded effects a world plays: the kit's set and the world's (`spec.recorded`), or the world's alone when
+ * `spec.recorded` is a function of the kit's set. PURE. */
+export const recordedOf = (spec = {}) =>
+  typeof spec.recorded === 'function' ? spec.recorded(RECORDED) : { ...RECORDED, ...(spec.recorded ?? {}) };
+
+/** The last save, when it is this world's (its tag is the prefix), else null. PURE. */
+export const savedOf = (save, prefix = 'k2') => (save && save.v === 1 && save[prefix] ? save : null);
+
+/**
+ * The stops of a lesson: the check-up, the story's places, the last round — or the world's own `route` (its first
+ * stop 'check', its last 'rush'). → { ROUTE: [{ id, icon, name }], PLACES, SEGMENTS: [id] }. PURE.
+ */
+export function stopsOf(story, route = null) {
+  const ROUTE = route ?? [
+    { id: 'check', icon: '🩺', name: story.check.title ?? 'Le check-up' },
+    ...story.places.map((p) => ({ id: p.id, icon: p.icon, name: p.name })),
+    { id: 'rush', icon: '🏁', name: story.rush.title ?? 'La dernière épreuve' },
+  ];
+  const PLACES = route ? route.filter((r) => r.id !== 'check' && r.id !== 'rush') : story.places;
+  return { ROUTE, PLACES, SEGMENTS: ROUTE.map((r) => r.id) };
+}
+
+/**
+ * The evening's hour of a scene and how long the light takes to come: the stop it is (a ride: the stop it goes to),
+ * else the stop he reached; a ride takes the whole road (18 s), a stop 1.5 s. A scene's own `hour` wins. PURE.
+ */
+export function sceneHour(next, { segments, stage = 0, hourOf = hourAt }) {
+  if (next.hour) return next.hour;
+  const at = segments.indexOf(next.place ?? next.id);
+  const n = segments.length;
+  return [hourOf(at < 0 ? Math.min(stage, n - 1) : at, n), next.lanes ? 18 : 1.5];
+}
+
 /** What a story must hold before a world plays it → [sentences]; [] when it can be played. PURE. */
 export function storyErrors(story) {
   const e = [];
@@ -138,20 +197,14 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   const X = lesson[spec.storyKey ?? 'story'];
   if (!X) throw new Error(`${spec.id ?? 'world2d'}: the lesson has no \`${spec.storyKey ?? 'story'}\` content`);
   const art = spec.art ?? {};
-  const PLACES = X.places;
-  const SEGMENTS = ['check', ...PLACES.map((p) => p.id), 'rush'];
-  const ROUTE = [
-    { id: 'check', icon: '🩺', name: X.check.title ?? 'Le check-up' },
-    ...PLACES.map((p) => ({ id: p.id, icon: p.icon, name: p.name })),
-    { id: 'rush', icon: '🏁', name: X.rush.title ?? 'La dernière épreuve' },
-  ];
+  const { ROUTE, PLACES, SEGMENTS } = stopsOf(X, spec.route?.(X) ?? null);
   const KEYS = Object.keys(X.windows);
   const rand = Math.random;
   const life = createLife();
   const { later, on } = life;
 
   // ───────────────────────── the save ─────────────────────────
-  const old = opts.save && opts.save.v === 1 && opts.save.k2 ? opts.save : null;
+  const old = savedOf(opts.save, P);
   const S = {
     stage: Math.min(old?.stage ?? 0, SEGMENTS.length - 1),
     finished: Boolean(old?.finished),
@@ -162,6 +215,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     bolts: Number.isFinite(old?.bolts) ? old.bolts : 0,
     aided: Array.isArray(old?.aided) ? old.aided.slice(-40) : [],
     learn: L.learningOf(old?.learn, KEYS, Object.keys(X.families ?? {})),
+    ...(spec.save?.(old) ?? {}),
   };
   // 🎵 and 🗣 are the STUDENT's switches (the sound service), the same values in every lesson and outside them; they are
   // not kept in the lesson's save any more (2026-12-10). Not enumerable: `write()` never saves them.
@@ -178,7 +232,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     },
   });
   const reached = S.finished ? SEGMENTS.length : S.stage;
-  const write = () => opts.onSave?.({ v: 1, k2: 1, ...S });
+  const write = () => opts.onSave?.({ v: 1, [P]: 1, ...S });
   let ficheSeen = false;
   const fresh = () => {
     ficheSeen = false;
@@ -208,7 +262,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   let labOn = false;
   const A = createAudio({
     folder: spec.sounds ?? spec.id,
-    recorded: { ...RECORDED, ...(spec.recorded ?? {}) },
+    recorded: recordedOf(spec),
     music: spec.music === undefined ? 'lesson' : spec.music,
     on: () => soundOn,
     musicOn: () => S.music,
@@ -269,7 +323,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       ${headerHtml({
         prefix: P,
         title: tex(lesson.text?.title ?? X.title),
-        centre: mapButtonHtml({ prefix: P, title: 'Le plan de la leçon' }),
+        centre: mapButtonHtml({ prefix: P, title: spec.words?.plan ?? 'Le plan de la leçon' }),
         lead: `<span class="${P}-bolts" data-${P}-bolts>⚡ ${fr(S.bolts)}</span>${X.lead ? `<span class="${P}-lead" data-${P}-lead>${X.lead}</span>` : ''}`,
         ficheCount: `${S.keys.length}/${KEYS.length}`,
         lab: Boolean(opts.onLab),
@@ -315,6 +369,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     on,
     prefix: P,
     hasVoice: Boolean(X.voice),
+    onMood: spec.moodCheers ? (mood) => cheer(mood) : undefined,
     root,
   });
   const { say } = card;
@@ -346,9 +401,10 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     root,
     frame,
     FW: F.width,
-    look: () => ({}),
-    // Ligne Express's landmarks name its own stops: a lesson's stops have none (the arrival sign names them)
-    landmarkOf: () => null,
+    // the bike's colour and helmet, when the world keeps them in its save (`spec.save`)
+    look: () => S.look ?? {},
+    // a lesson's stops have no landmark (the arrival sign names them); a world may stand its own (`spec.landmarkOf`)
+    landmarkOf: spec.landmarkOf ?? (() => null),
   });
   on(window, 'resize', city.placeOrbs);
   const { land, setLand, clearLand } = city;
@@ -402,16 +458,34 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   // ───────────────────────── windows, map, pause, lab ─────────────────────────
   const modal = $(`[data-${P}-modal]`);
   let cardSeq = [];
+  /**
+   * The world waits while a window, the pause or the lab is open: frozen — or, `spec.holdBrakes`, braked to a stop
+   * behind it, its speed given back when it closes.
+   */
+  let heldTarget = 0;
+  const hold = () => {
+    if (!scene || scene.paused) return;
+    scene.paused = true;
+    if (spec.holdBrakes) {
+      heldTarget = world.target;
+      world.target = 0;
+    }
+  };
+  const release = () => {
+    if (!scene) return;
+    if (spec.holdBrakes && scene.paused) world.target = heldTarget;
+    scene.paused = false;
+  };
   const M = createModal({
     node: modal,
-    onHold: () => scene && (scene.paused = true),
+    onHold: hold,
     onClose: () => {
       if (voice.seq.some((id) => id.startsWith('win-'))) {
         voice.stop();
         voice.seq = cardSeq;
       }
     },
-    onRelease: () => scene && (scene.paused = false),
+    onRelease: release,
   });
   const fiche = (key = null, then = null) => {
     sfx.page();
@@ -434,6 +508,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         hush: () => voice.stop(),
         paint: () => card.paintPlays(),
         labOf: spec.labOf,
+        lockedText: spec.words?.locked,
       }),
     );
   };
@@ -460,6 +535,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       finished: S.finished,
       preview,
       prefix: P,
+      ...(spec.map ?? {}),
       levels: Object.fromEntries(
         PLACES.filter((p) => p.key).map((p) => [p.id, L.barsOf(L.levelOf(S.learn, p.key), P)]),
       ),
@@ -483,6 +559,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         later,
         prefix: P,
         noFoes: S.noFoes,
+        noFoesText: spec.words?.noFoes,
         onToggle: (b) => {
           S.noFoes = b;
           write();
@@ -512,7 +589,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     if (!labOn) return;
     labOn = false;
     labHost.hidden = true;
-    if (labHeld && scene && !M.isOpen()) scene.paused = false;
+    if (labHeld && scene && !M.isOpen()) release();
     labHeld = false;
     A.music.fade();
     if (labVoice) voice.go();
@@ -524,7 +601,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       sfx.tap();
       labOn = true;
       labHeld = Boolean(scene && !scene.paused);
-      if (scene) scene.paused = true;
+      hold();
       labVoice = voice.state === 'speaking' || voice.state === 'loading';
       voice.pause();
       A.music.fade();
@@ -594,13 +671,14 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       const r = L.missed(S.learn, family);
       S.learn = r.L;
       write();
-      if (!r.repair || !spec.repair?.can?.(family)) return false;
+      const repair = own?.repair ?? spec.repair;
+      if (!r.repair || !repair?.can?.(family)) return false;
       stage.inert = true;
       afterVoice(() => {
         stage.inert = false;
         M.open({ back: () => then?.(true) });
         modal.appendChild(
-          spec.repair.card(ctx, { family, ...p }, () => {
+          repair.card(ctx, { family, ...p }, () => {
             S.learn = L.repaired(S.learn, family);
             write();
             M.close();
@@ -615,6 +693,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   // ───────────────────────── changing scene ─────────────────────────
   const go = (next) => {
     scene?.leave?.();
+    run = null;
     stage.innerHTML = '';
     $(`[data-${P}-gates]`).innerHTML = '';
     items.innerHTML = '';
@@ -627,7 +706,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     const r = ROUTE.find((x) => x.id === next.place || x.id === next.id);
     $(`[data-${P}-map-here]`).textContent = r ? r.name : '';
     fresh();
-    A.music.place(PLACES.some((p) => p.id === next.id));
+    const inPlace = PLACES.some((p) => p.id === next.id);
+    A.music.place(next.quiet ?? inPlace);
     A.music.start();
     frame.dataset.scene = next.id;
     frame.dataset[`${P}Scene`] = next.id;
@@ -648,9 +728,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     clearLand();
     $(`[data-${P}-fireworks]`).innerHTML = '';
     // the hour of the stop (a ride brings the light of where it goes, along the whole road); a place is its own scene
-    const at = SEGMENTS.indexOf(next.place ?? next.id);
-    city.eve(hourAt(at < 0 ? Math.min(S.stage, SEGMENTS.length - 1) : at, SEGMENTS.length), next.lanes ? 18 : 1.5);
-    riderSvg.style.display = PLACES.some((p) => p.id === next.id) ? 'none' : '';
+    city.eve(...sceneHour(next, { segments: SEGMENTS, stage: S.stage, hourOf: spec.hourOf }));
+    riderSvg.style.display = (next.rider ?? !inPlace) ? '' : 'none';
     next.enter();
   };
   const advance = (segment) => {
@@ -658,6 +737,11 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     write();
     const nextId = SEGMENTS[SEGMENTS.indexOf(segment) + 1];
     if (nextId) go(rideScene(nextId));
+  };
+  /** Where he is, named on the map's button (`label`) — a world's own scene says it its way (`own.route`). */
+  const here = (id, label) => {
+    hereId = id;
+    $(`[data-${P}-map-here]`).textContent = label;
   };
   /**
    * THE STAGE STARTS (kit2d/ride.js › stageStart): the arrival sign comes in and the iris opens on the new stage — at
@@ -686,9 +770,9 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       say(X.hello, '', { voice: ['hello'] });
       start.onclick = () => {
         sfx.whoosh();
-        if (S.finished) go(endScene());
-        else if (S.stage > 0) go(SEGMENTS[S.stage] === 'rush' ? rushScene() : rideScene(SEGMENTS[S.stage]));
-        else go(hookScene());
+        if (S.finished) go(SCENES.end());
+        else if (S.stage > 0) go(SEGMENTS[S.stage] === 'rush' ? SCENES.rush() : rideScene(SEGMENTS[S.stage]));
+        else go(SCENES.hook());
       };
     },
   });
@@ -708,7 +792,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
           S.learn = L.opened(S.learn, id);
           write();
           say(X.hook.after ?? KIT_SAY.hookAfter, '');
-          afterVoice(() => startStage('check', () => go(checkScene())), 600);
+          afterVoice(() => startStage('check', () => go(SCENES.check())), 600);
         };
         row.appendChild(b);
       });
@@ -721,57 +805,57 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   // ───────────────────────── a test run (the check-up, the last round's part 1) ─────────────────────────
   /** Ligne Express's own run (kit2d/testRun.js › createParcelRun): a stretch of road, then three answer parcels. */
   let run = null;
+  const runEnv = () => ({
+    P,
+    world,
+    fx,
+    rand,
+    el,
+    tex,
+    stage,
+    items,
+    gates: $(`[data-${P}-gates]`),
+    FW: F.width,
+    ask,
+    say,
+    voice,
+    afterVoice,
+    later,
+    sfx,
+    fresh,
+    gain,
+    cheer,
+    rider: $(`[data-${P}-rider]`),
+    onCargo: (n) => city.paintBike(n),
+    noFoes: () => S.noFoes,
+    aided: (seg, key) => ficheSeen && noteAided(seg, key),
+  });
+  /** A world's own test run (`K.parcelRun`): kit2d's run in this frame; the dev hooks read it until the scene changes. */
+  const parcelRun = (o) => (run = createParcelRun(runEnv(), o));
   const testRun = (segment, questions, counterOf, done) => {
     const book = createAnswerBook();
     world.lane = 2;
     world.laneY = LANES[2];
-    run = createParcelRun(
-      {
-        P,
-        world,
-        fx,
-        rand,
-        el,
-        tex,
-        stage,
-        items,
-        gates: $(`[data-${P}-gates]`),
-        FW: F.width,
-        ask,
-        say,
-        voice,
-        afterVoice,
-        later,
-        sfx,
-        fresh,
-        gain,
-        cheer,
-        rider: $(`[data-${P}-rider]`),
-        onCargo: (n) => city.paintBike(n),
-        noFoes: () => S.noFoes,
-        aided: (seg, key) => ficheSeen && noteAided(seg, key),
+    run = createParcelRun(runEnv(), {
+      segment,
+      count: questions.length,
+      item: (i) => ({ q: questions[i].q, gates: gatesOf(questions[i], rand), voice: `${segment}-q${i + 1}` }),
+      counter: counterOf,
+      onAnswer: (i, ok, g, tries) => {
+        const r = book.answer(i, ok);
+        if (tries > 1) {
+          say(ok ? KIT_SAY.found : g.why, ok ? 'good' : 'bad');
+          return;
+        }
+        if (ok) say(r.rebound ? KIT_SAY.rebound : KIT_SAY.ok, 'good');
+        else say(g.why, 'bad');
       },
-      {
-        segment,
-        count: questions.length,
-        item: (i) => ({ q: questions[i].q, gates: gatesOf(questions[i], rand), voice: `${segment}-q${i + 1}` }),
-        counter: counterOf,
-        onAnswer: (i, ok, g, tries) => {
-          const r = book.answer(i, ok);
-          if (tries > 1) {
-            say(ok ? KIT_SAY.found : g.why, ok ? 'good' : 'bad');
-            return;
-          }
-          if (ok) say(r.rebound ? KIT_SAY.rebound : KIT_SAY.ok, 'good');
-          else say(g.why, 'bad');
-        },
-        onEnd: () => {
-          const firsts = [...book.firsts];
-          run = null;
-          done(firsts);
-        },
+      onEnd: () => {
+        const firsts = [...book.firsts];
+        run = null;
+        done(firsts);
       },
-    );
+    });
     return run;
   };
   const runScene = (id, start) => ({
@@ -888,9 +972,9 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         },
         gain,
         cheer,
-        badge: () => {},
+        badge: (id) => own?.badge?.(id),
         rider: $(`[data-${P}-rider]`),
-        route: () => {},
+        route: (id) => own?.route?.(id),
         target: ROUTE.find((r) => r.id === toId),
         from: ROUTE.find((r) => r.id === fromId),
         fromId,
@@ -995,7 +1079,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
           S.stage = SEGMENTS.length - 1;
           S.stars = Math.max(S.stars, L.starsOf(S.learn, KEYS));
           write();
-          go(endScene(right));
+          go(SCENES.end(right));
         });
       };
       const part2 = () => {
@@ -1092,10 +1176,49 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   });
 
   const SCENES = {
+    intro,
+    hook: hookScene,
     check: checkScene,
     ...Object.fromEntries(PLACES.map((p) => [p.id, () => placeScene(p)])),
     rush: rushScene,
+    end: endScene,
   };
+  /** THE WORLD'S OWN PARTS (`spec.own(K)`): its scenes replace the runner's; its badges, where-he-is, repair, hooks. */
+  const K = {
+    ...ctx,
+    X,
+    lesson,
+    opts,
+    P,
+    root,
+    frame,
+    $,
+    write,
+    modal,
+    M,
+    A,
+    V,
+    voice,
+    fx,
+    road,
+    world,
+    city,
+    cheer,
+    gain,
+    setBolts,
+    fiche,
+    evidence,
+    go,
+    advance,
+    rideScene,
+    parcelRun,
+    SCENES,
+    here,
+    scene: () => scene,
+    FW: F.width,
+  };
+  const own = spec.own?.(K) ?? null;
+  Object.assign(SCENES, own?.scenes ?? {});
 
   // ───────────────────────── keys, taps, the loop ─────────────────────────
   on(window, 'keydown', (e) => {
@@ -1124,10 +1247,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     if (!life.alive()) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (!scene?.paused) {
-      road.step(dt);
-      scene?.update?.(dt);
-    }
+    if (spec.holdBrakes || !scene?.paused) road.step(dt);
+    if (!scene?.paused) scene?.update?.(dt);
     duckT -= dt;
     if (duckT <= 0) {
       duckT = 0.25;
@@ -1136,14 +1257,14 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);
-  go(intro());
+  go(SCENES.intro());
 
   if (opts.demo) {
-    window.__k2 = {
+    window[`__${P}`] = {
       scene: () => scene?.id,
       jump: (id) => {
         V.touch();
-        go(id === 'intro' ? intro() : id === 'end' ? endScene() : id === 'hook' ? hookScene() : SCENES[id]());
+        go(SCENES[id]());
       },
       rideTo: (id) => {
         V.touch();
@@ -1162,11 +1283,17 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         lab: labOn,
         musicLevel: A.music.level(),
         ducked: A.music.ducked,
+        // the music as it plays: its claim, the REAL volume of its track, the recordings decoded, Zéro speaking
+        musicOn: Boolean(A.music.nodes),
+        musicGain: A.music.nodes ? (soundReport().tracks[spec.music ?? 'lesson']?.volume ?? 0) : 0,
+        recorded: Object.keys(A.buffers).sort(),
+        talking: A.music.talking,
       }),
       voice: () => V.report(S.voice),
       holes: () => stage.querySelector(`[data-${P}-copy]`)?.[`${P}Holes`]?.map((h) => h.right) ?? [],
       map: (preview = true) => map(preview),
       learn: () => S.learn,
+      ...(own?.hooks ?? {}),
     };
   }
 
@@ -1183,7 +1310,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         /* already closed */
       }
       A.close();
-      if (opts.demo) delete window.__k2;
+      if (opts.demo) delete window[`__${P}`];
       root.remove();
     },
   };
