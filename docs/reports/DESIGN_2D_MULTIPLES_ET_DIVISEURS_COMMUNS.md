@@ -58,6 +58,10 @@ own, with its own numbers.
   `kit2d/spokenMath.js`.
 - A number is typed. A wrong answer keeps his value, says what is wrong with HIS answer, never the right one, never
   « faux ». A prediction is run, then a new case is dealt. Choices are shuffled at display.
+- **No line of a copy prints the answer of another hole** (a defect found on 2026-12-11 in the lesson before): the same
+  number asked twice is a hole twice. A test checks it for the five copies.
+- A drop is accepted anywhere on the object he sees, not only near its centre; a refused piece glides back.
+- A beat's final answer stays at least 2.5 s on screen when the voice is off.
 - One unknown per place: the NOTCH where two rhythms meet (place 1), the LIST of prime factors (place 2), the NUMBER
   OF TURNS (place 3), the DAY (place 4).
 
@@ -108,7 +112,7 @@ est déjà un multiple de 7 »).
 viennent de siffler ensemble. 1) Écris les premiers multiples de 18 et de 45. 2) Dans combien de secondes
 siffleront-ils ensemble pour la première fois ? »
 
-- « Multiples de 18 : 18, 36, 54, [[72]], 90 »
+- « Multiples de 18 : 18, 36, 54, [[72]], [[90]] »
 - « Multiples de 45 : 45, [[90]] »
 - « Ils siffleront ensemble dans [[90]] secondes. »
 
@@ -161,8 +165,8 @@ facteur commun : le produit »).
 produits de facteurs premiers. 2) Quelle est la plus petite longueur qui contient chaque motif un nombre entier de
 fois ? »
 
-- « 126 = 2 × 3² × [[7]] et 140 = 2² × [[5]] × 7 »
-- « La longueur est 2² × 3² × 5 × 7 = [[1260]] mm. »
+- « 126 = 2 × 3² × [[7]] et 140 = 2² × [[5]] × [[7]] »
+- « La longueur est [[1260]] mm. »
 - « Elle contient [[10]] motifs de 126 mm et [[9]] motifs de 140 mm. »
 
 ## Place 3 — « Les engrenages » (`roues`, key `K.rendezvous`)
@@ -215,7 +219,7 @@ mechanism plays HIS number of turns, then runs on to the meeting (4; 84 teeth). 
 1. Au bout de combien de secondes les repères se retrouvent-ils ? 2) Combien de tours chaque roue a-t-elle faits ? »
 
 - « 42 = 2 × 3 × 7 et 60 = 2² × 3 × 5, donc 2² × 3 × 5 × 7 = [[420]]. »
-- « Les repères se retrouvent au bout de 420 s, soit [[7]] min. »
+- « Les repères se retrouvent au bout de [[420]] s, soit [[7]] min. »
 - « La petite roue a fait [[10]] tours, la grande [[7]] tours. »
 
 ## Place 4 — « Le calendrier » (`calendrier`, key `K.equipes`)
@@ -301,8 +305,8 @@ not built), « Décomposer en facteurs premiers » and « Trouver le PGCD » (li
    quelle heure ? »
 
    - « 24 = 2³ × 3 et 32 = 2^[[5]] »
-   - « Le plus petit multiple commun est 2⁵ × 3 = [[96]]. »
-   - « 96 min = 1 h [[36]] min : ils joueront ensemble à [[11 h 36|10 h 56|22 h 48]]. »
+   - « Le plus petit multiple commun est [[96]]. »
+   - « [[96]] min = 1 h [[36]] min : ils joueront ensemble à [[11 h 36|10 h 56|22 h 48]]. »
 
 **End card:** his opening answer beside the proved one, « À 11 h 36 ».
 
