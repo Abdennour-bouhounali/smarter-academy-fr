@@ -27,18 +27,18 @@ One section per task, in the order they were done. Each ends with the battery le
 
 **Checks**
 
-| Check | Result |
-|---|---|
-| road walk, `tunable-world.mjs --lesson=mettre-un-probleme-en-equation` | 1227 ok, 0 FAIL |
-| `talent-show.mjs`, whole | 962 ok, 2 FAIL (see below) |
-| `talent-show.mjs` from its teacher section, after the fix | 77 ok, 0 FAIL |
-| a training level, `?monde=1&jouer=1:1`, in the judo world | opens and is styled (looked at in a screenshot) |
-| web tests, `src/lessons` and `src/features/classSession` | 4821 passed, 1 failed (not mine, see below) |
-| web tests, the rest | 4985 passed |
-| `check:lessons` | green, entry 211.3 KB gzip (budget 212) |
-| `check:unused`, `check:unreached`, `check:format` | green |
-| ESLint on my 167 files | clean |
-| script tests `world2d-new`, `lesson-build` | 14 passed |
+| Check                                                                  | Result                                          |
+| ---------------------------------------------------------------------- | ----------------------------------------------- |
+| road walk, `tunable-world.mjs --lesson=mettre-un-probleme-en-equation` | 1227 ok, 0 FAIL                                 |
+| `talent-show.mjs`, whole                                               | 962 ok, 2 FAIL (see below)                      |
+| `talent-show.mjs` from its teacher section, after the fix              | 77 ok, 0 FAIL                                   |
+| a training level, `?monde=1&jouer=1:1`, in the judo world              | opens and is styled (looked at in a screenshot) |
+| web tests, `src/lessons` and `src/features/classSession`               | 4821 passed, 1 failed (not mine, see below)     |
+| web tests, the rest                                                    | 4985 passed                                     |
+| `check:lessons`                                                        | green, entry 211.3 KB gzip (budget 212)         |
+| `check:unused`, `check:unreached`, `check:format`                      | green                                           |
+| ESLint on my 167 files                                                 | clean                                           |
+| script tests `world2d-new`, `lesson-build`                             | 14 passed                                       |
 
 The 2 FAIL of the whole talent-show walk came from my own new check: it ran the world's 12 px text rule on the lesson's
 home. I replaced it with a plain screenshot in the fourteen walks. Only the talent show's end section was walked again;
@@ -75,3 +75,86 @@ the other thirteen kit2d walks were not re-run after this edit.
   than `mettre-un-probleme-en-equation`.
 
 **Battery:** 78 %, charging.
+
+## Task B — `histogramme` plays in its own flat world, « La pesée des cartables » (`schoolbag-day`)
+
+**What was built**
+
+- **The world** `gameworld/schoolbagDay/` on kit2d (about 3 100 lines with its test): the day the class delegates
+  weigh the schoolbags, and a set of lockers the Département gives to one collège. Three places, one unknown each:
+  - **La pesée** (the hall): the scale slides its weight under the board's own axis; he carries each bag's token to
+    its column. A mass that falls ON a line is the question (which of the two columns?). Then a lid he drags reads a
+    column.
+  - **Les Tilleuls** (the CDI): a strip of masses he cuts with scissors, each piece stood up as a bar; then a loose
+    sheet whose labels he sends to their class; a late bag; a class he opens by pulling the axis' edge; a torn poster.
+  - **Le Département** (an office): a frame with two handles takes a group of bars; he copies its blocks onto a
+    plate of 100 (25 → 100, so 11 → 44 %), then a calculator and a gauge for 40 bags.
+  - The last round: sort four notebooks, then the brevet problem of the lockers (Les Acacias 48 %, La Rivière 45 %).
+- **The lesson**: `world/story.js` (every number recomputed by `story.test.js` with its own oracle), `deck.js` and
+  `deck.test.js` (three stops), `world/yard.test.js`, the pack on `schoolbag-day`.
+- **The voice**: 204 lines, **10 561 characters sent** to Google Cloud TTS (voice Puck), 4.6 MB. The local ear
+  doubted 13 clips; I listened to them again with the finer ear: all are homophones or notation (« kilos » written
+  « kg », « l’affiche » heard « la fiche », « barres » heard « bars »). None was made again.
+- **Published locally**: `available | published`, after the backup
+  `backups/smart-academy-db-2026-12-11-before-histogramme-2d.sql`.
+
+**What was deleted**
+
+- The lesson's old road: `world/places.js`, `world/places.test.js`, the walk part
+  `e2e/lessons/histogramme.tunable.mjs`.
+- The scene kind `bands` of `tunable-world` (six files, its line in `tunable/kinds.js`): no other lesson mounted it.
+- The tests of `places.test.js` about things that still exist (the yard's written answers, the brevet challenge, the
+  training questions of `waves.js`) were moved whole into `world/yard.test.js`, not dropped.
+
+**Small changes in the shared kit (kit2d)**
+
+- A brevet page can show a **table** in its statement (`copy.js › copyTable`, tested).
+- A check-up topic with no lesson to revise is a plain name, not a dead link.
+- **A bug fixed for every world:** the brevet page was centred by a translation, and the grip that moves the page
+  writes that same translation. At the first drag the page jumped by half its size. It is now centred by its
+  margins. My walk drags the page in each place and checks it follows the hand. The judo walk stays green after it.
+- A page with a table is centred under Zéro's card in a place, because with a table it is tall.
+
+**Checks**
+
+| Check                                                                                        | Result                                                                      |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `schoolbag-day.mjs`, whole, voice on, 1366×768                                               | 988 ok, 0 FAIL, 597 s; no sentence cut, no stale clip                       |
+| `schoolbag-day.mjs`, whole, voice off                                                        | 972 ok, 0 FAIL (before the last two page fixes)                             |
+| `judo-tournament.mjs`, whole, voice off (after the kit change)                               | 772 ok, 0 FAIL                                                              |
+| unit tests of what I touched (lesson, world, kit2d, tunable, revision, sound sources, packs) | 619 passed                                                                  |
+| tree-scanning tests (`src/lessons/common/*.test.js`, `src/test`)                             | 134 passed, 1 failed (not mine: `features/madar/components/Results.jsx:75`) |
+| script tests `practice-answer-oracle`, `lesson-build`, `world2d-new`                         | 25 passed                                                                   |
+| `check:lessons`                                                                              | green, entry 211.4 KB gzip (budget 212)                                     |
+| `check:unused`, `check:unreached`, `check:format`                                            | green                                                                       |
+| ESLint on my files                                                                           | clean                                                                       |
+
+I looked at the screenshots of every place myself, at 1366×768.
+
+**Decisions I took alone**
+
+1. The last problem has **two questions**, not three (« calcule la fréquence… », « quel collège reçoit les
+   casiers ? Justifie »). With its table and three questions the page reached Zéro's card. The answer still has three
+   lines: count, divide, conclude.
+2. « Mon labo » has no atelier of its own for this lesson. It opens the tools of the lessons before, as it did.
+3. Two exercises of the bank spoke of schoolbags' masses, like the new story. I changed their context to sports
+   bags (`l1-008`, `l4-010`); the numbers are the same. Say if you prefer another context.
+4. « Au plus » is said once by Zéro but never asked: the lesson asks « au moins », « moins de » and « entre ».
+5. The world records no sound of its own: it plays the shared effects and the one music.
+6. The training space still uses the old fair's series (throws, sack race) in `world/yard.js`. They are exact and
+   tested; I did not rewrite them into the new story.
+7. `docs/reports/DESIGN_2D_HISTOGRAMME.md` is not in my commit: I built from it but did not change it, and it is
+   not tracked.
+8. `CLAUDE.md`, `GAME_WORLD.md` and `FRANCE_REBUILD_PLAN.md` were not updated, as the brief says.
+
+**Not checked, or unsure**
+
+- Nobody has played it but the walk. The gestures are walked with the real mouse; their feel is yours to judge.
+- **Found in the judo world, not fixed:** on « Le tatami », when Zéro's verdict takes four lines (voice keys shown),
+  the brevet page lies about 9 px over the card's bottom edge. It was so before tonight. Moving every world's page
+  lower would change a layout you chose (« bigger and centered »), so I left it.
+- The 13 clips the ear doubted keep the mark `WRONG` in the manifest, like the doubted clips of the other worlds.
+- Not run: the whole web suite, the full ESLint, the other worlds' walks except judo.
+- The charger: the level fell from 100 % to 63 % in about an hour of walks while the status said « Charging ».
+
+**Battery:** 63 %, charging.

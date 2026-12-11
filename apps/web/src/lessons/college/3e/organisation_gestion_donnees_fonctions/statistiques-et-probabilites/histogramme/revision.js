@@ -55,9 +55,12 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$2 \\quad 5 \\quad 7 \\quad 4 \\quad 2 \\qquad 2 + 5 + 7 + 4 + 2 = 20$' },
             {
-              p: 'Les cinq barres ont pour hauteurs $2$, $5$, $7$, $4$ et $2$. La plus haute est celle de la classe qui va de $10$ m à $15$ m : $7$ lancers y sont tombés. En tout, il y a eu $20$ lancers.',
+              formula:
+                '$1 \\quad 2 \\quad 3 \\quad 7 \\quad 4 \\quad 2 \\quad 1 \\qquad 1 + 2 + 3 + 7 + 4 + 2 + 1 = 20$',
+            },
+            {
+              p: 'Les sept barres ont pour hauteurs $1$, $2$, $3$, $7$, $4$, $2$ et $1$. La classe qui va de $6$ kg à $7$ kg a pour effectif $4$ : $4$ cartables pèsent au moins $6$ kg et moins de $7$ kg. En tout, on a pesé $20$ cartables.',
             },
           ],
         },
@@ -78,9 +81,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$2 \\quad 4 \\quad 2 \\quad 2 \\qquad 2 + 4 + 2 + 2 = 10$' },
+            { formula: '$1 \\quad 2 \\quad 4 \\quad 3 \\quad 1 \\qquad 1 + 2 + 4 + 3 + 1 = 11$' },
             {
-              p: 'Les temps $12$ ; $15$ ; $18{,}5$ ; $22{,}5$ ; $15$ ; $20{,}5$ ; $26$ ; $17{,}5$ ; $29{,}5$ ; $10$ se rangent en quatre classes de $5$ s, de $10$ s à $30$ s. Les effectifs sont $2$, $4$, $2$ et $2$ : ce sont les hauteurs des barres.',
+              p: 'Les masses $5{,}3$ ; $6$ ; $4{,}6$ ; $7{,}4$ ; $5$ ; $6{,}7$ ; $3{,}7$ ; $5{,}8$ ; $4$ ; $6{,}2$ ; $5{,}5$ se rangent en cinq classes de $1$ kg, de $3$ kg à $8$ kg. Les effectifs sont $1$, $2$, $4$, $3$ et $1$ : ce sont les hauteurs des barres.',
             },
           ],
         },
@@ -101,9 +104,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$7 + 4 + 2 = 13 \\qquad \\dfrac{13}{20} = 0{,}65 \\qquad 65\\,\\%$' },
+            { formula: '$7 + 2 + 1 + 1 = 11 \\qquad \\dfrac{11}{25} = 0{,}44 \\qquad 44\\,\\%$' },
             {
-              p: 'Les lancers d’au moins $10$ m sont dans les trois dernières classes : $7 + 4 + 2 = 13$ lancers. Sur $20$ lancers, cela fait $\\dfrac{13}{20} = 0{,}65$, soit $65\\,\\%$.',
+              p: 'Les cartables d’au moins $5$ kg sont dans les quatre dernières classes : $7 + 2 + 1 + 1 = 11$ cartables. Sur $25$ cartables, cela fait $\\dfrac{11}{25} = 0{,}44$, soit $44\\,\\%$.',
             },
           ],
         },
@@ -118,9 +121,11 @@ export const REVISION = {
           kind: 'example',
           tag: 'Lire',
           body: [
-            { p: 'Des classes de $5$ m, de $0$ m à $25$ m ; des barres de hauteurs $2$, $5$, $7$, $4$ et $2$.' },
-            { p: 'La classe qui va de $10$ m à $15$ m a pour effectif $7$.' },
-            { p: 'Effectif total : $2 + 5 + 7 + 4 + 2 = 20$.' },
+            {
+              p: 'Des classes de $1$ kg, de $2$ kg à $9$ kg ; des barres de hauteurs $1$, $2$, $3$, $7$, $4$, $2$ et $1$.',
+            },
+            { p: 'La classe qui va de $6$ kg à $7$ kg a pour effectif $4$.' },
+            { p: 'Effectif total : $1 + 2 + 3 + 7 + 4 + 2 + 1 = 20$.' },
           ],
         },
         {
@@ -128,19 +133,21 @@ export const REVISION = {
           tag: 'Tracer',
           body: [
             {
-              p: 'Les temps $12$ ; $15$ ; $18{,}5$ ; $22{,}5$ ; $15$ ; $20{,}5$ ; $26$ ; $17{,}5$ ; $29{,}5$ ; $10$, en secondes.',
+              p: 'Les masses $5{,}3$ ; $6$ ; $4{,}6$ ; $7{,}4$ ; $5$ ; $6{,}7$ ; $3{,}7$ ; $5{,}8$ ; $4$ ; $6{,}2$ ; $5{,}5$, en kg.',
             },
-            { p: 'Classes de $5$ s à partir de $10$ s : les effectifs sont $2$, $4$, $2$ et $2$.' },
-            { p: 'Vérification : $2 + 4 + 2 + 2 = 10$ temps.' },
+            { p: 'Classes de $1$ kg à partir de $3$ kg : les effectifs sont $1$, $2$, $4$, $3$ et $1$.' },
+            { p: 'Vérification : $1 + 2 + 4 + 3 + 1 = 11$ masses.' },
           ],
         },
         {
           kind: 'example',
           tag: 'Un groupe',
           body: [
-            { p: 'Lancers d’au moins $10$ m : $7 + 4 + 2 = 13$.' },
-            { p: 'Fréquence : $\\dfrac{13}{20} = 0{,}65$.' },
-            { p: '$65\\,\\%$ des lancers mesurent au moins $10$ m.' },
+            {
+              p: 'Des barres de hauteurs $1$, $5$, $8$, $7$, $2$, $1$ et $1$, de $2$ kg à $9$ kg. Cartables d’au moins $5$ kg : $7 + 2 + 1 + 1 = 11$.',
+            },
+            { p: 'Fréquence : $\\dfrac{11}{25} = 0{,}44$.' },
+            { p: '$44\\,\\%$ des cartables pèsent au moins $5$ kg.' },
           ],
         },
       ],
@@ -154,31 +161,31 @@ export const REVISION = {
           kind: 'trap',
           tag: 'La borne de droite',
           body: [
-            { p: 'Le lancer de $15$ m est dans la classe qui va de $10$ m à $15$ m.' },
+            { p: 'Le cartable de $6$ kg est dans la classe qui va de $5$ kg à $6$ kg.' },
             {
-              p: 'Une classe contient sa borne de gauche, pas sa borne de droite. Sinon, $15$ serait compté dans deux classes.',
+              p: 'Une classe contient sa borne de gauche, pas sa borne de droite. Sinon, $6$ serait compté dans deux classes.',
             },
-            { concl: 'Le lancer de $15$ m est dans la classe qui va de $15$ m à $20$ m.' },
+            { concl: 'Le cartable de $6$ kg est dans la classe qui va de $6$ kg à $7$ kg.' },
           ],
         },
         {
           kind: 'trap',
           tag: 'Une valeur comptée deux fois',
           body: [
-            { p: 'Les hauteurs sont $3$, $4$, $2$ et $2$ : cela fait $11$ coureurs.' },
+            { p: 'Les hauteurs sont $2$, $3$, $5$, $3$ et $1$ : cela fait $14$ cartables.' },
             {
-              p: 'Il n’y a que $10$ coureurs. Le temps de $15$ s a été compté dans deux classes : il n’appartient qu’à celle qu’il ouvre.',
+              p: 'Il n’y a que $11$ cartables. Les masses de $4$ kg, $5$ kg et $6$ kg pile ont été comptées dans deux classes : chacune n’appartient qu’à celle qu’elle ouvre.',
             },
-            { concl: 'Les hauteurs sont $2$, $4$, $2$ et $2$ : la somme est bien $10$.' },
+            { concl: 'Les hauteurs sont $1$, $2$, $4$, $3$ et $1$ : la somme est bien $11$.' },
           ],
         },
         {
           kind: 'trap',
           tag: 'L’effectif pris pour la fréquence',
           body: [
-            { p: 'La fréquence est $13\\,\\%$.' },
-            { p: '$13$ est un effectif : il compte des lancers. La fréquence le compare au total, $20$ lancers.' },
-            { concl: '$\\dfrac{13}{20} = 0{,}65$ : la fréquence est $65\\,\\%$.' },
+            { p: 'La fréquence est $11\\,\\%$.' },
+            { p: '$11$ est un effectif : il compte des cartables. La fréquence le compare au total, $25$ cartables.' },
+            { concl: '$\\dfrac{11}{25} = 0{,}44$ : la fréquence est $44\\,\\%$.' },
           ],
         },
       ],
@@ -282,19 +289,19 @@ export const REVISION = {
             [
               'Lire un histogramme',
               '$\\text{hauteur de la barre} = \\text{effectif de la classe}$',
-              '$10 \\leqslant 12{,}4 < 15 \\qquad 12{,}4 \\text{ est dans la classe de } 10 \\text{ à } 15$',
-              'Ranger la valeur $15$ dans la classe qui va de $10$ à $15$ : elle ouvre la classe suivante',
+              '$6 \\leqslant 6{,}3 < 7 \\qquad 6{,}3 \\text{ est dans la classe de } 6 \\text{ à } 7$',
+              'Ranger la valeur $7$ dans la classe qui va de $6$ à $7$ : elle ouvre la classe suivante',
             ],
             [
               'Tracer un histogramme',
               '$\\text{valeurs} \\rightarrow \\text{classes} \\rightarrow \\text{effectifs} \\rightarrow \\text{barres}$',
-              '$12$',
+              '$5{,}3$',
               'Oublier une valeur ou la compter deux fois : la somme des hauteurs doit être l’effectif total',
             ],
             [
               'L’effectif et la fréquence d’un groupe',
               '$\\text{fréquence du groupe} = \\dfrac{ \\text{effectif du groupe} }{ \\text{effectif total} }$',
-              '$7 + 4 + 2 = 13 \\qquad \\dfrac{13}{20} = 0{,}65 \\qquad 65\\,\\%$',
+              '$7 + 2 + 1 + 1 = 11 \\qquad \\dfrac{11}{25} = 0{,}44 \\qquad 44\\,\\%$',
               'Pour « au moins $10$ », oublier la classe qui commence à $10$',
             ],
           ],
@@ -314,8 +321,8 @@ export const REVISION = {
   ],
   quiz: [
     {
-      q: 'Avec des classes de $5$ m à partir de $0$, un lancer de $10$ m est dans la classe qui va…',
-      options: ['de $10$ m à $15$ m', 'de $5$ m à $10$ m', 'de $0$ m à $5$ m'],
+      q: 'Avec des classes de $1$ kg, un cartable de $5$ kg pile est dans la classe qui va…',
+      options: ['de $5$ kg à $6$ kg', 'de $4$ kg à $5$ kg', 'de $3$ kg à $4$ kg'],
       correct: 0,
       why: 'Une classe contient sa borne de gauche.',
     },

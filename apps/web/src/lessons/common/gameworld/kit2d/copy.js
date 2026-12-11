@@ -3,7 +3,8 @@
  * teach real students who have exams too »; 2026-12-08: « display it automatically without the need to click the
  * button … bigger and centred »).
  *
- * A copy is `{ ask, lines }`: `ask` the situation as an exam question (« 1) … 2) … » split into its parts), `lines` his
+ * A copy is `{ ask, lines, table? }`: `ask` the situation as an exam question (« 1) … 2) … » split into its parts; a
+ * `table` of data is drawn under the given), `lines` his
  * model answer with HOLES — `[[48]]` a number he TYPES, `[[√45]]` a number he types UNDER a √ (an exact value: the
  * radicand is never printed beside the hole, so the line before it is not given away), `[[est|n’est pas|…]]` a word he
  * PICKS (the first is right; they are dealt anew). « Vérifier ma copie ✓ » marks each hole; a wrong one turns red and KEEPS HIS VALUE — the right one is
@@ -53,6 +54,19 @@ export function holeRight(part, value, typed) {
   return true;
 }
 
+/**
+ * A copy's TABLE of data (`spec.table`: { head, rows }, cells in the lesson's own writing — a brevet's table of classes
+ * and counts), drawn between the given and its questions; a row's first cell is its name. `tex`: the kit's. PURE.
+ */
+export const copyTable = (table, tex, prefix = 'k2') =>
+  table
+    ? `<table class="${prefix}-copy__table" data-${prefix}-copy-table><thead><tr>${table.head
+        .map((h) => `<th>${tex(h)}</th>`)
+        .join('')}</tr></thead><tbody>${table.rows
+        .map((row) => `<tr>${row.map((c, i) => (i ? `<td>${tex(c)}</td>` : `<th>${tex(c)}</th>`)).join('')}</tr>`)
+        .join('')}</tbody></table>`
+    : '';
+
 /** Every hole of a copy, in order, with its right fill: what a test fills (`[[…]]` → '48' or 'est'). PURE. */
 export const holesOf = (spec) =>
   spec.lines.flatMap((line) =>
@@ -68,7 +82,10 @@ export function createCopy(d) {
     const card =
       el(`<div class="${P}-copy" data-${P}-copy><div class="${P}-copy__tag">📝 Comme au brevet <small>rédige la réponse</small></div>
       <div class="${P}-copy__ask">${askParts(spec.ask)
-        .map((part, k) => `<p class="${k ? `${P}-copy__q` : `${P}-copy__given`}">${tex(part)}</p>`)
+        .map(
+          (part, k) =>
+            `<p class="${k ? `${P}-copy__q` : `${P}-copy__given`}">${tex(part)}</p>${k ? '' : copyTable(spec.table, tex, P)}`,
+        )
         .join('')}</div><h4 class="${P}-copy__mine">Ta réponse</h4><div class="${P}-copy__lines"></div></div>`);
     const holes = [];
     const lines = card.querySelector(`.${P}-copy__lines`);

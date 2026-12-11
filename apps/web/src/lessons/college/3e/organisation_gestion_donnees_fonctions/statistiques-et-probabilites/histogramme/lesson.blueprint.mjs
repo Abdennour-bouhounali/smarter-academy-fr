@@ -2,9 +2,10 @@
  * THE SPEC of lesson `histogramme` — its rules written ONCE. `npm run lesson:build -- histogramme` compiles it into
  * the knowledge sheets, the revision page, the exercise bank (with `bank.blueprint.mjs`) and the GLUE of the flat
  * lesson (`flat` part → index, routes, pack, config, world/index.js, world/evidence.js, world/practice.js —
- * scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js`, `world/places.js` (the road: the throwing
- * lawn of the school fair, cut in bands — every throw adds a cell to the pile of its band), `world/waves.js` (the
- * quick questions). Own numbers; no money context.
+ * scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js` (the keys and the training
+ * space's levels) and `world/story.js` — the story of its flat world « La pesée des cartables » (`schoolbag-day`, on
+ * kit2d): the bags of 3e weighed in a collège's hall, a strip of masses cut into bars in a library, a frame set on a
+ * board at the Département. Own numbers; no money context.
  * The keys follow the STORY: 🗝 classes (P1), 🗝 tracer (P2), 🗝 groupe (P3).
  */
 export default {
@@ -12,7 +13,7 @@ export default {
   concept: {
     title: 'Regrouper en classes',
     subtitle: 'quand les valeurs sont trop nombreuses',
-    text: 'Des longueurs de lancer, des temps de course, des tailles : ces valeurs sont presque toutes différentes. Pour voir la série d’un coup d’œil, on les regroupe en classes de même amplitude et on dessine une barre par classe. Ce diagramme est un histogramme.',
+    text: 'Des masses, des durées, des tailles : ces valeurs sont presque toutes différentes. Pour voir la série d’un coup d’œil, on les regroupe en classes de même amplitude et on dessine une barre par classe. Ce diagramme est un histogramme.',
   },
   recall: {
     title: 'Effectif et fréquence',
@@ -43,28 +44,28 @@ export default {
           'Dans un histogramme, les valeurs sont regroupées en classes de même amplitude, écrites sur l’axe horizontal. Chaque classe contient sa borne de gauche et ne contient pas sa borne de droite. La hauteur d’une barre est l’effectif de sa classe. Les barres se touchent, car les classes se suivent sans trou.',
         rule: '\\text{hauteur de la barre} = {{\\text{effectif de la classe}}}',
         hook: 'Une barre par classe : sa hauteur compte les valeurs',
-        example: '10 \\leqslant 12{,}4 < 15 \\qquad 12{,}4 \\text{ est dans la classe de } 10 \\text{ à } 15',
-        trap: 'Ranger la valeur $15$ dans la classe qui va de $10$ à $15$ : elle ouvre la classe suivante',
-        exam: 'Je lis la classe sur l’axe horizontal et son effectif sur l’axe vertical : « $7$ lancers mesurent au moins $10$ m et moins de $15$ m »',
+        example: '6 \\leqslant 6{,}3 < 7 \\qquad 6{,}3 \\text{ est dans la classe de } 6 \\text{ à } 7',
+        trap: 'Ranger la valeur $7$ dans la classe qui va de $6$ à $7$ : elle ouvre la classe suivante',
+        exam: 'Je lis la classe sur l’axe horizontal et son effectif sur l’axe vertical : « $4$ cartables pèsent au moins $6$ kg et moins de $7$ kg »',
         chip: '{{\\text{hauteur}}} = \\text{effectif}',
       },
       mistake: {
         title: 'La borne de droite',
-        subtitle: 'un lancer de $15$ m, des classes de $5$ m',
-        wrongText: 'Le lancer de $15$ m est dans la classe qui va de $10$ m à $15$ m.',
-        why: 'Une classe contient sa borne de gauche, pas sa borne de droite. Sinon, $15$ serait compté dans deux classes.',
-        rightText: 'Le lancer de $15$ m est dans la classe qui va de $15$ m à $20$ m.',
+        subtitle: 'un cartable de $6$ kg pile, des classes de $1$ kg',
+        wrongText: 'Le cartable de $6$ kg est dans la classe qui va de $5$ kg à $6$ kg.',
+        why: 'Une classe contient sa borne de gauche, pas sa borne de droite. Sinon, $6$ serait compté dans deux classes.',
+        rightText: 'Le cartable de $6$ kg est dans la classe qui va de $6$ kg à $7$ kg.',
       },
       example: {
-        title: 'Les lancers d’une matinée',
-        subtitle: 'vingt lancers, des classes de $5$ m',
-        formula: '2 \\quad 5 \\quad 7 \\quad 4 \\quad 2 \\qquad 2 + 5 + 7 + 4 + 2 = 20',
-        text: 'Les cinq barres ont pour hauteurs $2$, $5$, $7$, $4$ et $2$. La plus haute est celle de la classe qui va de $10$ m à $15$ m : $7$ lancers y sont tombés. En tout, il y a eu $20$ lancers.',
+        title: 'Les cartables de la 3e B',
+        subtitle: 'vingt cartables, des classes de $1$ kg',
+        formula: '1 \\quad 2 \\quad 3 \\quad 7 \\quad 4 \\quad 2 \\quad 1 \\qquad 1 + 2 + 3 + 7 + 4 + 2 + 1 = 20',
+        text: 'Les sept barres ont pour hauteurs $1$, $2$, $3$, $7$, $4$, $2$ et $1$. La classe qui va de $6$ kg à $7$ kg a pour effectif $4$ : $4$ cartables pèsent au moins $6$ kg et moins de $7$ kg. En tout, on a pesé $20$ cartables.',
       },
       quiz: [
         {
-          q: 'Avec des classes de $5$ m à partir de $0$, un lancer de $10$ m est dans la classe qui va…',
-          options: ['de $10$ m à $15$ m', 'de $5$ m à $10$ m', 'de $0$ m à $5$ m'],
+          q: 'Avec des classes de $1$ kg, un cartable de $5$ kg pile est dans la classe qui va…',
+          options: ['de $5$ kg à $6$ kg', 'de $4$ kg à $5$ kg', 'de $3$ kg à $4$ kg'],
           why: 'Une classe contient sa borne de gauche.',
         },
         {
@@ -88,24 +89,24 @@ export default {
         rule: '\\text{valeurs} \\rightarrow {{\\text{classes}}} \\rightarrow {{\\text{effectifs}}} \\rightarrow \\text{barres}',
         hook: 'Chaque valeur dans une classe, et une seule',
         example:
-          '12 \\quad 15 \\quad 18{,}5 \\quad 22{,}5 \\qquad \\text{de } 10 \\text{ à } 15 : 1 \\qquad \\text{de } 15 \\text{ à } 20 : 2',
+          '5{,}3 \\quad 6 \\quad 4{,}6 \\quad 5 \\qquad \\text{de } 4 \\text{ à } 5 : 1 \\qquad \\text{de } 5 \\text{ à } 6 : 2',
         trap: 'Oublier une valeur ou la compter deux fois : la somme des hauteurs doit être l’effectif total',
         exam: 'Je dresse d’abord le tableau des classes et des effectifs, je vérifie leur somme, puis je trace les barres collées',
         chip: '\\text{somme des hauteurs} = {{\\text{effectif total}}}',
       },
       mistake: {
         title: 'Une valeur comptée deux fois',
-        subtitle: 'dix temps de course, dont $15$ s exactement',
-        wrongText: 'Les hauteurs sont $3$, $4$, $2$ et $2$ : cela fait $11$ coureurs.',
-        why: 'Il n’y a que $10$ coureurs. Le temps de $15$ s a été compté dans deux classes : il n’appartient qu’à celle qu’il ouvre.',
-        rightText: 'Les hauteurs sont $2$, $4$, $2$ et $2$ : la somme est bien $10$.',
+        subtitle: 'onze cartables, dont trois masses « pile »',
+        wrongText: 'Les hauteurs sont $2$, $3$, $5$, $3$ et $1$ : cela fait $14$ cartables.',
+        why: 'Il n’y a que $11$ cartables. Les masses de $4$ kg, $5$ kg et $6$ kg pile ont été comptées dans deux classes : chacune n’appartient qu’à celle qu’elle ouvre.',
+        rightText: 'Les hauteurs sont $1$, $2$, $4$, $3$ et $1$ : la somme est bien $11$.',
       },
       example: {
-        title: 'Dix temps de course',
-        subtitle: 'en secondes, des classes de $5$ s',
-        formula: '2 \\quad 4 \\quad 2 \\quad 2 \\qquad 2 + 4 + 2 + 2 = 10',
-        text: 'Les temps $12$ ; $15$ ; $18{,}5$ ; $22{,}5$ ; $15$ ; $20{,}5$ ; $26$ ; $17{,}5$ ; $29{,}5$ ; $10$ se rangent en quatre classes de $5$ s, de $10$ s à $30$ s. Les effectifs sont $2$, $4$, $2$ et $2$ : ce sont les hauteurs des barres.',
-        note: 'Les deux temps de $15$ s sont dans la deuxième classe, celle qui commence à $15$ s.',
+        title: 'Onze cartables en vrac',
+        subtitle: 'en kg, des classes de $1$ kg',
+        formula: '1 \\quad 2 \\quad 4 \\quad 3 \\quad 1 \\qquad 1 + 2 + 4 + 3 + 1 = 11',
+        text: 'Les masses $5{,}3$ ; $6$ ; $4{,}6$ ; $7{,}4$ ; $5$ ; $6{,}7$ ; $3{,}7$ ; $5{,}8$ ; $4$ ; $6{,}2$ ; $5{,}5$ se rangent en cinq classes de $1$ kg, de $3$ kg à $8$ kg. Les effectifs sont $1$, $2$, $4$, $3$ et $1$ : ce sont les hauteurs des barres.',
+        note: 'La masse de $6$ kg pile est dans la quatrième classe, celle qui commence à $6$ kg.',
       },
       quiz: [
         {
@@ -133,23 +134,23 @@ export default {
           'Pour compter les valeurs d’un groupe (au moins une valeur, moins d’une valeur, entre deux valeurs), on additionne les effectifs des classes du groupe. La fréquence du groupe est son effectif divisé par l’effectif total. « Au moins $10$ » commence à la classe qui s’ouvre à $10$ ; « moins de $10$ » s’arrête juste avant.',
         rule: '\\text{fréquence du groupe} = \\dfrac{ {{\\text{effectif du groupe}}} }{ {{\\text{effectif total}}} }',
         hook: 'Au moins, moins de, entre : j’additionne les bonnes barres',
-        example: '7 + 4 + 2 = 13 \\qquad \\dfrac{13}{20} = 0{,}65 \\qquad 65\\,\\%',
+        example: '7 + 2 + 1 + 1 = 11 \\qquad \\dfrac{11}{25} = 0{,}44 \\qquad 44\\,\\%',
         trap: 'Pour « au moins $10$ », oublier la classe qui commence à $10$',
         exam: 'J’écris l’addition des effectifs, puis la division par l’effectif total, et je conclus par une phrase',
         chip: '\\dfrac{ {{\\text{groupe}}} }{ {{\\text{total}}} }',
       },
       mistake: {
         title: 'L’effectif pris pour la fréquence',
-        subtitle: '$13$ lancers sur $20$ mesurent au moins $10$ m',
-        wrongText: 'La fréquence est $13\\,\\%$.',
-        why: '$13$ est un effectif : il compte des lancers. La fréquence le compare au total, $20$ lancers.',
-        rightText: '$\\dfrac{13}{20} = 0{,}65$ : la fréquence est $65\\,\\%$.',
+        subtitle: '$11$ cartables sur $25$ pèsent au moins $5$ kg',
+        wrongText: 'La fréquence est $11\\,\\%$.',
+        why: '$11$ est un effectif : il compte des cartables. La fréquence le compare au total, $25$ cartables.',
+        rightText: '$\\dfrac{11}{25} = 0{,}44$ : la fréquence est $44\\,\\%$.',
       },
       example: {
-        title: 'Les lancers d’au moins $10$ m',
-        subtitle: 'vingt lancers, des barres de hauteurs $2$, $5$, $7$, $4$ et $2$',
-        formula: '7 + 4 + 2 = 13 \\qquad \\dfrac{13}{20} = 0{,}65 \\qquad 65\\,\\%',
-        text: 'Les lancers d’au moins $10$ m sont dans les trois dernières classes : $7 + 4 + 2 = 13$ lancers. Sur $20$ lancers, cela fait $\\dfrac{13}{20} = 0{,}65$, soit $65\\,\\%$.',
+        title: 'Les cartables d’au moins $5$ kg',
+        subtitle: 'vingt-cinq cartables, des barres de hauteurs $1$, $5$, $8$, $7$, $2$, $1$ et $1$',
+        formula: '7 + 2 + 1 + 1 = 11 \\qquad \\dfrac{11}{25} = 0{,}44 \\qquad 44\\,\\%',
+        text: 'Les cartables d’au moins $5$ kg sont dans les quatre dernières classes : $7 + 2 + 1 + 1 = 11$ cartables. Sur $25$ cartables, cela fait $\\dfrac{11}{25} = 0{,}44$, soit $44\\,\\%$.',
       },
       quiz: [
         {
@@ -175,25 +176,25 @@ export default {
       {
         tag: 'Lire',
         lines: [
-          'Des classes de $5$ m, de $0$ m à $25$ m ; des barres de hauteurs $2$, $5$, $7$, $4$ et $2$.',
-          'La classe qui va de $10$ m à $15$ m a pour effectif $7$.',
-          'Effectif total : $2 + 5 + 7 + 4 + 2 = 20$.',
+          'Des classes de $1$ kg, de $2$ kg à $9$ kg ; des barres de hauteurs $1$, $2$, $3$, $7$, $4$, $2$ et $1$.',
+          'La classe qui va de $6$ kg à $7$ kg a pour effectif $4$.',
+          'Effectif total : $1 + 2 + 3 + 7 + 4 + 2 + 1 = 20$.',
         ],
       },
       {
         tag: 'Tracer',
         lines: [
-          'Les temps $12$ ; $15$ ; $18{,}5$ ; $22{,}5$ ; $15$ ; $20{,}5$ ; $26$ ; $17{,}5$ ; $29{,}5$ ; $10$, en secondes.',
-          'Classes de $5$ s à partir de $10$ s : les effectifs sont $2$, $4$, $2$ et $2$.',
-          'Vérification : $2 + 4 + 2 + 2 = 10$ temps.',
+          'Les masses $5{,}3$ ; $6$ ; $4{,}6$ ; $7{,}4$ ; $5$ ; $6{,}7$ ; $3{,}7$ ; $5{,}8$ ; $4$ ; $6{,}2$ ; $5{,}5$, en kg.',
+          'Classes de $1$ kg à partir de $3$ kg : les effectifs sont $1$, $2$, $4$, $3$ et $1$.',
+          'Vérification : $1 + 2 + 4 + 3 + 1 = 11$ masses.',
         ],
       },
       {
         tag: 'Un groupe',
         lines: [
-          'Lancers d’au moins $10$ m : $7 + 4 + 2 = 13$.',
-          'Fréquence : $\\dfrac{13}{20} = 0{,}65$.',
-          '$65\\,\\%$ des lancers mesurent au moins $10$ m.',
+          'Des barres de hauteurs $1$, $5$, $8$, $7$, $2$, $1$ et $1$, de $2$ kg à $9$ kg. Cartables d’au moins $5$ kg : $7 + 2 + 1 + 1 = 11$.',
+          'Fréquence : $\\dfrac{11}{25} = 0{,}44$.',
+          '$44\\,\\%$ des cartables pèsent au moins $5$ kg.',
         ],
       },
     ],
@@ -254,11 +255,11 @@ export default {
     next: 'La leçon suivante : « Calculer une probabilité en comptant les issues ».',
   },
   flat: {
-    // « Le monde réglable »: ONE story for the chapter, « La fête du collège » (its road: world/places.js — the
-    // throwing lawn cut in bands, the sack race, the board of results). He WALKS from one stand to the next.
-    world: 'tunable-world',
-    worldName: 'La fête du collège',
-    emoji: '🎪',
+    // its own flat world on kit2d, « La pesée des cartables »: a weighing day of the 3e delegates — a collège's hall, a
+    // library, an office of the Département (the story: world/story.js). The modules' SLUGS stay (saved progress).
+    world: 'schoolbag-day',
+    worldName: 'La pesée des cartables',
+    emoji: '🎒',
     minutes: 50,
     description:
       'Lire et interpréter un histogramme dont les classes ont la même amplitude ; représenter une série par un histogramme ; calculer l’effectif ou la fréquence d’un groupe de valeurs.',
@@ -269,28 +270,28 @@ export default {
       },
       classes: {
         slug: 'le-lancer-de-balle',
-        title: 'Le lancer de balle',
-        desc: 'La pelouse est découpée en bandes : chaque lancer ajoute une case sur la pile de sa bande.',
-        action: 'Je range les lancers',
+        title: 'La pesée',
+        desc: 'Chaque cartable pesé donne un jeton : il tombe dans la colonne de sa tranche de 1 kg.',
+        action: 'Je range les jetons',
         minutes: 12,
       },
       tracer: {
         slug: 'la-course-en-sac',
-        title: 'La course en sac',
-        desc: 'Un relevé de temps à regrouper en classes : à toi de monter les barres.',
+        title: 'Les Tilleuls',
+        desc: 'Une bande de masses à couper, puis une feuille en vrac : chaque morceau devient une barre.',
         action: 'Je trace l’histogramme',
         minutes: 12,
       },
       groupe: {
         slug: 'le-tableau-des-resultats',
-        title: 'Le tableau des résultats',
-        desc: 'Au moins, moins de, entre : compter un groupe de lancers, puis sa fréquence.',
+        title: 'Le Département',
+        desc: 'Un cadre prend un groupe de barres : compter ses cartables, puis leur part sur 100.',
         action: 'Je compte un groupe',
         minutes: 10,
       },
       fiche: { desc: 'Lire, tracer, compter un groupe : un exemple pas à pas, les pièges, les mots.' },
       problem: {
-        desc: 'Le cross du collège, comme au brevet : lire les barres, ajouter des coureurs, calculer une fréquence.',
+        desc: 'Les casiers du Département, comme au brevet : compter un groupe dans deux collèges, comparer leurs fréquences.',
       },
     },
     practice: {
@@ -320,10 +321,10 @@ export default {
           [1.15, ['classe', { key: 'classes' }], ['compter', { key: 'tracer' }], ['groupe', { key: 'groupe' }]],
           [1.3, ['total', { key: 'classes' }], ['compter', { key: 'tracer' }], ['frequence', { key: 'groupe' }]],
         ],
-        names: ['Course : toute la pelouse', 'Course : au rythme du brevet'],
+        names: ['Course : toute la pesée', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'La remise des médailles',
+        edge: 'La remise des casiers',
       },
       notes: {
         classes: 'Une barre par classe : sa hauteur est l’effectif. La borne de gauche est dans la classe.',

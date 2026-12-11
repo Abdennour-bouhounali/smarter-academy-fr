@@ -12,7 +12,6 @@ import './scale';
 import './sceneShell.css';
 import './screen';
 import './jug';
-import './bands';
 import './chance';
 import './pairs';
 import './trials';

@@ -110,7 +110,7 @@ const barre = {
     ['Les longueurs des lancers d’une matinée', 'm', 0, 5, [2, 5, 7, 4, 2], 2],
     ['Les durées des trajets des élèves d’une classe', 'min', 0, 10, [6, 9, 7, 3], 1],
     ['Les tailles des membres d’un club', 'cm', 140, 10, [3, 8, 9, 4], 2],
-    ['Les masses des cartables d’une classe', 'kg', 2, 2, [4, 11, 8, 2], 1],
+    ['Les masses des sacs de sport d’un club', 'kg', 2, 2, [4, 11, 8, 2], 1],
     ['Les durées d’un cross', 'min', 10, 2, [4, 10, 14, 8, 4], 3],
   ],
   build: ([text, unit, start, step, counts, k]) => {
@@ -351,7 +351,7 @@ const ajout = {
     ['Les longueurs des lancers d’une matinée', 'm', 0, 5, [2, 5, 7, 4, 2], [10, 9.5, 21]],
     ['Les tailles des membres d’un club', 'cm', 140, 10, [3, 8, 9, 4], [150, 149, 163]],
     ['Les durées des trajets des élèves d’une classe', 'min', 0, 10, [6, 9, 7, 3], [20, 19, 35]],
-    ['Les masses des cartables d’une classe', 'kg', 2, 2, [4, 11, 8, 2], [6, 5.5, 3]],
+    ['Les masses des sacs de sport d’un club', 'kg', 2, 2, [4, 11, 8, 2], [6, 5.5, 3]],
   ],
   build: ([text, unit, start, step, counts, news]) => {
     const b = boundsOf(start, step, counts.length);

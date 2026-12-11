@@ -9,7 +9,7 @@
  *         onNext, onLab }
  *   spec: { id, prefix: 'k2', storyKey: 'story', sounds: '<folder>' (public/sounds/<folder>/),
  *           recorded: { name: { g, spread } }, music: 'music' | null,
- *           art: { face → svg or () → svg (Zéro's card), faceBox? (its viewBox), hook?() → svg (the opening
+ *           art: { face → svg or () → svg (Zéro's card), faceBox? (its viewBox), hook?(story) → svg (the opening
  *                  question's situation, drawn in its card; viewBox hookBox ?? '0 0 400 180') },
  *           scripts?: { <stop>: [formation, …] } (each road's string of formations, kit2d/tracks.js),
  *           places: { <id>: { enter(ctx), leave?() } }, labOf?(box, lab, key) (a window's live lab in the fiche) }
@@ -698,7 +698,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     enter() {
       const c = cardEl(
         'hook',
-        `<div class="${P}-card__tag">❓ Avant de partir</div>${art.hook ? `<svg class="${P}-hook__pic" viewBox="${art.hookBox ?? '0 0 400 180'}" aria-hidden="true">${art.hook()}</svg>` : ''}<p data-${P}-read="hook">${tex(X.hook.ask)}</p>`,
+        `<div class="${P}-card__tag">❓ Avant de partir</div>${art.hook ? `<svg class="${P}-hook__pic" viewBox="${art.hookBox ?? '0 0 400 180'}" aria-hidden="true">${art.hook(X)}</svg>` : ''}<p data-${P}-read="hook">${tex(X.hook.ask)}</p>`,
       );
       const row = el(`<div class="${P}-row ${P}-row--center"></div>`);
       shuffle(X.hook.answers, rand).forEach(([id, label]) => {
@@ -828,7 +828,12 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       ${
         rep.missed.length
           ? `<p>À revoir (maintenant, ou après la leçon) :</p><div class="${P}-links">${rep.missed
-              .map((t) => `<button class="${P}-link" data-${P}-revise="${t}">📗 ${tex(topics[t].name)}</button>`)
+              // a topic whose lesson is not built yet has no `path`: its name alone, nothing to click
+              .map((t) =>
+                topics[t].path
+                  ? `<button class="${P}-link" data-${P}-revise="${t}">📗 ${tex(topics[t].name)}</button>`
+                  : `<span class="${P}-link ${P}-link--plain" data-${P}-revise-name="${t}">📗 ${tex(topics[t].name)}</span>`,
+              )
               .join('')}</div>`
           : ''
       }`,

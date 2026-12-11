@@ -42,7 +42,7 @@ export const LEVEL_NAMES = {
   classes: ['Course : la bonne classe', 'Course : la classe et le total'],
   tracer: ['Course : l’effectif d’une classe'],
   groupe: ['Course : un groupe de valeurs', 'Course : la fréquence'],
-  [SUMMARY]: ['Course : toute la pelouse', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : toute la pesée', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -50,13 +50,13 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'La fête du collège',
+  root: 'La pesée des cartables',
   positions: { root: [50, 7], classes: [16, 32], tracer: [50, 54], groupe: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'classes', 'Ranger'],
     ['classes', 'tracer', 'Tracer'],
     ['tracer', 'groupe', 'Compter'],
-    ['groupe', SUMMARY, 'La remise des médailles'],
+    ['groupe', SUMMARY, 'La remise des casiers'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */

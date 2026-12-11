@@ -1,14 +1,15 @@
 /**
- * Lesson 2 of « Statistiques et probabilités » (3e) — « Lire et tracer un histogramme », played in « Le monde
- * réglable » (`tunable-world`) as ONE story, « La fête du collège » (`world/places.js`): the throwing lawn cut in
- * bands, the sack race, the board of results. This file is the lesson's YARD: what the platform reads of any lesson
- * (its keys and their rules, the warm-up questions, the written answers, the brevet challenge, the fiche). Every
- * number the student reads or must find is COMPUTED here from the series it belongs to.
+ * Lesson 2 of « Statistiques et probabilités » (3e) — « Lire et tracer un histogramme ». The lesson PLAYS in its own
+ * flat world « La pesée des cartables » (`schoolbag-day`, on kit2d) from `world/story.js`. This file is the lesson's
+ * YARD: what the platform reads of any lesson beside its game (its keys and their rules, the warm-up questions, the
+ * written answers, the brevet challenge, the fiche). Its series were written for the lesson's first story, a school
+ * fair (a throwing lawn cut in bands, a sack race); they are still exact, and every number the student reads or must
+ * find is COMPUTED here from the series it belongs to. The classes' maths is the world's (`schoolbagDay/field.js`).
  * Learning points: P1 reading an histogram (🗝 classes); P2 drawing one from a list of values (🗝 tracer); P3 the
  * count and the frequency of a group of values (🗝 groupe).
  */
 import { written, brevet, fiche, numbersOf } from '../../../../../../common/gameworld/numberGallery';
-import { boundsOf, countsOf, groupOf, sumOf } from '../../../../../../common/gameworld/tunable/bands/bands';
+import { boundsOf, countsOf, groupOf, sumOf } from '../../../../../../common/gameworld/schoolbagDay/field';
 
 const K = { classes: 'classes', tracer: 'tracer', groupe: 'groupe' };
 
@@ -38,22 +39,22 @@ const typeset = (v) =>
 
 // —— what an histogram gives ——
 /** A class as it is written in a sentence: $[10\,;15[$. */
-export const classOf = (A, k) => `$[${boundsOf(A)[k]}\\,;${boundsOf(A)[k + 1]}[$`;
+const classOf = (A, k) => `$[${boundsOf(A)[k]}\\,;${boundsOf(A)[k + 1]}[$`;
 /** A percentage: the share of `have` in `total`. */
-export const percentOf = (have, total) => (100 * have) / total;
+const percentOf = (have, total) => (100 * have) / total;
 const dec = (v) => String(v).replace('.', '{,}');
 /** A list of values written in tenths, as it is read: 12 ; 18,5. */
-export const listOf = (values) => values.map((v) => `$${dec(v / 10)}$`).join(' ; ');
+const listOf = (values) => values.map((v) => `$${dec(v / 10)}$`).join(' ; ');
 /** The bars of an histogram, in a sentence: one class and its count after the other. */
-export const barsOf = (A, counts) => counts.map((c, k) => `${classOf(A, k)} : $${c}$`).join(' ; ');
+const barsOf = (A, counts) => counts.map((c, k) => `${classOf(A, k)} : $${c}$`).join(' ; ');
 
 // —— the series of the story: DATA only ——
 /** The lawn of the lesson windows: five bands of 5 m, the twenty throws of a morning. */
-export const LAWN = { start: 0, step: 5, count: 5, unit: 'm' };
-export const MATIN = [2, 5, 7, 4, 2];
+const LAWN = { start: 0, step: 5, count: 5, unit: 'm' };
+const MATIN = [2, 5, 7, 4, 2];
 /** The race of the second lesson window: four classes of 5 s, ten times (in tenths of a second). */
-export const RACE = { start: 10, step: 5, count: 4, unit: 's' };
-export const SACS = [120, 150, 185, 225, 150, 205, 260, 175, 295, 100];
+const RACE = { start: 10, step: 5, count: 4, unit: 's' };
+const SACS = [120, 150, 185, 225, 150, 205, 260, 175, 295, 100];
 
 // —— the written answers ——
 /** P1: the journeys of a class, classes of 10 min. */

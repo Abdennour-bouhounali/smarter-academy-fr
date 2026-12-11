@@ -312,6 +312,11 @@
   cursor: pointer;
   text-decoration: underline;
 }
+.k2-link--plain {
+  cursor: default;
+  text-decoration: none;
+  color: #16203d;
+}
 .k2-hook__pic {
   display: block;
   width: 400px;
@@ -586,14 +591,21 @@
   box-shadow: 0 16px 40px rgba(22, 32, 61, 0.22);
   font-size: 16px;
 }
+/* centred by its MARGINS, never by a translation: the grip moves the page with `translate`, and a page centred by
+   « -50% -50% » lost it at the first drag — it jumped by half its size (seen in the code, walked 2026-12-11) */
 .k2-copy--scene {
   position: absolute;
   z-index: 15;
-  left: 50%;
-  top: 50%;
+  inset: 0;
   width: 860px;
+  height: fit-content;
   max-height: 640px;
-  translate: -50% -50%;
+  margin: auto;
+}
+/* a page with a TABLE is tall. In a place it is centred UNDER Zéro's verdict (four lines with the voice's keys), not on
+   the whole place: centred there it slid under the card. Not in the last round: there the card is at the bottom left */
+.k2-place.is-copying:not(.k2-place--copy) > .k2-copy--scene:has(.k2-copy__table) {
+  top: 150px;
 }
 .k2-copy__tag {
   font-weight: 900;
@@ -602,6 +614,23 @@
   margin-left: 6px;
   font-weight: 700;
   color: #5b6588;
+}
+/* a statement's table is SMALL print: with it the page is tall, and a page must not reach Zéro's card */
+.k2-copy__table {
+  margin: 3px auto;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.k2-copy__table th,
+.k2-copy__table td {
+  padding: 1px 9px;
+  border: 1.5px solid #c9d3ea;
+  text-align: center;
+}
+.k2-copy__table th {
+  background: #eef3ff;
+  font-weight: 800;
 }
 .k2-copy__line {
   display: flex;

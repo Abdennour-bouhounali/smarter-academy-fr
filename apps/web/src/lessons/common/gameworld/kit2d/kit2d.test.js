@@ -1,6 +1,6 @@
 // KIT2D — the pure parts of the shared machinery of the flat worlds (GAME_WORLD.md « kit2d »).
 import { describe, expect, it } from 'vitest';
-import { askParts, holeRight, holesOf, parseCopyLine } from './copy';
+import { askParts, copyTable, holeRight, holesOf, parseCopyLine } from './copy';
 import { KIT_SAY, copyVoice, feedbackLines, feedbackTexts, wrongSentence } from './feedback';
 import { ghost, graph, nowPoint, stepMark } from './graph';
 import { spotsFor, stopStates } from './map';
@@ -84,6 +84,13 @@ describe('kit2d — the brevet copy', () => {
       '1) Réduis.',
     ]);
     expect(holesOf({ lines: ['[[12]] et [[oui|non]]', 'sans trou', '[[3,5]]'] })).toEqual(['12', 'oui', '3,5']);
+  });
+  it('a copy’s table is drawn with its head and one named row per series; no table, no markup', () => {
+    const html = copyTable({ head: ['Masse', '$[2\\,;3[$'], rows: [['Le Lac', '4']] }, (t) => `«${t}»`, 'k2');
+    expect(html).toContain('data-k2-copy-table');
+    expect(html).toContain('<th>«Masse»</th><th>«$[2\\,;3[$»</th>');
+    expect(html).toContain('<tr><th>«Le Lac»</th><td>«4»</td></tr>');
+    expect(copyTable(undefined, (t) => t)).toBe('');
   });
   it('a root hole is typed under the √: its radicand is never printed, its right fill is the bare number', () => {
     expect(parseCopyLine('donc $SA =$ [[√45]] m.')).toEqual([

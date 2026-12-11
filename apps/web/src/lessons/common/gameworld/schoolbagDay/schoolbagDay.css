@@ -1,0 +1,480 @@
+/* « La pesée des cartables » — the world's own look over kit2d.css (classes `sb-…` of its drawings, `k2-…` of the
+   kit). ONE bag is ONE cell: a token is pale blue with a brand-blue edge, a square of paper is cream, a magnet is
+   pale grey — and brand blue once it is of the group. Grey is a try that does not count; RED only for what sticks
+   out. Consoles and cards stay light. */
+.k2-root[data-world='schoolbag-day'] {
+  --k2-handle: #3b6cf6;
+}
+/* the opening question's two boards are read bar by bar: its picture is larger than the kit's */
+.k2-root[data-world='schoolbag-day'] .k2-hook__pic {
+  width: 560px;
+  height: 282px;
+}
+.sb-hookname {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── the people, the captions ── */
+.sb-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.sb-caption {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+
+/* ── a cell: one bag ── */
+.sb-cell {
+  pointer-events: none;
+}
+.sb-cell[data-sb-piece],
+.sb-loose .sb-cell {
+  pointer-events: auto;
+  cursor: grab;
+}
+.sb-cell rect {
+  fill: #dfe9ff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.sb-cell text {
+  font-weight: 800;
+  fill: #16203d;
+}
+.sb-cell.is-grey rect {
+  fill: #eceef3;
+  stroke: #9aa6c4;
+  stroke-dasharray: 5 4;
+}
+.sb-cell.is-grey text {
+  fill: #5a6788;
+}
+.sb-cell.is-mark rect {
+  fill: #ffe9a8;
+  stroke-width: 3.5;
+}
+.sb-cell.is-smudge rect {
+  fill: #e6e1d6;
+}
+.sb-cell.is-paper rect {
+  fill: #fff8dc;
+}
+.sb-cell.is-mine rect {
+  fill: #c9dbff;
+}
+.sb-cell.is-magnet rect {
+  fill: #eef1f7;
+  stroke: #9aa6c4;
+}
+.sb-cell.is-magnet.is-blue rect {
+  fill: #3b6cf6;
+  stroke: #2a55d0;
+}
+.sb-cell.is-lifted rect,
+.sb-loose .sb-cell rect {
+  stroke-width: 3.5;
+  filter: drop-shadow(0 5px 5px rgba(22, 32, 61, 0.22));
+}
+@keyframes sb-fall {
+  from {
+    transform: translateY(-70px);
+    opacity: 0.3;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.sb-cell.is-new {
+  animation: sb-fall 0.28s ease-in;
+}
+
+/* ── the board: a column lit, a column's hit zone, the dashed lid, the guide ── */
+.sb-lit {
+  fill: rgba(59, 108, 246, 0.1);
+}
+.sb-col {
+  fill: transparent;
+  cursor: pointer;
+}
+.sb-col:hover {
+  fill: rgba(59, 108, 246, 0.07);
+}
+.sb-lid path {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 4;
+  stroke-dasharray: 9 6;
+  stroke-linecap: round;
+}
+.sb-lid circle {
+  display: none;
+  fill: #fff;
+  stroke: #e0405e;
+  stroke-width: 4;
+}
+.sb-lid.is-live circle {
+  display: block;
+  cursor: ns-resize;
+}
+.sb-lid.is-typed path {
+  stroke: #5a6788;
+}
+.sb-guide {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+}
+
+/* ── place A: the sliding-weight scale ── */
+.sb-scale__beam {
+  fill: #d9dfee;
+  stroke: #5a6788;
+  stroke-width: 2;
+}
+.sb-scale__tick {
+  stroke: #5a6788;
+  stroke-width: 2;
+}
+.sb-scale__foot,
+.sb-scale__string {
+  fill: none;
+  stroke: #5a6788;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sb-scale__weight {
+  transition: transform 0.6s ease-out;
+}
+.sb-scale__weight rect,
+.sb-scale__weight path {
+  fill: #f4c152;
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.sb-bag path {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.sb-bag rect {
+  fill: #f4a259;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.sb-bag .sb-bag__pocket {
+  fill: #fff;
+  stroke-width: 2;
+}
+.sb-screen rect {
+  fill: #16203d;
+}
+.sb-screen text {
+  font:
+    800 19px ui-monospace,
+    monospace;
+  fill: #6ff0ff;
+}
+.sb-tray {
+  fill: #d9dfee;
+  stroke: #5a6788;
+  stroke-width: 2;
+}
+
+/* ── place B: the strip and its gaps, the raw sheet, the bands, the poster's edge, the torn bar ── */
+.sb-gap {
+  cursor: pointer;
+}
+.sb-gap rect {
+  fill: transparent;
+}
+.sb-gap path {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 3;
+  stroke-dasharray: 5 5;
+  opacity: 0.32; /* where scissors may cut is SEEN before the pointer is there */
+}
+.sb-gap:hover path {
+  opacity: 1;
+}
+.sb-sheet > rect {
+  fill: #fff;
+  stroke: #c9d3ea;
+  stroke-width: 2.5;
+}
+.sb-label rect {
+  fill: #fff8dc;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.sb-label text {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.sb-label[data-sb-label] {
+  cursor: pointer;
+}
+.sb-label[data-sb-label]:hover rect {
+  stroke-width: 3.5;
+}
+.sb-label.is-gone rect {
+  fill: #f4f5f9;
+  stroke: #d3d9e8;
+  stroke-dasharray: 4 5;
+}
+.sb-label.is-gone text {
+  fill: #b4bcd0;
+}
+.sb-label.is-ticked rect {
+  fill: #dff3e4;
+}
+.sb-tick {
+  fill: none;
+  stroke: #2e9d5b;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sb-band__cell {
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.sb-band__cell.is-even {
+  fill: #fff8dc;
+}
+.sb-band__cell.is-odd {
+  fill: #dfe9ff;
+}
+.sb-band__cell.is-mine {
+  fill: #c9dbff;
+}
+.sb-band__cell.is-over {
+  fill: #fde3e8;
+  stroke: #e0405e;
+}
+.sb-band__outline {
+  fill: none;
+  stroke: #5a6788;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+.sb-edge {
+  cursor: ew-resize;
+}
+.sb-edge rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+}
+.sb-edge path {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sb-torn path {
+  fill: #f4f5f9;
+  stroke: #9aa6c4;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+.sb-torn text {
+  font-size: 28px;
+  font-weight: 900;
+  fill: #5a6788;
+}
+
+/* ── place C: the frame on its rail, the magnets, the plateau of 100 cells, the gauge ── */
+.sb-rail {
+  fill: none;
+  stroke: #c9d3ea;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.sb-frame__box {
+  fill: rgba(59, 108, 246, 0.1);
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+  pointer-events: none;
+}
+.sb-frame.is-half .sb-frame__box {
+  stroke: #e0405e;
+  stroke-dasharray: 8 6;
+}
+.sb-frame__handle {
+  fill: #fff;
+  stroke: #9aa6c4;
+  stroke-width: 4;
+}
+.sb-frame.is-live .sb-frame__handle {
+  stroke: #3b6cf6;
+  cursor: ew-resize;
+}
+.sb-frame__num {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+.sb-magnets__back {
+  fill: #fff;
+  stroke: #c9d3ea;
+  stroke-width: 2.5;
+}
+.sb-magnets.is-live {
+  cursor: grab;
+}
+.sb-magnets.is-live .sb-magnets__back {
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+}
+.sb-magnets.is-copy .sb-magnets__back {
+  fill: none;
+  stroke: #3b6cf6;
+}
+.sb-magnets.is-over .sb-magnets__back {
+  fill: rgba(224, 64, 94, 0.08);
+  stroke: #e0405e;
+  stroke-dasharray: 8 6;
+}
+.sb-magnets.is-lifted .sb-magnets__back {
+  filter: drop-shadow(0 6px 6px rgba(22, 32, 61, 0.22));
+}
+.sb-magnet {
+  fill: #eef1f7;
+  stroke: #9aa6c4;
+  stroke-width: 1.5;
+}
+.sb-magnet.is-blue {
+  fill: #3b6cf6;
+  stroke: #2a55d0;
+}
+.sb-plateau__back {
+  fill: #fff;
+  stroke: #5a6788;
+  stroke-width: 2.5;
+}
+.sb-plateau__cell {
+  fill: #f7f8fc;
+  stroke: #e1e6f2;
+  stroke-width: 1;
+}
+.sb-plateau__cell.is-blue {
+  fill: #3b6cf6;
+  stroke: #2a55d0;
+}
+.sb-gauge__back {
+  fill: #fff;
+  stroke: #9aa6c4;
+  stroke-width: 2.5;
+}
+.sb-gauge__real {
+  fill: #3b6cf6;
+}
+.sb-gauge__his {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* ── the formula line (top, centred), the rule on the hall's notice board ── */
+.k2-root[data-world='schoolbag-day'] .sb-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='schoolbag-day'] .sb-rule {
+  font-size: 15px;
+  font-weight: 800;
+  color: #16203d;
+}
+
+/* ── the console: the calculator, the gauge's cursor ── */
+.sb-calc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #e9edf7;
+}
+.sb-calc__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 900;
+  color: #16203d;
+}
+.sb-calc input {
+  width: 3.4em;
+  padding: 4px 6px;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  font:
+    800 22px/1 ui-monospace,
+    monospace;
+  text-align: center;
+}
+.sb-calc output {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #16203d;
+  color: #6ff0ff;
+  font-size: 19px;
+  text-align: right;
+}
+.sb-calc.is-no input {
+  border-color: #e0405e;
+}
+.sb-calc.is-ok input {
+  border-color: #2e9d5b;
+}
+.sb-range {
+  width: 100%;
+  accent-color: #e0405e;
+}
+
+/* ── the fiche's live lab ── */
+.sb-lab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  color: #16203d;
+}
+.sb-lab input {
+  width: 3.2em;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  border: 2px solid #3b6cf6;
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+.sb-lab small {
+  color: #5a6788;
+}
+.sb-lab__out p {
+  margin: 4px 0;
+  font-size: 19px;
+}

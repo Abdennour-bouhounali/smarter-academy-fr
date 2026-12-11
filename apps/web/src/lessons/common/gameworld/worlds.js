@@ -22,4 +22,5 @@ export const WORLDS = {
   'judo-tournament': () => import('./judoTournament/JudoTournament'),
   'talent-show': () => import('./talentShow/TalentShow'),
   'nile-pyramids': () => import('./nilePyramids/NilePyramids'),
+  'schoolbag-day': () => import('./schoolbagDay/SchoolbagDay'),
 };
