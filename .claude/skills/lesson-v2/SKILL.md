@@ -108,7 +108,7 @@ The order of work for one 2D lesson (new or rebuilt):
 4. **Build, then check in proportion**: after each change, lint and the unit tests of what was touched, and a short
    targeted look at the stage changed (a throwaway script in the session's scratch folder that jumps to it and takes
    two or three screenshots, LOOKED AT). The lesson's FULL walk at 1366×768 runs ONCE, when the lesson is done,
-   before its commit. One heavy check at a time; never edit engine or lesson files while a walk runs.
+   before its commit. `scripts/wait-heavy.sh` before each heavy check; never edit engine or lesson files while a walk runs.
 5. **Before « done »**: the checklist of §0 answered line by line in the design page; the revision page; the voice
    (report the characters sent and the cost of each generation; never spend paid credits without asking); local
    publication (LESSON_V2.md « Then PUBLISH »); docs and a line in `FRANCE_REBUILD_PLAN.md` §9; the commit naming its
@@ -124,8 +124,8 @@ ask him before sending lesson code to an agent.
   model §2 names for its step; the strongest model reads at the two gates only (§2) (the 3D and a task judged
   complicated are coded by the main session). Agents that write at the same time touch files that do not
   overlap — say in each brief which files belong to whom.
-- **One heavy check at a time** (a walk, the whole suite, a build, `check:lessons`, lint on the tree) — the machine has
-  13 GB. An agent runs only the unit tests of what it touched (`npx vitest run <files> --maxWorkers=2`), `eslint` and
+- **Heavy checks** (a walk, the whole suite, a build, `check:lessons`, lint on the tree): as many at once as
+  `scripts/wait-heavy.sh` lets through (battery, memory, load). An agent runs only the unit tests of what it touched (`npx vitest run <files> --maxWorkers=2`), `eslint` and
   `prettier --check` on its files.
 - **Never edit source while a walk runs on that tree.** To walk while agents write, walk a FROZEN COPY: §4.
 - **`../smarter-academy-dz` is READ, never written** (owner, 2026-11-22: « do not touch the dz platform »), and its
