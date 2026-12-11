@@ -367,3 +367,20 @@ l'as prouvé »; `divisorIsles/ruleForge.js` — `pickWith` is private, its only
 - The old walk `e2e/lessons/decomposer-en-facteurs-premiers.walk.mjs` still describes the 3D road; not run, not
   deleted. `CLAUDE.md` and `GAME_WORLD.md` still say this lesson plays in `divisor-isles` (the brief says not to
   extend them).
+
+## Two fixes of the afternoon in « La récolte du rucher »
+
+His two remarks on the workshop, with screenshots.
+
+- **A lot always says its count** (`b5da1326`): « 11 pots », « 1 pot » above the pots, and each part of a sharing its
+  own; only big lots (a carton) did before.
+- **The pots stay in sight after a sharing.** One that fails (60 by 7, his screenshot) flashed for 1.7 s and vanished:
+  it now stays on the table with its leftover counted (« Reste : 4 ») until his next separator, when the pots come back
+  together first. One that works kept one part and the others vanished: they now slide into a reserve on the right,
+  « Mises de côté » (« 4 parts de 12 pots »…), which empties when a new lot starts.
+- **Found while looking**: Sacha's lot of 60 still showed the labels of the lot of 495 before it. It starts clean.
+
+Checked: the world's unit tests, lint, format; `honey-harvest.mjs` from the workshop to the end at 1366×768, without
+the voice checks: 817 checks, 0 FAIL, three of them new, for these points; the workshop's screens looked at. Zéro's
+sentences did not change, so no clip was re-made. Open: the board's test of this lesson is red while the story of
+`fraction-irreductible`, in progress, uses 168 (my design page's number); that story is changing it.

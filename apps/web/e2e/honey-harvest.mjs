@@ -383,13 +383,27 @@ await w.run(async () => {
     await noCover('atelier');
     await dark('atelier');
     await zeroSize('atelier');
-    // 7 carried onto 60: the pots fall in 7, and 4 are left over — the lot comes back whole
+    // 7 carried onto 60: the pots fall in 7, and 4 are left over — it STAYS on the table till his next separator
     await drag(sep(7), LOT_C);
     await said(/Il reste 4 pots/, 'atelier: a separator that leaves pots is told by what is left');
     await page.waitForTimeout(300);
     await w.shot(page, '12-atelier-left');
-    await placeState((s) => !s.busy && s.n === 60 && s.labels.length === 0, null, 10000);
+    await page.waitForTimeout(2500);
+    w.check(
+      await page.evaluate(() => {
+        const s = document.querySelector('[data-k2-place]').hhState();
+        return s.split === 7 && !s.busy && !!document.querySelector('[data-hh-split="7"] [data-hh-rest="4"]');
+      }),
+      'atelier: a sharing that leaves pots over stays on the table, its leftover counted',
+    );
     await shareAll([5, 2, 3, 2], ['drag', 'click', 'drag', 'click']);
+    await page.waitForTimeout(900);
+    w.check(
+      (await page.evaluate(() =>
+        [...document.querySelectorAll('[data-hh-aside]')].map((e) => e.dataset.hhAside).join(),
+      )) === '4x12,1x6,2x2,1x1',
+      'atelier: the parts set aside are all in the reserve, with their count',
+    );
     await w.shot(page, '13-atelier-sixty');
     // 84 in the order of the shelf: a 3 while the 2 still works is told
     await placeState((s) => s.mode === 'order' && s.n === 84, null, 60000);
@@ -425,6 +439,13 @@ await w.run(async () => {
     await clickAt(HERS(3));
     await placeState((s) => s.hers.every((x) => x !== null));
     await reason('at-sacha', true);
+    w.check(
+      await page.evaluate(() => {
+        const s = document.querySelector('[data-k2-place]').hhState();
+        return s.n === 60 && !s.labels.length && !s.aside.length;
+      }),
+      'atelier: Sacha’s lot carries nothing of the lot before',
+    );
     await w.shot(page, '17-atelier-sacha');
     await copy('atelier', '18-atelier-copy');
     if (!NOVOICE) await noCut('atelier');

@@ -7,6 +7,7 @@ import {
   DIVISORS,
   H,
   LOT,
+  LOT_LEFT,
   POTS_MAX,
   SHEET,
   SHELF,
@@ -42,6 +43,7 @@ import {
   traysMatch,
   txtN,
   valueOf,
+  reserveSvg,
 } from './field';
 import { LAB_RANGE, labLines } from './labs';
 
@@ -235,5 +237,27 @@ describe('the lab of the fiche', () => {
         expect(stop, `${n}`).toContain('n’est pas premier');
       }
     }
+  });
+
+  it('keeps the parts a sharing set aside in sight: the reserve says how many parts of how many pots', () => {
+    expect(reserveSvg([])).toContain('Mises de côté');
+    expect(reserveSvg([])).not.toContain('data-hh-aside');
+    const svg = reserveSvg([
+      { p: 2, k: 30 },
+      { p: 3, k: 5 },
+    ]);
+    expect(svg).toContain('data-hh-aside="1x30"');
+    expect(svg).toContain('>1 part<');
+    expect(svg).toContain('>de 30 pots<');
+    expect(svg).toContain('data-hh-aside="2x5"');
+    expect(svg).toContain('>2 parts<');
+    expect(svg.match(/is-new/g).length).toBeGreaterThan(0);
+    // The lot drawn beside the reserve stays inside its own box.
+    expect(LOT_LEFT.x + LOT_LEFT.w).toBeLessThan(756);
+  });
+
+  it('counts the pots a sharing leaves over, beside them', () => {
+    expect(lotSvg(60, { p: 7 }, { box: LOT_LEFT })).toContain('>Reste : 4<');
+    expect(lotSvg(60, { p: 5 }, { box: LOT_LEFT })).not.toContain('Reste');
   });
 });

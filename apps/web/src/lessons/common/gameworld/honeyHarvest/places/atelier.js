@@ -14,6 +14,8 @@ import {
   isPrime,
   labelSvg,
   lotSvg,
+  LOT_LEFT,
+  reserveSvg,
   productTex,
   railSvg,
   separatorSvg,
@@ -31,6 +33,10 @@ const inesX = (i) => 360 + i * 110;
 const INES_Y = { his: 210, slot: 300, hers: 440 };
 /** How long one try of the shelf is shown when the shelf plays alone. */
 const STEP = 900;
+/** How long a sharing that works stays on the table before its other parts go to the reserve. */
+const SHARE_MS = 1800;
+/** How long the lot is whole again between a try that left pots over and the next separator. */
+const BACK_MS = 600;
 
 export default {
   enter(ctx) {
@@ -43,6 +49,7 @@ export default {
       n0: null, // the lot he started from
       n: null, // the lot on the table now
       labels: [], // the sharings done, in HIS order
+      aside: [], // { p, k }: the parts each sharing set aside — where the other pots went (the reserve)
       split: null, // { p }: the pots falling in p parts
       pick: false, // the part that becomes the new lot is lit
       mode: null, // 'free' | 'order' | 'ines' | null (the shelf does not answer)
@@ -57,8 +64,10 @@ export default {
     sh.view.hhState = () => ({
       n: st.n,
       labels: [...st.labels],
+      aside: st.aside.map((a) => `${a.p - 1}x${a.k}`),
       mode: st.mode,
       busy: st.busy,
+      split: st.split ? st.split.p : null,
       hers: st.hers.map((h) => h.slot),
     });
 
@@ -70,7 +79,7 @@ export default {
         const [x, y] = shelfAt(i);
         return `<rect class="hh-slot" x="${x - 4}" y="${y - 4}" width="${SEP.w + 8}" height="${SEP.h + 8}" rx="11"/>`;
       }).join('');
-      if (st.n !== null) things += lotSvg(st.n, st.split, { pick: st.pick });
+      if (st.n !== null) things += lotSvg(st.n, st.split, { pick: st.pick, box: LOT_LEFT }) + reserveSvg(st.aside);
       if (st.mode !== 'ines') things += railSvg(st.labels);
       if (st.mode === 'ines') {
         things += `<text class="hh-caption" x="${inesX(0) - 50}" y="${INES_Y.his + 6}" text-anchor="end">Toi</text><text class="hh-caption" x="${inesX(0) - 50}" y="${INES_Y.hers + 6}" text-anchor="end">Inès</text>`;
@@ -117,20 +126,28 @@ export default {
           return true;
         }
       }
-      st.busy = true;
+      // a try that left pots over is still on the table: its pots come back together first, in front of him
+      if (st.split) {
+        st.busy = true;
+        st.split = null;
+        paint();
+        ctx.sfx.tap?.();
+        ctx.later(() => cut(p), BACK_MS);
+      } else cut(p);
+      return true;
+    };
+    const cut = (p) => {
       st.split = { p };
       if (st.n % p) {
+        // what he did STAYS: the parts and the pots left over wait for his next separator (founder, 2026-12-11)
         st.pick = false;
+        st.busy = false;
         paint();
         ctx.sfx.bad();
         ctx.say(T.left(st.n % p, p), 'bad');
-        ctx.later(() => {
-          st.split = null;
-          st.busy = false;
-          paint();
-        }, 1700);
-        return true;
+        return;
       }
+      st.busy = true;
       const k = st.n / p;
       st.pick = true;
       paint();
@@ -138,6 +155,7 @@ export default {
       ctx.say(T.works(p, k), 'good');
       ctx.later(() => {
         st.labels.push(p);
+        st.aside.push({ p, k });
         st.n = k;
         st.split = null;
         st.pick = false;
@@ -145,8 +163,7 @@ export default {
         st.formula = formulaOf();
         paint();
         if (k === 1) st.onDone?.();
-      }, 1200);
-      return true;
+      }, SHARE_MS);
     };
     /** Inès's label i laid in the slot under his label `slot`. */
     const lay = (i, slot) => {
@@ -212,6 +229,7 @@ export default {
       st.n0 = k;
       st.n = k;
       st.labels = [];
+      st.aside = [];
       st.formula = `$${texN(k)}$`;
       st.mode = mode;
       st.onDone = () => {
@@ -244,6 +262,7 @@ export default {
     const ordered = (next) => {
       st.n = S.lots.order;
       st.labels = [];
+      st.aside = [];
       st.formula = '';
       paint();
       ctx.say(T.castel);
@@ -296,6 +315,7 @@ export default {
         st.n0 = c;
         st.n = c;
         st.labels = [];
+        st.aside = [];
         st.split = null;
         st.pick = false;
         st.formula = `$${texN(c)}$`;
@@ -343,6 +363,7 @@ export default {
       st.pick = false;
       st.n = S.lots.big;
       st.labels = [];
+      st.aside = [];
       st.formula = '';
       paint();
       ctx.say(T.big);
@@ -383,6 +404,9 @@ export default {
       st.mode = null;
       st.extra = 'Sacha';
       st.n = 60;
+      st.labels = [];
+      st.aside = [];
+      st.split = null;
       st.formula = '$60 = 4 \\times 15$';
       paint();
       ctx.say(T.sacha);

@@ -228,14 +228,15 @@ const countSvg = (n, x, y, size = 18) =>
  * THE LOT on the table. `split`: { p, ok } — the pots fall in p groups (ok: the groups are equal and none is left; not
  * ok: `n % p` pots left over, blinking). A lot of more than 90 pots is a carton, or p cartons with their count. → svg
  */
-export function lotSvg(n, split = null, { pick = false } = {}) {
+export function lotSvg(n, split = null, { pick = false, box = LOT } = {}) {
+  const LOT_C = [box.x + box.w / 2, box.y + box.h / 2];
   const big = n > POTS_MAX;
   if (!split) {
     if (big) return cartonSvg(LOT_C[0], LOT_C[1], 300, 200, `${txtN(n)} pots`, 'is-lot') + `<g data-hh-lot="${n}"></g>`;
     // the count is written over the lot whatever its size (founder, 2026-12-11: 11 pots had no number)
-    return `<g data-hh-lot="${n}">${potsIn(n, LOT.x, LOT.y + COUNT_H, LOT.w, LOT.h - COUNT_H)
+    return `<g data-hh-lot="${n}">${potsIn(n, box.x, box.y + COUNT_H, box.w, box.h - COUNT_H)
       .map(([x, y, s]) => potSvg(x, y, s))
-      .join('')}${countSvg(n, LOT_C[0], LOT.y + 26)}</g>`;
+      .join('')}${countSvg(n, LOT_C[0], box.y + 26)}</g>`;
   }
   const { p } = split;
   const k = Math.floor(n / p);
@@ -243,12 +244,12 @@ export function lotSvg(n, split = null, { pick = false } = {}) {
   const restW = rest ? 120 : 0;
   const gc = Math.ceil(Math.sqrt(p * 1.8));
   const gr = Math.ceil(p / gc);
-  const bw = (LOT.w - restW) / gc;
-  const bh = LOT.h / gr;
+  const bw = (box.w - restW) / gc;
+  const bh = box.h / gr;
   let out = `<g data-hh-lot="${n}" data-hh-split="${p}">`;
   for (let g = 0; g < p; g += 1) {
-    const bx = LOT.x + (g % gc) * bw;
-    const by = LOT.y + Math.floor(g / gc) * bh;
+    const bx = box.x + (g % gc) * bw;
+    const by = box.y + Math.floor(g / gc) * bh;
     const cls = pick && g === 0 ? 'is-pick' : '';
     out += `<rect class="hh-group ${cls}" x="${bx + 4}" y="${by + 4}" width="${bw - 8}" height="${bh - 8}" rx="10"/>`;
     if (big) out += cartonSvg(bx + bw / 2, by + bh / 2, Math.min(bw - 24, 150), Math.min(bh - 24, 90), txtN(k), cls);
@@ -259,17 +260,39 @@ export function lotSvg(n, split = null, { pick = false } = {}) {
           .join('') + countSvg(k, bx + bw / 2, by + 28, 15);
   }
   if (rest)
-    out += `<rect class="hh-rest" x="${LOT.x + LOT.w - restW + 6}" y="${LOT.y + 4}" width="${restW - 10}" height="${LOT.h - 8}" rx="10"/>${potsIn(
+    out += `<rect class="hh-rest" x="${box.x + box.w - restW + 6}" y="${box.y + 4}" width="${restW - 10}" height="${box.h - 8}" rx="10"/>${potsIn(
       rest,
-      LOT.x + LOT.w - restW + 10,
-      LOT.y + 10,
+      box.x + box.w - restW + 10,
+      box.y + 10 + COUNT_H,
       restW - 20,
-      LOT.h - 20,
+      box.h - 20 - COUNT_H,
       34,
     )
       .map(([x, y, s]) => potSvg(x, y, s, 'is-left'))
-      .join('')}`;
+      .join(
+        '',
+      )}<text class="hh-count" data-hh-rest="${rest}" x="${box.x + box.w - restW / 2 + 1}" y="${box.y + 28}" text-anchor="middle" font-size="15" font-weight="800" fill="${INK}">Reste : ${rest}</text>`;
   return `${out}</g>`;
+}
+/** The table when parts are set aside: the lot keeps the left, the reserve stands on the right. */
+export const LOT_LEFT = { x: 210, y: 150, w: 536, h: 410 };
+/**
+ * THE RESERVE: where the other parts of each sharing went (founder, 2026-12-11: « the student must see where those pots
+ * are going »). `history`: [{ p, k }] in HIS order — a sharing in p parts of k pots keeps one part on the table and
+ * sets p − 1 aside, here, as a carton with their count. The newest is lit. Empty, the reserve is already there:
+ * he sees the place before anything goes to it. → svg
+ */
+export function reserveSvg(history) {
+  const x = 756;
+  const rows = history
+    .map(({ p, k }, i) => {
+      const y = 204 + i * 58;
+      const last = i === history.length - 1 ? 'is-new' : '';
+      const parts = p - 1;
+      return `<g class="hh-aside ${last}" data-hh-aside="${parts}x${k}">${cartonSvg(x + 30, y + 22, 44, 36, '', last)}<text x="${x + 60}" y="${y + 18}">${parts} part${parts > 1 ? 's' : ''}</text><text x="${x + 60}" y="${y + 36}">de ${txtN(k)} pot${k > 1 ? 's' : ''}</text></g>`;
+    })
+    .join('');
+  return `<rect class="hh-reserve" x="${x}" y="154" width="170" height="402" rx="12"/><text class="hh-reserve__title" x="${x + 85}" y="182" text-anchor="middle">Mises de côté</text>${rows}`;
 }
 /** The rail of labels at the top of the table: the sharings done, in HIS order. */
 export const railSvg = (labels, y = 94) =>

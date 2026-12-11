@@ -387,3 +387,37 @@
 .hh-lab small {
   color: #5a6788;
 }
+/* The reserve: where the other parts of each sharing went. */
+.hh-reserve {
+  fill: rgba(255, 255, 255, 0.7);
+  stroke: #c9d6f5;
+  stroke-width: 2;
+}
+.hh-reserve__title {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #1f2a52;
+}
+.hh-aside text {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #1f2a52;
+}
+.hh-aside.is-new {
+  animation: hh-aside-in 0.7s ease-out;
+}
+@keyframes hh-aside-in {
+  from {
+    transform: translateX(-260px);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hh-aside.is-new {
+    animation: none;
+  }
+}
