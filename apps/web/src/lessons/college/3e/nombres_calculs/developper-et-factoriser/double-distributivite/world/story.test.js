@@ -132,9 +132,20 @@ describe('the voice', () => {
     }
   });
   it('a formula is read the way it is said', () => {
-    expect(spoken('$(x + 3)(x + 2) = x^2 + 5x + 6$')).toBe(
-      'parenthèse, ixe plus 3, fin de parenthèse parenthèse, ixe plus 2, fin de parenthèse égale ixe au carré plus 5 ixe plus 6',
+    // brackets are read as a teacher says them, never named sign by sign (founder, 2026-12-11: his own sentence)
+    expect(spoken('$(a + b)(c + d) = a(c + d) + b(c + d)$')).toBe(
+      'a plus b, le tout multiplié par c plus d, est égal à a multiplié par c plus d, plus b multiplié par c plus d',
     );
+    expect(spoken('$(x + 3)(x + 2) = x^2 + 5x + 6$')).toBe(
+      'ixe plus 3, le tout multiplié par ixe plus 2, est égal à ixe au carré plus 5 ixe plus 6',
+    );
+    // a chain cut at « = » for the card reads as one calculation
+    expect(spoken('Oui : $(x + 4)(x - 1)$ $= x^2 - x + 4x - 4$ $= x^2 + 3x - 4$.')).toBe(
+      'Oui: ixe plus 4, le tout multiplié par ixe moins 1, est égal à ixe au carré moins ixe plus 4 ixe moins 4, est égal à ixe au carré plus 3 ixe moins 4.',
+    );
+    expect(spoken('$ac + ad + bc + bd$')).toBe('a c plus a d plus b c plus b d');
+    expect(spoken('Avec $x = 1$, on teste.')).toBe('Avec ixe égal à 1, on teste.');
+    for (const [id, l] of lines) expect(l.say, id).not.toMatch(/fin de parenthèse/);
     expect(spoken('$4 \\times (-1)$')).toBe('4 fois moins 1');
     expect(spoken('des x² et des 3x')).toBe('des ixe au carré et des 3x');
     expect(spoken('chez Mme Petit')).toBe('chez Madame Petit');

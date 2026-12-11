@@ -639,8 +639,7 @@ const STORY0 = {
       sumQ: '$3x$ et $2x$ sont dans la même pile. Combien de x en tout ? Tape le nombre.',
       sumSmall: 'réduis la pile des x',
       sumNo: (v) => `${num(v)}x ? On ajoute les x de la pile, on ne les multiplie pas.`,
-      proved:
-        'Oui : $(x + 2)(x + 3) = x^2 + 5x + 6$, exactement le programme B. Les deux programmes sont égaux pour tous les nombres.',
+      proved: 'Oui : $(x + 2)(x + 3)$ $= x^2 + 5x + 6$ : le programme B. Égaux pour tous les nombres.',
       dire: 'Alors, comment prouve-t-on que deux programmes donnent toujours le même résultat ?',
       direQ: 'Pour le prouver…',
       named: 'Oui ! On développe, on réduit, on compare : la preuve vaut pour tous les nombres.',

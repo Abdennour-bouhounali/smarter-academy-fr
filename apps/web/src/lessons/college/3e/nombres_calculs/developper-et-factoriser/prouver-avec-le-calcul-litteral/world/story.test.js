@@ -176,8 +176,11 @@ describe('the voice', () => {
   });
   it('a formula is read the way it is said', () => {
     expect(spoken('$(x + 2)(x + 3) = x^2 + 5x + 6$')).toBe(
-      'parenthèse, ixe plus 2, fin de parenthèse parenthèse, ixe plus 3, fin de parenthèse égale ixe au carré plus 5 ixe plus 6',
+      'ixe plus 2, le tout multiplié par ixe plus 3, est égal à ixe au carré plus 5 ixe plus 6',
     );
-    expect(spoken('$3(n + 1)$')).toBe('3 parenthèse, n plus 1, fin de parenthèse');
+    // brackets are read as a teacher says them, never named sign by sign (founder, 2026-12-11)
+    expect(spoken('$3(n + 1)$')).toBe('3 multiplié par n plus 1');
+    expect(spoken('$(2 + 3) \\times 4 = 20$')).toBe('2 plus 3, le tout fois 4 est égal à 20');
+    for (const [id, l] of lines) expect(l.say, id).not.toMatch(/fin de parenthèse/);
   });
 });

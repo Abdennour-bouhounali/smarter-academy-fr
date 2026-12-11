@@ -138,9 +138,11 @@ describe('the voice', () => {
   });
   it('a formula is read the way it is said', () => {
     expect(spoken('$(x + 3)(x - 3) = x^2 - 9$')).toBe(
-      'parenthèse, ixe plus 3, fin de parenthèse parenthèse, ixe moins 3, fin de parenthèse égale ixe au carré moins 9',
+      'ixe plus 3, le tout multiplié par ixe moins 3, est égal à ixe au carré moins 9',
     );
-    expect(spoken('$(x + 3)^2$')).toBe('parenthèse, ixe plus 3, fin de parenthèse au carré');
+    // brackets are read as a teacher says them, never named sign by sign (founder, 2026-12-11)
+    expect(spoken('$(x + 3)^2$')).toBe('ixe plus 3, le tout au carré');
+    for (const [id, l] of lines) expect(l.say, id).not.toMatch(/fin de parenthèse/);
     expect(spoken('$4x^2 - 49$')).toBe('4 ixe au carré moins 49');
     expect(spoken('chez Mme Marchand')).toBe('chez Madame Marchand');
   });

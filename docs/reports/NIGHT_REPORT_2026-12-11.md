@@ -282,3 +282,41 @@ Also done: the worktree `.wt-legacy` is removed (its 481 links unlinked first; t
   queue first.
 
 **Battery:** 92 %, « Charging ».
+
+## Two fixes of the morning — Zéro's card cut on the right, and brackets read aloud
+
+**Asked by the founder** on `double-distributivite`, with two pictures: the card « Oui : le gâteau fait … » ran out of
+its box on the right; and a formula with brackets must be read « a plus b, le tout multiplié par c plus d, est égal à
+a multiplié par c plus d, plus b multiplié par c plus d. »
+
+**The card.** KaTeX never wraps a formula, and the card's text column is about 218 px: a chain of equalities pushed
+the sentence and the voice keys out of the card. Every fixed sentence of the thirteen kit2d lessons was measured in a
+real card: ten were too wide, all in the chapter « Développer et factoriser ». Each chain is now cut into one formula
+per « = », so it wraps; three of them still took five or six lines and were shortened to four.
+
+**The voice.** A new shared reader, `kit2d/spokenMath.js` (`bracketsSpoken`, `lettersSpoken`), with its tests. The four
+lessons of the chapter use it: « A, le tout multiplié par B », « k multiplié par B », « A, le tout au carré », « moins
+la parenthèse B »; « = » is « est égal à », and a second « = » of one calculation takes a pause. The old « parenthèse
+… fin de parenthèse » is gone. One fault found by the local ear on the way: « x = 0 : 2 × 3 » was heard « 0 sur 2 »;
+a colon between two numbers is now a pause.
+
+**A guard for every walk.** `e2e/lib/walk.mjs` now fails a screen where a formula is wider than Zéro's card, and the
+walk of « Le cadre extensible » photographs the very step of the founder's picture.
+
+**Checked**
+
+- The four lessons' tests and the reader's: 372 passed.
+- The walk `cake-frame.mjs` at 1366×768: 713 checks, 0 FAIL, before the guard was added; run again with it from the
+  cake step (609 checks, 0 FAIL), where the card of the picture is seen on four lines inside its box.
+- 348 fixed sentences of the four lessons measured in a real card: none wider than its column.
+- Voice: 80 clips made again with `--missing` (about 8 300 characters), after a first run that re-made 46 clips of
+  `double-distributivite` (5 007 characters), 38 of them for nothing — a plain run re-makes every clip the local ear
+  refuses. Cloud TTS, free tier.
+
+**Not checked**
+
+- No ear heard the clips: the local checker writes « x » where the voice says « ixe », so it marks most formula clips
+  « WRONG »; I compared its transcript with the text by script, and read the doubtful ones.
+- The walks of the three other lessons (`judo-tournament`, `talent-show`, `bd-festival`) were not run again.
+- Thirty cards of the chapter are taller than four lines; they were so before, and are not cut. Not swept.
+- The readers of the other chapters (function notation « f(x) », equations) keep their own rules.

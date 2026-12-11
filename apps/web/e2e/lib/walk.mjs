@@ -270,6 +270,19 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
             if (r.height > 0 && (r.top < -2 || r.bottom > window.innerHeight + 2 || r.left < -2 || r.right > window.innerWidth + 2)) bad.push(`leaves the screen: ${sel} (${Math.round(r.left)},${Math.round(r.top)} → ${Math.round(r.right)},${Math.round(r.bottom)} of ${window.innerWidth}×${window.innerHeight})`);
           }
         }
+        // Zéro's card: a formula never wraps (KaTeX), so one wider than the card's text column pushes the sentence and
+        // the voice keys out of the card (founder, 2026-12-11, « Le cadre extensible »): cut the chain at each « = »
+        for (const p of document.querySelectorAll('p')) {
+          if (![...p.attributes].some((a) => /^data-[a-z0-9]+-say-text$/.test(a.name))) continue;
+          const card = p.parentElement.getBoundingClientRect();
+          if (card.width === 0) continue;
+          const keys = [...p.parentElement.children].find((c) => /-say__voice$/.test(String(c.className)))?.getBoundingClientRect();
+          const edge = keys?.width > 0 ? keys.left : card.right - 14;
+          for (const k of p.querySelectorAll('.katex')) {
+            const r = k.getBoundingClientRect();
+            if (r.width > 0 && r.right > edge + 2) bad.push(`a formula is wider than Zéro's card (${Math.round(r.right - edge)} px): « ${k.querySelector('annotation')?.textContent ?? ''} »`);
+          }
+        }
         if (document.documentElement.scrollHeight > window.innerHeight + 1 || document.documentElement.scrollWidth > window.innerWidth + 1) bad.push(`the page itself scrolls (${document.documentElement.scrollWidth}×${document.documentElement.scrollHeight})`);
         return { bad: [...new Set(bad)], small };
       });

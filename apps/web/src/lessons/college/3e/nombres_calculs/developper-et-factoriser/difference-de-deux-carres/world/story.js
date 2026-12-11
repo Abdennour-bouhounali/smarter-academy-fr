@@ -480,7 +480,7 @@ const STORY0 = {
       bigQ: 'Le grand carré de côté $2x$, combien de carrés $x^2$ contient-il ?',
       bigSmall: 'compte les carrés de côté x',
       bigNo: (v) => `${num(v)} ? Compte sur le tatami les carrés de côté x.`,
-      bigOk: 'Oui : $(2x + 3)(2x - 3) = 4x^2 - 9$. Le carré de $2x$, moins le carré de 3.',
+      bigOk: 'Oui : $(2x + 3)(2x - 3)$ $= 4x^2 - 9$. Le carré de $2x$, moins le carré de 3.',
       hugo: 'Hugo, de l’équipe des minimes, regarde le chariot : « $(x + 3)(x - 3) = x^2 - 6$, non ? »',
       hugoQ: 'Qu’en penses-tu ?',
       hugoOk: 'Oui. Ce qui part est un carré de 3 sur 3 : 9 tapis, pas 6.',
@@ -518,8 +518,7 @@ const STORY0 = {
       rootQ: 'Et le poste de 49 m² : quel est son côté ?',
       rootSmall: 'tape le nombre',
       rootNo: (v) => `${num(v)} ? Un poste de ${num(v)} sur ${num(v)} n’occupe pas 49 m².`,
-      bigDone:
-        'Oui : $4x^2 - 49 = (2x + 7)(2x - 7)$. Chaque terme écrit comme un carré, puis la somme fois la différence.',
+      bigDone: 'Oui : $4x^2 - 49$ $= (2x + 7)(2x - 7)$. Deux carrés, puis la somme fois la différence.',
       trap: 'Mme Marchand lit une autre feuille : $x^2 + 16$. Un carré de côté x, et un carré de 16 en plus.',
       trapQ: 'Peut-on factoriser $x^2 + 16$ de la même façon ?',
       trapOk: 'Oui. Rien n’est retiré : ce n’est pas une différence. La règle ne s’applique pas.',

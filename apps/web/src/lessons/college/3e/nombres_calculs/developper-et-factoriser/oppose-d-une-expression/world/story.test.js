@@ -133,11 +133,11 @@ describe('the voice', () => {
     }
   });
   it('a formula is read the way it is said', () => {
-    expect(spoken('$-(3x + 5) = -3x - 5$')).toBe(
-      'moins parenthèse, 3 ixe plus 5, fin de parenthèse égale moins 3 ixe moins 5',
-    );
+    expect(spoken('$-(3x + 5) = -3x - 5$')).toBe('moins la parenthèse 3 ixe plus 5, est égal à moins 3 ixe moins 5');
     expect(spoken('$-3 \\times (-2)$')).toBe('moins 3 fois moins 2');
-    expect(spoken('$3(x + 2) =$')).toBe('3 parenthèse, ixe plus 2, fin de parenthèse égale');
+    // brackets are read as a teacher says them, never named sign by sign (founder, 2026-12-11)
+    expect(spoken('$3(x + 2) =$')).toBe('3 multiplié par ixe plus 2, est égal à');
+    for (const [id, l] of lines) expect(l.say, id).not.toMatch(/fin de parenthèse/);
     expect(spoken('Écrire −A')).toBe('Écrire moins A');
     expect(spoken('au stand de Mme Garnier')).toBe('au stand de Madame Garnier');
     expect(spoken('La table soit VIDE.')).toBe('La table soit vide.');

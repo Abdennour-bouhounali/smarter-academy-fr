@@ -353,6 +353,9 @@ await w.run(async () => {
     await w.shot(page, '15-gateau-named');
     await wrongThenRight('ga-a1', 6, 5, 'gateau, the x');
     await answer('ga-a0', 6);
+    // the whole cake read: the chain of equalities stays inside Zéro's card (founder, 2026-12-11)
+    await until(() => /le gâteau fait/.test(document.querySelector('[data-k2-say-text]')?.textContent ?? ''));
+    await w.shot(page, '15b-gateau-read');
     await reason('ga-dire', true);
     // PRÉVOIR: HIS number told, a new frame; then the right number
     await answer('ga-pred-0', 4);

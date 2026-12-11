@@ -509,7 +509,7 @@ const STORY0 = {
       albumsQ: 'Combien d’albums seuls reste-t-il ?',
       albumsSmall: 'les albums qui restent',
       countNo: (v) => `${num(v)} ? Compte de nouveau ce qui reste sur la table.`,
-      readOk: 'Oui : il reste $5x + 1$. Et le calcul s’écrit $7x + 4 - (2x + 3) = 7x + 4 - 2x - 3 = 5x + 1$.',
+      readOk: 'Oui. Le calcul s’écrit $7x + 4 - (2x + 3)$ $= 7x + 4 - 2x - 3$ $= 5x + 1$.',
       dire: 'Alors, que fait un signe $-$ devant une parenthèse ?',
       direQ: 'Un signe − devant une parenthèse…',
       named:
@@ -521,7 +521,7 @@ const STORY0 = {
       predOk: (v) => `On vide le sac : il reste ${num(v)} albums seuls. Bien vu !`,
       predMiss: (v) =>
         `Avec ${num(v)} albums, le compte n’y est pas : regarde le signe de chaque pièce du sac. Une autre école arrive.`,
-      hugo: 'Hugo calcule le stock de son stand : « $8x - (3x - 7) = 5x - 7$. »',
+      hugo: 'Hugo calcule le stock de son stand : « $8x - (3x - 7)$ $= 5x - 7$. »',
       hugoQ: 'Qu’en penses-tu ?',
       hugoOk: 'Oui. Le signe $-$ change le signe de chaque terme : $8x - 3x + 7 = 5x + 7$.',
       copy: 'Dernière étape de la commande : développer et réduire, comme au brevet.',

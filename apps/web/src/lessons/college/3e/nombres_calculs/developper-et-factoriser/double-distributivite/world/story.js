@@ -526,7 +526,9 @@ const STORY0 = {
       a0Q: 'Et le nombre seul ? Tape-le.',
       a0Small: 'la petite part',
       a0No: (v) => `${num(v)} ? Regarde les deux côtés de la petite part.`,
-      readOk: 'Oui : le gâteau fait $x^2 + 5x + 6$. On écrit $(x + 3)(x + 2) = x^2 + 2x + 3x + 6 = x^2 + 5x + 6$.',
+      // a chain of equalities is cut at each « = » into its own formula: a formula never wraps, and one longer than
+      // Zéro's card pushed the sentence and the voice keys out of it (seen by the founder, 2026-12-11)
+      readOk: 'Oui : le gâteau fait $(x + 3)(x + 2)$ $= x^2 + 2x + 3x + 6$ $= x^2 + 5x + 6$.',
       dire: 'Alors, comment développe-t-on $(x + 3)(x + 2)$ ?',
       direQ: 'Pour développer $(a + b)(c + d)$…',
       named:
@@ -561,7 +563,7 @@ const STORY0 = {
       a0Q: 'Et le nombre seul ? Tape-le avec son signe.',
       a0Small: 'il est parti avec la bande',
       a0No: (v) => `${num(v)} ? Ce nombre est parti avec la bande rouge : pense à son signe.`,
-      readOk: 'Oui : $(x + 4)(x - 1) = x^2 - x + 4x - 4 = x^2 + 3x - 4$.',
+      readOk: 'Oui : $(x + 4)(x - 1)$ $= x^2 - x + 4x - 4$ $= x^2 + 3x - 4$.',
       dire: 'Alors, que devient un signe $-$ quand on développe ?',
       direQ: 'Dans $(x + 4)(x - 1)$, le terme $-1$…',
       named: 'Oui ! Chaque terme garde son signe, et chaque produit suit la règle des signes.',
@@ -570,7 +572,7 @@ const STORY0 = {
       predictSmall: 'tape le nombre, avec son signe',
       predOk: (v) => `Le couteau passe : le nombre seul est ${num(v)}. Bien vu !`,
       predMiss: (v) => `${num(v)} ? Regarde le signe des deux nombres multipliés. Une autre commande arrive.`,
-      hugo: 'Hugo développe la commande : « $(x + 4)(x - 1) = x^2 + 3x + 4$. »',
+      hugo: 'Hugo développe la commande : « $(x + 4)(x - 1)$ $= x^2 + 3x + 4$. »',
       hugoQ: 'Qu’en penses-tu ?',
       hugoOk: 'Oui. $4 \\times (-1) = -4$ : on trouve $x^2 + 3x - 4$.',
       copy: 'Dernière étape du cadre : développer et réduire, comme au brevet.',
@@ -595,8 +597,7 @@ const STORY0 = {
       second: 'Léo a développé une deuxième commande, $(x + 5)(x - 1)$ : il a écrit $x^2 + 4x + 5$. On la teste aussi.',
       disagree: (a, f) => `Le cadre donne ${a} carreaux, la formule de Léo donne ${f}.`,
       verdictQ: 'Alors ?',
-      verdictOk:
-        'Oui ! Une seule valeur où les deux diffèrent prouve une erreur. Léo corrige : $(x + 5)(x - 1) = x^2 + 4x - 5$.',
+      verdictOk: 'Oui ! Une seule valeur suffit à prouver l’erreur. Léo corrige : $(x + 5)(x - 1)$ $= x^2 + 4x - 5$.',
       dire: 'Alors, que prouve un test avec une valeur ?',
       direQ: 'Si les deux côtés donnent des nombres différents pour une valeur, alors…',
       named: 'Oui ! Une valeur où les deux côtés diffèrent prouve une erreur.',
