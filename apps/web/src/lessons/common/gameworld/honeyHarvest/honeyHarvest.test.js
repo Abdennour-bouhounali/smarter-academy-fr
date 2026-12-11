@@ -100,6 +100,10 @@ describe('the scenes', () => {
     expect(POTS_MAX).toBe(90);
     expect((lotSvg(60).match(/class="hh-pot /g) ?? []).length).toBe(60);
     expect(lotSvg(495)).toContain('495 pots');
+    // a small lot says its count too, and so does each part of a sharing (founder, 2026-12-11)
+    expect(lotSvg(11)).toContain('>11 pots<');
+    expect(lotSvg(1)).toContain('>1 pot<');
+    expect((lotSvg(60, { p: 5, ok: true }).match(/>12 pots</g) ?? []).length).toBe(5);
     expect(lotSvg(495)).not.toContain('class="hh-pot ');
     // the grid of 90 pots fits the lot's box
     const g = fitGrid(90, LOT.w, LOT.h);

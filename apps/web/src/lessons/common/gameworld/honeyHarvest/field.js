@@ -220,6 +220,10 @@ export const LOT_C = [LOT.x + LOT.w / 2, LOT.y + LOT.h / 2];
 /** The largest lot drawn pot by pot; a bigger one is cartons (design, « Rules shared »). */
 export const POTS_MAX = 90;
 
+/** The room kept over a lot of pots for its count, and the count itself: « 11 pots », « 1 pot ». */
+const COUNT_H = 34;
+const countSvg = (n, x, y, size = 18) =>
+  `<text class="hh-count" data-hh-count="${n}" x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="800" fill="${INK}">${txtN(n)} pot${n > 1 ? 's' : ''}</text>`;
 /**
  * THE LOT on the table. `split`: { p, ok } — the pots fall in p groups (ok: the groups are equal and none is left; not
  * ok: `n % p` pots left over, blinking). A lot of more than 90 pots is a carton, or p cartons with their count. → svg
@@ -228,9 +232,10 @@ export function lotSvg(n, split = null, { pick = false } = {}) {
   const big = n > POTS_MAX;
   if (!split) {
     if (big) return cartonSvg(LOT_C[0], LOT_C[1], 300, 200, `${txtN(n)} pots`, 'is-lot') + `<g data-hh-lot="${n}"></g>`;
-    return `<g data-hh-lot="${n}">${potsIn(n, LOT.x, LOT.y, LOT.w, LOT.h)
+    // the count is written over the lot whatever its size (founder, 2026-12-11: 11 pots had no number)
+    return `<g data-hh-lot="${n}">${potsIn(n, LOT.x, LOT.y + COUNT_H, LOT.w, LOT.h - COUNT_H)
       .map(([x, y, s]) => potSvg(x, y, s))
-      .join('')}</g>`;
+      .join('')}${countSvg(n, LOT_C[0], LOT.y + 26)}</g>`;
   }
   const { p } = split;
   const k = Math.floor(n / p);
@@ -248,9 +253,10 @@ export function lotSvg(n, split = null, { pick = false } = {}) {
     out += `<rect class="hh-group ${cls}" x="${bx + 4}" y="${by + 4}" width="${bw - 8}" height="${bh - 8}" rx="10"/>`;
     if (big) out += cartonSvg(bx + bw / 2, by + bh / 2, Math.min(bw - 24, 150), Math.min(bh - 24, 90), txtN(k), cls);
     else
-      out += potsIn(k, bx + 8, by + 8, bw - 16, bh - 16, 30)
-        .map(([x, y, s]) => potSvg(x, y, s, cls))
-        .join('');
+      out +=
+        potsIn(k, bx + 8, by + 8 + COUNT_H, bw - 16, bh - 16 - COUNT_H, 30)
+          .map(([x, y, s]) => potSvg(x, y, s, cls))
+          .join('') + countSvg(k, bx + bw / 2, by + 28, 15);
   }
   if (rest)
     out += `<rect class="hh-rest" x="${LOT.x + LOT.w - restW + 6}" y="${LOT.y + 4}" width="${restW - 10}" height="${LOT.h - 8}" rx="10"/>${potsIn(
