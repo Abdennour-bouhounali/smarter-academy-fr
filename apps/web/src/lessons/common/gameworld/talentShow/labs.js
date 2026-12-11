@@ -41,12 +41,7 @@ export function labLines(n, kind) {
 }
 
 /** Inès's slip a, k, b played on x: the expression after each step, in LaTeX (PURE). */
-const slipOf = ({ a, k, b }) => [
-  'x',
-  `x + ${a}`,
-  `${k}(x + ${a})`,
-  b ? `${k}(x + ${a}) - ${b}` : `${k}(x + ${a})`,
-];
+const slipOf = ({ a, k, b }) => ['x', `x + ${a}`, `${k}(x + ${a})`, b ? `${k}(x + ${a}) - ${b}` : `${k}(x + ${a})`];
 /** What the slip gives at the end: k·x + (k·a − b) (PURE). */
 export const slipResult = ({ a, k, b }) => ({ a1: k, a0: k * a - b });
 /** The numbers a spectator sees when his number is x, step by step (PURE). */
