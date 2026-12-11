@@ -3,7 +3,7 @@
 // A lane that is NOT the right one first (the world says what is wrong with HIS choice, marks no answer right, and gives
 // ONE other question on the same idea), then the right lanes with ↑ ↓ and « Foncer »; the end card is a REPORT: one
 // skill « À revoir » (the first question's) with the link to the lesson that teaches it — `link` is what that link must
-// match —, the others « ✓ Acquis ». `notion-de-fonction.tunable.mjs` keeps its own copy (the model, left as validated).
+// match, `null` when that lesson is not built yet (the report then shows no link) —, the others « ✓ Acquis ». `notion-de-fonction.tunable.mjs` keeps its own copy (the model, left as validated).
 
 export const warmupWalk =
   ({ link, questions = 4 }) =>
@@ -83,5 +83,10 @@ export const warmupWalk =
       bilan.weak === 1 && bilan.ok >= 2,
       `warm-up: the end card — ${bilan.weak} to revise, ${bilan.ok} acquired`,
     );
-    H.w.check(link.test(bilan.link ?? ''), `warm-up: « À revoir » links to its lesson (${bilan.link})`);
+    H.w.check(
+      link ? link.test(bilan.link ?? '') : bilan.link === null,
+      link
+        ? `warm-up: « À revoir » links to its lesson (${bilan.link})`
+        : `warm-up: « À revoir » has no link, its lesson is not built yet (${bilan.link})`,
+    );
   };

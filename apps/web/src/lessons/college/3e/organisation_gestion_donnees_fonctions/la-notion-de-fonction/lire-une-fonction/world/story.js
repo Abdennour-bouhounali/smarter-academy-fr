@@ -89,9 +89,8 @@ const STORY0 = {
     topics: {
       lettre: {
         name: 'Remplacer une lettre par un nombre',
-        path: '/courses/college/5e/nombres_calculs/calcul-litteral-5e',
       },
-      repere: { name: 'Placer un point dans un repère', path: '/courses/college/5e/espace_geometrie/reperage-5e' },
+      repere: { name: 'Placer un point dans un repère' },
       mots: {
         name: 'Image et antécédent',
         path: '/courses/college/3e/organisation_gestion_donnees_fonctions/notion-de-fonction',

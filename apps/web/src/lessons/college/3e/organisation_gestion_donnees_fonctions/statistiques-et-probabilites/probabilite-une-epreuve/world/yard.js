@@ -142,15 +142,11 @@ export const BREVET = typeset({
 });
 
 // —— the warm-up road ——
-const PROBA5 = { title: 'Probabilités (5e)', path: '/courses/college/5e/donnees_probabilites/probabilites-5e' };
-const RAT5 = { title: 'Nombres rationnels (5e)', path: '/courses/college/5e/nombres_calculs/nombres-rationnels-5e' };
-const RAT4 = { title: 'Nombres rationnels (4e)', path: '/courses/college/4e/nombres_calculs/nombres-rationnels-4e' };
 export const SKILLS = typeset({
   issue: {
     name: 'Reconnaître une issue',
     recall: 'Une issue est un résultat possible d’une expérience dont on ne peut pas prévoir le résultat.',
     ex: 'On lance un dé à six faces : ses issues sont $1$, $2$, $3$, $4$, $5$ et $6$.',
-    lesson: PROBA5,
     more: [
       {
         q: 'On tire une lettre du mot « MATHS ». Le nombre d’issues',
@@ -170,7 +166,6 @@ export const SKILLS = typeset({
     name: 'Écrire une part en fraction',
     recall: 'Une part d’un tout s’écrit comme une fraction : le nombre d’éléments de la part sur le nombre total.',
     ex: '$3$ crayons rouges dans une boîte de $10$ crayons : $\\dfrac{3}{10}$ des crayons sont rouges.',
-    lesson: RAT5,
     more: [
       {
         q: '$5$ élèves sur $20$ portent des lunettes. La fraction',
@@ -190,7 +185,6 @@ export const SKILLS = typeset({
     name: 'Retirer une fraction à l’unité',
     recall: 'Pour retirer une fraction à $1$, on écrit $1$ avec le même dénominateur.',
     ex: '$1 - \\dfrac{3}{8} = \\dfrac{8}{8} - \\dfrac{3}{8} = \\dfrac{5}{8}$.',
-    lesson: RAT4,
     more: [
       {
         q: '$1 - \\dfrac{2}{5}$',

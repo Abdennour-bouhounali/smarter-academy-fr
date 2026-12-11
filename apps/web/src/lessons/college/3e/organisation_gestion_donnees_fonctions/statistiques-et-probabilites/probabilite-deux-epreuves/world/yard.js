@@ -146,16 +146,12 @@ export const BREVET = typeset({
 });
 
 // —— the warm-up road ——
-const PROBA4 = { title: 'Probabilités (4e)', path: '/courses/college/4e/donnees_probabilites/probabilites-4e' };
-const TAB6 = { title: 'Tableaux (6e)', path: '/courses/college/6e/donnees_proportionnalite/tableaux' };
-const RAT4 = { title: 'Nombres rationnels (4e)', path: '/courses/college/4e/nombres_calculs/nombres-rationnels-4e' };
 export const SKILLS = typeset({
   compter: {
     name: 'Calculer une probabilité en comptant',
     recall:
       'Quand les issues sont équiprobables, la probabilité est le nombre d’issues favorables divisé par le nombre d’issues possibles.',
     ex: 'Un dé équilibré à six faces : la probabilité d’obtenir $5$ ou $6$ est $\\dfrac{2}{6}$.',
-    lesson: PROBA4,
     more: [
       {
         q: 'Un sac contient $2$ jetons verts et $7$ jetons noirs. La probabilité de tirer un jeton vert',
@@ -175,7 +171,6 @@ export const SKILLS = typeset({
     name: 'Lire un tableau à double entrée',
     recall: 'Dans un tableau à double entrée, une case se lit au croisement de sa ligne et de sa colonne.',
     ex: 'Un tableau de $3$ lignes et $5$ colonnes a $3 \\times 5 = 15$ cases.',
-    lesson: TAB6,
     more: [
       {
         q: 'Un tableau a $4$ lignes et $6$ colonnes. Son nombre de cases',
@@ -195,7 +190,6 @@ export const SKILLS = typeset({
     name: 'Retirer une fraction à l’unité',
     recall: 'Pour retirer une fraction à $1$, on écrit $1$ avec le même dénominateur.',
     ex: '$1 - \\dfrac{9}{16} = \\dfrac{16}{16} - \\dfrac{9}{16} = \\dfrac{7}{16}$.',
-    lesson: RAT4,
     more: [
       {
         q: '$1 - \\dfrac{4}{9}$',

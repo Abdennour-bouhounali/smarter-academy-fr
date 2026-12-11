@@ -76,17 +76,15 @@ describe('the road of « probabilite-une-epreuve »: three more stands of the sc
     expect(said).not.toMatch(/€|euro|\bprix\b|payer|argent|\bpari\b|\bmise\b|gagn|\blot\b|tombola|loterie/i);
   });
 
-  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it', () => {
+  it('the warm-up: the yard’s questions, every skill with its name and its reminder', () => {
     const w = ROAD.places[0];
     expect(() => checkWarmup(w.scene)).not.toThrow();
     expect(w.scene.items).toBe(QUIZ);
     expect(w.scene.skills).toBe(SKILLS);
     expect(QUIZ).toHaveLength(6);
     expect(Object.keys(SKILLS)).toEqual(['issue', 'part', 'reste']);
-    for (const s of Object.values(SKILLS))
-      expect(s.lesson.path).toMatch(
-        /^\/courses\/college\/[45]e\/(donnees_probabilites|nombres_calculs)\/[a-z-]+-[45]e$/,
-      );
+    // its lessons of 5e and 4e are not built yet: no link
+    for (const s of Object.values(SKILLS)) expect(s.lesson).toBeUndefined();
   });
 
   it('the wheel of colours: outcomes are counted, then compared — the word « équiprobables » comes last', () => {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { roundTo, formatFr, texFr, formatDec, texDec, parseDec, toLatinDigits, decEquals, decimalPlaces, THIN } from './numberFormat';
+import { roundTo, formatFr, texFr, parseDec, toLatinDigits, THIN } from './numberFormat';
 
 describe('roundTo', () => {
   it('neutralizes floating-point artifacts', () => {
@@ -30,32 +30,6 @@ describe('formatFr', () => {
 describe('texFr', () => {
   it('uses LaTeX thin-space escapes for thousands', () => {
     expect(texFr(1250)).toBe('1\\,250');
-  });
-});
-
-describe('formatDec', () => {
-  it('formats a simple decimal with a comma', () => {
-    expect(formatDec(3.5)).toBe('3,5');
-  });
-  it('respects minDecimals padding', () => {
-    expect(formatDec(3.5, { minDecimals: 2 })).toBe('3,50');
-  });
-  it('groups thousands and keeps the decimal part', () => {
-    expect(formatDec(1250.5)).toBe(`1${THIN}250,5`);
-  });
-  it('drops trailing zeros with no decimal part for whole numbers', () => {
-    expect(formatDec(4)).toBe('4');
-  });
-  it('returns empty string for null/undefined/NaN', () => {
-    expect(formatDec(null)).toBe('');
-    expect(formatDec(undefined)).toBe('');
-    expect(formatDec(NaN)).toBe('');
-  });
-});
-
-describe('texDec', () => {
-  it('wraps the decimal comma in braces for KaTeX spacing', () => {
-    expect(texDec(3.5)).toBe('3{,}5');
   });
 });
 
@@ -92,22 +66,5 @@ describe('parseDec — Arabic input', () => {
   it('rejects hexadecimal and exponent notation', () => {
     expect(parseDec('0x12')).toBeNaN();
     expect(parseDec('5e1')).toBeNaN();
-  });
-});
-
-describe('decEquals', () => {
-  it('treats floating-point-adjacent values as equal within tolerance', () => {
-    expect(decEquals(0.1 + 0.2, 0.3)).toBe(true);
-  });
-  it('rejects values that actually differ at the given precision', () => {
-    expect(decEquals(1, 1.1, 2)).toBe(false);
-  });
-});
-
-describe('decimalPlaces', () => {
-  it('counts significant decimal digits, trimming trailing zeros', () => {
-    expect(decimalPlaces(3.5)).toBe(1);
-    expect(decimalPlaces(3)).toBe(0);
-    expect(decimalPlaces(2.105)).toBe(3);
   });
 });

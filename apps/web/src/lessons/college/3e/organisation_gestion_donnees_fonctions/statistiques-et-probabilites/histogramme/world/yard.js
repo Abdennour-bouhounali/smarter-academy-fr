@@ -154,14 +154,11 @@ export const BREVET = typeset({
 });
 
 // —— the warm-up road ——
-const STAT4 = { title: 'Statistiques (4e)', path: '/courses/college/4e/donnees_probabilites/statistiques-4e' };
-const STAT5 = { title: 'Statistiques (5e)', path: '/courses/college/5e/donnees_probabilites/statistiques-5e' };
 export const SKILLS = typeset({
   encadrer: {
     name: 'Encadrer un nombre',
     recall: 'Un nombre est entre deux bornes s’il est au moins égal à la première et plus petit que la seconde.',
     ex: '$10 \\leqslant 12{,}4 < 15$ : $12{,}4$ est entre $10$ et $15$.',
-    lesson: STAT5,
     more: [
       {
         q: 'Le nombre $7{,}5$ est entre…',
@@ -188,7 +185,6 @@ export const SKILLS = typeset({
     recall:
       'L’effectif d’une valeur est le nombre de fois où elle apparaît. L’effectif total est le nombre de valeurs.',
     ex: 'Dans $4$ ; $7$ ; $4$ ; $9$, l’effectif de $4$ est $2$ et l’effectif total est $4$.',
-    lesson: STAT5,
     more: [
       {
         q: 'Dans $2$ ; $5$ ; $5$ ; $3$ ; $5$, l’effectif de $5$',
@@ -208,7 +204,6 @@ export const SKILLS = typeset({
     name: 'Calculer une fréquence',
     recall: 'La fréquence d’une valeur est son effectif divisé par l’effectif total.',
     ex: '$5$ élèves sur $20$ : $\\dfrac{5}{20} = 0{,}25$, soit $25\\,\\%$.',
-    lesson: STAT4,
     more: [
       {
         q: '$1$ élève sur $4$, en pourcentage',

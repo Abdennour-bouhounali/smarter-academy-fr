@@ -201,17 +201,11 @@ export const BREVET = typeset({
 });
 
 // —— the warm-up road ——
-const PUISS4 = { title: 'Puissances (4e)', path: '/courses/college/4e/nombres_calculs/puissances-4e' };
-const ESPACE4 = {
-  title: 'Représentation de l’espace (4e)',
-  path: '/courses/college/4e/espace_geometrie/representations-espace-4e',
-};
 export const SKILLS = typeset({
   cube: {
     name: 'Calculer le cube d’un nombre',
     recall: 'Le cube d’un nombre est ce nombre multiplié trois fois par lui-même : $a^3 = a \\times a \\times a$.',
     ex: '$4^3 = 4 \\times 4 \\times 4 = 64$.',
-    lesson: PUISS4,
     more: [
       { q: '$2^3$ est égal à', o: ['$8$', '$6$', '$9$'], a: 0, why: '$2 \\times 2 \\times 2 = 8$.' },
       { q: '$10^3$ est égal à', o: ['$1\\,000$', '$30$', '$100$'], a: 0, why: '$10 \\times 10 \\times 10 = 1\\,000$.' },
@@ -242,7 +236,6 @@ export const SKILLS = typeset({
     recall:
       'Une pyramide ou un cône occupe le tiers du pavé ou du cylindre de même base et de même hauteur : $\\dfrac{1}{3} \\times$ aire de la base $\\times$ hauteur.',
     ex: 'Un cône de rayon $3$ cm et de hauteur $4$ cm : $\\dfrac{1}{3} \\times \\pi \\times 3^2 \\times 4 = 12\\pi$ cm³.',
-    lesson: ESPACE4,
     more: [
       {
         q: 'Une pyramide a une base d’aire $30$ cm² et une hauteur de $5$ cm. Son volume est',

@@ -88,18 +88,14 @@ describe('the road of « frequence-et-probabilite »: the last three stands of t
     expect(said).not.toMatch(/\barbres?\b|branche/i);
   });
 
-  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it', () => {
+  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it when one exists', () => {
     const w = ROAD.places[0];
     expect(() => checkWarmup(w.scene)).not.toThrow();
     expect(w.scene.items).toBe(QUIZ);
     expect(w.scene.skills).toBe(SKILLS);
     expect(QUIZ).toHaveLength(6);
     expect(Object.keys(SKILLS)).toEqual(['frequence', 'compter', 'partager']);
-    expect(Object.values(SKILLS).map((s) => s.lesson.path)).toEqual([
-      '/courses/college/4e/donnees_probabilites/statistiques-4e',
-      '/courses/college/4e/donnees_probabilites/probabilites-4e',
-      '/courses/college/5e/nombres_calculs/nombres-rationnels-5e',
-    ]);
+    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([null, null, null]);
   });
 
   it('the club’s spreadsheet: the bounds of a numbered game, then the numbers that stand for a colour', () => {

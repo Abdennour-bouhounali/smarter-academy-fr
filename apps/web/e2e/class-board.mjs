@@ -65,7 +65,6 @@ function lessonDir(id) {
       const p = join(d, n);
       if (!statSync(p).isDirectory()) continue;
       if (n === id && existsSync(join(p, 'lesson.config.js'))) return p;
-      if (n === 'legacy') continue;
       const r = walk(p);
       if (r) return r;
     }

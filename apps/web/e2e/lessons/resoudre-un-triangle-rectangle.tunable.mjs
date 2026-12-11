@@ -276,7 +276,7 @@ async function haubans(H) {
 export default {
   places: {
     echauffement: warmupWalk({
-      link: /^\/courses\/college\/(3e\/espace_geometrie\/(cosinus-sinus-tangente|calculer-un-angle)|4e\/espace_geometrie\/pythagore-4e)$/,
+      link: /^\/courses\/college\/3e\/espace_geometrie\/(cosinus-sinus-tangente|calculer-un-angle)$/,
       questions: 6,
     }),
     'atelier-des-cordes': atelier,

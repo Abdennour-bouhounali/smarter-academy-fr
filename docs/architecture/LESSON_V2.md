@@ -363,8 +363,8 @@ A lesson's rules are written ONCE, in two plain files of its folder, and a progr
   « Bientôt » is the DATABASE's word (`coming_soon` / `draft`), not the catalogue's: after a backup of the local base,
   `node packages/core/curriculum/exportCurriculum.mjs`, `node packages/core/curriculum/exportContentRegistry.mjs`, then
   in `apps/api` `php8.4 artisan smarter:import-curriculum`, `smarter:import-content-registry`,
-  `smarter:publish-available-content`; `smarter:lesson-inventory` must read `available | published`. A retired old
-  lesson's row is archived, never deleted (LEGACY_LESSONS.md §5).
+  `smarter:publish-available-content`; `smarter:lesson-inventory` must read `available | published`. A retired
+  lesson's row is archived, never deleted.
 - **Compiled today**: `difference-de-deux-carres` and `prouver-avec-le-calcul-litteral` — their knowledge sheets and
   their 50 sheets each (strict validation green). Their `revision.js`, and every file of the other lessons, are still
   the hand-written ones.

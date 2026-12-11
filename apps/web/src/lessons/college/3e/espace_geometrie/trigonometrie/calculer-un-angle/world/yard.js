@@ -166,7 +166,6 @@ const TRIGO = {
   title: 'Cosinus, sinus et tangente d’un angle (3e)',
   path: '/courses/college/3e/espace_geometrie/cosinus-sinus-tangente',
 };
-const DEC6 = { title: 'Nombres décimaux (6e)', path: '/courses/college/6e/nombres_calculs/nombres-decimaux' };
 export const SKILLS = typeset({
   ecrire: {
     name: 'Écrire le cosinus, le sinus, la tangente',
@@ -215,7 +214,6 @@ export const SKILLS = typeset({
     recall:
       'Pour arrondir, on regarde le chiffre qui suit celui que l’on garde : de $0$ à $4$ on garde, de $5$ à $9$ on passe au suivant.',
     ex: '$4{,}27$ arrondi au dixième donne $4{,}3$ ; arrondi à l’unité, il donne $4$.',
-    lesson: DEC6,
     more: [
       {
         q: '$9{,}14$ arrondi au dixième donne',

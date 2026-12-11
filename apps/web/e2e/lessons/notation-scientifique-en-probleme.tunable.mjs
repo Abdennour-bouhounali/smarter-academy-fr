@@ -157,7 +157,7 @@ const board = (tag, kind, twist, hows, lines, seen) => async (H) => {
 export default {
   places: {
     echauffement: warmupWalk({
-      link: /^\/courses\/college\/4e\/nombres_calculs\/puissances-4e$/,
+      link: null,
       questions: 6,
     }),
     // the exponent one rank too far: another number, his pin lands elsewhere on the ruler

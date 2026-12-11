@@ -183,10 +183,6 @@ export const BREVET = typeset({
 });
 
 // —— the warm-up road ——
-const PYTH4 = {
-  title: 'Le théorème de Pythagore (4e)',
-  path: '/courses/college/4e/espace_geometrie/pythagore-4e',
-};
 const TRIGO = {
   title: 'Cosinus, sinus et tangente d’un angle (3e)',
   path: '/courses/college/3e/espace_geometrie/cosinus-sinus-tangente',
@@ -201,7 +197,6 @@ export const SKILLS = typeset({
     recall:
       'Dans un triangle rectangle, le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés.',
     ex: 'Côtés de l’angle droit $6$ cm et $8$ cm : $36 + 64 = 100$, l’hypoténuse mesure $10$ cm.',
-    lesson: PYTH4,
     more: [
       {
         q: 'Côtés de l’angle droit : $9$ cm et $12$ cm. L’hypoténuse mesure',

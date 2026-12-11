@@ -142,7 +142,6 @@ export const BREVET = typeset({
 });
 
 // —— the warm-up road ——
-const POW4 = { title: 'Puissances (4e)', path: '/courses/college/4e/nombres_calculs/puissances-4e' };
 export const SKILLS = typeset({
   duree: {
     name: 'Convertir une durée',
@@ -173,7 +172,6 @@ export const SKILLS = typeset({
     recall:
       'L’exposant d’une puissance de $10$ compte ses zéros : $10^3 = 1\\,000$. Pour multiplier, j’ajoute les exposants.',
     ex: '$10^2 \\times 10^2 = 10^4 = 10\\,000$.',
-    lesson: POW4,
     more: [
       { q: '$10^5$, c’est', o: ['$100\\,000$', '$50$', '$10\\,000$'], a: 0, why: 'Un $1$ suivi de cinq zéros.' },
       { q: '$10^3 \\times 10^3 =$', o: ['$10^6$', '$10^9$', '$20^3$'], a: 0, why: '$3 + 3 = 6$.' },

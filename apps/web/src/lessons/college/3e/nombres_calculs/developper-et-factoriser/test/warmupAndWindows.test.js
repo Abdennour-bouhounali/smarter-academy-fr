@@ -26,7 +26,7 @@ describe.each(Object.entries(LESSONS))('the warm-up and the lesson windows of «
         if (q.o[q.a].length > 3) expect(s.includes(q.o[q.a]), `${q.q} › ${s}`).toBe(false);
       });
       expect(sk.more.filter((x) => x.q !== q.q).length, q.q).toBeGreaterThanOrEqual(2);
-      expect(sk.lesson.path, q.q).toMatch(/^\/courses\/college\//);
+      if (sk.lesson) expect(sk.lesson.path, q.q).toMatch(/^\/courses\/college\//);
       expect(sk.recall.length, q.q).toBeGreaterThan(20);
     }
     for (const sk of Object.values(m.SKILLS))

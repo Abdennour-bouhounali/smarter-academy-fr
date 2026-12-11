@@ -188,19 +188,12 @@ export const BREVET = typeset({
 });
 
 // —— the warm-up road ——
-const PYTH4 = { title: 'Le théorème de Pythagore (4e)', path: '/courses/college/4e/espace_geometrie/pythagore-4e' };
-const PROP4 = {
-  title: 'Proportionnalité (4e)',
-  path: '/courses/college/4e/proportionnalite_fonctions/proportionnalite-4e',
-};
-const EQ4 = { title: 'Équations (4e)', path: '/courses/college/4e/nombres_calculs/equations-4e' };
 export const SKILLS = typeset({
   hypotenuse: {
     name: 'Reconnaître l’hypoténuse',
     recall:
       'Dans un triangle rectangle, l’hypoténuse est le côté en face de l’angle droit. C’est le plus long des trois côtés.',
     ex: 'Le triangle $ABC$ est rectangle en $B$ : son hypoténuse est $[AC]$.',
-    lesson: PYTH4,
     more: [
       {
         q: 'Le triangle $KLM$ est rectangle en $K$. Son hypoténuse',
@@ -220,7 +213,6 @@ export const SKILLS = typeset({
     name: 'Reconnaître des quotients égaux',
     recall: 'On ne change pas un quotient quand on multiplie son numérateur et son dénominateur par un même nombre.',
     ex: '$\\dfrac{3}{4} = \\dfrac{6}{8} = 0{,}75$.',
-    lesson: PROP4,
     more: [
       {
         q: 'Le quotient $\\dfrac{4}{5}$ est égal à',
@@ -241,7 +233,6 @@ export const SKILLS = typeset({
     recall:
       'Si $\\dfrac{x}{12} = 0{,}5$, alors $x = 12 \\times 0{,}5$. Si $\\dfrac{4}{x} = 0{,}5$, alors $x = 4 \\div 0{,}5$.',
     ex: '$\\dfrac{x}{20} = 0{,}3$ donne $x = 20 \\times 0{,}3 = 6$.',
-    lesson: EQ4,
     more: [
       {
         q: 'Si $\\dfrac{x}{10} = 0{,}7$, alors $x$ vaut',

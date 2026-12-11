@@ -83,18 +83,14 @@ describe('the road of « probabilite-deux-epreuves »: three more stands of the 
     expect(said).not.toMatch(/\barbres?\b|branche/i);
   });
 
-  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it', () => {
+  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it when one exists', () => {
     const w = ROAD.places[0];
     expect(() => checkWarmup(w.scene)).not.toThrow();
     expect(w.scene.items).toBe(QUIZ);
     expect(w.scene.skills).toBe(SKILLS);
     expect(QUIZ).toHaveLength(6);
     expect(Object.keys(SKILLS)).toEqual(['compter', 'tableau', 'reste']);
-    expect(Object.values(SKILLS).map((s) => s.lesson.path)).toEqual([
-      '/courses/college/4e/donnees_probabilites/probabilites-4e',
-      '/courses/college/6e/donnees_proportionnalite/tableaux',
-      '/courses/college/4e/nombres_calculs/nombres-rationnels-4e',
-    ]);
+    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([null, null, null]);
   });
 
   it('the photo booth: the lines and columns of the table, then its cells — its name comes last', () => {

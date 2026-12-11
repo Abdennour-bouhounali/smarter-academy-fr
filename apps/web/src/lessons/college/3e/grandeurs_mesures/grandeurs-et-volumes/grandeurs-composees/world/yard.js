@@ -142,21 +142,12 @@ export const BREVET = typeset({
 });
 
 // —— the warm-up road ——
-const PROP4 = {
-  title: 'Proportionnalité (4e)',
-  path: '/courses/college/4e/proportionnalite_fonctions/proportionnalite-4e',
-};
-const COMP4 = {
-  title: 'Grandeurs composées (4e)',
-  path: '/courses/college/4e/proportionnalite_fonctions/grandeurs-composees-4e',
-};
 export const SKILLS = typeset({
   prop: {
     name: 'Utiliser un coefficient de proportionnalité',
     recall:
       'Deux grandeurs sont proportionnelles quand on passe de l’une à l’autre en multipliant toujours par le même nombre : le coefficient de proportionnalité.',
     ex: '$3$ kg de pommes pour $2$ tartes : pour $6$ tartes, $3 \\times 3 = 9$ kg.',
-    lesson: PROP4,
     more: [
       {
         q: '$4$ cahiers pèsent $600$ g. Un cahier pèse',
@@ -186,7 +177,6 @@ export const SKILLS = typeset({
     recall:
       'Une vitesse de $50$ km/h signifie $50$ kilomètres parcourus en une heure. Un débit de $8$ L/min : $8$ litres écoulés en une minute.',
     ex: 'À $50$ km/h, en $2$ h, on parcourt $100$ km.',
-    lesson: COMP4,
     more: [
       {
         q: 'Un débit de $5$ L/min signifie',

@@ -399,7 +399,7 @@ async function etoiles(H) {
 export default {
   places: {
     echauffement: warmupWalk({
-      link: /^\/courses\/college\/(5e|4e)\/(donnees_probabilites\/probabilites|nombres_calculs\/nombres-rationnels)-(5e|4e)$/,
+      link: null,
       questions: 6,
     }),
     'roue-des-couleurs': couleurs,

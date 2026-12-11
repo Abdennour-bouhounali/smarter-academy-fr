@@ -216,7 +216,7 @@ async function fiche(H) {
 export default {
   places: {
     echauffement: warmupWalk({
-      link: /^\/courses\/college\/(3e\/espace_geometrie\/cosinus-sinus-tangente|6e\/nombres_calculs\/nombres-decimaux)$/,
+      link: /^\/courses\/college\/3e\/espace_geometrie\/cosinus-sinus-tangente$/,
       questions: 6,
     }),
     'toboggan-des-petits': toboggan,

@@ -378,7 +378,7 @@ async function tableau(H) {
 export default {
   places: {
     echauffement: warmupWalk({
-      link: /^\/courses\/college\/4e\/proportionnalite_fonctions\/(proportionnalite-4e|grandeurs-composees-4e)$/,
+      link: null,
       questions: 6,
     }),
     'tournee-des-mesures': tournee,

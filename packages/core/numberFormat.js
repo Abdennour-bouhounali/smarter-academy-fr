@@ -38,43 +38,6 @@ export function texFr(n) {
 }
 
 /**
- * Formate un DÉCIMAL à la française.
- *
- * formatDec(3.5)                        → "3,5"
- * formatDec(3.5,  { minDecimals: 2 })   → "3,50"
- * formatDec(1250.5)                     → "1 250,5"
- * formatDec(4)                          → "4"
- *
- * @param {number} n
- * @param {{minDecimals?: number, maxDecimals?: number}} [opts]
- */
-export function formatDec(n, opts = {}) {
-  const { minDecimals = 0, maxDecimals = 3 } = opts;
-  if (n === null || n === undefined || Number.isNaN(n)) return '';
-
-  const neg = n < 0;
-  let s = Math.abs(n).toFixed(maxDecimals);
-  let [ip, dp = ''] = s.split('.');
-
-  // On retire les zéros inutiles à droite, sans descendre sous minDecimals.
-  while (dp.length > minDecimals && dp.endsWith('0')) dp = dp.slice(0, -1);
-
-  const out = dp.length > 0 ? `${groupThousands(ip)},${dp}` : groupThousands(ip);
-  return (neg ? '−' : '') + out;
-}
-
-/**
- * Version KaTeX d'un décimal : `3{,}5` — la paire d'accolades garantit
- * l'espacement correct de la virgule décimale en mode mathématique.
- */
-export function texDec(n, opts = {}) {
-  // La virgule décimale d'abord : sinon le « , » de \\, (milliers) serait
-  // capturé par le replace et produirait 1\\{,}250,5 au lieu de 1\\,250{,}5.
-  const plain = formatDec(n, opts);
-  return plain.replace(',', '{,}').split(THIN).join('\\,');
-}
-
-/**
  * Lit une saisie élève en notation française OU anglaise.
  *   "3,5" → 3.5   |   "3.5" → 3.5   |   "1 250,5" → 1250.5
  * Renvoie NaN si la saisie n'est pas un nombre valide.
@@ -97,17 +60,4 @@ export function toLatinDigits(str) {
   return String(str ?? '')
     .replace(/[\u0660-\u0669]/g, (ch) => String(ch.charCodeAt(0) - 0x0660))
     .replace(/[\u06F0-\u06F9]/g, (ch) => String(ch.charCodeAt(0) - 0x06f0));
-}
-
-/** Égalité de décimaux à la tolérance près (évite les pièges de flottants). */
-export function decEquals(a, b, dp = 6) {
-  return roundTo(a, dp) === roundTo(b, dp);
-}
-
-/** Nombre de décimales significatives : 3.50 → 1, 3 → 0, 2.105 → 3. */
-export function decimalPlaces(n, max = 6) {
-  const s = Math.abs(n).toFixed(max);
-  let [, dp = ''] = s.split('.');
-  while (dp.endsWith('0')) dp = dp.slice(0, -1);
-  return dp.length;
 }

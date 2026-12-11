@@ -64,13 +64,8 @@ const problems = [];
 // The level folder of a lesson is `college` (apps/web/src/lessons/college/<grade>/...). A lesson under any other level
 // folder has no grade here, is seen as dormant, and fails below if it is indexed or globbed.
 const LESSON_PATH_RE = /lessons\/college\/([^/]+)\//;
-// A LEGACY lesson (an old chapter, docs/architecture/LEGACY_LESSONS.md) lives under lessons/legacy/college/<grade>/:
-// its routes.jsx calls buildLegacyLessonRoutes (and only a file of that root may), its index line says `legacy: true`,
-// and its grade has its own glob './legacy/college/<grade>/**/routes.jsx'.
-const LEGACY_PATH_RE = /lessons\/legacy\/college\/([^/]+)\//;
 
-const gradeIdFromPath = (rel) => rel.match(LESSON_PATH_RE)?.[1] ?? rel.match(LEGACY_PATH_RE)?.[1] ?? null;
-const isLegacyPath = (rel) => LEGACY_PATH_RE.test(rel);
+const gradeIdFromPath = (rel) => rel.match(LESSON_PATH_RE)?.[1] ?? null;
 
 // ── Contrôle 0 : la frontière est montée, et c'est la SEULE voie ───────────
 // Aucun routes.jsx importé statiquement par App.jsx : un seul suffirait à
@@ -99,18 +94,11 @@ for (const file of walk(LESSONS)) {
   const isActive = ACTIVE_GRADE_IDS.includes(gradeId);
   const id = basename(dirname(file));
   const entry = indexed.get(id);
-  const legacy = isLegacyPath(rel);
-  const glob = legacy ? `'./legacy/college/${gradeId}/**/routes.jsx'` : `'./college/${gradeId}/**/routes.jsx'`;
+  const glob = `'./college/${gradeId}/**/routes.jsx'`;
   const globbed = LOADERS.includes(glob);
 
   if (isActive) {
-    if (legacy) {
-      if (!/return\s+buildLegacyLessonRoutes\(/.test(src)) problems.push({ rel, why: `${fn} n'appelle pas buildLegacyLessonRoutes(…) — une leçon legacy est montée par cette fabrique (scripts/legacy/port-lesson.mjs la génère)` });
-      if (entry && entry.legacy !== true) problems.push({ rel, why: `« ${id} » est sous lessons/legacy/ mais sa ligne d'index ne dit pas "legacy": true` });
-    } else {
-      if (!/return\s+buildLessonRoutes\(/.test(src)) problems.push({ rel, why: `${fn} n'appelle pas buildLessonRoutes(…) — la frontière ne sait monter que cette fabrique` });
-      if (entry?.legacy) problems.push({ rel, why: `« ${id} » est indexée "legacy" mais vit hors de lessons/legacy/` });
-    }
+    if (!/return\s+buildLessonRoutes\(/.test(src)) problems.push({ rel, why: `${fn} n'appelle pas buildLessonRoutes(…) — la frontière ne sait monter que cette fabrique` });
     if (!entry) problems.push({ rel, why: `« ${id} » n'est pas dans lessonIndex.generated.json — la leçon est inatteignable (node scripts/generate-lesson-index.mjs)` });
     else if (entry.grade !== gradeId) problems.push({ rel, why: `l'index range « ${id} » en '${entry.grade}', le dossier en '${gradeId}'` });
     if (!globbed) problems.push({ rel, why: `lessonLoaders.js ne glob pas ${glob} — ses routes ne se chargeront jamais` });
@@ -149,7 +137,7 @@ for (const file of walkConfigs(LESSONS)) {
   const rel = relative(ROOT, file);
   const base = src.match(/LESSON_BASE_PATH\s*=\s*'([^']+)'/)?.[1];
   const id = src.match(/^\s*id:\s*'([^']+)'/m)?.[1];
-  const grade = file.match(LESSON_PATH_RE)?.[1] ?? file.match(LEGACY_PATH_RE)?.[1];
+  const grade = file.match(LESSON_PATH_RE)?.[1];
   if (!base || !id || !grade) continue;   // validate-lessons.mjs juge la forme
 
   const attendu = catalogue.get(`${grade}:${id}`);

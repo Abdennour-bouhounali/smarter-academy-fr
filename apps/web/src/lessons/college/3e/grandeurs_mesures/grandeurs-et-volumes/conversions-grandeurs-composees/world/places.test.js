@@ -78,11 +78,7 @@ describe('the road of « conversions-grandeurs-composees »: the pool’s openin
     expect(w.scene.skills).toBe(SKILLS);
     expect(QUIZ).toHaveLength(6);
     expect(Object.keys(SKILLS)).toEqual(['duree', 'longueur', 'dix']);
-    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([
-      null,
-      null,
-      '/courses/college/4e/nombres_calculs/puissances-4e',
-    ]);
+    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([null, null, null]);
   });
 
   it('the radar: km/h to m/s divides by 3,6 — the distance, the duration, the quotient', () => {

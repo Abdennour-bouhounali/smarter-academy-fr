@@ -85,14 +85,12 @@ const STORY0 = {
     intro:
       'Avant d’ouvrir le food-truck, on vérifie ce que tu sais déjà : les priorités de calcul, une lettre remplacée par un nombre, une formule. On commence doucement.',
     topics: {
-      priorites: { name: 'Les priorités de calcul', path: '/courses/college/5e/nombres_calculs/operations-5e' },
+      priorites: { name: 'Les priorités de calcul' },
       lettre: {
         name: 'Remplacer une lettre par un nombre',
-        path: '/courses/college/5e/nombres_calculs/calcul-litteral-5e',
       },
       formule: {
         name: 'Une formule qui dépend d’une grandeur',
-        path: '/courses/college/4e/proportionnalite_fonctions/fonctions-4e',
       },
     },
     questions: [

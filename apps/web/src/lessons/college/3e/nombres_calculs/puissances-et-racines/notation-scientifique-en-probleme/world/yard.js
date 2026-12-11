@@ -170,7 +170,6 @@ export const SKILLS = {
       { q: '$10^{-1}$', o: ['$0{,}1$', '$-10$', '$0{,}01$'], a: 0, why: 'Un dixième.' },
       { q: '$10^{0}$', o: ['$1$', '$0$', '$10$'], a: 0, why: 'Aucun facteur : il reste $1$.' },
     ],
-    lesson: { title: 'Puissances (4e)', path: '/courses/college/4e/nombres_calculs/puissances-4e' },
   },
   virgule: {
     name: 'Multiplier par une puissance de dix',
@@ -182,7 +181,6 @@ export const SKILLS = {
       { q: '$37 \\div 10$', o: ['$3{,}7$', '$0{,}37$', '$370$'], a: 0, why: 'Un rang vers la gauche.' },
       { q: '$0{,}6 \\times 1\\,000$', o: ['$600$', '$60$', '$6\\,000$'], a: 0, why: 'Trois rangs.' },
     ],
-    lesson: { title: 'Puissances (4e)', path: '/courses/college/4e/nombres_calculs/puissances-4e' },
   },
 };
 const QUESTIONS = [

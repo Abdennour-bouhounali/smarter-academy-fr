@@ -19,13 +19,6 @@ const NOT_COUNTERS = new Set([
   'pages/teacher/ChallengeDisplayPage.jsx',
 ]);
 
-/**
- * Le code LEGACY (`lessons/legacy/college/`, `lessons/legacy/common/`) est l'ancien site copié MOT POUR MOT et GELÉ :
- * on ne le retouche que pour ce qui ne peut pas fonctionner ici (LEGACY_LESSONS.md §8), ses défauts sont gardés (§7) —
- * ESLint et `check:unused` l'ignorent pour la même raison. Ses seams et ses constructeurs de routes, eux, sont jugés.
- */
-const FROZEN = ['lessons/legacy/college/', 'lessons/legacy/common/'];
-
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
@@ -42,7 +35,6 @@ describe('no « x / y » counter can break onto two lines', () => {
     const bad = [];
     files.filter((f) => /\.(jsx?|tsx?)$/.test(f) && !/\.test\./.test(f)).forEach((f) => {
       const rel = path.relative(SRC, f).split(path.sep).join('/');
-      if (FROZEN.some((p) => rel.startsWith(p))) return;
       const s = fs.readFileSync(f, 'utf8');
       hits(s, '} / {').forEach((l) => bad.push(`${rel}:${l}  {a} / {b}`));
       if (!NOT_COUNTERS.has(rel)) hits(s, '} / ${').forEach((l) => bad.push(`${rel}:${l}  \${a} / \${b}`));

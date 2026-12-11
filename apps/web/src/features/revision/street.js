@@ -47,10 +47,9 @@ export function streetLayout(counts) {
 
 /**
  * What a lesson's shop is: `open` (its windows show), `soon` (not written yet: no world or no sheets), `hidden` (his
- * teacher hid it, or it is closed to him), `legacy` (an old « leçon complète »: playable, no sheets, no windows).
+ * teacher hid it, or it is closed to him).
  */
-export function shopKind(lesson, { written, open, hidden }) {
-  if (lesson.kind === 'legacy') return open ? 'legacy' : hidden ? 'hidden' : 'soon';
+export function shopKind({ written, open, hidden }) {
   if (!written) return 'soon';
   if (hidden) return 'hidden';
   return open ? 'open' : 'soon';

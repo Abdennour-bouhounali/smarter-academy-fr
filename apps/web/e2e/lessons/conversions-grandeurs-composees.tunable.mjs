@@ -472,7 +472,7 @@ async function carrelage(H) {
 export default {
   places: {
     echauffement: warmupWalk({
-      link: /^\/courses\/college\/4e\/nombres_calculs\/puissances-4e$/,
+      link: null,
       questions: 6,
     }),
     'radar-du-toboggan': radar,

@@ -49,8 +49,6 @@ const L = {
   soon: 'Bientôt',
   hidden: 'Masquée par ton professeur',
   closed: 'Fermée pour l’instant',
-  legacy: 'Leçon complète',
-  legacyLine: 'Sa vitrine arrive avec sa nouvelle version.',
   brevet: 'Brevet',
   level: (n) => `niveau ${n}/5`,
   notStarted: 'pas commencé',
@@ -683,12 +681,6 @@ export default function ChapterStreet({ unit }) {
                     </button>
                   );
                 })}
-              {shop.kind === 'legacy' && (
-                <div className="hb-st-board">
-                  <b>{L.legacy}</b>
-                  <span>{L.legacyLine}</span>
-                </div>
-              )}
               {shut && (
                 <div className="hb-st-shutter" data-street-shutter={shop.kind}>
                   <span>{shop.kind === 'hidden' ? shop.why : L.soon}</span>

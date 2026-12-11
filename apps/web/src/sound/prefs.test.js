@@ -44,11 +44,10 @@ describe('the student’s sound choices', () => {
     expect(load(scoped, raw).fx).toBe(false);
   });
 
-  it('mirrors the effects switch into the old keys the frozen lessons still read', () => {
+  it('mirrors the effects switch into the worlds’ old key, still read by a host not yet moved', () => {
     const scoped = memory();
     const raw = memory();
     load(scoped, raw);
-    expect(raw.getItem('smarter_effects_enabled')).toBe('1');
     expect(scoped.getItem('smarter_world_sound')).toBe('1');
   });
 

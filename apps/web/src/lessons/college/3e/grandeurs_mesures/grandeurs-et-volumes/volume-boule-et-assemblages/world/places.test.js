@@ -83,11 +83,7 @@ describe('the road of « volume-boule-et-assemblages »: the pool gets its equip
     expect(w.scene.skills).toBe(SKILLS);
     expect(QUIZ).toHaveLength(6);
     expect(Object.keys(SKILLS)).toEqual(['cube', 'droit', 'tiers']);
-    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([
-      '/courses/college/4e/nombres_calculs/puissances-4e',
-      null,
-      '/courses/college/4e/espace_geometrie/representations-espace-4e',
-    ]);
+    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([null, null, null]);
   });
 
   it('the ball tank: the water a ball pushes out, then ONE formula that announces it', () => {

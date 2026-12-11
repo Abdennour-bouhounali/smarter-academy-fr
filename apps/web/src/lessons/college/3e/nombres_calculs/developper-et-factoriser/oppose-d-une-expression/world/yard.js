@@ -800,7 +800,6 @@ export const SKILLS = {
     name: 'L’opposé d’un nombre',
     recall: 'L’opposé d’un nombre est celui qui, ajouté à lui, donne 0. On change son signe.',
     ex: 'L’opposé de 9 est −9 ; l’opposé de −2 est 2 ; 9 + (−9) = 0.',
-    lesson: { title: 'Nombres relatifs (5e)', path: '/courses/college/5e/nombres_calculs/nombres-relatifs-5e' },
     more: [
       { q: 'L’opposé de 12', o: ['−12', '12', '0'], a: 0, why: '12 + ? = 0 : il faut −12.' },
       { q: 'L’opposé de −9', o: ['9', '−9', '0'], a: 0, why: '−9 + ? = 0 : il faut 9.' },
@@ -811,7 +810,6 @@ export const SKILLS = {
     name: 'Réduire : regrouper les x',
     recall: 'On compte les x ensemble, signe compris : on ajoute ou on retire leurs nombres.',
     ex: '4x + 3x = 7x ; 2x − 6x = −4x.',
-    lesson: { title: 'Calcul littéral (4e)', path: '/courses/college/4e/nombres_calculs/calcul-litteral-4e' },
     more: [
       { q: '6x + 3x', o: ['9x', '18x', '9x²'], a: 0, why: 'Six x et trois x : neuf x.' },
       { q: '2x − 7x', o: ['−5x', '5x', '−9x'], a: 0, why: 'Deux à poser, sept à retirer : cinq à retirer.' },
@@ -822,7 +820,6 @@ export const SKILLS = {
     name: 'La distributivité simple',
     recall: 'Le facteur devant la parenthèse multiplie CHAQUE terme de la parenthèse.',
     ex: '4(x + 3) = 4 × x + 4 × 3 = 4x + 12.',
-    lesson: { title: 'Calcul littéral (4e)', path: '/courses/college/4e/nombres_calculs/calcul-litteral-4e' },
     more: [
       { q: '2(x + 5)', o: ['2x + 10', '2x + 5', 'x + 10'], a: 0, why: 'Le 2 multiplie x et aussi 5.' },
       { q: '5(x + 1)', o: ['5x + 5', '5x + 1', 'x + 5'], a: 0, why: 'Le 5 multiplie x et aussi 1.' },

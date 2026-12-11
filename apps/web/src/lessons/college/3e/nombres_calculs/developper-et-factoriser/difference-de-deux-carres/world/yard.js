@@ -349,7 +349,6 @@ export const SKILLS = {
     name: 'Le carré d’un nombre',
     recall: 'Le carré d’un nombre est ce nombre multiplié par lui-même. Un carré n’est jamais négatif.',
     ex: '6² = 6 × 6 = 36 ; (−5)² = 25.',
-    lesson: { title: 'Puissances (4e)', path: '/courses/college/4e/nombres_calculs/puissances-4e' },
     more: [
       { q: '9²', o: ['81', '18', '92'], a: 0, why: '9² = 9 × 9.' },
       { q: '(−4)²', o: ['16', '−16', '−8'], a: 0, why: '(−4) × (−4) : moins par moins donne plus.' },
@@ -360,7 +359,6 @@ export const SKILLS = {
     name: 'Le carré avec une lettre',
     recall: 'x × x s’écrit x². Dans (3x)², le 3 et le x sont tous les deux au carré.',
     ex: '(3x)² = 3x × 3x = 9x².',
-    lesson: { title: 'Calcul littéral (4e)', path: '/courses/college/4e/nombres_calculs/calcul-litteral-4e' },
     more: [
       { q: '(3x)²', o: ['9x²', '3x²', '6x'], a: 0, why: '3x × 3x : le 3 aussi est au carré.' },
       { q: '(5x)²', o: ['25x²', '5x²', '10x'], a: 0, why: '5x × 5x : le 5 aussi est au carré.' },

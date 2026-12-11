@@ -203,8 +203,6 @@ describe('« la page de révision » (REVISION_PAGE.md)', () => {
       'triangles-semblables',
       'thales-configuration-papillon',
     ]);
-    for (const unit of [getUnitById('thales-et-triangles-semblables'), getUnitById('multiples-et-diviseurs')])
-      for (const lesson of summaryLessons(unit)) expect(lesson.kind === 'legacy', lesson.id).toBe(false);
     expect(summaryLessons(null)).toEqual([]);
     expect(unitSummaryPath('multiples-et-diviseurs')).toBe('/espace/revision/unite/multiples-et-diviseurs');
   });

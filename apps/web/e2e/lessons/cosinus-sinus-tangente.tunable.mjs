@@ -251,7 +251,7 @@ async function descente(H) {
 export default {
   places: {
     echauffement: warmupWalk({
-      link: /^\/courses\/college\/4e\/(espace_geometrie\/pythagore|proportionnalite_fonctions\/proportionnalite|nombres_calculs\/equations)-4e$/,
+      link: null,
       questions: 6,
     }),
     'premiere-tyrolienne': tyrolienne,

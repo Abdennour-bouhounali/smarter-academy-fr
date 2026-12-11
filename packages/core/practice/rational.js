@@ -3,7 +3,7 @@
  *
  * Pourquoi ce module existe alors que `parseDec` existe déjà : `parseDec`
  * (numberFormat.js) teste `/^-?(\d+\.?\d*|\.\d+)$/` — il n'accepte que le
- * trait d'union U+002D. Or `formatDec`, `affineText` et MathLive ÉCRIVENT le
+ * trait d'union U+002D. Or `affineText` et MathLive ÉCRIVENT le
  * vrai moins typographique U+2212. Une valeur que l'interface affiche peut
  * donc échouer à se relire. Ce module normalise U+2212 (et les tirets demi- et
  * cadratin) avant toute analyse.

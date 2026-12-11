@@ -142,16 +142,12 @@ export const BREVET = typeset({
 });
 
 // —— the warm-up road ——
-const STAT4 = { title: 'Statistiques (4e)', path: '/courses/college/4e/donnees_probabilites/statistiques-4e' };
-const PROBA4 = { title: 'Probabilités (4e)', path: '/courses/college/4e/donnees_probabilites/probabilites-4e' };
-const RAT5 = { title: 'Nombres rationnels (5e)', path: '/courses/college/5e/nombres_calculs/nombres-rationnels-5e' };
 export const SKILLS = typeset({
   frequence: {
     name: 'Calculer une fréquence',
     recall:
       'La fréquence d’une valeur est son effectif divisé par l’effectif total. Elle s’écrit aussi en pourcentage.',
     ex: 'Sur $50$ élèves, $12$ portent des lunettes : la fréquence est $\\dfrac{12}{50} = 24\\,\\%$.',
-    lesson: STAT4,
     more: [
       {
         q: 'Sur $20$ lancers d’une pièce, « face » est sorti $9$ fois. La fréquence de « face »',
@@ -172,7 +168,6 @@ export const SKILLS = typeset({
     recall:
       'Quand les issues sont équiprobables, la probabilité est le nombre d’issues favorables divisé par le nombre d’issues possibles.',
     ex: 'Une roue de $8$ parts égales, dont $3$ vertes : la probabilité du vert est $\\dfrac{3}{8}$.',
-    lesson: PROBA4,
     more: [
       {
         q: 'Un sac contient $4$ jetons bleus et $6$ jetons noirs. La probabilité de tirer un jeton bleu',
@@ -192,7 +187,6 @@ export const SKILLS = typeset({
     name: 'Prendre une fraction d’un nombre, l’écrire en pourcentage',
     recall: 'Prendre $\\dfrac{1}{6}$ d’un nombre, c’est le diviser par $6$. Une fraction se lit aussi en pourcentage.',
     ex: '$\\dfrac{1}{6}$ de $600$ : $600 \\div 6 = 100$. Et $\\dfrac{1}{5} = \\dfrac{20}{100} = 20\\,\\%$.',
-    lesson: RAT5,
     more: [
       {
         q: '$\\dfrac{1}{4}$ de $800$',

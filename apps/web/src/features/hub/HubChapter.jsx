@@ -17,7 +17,6 @@ import { useStoryNames } from './useStoryName';
 const T = {
   done: (n, of) => `${n} leçon${n > 1 ? 's' : ''} finie${n > 1 ? 's' : ''} sur ${of}`,
   summary: 'Résumé du chapitre',
-  legacy: 'Leçon complète',
   finished: 'Finie',
   soon: 'Bientôt',
   hidden: 'Masquée par ton professeur',
@@ -89,7 +88,7 @@ export default function HubChapter({ unit, backTo, backLabel, summaryTo = null }
           const cls = `hb-lvl hb-${kind}${level.small ? ' hb-small' : ''}`;
           const style = { left: level.x, top: level.y, '--r': `${level.r}px`, '--d': 200 + k * 110 };
           const name = nameOf(lesson);
-          const under = useStories && stories[lesson.id] ? lesson.title : lesson.kind === 'legacy' ? T.legacy : '';
+          const under = useStories && stories[lesson.id] ? lesson.title : '';
           const body = (
             <>
               <span className="hb-cord" />

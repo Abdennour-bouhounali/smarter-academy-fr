@@ -191,7 +191,6 @@ export const SKILLS = {
       { q: '$11^{2}$', o: ['$121$', '$22$', '$111$'], a: 0, why: '$11 \\times 11$.' },
       { q: '$0{,}5^{2}$', o: ['$0{,}25$', '$1$', '$2{,}5$'], a: 0, why: '$0{,}5 \\times 0{,}5$.' },
     ],
-    lesson: { title: 'Puissances (4e)', path: '/courses/college/4e/nombres_calculs/puissances-4e' },
   },
   racine: {
     name: 'La racine carrée',
@@ -202,7 +201,6 @@ export const SKILLS = {
       { q: '$\\sqrt{100}$', o: ['$10$', '$50$', '$1\\,000$'], a: 0, why: '$10^{2} = 100$.' },
       { q: '$\\sqrt{1}$', o: ['$1$', '$0{,}5$', '$2$'], a: 0, why: '$1^{2} = 1$.' },
     ],
-    lesson: { title: 'Racines carrées (4e)', path: '/courses/college/4e/nombres_calculs/racines-carrees-4e' },
   },
 };
 const QUESTIONS = [

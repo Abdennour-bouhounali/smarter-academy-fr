@@ -50,8 +50,7 @@ storage (`u_<id>_`). Defaults: effects ON, music ON, voice ON (founder, 2026-12-
   music off; `sa:revision:sound '0'`, `vb-sound 'off'` (the deleted « Vers le brevet »'s key, still migrated),
   `smarter_effects_enabled '0'` → effects off. Anyone who had
   turned a sound off keeps it off.
-- **Mirrors** written on each save, for code that is never edited: `smarter_effects_enabled` (raw storage — the frozen
-  legacy lessons read it) and the scoped `smarter_world_sound`.
+- **Mirror** written on each save, for a world host not yet moved to the service: the scoped `smarter_world_sound`.
 - **Where he sets them**: the nav bar's key (`src/sound/SoundKey.jsx`, in the student rail's tools: three switches),
   the 🔊 / 🎵 / 🗣 keys of a lesson world (kit2d, Ligne Express, the tunable world, the slab yard, the lab, the launch
   kit), the games' mute key (effects + music), the deck's sound key, « Mon compte »'s sound line
@@ -82,7 +81,6 @@ material sounds (snip, pencil, drawer, shut, dice). Who maps what:
 | a kit2d world, Ligne Express | the world's claim; its own levels: road 0.48, place 0.2, under a window 0.1, while Zéro speaks 0.05 | × 0.85 |
 | a 3D world (`engine/audio.js`), the tunable world, the launch kit | their claims, 0.3–0.4 | × 0.85 |
 | a game of « Espace jeux » | `claimMusic('games')` while a game runs, 0.5 | × 0.85 |
-| a legacy lesson | `LegacyLessonPage`: 0.5 | × 0.85 |
 | the brevet blanc sitting | `useMusic('sitting', { track: null })`: silence | — |
 
 All the claims are the same track, so going from the hub into a lesson changes the volume of ONE player: the music never

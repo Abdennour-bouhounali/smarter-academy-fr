@@ -45,15 +45,11 @@ describe('« la rue du chapitre » (street.js, REVISION_PAGE.md §5)', () => {
     expect(streetLayout([4, 4, 4, 4, 4]).shops[0].narrow).toBe(true);
   });
 
-  it('says what a shop is: open, not written yet, hidden from him, an old « leçon complète »', () => {
-    const v2 = { id: 'a', kind: 'lesson' };
-    expect(shopKind(v2, { written: true, open: true, hidden: false })).toBe('open');
-    expect(shopKind(v2, { written: false, open: true, hidden: false })).toBe('soon');
-    expect(shopKind(v2, { written: true, open: false, hidden: true })).toBe('hidden');
-    expect(shopKind(v2, { written: true, open: false, hidden: false })).toBe('soon');
-    const old = { id: 'b', kind: 'legacy' };
-    expect(shopKind(old, { written: false, open: true, hidden: false })).toBe('legacy');
-    expect(shopKind(old, { written: false, open: false, hidden: true })).toBe('hidden');
+  it('says what a shop is: open, not written yet, hidden from him', () => {
+    expect(shopKind({ written: true, open: true, hidden: false })).toBe('open');
+    expect(shopKind({ written: false, open: true, hidden: false })).toBe('soon');
+    expect(shopKind({ written: true, open: false, hidden: true })).toBe('hidden');
+    expect(shopKind({ written: true, open: false, hidden: false })).toBe('soon');
   });
 
   it('reads HIS trays: « Je sais » when every card of the idea’s stop is known, « À revoir » when one waits there', () => {

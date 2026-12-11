@@ -92,17 +92,17 @@ describe('the road of « calculer-un-angle »: the park builds its children’s 
     expect(said).not.toMatch(/€|euro|\bprix\b|payer|argent|\bpari\b|\bmise\b|gagn|tombola|loterie/i);
   });
 
-  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it', () => {
+  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it when one exists', () => {
     const w = ROAD.places[0];
     expect(() => checkWarmup(w.scene)).not.toThrow();
     expect(w.scene.items).toBe(QUIZ);
     expect(w.scene.skills).toBe(SKILLS);
     expect(QUIZ).toHaveLength(6);
     expect(Object.keys(SKILLS)).toEqual(['ecrire', 'nommer', 'arrondir']);
-    expect(Object.values(SKILLS).map((s) => s.lesson.path)).toEqual([
+    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([
       '/courses/college/3e/espace_geometrie/cosinus-sinus-tangente',
       '/courses/college/3e/espace_geometrie/cosinus-sinus-tangente',
-      '/courses/college/6e/nombres_calculs/nombres-decimaux',
+      null,
     ]);
   });
 

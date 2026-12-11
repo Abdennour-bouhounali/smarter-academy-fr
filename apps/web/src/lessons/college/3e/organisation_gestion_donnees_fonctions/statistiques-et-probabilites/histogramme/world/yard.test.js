@@ -44,10 +44,11 @@ describe('the yard of « histogramme »', () => {
     expect(YARD.steps.find((s) => s.id === 'brevet').rounds.length).toBeGreaterThan(0);
   });
 
-  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it', () => {
+  it('the warm-up: the yard’s questions, every skill with its name and its reminder', () => {
     expect(QUIZ).toHaveLength(6);
     expect(Object.keys(SKILLS)).toEqual(['encadrer', 'effectif', 'frequence']);
-    for (const s of Object.values(SKILLS)) expect(s.lesson.path).toMatch(/donnees_probabilites\/statistiques-[45]e$/);
+    // its lessons of 5e and 4e are not built yet: no link
+    for (const s of Object.values(SKILLS)) expect(s.lesson).toBeUndefined();
   });
 
   it('no money, no bet in what he writes', () => {

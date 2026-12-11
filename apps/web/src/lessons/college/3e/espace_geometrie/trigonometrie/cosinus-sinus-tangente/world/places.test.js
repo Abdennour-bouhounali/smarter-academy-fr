@@ -83,18 +83,14 @@ describe('the road of « cosinus-sinus-tangente »: a treetop adventure park', (
     expect(said).not.toMatch(/€|euro|\bprix\b|payer|argent|\bpari\b|\bmise\b|gagn|tombola|loterie/i);
   });
 
-  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it', () => {
+  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it when one exists', () => {
     const w = ROAD.places[0];
     expect(() => checkWarmup(w.scene)).not.toThrow();
     expect(w.scene.items).toBe(QUIZ);
     expect(w.scene.skills).toBe(SKILLS);
     expect(QUIZ).toHaveLength(6);
     expect(Object.keys(SKILLS)).toEqual(['hypotenuse', 'quotient', 'croix']);
-    expect(Object.values(SKILLS).map((s) => s.lesson.path)).toEqual([
-      '/courses/college/4e/espace_geometrie/pythagore-4e',
-      '/courses/college/4e/proportionnalite_fonctions/proportionnalite-4e',
-      '/courses/college/4e/nombres_calculs/equations-4e',
-    ]);
+    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([null, null, null]);
   });
 
   it('the first zip-line: whole triangles without a number, named for the angle at A or at C', () => {

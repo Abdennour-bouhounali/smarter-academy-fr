@@ -87,15 +87,15 @@ describe('the road of « resoudre-un-triangle-rectangle »: the park raises its 
     expect(said).not.toMatch(/€|euro|\bprix\b|payer|argent|\bpari\b|\bmise\b|gagn|tombola|loterie/i);
   });
 
-  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it', () => {
+  it('the warm-up: the yard’s questions, every skill with the lesson that teaches it when one exists', () => {
     const w = ROAD.places[0];
     expect(() => checkWarmup(w.scene)).not.toThrow();
     expect(w.scene.items).toBe(QUIZ);
     expect(w.scene.skills).toBe(SKILLS);
     expect(QUIZ).toHaveLength(6);
     expect(Object.keys(SKILLS)).toEqual(['pythagore', 'quotient', 'angle']);
-    expect(Object.values(SKILLS).map((s) => s.lesson.path)).toEqual([
-      '/courses/college/4e/espace_geometrie/pythagore-4e',
+    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([
+      null,
       '/courses/college/3e/espace_geometrie/cosinus-sinus-tangente',
       '/courses/college/3e/espace_geometrie/calculer-un-angle',
     ]);

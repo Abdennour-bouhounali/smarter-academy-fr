@@ -29,8 +29,8 @@ const game = {
 const plain = (html) => html.replace(/<[^>]+>/g, ' ');
 
 describe('the pyramids world on screen', () => {
-  it('is registered last among the worlds and its shell is a component', async () => {
-    expect(Object.keys(WORLDS).at(-1)).toBe('nile-pyramids');
+  it('is registered among the worlds and its shell is a component', async () => {
+    expect(Object.keys(WORLDS)).toContain('nile-pyramids');
     expect(typeof NilePyramids).toBe('function');
     expect((await WORLDS['nile-pyramids']()).default).toBe(NilePyramids);
   });

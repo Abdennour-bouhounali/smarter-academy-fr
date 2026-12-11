@@ -73,17 +73,6 @@ const LessonCard = forwardRef(function LessonCard({ lesson, onClick, eyebrow = n
           <MathLabel>{lesson.title}</MathLabel>
         </h4>
         {state === 'open' && <PublicationBadge status={publication} className="mt-1.5" />}
-        {/* an old chapter run as it was (docs/architecture/LEGACY_LESSONS.md) */}
-        {lesson.kind === 'legacy' && (
-          <div className="mt-1.5">
-            <span
-              className="whitespace-nowrap rounded-full border border-nav-line bg-nav-page px-2 py-0.5 font-inter text-[11px] font-bold text-nav-muted"
-              data-legacy-tag
-            >
-              {t('legacyLessonTag')}
-            </span>
-          </div>
-        )}
       </div>
       <div className="flex items-center gap-2 font-inter text-sm font-bold">
         <StatusDot kind={kind} />

@@ -15,7 +15,6 @@ import programme3e from './fr/programme_3e_2026_2027.json' with { type: 'json' }
 import lessons3e from './fr/lessons_3e_2026_2027.json' with { type: 'json' };
 import units3e from './fr/units_3e_2026_2027.json' with { type: 'json' };
 import { filterActiveCourseLevels } from './activeGrades.js';
-import { portedLegacyEntries, legacyLessonPath } from './legacyLessons.js';
 
 
 // ── LE CATALOGUE ────────────────────────────────────────────────
@@ -49,8 +48,8 @@ function buildLesson(lesson, { levelId, gradeId, topicTitle }) {
     title: lesson.title,
     officialTopicTitle: topicTitle ?? null,
     titleSource: lesson.titleSource ?? 'editorial',
-    // 'lesson' (un درس); an old chapter is built apart with 'legacy' (below). The end-of-unit kind 'synthesis'
-    // (« Vers le brevet », « Bilan ») was deleted by the founder on 2026-12-10.
+    // 'lesson' is the only kind: the end-of-unit lessons (« Vers le brevet », « Bilan ») and the old site's chapters
+    // were deleted by the founder on 2026-12-10.
     kind: lesson.kind ?? 'lesson',
     unitId: lesson.unitId ?? null,
     description: lesson.description,
@@ -93,47 +92,6 @@ function buildLesson(lesson, { levelId, gradeId, topicTitle }) {
   };
 }
 
-/**
- * A LEGACY lesson — an old chapter of the old site, ported verbatim and playable until the v2 lessons it stands for
- * (`covers`) are all published (legacyLessons.js, docs/architecture/LEGACY_LESSONS.md). It is an AVAILABLE lesson for
- * every page that lists or opens lessons, placed FIRST in its unit; it is never a lesson of the learning net.
- * Its learning points keep the old ids `<grade>_<code>_P<n>` — the ones its boss final sends as evidence.
- */
-function buildLegacyLesson(entry, { gradeId }) {
-  return {
-    id: entry.code,
-    title: entry.title,
-    officialTopicTitle: null,
-    titleSource: 'editorial',
-    kind: 'legacy',
-    legacy: true,
-    unitId: entry.unitId,
-    description: entry.description ?? null,
-    prerequisites: [],
-    prerequisiteLessonCodes: [],
-    pointsToLearn: entry.pointsToLearn,
-    learningPoints: entry.pointsToLearn.map((title, i) => ({
-      id: `${gradeId}_${entry.code}_P${i + 1}`,
-      title,
-      order: i + 1,
-      prerequisites: [],
-    })),
-    durationMinutes: null,
-    duration: '--',
-    difficulty: null,
-    status: 'available',
-    icon: null,
-    sourceTopicId: null,
-    decompositionType: null,
-    decisionStatus: null,
-    // The old theme and the net lessons it stands for (the replacement rule, fr/legacy.test.js).
-    legacyTheme: entry.theme,
-    covers: entry.covers ?? [],
-    moduleCount: entry.moduleCount ?? null,
-    path: legacyLessonPath(entry),
-  };
-}
-
 /** Le chemin de la page d'une unité. Le segment `units` est réservé : aucune leçon ne peut porter ce code. */
 export const UNIT_PATH_SEGMENT = 'units';
 export function buildUnitPath({ levelId, gradeId, chapterId, unitCode }) {
@@ -146,9 +104,7 @@ export function buildUnitPath({ levelId, gradeId, chapterId, unitCode }) {
  * de fr/units_<g>_2026_2027.json.
  */
 function buildUnit(unit, lessonsOfUnit, { levelId, gradeId }) {
-  // A legacy lesson (an old chapter, legacyLessons.js) is always FIRST, above the net's lessons of the unit.
-  const sorted = lessonsOfUnit.slice().sort((a, b) => a.order - b.order);
-  const built = [...sorted.filter((l) => l.kind === 'legacy'), ...sorted.filter((l) => l.kind !== 'legacy')];
+  const built = lessonsOfUnit.slice().sort((a, b) => a.order - b.order);
   return {
     id: unit.code,
     number: unit.number,
@@ -239,22 +195,6 @@ function buildGrade({ programme, lessons, units }) {
     // 2026-10-07 : la géométrie en dernier). `order` reste la position dans le
     // programme ; un ميدان non listé garde sa place relative, après les listés.
     .sort((a, b) => displayRank(a.id) - displayRank(b.id));
-
-  // The ported LEGACY lessons, each FIRST in the unit it sits in (and so in that unit's chapter): an available lesson
-  // for the pages, never one of the net's (legacyLessons.js). An entry whose unit is not of this grade is left out —
-  // fr/legacy.test.js names it.
-  const unitChapter = new Map(units.units.map((u) => [u.code, u.chapterId]));
-  const legacyByChapter = new Map();
-  for (const entry of portedLegacyEntries(gradeId)) {
-    const chapterId = unitChapter.get(entry.unitId);
-    if (!chapterId) continue;
-    if (!legacyByChapter.has(chapterId)) legacyByChapter.set(chapterId, []);
-    legacyByChapter.get(chapterId).push(buildLegacyLesson(entry, { gradeId }));
-  }
-  for (const chapter of chapters) {
-    const legacy = legacyByChapter.get(chapter.id);
-    if (legacy) chapter.lessons = [...legacy, ...chapter.lessons];
-  }
 
   // Les UNITÉS, greffées sur leur chapitre. Une unité ne possède
   // pas ses leçons : elle les référence (mêmes objets que `chapter.lessons`).

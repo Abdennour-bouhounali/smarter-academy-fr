@@ -149,14 +149,11 @@ const BREVET = typeset({
 });
 
 // —— the warm-up road ——
-const STAT4 = { title: 'Statistiques (4e)', path: '/courses/college/4e/donnees_probabilites/statistiques-4e' };
-const STAT5 = { title: 'Statistiques (5e)', path: '/courses/college/5e/donnees_probabilites/statistiques-5e' };
 const SKILLS = typeset({
   ranger: {
     name: 'Ranger des nombres',
     recall: 'Dans l’ordre croissant, les nombres vont du plus petit au plus grand.',
     ex: '$7$ ; $3$ ; $9$ ; $5$ rangés : $3$ ; $5$ ; $7$ ; $9$.',
-    lesson: STAT5,
     more: [
       {
         q: 'Le plus petit des nombres $15$ ; $8$ ; $11$ ; $20$',
@@ -182,7 +179,6 @@ const SKILLS = typeset({
     name: 'Calculer une moyenne',
     recall: 'La moyenne est la somme des valeurs divisée par le nombre de valeurs.',
     ex: 'La moyenne de $6$ ; $8$ ; $10$ : $\\dfrac{6 + 8 + 10}{3} = 8$.',
-    lesson: STAT4,
     more: [
       { q: 'La moyenne de $4$ et $10$', o: ['$7$', '$14$', '$6$'], a: 0, why: '$14 \\div 2$.' },
       { q: 'La moyenne de $5$ ; $5$ ; $8$', o: ['$6$', '$18$', '$5$'], a: 0, why: '$18 \\div 3$.' },
@@ -199,7 +195,6 @@ const SKILLS = typeset({
     recall:
       'L’effectif d’une valeur est le nombre de fois où elle apparaît. L’effectif total est le nombre de valeurs.',
     ex: 'Dans $4$ ; $7$ ; $4$ ; $9$, l’effectif de $4$ est $2$ et l’effectif total est $4$.',
-    lesson: STAT5,
     more: [
       {
         q: 'Dans $2$ ; $5$ ; $5$ ; $3$ ; $5$, l’effectif de $5$',

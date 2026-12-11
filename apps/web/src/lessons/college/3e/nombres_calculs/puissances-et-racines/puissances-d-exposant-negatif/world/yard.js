@@ -149,7 +149,6 @@ export const SKILLS = {
       { q: '$2^{3}$', o: ['$8$', '$6$', '$9$'], a: 0, why: '$2 \\times 2 \\times 2$.' },
       { q: '$10^{2}$', o: ['$100$', '$20$', '$12$'], a: 0, why: '$10 \\times 10$.' },
     ],
-    lesson: { title: 'Puissances (4e)', path: '/courses/college/4e/nombres_calculs/puissances-4e' },
   },
   simplifier: {
     name: 'Simplifier une fraction',
@@ -160,7 +159,6 @@ export const SKILLS = {
       { q: '$\\dfrac{3}{3 \\times 4}$', o: ['$\\dfrac{1}{4}$', '$4$', '$0$'], a: 0, why: 'Il reste $1$ en haut.' },
       { q: '$\\dfrac{6}{6}$', o: ['$1$', '$0$', '$6$'], a: 0, why: 'Un nombre divisé par lui-même.' },
     ],
-    lesson: { title: 'Nombres rationnels (4e)', path: '/courses/college/4e/nombres_calculs/nombres-rationnels-4e' },
   },
   dixieme: {
     name: 'Dixièmes et centièmes',
@@ -171,7 +169,6 @@ export const SKILLS = {
       { q: '$\\dfrac{1}{1\\,000}$', o: ['$0{,}001$', '$0{,}01$', '$0{,}000\\,1$'], a: 0, why: 'Trois rangs.' },
       { q: '$1 \\div 100$', o: ['$0{,}01$', '$0{,}1$', '$100$'], a: 0, why: 'Un centième.' },
     ],
-    lesson: { title: 'Puissances (4e)', path: '/courses/college/4e/nombres_calculs/puissances-4e' },
   },
 };
 const QUESTIONS = [

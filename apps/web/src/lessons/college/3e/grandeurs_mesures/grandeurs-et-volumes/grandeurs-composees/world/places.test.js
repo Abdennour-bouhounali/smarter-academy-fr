@@ -82,11 +82,7 @@ describe('the road of « grandeurs-composees »: the day before the pool opens',
     expect(w.scene.skills).toBe(SKILLS);
     expect(QUIZ).toHaveLength(6);
     expect(Object.keys(SKILLS)).toEqual(['prop', 'duree', 'lire']);
-    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([
-      '/courses/college/4e/proportionnalite_fonctions/proportionnalite-4e',
-      null,
-      '/courses/college/4e/proportionnalite_fonctions/grandeurs-composees-4e',
-    ]);
+    expect(Object.values(SKILLS).map((s) => s.lesson?.path ?? null)).toEqual([null, null, null]);
   });
 
   it('the round of measures: the quantity is the first measure divided by the second, in ITS unit', () => {

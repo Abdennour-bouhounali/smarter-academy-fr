@@ -4,22 +4,16 @@ import {
   isLessonBuilt, getTotalModules, getModulePath, getBuiltLessons, getLessonBasePath,
   loadLessonConfig, loadLessonRoutesFactory, getLoadedLessonConfig, lessonPackFlags,
 } from './registry';
-import LESSON_INDEX from './lessonIndex.generated.json';
 import { ACTIVE_GRADE_IDS } from '@smarter-academy/core';
 import lessons6e from '@smarter-academy/core/curriculum/fr/lessons_6e_2026_2027.json';
 import lessons5e from '@smarter-academy/core/curriculum/fr/lessons_5e_2026_2027.json';
 import lessons4e from '@smarter-academy/core/curriculum/fr/lessons_4e_2026_2027.json';
 import lessons3e from '@smarter-academy/core/curriculum/fr/lessons_3e_2026_2027.json';
-import { portedLegacyEntries } from '@smarter-academy/core/curriculum/legacyLessons.js';
 
 /** The lessons the catalogue PUBLISHES (`available`) in an active grade — exactly the ones a lesson folder must index. */
 const PUBLISHED = [lessons6e, lessons5e, lessons4e, lessons3e]
   .filter((c) => ACTIVE_GRADE_IDS.includes(c.grade))
   .flatMap((c) => c.lessons.filter((l) => l.status === 'available').map((l) => l.code));
-/** The LEGACY lessons the catalogue publishes: the ported old chapters of an active grade (docs/architecture/LEGACY_LESSONS.md). */
-const PUBLISHED_LEGACY = ACTIVE_GRADE_IDS.flatMap((g) => portedLegacyEntries(g).map((e) => e.code));
-/** Its index line says `legacy: true` (scripts/generate-lesson-index.mjs). */
-const isLegacyLesson = (id) => LESSON_INDEX.lessons.some((l) => l.id === id && l.legacy === true);
 
 /**
  * Dormant-grade isolation, registry half (docs/ALGERIA_MIGRATION_AUDIT.md
@@ -72,9 +66,6 @@ describe('registry — build-time glob scope', () => {
     const escaped = file.replace('.', '\\.');
     const grades = [...call.matchAll(new RegExp(`'\\./college/([^/]+)/\\*\\*/${escaped}'`, 'g'))].map((m) => m[1]);
     expect(grades.sort()).toEqual([...ACTIVE_GRADE_IDS].sort());
-    // The legacy root has the same literals, one per active grade (docs/architecture/LEGACY_LESSONS.md).
-    const legacy = [...call.matchAll(new RegExp(`'\\./legacy/college/([^/]+)/\\*\\*/${escaped}'`, 'g'))].map((m) => m[1]);
-    expect(legacy.sort()).toEqual([...ACTIVE_GRADE_IDS].sort());
   });
 
   it('lessonLoaders.js globs lazily; registry.js does not glob at all', () => {
@@ -105,9 +96,7 @@ describe('registry — every indexed lesson loads with its own routes', () => {
 
   it('indexes the built lessons — exactly the ones the catalogue publishes, and nothing else', () => {
     expect(PUBLISHED.length).toBeGreaterThan(0);
-    expect(lessons.map((l) => l.id).sort()).toEqual([...PUBLISHED, ...PUBLISHED_LEGACY].sort());
-    // …and the index line of a legacy lesson says so — of the ported old chapters and of nothing else.
-    expect(lessons.filter((l) => isLegacyLesson(l.id)).map((l) => l.id).sort()).toEqual([...PUBLISHED_LEGACY].sort());
+    expect(lessons.map((l) => l.id).sort()).toEqual([...PUBLISHED].sort());
   });
 
   it.each(lessons.map((l) => [l.id, l]))('%s : config + routes resolve, and mount its index and every module', async (id, { basePath }) => {
@@ -133,15 +122,23 @@ describe('registry — every indexed lesson loads with its own routes', () => {
       expect(frame?.props?.Component, `${id} home frame`).toBeTruthy();
       expect(frame.props.loadKnowledge, `${id}: a v2 home loads no second knowledge map`).toBeFalsy();
     }
-    // A LEGACY lesson runs as it was: its home AND every module are real pages in this tree's frame — no redirect.
-    if (isLegacyLesson(id)) {
-      const pages = flattenRoutes(factory()).filter((p) => p.path);
-      for (const route of pages) {
-        expect(route.element?.props?.to, `${id} ${route.path} is no redirect`).toBeUndefined();
-        const frame = route.element?.props?.children;
-        expect(frame?.props?.config, `${id} ${route.path} in the lesson frame`).toBe(config);
-        expect(typeof frame?.props?.Component?.preload, `${id} ${route.path} preloadable page`).toBe('function');
-      }
+  });
+});
+
+/** Every lesson address written in a lesson's own files (the « à revoir » links of a check-up, « leçon suivante »…). */
+const LESSON_SOURCES = import.meta.glob(['./college/**/*.js', './college/**/*.jsx', '!./college/**/*.test.*'], {
+  query: '?raw',
+  import: 'default',
+});
+
+describe('a lesson links only to lessons a student can open', () => {
+  it('no address of a lesson that is not built (a topic without its lesson is a name, with no link)', async () => {
+    const open = new Set(getBuiltLessons().map((l) => l.basePath));
+    const dead = [];
+    for (const [file, load] of Object.entries(LESSON_SOURCES)) {
+      for (const [path] of (await load()).matchAll(/\/courses\/college\/[3-6]e\/[a-z_]+\/[a-z0-9-]+/g))
+        if (!open.has(path)) dead.push(`${file} → ${path}`);
     }
+    expect(dead).toEqual([]);
   });
 });

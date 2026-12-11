@@ -152,7 +152,7 @@ class CurriculumImporter
                     // trouve une leçon par son seul code (`Lesson::where('code')`).
                     // Une ligne de ce code rangée dans un AUTRE chapitre de la même
                     // classe (la base de l'ancien site : ses chapitres ne sont pas
-                    // ceux du réseau ; une leçon héritée, LEGACY_LESSONS.md) est donc
+                    // ceux du réseau) est donc
                     // la même leçon : elle est reprise et déplacée — même id, donc
                     // la progression, les preuves et les tentatives de ses élèves
                     // la suivent — au lieu d'une seconde ligne du même code.

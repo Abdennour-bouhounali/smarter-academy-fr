@@ -134,16 +134,6 @@ const KEPT = {
   'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#polyT': SLAB_API,
   'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#sideT': SLAB_API,
   'apps/web/src/lessons/common/gameworld/slabYard/engine/poly.js#exprT': SLAB_API,
-  // pure calculations whose only readers were legacy lessons retired on 2026-12-05 (`pythagore-3e`,
-  // `fonctions-affines-3e`): tested, read by nothing
-  'packages/core/geometry.js#computeHypotenuse':
-    'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
-  'packages/core/geometry.js#computePythagoreanLeg':
-    'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
-  'packages/core/algebra.js#affineFromTwoPoints':
-    'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
-  'packages/core/algebra.js#intersectionOfAffine':
-    'its legacy lesson retired 2026-12-05, deletion awaits the owner’s word',
   // the MISSION mode of « L’atelier des machines » (founder, 2026-12-03: « use A and Some from C »): its host was the
   // gallery world, deleted on 2026-12-10 with every former world. The atelier still carries the mode
   // (`tools/MachineAtelier.jsx`, `mission = …`) and its tests still play it; whether missions come back in a kit2d
@@ -225,12 +215,7 @@ const consumerFiles = [
 ];
 const allFiles = [...new Set([...analysedFiles, ...consumerFiles])];
 const known = new Set(allFiles);
-// FROZEN: the LEGACY lessons (owner, 2026-11-30: « keep the old code of the lesson, when i create a new version of the
-// lesson as game v2 we replace it » — docs/architecture/LEGACY_LESSONS.md). Their files are read as CONSUMERS (what they
-// import from the tree counts as used) but their own exports are not judged: old code copied whole, and its seams
-// mirror the old modules' surface; the root goes with the last legacy lesson.
-const FROZEN = abs('apps/web/src/lessons/legacy') + path.sep;
-const inAnalysed = (file) => ANALYSED.some((dir) => file.startsWith(abs(dir) + path.sep)) && !file.startsWith(FROZEN);
+const inAnalysed = (file) => ANALYSED.some((dir) => file.startsWith(abs(dir) + path.sep));
 
 // ───────────────────────────── resolving an import ─────────────────────────────
 

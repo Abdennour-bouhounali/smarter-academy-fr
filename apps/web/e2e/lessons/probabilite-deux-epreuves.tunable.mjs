@@ -399,7 +399,7 @@ async function lancers(H) {
 export default {
   places: {
     echauffement: warmupWalk({
-      link: /^\/courses\/college\/(4e\/donnees_probabilites\/probabilites-4e|6e\/donnees_proportionnalite\/tableaux|4e\/nombres_calculs\/nombres-rationnels-4e)$/,
+      link: null,
       questions: 6,
     }),
     photomaton,

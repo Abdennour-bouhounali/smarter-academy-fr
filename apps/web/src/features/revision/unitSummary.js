@@ -9,12 +9,11 @@ import { lessonPackFlags } from '../../lessons/registry';
 
 /** A lesson the summary can read: a v2 lesson with its game world and its knowledge sheets. */
 export const hasSheets = (lesson) =>
-  lesson?.kind !== 'legacy' && Boolean(lessonPackFlags(lesson.id).world) && hasPackPart(lesson.id, 'knowledge');
+  Boolean(lesson && lessonPackFlags(lesson.id).world) && hasPackPart(lesson.id, 'knowledge');
 
 /**
- * The lessons of a unit whose rules the summary holds, in the unit's order. A legacy lesson (an old chapter,
- * docs/architecture/LEGACY_LESSONS.md) has no knowledge sheets of the v2 kind: it is not one of them. Empty: the unit
- * has no summary (no door to it).
+ * The lessons of a unit whose rules the summary holds, in the unit's order. Empty: the unit has no summary (no door
+ * to it).
  */
 export const summaryLessons = (unit) => (unit?.lessons ?? []).filter(hasSheets);
 

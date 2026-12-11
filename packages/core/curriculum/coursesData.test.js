@@ -16,7 +16,6 @@ import lessons4e from './fr/lessons_4e_2026_2027.json';
 import units4e from './fr/units_4e_2026_2027.json';
 import lessons3e from './fr/lessons_3e_2026_2027.json';
 import units3e from './fr/units_3e_2026_2027.json';
-import { portedLegacyEntries } from './legacyLessons.js';
 
 // The builder's rules are checked on this small neutral trio of its own; the delivered catalogue (3e: 60 lessons, 4e: 71
 // lessons, 5e: 77 and 6e: 82 since 2026-11-30, those their files mark `available` — PUBLISHED, read from the files — and
@@ -25,10 +24,6 @@ const PUBLISHED = lessons3e.lessons.filter((l) => l.status === 'available').map(
 const PUBLISHED_4E = lessons4e.lessons.filter((l) => l.status === 'available').map((l) => l.code);
 const PUBLISHED_5E = lessons5e.lessons.filter((l) => l.status === 'available').map((l) => l.code);
 const PUBLISHED_6E = lessons6e.lessons.filter((l) => l.status === 'available').map((l) => l.code);
-// The LEGACY lessons (old chapters, legacyLessons.js) are added to the catalogue once ported: available lessons of their
-// grade, never lessons of the files above. Their own rules are in fr/legacy.test.js.
-const LEGACY = (grade) => portedLegacyEntries(grade).length;
-const netOnly = (lessons) => lessons.filter((l) => l.kind !== 'legacy');
 const DELIVERED = [
   ['6e', lessons6e, units6e, programme6e],
   ['5e', lessons5e, units5e, programme5e],
@@ -108,15 +103,15 @@ describe('getAllGrades', () => {
     // those their files publish (none on 2026-11-30)
     expect(PUBLISHED).toContain('decomposer-en-facteurs-premiers');
     expect(grades.map((g) => [g.id, g.lessonCount])).toEqual([
-      ['6e', PUBLISHED_6E.length + LEGACY('6e')], ['5e', PUBLISHED_5E.length + LEGACY('5e')],
-      ['4e', PUBLISHED_4E.length + LEGACY('4e')], ['3e', PUBLISHED.length + LEGACY('3e')],
+      ['6e', PUBLISHED_6E.length], ['5e', PUBLISHED_5E.length],
+      ['4e', PUBLISHED_4E.length], ['3e', PUBLISHED.length],
     ]);
     for (const g of grades) expect(g.curriculumStatus, g.id).toBe('lessons_planned');
   });
 
   it('counts the announced lessons apart: the four grades have their year announced (since 2026-11-30)', () => {
     expect(grades.map((g) => [g.id, g.catalogueLessonCount])).toEqual([
-      ['6e', 66 + LEGACY('6e')], ['5e', 64 + LEGACY('5e')], ['4e', 58 + LEGACY('4e')], ['3e', 47 + LEGACY('3e')],
+      ['6e', 66], ['5e', 64], ['4e', 58], ['3e', 47],
     ]);
   });
 
@@ -176,7 +171,7 @@ describe('the delivered catalogue', () => {
 
   it.each(DELIVERED)('builds every %s lesson and unit of the files, each unit under its thème', (id, lessonFile, unitFile) => {
     const g = allCourseLevels.flatMap((l) => l.grades).find((x) => x.id === id);
-    const built = netOnly(g.chapters.flatMap((c) => c.lessons));
+    const built = g.chapters.flatMap((c) => c.lessons);
     const units = g.chapters.flatMap((c) => c.units);
     expect(built).toHaveLength(lessonFile.lessons.length);
     expect(units.map((u) => u.id).sort()).toEqual(unitFile.units.map((u) => u.code).sort());
@@ -184,7 +179,7 @@ describe('the delivered catalogue', () => {
       for (const u of chapter.units) {
         const ofUnit = lessonFile.lessons.filter((l) => l.unitId === u.id);
         expect(ofUnit.every((l) => l.chapterId === chapter.id), u.id).toBe(true);
-        expect(netOnly(u.lessons).length, u.id).toBe(ofUnit.length);
+        expect(u.lessons.length, u.id).toBe(ofUnit.length);
       }
     }
     const lpIds = built.flatMap((l) => l.learningPoints.map((p) => p.id));
@@ -196,7 +191,7 @@ describe('the delivered catalogue', () => {
     const byCode = new Map(DELIVERED.flatMap(([id, f]) => f.lessons.map((l) => [l.code, { ...l, grade: id }])));
     const topicTitle = new Map(DELIVERED.flatMap(([, , , p]) => p.domains.flatMap((d) => d.topics.map((t) => [t.id, t.title]))));
     const published = [...PUBLISHED, ...PUBLISHED_4E, ...PUBLISHED_5E, ...PUBLISHED_6E];
-    const all = lessonsOf(allCourseLevels).filter(({ lesson: l }) => l.kind !== 'legacy');
+    const all = lessonsOf(allCourseLevels);
     expect(all).toHaveLength(byCode.size);
     for (const { lesson: l } of all) {
       expect(l.title, l.id).toBe(byCode.get(l.id).title);
@@ -232,8 +227,7 @@ describe.each([
 
   it('builds paths under the owning level and grade', () => {
     for (const { levelId, gradeId, chapterId, lesson: l } of all) {
-      // A legacy lesson keeps the old site's address: its OLD theme, not the chapter of its unit (fr/legacy.test.js).
-      expect(l.path).toBe(`/courses/${levelId}/${gradeId}/${l.kind === 'legacy' ? l.legacyTheme : chapterId}/${l.id}`);
+      expect(l.path).toBe(`/courses/${levelId}/${gradeId}/${chapterId}/${l.id}`);
     }
   });
 

@@ -453,7 +453,6 @@ export const SKILLS = {
     name: 'La distributivité simple',
     recall: 'Le facteur devant la parenthèse multiplie chaque terme de la parenthèse.',
     ex: '4(x + 3) = 4 × x + 4 × 3 = 4x + 12.',
-    lesson: { title: 'Calcul littéral (4e)', path: '/courses/college/4e/nombres_calculs/calcul-litteral-4e' },
     more: [
       { q: '5(x + 2)', o: ['5x + 10', '5x + 2', '5x + 7'], a: 0, why: 'Le 5 multiplie x et aussi 2.' },
       { q: '4(x + 1)', o: ['4x + 4', '4x + 1', '4x + 5'], a: 0, why: 'Le 4 multiplie x et aussi 1.' },
@@ -464,7 +463,6 @@ export const SKILLS = {
     name: 'Réduire : regrouper les x',
     recall: 'On compte les x ensemble : on ajoute leurs nombres.',
     ex: '4x + 3x = 7x.',
-    lesson: { title: 'Calcul littéral (4e)', path: '/courses/college/4e/nombres_calculs/calcul-litteral-4e' },
     more: [
       { q: '6x + 3x', o: ['9x', '18x', '9x²'], a: 0, why: 'Six x et trois x : neuf x.' },
       { q: '2x + 7x', o: ['9x', '14x', '9x²'], a: 0, why: 'Deux x et sept x : neuf x.' },
@@ -475,7 +473,6 @@ export const SKILLS = {
     name: 'Multiplier : x par x, x par un nombre',
     recall: 'x × x s’écrit x² ; un nombre fois x s’écrit devant x. Une aire est un produit : longueur × largeur.',
     ex: 'x × x = x² ; x × 5 = 5x ; 4 m sur 2 m : 8 m².',
-    lesson: { title: 'Calcul littéral (4e)', path: '/courses/college/4e/nombres_calculs/calcul-litteral-4e' },
     more: [
       { q: 'x × 4', o: ['4x', 'x + 4', 'x⁴'], a: 0, why: 'x × 4 = 4 × x = 4x.' },
       { q: '2 × x', o: ['2x', 'x + 2', 'x²'], a: 0, why: 'Deux fois x s’écrit 2x.' },

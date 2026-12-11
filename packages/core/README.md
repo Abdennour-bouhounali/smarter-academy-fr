@@ -16,7 +16,7 @@ there on 2026-11-22; read `index.js` for the exact public surface.
 | `compass/` | the year-compass engine — `docs/architecture/YEAR_COMPASS.md` |
 | `progress/` | completion %, next lesson / next module, module-number validation, `moduleLayoutMigrations.js` (its table is `{}` here) — `docs/architecture/PROGRESS_MODEL.md` |
 | `validation/` | choice, numeric and scientific-notation validators (`{isCorrect}` contract) |
-| `numberFormat.js`, `mathComparison.js`, `random.js`, `geometry.js`, `algebra.js`, `arithmetic/`, `errorClassifiers.js`, `exercise/` | number formatting and parsing, algebraic equivalence, seeded randomness, small maths helpers |
+| `numberFormat.js`, `mathComparison.js`, `algebra.js`, `arithmetic/`, `errorClassifiers.js`, `exercise/` | number formatting and parsing, algebraic equivalence, small maths helpers |
 | `auth.js`, `api/errors.js` | the role predicate behind route guards; `ApiError` and status classification (the `fetch` call stays in `apps/web`) |
 
 ## What does *not* belong here

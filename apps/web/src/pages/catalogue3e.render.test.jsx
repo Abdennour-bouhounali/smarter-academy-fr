@@ -26,13 +26,8 @@ const FIRST = 'decomposer-en-facteurs-premiers';
 const grades = allCourseLevels.flatMap((l) => l.grades);
 const g3 = grades.find((g) => g.id === '3e');
 const units = g3.chapters.flatMap((c) => c.units);
-// The LEGACY lessons (old chapters run as they were, docs/architecture/LEGACY_LESSONS.md) are added to the catalogue
-// apart from the net's lessons: available, first in their unit, never in the lesson files read above.
-const isLegacy = (l) => l.kind === 'legacy';
-const LEGACY = grades.flatMap((g) => g.chapters.flatMap((c) => c.lessons)).filter(isLegacy).map((l) => l.id);
-const lessons = g3.chapters.flatMap((c) => c.lessons).filter((l) => !isLegacy(l));
-const legacy3e = g3.chapters.flatMap((c) => c.lessons).filter(isLegacy);
-/** The grades with no published lesson at all (net or legacy): their year is only announced. */
+const lessons = g3.chapters.flatMap((c) => c.lessons);
+/** The grades with no published lesson at all: their year is only announced. */
 const ANNOUNCED_ONLY = getAllGrades().filter((g) => g.lessonCount === 0).map((g) => g.id);
 
 function render(ui, url, user) {
@@ -60,8 +55,6 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
       expect(getLessonPath(l.id), l.id).toBe(published ? l.path : null);
     }
     for (const id of ['6e', '5e', '4e']) expect(grades.find((g) => g.id === id).chapters.length, id).toBeGreaterThan(0);
-    // a legacy lesson of 3e is published, with its path (its old address)
-    for (const l of legacy3e) expect(getLessonPath(l.id), l.id).toBe(l.path);
   });
 
   it.each([
@@ -72,7 +65,7 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
       const html = render(<UnitPage />, unit.path, user);
       expect(html, unit.id).toContain(`data-unit="${unit.id}"`);
       for (const l of unit.lessons) {
-        if (PUBLISHED.includes(l.id) || LEGACY.includes(l.id)) {
+        if (PUBLISHED.includes(l.id)) {
           expect(html, l.id).not.toContain(`data-lesson-draft="${l.id}"`);
           expect(html, l.id).toContain(`href="${l.path}"`);
         } else {
@@ -80,15 +73,6 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
           expect(html, l.id).not.toContain(`href="${l.path}"`);
         }
         for (const lp of l.learningPoints) expect(html, lp.id).toContain(lp.title.replace(/'/g, '&#x27;').replace(/\s+/g, ' '));
-      }
-      // a legacy lesson: FIRST in its unit, tagged « Leçon complète »
-      const ownLegacy = unit.lessons.filter(isLegacy);
-      if (ownLegacy.length) {
-        expect(unit.lessons[0].kind, unit.id).toBe('legacy');
-        expect(html, unit.id).toContain('data-unit-legacy-tag');
-        expect(html.indexOf(`data-unit-lesson="${ownLegacy[0].id}"`), unit.id).toBeLessThan(html.indexOf(`data-unit-lesson="${unit.lessons.find((l) => !isLegacy(l))?.id}"`));
-      } else {
-        expect(html, unit.id).not.toContain('data-unit-legacy-tag');
       }
     }
   });
@@ -109,13 +93,13 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
     for (const l of lessons) expect(html).not.toContain(`href="${l.path}"`);
   });
 
-  it.each(['6e', '5e', '4e'])('lessons page of a %s student: the units of the announced year, not « no lesson yet », no lesson link (but to a legacy lesson)', (grade) => {
+  it.each(['6e', '5e', '4e'])('lessons page of a %s student: the units of the announced year, not « no lesson yet », no lesson link', (grade) => {
     const g = grades.find((x) => x.id === grade);
     const html = render(<MesCours />, '/espace/cours', { role: 'student', grade });
     expect(html).not.toContain('data-no-lesson-yet');
     expect(g.chapters.flatMap((c) => c.units).length).toBeGreaterThan(0);
     for (const unit of g.chapters.flatMap((c) => c.units)) expect(html, unit.id).toContain(`data-unit-group="${unit.id}"`);
-    for (const l of g.chapters.flatMap((c) => c.lessons).filter((x) => !isLegacy(x))) expect(html).not.toContain(`href="${l.path}"`);
+    for (const l of g.chapters.flatMap((c) => c.lessons)) expect(html).not.toContain(`href="${l.path}"`);
   });
 
   it('the announced notice leads to the lessons page; the empty one says « no lesson yet »', () => {
@@ -152,16 +136,15 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
     expect(cards.find((c) => c.code === 'mediane-d-une-serie')).toMatchObject({ path: null });
   });
 
-  it('progress page of a student of every grade: neither « lessons announced » nor « no lesson yet » (each grade has published lessons)', () => {
+  it('progress page: a 3e student sees his lessons; 6e, 5e and 4e, whose year is only announced, « lessons announced » — never « no lesson yet »', () => {
     const html3 = render(<Progression />, '/espace/progression', { role: 'student', grade: '3e' });
     expect(html3).not.toContain('data-lessons-announced');
     expect(html3).not.toContain('data-no-lesson-yet');
-    // Since every old chapter is ported as a legacy lesson (2026-11-30), no grade is left with only announced lessons:
-    // the « lessons announced » notice is checked on its own component above; here every grade shows its published ones.
-    expect(ANNOUNCED_ONLY).toEqual([]);
+    expect(ANNOUNCED_ONLY).not.toContain('3e');
     for (const grade of ['4e', '5e', '6e']) {
       const html = render(<Progression />, '/espace/progression', { role: 'student', grade });
-      expect(html, grade).not.toContain('data-lessons-announced');
+      if (ANNOUNCED_ONLY.includes(grade)) expect(html, grade).toContain('data-lessons-announced');
+      else expect(html, grade).not.toContain('data-lessons-announced');
       expect(html, grade).not.toContain('data-no-lesson-yet');
     }
   });
@@ -173,12 +156,12 @@ describe('3e — a catalogue of coming-soon lessons and its first published one'
     for (const grade of ['4e', '5e', '6e']) {
       const html = render(<StudentHome />, '/espace', { role: 'student', grade });
       if (ANNOUNCED_ONLY.includes(grade)) expect(html, grade).toContain('data-lessons-announced');
-      else expect(html, grade).not.toContain('data-lessons-announced'); // a legacy lesson is published there
+      else expect(html, grade).not.toContain('data-lessons-announced');
       expect(html, grade).not.toContain('data-no-lesson-yet');
     }
   });
 
-  it('a teacher’s catalogue opens on the first grade with a published lesson (6e since its legacy lesson, 2026-11-30) and shows its units', () => {
+  it('a teacher’s catalogue opens on the first grade with a published lesson and shows its units', () => {
     const first = getAllGrades().find((g) => g.lessonCount > 0).id;
     const g = grades.find((x) => x.id === first);
     const html = render(<Explorer />, '/enseignant/cours', { role: 'teacher' });

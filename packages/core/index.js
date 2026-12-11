@@ -14,9 +14,7 @@
 //   import { compareMathExpressions } from '@smarter-academy/core/mathComparison.js';
 // ce qui laisse le moteur dans le lot de la page qui s'en sert.
 export * from './numberFormat.js';
-export * from './geometry.js';
 export * from './algebra.js';
-export * from './random.js';
 export * from './errorClassifiers.js';
 export * from './auth.js';
 export * from './validation/validateChoiceAnswer.js';

@@ -413,7 +413,7 @@ async function mystere(H) {
 export default {
   places: {
     echauffement: warmupWalk({
-      link: /^\/courses\/college\/(4e\/donnees_probabilites\/(statistiques|probabilites)-4e|5e\/nombres_calculs\/nombres-rationnels-5e)$/,
+      link: null,
       questions: 6,
     }),
     'tableur-du-club': tableur,

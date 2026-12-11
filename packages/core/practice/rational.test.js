@@ -13,7 +13,7 @@ describe('Rational.parse — saisies françaises', () => {
   });
 
   it('accepte le VRAI moins typographique U+2212, que parseDec refuse', () => {
-    // formatDec / affineText ÉCRIVENT U+2212 ; une valeur affichée doit se relire.
+    // affineText ÉCRIT U+2212 ; une valeur affichée doit se relire.
     expect(str('\u22123,5')).toBe('-7/2');
     expect(str('\u22124')).toBe('-4');
   });

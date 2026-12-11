@@ -79,12 +79,11 @@ export function load(scoped, raw) {
 }
 
 /**
- * Writes his choices — and mirrors the effects switch into the two old keys still READ by code that is not this service:
- * the frozen legacy lessons (`smarter_effects_enabled`, never edited, LEGACY_LESSONS.md) and any world host not yet moved.
+ * Writes his choices — and mirrors the effects switch into the old key of the worlds, still READ by any world host not
+ * yet moved to this service.
  */
 export function save(scoped, raw, p) {
   scoped.setItem(PREF_KEY, JSON.stringify(p));
-  raw.setItem('smarter_effects_enabled', p.fx ? '1' : '0');
   scoped.setItem('smarter_world_sound', p.fx ? '1' : '0');
 }
 

@@ -526,7 +526,6 @@ export const SKILLS = {
     recall:
       'Le double, c’est 2 fois ; le carré, c’est le nombre fois lui-même. Quand une étape agit sur tout un résultat, ce résultat se met entre parenthèses.',
     ex: 'Le triple de x : 3x. Ajouter 1 puis doubler : 2(x + 1).',
-    lesson: { title: 'Calcul littéral (4e)', path: '/courses/college/4e/nombres_calculs/calcul-litteral-4e' },
     more: [
       { q: 'le triple de x', o: ['3x', 'x³', 'x + 3'], a: 0, why: 'Le triple, c’est 3 fois.' },
       { q: 'ajouter 5 à x', o: ['x + 5', '5x', 'x⁵'], a: 0, why: 'Ajouter, c’est une addition.' },
@@ -537,7 +536,6 @@ export const SKILLS = {
     name: 'Écrire des entiers avec n',
     recall: 'L’entier qui suit n est n + 1. Un nombre pair est le double d’un entier : 2n.',
     ex: 'Après 12 vient 13 = 12 + 1 ; 14 = 2 × 7 est pair.',
-    lesson: { title: 'Calcul littéral (4e)', path: '/courses/college/4e/nombres_calculs/calcul-litteral-4e' },
     more: [
       { q: 'l’entier qui précède n', o: ['n − 1', 'n + 1', '−n'], a: 0, why: 'Avant 7 vient 6 = 7 − 1.' },
       {
@@ -558,7 +556,6 @@ export const SKILLS = {
     name: 'La distributivité simple',
     recall: 'Le facteur devant la parenthèse multiplie chaque terme de la parenthèse.',
     ex: '4(x + 3) = 4 × x + 4 × 3 = 4x + 12.',
-    lesson: { title: 'Calcul littéral (4e)', path: '/courses/college/4e/nombres_calculs/calcul-litteral-4e' },
     more: [
       { q: '2(x + 5)', o: ['2x + 10', '2x + 5', 'x + 10'], a: 0, why: 'Le 2 multiplie x et aussi 5.' },
       { q: '5(x + 1)', o: ['5x + 5', '5x + 1', 'x + 5'], a: 0, why: 'Le 5 multiplie x et aussi 1.' },

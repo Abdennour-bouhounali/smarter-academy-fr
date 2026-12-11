@@ -99,9 +99,6 @@ function LessonBlock({ lesson, index, mastery, next, t, openRequest }) {
   const manipulations = resources.filter((r) => r.kind === 'manipulation');
   const methods = resources.filter((r) => r.kind === 'method');
   const prereqLessons = (lesson.prerequisiteLessonCodes ?? []).map((code) => getLessonById(code)).filter(Boolean);
-  // A LEGACY lesson (an old chapter, run as it was — docs/architecture/LEGACY_LESSONS.md): a normal openable row, FIRST in
-  // the unit, tagged « Leçon complète », its progress counted in modules.
-  const isLegacy = lesson.kind === 'legacy';
   const points = lesson.learningPoints;
   const mastered = points.filter((lp) => resolveMasteryState(mastery.get(lp.id)) === 'mastered').length;
   const minutes = minutesOf(lesson.duration);
@@ -117,9 +114,7 @@ function LessonBlock({ lesson, index, mastery, next, t, openRequest }) {
   // « Page de révision » is a door of the STUDENT's home of the lesson now (owner, 2026-11-26: « remove these buttons from
   // here »); the teacher, who has no such home, keeps it on the row.
   const revision = available && isTeacher && hasRevision(lesson.id);
-  const doneModules = isLegacy && available ? getLessonProgress(lesson.id, total).uniqueModules.size : 0;
   const facts = [
-    isLegacy && total != null && t('unit.legacyModules', { done: doneModules, total }),
     points.length > 0 && t('unit.pointsCount', { count: points.length }),
     minutes != null && t('unit.minutes', { n: minutes }),
     !isTeacher && mastered > 0 && `${mastered} / ${points.length} ✓`,
@@ -147,15 +142,6 @@ function LessonBlock({ lesson, index, mastery, next, t, openRequest }) {
               </span>
             )}
             <PublicationBadge status={lessonStatus(lesson.id)} />
-            {isLegacy && (
-              <span
-                className="whitespace-nowrap rounded-full border border-nav-line bg-nav-page px-2.5 py-0.5 font-inter text-xs font-bold text-nav-muted"
-                title={t('unit.legacyHint')}
-                data-unit-legacy-tag
-              >
-                {t('unit.legacyTag')}
-              </span>
-            )}
             {next && (
               <span className="whitespace-nowrap rounded-full bg-nav-accent px-2.5 py-0.5 font-inter text-xs font-black text-white">
                 {t('unit.mission.here')}
@@ -169,9 +155,8 @@ function LessonBlock({ lesson, index, mastery, next, t, openRequest }) {
             {t('unit.mission.revision')}
           </Link>
         )}
-        {/* The teacher's memo and class mode are v2 tools: a legacy lesson is simply opened, like the student does. */}
-        {available && isTeacher && built && !isLegacy && <TeacherLessonActions lesson={lesson} />}
-        {available && !(isTeacher && built && !isLegacy) && (
+        {available && isTeacher && built && <TeacherLessonActions lesson={lesson} />}
+        {available && !(isTeacher && built) && (
           <Link to={lesson.path} className={next ? PRIMARY : QUIET}>
             {kind === 'done'
               ? t('unit.done')

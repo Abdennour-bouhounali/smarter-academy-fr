@@ -25,7 +25,7 @@ describe.each(Object.entries({ negatif, scientifique, racine }))(
           expect(s.includes(q.o[q.a]), `${q.q} › ${s}`).toBe(false);
         });
         expect(sk.more.filter((x) => x.q !== q.q).length, q.q).toBeGreaterThanOrEqual(2);
-        expect(sk.lesson.path, q.q).toMatch(/^\/courses\/college\//);
+        if (sk.lesson) expect(sk.lesson.path, q.q).toMatch(/^\/courses\/college\//);
       }
     });
     it('each key is followed by its lesson window: blocks, and an example with its formulas marked', () => {
