@@ -17,7 +17,8 @@ import {
   tillSvg,
   trayAt,
 } from './field';
-import { labLines } from './labs';
+import { proveBench } from '../../../../test/benchProof';
+import { benchOf, labLines, undo } from './labs';
 
 /** The lightness (0–100) of a #rrggbb colour. PURE. */
 const lightness = (hex) => {
@@ -110,5 +111,53 @@ describe('the fiche’s lab', () => {
     expect(labLines(2, 'zero')[1]).toBe('$h(2) = 0{,}5 \\times 2 \\times 4 = 4$');
     expect(labLines(8, 'zero')[1]).toBe('$h(8) = 0{,}5 \\times 8 \\times (−2) = −8$');
     expect(labLines(8, 'check')[0]).toBe('On lit 8 h. On calcule : $d(8) = 0{,}5 \\times 8 + 3 = 7$');
+  });
+});
+
+describe('the benches of the fiche', () => {
+  it('the ticket undone: the right order gives the days, the other spreads the fee', () => {
+    proveBench(
+      benchOf({ kind: 'rent' }),
+      [{ steps: ['minus', 'div'] }, { amount: 30, of: 30, steps: ['minus', 'div'] }],
+      [
+        { amount: 4, of: 4, steps: ['minus', 'div'] },
+        { amount: 400, of: 400, steps: ['div', 'minus'] },
+        { f: 'g', till: 'g', amount: 8, of: 8, steps: ['minus', 'div'] },
+        { amount: 46, of: 46, steps: ['div'] },
+      ],
+    );
+    const spec = benchOf({ kind: 'rent' });
+    expect(spec.settle({ ...spec.first, steps: ['minus'], of: 46, amount: 53 }).steps).toEqual([]); // another ticket
+    expect(spec.press.step({ ...spec.first, steps: ['minus'] }, 'minus')).toBe(null); // each step once
+  });
+  it('the factors as the sides of a rectangle; the area is 0 when one side is', () => {
+    proveBench(
+      benchOf({ kind: 'zero' }),
+      [
+        { x: 6, seen: [0] },
+        { f: 'p', of: 'p', x: -3, seen: [5] },
+      ],
+      [{ x: -6 }, { x: 9 }, { f: 'p', of: 'p', x: 9 }, { x: 0.5 }],
+    );
+  });
+  it('the reading checked: on the line, or off it by what the lens shows', () => {
+    proveBench(
+      benchOf({ kind: 'check' }),
+      [{ x: 8 }, { y: 5.4, x: 4.8 }],
+      [
+        { x: 0, y: 3 },
+        { x: 12, y: 9 },
+        { x: 0, y: 9 },
+      ],
+    );
+  });
+  it('the mathematics of the benches, computed another way', () => {
+    for (let days = 0; days <= 56; days += 1) {
+      const ticket = 4 + 7 * days;
+      expect(undo(ticket, { a: 7, b: 4 }, ['minus', 'div'])[2]).toBe(days);
+      // dividing first leaves 4/7 of the fee in each part: what is left is too small by 4 - 4/7
+      expect(undo(ticket, { a: 7, b: 4 }, ['div', 'minus'])[2]).toBeCloseTo(days - 4 + 4 / 7, 9);
+    }
+    expect(undo(29, { a: 3, b: 8 }, ['minus', 'div'])).toEqual([29, 21, 7]);
   });
 });

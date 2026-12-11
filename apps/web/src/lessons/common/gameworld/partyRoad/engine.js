@@ -9,6 +9,7 @@ import '../kit2d/kit2d.css';
 import './partyRoad.css';
 import { mountWorld2d } from '../kit2d';
 import * as art from './art';
+import { labOf } from './labs';
 import bougies from './places/bougies';
 import invites from './places/invites';
 import piste from './places/piste';
@@ -24,5 +25,6 @@ export function mountPartyRoad(host, lesson, opts) {
     sounds: 'party-road',
     art,
     places: PLACES,
+    labOf,
   });
 }

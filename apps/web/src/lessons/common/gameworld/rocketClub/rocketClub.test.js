@@ -1,7 +1,8 @@
 // « Le club fusée »: the field's grid inside the scene and orthonormal, the pale decor (A2), the flights, the fiche's lab.
 import { describe, expect, it } from 'vitest';
 import { FLOOR, FRAME_G, H, W, fieldSvg, gridOf, heightAt, landAt, tableSvg } from './field';
-import { labLines, momentsAt } from './labs';
+import { proveBench } from '../../../../test/benchProof';
+import { benchOf, labLines, momentsAt, readOf, valueOf } from './labs';
 
 const PLAN = { kind: 'plain', a: 6 };
 const CHUTE = { kind: 'chute', a: 6, top: 3, rate: 1 };
@@ -74,5 +75,60 @@ describe('the fiche’s lab', () => {
       expect(labLines(Math.min(n, 6), 'table').join(' ')).not.toMatch(/antécédent/);
       expect(labLines(n, 'image').join(' ')).not.toMatch(/antécédent/);
     }
+  });
+});
+
+describe('the benches of the fiche', () => {
+  it('the table: each column carried to its point, all of them make the curve', () => {
+    proveBench(
+      benchOf({ kind: 'table' }),
+      [
+        { t: 2, x: 2, y: 8 },
+        { t: 6, x: 6, y: 0, placed: [0, 1, 2, 3, 4, 5] },
+      ],
+      [{ t: 0 }, { t: 6, x: 9, y: 9 }, { f: 'f', t: 4, x: 4, y: 0 }, { t: 3, x: 3, y: 9 }],
+    );
+    const spec = benchOf({ kind: 'table' });
+    const at = (patch) => spec.settle({ ...spec.first, ...patch });
+    expect(at({ t: 2, x: 2, y: 8 }).placed).toEqual([2]);
+    expect(at({ t: 2, x: 8, y: 2 }).placed).toEqual([]); // the two numbers exchanged: not its point
+    expect(at({ f: 'f', of: 'h', placed: [1, 2], t: 6 })).toMatchObject({ t: 4, placed: [] }); // another table
+  });
+  it('the reading: from the moment to the mast, and the trap from the other axis', () => {
+    proveBench(
+      benchOf({ kind: 'image' }),
+      [{ t: 10 }, { t: 3 }],
+      [{ t: 0 }, { t: 12 }, { t: 2.3 }, { t: 9, side: true }, { t: 12, side: true }],
+    );
+  });
+  it('the line: two points, one, none; only the marked ones are read', () => {
+    proveBench(
+      benchOf({ kind: 'level' }),
+      [
+        { y: 6, of: 6, marks: [0, 1] },
+        { y: 9, of: 9, marks: [0] },
+      ],
+      [{ y: 0, of: 0, marks: [0, 1] }, { y: 10 }, { y: 8.9, of: 8.9, marks: [0, 1] }, { y: 9.1 }],
+    );
+    const spec = benchOf({ kind: 'level' });
+    expect(spec.settle({ y: 7, of: 8, marks: [0, 1] }).marks).toEqual([]); // another line: nothing is marked yet
+    expect(spec.press.mark({ y: 8, of: 8, marks: [1] }, '0')).toEqual({ marks: [0, 1] });
+  });
+  it('the sentence: the stopwatch, the rocket and the two units', () => {
+    proveBench(
+      benchOf({ kind: 'say' }),
+      [{ t: 9 }, { t: 6 }],
+      [{ t: 0, swap: true }, { t: 12 }, { t: 12, swap: true }],
+    );
+    const { drag } = benchOf({ kind: 'say' });
+    expect(drag.t([312, 60], { t: 1 }).t).toBe(0); // the top of the dial: 0 s from the start, 12 s at the end of the turn
+    expect(drag.t([312, 60], { t: 11 }).t).toBe(12);
+    expect(drag.t([420, 196], { t: 2 }).t).toBe(3);
+  });
+  it('the mathematics of the benches, computed another way', () => {
+    for (let x = 0; x <= 6; x += 1) expect(valueOf(6, x)).toBe(9 - (x - 3) ** 2);
+    expect([0, 1, 2, 3, 4].map((x) => valueOf(4, x))).toEqual([0, 3, 4, 3, 0]);
+    expect([2, 2.5, 1.5858].map((t) => readOf(t).exact)).toEqual([true, true, false]);
+    expect(readOf(1.5858).value).toBe(1.6);
   });
 });

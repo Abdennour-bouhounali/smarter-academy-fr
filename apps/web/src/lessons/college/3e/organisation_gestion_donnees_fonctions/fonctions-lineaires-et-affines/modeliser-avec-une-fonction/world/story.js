@@ -459,6 +459,7 @@ const STORY0 = {
         answer: ['$p(x) = 4x + 6$.', '$p(3) = 4 \\times 3 + 6 = 18$ : trois heures coûtent 18 €.'],
       },
       short: 'Fixe : le nombre seul ; à chaque unité : devant $x$',
+      lab: { kind: 'tarif', a: 2, b: 5 },
     },
     grandeur: {
       icon: '💡',
@@ -476,6 +477,7 @@ const STORY0 = {
         answer: ['La longueur est $10 - x$.', 'L’aire est $x(10 - x)$ ; pour $x = 3$ : $3 \\times 7 = 21$ cm².'],
       },
       short: 'Une contrainte relie les grandeurs',
+      lab: { kind: 'cote' },
     },
     comparer: {
       icon: '⚖️',
@@ -493,12 +495,13 @@ const STORY0 = {
         answer: ['$2x + 6 = 3x$ donne $x = 6$.', 'Pour 6 heures, les deux loueurs demandent 18 €.'],
       },
       short: 'La droite la plus basse ; même prix : $f(x) = g(x)$',
+      lab: { kind: 'deux', a: 0.5, b: 4 },
     },
     choisir: {
       icon: '🧰',
       title: 'Choisir son outil',
       idea: 'Le tableau répond quand la valeur y est ; le graphique donne l’allure et les points sur un coin du quadrillage ; le calcul donne une valeur exacte partout.',
-      formula: '12 - 0{,}8x = 6{,}4 ;\\Rightarrow; 0{,}8x = 5{,}6 ;\\Rightarrow; x = 7',
+      formula: '12 - 0{,}8x = 6{,}4 \\;\\Rightarrow\\; 0{,}8x = 5{,}6 \\;\\Rightarrow\\; x = 7',
       method: [
         'On cherche d’abord la valeur dans le tableau.',
         'Sinon, on regarde le graphique : le point est-il sur un coin du quadrillage ?',
@@ -510,6 +513,7 @@ const STORY0 = {
         answer: ['$60 - 4x = 14$ donne $4x = 46$.', 'Donc $x = 11{,}5$ : au bout de 11 minutes et demie.'],
       },
       short: 'Tableau, graphique ou calcul : le plus sûr, le plus rapide',
+      lab: { kind: 'outil' },
     },
   },
   // ── the mistake families (A8) ──

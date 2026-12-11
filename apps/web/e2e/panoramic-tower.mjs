@@ -143,7 +143,10 @@ await w.run(async () => {
         // a quick second try: « Trouvé ! On repart. » is said (his gesture may cut the reason, never the lesson)
         const found = await page
           .waitForFunction(() => window.__k2.voice().seq.includes('kit-found'), null, { timeout: 15000 })
-          .then(() => true, () => false);
+          .then(
+            () => true,
+            () => false,
+          );
         w.check(found, `${where}: the right answer after a wrong one is spoken (« Trouvé ! On repart. »)`);
       }
       await until((i) => window.__k2.right() !== i, r, 20000);
@@ -778,15 +781,40 @@ await w.run(async () => {
     const keys = await page.locator('[data-k2-end-key]').count();
     for (let k = 0; k < keys; k += 1) {
       await page.locator('[data-k2-end-key]').nth(k).click();
-      await page.waitForSelector('[data-pt-lab-a]', { timeout: 15000 });
-      await page.locator('[data-pt-lab-a]').fill(k % 2 ? '-1' : '2');
+      await page.waitForSelector('[data-pt-lab-x]', { timeout: 15000 });
+      await page.locator('[data-pt-lab-x]').fill(k === 0 ? '3' : '2');
+      await page.locator('[data-pt-lab-x]').press('Enter'); // a typed number is judged on a pause or Enter
       await page.waitForTimeout(250);
       await w.shot(page, `63-fiche-lab-${k}`);
       await inFrame(`the fiche's lab ${k}`);
+      // the bench answers his hand: the time slid, a point carried, the line's start lowered, a stopwatch moved
+      const said = () => page.locator('[data-pt-lab-out]').innerText();
+      const before = await said();
+      const [grip, dx, dy] = [
+        ['x', 84, 0],
+        ['p:2', -84, -42],
+        ['b', 0, 105],
+        ['r:2', -42, 0],
+      ][k];
+      const g = await page.locator(`[data-kb-scene] [data-drag="${grip}"]`).boundingBox();
+      const from = [g.x + g.width / 2, g.y + g.height / 2];
+      await mouseDrag(from, [from[0] + dx, from[1] + dy]);
+      w.check((await said()) !== before, `the bench ${k + 1}: the scene answers his hand`);
+      await w.shot(page, `64-fiche-lab-${k}-moved`);
+      await page.locator('[data-kb-case]').last().click();
+      await page.waitForTimeout(200);
+      w.check(
+        [/n’est pas/, /ne passe pas par l’origine/, /ne dit rien du signe/, /supposerait/][k].test(await said()),
+        `the bench ${k + 1}: the trap is shown, and why`,
+      );
+      await w.shot(page, `65-fiche-lab-${k}-trap`);
+      await page.locator('[data-pt-lab-x]').fill('');
+      await page.locator('[data-pt-lab-x]').press('Enter'); // a typed number is judged on a pause or Enter
+      w.check(/^Il faut un nombre/.test(await said()), `the bench ${k + 1}: an empty field leaves no old result`);
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);
     }
-    w.check(keys === 4, `the end: the four windows open with their live lab (${keys})`);
+    w.check(keys === 4, `the end: the four windows open with their bench (${keys})`);
   }
 
   if (FROM !== 'teacher') {

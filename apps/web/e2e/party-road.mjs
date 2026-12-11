@@ -120,6 +120,39 @@ await w.run(async () => {
       [PLACE, fn.toString(), arg],
       { timeout },
     );
+  /**
+   * His gestures, never a place's handle: a handle changes the place's state behind the tape's back, so a return
+   * (E2E_RESUME) would not find what he left. Arrows held then let go (one release, as a held key), from no field.
+   */
+  const arrows = async (from, to, step = 1) => {
+    await page.evaluate(() => document.activeElement?.blur?.());
+    const n = Math.round((to - from) / step);
+    const key = n < 0 ? 'ArrowLeft' : 'ArrowRight';
+    for (let i = 0; i < Math.abs(n); i += 1) await page.keyboard.down(key);
+    await page.keyboard.up(key);
+  };
+  /** The taxi's ticket laid with the mouse: the laid pieces clicked off, then the plate's pieces clicked in order. */
+  const ticket = async (list) => {
+    for (let n = (await state()).pieces.length; n > 0; n -= 1) {
+      const p = await centreOf(`[data-pr-laid-piece="${n - 1}"]`);
+      await page.mouse.click(p[0], p[1]);
+      await stateIs((st, k) => st.pieces.length === k, n - 1);
+    }
+    for (let k = 0; k < list.length; k += 1) {
+      const p = await centreOf(`[data-pr-piece="${list[k]}"]`);
+      await page.mouse.click(p[0], p[1]);
+      await stateIs((st, n) => st.pieces.length === n, k + 1);
+    }
+  };
+  /** The corner stake set by the arrows, half a metre a press, let go once. */
+  const stakeTo = async (x) => arrows((await state()).x, x, 0.5);
+  /** A guest clicked, then the taxi's board clicked. */
+  const sendTo = async (name, c) => {
+    const g = await centreOf(`[data-pr-guest="${name}"]`);
+    await page.mouse.click(g[0], g[1]);
+    const b = await centreOf(`[data-pr-board="${c}"]`);
+    await page.mouse.click(b[0], b[1]);
+  };
   /** The screen point of a point of the place's drawing (its SVG's own coordinates, 960 × 712). */
   const svgPt = (x, y) =>
     page.evaluate(
@@ -264,7 +297,10 @@ await w.run(async () => {
         // a quick second try: « Trouvé ! On repart. » is said (his gesture may cut the reason, never the lesson)
         const found = await page
           .waitForFunction(() => window.__k2.voice().seq.includes('kit-found'), null, { timeout: 15000 })
-          .then(() => true, () => false);
+          .then(
+            () => true,
+            () => false,
+          );
         w.check(found, `${where}: the right answer after a wrong one is spoken (« Trouvé ! On repart. »)`);
       }
       await until((i) => window.__k2.right() !== i, r, 20000);
@@ -438,11 +474,11 @@ await w.run(async () => {
   // the second errand, 4 km: three kilometres on purpose (the taxi drove 4), then the right ticket
   await page.waitForSelector('[data-k2-btn="tx-ticket-1"]', { timeout: 90000 });
   await stateIs((s) => s.live && s.km === 4);
-  await view('prLay', ['fee', 'km', 'km', 'km']);
+  await ticket(['fee', 'km', 'km', 'km']);
   await btn('tx-ticket-1');
   await wrongNotFollowedByRight('taxi, a ticket one kilometre short', 13);
   await w.shot(page, '13-taxi-wrong-ticket');
-  await view('prLay', ['fee', 'km', 'km', 'km', 'km']);
+  await ticket(['fee', 'km', 'km', 'km', 'km']);
   await btn('tx-ticket-1');
   await reason('tx-why', true);
   await page.waitForSelector('[data-k2-input="tx-f-a"]:not([disabled])', { timeout: 60000 });
@@ -502,13 +538,13 @@ await w.run(async () => {
   await stateIs((s) => !s.live);
   w.check((await state()).x === 1, 'piste: the stake pulled with the mouse to 1 m meets the wish');
   await stateIs((s) => s.live); // « at least 6 m² »
-  await view('prStake', 1.5);
+  await stakeTo(1.5);
   await page.waitForTimeout(500);
   w.check((await state()).live, 'piste: 5,25 m² is too small, the wish is asked again');
-  await view('prStake', 2);
+  await stakeTo(2);
   await stateIs((s) => !s.live);
   await stateIs((s) => s.live); // the largest floor: 2 m is near, the arrow reaches the square
-  await view('prStake', 2);
+  await stakeTo(2);
   await page.waitForTimeout(500);
   await page.keyboard.press('ArrowRight');
   await stateIs((s) => !s.live && s.x === 2.5);
@@ -526,12 +562,12 @@ await w.run(async () => {
   await btn('pi-pred-ok');
   // the reverse: exactly 4 m² — two widths
   await stateIs((s) => s.live && s.x === 2.5, null, 90000);
-  await view('prStake', 2);
+  await stakeTo(2);
   await page.waitForTimeout(400);
-  await view('prStake', 1);
+  await stakeTo(1);
   await page.waitForTimeout(400);
   w.check((await state()).live, 'piste, the reverse: one width found, the second is still asked');
-  await view('prStake', 4);
+  await stakeTo(4);
   await w.shot(page, '24-piste-two-widths');
   await reason('pi-trap');
   await reason('pi-tom');
@@ -567,7 +603,7 @@ await w.run(async () => {
   await stateIs((s) => !s.left.includes('Malik') && !s.busy, null, 90000);
   w.check(true, 'invites: a guest clicked, then a taxi clicked, rides too');
   for (const name of ['Inès', 'Sam']) {
-    await view('prSend', name, 'red');
+    await sendTo(name, 'red');
     await stateIs((s, n) => !s.left.includes(n) && !s.busy, name, 90000);
   }
   await w.shot(page, '32-invites-all-sent');
@@ -588,7 +624,7 @@ await w.run(async () => {
     await page.mouse.up();
     await stateIs((s) => !s.busy, null, 90000);
   }
-  await view('prSign', 8);
+  await arrows((await state()).sign, 8);
   await stateIs((s) => s.painted, null, 90000);
   await answer('in-eq', { 'in-eq-a': 8, 'in-eq-b': 8 });
   await keptWrong('invites, the equation', 'in-eq-a', 8);
@@ -671,7 +707,8 @@ await w.run(async () => {
   await estimate();
   await page.waitForSelector('[data-k2-btn="bo-pred-burn"]', { timeout: 90000 });
   await stateIs((s) => s.live && s.flag === null);
-  await view('prTool', 'graph', 5);
+  await arrows((await state()).read, 5);
+  await stateIs((s) => s.flag === 5 && s.tool === 'graph');
   await btn('bo-pred-burn');
   await answer('bo-rev', { 'bo-rev': 6.4 });
   await keptWrong('bougies, h(8)', 'bo-rev', 6.4);
@@ -694,6 +731,36 @@ await w.run(async () => {
   await until(() => window.__k2.scene() === 'end', null, 60000);
   w.check(await page.locator('[data-k2-end-pair]').count(), 'the end: the opening answer beside the proved one');
   await w.shot(page, '52-end');
+  // the four windows, each with its bench beside the rule: typed, moved by hand, its trap shown and why
+  const keys = await page.locator('[data-k2-end-key]').count();
+  for (let k = 0; k < keys; k += 1) {
+    await page.locator('[data-k2-end-key]').nth(k).click();
+    await page.waitForSelector('[data-pr-lab-x]', { timeout: 15000 });
+    await page.locator('[data-pr-lab-x]').fill('2');
+    await page.locator('[data-pr-lab-x]').press('Enter'); // a typed number is judged on a pause or Enter
+    await page.waitForTimeout(250);
+    await w.shot(page, `53-fiche-lab-${k}`);
+    const said = () => page.locator('[data-pr-lab-out]').innerText();
+    const before = await said();
+    const g = await page.locator('[data-kb-scene] [data-drag="x"]').last().boundingBox();
+    const from = [g.x + g.width / 2, g.y + g.height / 2];
+    await mouseDrag(from, [from[0] + [104, 60, 110, 45][k], from[1]]);
+    w.check((await said()) !== before, `the bench ${k + 1}: the scene answers his hand`);
+    await w.shot(page, `54-fiche-lab-${k}-moved`);
+    await page.locator('[data-kb-case]').last().click();
+    await page.waitForTimeout(200);
+    w.check(
+      [/prise en charge à chaque km/, /fait le tour/, /pas toujours moins cher/, /éteinte/][k].test(await said()),
+      `the bench ${k + 1}: the trap is shown, and why`,
+    );
+    await w.shot(page, `55-fiche-lab-${k}-trap`);
+    await page.locator('[data-pr-lab-x]').fill('');
+    await page.locator('[data-pr-lab-x]').press('Enter');
+    w.check(/^Il faut un nombre/.test(await said()), `the bench ${k + 1}: an empty field leaves no old result`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+  }
+  w.check(keys === 4, `the end: the four windows open with their bench (${keys})`);
 
   await noCut('the whole lesson');
   const v = await page.evaluate(() => window.__k2.voice());

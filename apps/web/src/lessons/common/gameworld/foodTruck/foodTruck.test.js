@@ -1,6 +1,7 @@
 // « Le food-truck de Léa »: the world's pure helpers, the till's order, the pale decor (A2), every piece in the scene.
 import { describe, expect, it } from 'vitest';
-import { labLines } from './labs';
+import { proveBench } from '../../../../test/benchProof';
+import { antecedentsIn, benchOf, CARDS, labLines, priceOf, rowTop } from './labs';
 import { opLabel, programmeFault, runOf } from './places/comptoir';
 import { LINE, writingOf } from './places/ecran';
 import { benchXs, squareRoots } from './places/ticket';
@@ -84,5 +85,64 @@ describe('the pure helpers', () => {
     ]);
     // the window « image » comes before the notation and the words: its lab uses neither
     expect(labLines(6, 'till').join(' ')).not.toMatch(/g\(|antécédent/);
+  });
+});
+
+describe('the benches of the fiche', () => {
+  it('the till: wraps pulled, steps exchanged; the challenges are his to win', () => {
+    proveBench(
+      benchOf({ kind: 'till' }),
+      [{ x: 10 }, { x: 5, m: 3, p: 2 }],
+      [
+        { x: 0 },
+        { x: 0, swap: true },
+        { x: 99, m: 9, p: 20 },
+        { x: 99, m: 9, p: 20, swap: true },
+        { p: 0, swap: true },
+      ],
+    );
+  });
+  it('the writing: each card in its hole, with = then with the arrow; a card laid elsewhere goes home', () => {
+    proveBench(
+      benchOf({ kind: 'note' }),
+      [{ holes: ['in', 'out'] }, { holes: ['in', 'out'], arrow: true }],
+      [
+        { x: 0, holes: ['in', 'out'] },
+        { x: 99, holes: ['out', 'in'] },
+        { f: 's', x: -20, holes: ['in', 'out'] },
+      ],
+    );
+    const spec = benchOf({ kind: 'note' });
+    const laid = (hold, holes = [null, null]) => spec.settle({ ...spec.first, holes, hold }).holes;
+    expect(laid({ role: 'in', x: 290, y: 100 })).toEqual(['in', null]);
+    expect(laid({ role: 'in', x: 530, y: 80 }, ['in', null])).toEqual([null, 'in']);
+    expect(laid({ role: 'in', x: 110, y: 300 }, ['in', 'out'])).toEqual([null, 'out']);
+    expect(spec.press.hole({ ...spec.first, holes: ['in', null] }, '1')).toEqual({ holes: ['in', 'out'] });
+  });
+  it('the arrows: one leaves each number, two may arrive on the same image', () => {
+    proveBench(
+      benchOf({ kind: 'words' }),
+      [{ x: 5 }, { f: 'k', of: 'k', lo: -5, seen: [-4, 4] }],
+      [{ x: -99, f: 'k' }, { x: 99, f: 'k', y: 9801 }, { x: 99 }, { x: 0, y: -9999 }],
+    );
+    const spec = benchOf({ kind: 'words' });
+    const then = spec.settle({ ...spec.first, x: 30 });
+    expect([then.lo, then.lo + CARDS - 1]).toEqual([19, 30]); // the cards follow a typed number
+    expect(then.seen).toEqual([30]);
+  });
+  it('the mathematics of the benches, computed another way', () => {
+    for (let x = 0; x <= 99; x += 1) {
+      let price = 3;
+      for (let i = 0; i < x; i += 1) price += 4;
+      expect(priceOf({ x, m: 4, p: 3 })).toBe(price);
+      // the delivery inside the product is paid 4 times instead of once
+      expect(priceOf({ x, m: 4, p: 3, swap: true }) - price).toBe(3 * 3);
+      expect(rowTop(x)).toBeGreaterThanOrEqual(x);
+    }
+    expect(antecedentsIn('k', 9, -5)).toEqual([-3, 3]);
+    expect(antecedentsIn('k', 0, -5)).toEqual([0]);
+    expect(antecedentsIn('k', -4, -5)).toEqual([]);
+    expect(antecedentsIn('g', 23, -3)).toEqual([5]);
+    expect(antecedentsIn('g', 24, -3)).toEqual([]);
   });
 });

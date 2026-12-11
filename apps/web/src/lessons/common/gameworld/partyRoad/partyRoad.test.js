@@ -1,7 +1,9 @@
 // « En route pour la fête »: the pure parts of its four places, its graphs (orthonormal, near-square), its layouts.
 import { describe, expect, it } from 'vitest';
 import { graph } from '../kit2d/graph';
+import { proveBench } from '../../../../test/benchProof';
 import * as art from './art';
+import { affineOf, benchOf, candleAt, floorOf, samePrice, ticketOf } from './labs';
 import * as bougies from './places/bougies';
 import * as invites from './places/invites';
 import * as piste from './places/piste';
@@ -155,5 +157,80 @@ describe('the drawings', () => {
       expect(s).toMatch(/^</);
     expect(Object.keys(art)).not.toContain('rider');
     expect(Object.keys(art)).not.toContain('thing');
+  });
+});
+
+describe('the benches of the fiche', () => {
+  const read = (spec, v) => {
+    const st = { ...spec.first, ...v };
+    return spec.draw({ ...st, ...(spec.settle?.(st) ?? {}) });
+  };
+  const noChipWins = (spec) => {
+    for (const c of spec.cases)
+      for (const q of spec.quests) {
+        const st = { ...spec.first, ...(typeof c.set === 'function' ? c.set(spec.first) : c.set) };
+        expect(q.ok({ ...st, ...(spec.settle?.(st) ?? {}) }), `${c.label} · ${q.ask}`).toBe(false);
+      }
+  };
+  it('the taxi: the fee once, a piece per kilometre; Jade’s 7x below', () => {
+    const spec = benchOf({ kind: 'tarif', a: 2, b: 5 });
+    proveBench(
+      spec,
+      [{ x: 5 }, { a: 3, b: 7, x: 7 }],
+      [
+        { a: 0, b: 0, x: 0 },
+        { a: 5, b: 35, x: 0 },
+        { a: 0, b: 35, x: 10 },
+        { a: 0.5, b: 0, x: 10 },
+        { trap: true, x: 10 },
+      ],
+    );
+    expect(spec.settle({ a: 5, b: 30, x: 10, trap: false }).x).toBe(1); // the ticket stays on the ruler of 35 €
+    expect(spec.settle({ a: 3, b: 5, x: 3, trap: true }).trap).toBe(false); // the trap belongs to its own tariff
+    expect(read(spec, { trap: true }).lines.join(' ')).toMatch(/7 \\times 3 = 21/);
+    noChipWins(spec);
+  });
+  it('the dance floor: L = 5 − x, the area climbs then falls', () => {
+    const spec = benchOf({ kind: 'cote' });
+    proveBench(spec, [{ x: 4 }, { x: 2.5 }], [{ x: 0 }, { x: 5 }, { x: 0.1 }, { wrong: true, x: 4.9 }]);
+    expect(read(spec, { wrong: true }).lines.join(' ')).toMatch(/20/);
+    noChipWins(spec);
+  });
+  it('two tariffs: the lower line, the crossing, the parallel line', () => {
+    const spec = benchOf({ kind: 'deux', a: 0.5, b: 4 });
+    proveBench(
+      spec,
+      [{ x: 8 }, { a: 1, b: 2 }],
+      [{ x: 0, a: 0, b: 0 }, { x: 13, a: 2, b: 10 }, { a: 0.5, b: 2 }, { a: 0.5, b: 4 }, { x: 12 }],
+    );
+    expect(read(spec, { a: 0.5, b: 2 }).lines.join(' ')).toMatch(/parallèles/);
+    expect(read(spec, { x: 12 }).lines.join(' ')).toMatch(/pas toujours moins cher/);
+    noChipWins(spec);
+  });
+  it('the candle: the note, the graph, the calculation, and past 15 h', () => {
+    const spec = benchOf({ kind: 'outil' });
+    proveBench(spec, [{ x: 7 }, { x: 15 }], [{ x: 0 }, { x: 20 }, { x: 3 }, { x: 10 }, { x: 0.5 }]);
+    expect(read(spec, { x: 20 }).lines.join(' ')).toMatch(/éteinte/);
+    expect(read(spec, { x: 3 }).lines.join(' ')).toMatch(/approchée/);
+    noChipWins(spec);
+  });
+  it('the mathematics of the benches, computed another way', () => {
+    for (let x = 0; x <= 10; x += 1) {
+      let laid = 5;
+      for (let k = 0; k < x; k += 1) laid += 2;
+      expect(ticketOf({ a: 2, b: 5 }, x)).toBe(laid);
+    }
+    for (const x of [0.5, 1, 2, 2.5, 3, 4]) {
+      const { L, A } = floorOf(x);
+      expect(2 * x + 2 * L).toBeCloseTo(10, 9);
+      expect(A).toBeCloseTo(x * L, 9);
+      expect(A).toBeLessThanOrEqual(6.25);
+    }
+    expect(samePrice({ a: 0.5, b: 4 }, { a: 1, b: 0 })).toBe(8);
+    expect(samePrice({ a: 0.5, b: 4 }, { a: 0.5, b: 2 })).toBe(null);
+    expect([0, 5, 10, 15].map(candleAt)).toEqual([12, 8, 4, 0]);
+    expect(candleAt(7)).toBe(6.4);
+    expect(affineOf(0.5, 4)).toBe('0{,}5x + 4');
+    expect(affineOf(0, 35)).toBe('35');
   });
 });
