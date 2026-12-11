@@ -204,3 +204,81 @@ end card.
   I now run walks on my own server (port 5191, no reload), restarted after each edit.
 
 **Battery:** 86 %, « Charging » (it fell from 100 % in 45 minutes of walks, as last night).
+
+## Takeover — the old-lesson deletion, « Les rails de Zéro » and the welcome card (`76f16373`, `0b352515`)
+
+The session that deleted the old lessons and rebuilt the runner stopped. You gave me its files. All of it is now on
+`dev`, and CI is green there (Frontend and Backend, run 48744658513) for the first time since `histogramme`.
+
+**What I saw on screen, at 1366×768**
+
+A script steers the game (it sets the lane and clears the obstacles): this is not a hand playing.
+
+| What you asked to see                            | What the screen showed                                                                  |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| The barrier on a statement's third rail          | « VRAI OU FAUX ? 5,3 × 10 = 53 »: doors « Vrai », « Faux », a barrier on the third rail |
+| Gaston one step closer after a missed gate       | yes, after an ignored gate and after a wrong door                                       |
+| Back only after a right gate                     | yes, one step back                                                                      |
+| Caught at three steps                            | yes: « Attrapé ! Gaston t'a rattrapé », « Continuer (Gratuit) », « Terminer la partie » |
+| No verdict or word for an ignored gate           | none on screen; the next sign carries no old verdict                                    |
+| The end screen                                   | « Tes portes 6 / 10 », then the doors missed, each with its reason                      |
+| The longer coach text                            | shown whole at the start                                                                |
+| Gaston's head                                    | it did read as an empty face: I gave him hair under the cap                             |
+| The welcome card on a fresh `/espace`            | « Bonjour ! ▶ Entrer », alone, focus on the button                                     |
+| It closes on the first gesture, the sound starts | on « Entrer », on a click elsewhere, on a key: music, then Zéro's welcome               |
+| Not shown when music and voice are both off      | not shown; shown with the voice alone                                                   |
+
+**What failed, and what I changed**
+
+- **The page tour hid the card.** On a new student's first visit, « Visite de la page · 1 sur 4 » opened over the card.
+  The card now stays away while a tour is open: the tour's own buttons are his first gesture and start the sound. A test
+  covers it (`HubWelcome.test.jsx`).
+- **`check:unused`** named `needsWelcome` and `LONG_SIGNS`: both made private. The baseline shrank by two lines.
+- **The look script, not the app:** the lobby stayed « fermé » because the script's fake server answered in the wrong
+  shape; and a script that evaluates code in the page counts as a gesture, so the card had to be watched through the
+  page's own log.
+
+**The local database.** The 63 old lessons are archived, never deleted: 35 published, 200 draft, 138 archived, 373
+rows as before. Backup: `backups/smart-academy-db_2026-12-11_before-archiving-63-legacy.sql`. The import before it
+changed only the `order` of 202 lessons. `registry-health --gate`, `check:activation-drift` and `check:lessons` are green.
+
+**Checks before the push**
+
+| Check                                             | Result                   |
+| ------------------------------------------------- | ------------------------ |
+| Web suite, `--maxWorkers=2`                       | 9 796 passed (693 files) |
+| `unbreakableCounters.test.js` with games and hub  | 275 passed               |
+| Scripts tests                                     | 191 passed               |
+| Lint, build                                       | clean                    |
+| Entry budget                                      | 206.3 KB of 212          |
+| `check:unused`, `check:unreached`, `check:format` | green                    |
+| CI on `dev`                                       | green                    |
+
+Also done: the worktree `.wt-legacy` is removed (its 481 links unlinked first; the main tree's packages are intact).
+
+**What I did not check**
+
+- No hand played the game: obstacles, jumps, the feel of the speed, touch.
+- No sound was heard: Gaston's bell for an ignored gate, the music and Zéro's welcome are known from the page's state,
+  not from a speaker.
+- How long the coach text stays in real time.
+- The core tests (1 022) and the API tests were not re-run by me; CI ran both.
+
+**What you should know**
+
+- **« Vrai » and « Faux » are written on the doors of a statement.** They are an answer choice, not a verdict, so the
+  rule « never faux in feedback » holds; say so if you want other words.
+- **« Plus longue série 0 »** on my end screen: it counts tricks in a row, and my script cleared the obstacles.
+- **The 6e diagnostic's server code still names old lessons** (`SixiemeDiagnosticProvider.php`: seven codes;
+  `ProfileBuilder.php`: one). That feature is switched off.
+- **The welcome card is described only in its file's head comment**: the documentation cleanup being dropped, I added
+  no document for it.
+- **One row of the plan is now out of date and not mine:** « La rue du chapitre » (2026-12-10) still says « NOT
+  committed »; its files are tracked.
+- **The graph was not extended to the chapter folder.** The graph's root is `gameworld`; updating it from another
+  folder would have replaced it. I read the chapter with grep.
+- **Production (`main`) is not touched.** Its old lessons' rows need the same archive when you decide to deploy.
+- **Task C.2 is still owed** (the four oldest kit2d worlds onto `placeKit`); your last message sent me to the lesson
+  queue first.
+
+**Battery:** 92 %, « Charging ».
