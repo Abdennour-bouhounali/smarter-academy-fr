@@ -112,7 +112,10 @@ await w.run(async () => {
         // a quick second try: « Trouvé ! On repart. » is said (his gesture may cut the reason, never the lesson)
         const found = await page
           .waitForFunction(() => window.__k2.voice().seq.includes('kit-found'), null, { timeout: 15000 })
-          .then(() => true, () => false);
+          .then(
+            () => true,
+            () => false,
+          );
         w.check(found, `${where}: the right answer after a wrong one is spoken (« Trouvé ! On repart. »)`);
       }
       await until((i) => window.__k2.right() !== i, r, 20000);
@@ -485,13 +488,42 @@ await w.run(async () => {
       await page.locator('[data-k2-end-key]').nth(k).click();
       await page.waitForSelector('[data-bd-lab-x]', { timeout: 15000 });
       await page.locator('[data-bd-lab-x]').fill(String([5, -2, -4][k]));
+      await page.locator('[data-bd-lab-x]').press('Enter'); // the bench judges a number when he stops
       await page.waitForTimeout(250);
       await w.shot(page, `63-fiche-lab-${k}`);
+      // the bench moved by hand: the note's grip, the bag poured on the table, the factor slid under zero
+      const said = () => page.locator('[data-bd-lab-out]').innerText();
+      const before = await said();
+      const grip = await page
+        .locator(`[data-kb-scene] [data-drag="${['c', 'bag', 'k'][k]}"]`)
+        .first()
+        .boundingBox();
+      const [gx, gy] = [grip.x + grip.width / 2, grip.y + grip.height / 2];
+      await page.mouse.move(gx, gy);
+      await page.mouse.down();
+      await page.mouse.move(gx + [-90, -110, 0][k], gy + [0, 190, 140][k], { steps: 8 });
+      await page.mouse.up();
+      await page.waitForTimeout(200);
+      w.check((await said()) !== before, `the bench ${k + 1}: the scene answers his hand`);
+      await w.shot(page, `64-fiche-lab-${k}-moved`);
+      if (k === 1) {
+        // a press turns the bag's cartons over: the line under the scene says which sign is left
+        const turned = await said();
+        await page.locator('[data-kb-scene] [data-press="turn:tc"]').first().click();
+        w.check((await said()) !== turned, 'the bench 2: a press on the bag’s cartons turns them over');
+      }
+      // the trap, shown: the scene says why it does not hold
+      await page.locator('[data-kb-case]', { hasText: 'le piège' }).click();
+      await page.waitForTimeout(200);
+      w.check(
+        /pas|n’a pas changé|reste/.test(await said()),
+        `the bench ${k + 1}: the trap is shown with its reason (${(await said()).split('\n')[0]})`,
+      );
+      await w.shot(page, `65-fiche-lab-${k}-trap`);
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);
     }
-    if (!FROM || FROM === 'retour')
-      w.check(keys === 3, `the end: the three windows open with their live lab (${keys})`);
+    if (!FROM || FROM === 'retour') w.check(keys === 3, `the end: the three windows open with their bench (${keys})`);
   }
 
   if (FROM !== 'teacher' && !NOVOICE) {

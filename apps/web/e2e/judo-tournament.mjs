@@ -489,14 +489,39 @@ await w.run(async () => {
     for (let k = 0; k < keys; k += 1) {
       await page.locator('[data-k2-end-key]').nth(k).click();
       await page.waitForSelector('[data-jd-lab-x]', { timeout: 15000 });
-      await page.locator('[data-jd-lab-x]').fill(String([5, 7, 4][k]));
+      const kind = await page.locator('[data-jd-lab]').getAttribute('data-jd-lab');
+      await page.locator('[data-jd-lab-x]').fill(String({ 'somme-difference': 5, factoriser: 6, carres: 4 }[kind]));
+      await page.locator('[data-jd-lab-x]').press('Enter'); // the bench judges a number when he stops
       await page.waitForTimeout(250);
       await w.shot(page, `63-fiche-lab-${k}`);
+      // the bench moved by hand: the strip carried under the tatami, the band beside the zone, the square's corner
+      const said = () => page.locator('[data-jd-lab-out]').innerText();
+      // what the bench shows: its formula and its lines (a gesture may change only the formula)
+      const shown = () => page.locator('[data-jd-lab]').innerText();
+      const before = await shown();
+      const id = { 'somme-difference': 'strip', factoriser: 'band', carres: 'n' }[kind];
+      const piece = await page.locator(`[data-kb-scene] [data-drag="${id}"]`).first().boundingBox();
+      const [gx, gy] = [piece.x + piece.width / 2, piece.y + piece.height / 2];
+      const [dx, dy] = { 'somme-difference': [-40, 160], factoriser: [220, -60], carres: [-60, -60] }[kind];
+      await page.mouse.move(gx, gy);
+      await page.mouse.down();
+      await page.mouse.move(gx + dx, gy + dy, { steps: 8 });
+      await page.mouse.up();
+      await page.waitForTimeout(200);
+      w.check((await shown()) !== before, `the bench « ${kind} »: the scene answers his hand`);
+      await w.shot(page, `64-fiche-lab-${k}-moved`);
+      // the trap, shown: the scene says why it does not hold
+      await page.locator('[data-kb-case]', { hasText: 'le piège' }).click();
+      await page.waitForTimeout(200);
+      w.check(
+        /n’est pas le carré|rien à retirer|Il manque/.test(await said()),
+        `the bench « ${kind} »: the trap is shown with its reason (${(await said()).split('\n')[0]})`,
+      );
+      await w.shot(page, `65-fiche-lab-${k}-trap`);
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);
     }
-    if (!FROM || FROM === 'tatami')
-      w.check(keys === 3, `the end: the three windows open with their live lab (${keys})`);
+    if (!FROM || FROM === 'tatami') w.check(keys === 3, `the end: the three windows open with their bench (${keys})`);
   }
 
   if (FROM !== 'teacher' && !NOVOICE) {

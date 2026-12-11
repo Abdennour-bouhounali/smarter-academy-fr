@@ -32,7 +32,8 @@ import {
   zoneSvg,
   rootOf,
 } from './field';
-import { labLines } from './labs';
+import { proveBench } from '../../../../test/benchProof';
+import { benchOf, chainTex, labLines, piecesOf } from './labs';
 
 /** The lightness (0–100) of a #rrggbb colour. PURE. */
 const lightness = (hex) => {
@@ -141,5 +142,104 @@ describe('the fiche’s lab', () => {
     expect(labLines(4, 'somme-difference')).toEqual(['$(x + 4)(x - 4) = x^2 - 4x + 4x - 16$', '$= x^2 - 16$']);
     expect(labLines(4, 'factoriser')).toEqual(['$x^2 - 16 = x^2 - 4^2$', '$= (x + 4)(x - 4)$']);
     expect(labLines(4, 'carres')).toEqual(['$(x + 4)^2 = x^2 + 8x + 16$', '$(x - 4)^2 = x^2 - 8x + 16$']);
+  });
+});
+
+describe('the benches of the fiche', () => {
+  const settle = (spec, s) => ({ ...s, ...(spec.settle?.(s) ?? {}) });
+  const draw = (spec, patch) => spec.draw(settle(spec, { ...spec.first, ...patch }));
+
+  it('every bench is readable at its ends, answers the hand, and each challenge can be won', () => {
+    proveBench(
+      benchOf({ kind: 'somme-difference' }),
+      [
+        { moved: true, gone: true },
+        { n: 5, moved: true, gone: true },
+      ],
+      [
+        { n: 1 },
+        { n: 6, moved: true },
+        { n: 6, moved: true, gone: true },
+        { n: 2, moved: true, gone: true, trap: true },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'factoriser' }),
+      [{ moved: true }, { n: 3, moved: true }],
+      [{ n: 1 }, { n: 6, moved: true }, { n: 6, sum: true }, { n: 1, sum: true }],
+    );
+    proveBench(
+      benchOf({ kind: 'carres' }),
+      [{ n: 4 }, { n: -5 }],
+      [{ n: 0 }, { n: 5 }, { n: -1 }, { n: 1, laid: [false, false, false] }, { n: 5, laid: [true, false, true] }],
+    );
+  });
+
+  it('the strip carried under the tatami: the corner that sticks out has n × n mats, the rest is x² − n² at any x', () => {
+    const spec = benchOf({ kind: 'somme-difference' });
+    for (let n = 1; n <= 6; n++) {
+      // counted another way: a tatami of x by x mats (x from n to 20), strip moved, corner taken away
+      for (let x = n; x <= 20; x++) expect(x * x - n * n).toBe((x + n) * (x - n));
+      const done = draw(spec, { n, moved: true, gone: true });
+      expect(done.tone).toBe('ok');
+      expect(done.formula).toBe(`$(x + ${n})(x - ${n}) = x^2 - ${n * n}$`);
+      expect(done.svg).toContain(`${n} × ${n} = ${n * n} tapis`);
+    }
+    // dropped low enough, the strip lies under the tatami; dropped high, it goes back
+    expect(settle(spec, { ...spec.first, at: [180, 300], hold: 'strip' }).moved).toBe(true);
+    expect(settle(spec, { ...spec.first, at: [180, 120], hold: 'strip' }).moved).toBe(false);
+    // the trap: the double is not the square, except for 2 where they agree by chance
+    expect(draw(spec, { n: 3, moved: true, gone: true, trap: true }).tone).toBe('no');
+    expect(draw(spec, { n: 2, moved: true, gone: true, trap: true }).tone).toBe('');
+  });
+
+  it('the post in the corner: only a difference makes one rectangle, its sides n more and n less', () => {
+    const spec = benchOf({ kind: 'factoriser' });
+    for (let n = 1; n <= 6; n++) {
+      const done = draw(spec, { n, moved: true });
+      expect(done.formula).toBe(`$x^2 - ${n * n} = x^2 - ${n}^2 = (x + ${n})(x - ${n})$`);
+      expect(done.svg).toContain(`le poste : ${n} × ${n} = ${n * n} m²`);
+      expect(draw(spec, { n, sum: true }).tone).toBe('no');
+      expect(draw(spec, { n, sum: true }).svg).not.toContain('data-drag="band"');
+    }
+    expect(spec.press.sign({ ...spec.first, moved: true })).toEqual({ sum: true, moved: false, at: null });
+  });
+
+  it('the square’s corner pulled out or in: its pieces add up to (x + n)² at any x', () => {
+    const spec = benchOf({ kind: 'carres' });
+    for (let n = -5; n <= 5; n++) {
+      // the pieces' areas, re-computed at whole values of x larger than |n|
+      for (let x = Math.abs(n); x <= 15; x++) {
+        const sum = piecesOf(n).reduce((s, p) => s + p.n * (p.unit === 'x^2' ? x * x : p.unit === 'x' ? x : 1), 0);
+        expect(sum).toBe((x + n) ** 2);
+      }
+      const shown = draw(spec, { n });
+      expect(shown.svg).toContain('data-drag="n"');
+      if (n) expect(shown.formula.endsWith(`= x^2 ${n < 0 ? '-' : '+'} ${2 * Math.abs(n)}x + ${n * n}$`)).toBe(true);
+    }
+    expect(draw(spec, { n: -3 }).svg).toContain('coin enlevé deux fois : +9');
+    expect(draw(spec, { n: 1 }).formula).toBe('$(x + 1)^2 = x^2 + x + x + 1 = x^2 + 2x + 1$');
+    const trap = draw(spec, { n: 3, laid: [false, false, true] });
+    expect(trap.formula).toBe('$(x + 3)^2 \\neq x^2 + 9$');
+    expect(trap.lines[0]).toContain('$3x$ et $3x$');
+    expect(spec.press.lay({ ...spec.first, laid: [false, false, true] }, '1').laid).toEqual([false, true, true]);
+  });
+
+  it('chains terms as on paper', () => {
+    expect(
+      chainTex([
+        [1, 'x^2'],
+        [-6, 'x'],
+        [9, ''],
+      ]),
+    ).toBe('x^2 - 6x + 9');
+    expect(
+      chainTex([
+        [1, 'x^2'],
+        [0, 'x'],
+        [9, ''],
+      ]),
+    ).toBe('x^2 + 9');
+    expect(chainTex([[0, 'x']])).toBe('0');
   });
 });

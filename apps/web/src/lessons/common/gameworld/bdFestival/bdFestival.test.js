@@ -1,6 +1,7 @@
 // « Le festival de la BD »: the scene box, the pale decor (A2), the pieces and how they cancel, where each piece stands
 // (the table, the note, the baskets, the board), the fiche's lab.
 import { describe, expect, it } from 'vitest';
+import { proveBench } from '../../../../test/benchProof';
 import {
   BOARD,
   H,
@@ -22,7 +23,7 @@ import {
   tentSvg,
   termAt,
 } from './field';
-import { labLines } from './labs';
+import { benchOf, chainTex, labLines, productTex } from './labs';
 
 /** The lightness (0–100) of a #rrggbb colour. PURE. */
 const lightness = (hex) => {
@@ -111,5 +112,91 @@ describe('the fiche’s lab', () => {
       '$-3 \\times 2x = -6x$ et $-3 \\times (-5) = 15$',
       '$-3(2x - 5) = -6x + 15$',
     ]);
+  });
+});
+
+describe('the benches of the fiche', () => {
+  it('every bench draws what it is given, and every challenge is won by his hand, never at the opening', () => {
+    proveBench(
+      benchOf({ kind: 'oppose' }),
+      [
+        { c: -3, d: -5 },
+        { a: 4, b: -7, c: -4, d: 7 },
+      ],
+      [
+        { a: 9, b: 9, c: 9, d: 9 },
+        { a: -9, b: -9, c: 9, d: 9 },
+        { a: 0, b: 0, c: 0, d: 0 },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'parenthese' }),
+      [
+        { out: true, tc: true, td: true },
+        { out: true, sign: 1 },
+      ],
+      [
+        { c: 0, d: 0, out: true },
+        { c: -6, d: -9, out: true, x: 0 },
+        { a: 9, b: 0, c: 6, d: 9, out: true, x: 50 },
+        { at: [300, 250] },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'facteur' }),
+      [{ k: -3 }, { k: -3, b: -5 }],
+      [
+        { k: 0, a: 0, b: 0 },
+        { k: -6, a: -6, b: -6 },
+        { k: 6, a: 6, b: 0 },
+      ],
+    );
+  });
+  it('the opposite empties the table, whatever A is; one sign changed leaves the other term twice', () => {
+    const b = benchOf({ kind: 'oppose' });
+    for (let a = -9; a <= 9; a += 3)
+      for (let n = -8; n <= 9; n += 4) {
+        const shown = b.draw({ ...b.first, a, b: n, c: -a, d: -n });
+        expect(shown.tone, `${a}x + ${n}`).toBe('ok');
+        expect(shown.formula.endsWith('= 0$')).toBe(true);
+      }
+    expect(b.draw({ a: 3, b: 5, c: -3, d: 5 }).formula).toBe('$(3x + 5) + (-3x + 5) = 10$');
+  });
+  it('the poured line equals the calculation only when every sign is right: the value of x says it too', () => {
+    const b = benchOf({ kind: 'parenthese' });
+    for (const sign of [-1, 1])
+      for (const [c, d] of [
+        [2, 3],
+        [4, -6],
+        [-5, 1],
+      ])
+        for (const tc of [false, true])
+          for (const td of [false, true]) {
+            const v = { ...b.first, c, d, sign, tc, td, out: true };
+            const x = 11;
+            const asked = 7 * x + 4 + sign * (c * x + d);
+            const his = 7 * x + 4 + (tc ? -c : c) * x + (td ? -d : d);
+            expect(b.draw(v).tone, JSON.stringify(v)).toBe(asked === his ? 'ok' : 'no');
+          }
+    // a bag let go above the table is not poured; let go on it, it is
+    expect(b.settle({ ...b.first, at: [500, 100] }).out).toBe(false);
+    expect(b.settle({ ...b.first, at: [500, 250] }).out).toBe(true);
+  });
+  it('a chain of terms and a product are written as on paper', () => {
+    expect(
+      chainTex([
+        [7, 'x'],
+        [0, ''],
+        [-1, 'x'],
+        [3, ''],
+      ]),
+    ).toBe('7x - x + 3');
+    expect(chainTex([[0, 'x']])).toBe('0');
+    expect([
+      productTex(-1, { a: 2, b: 5 }),
+      productTex(-3, { a: 2, b: -5 }),
+      productTex(0, { a: 2, b: 5 }),
+      productTex(4, { a: 0, b: -2 }),
+    ]).toEqual(['-(2x + 5)', '-3(2x - 5)', '0 \\times (2x + 5)', '4 \\times (-2)']);
   });
 });

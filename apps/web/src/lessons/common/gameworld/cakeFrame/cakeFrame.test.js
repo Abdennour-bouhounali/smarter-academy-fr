@@ -1,6 +1,7 @@
 // « Le cadre extensible »: the scene box, the pale decor (A2), the frame's arithmetic, where each piece stands (the
 // cake, its joints, the cards, the knife, the bin, the measuring frame's handle), the fiche's lab.
 import { describe, expect, it } from 'vitest';
+import { proveBench } from '../../../../test/benchProof';
 import {
   BIN,
   CAKE,
@@ -25,7 +26,7 @@ import {
   stripSvg,
   sumTex,
 } from './field';
-import { labLines } from './labs';
+import { benchOf, fourOf, labLines } from './labs';
 
 /** The lightness (0–100) of a #rrggbb colour. PURE. */
 const lightness = (hex) => {
@@ -122,5 +123,83 @@ describe('the fiche’s lab', () => {
     expect(labLines(-4, 'preuve')[0]).toContain('(-4)(x + 2)');
     expect(labLines(1, 'signes')[1]).toContain('x^2 - 2x - 3');
     expect(labLines(10, 'controle').join(' ')).toContain('104');
+  });
+});
+
+describe('the benches of the fiche', () => {
+  it('every bench draws what it is given, and every challenge is won by his hand, never at the opening', () => {
+    proveBench(
+      benchOf({ kind: 'quatre-produits' }),
+      [{ named: [true, true, true, true] }, { p: 4, q: 3 }],
+      [
+        { p: 0, q: 0, named: [true, false, false, false] },
+        { p: 6, q: 6, named: [true, true, true, true] },
+        { p: 1, q: 1 },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'preuve' }),
+      [
+        { h: true, first: 'h' },
+        { v: true, h: true, first: 'v' },
+      ],
+      [
+        { p: 6, q: 6, v: true, h: true, first: 'h' },
+        { p: 1, q: 1, h: true, first: 'h' },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'signes' }),
+      [
+        { p: 4, q: -1 },
+        { p: 3, q: -3 },
+      ],
+      [
+        { p: -4, q: -4, sel: 'BR' },
+        { p: 5, q: 5, sel: 'TR' },
+        { p: 0, q: -4, sel: 'BL' },
+        { p: -4, q: 5, sel: 'TL' },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'controle' }),
+      [
+        { p: 2, q: 3, b: 0, c: 6, x: 4 },
+        { p: 2, q: 3, b: 5, c: 6 },
+      ],
+      [
+        { x: 0, p: -4, q: -4 },
+        { x: 0, p: 0, q: 5 },
+        { x: 12, p: 5, q: 5, b: 9, c: 30 },
+        { x: 3, p: -4, q: 5, b: -9, c: -30 },
+      ],
+    );
+  });
+  it('the four pieces always add up to the product, whatever the frame (re-computed at a value)', () => {
+    for (let p = -4; p <= 6; p += 1)
+      for (let q = -4; q <= 6; q += 1) {
+        const parts = fourOf(p, q);
+        for (const x of [0, 2, 7]) {
+          const at = { 'x²': x * x, x, '': 1 };
+          expect(
+            parts.reduce((t, f) => t + f.n * at[f.unit], 0),
+            `${p} ${q} ${x}`,
+          ).toBe((x + p) * (x + q) + 0);
+        }
+      }
+  });
+  it('the check by a value: the counted cake and Léo’s line, told apart only by what they give', () => {
+    const b = benchOf({ kind: 'controle' });
+    const shown = (o) => b.draw({ ...b.first, ...o });
+    expect(shown({ p: 2, q: 3, b: 0, c: 6, x: 0 }).tone).toBe('ok'); // the trap: they agree at 0
+    expect(shown({ p: 2, q: 3, b: 0, c: 6, x: 1 }).tone).toBe('no'); // 12 and 7
+    expect(shown({ p: 2, q: 3, b: 0, c: 6, x: 1 }).formula).toContain('= 12$ mais $x^2 + 6 = 7$');
+    expect(shown({}).tone).toBe('ok');
+  });
+  it('the trap of the signs is the corner cut off: it leaves, −4', () => {
+    const b = benchOf({ kind: 'signes' });
+    const trap = b.draw({ ...b.first, p: 4, q: -1, sel: 'BR', trap: true });
+    expect(trap.lines[1]).toContain('-4');
+    expect(b.draw({ ...b.first, p: -2, q: -3, sel: 'BR' }).lines[1]).toContain('rendu');
   });
 });

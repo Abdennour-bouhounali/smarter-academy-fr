@@ -113,7 +113,10 @@ await w.run(async () => {
         // a quick second try: « Trouvé ! On repart. » is said (his gesture may cut the reason, never the lesson)
         const found = await page
           .waitForFunction(() => window.__k2.voice().seq.includes('kit-found'), null, { timeout: 15000 })
-          .then(() => true, () => false);
+          .then(
+            () => true,
+            () => false,
+          );
         w.check(found, `${where}: the right answer after a wrong one is spoken (« Trouvé ! On repart. »)`);
       }
       await until((i) => window.__k2.right() !== i, r, 20000);
@@ -447,13 +450,44 @@ await w.run(async () => {
     for (let k = 0; k < keys; k += 1) {
       await page.locator('[data-k2-end-key]').nth(k).click();
       await page.waitForSelector('[data-ck-lab-x]', { timeout: 15000 });
-      await page.locator('[data-ck-lab-x]').fill(String([5, -2, -4, 7][k]));
+      const kind = await page.locator('[data-ck-lab]').getAttribute('data-ck-lab');
+      await page
+        .locator('[data-ck-lab-x]')
+        .fill(String({ 'quatre-produits': 5, preuve: 4, signes: -3, controle: 7 }[kind]));
+      await page.locator('[data-ck-lab-x]').press('Enter'); // the bench judges a number when he stops
       await page.waitForTimeout(250);
       await w.shot(page, `63-fiche-lab-${k}`);
+      // the bench moved by hand: the frame stretched, the knife on a joint, a side shortened, the frame's corner slid
+      const said = () => page.locator('[data-ck-lab-out]').innerText();
+      // what the bench shows: its formula and its lines (a gesture may change only the formula)
+      const shown = () => page.locator('[data-ck-lab]').innerText();
+      const before = await shown();
+      if (kind === 'preuve') await page.locator('[data-kb-scene] [data-press="cut:v"]').first().click();
+      else {
+        const id = { 'quatre-produits': 'p', signes: 'q', controle: 'x' }[kind];
+        const grip = await page.locator(`[data-kb-scene] [data-drag="${id}"]`).first().boundingBox();
+        const [gx, gy] = [grip.x + grip.width / 2, grip.y + grip.height / 2];
+        const [dx, dy] = { 'quatre-produits': [-40, 0], signes: [0, -60], controle: [-45, 0] }[kind];
+        await page.mouse.move(gx, gy);
+        await page.mouse.down();
+        await page.mouse.move(gx + dx, gy + dy, { steps: 8 });
+        await page.mouse.up();
+      }
+      await page.waitForTimeout(200);
+      w.check((await shown()) !== before, `the bench « ${kind} »: the scene answers his hand`);
+      await w.shot(page, `64-fiche-lab-${k}-moved`);
+      // the trap, shown: the scene says why it does not hold
+      await page.locator('[data-kb-case]', { hasText: 'le piège' }).click();
+      await page.waitForTimeout(200);
+      w.check(
+        /manque|ne multiplie plus|ce n’est pas|ne prouve rien/.test(await said()),
+        `the bench « ${kind} »: the trap is shown with its reason (${(await said()).split('\n')[0]})`,
+      );
+      await w.shot(page, `65-fiche-lab-${k}-trap`);
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);
     }
-    if (!FROM || FROM === 'gateau') w.check(keys === 4, `the end: the four windows open with their live lab (${keys})`);
+    if (!FROM || FROM === 'gateau') w.check(keys === 4, `the end: the four windows open with their bench (${keys})`);
   }
 
   if (FROM !== 'teacher' && !NOVOICE) {

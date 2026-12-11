@@ -517,14 +517,46 @@ await w.run(async () => {
     for (let k = 0; k < keys; k += 1) {
       await page.locator('[data-k2-end-key]').nth(k).click();
       await page.waitForSelector('[data-ts-lab-x]', { timeout: 15000 });
-      await page.locator('[data-ts-lab-x]').fill(String([5, 7, 4, 10][k]));
+      const kind = await page.locator('[data-ts-lab]').getAttribute('data-ts-lab');
+      await page
+        .locator('[data-ts-lab-x]')
+        .fill(String({ machine: 5, preuve: 5, 'contre-exemple': 0, entiers: 10 }[kind]));
+      await page.locator('[data-ts-lab-x]').press('Enter'); // the bench judges a number when he stops
       await page.waitForTimeout(250);
       await w.shot(page, `63-fiche-lab-${k}`);
+      // the bench moved by hand: a step of the slip, a rope tied, a card fed to the machines, a card shared
+      const said = () => page.locator('[data-ts-lab-out]').innerText();
+      // what the bench shows: its formula and its lines (a gesture may change only the formula)
+      const shown = () => page.locator('[data-ts-lab]').innerText();
+      const before = await shown();
+      if (kind === 'machine') await page.locator('[data-kb-scene] [data-press="step:1"]').first().click();
+      else {
+        const box = await page.locator('[data-kb-scene]').first().boundingBox();
+        const scale = Math.min(box.width / 720, box.height / 370);
+        const id = { preuve: 'rope:0', 'contre-exemple': 'card:3', entiers: 'card:2' }[kind];
+        const piece = await page.locator(`[data-kb-scene] [data-drag="${id}"]`).first().boundingBox();
+        const [gx, gy] = [piece.x + piece.width / 2, piece.y + piece.height / 2];
+        const [dx, dy] = { preuve: [230, 0], 'contre-exemple': [0, -200], entiers: [-480, 0] }[kind];
+        await page.mouse.move(gx, gy);
+        await page.mouse.down();
+        await page.mouse.move(gx + dx * scale, gy + dy * scale, { steps: 8 });
+        await page.mouse.up();
+      }
+      await page.waitForTimeout(200);
+      w.check((await shown()) !== before, `the bench « ${kind} »: the scene answers his hand`);
+      await w.shot(page, `64-fiche-lab-${k}-moved`);
+      // the trap, shown: the scene says why it does not hold
+      await page.locator('[data-kb-case]', { hasText: 'le piège' }).click();
+      await page.waitForTimeout(200);
+      w.check(
+        /Seule l’enveloppe|ne prouve(nt)?\srien|rien\sprouver/.test(await said()),
+        `the bench « ${kind} »: the trap is shown with its reason (${JSON.stringify((await said()).slice(0, 140))})`,
+      );
+      await w.shot(page, `65-fiche-lab-${k}-trap`);
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);
     }
-    if (!FROM || FROM === 'coulisses')
-      w.check(keys === 4, `the end: the four windows open with their live lab (${keys})`);
+    if (!FROM || FROM === 'coulisses') w.check(keys === 4, `the end: the four windows open with their bench (${keys})`);
   }
 
   if (FROM !== 'teacher' && !NOVOICE) {
