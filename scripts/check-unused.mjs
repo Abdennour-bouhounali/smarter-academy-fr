@@ -90,6 +90,10 @@ const KEPT = {
   'apps/web/src/lessons/common/gameworld/kit2d/resume.js#pathOf': 'a node’s path on the tape, tested in e2e/resume.mjs',
   'apps/web/src/lessons/common/gameworld/kit2d/resume.js#nodeAt': 'a path read back, tested in e2e/resume.mjs',
   // test-only on purpose (2026-12-09): what the kit2d lessons' tests compute or guard with
+  'apps/web/src/lessons/common/gameworld/judoTournament/labs.js#piecesOf':
+    'the four pieces of the tatami, whose sum the test checks against (x + n)² (judoTournament.test.js)',
+  'apps/web/src/lessons/common/gameworld/talentShow/labs.js#labLines':
+    'the lab’s written lines for a number, re-computed by its test (talentShow.test.js)',
   'apps/web/src/lessons/college/3e/organisation_gestion_donnees_fonctions/fonctions-lineaires-et-affines/fonction-affine/world/story.js#HOOK':
     'the story’s numbers, re-computed by its test (story.test.js)',
   'apps/web/src/lessons/college/3e/organisation_gestion_donnees_fonctions/fonctions-lineaires-et-affines/modeliser-avec-une-fonction/world/story.js#at':

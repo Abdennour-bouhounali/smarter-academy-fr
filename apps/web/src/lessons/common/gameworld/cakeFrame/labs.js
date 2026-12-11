@@ -76,7 +76,7 @@ const IDS = ['TL', 'TR', 'BL', 'BR'];
 /** A side as on paper: « x + 3 », « x - 2 », « x » (PURE). */
 const side = (p) => (p ? sumTex(p) : 'x');
 /** Terms one after the other, the zeros left out: [[1, 'x^2'], [-1, 'x'], [4, '']] → « x^2 - x + 4 » (PURE). */
-export function chainTex(terms) {
+function chainTex(terms) {
   const kept = terms.filter(([n]) => n);
   if (!kept.length) return '0';
   return kept

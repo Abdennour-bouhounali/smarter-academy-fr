@@ -41,7 +41,7 @@ export function labLines(n, kind) {
 }
 
 /** Inès's slip a, k, b played on x: the expression after each step, in LaTeX (PURE). */
-export const slipOf = ({ a, k, b }) => [
+const slipOf = ({ a, k, b }) => [
   'x',
   `x + ${a}`,
   `${k}(x + ${a})`,
