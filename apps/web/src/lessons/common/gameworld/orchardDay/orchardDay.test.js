@@ -22,7 +22,8 @@ import {
   teamX,
   yOf,
 } from './field';
-import { labLines } from './labs';
+import { proveBench } from '../../../../test/benchProof';
+import { benchOf, labLines, sixOf, teamsOf } from './labs';
 
 /** The lightness (0–100) of a #rrggbb colour. PURE. */
 const lightness = (hex) => {
@@ -104,5 +105,51 @@ describe('the fiche’s lab', () => {
     expect(labLines(10, 'compare')[2]).toBe('Les Reinettes restent les plus régulières.');
     expect(labLines(14, 'compare')[2]).toBe('Les deux équipes sont aussi régulières.');
     expect(labLines(15, 'compare')[2]).toBe('Les Golden sont maintenant les plus régulières.');
+  });
+});
+
+describe('the fiche’s benches (owner, 2026-12-11)', () => {
+  // another way: a series ranged by hand, its ends and its middle
+  const ends = (s) => {
+    const t = [...s].sort((a, b) => a - b);
+    return { range: t[t.length - 1] - t[0], median: (t[2] + t[3]) / 2 };
+  };
+  it('range: the sixth stack moves the ribbon only past the morning’s ends', () => {
+    for (let n = 0; n <= 14; n += 1) {
+      const want = Math.max(11, n) - Math.min(4, n);
+      expect(ends(sixOf(n)).range, `n = ${n}`).toBe(want);
+    }
+    proveBench(benchOf({ kind: 'range' }), [{ n: 5 }, { n: 14 }], [{ n: 0 }, { n: 14, trap: true }]);
+  });
+  it('centre: the mean is the equal share, the median the middle of the ranged stacks', () => {
+    expect(sixOf(7).reduce((a, b) => a + b) / 6).toBe(7);
+    expect(ends(sixOf(6)).median).toBe(6);
+    expect(ends(sixOf(2)).median).toBe(5.5);
+    const S = benchOf({ kind: 'centre' });
+    proveBench(S, [{ n: 7 }, { n: 6 }], [{ n: 0, sorted: true }, { n: 14, sorted: true }, { trap: true }]);
+    expect(S.press.sort({ sorted: false })).toEqual({ sorted: true, trap: false });
+  });
+  it('compare: the Reinettes’ last stack against the Golden', () => {
+    expect(teamsOf(10).r).toEqual([6, 9, 8, 7, 10]);
+    proveBench(benchOf({ kind: 'compare' }), [{ n: 14 }, { n: 11 }], [{ n: 0 }, { n: 10, trap: true }]);
+  });
+});
+
+describe('the benches’ French typography', () => {
+  const outside = (s) =>
+    String(s)
+      .split(/\$[^$]*\$/)
+      .join('');
+  it('a no-break space before « : ; ! ? » and inside « », in every sentence a bench writes', () => {
+    for (const lab of [{ kind: 'range' }, { kind: 'centre' }, { kind: 'compare' }]) {
+      const spec = benchOf(lab);
+      const states = [spec.first, ...spec.cases.map((c) => (typeof c.set === 'function' ? c.set(spec.first) : c.set))];
+      const said = states.flatMap((s) => {
+        const v = { ...spec.first, ...s };
+        return spec.draw({ ...v, ...(spec.settle?.(v) ?? {}) }).lines;
+      });
+      for (const s of [spec.tag, ...spec.quests.map((q) => q.ask), ...spec.cases.map((c) => c.label), ...said])
+        expect(outside(s), s).not.toMatch(/ [:;!?»]|« /);
+    }
   });
 });

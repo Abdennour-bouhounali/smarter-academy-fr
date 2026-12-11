@@ -13,7 +13,7 @@
 // 5,5 m frame — 11 on purpose: the half family twice → the repair card —, the rectangular panel) → « Le hauban » (the
 // mats unrolled, the pieces dragged with the real mouse into the cable's square, 81 for SA² on purpose, the reverse built by Perigal's dissection, the exact value typed under a √) → « La
 // découpe » (one cable, three precisions, the blade; truncations on purpose: too short for the anchor) → the last round (run, sort, the opening problem written) → the end card (the opening answer
-// beside the proved one) → the fiche's three live labs → `?monde=reglable` and `?monde=zoom` open no former world.
+// beside the proved one) → the fiche's three benches → `?monde=reglable` and `?monde=zoom` open no former world.
 //   E2E_BASE=http://localhost:5173 node apps/web/e2e/science-stand.mjs <outDir>
 import { createWalk, lessonUrl } from './lib/walk.mjs';
 
@@ -89,7 +89,13 @@ await w.run(async () => {
       .catch(() => false);
     if (!open) return false;
     await w.shot(page, `${where}-repair`);
-    await page.evaluate(() => document.querySelector('[data-ss-repair]').ssSet(99)); // to its largest square
+    // to its largest square, by HIS hand: the handle pulled to the right edge (a gesture the return replays)
+    const hb = await page.locator('[data-ss-repair-handle]').boundingBox();
+    const sq = await page.locator('[data-ss-repair-sq]').boundingBox();
+    await page.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(sq.x + sq.width - 2, hb.y + hb.height / 2, { steps: 10 });
+    await page.mouse.up();
     await page.waitForSelector('[data-ss-repair-opt="no"]');
     await page.locator('[data-ss-repair-opt="no"]').click();
     w.check(
@@ -169,7 +175,10 @@ await w.run(async () => {
         // a quick second try: « Trouvé ! On repart. » is said (his gesture may cut the reason, never the lesson)
         const found = await page
           .waitForFunction(() => window.__k2.voice().seq.includes('kit-found'), null, { timeout: 15000 })
-          .then(() => true, () => false);
+          .then(
+            () => true,
+            () => false,
+          );
         w.check(found, `${where}: the right answer after a wrong one is spoken (« Trouvé ! On repart. »)`);
       }
       await until(
@@ -294,6 +303,29 @@ await w.run(async () => {
   await btn('check-go');
 
   // ── « Le panneau carré » (the council's verdict, 2026-12-08): predict, the lattice, the loupe, the reverse, the trap ──
+  // the frame's corner dragged by HIS hand to the side c10 (tenths): a gesture, so the return replays it (a test handle
+  // set straight into the place would not be on the tape)
+  const frameTo = async (c10) => {
+    const [[x0, y0], [x1, y1]] = await page.evaluate((c10) => {
+      const h = document.querySelector('[data-ss-handle] circle');
+      const m = h.ownerSVGElement.getScreenCTM();
+      const at = (x, y) => {
+        const p = new DOMPoint(x, y).matrixTransform(m);
+        return [p.x, p.y];
+      };
+      const c = c10 / 10;
+      const loupe = document.querySelector('[data-k2-place]').ssState().loupe;
+      return [
+        at(Number(h.getAttribute('cx')), Number(h.getAttribute('cy'))),
+        loupe ? at(410 + (c - 4.97) * 500, 594 - (c - 4.97) * 500) : at(56 + c * 80, 630 - c * 80),
+      ];
+    }, c10);
+    await page.mouse.move(x0, y0);
+    await page.mouse.down();
+    await page.mouse.move(x1, y1, { steps: 10 });
+    await page.mouse.up();
+    w.check((await view('ssState')).c10 === c10, `panneau: the corner dragged by hand to ${c10 / 10} m`);
+  };
   await ride('panneau');
   await page.waitForSelector('[data-k2-input="pa-int-a"]');
   await w.shot(page, '11-panneau');
@@ -326,14 +358,14 @@ await w.run(async () => {
   // beat 2, the lattice: whole metres, too big then the two frames around the fabric; no live decimal area
   await until(() => document.querySelector('[data-k2-place]').ssState().live, null, 40000);
   w.check((await view('ssState')).fabric === 28, 'panneau: the drag is on the 28 m² fabric');
-  await view('ssFrame', 60);
+  await frameTo(60);
   await page.waitForTimeout(1500);
   await w.shot(page, '13-panneau-6x6');
   w.check(
     (await page.locator('[data-ss-area]').textContent()).includes('36'),
     'panneau: « 6 × 6 = 36 m² » on the frame',
   );
-  await view('ssFrame', 50);
+  await frameTo(50);
   await page.waitForTimeout(1500);
   await w.shot(page, '14-panneau-5x5');
   await type('pa-whole-a', 5);
@@ -344,9 +376,9 @@ await w.run(async () => {
   // beat 3, the loupe: the band 5–6 grown by the same factor both ways, by tenths
   await until(() => document.querySelector('[data-k2-place]').ssState().loupe, null, 40000);
   await until(() => document.querySelector('[data-k2-place]').ssState().live, null, 40000);
-  await view('ssFrame', 52);
+  await frameTo(52);
   await page.waitForTimeout(1200);
-  await view('ssFrame', 53);
+  await frameTo(53);
   await page.waitForTimeout(1200);
   w.check((await page.locator('[data-ss-area]').count()) === 0, 'panneau: no live decimal area under the loupe');
   await w.shot(page, '15-panneau-loupe');
@@ -567,17 +599,73 @@ await w.run(async () => {
   w.check(await page.locator('[data-k2-end-pair]').count(), 'the end: the opening answer beside the proved one');
   await w.shot(page, '42-end');
 
-  // ── the fiche's live labs: each window with its own object, on a number he types ──
-  for (const [k, lab] of [
-    [0, 'area'],
-    [1, 'a'],
-    [2, 'n'],
-  ]) {
+  // ── the fiche's benches (owner, 2026-12-11): each window's own objects, moved by hand and typed ──
+  const benchText = () =>
+    page.evaluate(() =>
+      ['[data-kb-formula]', '[data-kb-scene]', '[data-kb-say]']
+        .map((q) => document.querySelector(q).textContent)
+        .join(),
+    );
+  const pull = async (sel, dx, dy = 0) => {
+    const b = await page.locator(sel).first().boundingBox();
+    const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, { steps: 8 });
+    await page.mouse.up();
+  };
+  const BENCHES = [
+    [
+      'square',
+      [
+        ['pulling the square’s corner', () => pull('[data-drag="c"]', 30, -30)],
+        [
+          'typing a side of 5 m',
+          () => page.fill('[data-ss-lab-side]', '5').then(() => page.press('[data-ss-lab-side]', 'Enter')),
+        ],
+      ],
+    ],
+    [
+      'tiles',
+      [
+        ['pulling the anchor', () => pull('[data-drag="b"]', 60)],
+        [
+          'typing the mast, 3 m',
+          () => page.fill('[data-ss-lab-a]', '3').then(() => page.press('[data-ss-lab-a]', 'Enter')),
+        ],
+        [
+          'typing the anchor, 4 m',
+          () => page.fill('[data-ss-lab-b]', '4').then(() => page.press('[data-ss-lab-b]', 'Enter')),
+        ],
+      ],
+    ],
+    [
+      'ruler',
+      [
+        ['choosing the hundredth', () => page.locator('[data-kb-scene] [data-press="p:2"]').click()],
+        ['laying the blade on the upper end', () => pull('[data-drag="blade"]', 400)],
+      ],
+    ],
+  ];
+  for (const [k, [kind, moves]] of BENCHES.entries()) {
     await page.locator('[data-k2-end-key]').nth(k).click();
-    await page.waitForSelector(`[data-ss-lab="${lab}"]`);
-    await page.locator(`[data-ss-lab="${lab}"]`).fill('30');
-    await page.waitForTimeout(200);
-    await w.shot(page, `43-fiche-lab-${lab}`);
+    await page.waitForSelector(`[data-ss-lab="${kind}"] [data-kb-scene] [data-drag]`);
+    let was = await benchText();
+    for (const [what, move] of moves) {
+      await move();
+      await page.waitForTimeout(150);
+      const now = await benchText();
+      w.check(
+        now !== was && (await page.locator('[data-ss-lab-out] .katex').count()) >= 1,
+        `fiche bench ${kind}: ${what} changes what it says`,
+      );
+      was = now;
+    }
+    w.check(
+      (await page.locator('.kb__quest.is-won').count()) === 1,
+      `fiche bench ${kind}: its challenge is won by his hand`,
+    );
+    await w.shot(page, `43-fiche-lab-${kind}`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
   }

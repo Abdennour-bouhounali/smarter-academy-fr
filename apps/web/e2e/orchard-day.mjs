@@ -116,7 +116,10 @@ await w.run(async () => {
         // a quick second try: « Trouvé ! On repart. » is said (his gesture may cut the reason, never the lesson)
         const found = await page
           .waitForFunction(() => window.__k2.voice().seq.includes('kit-found'), null, { timeout: 15000 })
-          .then(() => true, () => false);
+          .then(
+            () => true,
+            () => false,
+          );
         w.check(found, `${where}: the right answer after a wrong one is spoken (« Trouvé ! On repart. »)`);
       }
       await until((i) => window.__k2.right() !== i, r, 20000);
@@ -512,17 +515,75 @@ await w.run(async () => {
     await w.shot(page, '62-end');
     // the three windows are open only when the run went through the three places
     const keys = !FROM || FROM === 'cueillette' ? await page.locator('[data-k2-end-key]').count() : 0;
+    // the fiche's benches (owner, 2026-12-11): each window's own crate stacks, moved by hand and typed
+    const benchText = () =>
+      page.evaluate(() =>
+        ['[data-kb-formula]', '[data-kb-scene]', '[data-kb-say]']
+          .map((q) => document.querySelector(q).textContent)
+          .join(),
+      );
+    const pull = async (sel, dy) => {
+      const b = await page.locator(sel).first().boundingBox();
+      const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + dy, { steps: 8 });
+      await page.mouse.up();
+    };
+    const BENCHES = [
+      [
+        'range',
+        [
+          ['pulling the sixth stack', () => pull('[data-drag="n"]', -90)],
+          [
+            'typing a stack of 5',
+            () => page.fill('[data-ov-lab-x]', '5').then(() => page.press('[data-ov-lab-x]', 'Enter')),
+          ],
+        ],
+      ],
+      [
+        'centre',
+        [
+          ['ranging the stacks', () => page.locator('[data-kb-scene] [data-press="sort"]').click()],
+          [
+            'typing a stack of 7',
+            () => page.fill('[data-ov-lab-x]', '7').then(() => page.press('[data-ov-lab-x]', 'Enter')),
+          ],
+        ],
+      ],
+      [
+        'compare',
+        [
+          ['pulling the Reinettes’ last stack', () => pull('[data-drag="n"]', -40)],
+          ['typing 14', () => page.fill('[data-ov-lab-x]', '14').then(() => page.press('[data-ov-lab-x]', 'Enter'))],
+        ],
+      ],
+    ];
     for (let k = 0; k < keys; k += 1) {
+      const [kind, moves] = BENCHES[k];
       await page.locator('[data-k2-end-key]').nth(k).click();
-      await page.waitForSelector('[data-ov-lab-x]', { timeout: 15000 });
-      await page.locator('[data-ov-lab-x]').fill(String([3, 7, 15][k]));
-      await page.waitForTimeout(250);
-      await w.shot(page, `63-fiche-lab-${k}`);
+      await page.waitForSelector(`[data-ov-lab="${kind}"] [data-kb-scene] [data-drag]`, { timeout: 15000 });
+      let was = await benchText();
+      for (const [what, move] of moves) {
+        await move();
+        await page.waitForTimeout(150);
+        const now = await benchText();
+        w.check(
+          now !== was && (await page.locator('[data-ov-lab-out] .katex').count()) >= 1,
+          `fiche bench ${kind}: ${what} changes what it says`,
+        );
+        was = now;
+      }
+      w.check(
+        (await page.locator('.kb__quest.is-won').count()) === 1,
+        `fiche bench ${kind}: its challenge is won by his hand`,
+      );
+      await w.shot(page, `63-fiche-lab-${kind}`);
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);
     }
     if (!FROM || FROM === 'cueillette')
-      w.check(keys === 3, `the end: the three windows open with their live lab (${keys})`);
+      w.check(keys === 3, `the end: the three windows open with their bench (${keys})`);
   }
 
   if (FROM !== 'teacher' && !NOVOICE) {

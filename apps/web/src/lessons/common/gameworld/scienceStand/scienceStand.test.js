@@ -4,7 +4,8 @@ import { runner, hook } from './art';
 import { FABRICS, fitOf, loupeAt, pairOf, sideAt } from './places/panneau';
 import { areaOf, inside, perigalOf, piecesOf, setupOf, slotsOf, squareOn } from './places/hauban';
 import { repair, textOf } from './repairs';
-import { labGraphOf, latticeOf, rulerRead, squareRead, tilesRead } from './labs';
+import { proveBench } from '../../../../test/benchProof';
+import { benchOf, latticeOf, nextDigit, placeOf, rulerRead, sideVs, squareRead, tilesRead, triangleOf } from './labs';
 
 describe('art', () => {
   it('Zéro is on foot in the places, in every pose', () => {
@@ -161,25 +162,6 @@ describe('the fiche’s labs', () => {
     expect(latticeOf(100)).toMatchObject({ M: 11, n: 10 });
     expect(latticeOf(28).unit * 7).toBeCloseTo(200);
   });
-  it('the square lab’s frame never clips a label: its ink stays inside the panel, left of the legend', () => {
-    for (const a of [0.5, 1, 2.5, 9, 28, 41, 50, 99, 100]) {
-      const { bounds: b } = labGraphOf(a);
-      expect(b.x0, `a = ${a}`).toBeGreaterThanOrEqual(0);
-      expect(b.y0, `a = ${a}`).toBeGreaterThanOrEqual(0);
-      expect(b.x1, `a = ${a}`).toBeLessThanOrEqual(300);
-      expect(b.y1, `a = ${a}`).toBeLessThan(288); // the legend starts at 288
-    }
-  });
-  it('the square lab’s x numbers never touch: at least 24 px apart, whatever the area', () => {
-    for (const a of [0.5, 9, 28, 50, 64, 99, 100]) {
-      const G = labGraphOf(a);
-      const xs = [...G.svg.matchAll(/<text x="([\d.]+)" y="258" class="k2-tick" text-anchor="middle">(\d+)</g)].map(
-        (m) => Number(m[1]),
-      );
-      expect(xs.length, `a = ${a}`).toBeGreaterThan(0);
-      xs.slice(1).forEach((x, k) => expect(x - xs[k], `a = ${a}`).toBeGreaterThanOrEqual(24));
-    }
-  });
   it('a square’s side: exact, or framed between two whole numbers', () => {
     expect(squareRead(49)).toMatchObject({ exact: true, side: 7 });
     expect(squareRead(30)).toMatchObject({ exact: false, low: 5, high: 6 });
@@ -194,5 +176,99 @@ describe('the fiche’s labs', () => {
   it('the ruler keeps √n at the precision asked, rounded, never cut', () => {
     expect(rulerRead(46, 1)).toMatchObject({ lo: 67, r: 68 });
     expect(rulerRead(49, 2)).toMatchObject({ exact: true });
+  });
+  it('the square bench: his side against the fabric, in whole ten-thousandths of m²', () => {
+    expect(sideVs(529, 28)).toBe('<'); // 27,9841
+    expect(sideVs(530, 28)).toBe('>'); // 28,09
+    expect(sideVs(700, 49)).toBe('=');
+    expect(sideVs(150, 2.25)).toBe('=');
+    // another way: the floats agree away from the exact squares
+    for (let c = 0; c <= 1500; c += 37)
+      for (const a of [0.5, 2.5, 28, 41.3, 100])
+        if (Math.abs((c / 100) ** 2 - a) > 1e-6) expect(sideVs(c, a)).toBe((c / 100) ** 2 < a ? '<' : '>');
+    const S = benchOf({ kind: 'square' });
+    proveBench(S, [{ c: 500 }, { c: 520 }], [{ a: 0.5, c: 0 }, { a: 100, c: 1500 }, { a: 49, c: 700 }, { a: 2.25 }]);
+    // his corner on the lattice: the side read in tenths of a metre, never past the lattice he holds
+    const v0 = { ...S.first, ...S.settle(S.first) };
+    const u = 324 / v0.m;
+    expect(S.drag.c([46 + 5.2 * u, 344 - 3 * u], v0, v0).c).toBe(520);
+    expect(S.drag.c([2000, -2000], v0, v0).c).toBe(v0.m * 100);
+    // his tries listed, forgotten when the fabric changes
+    const t = S.settle({ ...v0, c: 520, side: v0.side });
+    expect(t.tried).toEqual([400, 520]);
+    expect(S.settle({ ...v0, ...t, a: 30 }).tried).toEqual([520]);
+  });
+  it('the tiles bench: the squares on the sides, the figure inside its room whatever the sides', () => {
+    const T = triangleOf(3, 4);
+    const area = (q) => Math.abs(q.reduce((s, [x, y], i) => s + x * q[(i + 1) % 4][1] - q[(i + 1) % 4][0] * y, 0)) / 2;
+    expect([area(T.onA), area(T.onB), area(T.onC)]).toEqual([9, 16, 25]);
+    for (const a of [1, 3, 6, 12])
+      for (const b of [1, 4, 12]) {
+        const { k, ox, oy } = placeOf(a, b);
+        expect(ox - a * k).toBeGreaterThanOrEqual(3.99);
+        expect(ox + (a + b) * k).toBeLessThanOrEqual(440.01);
+        expect(oy - (a + b) * k).toBeGreaterThanOrEqual(7.99);
+        expect(oy + b * k).toBeLessThanOrEqual(360.01);
+      }
+    const S = benchOf({ kind: 'tiles' });
+    proveBench(
+      S,
+      [
+        { a: 3, b: 4 },
+        { a: 6, b: 8 },
+      ],
+      [
+        { a: 1, b: 1 },
+        { a: 12, b: 12 },
+        { a: 12, b: 1, sum: true },
+      ],
+    );
+    const v0 = S.first;
+    const { k, ox, oy } = placeOf(v0.a, v0.b);
+    expect(S.drag.a([0, oy - 4 * k], v0, v0).a).toBe(4);
+    expect(S.drag.b([ox + 5 * k, 0], v0, v0).b).toBe(5);
+    expect(S.drag.a([0, -5000], v0, v0).a).toBe(12); // never past what the fields take
+  });
+  it('the ruler bench: the digit after the precision decides, the blade only shows', () => {
+    expect(nextDigit(45, 1)).toBe(0); // √45 = 6,708…
+    expect(nextDigit(45, 2)).toBe(8);
+    expect(nextDigit(60, 1)).toBe(4); // √60 = 7,745…
+    // another way: the rounding of rulerRead is the floor moved up when the next digit is 5 or more
+    for (let n = 2; n < 1000; n += 7)
+      for (const p of [0, 1, 2]) {
+        const r = rulerRead(n, p);
+        if (!r.exact) expect(r.r).toBe(r.lo + (nextDigit(n, p) >= 5 ? 1 : 0));
+      }
+    const S = benchOf({ kind: 'ruler' });
+    proveBench(
+      S,
+      [
+        { p: 2, up: true },
+        { n: 60, p: 1, up: false },
+      ],
+      [{ n: 1 }, { n: 999, p: 2, up: true }, { n: 49 }],
+    );
+    expect(S.draw({ n: 46, p: 1, up: false }).tone).toBe('no'); // the trap: cut
+    expect(S.draw({ n: 46, p: 1, up: true }).tone).toBe('ok');
+    expect(S.press.end({}, '1')).toEqual({ up: true });
+  });
+});
+
+describe('the benches’ French typography', () => {
+  const outside = (s) =>
+    String(s)
+      .split(/\$[^$]*\$/)
+      .join('');
+  it('a no-break space before « : ; ! ? » and inside « », in every sentence a bench writes', () => {
+    for (const lab of [{ kind: 'square' }, { kind: 'tiles' }, { kind: 'ruler' }]) {
+      const spec = benchOf(lab);
+      const states = [spec.first, ...spec.cases.map((c) => (typeof c.set === 'function' ? c.set(spec.first) : c.set))];
+      const said = states.flatMap((s) => {
+        const v = { ...spec.first, ...s };
+        return spec.draw({ ...v, ...(spec.settle?.(v) ?? {}) }).lines;
+      });
+      for (const s of [spec.tag, ...spec.quests.map((q) => q.ask), ...spec.cases.map((c) => c.label), ...said])
+        expect(outside(s), s).not.toMatch(/ [:;!?»]|« /);
+    }
   });
 });

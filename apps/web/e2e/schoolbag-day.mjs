@@ -659,16 +659,82 @@ await w.run(async () => {
       w.check(await page.locator('[data-k2-end-pair]').count(), 'the end: the opening answer beside the proved one');
     await w.shot(page, '62-end');
     const keys = !FROM || FROM === 'pesee' ? await page.locator('[data-k2-end-key]').count() : 0;
+    // the fiche's benches (owner, 2026-12-11): each window's own boards, moved by hand and typed
+    const benchText = () =>
+      page.evaluate(() =>
+        ['[data-kb-formula]', '[data-kb-scene]', '[data-kb-say]']
+          .map((q) => document.querySelector(q).textContent)
+          .join(),
+      );
+    const pull = async (sel, dx) => {
+      const b = await page.locator(sel).first().boundingBox();
+      const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + dx, y, { steps: 8 });
+      await page.mouse.up();
+    };
+    const press = (id) => page.locator(`[data-kb-scene] [data-press="${id}"]`).first().click();
+    const BENCHES = [
+      [
+        'classe',
+        [
+          ['sliding the bag', () => pull('[data-drag="bag"]', -60)],
+          ['typing 7 kg', () => page.fill('[data-sb-lab-x]', '7').then(() => page.press('[data-sb-lab-x]', 'Enter'))],
+        ],
+      ],
+      [
+        'tracer',
+        [
+          ['sorting a first card', () => press('card:0')],
+          [
+            'sorting the rest of the sheet and his bag',
+            async () => {
+              for (let i = 1; i < 12; i += 1) await press(`card:${i}`);
+            },
+          ],
+        ],
+      ],
+      [
+        'groupe',
+        [
+          ['pulling the bound', () => pull('[data-drag="b"]', -80)],
+          [
+            'typing the bound 5',
+            () => page.fill('[data-sb-lab-x]', '5').then(() => page.press('[data-sb-lab-x]', 'Enter')),
+          ],
+        ],
+      ],
+    ];
     for (let k = 0; k < keys; k += 1) {
+      const [kind, moves] = BENCHES[k];
       await page.locator('[data-k2-end-key]').nth(k).click();
-      await page.waitForSelector('[data-sb-lab-x]', { timeout: 15000 });
-      await page.locator('[data-sb-lab-x]').fill(['7', '8,4', '6'][k]);
-      await page.waitForTimeout(250);
-      await w.shot(page, `63-fiche-lab-${k}`);
+      await page.waitForSelector(
+        `[data-sb-lab="${kind}"] [data-kb-scene] [data-drag], [data-sb-lab="${kind}"] [data-kb-scene] [data-press]`,
+        {
+          timeout: 15000,
+        },
+      );
+      let was = await benchText();
+      for (const [what, move] of moves) {
+        await move();
+        await page.waitForTimeout(150);
+        const now = await benchText();
+        w.check(
+          now !== was && (await page.locator('[data-sb-lab-out] .katex').count()) >= 1,
+          `fiche bench ${kind}: ${what} changes what it says`,
+        );
+        was = now;
+      }
+      w.check(
+        (await page.locator('.kb__quest.is-won').count()) === 1,
+        `fiche bench ${kind}: its challenge is won by his hand`,
+      );
+      await w.shot(page, `63-fiche-lab-${kind}`);
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);
     }
-    if (!FROM || FROM === 'pesee') w.check(keys === 3, `the end: the three windows open with their live lab (${keys})`);
+    if (!FROM || FROM === 'pesee') w.check(keys === 3, `the end: the three windows open with their bench (${keys})`);
   }
 
   if (FROM !== 'teacher' && !NOVOICE) {

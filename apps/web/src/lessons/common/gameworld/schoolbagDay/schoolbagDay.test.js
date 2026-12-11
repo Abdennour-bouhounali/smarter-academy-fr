@@ -48,7 +48,8 @@ import {
   stripSvg,
   sumOf,
 } from './field';
-import { LAB_RANGE, labLines } from './labs';
+import { proveBench } from '../../../../test/benchProof';
+import { LAB_RANGE, benchOf, evenNeighbour, groupCount, labLines, sortedCounts, withBag } from './labs';
 
 /** The lightness (0–100) of a #rrggbb colour. PURE. */
 const lightness = (hex) => {
@@ -268,5 +269,75 @@ describe('the fiche’s lab', () => {
   it('each lab starts on a number of its own range', () => {
     for (const [min, max, first] of Object.values(LAB_RANGE)) expect(first >= min && first <= max).toBe(true);
     expect(Number.isInteger(LAB_RANGE.groupe[2])).toBe(true);
+  });
+});
+
+describe('the fiche’s benches (owner, 2026-12-11)', () => {
+  // the story's data (histogramme/world/story.js), copied: the survey of 3e B, Nolan's sheet, the collège du Lac
+  const SURVEY = { start: 2, step: 1, count: 7 };
+  const BAGS = [45, 79, 60, 59, 30, 80, 28, 36, 41, 49, 50, 52, 53, 54, 56, 57, 63, 66, 68, 74];
+  const POSTER = { start: 3, step: 1, count: 5 };
+  const SHEET = [53, 60, 46, 74, 50, 67, 37, 58, 40, 62, 55];
+  const LAC = [1, 5, 8, 7, 2, 1, 1];
+  // another way: a class counted by its two bounds, the left one in
+  const byHand = (masses, lo) => masses.filter((t) => t >= 10 * lo && t < 10 * (lo + 1)).length;
+  const outside = (s) =>
+    String(s)
+      .split(/\$[^$]*\$/)
+      .join('');
+  const typeset = (spec) => {
+    const d = spec.draw({ ...spec.first, ...(spec.settle?.(spec.first) ?? {}) });
+    for (const s of [spec.tag, ...spec.quests.map((q) => q.ask), ...spec.cases.map((c) => c.label), ...d.lines])
+      expect(outside(s), s).not.toMatch(/ [:;!?»]|« /);
+  };
+
+  it('classe: his bag lands on its class, the left bound in', () => {
+    const { counts, k, after } = withBag(SURVEY, BAGS, 63);
+    expect(counts).toEqual([2, 3, 4, 7, 4, 2, 1].map((_, i) => byHand(BAGS, 2 + i)));
+    expect([k, after[k]]).toEqual([4, counts[4] + 1]);
+    expect(withBag(SURVEY, BAGS, 70).k).toBe(5); // 7 kg pile opens [7 ; 8[
+    expect(evenNeighbour(withBag(SURVEY, BAGS, 35).after, 1)).toBe(true);
+    const S = benchOf({ kind: 'classe', axis: SURVEY, masses: BAGS });
+    proveBench(S, [{ m: 7 }, { m: 3.5 }], [{ m: 2 }, { m: 8.9 }, { m: 7, trap: true }]);
+    typeset(S);
+  });
+  it('tracer: each mass in one class only; the trap counts a mass on a bound twice', () => {
+    const all = [...SHEET, 50];
+    const ALL = all.map((_, i) => i);
+    expect(sortedCounts(POSTER, all, ALL.slice(0, 11))).toEqual([3, 4, 5, 6, 7].map((lo) => byHand(SHEET, lo)));
+    expect(sortedCounts(POSTER, all, ALL.slice(0, 11)).reduce((s, c) => s + c)).toBe(11);
+    expect(sortedCounts(POSTER, all, ALL, true).reduce((s, c) => s + c)).toBe(16); // 4, 5, 5 and 6 kg pile, twice each
+    expect(sortedCounts(POSTER, [...SHEET, 84], ALL)).toHaveLength(6); // a class of more
+    const S = benchOf({ kind: 'tracer', axis: POSTER, masses: SHEET });
+    proveBench(
+      S,
+      [{ sorted: ALL }, { x: 8.4, sorted: [11] }],
+      [
+        { x: 9.9, sorted: ALL },
+        { sorted: ALL, twice: true, twiceX: 5 },
+        { x: 3, sorted: [0, 11] },
+      ],
+    );
+    expect(S.press.card({ sorted: [1, 2] }, '2').sorted).toEqual([1]);
+    typeset(S);
+  });
+  it('groupe: the bars from a bound, its frequency; a bound inside a class reads nothing', () => {
+    expect(groupCount(SURVEY, LAC, 5, true)).toBe(7 + 2 + 1 + 1);
+    expect(groupCount(SURVEY, LAC, 4, false)).toBe(1 + 5);
+    expect(groupCount(SURVEY, LAC, 5.5, true)).toBe(null);
+    expect([groupCount(SURVEY, LAC, 9, true), groupCount(SURVEY, LAC, 2, false)]).toEqual([0, 0]);
+    for (let b = 2; b <= 9; b += 1)
+      expect(groupCount(SURVEY, LAC, b, true) + groupCount(SURVEY, LAC, b, false)).toBe(25);
+    const S = benchOf({ kind: 'groupe', axis: SURVEY, counts: LAC });
+    proveBench(
+      S,
+      [
+        { b: 5, up: true },
+        { b: 4, up: false },
+      ],
+      [{ b: 2 }, { b: 9 }, { b: 5.5 }, { b: 2, up: false }, { b: 5, slip: '5:1' }],
+    );
+    expect(S.draw({ b: 5, up: true, slip: '' }).formula).toContain('0{,}44 = 44');
+    typeset(S);
   });
 });

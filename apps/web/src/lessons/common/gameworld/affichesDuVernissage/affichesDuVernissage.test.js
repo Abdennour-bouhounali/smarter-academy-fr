@@ -19,7 +19,8 @@ import {
   signedTex,
   tenThousandthsOf,
 } from './maths';
-import { chainRead, coefRead, labGraph, lineRead, signedTyped } from './labs';
+import { benchOf, chainRead, coefRead, coverOf, frameOf, lineRead } from './labs';
+import { proveBench } from '../../../../test/benchProof';
 import * as repro from './places/repro';
 import * as papeterie from './places/papeterie';
 import * as traceur from './places/traceur';
@@ -130,13 +131,6 @@ describe('the places’ geometry', () => {
 });
 
 describe('the fiche’s labs', () => {
-  it('a typed number may carry a sign', () => {
-    expect(signedTyped('−30')).toBe(-30);
-    expect(signedTyped('-30')).toBe(-30);
-    expect(signedTyped('0,96')).toBe(0.96);
-    expect(signedTyped('abc')).toBe(null);
-    expect(signedTyped('')).toBe(null);
-  });
   it('an evolution → its multiplier and its linear function', () => {
     expect(lineRead(20).k).toBe(120);
     expect(lineRead(20).f).toBe('x \\mapsto 1{,}2x');
@@ -151,12 +145,89 @@ describe('the fiche’s labs', () => {
     expect(coefRead(10500).end).toBe('une augmentation de 5 %');
     expect(coefRead(10000).end).toBe('aucune évolution');
   });
-  it('the line lab’s frame is orthonormal and stays inside its panel', () => {
-    const G = labGraph();
-    expect(G.px(1) - G.px(0)).toBe(G.py(0) - G.py(1));
-    expect(G.bounds.x0).toBeGreaterThanOrEqual(0);
-    expect(G.bounds.y0).toBeGreaterThanOrEqual(0);
-    expect(G.bounds.x1).toBeLessThanOrEqual(300);
-    expect(G.bounds.y1).toBeLessThanOrEqual(286); // the legend's line is under it, the panel is 304 high
+  it('the line bench draws on ONE orthonormal frame, its grips answer in whole units', () => {
+    const G = frameOf({ ox: 468, oy: 332, unit: 2.3, xMax: 100, yMax: 130, step: 10, name: 'cm' });
+    expect(G.px(10) - G.px(0)).toBeCloseTo(G.py(0) - G.py(10), 9);
+    expect(G.px(100)).toBeLessThanOrEqual(720);
+    expect(G.py(130)).toBeGreaterThanOrEqual(0);
+    const spec = benchOf({ kind: 'line', t: 20 });
+    expect(spec.drag.t([22 + 1.95 * 125])).toMatchObject({ t: 25 });
+    expect(spec.drag.x([G.px(40)])).toEqual({ x: 40 });
+  });
+  it('the pieces of the start: what stays, what is added, what leaves', () => {
+    expect(coverOf(20)).toEqual({ kept: 100, added: 20, gone: 0 });
+    expect(coverOf(-30)).toEqual({ kept: 70, added: 0, gone: 30 });
+    for (let t = -90; t <= 100; t += 1) {
+      const c = coverOf(t);
+      expect(c.kept + c.added).toBe(coefOf(t));
+      expect(c.kept + c.gone).toBe(100);
+    }
+  });
+  it('every bench draws what it is given, and every challenge is won by his hand, never at the opening', () => {
+    proveBench(
+      benchOf({ kind: 'line', t: 20 }),
+      [{ t: 25 }, { t: 100 }],
+      [
+        { x: 1, t: -90 },
+        { x: 100, t: 100 },
+        { x: 50, t: 0 },
+        { t: 5, trap: true },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'line', t: -30 }),
+      [{ x: 50, t: -20 }, { t: -75 }],
+      [
+        { x: 100, t: -90 },
+        { x: 1, t: 100 },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'chain' }),
+      [
+        { a: 25, b: -20 },
+        { a: 10, b: 10 },
+      ],
+      [
+        { a: 100, b: 100 },
+        { a: -90, b: -90 },
+        { a: 0, b: 0 },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'read' }),
+      [{ k: 0.96 }, { k: 2 }],
+      [{ k: 0.05 }, { k: 1 }, { k: 1.0351 }, { c: 9600, trap: true }],
+    );
+  });
+  it('the read bench keeps the coefficient in ten-thousandths, typed or dragged', () => {
+    const spec = benchOf({ kind: 'read' });
+    const after = (p) => {
+      const v = { ...spec.first, ...p };
+      return { ...v, ...spec.settle(v) };
+    };
+    expect(after({ k: 1.0351 }).c).toBe(10351);
+    expect(after({ ...after({ k: 0.96 }), ...spec.drag.k([40 + 320 * 1.2]) }).c).toBe(12000);
+    expect(chainRead(10, 10).c).toBe(12100); // the second challenge, re-computed in whole numbers
+    expect(DECK.filter((a) => DECK.some((b) => chainOf(a, b) === 10000))).toEqual([25, -20]);
+  });
+});
+
+describe('the benches’ French typography', () => {
+  const outside = (s) =>
+    String(s)
+      .split(/\$[^$]*\$/)
+      .join('');
+  it('a no-break space before « : ; ! ? » and inside « », in every sentence a bench writes', () => {
+    for (const lab of [{ kind: 'line', t: 20 }, { kind: 'line', t: -30 }, { kind: 'chain' }, { kind: 'read' }]) {
+      const spec = benchOf(lab);
+      const states = [spec.first, ...spec.cases.map((c) => (typeof c.set === 'function' ? c.set(spec.first) : c.set))];
+      const said = states.flatMap((s) => {
+        const v = { ...spec.first, ...s };
+        return spec.draw({ ...v, ...(spec.settle?.(v) ?? {}) }).lines;
+      });
+      for (const s of [spec.tag, ...spec.quests.map((q) => q.ask), ...spec.cases.map((c) => c.label), ...said])
+        expect(outside(s), s).not.toMatch(/ [:;!?»]|« /);
+    }
   });
 });

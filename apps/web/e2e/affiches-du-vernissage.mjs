@@ -127,7 +127,10 @@ await w.run(async () => {
         // a quick second try: « Trouvé ! On repart. » is said (his gesture may cut the reason, never the lesson)
         const found = await page
           .waitForFunction(() => window.__k2.voice().seq.includes('kit-found'), null, { timeout: 15000 })
-          .then(() => true, () => false);
+          .then(
+            () => true,
+            () => false,
+          );
         w.check(found, `${where}: the right answer after a wrong one is spoken (« Trouvé ! On repart. »)`);
       }
       await until((i) => window.__k2.right() !== i, r, 20000);
@@ -425,8 +428,9 @@ await w.run(async () => {
     // prévoir: the copier prints at HIS multiplier; a new order is dealt
     await estimate();
     await wrongThen('re-pred', 1.8, 1.08, 'repro, the prediction');
-    await w.shot(page, '17-repro-predict-wrong');
+    // read before the shot: a shot that also checks the return (E2E_RESUME) lasts long enough for the next order
     w.check((await state()).runK === 180, 'repro: the copier printed at HIS multiplier (180 % of the photo)');
+    await w.shot(page, '17-repro-predict-wrong');
     await page.waitForTimeout(3200);
     const o = await state();
     w.check(o.runK === null && o.t !== 8, `repro: after a wrong prediction a NEW order is dealt (+${o.t} %)`);
@@ -641,20 +645,84 @@ await w.run(async () => {
     if (!FROM)
       w.check(await page.locator('[data-k2-end-pair]').count(), 'the end: the opening answer beside the proved one');
     await w.shot(page, '52-end');
-    // the fiche's live labs: each window with its own object, on a number he types
-    for (const [k, lab, v] of [
-      [0, 't', '35'],
-      [1, 't', '−15'],
-      [2, 'a', '50'],
-      [3, 'c', '1,035'],
-    ]) {
+    // the fiche's benches (owner, 2026-12-11): each window's own objects, moved by hand and typed
+    const benchText = () =>
+      page.evaluate(() =>
+        ['[data-kb-formula]', '[data-kb-scene]', '[data-kb-say]']
+          .map((q) => document.querySelector(q).textContent)
+          .join(),
+      );
+    const pull = async (sel, dx) => {
+      const b = await page.locator(sel).first().boundingBox();
+      const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + dx, y, { steps: 8 });
+      await page.mouse.up();
+    };
+    const BENCHES = [
+      [
+        'line',
+        [
+          ['pulling the evolution', () => pull('[data-drag="t"]', 49)],
+          // the photo is already 40 cm: the evolution typed makes the poster of 50 cm
+          [
+            'typing the evolution, 25 %',
+            () => page.fill('[data-av-lab-t]', '25').then(() => page.press('[data-av-lab-t]', 'Enter')),
+          ],
+        ],
+      ],
+      [
+        'line',
+        [
+          ['pulling the discount', () => pull('[data-drag="t"]', 39)],
+          [
+            'typing the price',
+            () => page.fill('[data-av-lab-x]', '50').then(() => page.press('[data-av-lab-x]', 'Enter')),
+          ],
+          [
+            'typing the discount, −20 %',
+            () => page.fill('[data-av-lab-t]', '-20').then(() => page.press('[data-av-lab-t]', 'Enter')),
+          ],
+        ],
+      ],
+      [
+        'chain',
+        [
+          ['a first card', () => page.locator('[data-press="card:25"]').click()],
+          ['a second card', () => page.locator('[data-press="card:-20"]').click()],
+        ],
+      ],
+      [
+        'read',
+        [
+          ['moving the coefficient', () => pull('[data-drag="k"]', -100)],
+          [
+            'typing 0,96',
+            () => page.fill('[data-av-lab-c]', '0,96').then(() => page.press('[data-av-lab-c]', 'Enter')),
+          ],
+        ],
+      ],
+    ];
+    for (const [k, [kind, moves]] of BENCHES.entries()) {
       await page.locator('[data-k2-end-key]').nth(k).click();
-      await page.waitForSelector(`[data-av-lab="${lab}"]`);
-      await page.locator(`[data-av-lab="${lab}"]`).fill(v);
-      await page.waitForTimeout(250);
+      await page.waitForSelector(
+        `[data-av-lab="${kind}"] [data-kb-scene] [data-drag], [data-av-lab="${kind}"] [data-kb-scene] [data-press]`,
+      );
+      let was = await benchText();
+      for (const [what, move] of moves) {
+        await move();
+        await page.waitForTimeout(150);
+        const now = await benchText();
+        w.check(
+          now !== was && (await page.locator('[data-av-lab-out] .katex').count()) >= 1,
+          `fiche bench ${k}: ${what} changes what it says`,
+        );
+        was = now;
+      }
       w.check(
-        (await page.locator('.av-lab__out .katex').count()) >= 1,
-        `fiche lab ${k}: a typed number (${v}) is answered by its formula`,
+        (await page.locator('.kb__quest.is-won').count()) === 1,
+        `fiche bench ${k}: its challenge is won by his hand`,
       );
       await w.shot(page, `53-fiche-lab-${k}`);
       await page.keyboard.press('Escape');
