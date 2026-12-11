@@ -12,7 +12,7 @@
  * travelling until he catches the right one. `onAnswer(i, ok, gate, tries)` after each catch (`tries` = 1 on his first);
  * only the first try is scored, by the scene.
  *
- *   const run = createParcelRun(env, { segment, count, item, counter, onAnswer, onEnd });
+ *   const run = createParcelRun(env, { segment, from, count, item, counter, onAnswer, onEnd });   (`from`: the question he comes back to)
  *   env = { P, world (kit2d/ride.js › createRoad().world), fx (createFx), rand, el, tex, stage, items, gates, FW(),
  *           ask, say, voice, afterVoice, later, sfx, fresh, gain(n), cheer(mood), rider, foeArt ({ bot, cone, bolt } svg, default `runFoes(P)`), noFoes(),
  *           aided(segment, key) (an answer after the fiche was opened), onCargo(n) (his parcels so far), onLive(wave),
@@ -54,11 +54,11 @@ export function stretchPlan(i, { noFoes = false, rand = Math.random } = {}) {
 
 /**
  * THE ANSWERS' BOOK, PURE: only his first try on a question counts; a right answer after a missed question is a
- * « Rebond » (the score only goes up). `answer(i, ok)` → { first, tries, rebound }; `firsts` his first tries in order.
+ * « Rebond » (the score only goes up); `before`: his first tries when he comes back to the run. `answer(i, ok)` → { first, tries, rebound }; `firsts` his first tries in order.
  */
-export function createAnswerBook() {
-  const tries = new Map();
-  const firsts = [];
+export function createAnswerBook(before = []) {
+  const tries = new Map(before.map((_, i) => [i, 1]));
+  const firsts = [...before];
   return {
     firsts,
     answer(i, ok) {
@@ -73,9 +73,9 @@ export function createAnswerBook() {
   };
 }
 
-export function createParcelRun(env, { segment, count, item, counter, onAnswer, onEnd }) {
+export function createParcelRun(env, { segment, from = 0, count, item, counter, onAnswer, onEnd }) {
   const { P, world, fx, rand, el, tex, stage, items, later, sfx, ask, say, afterVoice } = env;
-  let i = -1;
+  let i = from - 1;
   let phase = 'idle';
   let wait = 0.5;
   let vy = 0;
@@ -86,11 +86,11 @@ export function createParcelRun(env, { segment, count, item, counter, onAnswer, 
   let invulnerable = 0;
   let tries = 0;
   let clock = 0;
-  let cargo = 0;
+  let cargo = from;
   const CRUISE = 170; // the road's pace while the parcels travel with him
   const held = { l: false, r: false };
   const stats = { jumps: 0, stomps: 0, bumps: 0, cleared: 0, bolts: 0 };
-  env.onCargo?.(0);
+  env.onCargo?.(from);
   const help = el(
     `<p class="${P}-run-help" data-${P}-run-help><kbd>Espace</kbd> ou <kbd>↑</kbd> sauter · <kbd>←</kbd><kbd>→</kbd> avancer · ou clique sur un colis</p>`,
   );

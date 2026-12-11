@@ -237,6 +237,7 @@ export default function LessonLab(props) {
           onClose={props.onClose}
           inline={props.inline}
           backToLesson={props.backToLesson}
+          table={props.table}
           frame={props.frame}
         />
       </Suspense>

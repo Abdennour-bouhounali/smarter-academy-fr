@@ -13,10 +13,11 @@ export function fr(n, digits = 2) {
   return `${r < 0 ? '−' : ''}${int}${dec ? `,${dec}` : ''}`;
 }
 
-/** What he typed, as a number (« 12,5 », « 1 200 », « -3 »), or null when it is not one. */
+/** What he typed, as a number (« 12,5 », « 1 200 », « -3 », « −3 »), or null when it is not one. */
 export function typed(s) {
   const t = String(s ?? '')
     .replace(/[\s  ]/g, '')
+    .replace(/^[\u2212\u2013]/, '-') // the minus the platform writes (« −2 », `fr`) reads back as one
     .replace(',', '.');
   if (!/^-?\d+(\.\d+)?$/.test(t)) return null;
   return Number(t);

@@ -31,7 +31,10 @@
  *                dealt anew, a wrong one refused with what is wrong with IT); estimate; placeShell (the place's
  *                layout: scene left, side column right — goals, the console `.<prefix>-dock`, Zéro's slot) (A11, A12)
  *   fiche.js     openFiche(modal, o): the lesson's windows { icon, title, idea, formula, method[], trap, exam, short,
- *                lab?: (box, kit) => void } — the live lab is a function the LESSON gives (A7, A16)
+ *                lab? } — the text and its voice on the left, the world's BENCH over the larger half (A7, A16)
+ *   bench.js     bench(box, spec, kit): the live lab of a window — a scene he drags and presses, typed numbers, cases,
+ *                challenges; gripSvg, textSvg; fieldValue / fieldRule PURE. Proof: src/test/benchProof.js
+ *   resume.js    createTape(o): a stage is recorded and played back, so he comes back exactly where he left (A16)
  *   map.js       openMap(modal, o): « 🗺️ Le plan » — teacher: every stop; student: the stops reached; all once
  *                finished; the save unchanged; stopStates / spotsFor PURE (A16)
  *   place.js     placeKit({ prefix, w, h }): a place's scene + layers, THE CARRY (magnetic, copies), askNumber /

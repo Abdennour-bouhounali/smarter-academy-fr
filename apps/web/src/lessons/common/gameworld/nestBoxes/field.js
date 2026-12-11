@@ -87,7 +87,7 @@ export const productTex = (xs) => xs.map(texN).join(' \\times ');
 export const powTex = (fs) =>
   fs.length ? fs.map(({ p, e }) => (e === 1 ? texN(p) : `${texN(p)}^{${e}}`)).join(' \\times ') : '1';
 /** A division line in KaTeX: `72 = 1 \times 42 + 30`. */
-export const lineTex = ({ a, b, q, r }) => `${texN(a)} = ${q} \\times ${texN(b)} + ${texN(r)}`;
+export const lineTex = ({ a, b, q, r }) => `${texN(a)} = ${texN(q)} \\times ${texN(b)} + ${texN(r)}`;
 
 // ─────────────────────────────── the people ───────────────────────────────
 

@@ -95,6 +95,7 @@ import {
   streaksHtml,
   ZX,
 } from './ride';
+import { createTape } from './resume';
 import { injectRideCss } from './rideCss';
 import { createAnswerBook, createParcelRun, runFoes } from './testRun';
 import { trackOf } from './tracks';
@@ -137,6 +138,30 @@ export const recordedOf = (spec = {}) =>
 
 /** The last save, when it is this world's (its tag is the prefix), else null. PURE. */
 export const savedOf = (save, prefix = 'k2') => (save && save.v === 1 && save[prefix] ? save : null);
+
+/**
+ * Where he left the lesson, read from a save: { here: the stop he was in or null, tapes: { <stage>: its tape }
+ * (resume.js), runs: { <test>: { id, i, firsts } } (each test: the question reached, his first tries; a save's older
+ * single `run` is read into it), aided?: the stage in which he read the fiche }. PURE.
+ */
+export const whereOf = (at) => {
+  const plain = (o) => Boolean(o) && typeof o === 'object' && !Array.isArray(o);
+  const tapes = Object.entries(plain(at?.tapes) ? at.tapes : {}).filter(
+    ([, t]) => Number.isFinite(t?.s) && Array.isArray(t.p) && Array.isArray(t.l),
+  );
+  const isRun = (r) => plain(r) && Number.isInteger(r.i) && Array.isArray(r.firsts);
+  // one run per test (the check-up, the last round): a visit to one never touches the other's; `run`: a save of before
+  const runs = Object.entries(plain(at?.runs) ? at.runs : {}).filter(([, r]) => isRun(r));
+  if (isRun(at?.run) && typeof at.run.id === 'string' && !runs.some(([k]) => k === at.run.id))
+    runs.push([at.run.id, at.run]);
+  return {
+    here: typeof at?.here === 'string' ? at.here : null,
+    tapes: Object.fromEntries(tapes),
+    runs: Object.fromEntries(runs),
+    // the stage in which he read the fiche (its answers count as « aidées »)
+    ...(typeof at?.aided === 'string' ? { aided: at.aided } : {}),
+  };
+};
 
 /**
  * The stops of a lesson: the check-up, the story's places, the last round — or the world's own `route` (its first
@@ -206,7 +231,9 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   const { later, on } = life;
   // what a scene plans (a timer, the end of a sentence) dies when he leaves it
   const turns = createTurns();
-  const sceneLater = (fn, ms) => later(turns.bound(fn), ms);
+  // … and goes through the stage's tape (resume.js: he comes back exactly where he left)
+  let rec = null;
+  const sceneLater = (fn, ms) => rec.later(fn, ms);
 
   // ───────────────────────── the save ─────────────────────────
   const old = savedOf(opts.save, P);
@@ -221,6 +248,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     aided: Array.isArray(old?.aided) ? old.aided.slice(-40) : [],
     learn: L.learningOf(old?.learn, KEYS, Object.keys(X.families ?? {})),
     ...(spec.save?.(old) ?? {}),
+    where: whereOf(old?.where),
   };
   // 🎵 and 🗣 are the STUDENT's switches (the sound service), the same values in every lesson and outside them; they are
   // not kept in the lesson's save any more (2026-12-10). Not enumerable: `write()` never saves them.
@@ -236,15 +264,23 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       setSoundPrefs({ voice: v });
     },
   });
-  const reached = S.finished ? SEGMENTS.length : S.stage;
-  const write = () => opts.onSave?.({ v: 1, [P]: 1, ...S });
+  let unsaved = 0; // the timer of a gesture kept on the tape and not yet in the save
+  let moved = false; // the scene's motion grew on the tape since the last save (saved with a gesture, or on leaving)
+  const write = () => {
+    if (rec?.replaying()) return;
+    clearTimeout(unsaved);
+    unsaved = 0;
+    moved = false;
+    opts.onSave?.({ v: 1, [P]: 1, ...S });
+  };
   let ficheSeen = false;
   const fresh = () => {
     ficheSeen = false;
   };
   /** A first answer on a stop he had not passed yet: the server's evidence; « aidée » after the fiche, never sent. */
   const evidence = (segment, first, key, expected, value) => {
-    if (!first || opts.preview || SEGMENTS.indexOf(segment) < reached) return;
+    const passed = S.finished ? SEGMENTS.length : S.stage; // live: a stop passed in this very visit sends nothing again
+    if (rec.replaying() || !first || opts.preview || SEGMENTS.indexOf(segment) < passed) return;
     if (ficheSeen) {
       noteAided(segment, key);
       return;
@@ -269,7 +305,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     folder: spec.sounds ?? spec.id,
     recorded: recordedOf(spec),
     music: spec.music === undefined ? 'lesson' : spec.music,
-    on: () => soundOn,
+    on: () => soundOn && !rec?.replaying(),
     musicOn: () => S.music,
     silent: () => labOn,
   });
@@ -310,12 +346,12 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     root: () => root,
     later,
     prefix: P,
-    able: () => S.voice && Boolean(X.voice),
+    able: () => S.voice && Boolean(X.voice) && !rec?.replaying(),
     held: () => labOn,
     onPaint: () => card.paintVoice(),
   });
   const { voice, afterVoice } = V;
-  const sceneAfterVoice = (fn, min) => afterVoice(turns.bound(fn), min);
+  const sceneAfterVoice = (fn, min) => rec.afterVoice(fn, min);
 
   // ───────────────────────── the frame ─────────────────────────
   const root = el(`<div class="${P}-root" data-${P}-root data-world="${spec.id ?? ''}">
@@ -380,7 +416,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   });
   const { say } = card;
   const toaster = createToast($(`[data-${P}-toast]`), tex);
-  const toast = (text) => toaster.show(text);
+  const toast = (text) => rec.replaying() || toaster.show(text);
   const { field, button, draggable } = createConsole({ el, tex, on, later, typed, local: F.local, prefix: P });
   const brevetCopy = createCopy({
     el,
@@ -389,10 +425,39 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     sfx,
     say,
     afterVoice: sceneAfterVoice,
-    shuffle: (l) => shuffle(l, rand),
+    shuffle: (l) => shuffle(l, rec.rand),
     typed,
     prefix: P,
   });
+  /** A window of the stage's own flow (its discovery, a repair): his gestures in it are the stage's. */
+  let flowWindow = false;
+  // THE TAPE of the stage he is in. The top bar, the map, the pause, Zéro's ⏸ 🔁 and the lab are not the stage's
+  rec = createTape({
+    stage,
+    modal: $(`[data-${P}-modal]`),
+    prefix: P,
+    on,
+    later: (fn, ms) => later(turns.bound(fn), ms),
+    afterVoice: (fn, min) => afterVoice(turns.bound(fn), min),
+    flow: (n) => {
+      // the lab is never the stage's: opened from a window, it would open again at every return
+      if (labOn || n.closest(`[data-${P}-say], [data-${P}-fiche-tolab], [data-${P}-play]`)) return false;
+      // the bench of a window is free play: it marks nothing, and a long play would fill the tape
+      if (n.closest(`.${P}-fiche__lab`)) return false;
+      if (M.isOpen()) return flowWindow && (n === document.body || modal.contains(n));
+      return n === document.body || stage.contains(n);
+    },
+    // a key under the pause is not heard by the world: never the stage's (a window's Escape is)
+    keys: () => M.isOpen() || !scene?.paused,
+    onChange: (kind) => {
+      if (kind === 'motion') moved = true;
+      else unsaved ||= setTimeout(write, 1500);
+    },
+  });
+  // the page closed or put aside keeps his last gesture (and what moved since) too
+  const leaving = () => (unsaved || moved) && write();
+  on(window, 'pagehide', leaving, true);
+  on(window, 'visibilitychange', () => document.visibilityState === 'hidden' && leaving(), true);
 
   // ───────────────────────── the road (kit2d/ride.js) in the road's world (kit2d/city2d.js) ─────────────────────────
   // the same city, the same Zéro on his cargo bike as Ligne Express (owner, 2026-12-08: « exactly like the prototype
@@ -426,6 +491,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   /** Zéro's face says how it went: every Zéro on the screen smiles or winces for a second. */
   let cheerT = 0;
   const cheer = (mood) => {
+    if (rec.replaying()) return;
     const all = root.querySelectorAll(`.lx-zero, .${P}-zero`);
     const cls = mood === 'good' ? 'is-happy' : 'is-oops';
     all.forEach((z) => {
@@ -486,6 +552,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     node: modal,
     onHold: hold,
     onClose: () => {
+      flowWindow = false;
       if (voice.seq.some((id) => id.startsWith('win-'))) {
         voice.stop();
         voice.seq = cardSeq;
@@ -497,6 +564,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     sfx.page();
     cardSeq = voice.seq.filter((id) => !id.startsWith('win-'));
     M.open({ back: then });
+    flowWindow = Boolean(then);
     M.keep(
       openFiche(modal, {
         windows: X.windows,
@@ -509,17 +577,20 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         close: () => M.close(),
         sfx,
         prefix: P,
-        voiced: (id) => Boolean(LINES[id]) && voice.able(),
+        voiced: (id) => Boolean(LINES[id]) && voice.able(), // its ▶ keys: never counted by the tape (resume.js)
         speak: (id, auto) => (auto ? voice.play([id], 450) : card.press(id)),
         hush: () => voice.stop(),
         paint: () => card.paintPlays(),
         labOf: spec.labOf,
+        toLab: opts.onLab ? openLab : null,
         lockedText: spec.words?.locked,
       }),
     );
   };
   $(`[data-${P}-fiche]`).onclick = () => {
     ficheSeen = true;
+    // he read the fiche in this stage: his answers in it stay « aidées » after a return too
+    if (rec.tape() && PLACES.some((p) => p.id === S.where.here)) S.where.aided = S.where.here;
     fiche();
   };
   /** A place's window, just lived: it joins the fiche (and the save), then opens; « J’ai compris ▶ » → `then`. */
@@ -550,7 +621,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       close: () => M.close(),
       onGo: (id) => {
         sfx.whoosh();
-        go(SCENES[id]());
+        open(id, { resume: true });
       },
     });
   };
@@ -575,6 +646,13 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
           sfx.tap();
           M.close();
         },
+        // a stage he wants to play again from its first step
+        onRestart: rec.tape()
+          ? () => {
+              sfx.whoosh();
+              open(scene.id);
+            }
+          : null,
         onQuit: () => {
           write();
           opts.onExit?.();
@@ -601,19 +679,19 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     if (labVoice) voice.go();
     labVoice = false;
   };
-  if (opts.onLab)
-    $(`[data-${P}-lab]`).onclick = () => {
-      if (labOn) return;
-      sfx.tap();
-      labOn = true;
-      labHeld = Boolean(scene && !scene.paused);
-      hold();
-      labVoice = voice.state === 'speaking' || voice.state === 'loading';
-      voice.pause();
-      A.music.fade();
-      labHost.hidden = false;
-      opts.onLab(labHost, closeLab);
-    };
+  function openLab() {
+    if (labOn || rec.replaying()) return;
+    sfx.tap();
+    labOn = true;
+    labHeld = Boolean(scene && !scene.paused);
+    hold();
+    labVoice = voice.state === 'speaking' || voice.state === 'loading';
+    voice.pause();
+    A.music.fade();
+    labHost.hidden = false;
+    opts.onLab(labHost, closeLab);
+  }
+  if (opts.onLab) $(`[data-${P}-lab]`).onclick = openLab;
   const toggle = (sel, on0) => {
     const b = $(sel);
     b.classList.toggle('is-on', on0);
@@ -683,6 +761,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       sceneAfterVoice(() => {
         stage.inert = false;
         M.open({ back: () => then?.(true) });
+        flowWindow = true;
         modal.appendChild(
           repair.card(ctx, { family, ...p }, () => {
             S.learn = L.repaired(S.learn, family);
@@ -698,10 +777,14 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
 
   // ───────────────────────── changing scene ─────────────────────────
   const go = (next) => {
+    if (armed === next.id) armed = null;
+    else rec.stop();
     scene?.leave?.();
     turns.next();
     stage.inert = false;
     run = null;
+    // where he is, for his return: a stage, a test; the title card changes nothing; a ride starts again
+    if (next.id !== 'intro') S.where.here = !next.lanes && SEGMENTS.includes(next.id) ? next.id : null;
     stage.innerHTML = '';
     $(`[data-${P}-gates]`).innerHTML = '';
     items.innerHTML = '';
@@ -740,7 +823,95 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     riderSvg.style.display = (next.rider ?? !inPlace) ? '' : 'none';
     next.enter();
   };
+  /** What he has now, as plain data: what the stage's tape starts from. */
+  const having = () => {
+    const { where: _where, ...mine } = S;
+    return JSON.parse(JSON.stringify(mine));
+  };
+  /**
+   * What a stage is made of — its place in the story, the windows —, as a short stamp: a tape made on other numbers
+   * (the lesson changed since) is not played back; the stage starts from its beginning.
+   */
+  const stamps = new Map();
+  const stampOf = (id) => {
+    if (!stamps.has(id)) {
+      const src = JSON.stringify([spec.id, X.places?.find((p) => p.id === id) ?? X[id] ?? null, X.windows ?? null]);
+      let h = 2166136261;
+      for (let i = 0; i < src.length; i += 1) h = Math.imul(h ^ src.charCodeAt(i), 16777619);
+      stamps.set(id, (h >>> 0).toString(36));
+    }
+    return stamps.get(id);
+  };
+  /** The tape of `id` begins — or the one he left, to play back → true when there is one to play back. */
+  const tapeOf = (id, resume) => {
+    const old = resume ? S.where.tapes[id] : null;
+    const was = old && old.v === stampOf(id) ? old : null;
+    // this one, the stop he is working on (the furthest not passed) and the last other one he left: the save stays small
+    const front = SEGMENTS[S.stage];
+    const others = Object.entries(S.where.tapes).filter(([k]) => k !== id && k !== front);
+    const keep = [...others.slice(-1), ...Object.entries(S.where.tapes).filter(([k]) => k === front && k !== id)];
+    S.where.tapes = { ...Object.fromEntries(keep), [id]: rec.begin(was ?? null, having()) };
+    S.where.tapes[id].v = stampOf(id);
+    // a new tape's seed is saved at once: what the stage dealt before his first gesture (a shuffle) comes back the same
+    if (!was) unsaved ||= setTimeout(write, 1500);
+    return Boolean(was);
+  };
+  /**
+   * The stage is played back to where he left it, silent and unseen. The replay starts from what he had at the stage's
+   * beginning (a place may read it), and gives him back all he has earned since.
+   */
+  const playBack = () => {
+    const now = having();
+    Object.assign(S, JSON.parse(JSON.stringify(rec.tape().b ?? {})));
+    try {
+      rec.replay((dt) => scene.update?.(dt));
+    } finally {
+      Object.assign(S, now);
+      $(`[data-${P}-fx]`).innerHTML = '';
+      $(`[data-${P}-fiche-count]`).textContent = `${S.keys.length}/${KEYS.length}`;
+      $(`[data-${P}-bolts]`).textContent = `⚡ ${fr(S.bolts)}`;
+    }
+  };
+  let armed = null;
+  /**
+   * A STOP OF THE JOURNEY OPENS: from its first step, or (`resume`) exactly where he left it. Its tape begins BEFORE its
+   * scene is made: a place may draw its numbers while it is being built.
+   */
+  const open = (id, { resume = false } = {}) => {
+    if (!PLACES.some((p) => p.id === id)) {
+      if (!resume) delete S.where.runs[id];
+      go(SCENES[id]({ resume }));
+      return;
+    }
+    const back = tapeOf(id, resume);
+    armed = id;
+    if (!back) delete S.where.aided;
+    go(SCENES[id]());
+    if (!back) return;
+    try {
+      playBack();
+      if (S.where.aided === id) ficheSeen = true;
+    } catch (err) {
+      console.error(`the stage « ${id} » could not be played back`, err);
+      open(id);
+    }
+  };
+  /** The stop he was in when he left the lesson — { id, icon, name } —, or null (a ride, the start, the end). */
+  const left = () => {
+    const { here, tapes, runs } = S.where;
+    const r = ROUTE.find((x) => x.id === here);
+    return r && (tapes[here] || runs[here]) ? r : null;
+  };
+  /** A stop is done: nothing of it is left to come back to. */
+  const done = (segment) => {
+    rec.stop();
+    delete S.where.tapes[segment];
+    delete S.where.runs[segment];
+    delete S.where.aided;
+    S.where.here = null;
+  };
   const advance = (segment) => {
+    done(segment);
     S.stage = Math.max(S.stage, SEGMENTS.indexOf(segment) + 1);
     write();
     const nextId = SEGMENTS[SEGMENTS.indexOf(segment) + 1];
@@ -764,13 +935,16 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   const cardEl = (data, html) => el(`<div class="${P}-card ${P}-card--center" data-${P}-card="${data}">${html}</div>`);
 
   // ───────────────────────── the title card, the opening question ─────────────────────────
+  const leftHtml = (from) =>
+    `<p class="${P}-card__left" data-${P}-left="${from.id}">Tu reprends exactement où tu en étais : <b>${from.icon} ${tex(from.name)}</b></p>`;
   const intro = () => ({
     id: 'intro',
     enter() {
-      const again = S.stage > 0 || S.finished;
+      const from = left();
+      const again = S.stage > 0 || S.finished || Boolean(from);
       const c = cardEl(
         'title',
-        `<div class="${P}-card__tag">${tex(X.subtitle ?? '')}</div><h1>${tex(X.title)}</h1><p>${tex(lesson.text?.title ?? '')}</p>`,
+        `<div class="${P}-card__tag">${tex(X.subtitle ?? '')}</div><h1>${tex(X.title)}</h1><p>${tex(lesson.text?.title ?? '')}</p>${from ? leftHtml(from) : ''}`,
       );
       const start = button(again ? 'Reprendre ▶' : 'Jouer ▶', 'start', `${P}-btn--go`);
       c.appendChild(start);
@@ -778,7 +952,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       say(X.hello, '', { voice: ['hello'] });
       start.onclick = () => {
         sfx.whoosh();
-        if (S.finished) go(SCENES.end());
+        if (from) open(from.id, { resume: true });
+        else if (S.finished) go(SCENES.end());
         else if (S.stage > 0) go(SEGMENTS[S.stage] === 'rush' ? SCENES.rush() : rideScene(SEGMENTS[S.stage]));
         else go(SCENES.hook());
       };
@@ -841,17 +1016,26 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   /** A world's own test run (`K.parcelRun`): kit2d's run in this frame; the dev hooks read it until the scene changes. */
   const parcelRun = (o) => (run = createParcelRun(runEnv(), o));
   const testRun = (segment, questions, counterOf, done) => {
-    const book = createAnswerBook();
+    // the question he had reached, his first tries so far (he comes back to THAT question)
+    const was = S.where.runs[segment] ?? { i: 0, firsts: [] };
+    if (was.i >= questions.length) {
+      done([...was.firsts]);
+      return null;
+    }
+    const book = createAnswerBook(was.firsts);
     world.lane = 2;
     world.laneY = LANES[2];
     run = createParcelRun(runEnv(), {
       segment,
+      from: was.i,
       count: questions.length,
       item: (i) => ({ q: questions[i].q, gates: gatesOf(questions[i], rand), voice: `${segment}-q${i + 1}` }),
       counter: counterOf,
-      onAnswer: (i, ok, g, tries) => {
+      onAnswer: (i, ok, g) => {
         const r = book.answer(i, ok);
-        if (tries > 1) {
+        S.where.runs[segment] = { id: segment, i: ok ? i + 1 : i, firsts: [...book.firsts] };
+        write();
+        if (!r.first) {
           say(ok ? KIT_SAY.found : g.why, ok ? 'good' : 'bad');
           return;
         }
@@ -871,6 +1055,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     run: true,
     enter: start,
     update: (dt) => run?.update(dt),
+    still: () => true, // a run is not played back: he comes back to its question (`S.where.runs`)
     key: (e) => run?.key(e),
     keyUp: (e) => run?.keyUp(e),
     tap: (e) => run?.tap(e),
@@ -879,9 +1064,26 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       run = null;
     },
   });
-  const checkScene = () =>
+  const checkScene = ({ resume = false } = {}) =>
     runScene('check', () => {
       const C = X.check;
+      const begin = () =>
+        testRun(
+          'check',
+          C.questions,
+          (i) => `Question ${i + 1} / ${C.questions.length}`,
+          (firsts) => {
+            const rep = checkReport(C.questions, firsts);
+            S.check = rep;
+            write();
+            report(rep);
+          },
+        );
+      if (resume && S.where.runs.check) {
+        begin();
+        return;
+      }
+      delete S.where.runs.check;
       const c = cardEl(
         'check-intro',
         `<div class="${P}-card__tag">🩺 ${tex(C.title)}</div><h2>${C.questions.length} questions avant la leçon</h2>
@@ -895,17 +1097,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       start.onclick = () => {
         sfx.whoosh();
         stage.innerHTML = '';
-        testRun(
-          'check',
-          C.questions,
-          (i) => `Question ${i + 1} / ${C.questions.length}`,
-          (firsts) => {
-            const rep = checkReport(C.questions, firsts);
-            S.check = rep;
-            write();
-            report(rep);
-          },
-        );
+        begin();
       };
     });
   const report = (rep) => {
@@ -992,7 +1184,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         FW: F.width,
       },
       toId,
-      () => go(SCENES[toId]()),
+      // a stop he had begun (he went back to an earlier one meanwhile) goes on where he left it
+      () => open(toId, { resume: Boolean(S.where.tapes[toId] || S.where.runs[toId]) }),
     );
   };
 
@@ -1000,7 +1193,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   const ctx = {
     story: X,
     S,
-    rand,
+    rand: rec.rand, // the stage's own draws: the same when it is played back
+    now: rec.now, // the stage's clock (never `performance.now` in a place)
     stage,
     ask,
     say,
@@ -1014,7 +1208,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     on,
     later: sceneLater,
     prefix: P,
-    shuffle: (list) => shuffle(list, rand),
+    shuffle: (list) => shuffle(list, rec.rand),
     field,
     button,
     draggable,
@@ -1062,6 +1256,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         });
       },
       update: (dt) => mod?.update?.(dt),
+      still: () => !mod?.update,
       key: (e) => mod?.key?.(e),
       keyUp: (e) => mod?.keyUp?.(e),
       leave: () => mod?.leave?.(),
@@ -1069,7 +1264,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
   };
 
   // ───────────────────────── the last round: three parts ─────────────────────────
-  const rushScene = () =>
+  const rushScene = ({ resume = false } = {}) =>
     runScene('rush', () => {
       const Q = X.rush;
       let right = 0;
@@ -1084,6 +1279,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
           if (firstTry && X.hook.key) learn.ok(X.hook.key, 'write');
           S.learn = L.finished(S.learn, L.dayOf());
           S.finished = true;
+          done('rush');
           S.stage = SEGMENTS.length - 1;
           S.stars = Math.max(S.stars, L.starsOf(S.learn, KEYS));
           write();
@@ -1116,6 +1312,30 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
         };
         one();
       };
+      /** Parts 2 and 3 are a stage like a place: their own tape, so he comes back to the sort or the copy he left. */
+      const written = (again) => {
+        const back = tapeOf('rush', again);
+        part2();
+        if (back) playBack();
+      };
+      const part1 = () =>
+        testRun(
+          'rush',
+          Q.questions,
+          (i) => `Question ${i + 1} / ${Q.questions.length}`,
+          (firsts) => {
+            right = firsts.filter(Boolean).length;
+            if (!S.where.tapes.rush) Q.questions.forEach((q, i) => firsts[i] && q.key && learn.ok(q.key, 'choose'));
+            ask(''); // the run's last question leaves the top of the screen with the run
+            written(resume);
+          },
+        );
+      if (resume && S.where.runs.rush) {
+        part1();
+        return;
+      }
+      delete S.where.runs.rush;
+      delete S.where.tapes.rush;
       const c = cardEl('rush-intro', `${head(1, 'sur la route')}<p>${tex(Q.intro ?? '')}</p>`);
       const start = button('C’est parti ▶', 'rush-start', `${P}-btn--go`);
       c.appendChild(start);
@@ -1123,17 +1343,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       start.onclick = () => {
         sfx.whoosh();
         stage.innerHTML = '';
-        testRun(
-          'rush',
-          Q.questions,
-          (i) => `Question ${i + 1} / ${Q.questions.length}`,
-          (firsts) => {
-            right = firsts.filter(Boolean).length;
-            Q.questions.forEach((q, i) => firsts[i] && q.key && learn.ok(q.key, 'choose'));
-            ask(''); // the run's last question leaves the top of the screen with the run
-            part2();
-          },
-        );
+        part1();
       };
     });
 
@@ -1217,6 +1427,12 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     fiche,
     evidence,
     go,
+    open,
+    done,
+    left,
+    leftHtml,
+    tapeOf,
+    playBack,
     advance,
     rideScene,
     parcelRun,
@@ -1239,7 +1455,8 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     if (e.target instanceof HTMLInputElement) return;
     if (!scene?.paused) scene?.key?.(e);
   });
-  on(window, 'keyup', (e) => !labOn && scene?.keyUp?.(e));
+  // a key let go in the lab is let go for the run too: steering never sticks
+  on(window, 'keyup', (e) => scene?.keyUp?.(e));
   on(frame, 'pointerdown', (e) => !M.isOpen() && !scene?.paused && scene?.tap?.(e));
   // a click on the road in a ride: the lane nearest to it
   on(frame, 'pointerdown', (e) => {
@@ -1256,7 +1473,10 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (spec.holdBrakes || !scene?.paused) road.step(dt);
-    if (!scene?.paused) scene?.update?.(dt);
+    if (!scene?.paused && scene?.update) {
+      if (!scene.still?.()) rec.motion(dt);
+      scene.update(dt);
+    }
     duckT -= dt;
     if (duckT <= 0) {
       duckT = 0.25;
@@ -1272,7 +1492,7 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       scene: () => scene?.id,
       jump: (id) => {
         V.touch();
-        go(SCENES[id]());
+        open(id);
       },
       rideTo: (id) => {
         V.touch();
@@ -1301,12 +1521,14 @@ export function mountWorld2d(host, lesson, opts = {}, spec = {}) {
       holes: () => stage.querySelector(`[data-${P}-copy]`)?.[`${P}Holes`]?.map((h) => h.right) ?? [],
       map: (preview = true) => map(preview),
       learn: () => S.learn,
+      tape: () => rec.tape(),
       ...(own?.hooks ?? {}),
     };
   }
 
   return {
     dispose() {
+      if (unsaved || moved) write(); // his last gestures, before the world goes
       cancelAnimationFrame(raf);
       scene?.leave?.();
       toaster.dispose();

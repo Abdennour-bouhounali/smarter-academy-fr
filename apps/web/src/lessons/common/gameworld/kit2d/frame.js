@@ -14,8 +14,8 @@
  *       docks in the place's slot `[data-<prefix>-say-slot]` under the console: it never covers a control
  *   createModal({ node, onHold, onRelease, onClose }) → { open({ back }), keep(disposable), close(), isOpen() } — the
  *       world is HELD while a window, the pause or the map is open (`onHold`), given back on close (`onRelease`)
- *   pauseCard({ el, on, button, later, prefix, noFoes, noFoesText, onToggle, onResume, onQuit }) → the card of ✕:
- *       « Reprendre », « Tests sans obstacles » (off by default), « Quitter la leçon »
+ *   pauseCard({ el, on, button, later, prefix, noFoes, noFoesText, onToggle, onResume, onRestart, onQuit }) → the card of
+ *       ✕: « Reprendre », « Recommencer l’étape » when he is in one, « Tests sans obstacles » (off by default), « Quitter la leçon »
  *   createToast(node, tex) → { show(text), dispose() }   a short word in a corner that covers nothing
  *   fitFrame({ root, frame, H, BOX, svgs }) → { fit(), scale(), width(), local(e) }   768 tall, as wide as the window's
  *       shape (never under 1366), scaled to the window
@@ -224,6 +224,7 @@ export function pauseCard({
   noFoesText = 'Pas d’obstacles dans les tests : il suffit d’attraper ta réponse.',
   onToggle,
   onResume,
+  onRestart = null,
   onQuit,
 }) {
   const P = prefix;
@@ -239,6 +240,11 @@ export function pauseCard({
   const resume = button('Reprendre ▶', 'resume', `${P}-btn--go`);
   const quit = button('Quitter la leçon', 'quit');
   row.append(quit, resume);
+  if (onRestart) {
+    const restart = button('↺ Recommencer l’étape', 'restart');
+    restart.onclick = () => onRestart();
+    quit.after(restart);
+  }
   card.appendChild(row);
   resume.onclick = () => onResume();
   quit.onclick = () => onQuit();

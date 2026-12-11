@@ -123,7 +123,7 @@ answers: neutral everyday French contexts, euros, no religion, no brand, no bett
   checks and reports. Agents write the code — except a task judged complicated.
 - Agents that write at the same time own files that do not overlap; each brief says which.
 - **As many heavy jobs at once as the machine can take** (a walk, the web suite, a build, lint, the voice; owner,
-  2026-12-11): `scripts/wait-heavy.sh [MB]` before each one — it reads the battery, the memory and the load —, and
+  2026-12-11): `scripts/wait-heavy.sh [MB]` before each one — it reads the memory and the load only (no battery, no count of jobs) —, and
   `scripts/watch-machine.sh` while they run. Agents run only the tests of what they touched, with `--maxWorkers=2`.
 - **A test is deleted only when the thing it tested is deleted.** Never weaken an assertion, never skip.
 - **Report honestly**: what failed, what was not checked, what you are unsure of. An agent's report is not a fact:

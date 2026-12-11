@@ -53,6 +53,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   max-width: 380px;
   font-size: 17px;
   font-weight: 900;
@@ -121,6 +122,23 @@
 .k2-fiche-btn em,
 .k2-lab-btn em {
   font-style: normal;
+}
+/* the bar keeps ONE line whatever the stop is called: the title gives way, never a button */
+.k2-hud,
+.k2-mapbtn,
+.k2-fiche-btn,
+.k2-lab-btn {
+  flex: none;
+  white-space: nowrap;
+}
+/* the lab is one press away at any moment (owner, 2026-12-11): the colour of its way back, « ← Retour à la leçon » */
+.k2-lab-btn {
+  border-color: #138c91;
+  background: #138c91;
+  color: #fff;
+}
+.k2-lab-btn:hover {
+  background: #0f777b;
 }
 .k2-fiche-btn b {
   margin-left: 6px;
@@ -280,6 +298,15 @@
   background: #eef1fa;
   font-size: 13px;
   font-weight: 800;
+}
+.k2-card__left {
+  margin: 10px auto 14px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #e8eeff;
+  color: #1b3a8a;
+  font-size: 16px;
+  font-weight: 700;
 }
 .k2-card__calm {
   color: #5b6588;
@@ -722,6 +749,14 @@
   width: 520px;
   padding: 22px;
 }
+/* the rule window: the text and its voice on the left, the bench he plays with on the right, over the larger half
+   (owner, 2026-12-11); the button stands under the text, so the bench keeps the whole height */
+.k2-fiche {
+  position: relative;
+  width: min(1330px, 98%);
+  height: 736px;
+  max-height: 97%;
+}
 .k2-switch {
   display: flex;
   gap: 10px;
@@ -776,37 +811,63 @@
 }
 .k2-fiche__trap > b {
   flex: none;
-  line-height: 26px;
+  line-height: 1.53em;
 }
 .k2-fiche__idea > span {
-  line-height: 26px;
+  line-height: 1.53em;
 }
 .k2-fiche__methodbox > ol {
   margin: 0;
   padding-left: 0;
-  line-height: 26px;
+  line-height: 1.53em;
 }
 .k2-fiche__body {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: 16px;
-  padding: 14px 18px;
+  grid-template-columns: 474px 1fr;
+  /* the row is the window's height: a long text never stretches the bench (fiche.js › fitText writes it smaller) */
+  grid-template-rows: minmax(0, 1fr);
+  gap: 18px;
+  padding: 12px 14px 14px 20px;
   overflow: hidden;
 }
+.k2-fiche__text {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 60px;
+  font-size: 17px;
+}
+.k2-fiche__text h2 {
+  margin: 0 0 6px;
+  font-size: 1.24em;
+}
+.k2-fiche__lab {
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 14px;
+  border: 2px solid #dfe6ff;
+  border-radius: 18px;
+  background: #f3f6ff;
+}
 .k2-fiche__formula {
+  overflow: hidden;
+  white-space: nowrap;
   margin: 8px 0;
-  font-size: 22px;
+  font-size: 1.3em;
   text-align: center;
 }
 .k2-fiche__trap {
+  margin: 8px 0;
   padding: 8px 10px;
   border-radius: 10px;
   background: #fff4e5;
 }
 .k2-fiche__foot {
-  display: flex;
-  justify-content: flex-end;
-  padding: 8px 16px 14px;
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
 }
 .k2-play {
   flex: none;
@@ -1067,4 +1128,9 @@
 }
 .k2-drag > g {
   filter: drop-shadow(0 8px 10px rgba(22, 32, 61, 0.25));
+}
+/* the model copy's ▶ sits beside its first line, not on a line of its own */
+.k2-fiche__answer > .k2-play {
+  float: left;
+  margin-top: 1px;
 }

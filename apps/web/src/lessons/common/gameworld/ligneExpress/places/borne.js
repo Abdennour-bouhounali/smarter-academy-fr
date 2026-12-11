@@ -76,7 +76,6 @@ export function borneScene(ctx) {
   let client = null; // { who, node, x, to, state: 'in' | 'here' | 'out' }
   const leaving = [];
   let packReady = false;
-  let t = 0;
   // the council of 2026-12-08 (« x and f(x) before the coefficient »): the letters sit on what he handles — the
   // minutes are x, the charge is f(x) —, the quotient of a ticket is HIS, one prediction comes before any formula
   const FX = new Set(['explore', 'quotient', 'guess', 'formula']);
@@ -228,6 +227,7 @@ export function borneScene(ctx) {
   // ── the plug and its cable ──
   let plugAt = [...REST];
   let plugTo = [...REST];
+  let glide = null; // { from, to, w }: the plug's glide to its aim
   let plugged = false;
   let drag = null;
   const drawPlug = () => {
@@ -359,22 +359,27 @@ export function borneScene(ctx) {
     node.innerHTML = rider(who.ride, who.tint);
     clients.appendChild(node);
     wishBox.hidden = true;
-    client = { who, node, x: FROM, to: RX, state: 'in', line };
+    client = { who, node, x: FROM, to: RX, state: 'in', line, w: 0 };
   };
   const dismiss = () => {
     if (!client) return;
     client.state = 'out';
+    client.from = client.x;
+    client.w = 0;
     leaving.push(client);
     client = null;
     wishBox.hidden = true;
   };
+  // every motion is a function of the time the client has been moving (`w`), never a sum of frames: a return
+  // replays the motion in other steps and must find him at the very same spot (kit2d/resume.js)
   const place = (c) => {
-    const bob = c.state === 'here' ? 0 : Math.sin(t * 16) * 1.6;
+    const bob = c.state === 'here' ? 0 : Math.sin(c.w * 16) * 1.6;
     c.node.setAttribute('transform', `translate(${c.x.toFixed(1)} ${(RY + bob).toFixed(1)}) scale(1.2)`);
   };
   const moveClients = (dt) => {
     if (client?.state === 'in') {
-      client.x += (client.to - client.x) * Math.min(1, dt * 5.5);
+      client.w += dt;
+      client.x = client.to + (FROM - client.to) * Math.exp(-5.5 * client.w);
       if (client.to - client.x < 3) {
         client.x = client.to;
         client.state = 'here';
@@ -388,7 +393,8 @@ export function borneScene(ctx) {
     if (client) place(client);
     for (let k = leaving.length - 1; k >= 0; k -= 1) {
       const c = leaving[k];
-      c.x += (240 + (c.x - RX) * 3.2) * dt;
+      c.w += dt;
+      c.x = RX - 75 + (c.from - RX + 75) * Math.exp(3.2 * c.w); // dx/dt = 240 + 3,2 (x − RX), solved
       place(c);
       if (c.x > AWAY) {
         c.node.remove();
@@ -1010,14 +1016,17 @@ export function borneScene(ctx) {
       explore();
     },
     update(dt) {
-      t += dt;
       moveClients(dt);
       if (!drag && (plugAt[0] !== plugTo[0] || plugAt[1] !== plugTo[1])) {
-        const k = Math.min(1, dt * 16);
-        plugAt = [plugAt[0] + (plugTo[0] - plugAt[0]) * k, plugAt[1] + (plugTo[1] - plugAt[1]) * k];
+        // the plug glides to its aim: a function of the time since it was aimed (a return replays it exactly)
+        if (!glide || glide.to[0] !== plugTo[0] || glide.to[1] !== plugTo[1])
+          glide = { from: [...plugAt], to: [...plugTo], w: 0 };
+        glide.w += dt;
+        const k = 1 - Math.exp(-16 * glide.w);
+        plugAt = [glide.from[0] + (plugTo[0] - glide.from[0]) * k, glide.from[1] + (plugTo[1] - glide.from[1]) * k];
         if (Math.hypot(plugTo[0] - plugAt[0], plugTo[1] - plugAt[1]) < 0.6) plugAt = [...plugTo];
         drawPlug();
-      }
+      } else glide = null;
       if (free() && charging) {
         acc += dt;
         while (

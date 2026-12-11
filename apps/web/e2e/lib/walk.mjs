@@ -31,6 +31,7 @@
 import { chromium } from 'playwright';
 import { GL_ARGS } from './gpu.mjs';
 import { foreignToAll, WORLD_LESSONS } from './lessonWords.mjs';
+import { createTwin } from './twin.mjs';
 import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
@@ -157,6 +158,14 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
     return true;
   };
 
+  // E2E_RESUME=1: every screenshot inside a stage of a flat world is also opened in a second browser (lib/twin.mjs)
+  const signedAs = new Map();
+  const still = `${BASE}/brand/mark-color.svg`;
+  const twin =
+    process.env.E2E_RESUME === '1'
+      ? createTwin({ check: (ok, msg) => check(ok, msg), open: async (page) => ({ ...(await student({ ...signedAs.get(page), seed: {}, url: still })), still }) })
+      : null;
+
   async function launch() {
     browser = await chromium.launch({ args: LAUNCH });
     return browser;
@@ -169,7 +178,8 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
    * `grade`: the student's year (3e by default; a walk of a lesson of another grade passes its own). `role`: 'teacher' or
    * 'admin' signs that viewer in instead (`teacher(...)` below) — he reads lessons freely (`learningViewer.freeNavigation`).
    */
-  async function student({ uid, lessonId, url, seed = {}, grade = '3e', role = 'student' }) {
+  async function student(who0) {
+    const { uid, lessonId, url, seed = {}, grade = '3e', role = 'student' } = who0;
     if (!browser) await launch();
     const ctx = await browser.newContext({
       viewport: { width: SIZE[0], height: SIZE[1] },
@@ -211,6 +221,7 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
       [uid, lessonId, seed, grade, role],
     );
     const page = await ctx.newPage();
+    signedAs.set(page, who0);
     page.on('pageerror', (e) => {
       errors.push(e.message);
       console.log('pageerror', e.message);
@@ -442,6 +453,8 @@ export function createWalk(name, { foreign = [], foreignNumbers = [], fontFloor 
    */
   async function shot(page, label, { exit = null, sound = false, numbers = false, allow = null } = {}) {
     await page.waitForTimeout(300);
+    // a teacher's preview saves nothing: nothing to come back to
+    if ((signedAs.get(page)?.role ?? 'student') === 'student') await twin?.(page, label);
     const where = `${label} @ ${SIZE_NAME}`;
     const s = await noScroll(page);
     for (const x of s.small) shrunk.set(x, label);

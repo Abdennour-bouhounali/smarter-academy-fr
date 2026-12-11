@@ -7,7 +7,7 @@
  * What he sees first is all and only what serves THIS lesson (`tools.js › benchToolsFor`). NOTHING IS SAVED: the table
  * is empty at each visit (his decision), nothing is marked, nothing is sent.
  */
-import { Suspense, lazy, useCallback, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   LayoutGrid,
@@ -35,6 +35,8 @@ const viewOf = (tool) => {
 
 // `backToLesson`: the lab was opened from INSIDE a running lesson (its header's « 🧪 Labo », owner 2026-12-08): its way
 // out says where it leads — « ← Retour à la leçon », back exactly where he was — instead of a bare ✕
+// `table`: the running lesson's own ref (owner, 2026-12-11: he goes to the lab and back as he likes): the tool he had
+// open and what he had built on it are laid again when he comes back to the lab, as long as the lesson is open
 // `frame`: the lab opened from the lesson's home lies in the student's frame, beside his nav bar (owner, 2026-12-09):
 // `{ full, toggleFull }` of `components/student/GameSpaceFrame › SideFrame` — its full-screen key is the frame's, and it
 // takes the home's look (`data-wb-look="hub"`, workbench.css)
@@ -44,15 +46,20 @@ export default function Workbench({
   onClose,
   inline = false,
   backToLesson = false,
+  table = null,
   frame = null,
 }) {
   const lab = useMemo(() => benchToolsFor(lessonCode), [lessonCode]);
   const first = lab.mine[0] ?? lab.useful[0] ?? lab.all[0] ?? null;
-  const [toolId, setToolId] = useState(first?.id ?? null);
-  const [work, setWork] = useState({});
-  const [picked, setPicked] = useState([]);
+  const [left] = useState(() => table?.current ?? {});
+  const [toolId, setToolId] = useState(left.toolId ?? first?.id ?? null);
+  const [work, setWork] = useState(left.work ?? {});
+  const [picked, setPicked] = useState(left.picked ?? []);
   const [cabinet, setCabinet] = useState(false);
-  const [rail, setRail] = useState(true);
+  const [rail, setRail] = useState(left.rail ?? true);
+  useEffect(() => {
+    if (table) table.current = { toolId, work, picked, rail };
+  }, [table, toolId, work, picked, rail]);
   const root = useRef(null);
   const screen = useFullscreen(root);
   const isFull = frame ? frame.full : screen.isFullscreen;

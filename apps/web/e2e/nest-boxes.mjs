@@ -569,8 +569,10 @@ await w.run(async () => {
     await btn('nx-deal');
     await page.waitForSelector('.nx-fly', { state: 'attached', timeout: 5000 });
     await page.waitForTimeout(120);
+    // counted before the shot: with E2E_RESUME=1 a shot also opens the twin, and the pieces have landed by then
+    const flying = await page.locator('.nx-fly').count();
     await w.shot(page, '22a-sachets-flying');
-    w.check((await page.locator('.nx-fly').count()) >= 4, 'sachets: the pieces are seen travelling, a round at a time');
+    w.check(flying >= 4, 'sachets: the pieces are seen travelling, a round at a time');
     await placeState((s) => !s.busy && s.left, null, 20000);
     await said(/Il reste 2 vis et 2 crochets/, 'sachets: 4 bags leave pieces, told by what is left');
     await dockHolds('sachets, the number of bags');
@@ -883,6 +885,20 @@ await w.run(async () => {
       await page.locator('[data-nx-lab-b]').fill(b);
       await page.waitForTimeout(250);
       await w.shot(page, `63-fiche-lab-${k}`);
+      // moved by hand: the stop, the number of bags, an exponent; Euclid's panel is cut by a press
+      const said = () => page.locator('[data-nx-lab-out]').innerText();
+      const before = await said();
+      if (k === 3) await page.locator('[data-press="cut"]').first().click();
+      else {
+        const grip = await page.locator('[data-kb-scene] [data-drag]').first().boundingBox();
+        const [gx, gy] = [grip.x + grip.width / 2, grip.y + grip.height / 2];
+        await page.mouse.move(gx, gy);
+        await page.mouse.down();
+        await page.mouse.move(k === 2 ? gx : gx + 70, k === 2 ? gy - 90 : gy, { steps: 6 });
+        await page.mouse.up();
+      }
+      w.check((await said()) !== before, `the bench ${k + 1}: the scene answers his hand`);
+      await w.shot(page, `64-fiche-lab-${k}-moved`);
       if (k === 3)
         w.check(
           /Reste 0 dès la première division/.test(await page.locator('[data-nx-lab-out]').innerText()),
@@ -890,8 +906,8 @@ await w.run(async () => {
         );
       await page.locator('[data-nx-lab-b]').fill('');
       w.check(
-        /Il faut deux nombres entiers/.test(await page.locator('[data-nx-lab-out]').innerText()),
-        `the lab ${k + 1}: an empty field never leaves the last pair's result`,
+        /Il faut un nombre entier de/.test(await page.locator('[data-nx-lab-out]').innerText()),
+        `the bench ${k + 1}: an empty field says what it wants and never leaves the last pair's result`,
       );
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);

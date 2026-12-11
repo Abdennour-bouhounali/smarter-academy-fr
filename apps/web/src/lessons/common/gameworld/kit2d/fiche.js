@@ -6,13 +6,16 @@
  *
  * A window (the lesson's `windows[key]`): { icon, title, idea, formula (LaTeX, no $), method: [], trap,
  * exam: { ask, answer: [] }, short?, lab? } — `lab` is the LESSON's live lab: a function `(box, kit) => void` that
- * mounts into `box` (kit = { el, tex, on, sfx }), or data the world reads with its own `labOf(box, lab, key)`.
+ * mounts into `box` (kit = { el, tex, on, sfx }), or data the world reads with its own `labOf(box, lab, key, kit)`: a
+ * BENCH (`bench.js`) that fills the larger half of the window, his to move while he reads the rule or listens to it.
  *
- *   openFiche(modal, { windows, open, start, fresh, tex, el, on, close, sfx, prefix, lockedText, labOf,
+ *   openFiche(modal, { windows, open, start, fresh, tex, el, on, close, sfx, prefix, lockedText, labOf, toLab?,
  *                      voiced(id), speak(id, auto), hush(), paint() }) → { dispose }
  * Zéro's voice reads the idea when a window shows; ▶ on each block reads it (`win-<key>-<part>`, the lesson's voice
  * lines); the model copy waits to be asked (he tries first).
  */
+
+import { fitWidth } from './bench';
 
 export function openFiche(modal, o) {
   const { windows, open, start, fresh, tex, el, on, close, sfx } = o;
@@ -35,6 +38,7 @@ export function openFiche(modal, o) {
           return `<button data-${P}-tab="${k}" class="${lock ? 'is-locked' : ''}">${lock ? '🔒' : w.icon}<span>${tex(w.title)}</span></button>`;
         })
         .join('')}</nav>
+      ${o.toLab ? `<button class="${P}-lab-btn" data-${P}-fiche-tolab title="Mon labo — ouvre-le, puis reviens à cette fenêtre">🧪 <em>Labo</em></button>` : ''}
       <button class="${P}-icon" data-${P}-fiche-close title="Fermer (Échap)">✕</button>
     </header>
     <div class="${P}-fiche__body" data-${P}-fiche-body></div>
@@ -54,6 +58,8 @@ export function openFiche(modal, o) {
   };
   foot.appendChild(done);
   card.querySelector(`[data-${P}-fiche-close]`).onclick = () => close();
+  const toLab = card.querySelector(`[data-${P}-fiche-tolab]`);
+  if (toLab) toLab.onclick = () => o.toLab();
   card.querySelectorAll(`[data-${P}-tab]`).forEach((b) => {
     b.onclick = () => {
       sfx.tap();
@@ -85,19 +91,40 @@ export function openFiche(modal, o) {
       </div>
       <div class="${P}-fiche__lab" data-${P}-lab></div>`;
     const reveal = body.querySelector(`[data-${P}-model]`);
+    const text = body.querySelector(`.${P}-fiche__text`);
+    const formula = body.querySelector(`.${P}-fiche__formula`);
     reveal.onclick = () => {
       sfx.tap();
       body.querySelector(`[data-${P}-answer]`).hidden = false;
       reveal.remove();
+      fitText(text, formula);
       o.paint?.();
     };
     body.querySelectorAll(`[data-${P}-play]`).forEach((b) => {
       on(b, 'mousedown', (e) => e.preventDefault());
       on(b, 'click', () => o.speak?.(`win-${key}-${b.getAttribute(`data-${P}-play`)}`));
     });
+    fitText(text, formula);
+    document.fonts?.ready.then(() => fitText(text, formula)); // KaTeX's letters, once loaded
     mountLab(body.querySelector(`[data-${P}-lab]`), w.lab, key);
     o.paint?.();
     if (voiced(`win-${key}-idea`)) o.speak?.(`win-${key}-idea`, true);
+  }
+
+  /**
+   * The rule stays in its column (2026-12-11): its formula never spills over the bench, and a long window — its model
+   * copy shown — is written a little smaller, down to 13 px, rather than cut or covered by its button.
+   */
+  function fitText(text, formula) {
+    if (!text?.isConnected) return;
+    text.style.fontSize = '';
+    let px = parseFloat(getComputedStyle(text).fontSize);
+    fitWidth(formula, 0.55);
+    while (text.scrollHeight > text.clientHeight + 1 && px > 13) {
+      px -= 0.5;
+      text.style.fontSize = `${px}px`;
+      fitWidth(formula, 0.55);
+    }
   }
 
   /** The live lab: the lesson's own function, or the world's reader of its data. */

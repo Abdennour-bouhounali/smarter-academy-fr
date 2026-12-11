@@ -53,8 +53,10 @@ import {
   wavesOf,
   whole,
   workshopSvg,
+  txtN,
 } from './field';
-import { LAB_RANGE, labLines } from './labs';
+import { proveBench } from '../../../../test/benchProof';
+import { LAB_RANGE, benchOf, columnsOf, cutTex, labLines } from './labs';
 
 /** The value of [{ p, e }], and its primes one by one: the test's own reading of a decomposition. */
 const valueOf = (fs) => fs.reduce((v, { p, e }) => v * p ** e, 1);
@@ -373,6 +375,73 @@ describe('« J’ai fini » on the stacks', () => {
   });
 });
 
+describe('the benches of the fiche', () => {
+  it('every bench draws what it is given, and every challenge is won by his hand, never at the opening', () => {
+    proveBench(
+      benchOf({ kind: 'common', first: [36, 60] }),
+      [{ d: 4 }, { d: 12 }],
+      [
+        { a: 9999, b: 1 },
+        { a: 35, b: 12 },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'lots', first: [30, 18] }),
+      [{ n: 3 }, { n: 6 }],
+      [
+        { a: 9999, b: 9999, n: 24 },
+        { a: 1, b: 7 },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'factors', first: [504, 540] }),
+      [{ k: [2, 2, 0, 0] }],
+      [
+        { a: 8192, b: 9240 },
+        { a: 1, b: 1 },
+      ],
+    );
+    proveBench(
+      benchOf({ kind: 'euclide', first: [72, 42] }),
+      [{ s: 4 }],
+      [
+        { a: 9999, b: 1 },
+        { a: 6765, b: 4181 },
+      ],
+    );
+  });
+  it('every challenge can be won for every pair the bench takes: two coprime numbers by 1, many bags by its most', () => {
+    const won = (kind, first, v) => benchOf({ kind, first }).quests.map((q) => q.ok({ ...v }));
+    // 35 and 12 share only 1: once he has changed the numbers, 1 wins (never at the opening)
+    expect(won('common', [36, 60], { a: 35, b: 12, d: 1 })).toEqual([true, true]);
+    expect(won('common', [35, 12], { a: 35, b: 12, d: 1 })).toEqual([false, false]);
+    expect(won('lots', [30, 18], { a: 23, b: 22, n: 1 })).toEqual([true, true]);
+    expect(won('factors', [504, 540], { a: 9973, b: 9967, k: [0, 0] })).toEqual([true]);
+    // a PGCD of 48 is past the 24 bags drawn: 24 bags win, and the bench says one could go to 48
+    expect(won('lots', [30, 18], { a: 48, b: 96, n: 24 })).toEqual([true, true]);
+    expect(
+      benchOf({ kind: 'lots', first: [30, 18] })
+        .draw({ a: 48, b: 96, n: 24 })
+        .lines.join(' '),
+    ).toContain('jusqu’à 48 sachets');
+    // what it writes: thousands grouped, a prime said so, no line said twice
+    expect(labLines({ kind: 'factors' }, 9973, 9967)).toEqual([
+      `${txtN(9973)} est premier et ${txtN(9967)} est premier.`,
+      '$\\text{PGCD}(9\\,973 ; 9\\,967) = 1$',
+    ]);
+  });
+  it('a number cut by d, and the exponents of both numbers side by side', () => {
+    expect(cutTex(36, 5)).toBe('36 = 5 \\times 7 + 1');
+    expect(cutTex(60, 5)).toBe('60 = 5 \\times 12');
+    expect(columnsOf(504, 540)).toEqual([
+      { p: 2, ea: 3, eb: 2 },
+      { p: 3, ea: 2, eb: 3 },
+      { p: 5, ea: 0, eb: 1 },
+      { p: 7, ea: 1, eb: 0 },
+    ]);
+  });
+});
+
 describe('the lab of the fiche', () => {
   it('reads « dernier reste non nul » only when there is one', () => {
     const lab = { kind: 'euclide' };
@@ -396,7 +465,9 @@ describe('the lab of the fiche', () => {
       const g = pgcd(a, b);
       expect(labLines({ kind: 'common' }, a, b).at(-1)).toContain(`= ${texN(g)}$`);
       expect(labLines({ kind: 'factors' }, a, b).at(-1)).toContain(`= ${texN(g)}$`);
-      expect(labLines({ kind: 'lots' }, a, b)[0]).toContain(`Au plus ${g === 9999 ? '9 999' : g} lot`);
+      expect(labLines({ kind: 'lots' }, a, b)[0]).toContain(
+        g === 1 ? 'un seul lot' : `Au plus ${g === 9999 ? '9 999' : g} lots`,
+      );
       expect(labLines({ kind: 'euclide' }, a, b).at(-1)).toContain(String(g));
     }
   });

@@ -42,6 +42,10 @@ describe('kit2d — numbers and orders', () => {
     expect(typed('1 200')).toBe(1200);
     expect(typed('12,5')).toBe(12.5);
     expect(typed('douze')).toBeNull();
+    // what `fr` writes for a negative (U+2212) reads back: a bench re-reads its own fields
+    expect(typed(fr(-2))).toBe(-2);
+    expect(typed('\u22123,5')).toBe(-3.5);
+    expect(typed('-\u22122')).toBeNull();
   });
   it('deals every choice list anew, keeping its items', () => {
     const list = [1, 2, 3, 4, 5, 6];

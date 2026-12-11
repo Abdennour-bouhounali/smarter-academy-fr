@@ -17,7 +17,7 @@
 
 Since 2026-12-01 a lesson that has a tool opens « Mon labo » as THE WORKBENCH (`lessonlab/workbench/`), not the first
 lab's screen described from §1 on. The owner's four decisions: tools organised BY DOMAINS; the lab of a lesson NEVER
-saves the work; it is entered from the lesson's home only (no entry in the main menu); the instruments already built
+saves the work (opened over a running lesson, its table stays as he left it until he leaves the lesson, 2026-12-11); it is entered from the lesson's home only (no entry in the main menu); the instruments already built
 for « Multiples et diviseurs » and the Thalès lessons are used as they are — a decision he REPLACED on 2026-12-03:
 « you must be more creative in the labo since it is the place where the student must have many many options to try
 see … real life example too », then, on seeing the functions atelier, « update with the same quality all the other

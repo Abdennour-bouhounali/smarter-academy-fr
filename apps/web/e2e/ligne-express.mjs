@@ -132,7 +132,7 @@ await w.run(async () => {
   const windowOf = async (key, shotName) => {
     await page.waitForSelector(`[data-lx-window="${key}"]`, { timeout: 10000 });
     w.check(
-      (await page.locator('[data-lx-lab] input[type="range"]').count()) >= 1,
+      (await page.locator('[data-lx-lab] [data-kb-scene] [data-drag]').count()) >= 1,
       `window ${key}: its live lab answers the hand`,
     );
     w.check(
@@ -464,11 +464,12 @@ await w.run(async () => {
   w.check(onRide.musicOn && onRide.musicLevel > 0.4, `music: it plays on the ride, full (${onRide.musicLevel})`);
   // owner, 2026-12-07: « the toggle button on off of the music is not working » — the REAL gain, off then on again
   const gain = () => page.evaluate(() => window.__lx.state().musicGain);
+  // the fader steps every 60 ms: waited for, not timed (a busy machine — the E2E_RESUME twin — slows its steps)
   await click('[data-lx-music]');
-  await page.waitForTimeout(900);
+  await until(() => window.__lx.state().musicGain < 0.01, null, 4000).catch(() => {});
   const off = await gain();
   await click('[data-lx-music]');
-  await page.waitForTimeout(900);
+  await until(() => window.__lx.state().musicGain > 0.4, null, 4000).catch(() => {});
   const back = await gain();
   w.check(off < 0.01 && back > 0.4, `music: 🎵 turns it off (${off.toFixed(4)}) and on again (${back.toFixed(3)})`);
   await rideTo('borne');
@@ -516,6 +517,11 @@ await w.run(async () => {
     `voice: his card's words light up one by one as he says them (« ${word1} » then « ${word2} »)`,
   );
   await w.shot(page, '07b-borne-voice');
+  // the E2E_RESUME twin costs a page load: his line may be over by now — 🔁 says it again
+  if ((await vo()).state !== 'speaking') {
+    await click('[data-lx-voice-again]');
+    await until(() => window.__lx.voice().state === 'speaking', null, 5000);
+  }
   await click('[data-lx-voice-toggle]');
   w.check((await vo()).state === 'paused', 'voice: ⏸ stops him');
   await page.waitForTimeout(1800);
@@ -1583,9 +1589,50 @@ await w.run(async () => {
   await click('[data-lx-fiche]');
   await page.waitForSelector('[data-lx-fiche-card]');
   w.check((await page.locator('.lx-fiche__tabs .is-locked').count()) === 0, 'fiche: the four windows are open');
-  await click('[data-lx-tab="lineaire"]');
-  await click('[data-lx-chip="1"]');
-  await w.shot(page, '31-fiche-lab');
+  // owner, 2026-12-11: the manipulation beside the rule is a bench he moves (kit2d/bench.js), one per window
+  const benchText = () =>
+    page.evaluate(() =>
+      ['[data-kb-formula]', '[data-kb-scene]', '[data-kb-say]']
+        .map((q) => document.querySelector(q).textContent)
+        .join(),
+    );
+  const pull = async (sel, dx, dy) => {
+    const [x, y] = await centre(sel);
+    await drag(sel, [x + dx, y + dy]);
+  };
+  const tryBench = async (key, shotName, moves) => {
+    await click(`[data-lx-tab="${key}"]`);
+    let was = await benchText();
+    for (const [what, move] of moves) {
+      await move();
+      const now = await benchText();
+      w.check(now !== was, `bench ${key}: ${what} changes what it says`);
+      was = now;
+    }
+    w.check((await page.locator('.kb__quest.is-won').count()) === 1, `bench ${key}: its challenge is won by his hand`);
+    await w.shot(page, shotName);
+  };
+  const field = (id, v) => () =>
+    page.fill(`[data-kb-in="${id}"]`, String(v)).then(() => page.press(`[data-kb-in="${id}"]`, 'Enter'));
+  await tryBench('lineaire', '31-bench-lineaire', [
+    ['pulling the minutes', () => pull('[data-drag="x"]', 120, 0)],
+    ['typing 15 minutes', field('x', 15)],
+  ]);
+  await tryBench('droite', '31b-bench-droite', [
+    ['lifting the ruler off the origin', () => pull('[data-drag="r"]', 0, -70)],
+    ['putting it back', () => pull('[data-drag="r"]', 0, 70)],
+    ['placing his point on the line', field('y', 8)],
+  ]);
+  await tryBench('coefficient', '31c-bench-coefficient', [
+    ['stretching the seconds', () => pull('[data-drag="a"]', 60, 0)],
+    ['sharing the distance', () => click('[data-press="divide"]')],
+  ]);
+  await tryBench('modeliser', '31d-bench-modeliser', [
+    ['one more ladle', () => click('[data-press="more"]')],
+    ['the bowl on the scale', () => page.locator('[data-press="start"]').last().click()],
+    ['the bowl taken off', () => page.locator('[data-press="start"]').last().click()],
+    ['typing 13 ladles', field('x', 13)],
+  ]);
   await click('[data-lx-fiche-close]');
   const last = await saved();
   w.check(

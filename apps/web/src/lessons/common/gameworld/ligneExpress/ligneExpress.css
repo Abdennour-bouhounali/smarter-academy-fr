@@ -1912,9 +1912,10 @@
 
 /* ── the fiche: the lesson's windows (owner, 2026-12-06: very important, at any moment) ── */
 .lx-fiche {
-  width: 1200px;
-  max-width: calc(var(--fw, 1366px) - 60px);
-  height: 690px;
+  position: relative;
+  width: 1330px;
+  max-width: calc(var(--fw, 1366px) - 30px);
+  height: 736px;
   display: flex;
   flex-direction: column;
   border-radius: 28px;
@@ -1968,40 +1969,46 @@
 .lx-fiche__body {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 440px;
-  gap: 22px;
-  padding: 18px 24px;
+  grid-template-columns: 474px 1fr;
+  /* the row is the window's height: a long text never stretches the bench (kit2d/fiche.js › fitText writes it smaller,
+     so every size of the text column is in em of its 17 px) */
+  grid-template-rows: minmax(0, 1fr);
+  gap: 18px;
+  padding: 12px 14px 14px 20px;
   min-height: 0;
+  overflow: hidden;
 }
 .lx-fiche__text h2 {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0 0 8px;
-  font-size: 30px;
+  font-size: 1.24em;
   font-weight: 900;
   color: #3b6cf6;
 }
 .lx-fiche__idea {
   margin: 0;
-  font-size: 18px;
+  font-size: 1em;
   font-weight: 700;
   line-height: 1.45;
 }
 .lx-fiche__formula {
+  overflow: hidden;
+  white-space: nowrap;
   margin: 12px 0;
   padding: 12px;
   border-radius: 16px;
   background: linear-gradient(#f3f6ff, #e9efff);
   border: 2px solid #c9d6ff;
   text-align: center;
-  font-size: 28px;
+  font-size: 1.3em;
 }
 .lx-fiche__method {
   list-style: decimal;
   margin: 0 0 10px;
   padding-left: 22px;
-  font-size: 16px;
+  font-size: 0.94em;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -2011,7 +2018,7 @@
   border-radius: 12px;
   background: #fff5f8;
   border-left: 5px solid #e0607e;
-  font-size: 15px;
+  font-size: 0.88em;
   font-weight: 700;
 }
 .lx-fiche__exam {
@@ -2019,7 +2026,7 @@
   border-radius: 12px;
   background: #fffdf4;
   border-left: 5px solid #f2b84b;
-  font-size: 15px;
+  font-size: 0.88em;
   font-weight: 700;
 }
 .lx-fiche__exam p {
@@ -2037,16 +2044,13 @@
 .lx-fiche__lab {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  min-height: 0;
   gap: 10px;
-  padding: 14px 16px;
+  padding: 10px 14px;
   border-radius: 20px;
   background: #f3f6ff;
   border: 2px solid #dfe6ff;
-}
-.lx-fiche__labtag {
-  font-size: 15px;
-  font-weight: 900;
-  color: #19a3a8;
 }
 .lx-fiche__locked {
   grid-column: 1 / -1;
@@ -2068,118 +2072,17 @@
   font-weight: 700;
 }
 .lx-fiche__foot {
-  display: flex;
-  justify-content: flex-end;
-  padding: 10px 20px 14px;
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
 }
-.lx-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.lx-chips button {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 2px solid #c9d6ff;
-  background: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  color: #16203d;
-  cursor: pointer;
-}
-.lx-chips button.is-on {
-  background: #3b6cf6;
-  border-color: #3b6cf6;
-  color: #fff;
-}
-.lx-slider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.lx-fiche__text {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 60px;
   font-size: 17px;
-  font-weight: 900;
 }
-.lx-slider input {
-  flex: 1;
-  accent-color: #3b6cf6;
-}
-.lx-slider b {
-  min-width: 34px;
-  padding: 2px 8px;
-  border-radius: 8px;
-  background: #fff;
-  text-align: center;
-}
-.lx-lab__q {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 800;
-}
-.lx-lab__out {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.lx-lab__machine {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px;
-  border-radius: 14px;
-  background: #16203d;
-  color: #fff;
-  font-size: 20px;
-  font-weight: 900;
-}
-.lx-lab__op {
-  padding: 4px 10px;
-  border-radius: 10px;
-  background: #3b6cf6;
-  font-style: normal;
-}
-.lx-lab__machine i {
-  font-style: normal;
-  color: #ffd25e;
-}
-.lx-lab__table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fff;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 800;
-  text-align: center;
-}
-.lx-lab__table th,
-.lx-lab__table td {
-  padding: 5px 4px;
-  border: 1px solid #e3e7f3;
-}
-.lx-lab__table--rows td:first-child {
-  text-align: left;
-}
-.lx-lab__table .is-ok,
-.lx-lab__verdict.is-ok {
-  color: #1f9a59;
-}
-.lx-lab__table .is-no,
-.lx-lab__verdict.is-no {
-  color: #c43d61;
-}
-.lx-lab__verdict {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.4;
-}
-.lx-mini {
-  width: 100%;
-  height: auto;
-  background: #fff;
-  border-radius: 12px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .lx-origin {
     animation: none;
@@ -3999,6 +3902,16 @@
 }
 .lx-view4 td.is-hot {
   background: #ffe9b8;
+}
+
+.lx-card__left {
+  margin: 10px auto 14px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #e8eeff;
+  color: #1b3a8a;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 /* ── « 🧪 Labo » in the header: the lab over the lesson, and back where he was (owner, 2026-12-08) ── */

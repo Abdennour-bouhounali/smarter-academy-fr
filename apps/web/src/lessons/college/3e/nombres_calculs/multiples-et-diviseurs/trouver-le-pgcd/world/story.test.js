@@ -408,7 +408,10 @@ describe('the story', () => {
             ? `Reste 0 dès la première division : le PGCD est le diviseur, ${g}.`
             : `Dernier reste non nul : ${g}.`,
         );
-        expect(labLines(W[KEYS[1]].lab, a, b)[0], `${a} ; ${b}`).toContain(`Au plus ${g} lot`);
+        // one lot is said as such, never « au plus 1 lot »
+        expect(labLines(W[KEYS[1]].lab, a, b)[0], `${a} ; ${b}`).toContain(
+          g === 1 ? 'un seul lot' : `Au plus ${g} lot`,
+        );
       }
   });
   it('every question has ONE right answer and two wrong ones, each with its reason', () => {

@@ -60,6 +60,7 @@ export default function SlabYard({
   const [again, setAgain] = useState(0);
   // the lab open over the lesson: the node the engine gives inside its own root, and its way back
   const [lab, setLab] = useState(null);
+  const labTable = useRef(null); // what he had on the lab's table, kept while the lesson is open
   useRuntimeFlush(tokenRef, config.id);
 
   useEffect(() => {
@@ -158,6 +159,7 @@ export default function SlabYard({
     });
     return () => {
       setLab(null);
+      labTable.current = null;
       engine.dispose();
     };
     // one engine per lesson: the props it reads are read when it opens (as the 3D shell does)
@@ -181,6 +183,7 @@ export default function SlabYard({
             <LessonLab
               inline
               backToLesson
+              table={labTable}
               lessonCode={config.id}
               lessonTitle={config.title}
               onClose={() => {

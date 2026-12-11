@@ -218,18 +218,75 @@ function eveningOf(K) {
     '<p class="lx-keys" data-lx-noread><kbd>Espace</kbd> sauter · <kbd>←</kbd><kbd>→</kbd> avancer · ou un clic sur le colis de ta réponse</p>';
 
   // ───────────────────────── 0. THE CHECK-UP ─────────────────────────
-  const checkScene = () => {
+  const checkScene = ({ resume = false } = {}) => {
     const C = X.check;
+    if (!resume) delete S.where.runs.check;
     let run = null;
     let streak = 0;
+    const begin = () => {
+      // the question he had reached, his first tries so far
+      const { i: from, firsts } = S.where.runs.check ?? { i: 0, firsts: [] };
+      const answers = [...firsts];
+      const end = () => {
+        const rep = R.checkReport(C.questions, answers);
+        S.check = { right: rep.right, total: rep.total, missed: rep.missed };
+        if (rep.right === rep.total) badge('pret');
+        report(rep);
+      };
+      if (from >= C.questions.length) {
+        end();
+        return;
+      }
+      run = parcelRun({
+        segment: 'check',
+        from,
+        count: C.questions.length,
+        item: (i) => ({ q: C.questions[i].q, gates: R.gatesOf(C.questions[i], rand), voice: `check-q${i + 1}` }),
+        counter: (i) => `Question ${i + 1} / ${C.questions.length}`,
+        onAnswer: (i, ok, g) => {
+          // only his first try is counted; after a miss he keeps choosing until he catches the right parcel
+          const again = answers.length > i;
+          S.where.runs.check = { id: 'check', i: ok ? i + 1 : i, firsts: again ? [...answers] : [...answers, ok] };
+          write();
+          if (again) {
+            say(ok ? 'Trouvé ! On repart.' : g.why, ok ? 'good' : 'bad');
+            return;
+          }
+          const rebound = answers.length > 0 && answers.at(-1) === false;
+          answers.push(ok);
+          if (ok) {
+            // decision 6: nothing is taken away — a right answer after a miss is a « Rebond »
+            streak += 1;
+            setBolts(S.bolts + (rebound ? 2 : 1));
+            if (rebound) badge('rebond');
+            say(
+              rebound
+                ? 'Rebond ! Bien repris : +2 ⚡'
+                : streak >= 3
+                  ? `🔥 ${streak} bonnes réponses !`
+                  : 'Bonne réponse ! On repart.',
+              'good',
+            );
+            return;
+          }
+          say(g.why, 'bad');
+        },
+        onEnd: end,
+      });
+    };
     return {
       id: 'check',
       run: true,
+      still: () => true,
       enter() {
         route('check');
         world.lane = 2;
         world.target = 0;
         setLand('check', 210);
+        if (S.where.runs.check) {
+          begin();
+          return;
+        }
         say(X.hello, '', { voice: ['hello', 'check-intro'] });
         const card = el(`<div class="lx-card lx-card--center" data-lx-card="check-intro">
           <div class="lx-card__tag">🩺 ${C.title}</div>
@@ -244,44 +301,7 @@ function eveningOf(K) {
           sfx.whoosh();
           stage.innerHTML = '';
           say('Saute sur les grignoteurs (ils mangent les batteries) : +1 ⚡ !');
-          const answers = [];
-          run = parcelRun({
-            segment: 'check',
-            count: C.questions.length,
-            item: (i) => ({ q: C.questions[i].q, gates: R.gatesOf(C.questions[i], rand), voice: `check-q${i + 1}` }),
-            counter: (i) => `Question ${i + 1} / ${C.questions.length}`,
-            onAnswer: (i, ok, g, tries) => {
-              // only his first try is counted; after a miss he keeps choosing until he catches the right parcel
-              if (tries > 1) {
-                say(ok ? 'Trouvé ! On repart.' : g.why, ok ? 'good' : 'bad');
-                return;
-              }
-              const rebound = answers.length > 0 && answers.at(-1) === false;
-              answers.push(ok);
-              if (ok) {
-                // decision 6: nothing is taken away — a right answer after a miss is a « Rebond »
-                streak += 1;
-                setBolts(S.bolts + (rebound ? 2 : 1));
-                if (rebound) badge('rebond');
-                say(
-                  rebound
-                    ? 'Rebond ! Bien repris : +2 ⚡'
-                    : streak >= 3
-                      ? `🔥 ${streak} bonnes réponses !`
-                      : 'Bonne réponse ! On repart.',
-                  'good',
-                );
-                return;
-              }
-              say(g.why, 'bad');
-            },
-            onEnd: () => {
-              const rep = R.checkReport(C.questions, answers);
-              S.check = { right: rep.right, total: rep.total, missed: rep.missed };
-              if (rep.right === rep.total) badge('pret');
-              report(rep);
-            },
-          });
+          begin();
         };
       },
       update: (dt) => run?.update(dt),
@@ -327,17 +347,22 @@ function eveningOf(K) {
   };
 
   // ───────────────────────── 5. THE LAST ROUND: the final test ─────────────────────────
-  const rushScene = () => {
+  const rushScene = ({ resume = false } = {}) => {
     const Q = X.rush;
+    if (!resume) {
+      delete S.where.runs.rush;
+      delete S.where.tapes.rush;
+    }
+    const was = S.where.runs.rush ?? null;
     const gen = runOf(
       Q.generators,
       Q.kinds.map((k) => [k, { key: k }]),
       rand,
     );
     let run = null;
-    let mult = 1;
-    let score = 0;
-    let right = 0;
+    let mult = was?.mult ?? 1;
+    let score = was?.score ?? 0;
+    let right = was?.right ?? 0;
     let sorted = 0; // part 2: the situations judged AND justified at his first try
     const KEYS = Object.keys(X.windows);
     const head = (n, name) => `<div class="lx-card__tag">🏁 ${Q.title} · partie ${n} / 3 — ${name}</div>`;
@@ -407,6 +432,12 @@ function eveningOf(K) {
      * exercise — the function, an image, an antecedent, the sentence —, then he answers it again: the end card shows
      * his answer by instinct beside this one.
      */
+    /** Parts 2 and 3 are a stage like a place: their own tape, so he comes back to the sort or the problem he left. */
+    function written() {
+      const back = K.tapeOf('rush', resume);
+      sortPart();
+      if (back) K.playBack();
+    }
     function problemPart() {
       stage.innerHTML = '';
       const H = X.hook;
@@ -435,10 +466,76 @@ function eveningOf(K) {
       say('Troisième partie : le problème du début de soirée. Rédige-le comme au brevet.');
       later(() => copy.querySelector('input')?.focus(), 120);
     }
+    /** PART 1 — the orders on the road, from the one he had reached. */
+    function tour() {
+      stage.appendChild(el(`<div class="lx-combo" data-lx-combo>×${mult}<small>${R.fr(score)} pt</small></div>`));
+      let missed = was?.missed ?? false; // his last first try was wrong
+      const from = was?.i ?? 0;
+      let tried = was?.tried ?? -1; // the last order he answered
+      if (from >= Q.kinds.length) {
+        written();
+        return;
+      }
+      for (let i = 0; i < from; i += 1) gen(); // the orders already delivered
+      const keep = (i) => {
+        S.where.runs.rush = { id: 'rush', i, firsts: [], tried, mult, score, right, missed };
+        write();
+      };
+      run = parcelRun({
+        segment: 'rush',
+        from,
+        count: Q.kinds.length,
+        item: () => {
+          const w = gen();
+          // its line: the lesson records one for every question the round can deal (owner, 2026-12-07: « the
+          // questions of la dernière tournée are not being read »)
+          return {
+            q: w.q,
+            voice: V.byScreen.get(w.q),
+            gates: w.o.map((text, k) => ({ text, right: k === w.a, why: w.why[k] })),
+          };
+        },
+        counter: (i) => `Commande ${i + 1} / ${Q.kinds.length}`,
+        onAnswer: (i, ok, g) => {
+          const c = stage.querySelector('[data-lx-combo]');
+          // only his first try scores; after a miss he keeps choosing until he catches the right parcel
+          const again = tried === i;
+          tried = i;
+          if (again) {
+            keep(ok ? i + 1 : i);
+            say(ok ? 'Trouvé ! Commande livrée.' : g.why, ok ? 'good' : 'bad');
+            return;
+          }
+          if (ok) {
+            // a first-try parcel feeds its skill (the form « choose »)
+            if (Q.keys?.[Q.kinds[i]]) learn.ok(Q.keys[Q.kinds[i]], 'choose');
+            // decision 6: the multiplier grows with his right answers and never comes down; « Rebond » after a miss
+            right += 1;
+            const gain = R.rushGain(right, missed);
+            mult = gain.mult;
+            score += gain.points;
+            setBolts(S.bolts + gain.mult);
+            if (missed) badge('rebond');
+            say(missed ? 'Rebond ! +50 pt' : mult >= 2 ? `🔥 Multiplicateur ×${mult} !` : 'Livré !', 'good');
+            missed = false;
+          } else {
+            missed = true;
+            say(g.why, 'bad');
+          }
+          keep(ok ? i + 1 : i);
+          c.innerHTML = `×${mult}<small>${R.fr(score)} pt</small>`;
+          c.classList.remove('is-pop');
+          void c.offsetWidth;
+          c.classList.add('is-pop');
+        },
+        onEnd: written,
+      });
+    }
     function end() {
       ask('');
       say('');
       // the stars come from the four skills (two different forms each), not from a raw count (the plan, « la fin »)
+      K.done('rush');
       S.learn = L.finished(S.learn, L.dayOf());
       const stars = L.starsOf(S.learn, KEYS);
       S.stars = Math.max(S.stars, stars);
@@ -453,6 +550,7 @@ function eveningOf(K) {
     return {
       id: 'rush',
       run: true,
+      still: () => true,
       // a test's handle: straight to the sort (2) or to the written problem (3)
       part: (n) => (n === 2 ? sortPart() : problemPart()),
       enter() {
@@ -460,6 +558,10 @@ function eveningOf(K) {
         world.lane = 2;
         world.target = 0;
         setLand('rush', HX + 240);
+        if (was) {
+          tour();
+          return;
+        }
         // its card is what Zéro reads (`rush-intro`): its words light up, the keys' help apart
         const card = el(`<div class="lx-card lx-card--center" data-lx-card="rush-intro" data-lx-read="rush-intro">
           <div class="lx-card__tag">🏁 ${Q.title}</div>
@@ -476,52 +578,7 @@ function eveningOf(K) {
         b.onclick = () => {
           sfx.whoosh();
           stage.innerHTML = '';
-          stage.appendChild(el('<div class="lx-combo" data-lx-combo>×1<small>0 pt</small></div>'));
-          let missed = false;
-          run = parcelRun({
-            segment: 'rush',
-            count: Q.kinds.length,
-            item: () => {
-              const w = gen();
-              // its line: the lesson records one for every question the round can deal (owner, 2026-12-07: « the
-              // questions of la dernière tournée are not being read »)
-              return {
-                q: w.q,
-                voice: V.byScreen.get(w.q),
-                gates: w.o.map((text, k) => ({ text, right: k === w.a, why: w.why[k] })),
-              };
-            },
-            counter: (i) => `Commande ${i + 1} / ${Q.kinds.length}`,
-            onAnswer: (i, ok, g, tries) => {
-              const c = stage.querySelector('[data-lx-combo]');
-              // only his first try scores; after a miss he keeps choosing until he catches the right parcel
-              if (tries > 1) {
-                say(ok ? 'Trouvé ! Commande livrée.' : g.why, ok ? 'good' : 'bad');
-                return;
-              }
-              if (ok) {
-                // a first-try parcel feeds its skill (the form « choose »)
-                if (Q.keys?.[Q.kinds[i]]) learn.ok(Q.keys[Q.kinds[i]], 'choose');
-                // decision 6: the multiplier grows with his right answers and never comes down; « Rebond » after a miss
-                right += 1;
-                const gain = R.rushGain(right, missed);
-                mult = gain.mult;
-                score += gain.points;
-                setBolts(S.bolts + gain.mult);
-                if (missed) badge('rebond');
-                say(missed ? 'Rebond ! +50 pt' : mult >= 2 ? `🔥 Multiplicateur ×${mult} !` : 'Livré !', 'good');
-                missed = false;
-              } else {
-                missed = true;
-                say(g.why, 'bad');
-              }
-              c.innerHTML = `×${mult}<small>${R.fr(score)} pt</small>`;
-              c.classList.remove('is-pop');
-              void c.offsetWidth;
-              c.classList.add('is-pop');
-            },
-            onEnd: sortPart,
-          });
+          tour();
         };
       },
       update: (dt) => run?.update(dt),
@@ -630,6 +687,7 @@ function eveningOf(K) {
   function finish(segment) {
     const module = X[PART_OF[segment]]?.module;
     if (Number.isInteger(module)) opts.onModule?.(module);
+    K.done(segment);
     S.stage = Math.max(S.stage, R.SEGMENTS.indexOf(segment) + 1);
     const isNew = !S.orders.includes(segment);
     if (isNew) S.orders.push(segment);
@@ -842,6 +900,7 @@ function eveningOf(K) {
       route(R.SEGMENTS[S.stage]);
       setLand(S.finished ? 'check' : R.SEGMENTS[S.stage], 210);
       const resume = S.stage > 0 && !S.finished;
+      const from = K.left(); // the stop he was in: he comes back to the very step he left
       const card = el(`<div class="lx-title" data-lx-card="intro">
         <div class="lx-title__logo"><b>LIGNE</b><i>EXPRESS</i></div>
         <p class="lx-title__lesson">${tex(lesson.text?.title ?? '')}</p>
@@ -877,11 +936,13 @@ function eveningOf(K) {
       paintLook();
       const row = el('<div class="lx-row lx-row--center"></div>');
       const startId = S.finished ? 'check' : R.SEGMENTS[S.stage];
-      const label = S.finished
-        ? 'Rejouer la soirée ▶'
-        : resume
-          ? `Reprendre : ${ROUTE.find((r) => r.id === startId).name} ▶`
-          : 'C’est parti ▶';
+      const label = from
+        ? `Reprendre : ${from.name} ▶`
+        : S.finished
+          ? 'Rejouer la soirée ▶'
+          : resume
+            ? `Reprendre : ${ROUTE.find((r) => r.id === startId).name} ▶`
+            : 'C’est parti ▶';
       const start = button(label, 'start', 'lx-btn--go lx-btn--big');
       row.appendChild(start);
       if (S.finished) {
@@ -920,7 +981,8 @@ function eveningOf(K) {
       start.onclick = () => {
         audio();
         sfx.whoosh();
-        if (startId === 'check') go(S.learn.opening === null && X.hook ? hookScene() : checkScene());
+        if (from) K.open(from.id, { resume: true });
+        else if (startId === 'check') go(S.learn.opening === null && X.hook ? hookScene() : checkScene());
         else go(rideScene(startId));
       };
     },

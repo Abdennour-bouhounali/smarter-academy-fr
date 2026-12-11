@@ -85,6 +85,10 @@ const KEPT = {
     'a fake music player in Node, where there is no Audio (service.test.js)',
   'apps/web/src/lessons/common/gameworld/kit2d/audio.js#soundUrl':
     'a world folder’s sound address, checked by the kit’s test',
+  // the resume tape's browser cases (apps/web/e2e/resume.mjs) import these INSIDE the page, where this check cannot see
+  'apps/web/src/lessons/common/gameworld/kit2d/resume.js#TAPE_MAX': 'the tape’s size limit, tested in e2e/resume.mjs',
+  'apps/web/src/lessons/common/gameworld/kit2d/resume.js#pathOf': 'a node’s path on the tape, tested in e2e/resume.mjs',
+  'apps/web/src/lessons/common/gameworld/kit2d/resume.js#nodeAt': 'a path read back, tested in e2e/resume.mjs',
   // test-only on purpose (2026-12-09): what the kit2d lessons' tests compute or guard with
   'apps/web/src/lessons/college/3e/organisation_gestion_donnees_fonctions/fonctions-lineaires-et-affines/fonction-affine/world/story.js#HOOK':
     'the story’s numbers, re-computed by its test (story.test.js)',
