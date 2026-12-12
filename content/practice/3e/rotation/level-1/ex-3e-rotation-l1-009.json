@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l1-009",
+  "lessonCode": "rotation",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La distance au centre",
+    "estimatedMinutes": 2,
+    "tags": [
+      "rotation",
+      "image d’un point",
+      "distance"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La poignée $H$ d’une porte tournante est à $1{,}2$ m de l’axe $O$ de la porte. Le point $H$ tourne de $72^\\circ$ autour de $O$ : il arrive en $H'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure $OH'$, en m ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1.2",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pendant la rotation, le point se déplace sur un cercle de centre $O$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Tous les points du cercle sont à la même distance de $O$ que $H$."
+        }
+      ],
+      "feedback": {
+        "correct": "Une rotation garde la distance au centre : $OH' = OH = 1{,}2$ m.",
+        "incorrect": "La distance au centre ne change pas quand le point tourne."
+      },
+      "solution": {
+        "lines": [
+          "$OH' = OH = 1{,}2$ m"
+        ],
+        "result": "$1{,}2$ m"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien mesure l’angle $\\widehat{HOH'}$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "72",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’angle se lit au centre, entre la position de départ et celle d’arrivée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "C’est l’angle dont le point a tourné."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\widehat{HOH'} = 72^\\circ$ : l’angle de la rotation.",
+        "incorrect": "L’angle se mesure au centre $O$, pas sur le chemin parcouru."
+      },
+      "solution": {
+        "lines": [
+          "$\\widehat{HOH'} = 72^\\circ$"
+        ],
+        "result": "$72^\\circ$"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

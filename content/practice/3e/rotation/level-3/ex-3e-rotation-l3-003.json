@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-rotation-l3-003",
+  "lessonCode": "rotation",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’image d’un triangle",
+    "estimatedMinutes": 4,
+    "tags": [
+      "rotation",
+      "image d’une figure",
+      "coordonnées"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans un repère d’origine $O$, le triangle $ABC$ a pour sommets $A(2 ; 1)$, $B(6 ; 1)$ et $C(2 ; 4)$. On le fait tourner d’un quart de tour autour de $O$, dans le sens inverse des aiguilles d’une montre. Son image est $A'B'C'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse de $B'$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-1",
+      "answerFormat": "Un nombre entier relatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pour construire l’image d’un triangle, on construit l’image de chacun de ses sommets."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans ce sens, $(x ; y)$ arrive en $(-y ; x)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$B'(-1 ; 6)$.",
+        "incorrect": "Chaque sommet tourne autour de $O$, pas autour d’un sommet du triangle."
+      },
+      "solution": {
+        "lines": [
+          "$B(6 ; 1) \\mapsto B'(-1 ; 6)$"
+        ],
+        "result": "$-1$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’ordonnée de $C'$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier relatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le sommet $C$ tourne comme $B$ : même centre, même angle, même sens."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Applique la même règle aux coordonnées de $C$."
+        }
+      ],
+      "feedback": {
+        "correct": "$C'(-4 ; 2)$.",
+        "incorrect": "Le triangle ne glisse pas : chacun de ses sommets tourne."
+      },
+      "solution": {
+        "lines": [
+          "$C(2 ; 4) \\mapsto C'(-4 ; 2)$"
+        ],
+        "result": "$2$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel angle, en degrés, forment les droites $(AB)$ et $(A'B')$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "90",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque segment tourne avec la figure, du même angle qu’elle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un segment et son image forment l’angle de la rotation."
+        }
+      ],
+      "feedback": {
+        "correct": "$(AB)$ et $(A'B')$ forment un angle de $90^\\circ$, l’angle de la rotation.",
+        "incorrect": "Le segment n’a pas glissé : il a tourné d’un quart de tour."
+      },
+      "solution": {
+        "lines": [
+          "$\\big((AB), (A'B')\\big) = 90^\\circ$"
+        ],
+        "result": "$90^\\circ$"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

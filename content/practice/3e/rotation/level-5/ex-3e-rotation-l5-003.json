@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-rotation-l5-003",
+  "lessonCode": "rotation",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux voisins et le centre",
+    "estimatedMinutes": 6,
+    "tags": [
+      "rotation",
+      "triangle équilatéral",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Six bancs sont placés régulièrement autour d’un kiosque, à $7$ m de son centre $O$. $P_2$ est l’image de sa voisine $P_1$ par la rotation de centre $O$ qui amène chacune à la place de la suivante."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’angle de cette rotation, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "60",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Six positions se partagent un tour complet."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$360 \\div 6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 6 = 60^\\circ$.",
+        "incorrect": "Un tour complet mesure $360^\\circ$, partagé en six."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 6 = 60^\\circ$"
+        ],
+        "result": "$60^\\circ$"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Le triangle $OP_1P_2$ est équilatéral. Combien mesure $P_1P_2$, en m ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La rotation garde la distance au centre : $OP_2 = OP_1$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un triangle isocèle dont l’angle principal mesure $60^\\circ$ est équilatéral."
+        }
+      ],
+      "feedback": {
+        "correct": "$P_1P_2 = OP_1 = 7$ m.",
+        "incorrect": "Dans un triangle équilatéral, les trois côtés ont la même longueur."
+      },
+      "solution": {
+        "lines": [
+          "$OP_1 = OP_2 = 7$ m, $\\widehat{P_1OP_2} = 60^\\circ$",
+          "$P_1P_2 = 7$ m"
+        ],
+        "result": "$7$ m"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On relie les six positions voisines par des segments. Quelle est la longueur totale, en m ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "42",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les six segments sont tous des images les uns des autres."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Six segments de $7$ m."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\times 7 = 42$ m.",
+        "incorrect": "Chaque segment mesure la même longueur que les autres."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 7 = 42$ m"
+        ],
+        "result": "$42$ m"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

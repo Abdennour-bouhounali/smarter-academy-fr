@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l3-010",
+  "lessonCode": "rotation",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une figure tournée",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rotation",
+      "image d’une figure",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Sur un plan, un tapis rectangulaire $WXYZ$ a un côté $[WX]$ de $2{,}3$ m. Son image par la rotation de centre $O$ et d’angle $35^\\circ$ est $W'X'Y'Z'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure $W'X'$, en m ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2.3",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La figure image est la même figure, tournée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[W'X']$ est l’image de $[WX]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$W'X' = WX = 2{,}3$ m : la figure n’a pas changé de taille.",
+        "incorrect": "Une rotation ne change pas les longueurs."
+      },
+      "solution": {
+        "lines": [
+          "$W'X' = WX = 2{,}3$ m"
+        ],
+        "result": "$2{,}3$ m"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel angle, en degrés, forment les droites $(WX)$ et $(W'X')$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "35",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toute la figure tourne : chacun de ses côtés aussi."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un segment et son image forment l’angle de la rotation."
+        }
+      ],
+      "feedback": {
+        "correct": "Les droites forment un angle de $35^\\circ$, l’angle de la rotation.",
+        "incorrect": "Un côté et son image ne sont pas parallèles : ils ont tourné."
+      },
+      "solution": {
+        "lines": [
+          "$\\big((WX), (W'X')\\big) = 35^\\circ$"
+        ],
+        "result": "$35^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

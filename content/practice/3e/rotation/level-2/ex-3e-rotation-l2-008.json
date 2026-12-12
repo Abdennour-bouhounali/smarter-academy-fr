@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l2-008",
+  "lessonCode": "rotation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un quart de tour dans chaque sens",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rotation",
+      "sens",
+      "coordonnées"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans un repère d’origine $O$, le point $T$ a pour coordonnées $(-1 ; -8)$. On le fait tourner d’un quart de tour autour de $O$ : $T_1$ est son image dans le sens inverse des aiguilles d’une montre, $T_2$ son image dans le sens des aiguilles d’une montre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse de $T_1$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier relatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans le sens inverse des aiguilles d’une montre, un point à droite de $O$ monte au-dessus de $O$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans ce sens, $(x ; y)$ arrive en $(-y ; x)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$T_1(8 ; -1)$.",
+        "incorrect": "Vérifie le sens : l’autre sens donne un autre point."
+      },
+      "solution": {
+        "lines": [
+          "$T(-1 ; -8) \\mapsto T_1(8 ; -1)$"
+        ],
+        "result": "$8$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’abscisse de $T_2$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-8",
+      "answerFormat": "Un nombre entier relatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans le sens des aiguilles d’une montre, un point à droite de $O$ descend sous $O$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans ce sens, $(x ; y)$ arrive en $(y ; -x)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$T_2(-8 ; 1)$ : $T_1$ et $T_2$ sont de part et d’autre de $O$.",
+        "incorrect": "Le sens fait partie de la rotation : les deux images ne sont pas le même point."
+      },
+      "solution": {
+        "lines": [
+          "$T(-1 ; -8) \\mapsto T_2(-8 ; 1)$"
+        ],
+        "result": "$-8$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

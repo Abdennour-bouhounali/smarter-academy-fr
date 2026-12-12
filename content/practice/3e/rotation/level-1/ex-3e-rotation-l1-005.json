@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l1-005",
+  "lessonCode": "rotation",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La distance au centre",
+    "estimatedMinutes": 2,
+    "tags": [
+      "rotation",
+      "image d’un point",
+      "distance"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le bout $B$ d’une pale d’éolienne est à $44$ m du moyeu $O$. Le point $B$ tourne de $120^\\circ$ autour de $O$ : il arrive en $B'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure $OB'$, en m ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "44",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pendant la rotation, le point se déplace sur un cercle de centre $O$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Tous les points du cercle sont à la même distance de $O$ que $B$."
+        }
+      ],
+      "feedback": {
+        "correct": "Une rotation garde la distance au centre : $OB' = OB = 44$ m.",
+        "incorrect": "La distance au centre ne change pas quand le point tourne."
+      },
+      "solution": {
+        "lines": [
+          "$OB' = OB = 44$ m"
+        ],
+        "result": "$44$ m"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien mesure l’angle $\\widehat{BOB'}$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "120",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’angle se lit au centre, entre la position de départ et celle d’arrivée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "C’est l’angle dont le point a tourné."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\widehat{BOB'} = 120^\\circ$ : l’angle de la rotation.",
+        "incorrect": "L’angle se mesure au centre $O$, pas sur le chemin parcouru."
+      },
+      "solution": {
+        "lines": [
+          "$\\widehat{BOB'} = 120^\\circ$"
+        ],
+        "result": "$120^\\circ$"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

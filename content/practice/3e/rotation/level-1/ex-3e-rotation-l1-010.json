@@ -1,0 +1,71 @@
+{
+  "id": "ex-3e-rotation-l1-010",
+  "lessonCode": "rotation",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Dans l’autre sens",
+    "estimatedMinutes": 2,
+    "tags": [
+      "rotation",
+      "sens",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une roue de vélo tourne de $200^\\circ$ dans le sens des aiguilles d’une montre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De combien de degrés aurait-il fallu tourner dans l’autre sens pour arriver au même endroit ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "160",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux rotations, l’une dans un sens et l’autre dans l’autre, font ensemble un tour complet."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un tour complet mesure $360^\\circ$ : calcule $360 - 200$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 - 200 = 160$ : $160^\\circ$ dans l’autre sens.",
+        "incorrect": "Tourner du même angle dans l’autre sens n’arrive pas au même endroit, sauf pour un demi-tour."
+      },
+      "solution": {
+        "lines": [
+          "$360 - 200 = 160^\\circ$"
+        ],
+        "result": "$160^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

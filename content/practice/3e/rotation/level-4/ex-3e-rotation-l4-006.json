@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-rotation-l4-006",
+  "lessonCode": "rotation",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Des pièces autour d’un centre",
+    "estimatedMinutes": 4,
+    "tags": [
+      "rotation",
+      "rosace",
+      "angle",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un gâteau est coupé en $9$ parts identiques ; chacune a une aire de $42$ cm². Chaque pièce est l’image de la précédente par une rotation autour du centre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’angle, en degrés, de la rotation qui amène chaque pièce à la place de la suivante ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les pièces se partagent un tour complet."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un tour mesure $360^\\circ$ : divise par $9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 9 = 40^\\circ$.",
+        "incorrect": "L’angle se lit au centre : un tour complet partagé en parts égales."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 9 = 40^\\circ$"
+        ],
+        "result": "$40^\\circ$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire totale des 9 pièces, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "378",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque pièce est l’image d’une autre par une rotation : elles ont toutes la même aire."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie l’aire d’une pièce par $9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9 \\times 42 = 378$ cm².",
+        "incorrect": "Une rotation conserve les aires : chaque pièce a l’aire de la première."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\times 42 = 378$ cm²"
+        ],
+        "result": "$378$ cm²"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

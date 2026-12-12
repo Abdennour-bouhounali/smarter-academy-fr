@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l2-005",
+  "lessonCode": "rotation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un quart de tour sur un quadrillage",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rotation",
+      "quadrillage",
+      "coordonnées"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans un repère d’origine $O$, le point $C$ a pour coordonnées $(-2 ; 5)$. On le fait tourner d’un quart de tour autour de $O$, dans le sens inverse des aiguilles d’une montre. Il arrive en $C'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse de $C'$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-5",
+      "answerFormat": "Un nombre entier relatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dessine le rectangle de sommets $O$ et $C$ sur le quadrillage, puis fais-le tourner d’un quart de tour."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans ce sens, le point $(x ; y)$ arrive en $(-y ; x)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$C'$ a pour abscisse $-5$.",
+        "incorrect": "Vérifie le sens : un quart de tour dans l’autre sens donne le point opposé."
+      },
+      "solution": {
+        "lines": [
+          "$C(-2 ; 5) \\mapsto C'(-5 ; -2)$"
+        ],
+        "result": "$-5$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’ordonnée de $C'$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-2",
+      "answerFormat": "Un nombre entier relatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux coordonnées échangent leur place, et l’une change de signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le rectangle tourné garde ses deux côtés : seule leur direction change."
+        }
+      ],
+      "feedback": {
+        "correct": "$C'(-5 ; -2)$.",
+        "incorrect": "Une rotation garde la distance à $O$ : les deux nombres restent les mêmes, au signe près."
+      },
+      "solution": {
+        "lines": [
+          "$C'(-5 ; -2)$"
+        ],
+        "result": "$-2$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

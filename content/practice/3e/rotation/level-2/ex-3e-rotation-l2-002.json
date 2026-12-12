@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l2-002",
+  "lessonCode": "rotation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un quart de tour dans chaque sens",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rotation",
+      "sens",
+      "coordonnées"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans un repère d’origine $O$, le point $M$ a pour coordonnées $(5 ; 2)$. On le fait tourner d’un quart de tour autour de $O$ : $M_1$ est son image dans le sens inverse des aiguilles d’une montre, $M_2$ son image dans le sens des aiguilles d’une montre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse de $M_1$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-2",
+      "answerFormat": "Un nombre entier relatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans le sens inverse des aiguilles d’une montre, un point à droite de $O$ monte au-dessus de $O$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans ce sens, $(x ; y)$ arrive en $(-y ; x)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$M_1(-2 ; 5)$.",
+        "incorrect": "Vérifie le sens : l’autre sens donne un autre point."
+      },
+      "solution": {
+        "lines": [
+          "$M(5 ; 2) \\mapsto M_1(-2 ; 5)$"
+        ],
+        "result": "$-2$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’abscisse de $M_2$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier relatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans le sens des aiguilles d’une montre, un point à droite de $O$ descend sous $O$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans ce sens, $(x ; y)$ arrive en $(y ; -x)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$M_2(2 ; -5)$ : $M_1$ et $M_2$ sont de part et d’autre de $O$.",
+        "incorrect": "Le sens fait partie de la rotation : les deux images ne sont pas le même point."
+      },
+      "solution": {
+        "lines": [
+          "$M(5 ; 2) \\mapsto M_2(2 ; -5)$"
+        ],
+        "result": "$2$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

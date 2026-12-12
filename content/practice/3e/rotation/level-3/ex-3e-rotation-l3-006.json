@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l3-006",
+  "lessonCode": "rotation",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une figure tournée",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rotation",
+      "image d’une figure",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Sur un plan, une plaque triangulaire $PQR$ a un côté $[PQ]$ de $4{,}4$ cm. Son image par la rotation de centre $O$ et d’angle $130^\\circ$ est $P'Q'R'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure $P'Q'$, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4.4",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La figure image est la même figure, tournée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[P'Q']$ est l’image de $[PQ]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$P'Q' = PQ = 4{,}4$ cm : la figure n’a pas changé de taille.",
+        "incorrect": "Une rotation ne change pas les longueurs."
+      },
+      "solution": {
+        "lines": [
+          "$P'Q' = PQ = 4{,}4$ cm"
+        ],
+        "result": "$4{,}4$ cm"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel angle, en degrés, forment les droites $(PQ)$ et $(P'Q')$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "130",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toute la figure tourne : chacun de ses côtés aussi."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un segment et son image forment l’angle de la rotation."
+        }
+      ],
+      "feedback": {
+        "correct": "Les droites forment un angle de $130^\\circ$, l’angle de la rotation.",
+        "incorrect": "Un côté et son image ne sont pas parallèles : ils ont tourné."
+      },
+      "solution": {
+        "lines": [
+          "$\\big((PQ), (P'Q')\\big) = 130^\\circ$"
+        ],
+        "result": "$130^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

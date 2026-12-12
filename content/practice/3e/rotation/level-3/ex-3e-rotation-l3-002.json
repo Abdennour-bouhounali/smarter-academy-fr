@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l3-002",
+  "lessonCode": "rotation",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une figure tournée",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rotation",
+      "image d’une figure",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Sur un plan, un logo en forme de losange $EFGH$ a un côté $[EF]$ de $3{,}6$ cm. Son image par la rotation de centre $O$ et d’angle $40^\\circ$ est $E'F'G'H'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure $E'F'$, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3.6",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La figure image est la même figure, tournée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[E'F']$ est l’image de $[EF]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$E'F' = EF = 3{,}6$ cm : la figure n’a pas changé de taille.",
+        "incorrect": "Une rotation ne change pas les longueurs."
+      },
+      "solution": {
+        "lines": [
+          "$E'F' = EF = 3{,}6$ cm"
+        ],
+        "result": "$3{,}6$ cm"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel angle, en degrés, forment les droites $(EF)$ et $(E'F')$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toute la figure tourne : chacun de ses côtés aussi."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un segment et son image forment l’angle de la rotation."
+        }
+      ],
+      "feedback": {
+        "correct": "Les droites forment un angle de $40^\\circ$, l’angle de la rotation.",
+        "incorrect": "Un côté et son image ne sont pas parallèles : ils ont tourné."
+      },
+      "solution": {
+        "lines": [
+          "$\\big((EF), (E'F')\\big) = 40^\\circ$"
+        ],
+        "result": "$40^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

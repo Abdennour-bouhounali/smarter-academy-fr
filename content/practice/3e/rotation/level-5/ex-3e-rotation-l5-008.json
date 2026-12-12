@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-rotation-l5-008",
+  "lessonCode": "rotation",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver une pièce",
+    "estimatedMinutes": 5,
+    "tags": [
+      "rotation",
+      "rosace",
+      "aire",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une roue à aubes a $20$ aubes identiques autour de son axe ; leur aire totale est $7$ m². Chaque pièce est l’image de la précédente par une rotation autour du centre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’aire d’une seule pièce, en m² ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.35",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une rotation conserve les aires : toutes les pièces ont la même aire."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise l’aire totale par $20$."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 \\div 20 = 0{,}35$ m².",
+        "incorrect": "Les pièces sont identiques : l’aire totale se partage en parts égales."
+      },
+      "solution": {
+        "lines": [
+          "$7 \\div 20 = 0{,}35$ m²"
+        ],
+        "result": "$0{,}35$ m²"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est l’angle, en degrés, entre deux pièces voisines ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les pièces se partagent un tour complet autour du centre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$360 \\div 20$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 20 = 18^\\circ$.",
+        "incorrect": "L’angle se lit au centre : $360^\\circ$ partagés en parts égales."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 20 = 18^\\circ$"
+        ],
+        "result": "$18^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

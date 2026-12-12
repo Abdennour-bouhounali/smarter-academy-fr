@@ -50,4 +50,5 @@ export const WORLDS = {
   'pen-pal-globe': () => import('./penPalGlobe/PenPalGlobe'),
   'soapbox-race': () => import('./soapboxRace/SoapboxRace'),
   'marking-robot': () => import('./markingRobot/MarkingRobot'),
+  'fun-fair': () => import('./funFair/FunFair'),
 };

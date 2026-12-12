@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l2-004",
+  "lessonCode": "rotation",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un quart de tour dans chaque sens",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rotation",
+      "sens",
+      "coordonnées"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Dans un repère d’origine $O$, le point $N$ a pour coordonnées $(-3 ; 4)$. On le fait tourner d’un quart de tour autour de $O$ : $N_1$ est son image dans le sens inverse des aiguilles d’une montre, $N_2$ son image dans le sens des aiguilles d’une montre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse de $N_1$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-4",
+      "answerFormat": "Un nombre entier relatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans le sens inverse des aiguilles d’une montre, un point à droite de $O$ monte au-dessus de $O$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans ce sens, $(x ; y)$ arrive en $(-y ; x)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$N_1(-4 ; -3)$.",
+        "incorrect": "Vérifie le sens : l’autre sens donne un autre point."
+      },
+      "solution": {
+        "lines": [
+          "$N(-3 ; 4) \\mapsto N_1(-4 ; -3)$"
+        ],
+        "result": "$-4$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’abscisse de $N_2$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier relatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans le sens des aiguilles d’une montre, un point à droite de $O$ descend sous $O$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans ce sens, $(x ; y)$ arrive en $(y ; -x)$."
+        }
+      ],
+      "feedback": {
+        "correct": "$N_2(4 ; 3)$ : $N_1$ et $N_2$ sont de part et d’autre de $O$.",
+        "incorrect": "Le sens fait partie de la rotation : les deux images ne sont pas le même point."
+      },
+      "solution": {
+        "lines": [
+          "$N(-3 ; 4) \\mapsto N_2(4 ; 3)$"
+        ],
+        "result": "$4$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

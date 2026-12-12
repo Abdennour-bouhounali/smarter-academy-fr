@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l1-007",
+  "lessonCode": "rotation",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La distance au centre",
+    "estimatedMinutes": 2,
+    "tags": [
+      "rotation",
+      "image d’un point",
+      "distance"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un point $P$ d’un disque vinyle est à $14{,}5$ cm du centre $O$ du disque. Le point $P$ tourne de $45^\\circ$ autour de $O$ : il arrive en $P'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure $OP'$, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14.5",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Pendant la rotation, le point se déplace sur un cercle de centre $O$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Tous les points du cercle sont à la même distance de $O$ que $P$."
+        }
+      ],
+      "feedback": {
+        "correct": "Une rotation garde la distance au centre : $OP' = OP = 14{,}5$ cm.",
+        "incorrect": "La distance au centre ne change pas quand le point tourne."
+      },
+      "solution": {
+        "lines": [
+          "$OP' = OP = 14{,}5$ cm"
+        ],
+        "result": "$14{,}5$ cm"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien mesure l’angle $\\widehat{POP'}$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "45",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’angle se lit au centre, entre la position de départ et celle d’arrivée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "C’est l’angle dont le point a tourné."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\widehat{POP'} = 45^\\circ$ : l’angle de la rotation.",
+        "incorrect": "L’angle se mesure au centre $O$, pas sur le chemin parcouru."
+      },
+      "solution": {
+        "lines": [
+          "$\\widehat{POP'} = 45^\\circ$"
+        ],
+        "result": "$45^\\circ$"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

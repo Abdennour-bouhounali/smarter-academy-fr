@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-rotation-l4-009",
+  "lessonCode": "rotation",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Reporter les mesures",
+    "estimatedMinutes": 5,
+    "tags": [
+      "rotation",
+      "conservation",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Le triangle $ABC$ est rectangle en $B$, avec $AB = 6$ cm et $BC = 3{,}5$ cm. Le triangle $A'B'C'$ est son image par la rotation de centre $O$ et d’angle $100^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure $A'B'$, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$[A'B']$ est l’image de $[AB]$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une rotation conserve les longueurs."
+        }
+      ],
+      "feedback": {
+        "correct": "$A'B' = AB = 6$ cm.",
+        "incorrect": "La longueur ne dépend pas de l’angle de la rotation."
+      },
+      "solution": {
+        "lines": [
+          "$A'B' = AB = 6$ cm"
+        ],
+        "result": "$6$ cm"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien mesure l’angle $\\widehat{A'B'C'}$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "90",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$\\widehat{A'B'C'}$ est l’image de l’angle droit $\\widehat{ABC}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une rotation conserve les angles : l’angle de la rotation ne s’y ajoute pas."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\widehat{A'B'C'} = \\widehat{ABC} = 90^\\circ$.",
+        "incorrect": "Le triangle a tourné de $100^\\circ$, mais ses angles n’ont pas changé."
+      },
+      "solution": {
+        "lines": [
+          "$\\widehat{A'B'C'} = 90^\\circ$"
+        ],
+        "result": "$90^\\circ$"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Calcule l’aire de $A'B'C'$, en cm².",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10.5",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule d’abord l’aire de $ABC$ : un triangle rectangle, la moitié d’un rectangle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$6 \\times 3{,}5 \\div 2$, puis la rotation conserve les aires."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\times 3{,}5 \\div 2 = 10{,}5$ cm² : l’image a la même aire.",
+        "incorrect": "L’aire d’un triangle rectangle : le produit des deux côtés de l’angle droit, divisé par $2$."
+      },
+      "solution": {
+        "lines": [
+          "$\\mathcal{A} = 6 \\times 3{,}5 \\div 2 = 10{,}5$ cm²",
+          "$\\mathcal{A}' = \\mathcal{A} = 10{,}5$ cm²"
+        ],
+        "result": "$10{,}5$ cm²"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

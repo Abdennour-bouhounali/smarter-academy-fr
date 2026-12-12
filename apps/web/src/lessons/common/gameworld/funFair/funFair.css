@@ -1,0 +1,506 @@
+/* « La fête foraine » — the world's own look over kit2d.css (classes `ff-…` of its drawings, `k2-…` of the kit).
+   The wheel's steel a soft grey; what he handles (the rope, the jib, the template's outline, the rods) the brand blue;
+   the lamps, the chalk and the tags the only saturated colours; HIS answers orange. RED only for what is wrong with
+   his choice. Consoles and cards stay light. */
+.k2-root[data-world='fun-fair'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='fun-fair'] .k2-place.is-copying:not(.k2-place--copy) > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='fun-fair'] .k2-hook__pic {
+  width: 300px;
+  height: 312px;
+}
+
+/* ── the formula on top, centred; the ring's reading ── */
+.ff-formula {
+  font-size: 23px;
+  font-weight: 700;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #d3dbec;
+  border-radius: 12px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.ff-ring-read {
+  font-size: 20px;
+  font-weight: 800;
+  color: #c25e00;
+  background: #fff;
+  border: 2px solid #f08a24;
+  border-radius: 10px;
+  padding: 1px 10px;
+  white-space: nowrap;
+}
+
+/* ── words ── */
+.ff-caption {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.ff-caption--halo {
+  paint-order: stroke;
+  stroke: #f4f7fc;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.ff-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.ff-corner {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  text-anchor: middle;
+}
+.ff-measure {
+  font-size: 19px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff6dc;
+  stroke-width: 5px;
+  text-anchor: middle;
+}
+.ff-measure--small {
+  font-size: 15px;
+}
+
+/* ── handles ── */
+.ff-hit {
+  fill: transparent;
+  stroke: none;
+}
+.ff-handle {
+  cursor: grab;
+}
+.ff-handle .ff-grip {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.ff-handle .ff-ring {
+  fill: rgba(59, 108, 246, 0.15);
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.ff-handle .ff-dot {
+  fill: #3b6cf6;
+}
+.ff-handle:not(.is-live) {
+  opacity: 0.55;
+  cursor: default;
+}
+.ff-handle.is-live .ff-ring,
+.ff-handle.is-live .ff-grip {
+  animation: ff-pulse 1.6s ease-in-out infinite;
+}
+@keyframes ff-pulse {
+  50% {
+    stroke-width: 7;
+  }
+}
+.ff-spin-t {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #fff;
+  pointer-events: none;
+}
+.ff-arc,
+.ff-ring-arc,
+.ff-his-arc {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.ff-arc-head,
+.ff-ring-arc-head {
+  fill: #3b6cf6;
+}
+.ff-ring-arc {
+  stroke: #f08a24;
+}
+.ff-ring-arc-head {
+  fill: #f08a24;
+}
+.ff-his-arc {
+  stroke: #f08a24;
+  stroke-dasharray: 6 5;
+}
+.ff-his-arc-head {
+  fill: #f08a24;
+}
+
+/* ── the wheel ── */
+.ff-rim {
+  fill: none;
+  stroke: #b7c0d3;
+  stroke-width: 7;
+}
+.ff-rim2 {
+  fill: none;
+  stroke: #d4dae6;
+  stroke-width: 3;
+}
+.ff-spoke {
+  stroke: #c9d0de;
+  stroke-width: 3;
+}
+.ff-hub {
+  fill: #3b6cf6;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.ff-nacelle line {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.ff-nacelle rect {
+  fill: #cfe0fb;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.ff-nacelle circle {
+  fill: #3b6cf6;
+}
+.ff-nacelle.is-green rect {
+  fill: #8fd3a3;
+}
+.ff-roof {
+  stroke: #16203d;
+  stroke-width: 4;
+}
+.ff-ghost-n rect {
+  fill: rgba(240, 138, 36, 0.18);
+  stroke: #f08a24;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.ff-ghost-n line {
+  stroke: #f08a24;
+}
+.ff-lamp {
+  cursor: pointer;
+}
+.ff-lamp.is-lit circle:not(.ff-hit) {
+  filter: drop-shadow(0 0 6px #ffcf33);
+}
+.ff-trail {
+  fill: none;
+  stroke: #ffcf33;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.ff-rope {
+  stroke: #3b6cf6;
+  stroke-width: 4;
+  stroke-dasharray: 9 5;
+}
+.ff-rope.is-locked {
+  stroke-dasharray: none;
+}
+.ff-tag {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ff-tag.is-lit {
+  fill: #fff3c4;
+}
+.ff-tag-t {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+  text-anchor: middle;
+}
+.ff-dial {
+  fill: rgba(255, 255, 255, 0.7);
+  stroke: #c9d0de;
+  stroke-width: 2;
+}
+.ff-dial-tick {
+  stroke: #8a97b8;
+  stroke-width: 2;
+}
+.ff-lift-body {
+  fill: #ffe08a;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.ff-wheelie {
+  fill: #4a5578;
+}
+.ff-arm {
+  stroke: #e7b93a;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.ff-basket {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.ff-basket.is-his {
+  fill: #ffe3c4;
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.ff-basket-rim {
+  stroke: #16203d;
+  stroke-width: 4;
+}
+.ff-mark circle {
+  fill: none;
+  stroke: #4a5578;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 4;
+}
+.ff-mark.is-photo circle {
+  stroke: #3b6cf6;
+  fill: rgba(59, 108, 246, 0.12);
+}
+.ff-mark.is-his circle {
+  stroke: #f08a24;
+  fill: rgba(240, 138, 36, 0.15);
+}
+.ff-mark.is-jules circle {
+  stroke: #7d8bb0;
+}
+
+/* ── the car park ── */
+.ff-grid {
+  stroke: #d6dbe6;
+  stroke-width: 1.5;
+}
+.ff-grid.is-axis {
+  stroke: #c3cad9;
+}
+.ff-truck-body {
+  fill: #e6ebf5;
+  stroke: #8a97b8;
+  stroke-width: 2;
+}
+.ff-cab {
+  fill: #d4dcf0;
+  stroke: #8a97b8;
+  stroke-width: 2;
+}
+.ff-turret-ring {
+  fill: none;
+  stroke: #c9d0de;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.ff-turret {
+  fill: #3b6cf6;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.ff-jib {
+  stroke: #3b6cf6;
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.ff-jib-tip {
+  fill: #16203d;
+}
+.ff-stand {
+  fill: #fbe2ef;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ff-stand-counter {
+  stroke: #3b6cf6;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.ff-pallet {
+  fill: none;
+  stroke: #9aa6c2;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.ff-outline {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-dasharray: 10 6;
+  filter: drop-shadow(0 0 1px #8a97b8);
+}
+.ff-trace {
+  fill: none;
+  stroke: #9fb7f5;
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+}
+.ff-tpl {
+  fill: rgba(240, 138, 36, 0.16);
+  stroke: #f08a24;
+  stroke-width: 3;
+  cursor: grab;
+}
+.ff-tpl.is-sel {
+  stroke-width: 5;
+}
+.ff-tpl.is-jules {
+  fill: rgba(125, 139, 176, 0.18);
+  stroke: #7d8bb0;
+  stroke-dasharray: 6 4;
+  cursor: default;
+}
+.ff-tpl-counter {
+  stroke: #f08a24;
+  stroke-width: 8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.ff-pin {
+  fill: #16203d;
+  pointer-events: none;
+}
+.ff-node {
+  fill: transparent;
+  cursor: pointer;
+}
+.ff-node:hover {
+  fill: rgba(59, 108, 246, 0.25);
+}
+.ff-chalk {
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1.5px #4a5578);
+}
+.ff-chalk.is-his {
+  stroke: #f08a24;
+}
+.ff-photo-card {
+  fill: #fff;
+  stroke: #c9d0de;
+  stroke-width: 2;
+}
+
+/* ── the arch's sun ── */
+.ff-tarp {
+  fill: #e9eef6;
+  stroke: #d4dae6;
+  stroke-width: 2;
+}
+.ff-disc {
+  fill: #ffe7a3;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ff-ray {
+  fill: #ffd66b;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ff-ray.is-film {
+  fill: #e2e7f0;
+  stroke: #9aa6c2;
+}
+.ff-ray.is-lit {
+  fill: #ffe08a;
+}
+.ff-ray.is-odd {
+  stroke-dasharray: 7 4;
+}
+.ff-ray-n {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #4a5578;
+}
+.ff-ghost {
+  fill: rgba(59, 108, 246, 0.12);
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+.ff-strip {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 5;
+}
+.ff-sheet {
+  fill: rgba(240, 138, 36, 0.35);
+  stroke: none;
+}
+.ff-part {
+  fill: transparent;
+  cursor: pointer;
+}
+.ff-tagp rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.ff-tagp text {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ff-tagp.is-ok rect {
+  fill: #fff3c4;
+}
+.ff-tagp.is-his rect {
+  fill: #ffe3c4;
+  stroke: #f08a24;
+}
+.ff-tagp.is-sel rect {
+  stroke-width: 5;
+}
+.ff-tagp {
+  cursor: grab;
+}
+.ff-rod {
+  stroke: #3b6cf6;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.ff-rod.is-his {
+  stroke: #f08a24;
+}
+.ff-rod.is-pile {
+  stroke: #8a97b8;
+  cursor: grab;
+}
+
+/* ── the console: the two sens ── */
+.ff-sens {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0;
+}
+.ff-chip {
+  flex: 1;
+  font-size: 22px;
+  font-weight: 800;
+}
+.ff-chip small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ff-chip.is-on {
+  background: #3b6cf6;
+  color: #fff;
+}
+.ff-tagp.is-ok text {
+  font-size: 16px;
+}

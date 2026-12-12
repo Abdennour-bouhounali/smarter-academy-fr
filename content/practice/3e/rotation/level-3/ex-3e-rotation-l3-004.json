@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-rotation-l3-004",
+  "lessonCode": "rotation",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une figure tournée",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rotation",
+      "image d’une figure",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_rotation_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Sur un plan, un panneau rectangulaire $KLMN$ a un côté $[KL]$ de $72$ cm. Son image par la rotation de centre $O$ et d’angle $15^\\circ$ est $K'L'M'N'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure $K'L'$, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "72",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La figure image est la même figure, tournée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$[K'L']$ est l’image de $[KL]$."
+        }
+      ],
+      "feedback": {
+        "correct": "$K'L' = KL = 72$ cm : la figure n’a pas changé de taille.",
+        "incorrect": "Une rotation ne change pas les longueurs."
+      },
+      "solution": {
+        "lines": [
+          "$K'L' = KL = 72$ cm"
+        ],
+        "result": "$72$ cm"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel angle, en degrés, forment les droites $(KL)$ et $(K'L')$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_rotation_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toute la figure tourne : chacun de ses côtés aussi."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un segment et son image forment l’angle de la rotation."
+        }
+      ],
+      "feedback": {
+        "correct": "Les droites forment un angle de $15^\\circ$, l’angle de la rotation.",
+        "incorrect": "Un côté et son image ne sont pas parallèles : ils ont tourné."
+      },
+      "solution": {
+        "lines": [
+          "$\\big((KL), (K'L')\\big) = 15^\\circ$"
+        ],
+        "result": "$15^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}
