@@ -1,0 +1,218 @@
+/* « La maquette du parc » — the world's own look over kit2d.css (classes `mq-…` of its drawings, `k2-…` of the kit).
+   The solids are the brand blue in three tints; the decor pale (gravel, the cutting mat, the white poster); HIS marks
+   orange; RED only for what is wrong with his choice; GREEN for a sheet that fits. Consoles and cards stay light. */
+.k2-root[data-world='park-model'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='park-model']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='park-model'] .k2-hook__pic {
+  width: 480px;
+  height: 200px;
+}
+.k2-root[data-world='park-model'] .mq-formula {
+  font-size: 22px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+
+/* ── texts of the scene ── */
+.mq-num {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.mq-cap {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #4a5578;
+  paint-order: stroke;
+  stroke: #fbfbf7;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.mq-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.mq-read {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #3b6cf6;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.mq-his {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #e06a10;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.mq-count {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+/* ── sheets, pins, the phone's screen ── */
+.mq-sheet {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.mq-sheet.is-ok {
+  stroke: #2f9e5b;
+  stroke-width: 3;
+}
+.mq-sheet.is-no {
+  stroke: #e0485f;
+  stroke-width: 3;
+}
+.mq-sheet.is-his {
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.mq-sheet__t {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.mq-sheet__l {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #16203d;
+}
+.mq-grid {
+  stroke: #e3e8f4;
+  stroke-width: 1;
+}
+.mq-pin {
+  stroke: #16203d;
+  stroke-width: 2;
+  fill: #c9ced9;
+}
+.mq-pin.is-ok {
+  fill: #2f9e5b;
+}
+.mq-pin.is-no {
+  fill: #e0485f;
+}
+.mq-screen__t {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+  text-anchor: middle;
+}
+.mq-station__dot {
+  fill: #fff;
+  stroke: #9fb3e8;
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+.mq-station__dot.is-on {
+  stroke: #3b6cf6;
+  stroke-dasharray: none;
+}
+.mq-station.is-live {
+  cursor: pointer;
+}
+.mq-station.is-live .mq-station__dot {
+  stroke: #3b6cf6;
+}
+.mq-station__t,
+.mq-station__on {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #3b4a75;
+}
+.mq-phone.is-live {
+  cursor: grab;
+}
+.mq-cell.is-live {
+  cursor: pointer;
+}
+.mq-cube.is-live {
+  cursor: grab;
+}
+.mq-cube.is-live:hover polygon {
+  filter: brightness(1.04);
+}
+.mq-module.is-live {
+  cursor: pointer;
+}
+.mq-square.is-live {
+  cursor: pointer;
+}
+.mq-square.is-live:hover rect {
+  fill: #eef3ff;
+}
+
+/* ── nets, handles, edges ── */
+.mq-face__t {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+  text-anchor: middle;
+}
+.mq-grip {
+  cursor: grab;
+}
+.mq-grip circle {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.mq-grip.is-on circle {
+  fill: #f08a24;
+}
+.mq-edge__hit {
+  stroke: transparent;
+  stroke-width: 22;
+  cursor: pointer;
+}
+.mq-edge.is-on line:not(.mq-edge__hit) {
+  stroke: #f08a24;
+}
+.mq-loose {
+  cursor: grab;
+}
+.mq-corner {
+  cursor: pointer;
+}
+.mq-corner circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.mq-corner.is-live circle {
+  fill: #3b6cf6;
+}
+.mq-ruler {
+  fill: #fff6d8;
+  stroke: #c9a646;
+  stroke-width: 2;
+}
+.mq-held {
+  opacity: 0.92;
+}

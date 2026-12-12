@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l2-004",
+  "lessonCode": "representations-des-solides",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le patron d’une boîte",
+    "estimatedMinutes": 4,
+    "tags": [
+      "patron",
+      "pavé droit",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On découpe le patron d’un étui à lunettes : un pavé droit de longueur $9$ cm, de largeur $4$ cm et de hauteur $2$ cm. Quatre faces de longueur $9$ cm forment une bande ; les deux autres faces la ferment."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’aire du patron, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "124",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le patron a six faces rectangulaires, deux de chaque sorte."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne deux fois $9 \\times 4$, deux fois $9 \\times 2$ et deux fois $4 \\times 2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times (36 + 18 + 8) = 124$ cm².",
+        "incorrect": "Vérifie que tu as bien six faces : deux de chaque sorte de rectangle."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times (9 \\times 4 + 9 \\times 2 + 4 \\times 2) = 124$"
+        ],
+        "result": "124"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la longueur de la bande des quatre faces, en cm (le côté qui fait le tour de la boîte) ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La bande fait le tour de la boîte : deux largeurs et deux hauteurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne $4$, $2$, $4$ et $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times (4 + 2) = 12$ cm.",
+        "incorrect": "La bande fait le tour d’une face de bout : compte chacun de ses quatre côtés."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times (4 + 2) = 12$"
+        ],
+        "result": "12"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

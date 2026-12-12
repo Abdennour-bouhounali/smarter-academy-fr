@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l5-004",
+  "lessonCode": "representations-des-solides",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La vue de face d’un silo",
+    "estimatedMinutes": 4,
+    "tags": [
+      "vue de face",
+      "cylindre",
+      "cône"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une tour de château de sable est formé d’un cylindre de rayon $4$ m et de hauteur $14$ m, surmonté d’un cône de même base et de hauteur $3$ m. On dessine sa vue de face."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est, en m, la largeur de sa vue de face ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De face, le cylindre se voit comme un rectangle aussi large que son diamètre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le diamètre : deux fois le rayon $4$ m."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 4 = 8$ m.",
+        "incorrect": "La largeur vue de face est le diamètre du disque de base, pas son rayon."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 4 = 8$"
+        ],
+        "result": "8"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est, en m, la hauteur de sa vue de face ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De face : un rectangle, puis un triangle posé dessus."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne la hauteur du cylindre et celle du cône."
+        }
+      ],
+      "feedback": {
+        "correct": "$14 + 3 = 17$ m.",
+        "incorrect": "La vue de face montre le cylindre et le cône l’un sur l’autre : leurs hauteurs s’ajoutent."
+      },
+      "solution": {
+        "lines": [
+          "$14 + 3 = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

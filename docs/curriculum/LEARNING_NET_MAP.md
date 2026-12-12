@@ -4,7 +4,7 @@
 > Contrat et règles : [`docs/architecture/LEARNING_NET.md`](../architecture/LEARNING_NET.md).
 > Données : `packages/core/curriculum/fr/net/`.
 
-**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **35** leçons publiées · **200** leçons prévues (55 unités).
+**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **36** leçons publiées · **199** leçons prévues (55 unités).
 
 Légende des liens : `requires` (requiert) — prérequis, lien de révision ; `extends` (prolonge) — même notion plus loin dans la spirale, la leçon n’enseigne QUE la valeur ajoutée ; `consolidates` (consolide) — le programme répète l’item, la leçon le rappelle sans le reconstruire.
 
@@ -1589,7 +1589,7 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | item | texte du programme | leçon d’accueil | part de |
 |---|---|---|---|
 | `3e.m4.r01` | Il se repère sur une sphère (latitude, longitude). | `se-reperer-sur-une-sphere` _(prévue)_ | prolonge `4e.m4.r01` |
-| `3e.m4.r02` | Il construit et met en relation différentes représentations des solides étudiés au cours du cycle (représentations en perspective cavalière, vues de face, de dessus, en coupe, patrons) et leurs sections planes. | `representations-des-solides` _(prévue)_ | prolonge `4e.m4.r02` |
+| `3e.m4.r02` | Il construit et met en relation différentes représentations des solides étudiés au cours du cycle (représentations en perspective cavalière, vues de face, de dessus, en coupe, patrons) et leurs sections planes. | `representations-des-solides` | prolonge `4e.m4.r02` |
 | `3e.m4.r03` | Un logiciel de géométrie est utilisé pour visualiser des solides et leurs sections planes. | `sections-planes` _(prévue)_ | `3e.m4.r02`, `4e.m3.r05` |
 | `3e.m4.r04` | Les triangles semblables : une définition et une propriété caractéristique. | `triangles-semblables` | `4e.m2.r07`, `4e.m4.r03`, `5e.m4.r02` |
 | `3e.m4.r05` | Le théorème de Thalès et sa réciproque dans la configuration du papillon sont énoncés et utilisés (démonstration possible, utilisant une symétrie centrale pour se ramener à la configuration étudiée en quatrième). | `thales-configuration-papillon` | prolonge `4e.m4.r04`, `5e.m4.r03` |
@@ -1862,6 +1862,6 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 43 | `grandeurs-composees` — Vitesse, débit, masse volumique | publiée | `3e.m3.r03` `3e.m3.r05` |
 | 44 | `conversions-grandeurs-composees` — Convertir des vitesses, des débits et des volumes | publiée | `3e.m3.r04` `3e.m3.r05` |
 | 45 | `se-reperer-sur-une-sphere` — Se repérer sur une sphère : latitude et longitude | prévue | `3e.m4.r01` |
-| 46 | `representations-des-solides` — Patrons, perspective et vues d’un solide | prévue | `3e.m4.r02` |
+| 46 | `representations-des-solides` — Patrons, perspective et vues d’un solide | publiée | `3e.m4.r02` |
 | 47 | `sections-planes` — Couper un solide : les sections planes | prévue | `3e.m4.r03` |
 

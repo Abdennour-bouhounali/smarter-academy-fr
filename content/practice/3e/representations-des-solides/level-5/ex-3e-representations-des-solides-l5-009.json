@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l5-009",
+  "lessonCode": "representations-des-solides",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le patron d’une pyramide",
+    "estimatedMinutes": 6,
+    "tags": [
+      "patron",
+      "pyramide",
+      "Pythagore"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On fabrique une tente de jardin en forme de pyramide régulière à base carrée de côté $30$ cm et de hauteur $8$ cm. Le pied de la hauteur est le centre du carré."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la hauteur de chaque triangle du patron (l’apothème), en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La hauteur de la pyramide, la moitié du côté et l’apothème forment un triangle rectangle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\sqrt{15^2 + 8^2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\sqrt{15^2 + 8^2} = \\sqrt{289} = 17$ cm.",
+        "incorrect": "L’apothème est l’hypoténuse du triangle rectangle formé par la hauteur et la moitié du côté."
+      },
+      "solution": {
+        "lines": [
+          "$\\sqrt{225 + 64} = 17$"
+        ],
+        "result": "17"
+      },
+      "timeSeconds": 120
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire de son patron, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1920",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le patron : un carré et quatre triangles de base $c$ et de hauteur l’apothème."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne $30^2$ et $4 \\times \\dfrac{30 \\times 17}{2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$900 + 4 \\times 255 = 1920$ cm².",
+        "incorrect": "Chaque triangle a pour base un côté du carré et pour hauteur l’apothème, pas la hauteur de la pyramide."
+      },
+      "solution": {
+        "lines": [
+          "$30^2 + 4 \\times \\dfrac{30 \\times 17}{2} = 1920$"
+        ],
+        "result": "1920"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

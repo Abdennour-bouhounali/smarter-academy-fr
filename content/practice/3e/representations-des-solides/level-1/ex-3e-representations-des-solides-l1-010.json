@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l1-010",
+  "lessonCode": "representations-des-solides",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le patron d’un prisme droit",
+    "estimatedMinutes": 3,
+    "tags": [
+      "patron",
+      "prisme droit",
+      "faces"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Pour un spectacle, on fabrique une boîte cadeau en carton : c’est un prisme droit dont la base est un losange."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de faces compte son patron ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un prisme droit a deux bases, et une face latérale par côté de la base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La base a $4$ côtés."
+        }
+      ],
+      "feedback": {
+        "correct": "$2$ bases et $4$ faces latérales : $6$ faces.",
+        "incorrect": "Compte les deux bases, puis une face rectangulaire pour chaque côté de la base."
+      },
+      "solution": {
+        "lines": [
+          "$2 + 4 = 6$"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de ces faces sont des rectangles ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les faces latérales d’un prisme droit sont des rectangles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une face latérale par côté de la base."
+        }
+      ],
+      "feedback": {
+        "correct": "$4$ rectangles, un par côté de la base.",
+        "incorrect": "Les deux bases ne sont pas des rectangles : seules les faces latérales le sont."
+      },
+      "solution": {
+        "lines": [
+          "$4$ rectangles"
+        ],
+        "result": "4"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l2-009",
+  "lessonCode": "representations-des-solides",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une boîte en perspective cavalière",
+    "estimatedMinutes": 3,
+    "tags": [
+      "perspective cavalière",
+      "fuyante",
+      "coefficient"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On dessine une boîte à pain en perspective cavalière (angle $45^\\circ$, coefficient $0{,}5$). C’est un pavé droit de $22$ cm de large, $8$ cm de haut et $19$ cm de profondeur, la face de $22$ cm sur $8$ cm dessinée devant."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est, sur le dessin, la longueur de l’arête horizontale de devant, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La face de devant est dessinée en vraie grandeur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Elle garde ses longueurs : lis la largeur de la boîte."
+        }
+      ],
+      "feedback": {
+        "correct": "En vraie grandeur : $22$ cm.",
+        "incorrect": "Seules les fuyantes sont réduites : la face de devant garde ses vraies longueurs."
+      },
+      "solution": {
+        "lines": [
+          "$22$ cm"
+        ],
+        "result": "22"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est, sur le dessin, la longueur d’une fuyante, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9.5",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fuyante représente la profondeur, multipliée par le coefficient de réduction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $19$ par $0{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$19 \\times 0{,}5 = 9{,}5$ cm.",
+        "incorrect": "La fuyante n’est ni la vraie profondeur ni une autre arête : c’est la profondeur multipliée par $0{,}5$."
+      },
+      "solution": {
+        "lines": [
+          "$19 \\times 0{,}5 = 9{,}5$"
+        ],
+        "result": "$9{,}5$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

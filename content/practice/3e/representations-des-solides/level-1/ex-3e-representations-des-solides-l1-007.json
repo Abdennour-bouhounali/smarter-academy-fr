@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l1-007",
+  "lessonCode": "representations-des-solides",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les vues d’un empilement",
+    "estimatedMinutes": 3,
+    "tags": [
+      "vue de face",
+      "vue de dessus",
+      "cubes"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une étagère de jeux est un empilement de cubes sur deux rangées de trois cases. De gauche à droite, la rangée de devant a des colonnes de $1$, $0$ et $2$ cubes, la rangée du fond de $2$, $2$ et $1$ cubes ($0$ : une case vide)."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de carrés compte la vue de dessus de l’étagère ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De dessus, une colonne se voit comme un seul carré, quelle que soit sa hauteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les cases où il y a au moins un cube."
+        }
+      ],
+      "feedback": {
+        "correct": "$5$ cases occupées : $5$ carrés.",
+        "incorrect": "La vue de dessus ne montre aucune hauteur : chaque case occupée donne un carré, une case vide aucun."
+      },
+      "solution": {
+        "lines": [
+          "$5$ carrés"
+        ],
+        "result": "5"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de carrés compte la vue de face de l’étagère ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De face, dans chaque file de deux cases, on voit la plus haute des deux colonnes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Pour chaque file, garde la plus haute colonne, puis additionne."
+        }
+      ],
+      "feedback": {
+        "correct": "De face : $2$, $2$ et $2$, soit $6$ carrés.",
+        "incorrect": "De face, la colonne du fond n’ajoute rien si celle de devant est plus haute : garde le maximum de chaque file."
+      },
+      "solution": {
+        "lines": [
+          "$2 + 2 + 2 = 6$"
+        ],
+        "result": "6"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

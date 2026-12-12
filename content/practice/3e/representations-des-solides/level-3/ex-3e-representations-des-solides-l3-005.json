@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l3-005",
+  "lessonCode": "representations-des-solides",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Au moins, au plus",
+    "estimatedMinutes": 4,
+    "tags": [
+      "vue de face",
+      "vue de dessus",
+      "plusieurs solides"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un artiste empile des cubes sur une table quadrillée. Sa vue de face montre, de gauche à droite, des colonnes de $1$, $2$ et $4$ carrés ; sa vue de dessus, deux rangées pleines de $3$ cases."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de cubes y a-t-il au moins ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque file a deux cases occupées ; de face, on voit la plus haute des deux colonnes."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans chaque file, une colonne a la hauteur vue de face, l’autre au moins un cube."
+        }
+      ],
+      "feedback": {
+        "correct": "$1 + 1 + 2 + 1 + 4 + 1 = 10$ cubes au moins.",
+        "incorrect": "Chaque case vue de dessus porte au moins un cube, et chaque file a une colonne de la hauteur vue de face."
+      },
+      "solution": {
+        "lines": [
+          "$(1 + 1) + (2 + 1) + (4 + 1) = 10$"
+        ],
+        "result": "10"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de cubes y a-t-il au plus ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une colonne cachée derrière une autre peut être aussi haute qu’elle, pas plus."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Dans chaque file, les deux colonnes peuvent avoir la hauteur vue de face."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 1 + 2 \\times 2 + 2 \\times 4 = 14$ cubes au plus.",
+        "incorrect": "Une colonne plus haute que la vue de face se verrait de face : chaque colonne est au plus aussi haute."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 1 + 2 \\times 2 + 2 \\times 4 = 14$"
+        ],
+        "result": "14"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

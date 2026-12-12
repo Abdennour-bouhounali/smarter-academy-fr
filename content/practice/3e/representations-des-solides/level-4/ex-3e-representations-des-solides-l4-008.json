@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l4-008",
+  "lessonCode": "representations-des-solides",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le patron d’un prisme à base triangulaire",
+    "estimatedMinutes": 5,
+    "tags": [
+      "patron",
+      "prisme droit",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On fabrique un pupitre : un prisme droit de longueur $40$ cm dont la base est un triangle rectangle de côtés $9$ cm, $12$ cm et $15$ cm (l’angle droit entre les côtés de $9$ cm et $12$ cm)."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’aire totale des trois rectangles de son patron, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1440",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque rectangle a pour côtés la longueur du prisme et un côté du triangle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne $40 \\times 9$, $40 \\times 12$ et $40 \\times 15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$40 \\times (9 + 12 + 15) = 1440$ cm².",
+        "incorrect": "Chaque rectangle se recolle à un côté du triangle : il a sa longueur, et celle du prisme."
+      },
+      "solution": {
+        "lines": [
+          "$40 \\times (9 + 12 + 15) = 1440$"
+        ],
+        "result": "1440"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire totale de son patron, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1548",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Aux trois rectangles s’ajoutent les deux triangles rectangles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Deux triangles d’aire $\\dfrac{9 \\times 12}{2}$ chacun."
+        }
+      ],
+      "feedback": {
+        "correct": "$1440 + 2 \\times \\dfrac{9 \\times 12}{2} = 1548$ cm².",
+        "incorrect": "N’oublie pas les deux bases triangulaires, chacune moitié d’un rectangle."
+      },
+      "solution": {
+        "lines": [
+          "$1440 + 9 \\times 12 = 1548$"
+        ],
+        "result": "1548"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

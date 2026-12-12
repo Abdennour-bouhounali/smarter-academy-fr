@@ -389,5 +389,5 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 
 | # | Weight | Earlier competence | Its lesson | Why (support only) |
 |---|---|---|---|---|
-| 1 | **core** | Il construit et met en relation différentes représentations des solides étudiés au cours du cycle (représentations en perspective cavalière, vues de face, de dessus, en coupe, patrons) et leurs sections planes. (`3e.m4.r02`) | Patrons, perspective et vues d’un solide — Troisième _(not published)_ |  |
+| 1 | **core** | Il construit et met en relation différentes représentations des solides étudiés au cours du cycle (représentations en perspective cavalière, vues de face, de dessus, en coupe, patrons) et leurs sections planes. (`3e.m4.r02`) | Patrons, perspective et vues d’un solide — Troisième |  |
 | 2 | support | Il utilise un rapport d’agrandissement ou de réduction pour calculer, des longueurs, des aires, des volumes. (`4e.m3.r05`) | Aires et volumes d’un agrandissement — Quatrième _(not published)_ | A section parallel to the base of a pyramid or a cone is a reduction, but naming the shape of a section needs no ratio. |

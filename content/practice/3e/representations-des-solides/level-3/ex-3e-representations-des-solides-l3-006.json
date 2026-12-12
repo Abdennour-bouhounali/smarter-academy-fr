@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l3-006",
+  "lessonCode": "representations-des-solides",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le patron d’un cône",
+    "estimatedMinutes": 4,
+    "tags": [
+      "patron",
+      "cône",
+      "secteur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On fabrique un cornet de glace en carton : un cône de révolution dont la base a un rayon de $2$ cm et dont la génératrice mesure $9$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est, en degrés, l’angle du secteur de disque de son patron ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "80",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’arc du secteur doit faire exactement le tour du disque de base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le secteur est la fraction $\\dfrac{2}{9}$ du disque de rayon $9$ cm : multiplie-la par $360^\\circ$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{2}{9} \\times 360 = 80^\\circ$.",
+        "incorrect": "Le secteur a pour rayon la génératrice ; son arc a la longueur du périmètre de la base."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{2}{9} \\times 360 = 80$"
+        ],
+        "result": "80"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Un autre cône a la même génératrice, $9$ cm, et un secteur de $120^\\circ$. Quel est le rayon de sa base, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport de l’angle à $360^\\circ$ est le rapport du rayon de base à la génératrice."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $9$ par $\\dfrac{120}{360}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{120}{360} \\times 9 = 3$ cm.",
+        "incorrect": "Le rayon de base est une fraction de la génératrice : la même que l’angle du secteur dans un tour."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{120}{360} \\times 9 = 3$"
+        ],
+        "result": "3"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

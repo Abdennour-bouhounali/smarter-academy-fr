@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l4-007",
+  "lessonCode": "representations-des-solides",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Dessiner et relire une perspective",
+    "estimatedMinutes": 4,
+    "tags": [
+      "perspective cavalière",
+      "fuyante",
+      "vraie grandeur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Pour une affiche, on dessine des meubles en perspective cavalière (angle $45^\\circ$, coefficient de réduction $0{,}5$), leur face de devant en vraie grandeur, à l’échelle $\\dfrac{1}{10}$. À l’échelle, un coffre à jouets a une profondeur de $38$ cm. Sur le dessin, les fuyantes d’une malle mesurent $9{,}5$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle longueur, en cm, pour les fuyantes d’un coffre à jouets ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "19",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fuyante : la profondeur multipliée par le coefficient de réduction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $38$ par $0{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$38 \\times 0{,}5 = 19$ cm.",
+        "incorrect": "Sur le dessin, la profondeur est réduite de moitié : elle n’est pas gardée entière."
+      },
+      "solution": {
+        "lines": [
+          "$38 \\times 0{,}5 = 19$"
+        ],
+        "result": "19"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle profondeur, en cm à l’échelle, représentent les fuyantes d’une malle ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "19",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La fuyante est la moitié de la profondeur : on fait le chemin inverse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $9{,}5$ par $0{,}5$, c’est-à-dire multiplie par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9{,}5 \\div 0{,}5 = 19$ cm.",
+        "incorrect": "Une fuyante est plus courte que la profondeur : pour la retrouver, on divise par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$9{,}5 \\div 0{,}5 = 19$"
+        ],
+        "result": "19"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-representations-des-solides-l4-002",
+  "lessonCode": "representations-des-solides",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le patron d’un prisme à base triangulaire",
+    "estimatedMinutes": 5,
+    "tags": [
+      "patron",
+      "prisme droit",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_representations-des-solides_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On fabrique un présentoir de magasin : un prisme droit de longueur $20$ cm dont la base est un triangle rectangle de côtés $3$ cm, $4$ cm et $5$ cm (l’angle droit entre les côtés de $3$ cm et $4$ cm)."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’aire totale des trois rectangles de son patron, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "240",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque rectangle a pour côtés la longueur du prisme et un côté du triangle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Additionne $20 \\times 3$, $20 \\times 4$ et $20 \\times 5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$20 \\times (3 + 4 + 5) = 240$ cm².",
+        "incorrect": "Chaque rectangle se recolle à un côté du triangle : il a sa longueur, et celle du prisme."
+      },
+      "solution": {
+        "lines": [
+          "$20 \\times (3 + 4 + 5) = 240$"
+        ],
+        "result": "240"
+      },
+      "timeSeconds": 90
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire totale de son patron, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_representations-des-solides_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "252",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Aux trois rectangles s’ajoutent les deux triangles rectangles."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Deux triangles d’aire $\\dfrac{3 \\times 4}{2}$ chacun."
+        }
+      ],
+      "feedback": {
+        "correct": "$240 + 2 \\times \\dfrac{3 \\times 4}{2} = 252$ cm².",
+        "incorrect": "N’oublie pas les deux bases triangulaires, chacune moitié d’un rectangle."
+      },
+      "solution": {
+        "lines": [
+          "$240 + 3 \\times 4 = 252$"
+        ],
+        "result": "252"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}
