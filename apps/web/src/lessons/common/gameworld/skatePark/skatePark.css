@@ -1,0 +1,431 @@
+/* « L’ouverture du skatepark » — the world's own look over kit2d.css (classes `sp-…` of its drawings, `k2-…` of the
+   kit). The bowl's wall, the outlines, the frames and the people's tools are the brand blue; the laser's beam, the
+   plots and the glints orange; plywood and tiles pale. RED only for what is wrong with his choice. Consoles and cards
+   stay light. */
+.k2-root[data-world='skate-park'] {
+  --k2-handle: #3b6cf6;
+}
+/* the brevet page sits lower than the kit's centre: its 860 px reach under Zéro's card, which must stay readable */
+.k2-root[data-world='skate-park']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='skate-park'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── the lattices, the axes, the numbers, the captions ── */
+.sp-grid {
+  stroke: #e6ebf5;
+  stroke-width: 1.2;
+}
+.sp-grid--big {
+  stroke: #d3dbec;
+  stroke-width: 1.6;
+}
+.sp-axis {
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.sp-tick {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.sp-num {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.sp-num--small {
+  font-size: 13px;
+}
+.sp-caption {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.sp-caption--halo {
+  paint-order: stroke;
+  stroke: #eef1f8;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.sp-caption.is-no {
+  fill: #c2334f;
+}
+.sp-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.sp-count-line {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.sp-count-line.is-no {
+  fill: #c2334f;
+}
+.sp-paper {
+  fill: #fbfcff;
+  stroke: #d3dbec;
+  stroke-width: 2;
+}
+
+/* ── the small bowl: concrete, its wall, the laser, the plots, Inès ── */
+.sp-concrete {
+  fill: #e7eaf0;
+}
+.sp-wall {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.sp-drain {
+  fill: #c9d0dd;
+}
+.sp-post {
+  fill: #c9d2e6;
+}
+.sp-beam {
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+}
+.sp-glint {
+  fill: #fff3c4;
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.sp-guide {
+  stroke: #f08a24;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.sp-dot {
+  fill: #16203d;
+}
+.sp-mark {
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.sp-hit {
+  fill: transparent;
+}
+.sp-laser {
+  cursor: grab;
+}
+.sp-laser rect:not(.sp-hit) {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.sp-laser__eye {
+  fill: #f08a24;
+}
+.sp-laser__arrow {
+  fill: #9fb5ef;
+}
+.sp-laser.is-live rect:not(.sp-hit) {
+  fill: #e6eeff;
+}
+.sp-laser.is-live .sp-laser__arrow {
+  fill: #3b6cf6;
+}
+.sp-plot {
+  pointer-events: none;
+}
+.sp-plot path,
+.sp-plot rect {
+  fill: #f08a24;
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.sp-plot.is-no path,
+.sp-plot.is-no rect {
+  fill: #d5d9e2;
+  stroke: #9aa3b5;
+}
+.sp-plot.is-old path,
+.sp-plot.is-old rect {
+  fill: #f7c79a;
+  stroke: #b98a5a;
+}
+.sp-plot.is-fixed path,
+.sp-plot.is-fixed rect {
+  fill: #3b6cf6;
+}
+.sp-stock__tray {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.sp-stock.is-live .sp-stock__tray {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.sp-stock__hit {
+  cursor: grab;
+}
+.sp-axis-hit.is-live {
+  cursor: pointer;
+}
+.sp-ghost {
+  fill: none;
+  stroke: #c2334f;
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+.sp-board {
+  fill: #f08a24;
+}
+.sp-ines circle {
+  fill: #16203d;
+}
+.sp-ines__legs {
+  stroke: #16203d;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sp-ines__top {
+  fill: #bfe3c8;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.sp-ines .sp-ines__head {
+  fill: #c99672;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.sp-ines__helmet {
+  fill: #3b6cf6;
+}
+
+/* ── the workshop: plywood, the outline, the saw, the tape, the loupe, the stick ── */
+.sp-plate rect,
+.sp-plate polygon,
+.sp-plate__rect {
+  fill: #f3e2c4;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.sp-plate[data-sp-piece] {
+  cursor: grab;
+}
+.sp-plate.is-live rect {
+  stroke-width: 4;
+}
+.sp-plate.is-laid rect {
+  fill: #f7e9cf;
+}
+.sp-tri.is-seated polygon {
+  fill: #f7d9a5;
+}
+.sp-plate__label {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #16203d;
+  pointer-events: none;
+}
+.sp-outline {
+  fill: rgba(59, 108, 246, 0.04);
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 10 7;
+}
+.sp-diag {
+  stroke: #9fb5ef;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+.sp-sawline {
+  stroke: #c9d0dd;
+  stroke-width: 3;
+}
+.sp-sawline--cut {
+  stroke: #f08a24;
+  stroke-width: 4;
+  stroke-dasharray: 8 5;
+}
+.sp-saw {
+  cursor: grab;
+}
+.sp-saw__blade {
+  fill: #c9d0dd;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.sp-saw__grip {
+  fill: #9fb5ef;
+}
+.sp-saw.is-live .sp-saw__grip {
+  fill: #3b6cf6;
+}
+.sp-tape__ribbon {
+  fill: #ffe38a;
+  stroke: #d1a91c;
+  stroke-width: 1;
+}
+.sp-tape__tick {
+  stroke: #16203d;
+  stroke-width: 1.2;
+}
+.sp-tape__case {
+  fill: #3b6cf6;
+}
+.sp-tape__end {
+  fill: #16203d;
+  cursor: grab;
+}
+.sp-tape__read {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.sp-loupe circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.sp-loupe__end {
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.sp-stick {
+  stroke: #3b6cf6;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.sp-grip {
+  cursor: grab;
+}
+.sp-grip circle:not(.sp-hit) {
+  fill: #3b6cf6;
+}
+.sp-unit {
+  fill: #f7e9cf;
+  stroke: #d9b77f;
+  stroke-width: 1.5;
+}
+.sp-unit--strip {
+  fill: #fbe0b8;
+}
+.sp-unit--corner {
+  fill: #f6c58a;
+}
+
+/* ── the street zone: frames, tiles, the strip, the skip, the pallet, the sign ── */
+.sp-frame rect:first-child {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.sp-frame.is-live {
+  cursor: pointer;
+}
+.sp-frame.is-live rect:first-child {
+  fill: #eef3ff;
+  stroke-width: 4;
+}
+.sp-frame.is-true rect:first-child {
+  fill: rgba(59, 108, 246, 0.06);
+}
+.sp-frame__x {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+.sp-tile {
+  fill: #dfe3ea;
+  stroke: #9aa3b5;
+  stroke-width: 1.5;
+}
+.sp-count {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.sp-count.is-no {
+  fill: #c2334f;
+}
+.sp-strip {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.sp-strip--bit {
+  stroke-dasharray: 5 4;
+}
+.sp-strip-g[data-sp-piece] {
+  cursor: grab;
+}
+.sp-strip__text {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+  pointer-events: none;
+}
+.sp-skip path {
+  fill: #eef0f3;
+  stroke: #9aa3b5;
+  stroke-width: 3;
+}
+.sp-pallet[data-sp-piece] {
+  cursor: grab;
+}
+.sp-pallet__wood {
+  fill: #f3e2c4;
+  stroke: #8a5f2b;
+  stroke-width: 2.5;
+}
+.sp-hole {
+  fill: none;
+  stroke: #c2334f;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.sp-sign rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.sp-gate path {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ── the plates over the scene: the formula line, the sign's equation ── */
+.k2-root[data-world='skate-park'] .sp-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='skate-park'] .sp-sign-tex {
+  font-size: 17px;
+}
+
+/* ── the console: two numbers typed side by side ── */
+.sp-pair {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

@@ -223,11 +223,11 @@ export default {
     next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the film club's square screen, two
-    // opposite settings, the wall of photos)
-    world: 'tunable-world',
-    worldName: 'La soirée photo',
-    emoji: '📸',
+    // its own flat world « L’ouverture du skatepark » on kit2d since 2026-12-11 (world/story.js — the small bowl and
+    // its laser level, the club's workshop of modules, the street zone's concrete floor)
+    world: 'skate-park',
+    worldName: 'L’ouverture du skatepark',
+    emoji: '🛹',
     minutes: 50,
     description:
       'Déterminer le nombre de solutions de x² = a selon le signe de a ; résoudre x² = a pour a positif en donnant les deux solutions ; résoudre une équation qui se ramène à x² = a.',
@@ -236,24 +236,24 @@ export default {
       warm: { desc: 'Six questions éclair : des carrés, des racines, un produit nul.' },
       combien: {
         slug: 'combien-de-solutions',
-        title: 'L’écran carré',
-        desc: 'La télécommande règle le côté d’une photo carrée : deux réglages pour une aire, un seul pour zéro, aucun en dessous.',
-        action: 'Je compte les réglages',
+        title: 'Le petit bowl',
+        desc: 'Un niveau laser sur la paroi du bowl : deux points à la même hauteur, un seul au fond, aucun sous le fond.',
+        action: 'Je compte les points',
       },
       racines: {
         slug: 'deux-solutions-opposees',
-        title: 'Deux réglages opposés',
-        desc: 'Quand a est positif : racine de a et son opposé, même quand la racine ne tombe pas juste.',
+        title: 'L’atelier des modules',
+        desc: 'Des plaques coupées en un plateau carré : son côté exact, racine de a, et son opposé sur le plan du bowl.',
         action: 'Je trouve les deux solutions',
       },
       ramener: {
         slug: 'isoler-le-carre',
-        title: 'Le mur de photos',
-        desc: 'Plusieurs photos carrées et un bandeau : d’abord x² tout seul, puis le signe, puis les solutions.',
+        title: 'La zone street',
+        desc: 'Des modules carrés et une bande de roulage : d’abord x² tout seul, puis le signe, puis les solutions.',
         action: 'J’isole le carré',
       },
       fiche: { desc: 'Les trois cas, la méthode, un exemple pas à pas, les pièges, les mots.' },
-      problem: { desc: 'Un terrain carré et deux équations, comme au brevet.' },
+      problem: { desc: 'La paroi du grand bowl : où Inès peut-elle s’arrêter ? Comme au brevet.' },
     },
     practice: {
       nodes: [
@@ -285,7 +285,7 @@ export default {
         names: ['Course : toute l’enquête', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'Le phare',
+        edge: 'La rampe',
       },
       notes: {
         combien: 'Le signe de a décide : deux solutions, une, ou aucune.',

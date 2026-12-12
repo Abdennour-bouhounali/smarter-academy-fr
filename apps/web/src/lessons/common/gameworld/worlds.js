@@ -30,4 +30,5 @@ export const WORLDS = {
   'water-jets': () => import('./waterJets/WaterJets'),
   'island-day': () => import('./islandDay/IslandDay'),
   'reuse-workshop': () => import('./reuseWorkshop/ReuseWorkshop'),
+  'skate-park': () => import('./skatePark/SkatePark'),
 };

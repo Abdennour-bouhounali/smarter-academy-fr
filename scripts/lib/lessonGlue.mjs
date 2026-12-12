@@ -170,6 +170,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La recyclerie du quartier » on kit2d (no three.js)',
   },
+  'skate-park': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « L’ouverture du skatepark » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>
