@@ -2,8 +2,8 @@
  * THE SPEC of lesson `equation-produit-nul` — its rules written ONCE. `npm run lesson:build -- equation-produit-nul`
  * compiles it into the knowledge sheets, the revision page, the exercise bank (with `bank.blueprint.mjs`) and the GLUE
  * of the flat lesson (`flat` part — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js` (the
- * lesson's content, and the island's game), `world/places.js` (the road of « Le ciné-club »: the screen, the remote,
- * the film's card), `world/waves.js` (the questions of the runs). Own numbers, own wording.
+ * lesson's content, and the island's game), `world/story.js` (« La place aux jets d’eau »: the
+ * carpet of jets, the arches, the great jet — world `water-jets` on kit2d), `world/waves.js` (the questions of the runs). Own numbers, own wording.
  */
 export default {
   id: 'equation-produit-nul',
@@ -236,11 +236,11 @@ export default {
     next: 'Le cas particulier $x^2 = a$ : c’est la leçon suivante.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the film club's screen, its remote, the
-    // film's card)
-    world: 'tunable-world',
-    worldName: 'Le ciné-club',
-    emoji: '🎬',
+    // its own flat world on kit2d since 2026-12-11: « La place aux jets d’eau » (world/story.js — the carpet of jets,
+    // the arches, the great jet)
+    world: 'water-jets',
+    worldName: 'La place aux jets d’eau',
+    emoji: '⛲',
     minutes: 55,
     description:
       'Un produit est nul si et seulement si l’un de ses facteurs est nul ; résoudre une équation de la forme (ax + b)(cx + d) = 0 ; factoriser pour se ramener à une équation produit nul.',
@@ -249,19 +249,19 @@ export default {
       warm: { desc: 'Six questions éclair : une équation simple, un facteur commun, une différence de deux carrés.' },
       'produit-nul': {
         slug: 'produit-nul',
-        title: 'L’écran',
-        desc: 'L’image a une largeur et une hauteur : son aire, leur produit, vaut 0 dès qu’UNE des deux vaut 0.',
-        action: 'J’éteins l’image de deux façons',
+        title: 'Le tapis de jets',
+        desc: 'Des rangées d’eau et des colonnes d’électricité : le compteur, leur produit, vaut 0 dès qu’UN des facteurs vaut 0.',
+        action: 'J’arrête les jets de plusieurs façons',
       },
       resoudre: {
         slug: 'deux-solutions',
-        title: 'La télécommande',
-        desc: 'Un nombre $x$ commande les deux moteurs : chaque facteur donne sa petite équation, deux solutions.',
-        action: 'Je trouve les deux solutions',
+        title: 'Les arches',
+        desc: 'Une arche d’eau touche le sol là où un facteur vaut 0 : chaque facteur donne sa petite équation, deux lampes.',
+        action: 'Je pose les deux lampes',
       },
       factoriser: {
         slug: 'factoriser-d-abord',
-        title: 'La carte du film',
+        title: 'Le grand jet',
         desc: 'Pas encore un produit égal à 0 ? On factorise, sans jamais diviser par x.',
         action: 'Je me ramène à un produit nul',
         minutes: 14,

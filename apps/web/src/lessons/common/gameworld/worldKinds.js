@@ -26,6 +26,7 @@ const FLAT_WORLDS = new Set([
   'nest-boxes',
   'mural-wall',
   'automata-museum',
+  'water-jets',
 ]);
 
 export const isFlatWorld = (worldId) => FLAT_WORLDS.has(worldId);

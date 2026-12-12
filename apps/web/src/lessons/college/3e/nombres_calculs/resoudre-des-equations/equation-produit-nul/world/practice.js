@@ -56,7 +56,7 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le ciné-club',
+  root: 'La place aux jets d’eau',
   positions: { root: [50, 7], 'produit-nul': [16, 32], resoudre: [50, 54], factoriser: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'produit-nul', 'La règle'],

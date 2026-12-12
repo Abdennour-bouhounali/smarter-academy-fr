@@ -1,0 +1,326 @@
+/* « La place aux jets d’eau » — the world's own look over kit2d.css (classes `wj-…` of its drawings, `k2-…` of the kit).
+   The square is pale stone with brand-blue shapes; WATER is a light sky blue; a lit lamp is yellow; RED only for what
+   is under the floor (the part of an arch that never comes out). Plates and cards stay light. */
+.k2-root[data-world='water-jets'] {
+  --k2-handle: #3b6cf6;
+}
+
+/* ── the people ── */
+.wj-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.wj-soft {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #5a6788;
+}
+.wj-num {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #f6f3ec;
+  stroke-width: 4px;
+}
+
+/* ── the ruler of discs ── */
+.wj-disc {
+  fill: #d9b45a;
+  stroke: #b08a3a;
+  stroke-width: 1.5;
+}
+.wj-plate {
+  fill: #c9d6f7;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+
+/* ── lamps ── */
+.wj-lamp rect,
+.wj-lamp path {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.wj-lamp circle:not(.wj-glow) {
+  fill: #f2f2f2;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.wj-lamp.is-lit circle:not(.wj-glow) {
+  fill: #ffd23f;
+}
+.wj-lamp[data-wj-lamp] {
+  cursor: grab;
+}
+.wj-glow {
+  fill: rgba(255, 210, 63, 0.35);
+}
+
+/* ── an arch of water ── */
+.wj-water,
+.wj-water__edge {
+  fill: none;
+  stroke-linecap: round;
+}
+.wj-water {
+  stroke: #9edcf6;
+  stroke-width: 13;
+}
+.wj-water__edge {
+  stroke: #3aa6d6;
+  stroke-width: 3;
+}
+.wj-water.is-rising,
+.wj-water__edge.is-rising {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wj-rise 1.1s ease-out forwards;
+}
+@keyframes wj-rise {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.wj-under {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 3;
+  stroke-dasharray: 8 7;
+  opacity: 0.7;
+}
+.wj-pole path {
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.wj-pole path.is-under {
+  stroke: #e0405e;
+  stroke-dasharray: 6 5;
+}
+.wj-pole circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.wj-cut {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #b3203d;
+}
+.wj-mark {
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 10 7;
+}
+.wj-spray path {
+  fill: none;
+  stroke: #9edcf6;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* ── the carpet of jets ── */
+.wj-pipe {
+  fill: none;
+  stroke: #c9cfdc;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.wj-pipe.is-full {
+  stroke: #7fc7ea;
+}
+.wj-nozzle {
+  fill: #dfe3ec;
+  stroke: #8a93a8;
+  stroke-width: 1.5;
+}
+.wj-nozzle.is-on {
+  fill: #9edcf6;
+  stroke: #3aa6d6;
+}
+.wj-hit {
+  fill: transparent;
+}
+[data-wj-valve],
+[data-wj-switch],
+[data-wj-tap],
+[data-wj-lid] {
+  cursor: pointer;
+}
+.wj-wheel {
+  fill: #fff;
+  stroke: #e0405e;
+  stroke-width: 4;
+}
+.wj-valve.is-open .wj-wheel {
+  stroke: #3b6cf6;
+}
+.wj-spokes {
+  stroke: #e0405e;
+  stroke-width: 3;
+}
+.wj-valve.is-open .wj-spokes {
+  stroke: #3b6cf6;
+}
+.wj-hub {
+  fill: #16203d;
+}
+.wj-switch__ring {
+  fill: #fff;
+  stroke: #8a93a8;
+  stroke-width: 3;
+}
+.wj-switch__btn {
+  fill: #dfe3ec;
+}
+.wj-switch.is-on .wj-switch__ring {
+  stroke: #3b6cf6;
+}
+.wj-switch.is-on .wj-switch__btn {
+  fill: #3b6cf6;
+}
+.wj-tap__body {
+  fill: #fff;
+  stroke: #8a93a8;
+  stroke-width: 3;
+}
+.wj-tap__handle {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.wj-tap.is-open .wj-tap__body {
+  stroke: #3b6cf6;
+}
+.wj-tap.is-open .wj-tap__handle {
+  stroke: #3b6cf6;
+}
+.wj-lid {
+  fill: #eee7d8;
+  stroke: #b3a684;
+  stroke-width: 3;
+}
+.wj-lid__t {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #6b5d3c;
+}
+
+/* ── the great jet ── */
+.wj-bigplate {
+  fill: #c9d6f7;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.wj-jetline {
+  stroke: #9edcf6;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.wj-drop {
+  fill: #3aa6d6;
+}
+
+/* ── the program card and its pieces ── */
+.wj-piece rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.wj-piece text {
+  font-size: 20px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.wj-piece[data-wj-piece] {
+  cursor: grab;
+}
+.wj-piece.is-out rect {
+  fill: #eaf0ff;
+}
+.wj-piece.is-held rect {
+  stroke-width: 4;
+  fill: #dfe9ff;
+}
+.wj-slot {
+  fill: rgba(59, 108, 246, 0.05);
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+.wj-sign {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.wj-sign.is-soft {
+  fill: #9aa6c4;
+}
+
+/* ── plates over the scene (KaTeX) ── */
+.k2-root[data-world='water-jets'] .wj-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='water-jets'] .wj-counter {
+  font-size: 24px;
+  font-weight: 900;
+  color: #3b6cf6;
+  padding: 0;
+  white-space: nowrap;
+}
+.k2-root[data-world='water-jets'] .wj-words,
+.k2-root[data-world='water-jets'] .wj-presses,
+.k2-root[data-world='water-jets'] .wj-boxname {
+  font-size: 14px;
+  font-weight: 700;
+  color: #5a6788;
+  white-space: nowrap;
+}
+.k2-root[data-world='water-jets'] .wj-pairs,
+.k2-root[data-world='water-jets'] .wj-probe,
+.k2-root[data-world='water-jets'] .wj-row3,
+.k2-root[data-world='water-jets'] .wj-mould,
+.k2-root[data-world='water-jets'] .wj-watch {
+  font-size: 19px;
+  font-weight: 800;
+  color: #16203d;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 3px 12px;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.k2-root[data-world='water-jets'] .wj-pairs:empty,
+.k2-root[data-world='water-jets'] .wj-probe:empty,
+.k2-root[data-world='water-jets'] .wj-row3:empty,
+.k2-root[data-world='water-jets'] .wj-mould:empty,
+.k2-root[data-world='water-jets'] .wj-watch:empty {
+  display: none;
+}
+
+/* ── the dock: a question and its fields ── */
+.wj-fields {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.wj-lamp.is-hugo {
+  opacity: 0.75;
+}
+.wj-lamp.is-hugo path {
+  fill: #fde3e8;
+}

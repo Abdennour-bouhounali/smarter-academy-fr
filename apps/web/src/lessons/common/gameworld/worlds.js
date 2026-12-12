@@ -27,4 +27,5 @@ export const WORLDS = {
   'nest-boxes': () => import('./nestBoxes/NestBoxes'),
   'mural-wall': () => import('./muralWall/MuralWall'),
   'automata-museum': () => import('./automataMuseum/AutomataMuseum'),
+  'water-jets': () => import('./waterJets/WaterJets'),
 };

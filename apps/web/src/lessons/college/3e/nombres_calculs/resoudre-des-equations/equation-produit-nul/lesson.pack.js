@@ -7,8 +7,8 @@ export const LESSON_PACK = {
   id: 'equation-produit-nul',
   // PAUSED (owner, 2026-11-18): phones are not built for now
   phone: false,
-  // the FLAT world « Le monde réglable » (no three.js), played with this lesson's yard
-  world: { id: 'tunable-world', content: () => import('./world').then((m) => m.lesson) },
+  // the FLAT world « La place aux jets d’eau » on kit2d (no three.js), played with this lesson's yard
+  world: { id: 'water-jets', content: () => import('./world').then((m) => m.lesson) },
   // its world's content carries the kit's « Espace d’entraînement » (world/practice.js): the door is on its home
   training: true,
   // the lesson's knowledge sheets (world/knowledge.js): « Fiche de connaissances », the unit's summary, the exam coach

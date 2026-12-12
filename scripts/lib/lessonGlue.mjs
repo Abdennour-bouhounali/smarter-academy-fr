@@ -152,6 +152,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le musée des automates » on kit2d (no three.js)',
   },
+  'water-jets': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « La place aux jets d’eau » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>
