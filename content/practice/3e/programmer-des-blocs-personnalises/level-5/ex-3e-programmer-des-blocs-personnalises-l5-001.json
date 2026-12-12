@@ -1,0 +1,153 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l5-001",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Des créneaux le long d’une bordure",
+    "estimatedMinutes": 6,
+    "tags": [
+      "motif",
+      "boucle",
+      "frise",
+      "bloc personnalisé"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Le bloc « créneau » : avancer de $0{,}25$ m, tourner à gauche de $90$°, avancer de $0{,}2$ m, tourner à droite de $90$°, avancer de $0{,}25$ m, tourner à droite de $90$°, avancer de $0{,}2$ m, tourner à gauche de $90$°. Le robot, stylo en position d’écriture, répète ce bloc pour peindre des créneaux tout le long d’une bordure droite de $6$ m."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De combien de mètres un appel de « créneau » fait-il avancer le robot le long de la bordure ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.5",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux avancées de $0{,}2$ m montent puis redescendent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Seules les avancées parallèles à la bordure comptent."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 0{,}25 = 0{,}5$ m.",
+        "incorrect": "Le robot monte puis redescend de la même hauteur : ces deux avancées ne le font pas progresser."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 0{,}25 = 0{,}5$ m"
+        ],
+        "result": "$0{,}5$"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de fois faut-il répéter le bloc ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque appel fait avancer le robot de ce que tu viens de trouver."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $6$ par $0{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\div 0{,}5 = 12$ fois.",
+        "incorrect": "On divise la bordure par l’avancée d’un créneau, pas par la ligne qu’il peint."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\div 0{,}5 = 12$"
+        ],
+        "result": "$12$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle longueur de ligne, en m, le robot peint-il en tout ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10.8",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un créneau peint ses quatre avancées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un créneau peint $0{,}9$ m ; multiplie par le nombre de créneaux."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 \\times 0{,}9 = 10{,}8$ m.",
+        "incorrect": "La ligne peinte est plus longue que la bordure : chaque créneau monte et redescend."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 0{,}25 + 2 \\times 0{,}2 = 0{,}9$ m",
+          "$12 \\times 0{,}9 = 10{,}8$ m"
+        ],
+        "result": "$10{,}8$"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

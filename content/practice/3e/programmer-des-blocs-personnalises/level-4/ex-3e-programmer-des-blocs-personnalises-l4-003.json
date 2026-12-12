@@ -1,0 +1,159 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l4-003",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un escalier",
+    "estimatedMinutes": 5,
+    "tags": [
+      "bloc personnalisé",
+      "entrée",
+      "boucle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On définit le bloc « marche (hauteur) » : avancer de hauteur, tourner à gauche de $90$°, avancer de hauteur, tourner à droite de $90$°. Le programme : stylo en position d’écriture, puis répéter $7$ fois : marche ($0{,}2$). Les longueurs sont en mètres."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle longueur de ligne, en m, le programme peint-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2.8",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un appel de « marche » avance deux fois de la valeur de son entrée."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$7$ appels, chacun avance deux fois de $0{,}2$ m."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 \\times 2 \\times 0{,}2 = 2{,}8$ m.",
+        "incorrect": "Dans une marche, le robot avance deux fois : une fois à plat, une fois vers le haut."
+      },
+      "solution": {
+        "lines": [
+          "$7 \\times 2 \\times 0{,}2 = 2{,}8$ m"
+        ],
+        "result": "$2{,}8$"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "À la fin, de combien de mètres le robot est-il monté ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1.4",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans chaque marche, une seule des deux avancées fait monter."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$7$ marches de $0{,}2$ m de haut."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 \\times 0{,}2 = 1{,}4$ m.",
+        "incorrect": "Seule l’avancée après « tourner à gauche » fait monter le robot."
+      },
+      "solution": {
+        "lines": [
+          "$7 \\times 0{,}2 = 1{,}4$ m"
+        ],
+        "result": "$1{,}4$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Avec la même marche, combien de tours de boucle faudrait-il pour monter de $3$ m ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque tour de la boucle fait monter d’une marche."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $3$ par $0{,}2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\div 0{,}2 = 15$ tours.",
+        "incorrect": "Un tour fait monter de la hauteur d’une seule marche."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\div 0{,}2 = 15$"
+        ],
+        "result": "$15$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

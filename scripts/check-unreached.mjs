@@ -42,6 +42,19 @@ const KEPT = {
     'the tunable road — no lesson opens it since 2026-12-12; deletion awaits the founder',
   // Read by a script, not by the app.
   'lessons/common/components/statementFigure.js': 'imported by scripts/validate-exercises.mjs',
+  // kit2d's gesture library, its base (2026-12-11): reached only through the block verbs kept below
+  'lessons/common/gameworld/kit2d/gestures/core/env.js': 'gesture library base, for the next lessons',
+  'lessons/common/gameworld/kit2d/gestures/core/quant.js': 'gesture library base, for the next lessons',
+  'lessons/common/gameworld/kit2d/gestures/core/session.js': 'gesture library base, for the next lessons',
+  'lessons/common/gameworld/kit2d/gestures/core/sound.js': 'gesture library base, for the next lessons',
+  // kit2d's gesture library, block programming (2026-12-12): « Le robot traceur » mounts its pure halves; these verbs
+  // wait for the unit's next lessons, each tested by kit2d/gestures/__tests__/code-*.test.js
+  'lessons/common/gameworld/kit2d/gestures/code/defineBlock.js': 'gesture library verb, for the unit’s next lessons',
+  'lessons/common/gameworld/kit2d/gestures/code/index.js': 'gesture library verb, for the unit’s next lessons',
+  'lessons/common/gameworld/kit2d/gestures/code/link.js': 'gesture library verb, for the unit’s next lessons',
+  'lessons/common/gameworld/kit2d/gestures/code/runner.js': 'gesture library verb, for the unit’s next lessons',
+  'lessons/common/gameworld/kit2d/gestures/code/slots.js': 'gesture library verb, for the unit’s next lessons',
+  'lessons/common/gameworld/kit2d/gestures/code/stack.js': 'gesture library verb, for the unit’s next lessons',
 };
 
 const isCode = (file) => /\.(jsx?|mjs)$/.test(file);

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l2-008",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un bloc à deux entrées",
+    "estimatedMinutes": 4,
+    "tags": [
+      "bloc personnalisé",
+      "entrée",
+      "rectangle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On définit le bloc « rectangle (longueur, largeur) » : répéter $2$ fois : avancer de longueur, tourner de $90$°, avancer de largeur, tourner de $90$°. Les longueurs sont en mètres."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle longueur de ligne, en m, l’appel rectangle ($6$ ; $4{,}5$) peint-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque tour de la boucle peint une longueur et une largeur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Deux fois $6 + 4{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times (6 + 4{,}5) = 21$ m.",
+        "incorrect": "La boucle tourne deux fois, et chaque tour peint les deux entrées."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times (6 + 4{,}5) = 21$ m"
+        ],
+        "result": "$21$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On veut un contour de $26$ m avec une longueur de $8$ m. Quelle valeur faut-il donner à l’entrée « largeur » ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le contour vaut deux fois la somme des deux entrées."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La moitié du contour, moins la longueur."
+        }
+      ],
+      "feedback": {
+        "correct": "$26 \\div 2 - 8 = 5$ m.",
+        "incorrect": "Une longueur et une largeur font la moitié du contour, pas le contour entier."
+      },
+      "solution": {
+        "lines": [
+          "$26 \\div 2 = 13$ m",
+          "$13 - 8 = 5$ m"
+        ],
+        "result": "$5$"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

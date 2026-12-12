@@ -1,0 +1,152 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l4-002",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un polygone régulier",
+    "estimatedMinutes": 5,
+    "tags": [
+      "bloc personnalisé",
+      "entrée",
+      "polygone",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On définit le bloc « polygone (nombre, côté) » : répéter nombre fois : avancer de côté, tourner de $360$° divisé par nombre. Le programme principal appelle polygone ($5$ ; $1{,}6$). Les longueurs sont en mètres."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De combien de degrés le robot tourne-t-il à chaque tour de la boucle ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "72",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’entrée « nombre » vaut ici la première valeur de l’appel."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$360$ divisé par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 5 = 72$°.",
+        "incorrect": "Remplace l’entrée « nombre » par la valeur de l’appel avant de calculer l’angle."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 5 = 72$°"
+        ],
+        "result": "$72$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle longueur de ligne, en m, cet appel peint-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La boucle tourne autant de fois que la valeur de « nombre »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$5$ côtés de $1{,}6$ m."
+        }
+      ],
+      "feedback": {
+        "correct": "$5 \\times 1{,}6 = 8$ m.",
+        "incorrect": "Chaque tour de la boucle peint un côté : compte les tours."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 1{,}6 = 8$ m"
+        ],
+        "result": "$8$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Avec un côté de $1{,}1$ m, quelle valeur faut-il donner à l’entrée « nombre » pour peindre un contour de $7{,}7$ m ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le contour est le nombre de côtés multiplié par le côté."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $7{,}7$ par $1{,}1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$7{,}7 \\div 1{,}1 = 7$ côtés.",
+        "incorrect": "Le contour se partage en côtés tous égaux : cherche combien il y en a."
+      },
+      "solution": {
+        "lines": [
+          "$7{,}7 \\div 1{,}1 = 7$"
+        ],
+        "result": "$7$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

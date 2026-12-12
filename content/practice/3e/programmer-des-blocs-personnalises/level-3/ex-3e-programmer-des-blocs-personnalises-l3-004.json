@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l3-004",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une rosace",
+    "estimatedMinutes": 4,
+    "tags": [
+      "motif",
+      "boucle",
+      "rosace",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une rosace est formée de $12$ motifs identiques. Après chaque motif, le robot tourne toujours du même angle, et la rosace fait exactement un tour complet. Chaque motif peint $0{,}5$ m de ligne."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De combien de degrés le robot tourne-t-il après chaque motif ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les rotations égales s’ajoutent pour faire un tour complet."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Partage $360$° en $12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 12 = 30$°.",
+        "incorrect": "Toutes les rotations de la boucle mises bout à bout font un seul tour : $360$°."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 12 = 30$°"
+        ],
+        "result": "$30$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Avec une rotation de $36$° après chaque motif, combien de motifs faudrait-il pour faire un tour complet ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre de tours multiplié par l’angle doit donner $360$°."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $360$ par $36$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 36 = 10$ motifs.",
+        "incorrect": "Le nombre de motifs fois l’angle doit faire exactement un tour complet."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 36 = 10$"
+        ],
+        "result": "$10$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle longueur de ligne, en m, la rosace de $12$ motifs contient-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque motif peint la même ligne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie le nombre de motifs par la ligne d’un motif."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 \\times 0{,}5 = 6$ m.",
+        "incorrect": "Compte la ligne de chaque motif de la rosace."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\times 0{,}5 = 6$ m"
+        ],
+        "result": "$6$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

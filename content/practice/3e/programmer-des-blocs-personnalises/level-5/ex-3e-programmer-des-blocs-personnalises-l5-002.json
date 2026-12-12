@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l5-002",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une ligne pointillée",
+    "estimatedMinutes": 5,
+    "tags": [
+      "motif",
+      "boucle",
+      "stylo"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Pour une ligne pointillée de $15$ m, le robot répète un motif : stylo en position d’écriture, avancer de $0{,}6$ m, relever le stylo, avancer de $0{,}4$ m."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De combien de mètres un motif fait-il avancer le robot ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le robot avance aussi quand le stylo est relevé."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute les deux avancées du motif."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}6 + 0{,}4 = 1$ m.",
+        "incorrect": "Stylo relevé, le robot ne peint pas, mais il avance quand même."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}6 + 0{,}4 = 1$ m"
+        ],
+        "result": "$1$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de fois faut-il répéter le motif ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque tour de la boucle avance d’un motif entier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $15$ par $1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$15 \\div 1 = 15$ fois.",
+        "incorrect": "On divise par l’avancée d’un motif entier, trait et espace compris."
+      },
+      "solution": {
+        "lines": [
+          "$15 \\div 1 = 15$"
+        ],
+        "result": "$15$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle longueur de ligne, en m, le robot peint-il en tout ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Seule l’avancée stylo baissé laisse une ligne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$15$ traits de $0{,}6$ m."
+        }
+      ],
+      "feedback": {
+        "correct": "$15 \\times 0{,}6 = 9$ m.",
+        "incorrect": "Les espaces ne sont pas peints : compte seulement les traits."
+      },
+      "solution": {
+        "lines": [
+          "$15 \\times 0{,}6 = 9$ m"
+        ],
+        "result": "$9$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

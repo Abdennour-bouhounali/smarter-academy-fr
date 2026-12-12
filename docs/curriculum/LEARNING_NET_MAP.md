@@ -4,7 +4,7 @@
 > Contrat et règles : [`docs/architecture/LEARNING_NET.md`](../architecture/LEARNING_NET.md).
 > Données : `packages/core/curriculum/fr/net/`.
 
-**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **40** leçons publiées · **195** leçons prévues (55 unités).
+**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **41** leçons publiées · **194** leçons prévues (55 unités).
 
 Légende des liens : `requires` (requiert) — prérequis, lien de révision ; `extends` (prolonge) — même notion plus loin dans la spirale, la leçon n’enseigne QUE la valeur ajoutée ; `consolidates` (consolide) — le programme répète l’item, la leçon le rappelle sans le reconstruire.
 
@@ -1603,8 +1603,8 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 
 | item | texte du programme | leçon d’accueil | part de |
 |---|---|---|---|
-| `3e.m5.r01` | Il décompose un problème en sous-problèmes et traduit un sous-problème en créant un « bloc-personnalisé ». | `programmer-des-blocs-personnalises` _(prévue)_ | `4e.m5.r02` |
-| `3e.m5.r02` | Il construit une figure en créant un motif et en le reproduisant à l’aide d’une boucle. | `programmer-des-blocs-personnalises` _(prévue)_ | prolonge `4e.m5.r02`, `3e.m5.r01` |
+| `3e.m5.r01` | Il décompose un problème en sous-problèmes et traduit un sous-problème en créant un « bloc-personnalisé ». | `programmer-des-blocs-personnalises` | `4e.m5.r02` |
+| `3e.m5.r02` | Il construit une figure en créant un motif et en le reproduisant à l’aide d’une boucle. | `programmer-des-blocs-personnalises` | prolonge `4e.m5.r02`, `3e.m5.r01` |
 | `3e.m5.r03` | Il utilise simultanément les boucles « Répéter … fois » et « Répéter jusqu’à … » ainsi que les instructions conditionnelles pour réaliser des figures, des programmes de calculs, des déplacements, des simulations d’expérience aléatoire. | `boucles-et-conditions` _(prévue)_ | prolonge `4e.m5.r02`, `4e.m5.r03`, `3e.m2.r06` |
 | `3e.m5.r04` | Il écrit plusieurs scripts fonctionnant en parallèle pour gérer des interactions et créer des jeux. | `scripts-en-parallele` _(prévue)_ | prolonge `4e.m5.r01` |
 
@@ -1850,7 +1850,7 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 31 | `probabilite-une-epreuve` — Calculer une probabilité en comptant les issues | publiée | `3e.m2.r04` |
 | 32 | `probabilite-deux-epreuves` — Deux tirages : le tableau à double entrée | publiée | `3e.m2.r05` |
 | 33 | `frequence-et-probabilite` — Simuler le hasard : fréquences et probabilité | publiée | `3e.m2.r06` |
-| 34 | `programmer-des-blocs-personnalises` — Découper un programme en blocs | prévue | `3e.m5.r01` `3e.m5.r02` |
+| 34 | `programmer-des-blocs-personnalises` — Découper un programme en blocs | publiée | `3e.m5.r01` `3e.m5.r02` |
 | 35 | `boucles-et-conditions` — Boucles « jusqu’à » et conditions | prévue | `3e.m5.r03` |
 | 36 | `scripts-en-parallele` — Faire interagir des lutins | prévue | `3e.m5.r04` |
 | 37 | `rotation` — Faire tourner une figure : la rotation | prévue | `3e.m4.r07` `3e.m3.r06` |

@@ -49,4 +49,5 @@ export const WORLDS = {
   'dip-dye': () => import('./dipDye/DipDye'),
   'pen-pal-globe': () => import('./penPalGlobe/PenPalGlobe'),
   'soapbox-race': () => import('./soapboxRace/SoapboxRace'),
+  'marking-robot': () => import('./markingRobot/MarkingRobot'),
 };

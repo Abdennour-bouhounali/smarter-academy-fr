@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l3-003",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une frise répétée",
+    "estimatedMinutes": 4,
+    "tags": [
+      "motif",
+      "boucle",
+      "frise"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un motif fait avancer le robot de $0{,}75$ m et peint $2$ m de ligne. Une boucle « répéter … fois » le répète pour peindre une frise de $9$ m de long, d’un bord à l’autre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de fois faut-il répéter le motif ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque tour de la boucle fait avancer le robot d’un motif."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise la longueur de la frise par l’avancée d’un motif."
+        }
+      ],
+      "feedback": {
+        "correct": "$9 \\div 0{,}75 = 12$ fois.",
+        "incorrect": "On divise par ce dont le motif fait AVANCER le robot, pas par la ligne qu’il peint."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\div 0{,}75 = 12$"
+        ],
+        "result": "$12$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle longueur de ligne, en m, la frise contient-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque tour de la boucle peint un motif entier."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie le nombre de tours par la ligne d’un motif."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 \\times 2 = 24$ m.",
+        "incorrect": "La ligne peinte n’est pas la longueur de la frise : un motif peint plus qu’il n’avance."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\times 2 = 24$ m"
+        ],
+        "result": "$24$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

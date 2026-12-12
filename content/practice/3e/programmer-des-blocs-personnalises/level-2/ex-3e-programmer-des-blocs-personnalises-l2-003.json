@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l2-003",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un bloc avec une entrée",
+    "estimatedMinutes": 4,
+    "tags": [
+      "bloc personnalisé",
+      "entrée",
+      "carré"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On définit le bloc « carré (côté) » : stylo en position d’écriture, puis répéter $4$ fois : avancer de côté, tourner de $90$°. Le programme principal appelle carré ($0{,}75$), puis carré ($1{,}25$). Les longueurs sont en mètres."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle longueur de ligne, en m, l’appel carré ($0{,}75$) peint-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans la définition, l’entrée « côté » prend la valeur écrite dans l’appel."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le robot avance $4$ fois de $0{,}75$ m."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 0{,}75 = 3$ m.",
+        "incorrect": "Remplace l’entrée « côté » par la valeur de cet appel, puis compte les avancées de la boucle."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 0{,}75 = 3$ m"
+        ],
+        "result": "$3$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle longueur de ligne, en m, le programme principal peint-il en tout ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le second appel donne une autre valeur à l’entrée : il peint un autre carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute les deux contours."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 0{,}75 + 4 \\times 1{,}25 = 8$ m.",
+        "incorrect": "Les deux appels n’ont pas la même entrée : chaque carré a son propre côté."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 0{,}75 + 4 \\times 1{,}25 = 8$ m"
+        ],
+        "result": "$8$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

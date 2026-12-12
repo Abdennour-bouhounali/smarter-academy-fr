@@ -48,6 +48,7 @@ const FLAT_WORLDS = new Set([
   'dip-dye',
   'pen-pal-globe',
   'soapbox-race',
+  'marking-robot',
 ]);
 
 export const isFlatWorld = (worldId) => FLAT_WORLDS.has(worldId);

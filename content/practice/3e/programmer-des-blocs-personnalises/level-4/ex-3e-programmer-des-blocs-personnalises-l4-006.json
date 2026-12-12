@@ -1,0 +1,152 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l4-006",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un polygone régulier",
+    "estimatedMinutes": 5,
+    "tags": [
+      "bloc personnalisé",
+      "entrée",
+      "polygone",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On définit le bloc « polygone (nombre, côté) » : répéter nombre fois : avancer de côté, tourner de $360$° divisé par nombre. Le programme principal appelle polygone ($8$ ; $1{,}1$). Les longueurs sont en mètres."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De combien de degrés le robot tourne-t-il à chaque tour de la boucle ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "45",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’entrée « nombre » vaut ici la première valeur de l’appel."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$360$ divisé par $8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 8 = 45$°.",
+        "incorrect": "Remplace l’entrée « nombre » par la valeur de l’appel avant de calculer l’angle."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 8 = 45$°"
+        ],
+        "result": "$45$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle longueur de ligne, en m, cet appel peint-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8.8",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La boucle tourne autant de fois que la valeur de « nombre »."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$8$ côtés de $1{,}1$ m."
+        }
+      ],
+      "feedback": {
+        "correct": "$8 \\times 1{,}1 = 8{,}8$ m.",
+        "incorrect": "Chaque tour de la boucle peint un côté : compte les tours."
+      },
+      "solution": {
+        "lines": [
+          "$8 \\times 1{,}1 = 8{,}8$ m"
+        ],
+        "result": "$8{,}8$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Avec un côté de $0{,}8$ m, quelle valeur faut-il donner à l’entrée « nombre » pour peindre un contour de $9{,}6$ m ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le contour est le nombre de côtés multiplié par le côté."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $9{,}6$ par $0{,}8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9{,}6 \\div 0{,}8 = 12$ côtés.",
+        "incorrect": "Le contour se partage en côtés tous égaux : cherche combien il y en a."
+      },
+      "solution": {
+        "lines": [
+          "$9{,}6 \\div 0{,}8 = 12$"
+        ],
+        "result": "$12$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

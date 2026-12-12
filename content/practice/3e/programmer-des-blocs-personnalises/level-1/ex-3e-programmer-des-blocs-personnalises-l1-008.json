@@ -1,0 +1,155 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l1-008",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un bloc appelé plusieurs fois",
+    "estimatedMinutes": 3,
+    "tags": [
+      "bloc personnalisé",
+      "définir",
+      "appeler"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "La définition du bloc « trait » contient $7$ blocs ; un appel de « trait » peint une ligne de $0{,}9$ m. Le programme principal appelle « trait » $6$ fois."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle longueur de ligne, en m, le programme peint-il en tout ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5.4",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque appel exécute toute la définition : il peint la même ligne."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie la longueur d’un appel par le nombre d’appels."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\times 0{,}9 = 5{,}4$ m.",
+        "incorrect": "Chaque appel peint une ligne entière : compte les appels, pas les blocs de la définition."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 0{,}9 = 5{,}4$ m"
+        ],
+        "result": "$5{,}4$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de blocs faut-il écrire en tout : la définition, puis les appels ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P1",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La définition est écrite une seule fois ; chaque appel est un seul bloc."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Ajoute les blocs de la définition et les appels."
+        }
+      ],
+      "feedback": {
+        "correct": "$7 + 6 = 13$ blocs.",
+        "incorrect": "La définition n’est écrite qu’une fois, et un appel ne compte que pour un bloc."
+      },
+      "solution": {
+        "lines": [
+          "$7 + 6 = 13$ blocs"
+        ],
+        "result": "$13$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Sans bloc personnalisé, en recopiant la définition à chaque fois, combien de blocs faudrait-il écrire ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P1",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "42",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sans bloc personnalisé, chaque appel est remplacé par toute la définition."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La définition, $6$ fois."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\times 7 = 42$ blocs : le bloc personnalisé en évite beaucoup.",
+        "incorrect": "Recopier, c’est écrire tous les blocs de la définition à chaque appel."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 7 = 42$ blocs"
+        ],
+        "result": "$42$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

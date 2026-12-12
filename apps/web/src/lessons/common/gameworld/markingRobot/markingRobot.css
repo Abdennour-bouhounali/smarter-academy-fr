@@ -1,0 +1,140 @@
+/* « Le robot traceur » — the world's own look over kit2d.css (classes `k2-…`), scoped to its root: the painted lines
+   (white on a brand-blue rim), the rolled moves (dotted), the ribbon's blocks and seams, the cards, the code area. */
+.k2-root[data-world='marking-robot'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='marking-robot'] .rb-line {
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.k2-root[data-world='marking-robot'] .rb-line__rim {
+  stroke: #3b6cf6;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.k2-root[data-world='marking-robot'] .rb-roll {
+  stroke: #8fa3cf;
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+}
+.k2-root[data-world='marking-robot'] .rb-caption {
+  font:
+    700 16px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='marking-robot'] .rb-caption--small {
+  font-size: 14px;
+  fill: #4b5677;
+}
+.k2-root[data-world='marking-robot'] .rb-name {
+  font:
+    700 15px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='marking-robot'] .rb-num {
+  font:
+    600 12px/1 system-ui,
+    sans-serif;
+  fill: #6b7899;
+}
+.k2-root[data-world='marking-robot'] .rb-rblock {
+  cursor: pointer;
+}
+.k2-root[data-world='marking-robot'] .rb-rblock.is-odd {
+  opacity: 0.82;
+}
+.k2-root[data-world='marking-robot'] .rb-rblock.is-lit {
+  filter: drop-shadow(0 0 6px #ffd23f);
+}
+.k2-root[data-world='marking-robot'] .rb-seam {
+  stroke: #c9d3e6;
+  stroke-width: 3;
+}
+.k2-root[data-world='marking-robot'] .rb-seam.is-cut {
+  stroke: #e0405e;
+  stroke-width: 5;
+}
+.k2-root[data-world='marking-robot'] .rb-seam.is-aim {
+  stroke: #ffab19;
+  stroke-width: 5;
+}
+.k2-root[data-world='marking-robot'] .rb-seamdot {
+  fill: #ffffff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  cursor: col-resize;
+}
+.k2-root[data-world='marking-robot'] .rb-scissors {
+  font:
+    700 26px/1 system-ui,
+    sans-serif;
+  fill: #e0405e;
+}
+.k2-root[data-world='marking-robot'] .rb-card rect {
+  fill: #ffffff;
+  stroke: #ff6680;
+  stroke-width: 3;
+}
+.k2-root[data-world='marking-robot'] .rb-card.is-twins rect {
+  stroke-width: 5;
+}
+.k2-root[data-world='marking-robot'] .rb-card.is-sel rect {
+  fill: #fff4f6;
+  stroke: #d94461;
+}
+.k2-root[data-world='marking-robot'] .rb-cardname {
+  font:
+    700 18px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='marking-robot'] [data-rb-piece] {
+  cursor: grab;
+}
+.k2-root[data-world='marking-robot'] .rb-code {
+  fill: #ffffff;
+  stroke: #d8deeb;
+  stroke-width: 2;
+}
+.k2-root[data-world='marking-robot'] .rb-hole rect {
+  fill: #fff4f6;
+  stroke: #ff6680;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  cursor: pointer;
+}
+.k2-root[data-world='marking-robot'] .rb-palette.is-sel {
+  filter: drop-shadow(0 0 6px #ff6680);
+}
+.k2-root[data-world='marking-robot'] .rb-numchip rect {
+  fill: #ffab19;
+  stroke: #c98810;
+  stroke-width: 2;
+}
+.k2-root[data-world='marking-robot'] .rb-hit {
+  fill: transparent;
+}
+.k2-root[data-world='marking-robot'] .rb-chiptxt {
+  font:
+    700 15px/1 system-ui,
+    sans-serif;
+  fill: #3b2600;
+}
+.k2-root[data-world='marking-robot'] .rb-slab {
+  stroke: #dfe2e8;
+  stroke-width: 1.5;
+}
+.k2-root[data-world='marking-robot'] .rb-kerb {
+  stroke: #9aa3b5;
+  stroke-width: 4;
+}
+.k2-root[data-world='marking-robot'] .rb-hatcard {
+  opacity: 0.95;
+}
+.k2-root[data-world='marking-robot'] .k2-hook__pic {
+  width: 440px;
+  height: 200px;
+}

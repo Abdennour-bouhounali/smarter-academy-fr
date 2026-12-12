@@ -144,6 +144,49 @@ const KEPT = {
   'apps/web/src/lessons/common/gameworld/kit2d/resume.js#TAPE_MAX': 'the tape’s size limit, tested in e2e/resume.mjs',
   'apps/web/src/lessons/common/gameworld/kit2d/resume.js#pathOf': 'a node’s path on the tape, tested in e2e/resume.mjs',
   'apps/web/src/lessons/common/gameworld/kit2d/resume.js#nodeAt': 'a path read back, tested in e2e/resume.mjs',
+  // kit2d's gesture library, block programming (2026-12-12, docs/reports/GESTURE_LIBRARY_DESIGN.md §6.9): « Le robot
+  // traceur » uses its pure halves; the hand verbs and the rest wait for the unit's next lessons, each file tested
+  // by kit2d/gestures/__tests__/code-*.test.js
+  ...Object.fromEntries(
+    [
+      'ast',
+      'blocks',
+      'carry',
+      'cut',
+      'defineBlock',
+      'index',
+      'interp',
+      'link',
+      'repeat',
+      'runner',
+      'slots',
+      'stack',
+      'turtle',
+    ].map((f) => [
+      `apps/web/src/lessons/common/gameworld/kit2d/gestures/code/${f}.js`,
+      'the block-programming verbs of kit2d’s gesture library, for the unit’s next lessons',
+    ]),
+  ),
+  // kit2d's gesture library, its base (2026-12-11, docs/reports/GESTURE_LIBRARY_DESIGN.md): the files the block verbs
+  // stand on, committed with « Le robot traceur »; their other exports wait for the next lessons, each file tested by
+  // kit2d/gestures/__tests__/s*.test.js
+  ...Object.fromEntries(
+    [
+      'core/env',
+      'core/quant',
+      'core/session',
+      'core/sound',
+      'core/targets',
+      'core/timing',
+      'geom/region',
+      'geom/vec',
+    ].map((f) => [
+      `apps/web/src/lessons/common/gameworld/kit2d/gestures/${f}.js`,
+      'the base of kit2d’s gesture library, for the next lessons',
+    ]),
+  ),
+  'apps/web/src/lessons/college/3e/algorithmique_programmation/programmer-avec-des-blocs/programmer-des-blocs-personnalises/world/story.js#HOOK':
+    'the opening question’s border and crenel, re-proved by its test (story.test.js)',
   // test-only on purpose (2026-12-12): « Le globe des correspondants » — its tests' exact geometry and numbers
   'apps/web/src/lessons/common/gameworld/penPalGlobe/field.js#onLand':
     'the towns stand on land and the sea points at sea, checked by penPalGlobe.test.js',

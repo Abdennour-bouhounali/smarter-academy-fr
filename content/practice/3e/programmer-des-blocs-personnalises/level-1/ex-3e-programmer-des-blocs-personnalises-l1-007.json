@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-programmer-des-blocs-personnalises-l1-007",
+  "lessonCode": "programmer-des-blocs-personnalises",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Les sous-problèmes d’un programme",
+    "estimatedMinutes": 3,
+    "tags": [
+      "sous-problème",
+      "programme principal",
+      "appel"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_programmer-des-blocs-personnalises_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Pour peindre l’aire de jeux, le programme principal d’un robot traceur appelle, dans cet ordre, les blocs personnalisés « cercle », « flèche », « cercle », « flèche », « cercle », « flèche », « cercle », « escargot »."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de blocs personnalisés différents a-t-il fallu définir ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un bloc qui revient n’est défini qu’une seule fois."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les noms de la liste sans compter deux fois le même."
+        }
+      ],
+      "feedback": {
+        "correct": "$3$ blocs différents : chaque sous-problème est défini une seule fois.",
+        "incorrect": "Un même nom appelé plusieurs fois ne demande qu’une seule définition."
+      },
+      "solution": {
+        "lines": [
+          "Les noms différents : $3$ blocs à définir."
+        ],
+        "result": "$3$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’appels le programme principal contient-il ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque nom de la liste est un appel, même s’il revient."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte tous les noms de la liste."
+        }
+      ],
+      "feedback": {
+        "correct": "$8$ appels : un par nom de la liste.",
+        "incorrect": "Ici, chaque nom compte, même quand il a déjà été appelé."
+      },
+      "solution": {
+        "lines": [
+          "$8$ noms dans la liste : $8$ appels."
+        ],
+        "result": "$8$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien de fois le bloc « cercle » est-il appelé ?",
+      "learningPoints": [
+        {
+          "code": "3e_programmer-des-blocs-personnalises_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Cherche le nom « cercle » dans la liste."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte ses apparitions."
+        }
+      ],
+      "feedback": {
+        "correct": "« cercle » est appelé $4$ fois : sa définition est écrite une fois et sert $4$ fois.",
+        "incorrect": "Compte seulement ce nom-là, à chacune de ses places dans la liste."
+      },
+      "solution": {
+        "lines": [
+          "« cercle » : $4$ appels."
+        ],
+        "result": "$4$"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}
