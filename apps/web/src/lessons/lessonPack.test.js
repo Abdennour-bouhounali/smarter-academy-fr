@@ -105,12 +105,20 @@ describe('the pack of a lesson — the ONE place where it says what it gives the
     // the statistics tools: it names the lesson only when it is written as an id — a string of its own or a path segment
     const names = (text, id) =>
       id.includes('-') ? text.includes(id) : new RegExp(`(['"\`/])${id}(['"\`/])`).test(text);
+    // a one-word id that is also the name of a geometric transformation (`rotation`, a lesson since 2026-12-12) is the
+    // transformation's own id in the code that moves figures — the maths lab's transformations tool and the tile
+    // workshop's motions — and names the lesson nowhere there; everywhere else it still names the lesson
+    const TRANSFORMATION_WORDS = {
+      rotation: ['features/mathlab/tools/transformations/', 'lessons/common/gameworld/tileWorkshop/'],
+    };
+    const isTransformationWord = (rel, id) => (TRANSFORMATION_WORDS[id] ?? []).some((dir) => rel.startsWith(dir));
     const named = [];
     for (const file of files) {
       const rel = file.slice(SRC.length);
       if (ALLOWED.includes(rel)) continue;
       const text = readFileSync(file, 'utf8');
-      for (const id of WITH_PACK) if (names(text, id)) named.push(`${rel} names ${id}`);
+      for (const id of WITH_PACK)
+        if (!isTransformationWord(rel, id) && names(text, id)) named.push(`${rel} names ${id}`);
     }
     expect(named).toEqual([]);
   });
