@@ -423,7 +423,7 @@ A technology class makes nest boxes: a saw whose stop he sets (common divisors),
 
 **Not checked**: nobody has played it by hand or heard its clips; the class board was not opened in a browser.
 
-## The night of 2026-12-12 — eight lessons in their own flat worlds, pushed to `dev` (`4d7823ff..c032d4c5`)
+## The night of 2026-12-12 — seven lessons in their own flat worlds, pushed to `dev` (`4d7823ff..c032d4c5`)
 
 One Opus agent per lesson, each from its design page `docs/reports/DESIGN_2D_<CODE>.md`; the main session re-ran
 each lesson's tests, lint and format and checked its numbers, then committed it with only its own registration lines.
