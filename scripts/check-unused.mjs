@@ -76,6 +76,8 @@ const KIT2D = 'kit2d’s API for the 2D lessons (GAME_WORLD.md §0); the next le
 const MISSION_MODE =
   'the atelier’s mission mode lost its host with the gallery world (2026-12-10); the founder decides';
 const KEPT = {
+  'apps/web/src/lessons/common/gameworld/tunable/slope/slope.js#beside':
+    'the slope kind’s second triangle, still played by cosinus-sinus-tangente and calculer-un-angle until they leave the road',
   // former worlds (2026-12-12): exports left by the lessons that moved to their own flat worlds
   ...Object.fromEntries(
     [
