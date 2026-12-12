@@ -56,7 +56,7 @@ export const LEVEL_NAMES = {
   exacte: ['Course : avec π', 'Course : arrondir'],
   decomposer: ['Course : les parties'],
   assemblage: ['Course : plus ou moins'],
-  [SUMMARY]: ['Course : tout le bassin', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : toute la vitrine', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -64,7 +64,7 @@ export const SUMMARY_NODE = {
   text: 'Les quatre clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le centre aquatique',
+  root: 'La chocolaterie',
   positions: {
     root: [50, 7],
     boule: [16, 32],
@@ -78,7 +78,7 @@ export const PRACTICE_MAP = {
     ['boule', 'exacte', 'Exacte'],
     ['exacte', 'decomposer', 'Décomposer'],
     ['decomposer', 'assemblage', 'Assembler'],
-    ['assemblage', SUMMARY, 'Le grand bassin'],
+    ['assemblage', SUMMARY, 'La grande vitrine'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */

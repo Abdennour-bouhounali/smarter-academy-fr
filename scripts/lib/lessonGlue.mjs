@@ -200,6 +200,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Les jeunes sapeurs-pompiers » on kit2d (no three.js)',
   },
+  'chocolate-workshop': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « La chocolaterie » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

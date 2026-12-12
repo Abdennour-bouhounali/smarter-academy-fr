@@ -35,4 +35,5 @@ export const WORLDS = {
   'giant-game': () => import('./giantGame/GiantGame'),
   'water-service': () => import('./waterService/WaterService'),
   'fire-cadets': () => import('./fireCadets/FireCadets'),
+  'chocolate-workshop': () => import('./chocolateWorkshop/ChocolateWorkshop'),
 };

@@ -1,0 +1,332 @@
+/* « La chocolaterie » — the world's own look over kit2d.css (classes `cw-…` of its drawings, `k2-…` of the kit). The
+   moulds, the tube, the frames and the handles are the brand blue; the chocolate a warm brown (it carries the
+   quantity); walls and tiles pale cream. RED only for what is wrong with his choice. Consoles and cards stay light. */
+.k2-root[data-world='chocolate-workshop'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='chocolate-workshop']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='chocolate-workshop'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── the chocolate, the moulds ── */
+.cw-choc {
+  fill: #7a4424;
+  stroke: #4a2614;
+  stroke-width: 2;
+}
+.cw-choc.cw-face {
+  fill: #9a5a33;
+}
+.cw-side {
+  fill: #5e331b;
+}
+.cw-choc--poured {
+  fill: #7a4424;
+  stroke: none;
+}
+.cw-cavity {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.cw-cavity.cw-face,
+.cw-cavity.cw-side {
+  fill: #f4f7ff;
+}
+.cw-none {
+  fill: none;
+  stroke: none;
+}
+.cw-hollow {
+  fill: #fbf6ee;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+.cw-hollow.is-live {
+  stroke: #f08a24;
+  stroke-width: 3.5;
+}
+.cw-glass {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+}
+.cw-glass-fill {
+  fill: #f4f7ff;
+}
+.cw-rim {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.cw-stand {
+  fill: none;
+  stroke: #9aa3b5;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.cw-equator {
+  fill: none;
+  stroke: #c98a5a;
+  stroke-width: 2;
+}
+.cw-seam {
+  fill: none;
+  stroke: #c98a5a;
+  stroke-width: 2;
+}
+.cw-seam.is-on {
+  stroke: #f6c453;
+  stroke-width: 4;
+}
+.cw-mark {
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.cw-mark-t {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.cw-his,
+.cw-line {
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.cw-line-t {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #b65a00;
+}
+.cw-his-col {
+  fill: #ffe2bf;
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.cw-level {
+  stroke: #4a2614;
+  stroke-width: 2;
+}
+.cw-cutter {
+  fill: #e7ecf7;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.cw-boxside {
+  fill: #fdf3e4;
+  stroke: #b88a5a;
+  stroke-width: 2.5;
+}
+.cw-joint {
+  stroke: #f08a24;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+/* ── what answers his hand ── */
+[data-cw-piece].is-live,
+.cw-mould-cone.is-live,
+.cw-mould-dome.is-live,
+.cw-mould-cyl.is-live .cw-rim {
+  cursor: grab;
+  filter: drop-shadow(0 0 6px rgba(59, 108, 246, 0.55));
+}
+[data-cw-piece].is-picked {
+  filter: drop-shadow(0 0 8px rgba(240, 138, 36, 0.9));
+}
+[data-cw-piece].is-lifted {
+  opacity: 0.35;
+}
+
+/* ── the people, the labels ── */
+.cw-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.cw-label {
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.cw-guess {
+  fill: #b65a00;
+}
+
+/* ── the tempering machine ── */
+.cw-tube {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+}
+.cw-grad {
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.cw-gradnum {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.cw-ines {
+  stroke: #2f9e6a;
+  stroke-width: 3;
+}
+.cw-clip path {
+  fill: #fff3c4;
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.cw-clip text {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.cw-clip.is-live {
+  cursor: ns-resize;
+  filter: drop-shadow(0 0 6px rgba(59, 108, 246, 0.6));
+}
+.cw-clip-mark {
+  fill: #f08a24;
+}
+.cw-loupe {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 6;
+}
+.cw-loupe-arm {
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.cw-inset-bg {
+  fill: #fff;
+}
+.cw-loupe-glass {
+  fill: #eef3ff;
+  stroke: #3b6cf6;
+  stroke-width: 5;
+}
+[data-cw-zoom].is-live {
+  cursor: zoom-in;
+}
+
+/* ── the guitar, the shelf ── */
+.cw-frame rect {
+  fill: #c9d2e6;
+}
+.cw-wire line {
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.cw-wire circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.cw-wire.is-live {
+  cursor: ns-resize;
+}
+.cw-wire.is-live circle {
+  fill: #fff3c4;
+  stroke: #f08a24;
+}
+.cw-turntable {
+  fill: #e2e7f2;
+  stroke: #9aa3b5;
+  stroke-width: 2;
+}
+.cw-shelf {
+  fill: #f6ecdd;
+  stroke: #cdb79c;
+  stroke-width: 2;
+}
+.cw-cell__box {
+  fill: #fffaf2;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.cw-cell.is-live .cw-cell__box {
+  stroke-width: 3.5;
+}
+.cw-recess {
+  fill: #eef2fb;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.cw-misfit {
+  opacity: 0.85;
+  stroke: #c2334f;
+  stroke-width: 3;
+}
+
+/* ── the shop ── */
+.cw-window {
+  fill: #f4f8ff;
+  stroke: #c9d4f2;
+  stroke-width: 3;
+}
+.cw-stand-top {
+  fill: #e2cfb6;
+}
+.cw-copper {
+  fill: #d98b5f;
+  stroke: #8a4a26;
+  stroke-width: 3;
+}
+.cw-pot.is-live {
+  filter: drop-shadow(0 0 6px rgba(240, 138, 36, 0.7));
+}
+.cw-grip path {
+  fill: #fff3c4;
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.cw-grip.is-live {
+  cursor: ns-resize;
+}
+
+/* ── the plates over the scene: the formula line ── */
+.k2-root[data-world='chocolate-workshop'] .cw-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+
+/* ── the console: a fraction typed, numerator over denominator ── */
+.cw-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.cw-frac__bar {
+  order: 1;
+  width: 110px;
+  height: 4px;
+  border-radius: 2px;
+  background: #16203d;
+}
+.cw-frac > :first-child {
+  order: 0;
+}
+.cw-frac > :last-child {
+  order: 2;
+}

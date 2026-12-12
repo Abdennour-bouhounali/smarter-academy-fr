@@ -63,9 +63,12 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$V = \\dfrac{4}{3} \\times \\pi \\times 2^3 = \\dfrac{32\\pi}{3} \\approx 33{,}5 \\text{ L}$' },
             {
-              p: 'Le ballon chasse du bac autant d’eau que son volume : environ $33{,}5$ litres, car $1$ dm³ contient $1$ litre. C’est ce que donne la formule, avec le rayon au cube.',
+              formula:
+                '$V = \\dfrac{4}{3} \\times \\pi \\times 2^3 = \\dfrac{32\\pi}{3} \\approx 33{,}5 \\text{ cm}^3$',
+            },
+            {
+              p: 'Pour la mouler, il faut autant de chocolat fondu que son volume : environ $33{,}5$ cm³. C’est ce que donne la formule, avec le rayon au cube.',
             },
           ],
         },
@@ -86,9 +89,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi \\approx 113{,}1 \\text{ L}$' },
+            { formula: '$V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi \\approx 113{,}1 \\text{ cm}^3$' },
             {
-              p: 'On calcule $\\dfrac{4}{3} \\times 27 = 36$ et l’on garde $\\pi$ : la valeur exacte est $36\\pi$ litres. La calculatrice donne ensuite $113{,}097\\ldots$, soit $113{,}1$ litres au dixième.',
+              p: 'On calcule $\\dfrac{4}{3} \\times 27 = 36$ et l’on garde $\\pi$ : la valeur exacte est $36\\pi$ cm³. La calculatrice donne ensuite $113{,}097\\ldots$, soit $113{,}1$ cm³ au dixième.',
             },
           ],
         },
@@ -109,9 +112,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$\\text{balise} = \\text{cylindre } (r = 3,\\ h = 4) + \\text{demi-boule } (r = 3)$' },
+            { formula: '$\\text{bouchée} = \\text{cylindre } (r = 3,\\ h = 4) + \\text{demi-boule } (r = 3)$' },
             {
-              p: 'En bas, deux disques face à face : un cylindre. En haut, un dôme posé sur un disque : une demi-boule. Les deux parties ont le même rayon, $3$ dm.',
+              p: 'En bas, deux disques face à face : un cylindre. En haut, un dôme posé sur un disque : une demi-boule. Les deux parties ont le même rayon, $3$ cm.',
             },
           ],
         },
@@ -134,10 +137,10 @@ export const REVISION = {
           body: [
             {
               formula:
-                '$V = \\pi \\times 3^2 \\times 4 + \\dfrac{2}{3} \\times \\pi \\times 3^3 = 36\\pi + 18\\pi = 54\\pi \\approx 169{,}6 \\text{ L}$',
+                '$V = \\pi \\times 3^2 \\times 4 + \\dfrac{2}{3} \\times \\pi \\times 3^3 = 36\\pi + 18\\pi = 54\\pi \\approx 169{,}6 \\text{ cm}^3$',
             },
             {
-              p: 'Les deux parties sont pleines : leurs volumes s’ajoutent. On garde $\\pi$ jusqu’à la somme, $54\\pi$ litres, puis on arrondit une seule fois.',
+              p: 'Les deux parties sont pleines : leurs volumes s’ajoutent. On garde $\\pi$ jusqu’à la somme, $54\\pi$ cm³, puis on arrondit une seule fois.',
             },
           ],
         },
@@ -161,9 +164,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exacte, puis approchée',
           body: [
-            { p: 'Une boule de diamètre $6$ dm : son rayon mesure $3$ dm.' },
-            { p: '$V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi$ dm³.' },
-            { p: '$V \\approx 113{,}1$ dm³, soit environ $113{,}1$ litres.' },
+            { p: 'Une boule de diamètre $6$ cm : son rayon mesure $3$ cm.' },
+            { p: '$V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi$ cm³.' },
+            { p: '$V \\approx 113{,}1$ cm³ de chocolat.' },
           ],
         },
         {
@@ -180,8 +183,8 @@ export const REVISION = {
           tag: 'Ajouter, retrancher',
           body: [
             { p: 'Cylindre ($r = 3$, $h = 4$) et demi-boule ($r = 3$), en décimètres.' },
-            { p: 'Assemblés : $36\\pi + 18\\pi = 54\\pi \\approx 169{,}6$ dm³.' },
-            { p: 'Cylindre creusé de la demi-boule : $36\\pi - 18\\pi = 18\\pi \\approx 56{,}5$ dm³.' },
+            { p: 'Assemblés : $36\\pi + 18\\pi = 54\\pi \\approx 169{,}6$ cm³.' },
+            { p: 'Cylindre creusé de la demi-boule : $36\\pi - 18\\pi = 18\\pi \\approx 56{,}5$ cm³.' },
           ],
         },
       ],
@@ -195,11 +198,11 @@ export const REVISION = {
           kind: 'trap',
           tag: 'Le diamètre à la place du rayon',
           body: [
-            { p: '$V = \\dfrac{4}{3} \\times \\pi \\times 6^3 = 288\\pi$ dm³.' },
-            { p: 'Le nombre $6$ est le diamètre du ballon : la formule demande son rayon.' },
+            { p: '$V = \\dfrac{4}{3} \\times \\pi \\times 6^3 = 288\\pi$ cm³.' },
+            { p: 'Le nombre $6$ est le diamètre de la boule : la formule demande son rayon.' },
             {
               concl:
-                'Le rayon mesure $6 \\div 2 = 3$ dm, donc $V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi$ dm³.',
+                'Le rayon mesure $6 \\div 2 = 3$ cm, donc $V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi$ cm³.',
             },
           ],
         },
@@ -221,18 +224,18 @@ export const REVISION = {
           kind: 'trap',
           tag: 'Une boule qui n’en est pas une',
           body: [
-            { p: 'La balise est faite d’un cylindre et d’une boule.' },
+            { p: 'La bouchée est faite d’un cylindre et d’une boule.' },
             { p: 'Une boule est ronde de tous les côtés : ce dôme a une face plane, un disque posé sur le cylindre.' },
-            { concl: 'La balise est faite d’un cylindre et d’une demi-boule : le dôme est la moitié d’une boule.' },
+            { concl: 'La bouchée est faite d’un cylindre et d’une demi-boule : le dôme est la moitié d’une boule.' },
           ],
         },
         {
           kind: 'trap',
           tag: 'Un creux ajouté',
           body: [
-            { p: '$V = 36\\pi + 18\\pi = 54\\pi$ L.' },
+            { p: '$V = 36\\pi + 18\\pi = 54\\pi$ cm³.' },
             { p: 'La demi-boule est un creux : à cet endroit, il n’y a pas de matière.' },
-            { concl: 'Le volume du creux se retranche : $V = 36\\pi - 18\\pi = 18\\pi$ L.' },
+            { concl: 'Le volume du creux se retranche : $V = 36\\pi - 18\\pi = 18\\pi$ cm³.' },
           ],
         },
       ],
@@ -262,10 +265,12 @@ export const REVISION = {
         },
         {
           kind: 'task',
-          title: 'Le ballon',
+          title: 'La grosse boule',
           level: 2,
           body: [
-            { p: 'Un ballon est une boule de rayon $12$ cm. Calcule son volume : valeur exacte, puis arrondi au cm³.' },
+            {
+              p: 'Une boule de la vitrine a pour rayon $12$ cm. Calcule son volume : valeur exacte, puis arrondi au cm³.',
+            },
           ],
           solution: ['$V = \\dfrac{4}{3} \\times \\pi \\times 12^3 = 2\\,304\\pi$ cm³.', '$V \\approx 7\\,238$ cm³.'],
         },
@@ -333,7 +338,7 @@ export const REVISION = {
             [
               'Décomposer un solide en solides connus',
               '$\\text{un solide} \\to \\text{des solides connus} \\text{, pleins ou en creux}$',
-              '$\\text{une balise}$',
+              '$\\text{une bouchée}$',
               'Prendre une demi-boule pour une boule entière, ou un cône pour un cylindre',
             ],
             [

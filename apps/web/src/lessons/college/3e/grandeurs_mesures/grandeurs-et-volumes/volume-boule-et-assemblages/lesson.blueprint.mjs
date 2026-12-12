@@ -3,7 +3,7 @@
  * `npm run lesson:build -- volume-boule-et-assemblages` compiles it into the knowledge sheets, the revision page,
  * the exercise bank (with `bank.blueprint.mjs`) and the GLUE of the flat lesson (`flat` part → index, routes, pack,
  * config, world/index.js, world/evidence.js, world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside
- * it: `world/yard.js`, `world/places.js` (the road: the chapter's story, « Le centre aquatique » — the ball tank, the
+ * it: `world/yard.js`, `world/story.js` (the flat world « La chocolaterie », `chocolate-workshop` — the ball tank, the
  * float store, the buoy workshop, the quay of the markers), `world/waves.js` (the quick questions). Own numbers; no
  * money. The keys follow the STORY: 🗝 boule (P1), 🗝 exacte (P2), 🗝 decomposer (P3), 🗝 assemblage (P4).
  */
@@ -58,17 +58,17 @@ export default {
       },
       mistake: {
         title: 'Le diamètre à la place du rayon',
-        subtitle: 'un ballon de diamètre $6$ dm',
-        wrongText: '$V = \\dfrac{4}{3} \\times \\pi \\times 6^3 = 288\\pi$ dm³.',
-        why: 'Le nombre $6$ est le diamètre du ballon : la formule demande son rayon.',
+        subtitle: 'une boule de chocolat de diamètre $6$ cm',
+        wrongText: '$V = \\dfrac{4}{3} \\times \\pi \\times 6^3 = 288\\pi$ cm³.',
+        why: 'Le nombre $6$ est le diamètre de la boule : la formule demande son rayon.',
         rightText:
-          'Le rayon mesure $6 \\div 2 = 3$ dm, donc $V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi$ dm³.',
+          'Le rayon mesure $6 \\div 2 = 3$ cm, donc $V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi$ cm³.',
       },
       example: {
-        title: 'Le bac à ballons',
-        subtitle: 'un ballon de rayon $2$ dm plongé dans un bac plein',
-        formula: 'V = \\dfrac{4}{3} \\times \\pi \\times 2^3 = \\dfrac{32\\pi}{3} \\approx 33{,}5 \\text{ L}',
-        text: 'Le ballon chasse du bac autant d’eau que son volume : environ $33{,}5$ litres, car $1$ dm³ contient $1$ litre. C’est ce que donne la formule, avec le rayon au cube.',
+        title: 'Les moules',
+        subtitle: 'une boule de chocolat de rayon $2$ cm',
+        formula: 'V = \\dfrac{4}{3} \\times \\pi \\times 2^3 = \\dfrac{32\\pi}{3} \\approx 33{,}5 \\text{ cm}^3',
+        text: 'Pour la mouler, il faut autant de chocolat fondu que son volume : environ $33{,}5$ cm³. C’est ce que donne la formule, avec le rayon au cube.',
       },
       quiz: [
         {
@@ -114,10 +114,10 @@ export default {
           'Le chiffre des dixièmes est $6$, qui est au moins $5$ : on arrondit au-dessus, $12\\pi \\approx 38$.',
       },
       example: {
-        title: 'La réserve des flotteurs',
-        subtitle: 'une bouée ronde de rayon $3$ dm',
-        formula: 'V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi \\approx 113{,}1 \\text{ L}',
-        text: 'On calcule $\\dfrac{4}{3} \\times 27 = 36$ et l’on garde $\\pi$ : la valeur exacte est $36\\pi$ litres. La calculatrice donne ensuite $113{,}097\\ldots$, soit $113{,}1$ litres au dixième.',
+        title: 'La tempéreuse',
+        subtitle: 'une grande boule de rayon $3$ cm',
+        formula: 'V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi \\approx 113{,}1 \\text{ cm}^3',
+        text: 'On calcule $\\dfrac{4}{3} \\times 27 = 36$ et l’on garde $\\pi$ : la valeur exacte est $36\\pi$ cm³. La calculatrice donne ensuite $113{,}097\\ldots$, soit $113{,}1$ cm³ au dixième.',
       },
       quiz: [
         {
@@ -145,23 +145,23 @@ export default {
           'Beaucoup d’objets sont faits de plusieurs solides connus, posés l’un sur l’autre ou creusés l’un dans l’autre : prisme, pavé droit, cylindre, pyramide, cône, boule, demi-boule. Pour chaque partie, on cherche ses faces : deux disques face à face pour un cylindre, un disque et une pointe pour un cône, un disque sous un dôme pour une demi-boule. On note aussi les longueurs de chaque partie, car deux parties accolées ont souvent le même rayon.',
         rule: '\\text{un solide} \\to {{\\text{des solides connus}}} \\text{, pleins ou en creux}',
         hook: 'Je nomme chaque partie avant de calculer',
-        example: '\\text{une balise} \\quad\\longrightarrow\\quad \\text{un cylindre} + \\text{une demi-boule}',
+        example: '\\text{une bouchée} \\quad\\longrightarrow\\quad \\text{un cylindre} + \\text{une demi-boule}',
         trap: 'Prendre une demi-boule pour une boule entière, ou un cône pour un cylindre',
         exam: 'Je nomme chaque partie du solide et j’écris ses dimensions avant tout calcul',
-        chip: '\\text{balise} = {{\\text{cylindre}}} + {{\\text{demi-boule}}}',
+        chip: '\\text{bouchée} = {{\\text{cylindre}}} + {{\\text{demi-boule}}}',
       },
       mistake: {
         title: 'Une boule qui n’en est pas une',
         subtitle: 'un cylindre surmonté d’un dôme de même rayon',
-        wrongText: 'La balise est faite d’un cylindre et d’une boule.',
+        wrongText: 'La bouchée est faite d’un cylindre et d’une boule.',
         why: 'Une boule est ronde de tous les côtés : ce dôme a une face plane, un disque posé sur le cylindre.',
-        rightText: 'La balise est faite d’un cylindre et d’une demi-boule : le dôme est la moitié d’une boule.',
+        rightText: 'La bouchée est faite d’un cylindre et d’une demi-boule : le dôme est la moitié d’une boule.',
       },
       example: {
-        title: 'L’atelier des bouées',
-        subtitle: 'une balise à démonter',
-        formula: '\\text{balise} = \\text{cylindre } (r = 3,\\ h = 4) + \\text{demi-boule } (r = 3)',
-        text: 'En bas, deux disques face à face : un cylindre. En haut, un dôme posé sur un disque : une demi-boule. Les deux parties ont le même rayon, $3$ dm.',
+        title: 'La guitare',
+        subtitle: 'une bouchée à couper',
+        formula: '\\text{bouchée} = \\text{cylindre } (r = 3,\\ h = 4) + \\text{demi-boule } (r = 3)',
+        text: 'En bas, deux disques face à face : un cylindre. En haut, un dôme posé sur un disque : une demi-boule. Les deux parties ont le même rayon, $3$ cm.',
       },
       quiz: [
         {
@@ -196,17 +196,17 @@ export default {
       },
       mistake: {
         title: 'Un creux ajouté',
-        subtitle: 'un cylindre de volume $36\\pi$ L, creusé d’une demi-boule de volume $18\\pi$ L',
-        wrongText: '$V = 36\\pi + 18\\pi = 54\\pi$ L.',
+        subtitle: 'un cylindre de volume $36\\pi$ cm³, creusé d’une demi-boule de volume $18\\pi$ cm³',
+        wrongText: '$V = 36\\pi + 18\\pi = 54\\pi$ cm³.',
         why: 'La demi-boule est un creux : à cet endroit, il n’y a pas de matière.',
-        rightText: 'Le volume du creux se retranche : $V = 36\\pi - 18\\pi = 18\\pi$ L.',
+        rightText: 'Le volume du creux se retranche : $V = 36\\pi - 18\\pi = 18\\pi$ cm³.',
       },
       example: {
-        title: 'Le quai des balises',
-        subtitle: 'un cylindre ($r = 3$ dm, $h = 4$ dm) surmonté d’une demi-boule',
+        title: 'La vitrine',
+        subtitle: 'un cylindre ($r = 3$ cm, $h = 4$ cm) surmonté d’une demi-boule',
         formula:
-          'V = \\pi \\times 3^2 \\times 4 + \\dfrac{2}{3} \\times \\pi \\times 3^3 = 36\\pi + 18\\pi = 54\\pi \\approx 169{,}6 \\text{ L}',
-        text: 'Les deux parties sont pleines : leurs volumes s’ajoutent. On garde $\\pi$ jusqu’à la somme, $54\\pi$ litres, puis on arrondit une seule fois.',
+          'V = \\pi \\times 3^2 \\times 4 + \\dfrac{2}{3} \\times \\pi \\times 3^3 = 36\\pi + 18\\pi = 54\\pi \\approx 169{,}6 \\text{ cm}^3',
+        text: 'Les deux parties sont pleines : leurs volumes s’ajoutent. On garde $\\pi$ jusqu’à la somme, $54\\pi$ cm³, puis on arrondit une seule fois.',
       },
       quiz: [
         {
@@ -240,9 +240,9 @@ export default {
       {
         tag: 'Exacte, puis approchée',
         lines: [
-          'Une boule de diamètre $6$ dm : son rayon mesure $3$ dm.',
-          '$V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi$ dm³.',
-          '$V \\approx 113{,}1$ dm³, soit environ $113{,}1$ litres.',
+          'Une boule de diamètre $6$ cm : son rayon mesure $3$ cm.',
+          '$V = \\dfrac{4}{3} \\times \\pi \\times 3^3 = 36\\pi$ cm³.',
+          '$V \\approx 113{,}1$ cm³ de chocolat.',
         ],
       },
       {
@@ -257,8 +257,8 @@ export default {
         tag: 'Ajouter, retrancher',
         lines: [
           'Cylindre ($r = 3$, $h = 4$) et demi-boule ($r = 3$), en décimètres.',
-          'Assemblés : $36\\pi + 18\\pi = 54\\pi \\approx 169{,}6$ dm³.',
-          'Cylindre creusé de la demi-boule : $36\\pi - 18\\pi = 18\\pi \\approx 56{,}5$ dm³.',
+          'Assemblés : $36\\pi + 18\\pi = 54\\pi \\approx 169{,}6$ cm³.',
+          'Cylindre creusé de la demi-boule : $36\\pi - 18\\pi = 18\\pi \\approx 56{,}5$ cm³.',
         ],
       },
     ],
@@ -276,9 +276,9 @@ export default {
         solution: ['Le rayon est la moitié du diamètre.', '$r = 8 \\div 2 = 4$ cm.'],
       },
       {
-        title: 'Le ballon',
+        title: 'La grosse boule',
         level: 2,
-        ask: 'Un ballon est une boule de rayon $12$ cm. Calcule son volume : valeur exacte, puis arrondi au cm³.',
+        ask: 'Une boule de la vitrine a pour rayon $12$ cm. Calcule son volume : valeur exacte, puis arrondi au cm³.',
         solution: ['$V = \\dfrac{4}{3} \\times \\pi \\times 12^3 = 2\\,304\\pi$ cm³.', '$V \\approx 7\\,238$ cm³.'],
       },
       {
@@ -314,11 +314,11 @@ export default {
     next: 'La leçon suivante : « Vitesse, débit, masse volumique ».',
   },
   flat: {
-    // « Le monde réglable »: the chapter's story, « Le centre aquatique » — the pool gets its equipment ready for the
-    // season (its road: world/places.js — the ball tank, the float store, the buoy workshop, the quay). He WALKS.
-    world: 'tunable-world',
-    worldName: 'Le centre aquatique',
-    emoji: '🏊',
+    // its own flat world on kit2d, « La chocolaterie » (`chocolate-workshop`, the story world/story.js): a chocolate
+    // maker's spring window — the moulds, the tempering machine, the guitar, the shop window. He is on foot, indoors.
+    world: 'chocolate-workshop',
+    worldName: 'La chocolaterie',
+    emoji: '🍫',
     minutes: 50,
     description:
       'Calculer le volume d’une boule ; donner un volume en valeur exacte avec π, puis en valeur approchée ; décomposer un solide en solides connus ; calculer le volume d’un assemblage ou d’un solide évidé.',
@@ -329,29 +329,29 @@ export default {
       },
       boule: {
         slug: 'le-bac-a-ballons',
-        title: 'Le bac à ballons',
-        desc: 'Des ballons plongés dans un bac plein : l’eau chassée donne leur volume, et la formule apparaît.',
+        title: 'Les moules',
+        desc: 'Un cône et un dôme versés dans un cylindre, puis une boule : la formule de la boule apparaît.',
         action: 'Je trouve la formule de la boule',
         minutes: 10,
       },
       exacte: {
         slug: 'la-reserve-des-flotteurs',
-        title: 'La réserve des flotteurs',
-        desc: 'Un volume écrit avec π, puis arrondi : la valeur exacte et la valeur approchée.',
+        title: 'La tempéreuse',
+        desc: 'Un tube gradué, un repère et une loupe : la valeur exacte avec π, puis l’arrondi à la fin.',
         action: 'Je garde π, puis j’arrondis',
         minutes: 10,
       },
       decomposer: {
         slug: 'l-atelier-des-bouees',
-        title: 'L’atelier des bouées',
-        desc: 'Des bouées à démonter : chaque partie est un solide connu.',
+        title: 'La guitare',
+        desc: 'Un fil qui coupe les pièces aux jonctions : chaque morceau tombe dans le moule de son solide.',
         action: 'Je nomme chaque partie',
         minutes: 8,
       },
       assemblage: {
         slug: 'le-quai-des-balises',
-        title: 'Le quai des balises',
-        desc: 'Des balises assemblées ou creusées : ajouter les volumes, ou en retrancher un.',
+        title: 'La vitrine',
+        desc: 'Des pièces empilées ou creusées, versées dans leur moule : ajouter les volumes, ou en retrancher un.',
         action: 'J’ajoute ou je retranche',
         minutes: 10,
       },
@@ -359,7 +359,7 @@ export default {
         desc: 'La boule, la valeur exacte, les solides décomposés, assemblés ou évidés : un exemple, les pièges, les mots.',
       },
       problem: {
-        desc: 'La grande bouée du bassin, comme au brevet : la nommer, calculer chaque partie, puis le tout.',
+        desc: 'La bonbonnière de la vitrine, comme au brevet : la nommer, calculer chaque partie, puis le tout.',
       },
     },
     practice: {
@@ -412,10 +412,10 @@ export default {
             ['somme', { key: 'assemblage' }],
           ],
         ],
-        names: ['Course : tout le bassin', 'Course : au rythme du brevet'],
+        names: ['Course : toute la vitrine', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les quatre clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'Le grand bassin',
+        edge: 'La grande vitrine',
       },
       notes: {
         boule: 'Le volume d’une boule : quatre tiers de π fois le rayon au cube. Le rayon, pas le diamètre.',
