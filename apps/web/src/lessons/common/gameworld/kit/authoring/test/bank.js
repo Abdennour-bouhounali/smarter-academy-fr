@@ -103,8 +103,22 @@ export function withoutMetadata(text) {
   return lines.filter((_, i) => !drop.has(i)).join('\n');
 }
 
+/**
+ * Memos (2026-12-12: a board test compared every pair with ~45 banks and timed out at 30 s on CI). A bank, a sheet or a
+ * stories list is read once from the disk and never changed afterwards, so what is computed from it is kept, keyed by
+ * the object itself (a WeakMap: a list dropped by its test is dropped here too). Nothing a function returns changes.
+ */
+const memo = (cache, key, make) => {
+  if (!cache.has(key)) cache.set(key, make());
+  return cache.get(key);
+};
+const BODIES = new WeakMap();
+const WRITTEN = new WeakMap();
+const PAIRS = new WeakMap();
+const STORY_SCANS = new WeakMap();
+
 /** What is searched in a sheet: its `body`, or its whole `text` for a bank built by hand (tests, `{ text }` only). */
-const bodyOf = (s) => s.body ?? withoutMetadata(s.text);
+const bodyOf = (s) => s.body ?? memo(BODIES, s, () => withoutMetadata(s.text));
 
 /** A decimal « 7,5 » / « 7{,}5 », a fraction « \dfrac{5}{6} » / « 5/6 », or a whole number, as written in a text. */
 const NUMBER_RE =
@@ -153,12 +167,18 @@ export function bankPairs(bank) {
   );
 }
 
+/** `bankPairs`, kept per bank object (the default of `collisions`). */
+const pairsOf = (bank) => memo(PAIRS, bank, () => bankPairs(bank));
+
 /**
  * The lines where x and y BOTH stand alone — a pair a line chains, even unnamed (« 161 − 115 = 46 »). A line that lists
  * more than `most` numbers (the divisors of 360…) is a list, not a pair: it is skipped.
  */
-export const pairLines = (text, x, y, most = 6) =>
-  text.split('\n').filter((l) => alone(x).test(l) && alone(y).test(l) && (l.match(/\d+/g) ?? []).length <= most);
+export const pairLines = (text, x, y, most = 6) => {
+  const ax = alone(x);
+  const ay = alone(y);
+  return text.split('\n').filter((l) => ax.test(l) && ay.test(l) && (l.match(/\d+/g) ?? []).length <= most);
+};
 /** The lines of the bank where x and y stand together (`pairLines`), with their sheet. */
 export const linesWithBoth = (bank, x, y) =>
   bank.sheets.flatMap((s) => pairLines(bodyOf(s), x, y).map((l) => `${s.file}: ${l.trim()}`));
@@ -166,11 +186,31 @@ export const linesWithBoth = (bank, x, y) =>
 /** The sheets where n stands alone. */
 /** The lines of a sheet's body the student READS (the same filter as `bankNumbers`). */
 const writtenOf = (s) =>
-  bodyOf(s)
-    .split('\n')
-    .filter((l) => !NOT_WRITTEN.test(l) && !JSON_NUMBER.test(l))
-    .join('\n');
-const sheetsWith = (bank, n) => bank.sheets.filter((s) => alone(n).test(writtenOf(s))).map((s) => s.file);
+  memo(WRITTEN, s, () =>
+    bodyOf(s)
+      .split('\n')
+      .filter((l) => !NOT_WRITTEN.test(l) && !JSON_NUMBER.test(l))
+      .join('\n'),
+  );
+const sheetsWith = (bank, n) => {
+  const an = alone(n);
+  return bank.sheets.filter((s) => an.test(writtenOf(s))).map((s) => s.file);
+};
+
+/**
+ * What a stories list says of a pair or of one number — read once per list and per pair / number, whatever the bank
+ * (they never depend on it). A copy is returned: the caller may keep or change it.
+ */
+const scansOf = (stories) => memo(STORY_SCANS, stories, () => ({ pairs: new Map(), numbers: new Map() }));
+const storyLinesOf = (stories, x, y) =>
+  memo(scansOf(stories).pairs, `${x}\u0000${y}`, () =>
+    stories.flatMap((s) => pairLines(s.text, x, y).map((l) => `${s.file}: ${l.trim()}`)),
+  ).slice();
+const storiesWith = (stories, n) =>
+  memo(scansOf(stories).numbers, String(n), () => {
+    const an = alone(n);
+    return stories.filter((s) => an.test(s.text)).map((s) => s.file);
+  }).slice();
 
 /**
  * The `world/story.js` files a lesson's numbers are compared with: { file, text }. With `exceptId` (the lesson itself
@@ -211,18 +251,18 @@ export const islandNamesIn = (text) => [...text.matchAll(/name: '([^']+)'/g)].ma
  * of another lesson's story; for every number ≥ `headline` (100): present anywhere in the bank or in another story.
  * → { pair, named, bankLines, storyLines, numbers: [{ n, sheets, stories }] } — `clear` when all are empty.
  */
-export function collisions(bank, nums, { stories = storiesOf({ exceptId: bank.id }), pairs = bankPairs(bank) } = {}) {
+export function collisions(bank, nums, { stories = storiesOf({ exceptId: bank.id }), pairs = pairsOf(bank) } = {}) {
   const [x, y] = nums;
   const pair = nums.length === 2;
   const named = pair && pairs.has(keyOf(x, y));
   const bankLines = pair ? linesWithBoth(bank, x, y) : [];
-  const storyLines = pair ? stories.flatMap((s) => pairLines(s.text, x, y).map((l) => `${s.file}: ${l.trim()}`)) : [];
+  const storyLines = pair ? storyLinesOf(stories, x, y) : [];
   const numbers = nums
     .filter((n) => valueOf(n) >= 100)
     .map((n) => ({
       n,
       sheets: sheetsWith(bank, n),
-      stories: stories.filter((s) => alone(n).test(s.text)).map((s) => s.file),
+      stories: storiesWith(stories, n),
     }));
   const clear =
     !named && !bankLines.length && !storyLines.length && numbers.every((r) => !r.sheets.length && !r.stories.length);
