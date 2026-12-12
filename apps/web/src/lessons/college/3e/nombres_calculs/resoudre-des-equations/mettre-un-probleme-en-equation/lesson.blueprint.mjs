@@ -232,10 +232,11 @@ export default {
     next: 'Une équation où un produit vaut zéro : c’est la leçon suivante.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-04 (its road: world/places.js — the canal lock, then the market's balance)
-    world: 'tunable-world',
-    worldName: 'Du canal au marché',
-    emoji: '⚖️',
+    // « La recyclerie du quartier » on kit2d since 2026-12-11 (its story: world/story.js — the great aisle, the shelf on
+    // two supports of parpaings, the wall of bike racks).
+    world: 'reuse-workshop',
+    worldName: 'La recyclerie du quartier',
+    emoji: '♻️',
     minutes: 60,
     description:
       'Choisir l’inconnue et traduire un énoncé par une équation ; résoudre une équation du premier degré en faisant la même opération sur les deux membres ; vérifier la solution et répondre dans le contexte.',
@@ -244,21 +245,21 @@ export default {
       warm: { desc: 'Six questions éclair : tester une égalité, développer, réduire.' },
       traduire: {
         slug: 'traduire',
-        title: 'L’écluse',
-        desc: 'Deux bassins qui se remplissent : écrire le niveau de chacun avec $x$, puis l’équation qui ouvre la porte.',
+        title: 'La grande allée',
+        desc: 'Des pièces posées bout à bout le long de deux murs : écrire chaque rangée avec $x$, puis l’équation quand elles finissent ensemble.',
         action: 'J’écris l’équation',
       },
       resoudre: {
         slug: 'la-balance',
-        title: 'Le marché',
-        desc: 'La balance du marché : retirer la même chose des deux plateaux, jusqu’au poids d’un sac.',
-        action: 'Je garde la balance en équilibre',
+        title: 'L’étagère en parpaings',
+        desc: 'Une étagère sur deux supports : retirer la même hauteur des deux côtés, partager, jusqu’à la hauteur d’un parpaing.',
+        action: 'Je garde l’étagère de niveau',
         minutes: 15,
       },
       verifier: {
         slug: 'verifier-et-repondre',
-        title: 'La pesée de contrôle',
-        desc: 'Tester la valeur dans les deux membres : chaque plateau pèse-t-il le même poids ?',
+        title: 'Le mur à vélos',
+        desc: 'Deux râteliers remplis de deux façons : tester un nombre de rangées dans les deux membres, puis répondre à la question.',
         action: 'Je vérifie ma solution',
       },
       fiche: { desc: 'Les quatre temps d’un problème, un exemple pas à pas, les pièges, les mots.' },

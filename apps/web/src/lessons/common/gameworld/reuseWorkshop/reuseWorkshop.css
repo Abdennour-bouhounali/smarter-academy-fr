@@ -1,0 +1,317 @@
+/* « La recyclerie du quartier » — the world's own look over kit2d.css (classes `rw-…` of its drawings, `k2-…` of the
+   kit). A pale warehouse: pale wood, pale concrete; what his hand moves is edged brand blue (#3b6cf6); dark ink only for
+   text. RED only for what is wrong or missing (an empty hook ringed). Consoles and cards stay light. */
+.k2-root[data-world='reuse-workshop'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='reuse-workshop'] .k2-hook__pic {
+  width: 480px;
+  height: 200px;
+}
+
+/* ── people, captions, walls ── */
+.rw-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.rw-caption {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.rw-wall {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #7a84a3;
+  letter-spacing: 0.04em;
+}
+
+/* ── place 1: the bands, the pieces, the tags ── */
+.rw-band {
+  fill: rgba(59, 108, 246, 0.05);
+  stroke: #9fb5ef;
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+.rw-pallet {
+  fill: #f4eee4;
+  stroke: #d9cbb3;
+  stroke-width: 2;
+}
+.rw-piece {
+  cursor: grab;
+}
+.rw-piece.is-laid {
+  cursor: default;
+}
+.rw-piece.is-dispenser rect:first-child {
+  filter: drop-shadow(0 3px 0 rgba(59, 108, 246, 0.25));
+}
+.rw-piece__name {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.rw-piece__len {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #4a5578;
+}
+.rw-tag {
+  cursor: grab;
+}
+.rw-tag rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.rw-tag text {
+  font-size: 24px;
+  font-weight: 800;
+  font-style: italic;
+  font-family: 'KaTeX_Math', 'Times New Roman', serif;
+  fill: #16203d;
+}
+.rw-tag.is-y rect {
+  stroke: #7d5fd6;
+  fill: #f6f2ff;
+}
+.rw-tag.is-eq text {
+  font-style: normal;
+  font-family: inherit;
+}
+.rw-align {
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+  fill: none;
+}
+
+/* ── the plates over the scene: what he wrote under a wall, the plan, the formula line ── */
+.k2-root[data-world='reuse-workshop'] .rw-writing {
+  font-size: 20px;
+  font-weight: 700;
+  color: #16203d;
+  white-space: nowrap;
+}
+.k2-root[data-world='reuse-workshop'] .rw-writing--eq {
+  font-size: 26px;
+  color: #3b6cf6;
+}
+.k2-root[data-world='reuse-workshop'] .rw-plan {
+  font-size: 17px;
+  font-weight: 700;
+  color: #16203d;
+  background: #fffdf6;
+  border: 2px dashed #d9cbb3;
+  border-radius: 10px;
+  padding: 3px 14px;
+  white-space: nowrap;
+}
+.k2-root[data-world='reuse-workshop'] .rw-formula {
+  font-size: 22px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 2px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='reuse-workshop'] .rw-formula.is-old {
+  font-size: 17px;
+  color: #5a6788;
+  border-color: #e1e6f4;
+}
+
+/* ── the console: an expression typed in two fields ── */
+.rw-expr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.rw-expr .rw-field--a input,
+.rw-expr .rw-field--b input {
+  width: 4.2em;
+}
+
+/* ── place 2: the supports, the shelf, the stocks, the cordeau ── */
+.rw-support.is-ghost {
+  opacity: 0.35;
+}
+.rw-block rect:first-child {
+  fill: #e9edf6;
+  stroke: #3b6cf6;
+  stroke-width: 2.2;
+}
+.rw-block--B rect:first-child {
+  fill: #f8e3d8;
+  stroke: #c86a44;
+}
+.rw-block__hole {
+  fill: #d4dbeb;
+  stroke: none;
+}
+.rw-block__x {
+  font-size: 22px;
+  font-weight: 800;
+  font-style: italic;
+  font-family: 'KaTeX_Math', 'Times New Roman', serif;
+  fill: #16203d;
+}
+.rw-latte rect {
+  fill: #f1dfbf;
+  stroke: #b8925a;
+  stroke-width: 2;
+}
+.rw-latte--C rect {
+  fill: #f7ecd7;
+}
+.rw-latte__cm {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.rw-strap {
+  fill: rgba(59, 108, 246, 0.75);
+  stroke: none;
+}
+.rw-bundle,
+.rw-block,
+.rw-latte,
+.rw-stock,
+.rw-cutter {
+  cursor: grab;
+}
+.rw-shelf.is-level path {
+  stroke: #3b6cf6;
+}
+.rw-cutter rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.rw-cutter text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.rw-pile-ghost {
+  fill: rgba(59, 108, 246, 0.12);
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.rw-cordeau circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.rw-cordeau__line {
+  stroke: #9fb5ef;
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+  fill: none;
+}
+.rw-cordeau.is-live {
+  cursor: grab;
+}
+.rw-cordeau.is-live circle {
+  fill: #e8efff;
+}
+
+/* ── place 3: the racks, the bikes and helmets, the handle of rows ── */
+.rw-rackbar {
+  fill: #d9dde9;
+  stroke: #b6bdd2;
+  stroke-width: 1.5;
+}
+.rw-rack__title {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.rw-rail {
+  fill: #e4e8f2;
+  stroke: #b6bdd2;
+  stroke-width: 1.2;
+}
+.rw-hook {
+  fill: none;
+  stroke: #7a84a3;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.rw-hook.is-empty {
+  stroke: #e0405e;
+}
+.rw-empty {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.rw-bike circle {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2.4;
+}
+.rw-bike path {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rw-helmet {
+  fill: #cfdcff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.rw-count {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.rw-count.is-empty {
+  fill: #c0304e;
+}
+.rw-total {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #3b6cf6;
+}
+.rw-rowhandle__rail {
+  fill: #eef1f7;
+  stroke: #c9d4f2;
+  stroke-width: 1.5;
+}
+.rw-rowhandle__notch {
+  stroke: #b6bdd2;
+  stroke-width: 2;
+}
+.rw-rowhandle__hit {
+  fill: transparent;
+}
+.rw-rowhandle__knob {
+  fill: #fff;
+  stroke: #9fb5ef;
+  stroke-width: 2.5;
+}
+.rw-rowhandle text {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.rw-rowhandle.is-live [data-rw-handle] {
+  cursor: grab;
+}
+.rw-rowhandle.is-live .rw-rowhandle__knob {
+  fill: #e8efff;
+  stroke: #3b6cf6;
+}

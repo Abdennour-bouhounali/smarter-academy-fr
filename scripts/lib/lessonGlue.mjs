@@ -164,6 +164,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Une journée sur l’île » on kit2d (no three.js)',
   },
+  'reuse-workshop': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « La recyclerie du quartier » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

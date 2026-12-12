@@ -29,4 +29,5 @@ export const WORLDS = {
   'automata-museum': () => import('./automataMuseum/AutomataMuseum'),
   'water-jets': () => import('./waterJets/WaterJets'),
   'island-day': () => import('./islandDay/IslandDay'),
+  'reuse-workshop': () => import('./reuseWorkshop/ReuseWorkshop'),
 };
