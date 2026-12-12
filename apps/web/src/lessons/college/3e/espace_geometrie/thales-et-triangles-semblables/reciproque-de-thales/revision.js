@@ -84,9 +84,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$\\dfrac{42}{66} = \\dfrac{7}{11} = \\dfrac{49}{77}$' },
+            { formula: '$\\dfrac{50}{70} = \\dfrac{5}{7} = \\dfrac{55}{77}$' },
             {
-              p: 'Les points sont dans le même ordre et les deux rapports valent $\\dfrac{7}{11}$ : les produits en croix font tous deux $3\\,234$. Les deux essieux sont parallèles, la Banane roule droit.',
+              p: 'Les points sont dans le même ordre et les deux rapports valent $\\dfrac{5}{7}$ : les produits en croix font tous deux $3\\,850$. Les deux essieux sont parallèles, la Banane roule droit.',
             },
           ],
         },
@@ -310,8 +310,8 @@ export const REVISION = {
             [
               'Comparer deux rapports pour démontrer que deux droites sont parallèles',
               '$\\dfrac{OM}{OB} = \\dfrac{ON}{OC} \\iff OM \\times OC = OB \\times ON$',
-              '$\\dfrac{42}{66} = \\dfrac{7}{11}$',
-              'Comparer des arrondis ($0{,}68$ et $0{,}68$) ou des différences ($66 - 42$ et $77 - 49$)',
+              '$\\dfrac{50}{70} = \\dfrac{5}{7}$',
+              'Comparer des arrondis ($0{,}68$ et $0{,}68$) ou des différences ($70 - 50$ et $77 - 55$)',
             ],
             [
               'Rédiger une démonstration qui cite la réciproque du théorème de Thalès',

@@ -27,7 +27,7 @@
     }
   },
   "statement": {
-    "content": "On assimile la Terre à une sphère. Un méridien mesure $20\\,000$ km du pôle Nord au pôle Sud, soit $180^\\circ$. Un randonneur est au point $M\\,(45^\\circ\\,\\text{S} ; 132^\\circ\\,\\text{O})$."
+    "content": "On assimile la Terre à une sphère. Un méridien mesure $20\\,000$ km du pôle Nord au pôle Sud, soit $180^\\circ$. Un randonneur est au point $M\\,(9^\\circ\\,\\text{S} ; 132^\\circ\\,\\text{O})$."
   },
   "questions": [
     {
@@ -42,7 +42,7 @@
       ],
       "cognitiveDemand": "apply",
       "answerType": "rational",
-      "expectedAnswer": "5000",
+      "expectedAnswer": "1000",
       "answerFormat": "Un nombre entier",
       "hints": [
         {
@@ -53,18 +53,18 @@
         {
           "id": "h2",
           "type": "direction",
-          "content": "Calcule $\\dfrac{45}{180} \\times 20\\,000$."
+          "content": "Calcule $\\dfrac{9}{180} \\times 20\\,000$."
         }
       ],
       "feedback": {
-        "correct": "$\\dfrac{45}{180} \\times 20\\,000 = 5\\,000$ km.",
+        "correct": "$\\dfrac{9}{180} \\times 20\\,000 = 1\\,000$ km.",
         "incorrect": "$180^\\circ$ de méridien mesurent toute la longueur donnée : la latitude en prend une part."
       },
       "solution": {
         "lines": [
-          "$\\dfrac{45}{180} \\times 20\\,000 = 5\\,000$ km"
+          "$\\dfrac{9}{180} \\times 20\\,000 = 1\\,000$ km"
         ],
-        "result": "$5\\,000$ km"
+        "result": "$1\\,000$ km"
       },
       "timeSeconds": 120
     },
@@ -80,7 +80,7 @@
       ],
       "cognitiveDemand": "apply",
       "answerType": "rational",
-      "expectedAnswer": "5000",
+      "expectedAnswer": "9000",
       "answerFormat": "Un nombre entier",
       "hints": [
         {
@@ -91,18 +91,18 @@
         {
           "id": "h2",
           "type": "direction",
-          "content": "L’arc de $M$ au pôle mesure $90 - 45$ degrés."
+          "content": "L’arc de $M$ au pôle mesure $90 - 9$ degrés."
         }
       ],
       "feedback": {
-        "correct": "$90 - 45 = 45$ ; $\\dfrac{45}{180} \\times 20\\,000 = 5\\,000$ km.",
+        "correct": "$90 - 9 = 81$ ; $\\dfrac{81}{180} \\times 20\\,000 = 9\\,000$ km.",
         "incorrect": "Du pôle à l’équateur il y a $90^\\circ$ : retire d’abord la latitude de $M$."
       },
       "solution": {
         "lines": [
-          "$\\dfrac{45}{180} \\times 20\\,000 = 5\\,000$ km"
+          "$\\dfrac{81}{180} \\times 20\\,000 = 9\\,000$ km"
         ],
-        "result": "$5\\,000$ km"
+        "result": "$9\\,000$ km"
       },
       "timeSeconds": 120
     }

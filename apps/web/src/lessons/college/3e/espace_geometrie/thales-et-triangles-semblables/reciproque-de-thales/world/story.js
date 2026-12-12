@@ -59,11 +59,11 @@ export const his = (v, d = 4) => {
 
 // ── the numbers of the story, re-computed by `story.test.js` ──
 /** The opening question: Tiago's « La Comète », on the commissaire's board. */
-export const HOOK = { OM: 44, OB: 64, ON: 66, OC: 96, r: 52 };
+export const HOOK = { OM: 55, OB: 80, ON: 66, OC: 96, r: 50 };
 /** Place 1: La Boulonnée and the carts of the garage (lengths in cm; r: the rear wheels' distance to the bolt's line). */
 export const GARAGE_SET = {
   team: { OM: 55, OB: 88, ON: 60, OC: 96, r: 70 },
-  wrongHoles: [52, 66],
+  wrongHoles: [50, 70],
   seat: { red: 38.5, blue: 42 },
   predict: [
     { id: 'p1', red: 'M, O, B', blue: 'N, O, C', OM: 25.9, OB: 35, ON: 33.3, OC: 45, r: 28 },
@@ -74,11 +74,11 @@ export const GARAGE_SET = {
   /** VARIER, the reverse: another team's cart on the floor (the second prévoir cart, its order to write). */
   reverse: { OM: 13.6, OB: 32, ON: 18.7, OC: 44, r: 28, sideM: -1, red: 'O, M, B', blue: 'N, O, C' },
   patte: { OM: 41, OB: 50, ON: 61.5, OC: 75, r: 40, off: 8 },
-  mini: { OM: 39.6, OB: 48, ON: 36.3, OC: 44, r: 36 },
+  mini: { OM: 39.6, OB: 48, ON: 33, OC: 40, r: 32 },
 };
 /** Place 2: the carts of the control tent and of the test ramp. */
 export const CONTROLE_SET = {
-  banane: { OM: 42, OB: 66, ON: 49, OC: 77, r: 52, n: 11, mark: 7 },
+  banane: { OM: 50, OB: 70, ON: 55, OC: 77, r: 50, n: 7, mark: 5 },
   requin: { OM: 35, OB: 60, ON: 46, OC: 81, r: 48, n: 12, mark: 7 },
   fusee: { OM: 53.3, OB: 65, ON: 69.7, OC: 85, r: 52 },
   herisson: { OM: 37.7, OB: 65, ON: 43.3, OC: 76, r: 52 },
@@ -98,7 +98,7 @@ export const DEPART_SET = {
 };
 
 const HOOK_SAYS =
-  'Au pied de la côte, la commissaire montre la caisse de Tiago, « La Comète », vue de dessus : 44 cm et 64 cm sur la planche rouge, 66 cm et 96 cm sur la bleue.';
+  'Au pied de la côte, la commissaire montre la caisse de Tiago, « La Comète », vue de dessus : 55 cm et 80 cm sur la planche rouge, 66 cm et 96 cm sur la bleue.';
 
 const STORY0 = {
   title: 'La course de caisses à savon',
@@ -119,10 +119,10 @@ const STORY0 = {
     key: K.preuve,
     // the cart drawn on the commissaire's board (the world's `art.hook`)
     cart: HOOK,
-    proved: '$\\dfrac{44}{64} = 0{,}6875$ et $\\dfrac{66}{96} = 0{,}6875$',
+    proved: '$\\dfrac{55}{80} = 0{,}6875$ et $\\dfrac{66}{96} = 0{,}6875$',
     closeSay: 'Dernière étape : la Comète du début, comme au brevet. Tu as tout pour conclure.',
     problem: {
-      ask: 'La Comète : les planches $[MB]$ et $[NC]$ se croisent au boulon $O$ ; $M, O, B$ et $N, O, C$ sont alignés dans le même ordre. $OM = 44$ cm, $OB = 64$ cm, $ON = 66$ cm, $OC = 96$ cm. 1) Calcule $\\dfrac{OM}{OB}$ et $\\dfrac{ON}{OC}$. 2) Les essieux $(MN)$ et $(BC)$ sont-ils parallèles ? Justifie. 3) La Comète roulera-t-elle tout droit ?',
+      ask: 'La Comète : les planches $[MB]$ et $[NC]$ se croisent au boulon $O$ ; $M, O, B$ et $N, O, C$ sont alignés dans le même ordre. $OM = 55$ cm, $OB = 80$ cm, $ON = 66$ cm, $OC = 96$ cm. 1) Calcule $\\dfrac{OM}{OB}$ et $\\dfrac{ON}{OC}$. 2) Les essieux $(MN)$ et $(BC)$ sont-ils parallèles ? Justifie. 3) La Comète roulera-t-elle tout droit ?',
       lines: [
         '$\\dfrac{OM}{OB} =$ [[0,6875]] et $\\dfrac{ON}{OC} =$ [[0,6875]] : des rapports [[égaux|différents]].',
         'Même ordre : d’après [[la réciproque du théorème de Thalès|le théorème de Thalès]], les essieux [[sont parallèles|ne sont pas parallèles]] : la Comète [[roulera tout droit|tournera]].',
@@ -164,13 +164,13 @@ const STORY0 = {
       },
       {
         topic: 'quotients',
-        q: '$\\dfrac{17}{20}$ et $\\dfrac{25{,}5}{30}$ sont-ils égaux ?',
+        q: '$\\dfrac{17}{20}$ et $\\dfrac{45{,}9}{54}$ sont-ils égaux ?',
         right: 'oui',
         wrong: [
-          ['non : $20 - 17 = 3$ et $30 - 25{,}5 = 4{,}5$', 'On compare des quotients, pas des différences.'],
+          ['non : $20 - 17 = 3$ et $54 - 45{,}9 = 8{,}1$', 'On compare des quotients, pas des différences.'],
           [
             'on ne peut pas savoir',
-            'Deux quotients se comparent toujours : par exemple $17 \\times 30$ et $20 \\times 25{,}5$.',
+            'Deux quotients se comparent toujours : par exemple $17 \\times 54$ et $20 \\times 45{,}9$.',
           ],
         ],
       },
@@ -232,13 +232,13 @@ const STORY0 = {
           r('Il a mis la roue $M$ du côté de $B$ : les points ne sont pas dans le même ordre'),
           w(
             'Il a mal calculé',
-            '$39{,}6 \\div 48 = 0{,}825$ et $36{,}3 \\div 44 = 0{,}825$ : ses divisions sont justes.',
+            '$39{,}6 \\div 48 = 0{,}825$ et $33 \\div 40 = 0{,}825$ : ses divisions sont justes.',
             'ordre',
           ),
           w('Rien : la Mini n’est pas faite pour rouler droit', 'Sur ses plans, ses essieux sont parallèles.', 'ordre'),
         ],
         copy: {
-          ask: 'La Mini de Tiago : ses planches $[MB]$ et $[NC]$ se croisent au boulon $O$, chaque roue avant d’un côté du boulon, chaque roue arrière de l’autre. $OM = 39{,}6$ cm, $OB = 48$ cm, $ON = 36{,}3$ cm, $OC = 44$ cm. 1) Dans quel ordre doivent être les points sur chaque planche ? 2) Calcule les rapports. 3) À quelle condition les essieux $(MN)$ et $(BC)$ sont-ils parallèles ?',
+          ask: 'La Mini de Tiago : ses planches $[MB]$ et $[NC]$ se croisent au boulon $O$, chaque roue avant d’un côté du boulon, chaque roue arrière de l’autre. $OM = 39{,}6$ cm, $OB = 48$ cm, $ON = 33$ cm, $OC = 40$ cm. 1) Dans quel ordre doivent être les points sur chaque planche ? 2) Calcule les rapports. 3) À quelle condition les essieux $(MN)$ et $(BC)$ sont-ils parallèles ?',
           lines: [
             'Rouge : [[$M, O, B$|$O, M, B$|$M, B, O$]] ; bleue : [[$N, O, C$|$O, N, C$|$N, C, O$]].',
             '$\\dfrac{OM}{OB} =$ [[0,825]] et $\\dfrac{ON}{OC} =$ [[0,825]].',
@@ -259,7 +259,7 @@ const STORY0 = {
           r('$\\dfrac{OM}{OB}$ et $\\dfrac{ON}{OC}$'),
           w(
             '$OB - OM$ et $OC - ON$',
-            'La Banane : $66 - 42 = 24$ et $77 - 49 = 28$, différents, et elle roule droit.',
+            'La Banane : $70 - 50 = 20$ et $77 - 55 = 22$, différents, et elle roule droit.',
             'difference',
           ),
           w(
@@ -276,7 +276,7 @@ const STORY0 = {
           r('On compare les deux rapports exactement : égaux, la caisse roule droit'),
           w(
             'On compare les différences des longueurs',
-            'La Banane a deux différences de 24 et 28 cm, et elle roule droit.',
+            'La Banane a deux différences de 20 et 22 cm, et elle roule droit.',
             'difference',
           ),
           w(
@@ -293,13 +293,13 @@ const STORY0 = {
           r('Il a comparé des différences au lieu des rapports'),
           w(
             'Il s’est trompé dans les soustractions',
-            '$66 - 42 = 24$ et $77 - 49 = 28$ : ses soustractions sont justes.',
+            '$70 - 50 = 20$ et $77 - 55 = 22$ : ses soustractions sont justes.',
             'difference',
           ),
           w('Rien : la Banane tourne', 'Tu l’as lâchée : elle a roulé droit.', 'difference'),
         ],
         copy: {
-          ask: 'La Libellule : ses planches $[MB]$ et $[NC]$ se croisent en $O$, les points $M, O, B$ et $N, O, C$ sont alignés dans le même ordre. $OM = 40{,}6$ cm, $OB = 56$ cm, $ON = 49{,}3$ cm, $OC = 68$ cm. 1) Calcule $\\dfrac{OM}{OB}$ et $\\dfrac{ON}{OC}$. 2) Les essieux $(MN)$ et $(BC)$ sont-ils parallèles ? Justifie.',
+          ask: 'La Libellule : ses planches $[MB]$ et $[NC]$ se croisent en $O$, les points $M, O, B$ et $N, O, C$ sont alignés dans le même ordre. $OM = 43{,}5$ cm, $OB = 60$ cm, $ON = 52{,}2$ cm, $OC = 72$ cm. 1) Calcule $\\dfrac{OM}{OB}$ et $\\dfrac{ON}{OC}$. 2) Les essieux $(MN)$ et $(BC)$ sont-ils parallèles ? Justifie.',
           lines: [
             '$\\dfrac{OM}{OB} =$ [[0,725]] et $\\dfrac{ON}{OC} =$ [[0,725]].',
             'Les deux rapports sont [[égaux|différents]], et les points sont [[dans le même ordre|à la même distance de $O$]] : les essieux [[sont parallèles|ne sont pas parallèles]].',
@@ -379,7 +379,7 @@ const STORY0 = {
           w('Rien', 'Lis sa première phrase : il suppose ce qu’il doit démontrer.', 'sens'),
         ],
         copy: {
-          ask: 'Sur une caisse, les planches $[RT]$ et $[SU]$ se croisent au boulon $O$ ; $R, O, T$ et $S, O, U$ sont alignés dans le même ordre. $OR = 52{,}8$ cm, $OT = 55$ cm, $OS = 67{,}2$ cm, $OU = 70$ cm. 1) Calcule $\\dfrac{OR}{OT}$ et $\\dfrac{OS}{OU}$. 2) Démontre que les essieux $(RS)$ et $(TU)$ sont parallèles. 3) Hors programme : même question avec $OR = 62{,}9$ cm et $OT = 66$ cm, le quotient arrondi au millième.',
+          ask: 'Sur une caisse, les planches $[RT]$ et $[SU]$ se croisent au boulon $O$ ; $R, O, T$ et $S, O, U$ sont alignés dans le même ordre. $OR = 52{,}8$ cm, $OT = 55$ cm, $OS = 72$ cm, $OU = 75$ cm. 1) Calcule $\\dfrac{OR}{OT}$ et $\\dfrac{OS}{OU}$. 2) Démontre que les essieux $(RS)$ et $(TU)$ sont parallèles. 3) Hors programme : même question avec $OR = 62{,}9$ cm et $OT = 66$ cm, le quotient arrondi au millième.',
           lines: [
             '$\\dfrac{OR}{OT} =$ [[0,96]] et $\\dfrac{OS}{OU} =$ [[0,96]].',
             'Même ordre, rapports égaux : $(RS)$ [[est parallèle à|n’est pas parallèle à]] $(TU)$ d’après [[la réciproque du théorème de Thalès|le théorème de Thalès]].',
@@ -403,10 +403,10 @@ const STORY0 = {
       ],
       trap: 'De bonnes longueurs du mauvais côté de $O$ : les droites ne sont pas parallèles. Un point hors de sa droite non plus.',
       exam: {
-        ask: 'La Mini : $OM = 39{,}6$, $OB = 48$, $ON = 36{,}3$, $OC = 44$. Dans quel ordre doivent être les points ?',
+        ask: 'La Mini : $OM = 39{,}6$, $OB = 48$, $ON = 33$, $OC = 40$. Dans quel ordre doivent être les points ?',
         answer: [
           '$M, O, B$ et $N, O, C$ : le même ordre.',
-          'Puis $\\dfrac{39{,}6}{48} = 0{,}825$ et $\\dfrac{36{,}3}{44} = 0{,}825$.',
+          'Puis $\\dfrac{39{,}6}{48} = 0{,}825$ et $\\dfrac{33}{40} = 0{,}825$.',
         ],
       },
       short: 'le même ordre sur les deux droites',
@@ -416,7 +416,7 @@ const STORY0 = {
       icon: '📏',
       title: 'Comparer les deux rapports',
       idea: 'Les points sont alignés dans le même ordre. Si $\\dfrac{OM}{OB} = \\dfrac{ON}{OC}$, alors $(MN)$ et $(BC)$ sont parallèles. On compare exactement : en fractions, en quotients exacts, ou par les produits en croix $OM \\times OC$ et $OB \\times ON$.',
-      formula: '\\dfrac{42}{66} = \\dfrac{7}{11} = \\dfrac{49}{77}',
+      formula: '\\dfrac{50}{70} = \\dfrac{5}{7} = \\dfrac{55}{77}',
       method: [
         'Je vérifie l’ordre.',
         'Je calcule les deux rapports, chacun sur sa droite.',
@@ -424,9 +424,9 @@ const STORY0 = {
       ],
       trap: 'Deux quotients arrondis pareil ne sont pas forcément égaux (la Tortue : 0,68 et 0,6848…). Comparer des différences ne prouve rien.',
       exam: {
-        ask: 'La Libellule : $OM = 40{,}6$, $OB = 56$, $ON = 49{,}3$, $OC = 68$, même ordre. Les essieux sont-ils parallèles ?',
+        ask: 'La Libellule : $OM = 43{,}5$, $OB = 60$, $ON = 52{,}2$, $OC = 72$, même ordre. Les essieux sont-ils parallèles ?',
         answer: [
-          '$\\dfrac{40{,}6}{56} = 0{,}725$ et $\\dfrac{49{,}3}{68} = 0{,}725$',
+          '$\\dfrac{43{,}5}{60} = 0{,}725$ et $\\dfrac{52{,}2}{72} = 0{,}725$',
           'Les rapports sont égaux : les essieux sont parallèles.',
         ],
       },
@@ -445,7 +445,7 @@ const STORY0 = {
       ],
       trap: 'Le théorème de Thalès sert dans l’autre sens : il PART de droites parallèles. Sans le même ordre, la réciproque ne dit rien. Hors programme en 2020, au programme en 2028 : la contraposée. Même ordre et $\\dfrac{OM}{OB} \\neq \\dfrac{ON}{OC}$ : les droites ne sont pas parallèles.',
       exam: {
-        ask: '$OR = 52{,}8$, $OT = 55$, $OS = 67{,}2$, $OU = 70$, même ordre. Démontre que $(RS) \\parallel (TU)$.',
+        ask: '$OR = 52{,}8$, $OT = 55$, $OS = 72$, $OU = 75$, même ordre. Démontre que $(RS) \\parallel (TU)$.',
         answer: [
           'On sait que $\\dfrac{OR}{OT} = 0{,}96$ et $\\dfrac{OS}{OU} = 0{,}96$, même ordre.',
           'Or, d’après la réciproque du théorème de Thalès, $(RS) \\parallel (TU)$.',
@@ -522,7 +522,7 @@ const STORY0 = {
     sort: [
       {
         key: K.rapports,
-        text: '✏️ $\\dfrac{23}{40} = \\dfrac{29{,}9}{52}$, $M, O, B$ et $N, O, C$ dans cet ordre : les droites sont…',
+        text: '✏️ $\\dfrac{23}{40} = \\dfrac{39{,}1}{68}$, $M, O, B$ et $N, O, C$ dans cet ordre : les droites sont…',
         choices: [
           r('parallèles'),
           w('pas parallèles', 'Même ordre et rapports égaux : rien ne les fait se couper.', 'ordre'),
@@ -530,7 +530,7 @@ const STORY0 = {
       },
       {
         key: K.ordre,
-        text: '✏️ $\\dfrac{36{,}1}{38} = \\dfrac{39{,}9}{42}$, mais $M, O, B$ et $O, N, C$ : les droites sont…',
+        text: '✏️ $\\dfrac{30{,}4}{32} = \\dfrac{51{,}3}{54}$, mais $M, O, B$ et $O, N, C$ : les droites sont…',
         choices: [r('pas parallèles'), w('parallèles', 'Les points ne sont pas dans le même ordre.', 'ordre')],
       },
       {
@@ -543,7 +543,7 @@ const STORY0 = {
       },
       {
         key: K.ordre,
-        text: '✏️ $\\dfrac{22}{40} = \\dfrac{20{,}9}{38}$, $O, M, B$ et $O, N, C$ : les droites sont…',
+        text: '✏️ $\\dfrac{22}{40} = \\dfrac{33}{60}$, $O, M, B$ et $O, N, C$ : les droites sont…',
         choices: [r('parallèles'), w('pas parallèles', '$O, M, B$ et $O, N, C$ : c’est aussi le même ordre.', 'ordre')],
       },
     ],
@@ -622,7 +622,7 @@ const STORY0 = {
       gaugeOn: (n, mark) => `La roue avant tombe pile sur le trait ${mark} des ${n} parts.`,
       gaugeOff: (n, at) => `La roue avant tombe entre deux traits : à ${his(at, 2)} parts sur ${n}.`,
       bananeBlue: 'Sur la rouge, la roue tombe sur un trait. Essaie la planche bleue.',
-      bananeBoth: 'Sur les deux planches, la roue avant tombe sur le trait 7 des 11 parts.',
+      bananeBoth: 'Sur les deux planches, la roue avant tombe sur le trait 5 des 7 parts.',
       stampQ: 'Porte un tampon sur la fiche, puis lâche la caisse.',
       stampHow: 'Glisse un tampon sur la fiche de contrôle.',
       releaseBtn: 'Lâcher ▸',
@@ -674,7 +674,7 @@ const STORY0 = {
       crossSmall: 'tape le produit',
       crossNo: (v) => `${his(v)} : refais la multiplication.`,
       crossOk: '3 760,4 et 3 787 : les produits en croix ne sont pas égaux.',
-      tiago: 'Tiago, sur la Banane : « 66 moins 42 égale 24, 77 moins 49 égale 28 : pas parallèles. »',
+      tiago: 'Tiago, sur la Banane : « 70 moins 50 égale 20, 77 moins 55 égale 22 : pas parallèles. »',
       tiagoQ: 'Qu’a fait Tiago ?',
       tiagoOk: 'Oui : il a comparé des différences.',
       copy: 'Dernière étape de la tente : la Libellule, comme au brevet.',

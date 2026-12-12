@@ -117,10 +117,10 @@ export const KNOWLEDGE_GRAPH = frAll({
       lane: 'end',
       requires: 'rapports-egaux',
       title: 'Le contrôle technique',
-      subtitle: 'la Banane : $42$ et $66$ sur la rouge, $49$ et $77$ sur la bleue',
+      subtitle: 'la Banane : $50$ et $70$ sur la rouge, $55$ et $77$ sur la bleue',
       context: {
-        formula: '$\\dfrac{42}{66} = \\dfrac{7}{11} = \\dfrac{49}{77}$',
-        text: 'Les points sont dans le même ordre et les deux rapports valent $\\dfrac{7}{11}$ : les produits en croix font tous deux $3\\,234$. Les deux essieux sont parallèles, la Banane roule droit.',
+        formula: '$\\dfrac{50}{70} = \\dfrac{5}{7} = \\dfrac{55}{77}$',
+        text: 'Les points sont dans le même ordre et les deux rapports valent $\\dfrac{5}{7}$ : les produits en croix font tous deux $3\\,850$. Les deux essieux sont parallèles, la Banane roule droit.',
       },
       reveals: [],
     },
@@ -243,8 +243,8 @@ export const LESSON_KNOWLEDGE = {
         memo: {
           rule: '\\dfrac{OM}{OB} \\textcolor{#e11d48}{=} \\dfrac{ON}{OC} \\iff OM \\times OC \\textcolor{#e11d48}{=} OB \\times ON',
           hook: 'Chaque rapport sur sa droite, comparés exactement',
-          example: '\\dfrac{42}{66} = \\dfrac{7}{11} \\quad \\dfrac{49}{77} = \\dfrac{7}{11}',
-          trap: 'Comparer des arrondis ($0{,}68$ et $0{,}68$) ou des différences ($66 - 42$ et $77 - 49$)',
+          example: '\\dfrac{50}{70} = \\dfrac{5}{7} \\quad \\dfrac{55}{77} = \\dfrac{5}{7}',
+          trap: 'Comparer des arrondis ($0{,}68$ et $0{,}68$) ou des différences ($70 - 50$ et $77 - 55$)',
           exam: 'Je calcule les deux rapports séparément, puis j’écris s’ils sont égaux ou non',
           chip: '\\dfrac{OM}{OB} \\textcolor{#e11d48}{=} \\dfrac{ON}{OC}',
           quiz: [

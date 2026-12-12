@@ -26,7 +26,7 @@
     }
   },
   "statement": {
-    "content": "On découpe le patron d’un étui à lunettes : un pavé droit de longueur $9$ cm, de largeur $4$ cm et de hauteur $2$ cm. Quatre faces de longueur $9$ cm forment une bande ; les deux autres faces la ferment."
+    "content": "On découpe le patron d’un étui à lunettes : un pavé droit de longueur $9$ cm, de largeur $4$ cm et de hauteur $3$ cm. Quatre faces de longueur $9$ cm forment une bande ; les deux autres faces la ferment."
   },
   "questions": [
     {
@@ -41,7 +41,7 @@
       ],
       "cognitiveDemand": "apply",
       "answerType": "rational",
-      "expectedAnswer": "124",
+      "expectedAnswer": "150",
       "answerFormat": "Un nombre entier",
       "hints": [
         {
@@ -52,18 +52,18 @@
         {
           "id": "h2",
           "type": "direction",
-          "content": "Additionne deux fois $9 \\times 4$, deux fois $9 \\times 2$ et deux fois $4 \\times 2$."
+          "content": "Additionne deux fois $9 \\times 4$, deux fois $9 \\times 3$ et deux fois $4 \\times 3$."
         }
       ],
       "feedback": {
-        "correct": "$2 \\times (36 + 18 + 8) = 124$ cm².",
+        "correct": "$2 \\times (36 + 27 + 12) = 150$ cm².",
         "incorrect": "Vérifie que tu as bien six faces : deux de chaque sorte de rectangle."
       },
       "solution": {
         "lines": [
-          "$2 \\times (9 \\times 4 + 9 \\times 2 + 4 \\times 2) = 124$"
+          "$2 \\times (9 \\times 4 + 9 \\times 3 + 4 \\times 3) = 150$"
         ],
-        "result": "124"
+        "result": "150"
       },
       "timeSeconds": 90
     },
@@ -79,7 +79,7 @@
       ],
       "cognitiveDemand": "apply",
       "answerType": "rational",
-      "expectedAnswer": "12",
+      "expectedAnswer": "14",
       "answerFormat": "Un nombre entier",
       "hints": [
         {
@@ -90,18 +90,18 @@
         {
           "id": "h2",
           "type": "direction",
-          "content": "Additionne $4$, $2$, $4$ et $2$."
+          "content": "Additionne $4$, $3$, $4$ et $3$."
         }
       ],
       "feedback": {
-        "correct": "$2 \\times (4 + 2) = 12$ cm.",
+        "correct": "$2 \\times (4 + 3) = 14$ cm.",
         "incorrect": "La bande fait le tour d’une face de bout : compte chacun de ses quatre côtés."
       },
       "solution": {
         "lines": [
-          "$2 \\times (4 + 2) = 12$"
+          "$2 \\times (4 + 3) = 14$"
         ],
-        "result": "12"
+        "result": "14"
       },
       "timeSeconds": 60
     }

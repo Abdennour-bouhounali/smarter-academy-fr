@@ -3,7 +3,7 @@
  * control tent at the top of the côte: the inspection bench on the left (3,6 px/cm), the sheet « Fiche de contrôle »
  * pinned top right with its two stamps, the test ramp along the bottom (24 m, 36 px a metre, the bales at 1,5 m).
  * VIVRE: the chalk gauge laid on a plank cuts its rear half in n equal parts (n typed, or the dial slid) — on the
- * Banane the front wheel falls on mark 7 of 11 on BOTH planks; on the Requin, never on the blue one; a stamp carried on
+ * Banane the front wheel falls on mark 5 of 7 on BOTH planks; on the Requin, never on the blue one; a stamp carried on
  * the sheet, « Lâcher »: the cart rolls straight or curves into the bales. Then the quotients typed (the Fusée, the
  * Hérisson). DIRE, PRÉVOIR (two quotients typed, the cart released; a new cart after a miss), VARIER (the Grillon's
  * loose wheel, its distance typed; the Tortue's rounded « 0,68 et 0,68 »; Tiago's differences), ÉCRIRE, the window.

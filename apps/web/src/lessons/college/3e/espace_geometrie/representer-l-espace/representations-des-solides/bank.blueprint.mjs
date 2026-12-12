@@ -187,7 +187,7 @@ const patronPave = {
   minutes: 4,
   cases: [
     [8, 5, 3, 'une boîte à thé'],
-    [9, 4, 2, 'un étui à lunettes'],
+    [9, 4, 3, 'un étui à lunettes'],
     [7, 6, 5, 'une boîte à gâteaux'],
     [14, 3, 2, 'une boîte à crayons'],
     [6, 4, 4, 'une boîte à savon'],

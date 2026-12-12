@@ -526,7 +526,7 @@ const brevet = {
   cases: [
     ['Un trophée', 10, 12, 4],
     ['Une pyramide de jardin', 12, 20, 3],
-    ['Un pendentif', 15, 11, 6],
+    ['Un pendentif', 15, 13, 6],
     ['Un clocher', 20, 30, 5],
     ['Une sculpture', 24, 40, 18],
   ],

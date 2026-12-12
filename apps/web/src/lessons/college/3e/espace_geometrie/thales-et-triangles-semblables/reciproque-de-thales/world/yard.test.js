@@ -34,25 +34,25 @@ describe('the yard and the quick questions of « reciproque-de-thales »', () =>
         q.q,
       ).toBe(true);
     }
-    // by hand: 17 × 30 = 510 = 20 × 25,5 ; 19 ÷ 25 = 0,76 ; 9 × 8 = 72 = 12 × 6
-    expect(17 * 30).toBe(510);
-    expect(20 * 25.5).toBe(510);
+    // by hand: 17 × 54 = 918 = 20 × 45,9 ; 19 ÷ 25 = 0,76 ; 9 × 8 = 72 = 12 × 6
+    expect(17 * 54).toBe(918);
+    expect(Math.round(20 * 45.9 * 10) / 10).toBe(918);
     expect(19 / 25).toBe(0.76);
     expect([9 * 8, 12 * 6]).toEqual([72, 72]);
     expect(3 * 8).toBe(5 * 4.8);
   });
 
-  it('the carnet: the order’s code, the Banane’s 7/11, the property and the conclusion', () => {
+  it('the carnet: the order’s code, the Banane’s 5/7, the property and the conclusion', () => {
     expect(holes(WRITTEN.ordre.template)).toEqual([2]);
     expect(holds(WRITTEN.ordre.evidence, [2])).toBe(true);
     expect(holds(WRITTEN.ordre.evidence, [1])).toBe(false);
-    // 42/66: both divided by gcd 6 = 7/11 — and 49/77 is 7/11 as well
-    const g = gcd(42, 66);
-    expect([42 / g, 66 / g]).toEqual([7, 11]);
-    expect([49 / gcd(49, 77), 77 / gcd(49, 77)]).toEqual([7, 11]);
-    expect(holes(WRITTEN.rapports.template)).toEqual([7, 11]);
-    expect(holds(WRITTEN.rapports.evidence, [7, 11])).toBe(true);
-    expect(holds(WRITTEN.rapports.evidence, [11, 7])).toBe(false);
+    // 50/70: both divided by gcd 10 = 5/7 — and 55/77 is 5/7 as well
+    const g = gcd(50, 70);
+    expect([50 / g, 70 / g]).toEqual([5, 7]);
+    expect([55 / gcd(55, 77), 77 / gcd(55, 77)]).toEqual([5, 7]);
+    expect(holes(WRITTEN.rapports.template)).toEqual([5, 7]);
+    expect(holds(WRITTEN.rapports.evidence, [5, 7])).toBe(true);
+    expect(holds(WRITTEN.rapports.evidence, [7, 5])).toBe(false);
     expect(holes(WRITTEN.preuve.template)).toEqual([1, 1]);
     expect(holds(WRITTEN.preuve.evidence, [1, 1])).toBe(true);
     expect(holds(WRITTEN.preuve.evidence, [2, 1])).toBe(false);
@@ -61,17 +61,17 @@ describe('the yard and the quick questions of « reciproque-de-thales »', () =>
     expect(Math.round((69.7 / 85) * 1e6) / 1e6).toBe(0.82);
   });
 
-  it('the brevet: La Comète — same order, 44/64 = 11/16 = 66/96, the converse; the Hérisson beyond the programme', () => {
+  it('the brevet: La Comète — same order, 55/80 = 11/16 = 66/96, the converse; the Hérisson beyond the programme', () => {
     const [p1, p2, p3, p4] = BREVET.parts;
     expect(BREVET.parts.map((p) => p.key)).toEqual(['meme-ordre', 'rapports-egaux', 'demonstration', 'demonstration']);
     expect(BREVET.parts.map((p) => holes(p.template))).toEqual([[1], [11, 16], [1, 1], [3, 2]]);
-    const g = gcd(44, 64);
-    expect([44 / g, 64 / g]).toEqual([11, 16]);
+    const g = gcd(55, 80);
+    expect([55 / g, 80 / g]).toEqual([11, 16]);
     expect([66 / gcd(66, 96), 96 / gcd(66, 96)]).toEqual([11, 16]);
     expect(holds(p1.evidence, [1])).toBe(true);
     expect(holds(p1.evidence, [2])).toBe(false);
     expect(holds(p2.evidence, [11, 16])).toBe(true);
-    expect(holds(p2.evidence, [44, 64])).toBe(false);
+    expect(holds(p2.evidence, [55, 80])).toBe(false);
     expect(holds(p3.evidence, [1, 1])).toBe(true);
     expect(holds(p3.evidence, [2, 1])).toBe(false);
     // the Hérisson: 37,7/65 = 0,58 against 43,3/76 ≈ 0,5697 — the contrapositive, not parallel; sent under P4

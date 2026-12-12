@@ -333,8 +333,8 @@ await w.run(async () => {
     if (!NOVOICE) await textLights('the opening question');
     const hookText = await page.locator('[data-k2-card="hook"] svg').first().textContent();
     w.check(
-      ['44', '64', '66', '96'].every((n) => hookText.includes(`${n} cm`)),
-      'the opening question: La Comète’s four lengths (44, 64, 66, 96 cm) are drawn',
+      ['55', '80', '66', '96'].every((n) => hookText.includes(`${n} cm`)),
+      'the opening question: La Comète’s four lengths (55, 80, 66, 96 cm) are drawn',
     );
     await w.shot(page, '05-hook');
     await dark('the opening question');
@@ -473,16 +473,16 @@ await w.run(async () => {
     await noCover('controle');
     await dark('controle');
     await zeroSize('controle');
-    // the gauge carried with the mouse onto the red plank's rear half; 5 parts typed (between two marks), then 11
-    await mouseDrag(await at('gauge'), await plankAt('red', 33, V));
+    // the gauge carried with the mouse onto the red plank's rear half; 5 parts typed (between two marks), then 7
+    await mouseDrag(await at('gauge'), await plankAt('red', 35, V));
     await placeState((s) => s.gauge?.plank === 'red');
     await page.fill('[data-k2-input="co-parts"]', '5');
     await page.press('[data-k2-input="co-parts"]', 'Enter');
     await placeState((s) => s.gauge.n === 5);
     await said(/entre deux traits/, 'controle: 5 parts are told by where HIS wheel falls');
-    await page.fill('[data-k2-input="co-parts"]', '11');
+    await page.fill('[data-k2-input="co-parts"]', '7');
     await page.press('[data-k2-input="co-parts"]', 'Enter');
-    await placeState((s) => s.gauge.n === 11);
+    await placeState((s) => s.gauge.n === 7);
     // the blue plank tapped: the gauge moves there
     await page.mouse.click(...(await plankAt('blue', 38.5, V)));
     await placeState((s) => s.stampsLive, null, 30000);

@@ -207,7 +207,7 @@ const croix = {
   minutes: 4,
   cases: [
     [4.5, 12, 6.3, 16.8],
-    [5.2, 17, 7.3, 24],
+    [3.7, 11, 5.1, 15],
     [11.7, 15, 42.9, 55],
     [8.8, 32, 15.4, 56],
     [19.5, 30, 20.2, 31],
@@ -269,7 +269,7 @@ const conclure = {
     [['R', 'O', 'S'], ['O', 'T', 'U'], 30.8, 35, 83.6, 95],
     [['O', 'R', 'S'], ['O', 'T', 'U'], 10.4, 65, 14.4, 90],
     [['R', 'O', 'S'], ['T', 'O', 'U'], 17.1, 45, 27.3, 70],
-    [['R', 'O', 'S'], ['U', 'T', 'O'], 23.1, 35, 62.7, 95],
+    [['R', 'O', 'S'], ['U', 'T', 'O'], 34.2, 45, 57, 75],
   ],
   build: ([o1, o2, or, os, ot, ou]) => {
     const r1 = ratio(or, os);
@@ -394,7 +394,7 @@ const longueur = {
     [13, 20, 16.9],
     [8.4, 24, 9.8],
     [18.4, 20, 34.5],
-    [5.4, 15, 8.1],
+    [4.2, 12, 9.1],
     [12.4, 40, 9.3],
   ],
   build: ([om, ob, on]) => {
@@ -525,7 +525,7 @@ const brevet = {
       95,
     ],
     ['Les deux pieds d’un tréteau', 'la planche', 'le sol', ['A', 'O', 'B'], ['O', 'C', 'D'], 27.9, 45, 37.2, 60],
-    ['Les deux pieds d’une chaise pliante', 'l’assise', 'le sol', ['A', 'O', 'B'], ['C', 'O', 'D'], 41.6, 65, 56.7, 90],
+    ['Les deux pieds d’une chaise pliante', 'l’assise', 'le sol', ['A', 'O', 'B'], ['C', 'O', 'D'], 41.6, 65, 55.8, 90],
     [
       'Les deux côtés d’un porte-revues',
       'la barre du haut',

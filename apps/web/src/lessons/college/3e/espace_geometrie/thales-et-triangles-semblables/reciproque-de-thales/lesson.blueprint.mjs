@@ -95,8 +95,8 @@ export default {
           'Les points sont alignés dans le même ordre. On calcule $\\dfrac{OM}{OB}$ et $\\dfrac{ON}{OC}$, chaque rapport sur sa droite, et on les compare EXACTEMENT : en quotients exacts, en fractions, ou par les produits en croix $OM \\times OC$ et $OB \\times ON$. S’ils sont égaux, les droites $(MN)$ et $(BC)$ sont parallèles. Deux quotients arrondis pareil ne prouvent rien, et des différences ne se comparent pas.',
         rule: '\\dfrac{OM}{OB} {{=}} \\dfrac{ON}{OC} \\iff OM \\times OC {{=}} OB \\times ON',
         hook: 'Chaque rapport sur sa droite, comparés exactement',
-        example: '\\dfrac{42}{66} = \\dfrac{7}{11} \\quad \\dfrac{49}{77} = \\dfrac{7}{11}',
-        trap: 'Comparer des arrondis ($0{,}68$ et $0{,}68$) ou des différences ($66 - 42$ et $77 - 49$)',
+        example: '\\dfrac{50}{70} = \\dfrac{5}{7} \\quad \\dfrac{55}{77} = \\dfrac{5}{7}',
+        trap: 'Comparer des arrondis ($0{,}68$ et $0{,}68$) ou des différences ($70 - 50$ et $77 - 55$)',
         exam: 'Je calcule les deux rapports séparément, puis j’écris s’ils sont égaux ou non',
         chip: '\\dfrac{OM}{OB} {{=}} \\dfrac{ON}{OC}',
       },
@@ -110,9 +110,9 @@ export default {
       },
       example: {
         title: 'Le contrôle technique',
-        subtitle: 'la Banane : $42$ et $66$ sur la rouge, $49$ et $77$ sur la bleue',
-        formula: '\\dfrac{42}{66} = \\dfrac{7}{11} = \\dfrac{49}{77}',
-        text: 'Les points sont dans le même ordre et les deux rapports valent $\\dfrac{7}{11}$ : les produits en croix font tous deux $3\\,234$. Les deux essieux sont parallèles, la Banane roule droit.',
+        subtitle: 'la Banane : $50$ et $70$ sur la rouge, $55$ et $77$ sur la bleue',
+        formula: '\\dfrac{50}{70} = \\dfrac{5}{7} = \\dfrac{55}{77}',
+        text: 'Les points sont dans le même ordre et les deux rapports valent $\\dfrac{5}{7}$ : les produits en croix font tous deux $3\\,850$. Les deux essieux sont parallèles, la Banane roule droit.',
       },
       quiz: [
         {

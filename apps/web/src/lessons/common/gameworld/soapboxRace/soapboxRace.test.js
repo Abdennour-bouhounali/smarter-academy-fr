@@ -51,7 +51,7 @@ describe('soapbox-race: the scene box and the decors', () => {
     }
   });
   it('no text under 13 px in the drawings', () => {
-    const all = [rampSvg(), hookSvg({ OM: 44, OB: 64, ON: 66, OC: 96, r: 52 })].join('');
+    const all = [rampSvg(), hookSvg({ OM: 55, OB: 80, ON: 66, OC: 96, r: 50 })].join('');
     for (const m of all.matchAll(/font-size="(\d+)"/g)) expect(Number(m[1])).toBeGreaterThanOrEqual(13);
   });
   it('a number inside a formula', () => {
@@ -77,11 +77,11 @@ describe('soapbox-race: the cart', () => {
   it('parallel axles exactly when the ratios are equal and the order the same — against the oracle', () => {
     const cases = [
       [55, 88, 60, 96, 70],
-      [44, 64, 66, 96, 52],
-      [42, 66, 49, 77, 52],
+      [55, 80, 66, 96, 50],
+      [35, 55, 49, 77, 44],
       [35, 60, 46, 81, 48],
       [37.7, 65, 43.3, 76, 52],
-      [39.6, 48, 36.3, 44, 36],
+      [39.6, 48, 33, 40, 32],
       [58.5, 65, 63, 72, 50],
     ];
     for (const [OM, OB, ON, OC, r] of cases)
@@ -123,7 +123,7 @@ describe('soapbox-race: the cart', () => {
     expect(orderOf(95, 88, ['M', 'B'])).toBe('O, B, M');
   });
   it('the chalk gauge: n parts of the rear half, the front wheel on a mark or between two', () => {
-    expect(gaugeAt(42, 66, 11)).toEqual({ at: 7, on: true, mark: 7 });
+    expect(gaugeAt(35, 55, 11)).toEqual({ at: 7, on: true, mark: 7 });
     expect(gaugeAt(49, 77, 11).on).toBe(true);
     expect(gaugeAt(35, 60, 12)).toEqual({ at: 7, on: true, mark: 7 });
     const blue = gaugeAt(46, 81, 12);
@@ -142,13 +142,13 @@ describe('soapbox-race: the cart', () => {
     expect(Math.abs(p.deg)).toBeGreaterThan(0);
   });
   it('the drawing: hooks for the planks, the bolt and the lengths; nothing broken', () => {
-    const c = cartFrom({ OM: 44, OB: 64, ON: 66, OC: 96, r: 52 });
+    const c = cartFrom({ OM: 55, OB: 80, ON: 66, OC: 96, r: 50 });
     const svg = cartSvg(c, { ox: 300, oy: 300, k: 2.4 }, { axles: true, labels: [['red', -44, '44 cm']] });
     expect(svg).toContain('data-ks-plank="red"');
     expect(svg).toContain('data-ks-plank="blue"');
     expect(svg).not.toMatch(/NaN|undefined|Infinity/);
-    const hook = hookSvg({ OM: 44, OB: 64, ON: 66, OC: 96, r: 52 });
-    for (const n of ['44 cm', '64 cm', '66 cm', '96 cm']) expect(hook).toContain(n);
+    const hook = hookSvg({ OM: 55, OB: 80, ON: 66, OC: 96, r: 50 });
+    for (const n of ['55 cm', '80 cm', '66 cm', '96 cm']) expect(hook).toContain(n);
     expect(hook).not.toMatch(/NaN|undefined/);
     const sketch = sketchSvg(480, 300, { red: 'M, O, B', blue: 'O, N, C', lines: true });
     expect(sketch).toContain('sans respecter l’échelle');
@@ -191,12 +191,12 @@ describe('soapbox-race: the fiche writes the proof the figure allows', () => {
     const her = proofOf({ OM: 37.7, OB: 65, ON: 43.3, OC: 76, sideM: 1, off: 0 });
     expect(her.kind).toBe('contraposee');
     expect(her.lines[0]).toMatch(/Hors programme en 2020/);
-    expect(proofOf({ OM: 39.6, OB: 48, ON: 36.3, OC: 44, sideM: -1, off: 0 }).kind).toBe('ordre');
+    expect(proofOf({ OM: 39.6, OB: 48, ON: 33, OC: 40, sideM: -1, off: 0 }).kind).toBe('ordre');
     expect(proofOf({ ...team, off: 8 }).kind).toBe('aligne');
     for (const p of [her, proofOf(team)]) expect(p.lines.length).toBeLessThanOrEqual(4);
   });
   it('equal ratios to the hundredth, on integers', () => {
-    expect(equalRatios(42, 66, 49, 77)).toBe(true);
+    expect(equalRatios(35, 55, 49, 77)).toBe(true);
     expect(equalRatios(47.6, 70, 54.1, 79)).toBe(false);
     expect(equalRatios(35, 60, 47.25, 81)).toBe(true);
   });
@@ -233,7 +233,7 @@ describe('soapbox-race: the benches of the fiche', () => {
   it('fiche: the Mini signed once its wheel M is back in front of the bolt', () => {
     const spec = benchOf({ kind: 'fiche' });
     expect(spec.draw(spec.first).tone).toBe('no');
-    proveBench(spec, [{ sideM: 1 }], [{ OM: 1, ON: 1 }, { OM: 48, ON: 44 }, { off: 8 }]);
+    proveBench(spec, [{ sideM: 1 }], [{ OM: 1, ON: 1 }, { OM: 48, ON: 40 }, { off: 8 }]);
     expect(spec.draw({ ...spec.first, sideM: 1 }).formula).toContain('réciproque');
   });
 });

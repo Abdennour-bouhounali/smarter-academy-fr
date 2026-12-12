@@ -140,7 +140,7 @@ function chassisBench() {
 const PV = { ox: 150, oy: 140, k: 1.9 };
 const RAMPV = { x0: 40, y: 312, k: 26 };
 const PISTE = {
-  banane: { OM: 42, OB: 66, ON: 49, OC: 77 },
+  banane: { OM: 50, OB: 70, ON: 55, OC: 77 },
   requin: { OM: 35, OB: 60, ON: 46, OC: 81 },
   tortue: { OM: 47.6, OB: 70, ON: 54.1, OC: 79 },
   fusee: { OM: 53.3, OB: 65, ON: 69.7, OC: 85 },
@@ -154,7 +154,7 @@ function pisteBench() {
       { id: 'ON', before: 'ON', after: 'cm', min: 1, max: (v) => v.OC, digits: 2, size: 5, hook: 'data-ks-lab-on' },
     ],
     cases: [
-      { label: 'La Banane', set: { ...PISTE.banane, n: 11 } },
+      { label: 'La Banane', set: { ...PISTE.banane, n: 7 } },
       { label: 'Le Requin', set: { ...PISTE.requin, n: 12 } },
       { label: 'piège : la Tortue', set: { ...PISTE.tortue, n: 10 } },
       { label: 'La Fusée', set: { ...PISTE.fusee, n: 10 } },
@@ -235,7 +235,7 @@ const FV = { ox: 260, oy: 185, k: 2.2 };
 const FICHE = {
   boulonnee: { OM: 55, OB: 88, ON: 60, OC: 96, r: 70, sideM: 1, off: 0 },
   herisson: { OM: 37.7, OB: 65, ON: 43.3, OC: 76, r: 52, sideM: 1, off: 0 },
-  mini: { OM: 39.6, OB: 48, ON: 36.3, OC: 44, r: 36, sideM: -1, off: 0 },
+  mini: { OM: 39.6, OB: 48, ON: 33, OC: 40, r: 32, sideM: -1, off: 0 },
   patte: { OM: 41, OB: 50, ON: 61.5, OC: 75, r: 40, sideM: 1, off: 8 },
 };
 /** The proof the figure allows (PURE): its kind and its four lines at most. */
@@ -294,7 +294,7 @@ function ficheBench() {
     quests: [
       {
         ask: 'Règle la Mini de Tiago pour que sa fiche se signe.',
-        ok: (v) => v.OB === 48 && v.OC === 44 && v.sideM === 1 && !v.off && proofOf(v).kind === 'reciproque',
+        ok: (v) => v.OB === 48 && v.OC === 40 && v.sideM === 1 && !v.off && proofOf(v).kind === 'reciproque',
       },
     ],
     settle: (v) => ({ OM: clamp(round(v.OM, 1), 1, v.OB), ON: clamp(round(v.ON, 1), 1, v.OC) }),

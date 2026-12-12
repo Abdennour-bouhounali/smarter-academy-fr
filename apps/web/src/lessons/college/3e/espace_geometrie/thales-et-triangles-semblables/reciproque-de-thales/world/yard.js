@@ -192,10 +192,10 @@ const QUESTIONS = [
   },
   {
     skill: 'quotients',
-    q: '$\\dfrac{17}{20}$ et $\\dfrac{25{,}5}{30}$ sont…',
+    q: '$\\dfrac{17}{20}$ et $\\dfrac{45{,}9}{54}$ sont…',
     o: ['égaux', 'différents', 'impossibles à comparer'],
     a: 0,
-    why: '$17 \\times 30 = 510$ et $20 \\times 25{,}5 = 510$.',
+    why: '$17 \\times 54 = 918$ et $20 \\times 45{,}9 = 918$.',
   },
   {
     skill: 'quotients',
@@ -222,7 +222,7 @@ const QUESTIONS = [
 const NO = [
   [null, 'Ici $M$ serait entre $O$ et $B$.', 'Ici $B$ serait au milieu.'],
   [null, 'Ici $O$ serait au milieu.', 'Ici $B$ serait au milieu.'],
-  [null, '$17 \\times 30$ et $20 \\times 25{,}5$ sont égaux.', 'On compare toujours avec les produits en croix.'],
+  [null, '$17 \\times 54$ et $20 \\times 45{,}9$ sont égaux.', 'On compare toujours avec les produits en croix.'],
   [null, 'Le quotient est retourné.', '$25 - 19$ : on a soustrait.'],
   [null, 'Chaque rapport reste sur sa droite.', 'Le théorème parle de quotients.'],
   [null, 'Partir de rapports égaux, c’est l’autre sens.', 'C’est le théorème de Pythagore.'],

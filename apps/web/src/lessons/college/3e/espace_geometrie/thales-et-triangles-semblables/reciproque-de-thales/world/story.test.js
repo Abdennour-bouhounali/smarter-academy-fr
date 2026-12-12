@@ -86,7 +86,7 @@ describe('the story', () => {
     expect(Object.values(STORY.windows).map((w) => w.lab.kind)).toEqual(['chassis', 'piste', 'fiche']);
     for (const p of STORY.places) expect(p.name.length, p.name).toBeLessThanOrEqual(20);
   });
-  it('the opening question: La Comète, 44/64 = 66/96 = 0,6875 in the same order — it rolls straight', () => {
+  it('the opening question: La Comète, 55/80 = 66/96 = 0,6875 in the same order — it rolls straight', () => {
     expect(sameRatio(HOOK.OM, HOOK.OB, HOOK.ON, HOOK.OC)).toBe(true);
     expect(quotient(HOOK.OM, HOOK.OB)).toBe(0.6875);
     expect(quotient(HOOK.ON, HOOK.OC)).toBe(0.6875);
@@ -151,9 +151,9 @@ describe('the story', () => {
   });
   it('the control tent: the gauge, the Requin, the quotients, the predictions, the Grillon, the Tortue', () => {
     const C = CONTROLE_SET;
-    // the Banane: 42/66 = 49/77 = 7/11 — the chalk gauge in 11 parts puts both front wheels on mark 7
-    expect(sameRatio(C.banane.OM, C.banane.OB, 7, 11)).toBe(true);
-    expect(sameRatio(C.banane.ON, C.banane.OC, 7, 11)).toBe(true);
+    // the Banane: 50/70 = 55/77 = 5/7 — the chalk gauge in 7 parts puts both front wheels on mark 5
+    expect(sameRatio(C.banane.OM, C.banane.OB, 5, 7)).toBe(true);
+    expect(sameRatio(C.banane.ON, C.banane.OC, 5, 7)).toBe(true);
     expect((C.banane.OM * C.banane.n) / C.banane.OB).toBe(C.banane.mark);
     expect((C.banane.ON * C.banane.n) / C.banane.OC).toBe(C.banane.mark);
     expect(straight(C.banane)).toBe(true);
@@ -198,10 +198,10 @@ describe('the story', () => {
     expect(Math.round(((C.grillon.OM * C.grillon.OB) / C.grillon.OC) * 100) / 100).toBe(C.grillon.inverse);
     expect(Math.round((C.grillon.OC - (C.grillon.OB - C.grillon.OM)) * 10) / 10).toBe(C.grillon.difference);
     // Tiago's differences on the Banane: 24 and 28
-    expect([C.banane.OB - C.banane.OM, C.banane.OC - C.banane.ON]).toEqual([24, 28]);
-    // the Libellule copy: 40,6/56 = 49,3/68 = 0,725
-    expect(quotient(40.6, 56)).toBe(0.725);
-    expect(quotient(49.3, 68)).toBe(0.725);
+    expect([C.banane.OB - C.banane.OM, C.banane.OC - C.banane.ON]).toEqual([20, 22]);
+    // the Libellule copy: 43,5/60 = 52,2/72 = 0,725
+    expect(quotient(43.5, 60)).toBe(0.725);
+    expect(quotient(52.2, 72)).toBe(0.725);
     expect(holesOf(place('controle').set.copy)).toEqual([
       '0,725',
       '0,725',
@@ -222,11 +222,11 @@ describe('the story', () => {
     expect(S.predict.map((p) => p.id)).toEqual(['fusee', 'banane', 'mini']);
     for (const p of S.predict) expect(right(p.list), p.id).toHaveLength(1);
     expect(straight(S.predict[2].cart)).toBe(false);
-    // the copy: 52,8/55 = 67,2/70 = 0,96; part 3 (beyond the programme) 62,9/66 ≈ 0,953
+    // the copy: 52,8/55 = 72/75 = 0,96; part 3 (beyond the programme) 62,9/66 ≈ 0,953
     expect(quotient(52.8, 55)).toBe(0.96);
-    expect(quotient(67.2, 70)).toBe(0.96);
+    expect(quotient(72, 75)).toBe(0.96);
     expect(Math.round((62.9 / 66) * 1000) / 1000).toBe(0.953);
-    expect(sameRatio(62.9, 66, 67.2, 70)).toBe(false);
+    expect(sameRatio(62.9, 66, 72, 75)).toBe(false);
     expect(holesOf(S.copy)).toEqual([
       '0,96',
       '0,96',
@@ -238,15 +238,15 @@ describe('the story', () => {
     ]);
   });
   it('the windows’ examples, the check-up, the last round and its sort are right', () => {
-    // window 2: 42/66 = 7/11 = 49/77 and 42 × 77 = 66 × 49
-    expect(42 * 77).toBe(66 * 49);
+    // window 2: 50/70 = 5/7 = 55/77 and 50 × 77 = 70 × 55
+    expect(50 * 77).toBe(70 * 55);
     // window 3's exam: 0,96
     expect(quotient(52.8, 55)).toBe(0.96);
     // check-up
     expect(quotient(19, 25)).toBe(0.76);
     expect(Math.round((25 / 19) * 100) / 100).toBe(1.32);
-    expect(sameRatio(17, 20, 25.5, 30)).toBe(true);
-    expect(17 * 30).toBe(20 * 25.5);
+    expect(sameRatio(17, 20, 45.9, 54)).toBe(true);
+    expect(17 * 54).toBe(Math.round(20 * 45.9 * 10) / 10);
     // rush
     expect(quotient(14.4, 30)).toBe(0.48);
     expect(quotient(18.5, 37)).toBe(0.5);
@@ -256,8 +256,8 @@ describe('the story', () => {
     expect(Math.round((46 + (38 - 30.4)) * 10) / 10).toBe(53.6);
     expect(STORY.rush.questions[3].right).toBe('$57{,}5$');
     // the sort: parallel, not (order), not (ratios), parallel (nested)
-    expect(sameRatio(23, 40, 29.9, 52)).toBe(true);
-    expect(sameRatio(36.1, 38, 39.9, 42)).toBe(true);
+    expect(sameRatio(23, 40, 39.1, 68)).toBe(true);
+    expect(sameRatio(30.4, 32, 51.3, 54)).toBe(true);
     expect(pattern('M, O, B') === pattern('O, N, C')).toBe(false);
     expect(sameRatio(29.7, 44, 35.6, 52)).toBe(false);
     expect(Math.round(29.7 * 52 * 10) / 10).not.toBe(Math.round(44 * 35.6 * 10) / 10);
@@ -358,25 +358,25 @@ describe('its numbers stand apart', () => {
       [C.grillon.difference, C.grillon.OC],
       [3760.4, 3787],
       [DEPART_SET.counter.ON, DEPART_SET.counter.OC],
-      [40.6, 56],
-      [49.3, 68],
+      [43.5, 60],
+      [52.2, 72],
       [52.8, 55],
-      [67.2, 70],
+      [72, 75],
       [62.9, 66],
       [17, 20],
-      [25.5, 30],
+      [45.9, 54],
       [30.4, 38],
       [46, 57.5],
       [14.4, 30],
       [18.5, 37],
       [23, 40],
-      [29.9, 52],
-      [36.1, 38],
-      [39.9, 42],
+      [39.1, 68],
+      [30.4, 32],
+      [51.3, 54],
       [29.7, 44],
       [35.6, 52],
       [22, 40],
-      [20.9, 38],
+      [33, 60],
     ].filter((p) => p.every((n) => Math.abs(n) >= 10) && p[0] !== p[1]);
     expect(pairs.length).toBeGreaterThanOrEqual(80);
     const hit = pairs
@@ -410,7 +410,7 @@ describe('the voice', () => {
     expect(spoken('$\\dfrac{OR}{OT} \\approx 0{,}953$')).toBe('O R sur O T environ 0,953');
     // a fraction of decimals: its comma is read before the fraction (the ear heard « 25,530 » once)
     expect(spoken('$\\dfrac{25{,}5}{30}$')).toBe('25,5 sur 30');
-    expect(STORY.voice.lines['check-q3'].say).toMatch(/25,5 sur 30/);
+    expect(STORY.voice.lines['check-q3'].say).toMatch(/45,9 sur 54/);
     // a unit after a number is a word, never inside a word: « 60 cm » but not « commissaire », « mètres »
     expect(spoken('60 cm et 1,2 m, puis 1 m.')).toBe('60 centimètres et 1,2 mètre, puis 1 mètre.');
     expect(spoken('À 13,12 m du boulon, 24 m de piste.')).toBe('À 13,12 mètres du boulon, 24 mètres de piste.');

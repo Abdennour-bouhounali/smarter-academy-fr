@@ -131,7 +131,7 @@ const cote = {
     [2.5, 3.2],
     [-0.5, 9.4],
     [-4, 1.9],
-    [-1.5, 5.4],
+    [-1.5, 5.6],
   ],
   build: ([k, om]) => {
     const code = k > 0 ? 1 : 2;
@@ -420,7 +420,7 @@ const fresque = {
     ['Pour une fresque, Inès agrandit un dessin', 'une fenêtre', 4, 14, 'la porte', 6, 9],
     ['Pour une banderole, Malik agrandit un croquis', 'une lettre', 2.5, 10, 'une étoile', 3.5, 12],
     ['Pour la maquette d’un jardin, Jade agrandit un plan', 'un bassin', 6, 9, 'une allée', 8, 14],
-    ['Pour un panneau, Noé agrandit un schéma', 'une flèche', 5, 12, 'un trait', 7.5, 20],
+    ['Pour un panneau, Noé agrandit un schéma', 'une flèche', 5, 12, 'un trait', 6.5, 20],
     ['Pour une affiche de concert, Sacha agrandit un dessin', 'une guitare', 8, 20, 'un micro', 3.2, 6.4],
   ],
   build: ([who, thing, a, b, other, c, d]) => {

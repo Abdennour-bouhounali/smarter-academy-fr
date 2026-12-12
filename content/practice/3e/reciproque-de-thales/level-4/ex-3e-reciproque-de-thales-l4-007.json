@@ -26,7 +26,7 @@
     }
   },
   "statement": {
-    "content": "Les points $M, O, B$ sont alignés dans cet ordre, ainsi que $N, O, C$. $OM = 5{,}4$ cm, $OB = 15$ cm et $ON = 8{,}1$ cm. Le point $C$ peut glisser sur sa droite."
+    "content": "Les points $M, O, B$ sont alignés dans cet ordre, ainsi que $N, O, C$. $OM = 4{,}2$ cm, $OB = 12$ cm et $ON = 9{,}1$ cm. Le point $C$ peut glisser sur sa droite."
   },
   "questions": [
     {
@@ -41,7 +41,7 @@
       ],
       "cognitiveDemand": "apply",
       "answerType": "rational",
-      "expectedAnswer": "0.36",
+      "expectedAnswer": "0.35",
       "answerFormat": "Un nombre décimal",
       "hints": [
         {
@@ -52,18 +52,18 @@
         {
           "id": "h2",
           "type": "direction",
-          "content": "Divise $5{,}4$ par $15$."
+          "content": "Divise $4{,}2$ par $12$."
         }
       ],
       "feedback": {
-        "correct": "$5{,}4 \\div 15 = 0{,}36$.",
+        "correct": "$4{,}2 \\div 12 = 0{,}35$.",
         "incorrect": "Vérifie le sens de la division."
       },
       "solution": {
         "lines": [
-          "$\\dfrac{OM}{OB} = 0{,}36$"
+          "$\\dfrac{OM}{OB} = 0{,}35$"
         ],
-        "result": "$0{,}36$"
+        "result": "$0{,}35$"
       },
       "timeSeconds": 50
     },
@@ -79,7 +79,7 @@
       ],
       "cognitiveDemand": "apply",
       "answerType": "rational",
-      "expectedAnswer": "22.5",
+      "expectedAnswer": "26",
       "answerFormat": "Un nombre décimal",
       "hints": [
         {
@@ -90,18 +90,18 @@
         {
           "id": "h2",
           "type": "direction",
-          "content": "$\\dfrac{8{,}1}{OC} = 0{,}36$ : divise $8{,}1$ par $0{,}36$."
+          "content": "$\\dfrac{9{,}1}{OC} = 0{,}35$ : divise $9{,}1$ par $0{,}35$."
         }
       ],
       "feedback": {
-        "correct": "$OC = 8{,}1 \\div 0{,}36 = 22{,}5$ cm ; alors $\\dfrac{ON}{OC} = 0{,}36$.",
+        "correct": "$OC = 9{,}1 \\div 0{,}35 = 26$ cm ; alors $\\dfrac{ON}{OC} = 0{,}35$.",
         "incorrect": "Ni la même différence, ni le rapport retourné : c’est le même rapport qu’il faut garder."
       },
       "solution": {
         "lines": [
-          "$OC = 8{,}1 \\div 0{,}36 = 22{,}5$ cm"
+          "$OC = 9{,}1 \\div 0{,}35 = 26$ cm"
         ],
-        "result": "$22{,}5$ cm"
+        "result": "$26$ cm"
       },
       "timeSeconds": 90
     }

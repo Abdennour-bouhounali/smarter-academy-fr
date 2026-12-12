@@ -208,9 +208,9 @@ function rapportsBench([h0, g0] = [150, 120]) {
       const col = (x, title, q, g, h) => {
         let out = textSvg(x, 46, title, { size: 17 });
         const rows = [
-          ['cos', `${txt(round(g, 1), 1)} / ${txt(round(q.b, 1), 1)}`, q.cos],
-          ['sin', `${txt(round(h, 1), 1)} / ${txt(round(q.b, 1), 1)}`, q.sin],
-          ['tan', `${txt(round(h, 1), 1)} / ${txt(round(g, 1), 1)}`, q.tan],
+          ['cos', `${txt(round(g, 1), 1)} / ${txt(round(q.b, 1), 1)}`, q.cos],
+          ['sin', `${txt(round(h, 1), 1)} / ${txt(round(q.b, 1), 1)}`, q.sin],
+          ['tan', `${txt(round(h, 1), 1)} / ${txt(round(g, 1), 1)}`, q.tan],
         ];
         rows.forEach(([n, fr, val], i) => {
           out += textSvg(x, 100 + i * 92, `${n} = ${fr}`, { size: 17, weight: 700 });
