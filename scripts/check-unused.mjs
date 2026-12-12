@@ -76,6 +76,22 @@ const KIT2D = 'kit2d’s API for the 2D lessons (GAME_WORLD.md §0); the next le
 const MISSION_MODE =
   'the atelier’s mission mode lost its host with the gallery world (2026-12-10); the founder decides';
 const KEPT = {
+  // road kinds no lesson opens since 2026-12-12 (their lessons moved to their own flat worlds); kept until the deletion
+  // of the tunable road's former kinds is decided
+  ...Object.fromEntries(
+    [
+      'chance/chance.js#eventWords',
+      'slope/slope.js#nameOf',
+      'slope/slope.js#answerOf',
+      'trials/trials.js#die',
+      'trials/trials.js#spinner',
+      'trials/trials.js#wheel',
+      'trials/trials.js#coin',
+    ].map((k) => [
+      `apps/web/src/lessons/common/gameworld/tunable/${k}`,
+      'a kind of the tunable road that no lesson opens any more',
+    ]),
+  ),
   'apps/web/src/lessons/common/gameworld/tunable/slope/slope.js#beside':
     'the slope kind of the tunable road, which no lesson opens since 2026-12-12; kept until its deletion is decided',
   // former worlds (2026-12-12): exports left by the lessons that moved to their own flat worlds
