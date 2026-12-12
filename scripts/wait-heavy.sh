@@ -15,7 +15,10 @@ ok() {
   # the load of the last minute lags behind jobs just started (2026-12-12 04:01: four walks and a voice admitted one by
   # one reached 21 of 16): take the larger of it and the cores the running processes use now
   busy=$(ps -eo pcpu= | awk '{s+=$1} END{printf "%.2f", s/100}')
-  load=${FAKE_LOAD:-$(awk -v a="$(cut -d' ' -f1 /proc/loadavg)" -v b="$busy" 'BEGIN{print (a>b)?a:b}')}
+  # a walk swings between idle and ~5 cores (four of them measured at 16.4 cores, 2026-12-12 04:35), so each walk
+  # running counts at least 4 even in a quiet moment
+  walks=$(pgrep -fc 'node e2e/[a-z-]+\.mjs' || true)
+  load=${FAKE_LOAD:-$(awk -v a="$(cut -d' ' -f1 /proc/loadavg)" -v b="$busy" -v w="$walks" 'BEGIN{m=(a>b)?a:b; if (4*w>m) m=4*w; print m}')}
   why=''
   [ $((mem - NEED)) -lt 2000 ] && why="memory $mem MB for $NEED"
   awk -v l="$load" -v n="$CPU" -v c="$(nproc)" 'BEGIN{exit !(l + n > c*0.85)}' && why="$why; load $load + $CPU of $(nproc)"
