@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-sections-planes-l4-002",
+  "lessonCode": "sections-planes",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Sur une arête fuyante",
+    "estimatedMinutes": 5,
+    "tags": [
+      "perspective cavalière",
+      "fuyante",
+      "section"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un pavé droit est dessiné en perspective cavalière avec un coefficient de réduction de $0{,}5$ sur les fuyantes. Son arête fuyante [AD] mesure $14$ cm en vrai."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle longueur mesure [AD] sur le dessin, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sur une fuyante, la longueur dessinée est la longueur vraie multipliée par le coefficient."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $14$ par $0{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$14 \\times 0{,}5 = 7$ cm.",
+        "incorrect": "Une fuyante se dessine plus courte : multiplie par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$14 \\times 0{,}5 = 7$ cm"
+        ],
+        "result": "$7$ cm"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Sur le dessin, un point M de [AD] est à $3$ cm de A. Quelle est la longueur AM en vrai, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "De la longueur dessinée à la longueur vraie, on fait le chemin inverse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $3$ par $0{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\div 0{,}5 = 6$ cm.",
+        "incorrect": "En vrai, la longueur est plus grande que sur le dessin : divise par le coefficient."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\div 0{,}5 = 6$ cm"
+        ],
+        "result": "$6$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

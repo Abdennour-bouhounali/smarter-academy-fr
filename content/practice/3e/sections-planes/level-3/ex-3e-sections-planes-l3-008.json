@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-sections-planes-l3-008",
+  "lessonCode": "sections-planes",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’aire d’une section réduite",
+    "estimatedMinutes": 5,
+    "tags": [
+      "section",
+      "pyramide",
+      "réduction",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une pyramide de cristal a la forme d’une pyramide de base carrée de $18$ cm de côté et de hauteur $24$ cm. On la coupe parallèlement à la base, à $8$ cm du sommet."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le côté de la section, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient de réduction est la distance au sommet divisée par la hauteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $18 \\times \\dfrac{8}{24}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$18 \\times \\dfrac{8}{24} = 6$ cm.",
+        "incorrect": "Une réduction multiplie les longueurs par $k$ : on ne soustrait pas."
+      },
+      "solution": {
+        "lines": [
+          "$18 \\times \\dfrac{8}{24} = 6$ cm"
+        ],
+        "result": "$6$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire de la section, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est un carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Élève $6$ au carré."
+        }
+      ],
+      "feedback": {
+        "correct": "$6^2 = 36$ cm².",
+        "incorrect": "L’aire d’un carré est son côté multiplié par lui-même."
+      },
+      "solution": {
+        "lines": [
+          "$6^2 = 36$ cm²"
+        ],
+        "result": "$36$ cm²"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

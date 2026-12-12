@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-sections-planes-l5-007",
+  "lessonCode": "sections-planes",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux profondeurs pour un même cercle",
+    "estimatedMinutes": 7,
+    "tags": [
+      "section",
+      "boule",
+      "Pythagore"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "On veut couper une sphère de jardin, une boule de centre O et de rayon $41$ cm, par un plan horizontal, pour obtenir un disque de rayon $40$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À quelle distance de O doit passer le plan, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "OHM est rectangle en H : $OH^2 = R^2 - r^2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\sqrt{41^2 - 40^2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$OH^2 = 1681 - 1600 = 81$, $OH = 9$ cm.",
+        "incorrect": "Le rayon de la boule est l’hypoténuse du triangle OHM."
+      },
+      "solution": {
+        "lines": [
+          "$OH^2 = 41^2 - 40^2 = 81$, $OH = 9$ cm"
+        ],
+        "result": "$9$ cm"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Le plan passe au-dessus de O. À quelle profondeur sous le point le plus haut, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "32",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le point le plus haut est à $R$ au-dessus de O."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $41 - 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$41 - 9 = 32$ cm.",
+        "incorrect": "Au-dessus du centre, la profondeur est plus petite que le rayon."
+      },
+      "solution": {
+        "lines": [
+          "$41 - 9 = 32$ cm"
+        ],
+        "result": "$32$ cm"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Et s’il passe sous O, à quelle profondeur, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "50",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sous le centre, on descend encore de OH."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $41 + 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$41 + 9 = 50$ cm.",
+        "incorrect": "Sous le centre, la profondeur dépasse le rayon."
+      },
+      "solution": {
+        "lines": [
+          "$41 + 9 = 50$ cm"
+        ],
+        "result": "$50$ cm"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

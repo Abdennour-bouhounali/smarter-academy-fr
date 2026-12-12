@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-sections-planes-l5-008",
+  "lessonCode": "sections-planes",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver le plan de coupe",
+    "estimatedMinutes": 8,
+    "tags": [
+      "section",
+      "pyramide",
+      "réduction",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un clocher a la forme d’une pyramide de sommet S, de base carrée de $20$ cm de côté et de hauteur $30$ cm. Un plan parallèle à la base la coupe selon un carré de $5$ cm de côté."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient de réduction ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.25",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est une réduction de la base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $5$ par $20$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = \\dfrac{5}{20} = 0{,}25$.",
+        "incorrect": "Le coefficient est le côté de la section divisé par celui de la base."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{5}{20} = 0{,}25$"
+        ],
+        "result": "$0{,}25$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "À quelle distance de S passe le plan, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7.5",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La distance au sommet est la hauteur multipliée par $k$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $30$ par $0{,}25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$30 \\times 0{,}25 = 7{,}5$ cm.",
+        "incorrect": "Le même coefficient réduit la hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$30 \\times 0{,}25 = 7{,}5$ cm"
+        ],
+        "result": "$7{,}5$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’aire de la section, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est un carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5^2 = 25$ cm².",
+        "incorrect": "L’aire d’un carré est son côté multiplié par lui-même."
+      },
+      "solution": {
+        "lines": [
+          "$5^2 = 25$ cm²"
+        ],
+        "result": "$25$ cm²"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

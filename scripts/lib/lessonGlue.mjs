@@ -266,6 +266,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La nouvelle sonnerie » on kit2d (no three.js)',
   },
+  'dip-dye': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le totem au trempé » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-sections-planes-l5-002",
+  "lessonCode": "sections-planes",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver le plan de coupe",
+    "estimatedMinutes": 8,
+    "tags": [
+      "section",
+      "pyramide",
+      "réduction",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un trophée a la forme d’une pyramide de sommet S, de base carrée de $10$ cm de côté et de hauteur $12$ cm. Un plan parallèle à la base la coupe selon un carré de $4$ cm de côté."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient de réduction ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.4",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est une réduction de la base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $4$ par $10$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = \\dfrac{4}{10} = 0{,}4$.",
+        "incorrect": "Le coefficient est le côté de la section divisé par celui de la base."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{4}{10} = 0{,}4$"
+        ],
+        "result": "$0{,}4$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "À quelle distance de S passe le plan, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4.8",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La distance au sommet est la hauteur multipliée par $k$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $12$ par $0{,}4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 \\times 0{,}4 = 4{,}8$ cm.",
+        "incorrect": "Le même coefficient réduit la hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\times 0{,}4 = 4{,}8$ cm"
+        ],
+        "result": "$4{,}8$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’aire de la section, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "16",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est un carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $4^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4^2 = 16$ cm².",
+        "incorrect": "L’aire d’un carré est son côté multiplié par lui-même."
+      },
+      "solution": {
+        "lines": [
+          "$4^2 = 16$ cm²"
+        ],
+        "result": "$16$ cm²"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-sections-planes-l2-010",
+  "lessonCode": "sections-planes",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un cône coupé",
+    "estimatedMinutes": 4,
+    "tags": [
+      "section",
+      "cône",
+      "réduction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un chapeau pointu a la forme d’un cône de sommet S, de rayon de base $5$ cm et de hauteur $20$ cm. On le coupe par un plan parallèle à la base, à $8$ cm de S."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient de réduction ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.4",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient compare la distance au sommet à la hauteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $8$ par $20$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = \\dfrac{8}{20} = 0{,}4$.",
+        "incorrect": "Mesure depuis le sommet : la distance de S au plan divisée par la hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{8}{20} = 0{,}4$"
+        ],
+        "result": "$0{,}4$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le rayon de la section, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est un disque, réduction de la base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $5$ par $0{,}4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$5 \\times 0{,}4 = 2$ : $2$ cm.",
+        "incorrect": "Une réduction multiplie les longueurs par $k$ : on ne soustrait pas."
+      },
+      "solution": {
+        "lines": [
+          "$5 \\times 0{,}4 = 2$ cm"
+        ],
+        "result": "$2$ cm"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

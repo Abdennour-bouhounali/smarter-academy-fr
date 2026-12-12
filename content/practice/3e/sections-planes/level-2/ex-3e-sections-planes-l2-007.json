@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-sections-planes-l2-007",
+  "lessonCode": "sections-planes",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une pyramide coupée",
+    "estimatedMinutes": 4,
+    "tags": [
+      "section",
+      "pyramide",
+      "réduction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une bougie a la forme d’une pyramide de sommet S, de base carrée de $30$ cm de côté et de hauteur $24$ cm. On la coupe par un plan parallèle à la base, à $18$ cm de S."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient de réduction ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.75",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient compare la distance au sommet à la hauteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $18$ par $24$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = \\dfrac{18}{24} = 0{,}75$.",
+        "incorrect": "Mesure depuis le sommet : la distance de S au plan divisée par la hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{18}{24} = 0{,}75$"
+        ],
+        "result": "$0{,}75$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le côté de la section, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "22.5",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est un carré, réduction de la base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $30$ par $0{,}75$."
+        }
+      ],
+      "feedback": {
+        "correct": "$30 \\times 0{,}75 = 22{,}5$ : $22{,}5$ cm.",
+        "incorrect": "Une réduction multiplie les longueurs par $k$ : on ne soustrait pas."
+      },
+      "solution": {
+        "lines": [
+          "$30 \\times 0{,}75 = 22{,}5$ cm"
+        ],
+        "result": "$22{,}5$ cm"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

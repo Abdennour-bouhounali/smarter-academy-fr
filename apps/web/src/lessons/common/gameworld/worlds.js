@@ -46,4 +46,5 @@ export const WORLDS = {
   'park-model': () => import('./parkModel/ParkModel'),
   'shadow-light': () => import('./shadowLight/ShadowLight'),
   'school-chime': () => import('./schoolChime/SchoolChime'),
+  'dip-dye': () => import('./dipDye/DipDye'),
 };

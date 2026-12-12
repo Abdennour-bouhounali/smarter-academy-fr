@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-sections-planes-l5-004",
+  "lessonCode": "sections-planes",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver le plan de coupe",
+    "estimatedMinutes": 8,
+    "tags": [
+      "section",
+      "pyramide",
+      "réduction",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une pyramide de jardin a la forme d’une pyramide de sommet S, de base carrée de $12$ cm de côté et de hauteur $20$ cm. Un plan parallèle à la base la coupe selon un carré de $3$ cm de côté."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient de réduction ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.25",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est une réduction de la base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $3$ par $12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = \\dfrac{3}{12} = 0{,}25$.",
+        "incorrect": "Le coefficient est le côté de la section divisé par celui de la base."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{3}{12} = 0{,}25$"
+        ],
+        "result": "$0{,}25$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "À quelle distance de S passe le plan, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La distance au sommet est la hauteur multipliée par $k$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $20$ par $0{,}25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$20 \\times 0{,}25 = 5$ cm.",
+        "incorrect": "Le même coefficient réduit la hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$20 \\times 0{,}25 = 5$ cm"
+        ],
+        "result": "$5$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’aire de la section, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est un carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $3^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3^2 = 9$ cm².",
+        "incorrect": "L’aire d’un carré est son côté multiplié par lui-même."
+      },
+      "solution": {
+        "lines": [
+          "$3^2 = 9$ cm²"
+        ],
+        "result": "$9$ cm²"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

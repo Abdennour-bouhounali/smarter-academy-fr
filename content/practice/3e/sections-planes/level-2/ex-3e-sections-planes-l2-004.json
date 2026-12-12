@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-sections-planes-l2-004",
+  "lessonCode": "sections-planes",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un cône coupé",
+    "estimatedMinutes": 4,
+    "tags": [
+      "section",
+      "cône",
+      "réduction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un cornet a la forme d’un cône de sommet S, de rayon de base $6$ cm et de hauteur $15$ cm. On le coupe par un plan parallèle à la base, à $12$ cm de S."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient de réduction ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.8",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient compare la distance au sommet à la hauteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $12$ par $15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = \\dfrac{12}{15} = 0{,}8$.",
+        "incorrect": "Mesure depuis le sommet : la distance de S au plan divisée par la hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{12}{15} = 0{,}8$"
+        ],
+        "result": "$0{,}8$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le rayon de la section, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4.8",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est un disque, réduction de la base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $6$ par $0{,}8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\times 0{,}8 = 4{,}8$ : $4{,}8$ cm.",
+        "incorrect": "Une réduction multiplie les longueurs par $k$ : on ne soustrait pas."
+      },
+      "solution": {
+        "lines": [
+          "$6 \\times 0{,}8 = 4{,}8$ cm"
+        ],
+        "result": "$4{,}8$ cm"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

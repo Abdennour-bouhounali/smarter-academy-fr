@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-sections-planes-l1-005",
+  "lessonCode": "sections-planes",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La nature d’une section",
+    "estimatedMinutes": 3,
+    "tags": [
+      "section",
+      "pavé droit",
+      "cylindre",
+      "nature"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une boîte en forme de pavé droit mesure $16$ cm × $9$ cm × $5$ cm. On la coupe par un plan parallèle à sa face de $16$ cm × $9$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la nature de la section ? Écris $1$ pour « un rectangle », $2$ pour « un disque », $3$ pour « un triangle ».",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde à quoi le plan est parallèle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un plan parallèle à une face coupe le pavé selon une figure égale à cette face."
+        }
+      ],
+      "feedback": {
+        "correct": "Le plan est parallèle à une face rectangulaire : la section est un rectangle.",
+        "incorrect": "La section a la forme de la face à laquelle le plan est parallèle."
+      },
+      "solution": {
+        "lines": [
+          "Plan parallèle à une face : un rectangle"
+        ],
+        "result": "1 (un rectangle)"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire de la section, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "144",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section a les dimensions de la face."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $16$ par $9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$16 \\times 9 = 144$ : $144$ cm².",
+        "incorrect": "La section est égale à la face de $16$ cm × $9$ cm : l’épaisseur de $5$ cm n’y est pas."
+      },
+      "solution": {
+        "lines": [
+          "$16 \\times 9 = 144$ cm²"
+        ],
+        "result": "$144$ cm²"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

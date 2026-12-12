@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-sections-planes-l1-009",
+  "lessonCode": "sections-planes",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La nature d’une section",
+    "estimatedMinutes": 3,
+    "tags": [
+      "section",
+      "pavé droit",
+      "cylindre",
+      "nature"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un tuyau a la forme d’un cylindre de rayon $4$ cm et de longueur $30$ cm. On le coupe par un plan perpendiculaire à son axe."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la nature de la section ? Écris $1$ pour « un rectangle », $2$ pour « un disque », $3$ pour « un triangle ».",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde la position du plan par rapport à l’axe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Perpendiculaire à l’axe, le plan est parallèle aux bases."
+        }
+      ],
+      "feedback": {
+        "correct": "Le plan est parallèle aux bases : la section est un disque.",
+        "incorrect": "Un cylindre coupé parallèlement à son axe donne un rectangle, perpendiculairement un disque."
+      },
+      "solution": {
+        "lines": [
+          "Perpendiculaire à l’axe : un disque"
+        ],
+        "result": "2 (un disque)"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le diamètre de la section, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le disque est égal à une base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le diamètre est le double du rayon $4$ cm."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 4 = 8$ : $8$ cm.",
+        "incorrect": "Le disque a le rayon du cylindre : son diamètre en est le double."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 4 = 8$ cm"
+        ],
+        "result": "$8$ cm"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

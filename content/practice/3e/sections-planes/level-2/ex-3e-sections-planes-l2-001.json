@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-sections-planes-l2-001",
+  "lessonCode": "sections-planes",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une pyramide coupée",
+    "estimatedMinutes": 4,
+    "tags": [
+      "section",
+      "pyramide",
+      "réduction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un presse-papier en verre a la forme d’une pyramide de sommet S, de base carrée de $20$ cm de côté et de hauteur $50$ cm. On la coupe par un plan parallèle à la base, à $10$ cm de S."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient de réduction ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.2",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le coefficient compare la distance au sommet à la hauteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $10$ par $50$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = \\dfrac{10}{50} = 0{,}2$.",
+        "incorrect": "Mesure depuis le sommet : la distance de S au plan divisée par la hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{10}{50} = 0{,}2$"
+        ],
+        "result": "$0{,}2$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le côté de la section, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est un carré, réduction de la base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $20$ par $0{,}2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$20 \\times 0{,}2 = 4$ : $4$ cm.",
+        "incorrect": "Une réduction multiplie les longueurs par $k$ : on ne soustrait pas."
+      },
+      "solution": {
+        "lines": [
+          "$20 \\times 0{,}2 = 4$ cm"
+        ],
+        "result": "$4$ cm"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

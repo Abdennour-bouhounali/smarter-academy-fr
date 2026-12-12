@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-sections-planes-l1-004",
+  "lessonCode": "sections-planes",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le rayon du cercle de section",
+    "estimatedMinutes": 3,
+    "tags": [
+      "section",
+      "sphère",
+      "Pythagore"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un globe lumineux est une sphère de centre O et de rayon $25$ cm. On la coupe par un plan situé à $7$ cm de O."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $R^2 - OH^2$.",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "576",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Dans OHM, rectangle en H, l’hypoténuse est le rayon de la sphère."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $25^2 - 7^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$625 - 49 = 576$.",
+        "incorrect": "Élève chaque nombre au carré avant de soustraire."
+      },
+      "solution": {
+        "lines": [
+          "$25^2 - 7^2 = 576$"
+        ],
+        "result": "$576$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le rayon du cercle de section, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$r^2 = R^2 - OH^2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le nombre dont le carré vaut $576$."
+        }
+      ],
+      "feedback": {
+        "correct": "$r = \\sqrt{576} = 24$ : $24$ cm.",
+        "incorrect": "Le rayon est la racine carrée du nombre trouvé."
+      },
+      "solution": {
+        "lines": [
+          "$r = \\sqrt{576} = 24$ cm"
+        ],
+        "result": "$24$ cm"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-sections-planes-l3-003",
+  "lessonCode": "sections-planes",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une profondeur, pas une distance au centre",
+    "estimatedMinutes": 5,
+    "tags": [
+      "section",
+      "boule",
+      "Pythagore"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On coupe une boule de glace, assimilé à une boule de centre O et de rayon $50$ cm, par un plan horizontal situé à $20$ cm sous son point le plus haut."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la distance OH du centre au plan, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "30",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le point le plus haut est à $R$ du centre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Soustrais $20$ de $50$."
+        }
+      ],
+      "feedback": {
+        "correct": "$OH = 50 - 20 = 30$ cm.",
+        "incorrect": "La profondeur se compte depuis le haut, OH depuis le centre."
+      },
+      "solution": {
+        "lines": [
+          "$OH = 50 - 20 = 30$ cm"
+        ],
+        "result": "$30$ cm"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le rayon du disque de section, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "40",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "OHM est rectangle en H, et $OM = R$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\sqrt{50^2 - 30^2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$r^2 = 2500 - 900 = 1600$, donc $r = 40$ cm.",
+        "incorrect": "Utilise $OH = 30$, pas la profondeur."
+      },
+      "solution": {
+        "lines": [
+          "$r^2 = 50^2 - 30^2 = 1600$, $r = 40$ cm"
+        ],
+        "result": "$40$ cm"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

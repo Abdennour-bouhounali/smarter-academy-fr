@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-sections-planes-l1-007",
+  "lessonCode": "sections-planes",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La nature d’une section",
+    "estimatedMinutes": 3,
+    "tags": [
+      "section",
+      "pavé droit",
+      "cylindre",
+      "nature"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un rondin a la forme d’un cylindre de rayon $7$ cm et de longueur $40$ cm. On le coupe par un plan qui contient son axe."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la nature de la section ? Écris $1$ pour « un rectangle », $2$ pour « un disque », $3$ pour « un triangle ».",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde la position du plan par rapport à l’axe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un plan qui contient l’axe lui est parallèle."
+        }
+      ],
+      "feedback": {
+        "correct": "Le plan contient l’axe : la section est un rectangle.",
+        "incorrect": "Un cylindre coupé parallèlement à son axe donne un rectangle, perpendiculairement un disque."
+      },
+      "solution": {
+        "lines": [
+          "Parallèle à l’axe : un rectangle"
+        ],
+        "result": "1 (un rectangle)"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire de la section, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "560",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rectangle a pour côtés la longueur du cylindre et un diamètre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $40$ par le diamètre $2 \\times 7$."
+        }
+      ],
+      "feedback": {
+        "correct": "$40 \\times 14 = 560$ : $560$ cm².",
+        "incorrect": "Le plan passe par l’axe : la largeur du rectangle est le diamètre, pas le rayon."
+      },
+      "solution": {
+        "lines": [
+          "$40 \\times 14 = 560$ cm²"
+        ],
+        "result": "$560$ cm²"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-sections-planes-l4-009",
+  "lessonCode": "sections-planes",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La section d’un pavé dans l’espace",
+    "estimatedMinutes": 6,
+    "tags": [
+      "section",
+      "pavé droit",
+      "Pythagore",
+      "perspective"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Un carton est un pavé droit ABCDEFGH avec $AB = 18$ cm, $AD = 25$ cm et $AE = 20$ cm. M est sur [AD] avec $AM = 24$ cm, N sur [AE] avec $AN = 7$ cm. On le coupe par le plan passant par M et N, parallèle à (AB)."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule MN, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le triangle AMN est rectangle en A, dans la face ADHE."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\sqrt{24^2 + 7^2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$MN^2 = 576 + 49 = 625$, $MN = 25$ cm.",
+        "incorrect": "MN est l’hypoténuse du triangle AMN : Pythagore, pas une somme."
+      },
+      "solution": {
+        "lines": [
+          "$MN^2 = 24^2 + 7^2 = 625$, $MN = 25$ cm"
+        ],
+        "result": "$25$ cm"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "La section est un rectangle. Quelle est son aire, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "450",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le plan est parallèle à [AB] : un côté de la section mesure AB."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $18$ par MN."
+        }
+      ],
+      "feedback": {
+        "correct": "$18 \\times 25 = 450$ cm².",
+        "incorrect": "Les côtés de la section sont AB et MN."
+      },
+      "solution": {
+        "lines": [
+          "$18 \\times 25 = 450$ cm²"
+        ],
+        "result": "$450$ cm²"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

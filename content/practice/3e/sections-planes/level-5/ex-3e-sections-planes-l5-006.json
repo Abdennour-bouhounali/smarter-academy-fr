@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-sections-planes-l5-006",
+  "lessonCode": "sections-planes",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver le plan de coupe",
+    "estimatedMinutes": 8,
+    "tags": [
+      "section",
+      "pyramide",
+      "réduction",
+      "brevet"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un pendentif a la forme d’une pyramide de sommet S, de base carrée de $15$ cm de côté et de hauteur $11$ cm. Un plan parallèle à la base la coupe selon un carré de $6$ cm de côté."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le coefficient de réduction ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.4",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est une réduction de la base."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $6$ par $15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = \\dfrac{6}{15} = 0{,}4$.",
+        "incorrect": "Le coefficient est le côté de la section divisé par celui de la base."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{6}{15} = 0{,}4$"
+        ],
+        "result": "$0{,}4$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "À quelle distance de S passe le plan, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4.4",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La distance au sommet est la hauteur multipliée par $k$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $11$ par $0{,}4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$11 \\times 0{,}4 = 4{,}4$ cm.",
+        "incorrect": "Le même coefficient réduit la hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$11 \\times 0{,}4 = 4{,}4$ cm"
+        ],
+        "result": "$4{,}4$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est l’aire de la section, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La section est un carré."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $6^2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6^2 = 36$ cm².",
+        "incorrect": "L’aire d’un carré est son côté multiplié par lui-même."
+      },
+      "solution": {
+        "lines": [
+          "$6^2 = 36$ cm²"
+        ],
+        "result": "$36$ cm²"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

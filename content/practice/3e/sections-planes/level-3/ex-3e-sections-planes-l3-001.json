@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-sections-planes-l3-001",
+  "lessonCode": "sections-planes",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une profondeur, pas une distance au centre",
+    "estimatedMinutes": 5,
+    "tags": [
+      "section",
+      "boule",
+      "Pythagore"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On coupe un melon, assimilé à une boule de centre O et de rayon $15$ cm, par un plan horizontal situé à $6$ cm sous son point le plus haut."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la distance OH du centre au plan, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le point le plus haut est à $R$ du centre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Soustrais $6$ de $15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$OH = 15 - 6 = 9$ cm.",
+        "incorrect": "La profondeur se compte depuis le haut, OH depuis le centre."
+      },
+      "solution": {
+        "lines": [
+          "$OH = 15 - 6 = 9$ cm"
+        ],
+        "result": "$9$ cm"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le rayon du disque de section, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "OHM est rectangle en H, et $OM = R$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\sqrt{15^2 - 9^2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$r^2 = 225 - 81 = 144$, donc $r = 12$ cm.",
+        "incorrect": "Utilise $OH = 9$, pas la profondeur."
+      },
+      "solution": {
+        "lines": [
+          "$r^2 = 15^2 - 9^2 = 144$, $r = 12$ cm"
+        ],
+        "result": "$12$ cm"
+      },
+      "timeSeconds": 75
+    }
+  ]
+}

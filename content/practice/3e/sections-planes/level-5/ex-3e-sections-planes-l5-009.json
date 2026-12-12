@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-sections-planes-l5-009",
+  "lessonCode": "sections-planes",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux profondeurs pour un même cercle",
+    "estimatedMinutes": 7,
+    "tags": [
+      "section",
+      "boule",
+      "Pythagore"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_sections-planes_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "On veut couper une boule de mousse, une boule de centre O et de rayon $37$ cm, par un plan horizontal, pour obtenir un disque de rayon $35$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "À quelle distance de O doit passer le plan, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "12",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "OHM est rectangle en H : $OH^2 = R^2 - r^2$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\sqrt{37^2 - 35^2}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$OH^2 = 1369 - 1225 = 144$, $OH = 12$ cm.",
+        "incorrect": "Le rayon de la boule est l’hypoténuse du triangle OHM."
+      },
+      "solution": {
+        "lines": [
+          "$OH^2 = 37^2 - 35^2 = 144$, $OH = 12$ cm"
+        ],
+        "result": "$12$ cm"
+      },
+      "timeSeconds": 75
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Le plan passe au-dessus de O. À quelle profondeur sous le point le plus haut, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le point le plus haut est à $R$ au-dessus de O."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $37 - 12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$37 - 12 = 25$ cm.",
+        "incorrect": "Au-dessus du centre, la profondeur est plus petite que le rayon."
+      },
+      "solution": {
+        "lines": [
+          "$37 - 12 = 25$ cm"
+        ],
+        "result": "$25$ cm"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Et s’il passe sous O, à quelle profondeur, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_sections-planes_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "49",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sous le centre, on descend encore de OH."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $37 + 12$."
+        }
+      ],
+      "feedback": {
+        "correct": "$37 + 12 = 49$ cm.",
+        "incorrect": "Sous le centre, la profondeur dépasse le rayon."
+      },
+      "solution": {
+        "lines": [
+          "$37 + 12 = 49$ cm"
+        ],
+        "result": "$49$ cm"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

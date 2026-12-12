@@ -1,0 +1,300 @@
+/* « Le totem au trempé » — the world's own look over kit2d.css (classes `dy-…` of its drawings, `k2-…` of the kit).
+   The solids, their edges, the poster and the handles' rails are the brand blue; the paint green, the glaze teal, the
+   points' paint violet; his own numbers and shapes orange. Consoles and cards stay light; the decor is pale. */
+.k2-root[data-world='dip-dye'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='dip-dye'] .k2-hook__pic {
+  width: 480px;
+  height: 200px;
+}
+
+/* ── the formula on top, centred ── */
+.dy-formula {
+  font-size: 24px;
+  font-weight: 700;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #d3dbec;
+  border-radius: 12px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+
+/* ── words and numbers ── */
+.dy-caption {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #4a5578;
+  paint-order: stroke;
+  stroke: #fbf7ee;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.dy-caption.is-his,
+.dy-tape.is-his {
+  fill: #c25e00;
+}
+.dy-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.dy-num {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.dy-count {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.dy-tape {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.dy-tape-line {
+  stroke: #16203d;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.dy-point,
+.dy-letter {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.dy-panel-title {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.dy-poster-title {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+.dy-scale {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #6b7593;
+}
+.dy-grid {
+  stroke: #ffffff;
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+/* ── handles: a round grip, its arrows ── */
+.dy-hit {
+  fill: transparent;
+  stroke: none;
+}
+.dy-handle circle:not(.dy-hit) {
+  fill: #fff;
+  stroke: #9fb4e6;
+  stroke-width: 3;
+}
+.dy-handle path {
+  fill: #9fb4e6;
+}
+.dy-handle.is-live {
+  cursor: grab;
+}
+.dy-handle.is-live circle:not(.dy-hit) {
+  fill: #fff3c4;
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.dy-handle.is-live path {
+  fill: #f08a24;
+}
+.dy-ruler {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+
+/* ── the solids: brand-blue edges, the hidden ones dashed; a trace of paint round them ── */
+.dy-edge {
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.dy-edge.is-hidden {
+  stroke-dasharray: 7 6;
+  stroke-width: 2;
+  opacity: 0.85;
+}
+.dy-ring {
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.dy-ring.is-hidden {
+  stroke-dasharray: 8 7;
+  stroke-width: 3;
+}
+
+/* ── le bac: the tray, the paint, the clamp, the hinge's dial ── */
+.dy-tray {
+  fill: #e7ecf6;
+  stroke: #9fb4e6;
+  stroke-width: 2;
+}
+.dy-tray--side {
+  fill: #dde4f2;
+}
+.dy-tray-in {
+  fill: #f1f4fa;
+  stroke: #c8d3ea;
+  stroke-width: 1.5;
+}
+.dy-rack {
+  fill: #d9dfee;
+  stroke: #9fb4e6;
+  stroke-width: 2;
+}
+.dy-arm {
+  fill: none;
+  stroke: #8a97b8;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dy-jaw {
+  fill: #8a97b8;
+}
+.dy-jaw.is-live {
+  fill: #f08a24;
+}
+.dy-dial {
+  fill: none;
+  stroke: #c8d3ea;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.dy-dial-arm {
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.dy-hinge {
+  fill: #3b6cf6;
+}
+.dy-hole {
+  stroke-width: 4;
+}
+.dy-his {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3.5;
+  stroke-dasharray: 9 6;
+}
+.dy-his-point {
+  fill: #f08a24;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+/* ── l'émaillage: the bucket, the ball's disc, the glaze, the triangle OHM ── */
+.dy-bucket {
+  fill: #f3f6fb;
+  stroke: #9fb4e6;
+  stroke-width: 3;
+}
+.dy-ball {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.dy-rod {
+  stroke: #8a97b8;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.dy-glaze {
+  stroke: #1593b0;
+  stroke-width: 4;
+}
+.dy-ohm {
+  fill: rgba(240, 138, 36, 0.12);
+  stroke: #16203d;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.dy-right {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+
+/* ── les pointes: the base in true size, the prints, the stamp, the axial cut ── */
+.dy-base {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.dy-print {
+  fill: #d9c6f7;
+  stroke: #8a4fd8;
+  stroke-width: 2.5;
+}
+.dy-stamp rect,
+.dy-stamp circle:not(.dy-hit) {
+  fill: #d9c6f7;
+  stroke: #8a4fd8;
+  stroke-width: 3;
+}
+.dy-stamp.is-live {
+  cursor: grab;
+}
+.dy-stamp.is-live rect,
+.dy-stamp.is-live circle:not(.dy-hit) {
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.dy-axial {
+  fill: #eef2fd;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+
+/* ── l'affiche: the section's sides he touches, the face in true size, the ruler ── */
+.dy-side.is-live {
+  cursor: pointer;
+}
+.dy-hit-line {
+  stroke: transparent;
+  stroke-width: 24;
+}
+.dy-side.is-live:hover .dy-ring {
+  stroke-width: 6;
+}
+.dy-face-true {
+  fill: #f2f6fe;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.dy-amn {
+  fill: rgba(18, 160, 124, 0.18);
+  stroke: #12a07c;
+  stroke-width: 3;
+}
+.dy-ruler-bar {
+  stroke: #f08a24;
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
