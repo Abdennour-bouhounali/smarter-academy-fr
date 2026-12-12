@@ -38,7 +38,7 @@ export const LEVEL_NAMES = {
   inverse: ['Course : l’inverse', 'Course : en écriture décimale'],
   definition: ['Course : une seule puissance'],
   regles: ['Course : le compteur'],
-  [SUMMARY]: ['Course : toute la montée', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : tout le moulin', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -46,7 +46,7 @@ export const SUMMARY_NODE = {
   text: 'Les quatre clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le labo de sciences',
+  root: 'Le moulin à papier',
   positions: {
     root: [50, 7],
     quotient: [16, 32],
@@ -60,7 +60,7 @@ export const PRACTICE_MAP = {
     ['quotient', 'inverse', 'Sous 1'],
     ['inverse', 'definition', 'Déplier'],
     ['definition', 'regles', 'Compter'],
-    ['regles', SUMMARY, 'Le sommet'],
+    ['regles', SUMMARY, 'La pile de papier'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */

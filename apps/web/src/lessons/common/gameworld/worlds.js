@@ -42,4 +42,5 @@ export const WORLDS = {
   'aquarium-backstage': () => import('./aquariumBackstage/AquariumBackstage'),
   'sailing-base': () => import('./sailingBase/SailingBase'),
   'school-fablab': () => import('./schoolFablab/SchoolFablab'),
+  'paper-mill': () => import('./paperMill/PaperMill'),
 };

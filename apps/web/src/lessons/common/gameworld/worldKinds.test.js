@@ -39,6 +39,7 @@ const FLAT = [
   'aquarium-backstage',
   'sailing-base',
   'school-fablab',
+  'paper-mill',
 ];
 // the former flat worlds, deleted on 2026-12-10 (a lesson has ONE world): none may come back by its name
 const GONE = ['slab-yard', 'vault', 'riddle-isle', 'grand-zoom', 'number-gallery'];

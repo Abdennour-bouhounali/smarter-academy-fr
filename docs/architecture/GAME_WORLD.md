@@ -5650,7 +5650,7 @@ for « Trigonométrie », it refuses a card whose text overflows). The chapter i
 
 ### « Le labo de sciences » — the chapter « Puissances et racine carrée » rebuilt as a story (2026-12-05, NOT played by the owner, NOT committed)
 
-**Since 2026-12-12 `notation-scientifique-en-probleme` OPENS in its own flat world `aquarium-backstage` on kit2d (walk `apps/web/e2e/aquarium-backstage.mjs`), as `racine-carree-en-probleme` does in `science-stand`; their places on this road are no longer reachable.**
+**Since 2026-12-12 the three lessons OPEN in their own flat worlds on kit2d: `puissances-d-exposant-negatif` in `paper-mill`, `notation-scientifique-en-probleme` in `aquarium-backstage`, `racine-carree-en-probleme` in `science-stand` (walks `apps/web/e2e/<world>.mjs`); this road is no longer reachable.**
 
 The owner asked to rebuild the chapter « like the notion de fonction, horizontally, with the world of experiments ».
 Its three world lessons left the vertical climb of « Le Grand Zoom » for this frame; the climb stays playable at

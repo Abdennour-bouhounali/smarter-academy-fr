@@ -295,11 +295,11 @@ export default {
     next: 'Très grand, très petit : la notation scientifique, c’est la leçon suivante.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the science lab's optics bench, an image
-    // smaller than the slide, a written order, boxes of lenses)
-    world: 'tunable-world',
-    worldName: 'Le labo de sciences',
-    emoji: '🔬',
+    // its own flat world since 2026-12-12: « Le moulin à papier » (gameworld/paperMill/, the story world/story.js — the
+    // folding table, the strip cutter, the formats room, the shipping hall)
+    world: 'paper-mill',
+    worldName: 'Le moulin à papier',
+    emoji: '🗞️',
     minutes: 60,
     description:
       'Simplifier un quotient de facteurs égaux en comptant ceux qui restent ; comprendre $a^{-n}$ comme l’inverse de $a^{n}$ ; écrire un produit ou un quotient de puissances d’un même nombre sous la forme d’une seule puissance.',
@@ -308,31 +308,31 @@ export default {
       warm: { desc: 'Quatre questions éclair : une puissance, un facteur qui se simplifie, un dixième.' },
       quotient: {
         slug: 'le-treuil',
-        title: 'Le banc d’optique',
-        desc: 'Des lentilles qui agrandissent, des lentilles qui réduisent : une paire ne change rien.',
+        title: 'La table de pliage',
+        desc: 'Un pli, un dépli : la feuille revient. Une paire vaut 1, on compte ce qui reste.',
         action: 'Je simplifie par paires',
       },
       inverse: {
         slug: 'sous-un',
-        title: 'Plus petite que l’objet',
-        desc: 'Quand il ne reste que des lentilles qui réduisent : l’exposant négatif.',
+        title: 'Le coupe-bande',
+        desc: 'Une bande coupée en dix, encore et encore : l’exposant négatif, une longueur positive.',
         action: 'Je passe sous 1',
       },
       definition: {
         slug: 'une-seule-puissance',
-        title: 'La commande écrite',
-        desc: 'Un produit de puissances déplié en lentilles, puis compté.',
+        title: 'La salle des formats',
+        desc: 'Des feuilles A4, A5, A6 posées sur la grande table : un produit de puissances déplié, puis compté.',
         action: 'Je déplie et je compte',
         minutes: 15,
       },
       regles: {
         slug: 'le-compteur',
-        title: 'Les boîtes de lentilles',
-        desc: 'Trop de lentilles pour les poser : on compte les exposants.',
+        title: 'L’expédition',
+        desc: 'Des paquets dans des paquets, une bobine de 10 km : trop de facteurs pour les poser, on les compte.',
         action: 'Je compte sans tout écrire',
       },
       fiche: { desc: 'Les quatre règles, un exemple pas à pas, les pièges, les mots.' },
-      problem: { desc: 'Un zoom de microscope, comme au brevet : quatre questions qui s’enchaînent.' },
+      problem: { desc: 'Une pile de papier aussi haute que le moulin, comme au brevet : trois questions qui s’enchaînent.' },
     },
     practice: {
       nodes: [
@@ -359,10 +359,10 @@ export default {
           ],
           [1.3, ['decimal', { key: 'inverse' }], ['produit', { key: 'definition' }], ['regle', { key: 'regles' }]],
         ],
-        names: ['Course : toute la montée', 'Course : au rythme du brevet'],
+        names: ['Course : tout le moulin', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les quatre clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'Le sommet',
+        edge: 'La pile de papier',
       },
       notes: {
         quotient: 'Un facteur en haut et le même en bas se simplifient : la paire vaut 1.',

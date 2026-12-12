@@ -1,0 +1,551 @@
+/* « Le moulin à papier » — the world's own look over kit2d.css (classes `pm-…` of its drawings, `k2-…` of the kit).
+   The paper is white with brand-blue edges and fold lines; the rooms pale (cream walls, pale wood); handles and
+   counts orange; RED only for what is wrong with his choice (his sheet, his mark, his label). Consoles stay light. */
+.k2-root[data-world='paper-mill'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='paper-mill']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='paper-mill'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── the formula line and the slate ── */
+.k2-root[data-world='paper-mill'] .pm-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='paper-mill'] .pm-slate {
+  font-size: 30px;
+  font-weight: 800;
+  color: #fff;
+  background: #2f3b52;
+  border: 6px solid #b08a5a;
+  border-radius: 10px;
+  padding: 18px 28px;
+  white-space: nowrap;
+}
+
+/* ── words in the scene ── */
+.pm-caption {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.pm-caption--soft {
+  fill: #8a93ad;
+  font-weight: 700;
+}
+.pm-caption--big {
+  font-size: 20px;
+  fill: #16203d;
+}
+.pm-caption.is-no,
+.pm-num.is-no {
+  fill: #c2334f;
+}
+.pm-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fffdf8;
+  stroke-width: 5px;
+}
+.pm-num {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.pm-num--small {
+  font-size: 13px;
+}
+.pm-unit {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #2450c8;
+}
+.pm-count {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #f08a24;
+}
+.pm-op {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.pm-hit {
+  fill: transparent;
+}
+
+/* ── the paper ── */
+.pm-paper {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.pm-shadow {
+  fill: rgba(22, 32, 61, 0.08);
+}
+.pm-foldline {
+  stroke: #9db3f0;
+  stroke-width: 1.6;
+  stroke-dasharray: 6 5;
+}
+.pm-outline {
+  fill: none;
+  stroke: #8a93ad;
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+.pm-outline--lit {
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.pm-outline--his {
+  stroke: #c2334f;
+}
+.pm-sheet--his .pm-paper {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke: #c2334f;
+  stroke-dasharray: 9 6;
+}
+.pm-sheet--his .pm-shadow {
+  display: none;
+}
+
+/* ── the fold handles ── */
+.pm-handle {
+  cursor: grab;
+}
+.pm-grip {
+  fill: #f08a24;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.pm-grip__arrow {
+  fill: #fff;
+}
+.pm-grip__line {
+  stroke: #f08a24;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.pm-handle__word {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #b4530a;
+  paint-order: stroke;
+  stroke: #fffdf8;
+  stroke-width: 5px;
+}
+.pm-hint {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-dasharray: 8 7;
+}
+
+/* ── the rack and its tiles ── */
+.pm-rack {
+  fill: rgba(255, 253, 246, 0.9);
+  stroke: #e0cfae;
+  stroke-width: 2;
+}
+.pm-bar {
+  stroke: #16203d;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pm-tile rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.pm-tile text {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.pm-tile.is-live {
+  cursor: grab;
+}
+.pm-tile.is-live rect {
+  fill: #eef3ff;
+  stroke-width: 3;
+}
+.pm-tile.is-paired rect {
+  fill: #e9ecf3;
+  stroke: #aab3c7;
+}
+.pm-tile.is-paired text {
+  fill: #8a93ad;
+}
+.pm-tile.is-held rect {
+  fill: #fff7ec;
+  stroke: #f08a24;
+}
+
+/* ── the fiche ── */
+.pm-fiche__card {
+  fill: #fffdf6;
+  stroke: #d8c8a8;
+  stroke-width: 2;
+}
+.pm-icon rect {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.pm-icon.is-done rect {
+  fill: #e3f3e8;
+  stroke: #3aa46b;
+}
+.pm-icon.is-now rect {
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.pm-icon.is-blink rect {
+  stroke: #c2334f;
+  stroke-width: 3;
+  animation: pm-blink 0.5s ease-in-out 3;
+}
+@keyframes pm-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+.pm-icon__paper {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 1.6;
+}
+.pm-icon__paper--open {
+  fill: #eef3ff;
+}
+.pm-icon__line {
+  stroke: #3b6cf6;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2;
+}
+.pm-icon__flap {
+  fill: #c9d4f2;
+}
+
+/* ── the strip, the comb, the ruler, the loupe ── */
+.pm-strip rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.pm-strip--piece.is-live {
+  cursor: grab;
+}
+.pm-strip--piece.is-live rect {
+  fill: #eef3ff;
+}
+.pm-strip--held rect {
+  fill: #fff7ec;
+  stroke: #f08a24;
+}
+.pm-strip--his rect {
+  fill: rgba(255, 255, 255, 0.6);
+  stroke: #c2334f;
+  stroke-dasharray: 9 6;
+}
+.pm-strip--cut rect {
+  fill: #f4f6fc;
+  stroke: #9aa3b5;
+}
+.pm-strip__len {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #2450c8;
+}
+.pm-more {
+  stroke: #c2334f;
+  stroke-width: 3;
+}
+.pm-ruler {
+  fill: #fdf6e3;
+  stroke: #d8c8a8;
+  stroke-width: 1.5;
+}
+.pm-tick {
+  stroke: #16203d;
+  stroke-width: 1.4;
+}
+.pm-his line,
+.pm-his path {
+  stroke: #c2334f;
+  stroke-width: 3;
+}
+.pm-comb__bar {
+  fill: #c9d2e6;
+}
+.pm-blade {
+  stroke: #6b7590;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pm-comb.is-live .pm-comb__handle {
+  cursor: ew-resize;
+}
+.pm-comb:not(.is-live) .pm-grip {
+  fill: #c9d2e6;
+}
+.pm-press {
+  cursor: pointer;
+}
+.pm-press__btn {
+  fill: #3b6cf6;
+}
+.pm-comb:not(.is-live) .pm-press__btn {
+  fill: #c9d2e6;
+}
+.pm-press__word {
+  font-size: 22px;
+  fill: #fff;
+}
+.pm-loupetable {
+  fill: rgba(255, 253, 246, 0.85);
+  stroke: #e0cfae;
+  stroke-width: 2;
+}
+.pm-lens__glass {
+  fill: rgba(185, 211, 234, 0.35);
+}
+.pm-lens__rim {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 6;
+}
+.pm-lens__stick {
+  stroke: #8a5f2b;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.pm-lens.is-live .pm-lens__rim {
+  stroke: #f08a24;
+}
+
+/* ── the formats ── */
+.pm-bigtable {
+  fill: #f4ead8;
+  stroke: #c9b48c;
+  stroke-width: 3;
+}
+.pm-half {
+  fill: none;
+  stroke: #e2d3b3;
+  stroke-width: 1;
+}
+.pm-half--1 {
+  stroke: #d2bd94;
+  stroke-width: 2;
+}
+.pm-lit {
+  fill: rgba(240, 138, 36, 0.16);
+}
+.pm-lit--edge {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.pm-target {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+}
+.pm-laid rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 1.4;
+}
+.pm-laid--his rect {
+  fill: rgba(255, 255, 255, 0.7);
+  stroke: #c2334f;
+  stroke-dasharray: 5 4;
+}
+.pm-laid.is-held rect {
+  fill: #fff7ec;
+  stroke: #f08a24;
+  stroke-width: 2;
+}
+.pm-laid__name {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #2450c8;
+}
+.pm-shelf {
+  fill: #efe3cb;
+  stroke: #d2bd94;
+  stroke-width: 2;
+}
+.pm-pile.is-live {
+  cursor: grab;
+}
+.pm-pile__name {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #2450c8;
+}
+.pm-card rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.pm-card.is-live {
+  cursor: grab;
+}
+.pm-card.is-live rect {
+  stroke: #f08a24;
+}
+.pm-card.is-open rect {
+  fill: #eef3ff;
+  stroke-dasharray: 6 4;
+}
+.pm-card__a {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.pm-card__e {
+  font-size: 18px;
+}
+.pm-card__pull {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ── the shipping hall ── */
+.pm-blockbase {
+  fill: #f3e2c4;
+  stroke: #8a5f2b;
+  stroke-width: 2;
+}
+.pm-label {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 1.4;
+}
+.pm-pack {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 1.4;
+}
+.pm-pack__band {
+  stroke: #3b6cf6;
+  stroke-width: 1.4;
+}
+.pm-box {
+  fill: #e8cfa6;
+  stroke: #8a5f2b;
+  stroke-width: 1.4;
+}
+.pm-box__tape {
+  stroke: #b08a5a;
+  stroke-width: 1;
+}
+.pm-lid {
+  fill: #c9a26b;
+  stroke: #8a5f2b;
+  stroke-width: 2.5;
+}
+.pm-lid.is-closed {
+  fill: rgba(201, 162, 107, 0.92);
+}
+.pm-lidpiece.is-live {
+  cursor: grab;
+}
+.pm-lidpiece.is-live .pm-lid {
+  stroke: #f08a24;
+  stroke-width: 3.5;
+}
+.pm-lid__word {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #fff;
+}
+.pm-pallet__wood {
+  fill: #c9a26b;
+}
+.pm-tag rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.pm-tag.is-his rect {
+  stroke: #c2334f;
+  stroke-dasharray: 8 5;
+}
+.pm-tag.is-lit rect {
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.pm-tag__t {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.pm-tag.is-his .pm-tag__t {
+  fill: #c2334f;
+}
+.pm-tag__e {
+  font-size: 18px;
+}
+.pm-roll__stand {
+  fill: #b08a5a;
+}
+.pm-roll__core {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.pm-roll__paper {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.pm-roll__end.is-live {
+  cursor: ew-resize;
+}
+.pm-roll__end:not(.is-live) .pm-grip {
+  fill: #c9d2e6;
+}
+
+/* ── the console: a number and its side, two numbers judged alone ── */
+.pm-sides {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 800;
+}
+.pm-side.is-on {
+  outline: 3px solid #f08a24;
+  background: #fff3e2;
+}
+.pm-both {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── the brevet copy: a hole holds a decimal of seven characters (0,00001) whole ── */
+.k2-root[data-world='paper-mill'] .k2-copy .k2-hole {
+  width: 108px;
+}

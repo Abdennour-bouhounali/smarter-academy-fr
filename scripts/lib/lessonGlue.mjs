@@ -242,6 +242,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le fablab du collège » on kit2d (no three.js)',
   },
+  'paper-mill': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le moulin à papier » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>
