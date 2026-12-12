@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-homothetie-l4-007",
+  "lessonCode": "homothetie",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Des triangles emboîtés",
+    "estimatedMinutes": 5,
+    "tags": [
+      "homothétie",
+      "Thalès",
+      "triangles emboîtés"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Les points $O$, $A$, $A'$ sont alignés, ainsi que les points $O$, $B$, $B'$ ; $A$ et $A'$ sont du même côté de $O$, et les droites $(AB)$ et $(A'B')$ sont parallèles. Le triangle $OA'B'$ est l’image du triangle $OAB$ par une homothétie de centre $O$. On a $OA = 2{,}4$ cm, $OA' = 6$ cm et $AB = 3{,}2$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rapport de cette homothétie ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les deux distances au centre se correspondent : $A$ et son image $A'$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{OA'}{OA}$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = \\dfrac{6}{2{,}4} = 2{,}5$, positif : $A'$ est du même côté que $A$.",
+        "incorrect": "Le rapport est la distance de l’image au centre divisée par la distance du point au centre."
+      },
+      "solution": {
+        "lines": [
+          "$k = \\dfrac{OA'}{OA} = \\dfrac{6}{2{,}4} = 2{,}5$"
+        ],
+        "result": "$k = 2{,}5$"
+      },
+      "timeSeconds": 80
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $A'B'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est la configuration de Thalès : $\\dfrac{A'B'}{AB}$ est égal au même rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $AB$ par $2{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$A'B' = 2{,}5 \\times 3{,}2 = 8$ cm.",
+        "incorrect": "Les côtés du grand triangle et ceux du petit sont proportionnels : même rapport partout."
+      },
+      "solution": {
+        "lines": [
+          "$A'B' = 2{,}5 \\times 3{,}2 = 8$ cm"
+        ],
+        "result": "$A'B' = 8$ cm"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

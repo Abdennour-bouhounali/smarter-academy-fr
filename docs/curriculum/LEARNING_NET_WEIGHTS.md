@@ -333,7 +333,7 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 |---|---|---|---|---|
 | 1 | **core** | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par rotation […]. Le lien est fait entre angle et rotation (`3e.m4.r07`) | Faire tourner une figure : la rotation — Troisième _(not published)_ |  |
 | 2 | **core** | Il identifie des translations dans des frises et des pavages. (`4e.m4.r08`) | Translations dans les frises et les pavages — Quatrième _(not published)_ |  |
-| 3 | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par […] homothétie (de rapport positif ou négatif). Le lien est fait […] entre le théorème de Thalès et les homothéties. (`3e.m4.r08`) | Agrandir depuis un point : l’homothétie — Troisième _(not published)_ | Rosaces and most friezes use rotations and symmetries; homotheties appear in few of them. |
+| 3 | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par […] homothétie (de rapport positif ou négatif). Le lien est fait […] entre le théorème de Thalès et les homothéties. (`3e.m4.r08`) | Agrandir depuis un point : l’homothétie — Troisième | Rosaces and most friezes use rotations and symmetries; homotheties appear in few of them. |
 
 ### Rédiger une démonstration en géométrie — `demontrer-en-geometrie`
 
@@ -343,7 +343,7 @@ Classified links: **598** (447 core, 151 support). Classified grades: 3e.
 | 2 | support | Les triangles semblables : une définition et une propriété caractéristique. (`3e.m4.r04`) | Reconnaître des triangles semblables — Troisième | Similar triangles are one configuration among those a 3e proof may use; a proof can rest on others. |
 | 3 | support | Le théorème de Thalès et sa réciproque dans la configuration du papillon sont énoncés et utilisés (démonstration possible, utilisant une symétrie centrale pour se ramener à la configuration étudiée en quatrième). (`3e.m4.r05`) | Thalès dans le papillon — Troisième | Thales is one configuration among those a 3e proof may use; a proof can rest on others. |
 | 4 | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par rotation […]. Le lien est fait entre angle et rotation (`3e.m4.r07`) | Faire tourner une figure : la rotation — Troisième _(not published)_ | Rotation is one transformation among those a 3e proof may use; a proof can rest on others. |
-| 5 _(after the cut)_ | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par […] homothétie (de rapport positif ou négatif). Le lien est fait […] entre le théorème de Thalès et les homothéties. (`3e.m4.r08`) | Agrandir depuis un point : l’homothétie — Troisième _(not published)_ | Homothety is one transformation among those a 3e proof may use; a proof can rest on others. |
+| 5 _(after the cut)_ | support | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par […] homothétie (de rapport positif ou négatif). Le lien est fait […] entre le théorème de Thalès et les homothéties. (`3e.m4.r08`) | Agrandir depuis un point : l’homothétie — Troisième | Homothety is one transformation among those a 3e proof may use; a proof can rest on others. |
 
 ## Vitesses, débits et volumes
 

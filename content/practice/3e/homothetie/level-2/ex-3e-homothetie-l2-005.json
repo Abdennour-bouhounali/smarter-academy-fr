@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-homothetie-l2-005",
+  "lessonCode": "homothetie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le côté de l’image",
+    "estimatedMinutes": 3,
+    "tags": [
+      "homothétie",
+      "rapport négatif",
+      "côté du centre"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "On considère l’homothétie de centre $O$ et de rapport $-0{,}5$. Un point $M$ est tel que $OM = 9{,}4$ cm ; son image est $M'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le point $M'$ est-il du même côté que $M$ par rapport à $O$ ? Écris $1$ pour oui, $2$ pour non.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde le signe du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le rapport est négatif."
+        }
+      ],
+      "feedback": {
+        "correct": "Rapport négatif : $M'$ est sur la droite $(OM)$, de l’autre côté de $O$.",
+        "incorrect": "Un rapport positif garde le côté ; un rapport négatif fait passer l’image de l’autre côté du centre."
+      },
+      "solution": {
+        "lines": [
+          "rapport négatif : de l’autre côté de $O$"
+        ],
+        "result": "2 (de l’autre côté de $O$)"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $OM'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4.7",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une distance est positive : on multiplie par le rapport pris sans son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $9{,}4$ par $0{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$OM' = 0{,}5 \\times 9{,}4 = 4{,}7$ cm.",
+        "incorrect": "La distance au centre est multipliée par le rapport sans son signe : une distance n’est jamais négative."
+      },
+      "solution": {
+        "lines": [
+          "$OM' = 0{,}5 \\times 9{,}4 = 4{,}7$ cm"
+        ],
+        "result": "$OM' = 4{,}7$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

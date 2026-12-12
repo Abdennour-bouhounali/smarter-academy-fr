@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-homothetie-l5-001",
+  "lessonCode": "homothetie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le dessin agrandi",
+    "estimatedMinutes": 7,
+    "tags": [
+      "homothétie",
+      "rapport",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Pour une fresque, Inès agrandit un dessin par une homothétie de centre $O$ et de rapport positif. Sur le dessin, une fenêtre mesure $4$ cm ; sur l’agrandissement, cette longueur devient $14$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rapport de cette homothétie ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une longueur de l’image divisée par la longueur qui lui correspond."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $14$ par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = 14 \\div 4 = 3{,}5$.",
+        "incorrect": "Le rapport est la longueur de l’agrandissement divisée par la longueur du dessin."
+      },
+      "solution": {
+        "lines": [
+          "$k = 14 \\div 4 = 3{,}5$"
+        ],
+        "result": "$k = 3{,}5$"
+      },
+      "timeSeconds": 80
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Sur le dessin, la porte mesure $6$ cm. Quelle est sa longueur sur l’agrandissement, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "21",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toutes les longueurs sont multipliées par le même rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $6$ par $3{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3{,}5 \\times 6 = 21$ cm.",
+        "incorrect": "Multiplie la longueur du dessin par le rapport : n’ajoute pas la différence des deux premières."
+      },
+      "solution": {
+        "lines": [
+          "$3{,}5 \\times 6 = 21$ cm"
+        ],
+        "result": "$21$ cm"
+      },
+      "timeSeconds": 80
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Un point $M$ du dessin est à $9$ cm de $O$. À quelle distance de $O$ est son image, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "31.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’image est sur la demi-droite $[OM)$ : sa distance au centre est multipliée par le rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $9$ par $3{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$OM' = 3{,}5 \\times 9 = 31{,}5$ cm.",
+        "incorrect": "Le rapport multiplie aussi les distances au centre."
+      },
+      "solution": {
+        "lines": [
+          "$OM' = 3{,}5 \\times 9 = 31{,}5$ cm"
+        ],
+        "result": "$OM' = 31{,}5$ cm"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

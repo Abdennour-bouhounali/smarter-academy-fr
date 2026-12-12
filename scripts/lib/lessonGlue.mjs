@@ -254,6 +254,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La maquette du parc » on kit2d (no three.js)',
   },
+  'shadow-light': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Ombres et lumière » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

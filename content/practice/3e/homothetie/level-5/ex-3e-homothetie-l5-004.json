@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-homothetie-l5-004",
+  "lessonCode": "homothetie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Dans un repère",
+    "estimatedMinutes": 7,
+    "tags": [
+      "homothétie",
+      "repère",
+      "coordonnées",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Dans un repère d’origine $O$, on considère le point $A(-1 \\,;\\, 4)$ et l’homothétie de centre $O$ et de rapport $2{,}5$, qui envoie $A$ sur $A'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse de $A'$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-2.5",
+      "answerFormat": "Un nombre décimal, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le centre est l’origine : chaque coordonnée de $A$ est multipliée par le rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie l’abscisse $-1$ par $2{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2{,}5 \\times (-1) = -2{,}5$.",
+        "incorrect": "Multiplie l’abscisse de $A$ par le rapport, avec son signe."
+      },
+      "solution": {
+        "lines": [
+          "$x_{A'} = 2{,}5 \\times (-1) = -2{,}5$"
+        ],
+        "result": "$-2{,}5$"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’ordonnée de $A'$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre décimal, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Comme pour l’abscisse : l’ordonnée est multipliée par le rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie l’ordonnée $4$ par $2{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2{,}5 \\times 4 = 10$.",
+        "incorrect": "Multiplie l’ordonnée de $A$ par le rapport, avec son signe."
+      },
+      "solution": {
+        "lines": [
+          "$y_{A'} = 2{,}5 \\times 4 = 10$"
+        ],
+        "result": "$10$"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Une autre homothétie de centre $O$ envoie le point $B(6 \\,;\\, 2)$ sur le point $B'(3 \\,;\\, 1)$. Quel est son rapport ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.5",
+      "answerFormat": "Un nombre décimal, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque coordonnée de $B'$ est celle de $B$ multipliée par le rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise l’abscisse de $B'$ par celle de $B$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\div 6 = 0{,}5$, et de même pour les ordonnées.",
+        "incorrect": "Le rapport est le quotient d’une coordonnée de l’image par la coordonnée correspondante, avec son signe."
+      },
+      "solution": {
+        "lines": [
+          "$k = 3 \\div 6 = 0{,}5$"
+        ],
+        "result": "$k = 0{,}5$"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

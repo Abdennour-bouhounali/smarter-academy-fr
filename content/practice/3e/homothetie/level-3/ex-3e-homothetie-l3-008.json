@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-homothetie-l3-008",
+  "lessonCode": "homothetie",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le rapport par deux longueurs",
+    "estimatedMinutes": 4,
+    "tags": [
+      "homothétie",
+      "rapport",
+      "longueurs correspondantes"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Par une homothétie de centre $O$ et de rapport positif, le segment $[AB]$ de longueur $5$ cm a pour image le segment $[A'B']$ de longueur $17{,}5$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rapport de cette homothétie ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport : une longueur de l’image divisée par la longueur qui lui correspond."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $17{,}5$ par $5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$k = 17{,}5 \\div 5 = 3{,}5$.",
+        "incorrect": "Divise la longueur de l’image par celle de la figure de départ, pas l’inverse."
+      },
+      "solution": {
+        "lines": [
+          "$k = 17{,}5 \\div 5 = 3{,}5$"
+        ],
+        "result": "$k = 3{,}5$"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On a $OA = 3$ cm. Calcule $OA'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La distance au centre est multipliée par le même rapport que les longueurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $3$ par le rapport."
+        }
+      ],
+      "feedback": {
+        "correct": "$OA' = 3{,}5 \\times 3 = 10{,}5$ cm.",
+        "incorrect": "La distance de l’image au centre est la distance du point multipliée par le rapport."
+      },
+      "solution": {
+        "lines": [
+          "$OA' = 3{,}5 \\times 3 = 10{,}5$ cm"
+        ],
+        "result": "$OA' = 10{,}5$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

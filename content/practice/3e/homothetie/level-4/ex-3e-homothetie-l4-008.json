@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-homothetie-l4-008",
+  "lessonCode": "homothetie",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le papillon",
+    "estimatedMinutes": 5,
+    "tags": [
+      "homothétie",
+      "Thalès",
+      "configuration papillon",
+      "rapport négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Les droites $(AA')$ et $(BB')$ se coupent en $O$ ; $A$ et $A'$ sont de part et d’autre de $O$, et les droites $(AB)$ et $(A'B')$ sont parallèles. Le triangle $OA'B'$ est l’image du triangle $OAB$ par une homothétie de centre $O$. On a $OA = 2{,}5$ cm, $OA' = 7{,}5$ cm et $A'B' = 9$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rapport de cette homothétie ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-3",
+      "answerFormat": "Un nombre décimal, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une configuration papillon : l’image est de l’autre côté du centre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{OA'}{OA}$, puis donne le signe."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{7{,}5}{2{,}5} = 3$, et $A'$ est de l’autre côté de $O$ : $k = -3$.",
+        "incorrect": "Dans un papillon, l’image passe de l’autre côté du centre : le rapport est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OA'}{OA} = \\dfrac{7{,}5}{2{,}5} = 3$",
+          "$k = -3$"
+        ],
+        "result": "$k = -3$"
+      },
+      "timeSeconds": 80
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $AB$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$A'B'$ est $AB$ multiplié par la valeur du rapport : on revient en divisant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $9$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$AB = 9 \\div 3 = 3$ cm.",
+        "incorrect": "On connaît la longueur de l’image : la longueur de départ s’obtient en divisant par la valeur du rapport."
+      },
+      "solution": {
+        "lines": [
+          "$AB = 9 \\div 3 = 3$ cm"
+        ],
+        "result": "$AB = 3$ cm"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

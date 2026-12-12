@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-homothetie-l3-009",
+  "lessonCode": "homothetie",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le rapport par deux distances",
+    "estimatedMinutes": 4,
+    "tags": [
+      "homothétie",
+      "rapport",
+      "distances au centre"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le point $A'$ est l’image du point $A$ par une homothétie de centre $O$. On a $OA = 8$ cm, $OA' = 12$ cm, et $A'$ est du même côté que $A$ par rapport à $O$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rapport de cette homothétie ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1.5",
+      "answerFormat": "Un nombre décimal, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La valeur du rapport : la distance de l’image au centre divisée par celle du point. Son signe : le côté."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $12$ par $8$, puis regarde de quel côté est $A'$."
+        }
+      ],
+      "feedback": {
+        "correct": "$12 \\div 8 = 1{,}5$ ; du même côté : le rapport est positif, $k = 1{,}5$.",
+        "incorrect": "Divise la distance de l’image au centre par la distance du point au centre, puis donne le signe selon le côté."
+      },
+      "solution": {
+        "lines": [
+          "$12 \\div 8 = 1{,}5$",
+          "$k = 1{,}5$"
+        ],
+        "result": "$k = 1{,}5$"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Le segment $[AB]$ mesure $5$ cm. Calcule la longueur de son image $[A'B']$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les longueurs sont multipliées par le rapport pris sans son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $5$ par $1{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$A'B' = 1{,}5 \\times 5 = 7{,}5$ cm.",
+        "incorrect": "Une longueur se multiplie par la valeur du rapport sans son signe."
+      },
+      "solution": {
+        "lines": [
+          "$A'B' = 1{,}5 \\times 5 = 7{,}5$ cm"
+        ],
+        "result": "$A'B' = 7{,}5$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

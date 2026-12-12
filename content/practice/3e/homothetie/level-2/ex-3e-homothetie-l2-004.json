@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-homothetie-l2-004",
+  "lessonCode": "homothetie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’image d’un triangle",
+    "estimatedMinutes": 3,
+    "tags": [
+      "homothétie",
+      "rapport négatif",
+      "longueurs"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "L’homothétie de centre $O$ et de rapport $-1{,}5$ transforme le triangle $ABC$ en $A'B'C'$. On a $AB = 6$ cm et $BC = 7{,}2$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $A'B'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le triangle image est retourné, mais ses longueurs sont multipliées par le rapport sans son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $AB$ par $1{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$A'B' = 1{,}5 \\times 6 = 9$ cm.",
+        "incorrect": "Une longueur est positive : multiplie par la valeur du rapport sans son signe."
+      },
+      "solution": {
+        "lines": [
+          "$A'B' = 1{,}5 \\times 6 = 9$ cm"
+        ],
+        "result": "$A'B' = 9$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $B'C'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10.8",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toutes les longueurs sont multipliées par le même nombre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $BC$ par $1{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$B'C' = 1{,}5 \\times 7{,}2 = 10{,}8$ cm.",
+        "incorrect": "Le même nombre multiplie chaque longueur du triangle."
+      },
+      "solution": {
+        "lines": [
+          "$B'C' = 1{,}5 \\times 7{,}2 = 10{,}8$ cm"
+        ],
+        "result": "$B'C' = 10{,}8$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

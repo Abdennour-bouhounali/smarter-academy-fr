@@ -44,4 +44,5 @@ export const WORLDS = {
   'school-fablab': () => import('./schoolFablab/SchoolFablab'),
   'paper-mill': () => import('./paperMill/PaperMill'),
   'park-model': () => import('./parkModel/ParkModel'),
+  'shadow-light': () => import('./shadowLight/ShadowLight'),
 };

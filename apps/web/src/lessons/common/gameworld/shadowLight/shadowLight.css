@@ -1,0 +1,225 @@
+/* « Ombres et lumière » — the world's own look over kit2d.css (classes `ol-…` of its drawings, `k2-…` of the kit).
+   Figures, rays' ends and grips are the brand blue; light a pale yellow; shadows a soft grey; HIS marks and pins
+   orange. RED only for what is wrong with his choice. Rooms stay pale: a projection room is drawn lit. */
+.k2-root[data-world='shadow-light'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='shadow-light'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── numbers, captions, names ── */
+.ol-num {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ol-num--small {
+  font-size: 14px;
+}
+.ol-caption {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #4a5578;
+  paint-order: stroke;
+  stroke: #f7f7f4;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.ol-caption--small {
+  font-size: 14px;
+}
+.ol-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.ol-read {
+  font-size: 19px;
+  font-weight: 900;
+  fill: #3b6cf6;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.ol-gauge-k {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #b85f0b;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.ol-hit {
+  fill: transparent;
+  stroke: none;
+}
+
+/* ── his marks and pins ── */
+.ol-mark {
+  cursor: default;
+}
+.ol-mark.is-live {
+  cursor: grab;
+}
+.ol-mark.is-ok circle:not(.ol-hit) {
+  stroke: #2f9e5b;
+}
+.ol-mark.is-no circle:not(.ol-hit) {
+  stroke: #d64545;
+}
+.ol-pin {
+  cursor: grab;
+}
+
+/* ── light, rays, shadows ── */
+.ol-ray {
+  stroke: #e6c74a;
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+  opacity: 0.7;
+}
+.ol-ray.is-lit {
+  stroke-dasharray: none;
+  opacity: 0.95;
+}
+.ol-sunray {
+  stroke: #e6c74a;
+  stroke-width: 2.5;
+  opacity: 0.9;
+}
+.ol-shadow {
+  fill: #5d6680;
+  opacity: 0.55;
+}
+.ol-shadow--painted {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-dasharray: 9 6;
+  opacity: 1;
+}
+.ol-shadow-dot {
+  fill: #5d6680;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.ol-glass {
+  fill: #dfe8fb;
+  fill-opacity: 0.85;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.ol-pool {
+  pointer-events: none;
+}
+
+/* ── the lamp's stand ── */
+.ol-stand__plate {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ol-stand.is-live {
+  cursor: ns-resize;
+}
+
+/* ── the darkroom ── */
+.ol-carrier__frame {
+  fill: #f4f1ea;
+  stroke: #9aa7c4;
+  stroke-width: 2;
+}
+.ol-carrier.is-live {
+  cursor: pointer;
+}
+.ol-carrier.is-live .ol-carrier__frame {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ol-negative {
+  fill: #fdf6e3;
+  stroke: #9aa7c4;
+  stroke-width: 1.5;
+}
+.ol-neg-figure {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.ol-print {
+  fill: #c9d4f2;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.ol-photo {
+  fill: #fff;
+  stroke: #c9cfdd;
+  stroke-width: 2;
+}
+
+/* ── the theatre ── */
+.ol-rail {
+  stroke: #c9cfdd;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.ol-puppet.is-live {
+  cursor: ew-resize;
+}
+.ol-drop {
+  fill: #5d6680;
+  opacity: 0.55;
+}
+.ol-axis {
+  stroke: #8a93ab;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+.ol-bar {
+  fill: #3b6cf6;
+}
+.ol-bar--shadow {
+  fill: #5d6680;
+  opacity: 0.7;
+}
+.ol-bar--his {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-dasharray: 9 6;
+}
+
+/* ── the benches of the fiche ── */
+.kb-t.ol-lab-grey {
+  fill: #6b7591;
+}
+.kb-t.ol-lab-white {
+  fill: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k2-root[data-world='shadow-light'] * {
+    animation: none !important;
+  }
+}
+
+/* ── the plate over the scene: the formula line ── */
+.k2-root[data-world='shadow-light'] .ol-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}

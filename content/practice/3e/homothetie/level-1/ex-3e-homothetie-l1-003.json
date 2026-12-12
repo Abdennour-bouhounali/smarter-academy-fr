@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-homothetie-l1-003",
+  "lessonCode": "homothetie",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une image par un rapport positif",
+    "estimatedMinutes": 3,
+    "tags": [
+      "homothétie",
+      "rapport positif",
+      "image d’un point"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un graphiste agrandit une flèche depuis un point $O$. L’homothétie de centre $O$ et de rapport $3$ envoie le point $A$ sur $A'$ et le point $B$ sur $B'$. On a $OA = 3{,}5$ cm et $AB = 2{,}4$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $OA'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’image $A'$ est sur la demi-droite $[OA)$ : sa distance au centre est celle de $A$ multipliée par le rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $OA$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$OA' = 3 \\times 3{,}5 = 10{,}5$ cm.",
+        "incorrect": "Une homothétie multiplie la distance au centre par le rapport : elle n’ajoute rien."
+      },
+      "solution": {
+        "lines": [
+          "$OA' = 3 \\times 3{,}5 = 10{,}5$ cm"
+        ],
+        "result": "$OA' = 10{,}5$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $A'B'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7.2",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toutes les longueurs de la figure sont multipliées par le même nombre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $AB$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$A'B' = 3 \\times 2{,}4 = 7{,}2$ cm.",
+        "incorrect": "L’image d’un segment est un segment dont la longueur est multipliée par le rapport."
+      },
+      "solution": {
+        "lines": [
+          "$A'B' = 3 \\times 2{,}4 = 7{,}2$ cm"
+        ],
+        "result": "$A'B' = 7{,}2$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

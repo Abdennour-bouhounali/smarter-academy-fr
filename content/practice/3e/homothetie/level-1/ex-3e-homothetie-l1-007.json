@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-homothetie-l1-007",
+  "lessonCode": "homothetie",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une image par un rapport positif",
+    "estimatedMinutes": 3,
+    "tags": [
+      "homothétie",
+      "rapport positif",
+      "image d’un point"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Pour une carte postale, un dessin de voilier est réduit depuis un point $O$. L’homothétie de centre $O$ et de rapport $0{,}5$ envoie le point $A$ sur $A'$ et le point $B$ sur $B'$. On a $OA = 12{,}4$ cm et $AB = 9$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $OA'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6.2",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’image $A'$ est sur la demi-droite $[OA)$ : sa distance au centre est celle de $A$ multipliée par le rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $OA$ par $0{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$OA' = 0{,}5 \\times 12{,}4 = 6{,}2$ cm.",
+        "incorrect": "Une homothétie multiplie la distance au centre par le rapport : elle n’ajoute rien."
+      },
+      "solution": {
+        "lines": [
+          "$OA' = 0{,}5 \\times 12{,}4 = 6{,}2$ cm"
+        ],
+        "result": "$OA' = 6{,}2$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $A'B'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toutes les longueurs de la figure sont multipliées par le même nombre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $AB$ par $0{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$A'B' = 0{,}5 \\times 9 = 4{,}5$ cm.",
+        "incorrect": "L’image d’un segment est un segment dont la longueur est multipliée par le rapport."
+      },
+      "solution": {
+        "lines": [
+          "$A'B' = 0{,}5 \\times 9 = 4{,}5$ cm"
+        ],
+        "result": "$A'B' = 4{,}5$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-homothetie-l4-004",
+  "lessonCode": "homothetie",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le papillon",
+    "estimatedMinutes": 5,
+    "tags": [
+      "homothétie",
+      "Thalès",
+      "configuration papillon",
+      "rapport négatif"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_homothetie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Les droites $(AA')$ et $(BB')$ se coupent en $O$ ; $A$ et $A'$ sont de part et d’autre de $O$, et les droites $(AB)$ et $(A'B')$ sont parallèles. Le triangle $OA'B'$ est l’image du triangle $OAB$ par une homothétie de centre $O$. On a $OA = 3$ cm, $OA' = 4{,}5$ cm et $A'B' = 6$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rapport de cette homothétie ?",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "-1.5",
+      "answerFormat": "Un nombre décimal, avec le signe − s’il est négatif",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une configuration papillon : l’image est de l’autre côté du centre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{OA'}{OA}$, puis donne le signe."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{4{,}5}{3} = 1{,}5$, et $A'$ est de l’autre côté de $O$ : $k = -1{,}5$.",
+        "incorrect": "Dans un papillon, l’image passe de l’autre côté du centre : le rapport est négatif."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OA'}{OA} = \\dfrac{4{,}5}{3} = 1{,}5$",
+          "$k = -1{,}5$"
+        ],
+        "result": "$k = -1{,}5$"
+      },
+      "timeSeconds": 80
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $AB$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$A'B'$ est $AB$ multiplié par la valeur du rapport : on revient en divisant."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $6$ par $1{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$AB = 6 \\div 1{,}5 = 4$ cm.",
+        "incorrect": "On connaît la longueur de l’image : la longueur de départ s’obtient en divisant par la valeur du rapport."
+      },
+      "solution": {
+        "lines": [
+          "$AB = 6 \\div 1{,}5 = 4$ cm"
+        ],
+        "result": "$AB = 4$ cm"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}
