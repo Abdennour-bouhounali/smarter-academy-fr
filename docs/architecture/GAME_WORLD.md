@@ -5385,6 +5385,8 @@ scene cannot play. DOM hooks: `[data-tr-exp]`, `[data-tr-sheet]`, `[data-tr-draw
 
 ### Lesson T: `frequence-et-probabilite` (chapter « Statistiques et probabilités », built 2026-12-05, NOT played by the owner)
 
+**Since 2026-12-12 this lesson OPENS in its own flat world `school-fablab` on kit2d (walk `apps/web/e2e/school-fablab.mjs`); the road described here is no longer reachable.**
+
 « Simuler le hasard : fréquences et probabilité », the fifth lesson of « La fête du collège ». Compiled whole by
 `npm run lesson:build -- frequence-et-probabilite`; by hand: `world/yard.js`, `world/places.js`, `world/waves.js`.
 Its road: the warm-up (a frequency, a probability by counting, a share of a whole); « Le tableur du club » (the

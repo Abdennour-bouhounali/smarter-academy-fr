@@ -58,7 +58,7 @@ export default {
         rightText: 'Je tire un nombre entier au hasard entre $1$ et $6$.',
       },
       example: {
-        title: 'Le tableur du club',
+        title: 'Le poste du tableur',
         subtitle: 'une roue de dix parts égales, trois rouges',
         formula: '1 \\leqslant \\text{nombre tiré} \\leqslant 10 \\qquad \\text{rouge si nombre tiré} \\leqslant 3',
         text: 'La roue a $10$ parts égales : le tableur tire un nombre entier au hasard entre $1$ et $10$. Trois parts sont rouges : on décide que les nombres $1$, $2$ et $3$ affichent « rouge ». La cellule a $3$ chances sur $10$ d’afficher « rouge », comme la roue.',
@@ -103,7 +103,7 @@ export default {
           'La fréquence de « pile » est $80\\,\\%$ sur ces dix lancers ; elle se stabilise vers $50\\,\\%$ quand les lancers sont nombreux.',
       },
       example: {
-        title: 'Le lanceur automatique',
+        title: 'Une pièce lancée mille fois',
         subtitle: 'une pièce, mille lancers',
         formula: '\\dfrac{490}{1\\,000} = 0{,}49 \\approx 0{,}5',
         text: 'Après $10$ lancers, « pile » est sorti $8$ fois : $80\\,\\%$. Après $100$ lancers, $47$ fois : $47\\,\\%$. Après $1\\,000$ lancers, $490$ fois : $49\\,\\%$. La fréquence saute au début, puis elle se pose près de la probabilité, $50\\,\\%$.',
@@ -147,8 +147,8 @@ export default {
         rightText: 'Ces lancers sont compatibles avec un dé équilibré.',
       },
       example: {
-        title: 'Le dé mystère',
-        subtitle: 'six cents lancers d’un dé du stand',
+        title: 'Le contrôle d’un dé',
+        subtitle: 'six cents lancers d’un dé imprimé',
         formula: '\\dfrac{163}{600} \\approx 27\\,\\% \\qquad \\dfrac{1}{6} \\approx 17\\,\\%',
         text: 'Chaque face est attendue environ $100$ fois. Cinq faces sortent entre $84$ et $91$ fois, mais le $4$ sort $163$ fois. Sa fréquence est loin de la probabilité du modèle : ce dé n’est sans doute pas équilibré.',
       },
@@ -247,10 +247,11 @@ export default {
     next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
-    // « Le monde réglable »: ONE story for the chapter, « La fête du collège » (its road: world/places.js — the maths
-    // club's spreadsheet, the automatic thrower, the mystery dice). He WALKS from one stand to the next.
-    world: 'tunable-world',
-    worldName: 'La fête du collège',
+    // its own flat world on kit2d, « Le fablab du collège »: the 3e make the 5e's kit of games — the spreadsheet's desk,
+    // the bag of golden tokens, the control of the printed dice (the story: world/story.js). The modules' SLUGS stay
+    // (saved progress).
+    world: 'school-fablab',
+    worldName: 'Le fablab du collège',
     emoji: '📈',
     minutes: 50,
     description:
@@ -262,22 +263,22 @@ export default {
       },
       simuler: {
         slug: 'le-tableur-du-club',
-        title: 'Le tableur du club',
-        desc: 'Le club de maths fait jouer ses jeux par un tableur : régler les nombres tirés au hasard.',
+        title: 'Le poste du tableur',
+        desc: 'Un tableur joue le dé et les roues du kit : régler les bornes, puis les nombres d’une couleur.',
         action: 'Je règle la simulation',
         minutes: 12,
       },
       stabiliser: {
         slug: 'le-lanceur-automatique',
-        title: 'Le lanceur automatique',
-        desc: 'Mille lancers d’une pièce, puis d’une roue : la fréquence saute, puis se pose.',
+        title: 'Le sac des jetons d’or',
+        desc: 'Dix tirages à la main, puis les fiches de la classe et dix mille tirages : la fréquence saute, puis se pose.',
         action: 'Je suis la fréquence',
         minutes: 12,
       },
       juger: {
         slug: 'le-de-mystere',
-        title: 'Le dé mystère',
-        desc: 'Les dés d’un stand sont-ils équilibrés ? Comparer ce qu’on observe à ce qu’on attend.',
+        title: 'Le contrôle des dés',
+        desc: 'Le secoueur lance les dés imprimés : comparer ce qu’on observe à ce qu’on attend, au kit ou à réimprimer.',
         action: 'Je juge le modèle',
         minutes: 10,
       },
@@ -323,10 +324,10 @@ export default {
           [1.15, ['bornes', { key: 'simuler' }], ['frequence', { key: 'stabiliser' }], ['attendu', { key: 'juger' }]],
           [1.3, ['code', { key: 'simuler' }], ['stable', { key: 'stabiliser' }], ['ecart', { key: 'juger' }]],
         ],
-        names: ['Course : toute la fête', 'Course : au rythme du brevet'],
+        names: ['Course : tout le fablab', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'Le tour des stands',
+        edge: 'Le tour du fablab',
       },
       notes: {
         simuler: 'Simuler : autant de nombres tirés au hasard que d’issues, avec les mêmes chances.',

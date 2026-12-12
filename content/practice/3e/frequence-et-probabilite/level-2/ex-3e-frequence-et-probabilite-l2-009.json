@@ -25,7 +25,7 @@
     }
   },
   "statement": {
-    "content": "Dans une classe de $25$ élèves, $9$ sont demi-pensionnaires ; on tire un élève au sort. Pour simuler un tirage au hasard, un programme tire un nombre entier au hasard entre $1$ et une borne, puis affiche « demi-pensionnaire » quand le nombre tiré est inférieur ou égal à un seuil."
+    "content": "Dans une classe de $24$ élèves, $7$ sont demi-pensionnaires ; on tire un élève au sort. Pour simuler un tirage au hasard, un programme tire un nombre entier au hasard entre $1$ et une borne, puis affiche « demi-pensionnaire » quand le nombre tiré est inférieur ou égal à un seuil."
   },
   "questions": [
     {
@@ -40,7 +40,7 @@
       ],
       "cognitiveDemand": "apply",
       "answerType": "rational",
-      "expectedAnswer": "25",
+      "expectedAnswer": "24",
       "answerFormat": "Un nombre entier",
       "hints": [
         {
@@ -55,14 +55,14 @@
         }
       ],
       "feedback": {
-        "correct": "Un nombre pour chacun : le programme tire entre $1$ et $25$.",
+        "correct": "Un nombre pour chacun : le programme tire entre $1$ et $24$.",
         "incorrect": "La borne compte tous les élèves, pas seulement ceux qui affichent « demi-pensionnaire »."
       },
       "solution": {
         "lines": [
-          "un nombre entre $1$ et $25$"
+          "un nombre entre $1$ et $24$"
         ],
-        "result": "25"
+        "result": "24"
       },
       "timeSeconds": 45
     },
@@ -78,7 +78,7 @@
       ],
       "cognitiveDemand": "apply",
       "answerType": "rational",
-      "expectedAnswer": "9",
+      "expectedAnswer": "7",
       "answerFormat": "Un nombre entier",
       "hints": [
         {
@@ -93,14 +93,14 @@
         }
       ],
       "feedback": {
-        "correct": "$9$ nombres sur $25$ affichent « demi-pensionnaire » : ceux de $1$ à $9$.",
+        "correct": "$7$ nombres sur $24$ affichent « demi-pensionnaire » : ceux de $1$ à $7$.",
         "incorrect": "Le seuil compte seulement les élèves qui donnent « demi-pensionnaire »."
       },
       "solution": {
         "lines": [
-          "« demi-pensionnaire » si le nombre tiré est $\\leqslant 9$"
+          "« demi-pensionnaire » si le nombre tiré est $\\leqslant 7$"
         ],
-        "result": "9"
+        "result": "7"
       },
       "timeSeconds": 60
     }

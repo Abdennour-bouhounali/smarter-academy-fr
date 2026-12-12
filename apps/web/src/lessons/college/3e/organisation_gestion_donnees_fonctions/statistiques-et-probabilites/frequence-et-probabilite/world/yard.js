@@ -1,8 +1,7 @@
 /**
  * Lesson 5 of « Statistiques et probabilités » (3e) — « Simuler le hasard : fréquences et probabilité », played in
- * « Le monde réglable » (`tunable-world`) as ONE story, « La fête du collège » (`world/places.js`): the maths club's
- * spreadsheet that simulates the games of the fair, the automatic thrower whose counter never stops, the mystery
- * dice of a stand. This file is the lesson's YARD: what the platform reads of any lesson (its keys and their rules,
+ * its own flat world `school-fablab`, « Le fablab du collège » (`world/story.js`): the spreadsheet's desk that plays a
+ * die and a wheel, the bag of golden tokens whose frequency settles, the shaker that judges the printed dice. This file is the lesson's YARD: what the platform reads of any lesson (its keys and their rules,
  * the warm-up questions, the written answers, the brevet challenge, the fiche). Every number the student reads or
  * must find is COMPUTED here from the experiment or the seeded series it belongs to. No money, no bet: a die, a
  * wheel, a coin are experiments.
@@ -11,7 +10,7 @@
  * (🗝 juger).
  */
 import { written, brevet, fiche, numbersOf } from '../../../../../../common/gameworld/numberGallery';
-import { coin, die, hitsOf, LONG, wheel } from '../../../../../../common/gameworld/tunable/trials/trials';
+import { BAG, HAND, LEVER } from './story';
 
 const K = { simuler: 'simuler', stabiliser: 'stabiliser', juger: 'juger' };
 
@@ -46,17 +45,18 @@ const sum = (s) => s.reduce((t, v) => t + v, 0);
 
 // —— the experiments of the story: DATA only ——
 /** The wheel of the first lesson window: ten equal parts, three of them red. */
-export const ROUE = wheel(10, 3, 0);
-export const DE = die();
-/** The coin of the automatic thrower and the seed of its running series (`trials.js › hitsOf`). */
-export const PIECE = coin();
-export const SERIE = 18429;
-const DEBUT = 10;
+export const ROUE = { n: 10, k: 3 };
+export const DE = { n: 6 };
+/** The bag of golden tokens (`story.js`): ten draws by hand, then the spreadsheet's 10 000. */
+const DEBUT = HAND.draws;
+const LONG = LEVER.draws;
 /** The dice of the third lesson window: 600 throws of a die whose face 4 comes far too often. */
 export const TRUQUE = [84, 91, 88, 163, 86, 88];
 
-const early = hitsOf(PIECE, SERIE, LONG)[DEBUT];
-const late = hitsOf(PIECE, SERIE, LONG)[LONG];
+const early = HAND.gold;
+const late = LEVER.gold;
+const bagP = (100 * BAG.gold) / BAG.tokens;
+const lateP = String((100 * late) / LONG).replace('.', '{,}');
 const thrown = sum(TRUQUE);
 const expected = thrown / TRUQUE.length;
 const heavy = Math.max(...TRUQUE);
@@ -273,9 +273,9 @@ const roueP = (100 * ROUE.k) / ROUE.n;
 export const YARD = typeset({
   title: 'Simuler le hasard : fréquences et probabilité',
   tagline: 'beaucoup d’essais, une fréquence qui se pose',
-  world: 'La fête du collège',
+  world: 'Le fablab du collège',
   hello:
-    'Dernière tournée à la fête du collège. Le club de maths teste ses jeux avant de les installer : il les fait jouer des milliers de fois par une machine.',
+    'Au fablab du collège, on fabrique le kit de jeux des 5e : un tableur les fait jouer, un sac de jetons se tire des milliers de fois, un secoueur contrôle les dés imprimés.',
   method:
     'La méthode : je simule l’expérience avec des nombres tirés au hasard, qui ont les mêmes chances ; je répète un très grand nombre de fois et je calcule la fréquence ; elle se stabilise autour de la probabilité ; pour juger un modèle, je compare les fréquences observées aux probabilités attendues.',
   goals: [
@@ -290,12 +290,12 @@ export const YARD = typeset({
       icon: '⚡',
       module: 0,
       text: 'Six questions rapides : une fréquence, une probabilité en comptant, une fraction d’un nombre.',
-      bravo: 'Tout est prêt. Le club de maths t’attend devant son tableur.',
+      bravo: 'Tout est prêt. Le fablab t’attend devant son tableur.',
       quiz: { items: QUIZ, skills: SKILLS },
     },
     {
       id: 'k1',
-      name: 'Le tableur du club',
+      name: 'Le poste du tableur',
       icon: '🗝',
       module: 1,
       key: {
@@ -325,7 +325,7 @@ export const YARD = typeset({
     },
     {
       id: 'k2',
-      name: 'Le lanceur automatique',
+      name: 'Le sac des jetons d’or',
       icon: '🗝',
       module: 2,
       key: {
@@ -345,13 +345,13 @@ export const YARD = typeset({
           ],
           ['Remarque', 'Sur peu d’essais, la fréquence peut être loin de la probabilité : dix lancers ne disent rien.'],
         ],
-        example: `La pièce du lanceur : « pile » $${early}$ fois sur $${DEBUT}$ lancers, soit $${pct((100 * early) / DEBUT)}$ ; puis $${late}$ fois sur $${nb(LONG)}$, soit $${pct((100 * late) / LONG)}$. La fréquence s’est rapprochée de $p(\\text{pile}) = \\dfrac{1}{2} = 50\\,\\%$.`,
+        example: `Le sac d’or : $${early}$ jetons dorés sur $${DEBUT}$ tirages, soit $${pct((100 * early) / DEBUT)}$ ; puis $${nb(late)}$ sur $${nb(LONG)}$, soit $${pct(lateP)}$. La fréquence s’est rapprochée de $p(\\text{or}) = \\dfrac{${BAG.gold}}{${BAG.tokens}} = ${pct(bagP)}$.`,
       },
-      bravo: `Dix lancers ne disent rien ; mille lancers en disent beaucoup : la fréquence s’installe près de la probabilité.`,
+      bravo: `Dix tirages ne disent rien ; dix mille tirages en disent beaucoup : la fréquence s’installe près de la probabilité.`,
     },
     {
       id: 'k3',
-      name: 'Le dé mystère',
+      name: 'Le contrôle des dés',
       icon: '🗝',
       module: 3,
       key: {
@@ -416,7 +416,7 @@ export const YARD = typeset({
                 {
                   rule: '$\\text{fréquence} = \\dfrac{\\text{nombre de sorties}}{\\text{nombre d’essais}}$',
                   name: 'elle se stabilise vers la probabilité',
-                  ex: `$\\dfrac{${late}}{${nb(LONG)}} = ${pct((100 * late) / LONG)}$, près de $50\\,\\%$`,
+                  ex: `$\\dfrac{${nb(late)}}{${nb(LONG)}} = ${pct(lateP)}$, près de $${pct(bagP)}$`,
                 },
                 {
                   rule: '$\\text{effectif attendu} = \\text{probabilité} \\times \\text{nombre de lancers}$',

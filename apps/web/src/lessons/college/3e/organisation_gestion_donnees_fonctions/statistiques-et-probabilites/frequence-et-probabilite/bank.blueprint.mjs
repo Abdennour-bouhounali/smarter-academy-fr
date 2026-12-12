@@ -3,7 +3,7 @@
  * `content/practice/3e/frequence-et-probabilite/` by `npm run lesson:build -- frequence-et-probabilite --only bank`.
  * Every answer is COMPUTED from the case, and is a whole number (a count, a bound, a percentage). Everyday
  * experiments with no money and no bet: a die, a spinning top, an urn, a playlist, a bus that is late — none of the
- * lesson's game (the stands of the school fair).
+ * lesson's game (the fablab of the collège).
  */
 const INT = 'Un nombre entier';
 const PCT = 'Un nombre entier : le pourcentage, sans le signe %';
@@ -131,12 +131,12 @@ const couleur = {
   cases: [
     ['Une roue est partagée en $8$ parts égales, dont $3$ bleues', 8, 3, 'bleu', 'les parts'],
     ['Une urne contient $10$ boules indiscernables au toucher, dont $4$ rouges', 10, 4, 'rouge', 'les boules'],
-    ['Un sachet contient $12$ bonbons de même forme, dont $5$ à la fraise', 12, 5, 'fraise', 'les bonbons'],
+    ['Un sachet contient $15$ bonbons de même forme, dont $4$ à la fraise', 15, 4, 'fraise', 'les bonbons'],
     ['Une liste de lecture contient $20$ titres, dont $6$ de rap', 20, 6, 'rap', 'les titres'],
     [
-      'Dans une classe de $25$ élèves, $9$ sont demi-pensionnaires ; on tire un élève au sort',
-      25,
-      9,
+      'Dans une classe de $24$ élèves, $7$ sont demi-pensionnaires ; on tire un élève au sort',
+      24,
+      7,
       'demi-pensionnaire',
       'les élèves',
     ],

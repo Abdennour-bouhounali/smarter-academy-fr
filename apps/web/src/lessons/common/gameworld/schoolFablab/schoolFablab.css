@@ -1,0 +1,327 @@
+/* « Le fablab du collège » — the world's own look over kit2d.css (classes `fb-…` of its drawings, `k2-…` of the kit).
+   Pale decor; shapes are the brand blue; RED only for the band, the flag and what sticks out. Consoles and cards stay
+   light. */
+.k2-root[data-world='school-fablab'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='school-fablab'] .k2-hook__pic {
+  width: 560px;
+  height: 220px;
+}
+
+/* ── text ── */
+.fb-t {
+  font-weight: 800;
+  fill: #16203d;
+}
+.fb-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.fb-caption {
+  font-weight: 800;
+  fill: #4a5578;
+}
+.fb-thin {
+  font-weight: 600;
+}
+.fb-mono {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 19px;
+  font-weight: 700;
+  fill: #16203d;
+}
+.fb-countline {
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.fb-hit {
+  fill: transparent;
+}
+
+/* ── place 1: the spreadsheet ── */
+.fb-cellnum {
+  font-weight: 900;
+  fill: #16203d;
+}
+.fb-cellnum.is-grey {
+  fill: #9aa6c4;
+}
+.fb-ribnum {
+  font-weight: 800;
+  fill: #16203d;
+}
+.fb-brnum {
+  font-weight: 900;
+  fill: #16203d;
+}
+.fb-bracket,
+.fb-marker,
+.fb-flag,
+.fb-band {
+  cursor: default;
+}
+.fb-bracket.is-live,
+.fb-marker.is-live,
+.fb-flag,
+.fb-band.is-live {
+  cursor: grab;
+}
+.fb-bracket.is-live rect,
+.fb-marker.is-live path {
+  filter: drop-shadow(0 0 4px rgba(59, 108, 246, 0.55));
+}
+.fb-key {
+  cursor: pointer;
+}
+.fb-key rect {
+  transition: transform 80ms;
+}
+.fb-key.is-held rect {
+  transform: translateY(5px);
+}
+.fb-keytxt {
+  font-weight: 900;
+  fill: #fff;
+}
+.fb-face rect {
+  fill: #ffffff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.fb-face.is-lit rect {
+  fill: #dfe9ff;
+  stroke-width: 4;
+}
+.fb-face.is-dark rect {
+  fill: #e6e8ee;
+  stroke: #9aa6c4;
+  stroke-dasharray: 5 4;
+}
+.fb-facenum {
+  font-weight: 900;
+  fill: #16203d;
+}
+.fb-tally {
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+.fb-part {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.fb-part[data-fb-part] {
+  cursor: pointer;
+}
+.fb-part.is-lit {
+  stroke: #e0405e;
+  stroke-width: 4;
+}
+.fb-partnum {
+  font-weight: 800;
+  fill: #8a93ad;
+}
+.fb-partnum.is-on {
+  fill: #16203d;
+  font-weight: 900;
+}
+.fb-ntoken.is-lit circle {
+  stroke: #e0405e;
+  stroke-width: 4;
+}
+.fb-ntxt {
+  font-weight: 800;
+  fill: #16203d;
+}
+.fb-scissors,
+.fb-bundle[data-fb-piece],
+.fb-bag[data-fb-piece],
+.fb-die[data-fb-piece],
+.fb-rowchip {
+  cursor: grab;
+}
+.fb-block {
+  fill: #16203d;
+}
+.fb-hist {
+  fill: #dfe9ff;
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+.fb-hist.is-none {
+  fill: #fdeeee;
+  stroke: #e0405e;
+}
+.fb-histnum {
+  font-weight: 800;
+  fill: #16203d;
+}
+.fb-histnum.is-none {
+  fill: #c0304e;
+}
+.fb-float {
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+
+/* ── the formula line on top ── */
+.fb-formula {
+  font-size: 22px;
+  font-weight: 700;
+  color: #16203d;
+  white-space: nowrap;
+}
+
+/* ── place 2: the bag and the whiteboard ── */
+.fb-rowlabel {
+  fill: #4a5578;
+}
+.fb-strip {
+  fill: #eef2fb;
+  stroke: #cfd8ee;
+  stroke-width: 1.5;
+}
+.fb-strip.is-thin {
+  fill: #f6f4ec;
+}
+.fb-card-dot {
+  fill: #9fb3e8;
+  opacity: 0.85;
+}
+.fb-dot {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+.fb-dot.is-sealed {
+  fill: #b48be0;
+}
+.fb-dot.is-new {
+  animation: fb-pop 260ms ease-out;
+}
+@keyframes fb-pop {
+  from {
+    r: 2;
+  }
+}
+.fb-dotnum {
+  font-weight: 900;
+  fill: #16203d;
+}
+.fb-mine path {
+  stroke: #16203d;
+}
+.fb-mine.is-bad path {
+  stroke: #e0405e;
+}
+.fb-minetxt {
+  font-weight: 800;
+  fill: #16203d;
+}
+.fb-mine.is-bad .fb-minetxt {
+  fill: #c0304e;
+}
+.fb-axisnum {
+  font-weight: 700;
+  fill: #5a6788;
+}
+.fb-proba {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 9 7;
+  fill: none;
+}
+.fb-bundlenum {
+  font-weight: 900;
+  fill: #16203d;
+}
+.fb-wait {
+  opacity: 0.85;
+}
+.fb-bag {
+  cursor: pointer;
+}
+.fb-bag.is-live path:first-of-type {
+  filter: drop-shadow(0 0 5px rgba(59, 108, 246, 0.6));
+}
+.fb-token[data-fb-tok] {
+  cursor: pointer;
+}
+.fb-token.is-out {
+  animation: fb-rise 300ms ease-out;
+}
+@keyframes fb-rise {
+  from {
+    transform: translate(120px, 470px);
+  }
+}
+.fb-pilenum {
+  font-weight: 900;
+  fill: #16203d;
+}
+.fb-lever {
+  cursor: default;
+}
+.fb-lever.is-live {
+  cursor: pointer;
+}
+.fb-lever.is-live circle {
+  filter: drop-shadow(0 0 5px rgba(224, 64, 94, 0.6));
+}
+.fb-dome {
+  cursor: pointer;
+}
+.fb-chiptxt {
+  font-weight: 900;
+  fill: #fff;
+}
+.fb-labeltxt {
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── place 3: the shaker and its tubes ── */
+.fb-dietxt {
+  font-weight: 900;
+  fill: #fff;
+}
+.fb-shaker.is-busy > rect:first-child {
+  animation: fb-shake 120ms linear infinite alternate;
+}
+@keyframes fb-shake {
+  from {
+    transform: translateX(-2px);
+  }
+  to {
+    transform: translateX(2px);
+  }
+}
+.fb-tubes.is-faded {
+  opacity: 0.45;
+}
+.fb-rulenum {
+  font-weight: 700;
+  fill: #5a6788;
+}
+.fb-tubename {
+  font-weight: 800;
+  fill: #16203d;
+}
+.fb-trayname {
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* the field rows of the console */
+.fb-fieldrow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

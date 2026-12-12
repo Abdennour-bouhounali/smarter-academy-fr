@@ -48,7 +48,7 @@ export const LEVEL_NAMES = {
   simuler: ['Course : les bornes', 'Course : bornes et couleurs'],
   stabiliser: ['Course : une fréquence', 'Course : la fréquence se pose'],
   juger: ['Course : l’effectif attendu', 'Course : petit ou grand écart'],
-  [SUMMARY]: ['Course : toute la fête', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : tout le fablab', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -56,13 +56,13 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'La fête du collège',
+  root: 'Le fablab du collège',
   positions: { root: [50, 7], simuler: [16, 32], stabiliser: [50, 54], juger: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'simuler', 'Simuler'],
     ['simuler', 'stabiliser', 'Répéter'],
     ['stabiliser', 'juger', 'Comparer'],
-    ['juger', SUMMARY, 'Le tour des stands'],
+    ['juger', SUMMARY, 'Le tour du fablab'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */

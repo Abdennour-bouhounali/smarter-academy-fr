@@ -41,4 +41,5 @@ export const WORLDS = {
   'games-saturday': () => import('./gamesSaturday/GamesSaturday'),
   'aquarium-backstage': () => import('./aquariumBackstage/AquariumBackstage'),
   'sailing-base': () => import('./sailingBase/SailingBase'),
+  'school-fablab': () => import('./schoolFablab/SchoolFablab'),
 };

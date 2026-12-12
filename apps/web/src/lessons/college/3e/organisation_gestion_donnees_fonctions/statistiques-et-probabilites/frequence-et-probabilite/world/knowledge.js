@@ -68,7 +68,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'simuler',
-      title: 'Le tableur du club',
+      title: 'Le poste du tableur',
       subtitle: 'une roue de dix parts égales, trois rouges',
       context: {
         formula: '$1 \\leqslant \\text{nombre tiré} \\leqslant 10 \\qquad \\text{rouge si nombre tiré} \\leqslant 3$',
@@ -113,7 +113,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'stabiliser',
-      title: 'Le lanceur automatique',
+      title: 'Une pièce lancée mille fois',
       subtitle: 'une pièce, mille lancers',
       context: {
         formula: '$\\dfrac{490}{1\\,000} = 0{,}49 \\approx 0{,}5$',
@@ -155,8 +155,8 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'juger',
-      title: 'Le dé mystère',
-      subtitle: 'six cents lancers d’un dé du stand',
+      title: 'Le contrôle d’un dé',
+      subtitle: 'six cents lancers d’un dé imprimé',
       context: {
         formula: '$\\dfrac{163}{600} \\approx 27\\,\\% \\qquad \\dfrac{1}{6} \\approx 17\\,\\%$',
         text: 'Chaque face est attendue environ $100$ fois. Cinq faces sortent entre $84$ et $91$ fois, mais le $4$ sort $163$ fois. Sa fréquence est loin de la probabilité du modèle : ce dé n’est sans doute pas équilibré.',

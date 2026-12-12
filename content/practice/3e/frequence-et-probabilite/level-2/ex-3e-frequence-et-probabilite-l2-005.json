@@ -25,7 +25,7 @@
     }
   },
   "statement": {
-    "content": "Un sachet contient $12$ bonbons de même forme, dont $5$ à la fraise. Pour simuler un tirage au hasard, un programme tire un nombre entier au hasard entre $1$ et une borne, puis affiche « fraise » quand le nombre tiré est inférieur ou égal à un seuil."
+    "content": "Un sachet contient $15$ bonbons de même forme, dont $4$ à la fraise. Pour simuler un tirage au hasard, un programme tire un nombre entier au hasard entre $1$ et une borne, puis affiche « fraise » quand le nombre tiré est inférieur ou égal à un seuil."
   },
   "questions": [
     {
@@ -40,7 +40,7 @@
       ],
       "cognitiveDemand": "apply",
       "answerType": "rational",
-      "expectedAnswer": "12",
+      "expectedAnswer": "15",
       "answerFormat": "Un nombre entier",
       "hints": [
         {
@@ -55,14 +55,14 @@
         }
       ],
       "feedback": {
-        "correct": "Un nombre pour chacun : le programme tire entre $1$ et $12$.",
+        "correct": "Un nombre pour chacun : le programme tire entre $1$ et $15$.",
         "incorrect": "La borne compte tous les bonbons, pas seulement ceux qui affichent « fraise »."
       },
       "solution": {
         "lines": [
-          "un nombre entre $1$ et $12$"
+          "un nombre entre $1$ et $15$"
         ],
-        "result": "12"
+        "result": "15"
       },
       "timeSeconds": 45
     },
@@ -78,7 +78,7 @@
       ],
       "cognitiveDemand": "apply",
       "answerType": "rational",
-      "expectedAnswer": "5",
+      "expectedAnswer": "4",
       "answerFormat": "Un nombre entier",
       "hints": [
         {
@@ -93,14 +93,14 @@
         }
       ],
       "feedback": {
-        "correct": "$5$ nombres sur $12$ affichent « fraise » : ceux de $1$ à $5$.",
+        "correct": "$4$ nombres sur $15$ affichent « fraise » : ceux de $1$ à $4$.",
         "incorrect": "Le seuil compte seulement les bonbons qui donnent « fraise »."
       },
       "solution": {
         "lines": [
-          "« fraise » si le nombre tiré est $\\leqslant 5$"
+          "« fraise » si le nombre tiré est $\\leqslant 4$"
         ],
-        "result": "5"
+        "result": "4"
       },
       "timeSeconds": 60
     }

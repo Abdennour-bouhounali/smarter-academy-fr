@@ -236,6 +236,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La base nautique » on kit2d (no three.js)',
   },
+  'school-fablab': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le fablab du collège » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>
