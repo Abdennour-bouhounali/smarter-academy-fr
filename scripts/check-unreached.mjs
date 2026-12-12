@@ -30,8 +30,16 @@ const KEPT = {
   // the first lesson mounts it. The first lesson (`decomposer-en-facteurs-premiers`, 2026-11-23) reached the route
   // builder, the home, its progress hooks and the teacher's card; the mission helpers belong to the inherited mission-isle
   // world, which no French lesson mounts (the French end-of-unit lesson was deleted by the founder on 2026-12-10).
-  'lessons/common/gameworld/missions/lots.js': 'mission data helpers of the mission-isle world — no French lesson mounts it',
-  'lessons/common/gameworld/missions/words.js': 'mission data helpers of the mission-isle world — no French lesson mounts it',
+  'lessons/common/gameworld/missions/lots.js':
+    'mission data helpers of the mission-isle world — no French lesson mounts it',
+  'lessons/common/gameworld/missions/words.js':
+    'mission data helpers of the mission-isle world — no French lesson mounts it',
+  // The tunable road's entry: no lesson opens it since 2026-12-12 (its last lessons moved to their own flat worlds);
+  // kept until the founder decides the deletion of the tunable road.
+  'lessons/common/gameworld/tunable/index.js':
+    'the tunable road — no lesson opens it since 2026-12-12; deletion awaits the founder',
+  'lessons/common/gameworld/tunable/lesson.js':
+    'the tunable road — no lesson opens it since 2026-12-12; deletion awaits the founder',
   // Read by a script, not by the app.
   'lessons/common/components/statementFigure.js': 'imported by scripts/validate-exercises.mjs',
 };
@@ -56,7 +64,15 @@ const known = new Set(all);
 function resolveImport(from, spec) {
   if (!spec.startsWith('.')) return null;
   const base = path.resolve(path.dirname(from), spec.split('?')[0]);
-  const candidates = [base, `${base}.js`, `${base}.jsx`, `${base}.json`, `${base}.css`, path.join(base, 'index.js'), path.join(base, 'index.jsx')];
+  const candidates = [
+    base,
+    `${base}.js`,
+    `${base}.jsx`,
+    `${base}.json`,
+    `${base}.css`,
+    path.join(base, 'index.js'),
+    path.join(base, 'index.jsx'),
+  ];
   return candidates.find((candidate) => known.has(candidate)) ?? null;
 }
 
@@ -74,7 +90,8 @@ function expandGlob(from, pattern) {
 function importsOf(file) {
   const text = fs.readFileSync(file, 'utf8');
   const found = new Set();
-  const importRe = /(?:import|export)\s[^'"`;]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g;
+  const importRe =
+    /(?:import|export)\s[^'"`;]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g;
   for (const match of text.matchAll(importRe)) {
     const target = resolveImport(file, match[1] ?? match[2] ?? match[3]);
     if (target) found.add(target);
@@ -98,9 +115,7 @@ while (queue.length) {
 }
 
 const relative = (file) => path.relative(SRC, file);
-const unreached = all
-  .filter((file) => isCode(file) && !isTest(file) && !reached.has(file))
-  .map(relative)
+const unreached = all.filter((file) => isCode(file) && !isTest(file) && !reached.has(file)).map(relative);
 const dead = unreached.filter((file) => !(file in KEPT));
 const staleKept = Object.keys(KEPT).filter((file) => !unreached.includes(file));
 
@@ -109,11 +124,17 @@ if (process.argv.includes('--list')) {
   process.exit(0);
 }
 if (staleKept.length) {
-  console.error(`check-unreached: these files are listed as kept but are reached or gone — remove them from KEPT:\n  ${staleKept.join('\n  ')}`);
+  console.error(
+    `check-unreached: these files are listed as kept but are reached or gone — remove them from KEPT:\n  ${staleKept.join('\n  ')}`,
+  );
   process.exit(1);
 }
 if (dead.length) {
-  console.error(`check-unreached: ${dead.length} file(s) are reached by nothing. Delete them, or name them in KEPT with a reason:\n  ${dead.join('\n  ')}`);
+  console.error(
+    `check-unreached: ${dead.length} file(s) are reached by nothing. Delete them, or name them in KEPT with a reason:\n  ${dead.join('\n  ')}`,
+  );
   process.exit(1);
 }
-console.log(`✅ No dead file: ${reached.size} files reached from main.jsx, ${Object.keys(KEPT).length} kept on purpose.`);
+console.log(
+  `✅ No dead file: ${reached.size} files reached from main.jsx, ${Object.keys(KEPT).length} kept on purpose.`,
+);

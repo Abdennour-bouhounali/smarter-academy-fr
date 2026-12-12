@@ -87,6 +87,12 @@ const KEPT = {
       'trials/trials.js#spinner',
       'trials/trials.js#wheel',
       'trials/trials.js#coin',
+      'pairs/pairs.js#eventWords',
+      'pairs/pairs.js#wheel',
+      'pairs/pairs.js#spinner',
+      'pairs/pairs.js#die',
+      'index.js#tunableLesson',
+      'lesson.js#tunableLesson',
     ].map((k) => [
       `apps/web/src/lessons/common/gameworld/tunable/${k}`,
       'a kind of the tunable road that no lesson opens any more',
