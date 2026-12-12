@@ -31,8 +31,9 @@ const KIT_STRINGS = join(LESSONS, 'common/gameworld/divisorIsles/strings.js');
 
 const index = JSON.parse(readFileSync(join(LESSONS, 'lessonIndex.generated.json'), 'utf8'));
 /** The lessons of the world, in the order of the generated index. */
-// a lesson whose « Jouer » opens another world but whose training-space levels are the isles' (`levelsIn`) is still theirs
-const KEPT = ['multiples-et-diviseurs-communs'];
+// a lesson whose « Jouer » opens another world but whose training-space levels are the isles' (`levelsIn`) is still
+// theirs — none since 2026-12-11 (`multiples-et-diviseurs-communs` plays in its own flat world, levels included)
+const KEPT = [];
 export const WORLD_LESSONS = index.lessons
   .filter((l) => l.pack?.world === WORLD || KEPT.includes(l.id))
   .map((l) => l.id);

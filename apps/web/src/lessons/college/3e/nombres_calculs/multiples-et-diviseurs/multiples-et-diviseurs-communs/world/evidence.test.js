@@ -6,7 +6,9 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { verifyClaim } from '../../../../../../common/gameworld/kit/claims';
 import { rng } from '../../../../../../common/gameworld/kit/random';
+import { numbersOf } from '../../../../../../common/gameworld/vault/rules';
 import { describeEvidence } from '../../../../../../common/gameworld/kit/authoring/test/suites.js';
 import { LESSON_CONFIG } from '../lesson.config';
 import { KNOWLEDGE } from './knowledge';
@@ -177,5 +179,30 @@ describe(`${ID} — its own evidence`, () => {
         expect(trainerEvidence(q, solution(q), { firstTry: false, helped: false })).toBe(null);
         expect(trainerEvidence(q, solution(q), { firstTry: true, helped: true })).toBe(null);
       }
+  });
+});
+
+// THE WORLD'S ANSWERS (« Le musée des automates », kit2d): a first try in the written format is sent as ONE whole number
+// (`kit2d/world2d.js › evidence`, `vault/rules.js › numbersOf`); this lesson's payload names its point by the key.
+describe('multiples-et-diviseurs-communs — what the flat world sends', () => {
+  // [key, expected] as the places send them: a first double notch (84) and the coprime 77, a canvas's length (270) and
+  // the cards' 315, a wheel's turns (4) and the turntables' 192 s, the day the calendar's two automata meet (113)
+  const SENT = [
+    ['pilier-commun', 84, 'P1'],
+    ['pilier-commun', 77, 'P1'],
+    ['ppcm-facteurs', 270, 'P2'],
+    ['ppcm-facteurs', 315, 'P2'],
+    ['traduire-rendez-vous', 4, 'P3'],
+    ['traduire-rendez-vous', 192, 'P3'],
+    ['cinq-equipes', 113, 'P3'],
+  ];
+  it('each answer reaches its key’s point; right is true, his other value is false', () => {
+    for (const [key, x, point] of SENT) {
+      const right = evidence.payloadOf(ID, 'trainer', numbersOf(key, [x])([x]), 'a1');
+      expect(right.learningPoint, key).toBe(`3e_${ID}_${point}`);
+      expect(verifyClaim(right.claim), `${key} ${x}`).toBe(true);
+      const wrong = evidence.payloadOf(ID, 'trainer', numbersOf(key, [x])([x + 1]), 'a1');
+      expect(verifyClaim(wrong.claim), `${key} ${x + 1}`).toBe(false);
+    }
   });
 });

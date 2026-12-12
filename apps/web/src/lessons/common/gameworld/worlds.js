@@ -26,4 +26,5 @@ export const WORLDS = {
   'honey-harvest': () => import('./honeyHarvest/HoneyHarvest'),
   'nest-boxes': () => import('./nestBoxes/NestBoxes'),
   'mural-wall': () => import('./muralWall/MuralWall'),
+  'automata-museum': () => import('./automataMuseum/AutomataMuseum'),
 };

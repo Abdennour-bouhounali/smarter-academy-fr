@@ -364,3 +364,22 @@ and the end card.
    or « pour la première fois après le départ ».
 5. **PGCD and common multiple side by side** (place 2 and the sort): the PGCD is the chapter's second lesson; here it
    is recognised, never recomputed.
+
+## Built as (2026-12-11) — what changed from this page
+
+Numbers replaced at the build, each because a test refused the first one (`world/story.test.js` reads the bank, the
+class test, the board and the chapter's other stories; the sibling stories' and boards' tests read this story too):
+
+- Place 1: the first prediction 14 and 21 → **12 and 21** (84); the copy's birds → **32 s and 80 s** (160 s: 128 and 160
+  in the multiples of 32).
+- Place 3: the notes → lamps of **6 s and 14 s**, rods of **39 cm and 65 cm** (PGCD 13); the rods' wrong reason rewritten.
+- Place 4: the first prediction 11 and 13 → **13 and 15** (day 113); the dragon rests **11 days**, not 5 (cycles 4, 10,
+  12 → day 61; counts to day 60: 15, 6 and 5 times) — 3 and 5 is a pair of the class test.
+- The windows' exams: K1 **12 and 28** (84), K3 wheels of **16 and 20** teeth (80: 5 turns and 4 turns).
+- The last round: rests **3 and 8** days (day 37), wheels of **15 and 36** teeth (12 turns of the small one); the
+  pearls' wrong choice is « Le plus petit nombre, 72 sachets ».
+- Predictions play only HIS value; the module of the gears is `[]` (the calendar marks module 3, it needs both keys).
+
+Not built from this page: the real CC0 recordings (a drum, a small bell, a ratchet) — the world plays kit2d's shared
+effects. The kind `rhythm` of `tunable-world` and the `divisor-isles` walk library (`e2e/lib/lessonWalk/walkwayStory.mjs`,
+`crewsExperiments.mjs`) are read by no lesson any more; they are left in place for the main session to decide.

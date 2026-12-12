@@ -6,7 +6,8 @@ import { describeKnowledge, stringsIn } from '../../../../../../common/gameworld
 import { LESSON_CONFIG } from '../lesson.config';
 import { NUMBERS, lcm, lcmOf, lcmPowers, togetherDay, valueOfPowers } from './math';
 import { CARDS, KNOWLEDGE } from './knowledge';
-import { K, MODULE_KEYS, STORY } from './story';
+import { K, MODULE_KEYS } from './keys';
+import { STORY } from './story';
 import { KEYS, journey } from './journey';
 import { PLAN_OF } from './trainer';
 import { evidence } from './evidence';
@@ -22,8 +23,10 @@ describe('multiples-et-diviseurs-communs — the road and its modules', () => {
     expect(journey).toBeTruthy();
     expect(KNOWLEDGE.graph.nodes.length).toBeLessThanOrEqual(15);
     expect(Object.keys(PLAN_OF).sort()).toEqual(KNOWLEDGE.graph.nodes.map((n) => n.id).sort());
-    expect(STORY.segments.length).toBe(STORY.islands.length - 1);
-    expect(STORY.islands).toHaveLength(7);
+    // the flat world: one place per key, in the keys' order; the music box marks module 1, the canvas module 2, the
+    // calendar module 3 (it needs the gears' key too: the gears mark none)
+    expect(STORY.places.map((p) => p.key)).toEqual(KEYS);
+    expect(STORY.places.map((p) => p.module)).toEqual([1, 2, [], 3]);
   });
 
   it('each module the world marks teaches what its keys prove; module 0 and the evaluation teach nothing', () => {

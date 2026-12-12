@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
+import { LESSON_PACK } from '../lesson.pack';
+import { lesson } from '../world/index';
 import { SCRIPT, BOARD, KEYS, FACTS, lanesFigure } from './script';
 import { MEMO } from './memo';
 import { MOMENTS } from '../../../../../../../features/classSession/boardLessons';
@@ -10,6 +12,8 @@ import StatementFigure from '../../../../../../common/components/StatementFigure
 import { validateGeoFigure } from '../../../../../../common/components/geoFigure';
 import {
   askWords,
+  boardAskOf,
+  situationProof,
   groupsOf,
   ladderStart,
   ladderLay,
@@ -371,16 +375,20 @@ describe('Multiples communs — the script of the lesson on the board', () => {
 });
 
 describe('Multiples communs — the tablets of the student’s world', () => {
-  // the world is written by another agent at the same time: when its story exists, the board reads ITS tablets (one
-  // wording); until then the scaffold's stub throws on every read, and this check waits
-  const story = Object.values(import.meta.glob('../world/story.js', { eager: true }))[0];
+  // the board reads the world's tablets (one wording): since the flat world (2026-12-11) they are `world/keys.js`'s,
+  // the platform's `lesson.rules`
+  const keys = Object.values(import.meta.glob('../world/keys.js', { eager: true }))[0];
   const rules = (() => {
     try {
-      return KEYS.every((k) => story?.TABLETS?.[k]) ? story.TABLETS : null;
+      return KEYS.every((k) => keys?.TABLETS?.[k]) ? keys.TABLETS : null;
     } catch {
       return null;
     }
   })();
+  it('keeps the plank bridge of its opening, though the student plays another world', () => {
+    expect(LESSON_PACK.world.id).toBe('automata-museum');
+    expect(situationProof(steps[0], boardAskOf(lesson, LESSON_PACK.world.id))).toBe('bridge');
+  });
   it.skipIf(!rules)(
     'every tablet the board names exists in the world, with its title, its lines and its recalled words',
     () => {

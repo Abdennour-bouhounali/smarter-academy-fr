@@ -22,7 +22,7 @@
 import { explain, waveSay } from '../../../../../../common/gameworld/divisorIsles/strings';
 import { int, pick, shuffle } from '../../../../../../common/gameworld/kit/random';
 import { createTrainer } from '../../../../../../common/gameworld/kit/trainer';
-import { K } from './story';
+import { K } from './keys';
 import { isRight, waveOf } from './practice';
 import {
   NUMBERS,

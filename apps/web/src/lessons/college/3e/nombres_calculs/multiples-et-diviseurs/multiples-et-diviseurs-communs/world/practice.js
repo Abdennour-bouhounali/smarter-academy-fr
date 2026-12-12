@@ -12,7 +12,7 @@
  */
 import { int, pick } from '../../../../../../common/gameworld/kit/random';
 import { buildWave as wave, createLadder, SUMMARY } from '../../../../../../common/gameworld/kit/ladder';
-import { K } from './story';
+import { K } from './keys';
 import { commonPowers, counted, frAll, gcd, lcm, lcmOf, lcmPowers, powTex, valueOfPowers } from './math';
 
 /** Is gate value n right for this wave? ONE definition, used to build the wave, to judge the student and by the tests. */
@@ -324,7 +324,7 @@ export const { waveOf } = ladder;
  * (`practice.test.js` lists the words they must not hold). Laid as lesson 2's (walked), not walked for these names.
  */
 export const PRACTICE_MAP = {
-  root: 'Deux équipes, un pilier',
+  root: 'Le musée des automates',
   positions: {
     root: [50, 7],
     [K.pilier]: [50, 40],
@@ -334,10 +334,10 @@ export const PRACTICE_MAP = {
     [EXAM]: [19, 36],
   },
   edges: [
-    ['root', K.pilier, 'Le ponton des bâtisseurs'],
+    ['root', K.pilier, 'La boîte à musique'],
     [K.pilier, K.facteurs, null],
     [K.facteurs, K.rendezvous, null],
-    [K.rendezvous, K.equipes, 'Les îles des vigies'],
-    [K.equipes, EXAM, 'Le port des navettes'],
+    [K.rendezvous, K.equipes, 'Le calendrier du hall'],
+    [K.equipes, EXAM, 'Le coq et le tambour'],
   ],
 };

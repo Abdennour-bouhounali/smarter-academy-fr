@@ -17,7 +17,7 @@ const { pillar: PI, story: ST } = NUMBERS;
 const [P1, P2] = PI.crews;
 const M1 = lcm(P1, P2);
 
-/** A worked example of K1 away from the road and the bank: planks of 21 and 35 cases, first pillar 105. */
+/** A worked example of K1 away from the story and the bank: rhythms of 21 and 35 notches, first meeting at 105. */
 const EX1 = [21, 35];
 const M_EX1 = lcm(...EX1);
 /** K2's error, away from the road: 364 = 2² × 7 × 13 and 98 = 2 × 7², the smaller exponents give 182. */
@@ -54,7 +54,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       title: 'Les multiples communs',
       subtitle: 'où deux rythmes se retrouvent',
       context: {
-        text: `Deux équipes posent des planches de ${P1} et de ${P2} cases : elles finissent pile aux piliers ${M1}, ${2 * M1}, ${3 * M1}… Le premier qui n’est pas 0, ${M1}, est le plus petit multiple commun.`,
+        text: `Un tambour frappe tous les ${P1} crans d’une bande, une cloche tous les ${P2} : ils frappent ensemble aux crans 0, ${M1}, ${2 * M1}, ${3 * M1}… Le premier qui n’est pas 0, ${M1}, est le plus petit multiple commun.`,
       },
       reveals: ['pilier'],
     },
@@ -73,14 +73,17 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'common_mistake',
       lane: 'start',
       requires: 'pilier-commun',
-      title: 'Le produit des deux longueurs',
+      title: 'Le produit des deux nombres',
       subtitle: `$${P1} \\times ${P2} = ${P1 * P2}$ ?`,
       context: {
         parts: [
-          { role: 'wrong', text: `Le premier pilier est à $${P1} \\times ${P2} = ${P1 * P2}$ cases.` },
+          {
+            role: 'wrong',
+            text: `Ils frappent ensemble pour la première fois au cran $${P1} \\times ${P2} = ${P1 * P2}$.`,
+          },
           {
             role: 'why',
-            text: `$${M1} = ${P1} \\times ${M1 / P1} = ${P2} \\times ${M1 / P2}$ : un pilier plus proche tient déjà, avec ${M1 / P1 + M1 / P2} planches au lieu de ${(P1 * P2) / P1 + (P1 * P2) / P2}.`,
+            text: `$${M1} = ${P1} \\times ${M1 / P1} = ${P2} \\times ${M1 / P2}$ : ils frappent déjà ensemble au cran ${M1}, bien avant le cran ${P1 * P2}.`,
           },
           { role: 'right', text: `Le plus petit multiple commun de ${P1} et de ${P2} est ${M1}.` },
         ],
@@ -92,8 +95,8 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'pilier-commun',
-      title: `Les planches de ${EX1[0]} et de ${EX1[1]}`,
-      subtitle: `premier pilier : ${M_EX1}`,
+      title: `Les rythmes de ${EX1[0]} et de ${EX1[1]}`,
+      subtitle: `ensemble d’abord en ${M_EX1}`,
       context: {
         formula: `$${M_EX1} = ${EX1[0]} \\times ${M_EX1 / EX1[0]} = ${EX1[1]} \\times ${M_EX1 / EX1[1]}$`,
         text: `Les multiples communs de ${EX1[0]} et de ${EX1[1]} sont ${M_EX1}, ${2 * M_EX1}, ${3 * M_EX1}… : le plus petit qui n’est pas 0 est ${M_EX1}.`,
@@ -272,7 +275,7 @@ export const LESSON_KNOWLEDGE = {
           'Un multiple commun de deux nombres est un multiple de l’un et de l’autre ; le plus petit qui n’est pas 0 est leur plus petit multiple commun.',
         memo: {
           rule: `m = a \\times k = b \\times l,\\ ${R('m \\neq 0')}\\ \\text{le plus petit}`,
-          hook: 'Le premier pilier où les deux équipes finissent pile',
+          hook: 'Le premier cran, après 0, où les deux rythmes frappent ensemble',
           example: `${M1} = ${P1} \\times ${M1 / P1} = ${P2} \\times ${M1 / P2}`,
           trap: 'Prendre 0, le produit des deux nombres, ou un multiple de l’un seulement',
           exam: 'J’écris les multiples de chaque nombre, j’entoure ceux des deux listes, je garde le plus petit qui n’est pas 0',

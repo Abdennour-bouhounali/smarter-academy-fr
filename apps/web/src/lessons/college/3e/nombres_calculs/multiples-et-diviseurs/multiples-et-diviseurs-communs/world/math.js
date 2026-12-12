@@ -15,18 +15,7 @@ import { primeFactors } from '../../../../../../common/gameworld/divisorIsles/fa
 import { gcd } from '../../../../../../common/gameworld/kit/authoring/numbers';
 
 // only what an app file of the lesson imports (defects.md D52): the forges agent adds what its forges need
-export {
-  CELLS,
-  COINS,
-  PLANKS,
-  ROWS,
-  counted,
-  fr,
-  frAll,
-  gcd,
-  listFr,
-  range,
-} from '../../../../../../common/gameworld/kit/authoring/numbers';
+export { PLANKS, counted, fr, frAll, gcd, listFr } from '../../../../../../common/gameworld/kit/authoring/numbers';
 
 /** The smallest common multiple of two whole numbers ≥ 1. */
 export const lcm = (a, b) => (a / gcd(a, b)) * b;

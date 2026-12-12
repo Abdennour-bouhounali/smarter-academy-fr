@@ -2,18 +2,22 @@
 import { frAll } from './math';
 
 export const TEXT = frAll({
+  /** The title bar and the opening card (`kit2d/world2d.js`): the LESSON's title, the story's name beside it. */
+  title: 'Engrenages et rendez-vous : quand deux rythmes se retrouvent',
+  subtitle: 'Le musée des automates',
   /**
-   * One name per level of the practice ladder, by node — each says a place of the story or what ITS waves ask
+   * One name per level of the practice ladder, by node — each says a place of the story « Le musée des automates » or
+   * what ITS waves ask
    * (`practice.js › PRACTICE_NODES`). The hub lists them before the node's key is forged: a name never states the rule
    * nor the key's name (no « commun », « multiple », « exposant », « facteurs », « rendez-vous », « cycle » —
    * `practice.test.js`).
    */
   levels: {
-    'pilier-commun': ['Course : le ponton des bâtisseurs', 'Course : les planches du chantier'],
-    'ppcm-facteurs': ['Course : l’île des brumes', 'Course : les nombres décomposés'],
-    'traduire-rendez-vous': ['Course : l’île des vigies', 'Course : les roues et les bus'],
-    'cinq-equipes': ['Course : le calendrier des balises', 'Course : les jours de repos'],
-    exam: ['Course : tout le chemin', 'Course : au rythme du brevet'],
+    'pilier-commun': ['Course : la boîte à musique', 'Course : la bande perforée'],
+    'ppcm-facteurs': ['Course : la toile de fond', 'Course : les nombres décomposés'],
+    'traduire-rendez-vous': ['Course : les engrenages', 'Course : les roues et les bus'],
+    'cinq-equipes': ['Course : le calendrier du hall', 'Course : les jours de repos'],
+    exam: ['Course : tout le musée', 'Course : au rythme du brevet'],
   },
   /** The real-world worlds of the lesson's cases: none. */
   worlds: {},

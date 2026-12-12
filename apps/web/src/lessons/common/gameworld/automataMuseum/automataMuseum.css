@@ -1,0 +1,510 @@
+/* « Le musée des automates » — the world's own look over kit2d.css (classes `am-…` of its drawings, `k2-…` of the kit).
+   The rooms are pale (a lavender wall, a wooden floor); every thing he handles has a brand-blue edge, the second rhythm
+   is amber, the third green; RED only for what does not fit (a refused hole, a cut motif, a day of rest he chose).
+   Consoles and cards stay light. */
+.k2-root[data-world='automata-museum'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='automata-museum'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* what he typed, judged: the field itself says which number is meant */
+.k2-root[data-world='automata-museum'] .k2-field.is-no input {
+  border-color: #e0405e;
+  background: #fde8ec;
+}
+.k2-root[data-world='automata-museum'] .k2-field.is-ok input {
+  border-color: #1aa3a3;
+  background: #e4f6f6;
+}
+/* two or three numbers typed side by side */
+.am-fields {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.am-fields .k2-field {
+  flex: 1 1 90px;
+  min-width: 0;
+}
+/* the box takes the room its field has, never more: three side by side stay inside the console */
+.am-fields .k2-field__row {
+  min-width: 0;
+}
+.am-fields .k2-field input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 3ch;
+}
+.am-fields .k2-field__unit {
+  flex: none;
+}
+
+/* ── the people ── */
+.am-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.am-zero {
+  pointer-events: none;
+}
+@keyframes am-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.am-zone {
+  fill: transparent;
+}
+
+/* ── la boîte à musique: the box, the tape, the punch, the scissors, the reader ── */
+.am-auto.is-hit {
+  transform-box: fill-box;
+  filter: drop-shadow(0 0 6px #ffd35a);
+}
+.am-tape__paper {
+  fill: #fffaf0;
+  stroke: #e3d2b0;
+  stroke-width: 2;
+}
+.am-tape__row {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.am-tape__notch {
+  stroke: #b9c2da;
+  stroke-width: 1.2;
+}
+.am-tape__notch.is-big {
+  stroke: #7d8bb0;
+  stroke-width: 2;
+}
+.am-tape__num {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.am-tape__turn2 {
+  fill: #eef2fd;
+  opacity: 0.9;
+}
+.am-tape__turn2-name {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #5b6f95;
+}
+.am-tape__col {
+  fill: #fff1c2;
+  stroke: #f0c24b;
+  stroke-width: 1.5;
+}
+.am-tape__col.is-mine {
+  fill: #dbe6ff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.am-hole.is-a {
+  fill: #3b6cf6;
+}
+.am-hole.is-b {
+  fill: #d9822b;
+}
+.am-hole.is-bad {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 3;
+  animation: am-blink 0.8s ease-in-out infinite;
+}
+.am-want {
+  fill: none;
+  stroke: #7d8bb0;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 3;
+}
+.am-punch text,
+.am-scissors text {
+  pointer-events: none;
+}
+.am-punch__n {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.am-punch.is-live,
+.am-scissors.is-live {
+  cursor: ew-resize;
+}
+.am-reader {
+  stroke: #f0b429;
+  stroke-width: 4;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ── la toile de fond: the canvas, the friezes, the shelves, the rail, the cards, the drawers ── */
+.am-roller {
+  fill: #e8cd9c;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.am-canvas__empty {
+  fill: #fbf8f1;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+.am-canvas__hint,
+.am-canvas__note {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #5b6f95;
+}
+.am-canvas__band {
+  fill: #fffaf0;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.am-canvas.is-sewing .am-canvas__band {
+  stroke: #f0b429;
+}
+.am-canvas__drag {
+  fill: #fffaf0;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.am-canvas__len {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.am-seam {
+  stroke: #16203d;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.am-cutmark {
+  stroke: #e0405e;
+  stroke-width: 4;
+}
+.am-frieze__say {
+  font-size: 15px;
+  font-weight: 900;
+}
+.am-frieze__say.is-no {
+  fill: #b3213f;
+}
+.am-frieze__say.is-ok {
+  fill: #17703d;
+}
+.am-shelf > rect,
+.am-rail > rect,
+.am-drawer > rect {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.am-rail > rect {
+  stroke: #3b6cf6;
+  stroke-dasharray: 8 5;
+}
+.am-shelf__name,
+.am-rail__name {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.am-card rect {
+  fill: #dbe6ff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.am-card text {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.am-card.is-rail rect {
+  fill: #fff1c2;
+}
+.am-card[data-am-piece] {
+  cursor: grab;
+}
+.am-card[data-am-piece]:hover rect,
+.am-card.is-lifted rect {
+  fill: #3b6cf6;
+}
+.am-card[data-am-piece]:hover text,
+.am-card.is-lifted text {
+  fill: #fff;
+}
+.am-lamp circle {
+  fill: #eef1f8;
+  stroke: #9aa6c4;
+  stroke-width: 2;
+}
+.am-lamp.is-on circle {
+  fill: #ffd35a;
+  stroke: #d9a514;
+}
+.am-lamp text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.am-drawer__card {
+  fill: #dbe6ff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.am-drawer__p {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.am-drawer__pow {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── les engrenages: the wheels, the crank, the counters, the turntables, the clock, the notes and hooks ── */
+.am-wheel polygon {
+  fill: #f4f7ff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.am-wheel.is-large polygon {
+  stroke: #d9822b;
+  fill: #fff8ef;
+}
+.am-wheel__hub {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.am-wheel__spoke {
+  stroke: #c9d4f2;
+  stroke-width: 3;
+}
+.am-wheel__mark {
+  fill: #e03131;
+}
+.am-wheel__n {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.am-gears.is-face .am-wheel__mark {
+  filter: drop-shadow(0 0 6px #ffd35a);
+}
+.am-crank__grip {
+  fill: #dfe9ff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.am-crank.is-live {
+  cursor: grab;
+}
+.am-crank.is-live .am-crank__grip {
+  fill: #3b6cf6;
+}
+.am-count > rect {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.am-count__label {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #16203d;
+}
+.am-count__v {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.am-count__v.is-big {
+  fill: #3b6cf6;
+}
+.am-count__list {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #5b6f95;
+}
+.am-count__face {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #17703d;
+}
+.am-table__name,
+.am-table__secs {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.am-clock rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.am-clock text {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.am-note rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.am-note text {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #16203d;
+  pointer-events: none;
+}
+.am-note[data-am-piece] {
+  cursor: grab;
+}
+.am-note.is-lifted rect,
+.am-note[data-am-piece]:hover rect {
+  fill: #eef3ff;
+}
+.am-note.is-hung rect {
+  fill: #f3fbf6;
+  stroke: #58b27c;
+}
+.am-hook > rect {
+  fill: #faf8fd;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+  stroke-dasharray: 8 5;
+}
+.am-hook circle {
+  fill: #9aa6c4;
+}
+.am-hook__name {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.am-hook.is-on > rect {
+  stroke: #58b27c;
+  stroke-dasharray: none;
+}
+
+/* ── le calendrier: the wall, the days, the pegs, the stands, the pages ── */
+.am-cal__wall {
+  fill: #fffaf0;
+  stroke: #e3d2b0;
+  stroke-width: 2;
+}
+.am-cal__title {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.am-cal__wd {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #5b6f95;
+}
+.am-day rect {
+  fill: #fff;
+  stroke: #d6dcf0;
+  stroke-width: 1.5;
+}
+.am-cal.is-live .am-day {
+  cursor: pointer;
+}
+.am-cal.is-live .am-day:hover rect {
+  stroke: #3b6cf6;
+}
+.am-day__n {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+  pointer-events: none;
+}
+.am-day.is-lit rect {
+  fill: #fff1c2;
+  stroke: #f0c24b;
+  stroke-width: 2.5;
+}
+.am-day.is-mine rect {
+  fill: #dbe6ff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.am-day.is-bad rect {
+  fill: #fde8ec;
+  stroke: #e0405e;
+  stroke-width: 2.5;
+}
+.am-peg {
+  stroke: #fff;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.am-stand > rect {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.am-stand.is-on > rect {
+  stroke: #f0c24b;
+  fill: #fffbea;
+}
+.am-stand__name {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.am-stand__line {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #5b6f95;
+}
+.am-pager {
+  cursor: pointer;
+}
+.am-pager rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.am-pager text {
+  font-size: 18px;
+  fill: #3b6cf6;
+  pointer-events: none;
+}
+
+/* ── the plates over the scene: the formula line ── */
+.k2-root[data-world='automata-museum'] .am-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='automata-museum'] .am-formula:empty {
+  display: none;
+}
+
+/* the brevet page is centred over the SCENE, not the whole place: centred on 1366 px its 860 px reached 111 px under
+   Zéro's verdict in the right column (roues, walked 2026-12-12). Not in the last round: there the card is bottom left */
+.k2-root[data-world='automata-museum'] .k2-place.is-copying:not(.k2-place--copy) > .k2-copy--scene {
+  right: 380px;
+}

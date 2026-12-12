@@ -1,11 +1,12 @@
 /**
  * 3e — « Engrenages et rendez-vous : quand deux rythmes se retrouvent » (lesson 4 of the chapter « Multiples et
- * diviseurs », programme item `3e.m1.r07`). A v2 lesson: the student plays it in the world « L’archipel des diviseurs »
- * (`lesson.pack.js`, `world/`), built from the French net's learning points (`npm run lesson:brief --
- * multiples-et-diviseurs-communs`) and the design `docs/reports/UNIT_3E_MULTIPLES_ET_DIVISEURS_DESIGN.md` (lesson 4,
- * version 2: « plus petit multiple commun » in full, never « PPCM »). It has NO module page: the `modules` below are DATA
- * — their ids and numbers are how progress is stored (the world marks them, `onModule`; `world/story.js › MODULE_KEYS`
- * says which keys each one needs), every report reads them, and their addresses redirect to the lesson's home.
+ * diviseurs », programme item `3e.m1.r07`). A v2 lesson: since 2026-12-11 the student plays it in its own flat world
+ * « Le musée des automates » (`automata-museum`, kit2d; `lesson.pack.js`, `world/`), built from the French net's
+ * learning points (`npm run lesson:brief -- multiples-et-diviseurs-communs`) and the design
+ * `docs/reports/DESIGN_2D_MULTIPLES_ET_DIVISEURS_COMMUNS.md` (« plus petit multiple commun » in full, never « PPCM »).
+ * It has NO module page: the `modules` below are DATA — their ids and numbers are how progress is stored (the world
+ * marks them; `world/keys.js › MODULE_KEYS` says which keys each one needs), every report reads them, and their
+ * addresses redirect to the lesson's home.
  * DRAFT (`.draft`): renamed `lesson.config.js` by `npm run lesson:assemble`.
  */
 export const LESSON_BASE_PATH = '/courses/college/3e/nombres_calculs/multiples-et-diviseurs-communs';
@@ -73,14 +74,14 @@ export const LESSON_CONFIG = {
       slug: 'pilier-commun',
       path: `${LESSON_BASE_PATH}/pilier-commun`,
       title: 'Multiples communs',
-      desc: 'Deux équipes, des planches de 16 et de 20, une pièce par planche : où poser le pilier de la passerelle.',
+      desc: 'Une bande perforée par un tambour et une cloche : les crans où ils frappent ensemble, puis le premier après 0.',
       stage: 'trigger',
       teachesLearningPointIds: ['3e_multiples-et-diviseurs-communs_P1'],
       color: 'indigo',
       style: 'featured',
       estimatedMin: 12,
       difficulty: 2,
-      actionText: 'Je place le pilier',
+      actionText: 'Je perce la bande',
     },
     {
       id: '02',
@@ -88,7 +89,7 @@ export const LESSON_CONFIG = {
       slug: 'par-les-facteurs-premiers',
       path: `${LESSON_BASE_PATH}/par-les-facteurs-premiers`,
       title: 'Le plus petit multiple commun par les facteurs premiers',
-      desc: 'Des planches trop longues pour compter, leurs décompositions au tableur : lire le pilier sur les deux produits.',
+      desc: 'Une toile cousue de cartes premières : deux frises entières, tous les facteurs au plus grand exposant.',
       stage: 'discovery',
       teachesLearningPointIds: ['3e_multiples-et-diviseurs-communs_P2'],
       color: 'emerald',
@@ -103,7 +104,7 @@ export const LESSON_CONFIG = {
       slug: 'rendez-vous',
       path: `${LESSON_BASE_PATH}/rendez-vous`,
       title: 'Deux rythmes, une rencontre',
-      desc: 'Des roues dentées, des bus, des équipes : traduire l’histoire, trouver la rencontre, revenir à l’histoire.',
+      desc: 'Des engrenages tournés jusqu’à ce que leurs repères se retrouvent, des automates au repos sur un calendrier.',
       stage: 'discovery',
       teachesLearningPointIds: ['3e_multiples-et-diviseurs-communs_P3'],
       color: 'violet',
@@ -112,15 +113,15 @@ export const LESSON_CONFIG = {
       difficulty: 3,
       actionText: 'Je traduis l’histoire',
     },
-    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the final mission of the world
-    // (world/story.js › PROBLEM_MODULE): the harbour's three ferries, the next day all three cross together.
+    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the last round's brevet copy
+    // (the opening question proved): the rooster every 24 min, the drum every 32 min. Its slug is DATA, kept.
     {
       id: '04',
       number: 4,
       slug: 'la-fete-des-navettes',
       path: `${LESSON_BASE_PATH}/la-fete-des-navettes`,
       title: 'Problème de la leçon',
-      desc: 'Le port des navettes : trois rythmes de traversée, le jour de la fête à trouver.',
+      desc: 'Le coq et le tambour du musée : deux rythmes partis ensemble à 10 h, l’heure où ils se retrouvent.',
       stage: 'practice_lab',
       track: 'problem',
       teachesLearningPointIds: [
