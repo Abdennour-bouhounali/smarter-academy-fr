@@ -223,7 +223,8 @@ shows, and it stays — a wrong answer is never replaced by the right one. The u
 SINCE 2026-12-05 (owner: « rebuild … like the notion de fonction horizontally with the world of experiments ») the
 unit's three WORLD lessons play in « Le monde réglable » as the story « Le labo de sciences » (kinds `lens`, `sci`,
 `root`; GAME_WORLD.md « Le labo de sciences »; walks `apps/web/e2e/lessons/<id>.tunable.mjs`); the climb stays at
-`?monde=zoom`. Not played by him, not committed. The game pages of four chapters he judges before a build: `docs/reports/mockups/*-jeu.html`
+`?monde=zoom`. Since 2026-12-12 the lessons leave that road one by one for their own flat worlds on kit2d: `racine-carree-en-probleme`
+in `science-stand`, `notation-scientifique-en-probleme` in `aquarium-backstage` (walks `apps/web/e2e/<world>.mjs`). Not played by him, not committed. The game pages of four chapters he judges before a build: `docs/reports/mockups/*-jeu.html`
 (sources in `docs/reports/mockups/jeux-src/`).
 
 ## « La notion de fonction »: « Le monde réglable », and the gallery behind it (2026-12-02, corrected 2026-12-06)

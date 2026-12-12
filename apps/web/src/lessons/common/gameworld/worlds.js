@@ -39,4 +39,5 @@ export const WORLDS = {
   'preau-site': () => import('./preauSite/PreauSite'),
   'agility-club': () => import('./agilityClub/AgilityClub'),
   'games-saturday': () => import('./gamesSaturday/GamesSaturday'),
+  'aquarium-backstage': () => import('./aquariumBackstage/AquariumBackstage'),
 };

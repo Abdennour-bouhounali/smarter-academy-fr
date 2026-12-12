@@ -1,0 +1,496 @@
+/* « Les coulisses de l’aquarium » — the world's own look over kit2d.css (classes `aq-…` of its drawings, `k2-…` of the
+   kit). Sea-glass blues, sand and thin grey lines for the decor (PALE); the brand blue for what he handles; the comma
+   clip and the results brass-orange; dark ink for the numbers. RED only for what is wrong with his choice. */
+.k2-root[data-world='aquarium-backstage'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='aquarium-backstage']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  /* centred under Zéro's verdict: a wrong copy's verdict takes four lines (walked 2026-12-12, 5 px over at 120) */
+  top: 170px;
+}
+.k2-root[data-world='aquarium-backstage'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+.k2-root[data-world='aquarium-backstage'] .aq-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='aquarium-backstage'] .aq-line {
+  font-size: 30px;
+  font-weight: 800;
+  color: #16203d;
+  white-space: nowrap;
+}
+.k2-root[data-world='aquarium-backstage'] .aq-gplate {
+  font-size: 16px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c7dbe2;
+  border-radius: 8px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+/* ── words drawn in the scenes ── */
+.aq-caption {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.aq-caption.is-no {
+  fill: #c2334f;
+}
+.aq-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.aq-sign {
+  fill: #fff;
+  stroke: #c7dbe2;
+  stroke-width: 2;
+}
+.aq-sign__text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.aq-same {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #1f8a5b;
+}
+.aq-hint {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 8 7;
+  opacity: 0.7;
+}
+
+/* ── place 1: the panel, its tiles, the comma clip ── */
+.aq-panel {
+  fill: #fdfdfb;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.aq-panel__title {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.aq-panel__unit {
+  font-size: 30px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.aq-tile rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.aq-tile text {
+  font-size: 52px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.aq-tile.is-ghost text {
+  fill: #b5bfd3;
+}
+.aq-tile.is-empty {
+  fill: none;
+  stroke: #dfe6ee;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+.aq-ranks {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #c76a12;
+}
+.aq-bubble {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #c76a12;
+  animation: aq-rise 0.6s ease-out both;
+}
+@keyframes aq-rise {
+  from {
+    opacity: 1;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 0.85;
+    transform: translateY(0);
+  }
+}
+.aq-hit {
+  fill: transparent;
+}
+.aq-clip {
+  pointer-events: none;
+}
+.aq-clip.is-live {
+  pointer-events: all;
+  cursor: grab;
+}
+.aq-clip__body {
+  fill: #f0b04a;
+  stroke: #8a5a12;
+  stroke-width: 2;
+}
+.aq-clip__comma {
+  fill: #16203d;
+}
+.aq-clip__arrow {
+  fill: #c76a12;
+  opacity: 0;
+}
+.aq-clip.is-live .aq-clip__arrow {
+  opacity: 1;
+}
+.aq-act {
+  cursor: pointer;
+}
+.aq-act rect {
+  fill: #3b6cf6;
+}
+.aq-act text {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #fff;
+}
+
+/* ── the gauge ── */
+.aq-gauge__tube {
+  fill: #f4f8fb;
+  stroke: #9fb4c8;
+  stroke-width: 2.5;
+}
+.aq-gauge__water {
+  fill: #bfe0ec;
+  transition:
+    y 0.3s ease,
+    height 0.3s ease;
+}
+.aq-gauge__bar {
+  fill: #f0b04a;
+  transition:
+    y 0.3s ease,
+    height 0.3s ease;
+}
+.aq-gauge__tick {
+  stroke: #6d7fa0;
+  stroke-width: 2;
+}
+.aq-gauge__num {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.aq-gauge__spill {
+  fill: none;
+  stroke: #8fc6da;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.aq-gauge__say {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #c2334f;
+}
+
+/* ── the corridor's animals ── */
+.aq-shark__body {
+  fill: #e4e9ee;
+  stroke: #9aa8b8;
+  stroke-width: 2;
+}
+.aq-shark.is-big .aq-shark__body {
+  fill: #dfe7ee;
+  stroke: #3b6cf6;
+}
+.aq-shark__stripe {
+  stroke: #9aa8b8;
+  stroke-width: 3;
+}
+.aq-nursery {
+  fill: #e5f2f6;
+  stroke: #c7dbe2;
+  stroke-width: 3;
+}
+.aq-loupe__glass {
+  fill: #f6fbfd;
+}
+.aq-loupe__rim {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 6;
+}
+.aq-loupe__handle {
+  stroke: #3b6cf6;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+/* ── place 2: the slate, the labels, the trays ── */
+.aq-slate {
+  fill: #2f4a44;
+}
+.aq-slate__frame {
+  fill: none;
+  stroke: #c9a16a;
+  stroke-width: 4;
+}
+.aq-slot {
+  fill: none;
+  stroke: #e8efe9;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+.aq-slot.is-full {
+  stroke-dasharray: none;
+}
+.aq-slot__text,
+.aq-slot__comma,
+.aq-slot__times {
+  font-size: 34px;
+  font-weight: 800;
+  fill: #f6f7f2;
+}
+.aq-slot.is-exp + .aq-slot__text {
+  font-size: 24px;
+}
+.aq-slate__back {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #f6f7f2;
+}
+.aq-slate__back.is-ok {
+  fill: #a6f0c6;
+}
+.aq-piece rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.aq-piece.is-pow rect {
+  fill: #eef3fe;
+}
+.aq-piece text {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.aq-piece.is-live {
+  cursor: grab;
+}
+.aq-piece.is-live rect {
+  stroke-width: 4;
+}
+.aq-piece.is-ten rect {
+  fill: #fff3c4;
+  stroke: #c76a12;
+}
+.aq-piece.is-lifted {
+  opacity: 0.25;
+}
+.aq-jar rect {
+  fill: #e5f2f6;
+  stroke: #9fb4c8;
+  stroke-width: 2.5;
+}
+.aq-jar .aq-jar__lid {
+  fill: #d7dde5;
+}
+.aq-jar__water {
+  fill: none;
+  stroke: #8fc6da;
+  stroke-width: 3;
+}
+.aq-tray rect {
+  fill: #f4f8fb;
+  stroke: #c7d3e0;
+  stroke-width: 2.5;
+}
+.aq-tray.is-live rect {
+  stroke: #3b6cf6;
+  stroke-dasharray: 8 6;
+}
+.aq-tray__bar {
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.aq-rtile rect {
+  fill: #fff3c4;
+  stroke: #c76a12;
+  stroke-width: 3;
+}
+.aq-rtile text {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.aq-rtile.is-live {
+  cursor: pointer;
+}
+.aq-rtile.is-live rect {
+  stroke-width: 4;
+  stroke-dasharray: 9 5;
+}
+
+/* ── place 3: the strip, the frame, the cards, the pump room ── */
+.aq-strip {
+  fill: #f6fbfd;
+  stroke: #c7dbe2;
+  stroke-width: 2;
+}
+.aq-strip__tick {
+  stroke: #9fb4c8;
+  stroke-width: 2;
+}
+.aq-pack rect {
+  fill: #bfe0ec;
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+.aq-pack.is-part rect {
+  fill: #e3f1f6;
+  stroke-dasharray: 5 4;
+}
+.aq-pack text {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.aq-frame__box {
+  fill: #fdfdfb;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.aq-frame.is-live {
+  cursor: pointer;
+}
+.aq-frame.is-live .aq-frame__box {
+  stroke-dasharray: 10 6;
+}
+.aq-frame__bar {
+  stroke: #16203d;
+  stroke-width: 3.5;
+}
+.aq-frame__op {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.aq-fslot {
+  fill: #f4f8fb;
+  stroke: #c7d3e0;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.aq-fslot.is-full {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-dasharray: none;
+}
+.aq-card rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.aq-card.is-live {
+  cursor: grab;
+}
+.aq-card__text {
+  font-size: 19px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.aq-tank {
+  fill: #f6f9fb;
+  stroke: #9fb4c8;
+  stroke-width: 3;
+}
+.aq-tank__water {
+  fill: #e3f1f6;
+}
+.aq-tank__filtered {
+  fill: #b7cfe0;
+}
+.aq-tank__tick {
+  stroke: #6d7fa0;
+  stroke-width: 2;
+}
+.aq-times {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #c2334f;
+}
+.aq-pump rect:first-child {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.aq-pump__fan {
+  fill: #eef3fe;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.aq-pump__blade {
+  stroke: #3b6cf6;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-origin: 550px 305px;
+}
+.aq-pump.is-running .aq-pump__blade {
+  animation: aq-spin 0.6s linear infinite;
+}
+@keyframes aq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.aq-clock {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.aq-clock__tick {
+  stroke: #6d7fa0;
+  stroke-width: 3;
+}
+.aq-clock__hand {
+  stroke: #16203d;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.aq-clock__text {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── the console: a scientific writing typed (its front, its exponent and a ± key) ── */
+.aq-sci {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aq-pm {
+  min-width: 40px;
+  margin-left: 6px;
+}

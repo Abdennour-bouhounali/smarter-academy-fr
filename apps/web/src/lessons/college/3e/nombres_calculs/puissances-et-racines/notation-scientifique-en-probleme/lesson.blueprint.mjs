@@ -238,11 +238,10 @@ export default {
     next: 'La racine carrée pour calculer une longueur : c’est la leçon suivante.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the science lab's wall of measures, its
-    // calculation board, « combien de fois ? »)
-    world: 'tunable-world',
-    worldName: 'Le labo de sciences',
-    emoji: '🔭',
+    // « Les coulisses de l’aquarium » since 2026-12-12 (kit2d; its story: world/story.js)
+    world: 'aquarium-backstage',
+    worldName: 'Les coulisses de l’aquarium',
+    emoji: '🐠',
     minutes: 60,
     description:
       'Écrire un nombre en notation scientifique ; calculer un produit ou un quotient de nombres en notation scientifique ; donner un ordre de grandeur dans un problème sur de très grandes ou de très petites quantités.',
@@ -251,25 +250,25 @@ export default {
       warm: { desc: 'Quatre questions éclair : une puissance de dix, une virgule qui se déplace.' },
       ecrire: {
         slug: 'le-phare',
-        title: 'Le mur des mesures',
-        desc: 'Du microscope au télescope : un seul chiffre devant, et l’exposant compte les rangs.',
-        action: 'J’écris la mesure',
+        title: 'Les panneaux des bassins',
+        desc: 'Une pince de virgule entre les chiffres : un seul chiffre devant, et l’exposant compte les rangs.',
+        action: 'Je déplace la virgule',
       },
       calculer: {
         slug: 'le-calculateur',
-        title: 'Le tableau de calcul',
-        desc: 'Les nombres ensemble, les puissances ensemble, puis un seul chiffre devant.',
+        title: 'La cuisine des soigneurs',
+        desc: 'Les nombres ensemble, les puissances ensemble, puis un seul chiffre avant la virgule.',
         action: 'Je calcule en deux temps',
         minutes: 15,
       },
       ordre: {
         slug: 'combien-de-fois',
-        title: 'Combien de fois ?',
-        desc: 'Comparer deux tailles du ciel ou du microscope par un quotient.',
+        title: 'Le tunnel et les pompes',
+        desc: 'Combien de fois le petit tient dans le grand : un quotient, puis son ordre de grandeur.',
         action: 'Je compare les tailles',
       },
       fiche: { desc: 'La définition, les deux calculs, les pièges, les mots.' },
-      problem: { desc: 'La lumière du Soleil, comme au brevet : trois questions qui s’enchaînent.' },
+      problem: { desc: 'Le grand bassin et sa pompe de secours, comme au brevet : trois questions qui s’enchaînent.' },
     },
     practice: {
       nodes: [
