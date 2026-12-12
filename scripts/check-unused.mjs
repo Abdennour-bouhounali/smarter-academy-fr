@@ -76,6 +76,28 @@ const KIT2D = 'kit2d’s API for the 2D lessons (GAME_WORLD.md §0); the next le
 const MISSION_MODE =
   'the atelier’s mission mode lost its host with the gallery world (2026-12-10); the founder decides';
 const KEPT = {
+  // former worlds (2026-12-12): exports left by the lessons that moved to their own flat worlds
+  ...Object.fromEntries(
+    [
+      'divisorIsles/crews.js#daysFact',
+      'divisorIsles/ruleForge.js#BRIDGE_TEXT',
+      'kit/authoring/forgeBlocks.js#gather',
+      'kit/authoring/forgeBlocks.js#givenFraction',
+      'kit/authoring/forgeBlocks.js#powerBox',
+      'kit/authoring/forgeBlocks.js#givenPower',
+      'kit/authoring/forgeBlocks.js#ratioChoice',
+      'kit/authoring/numbers.js#ROWS',
+      'nilePyramids/plan.js#laidFact',
+      'nilePyramids/surd.js#lenEqual',
+      'nilePyramids/surd.js#isRational',
+      'nilePyramids/surd.js#lenTex',
+      'tunable/rhythm/rhythm.js#gcd',
+      'tunable/screen/screen.js#cardCodes',
+    ].map((k) => [
+      `apps/web/src/lessons/common/gameworld/${k}`,
+      'test-only or file-local export of a world NO lesson opens since 2026-12-12 (each lesson moved to its own flat world); it goes when that world is deleted',
+    ]),
+  ),
   // test-only on purpose (2026-12-10): the sound service's hooks for its unit tests (docs/architecture/SOUND.md §9)
   'apps/web/src/sound/service.js#__reset': 'forgets every claim and choice between two tests (service.test.js)',
   'apps/web/src/lessons/common/gameworld/judoTournament/field.js#rootOf':
