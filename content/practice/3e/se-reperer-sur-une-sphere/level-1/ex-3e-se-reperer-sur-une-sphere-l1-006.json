@@ -1,0 +1,108 @@
+{
+  "id": "ex-3e-se-reperer-sur-une-sphere-l1-006",
+  "lessonCode": "se-reperer-sur-une-sphere",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La latitude d’un point",
+    "estimatedMinutes": 3,
+    "tags": [
+      "latitude",
+      "coordonnées géographiques"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_se-reperer-sur-une-sphere_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Sur un globe, le point $M$ est à $63^\\circ$ au nord de l’équateur, le long de son méridien. Ce méridien coupe l’équateur à $74^\\circ$ à l’ouest du méridien de Greenwich."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la latitude de $M$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "63",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La latitude se compte depuis l’équateur, le long du méridien du point."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche de combien de degrés $M$ est au nord ou au sud de l’équateur."
+        }
+      ],
+      "feedback": {
+        "correct": "$M$ est à $63^\\circ$ de l’équateur : sa latitude est $63^\\circ\\,\\text{N}$.",
+        "incorrect": "La latitude part de l’équateur, pas du méridien de Greenwich ni du pôle."
+      },
+      "solution": {
+        "lines": [
+          "Latitude : $63^\\circ\\,\\text{N}$."
+        ],
+        "result": "$63^\\circ\\,\\text{N}$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle lettre accompagne cette latitude ? Écris $1$ pour « S », $2$ pour « N ».",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "N pour un point au nord de l’équateur, S pour un point au sud."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis de quel côté de l’équateur est $M$."
+        }
+      ],
+      "feedback": {
+        "correct": "$M$ est au nord de l’équateur : N.",
+        "incorrect": "La lettre dit de quel côté de l’équateur est le point."
+      },
+      "solution": {
+        "lines": [
+          "$M$ est au nord : N."
+        ],
+        "result": "2 (N)"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

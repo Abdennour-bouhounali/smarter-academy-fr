@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-se-reperer-sur-une-sphere-l3-009",
+  "lessonCode": "se-reperer-sur-une-sphere",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Placer un point",
+    "estimatedMinutes": 4,
+    "tags": [
+      "latitude",
+      "longitude",
+      "parallèle",
+      "méridien",
+      "placer un point"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_se-reperer-sur-une-sphere_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Sur un globe, on a planté quatre punaises. $A$ est au croisement du parallèle $23^\\circ\\,\\text{S}$ et du méridien $138^\\circ\\,\\text{O}$. $B$ est au croisement du parallèle $23^\\circ\\,\\text{N}$ et du méridien $138^\\circ\\,\\text{O}$. $C$ est au croisement du parallèle $23^\\circ\\,\\text{N}$ et du méridien $138^\\circ\\,\\text{E}$. $D$ est au croisement du parallèle $23^\\circ\\,\\text{S}$ et du méridien $138^\\circ\\,\\text{E}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel point a pour latitude $23^\\circ\\,\\text{N}$ et pour longitude $138^\\circ\\,\\text{O}$ ? Écris $1$ pour $A$, $2$ pour $B$, $3$ pour $C$, $4$ pour $D$.",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2, 3 ou 4",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le point est au croisement du parallèle de sa latitude et du méridien de sa longitude."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le parallèle de la latitude, puis, sur lui, le méridien de la longitude, avec leurs lettres."
+        }
+      ],
+      "feedback": {
+        "correct": "Le parallèle $23^\\circ\\,\\text{N}$ et le méridien $138^\\circ\\,\\text{O}$ se croisent en $B$.",
+        "incorrect": "Vérifie les deux nombres ET les deux lettres : la latitude va avec le parallèle, la longitude avec le méridien."
+      },
+      "solution": {
+        "lines": [
+          "Le parallèle $23^\\circ\\,\\text{N}$ et le méridien $138^\\circ\\,\\text{O}$ se croisent en $B$."
+        ],
+        "result": "2 (le point $B$)"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel point a pour latitude $23^\\circ\\,\\text{N}$ et pour longitude $138^\\circ\\,\\text{E}$ ? Écris $1$ pour $A$, $2$ pour $B$, $3$ pour $C$, $4$ pour $D$.",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre : 1, 2, 3 ou 4",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le point est au croisement du parallèle de sa latitude et du méridien de sa longitude."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche le parallèle de la latitude, puis, sur lui, le méridien de la longitude, avec leurs lettres."
+        }
+      ],
+      "feedback": {
+        "correct": "Le parallèle $23^\\circ\\,\\text{N}$ et le méridien $138^\\circ\\,\\text{E}$ se croisent en $C$.",
+        "incorrect": "Vérifie les deux nombres ET les deux lettres : la latitude va avec le parallèle, la longitude avec le méridien."
+      },
+      "solution": {
+        "lines": [
+          "Le parallèle $23^\\circ\\,\\text{N}$ et le méridien $138^\\circ\\,\\text{E}$ se croisent en $C$."
+        ],
+        "result": "3 (le point $C$)"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

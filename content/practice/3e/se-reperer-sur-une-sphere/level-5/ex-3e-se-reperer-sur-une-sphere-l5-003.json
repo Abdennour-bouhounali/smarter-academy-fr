@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-se-reperer-sur-une-sphere-l5-003",
+  "lessonCode": "se-reperer-sur-une-sphere",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un arc de l’équateur",
+    "estimatedMinutes": 6,
+    "tags": [
+      "équateur",
+      "grand cercle",
+      "longitude",
+      "proportionnalité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_se-reperer-sur-une-sphere_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "On assimile la Terre à une sphère. L’équateur, un grand cercle, mesure $40\\,000$ km. Deux bouées sont sur l’équateur : $A$ à la longitude $36^\\circ\\,\\text{O}$, $B$ à la longitude $45^\\circ\\,\\text{O}$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’écart de longitude entre $A$ et $B$, par le chemin le plus court, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Regarde les lettres : du même côté de Greenwich, ou de part et d’autre ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Même lettre : retranche. Lettres différentes : ajoute, puis vérifie qu’on ne dépasse pas $180^\\circ$."
+        }
+      ],
+      "feedback": {
+        "correct": "L’écart de longitude est de $9^\\circ$.",
+        "incorrect": "Une longitude E et une longitude O sont de part et d’autre d’un méridien : on ajoute."
+      },
+      "solution": {
+        "lines": [
+          "Écart : $9^\\circ$."
+        ],
+        "result": "$9^\\circ$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la longueur de l’arc d’équateur entre $A$ et $B$, en km ?",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1000",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La longueur de l’arc est proportionnelle à son angle : $360^\\circ$ pour tout l’équateur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $\\dfrac{9}{360} \\times 40\\,000$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{9}{360} \\times 40\\,000 = 1\\,000$ km.",
+        "incorrect": "Un tour complet, $360^\\circ$, mesure toute la longueur de l’équateur : l’arc en est une part."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{9}{360} \\times 40\\,000 = 1\\,000$ km"
+        ],
+        "result": "$1\\,000$ km"
+      },
+      "timeSeconds": 120
+    }
+  ]
+}

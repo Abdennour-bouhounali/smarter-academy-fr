@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-se-reperer-sur-une-sphere-l2-007",
+  "lessonCode": "se-reperer-sur-une-sphere",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La longitude d’un point",
+    "estimatedMinutes": 3,
+    "tags": [
+      "longitude",
+      "coordonnées géographiques",
+      "méridien de Greenwich"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_se-reperer-sur-une-sphere_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Sur un globe, le point $M$ est à $27^\\circ$ au nord de l’équateur, le long de son méridien. Ce méridien coupe l’équateur à $86^\\circ$ à l’ouest du méridien de Greenwich."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la longitude de $M$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "86",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La longitude se lit sur l’équateur, depuis le méridien de Greenwich."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche où le méridien de $M$ coupe l’équateur."
+        }
+      ],
+      "feedback": {
+        "correct": "Le méridien de $M$ coupe l’équateur à $86^\\circ$ de Greenwich : sa longitude est $86^\\circ\\,\\text{O}$.",
+        "incorrect": "La longitude se compte le long de l’équateur, pas le long du méridien du point."
+      },
+      "solution": {
+        "lines": [
+          "Longitude : $86^\\circ\\,\\text{O}$."
+        ],
+        "result": "$86^\\circ\\,\\text{O}$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle lettre accompagne cette longitude ? Écris $1$ pour « E », $2$ pour « O ».",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "E pour un point à l’est du méridien de Greenwich, O pour un point à l’ouest."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis de quel côté du méridien de Greenwich est le méridien de $M$."
+        }
+      ],
+      "feedback": {
+        "correct": "Le méridien de $M$ est à l’ouest de Greenwich : O.",
+        "incorrect": "La lettre dit de quel côté du méridien de Greenwich est le point."
+      },
+      "solution": {
+        "lines": [
+          "À l’ouest de Greenwich : O."
+        ],
+        "result": "2 (O)"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

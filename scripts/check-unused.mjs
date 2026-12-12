@@ -144,6 +144,17 @@ const KEPT = {
   'apps/web/src/lessons/common/gameworld/kit2d/resume.js#TAPE_MAX': 'the tape’s size limit, tested in e2e/resume.mjs',
   'apps/web/src/lessons/common/gameworld/kit2d/resume.js#pathOf': 'a node’s path on the tape, tested in e2e/resume.mjs',
   'apps/web/src/lessons/common/gameworld/kit2d/resume.js#nodeAt': 'a path read back, tested in e2e/resume.mjs',
+  // test-only on purpose (2026-12-12): « Le globe des correspondants » — its tests' exact geometry and numbers
+  'apps/web/src/lessons/common/gameworld/penPalGlobe/field.js#onLand':
+    'the towns stand on land and the sea points at sea, checked by penPalGlobe.test.js',
+  'apps/web/src/lessons/common/gameworld/penPalGlobe/field.js#parallelLen':
+    'the ribbon’s 20,9 cm along the parallel, re-computed by penPalGlobe.test.js',
+  'apps/web/src/lessons/common/gameworld/penPalGlobe/places/fil.js#FIL_GEOMETRY':
+    'the reverse’s angle and the hoops’ radii, checked by penPalGlobe.test.js',
+  'apps/web/src/lessons/college/3e/espace_geometrie/representer-l-espace/se-reperer-sur-une-sphere/world/story.js#HOOK':
+    'the opening question’s pins, re-computed by its test (story.test.js)',
+  'apps/web/src/lessons/college/3e/espace_geometrie/representer-l-espace/se-reperer-sur-une-sphere/world/story.js#pairText':
+    'a coordinate pair as written, checked by its test (story.test.js)',
   // test-only on purpose (2026-12-09): what the kit2d lessons' tests compute or guard with
   'apps/web/src/lessons/common/gameworld/judoTournament/labs.js#piecesOf':
     'the four pieces of the tatami, whose sum the test checks against (x + n)² (judoTournament.test.js)',

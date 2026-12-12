@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-se-reperer-sur-une-sphere-l3-010",
+  "lessonCode": "se-reperer-sur-une-sphere",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Deux points d’un même parallèle",
+    "estimatedMinutes": 4,
+    "tags": [
+      "longitude",
+      "parallèle",
+      "méridien 180°"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_se-reperer-sur-une-sphere_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un bateau part du point $P\\,(29^\\circ\\,\\text{N} ; 147^\\circ\\,\\text{O})$ et suit un parallèle jusqu’au point $Q\\,(29^\\circ\\,\\text{N} ; 141^\\circ\\,\\text{E})$, par le chemin le plus court le long de ce parallèle."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Les points $P$ et $Q$ sont sur… Écris $1$ pour « le même méridien », $2$ pour « le même parallèle ».",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un parallèle réunit les points de même latitude, un méridien ceux de même longitude."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les latitudes, puis les longitudes."
+        }
+      ],
+      "feedback": {
+        "correct": "Même latitude, $29^\\circ\\,\\text{N}$ : le même parallèle.",
+        "incorrect": "Deux longitudes différentes : ce ne peut pas être le même méridien."
+      },
+      "solution": {
+        "lines": [
+          "Même latitude $29^\\circ\\,\\text{N}$ : le même parallèle."
+        ],
+        "result": "2 (le même parallèle)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "De combien de degrés de longitude le bateau tourne-t-il autour de l’axe de la Terre ?",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "72",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une longitude est E, l’autre O : elles sont de part et d’autre d’un méridien."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le chemin le plus court passe par le méridien $180^\\circ$ : compte jusqu’à $180^\\circ$ de chaque côté."
+        }
+      ],
+      "feedback": {
+        "correct": "$(180 - 147) + (180 - 141) = 72$ : $72^\\circ$, en passant par $180^\\circ$.",
+        "incorrect": "Regarde les lettres E et O avant de calculer, et prends le chemin le plus court."
+      },
+      "solution": {
+        "lines": [
+          "$(180 - 147) + (180 - 141) = 72$"
+        ],
+        "result": "$72^\\circ$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

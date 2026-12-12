@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-se-reperer-sur-une-sphere-l2-004",
+  "lessonCode": "se-reperer-sur-une-sphere",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le plus court chemin",
+    "estimatedMinutes": 4,
+    "tags": [
+      "grand cercle",
+      "plus court chemin",
+      "parallèle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_se-reperer-sur-une-sphere_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Deux aéroports $A$ et $B$ sont sur le parallèle de latitude $40^\\circ$ N, à $100^\\circ$ de longitude l’un de l’autre. Un avion peut suivre ce parallèle : environ $8\\,520$ km. Il peut aussi suivre l’arc du grand cercle qui passe par $A$ et $B$ : environ $7\\,990$ km."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel trajet est le plus court ? Écris $1$ pour « le parallèle », $2$ pour « l’arc de grand cercle ».",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sur une sphère, le plus court chemin entre deux points suit un grand cercle."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les deux longueurs."
+        }
+      ],
+      "feedback": {
+        "correct": "$7\\,990$ km contre $8\\,520$ km : l’arc de grand cercle est le plus court.",
+        "incorrect": "Un parallèle, sauf l’équateur, est un petit cercle : il ne donne pas le plus court chemin."
+      },
+      "solution": {
+        "lines": [
+          "$7\\,990 < 8\\,520$ : l’arc de grand cercle."
+        ],
+        "result": "2 (l’arc de grand cercle)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "De combien de kilomètres ce trajet est-il plus court ?",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "530",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un écart se trouve par une soustraction."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Retranche la longueur la plus courte de la plus longue."
+        }
+      ],
+      "feedback": {
+        "correct": "$8\\,520 - 7\\,990 = 530$ km de moins.",
+        "incorrect": "Retranche la plus petite longueur de la plus grande."
+      },
+      "solution": {
+        "lines": [
+          "$8\\,520 - 7\\,990 = 530$ km"
+        ],
+        "result": "$530$ km"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

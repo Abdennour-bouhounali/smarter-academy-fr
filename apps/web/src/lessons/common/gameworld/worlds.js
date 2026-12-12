@@ -47,4 +47,5 @@ export const WORLDS = {
   'shadow-light': () => import('./shadowLight/ShadowLight'),
   'school-chime': () => import('./schoolChime/SchoolChime'),
   'dip-dye': () => import('./dipDye/DipDye'),
+  'pen-pal-globe': () => import('./penPalGlobe/PenPalGlobe'),
 };

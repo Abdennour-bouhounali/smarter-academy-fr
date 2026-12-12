@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-se-reperer-sur-une-sphere-l1-001",
+  "lessonCode": "se-reperer-sur-une-sphere",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Grand cercle ou petit cercle",
+    "estimatedMinutes": 3,
+    "tags": [
+      "sphère",
+      "grand cercle",
+      "parallèle",
+      "méridien"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_se-reperer-sur-une-sphere_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une sphère de centre $O$ a un rayon de $25$ cm. On trace sur elle l’équateur."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Ce cercle est-il un grand cercle de la sphère ? Écris $1$ pour « oui », $2$ pour « non ».",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un grand cercle a le même centre que la sphère."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche où est le centre du cercle tracé : au centre $O$, ou ailleurs ?"
+        }
+      ],
+      "feedback": {
+        "correct": "Son centre est $O$ : c’est un grand cercle, aussi grand que la sphère.",
+        "incorrect": "Un cercle est un grand cercle seulement si son centre est le centre de la sphère."
+      },
+      "solution": {
+        "lines": [
+          "Le centre du cercle est $O$ : grand cercle."
+        ],
+        "result": "1 (oui)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le rayon d’un grand cercle de cette sphère, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "25",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un grand cercle a le même centre et le même rayon que la sphère."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Relis le rayon de la sphère."
+        }
+      ],
+      "feedback": {
+        "correct": "Un grand cercle a le rayon de la sphère : $25$ cm.",
+        "incorrect": "Le rayon d’un grand cercle est celui de la sphère, ni plus, ni moins."
+      },
+      "solution": {
+        "lines": [
+          "Rayon d’un grand cercle : $25$ cm."
+        ],
+        "result": "$25$ cm"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

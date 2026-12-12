@@ -1,0 +1,389 @@
+/* « Le globe des correspondants » — the world's own look over kit2d.css (classes `gb-…` of its drawings, `k2-…` of the
+   kit). The drawn circles, the string, the hoops, the brass handles are the brand blue (the brass ring itself a pale
+   gold); the sea a light blue, the lands sand; HIS marks orange. RED only for what is wrong with his choice. */
+.k2-root[data-world='pen-pal-globe'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='pen-pal-globe']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='pen-pal-globe'] .k2-hook__pic {
+  width: 440px;
+  height: 200px;
+}
+
+/* ── the globe ── */
+.gb-land {
+  stroke: #c9b78e;
+  stroke-width: 1;
+}
+.gb-limb {
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.gb-grid {
+  fill: none;
+  stroke: #a9bfdc;
+  stroke-width: 1;
+}
+.gb-grid--back {
+  display: none;
+}
+.gb-equator,
+.gb-greenwich {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.gb-equator--back,
+.gb-greenwich--back {
+  display: none;
+}
+.gb-circle {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.gb-circle--back {
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+  opacity: 0.6;
+}
+.gb-circle.is-fit {
+  stroke-width: 6;
+}
+.gb-circle.is-fit.is-small {
+  stroke: #2f9e5b;
+}
+.gb-circle--his,
+.gb-circle--his.gb-circle--back {
+  stroke: #f08a24;
+}
+.gb-string {
+  fill: none;
+  stroke: #c2334f;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  cursor: pointer;
+}
+.gb-string--back {
+  display: none;
+}
+.gb-string.is-bent {
+  stroke-dasharray: 8 5;
+}
+.gb-ribbon {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.85;
+  cursor: pointer;
+}
+.gb-ribbon--back {
+  display: none;
+}
+/* the wide invisible band that catches a tap on the string or the ribbon */
+.gb-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 30;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.gb-hit--back {
+  display: none;
+}
+.gb-knot circle {
+  fill: #c2334f;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.gb-knot.is-live {
+  cursor: grab;
+  animation: gb-pulse 1.4s ease-in-out infinite;
+}
+.gb-hoop__ring {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 6;
+}
+.gb-hoop--small .gb-hoop__ring {
+  stroke: #2f9e5b;
+}
+.gb-hoop {
+  cursor: grab;
+}
+.gb-hoop.is-lifted {
+  opacity: 0.45;
+  cursor: default;
+}
+.gb-hoopon {
+  fill: none;
+  stroke-width: 5;
+}
+.gb-hoopon.is-off {
+  stroke: #3b6cf6;
+  stroke-dasharray: 10 6;
+}
+.gb-hoopon.is-small {
+  stroke: #2f9e5b;
+  stroke-dasharray: 10 6;
+}
+.gb-hoopon.is-turn {
+  stroke: #3b6cf6;
+}
+.gb-hoopon.is-mark {
+  stroke: #9fb6ee;
+  stroke-width: 2.5;
+}
+.gb-hoopon--back {
+  opacity: 0.4;
+}
+.gb-tag {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.gb-tag__t {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.gb-pin__t,
+.gb-town__t {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.gb-town circle {
+  fill: #16203d;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.gb-town.is-lit circle {
+  fill: #3b6cf6;
+}
+.gb-tab {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+
+/* ── the brass ring, its marks, the loupes ── */
+.gb-brass {
+  stroke: #c9a045;
+  stroke-width: 12;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.gb-brass--arch {
+  stroke-width: 10;
+}
+.gb-mark {
+  stroke: #16203d;
+  stroke-width: 1.6;
+}
+.gb-mark--fine {
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.gb-mark.is-on {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.gb-ringnum,
+.gb-eqnum {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.gb-ringnum.is-on,
+.gb-eqnum.is-on {
+  fill: #3b6cf6;
+}
+.gb-loupe {
+  cursor: grab;
+}
+.gb-loupe__glass {
+  fill: #ffffffee;
+}
+.gb-loupe__rim {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 5;
+}
+.gb-loupe__hair {
+  stroke: #f08a24;
+  stroke-width: 2;
+}
+.gb-loupe__handle {
+  fill: #3b6cf6;
+}
+.gb-loupe__n {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── the exhibition frame ── */
+.gb-floor {
+  fill: none;
+  stroke: #c9a045;
+  stroke-width: 5;
+}
+.gb-floor--back {
+  opacity: 0.35;
+}
+.gb-arch,
+.gb-ringgrip {
+  cursor: grab;
+}
+.gb-foot,
+.gb-ringgrip rect {
+  fill: #3b6cf6;
+  stroke: #2449b8;
+  stroke-width: 2;
+}
+.gb-foot__arrows {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.gb-ring {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.gb-ring--back {
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+  opacity: 0.6;
+}
+
+/* ── the benches' lines ── */
+.gb-lablon,
+.gb-lablat,
+.gb-labpar,
+.gb-labmer {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.gb-lablon,
+.gb-labmer {
+  stroke: #3b6cf6;
+}
+.gb-lablat,
+.gb-labpar {
+  stroke: #f08a24;
+}
+.gb-lablon--back,
+.gb-lablat--back,
+.gb-labpar--back,
+.gb-labmer--back {
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+  opacity: 0.5;
+}
+
+/* ── numbers, captions, names ── */
+.gb-num {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.gb-caption {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #4a5578;
+  paint-order: stroke;
+  stroke: #f7f7f4;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.gb-caption--small {
+  font-size: 14px;
+}
+.gb-read {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+.gb-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+
+/* ── the console: a coordinate card, its chips ── */
+.gb-coord {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gb-coordrow {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.gb-chips {
+  display: flex;
+  gap: 4px;
+  padding-bottom: 4px;
+}
+.k2-root[data-world='pen-pal-globe'] .gb-chip {
+  min-width: 42px;
+  padding: 6px 10px;
+  font-weight: 900;
+}
+.k2-root[data-world='pen-pal-globe'] .gb-chip.is-on {
+  background: #3b6cf6;
+  color: #fff;
+  border-color: #2449b8;
+}
+
+@keyframes gb-pulse {
+  50% {
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k2-root[data-world='pen-pal-globe'] * {
+    animation: none !important;
+  }
+}
+
+/* ── the plates over the scene: the formula line, the count ── */
+.k2-root[data-world='pen-pal-globe'] .gb-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='pen-pal-globe'] .gb-countplate {
+  font-size: 18px;
+  font-weight: 800;
+  color: #3b6cf6;
+  background: #fff;
+  border-radius: 10px;
+  padding: 2px 12px;
+  white-space: nowrap;
+}

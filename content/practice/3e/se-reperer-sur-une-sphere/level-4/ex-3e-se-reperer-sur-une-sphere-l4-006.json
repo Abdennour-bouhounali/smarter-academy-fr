@@ -1,0 +1,186 @@
+{
+  "id": "ex-3e-se-reperer-sur-une-sphere-l4-006",
+  "lessonCode": "se-reperer-sur-une-sphere",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le point diamétralement opposé",
+    "estimatedMinutes": 5,
+    "tags": [
+      "latitude",
+      "longitude",
+      "centre de la sphère",
+      "antipode"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_se-reperer-sur-une-sphere_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "On imagine un tunnel tout droit qui traverse la Terre en passant par son centre. Il part du point $M\\,(13^\\circ\\,\\text{N} ; 151^\\circ\\,\\text{O})$ et ressort au point $M'$, diamétralement opposé. $M'$ est aussi loin de l’équateur que $M$, de l’autre côté ; son méridien et celui de $M$ forment un grand cercle."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la latitude de $M'$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$M'$ est aussi loin de l’équateur que $M$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre de degrés reste le même ; seule la lettre change."
+        }
+      ],
+      "feedback": {
+        "correct": "$M'$ est à $13^\\circ$ de l’équateur : sa latitude est $13^\\circ\\,\\text{S}$.",
+        "incorrect": "Le tunnel passe par le centre : $M'$ est à la même distance de l’équateur que $M$."
+      },
+      "solution": {
+        "lines": [
+          "Latitude de $M'$ : $13^\\circ\\,\\text{S}$."
+        ],
+        "result": "$13^\\circ\\,\\text{S}$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle lettre accompagne la latitude de $M'$ ? Écris $1$ pour « N », $2$ pour « S ».",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le centre de la Terre est sur le plan de l’équateur : le tunnel le traverse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$M$ est au nord : $M'$ est de l’autre côté."
+        }
+      ],
+      "feedback": {
+        "correct": "$M'$ est au sud de l’équateur : S.",
+        "incorrect": "Le tunnel traverse l’équateur : la lettre change."
+      },
+      "solution": {
+        "lines": [
+          "$M'$ est au sud : S."
+        ],
+        "result": "2 (S)"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle est la longitude de $M'$, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "29",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le méridien de $M$ et celui de $M'$ forment un demi-tour : $180^\\circ$ en tout."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Il manque à $151^\\circ$ pour faire $180^\\circ$ : calcule $180 - 151$."
+        }
+      ],
+      "feedback": {
+        "correct": "$180 - 151 = 29$ : la longitude de $M'$ est $29^\\circ\\,\\text{E}$.",
+        "incorrect": "Les deux méridiens forment un grand cercle : leurs longitudes, de part et d’autre, font $180^\\circ$ ensemble."
+      },
+      "solution": {
+        "lines": [
+          "$180 - 151 = 29$ : $29^\\circ\\,\\text{E}$."
+        ],
+        "result": "$29^\\circ\\,\\text{E}$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q4",
+      "step": "04",
+      "statement": "Quelle lettre accompagne la longitude de $M'$ ? Écris $1$ pour « E », $2$ pour « O ».",
+      "learningPoints": [
+        {
+          "code": "3e_se-reperer-sur-une-sphere_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le grand cercle des deux méridiens passe d’un côté de Greenwich à l’autre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$M$ est à l’ouest : $M'$ est de l’autre côté."
+        }
+      ],
+      "feedback": {
+        "correct": "$M'$ est à l’est de Greenwich : E.",
+        "incorrect": "Le méridien opposé est de l’autre côté de Greenwich : la lettre change."
+      },
+      "solution": {
+        "lines": [
+          "$M'$ est à l’est : E."
+        ],
+        "result": "1 (E)"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}
