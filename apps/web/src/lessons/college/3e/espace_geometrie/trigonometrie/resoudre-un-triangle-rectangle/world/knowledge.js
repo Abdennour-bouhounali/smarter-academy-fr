@@ -71,7 +71,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'outil',
-      title: 'L’atelier des cordes',
+      title: 'Une corde tendue',
       subtitle: 'une corde de $10$ m, un ancrage à $6$ m du pied',
       context: {
         formula: '$BC^2 = 10^2 - 6^2 = 64 \\qquad BC = 8 \\text{ m}$',
@@ -119,7 +119,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'resoudre',
-      title: 'Le grand mât',
+      title: 'Un mât et son hauban',
       subtitle: 'un hauban de $20$ m, à $50^\\circ$ du sol',
       context: {
         formula:
@@ -169,7 +169,7 @@ export const KNOWLEDGE_GRAPH = frAll({
       kind: 'example',
       lane: 'end',
       requires: 'accoles',
-      title: 'Les deux haubans',
+      title: 'Un mât et deux haubans',
       subtitle: 'un mât tenu par deux haubans, de part et d’autre',
       context: {
         formula:

@@ -42,7 +42,7 @@ export const LEVEL_NAMES = {
   outil: ['Course : le bon outil', 'Course : avec Pythagore'],
   resoudre: ['Course : l’autre angle', 'Course : une mesure'],
   accoles: ['Course : le côté commun'],
-  [SUMMARY]: ['Course : tout le mât', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : tout le préau', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -50,13 +50,13 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le parc dans les arbres',
+  root: 'Le chantier du préau',
   positions: { root: [50, 7], outil: [16, 32], resoudre: [50, 54], accoles: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'outil', 'Choisir'],
     ['outil', 'resoudre', 'Résoudre'],
     ['resoudre', 'accoles', 'Relier'],
-    ['accoles', SUMMARY, 'La cime'],
+    ['accoles', SUMMARY, 'Le faîte'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */

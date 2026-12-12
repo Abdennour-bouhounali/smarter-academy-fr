@@ -1,7 +1,7 @@
 /**
- * Lesson 3 of « Trigonométrie » (3e) — « Résoudre un triangle rectangle », played in « Le monde réglable »
- * (`tunable-world`) as the chapter's story, « Le parc dans les arbres » (`world/places.js`): the park raises its great
- * mast — the rope workshop, the mast, its two guy-wires. This file is the lesson's YARD: what the platform reads of
+ * Lesson 3 of « Trigonométrie » (3e) — « Résoudre un triangle rectangle », played in its own flat world « Le chantier
+ * du préau » (`preau-site`, kit2d; its story: `world/story.js`) — M. Garnier's jigs, the cutting bench, the préau's
+ * truss. The written exercises below keep their own situations (ropes, a mast). This file is the lesson's YARD: what the platform reads of
  * any lesson (its keys and their rules, the warm-up questions, the written answers, the brevet challenge, the fiche).
  * Every number the student reads or must find is COMPUTED here from the triangle it belongs to. No money.
  * Learning points: P1 choosing between Pythagoras, the cosine, the sine and the tangent (🗝 outil); P2 every length
@@ -84,7 +84,7 @@ const w3 = [tenth(w3H), tenth(w3H / Math.sin(rad(W3.b)))];
 
 export const WRITTEN = typeset({
   outil: {
-    intro: 'Sans le parc, comme sur ta copie : trois situations, un outil à choisir pour chacune.',
+    intro: 'Sans le chantier, comme sur ta copie : trois situations, un outil à choisir pour chacune.',
     prompt: `Dans un triangle rectangle. Situation A : on connaît deux longueurs, on cherche la troisième. Situation B : on connaît un angle aigu et l’hypoténuse, on cherche le côté adjacent à cet angle. Situation C : on connaît les deux côtés de l’angle droit, on cherche un angle aigu. ${PICK}`,
     template: [
       'situation A : ',
@@ -320,9 +320,9 @@ export const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
 export const YARD = typeset({
   title: 'Résoudre un triangle rectangle',
   tagline: 'deux données, tout le triangle',
-  world: 'Le parc dans les arbres',
+  world: 'Le chantier du préau',
   hello:
-    'Le parc dans les arbres dresse son grand mât. Il faut couper les cordes, calculer la hauteur du mât, puis tendre un hauban de chaque côté : tout part de deux mesures.',
+    'L’école voisine construit un préau en bois. Il faut choisir le bon gabarit, couper chaque pièce d’un cadre, puis monter la ferme et ses deux pans : tout part de deux mesures.',
   method:
     'La méthode : je fais la liste de ce que je connais et de ce que je cherche ; trois longueurs en jeu, c’est le théorème de Pythagore ; un angle en jeu, c’est le cosinus, le sinus ou la tangente ; l’autre angle aigu vaut 90° moins le premier ; avec deux triangles accolés, le côté commun fait le lien.',
   goals: [
@@ -337,12 +337,12 @@ export const YARD = typeset({
       icon: '⚡',
       module: 0,
       text: 'Six questions rapides : le théorème de Pythagore, choisir le quotient, trouver un angle.',
-      bravo: 'Tout est prêt. L’atelier des cordes t’attend.',
+      bravo: 'Tout est prêt. L’atelier des gabarits t’attend.',
       quiz: { items: QUIZ, skills: SKILLS },
     },
     {
       id: 'k1',
-      name: 'L’atelier des cordes',
+      name: 'L’atelier des gabarits',
       icon: '🗝',
       module: 1,
       key: {
@@ -368,7 +368,7 @@ export const YARD = typeset({
     },
     {
       id: 'k2',
-      name: 'Le grand mât',
+      name: 'L’établi de découpe',
       icon: '🗝',
       module: 2,
       key: {
@@ -397,7 +397,7 @@ export const YARD = typeset({
     },
     {
       id: 'k3',
-      name: 'Les deux haubans',
+      name: 'La ferme du préau',
       icon: '🗝',
       module: 3,
       key: {
@@ -426,7 +426,7 @@ export const YARD = typeset({
       name: 'Le carnet',
       icon: '✍️',
       text: 'Trois réponses à écrire, comme sur ta copie.',
-      bravo: 'Dans les arbres ou sur ta copie : lister, choisir l’outil, calculer, passer d’un triangle à l’autre.',
+      bravo: 'Sur le chantier ou sur ta copie : lister, choisir l’outil, calculer, passer d’un triangle à l’autre.',
       rounds: [() => written(WRITTEN.outil), () => written(WRITTEN.resoudre), () => written(WRITTEN.accoles)],
     },
     {

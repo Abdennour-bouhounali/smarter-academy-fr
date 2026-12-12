@@ -35,6 +35,7 @@ const FLAT_WORLDS = new Set([
   'water-service',
   'fire-cadets',
   'chocolate-workshop',
+  'preau-site',
 ]);
 
 export const isFlatWorld = (worldId) => FLAT_WORLDS.has(worldId);

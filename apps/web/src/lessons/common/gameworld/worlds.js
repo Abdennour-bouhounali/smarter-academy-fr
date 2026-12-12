@@ -36,4 +36,5 @@ export const WORLDS = {
   'water-service': () => import('./waterService/WaterService'),
   'fire-cadets': () => import('./fireCadets/FireCadets'),
   'chocolate-workshop': () => import('./chocolateWorkshop/ChocolateWorkshop'),
+  'preau-site': () => import('./preauSite/PreauSite'),
 };

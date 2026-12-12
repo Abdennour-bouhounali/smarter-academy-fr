@@ -1,0 +1,458 @@
+/* « Le chantier du préau » — the world's own look over kit2d.css (classes `ps-…` of its drawings, `k2-…` of the kit).
+   Timber is pale wood outlined in the brand blue; what is known lights GREEN, what is asked BLUE, what is neither RED
+   dashes (only for what is wrong with his choice); the laser and the ball orange. Consoles and cards stay light. */
+.k2-root[data-world='preau-site'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='preau-site']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='preau-site'] .k2-hook__pic {
+  width: 480px;
+  height: 200px;
+}
+
+/* ── timber, outlines, right angles ── */
+.ps-beam {
+  fill: #f3dfb8;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.ps-beam.is-ghost {
+  fill: #f6efe2;
+  stroke: #a9bdf0;
+}
+.ps-beam.is-his,
+.ps-beam.is-laid {
+  fill: #f8d79a;
+}
+.ps-outline {
+  fill: none;
+  stroke: #9fb6ee;
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+.ps-right {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ps-light {
+  fill: #fff6b8;
+  stroke: #f0b429;
+  stroke-width: 2;
+}
+.ps-trestle rect,
+.ps-trestle path {
+  fill: #e4d6bb;
+  stroke: #b9a684;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ps-ball {
+  fill: #f08a24;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.ps-wedge {
+  fill: #fff0cc;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ps-wedge.is-a {
+  fill: #dff3e6;
+}
+.ps-wedge.is-c {
+  fill: #e3ebff;
+}
+.ps-wedge.is-live {
+  cursor: grab;
+  stroke-width: 3;
+}
+.ps-twin .ps-beam {
+  opacity: 0.75;
+}
+
+/* ── texts drawn in the scene (names, captions, units) ── */
+.ps-label,
+.ps-caption,
+.ps-num,
+.ps-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.ps-caption {
+  fill: #4a5578;
+}
+.ps-label--big {
+  font-size: 20px;
+}
+.ps-label--tag {
+  font-size: 14px;
+}
+
+/* ── the jigs ── */
+.ps-jig__frame {
+  fill: #fffaf0;
+  stroke: #c9b994;
+  stroke-width: 2.5;
+}
+.ps-jig.is-live {
+  cursor: grab;
+}
+.ps-jig.is-live .ps-jig__frame {
+  stroke: #3b6cf6;
+}
+.ps-jig__held {
+  stroke: #3b6cf6;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.ps-jig__free {
+  stroke: #cfd7ea;
+  stroke-width: 3;
+}
+.ps-jig__arc {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 5;
+}
+.ps-jig__tag {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ps-ghost-jig {
+  opacity: 0.6;
+}
+.ps-picked {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.ps-clamp,
+.ps-grip-arc {
+  stroke-width: 4;
+}
+.ps-clamp {
+  fill: #fff;
+}
+.ps-grip-arc {
+  fill: none;
+  stroke-width: 8;
+}
+.ps-clamp.is-known {
+  fill: #dff3e6;
+  stroke: #2f9e5b;
+}
+.ps-grip-arc.is-known {
+  stroke: #2f9e5b;
+}
+.ps-clamp.is-asked {
+  fill: #e3ebff;
+  stroke: #3b6cf6;
+}
+.ps-grip-arc.is-asked {
+  stroke: #3b6cf6;
+}
+.ps-clamp.is-neither,
+.ps-grip-arc.is-neither {
+  stroke: #c2334f;
+  stroke-dasharray: 6 5;
+}
+.ps-clamp.is-neither {
+  fill: #fde8ec;
+}
+.ps-clamp.is-idle {
+  fill: #fff;
+  stroke: #9aa3b5;
+}
+.ps-grip-arc.is-idle {
+  stroke: #9aa3b5;
+}
+.ps-jig-tag rect {
+  fill: #fff;
+  stroke: #c2334f;
+  stroke-width: 2;
+}
+.ps-jig-tag.is-locked rect {
+  stroke: #2f9e5b;
+  fill: #dff3e6;
+}
+.ps-corner-hit {
+  fill: transparent;
+  stroke: none;
+}
+.ps-corner-hit.is-live {
+  fill: rgba(59, 108, 246, 0.1);
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  cursor: pointer;
+}
+.ps-tag rect {
+  fill: #fff;
+  stroke-width: 2.5;
+}
+.ps-tag.is-known rect {
+  fill: #dff3e6;
+  stroke: #2f9e5b;
+}
+.ps-tag.is-asked rect {
+  fill: #e3ebff;
+  stroke: #3b6cf6;
+}
+.ps-tag text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ps-tag[data-ps-piece] {
+  cursor: grab;
+}
+
+/* ── the cutting bench ── */
+.ps-slot rect {
+  fill: #fff;
+  stroke: #d6ccb6;
+  stroke-width: 2;
+}
+.ps-slot.is-filled rect {
+  fill: #f2f8f3;
+  stroke: #2f9e5b;
+}
+.ps-slot.is-live rect {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+  cursor: pointer;
+}
+.ps-slot.is-live {
+  cursor: pointer;
+}
+.ps-slot.is-lit rect {
+  fill: #e3ebff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ps-slot__val {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ps-slot__unit {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #4a5578;
+}
+.ps-slot-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ps-rule {
+  fill: #fff7dc;
+  stroke: #c9b994;
+  stroke-width: 2;
+}
+.ps-tick {
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.ps-num {
+  font-size: 14px;
+}
+.ps-stop rect,
+.ps-stop path {
+  fill: #f08a24;
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.ps-dial {
+  fill: #fff;
+  stroke: #c9b994;
+  stroke-width: 2;
+}
+.ps-dial__half {
+  fill: none;
+  stroke: #e7dcc4;
+  stroke-width: 10;
+}
+.ps-dial__base {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.ps-dial__hand {
+  stroke: #f08a24;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ps-plank.is-live {
+  cursor: grab;
+}
+.ps-offcut {
+  fill: #f6ecd8;
+  stroke: #9fb6ee;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.ps-loupe circle {
+  fill: rgba(255, 255, 255, 0.35);
+  stroke: #16203d;
+  stroke-width: 4;
+}
+.ps-loupe line {
+  stroke: #16203d;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.ps-handle circle {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.ps-handle .ps-hit,
+.ps-laser .ps-hit {
+  fill: rgba(59, 108, 246, 0.15);
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ps-handle {
+  cursor: grab;
+}
+
+/* ── the truss and the façade ── */
+.ps-tri {
+  stroke: none;
+}
+.ps-tri--ASH,
+.ps-tri--PFM {
+  fill: #e3ebff;
+}
+.ps-tri--SHB,
+.ps-tri--PFN {
+  fill: #fff0dd;
+}
+.ps-tri--PFN {
+  fill-opacity: 0.6;
+}
+.ps-tri.is-faded {
+  opacity: 0.35;
+}
+.ps-tri.is-lit {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ps-tri[data-ps-tri] {
+  cursor: pointer;
+}
+.ps-montant {
+  fill: #f8d79a;
+}
+.ps-wall {
+  fill: #f4e2d2;
+  stroke: #d8bfa8;
+  stroke-width: 2;
+}
+.ps-brick {
+  stroke: #ead2bd;
+  stroke-width: 2;
+}
+.ps-clockbox {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ps-clock {
+  fill: #fdfaf2;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.ps-ground {
+  stroke: #b9a684;
+  stroke-width: 3;
+}
+.ps-mark {
+  fill: #3b6cf6;
+}
+.ps-hismark {
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.ps-ribbon {
+  fill: #f08a24;
+  opacity: 0.85;
+}
+.ps-laser-beam {
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+}
+.ps-laser circle:not(.ps-hit) {
+  fill: #f08a24;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.ps-laser {
+  cursor: grab;
+}
+.ps-laserbox rect {
+  fill: #16203d;
+}
+
+/* ── the plates over the scene: the formula line, letters, values ── */
+.k2-root[data-world='preau-site'] .ps-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='preau-site'] .ps-letter {
+  font-size: 20px;
+  font-weight: 800;
+  color: #16203d;
+}
+.k2-root[data-world='preau-site'] .ps-value {
+  font-size: 17px;
+  font-weight: 800;
+  color: #16203d;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 8px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+.k2-root[data-world='preau-site'] .ps-value.is-asked {
+  color: #3b6cf6;
+  border: 2px solid #3b6cf6;
+}
+.k2-root[data-world='preau-site'] .ps-value.is-carried {
+  border: 2px solid #2f9e5b;
+  background: #dff3e6;
+}
+.k2-root[data-world='preau-site'] .ps-value.is-his {
+  border: 2px solid #f08a24;
+}
+
+/* ── the console: a pick among buttons ── */
+.ps-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ps-pick__btn.is-off {
+  opacity: 0.55;
+}
+.ps-pick__btn.is-on {
+  outline: 3px solid #2f9e5b;
+}

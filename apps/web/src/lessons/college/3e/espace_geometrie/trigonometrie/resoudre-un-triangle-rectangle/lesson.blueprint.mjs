@@ -62,7 +62,7 @@ export default {
         rightText: 'Deux longueurs connues, la troisième cherchée : $BC^2 = 10^2 - 6^2 = 64$, donc $BC = 8$ m.',
       },
       example: {
-        title: 'L’atelier des cordes',
+        title: 'Une corde tendue',
         subtitle: 'une corde de $10$ m, un ancrage à $6$ m du pied',
         formula: 'BC^2 = 10^2 - 6^2 = 64 \\qquad BC = 8 \\text{ m}',
         text: 'On connaît deux longueurs et l’on cherche la troisième : aucun angle n’est en jeu, c’est le théorème de Pythagore. Si l’on cherchait l’angle que la corde fait avec le sol, ce serait le cosinus : $\\cos \\widehat{BAC} = \\dfrac{6}{10}$.',
@@ -108,7 +108,7 @@ export default {
           'Avec les données de l’énoncé : $AB = 20 \\times \\cos 50^\\circ \\approx 12{,}86$ m, soit $12{,}9$ m au dixième.',
       },
       example: {
-        title: 'Le grand mât',
+        title: 'Un mât et son hauban',
         subtitle: 'un hauban de $20$ m, à $50^\\circ$ du sol',
         formula:
           'BC = 20 \\times \\sin 50^\\circ \\approx 15{,}3 \\quad AB = 20 \\times \\cos 50^\\circ \\approx 12{,}9 \\quad \\widehat{ACB} = 40^\\circ',
@@ -155,7 +155,7 @@ export default {
           'Dans $ABC$ : $BC = 6 \\times \\tan 52^\\circ \\approx 7{,}7$ m. Puis dans $BCD$ : $CD = BC \\div \\sin 35^\\circ \\approx 13{,}4$ m.',
       },
       example: {
-        title: 'Les deux haubans',
+        title: 'Un mât et deux haubans',
         subtitle: 'un mât tenu par deux haubans, de part et d’autre',
         formula: 'BC = 6 \\times \\tan 52^\\circ \\approx 7{,}7 \\qquad CD = BC \\div \\sin 35^\\circ \\approx 13{,}4',
         text: 'Le mât $[BC]$ est le côté commun des triangles $ABC$ et $BCD$. Dans $ABC$, on connaît deux données : on y calcule la hauteur du mât. Cette hauteur est ensuite une donnée du triangle $BCD$, où l’on calcule le second hauban.',
@@ -277,11 +277,11 @@ export default {
     next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
-    // « Le monde réglable »: the chapter's story, « Le parc dans les arbres » — the park raises its great mast
-    // (its road: world/places.js — the rope workshop, the great mast, the two guy-wires). He WALKS.
-    world: 'tunable-world',
-    worldName: 'Le parc dans les arbres',
-    emoji: '📐',
+    // its own flat world « Le chantier du préau » on kit2d since 2026-12-12 (world/story.js — M. Garnier's jigs on a
+    // frame, the cutting bench and its build sheet, the préau's truss and the school's clock). He WALKS.
+    world: 'preau-site',
+    worldName: 'Le chantier du préau',
+    emoji: '🏗️',
     minutes: 45,
     description:
       'Choisir entre le théorème de Pythagore, le cosinus, le sinus et la tangente ; calculer toutes les longueurs et tous les angles d’un triangle rectangle à partir de deux données ; résoudre un problème avec deux triangles rectangles accolés.',
@@ -295,22 +295,22 @@ export default {
       },
       outil: {
         slug: 'l-atelier-des-cordes',
-        title: 'L’atelier des cordes',
-        desc: 'Selon ce qui est connu et ce qui est cherché : Pythagore, cosinus, sinus ou tangente ?',
+        title: 'L’atelier des gabarits',
+        desc: 'Des gabarits posés sur un cadre en bois : lequel se verrouille, Pythagore, cosinus, sinus ou tangente ?',
         action: 'Je choisis l’outil',
         minutes: 10,
       },
       resoudre: {
         slug: 'le-grand-mat',
-        title: 'Le grand mât',
-        desc: 'Deux données, et tout le triangle se calcule : une mesure à la fois.',
+        title: 'L’établi de découpe',
+        desc: 'Une fiche de coupe à deux données : toutes les pièces se coupent, une mesure à la fois.',
         action: 'Je résous le triangle',
         minutes: 12,
       },
       accoles: {
         slug: 'les-deux-haubans',
-        title: 'Les deux haubans',
-        desc: 'Deux triangles accolés : la hauteur du mât passe de l’un à l’autre.',
+        title: 'La ferme du préau',
+        desc: 'Deux triangles accolés : le montant central passe de l’un à l’autre.',
         action: 'Je passe d’un triangle à l’autre',
         minutes: 10,
       },
@@ -318,7 +318,7 @@ export default {
         desc: 'Choisir l’outil, résoudre, passer d’un triangle à l’autre : un exemple pas à pas, les pièges, les mots.',
       },
       problem: {
-        desc: 'Le grand mât, comme au brevet : choisir, résoudre un triangle, puis le second hauban.',
+        desc: 'Le toit du préau, comme au brevet : le montant dans un triangle, puis le petit pan dans l’autre.',
       },
     },
     practice: {
@@ -353,10 +353,10 @@ export default {
           [1.15, ['choix', { key: 'outil' }], ['complement', { key: 'resoudre' }], ['commun', { key: 'accoles' }]],
           [1.3, ['pythagore', { key: 'outil' }], ['mesure', { key: 'resoudre' }], ['commun', { key: 'accoles' }]],
         ],
-        names: ['Course : tout le mât', 'Course : au rythme du brevet'],
+        names: ['Course : tout le préau', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'La cime',
+        edge: 'Le faîte',
       },
       notes: {
         outil: 'Trois longueurs en jeu : Pythagore. Un angle en jeu : cosinus, sinus ou tangente.',
