@@ -1,0 +1,444 @@
+/* « Une journée sur l’île » — the world's own look over kit2d.css (classes `iy-…` of its drawings, `k2-…` of the kit).
+   Pale decor (dawn sky, sand, sea), every shape he handles has a brand-blue edge; RED only for a mark of his or what a
+   wrong order did. Consoles and cards stay light. */
+.k2-root[data-world='island-day'] {
+  --k2-handle: #3b6cf6;
+}
+/* the brevet page sits under Zéro's verdict in a place (its card is at the top of the right column), and above his
+   card in the last round (there at the bottom left): centred, an island page of four questions reached both */
+.k2-root[data-world='island-day']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 140px;
+}
+.k2-root[data-world='island-day'] .k2-place--copy > .k2-copy--scene {
+  bottom: auto;
+  top: 56px;
+}
+.k2-root[data-world='island-day'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+.k2-root[data-world='island-day'] .k2-field.is-no input,
+.iy-fin.is-no input {
+  border-color: #e0405e;
+  background: #fde8ec;
+}
+.k2-root[data-world='island-day'] .k2-field.is-ok input,
+.iy-fin.is-ok input {
+  border-color: #1aa3a3;
+  background: #e4f6f6;
+}
+.iy-fin.is-near input {
+  border-color: #e0a020;
+  background: #fff6df;
+}
+
+/* ── a fraction typed: two boxes, one over the other, the bar between ── */
+.iy-fin-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.iy-fin {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.iy-fin .k2-field input {
+  width: 92px;
+  padding: 5px 8px;
+  font-size: 22px;
+  text-align: center;
+}
+.iy-fin .k2-field__hint,
+.iy-fin .k2-field__label {
+  display: none;
+}
+.iy-fin__bar {
+  width: 104px;
+  height: 3px;
+  border-radius: 2px;
+  background: #16203d;
+}
+.iy-fin__unit {
+  font-size: 17px;
+  font-weight: 800;
+}
+.iy-fin__hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #4a5578;
+}
+
+/* ── the people ── */
+.iy-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.iy-zero,
+[data-iy-person] {
+  pointer-events: none;
+}
+
+/* ── the formula plates ── */
+.iy-formula,
+.iy-lines {
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(22, 32, 61, 0.12);
+  font-size: 20px;
+  text-align: center;
+}
+.iy-lines {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ── la planche à pain ── */
+.iy-tool {
+  cursor: grab;
+}
+.iy-tool__box {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.iy-tool.is-still {
+  opacity: 0.55;
+  cursor: default;
+}
+.iy-tool.is-lifted .iy-tool__box {
+  fill: #eef3ff;
+}
+.iy-tool__name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.iy-slip rect {
+  fill: #fffdf3;
+  stroke: #d7c9a2;
+  stroke-width: 2;
+}
+.iy-slip__title {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #8a6a2b;
+}
+.iy-slip__line {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.iy-board {
+  fill: #f1dcb4;
+  stroke: #d9bf8c;
+  stroke-width: 2;
+}
+.iy-board__grain {
+  stroke: #e6cc9b;
+  stroke-width: 2;
+}
+.iy-ruler rect {
+  fill: #fff8e6;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.iy-ruler path {
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.iy-ruler path.is-whole {
+  stroke-width: 3;
+}
+.iy-ruler text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.iy-ruler__unit {
+  font-size: 14px;
+}
+.iy-bread {
+  fill: #f1c27d;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.iy-bread.is-left {
+  fill: #f8e6c8;
+  stroke: #c9b18a;
+  stroke-dasharray: 5 4;
+}
+.iy-bread__score {
+  fill: none;
+  stroke: #c58b3c;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.iy-piece.is-result .iy-bread {
+  fill: #ffd98a;
+}
+.iy-piece.is-whole .iy-bread {
+  fill: #ffe7a8;
+}
+.iy-piece[data-iy-piece] {
+  cursor: grab;
+}
+.iy-template {
+  fill: #ffe7a8;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.iy-template.is-part {
+  fill: none;
+  stroke-dasharray: 6 4;
+}
+.iy-mark path {
+  stroke: #d2453a;
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+.iy-mark circle {
+  fill: #d2453a;
+}
+.iy-empty {
+  font-size: 22px;
+  font-weight: 800;
+  fill: #8a93ad;
+}
+
+/* ── le pont-garage ── */
+.iy-wave {
+  fill: none;
+  stroke: #b9d6ee;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.iy-waves.is-moving {
+  animation: iy-swell 3s ease-in-out infinite;
+}
+@keyframes iy-swell {
+  50% {
+    transform: translateX(-14px);
+  }
+}
+.iy-hull {
+  fill: #fbfcfe;
+  stroke: #b8c4dc;
+  stroke-width: 3;
+}
+.iy-ramp {
+  fill: #e5e8ef;
+  stroke: #b8c4dc;
+  stroke-width: 2;
+}
+.iy-deck {
+  fill: #e9edf5;
+  stroke: #9aa6c2;
+  stroke-width: 2;
+}
+.iy-cell {
+  fill: #fff;
+  stroke: transparent;
+  stroke-width: 3;
+  cursor: pointer;
+}
+.iy-cell.is-car {
+  fill: #dbe5fd;
+}
+.iy-cell.is-camper {
+  fill: #fff0c9;
+}
+.iy-cell.is-clash {
+  fill: #fde1e1;
+}
+.iy-cell.is-lit {
+  stroke: #3b6cf6;
+  stroke-dasharray: 7 4;
+}
+.iy-car {
+  fill: #8fb0f8;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.iy-car__glass {
+  fill: #e8f2ff;
+}
+.iy-camper {
+  fill: #ffd98a;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.iy-camper.is-clash {
+  fill: #f6b2a8;
+  stroke: #d2453a;
+}
+.iy-chalk {
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.iy-chalk.is-cross {
+  stroke-dasharray: 9 6;
+}
+.iy-mine {
+  fill: none;
+  stroke: #d2453a;
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+}
+.iy-reel__track {
+  fill: #f1f4fb;
+  stroke: #cfd8ec;
+  stroke-width: 2;
+}
+.iy-reel.is-live .iy-reel__track {
+  stroke: #3b6cf6;
+}
+.iy-reel__knob {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.iy-reel__n {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #fff;
+}
+[data-iy-handle] {
+  cursor: grab;
+}
+.iy-area {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #16203d;
+}
+
+/* ── la chaussée ── */
+.iy-islet {
+  fill: #efe3c6;
+  stroke: #dccba3;
+  stroke-width: 2;
+}
+.iy-lighthouse {
+  fill: #fff;
+  stroke: #b8c4dc;
+  stroke-width: 2;
+}
+.iy-lighthouse__top {
+  fill: #f4b4b4;
+}
+.iy-gauge__post {
+  fill: #fff;
+  stroke: #c9d3ea;
+  stroke-width: 2;
+}
+.iy-tick {
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+.iy-tick.is-whole {
+  stroke-width: 3;
+}
+.iy-tick.is-faded {
+  opacity: 0.15;
+}
+.iy-gauge__n {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.iy-road {
+  fill: #d9cdb4;
+}
+.iy-road.is-under {
+  fill: #c9c0ad;
+}
+.iy-pillar {
+  fill: #e2d8c2;
+}
+.iy-sea {
+  fill: #bfe0f5;
+  opacity: 0.75;
+}
+.iy-sea__line {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.iy-rise path {
+  stroke: #3b6cf6;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.iy-rise.is-down path {
+  stroke: #d2453a;
+}
+.iy-rise__fold {
+  stroke-width: 2;
+}
+.iy-bar rect {
+  fill: #ffd98a;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.iy-bar__q {
+  font-size: 20px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.iy-twelfths rect {
+  fill: #eef3ff;
+  stroke: #b8c4dc;
+}
+.iy-twelfths rect.is-lit {
+  fill: #3b6cf6;
+}
+.iy-tile rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.iy-tile[data-iy-piece] {
+  cursor: grab;
+}
+.iy-tile.is-new rect {
+  fill: #fff6df;
+}
+.iy-tile.is-sign rect {
+  fill: #eef3ff;
+}
+.iy-tile.is-sign[data-iy-op] {
+  cursor: pointer;
+}
+.iy-tile.is-sign text,
+.iy-tile.is-bracket text {
+  font-size: 28px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.iy-tile.is-bracket.is-glow text {
+  fill: #d2453a;
+}
+.iy-hint path {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+.iy-hint circle {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.iy-hint text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #3b6cf6;
+}

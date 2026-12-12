@@ -50,7 +50,7 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le bar à jus',
+  root: 'Une journée sur l’île',
   positions: { root: [50, 7], operation: [16, 32], reste: [50, 54], priorites: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'operation', 'Lire'],

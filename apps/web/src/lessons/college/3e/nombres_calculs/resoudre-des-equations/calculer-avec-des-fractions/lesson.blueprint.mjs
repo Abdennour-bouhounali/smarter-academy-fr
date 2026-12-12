@@ -262,11 +262,11 @@ export default {
     next: 'Mettre un problème en équation : c’est la leçon suivante.',
   },
   flat: {
-    // « Le monde réglable » since 2026-12-05 (its road: world/places.js — the juice bar of the school fête: the
-    // pitcher, the tank, the recipe)
-    world: 'tunable-world',
-    worldName: 'Le bar à jus',
-    emoji: '🧃',
+    // « Une journée sur l’île » on kit2d since 2026-12-11 (its story: world/story.js — the bakery's bread board, the
+    // boat's car deck, the causeway's tide gauge; docs/reports/DESIGN_2D_CALCULER_AVEC_DES_FRACTIONS.md)
+    world: 'island-day',
+    worldName: 'Une journée sur l’île',
+    emoji: '🏝️',
     minutes: 55,
     description:
       'Choisir l’opération sur les fractions qui traduit un énoncé ; calculer une fraction d’une quantité puis une fraction de ce qui reste ; mener un calcul en respectant les priorités et donner le résultat sous forme irréductible.',
@@ -278,25 +278,27 @@ export default {
       warm: { desc: 'Six questions éclair : simplifier, multiplier, ajouter des fractions.' },
       operation: {
         slug: 'quelle-operation',
-        title: 'Le pichet',
-        desc: 'Quatre commandes, quatre opérations : les mots disent laquelle.',
+        title: 'La planche à pain',
+        desc: 'Quatre commandes de pain, quatre outils : les mots de la commande disent l’opération.',
         action: 'Je choisis l’opération',
       },
       reste: {
         slug: 'le-lingot',
-        title: 'La cuve',
-        desc: 'Une cuve de jus servie à la main : une fraction, puis une fraction de ce qui reste.',
-        action: 'Je sers la cuve',
+        title: 'Le pont-garage',
+        desc: 'Le pont du bateau chargé à la main : une fraction du pont, puis une fraction de ce qui reste.',
+        action: 'Je charge le pont',
         minutes: 15,
       },
       priorites: {
         slug: 'les-priorites',
-        title: 'La recette',
-        desc: 'Un calcul mené dans l’ordre des priorités, jusqu’au résultat irréductible.',
+        title: 'La chaussée',
+        desc: 'La marée sur l’échelle : un calcul mené dans l’ordre des priorités, jusqu’au résultat irréductible.',
         action: 'Je mène le calcul',
       },
       fiche: { desc: 'Les mots qui disent l’opération, le reste, les priorités, les pièges.' },
-      problem: { desc: 'Le budget d’une sortie, comme au brevet : une fraction, puis une fraction du reste.' },
+      problem: {
+        desc: 'La batterie du téléphone de Chloé, comme au brevet : une fraction, puis une fraction du reste.',
+      },
     },
     practice: {
       nodes: [

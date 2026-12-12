@@ -3,7 +3,7 @@ import { LESSON_CONFIG, LESSON_BASE_PATH } from './lesson.config';
 import { buildLessonRoutes } from '../../../../../common/lessonRoutes';
 
 // A v2 lesson (docs/architecture/LESSON_V2.md §2): its home is the student's home of the lesson, its world the flat
-// world « Le bar à jus »; it has no module page — its module addresses redirect to the home.
+// world « Une journée sur l’île »; it has no module page — its module addresses redirect to the home.
 export default function calculerAvecDesFractionsRoutes() {
   return buildLessonRoutes({
     config: LESSON_CONFIG,

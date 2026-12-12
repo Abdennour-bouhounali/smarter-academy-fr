@@ -28,4 +28,5 @@ export const WORLDS = {
   'mural-wall': () => import('./muralWall/MuralWall'),
   'automata-museum': () => import('./automataMuseum/AutomataMuseum'),
   'water-jets': () => import('./waterJets/WaterJets'),
+  'island-day': () => import('./islandDay/IslandDay'),
 };

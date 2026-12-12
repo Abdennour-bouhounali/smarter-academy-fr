@@ -158,6 +158,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La place aux jets d’eau » on kit2d (no three.js)',
   },
+  'island-day': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Une journée sur l’île » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>
