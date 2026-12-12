@@ -1,0 +1,525 @@
+/* « La base nautique » — the world's own look over kit2d.css (classes `bn-…` of its drawings, `k2-…` of the kit). The
+   kite, the gangway, the set square, the routes and the tools he handles are the brand blue; the roles of the sides in
+   three colours (opposite orange-red, adjacent green, hypotenuse violet); sand, sea and sky pale. RED only for what is
+   wrong with his choice. Consoles and cards stay light. */
+.k2-root[data-world='sailing-base'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='sailing-base'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── numbers, captions, names ── */
+.bn-tick {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.bn-num {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.bn-num--small {
+  font-size: 13px;
+}
+.bn-caption {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.bn-caption--halo {
+  paint-order: stroke;
+  stroke: #f4f7fc;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.bn-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.bn-reading {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.bn-label {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.bn-point {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.bn-right {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.bn-arc {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3.5;
+}
+.bn-hit {
+  fill: transparent;
+  cursor: grab;
+}
+
+/* ── the beach: the kite, its line, its instruments ── */
+.bn-protractor {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke: #9fb2dc;
+  stroke-width: 2;
+}
+.bn-line {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.bn-line--ghost {
+  stroke-dasharray: 8 6;
+  opacity: 0.55;
+}
+.bn-kite path:first-child {
+  fill: #cfe0ff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.bn-kite__ribs {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+.bn-kite__tail {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 2.5;
+}
+.bn-kite.is-ghost {
+  opacity: 0.45;
+}
+.bn-kite.is-live path:first-child {
+  fill: #fff3c4;
+  cursor: grab;
+}
+.bn-height {
+  stroke: #16203d;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.bn-tape {
+  fill: #ffe3a3;
+  stroke: #c79a2e;
+  stroke-width: 1.5;
+}
+.bn-reel {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.bn-reel__hub {
+  fill: #3b6cf6;
+}
+.bn-scale {
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.bn-stake {
+  fill: #8a5a2b;
+}
+.bn-towel {
+  fill: #fde7d6;
+  stroke: #f4c7a5;
+  stroke-width: 2;
+}
+
+/* ── the calculator ── */
+.bn-calc {
+  fill: #e4eaf6;
+  stroke: #b9c6e4;
+  stroke-width: 2;
+}
+.bn-screen {
+  fill: #e8f3e3;
+}
+.bn-screen__mode {
+  font-size: 12px;
+  font-weight: 900;
+  fill: #4a5578;
+}
+.bn-screen__expr {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #4a5578;
+}
+.bn-screen__value {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.bn-screen__value.is-err {
+  fill: #c2334f;
+}
+.bn-slot {
+  fill: #f4f7fc;
+  stroke: #9fb2dc;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.bn-slot.is-live {
+  stroke: #3b6cf6;
+  cursor: pointer;
+}
+.bn-slot.is-full {
+  fill: #fff;
+  stroke-dasharray: none;
+}
+.bn-panel .bn-slot,
+[data-bn-frac] .bn-slot {
+  fill: #f4f7fc;
+  stroke: #9fb2dc;
+}
+[data-bn-frac] .bn-slot.is-live {
+  stroke: #3b6cf6;
+}
+[data-bn-frac] .bn-slot.is-full {
+  fill: #fff;
+}
+.bn-slot__text {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.bn-bar {
+  stroke: #9fb2dc;
+  stroke-width: 3;
+}
+.bn-key rect {
+  fill: #eef1f7;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.bn-key.is-live {
+  cursor: pointer;
+}
+.bn-key.is-live rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.bn-key.is-lit rect {
+  fill: #ffe3c4;
+  stroke: #f08a24;
+}
+.bn-key--mode rect {
+  fill: #e6ebf5;
+}
+.bn-key__text {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #8d99b8;
+  pointer-events: none;
+}
+.bn-key.is-live .bn-key__text,
+.bn-key.is-lit .bn-key__text {
+  fill: #16203d;
+}
+.bn-key__small {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #6b7899;
+  pointer-events: none;
+}
+
+/* ── the measures' tags ── */
+.bn-tag rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.bn-tag.is-live {
+  cursor: grab;
+}
+.bn-tag.is-live rect {
+  fill: #eef3ff;
+  stroke-width: 3;
+}
+.bn-tag.is-used {
+  opacity: 0.45;
+}
+.bn-tag.is-unknown rect {
+  stroke-dasharray: 5 4;
+  fill: #f4f6fb;
+}
+.bn-tag.is-lifted {
+  opacity: 0.25;
+}
+.bn-tag.is-held rect {
+  fill: #fff3c4;
+  stroke: #f08a24;
+}
+.bn-tag__cap {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #4a5578;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.bn-tag__text {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+
+/* ── the harbour ── */
+.bn-hull {
+  fill: #fff;
+  stroke: #9fb2dc;
+  stroke-width: 2.5;
+}
+.bn-cabin {
+  fill: #eef3ff;
+  stroke: #9fb2dc;
+  stroke-width: 2;
+}
+.bn-deck {
+  fill: #e2cfa8;
+  stroke: #c4a878;
+  stroke-width: 1.5;
+}
+.bn-deck__joint {
+  stroke: #c4a878;
+  stroke-width: 1;
+}
+.bn-float {
+  fill: #dfe6f2;
+  stroke: #b9c4da;
+  stroke-width: 1.5;
+}
+.bn-hinge {
+  fill: #16203d;
+}
+.bn-corner {
+  fill: rgba(240, 138, 36, 0.08);
+  stroke: #f08a24;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  cursor: pointer;
+}
+.bn-corner.is-on {
+  fill: rgba(240, 138, 36, 0.2);
+  stroke-dasharray: none;
+}
+.bn-dial {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.bn-dial__hand {
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.bn-ghost {
+  stroke-width: 6;
+  stroke-dasharray: 10 6;
+  stroke-linecap: round;
+}
+.bn-ghost.is-ok,
+.bn-ghost__end.is-ok {
+  stroke: #2f9e44;
+  fill: #2f9e44;
+}
+.bn-ghost.is-no,
+.bn-ghost__end.is-no {
+  stroke: #c2334f;
+  fill: #c2334f;
+}
+.bn-ghost {
+  fill: none;
+}
+
+/* ── the fraction panel ── */
+.bn-panel {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.bn-name-key rect {
+  fill: #f4f6fb;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.bn-name-key .bn-key__text {
+  fill: #4a5578;
+}
+.bn-name-key.is-live {
+  cursor: pointer;
+}
+.bn-name-key.is-live rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+}
+.bn-name-key.is-on rect {
+  fill: #3b6cf6;
+  stroke: #3b6cf6;
+}
+.bn-name-key.is-on .bn-key__text {
+  fill: #fff;
+}
+
+/* ── the chart ── */
+.bn-grid {
+  stroke: #d6e5f2;
+  stroke-width: 1;
+}
+.bn-grid--big {
+  stroke: #bcd3e8;
+  stroke-width: 1.6;
+}
+.bn-meridian {
+  stroke: #16203d;
+  stroke-width: 2.5;
+  stroke-dasharray: 10 6;
+}
+.bn-route {
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.bn-route.is-ok,
+.bn-route.is-exact {
+  stroke: #2f9e44;
+}
+.bn-route.is-no,
+.bn-route.his {
+  stroke: #c2334f;
+  stroke-dasharray: 9 6;
+}
+.bn-tri {
+  fill: rgba(59, 108, 246, 0.12);
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.bn-port {
+  fill: #16203d;
+}
+.bn-buoy {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.bn-square__body {
+  fill: rgba(255, 255, 255, 0.85);
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.bn-square__hole {
+  fill: #e3f0f9;
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+.bn-square__leg {
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+}
+.bn-square.is-live .bn-square__body {
+  fill: #fff3c4;
+  cursor: grab;
+}
+.bn-dividers__arm {
+  stroke: #4a5578;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.bn-dividers__tip {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.bn-dividers.is-live .bn-dividers__tip {
+  fill: #fff3c4;
+}
+.bn-boat {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.bn-loupe {
+  fill: #eaf3fb;
+  stroke: #9fb2dc;
+  stroke-width: 2;
+}
+.bn-loupe__rim {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.bn-buoy-zone {
+  fill: rgba(245, 197, 24, 0.15);
+  stroke: #e0b400;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.bn-needle {
+  stroke: #e03131;
+  stroke-width: 3;
+}
+.bn-mark {
+  fill: #3b6cf6;
+}
+.bn-rose {
+  fill: #fff;
+  stroke: #9fb2dc;
+  stroke-width: 2;
+}
+.bn-rose__rim {
+  fill: #e9dfc6;
+}
+.bn-rose__hand {
+  stroke: #3b6cf6;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.bn-pilot {
+  fill: #e8f3e3;
+  stroke: #9fb2dc;
+  stroke-width: 2;
+}
+.bn-pilot__cap {
+  fill: #4a5578;
+  font-size: 12px;
+}
+.bn-pilot__text {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── the plates over the scene: the formula line, a fraction's name ── */
+.k2-root[data-world='sailing-base'] .bn-formula {
+  font-size: 22px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='sailing-base'] .bn-fraclabel {
+  font-size: 19px;
+  pointer-events: none;
+}

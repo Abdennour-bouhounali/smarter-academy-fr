@@ -274,11 +274,11 @@ export default {
     next: 'La leçon suivante : trouver toutes les mesures d’un triangle rectangle à partir de deux données.',
   },
   flat: {
-    // « Le monde réglable »: the chapter's story, « Le parc dans les arbres » — the park builds its children's corner
-    // (its road: world/places.js — the slide, the climbing net, the safety sheet). He WALKS from one to the next.
-    world: 'tunable-world',
-    worldName: 'Le parc dans les arbres',
-    emoji: '📐',
+    // its own flat world « La base nautique » on kit2d since 2026-12-12 (world/story.js — the kite club's beach and its
+    // calculator, the harbour's gangway on its tide, the sea chart and the heading at the tiller)
+    world: 'sailing-base',
+    worldName: 'La base nautique',
+    emoji: '⛵',
     minutes: 45,
     description:
       'Calculer la mesure d’un angle aigu à la calculatrice à partir de son cosinus, de son sinus ou de sa tangente ; choisir le quotient selon les deux longueurs connues ; arrondir la mesure à la précision demandée.',
@@ -289,22 +289,22 @@ export default {
       },
       mesure: {
         slug: 'le-toboggan-des-petits',
-        title: 'Le toboggan des petits',
-        desc: 'Deux longueurs mesurées, un angle à trouver : d’abord par essais, puis avec la touche qui remonte à l’angle.',
+        title: 'Le cerf-volant',
+        desc: 'Un cerf-volant tourne autour de son piquet : d’abord par essais, puis avec la touche qui remonte du quotient à l’angle.',
         action: 'Je remonte à l’angle',
         minutes: 12,
       },
       ligne: {
         slug: 'le-filet-d-escalade',
-        title: 'Le filet d’escalade',
-        desc: 'Deux longueurs connues : quel quotient donne l’angle cherché ?',
+        title: 'La passerelle du port',
+        desc: 'La passerelle sur la marée : l’angle cherché décide du rôle des côtés, donc du quotient.',
         action: 'Je choisis le quotient',
         minutes: 10,
       },
       arrondir: {
         slug: 'la-fiche-de-securite',
-        title: 'La fiche de sécurité',
-        desc: 'La calculatrice affiche trop de chiffres : arrondir au degré, puis au dixième de degré.',
+        title: 'Le cap',
+        desc: 'L’équerre construit le triangle sur la carte ; le cap au degré pour le compas, au dixième pour le pilote.',
         action: 'J’arrondis la mesure',
         minutes: 8,
       },
@@ -312,7 +312,7 @@ export default {
         desc: 'Remonter à l’angle, choisir le quotient, arrondir : un exemple pas à pas, les pièges, les mots.',
       },
       problem: {
-        desc: 'Le toboggan des petits, comme au brevet : choisir, calculer l’angle, arrondir, conclure.',
+        desc: 'La passerelle des visiteurs, comme au brevet : choisir, calculer l’angle, arrondir, conclure.',
       },
     },
     practice: {
@@ -350,7 +350,7 @@ export default {
         names: ['Course : tout le chantier', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'La cime',
+        edge: 'Le large',
       },
       notes: {
         mesure:

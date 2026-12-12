@@ -230,6 +230,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Les coulisses de l’aquarium » on kit2d (no three.js)',
   },
+  'sailing-base': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « La base nautique » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

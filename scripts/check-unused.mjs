@@ -77,7 +77,7 @@ const MISSION_MODE =
   'the atelier’s mission mode lost its host with the gallery world (2026-12-10); the founder decides';
 const KEPT = {
   'apps/web/src/lessons/common/gameworld/tunable/slope/slope.js#beside':
-    'the slope kind’s second triangle, still played by cosinus-sinus-tangente and calculer-un-angle until they leave the road',
+    'the slope kind of the tunable road, which no lesson opens since 2026-12-12; kept until its deletion is decided',
   // former worlds (2026-12-12): exports left by the lessons that moved to their own flat worlds
   ...Object.fromEntries(
     [

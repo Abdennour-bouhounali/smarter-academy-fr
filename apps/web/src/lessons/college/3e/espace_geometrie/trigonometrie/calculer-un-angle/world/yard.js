@@ -1,7 +1,7 @@
 /**
- * Lesson 2 of « Trigonométrie » (3e) — « Calculer un angle », played in « Le monde réglable » (`tunable-world`) as the
- * chapter's story, « Le parc dans les arbres » (`world/places.js`): the park builds its children's corner — a slide,
- * a climbing net, a safety sheet. This file is the lesson's YARD: what the platform reads of any lesson (its keys and
+ * Lesson 2 of « Trigonométrie » (3e) — « Calculer un angle », played in its own flat world « La base nautique »
+ * (`sailing-base`, its story `world/story.js`): a kite on the beach, a gangway on the tide, a heading on the sea chart.
+ * This file is the lesson's YARD: what the platform reads of any lesson (its keys and
  * their rules, the warm-up questions, the written answers, the brevet challenge, the fiche). Every number the student
  * reads or must find is COMPUTED here from the triangle it belongs to. No money.
  * Learning points: P1 an angle from its cosine, sine or tangent, with the calculator (🗝 mesure); P2 choosing the
@@ -81,7 +81,7 @@ export const W3 = deg(Math.acos(0.8));
 
 export const WRITTEN = typeset({
   mesure: {
-    intro: 'Sans le parc, comme sur ta copie : trois angles à retrouver. La calculatrice est permise.',
+    intro: 'Sans la base nautique, comme sur ta copie : trois angles à retrouver. La calculatrice est permise.',
     prompt: `Trois angles aigus. Le premier a pour sinus $${d(W1.sin)}$ ; le deuxième a pour cosinus $${d(W1.cos)}$ ; le troisième a pour tangente $${d(W1.tan)}$. Donne la mesure de chacun, en degrés.`,
     template: ['premier : ', { a: w1[0] }, '° ; deuxième : ', { a: w1[1] }, '° ; troisième : ', { a: w1[2] }, '°'],
     help: 'La touche arcsin part d’un sinus, arccos d’un cosinus, arctan d’une tangente : chacune remonte à l’angle.',
@@ -127,7 +127,7 @@ const petitsAngle = deg(Math.asin(PETITS.h / PETITS.L));
 const petitsOk = tenth(petitsAngle) <= LIMITE;
 export const BREVET = typeset({
   title: 'Le toboggan des petits',
-  statement: `Le parc installe un toboggan pour les petits. Sa glissière $[AC]$ mesure $${d(PETITS.L)}$ m ; elle part du haut d’une tour verticale $[BC]$ de $${d(PETITS.h)}$ m et arrive au sol en $A$. Le triangle $ABC$ est rectangle en $B$. La règle de sécurité du parc : l’angle $\\widehat{BAC}$ que la glissière fait avec le sol ne doit pas dépasser $${LIMITE}^\\circ$.`,
+  statement: `Un parc de loisirs installe un toboggan pour les petits. Sa glissière $[AC]$ mesure $${d(PETITS.L)}$ m ; elle part du haut d’une tour verticale $[BC]$ de $${d(PETITS.h)}$ m et arrive au sol en $A$. Le triangle $ABC$ est rectangle en $B$. La règle de sécurité du parc : l’angle $\\widehat{BAC}$ que la glissière fait avec le sol ne doit pas dépasser $${LIMITE}^\\circ$.`,
   parts: [
     {
       key: K.ligne,
@@ -287,9 +287,9 @@ export const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
 export const YARD = typeset({
   title: 'Calculer un angle',
   tagline: 'deux longueurs, un quotient, un angle',
-  world: 'Le parc dans les arbres',
+  world: 'La base nautique',
   hello:
-    'Le parc dans les arbres construit son coin des petits : un toboggan, un filet d’escalade. Cette fois, les longueurs sont mesurées, et ce sont les angles que les moniteurs cherchent.',
+    'La base nautique ouvre sa saison : un cerf-volant, une passerelle, un cap. Partout, les longueurs sont connues, et ce sont les angles que l’on cherche.',
   method:
     'La méthode : dans un triangle rectangle, je nomme pour l’angle cherché les deux côtés connus ; j’écris le quotient — cosinus, sinus ou tangente — qui les compare ; la touche arccos, arcsin ou arctan remonte du quotient à l’angle ; j’arrondis à la précision demandée.',
   goals: [
@@ -396,7 +396,8 @@ export const YARD = typeset({
       name: 'Le carnet',
       icon: '✍️',
       text: 'Trois réponses à écrire, comme sur ta copie.',
-      bravo: 'Dans les arbres ou sur ta copie : nommer, écrire le quotient, remonter à l’angle, arrondir.',
+      bravo:
+        'Sur la plage, au port, en mer ou sur ta copie : nommer, écrire le quotient, remonter à l’angle, arrondir.',
       rounds: [() => written(WRITTEN.mesure), () => written(WRITTEN.ligne), () => written(WRITTEN.arrondir)],
     },
     {

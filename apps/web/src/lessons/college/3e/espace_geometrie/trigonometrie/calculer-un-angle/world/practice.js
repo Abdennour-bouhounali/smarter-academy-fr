@@ -50,13 +50,13 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le parc dans les arbres',
+  root: 'La base nautique',
   positions: { root: [50, 7], mesure: [16, 32], ligne: [50, 54], arrondir: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'mesure', 'Remonter'],
     ['mesure', 'ligne', 'Choisir'],
     ['ligne', 'arrondir', 'Arrondir'],
-    ['arrondir', SUMMARY, 'La cime'],
+    ['arrondir', SUMMARY, 'Le large'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */

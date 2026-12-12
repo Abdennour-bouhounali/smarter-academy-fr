@@ -5450,6 +5450,8 @@ trigonometry; a wrong answer first at each goal): 1550 checks green at 1366×768
 
 ### Lesson V: `calculer-un-angle` (chapter « Trigonométrie », built 2026-12-05, NOT played by the owner)
 
+**Since 2026-12-12 this lesson OPENS in its own flat world `sailing-base` on kit2d (walk `apps/web/e2e/sailing-base.mjs`); the road described here is no longer reachable, and no lesson opens the kind `slope` any more.**
+
 « Calculer un angle », the second lesson of the story « Le parc dans les arbres »: the park builds its children's
 corner, on foot. Compiled whole by `npm run lesson:build -- calculer-un-angle`; by hand: `world/yard.js`,
 `world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (writing a quotient, naming the

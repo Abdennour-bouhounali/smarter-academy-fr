@@ -40,4 +40,5 @@ export const WORLDS = {
   'agility-club': () => import('./agilityClub/AgilityClub'),
   'games-saturday': () => import('./gamesSaturday/GamesSaturday'),
   'aquarium-backstage': () => import('./aquariumBackstage/AquariumBackstage'),
+  'sailing-base': () => import('./sailingBase/SailingBase'),
 };
