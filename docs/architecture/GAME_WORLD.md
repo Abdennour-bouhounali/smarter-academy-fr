@@ -4370,6 +4370,8 @@ numbers are dealt — the real meeting is never shown after a wrong flag.
 
 ### A STORY world: Zéro travels, lands, goes on (owner, 2026-12-04 — NOT played by him, NOT committed)
 
+**Since 2026-12-12 the four lessons of « Résoudre des équations » open in their own flat worlds on kit2d (`reuse-workshop` « La recyclerie du quartier » for `mettre-un-probleme-en-equation`, `water-jets`, `skate-park`, `island-day`); their story roads below are no longer reachable.**
+
 The owner's rule for chapters 2, 4, 8 and 9 of 3e: « imagine the robot is inside a world and faces different
 manipulations inside the game » — ONE real-life story per lesson, the places chained by HOW he travels: on water he is
 on a boat, he lands, he rides on to the next place. Each manipulation is the real thing of the place, the closest to a
@@ -4804,6 +4806,8 @@ Zéro says what they did — never the value he missed — and another question 
 
 ### Lesson I: `equation-produit-nul` (chapter « Résoudre des équations », built 2026-12-05, ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
 
+**Since 2026-12-12 this lesson OPENS in its own flat world `water-jets` on kit2d (walk `apps/web/e2e/water-jets.mjs`); the road described here is no longer reachable.**
+
 « Le ciné-club » — ONE story, on foot through the club's projection room (`travel: 'walk'`), no money. It replaces the
 lesson's island road (the island stays reachable at `?monde=ile`, `keep: { ile: 'riddle-isle' }`; `world/yard.js` is
 unchanged). Its road: the warm-up; « L’écran » (`try` ×3, `dark`, areas announced ×3, one launch → 🗝 produit nul, P1:
@@ -4860,6 +4864,8 @@ states them — the consequence, not asked. `ctx.lived({ wall })` after a right 
 `solutionsOf`, `eqTex`, `coverTex`. The walks of both lessons share `e2e/lib/tunableScreen.mjs`.
 
 ### Lesson J: `equation-x-carre-egal-a` (chapter « Résoudre des équations », built 2026-12-05, ONE UNKNOWN PER PLACE since 2026-12-06, NOT played by the owner)
+
+**Since 2026-12-12 this lesson OPENS in its own flat world `skate-park` on kit2d (walk `apps/web/e2e/skate-park.mjs`); the road described here is no longer reachable.**
 
 « La soirée photo » — the film club shows the year's square photos on its square screen; on foot, no money. It
 replaces the lesson's island road (kept at `?monde=ile`; `world/yard.js` unchanged). Its road: the warm-up; « L’écran
@@ -4926,6 +4932,8 @@ priorities (until 2026-12-06 it ended « Mais la multiplication et la division p
 not change the result, litres that are not whole at each serving.
 
 ### Lesson K: `calculer-avec-des-fractions` (chapter « Résoudre des équations », built 2026-12-05, NOT played by the owner)
+
+**Since 2026-12-12 this lesson OPENS in its own flat world `island-day` on kit2d (walk `apps/web/e2e/island-day.mjs`); the road described here is no longer reachable.**
 
 « Le bar à jus » — the school fête, on foot, no money (the island's club cash box of 180 € is gone from this road; the
 island itself stays at `?monde=ile`, `world/yard.js` unchanged). Its road: the warm-up; « Le pichet » (`op` ×4 — the
