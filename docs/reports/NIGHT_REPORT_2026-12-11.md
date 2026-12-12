@@ -544,3 +544,10 @@ together with older lessons (fixed in `c6226ae2`: reciproque-de-thales renumbere
 lab (`bd07bbdd`, a narrow exemption chosen by the founder). Full suites then: core 1 022, web 10 707 passed. The
 « Deploy to production » run succeeded; the CI run failed only on `triangles-semblables/board/board.test.js` timing out
 (32,5 s > 30 s on GitHub's runner; it passes locally): that test reads every bank and story and grows with each lesson.
+
+**The collision tests made fast (`a1cfaffa`, 2026-12-12 late).** `collisions()` of the authoring kit's `test/bank.js`
+now keeps `bankPairs`, each sheet's written text and each stories list's answer per pair / per number (WeakMaps), so
+a story is read once whatever the bank. Same results (13 475 old/new comparisons deep-equal, planted cases included), no
+assertion, timeout or number touched. `triangles-semblables/board/board.test.js` 18,97 s → 2,40 s locally; the 58 files
+that call `collisions` 827 passed + 1 skip before and after; full suites on a clean checkout core 1 022, web 10 707 + 1
+skip; lint, format, unused green.
