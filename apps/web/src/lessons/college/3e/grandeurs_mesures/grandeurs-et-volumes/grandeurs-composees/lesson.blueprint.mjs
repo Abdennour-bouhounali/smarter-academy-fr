@@ -3,8 +3,8 @@
  * `npm run lesson:build -- grandeurs-composees` compiles it into the knowledge sheets, the revision page, the
  * exercise bank (with `bank.blueprint.mjs`) and the GLUE of the flat lesson (`flat` part → index, routes, pack,
  * config, world/index.js, world/evidence.js, world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside
- * it: `world/yard.js`, `world/places.js` (the road: the chapter's story, « Le centre aquatique » — the round of
- * measures, the opening day, the board of units), `world/waves.js` (the quick questions). Own numbers; no money.
+ * it: `world/yard.js`, `world/story.js` (its own flat world « Les jeunes sapeurs-pompiers », `fire-cadets` — the big
+ * ladder, the tank, the magnet board), `world/waves.js` (the quick questions). Own numbers; no money.
  * The keys follow the STORY: 🗝 composee (P1), 🗝 mesure (P2), 🗝 unites (P3).
  */
 export default {
@@ -259,11 +259,11 @@ export default {
     next: 'La leçon suivante : « Convertir des vitesses, des débits et des volumes ».',
   },
   flat: {
-    // « Le monde réglable »: the chapter's story, « Le centre aquatique » — the pool's last day before it opens
-    // (its road: world/places.js — the round of measures, the opening day, the board of units). He WALKS.
-    world: 'tunable-world',
-    worldName: 'Le centre aquatique',
-    emoji: '🏊',
+    // its own flat world « Les jeunes sapeurs-pompiers » on kit2d since 2026-12-12 (world/story.js — the big ladder
+    // and its stopwatch, the fourgon's tank and its pump, the training room's magnet board)
+    world: 'fire-cadets',
+    worldName: 'Les jeunes sapeurs-pompiers',
+    emoji: '🚒',
     minutes: 45,
     description:
       'Calculer une vitesse, un débit ou une masse volumique et l’exprimer dans une unité composée ; calculer une distance, une durée ou un volume à partir d’une grandeur composée ; vérifier la cohérence d’un résultat avec ses unités.',
@@ -274,22 +274,22 @@ export default {
       },
       composee: {
         slug: 'la-tournee-des-mesures',
-        title: 'La tournée des mesures',
-        desc: 'Une bouée sur la rivière, une pompe, un bloc sur la balance : deux mesures, un quotient et son unité.',
+        title: 'La grande échelle',
+        desc: 'L’échelle chronométrée, une lance, un sac de sable : deux mesures, la quantité pour UNE unité et son unité.',
         action: 'Je calcule une grandeur composée',
         minutes: 12,
       },
       mesure: {
         slug: 'le-jour-d-ouverture',
-        title: 'Le jour d’ouverture',
-        desc: 'Une vitesse ou un débit connu : retrouver une distance, un volume, une durée.',
+        title: 'La citerne',
+        desc: 'La minuterie de la pompe, la bâche à remplir, le fourgon sur la route : retrouver un volume, une durée, une distance.',
         action: 'Je retrouve une mesure',
         minutes: 12,
       },
       unites: {
         slug: 'le-tableau-des-unites',
-        title: 'Le tableau des unités',
-        desc: 'Les unités d’un calcul, écrites en fraction et simplifiées : elles disent si le résultat est cohérent.',
+        title: 'Le tableau aimanté',
+        desc: 'Les unités d’un calcul en aimants : on retourne, on annule, et ce qui reste dit si le résultat est cohérent.',
         action: 'Je contrôle les unités',
         minutes: 8,
       },
@@ -297,7 +297,7 @@ export default {
         desc: 'Le quotient et son unité, la mesure retrouvée, les unités qui vérifient : un exemple, les pièges, les mots.',
       },
       problem: {
-        desc: 'Le remplissage du grand bassin, comme au brevet : un débit, une durée, des unités à contrôler.',
+        desc: 'La citerne du camion et la lance du début, comme au brevet : un débit, une durée, des unités à contrôler.',
       },
     },
     practice: {
@@ -332,10 +332,10 @@ export default {
           [1.15, ['quotient', { key: 'composee' }], ['produit', { key: 'mesure' }], ['coherence', { key: 'unites' }]],
           [1.3, ['unite', { key: 'composee' }], ['duree', { key: 'mesure' }], ['coherence', { key: 'unites' }]],
         ],
-        names: ['Course : tout le centre', 'Course : au rythme du brevet'],
+        names: ['Course : toute la caserne', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'Le grand bassin',
+        edge: 'La caserne',
       },
       notes: {
         composee: 'Une grandeur composée : une mesure divisée par une autre. Son unité se lit « par ».',

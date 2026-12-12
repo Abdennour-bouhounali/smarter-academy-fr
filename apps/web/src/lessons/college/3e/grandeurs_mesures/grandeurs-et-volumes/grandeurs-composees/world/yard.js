@@ -1,7 +1,7 @@
 /**
- * Lesson 2 of « Vitesses, débits et volumes » (3e) — « Vitesse, débit, masse volumique », played in « Le monde
- * réglable » (`tunable-world`) as the chapter's story, « Le centre aquatique » (`world/places.js`): the day before the
- * pool opens — the round of measures, the opening day, the board of units. This file is the lesson's YARD: what the
+ * Lesson 2 of « Vitesses, débits et volumes » (3e) — « Vitesse, débit, masse volumique », played in its own flat
+ * world « Les jeunes sapeurs-pompiers » (`fire-cadets`, kit2d; its story: `world/story.js`): a Saturday's training at
+ * the fire station — the big ladder, the tank, the magnet board. This file is the lesson's YARD: what the
  * platform reads of any lesson (its keys and their rules, the warm-up questions, the written answers, the brevet
  * challenge, the fiche). Every number the student reads or must find is COMPUTED here from its data. No money.
  * Learning points: P1 a speed, a flow, a mass per volume and its compound unit (🗝 composee); P2 a distance, a
@@ -266,9 +266,9 @@ const tPompe = POMPE.V / POMPE.D;
 export const YARD = typeset({
   title: 'Vitesse, débit, masse volumique',
   tagline: 'des grandeurs composées, et leurs unités',
-  world: 'Le centre aquatique',
+  world: 'Les jeunes sapeurs-pompiers',
   hello:
-    'Demain, le centre aquatique ouvre. Il reste à mesurer le courant de la rivière, le débit des pompes, la matière des flotteurs : trois grandeurs composées.',
+    'Samedi, à la caserne, la section des jeunes sapeurs-pompiers mesure tout : la vitesse de la grande échelle, le débit des lances, la masse du sable : trois grandeurs composées.',
   method:
     'La méthode : une vitesse, un débit, une masse volumique sont des quotients, et leur unité se lit « par » ; pour une distance ou un volume, je multiplie par la durée, pour une durée, je divise ; les unités se calculent comme des nombres et vérifient le résultat.',
   goals: [

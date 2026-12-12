@@ -42,7 +42,7 @@ export const LEVEL_NAMES = {
   composee: ['Course : le quotient', 'Course : son unité'],
   mesure: ['Course : multiplier', 'Course : diviser'],
   unites: ['Course : les unités'],
-  [SUMMARY]: ['Course : tout le centre', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : toute la caserne', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -50,13 +50,13 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le centre aquatique',
+  root: 'Les jeunes sapeurs-pompiers',
   positions: { root: [50, 7], composee: [16, 32], mesure: [50, 54], unites: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'composee', 'Le quotient'],
     ['composee', 'mesure', 'La mesure'],
     ['mesure', 'unites', 'Les unités'],
-    ['unites', SUMMARY, 'Le grand bassin'],
+    ['unites', SUMMARY, 'La caserne'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */

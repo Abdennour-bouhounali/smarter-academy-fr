@@ -1,0 +1,530 @@
+/* « Les jeunes sapeurs-pompiers » — the world's own look over kit2d.css (classes `fc-…` of its drawings, `k2-…` of the
+   kit). The ladder, the pieces, the grips, the tiles and the magnets are the brand blue; water a light blue; the trucks
+   a soft red; HIS marks orange. RED only for what is wrong with his choice. Consoles and cards stay light. */
+.k2-root[data-world='fire-cadets'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='fire-cadets']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='fire-cadets'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── numbers, captions, names ── */
+.fc-tick {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.fc-tick--fine {
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+.fc-num {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.fc-num--small {
+  font-size: 14px;
+}
+.fc-caption {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #4a5578;
+  paint-order: stroke;
+  stroke: #f7f7f4;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.fc-caption--small {
+  font-size: 14px;
+}
+.fc-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.fc-read {
+  font-size: 19px;
+  font-weight: 900;
+  fill: #3b6cf6;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.fc-count {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.fc-hit {
+  fill: transparent;
+  stroke: none;
+}
+.fc-his {
+  stroke: #f08a24;
+  stroke-width: 4;
+  stroke-dasharray: 10 6;
+}
+.fc-his__t {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #b85f0b;
+}
+.fc-target {
+  stroke: #16203d;
+  stroke-width: 3;
+}
+
+/* ── the yard: ladder, desk, pieces, tiles ── */
+.fc-ladder line {
+  stroke: #3b6cf6;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.fc-nacelle {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.fc-desk {
+  fill: #e4e8f1;
+  stroke: #9aa7c4;
+  stroke-width: 2;
+}
+.fc-lever__stick {
+  stroke: #16203d;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.fc-lever__grip {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.fc-lever.is-live {
+  cursor: pointer;
+}
+.fc-lever.is-live .fc-lever__grip {
+  fill: #3b6cf6;
+  animation: fc-pulse 1.4s ease-in-out infinite;
+}
+.fc-lever.is-held .fc-lever__grip {
+  fill: #2449b8;
+  animation: none;
+}
+.fc-watch {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.fc-watch__top {
+  fill: #16203d;
+}
+.fc-watch__hand {
+  stroke: #e0483e;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.fc-watch__read {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.fc-piece {
+  fill: #c9d8fb;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.fc-piece.is-copy {
+  fill: #dfe8fb;
+}
+.fc-piece__t {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #2449b8;
+}
+.fc-grip {
+  cursor: grab;
+}
+.fc-grip rect,
+.fc-grip circle {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.fc-grip rect.fc-hit {
+  fill: transparent;
+  stroke: none;
+}
+.fc-grip__arrow {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.fc-label__card {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.fc-label.is-ok .fc-label__card {
+  fill: #eaf7ee;
+  stroke: #2f9e5b;
+}
+.fc-label__n {
+  font-size: 28px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.fc-label__bar {
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.fc-slot {
+  fill: #f4f6fc;
+  stroke: #9aa7c4;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.fc-slot.is-full {
+  stroke-dasharray: none;
+  /* a full slot holds a magnet: brand blue, so its white unit reads */
+  fill: #3b6cf6;
+  stroke: #2449b8;
+}
+.fc-slot.is-live {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  animation: fc-pulse 1.4s ease-in-out infinite;
+}
+.fc-slot__q {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #9aa7c4;
+}
+.fc-tile,
+.fc-slip,
+.fc-umag {
+  cursor: grab;
+}
+.fc-tile rect,
+.fc-umag rect {
+  fill: #3b6cf6;
+  stroke: #2449b8;
+  stroke-width: 2;
+}
+.fc-tile__t,
+.fc-token__t {
+  font-size: 21px;
+  font-weight: 900;
+  fill: #fff;
+}
+.fc-tile.is-held rect,
+.fc-umag.is-held rect,
+.fc-slip.is-held rect {
+  filter: drop-shadow(0 6px 6px rgb(22 32 61 / 0.25));
+}
+.fc-slip rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.fc-slip__t {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.fc-slip.is-no rect {
+  stroke: #c2334f;
+  fill: #fdf0f2;
+}
+.fc-slip.is-ok rect {
+  stroke: #2f9e5b;
+  fill: #eaf7ee;
+}
+.fc-water {
+  fill: #5aa9f0;
+  opacity: 0.75;
+}
+.fc-spill {
+  opacity: 0.5;
+}
+.fc-tank {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.fc-tank__in {
+  fill: #fff;
+}
+.fc-slice {
+  fill: #c9d8fb;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  opacity: 0.8;
+}
+.fc-sliceLine {
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.fc-stand {
+  fill: #9aa7c4;
+}
+.fc-stand__post {
+  stroke: #9aa7c4;
+  stroke-width: 6;
+}
+.fc-spring {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.fc-scoop {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.fc-scale {
+  fill: #c9d2e6;
+}
+.fc-scale__base {
+  fill: #dfe4ef;
+}
+.fc-bag {
+  fill: #e9dcc2;
+  stroke: #8a6a3a;
+  stroke-width: 2;
+}
+.fc-jerry {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.fc-bag__t {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.fc-gauge {
+  fill: #e4e8f1;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.fc-hose {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+/* ── the drill ground: pump, dial, road ── */
+.fc-pump {
+  fill: #f2b8b1;
+  stroke: #c0786e;
+  stroke-width: 2;
+}
+.fc-plate {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.fc-plate.is-live {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  cursor: ew-resize;
+  animation: fc-pulse 1.4s ease-in-out infinite;
+}
+.fc-plate__t {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.fc-dial {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.fc-dial__hand {
+  stroke: #16203d;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.fc-knob circle:not(.fc-hit) {
+  fill: #c9d2e6;
+  stroke: #9aa7c4;
+  stroke-width: 2;
+}
+.fc-knob.is-live {
+  cursor: grab;
+}
+.fc-knob.is-live circle:not(.fc-hit) {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 3;
+  animation: fc-pulse 1.4s ease-in-out infinite;
+}
+.fc-road {
+  fill: #cfd5df;
+}
+.fc-seg {
+  fill: #3b6cf6;
+  opacity: 0.85;
+}
+.fc-seg.is-odd {
+  fill: #7fa0f9;
+}
+.fc-seg.is-done {
+  fill: #2f9e5b;
+}
+.fc-fourgon rect {
+  fill: #e0483e;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.fc-fourgon.is-ghost {
+  opacity: 0.35;
+}
+.fc-wheel {
+  fill: #16203d;
+}
+.fc-station {
+  fill: #f2b8b1;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.fc-flag__pole {
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.fc-flag__cloth {
+  fill: #f08a24;
+}
+.fc-flag.is-live {
+  cursor: ew-resize;
+}
+.fc-flag.is-live .fc-flag__cloth {
+  animation: fc-pulse 1.4s ease-in-out infinite;
+}
+
+/* ── the magnet board ── */
+.fc-magnet {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.fc-magnet__t {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.fc-card__bg {
+  fill: #f4f6fc;
+  stroke: #9aa7c4;
+  stroke-width: 2;
+}
+.fc-card__bar {
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.fc-card.is-flip {
+  cursor: pointer;
+}
+.fc-card.is-flip .fc-card__bg {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  animation: fc-pulse 1.4s ease-in-out infinite;
+}
+.fc-card__flip {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+.fc-unit__one {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.fc-token rect {
+  fill: #3b6cf6;
+  stroke: #2449b8;
+  stroke-width: 2;
+}
+.fc-token.is-live {
+  cursor: grab;
+}
+.fc-token.is-gone rect {
+  fill: #c9d2e6;
+  stroke: #9aa7c4;
+}
+.fc-strike {
+  stroke: #c2334f;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.fc-op rect {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.fc-op[data-fc-piece] {
+  cursor: grab;
+}
+.fc-op__t {
+  font-size: 34px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.fc-result__card {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.fc-result.is-ok .fc-result__card {
+  fill: #eaf7ee;
+  stroke: #2f9e5b;
+}
+.fc-result.is-no .fc-result__card {
+  fill: #fdf0f2;
+  stroke: #c2334f;
+}
+.fc-umag.is-live rect {
+  animation: fc-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes fc-pulse {
+  50% {
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k2-root[data-world='fire-cadets'] * {
+    animation: none !important;
+  }
+}
+
+/* ── the plate over the scene: the formula line ── */
+.k2-root[data-world='fire-cadets'] .fc-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
