@@ -5465,6 +5465,8 @@ and computes every answer with its own trigonometry; a wrong answer first at eac
 
 ### Lesson W: `resoudre-un-triangle-rectangle` (chapter « Trigonométrie », built 2026-12-05, NOT played by the owner)
 
+**Since 2026-12-12 this lesson OPENS in its own flat world `preau-site` on kit2d (walk `apps/web/e2e/preau-site.mjs`); the road described here is no longer reachable.**
+
 « Résoudre un triangle rectangle », the third lesson of the story « Le parc dans les arbres »: the park raises its
 great mast, on foot. Compiled whole by `npm run lesson:build -- resoudre-un-triangle-rectangle`; by hand:
 `world/yard.js`, `world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (Pythagoras —
@@ -5522,6 +5524,8 @@ answer is packed (`lawOf` in the lesson's `places.js`).
 
 ### Lesson X: `volume-boule-et-assemblages` (chapter « Grandeurs composées et volumes », built 2026-12-05, NOT played by the owner)
 
+**Since 2026-12-12 this lesson OPENS in its own flat world `chocolate-workshop` on kit2d (walk `apps/web/e2e/chocolate-workshop.mjs`); the road described here is no longer reachable.**
+
 « Volume d’une boule et de solides assemblés », the first lesson of the story « Le centre aquatique » — a swimming pool
 gets ready for its opening day, on foot. Compiled whole by `npm run lesson:build -- volume-boule-et-assemblages`; by
 hand: `world/yard.js`, `world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (a cube of a
@@ -5564,6 +5568,8 @@ are the result's). Place pictures: `tunable/parts.jsx › ART` (`mesures`, `ouve
 
 ### Lesson Y: `grandeurs-composees` (chapter « Grandeurs composées et volumes », built 2026-12-05, NOT played by the owner)
 
+**Since 2026-12-12 this lesson OPENS in its own flat world `fire-cadets` on kit2d (walk `apps/web/e2e/fire-cadets.mjs`); the road described here is no longer reachable.**
+
 « Vitesse, débit, masse volumique », the second lesson of the story « Le centre aquatique » — the day before the pool
 opens, on foot. Compiled whole by `npm run lesson:build -- grandeurs-composees`; by hand: `world/yard.js`,
 `world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (a coefficient of proportionality and
@@ -5602,6 +5608,8 @@ scene cannot play (a result that is not a whole number from 1 to 999, a unit it 
 past the room's centre, so that Zéro walks on after the last question.
 
 ### Lesson Z: `conversions-grandeurs-composees` (chapter « Grandeurs composées et volumes », built 2026-12-05, NOT played by the owner)
+
+**Since 2026-12-12 this lesson OPENS in its own flat world `water-service` on kit2d (walk `apps/web/e2e/water-service.mjs`); the road described here is no longer reachable.**
 
 « Convertir des vitesses, des débits et des volumes », the third lesson of the story « Le centre aquatique » — the
 opening day, on foot. Compiled whole by `npm run lesson:build -- conversions-grandeurs-composees`; by hand:
