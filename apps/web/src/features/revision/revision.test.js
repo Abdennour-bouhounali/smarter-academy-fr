@@ -126,7 +126,7 @@ describe('« la page de révision » (REVISION_PAGE.md)', () => {
     expect(lessonsWithPack('revision')).toContain('trouver-le-pgcd');
     expect(hasRevision('trouver-le-pgcd')).toBe(true);
     expect(toolHasContent('trouver-le-pgcd', 'revision')).toBe(true);
-    expect(hasRevision('reciproque-de-thales')).toBe(false);
+    expect(hasRevision('demontrer-en-geometrie')).toBe(false);
     expect(revisionPath('trouver-le-pgcd')).toBe('/espace/revision/trouver-le-pgcd');
     expect(revisionPath('trouver-le-pgcd', 'enseignant')).toBe('/enseignant/revision/trouver-le-pgcd');
   });
@@ -198,10 +198,12 @@ describe('« la page de révision » (REVISION_PAGE.md)', () => {
       'fraction-irreductible',
       'multiples-et-diviseurs-communs',
     ]);
-    // « Thalès » still has lessons to come: since 2026-12-10 its summary holds the two that exist
+    // « Thalès »: its summary held the two that existed (2026-12-10), and holds the third since `reciproque-de-thales`
+    // was built (2026-12-12)
     expect(summaryLessons(getUnitById('thales-et-triangles-semblables')).map((l) => l.id)).toEqual([
       'triangles-semblables',
       'thales-configuration-papillon',
+      'reciproque-de-thales',
     ]);
     expect(summaryLessons(null)).toEqual([]);
     expect(unitSummaryPath('multiples-et-diviseurs')).toBe('/espace/revision/unite/multiples-et-diviseurs');

@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l1-006",
+  "lessonCode": "reciproque-de-thales",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rapport de longueurs",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rapport",
+      "quotient",
+      "réciproque de Thalès"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les points $R, O, S$ sont alignés dans cet ordre, ainsi que $T, O, U$. $OR = 25{,}2$ cm, $OS = 35$ cm, $OT = 68{,}4$ cm et $OU = 95$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $\\dfrac{OR}{OS}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.72",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur une seule droite : $OR$ et $OS$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $25{,}2$ par $35$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{25{,}2}{35} = 0{,}72$.",
+        "incorrect": "Le numérateur est la longueur du haut du rapport : vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OR}{OS} = \\dfrac{25{,}2}{35} = 0{,}72$"
+        ],
+        "result": "$0{,}72$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $\\dfrac{OT}{OU}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.72",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur une seule droite : $OT$ et $OU$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $68{,}4$ par $95$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{68{,}4}{95} = 0{,}72$.",
+        "incorrect": "Le numérateur est la longueur du haut du rapport : vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OT}{OU} = \\dfrac{68{,}4}{95} = 0{,}72$"
+        ],
+        "result": "$0{,}72$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

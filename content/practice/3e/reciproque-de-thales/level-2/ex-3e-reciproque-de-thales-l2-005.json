@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l2-005",
+  "lessonCode": "reciproque-de-thales",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Comparer deux rapports",
+    "estimatedMinutes": 4,
+    "tags": [
+      "rapports",
+      "égalité",
+      "réciproque de Thalès"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les points $M, O, B$ sont alignés dans cet ordre, ainsi que $N, O, C$. $OM = 13{,}8$ cm, $OB = 15$ cm, $ON = 59{,}8$ cm et $OC = 65$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $\\dfrac{OM}{OB}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.92",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un rapport est un quotient : la première longueur divisée par la seconde."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $13{,}8$ par $15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$13{,}8 \\div 15 = 0{,}92$.",
+        "incorrect": "Vérifie le sens de la division, puis la virgule."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OM}{OB} = \\dfrac{13{,}8}{15} = 0{,}92$"
+        ],
+        "result": "$0{,}92$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $\\dfrac{ON}{OC}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.92",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un rapport est un quotient : la première longueur divisée par la seconde."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $59{,}8$ par $65$."
+        }
+      ],
+      "feedback": {
+        "correct": "$59{,}8 \\div 65 = 0{,}92$.",
+        "incorrect": "Vérifie le sens de la division, puis la virgule."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{ON}{OC} = \\dfrac{59{,}8}{65} = 0{,}92$"
+        ],
+        "result": "$0{,}92$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Les deux rapports sont-ils égaux ? Écris $1$ pour oui, $2$ pour non.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare les deux quotients exacts que tu viens de calculer."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$0{,}92$ et $0{,}92$ : sont-ils le même nombre ?"
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}92 = 0{,}92$ : les rapports sont égaux.",
+        "incorrect": "Deux rapports sont égaux seulement si leurs quotients exacts sont le même nombre."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}92 = 0{,}92$"
+        ],
+        "result": "1 (égaux)"
+      },
+      "timeSeconds": 30
+    }
+  ]
+}

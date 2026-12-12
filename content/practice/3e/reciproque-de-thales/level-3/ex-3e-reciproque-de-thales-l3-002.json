@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l3-002",
+  "lessonCode": "reciproque-de-thales",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Quelle propriété citer",
+    "estimatedMinutes": 5,
+    "tags": [
+      "réciproque de Thalès",
+      "théorème de Thalès",
+      "rédaction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les points $M, O, B$ sont alignés dans cet ordre, ainsi que $N, O, C$. $OM = 22{,}1$ cm, $OB = 34$ cm, $ON = 29{,}9$ cm et $OC = 46$ cm. On veut démontrer que $(MN)$ et $(BC)$ sont parallèles."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle propriété faut-il citer ? Écris $1$ pour « la réciproque du théorème de Thalès », $2$ pour « le théorème de Thalès ».",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Que sait-on déjà, et que veut-on obtenir : un parallélisme, ou une longueur ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "On veut arriver à des droites parallèles : la propriété doit les conclure."
+        }
+      ],
+      "feedback": {
+        "correct": "Pour démontrer un parallélisme : la réciproque du théorème de Thalès.",
+        "incorrect": "Le théorème de Thalès part de droites parallèles ; sa réciproque y arrive."
+      },
+      "solution": {
+        "lines": [
+          "la réciproque du théorème de Thalès"
+        ],
+        "result": "1 (la réciproque du théorème de Thalès)"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $\\dfrac{OM}{OB}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.65",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le premier rapport se lit sur la droite $(MB)$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $22{,}1$ par $34$."
+        }
+      ],
+      "feedback": {
+        "correct": "$22{,}1 \\div 34 = 0{,}65$.",
+        "incorrect": "Vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OM}{OB} = 0{,}65$"
+        ],
+        "result": "$0{,}65$"
+      },
+      "timeSeconds": 70
+    }
+  ]
+}

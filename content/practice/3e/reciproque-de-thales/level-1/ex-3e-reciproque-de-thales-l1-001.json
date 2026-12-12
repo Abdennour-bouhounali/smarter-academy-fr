@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l1-001",
+  "lessonCode": "reciproque-de-thales",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’ordre des points",
+    "estimatedMinutes": 3,
+    "tags": [
+      "points alignés",
+      "même ordre",
+      "réciproque de Thalès"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les droites $(EF)$ et $(GH)$ se coupent en $O$. Sur la droite $(EF)$, les points sont placés dans l’ordre $E, O, F$ ; sur la droite $(GH)$, dans l’ordre $G, O, H$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Sur la droite $(GH)$, à quel rang est le point $O$ ? Écris $1$, $2$ ou $3$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1, 2 ou 3",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Lis l’ordre de la droite dans l’énoncé, de gauche à droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’ordre est $G, O, H$ : compte la place de $O$."
+        }
+      ],
+      "feedback": {
+        "correct": "Dans $G, O, H$, $O$ est au rang 2.",
+        "incorrect": "Le rang est la place du point dans l’ordre écrit : premier, deuxième ou troisième."
+      },
+      "solution": {
+        "lines": [
+          "$G, O, H$ : $O$ au rang 2"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 30
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Les points $E, O, F$ et $G, O, H$ sont-ils alignés dans le même ordre ? Écris $1$ pour oui, $2$ pour non.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Compare la place de $O$ et celle de $E$ et $G$ sur chaque droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Sur chaque droite, regarde si $O$ est entre les deux autres points, ou de quel côté."
+        }
+      ],
+      "feedback": {
+        "correct": "$E, O, F$ et $G, O, H$ : les points correspondants sont aux mêmes places, c’est le même ordre.",
+        "incorrect": "Le même ordre : $O$ a la même place sur les deux droites, et les points correspondants aussi."
+      },
+      "solution": {
+        "lines": [
+          "$E, O, F$ et $G, O, H$ : même ordre"
+        ],
+        "result": "1 (même ordre)"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

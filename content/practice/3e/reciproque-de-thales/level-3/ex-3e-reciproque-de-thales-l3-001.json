@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l3-001",
+  "lessonCode": "reciproque-de-thales",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Conclure avec la réciproque",
+    "estimatedMinutes": 5,
+    "tags": [
+      "réciproque de Thalès",
+      "parallèles",
+      "même ordre"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les droites $(RS)$ et $(TU)$ se coupent en $O$. Les points sont alignés dans l’ordre $R, O, S$ sur la première, $T, O, U$ sur la seconde. $OR = 11{,}2$ cm, $OS = 35$ cm, $OT = 27{,}2$ cm et $OU = 85$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $\\dfrac{OR}{OS}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.32",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque rapport reste sur sa droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $11{,}2$ par $35$."
+        }
+      ],
+      "feedback": {
+        "correct": "$11{,}2 \\div 35 = 0{,}32$.",
+        "incorrect": "Vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OR}{OS} = 0{,}32$"
+        ],
+        "result": "$0{,}32$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $\\dfrac{OT}{OU}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.32",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque rapport reste sur sa droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $27{,}2$ par $85$."
+        }
+      ],
+      "feedback": {
+        "correct": "$27{,}2 \\div 85 = 0{,}32$.",
+        "incorrect": "Vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OT}{OU} = 0{,}32$"
+        ],
+        "result": "$0{,}32$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Écris $1$ si « la réciproque du théorème de Thalès prouve que les droites sont parallèles », $2$ si « la réciproque du théorème de Thalès ne permet pas de conclure ».",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_reciproque-de-thales_P1",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La réciproque demande deux choses : le même ordre, et des rapports égaux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare $R, O, S$ et $T, O, U$, puis $0{,}32$ et $0{,}32$."
+        }
+      ],
+      "feedback": {
+        "correct": "Même ordre et rapports égaux : d’après la réciproque du théorème de Thalès, $(RT) \\parallel (SU)$.",
+        "incorrect": "Vérifie l’ordre d’abord, puis l’égalité exacte des rapports."
+      },
+      "solution": {
+        "lines": [
+          "$(RT) \\parallel (SU)$"
+        ],
+        "result": "1"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

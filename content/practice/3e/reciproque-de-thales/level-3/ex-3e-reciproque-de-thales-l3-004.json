@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l3-004",
+  "lessonCode": "reciproque-de-thales",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Quelle propriété citer",
+    "estimatedMinutes": 5,
+    "tags": [
+      "réciproque de Thalès",
+      "théorème de Thalès",
+      "rédaction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les points $M, O, B$ sont alignés dans cet ordre, ainsi que $N, O, C$, et on sait que $(MN) \\parallel (BC)$. $OM = 7$ cm, $OB = 20$ cm et $OC = 26$ cm. On veut calculer $ON$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle propriété faut-il citer ? Écris $1$ pour « le théorème de Thalès », $2$ pour « la réciproque du théorème de Thalès ».",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Que sait-on déjà, et que veut-on obtenir : un parallélisme, ou une longueur ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "On part de droites parallèles pour trouver une longueur."
+        }
+      ],
+      "feedback": {
+        "correct": "Les droites sont parallèles, on cherche une longueur : le théorème de Thalès.",
+        "incorrect": "Le théorème de Thalès part de droites parallèles ; sa réciproque y arrive."
+      },
+      "solution": {
+        "lines": [
+          "le théorème de Thalès"
+        ],
+        "result": "1 (le théorème de Thalès)"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $ON$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9.1",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les droites sont parallèles : $\\dfrac{ON}{OC} = \\dfrac{OM}{OB}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$ON = 26 \\times 7 \\div 20$."
+        }
+      ],
+      "feedback": {
+        "correct": "$ON = \\dfrac{26 \\times 7}{20} = 9{,}1$ cm.",
+        "incorrect": "Écris l’égalité des rapports, puis un produit en croix."
+      },
+      "solution": {
+        "lines": [
+          "$ON = 9{,}1$ cm"
+        ],
+        "result": "$9{,}1$ cm"
+      },
+      "timeSeconds": 70
+    }
+  ]
+}

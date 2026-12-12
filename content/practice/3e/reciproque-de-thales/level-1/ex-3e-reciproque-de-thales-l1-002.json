@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l1-002",
+  "lessonCode": "reciproque-de-thales",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rapport de longueurs",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rapport",
+      "quotient",
+      "réciproque de Thalès"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les points $A, O, B$ sont alignés dans cet ordre, ainsi que $C, O, D$. $OA = 16{,}9$ cm, $OB = 26$ cm, $OC = 40{,}3$ cm et $OD = 62$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $\\dfrac{OA}{OB}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.65",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur une seule droite : $OA$ et $OB$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $16{,}9$ par $26$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{16{,}9}{26} = 0{,}65$.",
+        "incorrect": "Le numérateur est la longueur du haut du rapport : vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OA}{OB} = \\dfrac{16{,}9}{26} = 0{,}65$"
+        ],
+        "result": "$0{,}65$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $\\dfrac{OC}{OD}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.65",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur une seule droite : $OC$ et $OD$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $40{,}3$ par $62$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{40{,}3}{62} = 0{,}65$.",
+        "incorrect": "Le numérateur est la longueur du haut du rapport : vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OC}{OD} = \\dfrac{40{,}3}{62} = 0{,}65$"
+        ],
+        "result": "$0{,}65$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

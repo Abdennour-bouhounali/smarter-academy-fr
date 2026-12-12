@@ -1,0 +1,458 @@
+/* « La course de caisses à savon » — the world's own look over kit2d.css (classes `ks-…` of its drawings, `k2-…` of
+   the kit). Planks, axles, clamps, cards and stamps are the brand blue; the wheels dark grey, small; the decor pale
+   (concrete, canvas, asphalt, straw). The red and blue planks are told apart by TAPES and letter chips, never by a red
+   shape. RED only for what is wrong with his choice. */
+.k2-root[data-world='soapbox-race'] {
+  --k2-handle: #3b6cf6;
+}
+/* the brevet page starts under Zéro's verdict (top right), never under it */
+.k2-root[data-world='soapbox-race']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='soapbox-race'] .k2-hook__pic {
+  width: 440px;
+  height: 260px;
+}
+.k2-root[data-world='soapbox-race'] .ks-formula {
+  font-size: 22px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='soapbox-race'] .ks-formula:empty {
+  display: none;
+}
+.k2-root[data-world='soapbox-race'] .ks-cardtext {
+  font-size: 13px;
+  font-weight: 700;
+  max-width: 224px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* ── the cart ── */
+.ks-plank {
+  stroke: #3b6cf6;
+  stroke-width: 9;
+  stroke-linecap: round;
+  cursor: pointer;
+}
+.ks-half {
+  stroke: #9db6f7;
+  stroke-width: 15;
+  stroke-linecap: round;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.ks-hole {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.ks-tick {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #4a5578;
+  pointer-events: none;
+}
+.ks-axle {
+  stroke: #2a4fc9;
+  stroke-width: 5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.ks-dash {
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+  opacity: 0.75;
+  pointer-events: none;
+}
+.ks-meet {
+  fill: none;
+  stroke: #d9455f;
+  stroke-width: 3;
+}
+.ks-axis {
+  stroke: #16203d;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+.ks-bracket {
+  stroke: #d9455f;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.ks-seat {
+  stroke: #8aa6f0;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.ks-seat.is-ok {
+  stroke: #2f9e5b;
+}
+.ks-seat.is-no {
+  stroke: #d9455f;
+}
+.ks-wheel {
+  fill: #4a4f5c;
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.ks-bolt {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 3;
+  cursor: pointer;
+}
+.ks-chip circle {
+  fill: #fff;
+  stroke-width: 2.5;
+}
+.ks-chip text {
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+  fill: #16203d;
+  pointer-events: none;
+}
+/* on a window's bench the view is drawn smaller (kit2d/bench.js fits 720 × 370 into the window): the letters grow */
+[data-ks-lab] .ks-chip text {
+  font-size: 19px;
+}
+[data-ks-lab] .ks-chip circle {
+  r: 14px;
+}
+.ks-chip--red circle {
+  stroke: #e0707f;
+}
+.ks-chip--blue circle {
+  stroke: #5b8cf0;
+}
+.ks-chip--ink circle {
+  stroke: #16203d;
+}
+.ks-len {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  cursor: pointer;
+}
+.ks-order rect {
+  fill: #fff;
+  stroke-width: 2.5;
+}
+.ks-order--red rect {
+  stroke: #e0707f;
+}
+.ks-order--blue rect {
+  stroke: #5b8cf0;
+}
+.ks-order text {
+  font-size: 17px;
+  font-weight: 900;
+  font-style: italic;
+  fill: #16203d;
+}
+.ks-hitline {
+  stroke: transparent;
+  stroke-width: 34;
+  cursor: pointer;
+}
+.ks-pulse {
+  fill: rgba(59, 108, 246, 0.12);
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  cursor: pointer;
+  animation: ks-pulse 1.4s ease-in-out infinite;
+}
+@keyframes ks-pulse {
+  50% {
+    stroke-width: 6;
+  }
+}
+
+/* ── things carried ── */
+.ks-hit {
+  fill: transparent;
+}
+.ks-clamp {
+  cursor: grab;
+}
+.ks-clamp circle:not(.ks-hit) {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.ks-clamp--red circle:not(.ks-hit) {
+  stroke: #e0707f;
+}
+.ks-clamp__wheel {
+  fill: #4a4f5c;
+}
+.ks-clamp:not(.is-held) circle:not(.ks-hit) {
+  animation: ks-pulse 1.4s ease-in-out infinite;
+}
+.ks-loupe rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ks-loupe text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ks-letterchip {
+  cursor: grab;
+}
+.ks-letterchip rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ks-letterchip.is-no rect {
+  stroke: #d9455f;
+}
+.ks-letterchip text {
+  font-size: 26px;
+  font-weight: 900;
+  font-style: italic;
+  fill: #16203d;
+}
+.ks-seatbox {
+  fill: #f8f9fc;
+  stroke: #9aa6c3;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+/* ── the control tent ── */
+.ks-mark {
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px #16203d);
+}
+.ks-mark__n {
+  font-size: 12px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.ks-land {
+  fill: none;
+  stroke-width: 3.5;
+}
+.ks-land.is-on {
+  stroke: #2f9e5b;
+}
+.ks-land.is-off {
+  stroke: #f08a24;
+}
+.ks-stamp {
+  cursor: grab;
+}
+.ks-stamp rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ks-stamp text {
+  font-size: 14px;
+  font-weight: 900;
+  fill: #2a4fc9;
+}
+.ks-stamp--regler text {
+  fill: #a0522d;
+}
+.ks-stamp.is-on rect {
+  fill: rgba(255, 255, 255, 0.7);
+  stroke-width: 4;
+}
+.ks-sheet rect {
+  fill: #fff;
+  stroke: #c9c2ad;
+  stroke-width: 2;
+}
+.ks-sheet__t {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ks-sheet__w {
+  font-size: 15px;
+  font-weight: 700;
+  font-style: italic;
+  fill: #4a5578;
+}
+.ks-gaugebox {
+  cursor: grab;
+}
+.ks-gaugebox rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+}
+.ks-gaugebox text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ks-dial line {
+  stroke: #9aa6c3;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.ks-dial__knob {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 4;
+  cursor: ew-resize;
+}
+.ks-chalk {
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-dasharray: 16 10;
+}
+.ks-path {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.ks-path.is-ghost {
+  stroke: #9aa6c3;
+  stroke-dasharray: 6 6;
+}
+.ks-minicart {
+  fill: #3b6cf6;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.ks-minicart.is-other {
+  fill: #8aa6f0;
+}
+
+/* ── the start: the fiche, its ladder, its cards ── */
+.ks-fiche rect:first-child {
+  fill: #fff;
+  stroke: #c9c2ad;
+  stroke-width: 2;
+}
+.ks-fiche__t {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ks-rung {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #2a4fc9;
+}
+.ks-slot {
+  fill: #f4f6fc;
+  stroke: #9aa6c3;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.ks-slot.is-hidden {
+  stroke: #f08a24;
+  fill: #fff7ee;
+}
+.ks-slot__q {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #f08a24;
+}
+.ks-card {
+  cursor: grab;
+}
+.ks-card rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.ks-card--prop rect {
+  stroke: #2a4fc9;
+  fill: #eef3ff;
+}
+.ks-card--concl rect {
+  stroke: #2f9e5b;
+}
+.ks-card.is-locked {
+  cursor: default;
+}
+.ks-card.is-locked rect {
+  stroke-dasharray: none;
+  fill: #f8f9fc;
+}
+.ks-badge rect {
+  fill: #fff7ee;
+  stroke: #f08a24;
+  stroke-width: 2;
+}
+.ks-badge text {
+  font-size: 12px;
+  font-weight: 800;
+  fill: #a0522d;
+}
+.ks-bigstamp rect {
+  fill: rgba(255, 255, 255, 0.8);
+  stroke: #2f9e5b;
+  stroke-width: 5;
+}
+.ks-bigstamp text {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #2f9e5b;
+}
+.ks-bigstamp.is-refused rect {
+  stroke: #a0522d;
+}
+.ks-bigstamp.is-refused text {
+  fill: #a0522d;
+}
+
+/* ── words of the scene, people ── */
+.ks-caption {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #4a5578;
+  paint-order: stroke;
+  stroke: #f7f7f4;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.ks-caption--small {
+  font-size: 14px;
+}
+.ks-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.ks-sketch {
+  stroke: #3b6cf6;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ks-letter {
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  fill: #16203d;
+}

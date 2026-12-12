@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l4-002",
+  "lessonCode": "reciproque-de-thales",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Des quotients arrondis",
+    "estimatedMinutes": 5,
+    "tags": [
+      "produits en croix",
+      "arrondi",
+      "réciproque de Thalès"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Les points $M, O, B$ sont alignés dans cet ordre, ainsi que $N, O, C$. $OM = 13{,}4$ cm, $OB = 21$ cm, $ON = 16{,}6$ cm et $OC = 26$ cm. Léa arrondit les deux rapports au centième, trouve $0{,}64$ les deux fois et conclut que $(MN) \\parallel (BC)$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $OM \\times OC$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "348.4",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un produit en croix : le haut d’un rapport par le bas de l’autre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $13{,}4$ par $26$."
+        }
+      ],
+      "feedback": {
+        "correct": "$13{,}4 \\times 26 = 348{,}4$.",
+        "incorrect": "Pose la multiplication, puis place la virgule."
+      },
+      "solution": {
+        "lines": [
+          "$13{,}4 \\times 26 = 348{,}4$"
+        ],
+        "result": "$348{,}4$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $OB \\times ON$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "348.6",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un produit en croix : le haut d’un rapport par le bas de l’autre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $21$ par $16{,}6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$21 \\times 16{,}6 = 348{,}6$.",
+        "incorrect": "Pose la multiplication, puis place la virgule."
+      },
+      "solution": {
+        "lines": [
+          "$21 \\times 16{,}6 = 348{,}6$"
+        ],
+        "result": "$348{,}6$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "La conclusion de Léa est-elle prouvée ? Écris $1$ pour oui, $2$ pour non.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        },
+        {
+          "code": "3e_reciproque-de-thales_P3",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Deux arrondis égaux ne prouvent rien : seuls les quotients exacts comptent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare les produits en croix $348{,}4$ et $348{,}6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$348{,}4 \\neq 348{,}6$ : les rapports ne sont pas égaux, la réciproque ne prouve rien.",
+        "incorrect": "Les produits en croix disent si les quotients exacts sont égaux."
+      },
+      "solution": {
+        "lines": [
+          "$348{,}4 \\neq 348{,}6$"
+        ],
+        "result": "2 (pas prouvée)"
+      },
+      "timeSeconds": 40
+    }
+  ]
+}

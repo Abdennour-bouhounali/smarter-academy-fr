@@ -4,7 +4,7 @@
 > Contrat et règles : [`docs/architecture/LEARNING_NET.md`](../architecture/LEARNING_NET.md).
 > Données : `packages/core/curriculum/fr/net/`.
 
-**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **39** leçons publiées · **196** leçons prévues (55 unités).
+**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **40** leçons publiées · **195** leçons prévues (55 unités).
 
 Légende des liens : `requires` (requiert) — prérequis, lien de révision ; `extends` (prolonge) — même notion plus loin dans la spirale, la leçon n’enseigne QUE la valeur ajoutée ; `consolidates` (consolide) — le programme répète l’item, la leçon le rappelle sans le reconstruire.
 
@@ -1827,7 +1827,7 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 8 | `prouver-avec-le-calcul-litteral` — Prouver avec des lettres : programmes de calcul | publiée | `3e.m1.r08` |
 | 9 | `triangles-semblables` — Reconnaître des triangles semblables | publiée | `3e.m4.r04` `3e.m2.r09` |
 | 10 | `thales-configuration-papillon` — Thalès dans le papillon | publiée | `3e.m4.r05` `3e.m2.r09` |
-| 11 | `reciproque-de-thales` — Prouver que deux droites sont parallèles | prévue | `3e.m4.r05` |
+| 11 | `reciproque-de-thales` — Prouver que deux droites sont parallèles | publiée | `3e.m4.r05` |
 | 12 | `calculer-avec-des-fractions` — Résoudre des problèmes avec des fractions | publiée | `3e.m1.r01` |
 | 13 | `mettre-un-probleme-en-equation` — Mettre un problème en équation | publiée | `3e.m1.r13` |
 | 14 | `equation-produit-nul` — Résoudre une équation produit nul | publiée | `3e.m1.r14` |

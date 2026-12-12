@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l4-005",
+  "lessonCode": "reciproque-de-thales",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La longueur qui rend parallèles",
+    "estimatedMinutes": 6,
+    "tags": [
+      "réciproque de Thalès",
+      "rapports égaux",
+      "longueur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Les points $M, O, B$ sont alignés dans cet ordre, ainsi que $N, O, C$. $OM = 18{,}4$ cm, $OB = 20$ cm et $ON = 34{,}5$ cm. Le point $C$ peut glisser sur sa droite."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $\\dfrac{OM}{OB}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.92",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport de la droite dont on connaît les deux longueurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $18{,}4$ par $20$."
+        }
+      ],
+      "feedback": {
+        "correct": "$18{,}4 \\div 20 = 0{,}92$.",
+        "incorrect": "Vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OM}{OB} = 0{,}92$"
+        ],
+        "result": "$0{,}92$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle longueur $OC$, en cm, rend les droites $(MN)$ et $(BC)$ parallèles ?",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "37.5",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Même ordre : il faut $\\dfrac{ON}{OC} = \\dfrac{OM}{OB}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$\\dfrac{34{,}5}{OC} = 0{,}92$ : divise $34{,}5$ par $0{,}92$."
+        }
+      ],
+      "feedback": {
+        "correct": "$OC = 34{,}5 \\div 0{,}92 = 37{,}5$ cm ; alors $\\dfrac{ON}{OC} = 0{,}92$.",
+        "incorrect": "Ni la même différence, ni le rapport retourné : c’est le même rapport qu’il faut garder."
+      },
+      "solution": {
+        "lines": [
+          "$OC = 34{,}5 \\div 0{,}92 = 37{,}5$ cm"
+        ],
+        "result": "$37{,}5$ cm"
+      },
+      "timeSeconds": 90
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 > Ensuite : les chaînes complètes des leçons, de la classe d’ancrage à la première ; les leçons isolées en dernier.
 > Contrat : `docs/architecture/LEARNING_NET.md` §4.
 
-**196** leçons à générer.
+**195** leçons à générer.
 
 ## Phase A — ce dont la classe d’ancrage a besoin maintenant, unité par unité (49)
 
@@ -124,7 +124,7 @@
 |---:|---|---|---|---|
 | 49 | `patrons-de-pyramides-et-de-cones` — Pyramides et cônes : perspective et patron | Quatrième | `pyramides-cones-et-reperage` | `representations-des-solides` |
 
-## Phase B — depuis les leçons de Troisième (99)
+## Phase B — depuis les leçons de Troisième (98)
 
 | # | leçon | classe | unité | déclenchée par |
 |---:|---|---|---|---|
@@ -173,123 +173,122 @@
 | 92 | `decouvrir-les-nombres-relatifs` — Au-dessous de zéro : les nombres relatifs | Cinquième | `nombres-relatifs-et-sommes` | `thales-configuration-papillon` |
 | 93 | `additionner-des-relatifs` — Additionner des nombres relatifs | Cinquième | `nombres-relatifs-et-sommes` | `thales-configuration-papillon` |
 | 94 | `produit-de-relatifs` — Multiplier des nombres relatifs | Quatrième | `relatifs-et-fractions` | `thales-configuration-papillon` |
-| 95 | `reciproque-de-thales` — Prouver que deux droites sont parallèles | Troisième | `thales-et-triangles-semblables` | `reciproque-de-thales` |
-| 96 | `ranger-des-fractions-et-des-nombres-mixtes` — Comparer et ranger des fractions | Sixième | `fractions-et-pourcentages` | `calculer-avec-des-fractions` |
-| 97 | `fraction-et-division` — Une fraction, c’est une division | Sixième | `fractions-et-quotients` | `calculer-avec-des-fractions` |
-| 98 | `additionner-et-soustraire-des-fractions-simples` — Additionner et soustraire des fractions | Sixième | `fractions-et-pourcentages` | `calculer-avec-des-fractions` |
-| 99 | `ecrire-des-fractions-egales` — Des fractions égales | Sixième | `fractions-et-pourcentages` | `calculer-avec-des-fractions` |
-| 100 | `prendre-une-fraction-d-un-nombre` — Prendre une fraction d’un nombre | Sixième | `fractions-et-pourcentages` | `calculer-avec-des-fractions` |
-| 101 | `placer-des-fractions-sur-une-demi-droite` — Graduer et placer des fractions | Sixième | `fractions-et-quotients` | `calculer-avec-des-fractions` |
-| 102 | `comparer-des-fractions` — Comparer des fractions | Cinquième | `fractions-ecrire-comparer-additionner` | `calculer-avec-des-fractions` |
-| 103 | `problemes-de-fractions-en-barres` — Des problèmes de parts avec des barres | Cinquième | `fractions-ecrire-comparer-additionner` | `calculer-avec-des-fractions` |
-| 104 | `completer-une-multiplication-a-trou` — Le nombre qui manque : b × … = a | Sixième | `fractions-et-quotients` | `mettre-un-probleme-en-equation` |
-| 105 | `schematiser-un-probleme-en-barres` — Représenter un problème par des barres | Sixième | `schemas-en-barres-et-motifs` | `mettre-un-probleme-en-equation` |
-| 106 | `soustraire-des-relatifs` — Soustraire un nombre relatif | Cinquième | `nombres-relatifs-et-sommes` | `mettre-un-probleme-en-equation` |
-| 107 | `ecritures-d-une-fraction` — Un nombre, plusieurs écritures | Cinquième | `fractions-ecrire-comparer-additionner` | `mettre-un-probleme-en-equation` |
-| 108 | `tester-une-egalite` — Vraie ou fausse ? Tester une égalité | Cinquième | `premieres-equations` | `mettre-un-probleme-en-equation` |
-| 109 | `nombre-cache-et-lettre-inconnue` — Le nombre caché : mettre en équation | Cinquième | `premieres-equations` | `mettre-un-probleme-en-equation` |
-| 110 | `resoudre-par-operation-inverse` — Résoudre x + b = c et ax = c | Cinquième | `premieres-equations` | `mettre-un-probleme-en-equation` |
-| 111 | `carres-parfaits-et-racine-carree` — La racine carrée d’un nombre | Quatrième | `racine-carree-et-pythagore` | `equation-x-carre-egal-a` |
-| 112 | `en-fonction-de` — Une grandeur en fonction d’une autre | Cinquième | `grandeurs-en-fonction` | `notion-de-fonction` |
-| 113 | `de-la-formule-au-tableau` — D’une formule à un tableau de valeurs | Cinquième | `grandeurs-en-fonction` | `notion-de-fonction` |
-| 114 | `lire-et-construire-des-diagrammes` — Lire un tableau, un diagramme, une courbe | Sixième | `donnees-tableaux-et-hasard` | `lire-une-fonction` |
-| 115 | `recueillir-des-donnees-dans-un-tableau` — Enquêter et ranger des données dans un tableau | Sixième | `donnees-tableaux-et-hasard` | `lire-une-fonction` |
-| 116 | `tableau-de-proportionnalite` — Le tableau de proportionnalité | Sixième | `proportionnalite-et-echelles` | `lire-une-fonction` |
-| 117 | `reperer-et-placer-des-points` — Se repérer dans le plan et placer des points | Cinquième | `grandeurs-en-fonction` | `lire-une-fonction` |
-| 118 | `perimetre-du-disque` — Le périmètre d’un disque et le nombre π | Sixième | `perimetres-et-aires` | `fonction-lineaire` |
-| 119 | `lire-et-appliquer-un-pourcentage` — Les pourcentages | Sixième | `fractions-et-pourcentages` | `pourcentage-d-evolution` |
-| 120 | `echelle-des-probabilites` — Du certain à l’impossible : l’échelle des probabilités | Sixième | `donnees-tableaux-et-hasard` | `probabilite-une-epreuve` |
-| 121 | `calculer-une-probabilite-simple` — Calculer une probabilité | Sixième | `donnees-tableaux-et-hasard` | `probabilite-une-epreuve` |
-| 122 | `experiences-aleatoires-et-evenements` — Le hasard : expériences, issues, évènements | Cinquième | `donnees-et-hasard` | `probabilite-une-epreuve` |
-| 123 | `une-chance-sur-quatre` — Une chance sur quatre : attribuer une probabilité | Cinquième | `donnees-et-hasard` | `probabilite-une-epreuve` |
-| 124 | `instructions-et-sequences` — Instructions et séquences | Sixième | `instructions-sequences-et-chemins` | `programmer-des-blocs-personnalises` |
-| 125 | `repeter-une-sequence` — Répéter une séquence d’instructions | Sixième | `instructions-sequences-et-chemins` | `programmer-des-blocs-personnalises` |
-| 126 | `sequencer-des-instructions` — Des instructions dans le bon ordre | Cinquième | `programmer-sequences-et-boucles` | `programmer-des-blocs-personnalises` |
-| 127 | `boucle-repeter-et-parametres` — Répéter n fois : la boucle | Cinquième | `programmer-sequences-et-boucles` | `programmer-des-blocs-personnalises` |
-| 128 | `conditions-si-alors` — Si … alors : un script qui décide | Quatrième | `programmer-des-lutins` | `programmer-des-blocs-personnalises` |
-| 129 | `ordonner-des-blocs` — Ordonner des blocs pour tracer une figure | Quatrième | `programmer-des-lutins` | `programmer-des-blocs-personnalises` |
-| 130 | `programmer-des-blocs-personnalises` — Découper un programme en blocs | Troisième | `programmer-avec-des-blocs` | `programmer-des-blocs-personnalises` |
-| 131 | `boucles-et-conditions` — Boucles « jusqu’à » et conditions | Troisième | `programmer-avec-des-blocs` | `boucles-et-conditions` |
-| 132 | `lutins-et-evenements` — Déclencher un script par un événement | Quatrième | `programmer-des-lutins` | `scripts-en-parallele` |
-| 133 | `scripts-en-parallele` — Faire interagir des lutins | Troisième | `programmer-avec-des-blocs` | `scripts-en-parallele` |
-| 134 | `trouver-les-axes-de-symetrie` — Les axes de symétrie d’une figure | Sixième | `symetrie-par-rapport-a-une-droite` | `rotation` |
-| 135 | `cercle-et-disque` — Le cercle et le disque, des points à la même distance | Sixième | `droites-distances-et-cercles` | `rotation` |
-| 136 | `construire-le-symetrique-d-une-figure` — Construire le symétrique d’une figure | Sixième | `symetrie-par-rapport-a-une-droite` | `rotation` |
-| 137 | `rotation` — Faire tourner une figure : la rotation | Troisième | `rotations-et-homotheties` | `rotation` |
-| 138 | `effet-d-une-homothetie` — Longueurs, aires et volumes après une homothétie | Troisième | `rotations-et-homotheties` | `effet-d-une-homothetie` |
-| 139 | `frises-pavages-rosaces` — Frises, pavages et rosaces | Troisième | `rotations-et-homotheties` | `frises-pavages-rosaces` |
-| 140 | `demontrer-en-geometrie` — Rédiger une démonstration en géométrie | Troisième | `rotations-et-homotheties` | `demontrer-en-geometrie` |
-| 141 | `volume-en-centimetres-cubes` — Le volume en centimètres cubes | Sixième | `solides-cubes-et-volumes` | `volume-boule-et-assemblages` |
-| 142 | `litres-et-centimetres-cubes` — Litres et centimètres cubes | Cinquième | `solides-et-volumes` | `volume-boule-et-assemblages` |
-| 143 | `hauteurs-et-aire-d-un-triangle` — Hauteurs et aire d’un triangle | Cinquième | `triangles-et-droites-remarquables` | `volume-boule-et-assemblages` |
-| 144 | `aire-du-parallelogramme` — Aire du parallélogramme et de figures complexes | Cinquième | `parallelogrammes-et-aires` | `volume-boule-et-assemblages` |
-| 145 | `reconnaitre-les-solides` — Reconnaître les solides | Sixième | `solides-cubes-et-volumes` | `representations-des-solides` |
-| 146 | `vues-d-un-assemblage-de-cubes` — Un assemblage de cubes vu de face, de dessus, de côté | Sixième | `solides-cubes-et-volumes` | `representations-des-solides` |
-| 147 | `vues-d-empilements-de-cubes` — Vues d’un empilement de cubes | Cinquième | `solides-et-volumes` | `representations-des-solides` |
-| 148 | `perspective-cavaliere` — La perspective cavalière | Cinquième | `solides-et-volumes` | `representations-des-solides` |
+| 95 | `ranger-des-fractions-et-des-nombres-mixtes` — Comparer et ranger des fractions | Sixième | `fractions-et-pourcentages` | `calculer-avec-des-fractions` |
+| 96 | `fraction-et-division` — Une fraction, c’est une division | Sixième | `fractions-et-quotients` | `calculer-avec-des-fractions` |
+| 97 | `additionner-et-soustraire-des-fractions-simples` — Additionner et soustraire des fractions | Sixième | `fractions-et-pourcentages` | `calculer-avec-des-fractions` |
+| 98 | `ecrire-des-fractions-egales` — Des fractions égales | Sixième | `fractions-et-pourcentages` | `calculer-avec-des-fractions` |
+| 99 | `prendre-une-fraction-d-un-nombre` — Prendre une fraction d’un nombre | Sixième | `fractions-et-pourcentages` | `calculer-avec-des-fractions` |
+| 100 | `placer-des-fractions-sur-une-demi-droite` — Graduer et placer des fractions | Sixième | `fractions-et-quotients` | `calculer-avec-des-fractions` |
+| 101 | `comparer-des-fractions` — Comparer des fractions | Cinquième | `fractions-ecrire-comparer-additionner` | `calculer-avec-des-fractions` |
+| 102 | `problemes-de-fractions-en-barres` — Des problèmes de parts avec des barres | Cinquième | `fractions-ecrire-comparer-additionner` | `calculer-avec-des-fractions` |
+| 103 | `completer-une-multiplication-a-trou` — Le nombre qui manque : b × … = a | Sixième | `fractions-et-quotients` | `mettre-un-probleme-en-equation` |
+| 104 | `schematiser-un-probleme-en-barres` — Représenter un problème par des barres | Sixième | `schemas-en-barres-et-motifs` | `mettre-un-probleme-en-equation` |
+| 105 | `soustraire-des-relatifs` — Soustraire un nombre relatif | Cinquième | `nombres-relatifs-et-sommes` | `mettre-un-probleme-en-equation` |
+| 106 | `ecritures-d-une-fraction` — Un nombre, plusieurs écritures | Cinquième | `fractions-ecrire-comparer-additionner` | `mettre-un-probleme-en-equation` |
+| 107 | `tester-une-egalite` — Vraie ou fausse ? Tester une égalité | Cinquième | `premieres-equations` | `mettre-un-probleme-en-equation` |
+| 108 | `nombre-cache-et-lettre-inconnue` — Le nombre caché : mettre en équation | Cinquième | `premieres-equations` | `mettre-un-probleme-en-equation` |
+| 109 | `resoudre-par-operation-inverse` — Résoudre x + b = c et ax = c | Cinquième | `premieres-equations` | `mettre-un-probleme-en-equation` |
+| 110 | `carres-parfaits-et-racine-carree` — La racine carrée d’un nombre | Quatrième | `racine-carree-et-pythagore` | `equation-x-carre-egal-a` |
+| 111 | `en-fonction-de` — Une grandeur en fonction d’une autre | Cinquième | `grandeurs-en-fonction` | `notion-de-fonction` |
+| 112 | `de-la-formule-au-tableau` — D’une formule à un tableau de valeurs | Cinquième | `grandeurs-en-fonction` | `notion-de-fonction` |
+| 113 | `lire-et-construire-des-diagrammes` — Lire un tableau, un diagramme, une courbe | Sixième | `donnees-tableaux-et-hasard` | `lire-une-fonction` |
+| 114 | `recueillir-des-donnees-dans-un-tableau` — Enquêter et ranger des données dans un tableau | Sixième | `donnees-tableaux-et-hasard` | `lire-une-fonction` |
+| 115 | `tableau-de-proportionnalite` — Le tableau de proportionnalité | Sixième | `proportionnalite-et-echelles` | `lire-une-fonction` |
+| 116 | `reperer-et-placer-des-points` — Se repérer dans le plan et placer des points | Cinquième | `grandeurs-en-fonction` | `lire-une-fonction` |
+| 117 | `perimetre-du-disque` — Le périmètre d’un disque et le nombre π | Sixième | `perimetres-et-aires` | `fonction-lineaire` |
+| 118 | `lire-et-appliquer-un-pourcentage` — Les pourcentages | Sixième | `fractions-et-pourcentages` | `pourcentage-d-evolution` |
+| 119 | `echelle-des-probabilites` — Du certain à l’impossible : l’échelle des probabilités | Sixième | `donnees-tableaux-et-hasard` | `probabilite-une-epreuve` |
+| 120 | `calculer-une-probabilite-simple` — Calculer une probabilité | Sixième | `donnees-tableaux-et-hasard` | `probabilite-une-epreuve` |
+| 121 | `experiences-aleatoires-et-evenements` — Le hasard : expériences, issues, évènements | Cinquième | `donnees-et-hasard` | `probabilite-une-epreuve` |
+| 122 | `une-chance-sur-quatre` — Une chance sur quatre : attribuer une probabilité | Cinquième | `donnees-et-hasard` | `probabilite-une-epreuve` |
+| 123 | `instructions-et-sequences` — Instructions et séquences | Sixième | `instructions-sequences-et-chemins` | `programmer-des-blocs-personnalises` |
+| 124 | `repeter-une-sequence` — Répéter une séquence d’instructions | Sixième | `instructions-sequences-et-chemins` | `programmer-des-blocs-personnalises` |
+| 125 | `sequencer-des-instructions` — Des instructions dans le bon ordre | Cinquième | `programmer-sequences-et-boucles` | `programmer-des-blocs-personnalises` |
+| 126 | `boucle-repeter-et-parametres` — Répéter n fois : la boucle | Cinquième | `programmer-sequences-et-boucles` | `programmer-des-blocs-personnalises` |
+| 127 | `conditions-si-alors` — Si … alors : un script qui décide | Quatrième | `programmer-des-lutins` | `programmer-des-blocs-personnalises` |
+| 128 | `ordonner-des-blocs` — Ordonner des blocs pour tracer une figure | Quatrième | `programmer-des-lutins` | `programmer-des-blocs-personnalises` |
+| 129 | `programmer-des-blocs-personnalises` — Découper un programme en blocs | Troisième | `programmer-avec-des-blocs` | `programmer-des-blocs-personnalises` |
+| 130 | `boucles-et-conditions` — Boucles « jusqu’à » et conditions | Troisième | `programmer-avec-des-blocs` | `boucles-et-conditions` |
+| 131 | `lutins-et-evenements` — Déclencher un script par un événement | Quatrième | `programmer-des-lutins` | `scripts-en-parallele` |
+| 132 | `scripts-en-parallele` — Faire interagir des lutins | Troisième | `programmer-avec-des-blocs` | `scripts-en-parallele` |
+| 133 | `trouver-les-axes-de-symetrie` — Les axes de symétrie d’une figure | Sixième | `symetrie-par-rapport-a-une-droite` | `rotation` |
+| 134 | `cercle-et-disque` — Le cercle et le disque, des points à la même distance | Sixième | `droites-distances-et-cercles` | `rotation` |
+| 135 | `construire-le-symetrique-d-une-figure` — Construire le symétrique d’une figure | Sixième | `symetrie-par-rapport-a-une-droite` | `rotation` |
+| 136 | `rotation` — Faire tourner une figure : la rotation | Troisième | `rotations-et-homotheties` | `rotation` |
+| 137 | `effet-d-une-homothetie` — Longueurs, aires et volumes après une homothétie | Troisième | `rotations-et-homotheties` | `effet-d-une-homothetie` |
+| 138 | `frises-pavages-rosaces` — Frises, pavages et rosaces | Troisième | `rotations-et-homotheties` | `frises-pavages-rosaces` |
+| 139 | `demontrer-en-geometrie` — Rédiger une démonstration en géométrie | Troisième | `rotations-et-homotheties` | `demontrer-en-geometrie` |
+| 140 | `volume-en-centimetres-cubes` — Le volume en centimètres cubes | Sixième | `solides-cubes-et-volumes` | `volume-boule-et-assemblages` |
+| 141 | `litres-et-centimetres-cubes` — Litres et centimètres cubes | Cinquième | `solides-et-volumes` | `volume-boule-et-assemblages` |
+| 142 | `hauteurs-et-aire-d-un-triangle` — Hauteurs et aire d’un triangle | Cinquième | `triangles-et-droites-remarquables` | `volume-boule-et-assemblages` |
+| 143 | `aire-du-parallelogramme` — Aire du parallélogramme et de figures complexes | Cinquième | `parallelogrammes-et-aires` | `volume-boule-et-assemblages` |
+| 144 | `reconnaitre-les-solides` — Reconnaître les solides | Sixième | `solides-cubes-et-volumes` | `representations-des-solides` |
+| 145 | `vues-d-un-assemblage-de-cubes` — Un assemblage de cubes vu de face, de dessus, de côté | Sixième | `solides-cubes-et-volumes` | `representations-des-solides` |
+| 146 | `vues-d-empilements-de-cubes` — Vues d’un empilement de cubes | Cinquième | `solides-et-volumes` | `representations-des-solides` |
+| 147 | `perspective-cavaliere` — La perspective cavalière | Cinquième | `solides-et-volumes` | `representations-des-solides` |
 
 ## Phase C — depuis les leçons de Quatrième (16)
 
 | # | leçon | classe | unité | déclenchée par |
 |---:|---|---|---|---|
-| 149 | `quotient-de-relatifs` — Diviser des nombres relatifs | Quatrième | `relatifs-et-fractions` | `quotient-de-relatifs` |
-| 150 | `comparer-des-nombres-relatifs` — Comparer et ranger des nombres relatifs | Cinquième | `nombres-relatifs-et-sommes` | `comparer-et-additionner-des-fractions` |
-| 151 | `multiplier-des-fractions` — Multiplier des fractions | Quatrième | `relatifs-et-fractions` | `multiplier-des-fractions` |
-| 152 | `inverse-et-division` — Diviser par une fraction : l’inverse | Quatrième | `relatifs-et-fractions` | `inverse-et-division` |
-| 153 | `fractions-en-probleme` — Fractions de fractions : des problèmes de partage | Quatrième | `relatifs-et-fractions` | `fractions-en-probleme` |
-| 154 | `encadrer-une-racine-carree` — Encadrer et approcher une racine carrée | Quatrième | `racine-carree-et-pythagore` | `encadrer-une-racine-carree` |
-| 155 | `reciproque-de-pythagore` — Prouver qu’un triangle est rectangle | Quatrième | `racine-carree-et-pythagore` | `reciproque-de-pythagore` |
-| 156 | `developper-avec-la-distributivite` — Développer avec la distributivité | Quatrième | `calcul-litteral-et-equations` | `developper-avec-la-distributivite` |
-| 157 | `factoriser-avec-la-distributivite` — Factoriser une somme | Quatrième | `calcul-litteral-et-equations` | `factoriser-avec-la-distributivite` |
-| 158 | `protocole-de-construction` — Écrire un programme de construction | Quatrième | `triangles-egaux-et-constructions` | `protocole-de-construction` |
-| 159 | `ordres-de-grandeur` — Ordres de grandeur : de l’atome à la Lune | Quatrième | `puissances-et-ordres-de-grandeur` | `ordres-de-grandeur` |
-| 160 | `parallelisme-par-thales` — Démontrer que deux droites sont parallèles | Quatrième | `agrandissements-thales-et-cosinus` | `parallelisme-par-thales` |
-| 161 | `angle-avec-le-cosinus` — Calculer un angle avec le cosinus | Quatrième | `agrandissements-thales-et-cosinus` | `angle-avec-le-cosinus` |
-| 162 | `definir-le-parallelogramme` — Le parallélogramme : des côtés opposés parallèles | Cinquième | `parallelogrammes-et-aires` | `translation-et-parallelogramme` |
-| 163 | `proprietes-du-parallelogramme` — Diagonales et côtés : les propriétés du parallélogramme | Cinquième | `parallelogrammes-et-aires` | `translation-et-parallelogramme` |
-| 164 | `translation-et-parallelogramme` — Translation et parallélogramme | Quatrième | `translations-et-frises` | `translation-et-parallelogramme` |
+| 148 | `quotient-de-relatifs` — Diviser des nombres relatifs | Quatrième | `relatifs-et-fractions` | `quotient-de-relatifs` |
+| 149 | `comparer-des-nombres-relatifs` — Comparer et ranger des nombres relatifs | Cinquième | `nombres-relatifs-et-sommes` | `comparer-et-additionner-des-fractions` |
+| 150 | `multiplier-des-fractions` — Multiplier des fractions | Quatrième | `relatifs-et-fractions` | `multiplier-des-fractions` |
+| 151 | `inverse-et-division` — Diviser par une fraction : l’inverse | Quatrième | `relatifs-et-fractions` | `inverse-et-division` |
+| 152 | `fractions-en-probleme` — Fractions de fractions : des problèmes de partage | Quatrième | `relatifs-et-fractions` | `fractions-en-probleme` |
+| 153 | `encadrer-une-racine-carree` — Encadrer et approcher une racine carrée | Quatrième | `racine-carree-et-pythagore` | `encadrer-une-racine-carree` |
+| 154 | `reciproque-de-pythagore` — Prouver qu’un triangle est rectangle | Quatrième | `racine-carree-et-pythagore` | `reciproque-de-pythagore` |
+| 155 | `developper-avec-la-distributivite` — Développer avec la distributivité | Quatrième | `calcul-litteral-et-equations` | `developper-avec-la-distributivite` |
+| 156 | `factoriser-avec-la-distributivite` — Factoriser une somme | Quatrième | `calcul-litteral-et-equations` | `factoriser-avec-la-distributivite` |
+| 157 | `protocole-de-construction` — Écrire un programme de construction | Quatrième | `triangles-egaux-et-constructions` | `protocole-de-construction` |
+| 158 | `ordres-de-grandeur` — Ordres de grandeur : de l’atome à la Lune | Quatrième | `puissances-et-ordres-de-grandeur` | `ordres-de-grandeur` |
+| 159 | `parallelisme-par-thales` — Démontrer que deux droites sont parallèles | Quatrième | `agrandissements-thales-et-cosinus` | `parallelisme-par-thales` |
+| 160 | `angle-avec-le-cosinus` — Calculer un angle avec le cosinus | Quatrième | `agrandissements-thales-et-cosinus` | `angle-avec-le-cosinus` |
+| 161 | `definir-le-parallelogramme` — Le parallélogramme : des côtés opposés parallèles | Cinquième | `parallelogrammes-et-aires` | `translation-et-parallelogramme` |
+| 162 | `proprietes-du-parallelogramme` — Diagonales et côtés : les propriétés du parallélogramme | Cinquième | `parallelogrammes-et-aires` | `translation-et-parallelogramme` |
+| 163 | `translation-et-parallelogramme` — Translation et parallélogramme | Quatrième | `translations-et-frises` | `translation-et-parallelogramme` |
 
 ## Phase D — depuis les leçons de Cinquième (22)
 
 | # | leçon | classe | unité | déclenchée par |
 |---:|---|---|---|---|
-| 165 | `ce-que-conserve-le-demi-tour` — Ce que conserve le demi-tour | Cinquième | `demi-tour-et-angles` | `ce-que-conserve-le-demi-tour` |
-| 166 | `prouver-que-deux-droites-sont-paralleles` — Prouver que deux droites sont parallèles | Cinquième | `demi-tour-et-angles` | `prouver-que-deux-droites-sont-paralleles` |
-| 167 | `multiplier-une-fraction-par-un-entier` — Fraction fois entier, et problèmes de fractions | Sixième | `fractions-et-pourcentages` | `problemes-de-fractions-en-barres` |
-| 168 | `angles-des-triangles-particuliers` — Les angles des triangles particuliers | Sixième | `mediatrice-et-triangles` | `somme-des-angles-d-un-triangle` |
-| 169 | `mediatrices-concourantes-d-un-triangle` — Le cercle qui passe par les trois sommets | Sixième | `mediatrice-et-triangles` | `cercle-circonscrit-a-un-triangle` |
-| 170 | `cercle-circonscrit-a-un-triangle` — Le cercle qui passe par les trois sommets | Cinquième | `triangles-et-droites-remarquables` | `cercle-circonscrit-a-un-triangle` |
-| 171 | `medianes-et-aires-egales` — Les médianes partagent en aires égales | Cinquième | `triangles-et-droites-remarquables` | `medianes-et-aires-egales` |
-| 172 | `comparer-frequence-et-probabilite` — Le hasard à l’épreuve : répéter une expérience | Sixième | `donnees-tableaux-et-hasard` | `repeter-une-experience-aleatoire` |
-| 173 | `repeter-une-experience-aleatoire` — Lancer vingt fois : fréquences et hasard | Cinquième | `donnees-et-hasard` | `repeter-une-experience-aleatoire` |
-| 174 | `enchainer-additions-et-soustractions-de-relatifs` — Des suites d’additions et de soustractions | Cinquième | `nombres-relatifs-et-sommes` | `enchainer-additions-et-soustractions-de-relatifs` |
-| 175 | `quadrilateres-particuliers` — Rectangle, carré, losange | Sixième | `symetrie-par-rapport-a-une-droite` | `rectangle-losange-carre` |
-| 176 | `rectangle-losange-carre` — Rectangle, losange, carré : des parallélogrammes particuliers | Cinquième | `parallelogrammes-et-aires` | `rectangle-losange-carre` |
-| 177 | `utiliser-une-echelle-graphique` — Lire un plan avec une échelle graphique | Sixième | `proportionnalite-et-echelles` | `convertir-des-aires-sur-une-carte` |
-| 178 | `convertir-des-longueurs` — Les unités de longueur | Sixième | `perimetres-et-aires` | `convertir-des-aires-sur-une-carte` |
-| 179 | `convertir-des-aires` — Convertir des aires | Sixième | `perimetres-et-aires` | `convertir-des-aires-sur-une-carte` |
-| 180 | `convertir-des-aires-sur-une-carte` — Unités d’aire et cartes à l’échelle | Cinquième | `parallelogrammes-et-aires` | `convertir-des-aires-sur-une-carte` |
-| 181 | `vitesse-moyenne-et-durees` — Vitesse moyenne et durées | Cinquième | `proportionnalite-et-pourcentages` | `vitesse-moyenne-et-durees` |
-| 182 | `problemes-et-equations-simples` — Résoudre un problème avec une équation | Cinquième | `premieres-equations` | `problemes-et-equations-simples` |
-| 183 | `reconnaitre-la-proportionnalite-sur-un-graphique` — Proportionnalité et graphique | Cinquième | `grandeurs-en-fonction` | `reconnaitre-la-proportionnalite-sur-un-graphique` |
-| 184 | `patrons-de-solides-droits` — Patrons du pavé, du prisme et du cylindre | Cinquième | `solides-et-volumes` | `patrons-de-solides-droits` |
-| 185 | `entrees-et-sorties-d-un-programme` — Entrées et sorties d’un programme | Cinquième | `programmer-sequences-et-boucles` | `entrees-et-sorties-d-un-programme` |
-| 186 | `formules-en-blocs` — Une formule en blocs | Cinquième | `programmer-sequences-et-boucles` | `formules-en-blocs` |
+| 164 | `ce-que-conserve-le-demi-tour` — Ce que conserve le demi-tour | Cinquième | `demi-tour-et-angles` | `ce-que-conserve-le-demi-tour` |
+| 165 | `prouver-que-deux-droites-sont-paralleles` — Prouver que deux droites sont parallèles | Cinquième | `demi-tour-et-angles` | `prouver-que-deux-droites-sont-paralleles` |
+| 166 | `multiplier-une-fraction-par-un-entier` — Fraction fois entier, et problèmes de fractions | Sixième | `fractions-et-pourcentages` | `problemes-de-fractions-en-barres` |
+| 167 | `angles-des-triangles-particuliers` — Les angles des triangles particuliers | Sixième | `mediatrice-et-triangles` | `somme-des-angles-d-un-triangle` |
+| 168 | `mediatrices-concourantes-d-un-triangle` — Le cercle qui passe par les trois sommets | Sixième | `mediatrice-et-triangles` | `cercle-circonscrit-a-un-triangle` |
+| 169 | `cercle-circonscrit-a-un-triangle` — Le cercle qui passe par les trois sommets | Cinquième | `triangles-et-droites-remarquables` | `cercle-circonscrit-a-un-triangle` |
+| 170 | `medianes-et-aires-egales` — Les médianes partagent en aires égales | Cinquième | `triangles-et-droites-remarquables` | `medianes-et-aires-egales` |
+| 171 | `comparer-frequence-et-probabilite` — Le hasard à l’épreuve : répéter une expérience | Sixième | `donnees-tableaux-et-hasard` | `repeter-une-experience-aleatoire` |
+| 172 | `repeter-une-experience-aleatoire` — Lancer vingt fois : fréquences et hasard | Cinquième | `donnees-et-hasard` | `repeter-une-experience-aleatoire` |
+| 173 | `enchainer-additions-et-soustractions-de-relatifs` — Des suites d’additions et de soustractions | Cinquième | `nombres-relatifs-et-sommes` | `enchainer-additions-et-soustractions-de-relatifs` |
+| 174 | `quadrilateres-particuliers` — Rectangle, carré, losange | Sixième | `symetrie-par-rapport-a-une-droite` | `rectangle-losange-carre` |
+| 175 | `rectangle-losange-carre` — Rectangle, losange, carré : des parallélogrammes particuliers | Cinquième | `parallelogrammes-et-aires` | `rectangle-losange-carre` |
+| 176 | `utiliser-une-echelle-graphique` — Lire un plan avec une échelle graphique | Sixième | `proportionnalite-et-echelles` | `convertir-des-aires-sur-une-carte` |
+| 177 | `convertir-des-longueurs` — Les unités de longueur | Sixième | `perimetres-et-aires` | `convertir-des-aires-sur-une-carte` |
+| 178 | `convertir-des-aires` — Convertir des aires | Sixième | `perimetres-et-aires` | `convertir-des-aires-sur-une-carte` |
+| 179 | `convertir-des-aires-sur-une-carte` — Unités d’aire et cartes à l’échelle | Cinquième | `parallelogrammes-et-aires` | `convertir-des-aires-sur-une-carte` |
+| 180 | `vitesse-moyenne-et-durees` — Vitesse moyenne et durées | Cinquième | `proportionnalite-et-pourcentages` | `vitesse-moyenne-et-durees` |
+| 181 | `problemes-et-equations-simples` — Résoudre un problème avec une équation | Cinquième | `premieres-equations` | `problemes-et-equations-simples` |
+| 182 | `reconnaitre-la-proportionnalite-sur-un-graphique` — Proportionnalité et graphique | Cinquième | `grandeurs-en-fonction` | `reconnaitre-la-proportionnalite-sur-un-graphique` |
+| 183 | `patrons-de-solides-droits` — Patrons du pavé, du prisme et du cylindre | Cinquième | `solides-et-volumes` | `patrons-de-solides-droits` |
+| 184 | `entrees-et-sorties-d-un-programme` — Entrées et sorties d’un programme | Cinquième | `programmer-sequences-et-boucles` | `entrees-et-sorties-d-un-programme` |
+| 185 | `formules-en-blocs` — Une formule en blocs | Cinquième | `programmer-sequences-et-boucles` | `formules-en-blocs` |
 
 ## Phase E — depuis les leçons de Sixième (10)
 
 | # | leçon | classe | unité | déclenchée par |
 |---:|---|---|---|---|
-| 187 | `angles-opposes-adjacents-supplementaires` — Angles adjacents, opposés par le sommet, supplémentaires | Sixième | `les-angles-et-la-bissectrice` | `angles-opposes-adjacents-supplementaires` |
-| 188 | `perimetre-de-figures-composees` — Périmètres de figures composées | Sixième | `perimetres-et-aires` | `perimetre-de-figures-composees` |
-| 189 | `problemes-de-mediatrice` — Trouver un point à égale distance | Sixième | `mediatrice-et-triangles` | `problemes-de-mediatrice` |
-| 190 | `filtrer-les-donnees-d-un-tableau` — Choisir en filtrant un tableau | Sixième | `donnees-tableaux-et-hasard` | `filtrer-les-donnees-d-un-tableau` |
-| 191 | `calculer-un-horaire-ou-une-duree` — Calculer un horaire ou une durée | Sixième | `horaires-et-durees` | `calculer-un-horaire-ou-une-duree` |
-| 192 | `convertir-des-durees` — Convertir des durées | Sixième | `horaires-et-durees` | `convertir-des-durees` |
-| 193 | `trajets-a-vitesse-constante` — Voyager à vitesse constante | Sixième | `horaires-et-durees` | `trajets-a-vitesse-constante` |
-| 194 | `trouver-des-nombres-inconnus` — Plusieurs nombres inconnus | Sixième | `schemas-en-barres-et-motifs` | `trouver-des-nombres-inconnus` |
-| 195 | `patron-et-perspective-du-pave` — Patron et perspective d’un pavé droit | Sixième | `solides-cubes-et-volumes` | `patron-et-perspective-du-pave` |
-| 196 | `programmer-un-chemin` — Programmer un chemin | Sixième | `instructions-sequences-et-chemins` | `programmer-un-chemin` |
+| 186 | `angles-opposes-adjacents-supplementaires` — Angles adjacents, opposés par le sommet, supplémentaires | Sixième | `les-angles-et-la-bissectrice` | `angles-opposes-adjacents-supplementaires` |
+| 187 | `perimetre-de-figures-composees` — Périmètres de figures composées | Sixième | `perimetres-et-aires` | `perimetre-de-figures-composees` |
+| 188 | `problemes-de-mediatrice` — Trouver un point à égale distance | Sixième | `mediatrice-et-triangles` | `problemes-de-mediatrice` |
+| 189 | `filtrer-les-donnees-d-un-tableau` — Choisir en filtrant un tableau | Sixième | `donnees-tableaux-et-hasard` | `filtrer-les-donnees-d-un-tableau` |
+| 190 | `calculer-un-horaire-ou-une-duree` — Calculer un horaire ou une durée | Sixième | `horaires-et-durees` | `calculer-un-horaire-ou-une-duree` |
+| 191 | `convertir-des-durees` — Convertir des durées | Sixième | `horaires-et-durees` | `convertir-des-durees` |
+| 192 | `trajets-a-vitesse-constante` — Voyager à vitesse constante | Sixième | `horaires-et-durees` | `trajets-a-vitesse-constante` |
+| 193 | `trouver-des-nombres-inconnus` — Plusieurs nombres inconnus | Sixième | `schemas-en-barres-et-motifs` | `trouver-des-nombres-inconnus` |
+| 194 | `patron-et-perspective-du-pave` — Patron et perspective d’un pavé droit | Sixième | `solides-cubes-et-volumes` | `patron-et-perspective-du-pave` |
+| 195 | `programmer-un-chemin` — Programmer un chemin | Sixième | `instructions-sequences-et-chemins` | `programmer-un-chemin` |
 
 ## Renvois en avant dans une même classe (0)
 

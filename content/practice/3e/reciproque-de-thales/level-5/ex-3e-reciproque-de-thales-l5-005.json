@@ -1,0 +1,151 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l5-005",
+  "lessonCode": "reciproque-de-thales",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un exercice de brevet",
+    "estimatedMinutes": 8,
+    "tags": [
+      "réciproque de Thalès",
+      "brevet",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Les deux pieds d’un tréteau se croisent en $O$ (figure sans respecter l’échelle). Les points sont alignés dans l’ordre $A, O, B$ et $O, C, D$. $OA = 27{,}9$ cm, $OB = 45$ cm, $OC = 37{,}2$ cm et $OD = 60$ cm. La planche est porté par $(AC)$, le sol par $(BD)$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $\\dfrac{OA}{OB}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.62",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque rapport reste sur sa droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $27{,}9$ par $45$."
+        }
+      ],
+      "feedback": {
+        "correct": "$27{,}9 \\div 45 = 0{,}62$.",
+        "incorrect": "Vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OA}{OB} = 0{,}62$"
+        ],
+        "result": "$0{,}62$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $\\dfrac{OC}{OD}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.62",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque rapport reste sur sa droite."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $37{,}2$ par $60$."
+        }
+      ],
+      "feedback": {
+        "correct": "$37{,}2 \\div 60 = 0{,}62$.",
+        "incorrect": "Vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OC}{OD} = 0{,}62$"
+        ],
+        "result": "$0{,}62$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "La planche est-il parallèle à le sol ? Écris $1$ si « les droites sont parallèles, d’après la réciproque du théorème de Thalès », $2$ si « la réciproque du théorème de Thalès ne permet pas de conclure ».",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P3",
+          "role": "primary"
+        },
+        {
+          "code": "3e_reciproque-de-thales_P1",
+          "role": "secondary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre : 1 ou 2",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Deux conditions : le même ordre, et des rapports égaux."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare $A, O, B$ et $O, C, D$, puis $0{,}62$ et $0{,}62$."
+        }
+      ],
+      "feedback": {
+        "correct": "Les points ne sont pas dans le même ordre : la réciproque ne conclut pas.",
+        "incorrect": "Vérifie l’ordre, puis l’égalité exacte des rapports."
+      },
+      "solution": {
+        "lines": [
+          "la réciproque ne conclut pas"
+        ],
+        "result": "2"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

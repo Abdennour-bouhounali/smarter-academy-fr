@@ -48,4 +48,5 @@ export const WORLDS = {
   'school-chime': () => import('./schoolChime/SchoolChime'),
   'dip-dye': () => import('./dipDye/DipDye'),
   'pen-pal-globe': () => import('./penPalGlobe/PenPalGlobe'),
+  'soapbox-race': () => import('./soapboxRace/SoapboxRace'),
 };

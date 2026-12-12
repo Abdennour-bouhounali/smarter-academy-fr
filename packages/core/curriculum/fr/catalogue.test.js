@@ -173,8 +173,8 @@ describe('the 3e catalogue', () => {
     });
     for (const code of ['difference-de-deux-carres', 'reciproque-de-thales', 'puissances-d-exposant-negatif', 'fonction-affine']) {
       const l = lessons3e.lessons.find((x) => x.code === code);
-      // `reciproque-de-thales` is the only one of the four still to build
-      expect(l.status, code).toBe(code === 'reciproque-de-thales' ? 'coming_soon' : 'available');
+      // the four are built (`reciproque-de-thales` since 2026-12-12)
+      expect(l.status, code).toBe('available');
       expect(l.beyondProgramme.decidedOn, code).toBe('2026-11-30');
       expect(l.beyondProgramme.points, code).toEqual([`P${l.pointsToLearn.length}`]);
       expect(l.beyondProgramme.note, code).toMatch(/R3/);

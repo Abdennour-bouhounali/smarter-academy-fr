@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l1-008",
+  "lessonCode": "reciproque-de-thales",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rapport de longueurs",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rapport",
+      "quotient",
+      "réciproque de Thalès"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les points $K, O, L$ sont alignés dans cet ordre, ainsi que $M, O, N$. $OK = 28{,}8$ cm, $OL = 45$ cm, $OM = 54{,}4$ cm et $ON = 85$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $\\dfrac{OK}{OL}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.64",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur une seule droite : $OK$ et $OL$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $28{,}8$ par $45$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{28{,}8}{45} = 0{,}64$.",
+        "incorrect": "Le numérateur est la longueur du haut du rapport : vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OK}{OL} = \\dfrac{28{,}8}{45} = 0{,}64$"
+        ],
+        "result": "$0{,}64$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $\\dfrac{OM}{ON}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.64",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur une seule droite : $OM$ et $ON$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $54{,}4$ par $85$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{54{,}4}{85} = 0{,}64$.",
+        "incorrect": "Le numérateur est la longueur du haut du rapport : vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OM}{ON} = \\dfrac{54{,}4}{85} = 0{,}64$"
+        ],
+        "result": "$0{,}64$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

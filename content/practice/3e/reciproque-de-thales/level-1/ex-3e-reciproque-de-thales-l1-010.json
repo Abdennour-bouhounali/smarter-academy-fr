@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l1-010",
+  "lessonCode": "reciproque-de-thales",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rapport de longueurs",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rapport",
+      "quotient",
+      "réciproque de Thalès"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les points $P, O, Q$ sont alignés dans cet ordre, ainsi que $V, O, W$. $OP = 11{,}1$ cm, $OQ = 74$ cm, $OV = 14{,}7$ cm et $OW = 98$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $\\dfrac{OP}{OQ}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.15",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur une seule droite : $OP$ et $OQ$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $11{,}1$ par $74$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{11{,}1}{74} = 0{,}15$.",
+        "incorrect": "Le numérateur est la longueur du haut du rapport : vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OP}{OQ} = \\dfrac{11{,}1}{74} = 0{,}15$"
+        ],
+        "result": "$0{,}15$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $\\dfrac{OV}{OW}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.15",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur une seule droite : $OV$ et $OW$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $14{,}7$ par $98$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{14{,}7}{98} = 0{,}15$.",
+        "incorrect": "Le numérateur est la longueur du haut du rapport : vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OV}{OW} = \\dfrac{14{,}7}{98} = 0{,}15$"
+        ],
+        "result": "$0{,}15$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

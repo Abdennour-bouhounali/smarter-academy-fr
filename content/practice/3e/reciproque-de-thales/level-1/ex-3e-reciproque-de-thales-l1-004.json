@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-reciproque-de-thales-l1-004",
+  "lessonCode": "reciproque-de-thales",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rapport de longueurs",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rapport",
+      "quotient",
+      "réciproque de Thalès"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_reciproque-de-thales_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les points $E, O, F$ sont alignés dans cet ordre, ainsi que $G, O, H$. $OE = 18{,}9$ cm, $OF = 45$ cm, $OG = 23{,}1$ cm et $OH = 55$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $\\dfrac{OE}{OF}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.42",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur une seule droite : $OE$ et $OF$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $18{,}9$ par $45$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{18{,}9}{45} = 0{,}42$.",
+        "incorrect": "Le numérateur est la longueur du haut du rapport : vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OE}{OF} = \\dfrac{18{,}9}{45} = 0{,}42$"
+        ],
+        "result": "$0{,}42$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $\\dfrac{OG}{OH}$.",
+      "learningPoints": [
+        {
+          "code": "3e_reciproque-de-thales_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.42",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le rapport se lit sur une seule droite : $OG$ et $OH$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise $23{,}1$ par $55$."
+        }
+      ],
+      "feedback": {
+        "correct": "$\\dfrac{23{,}1}{55} = 0{,}42$.",
+        "incorrect": "Le numérateur est la longueur du haut du rapport : vérifie le sens de la division."
+      },
+      "solution": {
+        "lines": [
+          "$\\dfrac{OG}{OH} = \\dfrac{23{,}1}{55} = 0{,}42$"
+        ],
+        "result": "$0{,}42$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}
