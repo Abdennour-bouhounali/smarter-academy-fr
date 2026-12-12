@@ -2,7 +2,7 @@
 // the lesson's own — ONE list of keys, the modules of the config against the keys that complete them, the memo quizzes
 // and the cards' numbers computed from their figures.
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describeKnowledge, plain, stringsIn } from '../../../../../../common/gameworld/kit/authoring/test/suites.js';
@@ -11,7 +11,8 @@ import { LESSON_CONFIG } from '../lesson.config';
 import { CARDS, KNOWLEDGE } from './knowledge';
 import { KEYS, journey } from './journey';
 import { ladder } from './practice';
-import { MODULE_KEYS, STORY } from './story';
+import { MODULE_KEYS } from './keys';
+import { STORY } from './story';
 import { PLAN_OF } from './trainer';
 import { evidence, POINTS } from './evidence';
 import { FIGURES, K, equal, minus, over, plus, read, times, write } from './math';
@@ -23,20 +24,19 @@ const here = dirname(fileURLToPath(import.meta.url));
 const card = (id) => KNOWLEDGE.graph.nodes.find((n) => n.id === id);
 
 describe(`${ID} — the road and its modules`, () => {
-  it('ONE list of keys, in the order of the docks; math.js holds the same ids; the status script reads it', () => {
+  it('ONE list of keys, in the order of the places; math.js holds the same ids; the status script reads it', () => {
     expect(KEYS).toEqual([K.papillon, K.calcul]);
     const text = readFileSync(join(here, 'journey.js'), 'utf8');
     const found = [...(/KEYS\s*=\s*\[([^\]]*)\]/.exec(text)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
     expect(found).toEqual(KEYS);
-    // forges.js (the forges agent's) quotes each one once it is written
-    const forges = readFileSync(join(here, 'forges.js'), 'utf8');
-    if (!forges.includes('SCAFFOLD')) for (const k of KEYS) expect(forges.includes(`'${k}'`), k).toBe(true);
-    expect(existsSync(join(here, 'story.js'))).toBe(true);
+    // the flat world's places: the lesson's two keys and the story's own window (`partenaire`), each marking its module
+    expect(STORY.places.map((p) => p.key)).toEqual([K.papillon, 'partenaire', K.calcul]);
+    expect(STORY.places.map((p) => p.module)).toEqual([1, 2, 3]);
   });
 
-  it('the journey counts the docks the story plays and the cards of the map; every card has a plan', () => {
+  it('the journey counts the places the story plays and the cards of the map; every card has a plan', () => {
     expect(journey).toBeTruthy();
-    expect(STORY.stages).toHaveLength(3);
+    expect(STORY.places).toHaveLength(3);
     expect(KNOWLEDGE.graph.nodes.length).toBeLessThanOrEqual(15);
     expect(Object.keys(PLAN_OF).sort()).toEqual(KNOWLEDGE.graph.nodes.map((n) => n.id).sort());
     // « Espace brevet » is open from the start, with no key and no run (owner, 2026-11-26)

@@ -1,364 +1,375 @@
-// THE STORY of thales-configuration-papillon in « Les pyramides »: the docks it plays, the forge of each table, the legs,
-// the final mission and the box at noon — every number re-computed, every wrong line answered with a FACT; what Zero
-// and the card « De l’embarcadère précédent » say before each seal names no rule; the tablets carry the recall words.
-// `describeStory` (authoring/test/suites.js) is the ISLANDS' suite — `story.segments`, `story.islands`, bridges and
-// convoys —: this world has none (a kit gap, reported), so the checks of it that apply are written here with the
-// suite's own helpers (`said`, `agreementErrors`, `typographyErrors`, `equalitiesHold`, the bank's `collisions`).
-import { describe, it, expect } from 'vitest';
+// The story of « La course d'orientation »: playable by kit2d, its numbers re-computed by an oracle of its own (the law
+// of cosines, the fourth proportional written out, a length cut at the vertex), its windows in the order of the places,
+// its words born where the lesson names them, its cards short, its voice clean, its number pairs its own in the chapter.
+import { describe, expect, it } from 'vitest';
+import { holesOf } from '../../../../../../common/gameworld/kit2d/copy';
+import { storyErrors } from '../../../../../../common/gameworld/kit2d/world2d';
+import { collisions, readBank, storiesOf } from '../../../../../../common/gameworld/kit/authoring/test/bank';
+import cheneSrc from '../../../../../../common/gameworld/orienteeringRace/places/chene.js?raw';
+import kiosqueSrc from '../../../../../../common/gameworld/orienteeringRace/places/kiosque.js?raw';
+import prairieSrc from '../../../../../../common/gameworld/orienteeringRace/places/prairie.js?raw';
+import { K, MODULE_KEYS } from './keys';
 import {
-  agreementErrors,
-  equalitiesHold,
-  said,
-  stringsIn,
-  typographyErrors,
-} from '../../../../../../common/gameworld/kit/authoring/test/suites.js';
-import { collisions, readBank, storiesOf } from '../../../../../../common/gameworld/kit/authoring/test/bank.js';
-import { boxesOf } from '../../../../../../common/gameworld/kit/authoring/forgeBlocks';
-import { rng } from '../../../../../../common/gameworld/kit/random';
-import { WORLD_TEXT, withStory } from '../../../../../../common/gameworld/nilePyramids/strings';
-import { STAGE_IDS, stageRoute } from '../../../../../../common/gameworld/nilePyramids/logic';
-import { BOX_IMAGE, BOX_OH, HALF, MISSION_AB, MISSION_H, MODULE_KEYS, SAY, STORY } from './story';
-import { TABLETS } from './tablets';
-import { KEYS } from './journey';
-import { LEGS } from './run';
-import { FACE, K, NUMBERS, PLATEAU, RIVER, equal, over, times, write } from './math';
+  BALISES,
+  BENCH_I,
+  COPY_1,
+  COPY_2,
+  COPY_3,
+  ELBOW,
+  HAZEL,
+  HOOK,
+  KIOSK,
+  OAK,
+  OAK_PREDICT,
+  OAK_REVERSE,
+  PARTNER,
+  POST,
+  STORY,
+  TAPE,
+  WELL,
+  WELL_PREDICT,
+  WELL_REVERSE,
+  WOOD,
+} from './story';
+import { spoken } from './voice';
 
-const ID = 'thales-configuration-papillon';
-const MI = NUMBERS.mission;
-const BX = NUMBERS.box;
-const T = withStory(WORLD_TEXT, STORY.text);
-
-const RIGHT_MISSION = {
-  ah: MI.shadow,
-  hb: HALF,
-  ab: MISSION_AB,
-  why: 'vertical',
-  rn: '3',
-  rd: '219',
-  mn: '2',
-  h: '146',
+// ── AN ORACLE OF ITS OWN: plain arithmetic, nothing of the world's or the lesson's code ──
+/** x such that a / b = c / x. */
+const fourth = (a, b, c) => (c * b) / a;
+/** Are a / b and c / d equal, by the cross product? */
+const same = (a, b, c, d) => a * d === b * c;
+/** The angle at the vertex, in degrees, of a triangle of sides a, b (around it) and c (in front). */
+const angle = (a, b, c) => (Math.acos((a * a + b * b - c * c) / (2 * a * b)) * 180) / Math.PI;
+const right = (list) => list.filter((c) => c.right).map((c) => c.text);
+const place = (id) => STORY.places.find((p) => p.id === id);
+/** Every text of a part of the story (a function is called on plain values). */
+const textsOf = (part) => {
+  const out = [];
+  const walk = (v) => {
+    if (typeof v === 'string') out.push(v);
+    else if (typeof v === 'function') out.push(String(v('OA′', 'OE', 'OA', 'OE')));
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => k !== 'formula' && walk(x));
+  };
+  walk(part);
+  return out;
 };
-const RIGHT_BOX = {
-  p1: 'H',
-  p2: 'H′',
-  why: 'vertical',
-  r1n: 'OH′',
-  r1d: 'OH',
-  r2n: 'S′H′',
-  r2d: 'SH',
-  o1: BX.fromEdge,
-  o2: HALF,
-  oh: BOX_OH,
-  a: BX.depth,
-  b: MISSION_H,
-  c: BOX_OH,
-  img: BOX_IMAGE,
-};
-
-/** A game that records what the story makes it say. */
-const fakeGame = ({ done = {}, log = [] } = {}) => {
-  const says = [];
-  return { says, done, log, T, say: (t) => says.push(t) };
-};
-/** A log through the three docks, as the world writes it (no workshop: dock 2 is not on France's map). */
-const LOG = [
-  { stage: 'river', step: 'ferry', kind: 'ferry', typed: '468', fact: 'slack' },
-  { stage: 'river', step: 'ferry', kind: 'ferry', typed: '416', fact: 'ties' },
-  { stage: 'summit', step: 'capstone', kind: 'capstone', typed: '1/36', fact: 'sits' },
-];
-/** Every string a card prints: its title, its lead, the words of its lines. */
-const cardStrings = (card) => [
-  card.title,
-  ...card.lead,
-  ...card
-    .lines()
-    .flatMap((l) => l.tokens)
-    .flatMap((t) =>
-      typeof t === 'string' ? [t] : t?.frac ? [t.frac.n, t.frac.d].filter((x) => typeof x === 'string') : [],
+const talkBefore = (id, key) => {
+  const entries = Object.entries(STORY.talk[id]);
+  return Object.fromEntries(
+    entries.slice(
+      0,
+      entries.findIndex(([k]) => k === key),
     ),
-];
-const SO = T.stage.objective;
+  );
+};
 
-describe(`${ID} — the story hands the world what it asks (nilePyramids/Game.js header)`, () => {
-  it('three docks, sailed 3 → 4 → 5; one forge per table, the keys in the order of the docks', () => {
-    expect(STORY.stages).toEqual(['river', 'summit', 'plateau']);
-    expect(stageRoute(STORY.stages)).toEqual([2, 3, 4]);
-    expect(STORY.forges).toEqual({ river: K.papillon, summit: K.calcul });
-    expect(Object.values(STORY.forges)).toEqual(KEYS);
-    for (const id of Object.keys(STORY.forges)) expect(STAGE_IDS).toContain(id);
+describe('the story', () => {
+  it('holds everything a kit2d world needs', () => {
+    expect(storyErrors(STORY)).toEqual([]);
+  });
+  it('three places, three windows in their order; the modules 1, 2, 3; the keys of the modules', () => {
+    expect(STORY.places.map((p) => p.id)).toEqual(['kiosque', 'chene', 'prairie']);
+    expect(STORY.places.map((p) => p.key)).toEqual([K.papillon, PARTNER, K.calcul]);
+    expect(Object.keys(STORY.windows)).toEqual([K.papillon, PARTNER, K.calcul]);
+    expect(STORY.places.map((p) => p.module)).toEqual([1, 2, 3]);
+    expect(MODULE_KEYS[1]).toEqual([K.papillon]);
+    for (const p of STORY.places) expect([...p.name].length, p.name).toBeLessThanOrEqual(16);
+  });
+  it('the opening question: 48 × 85 ÷ 51 = 80 m of path, 70 m of tape: 10 m are missing', () => {
+    expect(fourth(HOOK.OA, HOOK.OE, HOOK.AB)).toBe(HOOK.EF);
+    expect(same(HOOK.OA, HOOK.OE, HOOK.OB, HOOK.OF)).toBe(true);
+    expect(HOOK.EF - HOOK.tape).toBe(10);
+    expect(STORY.hook.right).toBe('non');
+    expect(STORY.hook.proved).toContain('10 m');
+    expect(STORY.hook.problem.lines.join(' ')).toContain('[[80]]');
+    expect(STORY.hook.problem.lines.join(' ')).toContain('[[10]]');
+    // the map's triangle exists
+    expect(angle(HOOK.OA, HOOK.OB, HOOK.AB)).toBeGreaterThan(20);
   });
 
-  it('the felucca’s legs are the written world’s, keyed by the dock they leave: 2 and 3', () => {
-    expect(STORY.legs).toBe(LEGS);
-    expect(Object.keys(STORY.legs).sort()).toEqual(['2', '3']);
+  it('le kiosque: 36/90 = 48/120 = 30/75 = 0,4; the bench I; the balises; the hazel path; Timéo; the copy', () => {
+    const M = KIOSK;
+    expect([M.OA / M.OE, M.OB / M.OF, M.AB / M.EF]).toEqual([0.4, 0.4, 0.4]);
+    expect(angle(M.OA, M.OB, M.AB)).toBeCloseTo(38.62, 1);
+    // the wrong parts: inverted (2,5), the gap (54)
+    expect(M.OE / M.OA).toBe(2.5);
+    expect(M.OE - M.OA).toBe(54);
+    for (const c of BENCH_I) expect(same(c.IK, c.IP, c.IL, c.IQ), JSON.stringify(c)).toBe(true);
+    // four crossings, four ratios: a new one after a miss is a new number
+    expect(new Set(BENCH_I.map((c) => c.IK / c.IP)).size).toBe(4);
+    expect(same(M.OA, BALISES.a.far, M.OB, BALISES.b.far)).toBe(true);
+    expect(M.OA / BALISES.a.far).toBe(0.4);
+    expect([M.OA / BALISES.a.near, M.OB / BALISES.b.near]).toEqual([0.75, 0.75]);
+    expect(same(M.OA, HAZEL.OC, M.OB, HAZEL.OD)).toBe(false);
+    expect(M.OA / HAZEL.OC).toBe(0.4);
+    expect(Math.round((M.OB / HAZEL.OD) * 100) / 100).toBe(0.44);
+    // Timéo: OA with OF
+    expect([M.OA / M.OF, M.AB / M.EF]).toEqual([0.3, 0.4]);
+    const C = COPY_1;
+    expect([C.OR / C.OU, C.OS / C.OV]).toEqual([0.6, 0.6]);
+    expect(place('kiosque').set.copy.lines.join(' ')).toContain('[[0,6]]');
   });
 
-  it('the modules need the keys of their docks; the last dock needs both', () => {
-    expect(MODULE_KEYS).toEqual({ 1: [K.papillon], 2: [K.papillon, K.calcul], 3: [K.papillon, K.calcul] });
+  it('le vieux chêne: the 6e 0,6; the tape 0,5; the predictions; 66/110; the bent alley; the copy 0,6 and 0,4', () => {
+    const M = OAK;
+    expect([M.OA / M.OE, M.OB / M.OF, M.AB / M.EF]).toEqual([0.6, 0.6, 0.6]);
+    expect(angle(M.OA, M.OB, M.AB)).toBeCloseTo(39.4, 1);
+    expect([TAPE.OM / M.OE, TAPE.ON / M.OF, TAPE.MN / M.EF]).toEqual([0.5, 0.5, 0.5]);
+    expect(STORY.talk.chene.threeOk).toContain('0,5');
+    expect(OAK_PREDICT.map(([d]) => d / M.OE)).toEqual([0.3, 0.8, 0.45, 0.9]);
+    // the predictions are four different ratios, none of them the tape's
+    expect(new Set(OAK_PREDICT.map(([d]) => d)).size).toBe(4);
+    expect(OAK_PREDICT.map(([d]) => d)).not.toContain(TAPE.OM);
+    expect(OAK_REVERSE).toEqual([M.OB, M.OF]);
+    // the trap of the « traverse »: AE is 48 longer than OE
+    expect(M.OA + M.OE - M.OE).toBe(48);
+    expect([(M.OA / (M.OA + M.OE)) * 1000, (M.OB / (M.OB + M.OF)) * 1000].map(Math.round)).toEqual([375, 375]);
+    expect([ELBOW.OB / ELBOW.OF, ELBOW.AB / ELBOW.EF]).toEqual([0.6, 0.75]);
+    expect([COPY_2.OM / COPY_2.OE, COPY_2.OA / COPY_2.OE]).toEqual([0.6, 0.4]);
   });
 
-  it('the story changes only the words of the noon card and of the end; the rest is the world’s', () => {
-    expect(T.docks).toEqual(WORLD_TEXT.docks);
-    expect(T.stage.objective.capstone).toBe(WORLD_TEXT.stage.objective.capstone);
-    expect(T.stage.objective.noon).not.toBe(WORLD_TEXT.stage.objective.noon);
-    expect(T.stage.fact).toBe(WORLD_TEXT.stage.fact);
-  });
-});
-
-describe(`${ID} — the summit is playable without the workshop (gate A, F2)`, () => {
-  it('Zero states the pyramid’s base on arriving; the world’s register gives it too (FACE.base), and the platform', () => {
-    const g = fakeGame();
-    STORY.onArrive(g, 'summit');
-    expect(g.says[0]).toContain(`${FACE.base} m`);
-    // what the stone-cutter's order is made from: 99 × 1/36 = 2,75, the platform left at the summit's top
-    expect(write(times(FACE.base, '1/36'))).toBe('2,75');
-  });
-  it('the recall card of the summit reads the river only — nothing of a workshop', () => {
-    expect(STORY.recall(fakeGame(), 'summit')).toEqual([
-      `$AS = ${RIVER.AS}$ m, $SE = ${RIVER.SE}$ m et $ER = ${RIVER.ER}$ m.`,
-    ]);
-    expect(STORY.recall(fakeGame({ log: LOG }), 'summit')).toHaveLength(2);
-    expect(STORY.recall(fakeGame({ log: LOG }), 'summit')[1]).toContain(T.fact.ties);
-  });
-});
-
-describe(`${ID} — the morning mission: his 4e tool and K2’s join (design § 2)`, () => {
-  it('its numbers: AB = 104 + 115 = 219; 3/219 = 2/h gives h = 146 — the world’s pyramid', () => {
-    expect(HALF).toBe(MI.half);
-    expect(MISSION_AB).toBe(MI.AB);
-    expect(MISSION_H).toBe(MI.h);
-    expect(MISSION_H).toBe(PLATEAU.h);
-    // the distractors: 104 alone gives 208/3; the ratio upside down 328,5
-    expect(equal(over(times(MI.shadow, MI.stick), MI.stickShadow), '208/3')).toBe(true);
-    expect(equal(over(times(MISSION_AB, MI.stickShadow), MI.stick), '328,5')).toBe(true);
+  it('la prairie fermée: EF = 50; 90, 32, 57; PQ = 60 (90, 15); the predictions; OE = 119; GK = 64; Timéo 32; the copy', () => {
+    const M = WELL;
+    expect(fourth(M.OA, M.OE, M.AB)).toBe(M.EF);
+    expect(fourth(M.OB, M.OF, M.AB)).toBe(M.EF);
+    expect(same(M.OA, M.OE, M.OB, M.OF)).toBe(true);
+    expect(fourth(M.OA, M.OA + M.OE, M.AB)).toBe(90);
+    expect(fourth(M.OE, M.OA, M.AB)).toBe(32);
+    expect(M.AB + (M.OE - M.OA)).toBe(57);
+    const P = POST;
+    const OP = P.KP - P.OK;
+    expect(OP).toBe(72);
+    expect(same(P.OK, OP, P.OL, P.OQ)).toBe(true);
+    expect(fourth(P.OK, OP, P.KL)).toBe(60);
+    expect(fourth(P.OK, P.KP, P.KL)).toBe(90);
+    expect(fourth(OP, P.OK, P.KL)).toBe(15);
+    expect(angle(P.OK, P.OL, P.KL)).toBeGreaterThan(20);
+    expect(WELL_PREDICT.map((c) => fourth(c.OR, c.OU, c.RS))).toEqual([24, 35, 21, 48]);
+    // each triangle of the predictions exists (drawn isosceles: OS = OR)
+    for (const c of WELL_PREDICT) expect(c.RS).toBeLessThan(2 * c.OR);
+    expect(fourth(M.AB, WELL_REVERSE.leg, M.OA)).toBe(119);
+    const W = WOOD;
+    expect(fourth(W.GH, W.KL, W.OG)).toBe(40);
+    expect(W.OG + fourth(W.GH, W.KL, W.OG)).toBe(64);
+    expect(fourth(M.OE, M.OA, M.AB)).toBe(32);
+    const C = COPY_3;
+    expect(C.GK - C.OG).toBe(63);
+    expect(fourth(C.OG, C.GK - C.OG, C.GH)).toBe(54);
   });
 
-  it('the right card is accepted, an equal fraction too; Zero flies to the h he wrote; no line of k', () => {
-    expect(STORY.mission.check(RIGHT_MISSION)).toBe('ok');
-    expect(STORY.mission.check({ ...RIGHT_MISSION, rn: '1', rd: '73' })).toBe('ok');
-    expect(STORY.mission.height({ ...RIGHT_MISSION, h: '328,5' })).toBe('328,5');
-    const names = STORY.mission.lines().flatMap((l) => boxesOf(l.tokens).map((t) => t.slot ?? t.choice));
-    expect(names.sort()).toEqual(Object.keys(RIGHT_MISSION).sort());
-    expect(JSON.stringify(STORY.mission.lines())).not.toMatch(/k =|73/);
+  it('the check-up, the windows and the last round compute', () => {
+    expect(18 / 24).toBe(0.75);
+    expect(fourth(40, 25, 32)).toBe(20);
+    expect((25 * 40) / 32).toBe(31.25);
+    expect(fourth(14, 35, 12)).toBe(30);
+    expect(fourth(16, 40, 14)).toBe(35);
+    expect((14 * 16) / 40).toBe(5.6);
+    expect(33 - 9).toBe(24);
+    expect(0.6 * 45).toBe(27);
+    expect(153 - 68).toBe(85);
+    expect((40 * 85) / 68).toBe(50);
+    expect(STORY.windows[K.calcul].formula).toContain('153 - 68 = 85');
   });
 
-  it('every wrong line is answered with a fact — the whole base for the half, a reason, the ratio upside down, h', () => {
-    const wrong = [
-      { hb: PLATEAU.base },
-      { ah: '0', hb: MI.shadow },
-      { ab: '220' },
-      { why: 'length' },
-      { why: 'shadow' },
-      { rn: '219', rd: '3' },
-      { rn: '3', rd: '104' },
-      { mn: '3' },
-      { h: '328,5' },
-      { h: '69' },
+  it('no pair of the story stands in the bank or on a line of another story of the chapter', () => {
+    const groups = {
+      hook: [HOOK.OA, HOOK.OE, HOOK.OB, HOOK.OF, HOOK.AB, HOOK.EF],
+      kiosk: [KIOSK.OA, KIOSK.OE, KIOSK.OB, KIOSK.OF, KIOSK.AB, KIOSK.EF],
+      bench: BENCH_I.flatMap((c) => [c.IK, c.IP, c.IL, c.IQ]),
+      balises: [BALISES.a.near, BALISES.b.near],
+      hazel: [HAZEL.OC, HAZEL.OD],
+      copy1: Object.values(COPY_1),
+      oak: [OAK.OA, OAK.OE, OAK.OB, OAK.OF, OAK.AB, OAK.EF],
+      tape: Object.values(TAPE),
+      copy2: Object.values(COPY_2),
+      well: [WELL.OA, WELL.OE, WELL.OB, WELL.OF, WELL.AB, WELL.EF, WELL.OA + WELL.OE],
+      post: [POST.OK, POST.KP, POST.KL, POST.KP - POST.OK],
+      predict: WELL_PREDICT.flatMap((c) => [c.OR, c.OU, c.RS]),
+      wood: Object.values(WOOD),
+      copy3: Object.values(COPY_3),
+    };
+    // the pairs a sentence of the story writes together: each ratio and each calculation
+    const pairs = [
+      ...[
+        [HOOK.OA, HOOK.OE],
+        [HOOK.OB, HOOK.OF],
+        [HOOK.AB, HOOK.EF],
+        [KIOSK.OA, KIOSK.OE],
+        [KIOSK.OB, KIOSK.OF],
+        [KIOSK.AB, KIOSK.EF],
+        [OAK.OA, OAK.OE],
+        [OAK.OB, OAK.OF],
+        [OAK.AB, OAK.EF],
+        [TAPE.OM, OAK.OE],
+        [TAPE.ON, OAK.OF],
+        [TAPE.MN, OAK.EF],
+        [WELL.OA, WELL.OE],
+        [WELL.AB, WELL.EF],
+        [WELL.OA, WELL.OA + WELL.OE],
+        [POST.OK, POST.KP],
+        [WELL.AB, WELL_REVERSE.leg],
+        [COPY_1.OR, COPY_1.OU],
+        [COPY_1.OS, COPY_1.OV],
+        [COPY_2.OM, COPY_2.OE],
+        [COPY_2.OA, COPY_2.OE],
+        [COPY_3.OG, COPY_3.GK],
+        [COPY_3.OG, COPY_3.GH],
+        [HAZEL.OC, HAZEL.OD],
+        [18, 24],
+        [33, 9],
+        [14, 35],
+        [16, 40],
+      ],
+      ...BENCH_I.flatMap((c) => [
+        [c.IK, c.IP],
+        [c.IL, c.IQ],
+      ]),
+      ...WELL_PREDICT.flatMap((c) => [
+        [c.OR, c.OU],
+        [c.RS, fourth(c.OR, c.OU, c.RS)],
+      ]),
     ];
-    for (const w of wrong) {
-      const out = STORY.mission.check({ ...RIGHT_MISSION, ...w });
-      expect(out, JSON.stringify(w)).not.toBe('ok');
-      said(out);
-      expect(typographyErrors(out), out).toEqual([]);
-      expect(out).not.toMatch(/faux|erreur/i);
-    }
-  });
-});
-
-describe(`${ID} — noon: Ibn al-Haytham’s box, the sheet the image fills (design § 2)`, () => {
-  it('OH = 177 + 115 = 292; S′H′ = 0,5 × 146 / 292 = 0,25', () => {
-    expect(BOX_OH).toBe(BX.OH);
-    expect(BOX_IMAGE).toBe(BX.image);
-    expect(STORY.box.check(RIGHT_BOX)).toBe('ok');
-  });
-
-  it('the sheet is the world’s fact: too big (half base forgotten, ratio upside down), the image overflows (whole base)', () => {
-    const halfForgot = write(over(times(BX.depth, MISSION_H), BX.fromEdge));
-    expect(halfForgot).toBe(BX.halfForgot);
-    const wholeBase = write(over(times(BX.depth, MISSION_H), String(Number(BX.fromEdge) + Number(PLATEAU.base))));
-    expect(wholeBase).toBe(BX.wholeBase);
-    const inverted = write(over(times(BOX_OH, BX.depth), MISSION_H));
-    expect(inverted).toBe('1');
-    for (const img of ['0,41', inverted]) {
-      const out = STORY.box.check({ ...RIGHT_BOX, img });
-      expect(out, img).toMatch(/trop grande/);
-      said(out);
-    }
-    const out = STORY.box.check({ ...RIGHT_BOX, img: '0,18' });
-    expect(out).toMatch(/déborde/);
-    // the length ACROSS the hole (OH + OH′ = 292,5) gives 0,2496…: the world answers it truthfully, « déborde »
-    expect(STORY.box.check({ ...RIGHT_BOX, img: '0,2496' })).toMatch(/déborde/);
-  });
-
-  it('every true writing is accepted: the points in either order, any two ratios of the chain, all upside down', () => {
-    expect(STORY.box.check({ ...RIGHT_BOX, p1: 'H′', p2: 'H' })).toBe('ok');
-    expect(STORY.box.check({ ...RIGHT_BOX, r1n: 'OS′', r1d: 'OS' })).toBe('ok');
-    expect(STORY.box.check({ ...RIGHT_BOX, r1n: 'OH', r1d: 'OH′', r2n: 'SH', r2d: 'S′H′' })).toBe('ok');
-    expect(STORY.box.check({ ...RIGHT_BOX, o1: HALF, o2: BX.fromEdge })).toBe('ok');
-  });
-
-  it('a right sheet with a line that does not say why is answered with that line’s fact', () => {
-    const wrong = [
-      { p1: 'S′' },
-      { why: 'shadow' },
-      { r2n: 'SH', r2d: 'S′H′' },
-      { r1n: 'OH', r1d: 'OH′' },
-      { o2: PLATEAU.base },
-      { oh: '291' },
-      { b: '73' },
-      { a: '0,25' },
-    ];
-    for (const w of wrong) {
-      const out = STORY.box.check({ ...RIGHT_BOX, ...w });
-      expect(out, JSON.stringify(w)).not.toBe('ok');
-      said(out);
-      expect(typographyErrors(out), out).toEqual([]);
-    }
-    expect(STORY.box.check({ ...RIGHT_BOX, img: '' })).toMatch(/Ligne 4/);
-  });
-
-  it('the image’s 0,25 m is written nowhere before the card asks it: not in the cards, Zero, the recall, the texts', () => {
-    const before = [
-      ...cardStrings(STORY.mission),
-      ...cardStrings(STORY.box),
-      ...Object.values(SAY),
-      ...stringsIn(STORY.text),
-      ...['river', 'summit', 'plateau'].flatMap((id) => STORY.recall(fakeGame({ log: LOG }), id)),
-    ];
-    for (const s of before) expect(s, s).not.toMatch(/0,25|0\{,\}25/);
-  });
-});
-
-describe(`${ID} — the cards and the sentences are French and whole`, () => {
-  it('the cards: at most four lines, four boxes a line; a schematic figure each', () => {
-    for (const card of [STORY.mission, STORY.box]) {
-      const lines = card.lines();
-      expect(lines.length).toBeLessThanOrEqual(4);
-      for (const l of lines) expect(l.tokens.filter((t) => typeof t === 'object').length).toBeLessThanOrEqual(4);
-      expect(card.figure.points).toBeTruthy();
-      expect(card.figure.ariaLabel).toBeTruthy();
+    expect(Object.values(groups).flat().length).toBeGreaterThan(50);
+    const stories = storiesOf({ exceptId: 'thales-configuration-papillon' });
+    expect(stories.length).toBeGreaterThanOrEqual(1);
+    const bank = readBank('thales-configuration-papillon');
+    for (const p of pairs) {
+      // a line where two small numbers meet is everywhere: the lines are read for pairs with a number ≥ 10
+      if (Math.max(...p) < 10) continue;
+      expect(collisions(bank, p, { stories }).clear, p.join(' ; ')).toBe(true);
     }
   });
 
-  it('every sentence agrees with its numbers, and its typography is French', () => {
-    const all = [
-      ...cardStrings(STORY.mission),
-      ...cardStrings(STORY.box),
-      ...Object.values(SAY),
-      ...stringsIn(STORY.text),
-      ...stringsIn(TABLETS),
-      ...['river', 'summit', 'plateau'].flatMap((id) => STORY.recall(fakeGame({ log: LOG }), id)),
-    ];
-    expect(all.length).toBeGreaterThan(20);
-    for (const s of all) {
-      said(s);
-      expect(agreementErrors(s), s).toEqual([]);
-      expect(typographyErrors(s), s).toEqual([]);
-    }
-    for (const s of Object.values(SAY)) expect(s).not.toMatch(/\$|\\/);
-  });
-
-  it('its numbers are the platform’s own: no pair of the mission and the box on one line of the bank or of a story', () => {
-    const bank = readBank(ID);
-    const stories = storiesOf({ exceptId: ID });
-    const nums = ['104', '115', '219', '230', '146', '177', '292', '0,5'];
-    for (let i = 0; i < nums.length; i += 1)
-      for (let j = i + 1; j < nums.length; j += 1) {
-        const c = collisions(bank, [nums[i], nums[j]], { stories });
-        expect([c.named, c.bankLines, c.storyLines], `${nums[i]} ; ${nums[j]}`).toEqual([false, [], []]);
-      }
-  });
-});
-
-describe(`${ID} — no rule before its key: Zero, the recall card and the legs`, () => {
-  /** The words of each key: no sentence played before its seal says them. */
-  const WORDS = {
-    [K.papillon]: /Thalès|papillon|demi-tour|parallèle|∥|\\parallel/i,
-    [K.calcul]: /part du sommet|depuis le sommet|recoll|j’enlève/i,
-  };
-  const g = fakeGame({ log: LOG });
-  const say = (id) => {
-    const x = fakeGame({ log: LOG });
-    STORY.onArrive(x, id);
-    return x.says;
-  };
-  /** The sentences of the legs a student can meet, over many seeds. */
-  const legLines = (i) =>
-    Array.from({ length: 40 }, (_, n) => LEGS[i].round(1, rng(n * 31 + i + 1), n)).flatMap((r) => [r.ask, ...r.why]);
-  const BEFORE = {
-    [K.papillon]: [
-      T.docks[2],
-      ...say('river'),
-      ...STORY.recall(g, 'river'),
-      SO.bankStart,
-      SO.plan,
-      ...['place', 'hint', 'planted', 'rope', 'note'].map((k) => T.stage.riverPlan[k]),
-      ...Object.values(T.stage.riverPlan.fact),
-      SO.ferry,
-      SO.forge,
-    ],
-    [K.calcul]: [
-      T.docks[3],
-      ...say('summit'),
-      ...STORY.recall(g, 'summit'),
-      SO.climb,
-      SO.capstone,
-      SO.forge,
-      T.stage.order.capstone.ask(),
-      ...legLines(2),
-    ],
-  };
-
-  it('what is said before each forge names no key still missing', () => {
-    for (const [key, lines] of Object.entries(BEFORE)) {
-      expect(lines.length, key).toBeGreaterThan(3);
-      for (const line of lines) {
-        said(line);
-        expect(line, `${key}: ${line}`).not.toMatch(WORDS[key]);
+  it('every question has ONE right answer and two wrong ones, each with its reason; every family is met', () => {
+    for (const q of [...STORY.check.questions, ...STORY.rush.questions]) {
+      expect(q.wrong, q.q).toHaveLength(2);
+      for (const [t, why] of q.wrong) {
+        expect(t, q.q).not.toBe(q.right);
+        expect(why.length, q.q).toBeGreaterThan(10);
       }
     }
-    // after K1's seal, Zero names K1 (the story of Thalès de Milet) — never K2
-    const x = fakeGame();
-    STORY.afterKey[K.papillon](x);
-    expect(x.says[0]).toMatch(/Thalès de Milet/);
-    expect(x.says[0]).not.toMatch(WORDS[K.calcul]);
+    const lists = [
+      ...STORY.rush.sort.map((s) => [s.text, s.choices]),
+      ...STORY.places.flatMap((p) =>
+        Object.entries(p.set)
+          .filter(([, v]) => Array.isArray(v) && v[0]?.text)
+          .map(([k, v]) => [`${p.id}.${k}`, v]),
+      ),
+    ];
+    expect(lists.length).toBeGreaterThanOrEqual(14);
+    for (const [name, list] of lists) {
+      expect(right(list), name).toHaveLength(1);
+      expect(list.length, name).toBe(3);
+      for (const c of list.filter((x) => !x.right)) expect(c.why.length, `${name}: ${c.text}`).toBeGreaterThan(10);
+      for (const c of list) if (c.family) expect(Object.keys(STORY.families), name).toContain(c.family);
+    }
+    const met = new Set(lists.flatMap(([, list]) => list.map((c) => c.family)).filter(Boolean));
+    const sources = kiosqueSrc + cheneSrc + prairieSrc;
+    for (const f of Object.keys(STORY.families)) expect(met.has(f) || sources.includes(`'${f}'`), f).toBe(true);
   });
 
-  it('Zero says a fact on arriving, the same twice; the recall card is at most three lines', () => {
-    for (const id of STORY.stages) {
-      const x = fakeGame({ log: LOG });
-      STORY.onArrive(x, id);
-      STORY.onArrive(x, id);
-      expect(x.says).toHaveLength(2);
-      expect(x.says[0]).toBe(x.says[1]);
-      expect(STORY.recall(x, id).length).toBeLessThanOrEqual(3);
+  it('« papillon » is born at the end of the kiosk, « partenaire » at the end of the oak', () => {
+    const before = [STORY.hello, STORY.hook.ask, STORY.hook.after, ...textsOf(STORY.check)];
+    const kiosk = [...before, ...textsOf(talkBefore('kiosque', 'word')), ...textsOf(place('kiosque').set)];
+    for (const t of kiosk.filter((x) => !/^La 3e|copy/.test(x))) expect(t, t).not.toMatch(/papillon/i);
+    expect(STORY.talk.kiosque.word).toMatch(/configuration en papillon/);
+    for (const t of textsOf(talkBefore('chene', 'word'))) expect(t, t).not.toMatch(/partenaire/);
+    expect(STORY.talk.chene.word).toMatch(/partenaire/);
+  });
+
+  it('every sentence of a place’s talk is used by the place, and the place asks for none that is not written', () => {
+    for (const [id, src] of [
+      ['kiosque', kiosqueSrc],
+      ['chene', cheneSrc],
+      ['prairie', prairieSrc],
+    ]) {
+      const used = new Set([...src.matchAll(/\bT\.([A-Za-z0-9]+)/g)].map((m) => m[1]));
+      const written = Object.keys(STORY.talk[id]);
+      expect(
+        written.filter((k) => !used.has(k)),
+        `${id}: written, never said`,
+      ).toEqual([]);
+      expect(
+        [...used].filter((k) => !written.includes(k)),
+        `${id}: said, never written`,
+      ).toEqual([]);
     }
-    expect(STORY.recall(fakeGame({ log: LOG }), 'river')).toEqual([]);
-    expect(STORY.recall(fakeGame({ log: LOG }), 'plateau')).toHaveLength(1);
+  });
+  it('every formula of the story is KaTeX: no bare calculation outside the dollars', () => {
+    for (const t of textsOf({ ...STORY, voice: null })) {
+      const plain = t.split(/\$[^$]*\$/).join(' ');
+      expect(plain, t).not.toMatch(/\d\s*[=×÷]\s*\d|\d\s+[-+]\s+\d|\\[a-z]+|∥/);
+      expect(t.split('$').length % 2, t).toBe(1);
+    }
+  });
+  it('never the word « faux »', () => {
+    expect(/\bfaux\b|\bfausse\b/i.test(JSON.stringify({ ...STORY, voice: null }))).toBe(false);
+  });
+  it('a card is four lines at most: ≤ 150 characters, Zéro’s ≤ 100, and a formula of his card is short with one « = »', () => {
+    for (const talk of Object.values(STORY.talk))
+      for (const [k, v] of Object.entries(talk)) {
+        const t = typeof v === 'function' ? String(v('A′B′', 'EF', 'AB', 'EF')) : v;
+        expect(t.length, k).toBeLessThanOrEqual(150);
+        if (/Q$/.test(k)) continue;
+        // a fraction is as wide as its longer term
+        const shownOf = (f) =>
+          f
+            .replace(/\\dfrac\{([^{}]*)\}\{([^{}]*)\}/g, (m, a, b) => (a.length > b.length ? a : b))
+            .replace(/\\times/g, '×')
+            .replace(/\\[a-z]+|[{}^]/g, '')
+            .replace(/\s+/g, ' ');
+        if (!/(How|Small|Btn)$|^goal/.test(k))
+          expect(t.replace(/\$([^$]*)\$/g, (m, f) => shownOf(f)).length, k).toBeLessThanOrEqual(100);
+        for (const [, f] of t.matchAll(/\$([^$]*)\$/g)) {
+          expect((f.match(/=/g) ?? []).length, `${k}: ${f}`).toBeLessThanOrEqual(1);
+          expect(shownOf(f).length, `${k}: ${f}`).toBeLessThanOrEqual(18);
+        }
+      }
+  });
+  it('a copy prints none of its holes’ answers outside its holes', () => {
+    for (const copy of [STORY.hook.problem, ...STORY.places.map((p) => p.set.copy)]) {
+      const holes = holesOf(copy);
+      const printed = copy.lines.map((l) => l.replace(/\[\[[^\]]*\]\]/g, ' ')).join(' ');
+      for (const h of new Set(holes)) {
+        if (!/^\d/.test(h)) continue;
+        expect(printed, `${h}`).not.toMatch(new RegExp(`(?<![0-9,])${h.replace(',', '[,.]|\\{,\\}')}(?![0-9])`));
+      }
+    }
+  });
+  it('French typography: a no-break space before « : », « ? », « ! » outside the formulas', () => {
+    for (const t of textsOf({ ...STORY, voice: null })) {
+      const plain = t.split(/\$[^$]*\$/).join(' ');
+      expect(plain, t).not.toMatch(/ [:?!;]/);
+    }
   });
 });
 
-describe(`${ID} — the tablets: the recall words, true formulas`, () => {
-  const RECALL = {
-    [K.papillon]: ['théorème de Thalès', 'papillon', 'demi-tour'],
-    [K.calcul]: ['part du sommet', 'depuis le sommet'],
-  };
-  it('one tablet per key: its recall words outside a formula; two lines, two formulas, one note at most', () => {
-    expect(Object.keys(TABLETS)).toEqual(KEYS);
-    for (const key of KEYS) {
-      const t = TABLETS[key];
-      const words = `${t.title} ${t.lines.join(' ')}`.replace(/\$[^$]+\$/g, ' ');
-      for (const w of RECALL[key]) expect(words, `${key}: ${w}`).toContain(w);
-      expect(t.lines.length).toBeLessThanOrEqual(2);
-      expect(t.math.length).toBeLessThanOrEqual(2);
-      expect(t.notes.length).toBeLessThanOrEqual(1);
-      for (const n of t.notes) expect(n).not.toMatch(/\$|\\/);
+describe('the voice', () => {
+  const lines = Object.entries(STORY.voice.lines);
+  it('reads the letters one by one, the fractions « sur », never a sign or a dollar', () => {
+    expect(spoken('$\\dfrac{OA}{OE} = \\dfrac{OB}{OF}$')).toBe('O A sur O E est égal à O B sur O F');
+    expect(spoken('$[EF]$ et $(AE)$')).toBe('le segment E F et la droite A E');
+    expect(spoken('$A′$')).toBe('A prime');
+    expect(spoken('Un chemin parallèle à $[AB]$, puis le chemin $[EF]$.')).toBe(
+      'Un chemin parallèle au segment A B, puis le chemin E F.',
+    );
+    expect(spoken('Les allées $(AE)$ et $(BF)$ des 6e.')).toBe('Les allées A E et B F des sixièmes.');
+    expect(spoken('$(AB) \\parallel (EF)$')).toBe('la droite A B est parallèle à la droite E F');
+    expect(spoken('Mme Garnier a 70 m de rubalise.')).toBe('Madame Garnier a 70 mètres de rubalise.');
+    for (const [id, l] of lines) {
+      expect(l.say, id).not.toMatch(/[$\\{}=×÷∥′]|\p{Extended_Pictographic}/u);
+      expect(l.say.length, id).toBeGreaterThan(1);
     }
   });
-  it('their formulas of numbers are true: the river 9/72 = 52/416; K2’s round 3', () => {
-    expect(equalitiesHold(TABLETS[K.papillon].math[1])).toBe(1);
-    expect(equalitiesHold(TABLETS[K.calcul].math[0])).toBe(1);
-    expect(equalitiesHold(TABLETS[K.calcul].math[1])).toBe(1);
-    expect(equal(over(times(RIVER.ER, RIVER.AS), RIVER.SE), NUMBERS.papillon.river.AF)).toBe(true);
+  it('voices every fixed sentence of a place, never a question’s text, its how-to or a goal', () => {
+    for (const [place, talk] of Object.entries(STORY.talk))
+      for (const [k, v] of Object.entries(talk)) {
+        const short = { kiosque: 'ki', chene: 'ch', prairie: 'pr' }[place];
+        const voiced = Boolean(STORY.voice.lines[`${short}-${k}`]);
+        if (typeof v !== 'string' || /(Q|How|Small|Btn)$|^goal/.test(k)) expect(voiced, k).toBe(false);
+        else expect(voiced, k).toBe(true);
+      }
+    expect(STORY.voice.dir).toBe('thales-configuration-papillon');
   });
 });

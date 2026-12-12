@@ -10,8 +10,8 @@ import { LEVELS } from './sitting';
 import { STORY } from './story';
 
 /**
- * The two rules of the lesson, in the order of the docks (design § 2). The ONE list: the status script reads this line
- * (single-quoted literals); `math.js › K` holds the same ids and `forges.js` quotes each one (journey.test.js).
+ * The two rules of the lesson, in the order of the places (« Le kiosque », « La prairie fermée »). The ONE list: the status script reads this line
+ * (single-quoted literals); `math.js › K` holds the same ids and `keys.js` reads them (journey.test.js).
  */
 export const KEYS = ['papillon', 'calcul-depuis-le-sommet'];
 
@@ -19,6 +19,7 @@ export const journey = createJourney({
   keys: KEYS,
   ladder,
   levels: LEVELS,
-  stages: STORY.stages.length,
+  // the flat world's stops (kit2d/world2d.js › stopsOf): the check-up, each place of the story, the last round
+  stages: STORY.places.length + 2,
   cards: KNOWLEDGE_GRAPH.nodes.length,
 });

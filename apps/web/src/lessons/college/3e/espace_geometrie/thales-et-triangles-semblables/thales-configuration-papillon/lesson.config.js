@@ -1,12 +1,12 @@
 /**
  * 3e — « Thalès dans le papillon » (lesson 2 of the unit « Thalès et triangles semblables », programme items `3e.m4.r05`
- * and `3e.m2.r09`). A v2 lesson: the student plays it in the world « Les pyramides » (`nile-pyramids`, `lesson.pack.js`,
- * `world/`), built from the French net's learning points (`npm run lesson:brief -- thales-configuration-papillon`) and
+ * and `3e.m2.r09`). A v2 lesson: the student plays it in the flat world « La course d'orientation » (`orienteering-race`,
+ * `lesson.pack.js`, `world/`), built from the French net's learning points (`npm run lesson:brief -- thales-configuration-papillon`) and
  * the design `docs/reports/UNIT_3E_THALES_DESIGN.md`. It has NO module page: the `modules` below are DATA — their ids
  * and numbers are how progress is stored (the world marks them all at the story's end, `kit/storyEnd.js`;
- * `world/story.js › MODULE_KEYS` says which keys each one needs), every report reads them, and their addresses redirect
- * to the lesson's home. Modules 1–3 are the three docks of the world: dock 3 (K1 `papillon`), dock 4 (K2
- * `calcul-depuis-le-sommet`), dock 5 (the mission, the lesson's problem).
+ * `world/keys.js › MODULE_KEYS` says which keys each one needs), every report reads them, and their addresses redirect
+ * to the lesson's home. Modules 1–3 are the three places of the park: the kiosk (K1 `papillon`), the old oak (each
+ * length and its partner), the closed meadow (K2 `calcul-depuis-le-sommet`, the lesson's problem).
  */
 export const LESSON_BASE_PATH = '/courses/college/3e/espace_geometrie/thales-configuration-papillon';
 
@@ -18,7 +18,7 @@ export const LESSON_CONFIG = {
   sequentialUnlock: true,
   title: 'Thalès dans le papillon',
   description:
-    'Au bord du Nil, mesurer ce que la corde n’atteint pas : reconnaître deux triangles opposés par le sommet, écrire les trois rapports égaux, choisir chaque longueur depuis le sommet et calculer une longueur dans la configuration du papillon.',
+    'Dans le grand parc, préparer une course d’orientation : reconnaître deux triangles opposés par le sommet, écrire les trois rapports égaux, choisir chaque longueur depuis le sommet et calculer une longueur dans la configuration du papillon.',
   level: 'college',
   grade: '3e',
   chapter: 'espace_geometrie',
@@ -72,23 +72,23 @@ export const LESSON_CONFIG = {
       number: 1,
       slug: 'la-largeur-du-nil',
       path: `${LESSON_BASE_PATH}/la-largeur-du-nil`,
-      title: 'La largeur du Nil',
-      desc: 'La corde du bac se coupe avant la traversée : les deux rives, de part et d’autre d’un piquet.',
+      title: 'Le kiosque',
+      desc: 'Un calque tourné autour du kiosque : les trois rapports égaux, de part et d’autre du croisement.',
       stage: 'trigger',
       teachesLearningPointIds: ['3e_thales-configuration-papillon_P1', '3e_thales-configuration-papillon_P2'],
       color: 'indigo',
       style: 'featured',
       estimatedMin: 18,
       difficulty: 2,
-      actionText: 'Je mesure le Nil',
+      actionText: 'Je tourne le calque',
     },
     {
       id: '02',
       number: 2,
       slug: 'le-pyramidion',
       path: `${LESSON_BASE_PATH}/le-pyramidion`,
-      title: 'Le pyramidion',
-      desc: 'Au sommet d’une pyramide, puis à la table des bâtisseurs : chaque longueur part du sommet.',
+      title: 'Le vieux chêne',
+      desc: 'Le ruban du départ, d’un côté puis de l’autre du chêne : chaque longueur a sa partenaire.',
       stage: 'discovery',
       teachesLearningPointIds: ['3e_thales-configuration-papillon_P2', '3e_thales-configuration-papillon_P3'],
       color: 'violet',
@@ -97,15 +97,15 @@ export const LESSON_CONFIG = {
       difficulty: 3,
       actionText: 'Je calcule depuis le sommet',
     },
-    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the last dock, the shadow of
-    // the Great Pyramid in the morning and Ibn al-Haytham's box at noon.
+    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the last place, the closed
+    // meadow whose path nobody can measure.
     {
       id: '03',
       number: 3,
       slug: 'l-ombre-de-la-grande-pyramide',
       path: `${LESSON_BASE_PATH}/l-ombre-de-la-grande-pyramide`,
       title: 'Problème de la leçon',
-      desc: 'L’ombre de la grande pyramide, puis la feuille de la chambre noire que son image remplit.',
+      desc: 'La prairie fermée : la roue mesure les allées, le calcul donne le chemin que personne ne peut parcourir.',
       stage: 'practice_lab',
       track: 'problem',
       teachesLearningPointIds: ['3e_thales-configuration-papillon_P1', '3e_thales-configuration-papillon_P3'],

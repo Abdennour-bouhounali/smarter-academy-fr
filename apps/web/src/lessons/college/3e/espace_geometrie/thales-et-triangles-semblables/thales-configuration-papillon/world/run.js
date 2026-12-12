@@ -54,7 +54,9 @@ const TAKEN = new Set(
     // the two lessons added to the unit on 2026-11-26 (`fraction-irreductible`, `multiples-et-diviseurs-communs`)
     '16;20 ' +
     // the unit's lesson `triangles-semblables` (2026-11-27: its comments' dates)
-    '11;27'
+    '11;27 ' +
+    // its new story (2026-12-11, world `giant-game`): the pairs a buoy would show from its lines
+    '20;24 15;20 10;25 15;24'
   ).split(' '),
 );
 const pairKey = (a, b) => [Number(a), Number(b)].sort((x, y) => x - y).join(';');

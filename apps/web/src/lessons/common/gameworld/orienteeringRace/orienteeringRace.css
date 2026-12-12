@@ -1,0 +1,368 @@
+/* « La course d'orientation » — the world's own look over kit2d.css (classes `co-…` of its drawings, `k2-…` of the kit).
+   The park is a PALE map: grass, sand-coloured alleys, grey contour lines; the figure's paths, the tracing paper's trace,
+   the handles in the brand blue; the balises orange and white (an orienteering flag); RED only for what he rolled too far. */
+.k2-root[data-world='orienteering-race'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='orienteering-race'] .k2-hook__pic {
+  width: 480px;
+  height: 230px;
+}
+
+/* ── the map ── */
+.co-seg {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.co-arrows path {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.co-hazel {
+  fill: none;
+  stroke: #8aa3e6;
+  stroke-width: 5;
+  stroke-dasharray: 10 8;
+  stroke-linecap: round;
+}
+.co-dot circle {
+  fill: #16203d;
+}
+.co-letter {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  pointer-events: none;
+}
+.co-letter--calque {
+  fill: #2f4a9c;
+}
+.co-len rect {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 1.5;
+}
+.co-len text {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+  text-anchor: middle;
+}
+.co-dist {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #4a5578;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.co-hit {
+  fill: transparent;
+}
+.co-flag[data-co-balise] {
+  cursor: pointer;
+}
+.co-flag[data-co-balise]:hover .co-hit,
+.co-flag.is-picked .co-hit {
+  fill: rgba(59, 108, 246, 0.16);
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.co-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+
+/* ── the tracing paper and its pin ── */
+.co-calque__sheet {
+  fill: rgba(226, 236, 255, 0.55);
+  stroke: rgba(226, 236, 255, 0.8);
+  stroke-width: 34;
+  stroke-linejoin: round;
+}
+.co-calque__trace {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3.5;
+  stroke-dasharray: 9 6;
+  stroke-linejoin: round;
+}
+.co-calque[data-co-piece] {
+  cursor: grab;
+}
+.co-calque[data-co-piece]:hover .co-calque__sheet {
+  stroke: rgba(170, 196, 255, 0.85);
+}
+.co-calque.is-landed .co-calque__trace {
+  stroke-dasharray: none;
+}
+.co-pin circle:first-child {
+  fill: #e0405e;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.co-turn {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #2f4a9c;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.co-arc {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+}
+.co-arc__head {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.co-pairhit {
+  fill: none;
+  stroke: rgba(59, 108, 246, 0.22);
+  stroke-width: 22;
+  stroke-linecap: round;
+  cursor: pointer;
+}
+.co-pairhit:hover,
+.co-pairhit.is-pick {
+  stroke: rgba(59, 108, 246, 0.42);
+}
+.co-pairhit.is-done {
+  stroke: rgba(46, 157, 91, 0.3);
+  cursor: default;
+}
+
+/* ── the tags, the clipboard, the brackets, the bars ── */
+.co-tag rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.co-tag text {
+  font-size: 19px;
+  font-weight: 900;
+  fill: #16203d;
+  text-anchor: middle;
+}
+.co-tag[data-co-piece] {
+  cursor: grab;
+}
+.co-tag[data-co-piece]:hover rect,
+.co-tag.is-lifted rect {
+  fill: #eef3ff;
+  stroke-width: 3.5;
+}
+.co-tag.is-ok rect {
+  stroke: #2e9d5b;
+  fill: #effaf3;
+}
+.k2-pieces .co-tag.is-lifted {
+  opacity: 0.25;
+}
+.co-clip rect {
+  fill: #f6efe2;
+  stroke: #cdbf9e;
+  stroke-width: 2;
+}
+.co-clip .co-clip__grip {
+  fill: #b9bfcc;
+}
+.co-bracket path {
+  fill: none;
+  stroke: #8aa3e6;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.co-bracket text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #4a5578;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.co-bracket.is-done path {
+  stroke: #2e9d5b;
+}
+.co-bar {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+/* ── the start tape, the wheel, what it rolled ── */
+.co-tape__band {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.co-tape__red {
+  fill: none;
+  stroke: #e0405e;
+  stroke-width: 9;
+  stroke-dasharray: 12 12;
+}
+.co-grip {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.co-tape[data-co-piece] {
+  cursor: grab;
+}
+.co-wheel__rim {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.co-wheel__spoke,
+.co-wheel__handle {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.co-wheel__counter {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.co-wheel__read {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #16203d;
+  text-anchor: middle;
+}
+.co-wheel[data-co-piece] {
+  cursor: grab;
+}
+.co-wheel[data-co-piece] .co-wheel__rim {
+  stroke: #3b6cf6;
+  stroke-width: 4;
+}
+.co-rolled {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+.co-rolled.is-his {
+  stroke: #f08a24;
+  stroke-width: 5;
+}
+.co-mark-read {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #2f4a9c;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+
+/* ── the meadow, the hedge, the thicket ── */
+.co-meadow polygon {
+  fill: #f3f0d6;
+}
+.co-meadow.is-closed polygon {
+  fill: #efe9c5;
+}
+.co-tractor rect,
+.co-tractor circle {
+  fill: #dfe6d4;
+  stroke: #9aa58a;
+  stroke-width: 2;
+}
+.co-rope {
+  fill: none;
+  stroke: #e0a24a;
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+.co-hedge circle {
+  fill: #cfe4c0;
+  stroke: #b2cfa0;
+  stroke-width: 2;
+}
+.co-thicket ellipse {
+  fill: #dcebd0;
+  opacity: 0.9;
+}
+
+/* ── the sheets ── */
+.co-sheet rect {
+  fill: #fff;
+  stroke: #c9d4f2;
+  stroke-width: 2;
+}
+.co-sheet__title {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #4a5578;
+}
+.co-sheet__num {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+  text-anchor: middle;
+}
+.co-sheet__num.is-struck {
+  fill: #b3213f;
+  text-decoration: line-through;
+}
+.co-sheet__bar {
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.co-sheet__eq {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+  text-anchor: middle;
+}
+
+/* ── the plates over the scene: the formula line ── */
+.k2-root[data-world='orienteering-race'] .co-formula {
+  font-size: 19px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 5px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='orienteering-race'] .k2-dock p:has(.mfrac),
+.k2-root[data-world='orienteering-race'] .k2-card p:has(.mfrac) {
+  line-height: 2;
+}
+.co-field--ratio input {
+  text-align: center;
+}
+.co-field--ratio.is-no input {
+  border-color: #e0405e;
+}
+.co-field--ratio.is-ok input {
+  border-color: #2e9d5b;
+}

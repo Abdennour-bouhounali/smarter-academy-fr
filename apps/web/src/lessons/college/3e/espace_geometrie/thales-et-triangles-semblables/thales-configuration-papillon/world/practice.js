@@ -1,5 +1,5 @@
 /**
- * « Entraîne-toi sur le Nil » — the CONTENT of the practice ladder of lesson `thales-configuration-papillon` (PURE). The
+ * « Entraîne-toi dans le parc » — the CONTENT of the practice ladder of lesson `thales-configuration-papillon` (PURE). The
  * ladder is the kit's (`gameworld/kit/ladder.js`); a level is a run of the kit's rail on the river
  * (`nilePyramids/practice.js`). Its waves are the felucca's (`run.js › GENERATORS`, `isRight`): one definition of a
  * buoy, here and between the docks — the first level of a key's node IS the leg sailed after its seal.
@@ -76,11 +76,11 @@ export const { waveOf } = ladder;
 
 /**
  * The practice hub draws the ladder as the lesson's mind map (percent of the map box; a node is its disc over its name
- * — `practice.test.js` measures it as lesson 1's). The root and the links say places of the river, never a key's name
+ * — `practice.test.js` measures it as lesson 1's). The root and the links say places of the park, never a key's name
  * (the hub shows before the first key).
  */
 export const PRACTICE_MAP = {
-  root: 'Les sorties sur le Nil',
+  root: 'Les courses dans le parc',
   positions: {
     root: [50, 8],
     [K.papillon]: [30, 30],
@@ -89,7 +89,7 @@ export const PRACTICE_MAP = {
   },
   edges: [
     ['root', K.papillon, null],
-    [K.papillon, K.calcul, 'Le pyramidion'],
+    [K.papillon, K.calcul, 'La prairie fermée'],
     [K.calcul, SUMMARY, null],
   ],
 };

@@ -31,4 +31,5 @@ export const WORLDS = {
   'island-day': () => import('./islandDay/IslandDay'),
   'reuse-workshop': () => import('./reuseWorkshop/ReuseWorkshop'),
   'skate-park': () => import('./skatePark/SkatePark'),
+  'orienteering-race': () => import('./orienteeringRace/OrienteeringRace'),
 };
