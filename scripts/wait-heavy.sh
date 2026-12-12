@@ -19,6 +19,12 @@ ok() {
   [ -z "$why" ]
 }
 [ -n "$FAKE_MEM$FAKE_LOAD" ] && { ok && echo yes || echo "no: $why"; exit 0; }
+# A light job (one thread: a single test file) does not queue behind the heavy ones nor space them: it only checks the
+# two limits (2026-12-12: after an overload, unit tests waited up to 55 min in the queue of walks while the load was 4).
+if [ "$CPU" -le 1 ]; then
+  t=0; until ok; do [ $((t % 120)) -eq 0 ] && echo "waiting: $why"; sleep 5; t=$((t+5)); done
+  echo "go after $t s: $mem MB free, load $load of $(nproc)"; exit 0
+fi
 exec 9>"$D/smarter-heavy.lock"; flock 9
 t=0; last=$(cat "$D/smarter-heavy.last" 2>/dev/null || echo 0)
 until [ $(( $(date +%s) - last )) -ge 60 ] && ok; do [ $((t % 120)) -eq 0 ] && [ -n "$why" ] && echo "waiting: $why"; sleep 5; t=$((t+5)); done
