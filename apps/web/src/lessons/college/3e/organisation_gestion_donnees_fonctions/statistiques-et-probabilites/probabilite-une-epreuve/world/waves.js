@@ -50,7 +50,7 @@ export const GENERATORS = {
       ],
     );
   },
-  /** A wheel of equal parts, three colours: are the colours equally likely? */
+  /** A fair die stuck with three animals: are the animals equally likely? */
   equi(rand, { key }) {
     const same = int(rand, 0, 2) === 0;
     const a = int(rand, 1, 4);
@@ -61,21 +61,21 @@ export const GENERATORS = {
       type: 'equi',
       key,
       parts: [a, b, c],
-      q: `Une roue a $${n}$ parts égales : $${a}$ rouges, $${b}$ bleues, $${c}$ vertes. Les trois couleurs :`,
+      q: `Un dé équilibré a $${n}$ faces : $${a}$ lapins, $${b}$ tortues, $${c}$ renards. On note l’animal. Les trois animaux :`,
     };
     return same
       ? makeWave(rand, base, 'sont équiprobables', [
-          ['ne sont pas équiprobables', 'Chaque couleur occupe le même nombre de parts.'],
+          ['ne sont pas équiprobables', 'Chaque animal est sur le même nombre de faces.'],
           [
             `ont chacune la probabilité $\\dfrac{1}{${n}}$`,
-            'Cette probabilité est celle d’une seule part, pas d’une couleur.',
+            'Cette probabilité est celle d’une seule face, pas d’un animal.',
           ],
         ])
       : makeWave(rand, base, 'ne sont pas équiprobables', [
-          ['sont équiprobables', 'Les couleurs n’occupent pas le même nombre de parts.'],
+          ['sont équiprobables', 'Les animaux ne sont pas sur le même nombre de faces.'],
           [
             'ont chacune la probabilité $\\dfrac{1}{3}$',
-            'Ce serait vrai si chaque couleur occupait le même nombre de parts.',
+            'Ce serait vrai si chaque animal était sur le même nombre de faces.',
           ],
         ]);
   },
@@ -90,12 +90,12 @@ export const GENERATORS = {
         key,
         a,
         n,
-        q: `Un bassin contient $${n}$ canards, dont $${a}$ jaunes. On en pêche un au hasard. $p(\\text{jaune})$ :`,
+        q: `Un sac contient $${n}$ tuiles de lettres, dont $${a}$ voyelles. On en tire une au hasard. $p(\\text{voyelle})$ :`,
       },
       frac(a, n),
       [
         [frac(a, n - a), 'Le dénominateur compte toutes les issues possibles, pas seulement les autres.'],
-        [frac(n - a, n), 'Cette fraction compte les canards qui ne sont pas jaunes.'],
+        [frac(n - a, n), 'Cette fraction compte les tuiles qui ne sont pas des voyelles.'],
       ],
     );
   },

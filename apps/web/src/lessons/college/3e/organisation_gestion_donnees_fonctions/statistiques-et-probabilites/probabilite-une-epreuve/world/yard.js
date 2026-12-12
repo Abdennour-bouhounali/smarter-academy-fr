@@ -1,22 +1,14 @@
 /**
- * Lesson 3 of « Statistiques et probabilités » (3e) — « Calculer une probabilité en comptant les issues », played in
- * « Le monde réglable » (`tunable-world`) as ONE story, « La fête du collège » (`world/places.js`): the wheel of
- * colours, the duck pond, the wheel of stars. This file is the lesson's YARD: what the platform reads of any lesson
- * (its keys and their rules, the warm-up questions, the written answers, the brevet challenge, the fiche). Every
- * number the student reads or must find is COMPUTED here from the experiment it belongs to. No money, no bet: a wheel,
- * a pond, a bag of tokens are experiments.
+ * Lesson 3 of « Statistiques et probabilités » (3e) — « Calculer une probabilité en comptant les issues ». The lesson
+ * PLAYS in its own flat world « Le samedi des jeux » (`games-saturday`, on kit2d) from `world/story.js`: a die's
+ * stickers in a woodwork workshop, letter tiles on a rack at the médiathèque, a 20-faced die's ring in a role-play room.
+ * This file is the lesson's YARD: what the platform reads of any lesson beside its game (its keys and their rules, the
+ * warm-up questions, the written answers, the brevet challenge, the fiche). Every number the student reads or must
+ * find is COMPUTED here from the experiment it belongs to. No money, no bet: a die, a bag of tiles are experiments.
  * Learning points: P1 listing the outcomes and telling whether they are equally likely (🗝 issues); P2 a probability
  * by counting (🗝 compter); P3 the probability of the contrary event (🗝 contraire).
  */
 import { written, brevet, fiche, numbersOf } from '../../../../../../common/gameworld/numberGallery';
-import {
-  coloursOf,
-  countOf,
-  equalOf,
-  NAMES,
-  STAR,
-  talliesOf,
-} from '../../../../../../common/gameworld/tunable/chance/chance';
 
 const K = { issues: 'issues', compter: 'compter', contraire: 'contraire' };
 
@@ -51,18 +43,16 @@ const sum = (s) => s.reduce((t, v) => t + v, 0);
 const fracOf = (a, n) => `$\\dfrac{${a}}{${n}}$`;
 /** Its irreducible writing. */
 const shortOf = (a, n) => fracOf(a / gcd(a, n), n / gcd(a, n));
-/** A wheel of `n` equal parts whose parts `at` carry a star (the others carry nothing). */
-export const stars = (n, at) => Array.from({ length: n }, (_, i) => (at.includes(i) ? STAR : 6));
-/** Whether a wheel's colours are equally likely: 1 or 0, as a claim reads it. */
-export const fairOf = (parts) => (equalOf(parts) ? 1 : 0);
+/** The animals of a die, as they are named. */
+export const ANIMALS = ['lapin', 'tortue', 'renard'];
 
 // —— the experiments of the story: DATA only ——
-/** The wheel of the first lesson window: six equal parts, three red, two blue, one green. */
-export const ROUE = [0, 0, 0, 1, 1, 2];
-/** The pond of the second lesson window: eight ducks, three of them yellow. */
-export const BASSIN = [3, 0, 1, 3, 0, 3, 2, 0];
-/** The wheel of the third lesson window: twelve equal parts, three of them with a star. */
-export const ETOILES = stars(12, [0, 4, 8]);
+/** The die of the first lesson window: six faces, three rabbits, two tortoises, one fox. */
+export const DE = [3, 2, 1];
+/** The bag of the second lesson window: the tiles of a word, a consonant makes him play again. */
+export const SAC = 'MEDIATHEQUE';
+/** The bridge of the third lesson window: a 20-faced die, at least 7 to cross. */
+export const PONT = { faces: 20, need: 7 };
 
 // —— the written answers ——
 /** P1: a balanced die; the multiples of 3. */
@@ -76,7 +66,7 @@ const w1 = Array.from({ length: W1.faces }, (_, i) => i + 1).filter((v) => v % W
 const w2 = sum(W2.balls);
 export const WRITTEN = typeset({
   issues: {
-    intro: 'Sans la roue, comme sur ta copie : une expérience est décrite, à toi de lister ses issues.',
+    intro: 'Sans le dé de l’atelier, comme sur ta copie : une expérience est décrite, à toi de lister ses issues.',
     prompt: `On lance un dé équilibré dont les $${W1.faces}$ faces sont numérotées de $1$ à $${W1.faces}$, et on lit le nombre obtenu. Combien d’issues cette expérience a-t-elle ? Combien de ces issues sont des multiples de $${W1.multiple}$ ?`,
     template: ['issues : ', { a: W1.faces }, ' ; multiples de 3 : ', { a: w1.length }],
     help: 'Une issue est un résultat possible du lancer. Le dé est équilibré : chaque face a autant de chances que les autres.',
@@ -104,39 +94,38 @@ export const WRITTEN = typeset({
   },
 });
 
-// —— the exam sheet: a box of badges, one taken at random ——
-export const BADGES = { counts: [9, 7, 5, 3], names: ['bleus', 'verts', 'jaunes', 'rouges'] };
-const B = BADGES;
-const badges = sum(B.counts);
-const greenYellow = B.counts[1] + B.counts[2];
-const notRed = badges - B.counts[3];
+// —— the exam sheet: the challenge of the maison des jeunes ——
+export const DEFI = { tiles: 32, vowels: 11, faces: 12, atLeast: 5 };
+const D = DEFI;
+const lose = D.atLeast - 1;
+const win = D.faces - lose;
 export const BREVET = typeset({
-  title: 'Les badges de la fête',
-  statement: `À l’entrée de la fête, une boîte contient $${badges}$ badges identiques au toucher : ${B.counts.map((c, i) => `$${c}$ ${B.names[i]}`).join(', ')}. Chaque visiteur prend un badge au hasard, sans regarder.`,
+  title: 'Le défi de la maison des jeunes',
+  statement: `Clara tire une tuile au hasard dans un sac de $${D.tiles}$ tuiles indiscernables au toucher, dont $${D.vowels}$ voyelles. Ewen lance un dé équilibré à $${D.faces}$ faces numérotées de $1$ à $${D.faces}$ : il gagne s’il obtient au moins $${D.atLeast}$.`,
   parts: [
     {
       key: K.issues,
-      q: 'Si on note seulement la couleur du badge, combien d’issues y a-t-il ? Et si on distingue chaque badge de la boîte ?',
-      template: ['couleurs : ', { a: B.counts.length }, ' ; badges : ', { a: badges }],
-      help: 'Une issue est un résultat possible. Demande-toi ensuite lesquelles de ces issues ont autant de chances.',
-      ok: `Il y a $${B.counts.length}$ couleurs, mais elles ne sont pas équiprobables : il y a plus de badges bleus que de rouges. Les $${badges}$ badges, eux, sont équiprobables.`,
-      evidence: numbersOf(K.issues, [B.counts.length, badges]),
+      q: 'Combien d’issues équiprobables le lancer d’Ewen a-t-il ? Et le tirage de Clara, si on distingue chaque tuile ?',
+      template: ['dé : ', { a: D.faces }, ' ; sac : ', { a: D.tiles }],
+      help: 'Le dé est équilibré, les tuiles sont indiscernables au toucher : chaque face, chaque tuile est une issue.',
+      ok: `Les $${D.faces}$ faces du dé sont équiprobables, et les $${D.tiles}$ tuiles du sac aussi.`,
+      evidence: numbersOf(K.issues, [D.faces, D.tiles]),
     },
     {
       key: K.compter,
-      q: 'Pour la probabilité de prendre un badge vert ou jaune : combien d’issues favorables, combien d’issues possibles ?',
-      template: ['favorables : ', { a: greenYellow }, ' ; possibles : ', { a: badges }],
-      help: 'Compte les badges, pas les couleurs : chaque badge est une issue.',
-      ok: `$${B.counts[1]} + ${B.counts[2]} = ${greenYellow}$ badges sur $${badges}$ : la probabilité est ${fracOf(greenYellow, badges)}, soit ${shortOf(greenYellow, badges)}.`,
-      evidence: numbersOf(K.compter, [greenYellow, badges]),
+      q: 'Pour la probabilité que Clara tire une voyelle : combien d’issues favorables, combien d’issues possibles ?',
+      template: ['favorables : ', { a: D.vowels }, ' ; possibles : ', { a: D.tiles }],
+      help: 'Compte les tuiles, pas les lettres : chaque tuile est une issue.',
+      ok: `$${D.vowels}$ voyelles sur $${D.tiles}$ tuiles : la probabilité est ${fracOf(D.vowels, D.tiles)}.`,
+      evidence: numbersOf(K.compter, [D.vowels, D.tiles]),
     },
     {
       key: K.contraire,
-      q: `La probabilité de prendre un badge rouge est ${fracOf(B.counts[3], badges)}. Quelle est la probabilité de ne pas prendre un badge rouge ? Écris son numérateur et son dénominateur.`,
-      template: ['numérateur : ', { a: notRed }, ' ; dénominateur : ', { a: badges }],
-      help: '« Ne pas prendre un badge rouge » est l’événement contraire de « prendre un badge rouge ».',
-      ok: `$1 - \\dfrac{${B.counts[3]}}{${badges}} = \\dfrac{${notRed}}{${badges}}$, soit ${shortOf(notRed, badges)}.`,
-      evidence: numbersOf(K.contraire, [notRed, badges]),
+      q: `La probabilité qu’Ewen obtienne moins de $${D.atLeast}$ est ${fracOf(lose, D.faces)}. Quelle est la probabilité qu’il obtienne au moins $${D.atLeast}$ ? Écris son numérateur et son dénominateur.`,
+      template: ['numérateur : ', { a: win }, ' ; dénominateur : ', { a: D.faces }],
+      help: `« Obtenir au moins ${D.atLeast} » est l’événement contraire de « obtenir moins de ${D.atLeast} ».`,
+      ok: `$1 - \\dfrac{${lose}}{${D.faces}} = \\dfrac{${win}}{${D.faces}}$, soit ${shortOf(win, D.faces)}.`,
+      evidence: numbersOf(K.contraire, [win, D.faces]),
     },
   ],
 });
@@ -267,16 +256,15 @@ const NO = [
 ];
 export const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
 
-const roue = talliesOf(ROUE);
-const jaunes = countOf(BASSIN, [3]);
-const etoiles = countOf(ETOILES, [STAR]);
-const sans = ETOILES.length - etoiles;
+const consonnes = [...SAC].filter((c) => !'AEIOUY'.includes(c)).length;
+const tomber = PONT.need - 1;
+const franchir = PONT.faces - tomber;
 export const YARD = typeset({
   title: 'Calculer une probabilité en comptant les issues',
   tagline: 'des issues qui ont autant de chances',
-  world: 'La fête du collège',
+  world: 'Le samedi des jeux',
   hello:
-    'La fête du collège bat son plein. À la roue des couleurs, on lance la roue une fois et on regarde où elle s’arrête. Regarde bien comment elle est découpée.',
+    'C’est le samedi des jeux. À l’atelier, Mme Delorme répare les dés de « La course des animaux ». Regarde bien les faces de chaque dé.',
   method:
     'La méthode : je liste les issues et je vérifie qu’elles ont toutes autant de chances ; alors la probabilité d’un événement est le nombre d’issues favorables divisé par le nombre d’issues possibles ; pour l’événement contraire, je retire cette probabilité à $1$.',
   goals: [
@@ -291,12 +279,12 @@ export const YARD = typeset({
       icon: '⚡',
       module: 0,
       text: 'Six questions rapides : reconnaître une issue, écrire une part en fraction, retirer une fraction à $1$.',
-      bravo: 'Tout est prêt. La roue des couleurs tourne près du préau.',
+      bravo: 'Tout est prêt. L’atelier des dés ouvre ses portes.',
       quiz: { items: QUIZ, skills: SKILLS },
     },
     {
       id: 'k1',
-      name: 'La roue des couleurs',
+      name: 'L’atelier des dés',
       icon: '🗝',
       module: 1,
       key: {
@@ -313,17 +301,17 @@ export const YARD = typeset({
           ['Définition', 'Des issues sont *équiprobables* quand elles ont toutes autant de chances de se produire.'],
           [
             'Remarque',
-            'Sur une roue, les couleurs sont équiprobables seulement si elles occupent le même nombre de parts égales.',
+            'Sur un dé équilibré, les dessins sont équiprobables seulement s’ils sont sur le même nombre de faces.',
           ],
         ],
-        example: `Une roue de $${ROUE.length}$ parts égales : ${roue.map(([c, k]) => `$${k}$ pour le ${NAMES[c]}`).join(', ')}. Si on note la couleur, il y a $${coloursOf(ROUE).length}$ issues, et elles ne sont pas équiprobables. Si on note la part, il y a $${ROUE.length}$ issues équiprobables.`,
+        example: `Un dé équilibré de $${sum(DE)}$ faces : ${DE.map((k, i) => `$${k}$ pour le ${ANIMALS[i]}`).join(', ')}. Si on note l’animal, il y a $${DE.length}$ issues, et elles ne sont pas équiprobables. Si on note la face, il y a $${sum(DE)}$ issues équiprobables.`,
       },
       bravo:
-        'Une issue est un résultat possible. Trois couleurs ne font pas trois chances égales : ce sont les parts égales qui comptent.',
+        'Une issue est un résultat possible. Trois animaux ne font pas trois chances égales : ce sont les faces qui comptent.',
     },
     {
       id: 'k2',
-      name: 'La pêche aux canards',
+      name: 'La table des mots',
       icon: '🗝',
       module: 2,
       key: {
@@ -339,13 +327,13 @@ export const YARD = typeset({
           ],
           ['Notation', 'La probabilité d’un événement $A$ se note $p(A)$. C’est un nombre compris entre $0$ et $1$.'],
         ],
-        example: `Un bassin de $${BASSIN.length}$ canards, dont $${jaunes}$ jaunes. Chaque canard a autant de chances d’être pêché : $p(\\text{jaune}) = \\dfrac{${jaunes}}{${BASSIN.length}}$.`,
+        example: `Le sac des $${SAC.length}$ tuiles de ${SAC}, dont $${consonnes}$ consonnes. Chaque tuile a autant de chances d’être tirée : $p(\\text{consonne}) = \\dfrac{${consonnes}}{${SAC.length}}$.`,
       },
-      bravo: `Je compte les issues favorables, puis toutes les issues : $${jaunes}$ canards jaunes sur $${BASSIN.length}$, la probabilité est ${fracOf(jaunes, BASSIN.length)}.`,
+      bravo: `Je compte les issues favorables, puis toutes les issues : $${consonnes}$ consonnes sur $${SAC.length}$ tuiles, la probabilité est ${fracOf(consonnes, SAC.length)}.`,
     },
     {
       id: 'k3',
-      name: 'La roue aux étoiles',
+      name: 'La salle des aventuriers',
       icon: '🗝',
       module: 3,
       key: {
@@ -364,16 +352,16 @@ export const YARD = typeset({
             'Un événement et son contraire se partagent toutes les issues : $p(\\text{non } A) = 1 - p(A)$.',
           ],
         ],
-        example: `Une roue de $${ETOILES.length}$ parts égales, dont $${etoiles}$ portent une étoile : $p(\\text{étoile}) = \\dfrac{${etoiles}}{${ETOILES.length}}$. Donc $p(\\text{pas d’étoile}) = 1 - \\dfrac{${etoiles}}{${ETOILES.length}} = \\dfrac{${sans}}{${ETOILES.length}}$.`,
+        example: `Un dé équilibré de $${PONT.faces}$ faces : on tombe du pont avec moins de $${PONT.need}$, $p(\\text{tomber}) = \\dfrac{${tomber}}{${PONT.faces}}$. Donc $p(\\text{franchir}) = 1 - \\dfrac{${tomber}}{${PONT.faces}} = \\dfrac{${franchir}}{${PONT.faces}}$.`,
       },
-      bravo: `Pas besoin de tout recompter : $1 - \\dfrac{${etoiles}}{${ETOILES.length}} = \\dfrac{${sans}}{${ETOILES.length}}$. L’événement et son contraire font le tour de la roue.`,
+      bravo: `Pas besoin de tout recompter : $1 - \\dfrac{${tomber}}{${PONT.faces}} = \\dfrac{${franchir}}{${PONT.faces}}$. L’événement et son contraire font le tour de l’anneau.`,
     },
     {
       id: 'carnet',
       name: 'Le carnet',
       icon: '✍️',
       text: 'Trois réponses à écrire, comme sur ta copie.',
-      bravo: 'À la fête ou sur ta copie : des issues équiprobables, puis favorables sur possibles.',
+      bravo: 'Au samedi des jeux ou sur ta copie : des issues équiprobables, puis favorables sur possibles.',
       rounds: [() => written(WRITTEN.issues), () => written(WRITTEN.compter), () => written(WRITTEN.contraire)],
     },
     {
@@ -400,26 +388,26 @@ export const YARD = typeset({
                 {
                   rule: 'équiprobables $=$ autant de chances',
                   name: 'des issues équiprobables',
-                  ex: `roue de $${ROUE.length}$ parts égales : $${ROUE.length}$ issues équiprobables`,
+                  ex: `dé équilibré de $${sum(DE)}$ faces : $${sum(DE)}$ issues équiprobables`,
                 },
                 {
                   rule: '$p(A) = \\dfrac{\\text{issues favorables}}{\\text{issues possibles}}$',
                   name: 'compter les issues',
-                  ex: `$p(\\text{jaune}) = \\dfrac{${jaunes}}{${BASSIN.length}}$`,
+                  ex: `$p(\\text{consonne}) = \\dfrac{${consonnes}}{${SAC.length}}$`,
                 },
                 {
                   rule: '$p(\\text{non } A) = 1 - p(A)$',
                   name: 'l’événement contraire',
-                  ex: `$1 - \\dfrac{${etoiles}}{${ETOILES.length}} = \\dfrac{${sans}}{${ETOILES.length}}$`,
+                  ex: `$1 - \\dfrac{${tomber}}{${PONT.faces}} = \\dfrac{${franchir}}{${PONT.faces}}$`,
                 },
               ],
               example: [
-                `boîte : ${B.counts.map((c, i) => `$${c}$ ${B.names[i]}`).join(', ')} ; $${badges}$ badges équiprobables`,
-                `vert ou jaune : $${B.counts[1]} + ${B.counts[2]} = ${greenYellow}$ favorables, $p = \\dfrac{${greenYellow}}{${badges}}$`,
-                `pas rouge : $1 - \\dfrac{${B.counts[3]}}{${badges}} = \\dfrac{${notRed}}{${badges}}$`,
+                `sac de $${D.tiles}$ tuiles, dé de $${D.faces}$ faces : des issues équiprobables`,
+                `une voyelle : $${D.vowels}$ favorables sur $${D.tiles}$, $p = \\dfrac{${D.vowels}}{${D.tiles}}$`,
+                `au moins $${D.atLeast}$ : $1 - \\dfrac{${lose}}{${D.faces}} = \\dfrac{${win}}{${D.faces}}$`,
               ],
               traps: [
-                'Compter les couleurs à la place des parts égales : trois couleurs ne font pas trois chances égales.',
+                'Compter les dessins à la place des faces : trois animaux ne font pas trois chances égales.',
                 'Diviser par le nombre des autres issues : le dénominateur compte toutes les issues possibles.',
                 'Écrire une probabilité plus grande que $1$.',
                 'Pour le contraire, changer le dénominateur : seul le numérateur change.',

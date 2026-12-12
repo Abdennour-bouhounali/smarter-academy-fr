@@ -218,6 +218,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le club d’agility » on kit2d (no three.js)',
   },
+  'games-saturday': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le samedi des jeux » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

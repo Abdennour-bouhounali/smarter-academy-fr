@@ -3,8 +3,9 @@
  * probabilite-une-epreuve` compiles it into the knowledge sheets, the revision page, the exercise bank (with
  * `bank.blueprint.mjs`) and the GLUE of the flat lesson (`flat` part → index, routes, pack, config, world/index.js,
  * world/evidence.js, world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js`,
- * `world/places.js` (the road: a wheel of colours, a duck pond, a wheel of stars at the school fair),
- * `world/waves.js` (the quick questions). Own numbers; no money, no bet: a wheel, a pond, an urn are experiments.
+ * `world/story.js` — the story of its flat world « Le samedi des jeux » (`games-saturday`, on kit2d): a die's stickers
+ * in a woodwork workshop, letter tiles on a rack at the médiathèque, a 20-faced die's ring in a role-play room —,
+ * `world/waves.js` (the quick questions). Own numbers; no money, no bet: a die, a bag of tiles are experiments.
  * The keys follow the STORY: 🗝 issues (P1), 🗝 compter (P2), 🗝 contraire (P3).
  */
 export default {
@@ -12,7 +13,7 @@ export default {
   concept: {
     title: 'Compter pour prévoir',
     subtitle: 'quand le hasard décide',
-    text: 'Lancer une roue, tirer un jeton, pêcher un canard sans regarder : on ne sait pas ce qui va sortir. Pourtant, on peut dire quelle part de chances a chaque résultat. Il suffit de compter, à une condition : que les résultats comptés aient tous autant de chances.',
+    text: 'Lancer un dé, tirer une tuile, piocher une gemme sans regarder : on ne sait pas ce qui va sortir. Pourtant, on peut dire quelle part de chances a chaque résultat. Il suffit de compter, à une condition : que les résultats comptés aient tous autant de chances.',
   },
   recall: {
     title: 'Le vocabulaire du hasard',
@@ -41,26 +42,26 @@ export default {
       sheet: {
         title: 'Lister les issues, repérer l’équiprobabilité',
         summary:
-          'Une expérience aléatoire à une épreuve a plusieurs issues : on les liste toutes, sans en oublier. Ces issues sont équiprobables quand elles ont toutes autant de chances de se produire : les faces d’un dé équilibré, les parts égales d’une roue, des boules indiscernables au toucher. Les couleurs d’une roue ne sont équiprobables que si elles occupent le même nombre de parts égales.',
+          'Une expérience aléatoire à une épreuve a plusieurs issues : on les liste toutes, sans en oublier. Ces issues sont équiprobables quand elles ont toutes autant de chances de se produire : les faces d’un dé équilibré, des tuiles ou des boules indiscernables au toucher. Les dessins d’un dé ne sont équiprobables que s’ils sont sur le même nombre de faces.',
         rule: '\\text{issues équiprobables} : {{\\text{autant de chances}}} \\text{ pour chacune}',
         hook: 'Autant de chances pour chaque issue',
-        example: '\\text{roue de } 6 \\text{ parts égales} \\qquad 6 \\text{ issues équiprobables}',
-        trap: 'Croire que trois couleurs ont chacune une chance sur trois : cela dépend de la place de chaque couleur',
+        example: '\\text{dé équilibré à } 6 \\text{ faces} \\qquad 6 \\text{ issues équiprobables}',
+        trap: 'Croire que trois animaux ont chacun une chance sur trois : cela dépend du nombre de faces de chacun',
         exam: 'J’écris la liste des issues, puis je justifie l’équiprobabilité : « le dé est équilibré », « les boules sont indiscernables au toucher »',
         chip: '{{\\text{équiprobables}}} = \\text{autant de chances}',
       },
       mistake: {
-        title: 'Trois couleurs, trois chances ?',
-        subtitle: 'une roue de $6$ parts égales : $3$ rouges, $2$ bleues, $1$ verte',
-        wrongText: 'Il y a trois couleurs, donc chaque couleur a une chance sur trois.',
-        why: 'Le rouge occupe $3$ parts et le vert une seule : les couleurs n’ont pas autant de chances. Ce sont les $6$ parts égales qui sont équiprobables.',
-        rightText: 'Les trois couleurs ne sont pas équiprobables ; les six parts le sont.',
+        title: 'Trois animaux, trois chances ?',
+        subtitle: 'un dé équilibré à $6$ faces : $3$ lapins, $2$ tortues, $1$ renard',
+        wrongText: 'Il y a trois animaux, donc chaque animal a une chance sur trois.',
+        why: 'Le lapin est sur $3$ faces et le renard sur une seule : les animaux n’ont pas autant de chances. Ce sont les $6$ faces qui sont équiprobables.',
+        rightText: 'Les trois animaux ne sont pas équiprobables ; les six faces le sont.',
       },
       example: {
-        title: 'La roue des couleurs',
-        subtitle: 'six parts égales, trois couleurs',
-        formula: '3 \\text{ rouges} \\qquad 2 \\text{ bleues} \\qquad 1 \\text{ verte}',
-        text: 'Si on note la couleur, l’expérience a $3$ issues : rouge, bleu, vert. Elles ne sont pas équiprobables, car le rouge occupe plus de place. Si on note la part où la roue s’arrête, l’expérience a $6$ issues équiprobables.',
+        title: 'L’atelier des dés',
+        subtitle: 'un dé équilibré à six faces, trois animaux',
+        formula: '2 \\text{ lapins} \\qquad 2 \\text{ tortues} \\qquad 2 \\text{ renards}',
+        text: 'Si on note l’animal, l’expérience a $3$ issues : lapin, tortue, renard. Chaque animal est sur $2$ faces des $6$ : elles sont équiprobables. Avec $3$ lapins, $2$ tortues et $1$ renard, elles ne le seraient plus ; les $6$ faces, elles, le restent.',
       },
       quiz: [
         {
@@ -69,9 +70,9 @@ export default {
           why: 'Le dé est équilibré : chaque face a autant de chances.',
         },
         {
-          q: 'Une roue a $8$ parts égales : $5$ jaunes et $3$ bleues. Les issues « jaune » et « bleu »…',
+          q: 'Un dé équilibré à $8$ faces porte $5$ étoiles et $3$ lunes. Les issues « étoile » et « lune »…',
           options: ['ne sont pas équiprobables', 'sont équiprobables', 'ont chacune une chance sur deux'],
-          why: 'Le jaune occupe plus de parts que le bleu.',
+          why: 'L’étoile est sur plus de faces que la lune.',
         },
       ],
     },
@@ -88,23 +89,23 @@ export default {
           'Quand toutes les issues sont équiprobables, la probabilité d’un événement se calcule en comptant : on divise le nombre d’issues qui réalisent l’événement, les issues favorables, par le nombre total d’issues, les issues possibles. Le résultat est une fraction comprise entre $0$ et $1$, qu’on simplifie si on peut.',
         rule: 'p(A) = \\dfrac{ {{\\text{issues favorables}}} }{ {{\\text{issues possibles}}} }',
         hook: 'Favorables en haut, possibles en bas',
-        example: '8 \\text{ canards, } 3 \\text{ jaunes} \\qquad p(\\text{jaune}) = \\dfrac{3}{8}',
+        example: '11 \\text{ tuiles, } 5 \\text{ consonnes} \\qquad p(\\text{consonne}) = \\dfrac{5}{11}',
         trap: 'Diviser par le nombre des autres issues : le dénominateur compte toutes les issues',
         exam: 'Je précise que les issues sont équiprobables, j’écris le quotient, puis je simplifie la fraction',
         chip: '\\dfrac{ {{\\text{favorables}}} }{ {{\\text{possibles}}} }',
       },
       mistake: {
         title: 'Le mauvais dénominateur',
-        subtitle: 'un bassin de $8$ canards, dont $3$ jaunes',
-        wrongText: 'La probabilité de pêcher un canard jaune est $\\dfrac{3}{5}$.',
-        why: '$5$ est le nombre de canards qui ne sont pas jaunes. Les issues possibles sont tous les canards du bassin.',
-        rightText: 'La probabilité de pêcher un canard jaune est $\\dfrac{3}{8}$.',
+        subtitle: 'les $11$ tuiles de MEDIATHEQUE, dont $5$ consonnes',
+        wrongText: 'La probabilité de tirer une consonne est $\\dfrac{5}{6}$.',
+        why: '$6$ est le nombre de voyelles. Les issues possibles sont toutes les tuiles du sac.',
+        rightText: 'La probabilité de tirer une consonne est $\\dfrac{5}{11}$.',
       },
       example: {
-        title: 'La pêche aux canards',
-        subtitle: 'huit canards : $3$ jaunes, $3$ rouges, $1$ bleu, $1$ vert',
-        formula: 'p(\\text{jaune}) = \\dfrac{3}{8} \\qquad p(\\text{jaune ou rouge}) = \\dfrac{6}{8} = \\dfrac{3}{4}',
-        text: 'On pêche un canard sans regarder : les $8$ canards sont $8$ issues équiprobables. Trois sont jaunes, donc la probabilité de pêcher un canard jaune est $\\dfrac{3}{8}$. Pour « jaune ou rouge », il y a $3 + 3 = 6$ issues favorables.',
+        title: 'La table des mots',
+        subtitle: 'les treize tuiles de JEUX DE SOCIETE',
+        formula: 'p(\\text{E}) = \\dfrac{4}{13} \\qquad p(\\text{E ou S}) = \\dfrac{5}{13}',
+        text: 'On tire une tuile sans regarder : les $13$ tuiles sont $13$ issues équiprobables. Quatre portent un E, donc la probabilité de tirer un E est $\\dfrac{4}{13}$. Pour « E ou S », il y a $4 + 1 = 5$ issues favorables.',
       },
       quiz: [
         {
@@ -133,23 +134,23 @@ export default {
         rule: 'p(\\text{non } A) = {{1}} - p(A)',
         hook: 'L’un et son contraire se complètent',
         example:
-          'p(\\text{étoile}) = \\dfrac{3}{12} \\qquad p(\\text{pas d’étoile}) = 1 - \\dfrac{3}{12} = \\dfrac{9}{12}',
+          'p(\\text{tomber}) = \\dfrac{6}{20} \\qquad p(\\text{franchir}) = 1 - \\dfrac{6}{20} = \\dfrac{14}{20}',
         trap: 'Changer aussi le dénominateur : seul le numérateur change',
         exam: 'Je nomme l’événement contraire, j’écris $1 - p(A)$, je calcule avec le même dénominateur',
         chip: '{{1}} - p(A)',
       },
       mistake: {
         title: 'Un contraire mal retiré',
-        subtitle: 'une roue de $12$ parts égales, dont $3$ portent une étoile',
-        wrongText: 'La probabilité de ne pas tomber sur une étoile est $\\dfrac{3}{9}$.',
-        why: 'Les issues possibles restent les $12$ parts de la roue. On retire $\\dfrac{3}{12}$ à $1$, c’est-à-dire à $\\dfrac{12}{12}$.',
-        rightText: 'La probabilité de ne pas tomber sur une étoile est $\\dfrac{9}{12}$.',
+        subtitle: 'un sac de $29$ gemmes, dont $10$ rubis',
+        wrongText: 'La probabilité de ne pas tirer un rubis est $\\dfrac{10}{19}$.',
+        why: 'Les issues possibles restent les $29$ gemmes du sac. On retire $\\dfrac{10}{29}$ à $1$, c’est-à-dire à $\\dfrac{29}{29}$.',
+        rightText: 'La probabilité de ne pas tirer un rubis est $\\dfrac{19}{29}$.',
       },
       example: {
-        title: 'La roue aux étoiles',
-        subtitle: 'douze parts égales, trois étoiles',
-        formula: '1 - \\dfrac{3}{12} = \\dfrac{12}{12} - \\dfrac{3}{12} = \\dfrac{9}{12} = \\dfrac{3}{4}',
-        text: 'La probabilité de tomber sur une étoile est $\\dfrac{3}{12}$. « Ne pas tomber sur une étoile » est l’événement contraire : sa probabilité est $1 - \\dfrac{3}{12}$, soit $\\dfrac{9}{12}$, ou encore $\\dfrac{3}{4}$.',
+        title: 'La salle des aventuriers',
+        subtitle: 'un dé à vingt faces, un pont à franchir avec au moins $8$',
+        formula: '1 - \\dfrac{6}{20} = \\dfrac{20}{20} - \\dfrac{6}{20} = \\dfrac{14}{20}',
+        text: 'Les faces de $1$ à $6$ font tomber : la probabilité de tomber est $\\dfrac{6}{20}$. « Franchir le pont » est l’événement contraire : sa probabilité est $1 - \\dfrac{6}{20}$, soit $\\dfrac{14}{20}$.',
       },
       quiz: [
         {
@@ -175,25 +176,25 @@ export default {
       {
         tag: 'Les issues',
         lines: [
-          'Une roue de $6$ parts égales : $3$ rouges, $2$ bleues, $1$ verte.',
-          'Les trois couleurs ne sont pas équiprobables.',
-          'Les six parts sont équiprobables.',
+          'Un dé équilibré à $6$ faces : $3$ lapins, $2$ tortues, $1$ renard.',
+          'Les trois animaux ne sont pas équiprobables.',
+          'Les six faces sont équiprobables.',
         ],
       },
       {
         tag: 'Compter',
         lines: [
-          'Un bassin de $8$ canards, dont $3$ jaunes ; on en pêche un au hasard.',
-          'Issues favorables : $3$. Issues possibles : $8$.',
-          '$p(\\text{jaune}) = \\dfrac{3}{8}$.',
+          'Les $11$ tuiles de MEDIATHEQUE, dont $5$ consonnes ; on en tire une au hasard.',
+          'Issues favorables : $5$. Issues possibles : $11$.',
+          '$p(\\text{consonne}) = \\dfrac{5}{11}$.',
         ],
       },
       {
         tag: 'Le contraire',
         lines: [
-          'Sur une roue de $12$ parts égales, $p(\\text{étoile}) = \\dfrac{3}{12}$.',
-          '$p(\\text{pas d’étoile}) = 1 - \\dfrac{3}{12}$.',
-          '$p(\\text{pas d’étoile}) = \\dfrac{9}{12}$, soit $\\dfrac{3}{4}$.',
+          'Avec un dé à $20$ faces, $p(\\text{tomber}) = \\dfrac{6}{20}$.',
+          '$p(\\text{franchir}) = 1 - \\dfrac{6}{20}$.',
+          '$p(\\text{franchir}) = \\dfrac{14}{20}$.',
         ],
       },
     ],
@@ -207,8 +208,11 @@ export default {
       {
         title: 'Équiprobables ou non',
         level: 1,
-        ask: 'Une roue a $10$ parts égales : $5$ vertes, $3$ jaunes, $2$ roses. Les trois couleurs sont-elles équiprobables ?',
-        solution: ['Le vert occupe $5$ parts, le rose $2$ seulement.', 'Les couleurs ne sont pas équiprobables.'],
+        ask: 'Un dé équilibré à $10$ faces porte $5$ soleils, $3$ lunes et $2$ étoiles. Les trois dessins sont-ils équiprobables ?',
+        solution: [
+          'Le soleil est sur $5$ faces, l’étoile sur $2$ seulement.',
+          'Les dessins ne sont pas équiprobables.',
+        ],
       },
       {
         title: 'Une probabilité',
@@ -246,11 +250,11 @@ export default {
     next: 'La leçon suivante : « Deux tirages : le tableau à double entrée ».',
   },
   flat: {
-    // « Le monde réglable »: ONE story for the chapter, « La fête du collège » (its road: world/places.js — a wheel of
-    // colours, a duck pond, a wheel of stars). He WALKS from one stand to the next.
-    world: 'tunable-world',
-    worldName: 'La fête du collège',
-    emoji: '🎡',
+    // its own flat world on kit2d, « Le samedi des jeux »: a Saturday of games in town — the woodwork workshop, the
+    // médiathèque's word table, the role-play room (the story: world/story.js). The modules' SLUGS stay (saved progress).
+    world: 'games-saturday',
+    worldName: 'Le samedi des jeux',
+    emoji: '🎲',
     minutes: 50,
     description:
       'Lister les issues d’une expérience aléatoire à une épreuve et repérer si elles sont équiprobables ; calculer une probabilité en comptant les issues favorables ; calculer la probabilité d’un événement contraire.',
@@ -261,28 +265,28 @@ export default {
       },
       issues: {
         slug: 'la-roue-des-couleurs',
-        title: 'La roue des couleurs',
-        desc: 'Une roue qu’on lance une fois : ses issues ont-elles toutes autant de chances ?',
+        title: 'L’atelier des dés',
+        desc: 'Des autocollants sur le patron d’un dé, plié puis lancé : ses issues ont-elles toutes autant de chances ?',
         action: 'Je compare les chances',
         minutes: 12,
       },
       compter: {
         slug: 'la-peche-aux-canards',
-        title: 'La pêche aux canards',
-        desc: 'Un canard pêché au hasard : compter les issues favorables, puis toutes les issues.',
+        title: 'La table des mots',
+        desc: 'Un sac de tuiles versé, les bonnes tuiles posées sur un chevalet : favorables sur possibles.',
         action: 'Je compte les issues',
         minutes: 12,
       },
       contraire: {
         slug: 'la-roue-aux-etoiles',
-        title: 'La roue aux étoiles',
-        desc: 'Tomber sur une étoile, ou pas : l’événement contraire.',
+        title: 'La salle des aventuriers',
+        desc: 'Un dé à vingt faces en anneau : un événement et son contraire ferment le tour.',
         action: 'Je calcule le contraire',
         minutes: 10,
       },
       fiche: { desc: 'Les issues, le comptage, le contraire : un exemple pas à pas, les pièges, les mots.' },
       problem: {
-        desc: 'Les badges de la fête, comme au brevet : lister, compter, passer par le contraire.',
+        desc: 'Le défi de Clara et Ewen, comme au brevet : lister, compter, passer par le contraire.',
       },
     },
     practice: {
@@ -312,13 +316,13 @@ export default {
           [1.15, ['issues', { key: 'issues' }], ['proba', { key: 'compter' }], ['contraire', { key: 'contraire' }]],
           [1.3, ['equi', { key: 'issues' }], ['union', { key: 'compter' }], ['contraire', { key: 'contraire' }]],
         ],
-        names: ['Course : toute la fête', 'Course : au rythme du brevet'],
+        names: ['Course : tout le samedi', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'Le tour des stands',
+        edge: 'La tournée des tables',
       },
       notes: {
-        issues: 'Des issues équiprobables ont toutes autant de chances : sur une roue, je compte les parts égales.',
+        issues: 'Des issues équiprobables ont toutes autant de chances : sur un dé, je compte les faces.',
         compter: 'Issues équiprobables : la probabilité est favorables sur possibles.',
         contraire: 'Un événement et son contraire : leurs probabilités se complètent.',
       },

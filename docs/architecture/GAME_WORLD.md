@@ -5292,6 +5292,8 @@ colours are not each in one piece). The table of his answers keeps six rows, tal
 
 ### Lesson R: `probabilite-une-epreuve` (chapter « Statistiques et probabilités », built 2026-12-05, NOT played by the owner)
 
+**Since 2026-12-12 this lesson OPENS in its own flat world `games-saturday` on kit2d (walk `apps/web/e2e/games-saturday.mjs`); the road described here is no longer reachable.**
+
 « Calculer une probabilité en comptant les issues », the third lesson of « La fête du collège ». Compiled whole by
 `npm run lesson:build -- probabilite-une-epreuve`; by hand: `world/yard.js`, `world/places.js`, `world/waves.js`.
 Its road: the warm-up (an outcome, a part of a whole, what is left of a whole); « La roue des couleurs » (`list` ×2:

@@ -42,7 +42,7 @@ export const LEVEL_NAMES = {
   issues: ['Course : le nombre d’issues', 'Course : équiprobables ou non'],
   compter: ['Course : favorables sur possibles', 'Course : deux couleurs'],
   contraire: ['Course : le contraire'],
-  [SUMMARY]: ['Course : toute la fête', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : tout le samedi', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -50,18 +50,18 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'La fête du collège',
+  root: 'Le samedi des jeux',
   positions: { root: [50, 7], issues: [16, 32], compter: [50, 54], contraire: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'issues', 'Lister'],
     ['issues', 'compter', 'Compter'],
     ['compter', 'contraire', 'Retirer'],
-    ['contraire', SUMMARY, 'Le tour des stands'],
+    ['contraire', SUMMARY, 'La tournée des tables'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */
 export const NOTES = {
-  issues: 'Des issues équiprobables ont toutes autant de chances : sur une roue, je compte les parts égales.',
+  issues: 'Des issues équiprobables ont toutes autant de chances : sur un dé, je compte les faces.',
   compter: 'Issues équiprobables : la probabilité est favorables sur possibles.',
   contraire: 'Un événement et son contraire : leurs probabilités se complètent.',
 };

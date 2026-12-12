@@ -38,4 +38,5 @@ export const WORLDS = {
   'chocolate-workshop': () => import('./chocolateWorkshop/ChocolateWorkshop'),
   'preau-site': () => import('./preauSite/PreauSite'),
   'agility-club': () => import('./agilityClub/AgilityClub'),
+  'games-saturday': () => import('./gamesSaturday/GamesSaturday'),
 };

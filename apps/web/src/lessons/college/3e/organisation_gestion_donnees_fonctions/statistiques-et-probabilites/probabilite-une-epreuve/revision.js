@@ -52,7 +52,7 @@ export const REVISION = {
           tag: 'Lister les issues, repérer l’équiprobabilité',
           body: [
             {
-              p: 'Une expérience aléatoire à une épreuve a plusieurs issues : on les liste toutes, sans en oublier. Ces issues sont équiprobables quand elles ont toutes autant de chances de se produire : les faces d’un dé équilibré, les parts égales d’une roue, des boules indiscernables au toucher. Les couleurs d’une roue ne sont équiprobables que si elles occupent le même nombre de parts égales.',
+              p: 'Une expérience aléatoire à une épreuve a plusieurs issues : on les liste toutes, sans en oublier. Ces issues sont équiprobables quand elles ont toutes autant de chances de se produire : les faces d’un dé équilibré, des tuiles ou des boules indiscernables au toucher. Les dessins d’un dé ne sont équiprobables que s’ils sont sur le même nombre de faces.',
             },
             {
               formula:
@@ -64,9 +64,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$3 \\text{ rouges} \\qquad 2 \\text{ bleues} \\qquad 1 \\text{ verte}$' },
+            { formula: '$2 \\text{ lapins} \\qquad 2 \\text{ tortues} \\qquad 2 \\text{ renards}$' },
             {
-              p: 'Si on note la couleur, l’expérience a $3$ issues : rouge, bleu, vert. Elles ne sont pas équiprobables, car le rouge occupe plus de place. Si on note la part où la roue s’arrête, l’expérience a $6$ issues équiprobables.',
+              p: 'Si on note l’animal, l’expérience a $3$ issues : lapin, tortue, renard. Chaque animal est sur $2$ faces des $6$ : elles sont équiprobables. Avec $3$ lapins, $2$ tortues et $1$ renard, elles ne le seraient plus ; les $6$ faces, elles, le restent.',
             },
           ],
         },
@@ -87,12 +87,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
+            { formula: '$p(\\text{E}) = \\dfrac{4}{13} \\qquad p(\\text{E ou S}) = \\dfrac{5}{13}$' },
             {
-              formula:
-                '$p(\\text{jaune}) = \\dfrac{3}{8} \\qquad p(\\text{jaune ou rouge}) = \\dfrac{6}{8} = \\dfrac{3}{4}$',
-            },
-            {
-              p: 'On pêche un canard sans regarder : les $8$ canards sont $8$ issues équiprobables. Trois sont jaunes, donc la probabilité de pêcher un canard jaune est $\\dfrac{3}{8}$. Pour « jaune ou rouge », il y a $3 + 3 = 6$ issues favorables.',
+              p: 'On tire une tuile sans regarder : les $13$ tuiles sont $13$ issues équiprobables. Quatre portent un E, donc la probabilité de tirer un E est $\\dfrac{4}{13}$. Pour « E ou S », il y a $4 + 1 = 5$ issues favorables.',
             },
           ],
         },
@@ -110,9 +107,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$1 - \\dfrac{3}{12} = \\dfrac{12}{12} - \\dfrac{3}{12} = \\dfrac{9}{12} = \\dfrac{3}{4}$' },
+            { formula: '$1 - \\dfrac{6}{20} = \\dfrac{20}{20} - \\dfrac{6}{20} = \\dfrac{14}{20}$' },
             {
-              p: 'La probabilité de tomber sur une étoile est $\\dfrac{3}{12}$. « Ne pas tomber sur une étoile » est l’événement contraire : sa probabilité est $1 - \\dfrac{3}{12}$, soit $\\dfrac{9}{12}$, ou encore $\\dfrac{3}{4}$.',
+              p: 'Les faces de $1$ à $6$ font tomber : la probabilité de tomber est $\\dfrac{6}{20}$. « Franchir le pont » est l’événement contraire : sa probabilité est $1 - \\dfrac{6}{20}$, soit $\\dfrac{14}{20}$.',
             },
           ],
         },
@@ -127,27 +124,27 @@ export const REVISION = {
           kind: 'example',
           tag: 'Les issues',
           body: [
-            { p: 'Une roue de $6$ parts égales : $3$ rouges, $2$ bleues, $1$ verte.' },
-            { p: 'Les trois couleurs ne sont pas équiprobables.' },
-            { p: 'Les six parts sont équiprobables.' },
+            { p: 'Un dé équilibré à $6$ faces : $3$ lapins, $2$ tortues, $1$ renard.' },
+            { p: 'Les trois animaux ne sont pas équiprobables.' },
+            { p: 'Les six faces sont équiprobables.' },
           ],
         },
         {
           kind: 'example',
           tag: 'Compter',
           body: [
-            { p: 'Un bassin de $8$ canards, dont $3$ jaunes ; on en pêche un au hasard.' },
-            { p: 'Issues favorables : $3$. Issues possibles : $8$.' },
-            { p: '$p(\\text{jaune}) = \\dfrac{3}{8}$.' },
+            { p: 'Les $11$ tuiles de MEDIATHEQUE, dont $5$ consonnes ; on en tire une au hasard.' },
+            { p: 'Issues favorables : $5$. Issues possibles : $11$.' },
+            { p: '$p(\\text{consonne}) = \\dfrac{5}{11}$.' },
           ],
         },
         {
           kind: 'example',
           tag: 'Le contraire',
           body: [
-            { p: 'Sur une roue de $12$ parts égales, $p(\\text{étoile}) = \\dfrac{3}{12}$.' },
-            { p: '$p(\\text{pas d’étoile}) = 1 - \\dfrac{3}{12}$.' },
-            { p: '$p(\\text{pas d’étoile}) = \\dfrac{9}{12}$, soit $\\dfrac{3}{4}$.' },
+            { p: 'Avec un dé à $20$ faces, $p(\\text{tomber}) = \\dfrac{6}{20}$.' },
+            { p: '$p(\\text{franchir}) = 1 - \\dfrac{6}{20}$.' },
+            { p: '$p(\\text{franchir}) = \\dfrac{14}{20}$.' },
           ],
         },
       ],
@@ -159,35 +156,33 @@ export const REVISION = {
       blocks: [
         {
           kind: 'trap',
-          tag: 'Trois couleurs, trois chances ?',
+          tag: 'Trois animaux, trois chances ?',
           body: [
-            { p: 'Il y a trois couleurs, donc chaque couleur a une chance sur trois.' },
+            { p: 'Il y a trois animaux, donc chaque animal a une chance sur trois.' },
             {
-              p: 'Le rouge occupe $3$ parts et le vert une seule : les couleurs n’ont pas autant de chances. Ce sont les $6$ parts égales qui sont équiprobables.',
+              p: 'Le lapin est sur $3$ faces et le renard sur une seule : les animaux n’ont pas autant de chances. Ce sont les $6$ faces qui sont équiprobables.',
             },
-            { concl: 'Les trois couleurs ne sont pas équiprobables ; les six parts le sont.' },
+            { concl: 'Les trois animaux ne sont pas équiprobables ; les six faces le sont.' },
           ],
         },
         {
           kind: 'trap',
           tag: 'Le mauvais dénominateur',
           body: [
-            { p: 'La probabilité de pêcher un canard jaune est $\\dfrac{3}{5}$.' },
-            {
-              p: '$5$ est le nombre de canards qui ne sont pas jaunes. Les issues possibles sont tous les canards du bassin.',
-            },
-            { concl: 'La probabilité de pêcher un canard jaune est $\\dfrac{3}{8}$.' },
+            { p: 'La probabilité de tirer une consonne est $\\dfrac{5}{6}$.' },
+            { p: '$6$ est le nombre de voyelles. Les issues possibles sont toutes les tuiles du sac.' },
+            { concl: 'La probabilité de tirer une consonne est $\\dfrac{5}{11}$.' },
           ],
         },
         {
           kind: 'trap',
           tag: 'Un contraire mal retiré',
           body: [
-            { p: 'La probabilité de ne pas tomber sur une étoile est $\\dfrac{3}{9}$.' },
+            { p: 'La probabilité de ne pas tirer un rubis est $\\dfrac{10}{19}$.' },
             {
-              p: 'Les issues possibles restent les $12$ parts de la roue. On retire $\\dfrac{3}{12}$ à $1$, c’est-à-dire à $\\dfrac{12}{12}$.',
+              p: 'Les issues possibles restent les $29$ gemmes du sac. On retire $\\dfrac{10}{29}$ à $1$, c’est-à-dire à $\\dfrac{29}{29}$.',
             },
-            { concl: 'La probabilité de ne pas tomber sur une étoile est $\\dfrac{9}{12}$.' },
+            { concl: 'La probabilité de ne pas tirer un rubis est $\\dfrac{19}{29}$.' },
           ],
         },
       ],
@@ -212,10 +207,13 @@ export const REVISION = {
           level: 1,
           body: [
             {
-              p: 'Une roue a $10$ parts égales : $5$ vertes, $3$ jaunes, $2$ roses. Les trois couleurs sont-elles équiprobables ?',
+              p: 'Un dé équilibré à $10$ faces porte $5$ soleils, $3$ lunes et $2$ étoiles. Les trois dessins sont-ils équiprobables ?',
             },
           ],
-          solution: ['Le vert occupe $5$ parts, le rose $2$ seulement.', 'Les couleurs ne sont pas équiprobables.'],
+          solution: [
+            'Le soleil est sur $5$ faces, l’étoile sur $2$ seulement.',
+            'Les dessins ne sont pas équiprobables.',
+          ],
         },
         {
           kind: 'task',
@@ -281,19 +279,19 @@ export const REVISION = {
             [
               'Lister les issues, repérer l’équiprobabilité',
               '$\\text{issues équiprobables} : \\text{autant de chances} \\text{ pour chacune}$',
-              '$\\text{roue de } 6 \\text{ parts égales} \\qquad 6 \\text{ issues équiprobables}$',
-              'Croire que trois couleurs ont chacune une chance sur trois : cela dépend de la place de chaque couleur',
+              '$\\text{dé équilibré à } 6 \\text{ faces} \\qquad 6 \\text{ issues équiprobables}$',
+              'Croire que trois animaux ont chacun une chance sur trois : cela dépend du nombre de faces de chacun',
             ],
             [
               'Calculer une probabilité en comptant',
               '$p(A) = \\dfrac{ \\text{issues favorables} }{ \\text{issues possibles} }$',
-              '$8 \\text{ canards, } 3 \\text{ jaunes} \\qquad p(\\text{jaune}) = \\dfrac{3}{8}$',
+              '$11 \\text{ tuiles, } 5 \\text{ consonnes} \\qquad p(\\text{consonne}) = \\dfrac{5}{11}$',
               'Diviser par le nombre des autres issues : le dénominateur compte toutes les issues',
             ],
             [
               'La probabilité de l’événement contraire',
               '$p(\\text{non } A) = 1 - p(A)$',
-              '$p(\\text{étoile}) = \\dfrac{3}{12} \\qquad p(\\text{pas d’étoile}) = 1 - \\dfrac{3}{12} = \\dfrac{9}{12}$',
+              '$p(\\text{tomber}) = \\dfrac{6}{20} \\qquad p(\\text{franchir}) = 1 - \\dfrac{6}{20} = \\dfrac{14}{20}$',
               'Changer aussi le dénominateur : seul le numérateur change',
             ],
           ],
@@ -319,10 +317,10 @@ export const REVISION = {
       why: 'Le dé est équilibré : chaque face a autant de chances.',
     },
     {
-      q: 'Une roue a $8$ parts égales : $5$ jaunes et $3$ bleues. Les issues « jaune » et « bleu »…',
+      q: 'Un dé équilibré à $8$ faces porte $5$ étoiles et $3$ lunes. Les issues « étoile » et « lune »…',
       options: ['sont équiprobables', 'ne sont pas équiprobables', 'ont chacune une chance sur deux'],
       correct: 1,
-      why: 'Le jaune occupe plus de parts que le bleu.',
+      why: 'L’étoile est sur plus de faces que la lune.',
     },
     {
       q: 'Une urne contient $4$ boules vertes et $6$ boules blanches, indiscernables au toucher. La probabilité de tirer une boule verte est…',

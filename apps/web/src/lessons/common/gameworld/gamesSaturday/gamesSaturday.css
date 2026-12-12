@@ -1,0 +1,487 @@
+/* « Le samedi des jeux » — the world's own look over kit2d.css (classes `sj-…` of its drawings, `k2-…` of the kit).
+   Pale rooms; the things of the lesson in the brand blue (#3b6cf6): a die's faces, a tile's edge, the ring's blue arc.
+   Grey is what does NOT make him win (the faces that make the hero fall, a vowel left on the tray); his own answer is
+   orange (`is-his`); RED only for what sticks out (an arc over the ring, a share over 1). Consoles and cards stay light. */
+.k2-root[data-world='games-saturday'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='games-saturday'] .k2-hook__pic {
+  width: 560px;
+  height: 282px;
+}
+
+/* ── the people, the captions ── */
+.sj-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.sj-caption {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+
+/* ── place 1: the sheet, the net, the die, the mat, the columns, the block ── */
+.sj-sheet__back {
+  fill: #fffdf6;
+  stroke: #e0d3b8;
+  stroke-width: 2;
+}
+.sj-sheet__under {
+  fill: #ece4d2;
+}
+.sj-sticker {
+  pointer-events: none;
+}
+.sj-sticker[data-sj-piece] {
+  pointer-events: auto;
+  cursor: grab;
+}
+.sj-sticker.is-lifted {
+  filter: drop-shadow(0 6px 6px rgb(22 32 61 / 0.25));
+}
+.sj-face {
+  fill: #eef3ff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.sj-net.is-live .sj-face {
+  fill: #f6f9ff;
+  stroke-dasharray: 6 4;
+}
+.sj-face.is-lit {
+  fill: #ffe9a8;
+  stroke: #e0712a;
+}
+.sj-die {
+  cursor: default;
+}
+.sj-die[data-sj-piece] {
+  cursor: grab;
+}
+.sj-die__top {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.sj-die__side {
+  fill: #dfe9ff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.sj-die__side.is-dark {
+  fill: #c5d6fb;
+}
+.sj-shadow {
+  fill: rgb(22 32 61 / 0.12);
+}
+.sj-mat rect {
+  fill: #e4efe4;
+  stroke: #c3d8c3;
+  stroke-width: 3;
+}
+.sj-colface {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.sj-count {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.sj-floor {
+  stroke: #b9a888;
+  stroke-width: 4;
+}
+.sj-block__body {
+  fill: #f1dcb4;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.sj-block.is-die .sj-block__body {
+  fill: #fff;
+}
+.sj-tiparc {
+  fill: none;
+  stroke: #e0712a;
+  stroke-width: 3;
+}
+.sj-grip {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 3;
+  cursor: grab;
+}
+.sj-pivot {
+  fill: #16203d;
+}
+.k2-root[data-world='games-saturday'] .sj-angle {
+  font-size: 16px;
+  color: #b0501a;
+}
+
+/* ── tiles (places 1 and 2) ── */
+.sj-tile rect {
+  fill: #fbf3e2;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.sj-tile text {
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.sj-tile[data-sj-piece],
+[data-sj-tile] {
+  cursor: pointer;
+}
+.sj-tile.is-lit rect {
+  fill: #ffe9a8;
+  stroke: #e0712a;
+  stroke-width: 3.5;
+}
+.sj-tile.is-lifted {
+  filter: drop-shadow(0 6px 6px rgb(22 32 61 / 0.25));
+}
+
+/* ── place 2: the table, the bag, the tray, the rack and its edge ── */
+.sj-table {
+  fill: #efe5d2;
+}
+.sj-table__front {
+  fill: #e6d8bd;
+}
+.sj-bag__cloth {
+  fill: #e9dcc4;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.sj-bag[data-sj-piece] {
+  cursor: grab;
+}
+.sj-bag__mouth {
+  fill: #d8c7a6;
+}
+.sj-bag__string {
+  fill: none;
+  stroke: #8a6a3e;
+  stroke-width: 3;
+}
+.sj-bag__tag {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.sj-bag__word {
+  font-weight: 900;
+  fill: #16203d;
+}
+.sj-tray {
+  fill: #f8f2e6;
+  stroke: #dccbab;
+  stroke-width: 2;
+}
+.sj-rack__wood {
+  fill: #d9b98a;
+}
+.sj-rack.is-tiles .sj-rack__wood,
+.sj-rack.is-tiles .sj-slot {
+  display: none;
+}
+.sj-slot {
+  fill: #f6ecd8;
+  stroke: #b7955f;
+  stroke-width: 1.5;
+}
+.sj-slot.is-blink {
+  animation: sj-blink 0.8s ease-in-out infinite alternate;
+}
+@keyframes sj-blink {
+  to {
+    fill: #ffd2c4;
+  }
+}
+.sj-edge {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.sj-edge__tick {
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.sj-edge__num,
+.sj-edge__num text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.sj-mark path {
+  fill: #3b6cf6;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.sj-goalmark {
+  stroke: #1f9461;
+  stroke-width: 5;
+}
+.sj-sharebar rect {
+  fill: #fff;
+  stroke: #e0712a;
+  stroke-width: 1.5;
+}
+.sj-sharebar rect.is-on {
+  fill: #f8c79e;
+}
+.sj-sharebar rect.is-over {
+  fill: #ffb1a6;
+  stroke: #d23b2a;
+}
+.sj-pin path {
+  stroke: #e0712a;
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+.sj-pin circle {
+  fill: #e0712a;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.sj-pin.is-live circle {
+  cursor: grab;
+}
+
+/* ── place 3: the map, the tower, the d20, the ring, its arcs ── */
+.sj-map rect {
+  fill: #fbf5e8;
+  stroke: #d9c7a6;
+  stroke-width: 2;
+}
+.sj-map__cliff {
+  fill: none;
+  stroke: #9b7a52;
+  stroke-width: 3;
+}
+.sj-map__bridge {
+  stroke: #3b6cf6;
+  stroke-width: 5;
+}
+.sj-tower__wood {
+  fill: #e5d3b2;
+  stroke: #b08f5f;
+  stroke-width: 3;
+}
+.sj-tower__mouth,
+.sj-tower__door {
+  fill: #6e5638;
+}
+.sj-tower__step {
+  stroke: #b08f5f;
+  stroke-width: 5;
+}
+.sj-tray3 {
+  fill: #e4dcef;
+  stroke: #c8bbd9;
+  stroke-width: 3;
+}
+.sj-d20__body {
+  fill: #e9f0ff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.sj-d20__face {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.sj-d20__num {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.sj-d20[data-sj-piece] {
+  cursor: grab;
+}
+.sj-token path,
+.sj-token circle {
+  stroke-width: 2.5;
+}
+.sj-token text {
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.sj-token.is-blue path,
+.sj-token.is-blue circle {
+  fill: #dfe9ff;
+  stroke: #3b6cf6;
+}
+.sj-token.is-grey path,
+.sj-token.is-grey circle {
+  fill: #c9ced9;
+  stroke: #7d879c;
+}
+.sj-token.is-pale path,
+.sj-token.is-pale circle {
+  fill: #f5f6fa;
+  stroke: #c3c9d6;
+}
+.sj-token.is-hollow path,
+.sj-token.is-hollow circle {
+  fill: none;
+  stroke: #c3c9d6;
+  stroke-dasharray: 4 3;
+}
+.sj-token.is-lit path,
+.sj-token.is-lit circle {
+  stroke: #e0712a;
+  stroke-width: 4;
+}
+.sj-ring.is-live .sj-token {
+  cursor: pointer;
+}
+.sj-gem.is-ruby circle {
+  fill: #e2475a;
+  stroke: #9e1f33;
+}
+.sj-gem.is-emerald circle {
+  fill: #3bbf7c;
+  stroke: #1f7a4c;
+}
+.sj-gem.is-sapphire circle {
+  fill: #4f7be8;
+  stroke: #24449c;
+}
+.sj-gem.is-other circle {
+  fill: #e4e7ef;
+  stroke: #9aa6c4;
+}
+.sj-only-grey .sj-token:not(.is-grey) {
+  display: none;
+}
+.sj-ticks path {
+  stroke: #9aa6c4;
+  stroke-width: 1.5;
+}
+.sj-ticks path.is-ten {
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.sj-arc {
+  fill-opacity: 0.38;
+  stroke-width: 2;
+}
+.sj-arc.is-blue {
+  fill: #3b6cf6;
+  stroke: #3b6cf6;
+}
+.sj-arc.is-grey {
+  fill: #7d879c;
+  stroke: #7d879c;
+}
+.sj-arc.is-his {
+  fill: #e0712a;
+  stroke: #e0712a;
+}
+.sj-arc.is-over {
+  fill: #d23b2a;
+  stroke: #d23b2a;
+  fill-opacity: 0.55;
+}
+.sj-arc[data-sj-piece] {
+  cursor: grab;
+}
+.sj-card rect {
+  fill: #fffaf0;
+  stroke: #d9c7a6;
+  stroke-width: 2;
+}
+
+/* ── the formula line (top, centred), the rule, the card ── */
+.k2-root[data-world='games-saturday'] .sj-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='games-saturday'] .sj-rule {
+  font-size: 15px;
+  font-weight: 800;
+  color: #4a5578;
+}
+.k2-root[data-world='games-saturday'] .sj-cardplate {
+  font-size: 21px;
+}
+
+/* ── the console: a fraction typed over a bar, yes / no ── */
+.sj-frac {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.sj-frac__before {
+  font-size: 20px;
+  font-weight: 800;
+}
+.sj-frac__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.sj-frac__stack .k2-field:not(:focus-within) .k2-field__hint {
+  visibility: hidden;
+}
+.sj-frac__stack .k2-field__label,
+.sj-frac__stack .k2-field__unit {
+  display: none;
+}
+.sj-frac__stack input {
+  width: 84px;
+  text-align: center;
+}
+.sj-frac__bar {
+  display: block;
+  width: 100px;
+  height: 3px;
+  border-radius: 2px;
+  background: #16203d;
+}
+.sj-yesno {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ── the benches (the windows' « 🧪 » labs) ── */
+.sj-lab-face {
+  fill: #eef3ff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.sj-lab-face.is-on {
+  fill: #3b6cf6;
+}
+.sj-lab-slot {
+  fill: #f6ecd8;
+  stroke: #b7955f;
+  stroke-width: 1.5;
+}
+.sj-lab-slot.is-on {
+  fill: #dfe9ff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.sj-lab-over {
+  fill: #ffb1a6;
+  stroke: #d23b2a;
+}
