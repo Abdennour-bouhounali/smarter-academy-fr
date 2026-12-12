@@ -422,3 +422,47 @@ A technology class makes nest boxes: a saw whose stop he sets (common divisors),
 - Voice: 202 lines, 10 832 characters, plus 2 144 for the corrections (the agent's numbers).
 
 **Not checked**: nobody has played it by hand or heard its clips; the class board was not opened in a browser.
+
+## The night of 2026-12-12 — eight lessons in their own flat worlds, pushed to `dev` (`4d7823ff..c032d4c5`)
+
+One Opus agent per lesson, each from its design page `docs/reports/DESIGN_2D_<CODE>.md`; the main session re-ran
+each lesson's tests, lint and format and checked its numbers, then committed it with only its own registration lines.
+Each final walk below ran on the shared copy, at 1366×768, with voice and `E2E_RESUME=1`.
+
+| Lesson | World | Final walk | Voice |
+|---|---|---|---|
+| `multiples-et-diviseurs-communs` | `automata-museum` « Le musée des automates » | 1269 ok, 0 FAIL | 12 897 characters |
+| `equation-produit-nul` | `water-jets` « La place aux jets d'eau » | 1027 ok, 0 FAIL | 192 clips |
+| `calculer-avec-des-fractions` | `island-day` « Une journée sur l'île » | 932 ok, 0 FAIL | ≈ 32 400 characters sent |
+| `mettre-un-probleme-en-equation` | `reuse-workshop` « La recyclerie du quartier » | 857 ok, 0 FAIL | 211 clips, ≈ 24 400 characters sent |
+| `equation-x-carre-egal-a` | `skate-park` « L'ouverture du skatepark » | 976 ok, 0 FAIL | 207 clips, ≈ 14 000 characters sent |
+| `thales-configuration-papillon` | `orienteering-race` « La course d'orientation » | 979 ok, 0 FAIL; after the renumbering, from the oak: 518 ok, 0 FAIL | 199 clips, ≈ 31 700 characters sent |
+| `triangles-semblables` | `giant-game` « Le jeu géant » | full: 1119 ok, 1 FAIL (a card over four lines, since shortened); partial walks after: 0 FAIL | 215 clips |
+
+The old roads of these lessons are no longer reachable (one world per lesson). `nile-pyramids` and `divisor-isles`
+now have no lesson; their exports that lost their last user are named in `scripts/check-unused.mjs` KEPT until those
+worlds are deleted (the founder's word awaited).
+
+**Checks on a clean checkout of `d91d1ce2`** (`c032d4c5` adds only voice clips):
+- check:unused, check:unreached, check:format, lint, check:lessons (entry 206,9 KB gzip ≤ 212): all green.
+- The tests of the two Thalès lessons, the launch kit, revision, every world and sound: 2 533 passed.
+- One commit earlier (`0add5c0a`): the whole web suite passed (9 832 tests), and so did the core suite (1 022 tests).
+
+**Found by the clean check and fixed**:
+- The papillon story wrote the pair 48 ; 56, which is also in the 4e warm-up « La quatrième proportionnelle ».
+- The guard of the papillon lesson's warm-ups still read the deleted forges' numbers. It now reads the park's maps.
+  The two warm-up pools (`launchkit/families.js › TRI_AVOID`) leave out the story's pairs.
+- 21 test-only exports in triangles-semblables were deleted with the tests that tested only them.
+
+**Machine**: the gate (`scripts/wait-heavy.sh`) now counts each running walk once, and as at least 4 cores. Voice runs
+take one slot at a time (`scripts/voice-slot.sh`). The shared walk copy's `push.sh` leaves out any world line whose
+folder is not in the copy.
+
+**Not done**:
+- These lessons are not published in the local base (backup + publish owed).
+- Nobody has played them or listened to their clips; the ear flagged clips in each, most of them transcription slips.
+- Weak points named by the agents: the papillon oak's pairing view is cluttered; triangles' « coin écorné » is squeezed.
+
+**After the push**: `conversions-grandeurs-composees` on `water-service` « Le service des eaux » was committed
+(`27df62d0`; final walk 886 ok, 0 FAIL), not pushed yet. Ten more lessons are being built: the 3 of trigonometry,
+`volume-boule-et-assemblages`, `grandeurs-composees`, the 2 of powers, the 3 of probability.
