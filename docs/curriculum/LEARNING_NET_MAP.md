@@ -4,7 +4,7 @@
 > Contrat et règles : [`docs/architecture/LEARNING_NET.md`](../architecture/LEARNING_NET.md).
 > Données : `packages/core/curriculum/fr/net/`.
 
-**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **42** leçons publiées · **193** leçons prévues (55 unités).
+**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **43** leçons publiées · **192** leçons prévues (55 unités).
 
 Légende des liens : `requires` (requiert) — prérequis, lien de révision ; `extends` (prolonge) — même notion plus loin dans la spirale, la leçon n’enseigne QUE la valeur ajoutée ; `consolidates` (consolide) — le programme répète l’item, la leçon le rappelle sans le reconstruire.
 
@@ -1596,7 +1596,7 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | `3e.m4.r06` | Il utilise les lignes trigonométriques dans un triangle rectangle pour calculer des longueurs ou des mesures d’angles. | `cosinus-sinus-tangente` | prolonge `4e.m4.r06`, `4e.m4.r05` |
 | `3e.m4.r07` | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par rotation […]. Le lien est fait entre angle et rotation | `rotation` | prolonge `4e.m4.r07`, `6e.m3.r01` |
 | `3e.m4.r08` | Les élèves transforment (à la main ou à l’aide d’un logiciel) une figure par […] homothétie (de rapport positif ou négatif). Le lien est fait […] entre le théorème de Thalès et les homothéties. | `homothetie` | `4e.m3.r05`, `5e.m4.r03`, `3e.m4.r05` |
-| `3e.m4.r09` | Il identifie des rotations et des homothéties dans des frises, des pavages et des rosaces. | `frises-pavages-rosaces` _(prévue)_ | prolonge `4e.m4.r08`, `3e.m4.r07`, `3e.m4.r08` |
+| `3e.m4.r09` | Il identifie des rotations et des homothéties dans des frises, des pavages et des rosaces. | `frises-pavages-rosaces` | prolonge `4e.m4.r08`, `3e.m4.r07`, `3e.m4.r08` |
 | `3e.m4.r10` | Il mobilise les connaissances des figures, des configurations, de la rotation et de l’homothétie pour déterminer des grandeurs géométriques. | `demontrer-en-geometrie` _(prévue)_ | prolonge `4e.m4.r09`, `3e.m4.r05`, `3e.m4.r04`, `3e.m4.r07`, `3e.m4.r08` |
 
 #### Séquence 5 — Thème E – Algorithmique et programmation (`3e.m5`)
@@ -1856,7 +1856,7 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 37 | `rotation` — Faire tourner une figure : la rotation | publiée | `3e.m4.r07` `3e.m3.r06` |
 | 38 | `homothetie` — Agrandir depuis un point : l’homothétie | publiée | `3e.m4.r08` |
 | 39 | `effet-d-une-homothetie` — Longueurs, aires et volumes après une homothétie | prévue | `3e.m3.r07` `3e.m4.r08` |
-| 40 | `frises-pavages-rosaces` — Frises, pavages et rosaces | prévue | `3e.m4.r09` |
+| 40 | `frises-pavages-rosaces` — Frises, pavages et rosaces | publiée | `3e.m4.r09` |
 | 41 | `demontrer-en-geometrie` — Rédiger une démonstration en géométrie | prévue | `3e.m4.r10` |
 | 42 | `volume-boule-et-assemblages` — Volume d’une boule et de solides assemblés | publiée | `3e.m3.r01` `3e.m3.r02` |
 | 43 | `grandeurs-composees` — Vitesse, débit, masse volumique | publiée | `3e.m3.r03` `3e.m3.r05` |

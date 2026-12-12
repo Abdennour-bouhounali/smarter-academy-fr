@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-frises-pavages-rosaces-l2-010",
+  "lessonCode": "frises-pavages-rosaces",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un demi-tour sur un quadrillage",
+    "estimatedMinutes": 3,
+    "tags": [
+      "symétrie centrale",
+      "quadrillage",
+      "coordonnées"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frises-pavages-rosaces_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Sur le quadrillage d’un pavage, un motif fait un demi-tour autour du point $O(0 ; 1)$. Son sommet $E(-3 ; -2)$ arrive en $E'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse de $E'$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un demi-tour autour de $O$ : $O$ est le milieu de $[EE']$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "De $E$ à $O$, puis encore autant au-delà de $O$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 0 - -3 = 3$.",
+        "incorrect": "$O$ doit être le milieu de $[EE']$ : vérifie les deux écarts."
+      },
+      "solution": {
+        "lines": [
+          "$x' = 2 \\times 0 - -3 = 3$"
+        ],
+        "result": "$3$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’ordonnée de $E'$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$O$ est aussi au milieu en hauteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’écart en hauteur de $E$ à $O$, reporté au-delà de $O$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 1 - -2 = 4$.",
+        "incorrect": "Un demi-tour change aussi le côté en hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$y' = 2 \\times 1 - -2 = 4$"
+        ],
+        "result": "$4$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

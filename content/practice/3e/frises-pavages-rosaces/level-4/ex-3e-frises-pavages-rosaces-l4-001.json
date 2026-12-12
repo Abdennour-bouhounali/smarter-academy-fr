@@ -1,0 +1,71 @@
+{
+  "id": "ex-3e-frises-pavages-rosaces-l4-001",
+  "lessonCode": "frises-pavages-rosaces",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un carreau gigogne",
+    "estimatedMinutes": 3,
+    "tags": [
+      "homothétie",
+      "rapport",
+      "pavage"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frises-pavages-rosaces_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un carreau de faïence porte un carré de $2$ cm de côté et, du même centre, un carré de $6$ cm. Les côtés des deux carrés sont parallèles : le second est l’image du premier par une homothétie de centre le centre commun."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rapport de cette homothétie ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une homothétie de rapport $k$ multiplie les longueurs par $k$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Divise le côté de l’image par le côté du premier carré."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\div 2 = 3$.",
+        "incorrect": "Le rapport multiplie le côté du premier carré pour donner celui de l’image."
+      },
+      "solution": {
+        "lines": [
+          "$k = 6 \\div 2 = 3$"
+        ],
+        "result": "$3$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

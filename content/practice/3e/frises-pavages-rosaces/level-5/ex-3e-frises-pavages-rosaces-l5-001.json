@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-frises-pavages-rosaces-l5-001",
+  "lessonCode": "frises-pavages-rosaces",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "L’angle et les axes",
+    "estimatedMinutes": 4,
+    "tags": [
+      "rosace",
+      "axes de symétrie",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frises-pavages-rosaces_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une rosace a $10$ pétales identiques ; chaque pétale est symétrique."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De quel angle, en degrés, faut-il la tourner pour qu’elle retombe sur elle-même la première fois ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ses motifs identiques se partagent un tour complet."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$360 \\div 10$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 10 = 36^\\circ$.",
+        "incorrect": "L’angle se lit au centre : un tour partagé en parts égales."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 10 = 36^\\circ$"
+        ],
+        "result": "$36^\\circ$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien a-t-elle d’axes de symétrie ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chaque motif symétrique donne un axe qui passe par le centre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un axe par motif, passant par le centre."
+        }
+      ],
+      "feedback": {
+        "correct": "$10$ axes, un par motif.",
+        "incorrect": "Compte un axe pour chaque motif symétrique."
+      },
+      "solution": {
+        "lines": [
+          "$10$ axes"
+        ],
+        "result": "$10$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

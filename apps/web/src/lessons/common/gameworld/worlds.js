@@ -51,4 +51,5 @@ export const WORLDS = {
   'soapbox-race': () => import('./soapboxRace/SoapboxRace'),
   'marking-robot': () => import('./markingRobot/MarkingRobot'),
   'fun-fair': () => import('./funFair/FunFair'),
+  'tile-workshop': () => import('./tileWorkshop/TileWorkshop'),
 };

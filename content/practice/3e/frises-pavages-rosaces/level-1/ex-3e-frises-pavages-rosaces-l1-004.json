@@ -1,0 +1,71 @@
+{
+  "id": "ex-3e-frises-pavages-rosaces-l1-004",
+  "lessonCode": "frises-pavages-rosaces",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Le pas d’une frise",
+    "estimatedMinutes": 2,
+    "tags": [
+      "frise",
+      "translation",
+      "longueur"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frises-pavages-rosaces_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une bordure de jardin répète une brique décorée tous les $15$ cm. On numérote les motifs dans l’ordre : $1$, $2$, $3$, …"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Le motif $7$ est l’image du motif $1$ par une translation. De combien de centimètres ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "90",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "D’un motif au suivant, la frise avance toujours du même pas."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Du motif $1$ au motif $7$, compte les pas : $7 - 1$."
+        }
+      ],
+      "feedback": {
+        "correct": "$6 \\times 15 = 90$ cm.",
+        "incorrect": "Du motif $1$ au motif $7$, il y a $7 - 1$ pas, pas $7$."
+      },
+      "solution": {
+        "lines": [
+          "$(7 - 1) \\times 15 = 90$ cm"
+        ],
+        "result": "$90$ cm"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

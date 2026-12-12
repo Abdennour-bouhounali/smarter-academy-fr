@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-frises-pavages-rosaces-l3-010",
+  "lessonCode": "frises-pavages-rosaces",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Du motif 1 au motif k",
+    "estimatedMinutes": 3,
+    "tags": [
+      "rosace",
+      "rotation",
+      "enchaîner"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frises-pavages-rosaces_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une rosace de $3$ flammes forme un logo ; ses flammes sont numérotées dans le sens inverse des aiguilles d’une montre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De quel angle, en degrés, tourne-t-on pour passer d’un motif au suivant ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "120",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les motifs se partagent un tour complet."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$360 \\div 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 3 = 120^\\circ$.",
+        "incorrect": "L’angle se lit au centre : un tour partagé en parts égales."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 3 = 120^\\circ$"
+        ],
+        "result": "$120^\\circ$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle rotation de centre $O$ envoie le motif $1$ sur le motif $3$ ? Donne son angle en degrés.",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "240",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Deux rotations de même centre s’enchaînent : leurs angles s’ajoutent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Du motif $1$ au motif $3$ : $3 - 1$ rotations de $120^\\circ$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 120 = 240^\\circ$.",
+        "incorrect": "Du motif $1$ au motif $3$, il y a $3 - 1$ pas, pas $3$."
+      },
+      "solution": {
+        "lines": [
+          "$(3 - 1) \\times 120 = 240^\\circ$"
+        ],
+        "result": "$240^\\circ$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

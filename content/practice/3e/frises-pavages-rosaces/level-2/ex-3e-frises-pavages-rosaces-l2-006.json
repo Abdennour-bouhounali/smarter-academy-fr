@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-frises-pavages-rosaces-l2-006",
+  "lessonCode": "frises-pavages-rosaces",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un demi-tour sur un quadrillage",
+    "estimatedMinutes": 3,
+    "tags": [
+      "symétrie centrale",
+      "quadrillage",
+      "coordonnées"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frises-pavages-rosaces_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Sur le quadrillage d’un pavage, un motif fait un demi-tour autour du point $O(3 ; 3)$. Son sommet $C(4 ; -1)$ arrive en $C'$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’abscisse de $C'$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un demi-tour autour de $O$ : $O$ est le milieu de $[CC']$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "De $C$ à $O$, puis encore autant au-delà de $O$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 3 - 4 = 2$.",
+        "incorrect": "$O$ doit être le milieu de $[CC']$ : vérifie les deux écarts."
+      },
+      "solution": {
+        "lines": [
+          "$x' = 2 \\times 3 - 4 = 2$"
+        ],
+        "result": "$2$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’ordonnée de $C'$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$O$ est aussi au milieu en hauteur."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "L’écart en hauteur de $C$ à $O$, reporté au-delà de $O$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 3 - -1 = 7$.",
+        "incorrect": "Un demi-tour change aussi le côté en hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$y' = 2 \\times 3 - -1 = 7$"
+        ],
+        "result": "$7$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

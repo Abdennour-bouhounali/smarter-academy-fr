@@ -1,0 +1,321 @@
+/* « Les carreaux de ciment » — the world's own look over kit2d.css (classes `tw-…` of its drawings, `k2-…` of the kit).
+   Cement pale and warm; the motifs and what he handles the brand blue; HIS tracing paper, his stamps and his readings
+   orange; RED only for what is wrong with his choice. Consoles and cards stay light. */
+.k2-root[data-world='tile-workshop'] {
+  --k2-handle: #3b6cf6;
+}
+/* the brevet page sits UNDER Zéro's verdict: with the voice's keys the card is four lines and reached the page's corner
+   (6 px, final walk 2026-12-12) */
+.k2-root[data-world='tile-workshop']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 150px;
+}
+.k2-root[data-world='tile-workshop'] .k2-hook__pic {
+  width: 300px;
+  height: 312px;
+}
+
+/* ── the formula on top, centred; the reading beside a turned handle ── */
+.tw-formula {
+  font-size: 23px;
+  font-weight: 700;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #d3dbec;
+  border-radius: 12px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.tw-read {
+  font-size: 20px;
+  font-weight: 800;
+  color: #c25e00;
+  background: #fff;
+  border: 2px solid #f08a24;
+  border-radius: 10px;
+  padding: 1px 10px;
+  white-space: nowrap;
+}
+
+/* ── words ── */
+.tw-caption {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.tw-caption--halo {
+  paint-order: stroke;
+  stroke: #fbf8f2;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.tw-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.tw-tag {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.tw-count {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  pointer-events: none;
+}
+.tw-paper-t {
+  font-size: 34px;
+  font-weight: 900;
+  fill: #8a97b8;
+}
+
+/* ── handles ── */
+.tw-hit {
+  fill: transparent;
+  stroke: none;
+}
+.tw-handle {
+  cursor: grab;
+}
+.tw-handle .tw-grip {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.tw-grip-t {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #fff;
+  pointer-events: none;
+}
+.tw-handle:not(.is-live) {
+  opacity: 0.55;
+  cursor: default;
+}
+.tw-handle.is-live .tw-grip {
+  animation: tw-pulse 1.6s ease-in-out infinite;
+}
+@keyframes tw-pulse {
+  50% {
+    stroke-width: 7;
+  }
+}
+.tw-arc {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.tw-arc-head {
+  fill: #f08a24;
+}
+.tw-arm {
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+}
+
+/* ── place 1: the showroom's panels ── */
+.tw-frame {
+  fill: #e8dcc4;
+  stroke: #c9b48e;
+  stroke-width: 3;
+}
+.tw-tile {
+  fill: #f8f3ea;
+  stroke: #d8cfbd;
+  stroke-width: 2;
+}
+.tw-tile-in {
+  fill: none;
+  stroke: #e6c98f;
+  stroke-width: 2;
+}
+.tw-motif {
+  fill: #cfdcfd;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.tw-circle {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+.tw-paper rect {
+  fill: #fff;
+  stroke: #b8c1d6;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.tw-tracing {
+  cursor: grab;
+}
+.tw-tracing-sheet {
+  fill: rgba(240, 138, 36, 0.16);
+  stroke: none;
+}
+.tw-tracing-line {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.tw-tracing.is-live .tw-tracing-line {
+  animation: tw-pulse 1.6s ease-in-out infinite;
+}
+.tw-tracing.is-ghost {
+  cursor: default;
+  pointer-events: none;
+}
+.tw-tracing.is-ghost .tw-tracing-line {
+  stroke-dasharray: 6 5;
+  opacity: 0.7;
+}
+.tw-node {
+  cursor: pointer;
+}
+.tw-node-dot {
+  fill: #8a97b8;
+}
+.tw-node:hover .tw-node-dot {
+  fill: #3b6cf6;
+}
+.tw-pin-head {
+  fill: #e04848;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.tw-axis {
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+}
+.tw-axis.is-found {
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.tw-first {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.tw-corner {
+  fill: #f08a24;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+/* ── place 2: the rosace on the workshop's table ── */
+.tw-table {
+  fill: #e9dfcc;
+  stroke: #d3c4a6;
+  stroke-width: 3;
+}
+.tw-panel-disc {
+  fill: #fbf8f2;
+  stroke: #d8cfbd;
+  stroke-width: 3;
+}
+.tw-petal {
+  fill: #cfdcfd;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.tw-centre {
+  fill: #16203d;
+}
+.tw-rtracing polygon {
+  fill: rgba(240, 138, 36, 0.14);
+  stroke: #f08a24;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.tw-rtracing.is-on polygon {
+  fill: rgba(59, 108, 246, 0.1);
+  stroke: #f08a24;
+  stroke-dasharray: none;
+}
+.tw-rtracing.is-folded polygon {
+  fill: rgba(240, 138, 36, 0.1);
+  stroke-dasharray: 6 5;
+}
+.tw-rule {
+  stroke: #16203d;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* ── place 3: the hall's floor ── */
+.tw-floor-tile {
+  fill: #f6f1e7;
+  stroke: #dfd5c1;
+  stroke-width: 2;
+}
+.tw-cross {
+  stroke: #16203d;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.tw-stamp {
+  fill: rgba(59, 108, 246, 0.2);
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.tw-stamp.is-marked {
+  fill: rgba(59, 108, 246, 0.38);
+}
+.tw-stamp.is-over {
+  fill: rgba(224, 72, 72, 0.25);
+  stroke: #d03b3b;
+}
+.tw-stamp.is-hand {
+  fill: rgba(240, 138, 36, 0.18);
+  stroke: #f08a24;
+  stroke-dasharray: 6 5;
+  pointer-events: none;
+}
+
+/* ── the dock: questions, chips, names ── */
+.tw-q p {
+  margin: 0;
+}
+.tw-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tw-chip.is-on {
+  background: #3b6cf6;
+  color: #fff;
+  border-color: #3b6cf6;
+}
+.tw-names {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tw-name-btn.is-right {
+  border-color: #2f9e5b;
+  background: #e5f6ec;
+}
+.tw-name-btn.is-wrong {
+  border-color: #d03b3b;
+  background: #fdeaea;
+}

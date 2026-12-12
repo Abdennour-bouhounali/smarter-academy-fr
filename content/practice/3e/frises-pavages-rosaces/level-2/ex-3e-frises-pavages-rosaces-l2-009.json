@@ -1,0 +1,71 @@
+{
+  "id": "ex-3e-frises-pavages-rosaces-l2-009",
+  "lessonCode": "frises-pavages-rosaces",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Combien de motifs",
+    "estimatedMinutes": 2,
+    "tags": [
+      "rosace",
+      "angle",
+      "nombre de motifs"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frises-pavages-rosaces_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une rosace retombe sur elle-même quand on la tourne de $24^\\circ$, et pas avant."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien a-t-elle de motifs identiques ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "15",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "D’un motif au suivant, elle tourne de cet angle ; tous ensemble, ils font un tour."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $n$ tel que $n \\times 24 = 360$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 24 = 15$ motifs.",
+        "incorrect": "Les motifs, d’un angle chacun, font ensemble un tour complet."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 24 = 15$"
+        ],
+        "result": "$15$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

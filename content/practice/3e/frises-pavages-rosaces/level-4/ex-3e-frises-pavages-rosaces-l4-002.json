@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-frises-pavages-rosaces-l4-002",
+  "lessonCode": "frises-pavages-rosaces",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le tampon qui tourne",
+    "estimatedMinutes": 4,
+    "tags": [
+      "rosace",
+      "construire",
+      "rotation"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frises-pavages-rosaces_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Sur un gâteau, on tamponne une fleur de sucre, puis on tourne le tampon de $15^\\circ$ autour du centre, et ainsi de suite."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de motifs aura la rosace quand le motif suivant retombera sur le premier ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La rosace se ferme quand les angles font un tour complet."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Cherche $n$ tel que $n \\times 15 = 360$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 15 = 24$ motifs.",
+        "incorrect": "Les motifs, tournés de $15^\\circ$ chacun, doivent faire un tour."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 15 = 24$"
+        ],
+        "result": "$24$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "De combien de degrés le dernier motif est-il tourné par rapport au premier ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "345",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le premier motif n’est pas tourné : on tourne une fois de moins qu’il n’y a de motifs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$24 - 1$ rotations de $15^\\circ$."
+        }
+      ],
+      "feedback": {
+        "correct": "$23 \\times 15 = 345^\\circ$.",
+        "incorrect": "Le premier motif n’a pas tourné : compte les rotations, pas les motifs."
+      },
+      "solution": {
+        "lines": [
+          "$(24 - 1) \\times 15 = 345^\\circ$"
+        ],
+        "result": "$345^\\circ$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

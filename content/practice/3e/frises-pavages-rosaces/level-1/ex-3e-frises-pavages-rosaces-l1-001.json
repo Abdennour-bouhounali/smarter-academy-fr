@@ -1,0 +1,71 @@
+{
+  "id": "ex-3e-frises-pavages-rosaces-l1-001",
+  "lessonCode": "frises-pavages-rosaces",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "L’angle d’une rosace",
+    "estimatedMinutes": 2,
+    "tags": [
+      "rosace",
+      "rotation",
+      "angle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frises-pavages-rosaces_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un vitrail rond est une rosace de $10$ pétales identiques. Chaque motif est l’image du précédent par une rotation autour du centre $O$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est l’angle, en degrés, de la rotation qui amène un motif sur le suivant ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les motifs se partagent un tour complet autour du centre."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un tour complet mesure $360^\\circ$, partagé en $10$ parts égales."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 10 = 36^\\circ$.",
+        "incorrect": "L’angle n’est pas le nombre de motifs : les motifs font ensemble un tour complet."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 10 = 36^\\circ$"
+        ],
+        "result": "$36^\\circ$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-frises-pavages-rosaces-l5-004",
+  "lessonCode": "frises-pavages-rosaces",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une rosace à tracer",
+    "estimatedMinutes": 5,
+    "tags": [
+      "rosace",
+      "construire",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_frises-pavages-rosaces_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Pour un vitrail, on veut tracer une rosace de $15$ losanges identiques autour d’un point $O$, à partir d’un seul losange. Les motifs sont numérotés dans le sens inverse des aiguilles d’une montre."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "De quel angle, en degrés, faut-il tourner le motif à chaque fois ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "24",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les motifs se partagent un tour complet autour de $O$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$360 \\div 15$."
+        }
+      ],
+      "feedback": {
+        "correct": "$360 \\div 15 = 24^\\circ$.",
+        "incorrect": "L’angle n’est pas le nombre de motifs : un tour partagé en parts égales."
+      },
+      "solution": {
+        "lines": [
+          "$360 \\div 15 = 24^\\circ$"
+        ],
+        "result": "$24^\\circ$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de rotations faut-il faire, en partant du motif dessiné ?",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "14",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le premier motif est déjà dessiné."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$15$ motifs, dont un déjà là."
+        }
+      ],
+      "feedback": {
+        "correct": "$15 - 1 = 14$ rotations.",
+        "incorrect": "Le motif de départ est déjà tracé : il ne compte pas dans les rotations."
+      },
+      "solution": {
+        "lines": [
+          "$15 - 1 = 14$"
+        ],
+        "result": "$14$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quelle rotation de centre $O$ envoie le motif $1$ sur le motif $4$ ? Donne son angle en degrés.",
+      "learningPoints": [
+        {
+          "code": "3e_frises-pavages-rosaces_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "72",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Des rotations de même centre s’enchaînent : leurs angles s’ajoutent."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$4 - 1$ rotations de $24^\\circ$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\times 24 = 72^\\circ$.",
+        "incorrect": "Du motif $1$ au motif $4$, il y a $4 - 1$ pas."
+      },
+      "solution": {
+        "lines": [
+          "$(4 - 1) \\times 24 = 72^\\circ$"
+        ],
+        "result": "$72^\\circ$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}
