@@ -536,3 +536,11 @@ right). Not published in the local base. No lab atelier for these lessons. Weak 
 crosses ray 1's labels at the arch.
 The four lessons not yet built: `effet-d-une-homothetie`, `demontrer-en-geometrie`, `boucles-et-conditions`,
 `scripts-en-parallele`.
+
+**Deployed to production on 2026-12-12 at 21:36 (`main` `cc998e74..bd07bbdd`, the founder's « deploy »).** Before it,
+the FULL suites on a clean checkout found what the per-lesson checks had missed: number pairs the new lessons wrote
+together with older lessons (fixed in `c6226ae2`: reciproque-de-thales renumbered, 11 clips regenerated, walk 874 ok,
+0 FAIL; bank cases of five lessons), agility-club's breakable « / », and `rotation` read as the lesson's id in the maths
+lab (`bd07bbdd`, a narrow exemption chosen by the founder). Full suites then: core 1 022, web 10 707 passed. The
+« Deploy to production » run succeeded; the CI run failed only on `triangles-semblables/board/board.test.js` timing out
+(32,5 s > 30 s on GitHub's runner; it passes locally): that test reads every bank and story and grows with each lesson.
