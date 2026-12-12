@@ -6,10 +6,8 @@ import { toolById, toolsFor } from '../lessonlab/registry';
 import { GRADES } from '../lessonlab/order';
 import ORDER from '../lessonlab/lessonOrder.generated.json';
 import { typographyErrors, agreementErrors, stringsIn } from '../gameworld/kit/authoring/test/suites';
-import {
-  NUMBERS as BUTTERFLY_NUMBERS,
-  FIGURES as BUTTERFLY_FIGURES,
-} from '../../college/3e/espace_geometrie/thales-et-triangles-semblables/thales-configuration-papillon/world/math';
+import { FIGURES as BUTTERFLY_FIGURES } from '../../college/3e/espace_geometrie/thales-et-triangles-semblables/thales-configuration-papillon/world/math';
+import * as BUTTERFLY_STORY from '../../college/3e/espace_geometrie/thales-et-triangles-semblables/thales-configuration-papillon/world/story';
 import {
   BOARD as BUTTERFLY_BOARD,
   FACTS as BUTTERFLY_FACTS,
@@ -730,15 +728,12 @@ describe('L’échauffement — « Une parallèle dans un triangle » (4e.m4.r04
     Object.values(o).forEach(walk);
   };
   // a butterfly's lengths across the vertex and a nested figure's pieces stand on the same figure as its lengths
-  const withParts = (o) => {
-    if (!o || typeof o !== 'object') return o;
-    if (Array.isArray(o)) return o.map(withParts);
-    const flat = { ...o, ...(o.len ?? {}), ...(o.across ?? {}), ...(o.pieces ?? {}), ...(o.errors ?? {}) };
-    return Object.fromEntries(Object.entries(flat).map(([k, v]) => [k, withParts(v)]));
-  };
   const plus = (a, b) => String(Number(a.replace(',', '.')) + Number(b.replace(',', '.'))).replace('.', ',');
   const minus = (a, b) => String(Number(a.replace(',', '.')) - Number(b.replace(',', '.'))).replace('.', ',');
-  walk(withParts(BUTTERFLY_NUMBERS));
+  // the maps of its story (the park of « La course d'orientation »), each a figure the world draws, its lengths as text
+  const S = BUTTERFLY_STORY;
+  const maps = [S.HOOK, S.KIOSK, ...S.BENCH_I, S.BALISES, S.HAZEL, S.COPY_1, S.OAK, S.TAPE, S.ELBOW, S.COPY_2, S.WELL, S.POST, ...S.WELL_PREDICT, S.WOOD, S.COPY_3];
+  walk(JSON.parse(JSON.stringify(maps), (k, v) => (k === 'bend' ? undefined : typeof v === 'number' ? String(v) : v)));
   walk(BUTTERFLY_FIGURES.butterfly.map((f) => ({ ...f, VMB: plus(f.VM, f.VB), VNC: plus(f.VN, f.VC) })));
   walk(BUTTERFLY_FIGURES.nested.map((f) => ({ ...f, MB: minus(f.VB, f.VM), NC: minus(f.VC, f.VN) })));
   walk(Object.fromEntries(Object.entries(BUTTERFLY_BOARD).map(([k, b]) => [k, { ...b, ...BUTTERFLY_FACTS[k] }])));

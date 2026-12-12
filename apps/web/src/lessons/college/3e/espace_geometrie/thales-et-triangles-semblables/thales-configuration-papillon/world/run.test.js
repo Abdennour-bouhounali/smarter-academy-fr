@@ -1,10 +1,10 @@
-// THE FELUCCA'S LEGS of thales-configuration-papillon: two legs keyed by the dock they leave (2, 3), every buoy ONE bare
+// THE WAVES of thales-configuration-papillon (its practice ladder, once the felucca's legs): every wave ONE bare
 // calculation (owner, 2026-11-27: « speed calculation questions like: complete: 4/12 = 5/… » — no figure, no point) —
 // its right gate computed HERE from the order's own formula —, a true fact for every buoy, the numbers the platform's
 // own.
 import { describe, it, expect } from 'vitest';
 import { rng } from '../../../../../../common/gameworld/kit/random';
-import { plain, said, typographyErrors } from '../../../../../../common/gameworld/kit/authoring/test/suites.js';
+import { said, typographyErrors } from '../../../../../../common/gameworld/kit/authoring/test/suites.js';
 import {
   bankNumbers,
   linesWithBoth,
@@ -12,10 +12,20 @@ import {
   storiesOf,
   pairLines,
 } from '../../../../../../common/gameworld/kit/authoring/test/bank.js';
-import { GENERATORS, LEG_MIX, LEGS, REDUCE, SPARE, THINK, fairWave, gateOption, isRight, roundOf } from './run';
+import { GENERATORS, LEG_MIX, REDUCE, SPARE, THINK, isRight } from './run';
 import { K, compare, equal, over, plus, read, times, write } from './math';
 
 const ID = 'thales-configuration-papillon';
+/** A wave as the practice ladder draws it (`kit/ladder.js › fair`): drawn again until exactly ONE gate is right. */
+function fairWave(rand, kind, params) {
+  for (let i = 0; i < 400; i += 1) {
+    const w = GENERATORS[kind](rand, params);
+    if (w && w.gates.filter((g) => isRight(w, g)).length === 1) return w;
+  }
+  throw new Error(`no wave of kind ${kind}`);
+}
+/** The fact each gate shows (the ladder's reading of a wave): the right one's, or the wrong gate's own. */
+const whyOf = (w) => w.gates.map((g, i) => (i === w.good ? w.why.right : (w.why.wrong?.[g] ?? w.why.right)));
 const KINDS = Object.keys(GENERATORS);
 const PARAMS = [{}, { big: true }];
 /** Every wave of every kind, at both levels' numbers, over many seeds. */
@@ -91,34 +101,16 @@ const lettersOf = (t) =>
     .replace(/\$/g, ' ');
 
 describe(`${ID} — the felucca’s legs`, () => {
-  it('two legs, keyed by the dock they leave (2: river → summit, 3: summit → plateau), four buoys each', () => {
-    expect(Object.keys(LEGS)).toEqual(['2', '3']);
+  it('two mixes, one per key sealed (2: K1, 3: K2): the practice ladder’s first levels', () => {
     const keyOf = { 2: K.papillon, 3: K.calcul };
     expect(LEG_MIX[2].map(([k]) => k)).toEqual(['egalite', 'croix']);
     expect(LEG_MIX[3].map(([k]) => k)).toEqual(['somme', 'decimal']);
-    for (const i of [2, 3]) {
-      const leg = LEGS[i];
-      expect(leg.total).toBe(4);
-      expect(leg.levels).toHaveLength(1);
-      for (let n = 0; n < 8; n += 1) {
-        const r = leg.round(1, rng(i * 31 + n + 1), n);
-        expect(r.options).toHaveLength(3);
-        expect(r.why).toHaveLength(3);
-        expect(r.right).toBeGreaterThanOrEqual(0);
-        expect(r, 'no figure on a buoy (owner, 2026-11-27)').not.toHaveProperty('figure');
+    for (const i of [2, 3])
+      for (const [kind, params] of LEG_MIX[i]) {
+        expect(fairWave(rng(5), kind, params).key).toBe(keyOf[i]);
+        // every wave's time is its kind's thinking time plus the owner's five seconds ahead (2026-11-25)
+        expect(fairWave(rng(7), kind, params).seconds).toBe(THINK[kind] + SPARE);
       }
-      for (const [kind, params] of LEG_MIX[i]) expect(fairWave(rng(5), kind, params).key).toBe(keyOf[i]);
-      // every buoy row is its kind's thinking time plus the owner's five seconds ahead (2026-11-25)
-      for (let n = 0; n < 4; n += 1) {
-        const [kind] = LEG_MIX[i][n % LEG_MIX[i].length];
-        expect(leg.round(1, rng(n + 1), n).seconds).toBe(THINK[kind] + SPARE);
-      }
-      for (const s of [leg.text.title, leg.text.say, leg.text.won.title, leg.text.lost.text]) {
-        plain(s);
-        expect(typographyErrors(s), s).toEqual([]);
-      }
-    }
-    expect(JSON.stringify(Object.values(LEGS).map((l) => l.text))).not.toMatch(/faux|erreur/i);
   });
 
   it('a thinking time between 8 and 12 seconds for every kind, the owner’s five seconds after it', () => {
@@ -135,14 +127,13 @@ describe(`${ID} — the felucca’s legs`, () => {
     for (const w of waves()) {
       seen.add(w.type);
       expect(w, w.tex).not.toHaveProperty('figure');
-      expect(roundOf(w), w.tex).not.toHaveProperty('figure');
       expect(['Complète', 'Calcule'], w.say).toContain(w.say);
       expect(w.tex, w.tex).not.toMatch(/\$/);
       expect(lettersOf(w.tex).trim(), w.tex).not.toMatch(/[A-Za-z]/);
       if (w.type === 'croix') expect(w.tex).toMatch(/^\d+ \\times \d+ \\div \d+$/);
       else expect(w.tex.match(/\\square/g), w.tex).toHaveLength(1);
       if (w.type === 'somme') expect(w.tex, w.tex).toMatch(/\{\d+ \+ \d+\}/);
-      for (const line of roundOf(w).why) expect(lettersOf(line), line).not.toMatch(POINT);
+      for (const line of whyOf(w)) expect(lettersOf(line), line).not.toMatch(POINT);
     }
     expect([...seen].sort()).toEqual([...KINDS].sort());
   });
@@ -188,8 +179,8 @@ describe(`${ID} — the felucca’s legs`, () => {
   it('a FACT for every buoy (never « faux »), French, and every equality it writes is true', () => {
     let checked = 0;
     for (const w of waves(30)) {
-      const r = roundOf(w);
-      for (const line of r.why) {
+      const why = whyOf(w);
+      for (const line of why) {
         expect(line, w.tex).toBeTruthy();
         expect(line).not.toMatch(/faux|erreur|undefined|NaN|null/i);
         said(line);
@@ -199,16 +190,10 @@ describe(`${ID} — the felucca’s legs`, () => {
         checked += factsTrue(line);
       }
       // the right buoy's fact says the two products are equal; a wrong one's that they differ
-      expect(r.why[w.good]).toMatch(/égaux|quotient/);
-      r.why.forEach((line, i) => i !== w.good && expect(line).toMatch(/différents|pas \$/));
+      expect(why[w.good]).toMatch(/égaux|quotient/);
+      why.forEach((line, i) => i !== w.good && expect(line).toMatch(/différents|pas \$/));
     }
     expect(checked).toBeGreaterThan(400);
-  });
-
-  it('a gate is drawn over a real bar when it is a fraction', () => {
-    expect(gateOption('4/7')).toEqual({ tex: '\\dfrac{4}{7}' });
-    expect(gateOption(21)).toEqual({ t: '21' });
-    expect(gateOption('7,5')).toEqual({ t: '7,5' });
   });
 });
 

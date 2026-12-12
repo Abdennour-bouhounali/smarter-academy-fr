@@ -874,17 +874,37 @@ const DIVISOR_LISTS = {
 // AM = p·s, AB = q·s, AN = p·t, AC = q·t, MN = p·w, BC = q·w. Nothing here names the lesson's keys (a butterfly, a point
 // beyond the vertex, a half-turn, a length from the vertex), nor the theorem's name, nor a word of its world.
 /**
- * The figures of the world « Les pyramides » as the lesson of the butterfly plays it (its story's numbers, its practice
- * figures and its board's stations — UNIT_3E_THALES_DESIGN.md § 3 — and the items of its class test), their whole
- * lengths from 10 up, one figure a line: a triangle of the kit never shows TWO numbers that stand together in one of them
- * — a figure met first in the lesson is not one the kit has just shown. `launchkit.test.js` reads the lesson's files and
- * checks every pair. A STATIC copy (shared code never imports a lesson): re-read on 2026-11-24 after the forges'
- * renumbering (K1's crooked attack, K2's last step) — every renumbered length is a decimal, which no question of the kit
- * writes (whole centimetres), so no line changed. The rectangles of `4e.m2.r09` avoid the same pairs.
+ * The figures of the lesson of the butterfly — the maps of its world « La course d'orientation » (its story's numbers),
+ * its practice figures, its board's stations with their facts, its memo's extension and the items of its class test —
+ * their whole lengths from 10 up, one figure a line: a triangle of the kit never shows TWO numbers that stand together in
+ * one of them — a figure met first in the lesson is not one the kit has just shown. `launchkit.test.js` reads the
+ * lesson's files and checks every pair. A STATIC copy (shared code never imports a lesson): re-read on 2026-12-12 when
+ * the world « Les pyramides » gave way to the park (the board's streets and footpaths renumbered the same day). The
+ * rectangles of `4e.m2.r09` avoid the same pairs.
  */
 const TRI_AVOID = [
-  '72 52 416 81 468',
-  '104 115 219 146 177 292 230 73 133 584',
+  '51 39 48 85 65 80 70',
+  '36 48 30 90 120 75',
+  '21 35 18 30',
+  '18 72 15 60',
+  '35 50 28 40',
+  '42 56 39 52',
+  '90 48',
+  '120 64',
+  '90 110',
+  '27 45 30 50 21',
+  '48 78 51 80 130 85',
+  '40 65',
+  '48 78 51 130 60',
+  '34 51 85',
+  '68 64 40 85 80 50',
+  '36 108 46 92 30',
+  '28 42 16',
+  '24 42 20',
+  '40 30 28',
+  '25 60 20',
+  '24 30 21 35',
+  '98 35 30',
   '26 32 56 24 42 88',
   '30 40 21 28 26 70 49',
   '17 19 15',
@@ -892,13 +912,12 @@ const TRI_AVOID = [
   '19 24 60 23 36',
   '31 29 18 27',
   '13 16 40 21 24',
-  '32 40',
+  '18 24',
   '28 13',
   '24 44 68 33',
-  '29 35 50 85 64',
+  '58 28 80 108 86',
   '28 26',
   '10 16',
-  '34 51',
 ].map((line) => line.split(' ').map(Number));
 const triPairKey = (x, y) => (x < y ? `${x};${y}` : `${y};${x}`);
 const TRI_PAIRS = new Set(TRI_AVOID.flatMap((g) => g.flatMap((x, i) => g.slice(i + 1).map((y) => triPairKey(x, y)))));

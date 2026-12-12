@@ -14,8 +14,25 @@ import {
   stringsIn,
 } from '../../../../../../common/gameworld/kit/authoring/test/suites';
 import { collisions, readBank, storiesOf } from '../../../../../../common/gameworld/kit/authoring/test/bank';
-import { CAPSTONE } from '../../../../../../common/gameworld/nilePyramids/logic';
-import { FACE, NUMBERS, PLATEAU } from '../world/math';
+import {
+  BALISES,
+  BENCH_I,
+  COPY_1,
+  COPY_2,
+  COPY_3,
+  ELBOW,
+  HAZEL,
+  HOOK,
+  KIOSK,
+  OAK,
+  OAK_PREDICT,
+  POST,
+  TAPE,
+  WELL,
+  WELL_PREDICT,
+  WELL_REVERSE,
+  WOOD,
+} from '../world/story';
 
 /** « La leçon au tableau » of `thales-configuration-papillon`: every length the board and the memo say is computed here. */
 const KINDS = ['ask', 'name', 'trace'];
@@ -138,38 +155,48 @@ const FORBIDDEN = {
   'calcul-depuis-le-sommet': ['part du sommet', 'depuis le sommet', 'chaque longueur', 'recoll', 'celui d’en face'],
 };
 /**
- * The world's numbers, group by group (UNIT_3E_THALES_DESIGN.md § 3), READ from `world/math.js` (its forges' figures, the
- * mission, the box) and the world's own constants it re-exports (the summit's capstone): no pair of one group stands in
- * one station. Integers under 10 are in every sheet and are not tracked.
+ * The world's numbers, map by map, READ from the story (`world/story.js`: the park of « La course d'orientation »): no
+ * pair of one map stands in one station. Integers under 10 are in every sheet and are not tracked.
  */
-/** Every number a figure of the forges writes: its lengths, those across the vertex, its pieces, its errors. */
-const figureNumbers = (...figs) =>
-  figs.flatMap((f) => [
-    ...Object.values(f.len),
-    ...Object.values(f.across ?? {}),
-    ...Object.values(f.pieces ?? {}),
-    ...Object.values(f.errors ?? {}),
-    ...(f.short ? [f.short] : []),
-  ]);
-const { papillon: P1, calcul: P2 } = NUMBERS;
-const WORLD_GROUPS = [
-  Object.values(P1.river),
-  [FACE.base, FACE.edge, times(FACE.base, CAPSTONE.k), times(FACE.edge, CAPSTONE.k)],
-  figureNumbers(...P1.rounds),
-  figureNumbers(...P1.attacks),
-  figureNumbers(P1.use),
-  figureNumbers(P2.rounds[0]),
-  figureNumbers(P2.rounds[1], P2.attacks[1]),
-  figureNumbers(P2.rounds[2], P2.attacks[0]),
-  figureNumbers(P2.use),
-  [...Object.values(NUMBERS.mission), ...Object.values(NUMBERS.box), PLATEAU.base].flatMap((x) => x.split('/')),
+const MAPS = [
+  HOOK,
+  KIOSK,
+  ...BENCH_I,
+  BALISES.a,
+  BALISES.b,
+  HAZEL,
+  COPY_1,
+  OAK,
+  TAPE,
+  Object.fromEntries(OAK_PREDICT.map(([d], i) => [i, d])),
+  ELBOW,
+  COPY_2,
+  WELL,
+  POST,
+  ...WELL_PREDICT,
+  WELL_REVERSE,
+  WOOD,
+  COPY_3,
 ];
-/** The coefficients the world sails with: each forge figure's, the summit's, the sun's, the box's. The board's are others. */
+const WORLD_GROUPS = MAPS.map((m) =>
+  Object.entries(m)
+    .filter(([key, v]) => typeof v === 'number' && key !== 'bend')
+    .map(([, v]) => String(v)),
+);
+/** The coefficients the world's maps are drawn with (the small length from the vertex over its partner). The board's are others. */
 const WORLD_K = [
-  ...[...P1.rounds, ...P1.attacks, P1.use, ...P2.rounds, ...P2.attacks, P2.use].map((f) => over(f.len.VM, f.len.VB)),
-  CAPSTONE.k,
-  PLATEAU.tan,
-  over(NUMBERS.box.depth, NUMBERS.box.OH),
+  over(HOOK.OA, HOOK.OE),
+  over(KIOSK.OA, KIOSK.OE),
+  ...BENCH_I.map((b) => over(b.IK, b.IP)),
+  over(COPY_1.OR, COPY_1.OU),
+  over(OAK.OA, OAK.OE),
+  over(TAPE.OM, OAK.OE),
+  over(COPY_2.OM, COPY_2.OE),
+  over(COPY_2.OA, COPY_2.OE),
+  over(WELL.OA, WELL.OE),
+  over(POST.OL, POST.OQ),
+  ...WELL_PREDICT.map((w) => over(w.OR, w.OU)),
+  over(WOOD.OG, WOOD.OH),
 ];
 const tracked = (x) => read(x).d !== 1n || compare(x, '10') >= 0;
 const worldPair = (g) =>
@@ -251,7 +278,7 @@ const aligned = (fig, a, b, c) => {
 
 describe('Thalès dans le papillon — the evaluator of the board’s formulas', () => {
   it('says the truth on hand-worked cases', () => {
-    expect(holds('OD = \\dfrac{8 \\times 18{,}8}{4{,}7} = 32')).toBe(true);
+    expect(holds('OD = \\dfrac{6 \\times 14{,}1}{4{,}7} = 18')).toBe(true);
     expect(holds('OD = \\dfrac{8 \\times 18{,}8}{4{,}7} = 30')).toBe(false);
     expect(holds('OC = 30{,}6 - 10{,}8 = 19{,}8')).toBe(true);
     expect(holds('\\dfrac{OD}{OB} = \\dfrac{OC}{OA}')).toBe(null);
@@ -319,13 +346,13 @@ describe('Thalès dans le papillon — the script of the lesson on the board', (
     }
     // the right card is not always in the same place
     expect(new Set(asks.map((s) => s.options.indexOf(s.answer[0]))).size).toBeGreaterThanOrEqual(2);
-    // the values, by hand: 8 × 18,8 ÷ 4,7; 20,8 × 28 ÷ 44,8; 2 × 8,4 ÷ 2,4; 24 × 19,8 ÷ 10,8; 35 + 35 × 29 ÷ 20,3
-    expect(asks.map((s) => s.answer[0])).toEqual([32, 13, 7, 44, 85]);
-    expect(FACTS.rues).toMatchObject({ OD: '32', crossed: '2', across: '40', AC: '23,5' });
+    // the values, by hand: 6 × 14,1 ÷ 4,7; 20,8 × 28 ÷ 44,8; 2 × 8,4 ÷ 2,4; 24 × 19,8 ÷ 10,8; 28 + 28 × 58 ÷ 20,3
+    expect(asks.map((s) => s.answer[0])).toEqual([18, 13, 7, 44, 108]);
+    expect(FACTS.rues).toMatchObject({ OD: '18', crossed: '2', across: '24', AC: '18,8' });
     expect(FACTS.ciseaux).toMatchObject({ AB: '13', across: '8', difference: '4', AC: '72,8' });
     expect(FACTS.ferme).toMatchObject({ AB: '8,4', BC: '7', piece: '5', sum: '8' });
     expect(FACTS.jardin).toMatchObject({ OC: '19,8', CD: '44', across: '68', difference: '33' });
-    expect(FACTS.sentiers).toMatchObject({ OD: '50', BD: '85', other: '64' });
+    expect(FACTS.sentiers).toMatchObject({ OD: '80', BD: '108', other: '86' });
   });
 
   it('every ask CARRIES its figure: drawn to scale, its parallels parallel, its given lengths and « ? » on the one asked', () => {
@@ -568,7 +595,7 @@ describe('Thalès dans le papillon — the written memo', () => {
     expect(MEMO.openings.filter((o) => o.board).map((o) => o.id)).toEqual([step('rues').id]);
     const [rues, tent, ladders] = MEMO.openings;
     for (const x of [R.OA, R.OC, R.OB]) expect(rues.story).toContain(x);
-    for (const x of ['32', '2', '40', '23,5']) expect(rues.expect).toContain(`${x} m`);
+    for (const x of ['18', '2', '24', '18,8']) expect(rues.expect).toContain(`${x} m`);
     // the tent: a stick of 1,1 at 1,3 from the peg, the pole at 5,2 → 4,4 m; the ladders: 2, 5 and 1,6 → 4 m, the ladder 7 m
     expect(write(over(times('1,1', '5,2'), '1,3'))).toBe('4,4');
     expect(MEMO_FACTS.tent.BC).toBe('4,4');

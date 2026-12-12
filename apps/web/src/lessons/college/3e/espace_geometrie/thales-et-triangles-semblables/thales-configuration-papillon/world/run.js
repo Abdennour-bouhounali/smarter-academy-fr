@@ -1,16 +1,10 @@
 /**
- * THE FELUCCA'S LEGS of lesson `thales-configuration-papillon` — the content of the kit's rail (`kit/GateRun.js`) between
- * two docks of « Les pyramides », in the river's skin with its crocodiles (`nilePyramids/riverMeshes.js`). PURE.
- *
- * The world reads `story.legs[i]` by the dock's PLACE in the world (0–4, `nilePyramids/Game.js › board`): this story
- * sails docks 2 → 3 → 4 (« La largeur du Nil », « Le pyramidion », « L’ombre de la grande pyramide »), so it has two
- * legs, keyed 2 and 3:
- *   leg 2 (river → summit), after K1 `papillon` — the computations of its exercises: complete an equality of two
- *         fractions (`egalite`: the box in any of the four places), and the cross product itself (`croix`:
- *         « 12 × 5 ÷ 4 »);
- *   leg 3 (summit → plateau), after K2 `calcul-depuis-le-sommet` — a length from the vertex written as the sum of its two
- *         pieces (`somme`: « 4 / (4 + 8) = 5 / □ »), and an equality whose answer is a short decimal (`decimal`: 7,5).
- * Four right buoys reach the next dock (`total: 4`).
+ * THE WAVES of lesson `thales-configuration-papillon` — once the felucca's legs between two docks of « Les pyramides »,
+ * now the generators of its practice ladder (`practice.js`). PURE. Two mixes, keyed by the old docks (2, 3):
+ *   mix 2, after K1 `papillon` — complete an equality of two fractions (`egalite`: the box in any of the four places),
+ *         and the cross product itself (`croix`: « 12 × 5 ÷ 4 »);
+ *   mix 3, after K2 `calcul-depuis-le-sommet` — a length from the vertex written as the sum of its two pieces (`somme`:
+ *         « 4 / (4 + 8) = 5 / □ »), and an equality whose answer is a short decimal (`decimal`: 7,5).
  *
  * THE RIVER ASKS SPEED CALCULATIONS ONLY (owner, 2026-11-27: « the river game must never contain complicated questions:
  * the questions must be speed calculation questions like: complete: 4/12 = 5/… »; it replaces his rule of 2026-11-25,
@@ -27,7 +21,6 @@
  * another lesson's story, and checks every equality a fact writes.
  */
 import { pick, shuffle } from '../../../../../../common/gameworld/kit/random';
-import { WORLD_TEXT } from '../../../../../../common/gameworld/nilePyramids/strings';
 import { compare, equal, frAll, K, minus, over, plus, times, tx, write } from './math';
 
 /** k < 1, q ≤ 9 — none written by the bank (run.test.js reads it: 2/3, 3/4, 2/5, 3/5, 4/5, 5/7, 5/8 are). */
@@ -331,55 +324,3 @@ export const LEG_MIX = {
     ['decimal', {}],
   ],
 };
-const TRIES = 400;
-/** One fair wave of a kind: exactly one right gate. */
-export function fairWave(rand, kind, params) {
-  for (let i = 0; i < TRIES; i += 1) {
-    const w = GENERATORS[kind](rand, params);
-    if (w && w.gates.filter((g) => isRight(w, g)).length === 1) return w;
-  }
-  throw new Error(`run: no wave of kind ${kind}`);
-}
-/** A gate as the rail draws it: « 4/7 » over a real bar, anything else as text. */
-export const gateOption = (g) => {
-  const m = /^(\d+)\/(\d+)$/.exec(String(g));
-  return m ? { tex: `\\dfrac{${m[1]}}{${m[2]}}` } : { t: String(g) };
-};
-/** A wave as the rail plays it: { ask, tex, options × 3, right, why × 3, seconds } — no figure (owner, 2026-11-27). */
-export const roundOf = (w) => ({
-  ask: w.say,
-  tex: w.tex ?? null,
-  options: w.gates.map(gateOption),
-  right: w.good,
-  why: w.gates.map((g, i) => (i === w.good ? w.why.right : (w.why.wrong?.[g] ?? w.why.right))),
-  seconds: w.seconds,
-});
-
-/** The words of the rail's cards (`kit/GateRunHud.jsx › content.text`): the world's, a leg's own where it differs. */
-const TEXT = frAll({
-  ...WORLD_TEXT.practice,
-  title: 'La felouque vers l’embarcadère suivant',
-  say: 'Quatre bonnes bouées te mènent à l’embarcadère. Chaque bouée porte un nombre.',
-  leave: 'Retour à l’embarcadère',
-  won: { title: 'Embarcadère atteint', text: 'L’étape suivante t’attend sur la rive.' },
-  lost: { title: 'Plus de cœurs', text: 'La felouque revient à son embarcadère : refais la traversée.' },
-});
-/** The names of the legs, on the rail's card (a place of the river, never a rule). */
-const LEG_NAMES = { 2: 'De la largeur du Nil au pyramidion', 3: 'Du pyramidion à la grande pyramide' };
-
-/** The leg from dock i (its place in the world): the content `story.legs[i]` hands the world. */
-function legOf(i) {
-  const mix = LEG_MIX[i];
-  return {
-    total: 4,
-    gates: 4,
-    levels: [{ name: LEG_NAMES[i], from: '' }],
-    round: (_level, random, n) => {
-      const [kind, params] = mix[n % mix.length];
-      return roundOf(fairWave(random, kind, params));
-    },
-    text: { ...TEXT, title: `${TEXT.title}\u00a0: ${LEG_NAMES[i]}` },
-  };
-}
-/** The two legs, keyed by the dock they leave (`story.legs`). */
-export const LEGS = { 2: legOf(2), 3: legOf(3) };

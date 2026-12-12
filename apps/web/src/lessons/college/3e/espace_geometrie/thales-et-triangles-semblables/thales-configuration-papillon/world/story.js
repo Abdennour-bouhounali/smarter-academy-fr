@@ -63,8 +63,8 @@ export const BALISES = { a: { far: 90, near: 48 }, b: { far: 120, near: 64 } };
 export const HAZEL = { OC: 90, OD: 110 };
 export const COPY_1 = { OR: 27, OU: 45, OS: 30, OV: 50, RS: 21 };
 // place 2: the oak, the start tape, the 6e's start, the predictions, the elbow, the copy
-export const OAK = { OA: 48, OB: 66, AB: 42, OE: 80, OF: 110, EF: 70 };
-export const TAPE = { OM: 40, ON: 55, MN: 35 };
+export const OAK = { OA: 48, OB: 78, AB: 51, OE: 80, OF: 130, EF: 85 };
+export const TAPE = { OM: 40, ON: 65, MN: 42.5 };
 /** Where Mme Garnier puts the start: [metres from the oak, 'n' north (beyond the oak) | 's' on the road's side]. */
 export const OAK_PREDICT = [
   [24, 'n'],
@@ -72,8 +72,8 @@ export const OAK_PREDICT = [
   [36, 'n'],
   [72, 's'],
 ];
-export const OAK_REVERSE = [66, 110];
-export const ELBOW = { OA: 48, OB: 66, AB: 42, OF: 110, EF: 56, bend: 10 };
+export const OAK_REVERSE = [78, 130];
+export const ELBOW = { OA: 48, OB: 78, AB: 51, OF: 130, EF: 60, bend: 10 };
 export const COPY_2 = { OA: 34, OM: 51, OE: 85 };
 // place 3: the well, the lamp post's thicket, the predictions, the reverse, the little wood, Timéo, the copy
 export const WELL = { OA: 68, OB: 64, AB: 40, OE: 85, OF: 80, EF: 50 };
@@ -292,7 +292,7 @@ const STORY0 = {
           r('Non : $A$, $O$ et $E$ ne sont pas alignés'),
           w(
             'Oui, les chemins sont parallèles',
-            '$\\frac{OB}{OF} = 0{,}6$ mais $\\frac{AB}{EF} = 0{,}75$ : les rapports diffèrent.',
+            '$\\frac{OB}{OF} = 0{,}6$ mais $\\frac{AB}{EF} = 0{,}85$ : les rapports diffèrent.',
             'parallele',
           ),
           w(
@@ -304,8 +304,8 @@ const STORY0 = {
           r('Il a pris des longueurs qui traversent le chêne'),
           w('Il a mis la longueur d’en face', '$A$ et $E$ sont bien sur la même allée.'),
           w(
-            'Rien : 48 sur 128 et 66 sur 176 sont égaux',
-            `Égaux, oui, mais ils ne disent rien de $AB$ et $EF$ : $${F(42, 70)} = 0{,}6$.`,
+            'Rien : 48 sur 128 et 78 sur 208 sont égaux',
+            `Égaux, oui, mais ils ne disent rien de $AB$ et $EF$ : $${F(51, 85)} = 0{,}6$.`,
             'traverse',
           ),
         ],
@@ -612,11 +612,11 @@ const STORY0 = {
       predictSmall: 'tape un décimal ou une fraction',
       predOk: 'Le ruban glisse et le parc donne ton rapport : bien vu !',
       predNo: (v) => `Le ruban est posé, et le rapport n’est pas ${v}. Un autre départ arrive.`,
-      reverse: `Sur la feuille de contrôle, Mme Garnier a écrit $${F(66, 110)}$.`,
+      reverse: `Sur la feuille de contrôle, Mme Garnier a écrit $${F(78, 130)}$.`,
       reverseQ: 'Touche les deux balises de ce rapport.',
       reverseHow: 'Clique sur une balise.',
       revFace: (d) => `Cette balise est à ${d} m du chêne, sur l’allée des chênes.`,
-      revOk: `$B$ et $F$ : $${F('OB', 'OF')} = ${F(66, 110)}$.`,
+      revOk: `$B$ et $F$ : $${F('OB', 'OF')} = ${F(78, 130)}$.`,
       elbow: 'Au croisement suivant, l’allée des chênes tourne au chêne. Les chemins sont parallèles.',
       elbowQ: `Peut-on écrire $${F('OA', 'OE')} = ${F('AB', 'EF')}$ ?`,
       elbowOk: 'Oui : sans alignement, pas de théorème de Thalès.',

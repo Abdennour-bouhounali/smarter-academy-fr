@@ -11,7 +11,8 @@ import { chainHolds, sameRatio } from '../../../../../../common/gameworld/kit/au
 import { KNOWLEDGE } from './knowledge';
 import { trainerEvidence } from './evidence';
 import { PLAN_OF, answerLabel, check, solution, trainer } from './trainer';
-import { FIGURES, NUMBERS, minus, over, plus, times, write } from './math';
+import { FIGURES, minus, over, plus, times, write } from './math';
+import { BENCH_I, COPY_1, COPY_2, HOOK, KIOSK, OAK, POST, TAPE, WELL, WELL_PREDICT, WOOD } from './story';
 
 const ID = 'thales-configuration-papillon';
 const CARDS = KNOWLEDGE.graph.nodes.map((n) => n.id);
@@ -134,15 +135,20 @@ describe(`${ID} — its own trainer`, () => {
             expect([c.named, c.bankLines, c.storyLines], `${xs[i]} ; ${xs[j]}`).toEqual([false, [], []]);
           }
       }
-    // never the ratio of a figure of the story (the forges' rounds, attacks and last steps)
+    // never the two lengths from the vertex of a map of the story (the park's: the small one and its partner)
     const story = [
-      ...NUMBERS.papillon.rounds,
-      ...NUMBERS.papillon.attacks,
-      NUMBERS.papillon.use,
-      ...NUMBERS.calcul.rounds,
-      ...NUMBERS.calcul.attacks,
-      NUMBERS.calcul.use,
-    ].map((x) => `${num(x.len.VM)};${num(x.len.VB)}`);
+      [HOOK.OA, HOOK.OE],
+      [KIOSK.OA, KIOSK.OE],
+      ...BENCH_I.map((b) => [b.IK, b.IP]),
+      [COPY_1.OR, COPY_1.OU],
+      [OAK.OA, OAK.OE],
+      [TAPE.OM, OAK.OE],
+      [COPY_2.OM, COPY_2.OE],
+      [WELL.OA, WELL.OE],
+      [POST.OL, POST.OQ],
+      ...WELL_PREDICT.map((w) => [w.OR, w.OU]),
+      [WOOD.OG, WOOD.OH],
+    ].map(([a, b]) => `${a};${b}`);
     for (const fig of [...FIGURES.butterfly, ...FIGURES.nested])
       expect(story, JSON.stringify(fig)).not.toContain(`${num(fig.VM)};${num(fig.VB)}`);
   });

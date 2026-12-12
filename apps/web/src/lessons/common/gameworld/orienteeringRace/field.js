@@ -19,8 +19,6 @@ export const H = 712;
 export const PX = 4;
 export const INK = '#16203d';
 export const BLUE = '#3b6cf6';
-/** The formula band: nothing of a map stands above it. */
-export const BAND = 92;
 
 // ─────────────────────────────── the geometry (PURE) ───────────────────────────────
 
@@ -69,7 +67,7 @@ export const TAPE_RANGE = [-44, 76];
 
 export const LAYOUT = {
   kiosque: { O: [402, 361], rayA: 206, turn: -1 },
-  chene: { O: [500, 330], rayA: 250, turn: 1, px: 3.2 },
+  chene: { O: [480, 360], rayA: 275, turn: 1, px: 3.2 },
   prairie: { O: [480, 335], rayA: 245, turn: 1, px: 3.5 },
 };
 /** A place's map from its lengths `len` ({ OA, OB, AB, OE, OF }). */

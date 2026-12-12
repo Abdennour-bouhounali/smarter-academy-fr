@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest';
 import { proveBench } from '../../../../test/benchProof';
 import { STORY } from '../../../college/3e/espace_geometrie/thales-et-triangles-semblables/thales-configuration-papillon/world/story';
 import {
-  BAND,
   H,
   LAYOUT,
   PX,
@@ -24,6 +23,8 @@ import { benchOf } from './labs';
 import { ratioOf, sameRatio, tOn } from './places/common';
 
 const cross = (u, v) => u[0] * v[1] - u[1] * v[0];
+/** The formula band at the top of the scene (its formula line, 92 units high): nothing of a map stands above it. */
+const BAND = 92;
 const inside = (p, pad = 10) => p[0] > pad && p[0] < W - pad && p[1] > BAND && p[1] < H - pad;
 const set = (id) => STORY.places.find((p) => p.id === id).set;
 

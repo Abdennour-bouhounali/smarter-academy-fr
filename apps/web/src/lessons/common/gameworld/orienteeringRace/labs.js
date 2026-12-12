@@ -102,12 +102,12 @@ function calqueBench(first) {
 
 // ───────────────────────── 'ruban': the start tape through the oak ─────────────────────────
 
-const OAKB = { OA: 48, OB: 66, AB: 42, OE: 80, OF: 110, EF: 70 };
+const OAKB = { OA: 48, OB: 78, AB: 51, OE: 80, OF: 130, EF: 85 };
 function rubanBench(first) {
   const O = [330, 150];
-  const px = 1.8;
+  const px = 1.5; // OF 130 m stays inside the 370-high view
   const dA = dirOf(110); // toward the road's side (south): the alley of E
-  const angle = 39.4;
+  const angle = 39.4; // the oak's angle at O (OA 48, OB 78, AB 51: law of cosines)
   const dB = dirOf(110 - angle);
   const k = OAKB.OF / OAKB.OE;
   const j = OAKB.EF / OAKB.OE;

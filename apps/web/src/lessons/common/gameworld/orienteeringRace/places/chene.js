@@ -6,7 +6,7 @@
  * what is wrong with HIS choice); the 6e's start beyond the oak, tags OA, OB, AB (AE, BF refused: they cross the oak);
  * then the tape slid through the oak, a formula live on each side, nothing at the oak. DIRE (from where; what changes on
  * the other side), PRÉVOIR (the start moved: the ratio typed, then the tape glides there; a new start after a miss),
- * VARIER (the balises of 66/110 tapped; the bent alley; Timéo's sheet, OE and OF laid on his denominators), ÉCRIRE
+ * VARIER (the balises of 78/130 tapped; the bent alley; Timéo's sheet, OE and OF laid on his denominators), ÉCRIRE
  * (a brevet copy), the window « Chaque longueur a sa partenaire ».
  */
 import {

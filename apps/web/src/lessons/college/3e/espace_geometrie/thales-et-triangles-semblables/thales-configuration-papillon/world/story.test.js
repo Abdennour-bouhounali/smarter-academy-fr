@@ -111,7 +111,7 @@ describe('the story', () => {
     expect(place('kiosque').set.copy.lines.join(' ')).toContain('[[0,6]]');
   });
 
-  it('le vieux chêne: the 6e 0,6; the tape 0,5; the predictions; 66/110; the bent alley; the copy 0,6 and 0,4', () => {
+  it('le vieux chêne: the 6e 0,6; the tape 0,5; the predictions; 78/130; the bent alley; the copy 0,6 and 0,4', () => {
     const M = OAK;
     expect([M.OA / M.OE, M.OB / M.OF, M.AB / M.EF]).toEqual([0.6, 0.6, 0.6]);
     expect(angle(M.OA, M.OB, M.AB)).toBeCloseTo(39.4, 1);
@@ -125,7 +125,7 @@ describe('the story', () => {
     // the trap of the « traverse »: AE is 48 longer than OE
     expect(M.OA + M.OE - M.OE).toBe(48);
     expect([(M.OA / (M.OA + M.OE)) * 1000, (M.OB / (M.OB + M.OF)) * 1000].map(Math.round)).toEqual([375, 375]);
-    expect([ELBOW.OB / ELBOW.OF, ELBOW.AB / ELBOW.EF]).toEqual([0.6, 0.75]);
+    expect([ELBOW.OB / ELBOW.OF, ELBOW.AB / ELBOW.EF]).toEqual([0.6, 0.85]);
     expect([COPY_2.OM / COPY_2.OE, COPY_2.OA / COPY_2.OE]).toEqual([0.6, 0.4]);
   });
 

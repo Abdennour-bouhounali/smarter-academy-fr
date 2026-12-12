@@ -37,8 +37,8 @@ export const BOARD = {
   /** 1 · two streets crossing at the roundabout O, cut by two parallel avenues (AB) and (CD); in metres */
   rues: {
     OA: '4,7',
-    OC: '18,8',
-    OB: '8',
+    OC: '14,1',
+    OB: '6',
   },
   /** 1 · a pair of scissors: the pivot O, the handles' rings A, B, the tips C, D; OB = OA, OD = OC; in millimetres */
   ciseaux: {
@@ -61,8 +61,8 @@ export const BOARD = {
   /** 2 · two footpaths crossing at O between two parallel roads (AB) and (CD); the whole path [BD] is asked; in metres */
   sentiers: {
     OA: '20,3',
-    OC: '29',
-    OB: '35',
+    OC: '58',
+    OB: '28',
   },
 };
 const { rues: R, ciseaux: X, ferme: T, jardin: J, sentiers: P } = BOARD;
