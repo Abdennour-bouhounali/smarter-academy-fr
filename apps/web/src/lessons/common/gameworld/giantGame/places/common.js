@@ -9,7 +9,7 @@ import { placeKit } from '../../kit2d/place';
 import { GAME, H, RANK, TILE, W, covers, layOn, ranked, same, sideLen } from '../field';
 
 const kit = placeKit({ prefix: 'jg', w: W, h: H });
-export const { beats, clearVerdict, scene, carry, askChoice, askNumber, askEstimate, showGesture } = kit;
+export const { beats, clearVerdict, scene, carry, askChoice, askEstimate } = kit;
 
 /** The console's question card (the kit's look), for a place that builds its own dock: `q`, and `small` under it. */
 export const ask = (ctx, q, small = '') =>

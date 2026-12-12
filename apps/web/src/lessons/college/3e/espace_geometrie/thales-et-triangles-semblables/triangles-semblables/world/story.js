@@ -52,7 +52,6 @@ const c = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
 /** A number in KaTeX (16.5 → `16{,}5`). */
 const t = (x) => c(x).replace(',', '{,}');
 /** A side's name in KaTeX: `[RB]`. */
-const seg = (s) => `[${s}]`;
 const deg = (x) => `${x}^\\circ`;
 
 /** The numbers of the story, re-computed by `story.test.js`. */
@@ -125,10 +124,6 @@ export const BROKEN = {
   copy: { DF: 22.8 },
 };
 
-/** The side of the game tile from a corner to another (the corner it faces). */
-const FACING = { RB: 'J', BR: 'J', JB: 'R', BJ: 'R', JR: 'B', RJ: 'B' };
-const COL = { J: 'jaune', R: 'rouge', B: 'bleue' };
-
 const STORY0 = {
   title: 'Le jeu géant',
   subtitle: 'Un été à la ludothèque',
@@ -137,14 +132,10 @@ const STORY0 = {
     'Tous les mercredis, des collégiens jouent aux Trois Coins à la ludothèque. Cet été, on fabrique le jeu en géant.',
   // ── l’accroche: ONE real problem, answered by instinct, proved at the end ──
   hook: {
-    ask: 'Ilyes a découpé la tuile du centre avec le coin bleu et le coin jaune de la tuile du jeu, et 104 cm entre ces deux coins. Combien mesure son plus grand côté ?',
-    answers: [
-      ['h105', '105 cm'],
-      ['h117', '117 cm'],
-      ['h156', '156 cm'],
-    ],
+    ask: `Ilyes a découpé la tuile du centre avec le coin bleu et le coin jaune de la tuile du jeu, et ${HOOK.side} cm entre ces deux coins. Combien mesure son plus grand côté ?`,
+    answers: [HOOK.wrong[0], HOOK.longest, HOOK.wrong[1]].map((x) => [`h${x}`, `${x} cm`]),
     after: 'Réponse notée. On la prouvera ensemble à la fin de l’été. En route pour la ludothèque !',
-    right: 'h117',
+    right: `h${HOOK.longest}`,
     key: K.cotes,
     proved: '$104 = 13 \\times 8$ et $117 = 13 \\times 9$',
     closeSay: 'Dernière étape : la tuile du centre d’Ilyes, comme au brevet. Tu as tout pour conclure.',
@@ -795,9 +786,3 @@ const STORY0 = {
 
 export const STORY = deep(STORY0);
 STORY.voice = voiceOf(STORY);
-/** The game tile's side from a corner to another, by its ends (« RB » → the side facing J). */
-export const facing = (a, b) => FACING[`${a}${b}`];
-/** The colour of a string by its pin (« corde rouge »). */
-export const stringColour = (v) => COL[v];
-/** KaTeX helpers the places share with the story. */
-export const texOf = { t, c, seg, deg };

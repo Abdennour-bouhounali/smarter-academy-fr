@@ -18,8 +18,6 @@ export const W = 960;
 export const H = 712;
 export const INK = '#16203d';
 export const BLUE = '#3b6cf6';
-/** The kit's colour for HIS answers in this world: never red, yellow, blue, green, violet or orange (those are corners). */
-export const HIS = '#0f8b8d';
 /** The corners of the game (« Les Trois Coins ») and of its extension (« Vagues »). */
 export const CORNER = { J: '#f2b705', R: '#e5484d', B: '#2f80ed', V: '#7cb342', P: '#8e44ad', O: '#f39c12' };
 export const CORNER_NAME = {
@@ -43,7 +41,7 @@ const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
 const rad = (d) => (d * Math.PI) / 180;
 const deg = (r) => (r * 180) / Math.PI;
 /** A number rounded to `d` decimals (0,1 + 0,2 is 0,3). */
-export const round = (x, d = 2) => Math.round(x * 10 ** d) / 10 ** d;
+const round = (x, d = 2) => Math.round(x * 10 ** d) / 10 ** d;
 /** Equal at a hundredth (what a length written with two decimals can tell apart). */
 export const same = (x, y) => Math.abs(x - y) < 0.005;
 
@@ -51,7 +49,7 @@ export const same = (x, y) => Math.abs(x - y) < 0.005;
 export const closes = (a, b, c) => a > 0 && b > 0 && c > 0 && a + b > c + EPS && a + c > b + EPS && b + c > a + EPS;
 /** The third corner of a triangle on the base (0 ; 0)–(base ; 0), at `left` from the first and `right` from the
  *  second, above the base. null when the three lengths do not close. */
-export function apex(base, left, right) {
+function apex(base, left, right) {
   if (!closes(base, left, right)) return null;
   const x = (left * left - right * right + base * base) / (2 * base);
   return [x, Math.sqrt(Math.max(0, left * left - x * x))];
@@ -75,13 +73,8 @@ export function angleAt(tri, v) {
   return deg(Math.acos(Math.max(-1, Math.min(1, dot(u, w) / (Math.hypot(...u) * Math.hypot(...w))))));
 }
 /** The side a corner faces (its two other corners), and its length. */
-export const sideEnds = (tri, v) => Object.keys(tri).filter((k) => k !== v);
+const sideEnds = (tri, v) => Object.keys(tri).filter((k) => k !== v);
 export const sideLen = (tri, v) => dist(...sideEnds(tri, v).map((k) => tri[k]));
-/** The height of a triangle over the side a corner faces. */
-export const heightOver = (tri, v) => {
-  const [p, q] = sideEnds(tri, v).map((k) => tri[k]);
-  return Math.abs(cross(sub(q, p), sub(tri[v], p))) / dist(p, q);
-};
 export const centroid = (tri) => {
   const ps = Object.values(tri);
   return [ps.reduce((s, p) => s + p[0], 0) / 3, ps.reduce((s, p) => s + p[1], 0) / 3];
@@ -109,7 +102,7 @@ export function simMap(p1, p2, q1, q2, { reflect = false, k = null } = {}) {
   };
 }
 /** Is r on the same side of the line (p, q) as s? */
-export const sameSide = (p, q, r, s) => cross(sub(q, p), sub(r, p)) * cross(sub(q, p), sub(s, p)) > 0;
+const sameSide = (p, q, r, s) => cross(sub(q, p), sub(r, p)) * cross(sub(q, p), sub(s, p)) > 0;
 
 /**
  * THE WORLD JUDGES BY LAYING (design, « Rules shared »): `game` × k laid on `tile`, its corner `at` on the tile's corner
@@ -230,7 +223,7 @@ export const txt = (x, y, s, { size = 15, anchor = 'middle', cls = 'jg-t', weigh
   `<text x="${n1(x)}" y="${n1(y)}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="${fill}" class="${cls}">${s}</text>`;
 
 /** A corner's wedge: the angle filled between its two sides, radius r (px), in its colour. */
-export function wedgeSvg(at, p, q, color, r = 16, cls = 'jg-wedge') {
+function wedgeSvg(at, p, q, color, r = 16, cls = 'jg-wedge') {
   const u = sub(p, at);
   const v = sub(q, at);
   const a = add(at, mul(u, r / Math.hypot(...u)));
@@ -239,7 +232,7 @@ export function wedgeSvg(at, p, q, color, r = 16, cls = 'jg-wedge') {
   return `<path class="${cls}" d="M${n1(at[0])} ${n1(at[1])}L${n1(a[0])} ${n1(a[1])}A${r} ${r} 0 0 ${sweep} ${n1(b[0])} ${n1(b[1])}Z" fill="${color}"/>`;
 }
 /** Arc marks of an angle (1, 2 or 3 arcs), as a figure of the brevet draws them. */
-export function arcsSvg(at, p, q, count, r = 20) {
+function arcsSvg(at, p, q, count, r = 20) {
   const u = sub(p, at);
   const v = sub(q, at);
   const sweep = cross(u, v) > 0 ? 1 : 0;
@@ -449,7 +442,5 @@ export function cornerOnDisc(x, y, from, angle, color, len = 90, { cls = 'jg-pie
   };
 }
 
-/** Write a number as a sentence writes it (« 16,5 »). */
-export const cm = (x) => fr(round(x, 2));
 /** A number in KaTeX, with its decimal comma (16,5 → `16{,}5`). */
 export const texN = (x) => fr(round(x, 2)).replace(',', '{,}');

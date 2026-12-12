@@ -54,6 +54,7 @@ import {
   beats,
   carry,
   clearVerdict,
+  coversBy,
   coefficient,
   isRanked,
   layByBands,
@@ -333,9 +334,7 @@ export default {
       const laidCm = layByBands(cm, st.bands, k);
       st.laid = pose().tri(laidCm);
       st.formula = products(k);
-      const fit = Object.values(laidCm).every((p) =>
-        Object.values(cm).some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.05),
-      );
+      const fit = coversBy(cm, st.bands, k);
       paint();
       if (fit) return null;
       const lens = ['p', 'q', 'r'].map((v) => sideLen(cm, v));

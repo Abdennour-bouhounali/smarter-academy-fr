@@ -1,7 +1,7 @@
 /**
  * THE MATHS of lesson `triangles-semblables` — PURE. The exact numbers (`kit/exact.js`: a length is TEXT « 21 »,
- * « 3/2 », read exactly; a float never decides) and French typography (`frAll`) are the kit's; the stages' numbers are the
- * WORLD's (`nilePyramids/logic.js`: FACE, …). They are RE-EXPORTED here, never copied (defects.md D8).
+ * « 3/2 », read exactly; a float never decides) and French typography (`frAll`) are the kit's, RE-EXPORTED here, never
+ * copied (defects.md D8). The numbers of the world « Le jeu géant » are its story's (`story.js`).
  *
  * What is this lesson's own: its two key ids, the numbers of the design (`docs/reports/UNIT_3E_THALES_DESIGN.md` §
  * « Lesson 1 », v4 — ONE place: the story, the forges, the tablets and the tests read them; every screen was run pair by
@@ -13,7 +13,7 @@
  * A length is text in metres (the story) or centimetres (the platform's figures). A triangle is the list of its three
  * sides, ASCENDING; its homologous triangle is the list of the sides it is paired with, ascending too.
  */
-import { formatFr, texFr } from '@smarter-academy/core';
+import { texFr } from '@smarter-academy/core';
 import { tex, tryRead, write } from '../../../../../../common/gameworld/kit/exact';
 
 export {
@@ -29,7 +29,6 @@ export {
   write,
 } from '../../../../../../common/gameworld/kit/exact';
 export { frAll } from '../../../../../../common/gameworld/kit/authoring/numbers';
-export { FACE } from '../../../../../../common/gameworld/nilePyramids/logic';
 
 /**
  * The two keys, in the order of the docks (design). `journey.js › KEYS` writes the same ids as single-quoted literals
@@ -38,76 +37,6 @@ export { FACE } from '../../../../../../common/gameworld/nilePyramids/logic';
  *   « Le pyramidion », P2 and P3)
  */
 export const K = { cotes: 'cotes-proportionnels', angles: 'angles-egaux' };
-
-/**
- * THE DESIGN'S NUMBERS — K1's masons' table, K2's, the mission. A length is text.
- */
-export const NUMBERS = {
-  /**
-   * K1 `cotes-proportionnels` — the masons trace triangles on the yard's sand (metres). The TEMPLATE T: 2 ; 3 ; 3,8.
-   * Rounds (design): `sides` the traced triangle's sides IN THE ORDER OF THEIR NAMES; `k` the quotient to the template
-   * (the world's own superposition: it covers T exactly or it does not); `shape` its verdict; `moved` how it lies (turned,
-   * flipped). `attendu` / `mesure` (ONE, DIFF): the lengths one would expect from the first link (2 ↔ 3, the two shortest
-   * sides, the quotient 3 ÷ 2) against the lengths measured. `links` (TURN): the links a mason made by the names.
-   */
-  cotes: {
-    template: ['2', '3', '3,8'],
-    /** The first link, laid by the world: the two shortest sides, 3 ÷ 2. */
-    first: { from: '2', to: '3' },
-    rounds: [
-      { id: 'sim', sides: ['4,5', '5,7', '3'], k: '3/2', shape: true, moved: 'turned' },
-      { id: 'red', sides: ['1,5', '1', '1,9'], k: '1/2', shape: true, moved: 'flipped' },
-      { id: 'one', sides: ['3', '4,5', '5,1'], shape: false, attendu: ['4,5', '5,7'], mesure: ['4,5', '5,1'] },
-      { id: 'diff', sides: ['3', '4', '4,8'], shape: false, attendu: ['4,5', '5,7'], mesure: ['4', '4,8'] },
-      {
-        id: 'turn',
-        sides: ['4,5', '5,7', '3'],
-        k: '3/2',
-        shape: true,
-        moved: 'turned',
-        /** By the names, T's 2 → 4,5, 3 → 5,7, 3,8 → 3: « 4,5 ÷ 2 ≠ 5,7 ÷ 3 ≠ 3 ÷ 3,8 ». */
-        byNames: [
-          ['4,5', '2'],
-          ['5,7', '3'],
-          ['3', '3,8'],
-        ],
-      },
-    ],
-    /**
-     * The last step: a traced triangle MNP, turned, its sides marked « court · moyen · long » by the world, only
-     * [MN] = 12 written, marked « moyen » → paired with T's 3: k = 12 ÷ 3 = 4, the two others 8 and 15,2.
-     */
-    use: { given: '12', marked: 'moyen', pairedWith: '3', k: '4', short: '8', long: '15,2' },
-  },
-  /**
-   * K2 `angles-egaux` — two triangles apart, a protractor. Angles in whole degrees; 180 is a constant of the world.
-   * R1 the face and a block: 27° ; 41° both, 112° the third of both; the sides opposite 112°: 6 and 8, k = 4/3 — it
-   * covers (the same shape, not the same size). R2 27° ; 41° against 27° ; 55°: 98° (one equal angle, another shape).
-   * R3 a block whose angles are the face's × 1,25, DRAWN by the world: 33,75° ; 51,25° ; 140°, the sum 225°, the world
-   * cannot close it. R4 two sides proportional (4 ; 6 against 6 ; 9) with the angle between them 27° against 41°: no
-   * protractor, the slide fails, no third side is written.
-   */
-  angles: {
-    face: ['27', '41', '112'],
-    r1: { block: ['27', '41', '112'], opposite: ['6', '8'], k: '4/3' },
-    r2: { block: ['27', '55', '98'] },
-    r3: { factor: '1,25', block: ['33,75', '51,25', '140'], sum: '225' },
-    r4: {
-      sides: [
-        ['4', '6'],
-        ['6', '9'],
-      ],
-      between: ['27', '41'],
-    },
-    /** The last step: equal angles, apart and flipped; the sides are named by letters only. */
-    use: { angles: ['27', '41', '112'] },
-  },
-  /**
-   * The mission — the plateau, a date palm (`story.plateau`: tan 4/5, h 16,8, stick 1,6): the stick 1,6 casts 2, the palm's
-   * shadow measures 21; k = 21 ÷ 2 = 10,5 (K1's quotient), h = 1,6 × 10,5 = 16,8. The inverted pairing: 21 × 2 ÷ 1,6.
-   */
-  mission: { stick: '1,6', stickShadow: '2', palmShadow: '21', k: '10,5', h: '16,8', inverted: '26,25' },
-};
 
 /**
  * THE FIGURES OF « ENTRAÎNE-TOI » AND OF THE KNOWLEDGE MAP (the felucca's legs are bare calculations: `run.js`) — the platform's own (none is a figure
@@ -184,18 +113,8 @@ export function typedFrac(n, d) {
   const [p, q] = [typedWhole(n), typedWhole(d)];
   return p == null || !q ? null : `${p}/${q}`;
 }
-/**
- * A number in a PLAIN sentence: « 6 561 » (a whole number of four digits or more grouped by U+202F, the core's
- * `formatFr`), « 21 » (the decimal comma). Every number of a sentence goes through it (defects.md B31).
- */
-const nb = (x) => {
-  const t = write(x);
-  return /^\d+$/.test(t) ? formatFr(Number(t)) : t;
-};
 /** The same inside a formula: « 6\,561 » (`texFr`), « 22{,}5 », « \dfrac{5}{6} ». */
 export const tx = (x) => {
   const t = write(x);
   return /^\d+$/.test(t) ? texFr(Number(t)) : tex(x);
 };
-/** « 21 m » — a length in a plain sentence: the decimal comma, a no-break space before the unit. */
-export const metres = (x, unit = 'm') => `${nb(x)} ${unit}`;

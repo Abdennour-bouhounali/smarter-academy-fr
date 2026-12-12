@@ -1,4 +1,4 @@
-// THE FELUCCA'S LEGS of triangles-semblables: two legs keyed by the dock they leave (1, 3), every buoy ONE bare
+// THE CALCULATION WAVES of triangles-semblables: the mixes after each key (1, 3), every buoy ONE bare
 // calculation (owner, 2026-11-27) — no letter of a point, no figure —, its right gate recomputed HERE from the
 // calculation the order writes, a true fact for every buoy, the numbers the platform's own.
 import { describe, it, expect } from 'vitest';
@@ -7,7 +7,6 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rng } from '../../../../../../common/gameworld/kit/random';
 import {
-  plain,
   said,
   trueEqualities,
   typographyErrors,
@@ -18,7 +17,9 @@ import {
   readBank,
   storiesOf,
 } from '../../../../../../common/gameworld/kit/authoring/test/bank.js';
-import { GENERATORS, LEG_MIX, LEGS, SPARE, THINK, fairWave, gateOption, isRight, roundOf } from './run';
+import { buoyOption, roundOfWave } from '../../../../../../common/gameworld/nilePyramids/practice';
+import { waveOf } from './practice';
+import { GENERATORS, LEG_MIX, SPARE, THINK, isRight } from './run';
 import { K, equal, minus, over, plus, times, write } from './math';
 
 const ID = 'triangles-semblables';
@@ -29,7 +30,7 @@ const PRACTICE = join(here, '../../../../../../../../../../content/practice/3e')
 const waves = (seeds = 60) =>
   KINDS.flatMap((kind) =>
     [{}, { hard: true }].flatMap((params, h) =>
-      Array.from({ length: seeds }, (_, s) => fairWave(rng((s + 1) * 7919 + kind.length + h * 13), kind, params)),
+      Array.from({ length: seeds }, (_, s) => waveOf(rng((s + 1) * 7919 + kind.length + h * 13), kind, params)),
     ),
   );
 
@@ -86,32 +87,22 @@ const bigPairs = (t) => {
   return big.flatMap((x, i) => big.slice(i + 1).map((y) => [x, y])).filter(([x, y]) => x !== y);
 };
 
-describe(`${ID} — the felucca’s legs`, () => {
-  it('two legs, keyed by the dock they leave (1: workshop → summit, 3: summit → plateau), four buoys each', () => {
-    expect(Object.keys(LEGS)).toEqual(['1', '3']);
+describe(`${ID} — the calculation waves`, () => {
+  it('the mixes after each key (1: the sides, 3: the angles): every round three gates, its key, its time', () => {
     const keyOf = { 1: K.cotes, 3: K.angles };
     for (const i of [1, 3]) {
-      const leg = LEGS[i];
-      expect(leg.total).toBe(4);
-      expect(leg.levels).toHaveLength(1);
-      for (let n = 0; n < 8; n += 1) {
-        const r = leg.round(1, rng(i * 31 + n + 1), n);
-        expect(r.options).toHaveLength(3);
-        expect(r.why).toHaveLength(3);
-        expect(r.right).toBeGreaterThanOrEqual(0);
-      }
-      for (const [kind, params] of LEG_MIX[i]) expect(fairWave(rng(5), kind, params).key).toBe(keyOf[i]);
-      // every buoy row is its kind's thinking time plus the owner's five seconds ahead (2026-11-25)
-      for (let n = 0; n < 4; n += 1) {
-        const [kind] = LEG_MIX[i][n % LEG_MIX[i].length];
-        expect(leg.round(1, rng(n + 1), n).seconds).toBe(THINK[kind] + SPARE);
-      }
-      for (const s of [leg.text.title, leg.text.say, leg.text.won.title, leg.text.lost.text]) {
-        plain(s);
-        expect(typographyErrors(s), s).toEqual([]);
+      for (const [kind, params] of LEG_MIX[i]) {
+        expect(waveOf(rng(5), kind, params).key).toBe(keyOf[i]);
+        for (let n = 0; n < 4; n += 1) {
+          const r = roundOfWave(waveOf(rng(i * 31 + n + 1), kind, params));
+          expect(r.options).toHaveLength(3);
+          expect(r.why).toHaveLength(3);
+          expect(r.right).toBeGreaterThanOrEqual(0);
+          // every row is its kind's thinking time plus the owner's five seconds ahead (2026-11-25)
+          expect(r.seconds).toBe(THINK[kind] + SPARE);
+        }
       }
     }
-    expect(JSON.stringify(Object.values(LEGS).map((l) => l.text))).not.toMatch(/faux|erreur/i);
   });
 
   it('leg 1 computes what the sides’ exercises compute, leg 3 what the angles’ do', () => {
@@ -135,19 +126,19 @@ describe(`${ID} — the felucca’s legs`, () => {
     const angles = (w) => [...w.tex.matchAll(/\d+/g)].map(Number).filter((x) => x !== 180);
     for (let s = 1; s <= 40; s += 1) {
       for (const kind of ['troisieme', 'complement']) {
-        const [a, b] = angles(fairWave(rng(s), kind, {}));
-        const [c, d] = angles(fairWave(rng(s), kind, { hard: true }));
+        const [a, b] = angles(waveOf(rng(s), kind, {}));
+        const [c, d] = angles(waveOf(rng(s), kind, { hard: true }));
         expect((a + b) % 10).toBe(0);
         expect((c + d) % 10).not.toBe(0);
       }
-      const [a, , c] = fairWave(rng(s), 'quatrieme', { hard: true }).tex.match(/\d+/g).map(Number);
+      const [a, , c] = waveOf(rng(s), 'quatrieme', { hard: true }).tex.match(/\d+/g).map(Number);
       expect(c % a).not.toBe(0);
-      const [x, , z] = fairWave(rng(s), 'quatrieme', {}).tex.match(/\d+/g).map(Number);
+      const [x, , z] = waveOf(rng(s), 'quatrieme', {}).tex.match(/\d+/g).map(Number);
       expect(z % x).toBe(0);
-      expect(String(fairWave(rng(s), 'coefficient', {}).gates.find((g, i, all) => i === all.length))).toBe('undefined');
-      const easy = fairWave(rng(s), 'coefficient', {});
+      expect(String(waveOf(rng(s), 'coefficient', {}).gates.find((g, i, all) => i === all.length))).toBe('undefined');
+      const easy = waveOf(rng(s), 'coefficient', {});
       expect(String(easy.gates[easy.good])).toMatch(/^\d+(,5)?$/);
-      const hard = fairWave(rng(s), 'coefficient', { hard: true });
+      const hard = waveOf(rng(s), 'coefficient', { hard: true });
       expect(String(hard.gates[hard.good])).not.toMatch(/^\d+(,5)?$/);
     }
   });
@@ -160,7 +151,7 @@ describe(`${ID} — the felucca’s legs`, () => {
       expect(w.tex.replace(/\\[a-zA-Z]+/g, ''), w.tex).not.toMatch(/[A-Za-z]/);
       expect(w.tex, w.tex).not.toMatch(/\$|\?/);
       expect(w.figure, w.tex).toBeUndefined();
-      expect('figure' in roundOf(w), w.tex).toBe(false);
+      expect('figure' in roundOfWave(w), w.tex).toBe(false);
       expect(THINK[w.type]).toBeGreaterThanOrEqual(8);
       expect(THINK[w.type]).toBeLessThanOrEqual(12);
       expect(w.seconds).toBe(THINK[w.type] + SPARE);
@@ -186,7 +177,7 @@ describe(`${ID} — the felucca’s legs`, () => {
       for (const g of w.gates) {
         expect(String(g), tag).toMatch(/^\d+(,\d+)?$/);
         expect(String(g).length, tag).toBeLessThanOrEqual(6);
-        expect(gateOption(g)).toEqual({ t: String(g) });
+        expect(buoyOption(g)).toEqual({ t: String(g) });
       }
     }
     expect([...seen].sort()).toEqual([...KINDS].sort());
@@ -195,7 +186,7 @@ describe(`${ID} — the felucca’s legs`, () => {
   it('a FACT for every buoy (never « faux »), French, every equality it writes true — and a wrong one never writes the answer', () => {
     let checked = 0;
     for (const w of waves(30)) {
-      const r = roundOf(w);
+      const r = roundOfWave(w);
       const right = write(String(w.gates[w.good]));
       r.why.forEach((line, i) => {
         expect(line, w.tex).toBeTruthy();

@@ -50,8 +50,6 @@ export function turned(t, deg) {
   const [co, si] = [Math.cos(rad(deg)), Math.sin(rad(deg))];
   return { ...t, coords: t.coords.map(([x, y]) => [x * co - y * si, x * si + y * co]) };
 }
-/** The same triangle flipped left to right. */
-export const flipped = (t) => ({ ...t, coords: t.coords.map(([x, y]) => [-x, y]) });
 
 const box = (coords) => {
   const xs = coords.map((p) => p[0]);

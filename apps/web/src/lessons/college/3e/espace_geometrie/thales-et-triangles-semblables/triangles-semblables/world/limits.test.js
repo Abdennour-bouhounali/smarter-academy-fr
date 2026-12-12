@@ -10,7 +10,8 @@ import { rng } from '../../../../../../common/gameworld/kit/random';
 import { TABLETS } from './keys';
 import { KNOWLEDGE } from './knowledge';
 import { PRACTICE_MAP } from './practice';
-import { GENERATORS, fairWave } from './run';
+import { waveOf } from './practice';
+import { GENERATORS } from './run';
 
 const ID = 'triangles-semblables';
 
@@ -51,7 +52,7 @@ describe(`${ID} — the rail’s prompt fits its ONE line`, () => {
     const limit = RAIL_PROMPT;
     for (const kind of Object.keys(GENERATORS))
       for (let s = 0; s < 120; s += 1) {
-        const w = fairWave(rng((s + 1) * 7919 + kind.length), kind, {});
+        const w = waveOf(rng((s + 1) * 7919 + kind.length), kind, {});
         expect(promptWidth(w), `${w.say} | ${w.tex}`).toBeLessThanOrEqual(limit);
       }
   });
