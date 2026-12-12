@@ -4,21 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { proveBench } from '../../../../test/benchProof';
 import { STORY } from '../../../college/3e/espace_geometrie/thales-et-triangles-semblables/thales-configuration-papillon/world/story';
-import {
-  H,
-  LAYOUT,
-  PX,
-  TAPE_RANGE,
-  W,
-  alongOf,
-  angleAt,
-  dist,
-  halfTurn,
-  mapOf,
-  parkSvg,
-  sideMap,
-  sub,
-} from './field';
+import { H, LAYOUT, PX, TAPE_RANGE, W, alongOf, angleAt, dist, halfTurn, mapOf, parkSvg, sideMap, sub } from './field';
 import { benchOf } from './labs';
 import { ratioOf, sameRatio, tOn } from './places/common';
 

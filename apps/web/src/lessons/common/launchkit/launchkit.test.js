@@ -732,7 +732,23 @@ describe('L’échauffement — « Une parallèle dans un triangle » (4e.m4.r04
   const minus = (a, b) => String(Number(a.replace(',', '.')) - Number(b.replace(',', '.'))).replace('.', ',');
   // the maps of its story (the park of « La course d'orientation »), each a figure the world draws, its lengths as text
   const S = BUTTERFLY_STORY;
-  const maps = [S.HOOK, S.KIOSK, ...S.BENCH_I, S.BALISES, S.HAZEL, S.COPY_1, S.OAK, S.TAPE, S.ELBOW, S.COPY_2, S.WELL, S.POST, ...S.WELL_PREDICT, S.WOOD, S.COPY_3];
+  const maps = [
+    S.HOOK,
+    S.KIOSK,
+    ...S.BENCH_I,
+    S.BALISES,
+    S.HAZEL,
+    S.COPY_1,
+    S.OAK,
+    S.TAPE,
+    S.ELBOW,
+    S.COPY_2,
+    S.WELL,
+    S.POST,
+    ...S.WELL_PREDICT,
+    S.WOOD,
+    S.COPY_3,
+  ];
   walk(JSON.parse(JSON.stringify(maps), (k, v) => (k === 'bend' ? undefined : typeof v === 'number' ? String(v) : v)));
   walk(BUTTERFLY_FIGURES.butterfly.map((f) => ({ ...f, VMB: plus(f.VM, f.VB), VNC: plus(f.VN, f.VC) })));
   walk(BUTTERFLY_FIGURES.nested.map((f) => ({ ...f, MB: minus(f.VB, f.VM), NC: minus(f.VC, f.VN) })));
