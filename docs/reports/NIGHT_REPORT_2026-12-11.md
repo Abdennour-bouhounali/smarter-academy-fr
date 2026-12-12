@@ -466,3 +466,33 @@ folder is not in the copy.
 **After the push**: `conversions-grandeurs-composees` on `water-service` « Le service des eaux » was committed
 (`27df62d0`; final walk 886 ok, 0 FAIL), not pushed yet. Ten more lessons are being built: the 3 of trigonometry,
 `volume-boule-et-assemblages`, `grandeurs-composees`, the 2 of powers, the 3 of probability.
+
+## The day of 2026-12-12 — ten more lessons on dev (`c032d4c5..e5791518`)
+
+Each lesson opens in its own flat world on kit2d. Each final walk has voice and the resume tape (`E2E_RESUME=1`).
+
+| Lesson | World | Final walk | Unit tests (re-run by the main session) |
+|---|---|---|---|
+| `conversions-grandeurs-composees` | `water-service` « Le service des eaux » | 886 ok, 0 FAIL | 72 |
+| `grandeurs-composees` | `fire-cadets` | 943 ok, 0 FAIL | 70 |
+| `volume-boule-et-assemblages` | `chocolate-workshop` « La chocolaterie » | 1 140 ok, 0 FAIL | 73 |
+| `resoudre-un-triangle-rectangle` | `preau-site` « Le chantier du préau » | 865 ok, 0 FAIL | 78 |
+| `cosinus-sinus-tangente` | `agility-club` « Le club d’agility » | 1 197 ok, 0 FAIL | 97 |
+| `calculer-un-angle` | `sailing-base` « La base nautique » | 770 ok, 0 FAIL | 42 |
+| `probabilite-une-epreuve` | `games-saturday` « Le samedi des jeux » | 1 044 ok, 0 FAIL | 54 |
+| `frequence-et-probabilite` | `school-fablab` « Le fablab du collège » | 1 013 ok, 0 FAIL | 57 |
+| `notation-scientifique-en-probleme` | `aquarium-backstage` « Les coulisses de l’aquarium » | 990 ok, 0 FAIL | 69 |
+| `puissances-d-exposant-negatif` | `paper-mill` « Le moulin à papier » | 1 076 ok, 0 FAIL | 75 |
+
+The range also holds the docs, the two-slot voice and the KEPT lines.
+The three road kinds no lesson opens any more (`chance`, `slope`, `trials`) keep their exports in KEPT until their deletion
+is decided. CLAUDE.md and GAME_WORLD.md say where each lesson now opens.
+
+**Clean checkout of `e5791518`**: check:unused, check:unreached, check:format, lint, check:lessons (entry 207,4 KB gzip ≤ 212)
+green; the web tests of every changed folder plus revision, sound, worldKinds and registry: 2 620 of 2 621 passed. The one
+failure, `registry.test.js`, reads the catalogue through `node_modules` — the working tree's, where agents had marked the eight
+lessons they are building as available; the catalogue of `e5791518` itself publishes exactly the 35 indexed lessons.
+
+**Not done**: none of them played or listened to by a person; the ear flagged clips in each (most transcription slips; to hear:
+`paper-mill` win-quotient-exam, pl-predict, fo-opened; `school-fablab` why-17; « copépode » in `aquarium-backstage`); not
+published in the local base.
