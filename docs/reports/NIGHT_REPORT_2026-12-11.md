@@ -496,3 +496,43 @@ lessons they are building as available; the catalogue of `e5791518` itself publi
 **Not done**: none of them played or listened to by a person; the ear flagged clips in each (most transcription slips; to hear:
 `paper-mill` win-quotient-exam, pl-predict, fo-opened; `school-fablab` why-17; « copépode » in `aquarium-backstage`); not
 published in the local base.
+
+## The evening of 2026-12-12 — eight new lessons and one rebuild on dev (`e5791518..677e87da`)
+
+Each lesson opens in its own flat world on kit2d. Each final walk has voice and the resume tape (`E2E_RESUME=1`).
+The new lessons went from « Bientôt » to `available`, each with its practice levels 1–5 and an independent oracle.
+
+| Lesson | World | Final walk |
+|---|---|---|
+| `representations-des-solides` (new) | `park-model` « La maquette du parc » | 916 ok, 0 FAIL |
+| `homothetie` (new) | `shadow-light` « Ombres et lumière » | 939 ok, 0 FAIL |
+| `sections-planes` (new) | `dip-dye` « Le totem au trempé » | 1 111 ok, 0 FAIL |
+| `se-reperer-sur-une-sphere` (new) | `pen-pal-globe` « Le globe des correspondants » | 978 ok, 0 FAIL |
+| `reciproque-de-thales` (new) | `soapbox-race` « La course de caisses à savon » | 874 ok, 0 FAIL |
+| `programmer-des-blocs-personnalises` (new) | `marking-robot` « Le robot traceur » | 968 ok, 0 FAIL |
+| `rotation` (new) | `fun-fair` « La fête foraine » | 1 043 ok, 0 FAIL |
+| `frises-pavages-rosaces` (new) | `tile-workshop` « Les carreaux de ciment » | 997 ok, 0 FAIL |
+| `probabilite-deux-epreuves` (rebuilt) | `school-chime` « La nouvelle sonnerie » | 943 ok, 0 FAIL |
+
+Each new lesson was committed from a clean checkout of HEAD with only its own files, and checked there (check:lessons,
+check:unused, check:unreached, check:format, eslint, prettier, the web tests of the lesson, world, registry, revision,
+sound and lab, the core curriculum tests, the scripts tests).
+- `programmer-des-blocs-personnalises` brings kit2d's block-programming gestures (`kit2d/gestures/code/`) and the part of
+  the gesture library's base they stand on (`core` env, quant, session, sound, targets, timing; `geom` region, vec).
+  The rest of the library stays uncommitted. Two library tests that scan the whole library (`s1-vec`, `s3-timing`) wait
+  with it.
+- `probabilite-deux-epreuves` was the last lesson on the tunable road: its entry (`tunable/index.js`, `lesson.js`) and the
+  kind `pairs` are kept in check-unused / check-unreached until their deletion is decided. That commit (`9e9bbd37`) also
+  put `scripts/check-unreached.mjs` through prettier (formatting only).
+- CLAUDE.md counts 43 built 3e lessons of 47.
+
+**Clean checkout of `677e87da`**: check:unused, check:unreached, check:format, lint, check:lessons (43 lessons, entry 208,2 KB
+gzip ≤ 212) green; the web tests of every changed folder plus revision, sound, worldKinds and registry: 2 998 of 2 998.
+
+**Not done**: none of them played or listened to by a person; the ear flagged clips in each, most of them transcription
+slips (to hear: `dip-dye` why-26, why-30, why-64, hello; `school-chime` rush-q4 says « est égal à » where « égale » is
+right). Not published in the local base. No lab atelier for these lessons. Weak points named by the agents: in
+`soapbox-race` the gauge's ticks overlap two labels and the « CONTRÔLÉ » stamp is half hidden; in `fun-fair` a rod
+crosses ray 1's labels at the arch.
+The four lessons not yet built: `effet-d-une-homothetie`, `demontrer-en-geometrie`, `boucles-et-conditions`,
+`scripts-en-parallele`.
