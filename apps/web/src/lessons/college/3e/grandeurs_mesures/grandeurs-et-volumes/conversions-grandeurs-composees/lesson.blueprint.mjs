@@ -3,8 +3,8 @@
  * `npm run lesson:build -- conversions-grandeurs-composees` compiles it into the knowledge sheets, the revision page,
  * the exercise bank (with `bank.blueprint.mjs`) and the GLUE of the flat lesson (`flat` part → index, routes, pack,
  * config, world/index.js, world/evidence.js, world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside
- * it: `world/yard.js`, `world/places.js` (the road: the chapter's story, « Le centre aquatique » — the slide's radar,
- * the pump room, the tiling and the tank), `world/waves.js` (the quick questions). Own numbers; no money.
+ * it: `world/yard.js`, `world/story.js` (its own flat world « Le service des eaux » — the depot's test track, the
+ * pump bench, the reserve's demonstration cage), `world/waves.js` (the quick questions). Own numbers; no money.
  * The keys follow the STORY: 🗝 vitesse (P1), 🗝 debit (P2), 🗝 puissance (P3).
  */
 export default {
@@ -58,10 +58,10 @@ export default {
         rightText: '$36\\,000$ m en $3\\,600$ s : $36\\,000 \\div 3\\,600 = 10$ m/s.',
       },
       example: {
-        title: 'Le radar du toboggan',
-        subtitle: 'le radar affiche $54$ km/h',
+        title: 'Le camion du service',
+        subtitle: 'le compteur affiche $54$ km/h',
         formula: '\\dfrac{54\\,000 \\text{ m}}{3\\,600 \\text{ s}} = 15 \\text{ m/s}',
-        text: '$54$ kilomètres en une heure, ce sont $54\\,000$ mètres en $3\\,600$ secondes. À chaque seconde, la descente avance de $15$ mètres.',
+        text: '$54$ kilomètres en une heure, ce sont $54\\,000$ mètres en $3\\,600$ secondes. À chaque seconde, le camion avance de $15$ mètres.',
       },
       quiz: [
         {
@@ -103,8 +103,8 @@ export default {
         rightText: '$600$ L en $60$ s : $600 \\div 60 = 10$ L/s.',
       },
       example: {
-        title: 'La salle des pompes',
-        subtitle: 'un cadran indique $9$ m³/h',
+        title: 'Le banc des pompes',
+        subtitle: 'une plaque indique $9$ m³/h',
         formula: '\\dfrac{9\\,000 \\text{ L}}{60 \\text{ min}} = 150 \\text{ L/min}',
         text: '$9$ mètres cubes, ce sont $9\\,000$ litres ; une heure dure $60$ minutes. À chaque minute, la pompe verse $150$ litres.',
       },
@@ -147,10 +147,10 @@ export default {
         rightText: '$1$ m² $= 100 \\times 100 = 10^4$ cm², donc $3$ m² $= 30\\,000$ cm².',
       },
       example: {
-        title: 'Le carrelage et la cuve',
-        subtitle: 'un sol de $3$ m², une cuve de $5$ m³',
+        title: 'La bâche et la cuve',
+        subtitle: 'une bâche de $3$ m², une cuve de $5$ m³',
         formula: '3 \\text{ m}^2 = 3 \\times 10^4 \\text{ cm}^2 \\qquad 5 \\text{ m}^3 = 5 \\times 10^3 \\text{ L}',
-        text: 'Le carreleur compte $30\\,000$ cm² à couvrir. La cuve contient $5\\,000$ litres.',
+        text: 'La bâche couvre $30\\,000$ cm². La cuve contient $5\\,000$ litres.',
       },
       quiz: [
         {
@@ -248,11 +248,11 @@ export default {
     next: 'Pour revoir tout le chapitre : le « Résumé du chapitre », sur l’écran du chapitre.',
   },
   flat: {
-    // « Le monde réglable »: the chapter's story, « Le centre aquatique » — the opening day (its road:
-    // world/places.js — the slide's radar, the pump room, the tiling and the tank). He WALKS.
-    world: 'tunable-world',
-    worldName: 'Le centre aquatique',
-    emoji: '🏊',
+    // its own flat world « Le service des eaux » on kit2d since 2026-12-12 (world/story.js — the depot's test track,
+    // the pump bench, the reserve's demonstration cage). He WALKS.
+    world: 'water-service',
+    worldName: 'Le service des eaux',
+    emoji: '💧',
     minutes: 45,
     description:
       'Convertir une vitesse entre km/h et m/s ; convertir un débit, par exemple des m³/h en L/min ; convertir une aire ou un volume à l’aide des puissances de 10.',
@@ -265,23 +265,23 @@ export default {
         desc: 'Six questions éclair : une durée, une longueur ou une contenance, une puissance de 10.',
       },
       vitesse: {
-        slug: 'le-radar-du-toboggan',
-        title: 'Le radar du toboggan',
-        desc: 'Le radar affiche des km/h, le chronomètre des m/s : la distance, la durée, puis la vitesse.',
+        slug: 'la-piste',
+        title: 'La piste',
+        desc: 'La bande d’une heure coupée jusqu’à la seconde : les mètres d’une seconde, ce sont des m/s.',
         action: 'Je convertis une vitesse',
         minutes: 12,
       },
       debit: {
-        slug: 'la-salle-des-pompes',
-        title: 'La salle des pompes',
-        desc: 'Des L/s, des L/min, des m³/h : le volume, la durée, et le même débit dans une autre unité.',
+        slug: 'le-banc-des-pompes',
+        title: 'Le banc des pompes',
+        desc: 'L’horloge remontée d’une seconde, d’une heure : le seau, les cages de 1 m³, le même débit dans une autre unité.',
         action: 'Je convertis un débit',
         minutes: 12,
       },
       puissance: {
-        slug: 'le-carrelage-et-la-cuve',
-        title: 'Le carrelage et la cuve',
-        desc: 'Une aire en cm², un volume en litres : le côté, puis une puissance de 10 par direction.',
+        slug: 'la-reserve',
+        title: 'La réserve',
+        desc: 'Le mètre cube de démonstration balayé de briques d’un litre : une puissance de 10 par direction.',
         action: 'Je convertis une aire ou un volume',
         minutes: 8,
       },
@@ -289,7 +289,7 @@ export default {
         desc: 'Les vitesses, les débits, les aires et les volumes dans une autre unité : un exemple, les pièges, les mots.',
       },
       problem: {
-        desc: 'Le jour d’ouverture, comme au brevet : une vitesse, un débit, un carrelage à convertir.',
+        desc: 'Le chariot de la cour et la limite de 20 km/h, comme au brevet : une vitesse, un débit, un volume à convertir.',
       },
     },
     practice: {
@@ -324,10 +324,10 @@ export default {
           [1.15, ['kmh', { key: 'vitesse' }], ['minute', { key: 'debit' }], ['aire', { key: 'puissance' }]],
           [1.3, ['ms', { key: 'vitesse' }], ['cube', { key: 'debit' }], ['volume', { key: 'puissance' }]],
         ],
-        names: ['Course : tout le centre', 'Course : au rythme du brevet'],
+        names: ['Course : tout le dépôt', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'Le jour d’ouverture',
+        edge: 'La journée portes ouvertes',
       },
       notes: {
         vitesse: 'Des km/h aux m/s : des mètres, des secondes, puis le quotient. 1 m/s = 3,6 km/h.',

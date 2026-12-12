@@ -1,7 +1,7 @@
 /**
  * Lesson 3 of « Vitesses, débits et volumes » (3e) — « Convertir des vitesses, des débits et des volumes », played in
- * « Le monde réglable » (`tunable-world`) as the chapter's story, « Le centre aquatique » (`world/places.js`): the
- * opening day — the slide's radar, the pump room, the tiling and the tank. This file is the lesson's YARD: what the
+ * its own flat world « Le service des eaux » (`water-service`, `world/story.js`): the depot's open day — the test
+ * track, the pump bench, the reserve's cubic metre. This file is the lesson's YARD: what the
  * platform reads of any lesson (its keys and their rules, the warm-up questions, the written answers, the brevet
  * challenge, the fiche). Every number the student reads or must find is COMPUTED here from its data. No money.
  * Learning points: P1 a speed between km/h and m/s (🗝 vitesse); P2 a flow in another unit (🗝 debit); P3 an area or
@@ -231,9 +231,9 @@ export const QUIZ = typeset(QUESTIONS.map((q, k) => ({ ...q, no: NO[k] })));
 export const YARD = typeset({
   title: 'Convertir des vitesses, des débits et des volumes',
   tagline: 'la même grandeur, dans une autre unité',
-  world: 'Le centre aquatique',
+  world: 'Le service des eaux',
   hello:
-    'Le centre aquatique ouvre aujourd’hui. Le radar du toboggan affiche des km/h, les pompes des m³/h, le carreleur compte en cm² : il faut passer d’une unité à l’autre.',
+    'Le service des eaux ouvre ses portes. Le camion roule en km/h, les pompes débitent des m³/h, la réserve compte en litres : il faut passer d’une unité à l’autre.',
   method:
     'La méthode : une vitesse ou un débit dit ce qui se passe pendant une durée ; je convertis la mesure du haut, puis la durée, et je refais le quotient. Pour une aire ou un volume, je convertis le côté, puis je compte dans chaque direction : deux pour une aire, trois pour un volume.',
   goals: [
@@ -248,12 +248,12 @@ export const YARD = typeset({
       icon: '⚡',
       module: 0,
       text: 'Six questions rapides : les durées, les longueurs et les contenances, les puissances de 10.',
-      bravo: 'Tout est prêt. Le toboggan t’attend.',
+      bravo: 'Tout est prêt. La piste t’attend.',
       quiz: { items: QUIZ, skills: SKILLS },
     },
     {
       id: 'k1',
-      name: 'Le radar du toboggan',
+      name: 'La piste',
       icon: '🗝',
       module: 1,
       key: {
@@ -279,7 +279,7 @@ export const YARD = typeset({
     },
     {
       id: 'k2',
-      name: 'La salle des pompes',
+      name: 'Le banc des pompes',
       icon: '🗝',
       module: 2,
       key: {
@@ -305,7 +305,7 @@ export const YARD = typeset({
     },
     {
       id: 'k3',
-      name: 'Le carrelage et la cuve',
+      name: 'La réserve',
       icon: '🗝',
       module: 3,
       key: {
@@ -334,7 +334,7 @@ export const YARD = typeset({
       name: 'Le carnet',
       icon: '✍️',
       text: 'Trois réponses à écrire, comme sur ta copie.',
-      bravo: 'Au bassin ou sur ta copie : la même grandeur, dans l’unité demandée.',
+      bravo: 'Au dépôt ou sur ta copie : la même grandeur, dans l’unité demandée.',
       rounds: [() => written(WRITTEN.vitesse), () => written(WRITTEN.debit), () => written(WRITTEN.puissance)],
     },
     {

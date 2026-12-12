@@ -59,7 +59,7 @@ export const REVISION = {
           body: [
             { formula: '$\\dfrac{54\\,000 \\text{ m}}{3\\,600 \\text{ s}} = 15 \\text{ m/s}$' },
             {
-              p: '$54$ kilomètres en une heure, ce sont $54\\,000$ mètres en $3\\,600$ secondes. À chaque seconde, la descente avance de $15$ mètres.',
+              p: '$54$ kilomètres en une heure, ce sont $54\\,000$ mètres en $3\\,600$ secondes. À chaque seconde, le camion avance de $15$ mètres.',
             },
           ],
         },
@@ -107,7 +107,7 @@ export const REVISION = {
               formula:
                 '$3 \\text{ m}^2 = 3 \\times 10^4 \\text{ cm}^2 \\qquad 5 \\text{ m}^3 = 5 \\times 10^3 \\text{ L}$',
             },
-            { p: 'Le carreleur compte $30\\,000$ cm² à couvrir. La cuve contient $5\\,000$ litres.' },
+            { p: 'La bâche couvre $30\\,000$ cm². La cuve contient $5\\,000$ litres.' },
           ],
         },
       ],

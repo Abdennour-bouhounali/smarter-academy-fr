@@ -39,7 +39,7 @@ export const LEVEL_NAMES = {
   vitesse: ['Course : des km/h aux m/s', 'Course : dans les deux sens'],
   debit: ['Course : la durée change', 'Course : des m³/h aux L/min'],
   puissance: ['Course : les puissances de 10'],
-  [SUMMARY]: ['Course : tout le centre', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : tout le dépôt', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -47,13 +47,13 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le centre aquatique',
+  root: 'Le service des eaux',
   positions: { root: [50, 7], vitesse: [16, 32], debit: [50, 54], puissance: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'vitesse', 'Les vitesses'],
     ['vitesse', 'debit', 'Les débits'],
     ['debit', 'puissance', 'Aires et volumes'],
-    ['puissance', SUMMARY, 'Le jour d’ouverture'],
+    ['puissance', SUMMARY, 'La journée portes ouvertes'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */

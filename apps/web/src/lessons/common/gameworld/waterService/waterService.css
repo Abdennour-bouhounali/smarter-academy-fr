@@ -1,0 +1,403 @@
+/* « Le service des eaux » — the world's own look over kit2d.css (classes `ws-…` of its drawings, `k2-…` of the kit).
+   The strip, the clock, the cages, the bricks, the outlines and the handles are the brand blue; water pale blue; his
+   own numbers and the cutter orange. RED only for what is wrong with his choice. Consoles and cards stay light. */
+.k2-root[data-world='water-service'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='water-service']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='water-service'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── the formula on top, centred ── */
+.ws-formula {
+  font-size: 24px;
+  font-weight: 700;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #d3dbec;
+  border-radius: 12px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+
+/* ── words and numbers ── */
+.ws-caption {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.ws-caption--halo {
+  paint-order: stroke;
+  stroke: #eef4fb;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.ws-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.ws-num {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ws-num--small {
+  font-size: 13px;
+}
+.ws-count-line {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.ws-count-line.is-his {
+  fill: #c25e00;
+}
+.ws-count-line.is-no {
+  fill: #c2334f;
+}
+.ws-axis,
+.ws-tick {
+  stroke: #16203d;
+  stroke-width: 2;
+}
+
+/* ── handles: a round grip, its arrows ── */
+.ws-hit {
+  fill: transparent;
+  stroke: none;
+}
+.ws-handle circle:not(.ws-hit) {
+  fill: #fff;
+  stroke: #9fb4e6;
+  stroke-width: 3;
+}
+.ws-handle path {
+  fill: #9fb4e6;
+}
+.ws-handle.is-live {
+  cursor: grab;
+}
+.ws-handle.is-live circle:not(.ws-hit) {
+  fill: #fff3c4;
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.ws-handle.is-live path {
+  fill: #f08a24;
+}
+
+/* ── la piste: the strip, its parts, the cutter, the table, the plan, the truck ── */
+.ws-rail {
+  fill: #f6f8fc;
+  stroke: #d3dbec;
+  stroke-width: 2;
+}
+.ws-part rect,
+.ws-copy {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ws-copy.is-first {
+  fill: #fff3c4;
+  stroke: #f08a24;
+}
+.ws-part.is-live {
+  cursor: grab;
+}
+.ws-part.is-live rect {
+  fill: #fff3c4;
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.ws-strip-top {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #16203d;
+  pointer-events: none;
+}
+.ws-cut {
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+.ws-cutter path,
+.ws-cutter rect {
+  fill: #9fb4e6;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ws-cutter.is-live {
+  cursor: ew-resize;
+}
+.ws-cutter.is-live path,
+.ws-cutter.is-live rect {
+  fill: #f08a24;
+  stroke: #c25e00;
+}
+.ws-open rect {
+  fill: #fbfcff;
+  stroke: #d3dbec;
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+.ws-open.is-live rect {
+  stroke: #3b6cf6;
+}
+.ws-piece {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+.ws-piece.is-his {
+  fill: #fff3c4;
+  stroke: #f08a24;
+}
+.ws-piece.is-off {
+  opacity: 0.4;
+}
+.ws-arrow,
+.ws-hint-head {
+  fill: #f08a24;
+}
+.ws-hint {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+.ws-icon rect,
+.ws-icon circle {
+  fill: #3b6cf6;
+}
+.ws-icon line {
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ws-cab {
+  fill: #3b6cf6;
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.ws-wheel {
+  fill: #16203d;
+  stroke: #9fb4e6;
+  stroke-width: 6;
+}
+.ws-sign circle {
+  fill: #fff;
+  stroke: #c2334f;
+  stroke-width: 8;
+}
+.ws-sign__n {
+  font-size: 30px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ws-board rect {
+  fill: #fff;
+  stroke: #d3dbec;
+  stroke-width: 2;
+}
+.ws-board.is-lit rect {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ws-board__t {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.ws-board__n {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #16203d;
+}
+
+/* ── le banc des pompes: the clock, the nozzle, the bucket, the cages, the gauge, the tank ── */
+.ws-clock__rim {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 5;
+}
+.ws-clock {
+  fill: #fff;
+}
+.ws-hand--sec__end {
+  fill: #f08a24;
+}
+.ws-hand--min__end {
+  fill: #3b6cf6;
+}
+.ws-clock__tick {
+  stroke: #16203d;
+}
+.ws-hand {
+  stroke: #16203d;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.ws-hand--sec {
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.ws-hand--min {
+  stroke: #3b6cf6;
+  stroke-width: 7;
+}
+g.ws-plate rect {
+  fill: #fbfcff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ws-plate__t {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ws-plate__t.is-new {
+  fill: #2f55c8;
+}
+.ws-nozzle rect,
+.ws-nozzle path {
+  fill: #c9d6f2;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ws-water,
+.ws-stream {
+  fill: #9cc7f2;
+}
+.ws-hose {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.ws-bucket {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ws-grad {
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+.ws-spill {
+  fill: none;
+  stroke: #c2334f;
+  stroke-width: 4;
+}
+.ws-cage rect:last-child,
+.ws-cage__bars {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ws-jar {
+  fill: #fbfcff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ws-level {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ws-level.is-his {
+  stroke: #f08a24;
+  stroke-dasharray: 8 5;
+}
+.ws-tank,
+.ws-truck .ws-tank {
+  fill: #e6ecf8;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+
+/* ── la réserve: the cage of 1 m, the bricks, the loupe, the tarpaulin ── */
+.ws-cage-edge {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ws-cage-edge.is-back {
+  stroke: #9fb4e6;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.ws-ruler {
+  stroke: #16203d;
+  stroke-width: 1.5;
+}
+.ws-brick {
+  fill: #dfe8fb;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.ws-brick--top {
+  fill: #eef3fd;
+}
+.ws-brick--side {
+  fill: #cfdcf7;
+}
+.ws-brick__line {
+  stroke: #3b6cf6;
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.ws-brick--cm {
+  fill: #fff3c4;
+  stroke: #f08a24;
+}
+.ws-brick--cm--top {
+  fill: #fff8dc;
+}
+.ws-brick--cm--side {
+  fill: #ffe9a8;
+}
+.ws-brick.is-held {
+  fill: #fff3c4;
+  stroke: #f08a24;
+}
+.ws-pile.is-live {
+  cursor: grab;
+}
+.ws-pile.is-live .ws-brick {
+  stroke: #f08a24;
+}
+.ws-floor {
+  fill: #f6f8fc;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ws-tarp {
+  fill: #fff3c4;
+  stroke: #f08a24;
+  stroke-width: 2;
+}
+.ws-tarp.is-strip {
+  stroke-width: 3;
+}
+
+/* ── the people ── */
+.ws-person,
+.ws-zero {
+  pointer-events: none;
+}
+
+/* ── the benches ── */
+.k2-root[data-world='water-service'] [data-ws-lab] .is-white {
+  fill: #fff;
+}
