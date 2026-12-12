@@ -56,7 +56,7 @@ export const LEVEL_NAMES = {
   rapports: ['Course : les trois quotients', 'Course : un quotient en nombres'],
   choisir: ['Course : le bon quotient'],
   longueur: ['Course : multiplier ou diviser', 'Course : une longueur'],
-  [SUMMARY]: ['Course : tout le parc', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : tout le parcours', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -64,7 +64,7 @@ export const SUMMARY_NODE = {
   text: 'Les quatre clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'Le parc dans les arbres',
+  root: 'Le club d’agility',
   positions: {
     root: [50, 7],
     cotes: [16, 32],
@@ -78,7 +78,7 @@ export const PRACTICE_MAP = {
     ['cotes', 'rapports', 'Écrire'],
     ['rapports', 'choisir', 'Choisir'],
     ['choisir', 'longueur', 'Calculer'],
-    ['longueur', SUMMARY, 'La cime'],
+    ['longueur', SUMMARY, 'Le parcours'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */

@@ -69,7 +69,7 @@ export const REVISION = {
           body: [
             { formula: '$[AC] : \\text{hypoténuse} \\qquad [AB] : \\text{adjacent} \\qquad [BC] : \\text{opposé}$' },
             {
-              p: 'Le câble part de l’ancrage $A$ et monte jusqu’à la plateforme $C$ ; le tronc $[BC]$ est vertical. Pour l’angle $\\widehat{BAC}$ que le câble fait avec le sol : le câble $[AC]$ est l’hypoténuse, le sol $[AB]$ touche l’angle, c’est le côté adjacent, et le tronc $[BC]$ est en face, c’est le côté opposé.',
+              p: 'La planche de la cale part du sol en $A$ et monte jusqu’au haut du montant, en $C$ ; le montant $[BC]$ est vertical. Pour l’angle $\\widehat{BAC}$ que la planche fait avec le sol : la planche $[AC]$ est l’hypoténuse, le sol $[AB]$ touche l’angle, c’est le côté adjacent, et le montant $[BC]$ est en face, c’est le côté opposé.',
             },
           ],
         },
@@ -90,9 +90,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$\\dfrac{3}{5} = \\dfrac{6}{10} = 0{,}6$' },
+            { formula: '$\\dfrac{30}{50} = \\dfrac{90}{150} = 0{,}6$' },
             {
-              p: 'Un câble de $5$ m arrive à $3$ m de haut. Un câble de $10$ m, tendu avec la même pente, arrive à $6$ m de haut. Le quotient « hauteur sur câble » est le même : $0{,}6$. C’est le sinus de l’angle que ces câbles font avec le sol.',
+              p: 'Sous la planche d’une palissade, un étai mesure $30$ cm et la planche $50$ cm de son pied jusqu’à lui. Plus loin, un étai de $90$ cm, sous la même planche, à $150$ cm de son pied. Le quotient « hauteur sur planche » est le même : $0{,}6$. C’est le sinus de l’angle que la planche fait avec le sol.',
             },
           ],
         },
@@ -113,9 +113,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$\\sin 70^\\circ = \\dfrac{BC}{6}$' },
+            { formula: '$\\sin 30^\\circ = \\dfrac{BC}{300}$' },
             {
-              p: 'On cherche à quelle hauteur l’échelle arrive. Pour l’angle de $70^\\circ$ : l’échelle est l’hypoténuse, connue ; la hauteur est le côté opposé, cherché. Le quotient qui contient ces deux côtés est le sinus.',
+              p: 'On cherche la hauteur des marches. Pour l’angle de $30^\\circ$ : la main courante est l’hypoténuse, connue ; la hauteur est le côté opposé, cherchée. Le quotient qui contient ces deux côtés est le sinus.',
             },
           ],
         },
@@ -136,9 +136,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$BC = 12 \\times \\sin 35^\\circ \\approx 6{,}9 \\text{ m}$' },
+            { formula: '$BC = 160 \\times \\sin 20^\\circ \\approx 54{,}7 \\text{ cm}$' },
             {
-              p: 'Dans le triangle $ABC$ rectangle en $B$, le câble $[AC]$ est l’hypoténuse et la hauteur $[BC]$ est le côté opposé à l’angle de $35^\\circ$. $\\sin 35^\\circ = \\dfrac{BC}{12}$ : la longueur cherchée est en haut, on multiplie. La plateforme est à environ $6{,}9$ m du sol.',
+              p: 'Dans le triangle $ABC$ rectangle en $B$, la planche $[AC]$ est l’hypoténuse et la hauteur $[BC]$ est le côté opposé à l’angle de $20^\\circ$. $\\sin 20^\\circ = \\dfrac{BC}{160}$ : la longueur cherchée est en haut, on multiplie. L’étai mesure environ $54{,}7$ cm.',
             },
           ],
         },

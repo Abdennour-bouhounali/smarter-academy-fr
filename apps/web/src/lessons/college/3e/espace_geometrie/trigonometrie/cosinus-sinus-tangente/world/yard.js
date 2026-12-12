@@ -1,7 +1,6 @@
 /**
- * Lesson 1 of « Trigonométrie » (3e) — « Cosinus, sinus et tangente d’un angle », played in « Le monde réglable »
- * (`tunable-world`) as ONE story, « Le parc dans les arbres » (`world/places.js`): a treetop adventure park whose
- * cables, trunks and ground make right triangles. This file is the lesson's YARD: what the platform reads of any
+ * Lesson 1 of « Trigonométrie » (3e) — « Cosinus, sinus et tangente d’un angle », played in its own flat world
+ * « Le club d’agility » (`agility-club`, its story in `world/story.js`). This file is the lesson's YARD: what the platform reads of any
  * lesson (its keys and their rules, the warm-up questions, the written answers, the brevet challenge, the fiche).
  * Every number the student reads or must find is COMPUTED here from the triangle it belongs to. No money.
  * Learning points: P1 naming the hypotenuse, the adjacent side, the opposite side (🗝 cotes); P2 the three quotients

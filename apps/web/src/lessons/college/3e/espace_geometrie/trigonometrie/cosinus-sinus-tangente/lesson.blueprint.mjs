@@ -2,16 +2,17 @@
  * THE SPEC of lesson `cosinus-sinus-tangente` — its rules written ONCE. `npm run lesson:build --
  * cosinus-sinus-tangente` compiles it into the knowledge sheets, the revision page, the exercise bank (with
  * `bank.blueprint.mjs`) and the GLUE of the flat lesson (`flat` part → index, routes, pack, config, world/index.js,
- * world/evidence.js, world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/yard.js`,
- * `world/places.js` (the road: a treetop adventure park — the first zip-line, two cables of the same slope, the rope
- * ladder, the great descent), `world/waves.js` (the quick questions). Own numbers; no money.
+ * world/evidence.js, world/practice.js — scripts/lib/lessonGlue.mjs). Written by hand beside it: `world/story.js`
+ * (the STORY of its own flat world « Le club d’agility » on kit2d: a dog club's agility course — the wedges of the
+ * workshop, the palissade, the chalet's stairs, the passerelle), `world/voice.js`, `deck.js`, `world/yard.js` and
+ * `world/waves.js` (the training space's runs). Own numbers; no money.
  * The keys follow the STORY: 🗝 cotes (P1), 🗝 rapports (P2), 🗝 choisir (P3), 🗝 longueur (P4).
  */
 export default {
   id: 'cosinus-sinus-tangente',
   concept: {
     title: 'Un angle, trois quotients',
-    subtitle: 'ce que la pente d’un câble décide',
+    subtitle: 'ce que la pente d’une planche décide',
     text: 'Dans un triangle rectangle, un angle aigu décide de la forme du triangle : si l’angle ne change pas, les quotients de deux côtés ne changent pas non plus, que le triangle soit petit ou grand. Ces quotients portent un nom : le cosinus, le sinus et la tangente de l’angle. La calculatrice les connaît pour chaque angle.',
   },
   recall: {
@@ -61,10 +62,10 @@ export default {
         rightText: 'Pour l’angle $\\widehat{ACB}$, le côté adjacent est $[BC]$ et le côté opposé est $[AB]$.',
       },
       example: {
-        title: 'La première tyrolienne',
-        subtitle: 'le câble, le sol et le tronc forment un triangle rectangle',
+        title: 'La cale des chiots',
+        subtitle: 'la planche, le montant et le sol forment un triangle rectangle',
         formula: '[AC] : \\text{hypoténuse} \\qquad [AB] : \\text{adjacent} \\qquad [BC] : \\text{opposé}',
-        text: 'Le câble part de l’ancrage $A$ et monte jusqu’à la plateforme $C$ ; le tronc $[BC]$ est vertical. Pour l’angle $\\widehat{BAC}$ que le câble fait avec le sol : le câble $[AC]$ est l’hypoténuse, le sol $[AB]$ touche l’angle, c’est le côté adjacent, et le tronc $[BC]$ est en face, c’est le côté opposé.',
+        text: 'La planche de la cale part du sol en $A$ et monte jusqu’au haut du montant, en $C$ ; le montant $[BC]$ est vertical. Pour l’angle $\\widehat{BAC}$ que la planche fait avec le sol : la planche $[AC]$ est l’hypoténuse, le sol $[AB]$ touche l’angle, c’est le côté adjacent, et le montant $[BC]$ est en face, c’est le côté opposé.',
       },
       quiz: [
         {
@@ -106,10 +107,10 @@ export default {
         rightText: '$\\sin \\widehat{BAC} = \\dfrac{BC}{AC} = \\dfrac{3}{5} = 0{,}6$.',
       },
       example: {
-        title: 'Les deux câbles',
-        subtitle: 'deux tyroliennes de même pente',
-        formula: '\\dfrac{3}{5} = \\dfrac{6}{10} = 0{,}6',
-        text: 'Un câble de $5$ m arrive à $3$ m de haut. Un câble de $10$ m, tendu avec la même pente, arrive à $6$ m de haut. Le quotient « hauteur sur câble » est le même : $0{,}6$. C’est le sinus de l’angle que ces câbles font avec le sol.',
+        title: 'Deux étais sous la palissade',
+        subtitle: 'deux étais sous la même planche',
+        formula: '\\dfrac{30}{50} = \\dfrac{90}{150} = 0{,}6',
+        text: 'Sous la planche d’une palissade, un étai mesure $30$ cm et la planche $50$ cm de son pied jusqu’à lui. Plus loin, un étai de $90$ cm, sous la même planche, à $150$ cm de son pied. Le quotient « hauteur sur planche » est le même : $0{,}6$. C’est le sinus de l’angle que la planche fait avec le sol.',
       },
       quiz: [
         {
@@ -155,10 +156,10 @@ export default {
           'J’utilise le sinus : $\\sin \\widehat{BAC} = \\dfrac{BC}{AC}$, qui contient le côté cherché et le côté connu.',
       },
       example: {
-        title: 'L’échelle de corde',
-        subtitle: 'une échelle de $6$ m, un angle de $70^\\circ$ avec le sol',
-        formula: '\\sin 70^\\circ = \\dfrac{BC}{6}',
-        text: 'On cherche à quelle hauteur l’échelle arrive. Pour l’angle de $70^\\circ$ : l’échelle est l’hypoténuse, connue ; la hauteur est le côté opposé, cherché. Le quotient qui contient ces deux côtés est le sinus.',
+        title: 'La main courante du chalet',
+        subtitle: 'une main courante de $300$ cm, un angle de $30^\\circ$ avec le sol',
+        formula: '\\sin 30^\\circ = \\dfrac{BC}{300}',
+        text: 'On cherche la hauteur des marches. Pour l’angle de $30^\\circ$ : la main courante est l’hypoténuse, connue ; la hauteur est le côté opposé, cherchée. Le quotient qui contient ces deux côtés est le sinus.',
       },
       quiz: [
         {
@@ -200,10 +201,10 @@ export default {
         rightText: '$AC = 8 \\div \\cos 40^\\circ \\approx 10{,}4$ m.',
       },
       example: {
-        title: 'La grande descente',
-        subtitle: 'un câble de $12$ m qui fait un angle de $35^\\circ$ avec le sol',
-        formula: 'BC = 12 \\times \\sin 35^\\circ \\approx 6{,}9 \\text{ m}',
-        text: 'Dans le triangle $ABC$ rectangle en $B$, le câble $[AC]$ est l’hypoténuse et la hauteur $[BC]$ est le côté opposé à l’angle de $35^\\circ$. $\\sin 35^\\circ = \\dfrac{BC}{12}$ : la longueur cherchée est en haut, on multiplie. La plateforme est à environ $6{,}9$ m du sol.',
+        title: 'La planche du stock',
+        subtitle: 'une planche de $160$ cm qui fait un angle de $20^\\circ$ avec le sol',
+        formula: 'BC = 160 \\times \\sin 20^\\circ \\approx 54{,}7 \\text{ cm}',
+        text: 'Dans le triangle $ABC$ rectangle en $B$, la planche $[AC]$ est l’hypoténuse et la hauteur $[BC]$ est le côté opposé à l’angle de $20^\\circ$. $\\sin 20^\\circ = \\dfrac{BC}{160}$ : la longueur cherchée est en haut, on multiplie. L’étai mesure environ $54{,}7$ cm.',
       },
       quiz: [
         {
@@ -320,10 +321,10 @@ export default {
     next: 'La leçon suivante : calculer un angle quand on connaît deux longueurs.',
   },
   flat: {
-    // « Le monde réglable »: ONE story for the chapter, « Le parc dans les arbres » (its road: world/places.js — the
-    // first zip-line, the two cables, the rope ladder, the great descent). He WALKS from one tree to the next.
-    world: 'tunable-world',
-    worldName: 'Le parc dans les arbres',
+    // its own flat world « Le club d’agility » on kit2d since 2026-12-12 (world/story.js — the workshop's wedges, the
+    // palissade and its props, the chalet's stairs and its tarp, the passerelle, the saw and the club's phone)
+    world: 'agility-club',
+    worldName: 'Le club d’agility',
     emoji: '📐',
     minutes: 55,
     description:
@@ -334,30 +335,30 @@ export default {
         desc: 'Six questions éclair : l’hypoténuse, un quotient égal, un produit en croix.',
       },
       cotes: {
-        slug: 'la-premiere-tyrolienne',
-        title: 'La première tyrolienne',
-        desc: 'Un câble, un tronc, le sol : donner son nom à chaque côté du triangle, pour l’angle regardé.',
+        slug: 'l-atelier-des-cales',
+        title: 'L’atelier des cales',
+        desc: 'Une cale de bois et ses bandes de couleur : donner son nom à chaque côté du triangle, pour l’angle regardé.',
         action: 'Je nomme les côtés',
         minutes: 8,
       },
       rapports: {
-        slug: 'les-deux-cables',
-        title: 'Les deux câbles',
-        desc: 'Deux tyroliennes de même pente : les quotients de leurs côtés sont les mêmes. Ils ont un nom.',
+        slug: 'la-palissade',
+        title: 'La palissade',
+        desc: 'Des étais sous la même planche : les quotients de leurs côtés sont les mêmes. Ils ont un nom.',
         action: 'J’écris les quotients',
         minutes: 12,
       },
       choisir: {
-        slug: 'l-echelle-de-corde',
-        title: 'L’échelle de corde',
-        desc: 'Un angle, une longueur connue, une longueur cherchée : quel quotient les relie ?',
+        slug: 'l-escalier-du-chalet',
+        title: 'L’escalier du chalet',
+        desc: 'Un angle, une longueur connue, une longueur cherchée : la bâche couvre le côté de trop, le quotient s’allume.',
         action: 'Je choisis le quotient',
         minutes: 10,
       },
       longueur: {
-        slug: 'la-grande-descente',
-        title: 'La grande descente',
-        desc: 'Calculer la hauteur d’une plateforme ou la longueur d’un câble, puis descendre.',
+        slug: 'la-passerelle',
+        title: 'La passerelle',
+        desc: 'Composer le calcul sur le téléphone, scier la planche à la bonne longueur, puis courir sur la passerelle.',
         action: 'Je calcule la longueur',
         minutes: 12,
       },
@@ -365,7 +366,7 @@ export default {
         desc: 'Les trois côtés, les trois quotients, le choix, le calcul : un exemple pas à pas, les pièges, les mots.',
       },
       problem: {
-        desc: 'La nouvelle tyrolienne du parc, comme au brevet : nommer, choisir, calculer deux longueurs.',
+        desc: 'La cale de Rayan, comme au brevet : nommer, choisir le quotient, calculer la planche.',
       },
     },
     practice: {
@@ -418,10 +419,10 @@ export default {
             ['calcul', { key: 'longueur' }],
           ],
         ],
-        names: ['Course : tout le parc', 'Course : au rythme du brevet'],
+        names: ['Course : tout le parcours', 'Course : au rythme du brevet'],
         title: 'Défi du brevet',
         text: 'Les quatre clés mêlées, plus vite : la révision avant le brevet.',
-        edge: 'La cime',
+        edge: 'Le parcours',
       },
       notes: {
         cotes:

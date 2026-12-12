@@ -5430,6 +5430,8 @@ question follows, or that has fewer than two questions that follow nothing). Mor
 
 ### Lesson U: `cosinus-sinus-tangente` (chapter « Trigonométrie », built 2026-12-05, NOT played by the owner)
 
+**Since 2026-12-12 this lesson OPENS in its own flat world `agility-club` on kit2d (walk `apps/web/e2e/agility-club.mjs`); the road described here is no longer reachable.**
+
 « Cosinus, sinus et tangente d’un angle », the first lesson of the story « Le parc dans les arbres » — a treetop
 adventure park, on foot. Compiled whole by `npm run lesson:build -- cosinus-sinus-tangente`; by hand: `world/yard.js`,
 `world/places.js`, `world/waves.js`, `world/places.test.js`. Its road: the warm-up (the hypotenuse, a quotient, a cross

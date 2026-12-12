@@ -1,0 +1,656 @@
+/* « Le club d'agility » — the world's own look over kit2d.css (classes `ag-…` of its drawings, `k2-…` of the kit).
+   Every triangle's sides, frames and handles are the brand blue (the hypotenuse's tape), the adjacent side's tape green,
+   the opposite side's orange; wood, grass and sky pale. RED only for what is wrong with his choice. */
+.k2-root[data-world='agility-club'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='agility-club']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='agility-club'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── words in the scene ── */
+.ag-label {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.ag-label--small {
+  font-size: 14px;
+}
+.ag-label--tiny {
+  font-size: 13px;
+  font-weight: 700;
+}
+.ag-label--angle {
+  font-size: 18px;
+  fill: #16203d;
+}
+.ag-label--h {
+  fill: #c25e0c;
+}
+.ag-label--g {
+  fill: #137a4b;
+}
+.ag-label--b {
+  fill: #2a55cf;
+}
+.ag-label--q {
+  font-size: 26px;
+  font-weight: 900;
+  fill: #2a55cf;
+}
+.ag-label--role {
+  font-size: 15px;
+}
+.ag-label--stop {
+  font-size: 16px;
+  fill: #2a55cf;
+}
+.ag-label--his {
+  font-size: 17px;
+  fill: #c25e0c;
+}
+.ag-label--run {
+  font-size: 18px;
+  fill: #4a5578;
+}
+.ag-letter {
+  font-size: 22px;
+  font-weight: 900;
+  fill: #16203d;
+  font-style: italic;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+}
+.ag-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.ag-scale path {
+  fill: none;
+  stroke: #4a5578;
+  stroke-width: 2;
+}
+
+/* ── triangles, tapes, arcs ── */
+.ag-wood {
+  fill: #f1dfbd;
+  stroke: #b08a52;
+  stroke-width: 2;
+}
+.ag-grain {
+  stroke: #e2c999;
+  stroke-width: 1.5;
+  fill: none;
+}
+.ag-tape {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.ag-glow {
+  fill: none;
+  stroke: #fff3c4;
+  stroke-width: 22;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+.ag-flash {
+  fill: none;
+  stroke: #c2334f;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 10 8;
+}
+.ag-square {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 2;
+}
+.ag-arc {
+  fill: none;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.ag-arc--small {
+  stroke-width: 2;
+}
+.ag-arc--plan {
+  stroke: #4a5578;
+}
+.ag-arc--his {
+  stroke: #ee8320;
+  stroke-width: 3;
+}
+.ag-paw {
+  fill: #c9a273;
+  opacity: 0.8;
+}
+.ag-side-hit,
+.ag-hit,
+.ag-col-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 34;
+  cursor: pointer;
+}
+.ag-hint {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 6 6;
+  opacity: 0.7;
+}
+.ag-tipgrip circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 4;
+  cursor: grab;
+}
+
+/* ── the tags of the sides and the rolls of tape ── */
+.ag-tag rect {
+  fill: #fff;
+  stroke-width: 3;
+}
+.ag-tag text {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ag-tag.is-hyp rect {
+  stroke: #3b6cf6;
+}
+.ag-tag.is-adj rect {
+  stroke: #1f9e63;
+}
+.ag-tag.is-opp rect {
+  stroke: #ee8320;
+}
+.ag-tag.is-ok rect {
+  fill: #e6f6ec;
+}
+.ag-tag.is-no rect {
+  fill: #fbe3e8;
+  stroke: #c2334f;
+}
+.ag-tag.is-live,
+.ag-roll.is-live,
+.ag-lentag.is-live,
+.ag-nameplate.is-live,
+.ag-tarp.is-live {
+  cursor: grab;
+}
+.ag-roll.is-idle {
+  opacity: 0.55;
+}
+.ag-roll.is-gone {
+  opacity: 0;
+}
+.ag-rolltag {
+  fill: #fff;
+  stroke: #9aa3b5;
+  stroke-width: 1.5;
+}
+.ag-rolltag__t {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+
+/* ── the palissade ── */
+.ag-frame {
+  fill: none;
+  stroke: #3b6cf6;
+  stroke-width: 5;
+}
+.ag-frame-post {
+  fill: #3b6cf6;
+  stroke: none;
+}
+.ag-board {
+  stroke: #3b6cf6;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.ag-ruler {
+  fill: #fff8e6;
+  stroke: #c9a273;
+  stroke-width: 1.5;
+}
+.ag-tick {
+  stroke: #4a5578;
+  stroke-width: 1.5;
+}
+.ag-tapemark {
+  stroke: #ee8320;
+  stroke-width: 3;
+}
+.ag-prop__foot,
+.ag-prop__head {
+  fill: #8a5f2b;
+}
+.ag-prop__tube {
+  fill: #c9a273;
+  stroke: #8a5f2b;
+  stroke-width: 1.5;
+}
+.ag-prop.is-ok .ag-prop__tube {
+  fill: #9fdcb7;
+  stroke: #1f9e63;
+}
+.ag-prop.is-short .ag-prop__tube,
+.ag-prop.is-tall .ag-prop__tube {
+  fill: #f6c5cf;
+  stroke: #c2334f;
+}
+.ag-prop.is-world .ag-prop__tube {
+  fill: #cfdcfb;
+  stroke: #3b6cf6;
+}
+.ag-prop.is-carried {
+  opacity: 0.85;
+}
+.ag-prop.is-old {
+  opacity: 0.45;
+}
+.ag-stack {
+  cursor: grab;
+}
+.ag-stack rect {
+  fill: #c9a273;
+  stroke: #8a5f2b;
+  stroke-width: 1.5;
+}
+.ag-notebook text {
+  stroke: none;
+}
+.ag-nb-title {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ag-nb-col {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.ag-nb-row {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ag-cell {
+  fill: #fff;
+  stroke: #cfd6e6;
+  stroke-width: 1.5;
+}
+.ag-cell.is-ok {
+  fill: #e6f6ec;
+  stroke: #1f9e63;
+}
+.ag-cell.is-no {
+  fill: #fbe3e8;
+  stroke: #c2334f;
+}
+.ag-cell.is-auto {
+  fill: #eef3ff;
+  stroke: #3b6cf6;
+}
+.ag-cell__t {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ag-nameplate rect {
+  fill: #fff3c4;
+  stroke: #ee8320;
+  stroke-width: 2;
+}
+.ag-nameplate text {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ag-nameplate.is-hung rect {
+  fill: #e6f6ec;
+  stroke: #1f9e63;
+}
+.ag-sidetag rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.ag-sidetag text,
+.ag-numchip text {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ag-numchip rect {
+  fill: #fff3c4;
+  stroke: #ee8320;
+  stroke-width: 2;
+}
+.ag-slot {
+  fill: #fff;
+  stroke: #9aa3b5;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.ag-frac.is-ok .ag-slot {
+  stroke: #1f9e63;
+  stroke-dasharray: none;
+}
+.ag-frac.is-no .ag-slot {
+  stroke: #c2334f;
+}
+.ag-slot__t {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ag-fracbar {
+  stroke: #16203d;
+  stroke-width: 2.5;
+}
+.ag-fraclabel {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ag-minwedge,
+.ag-carrywedge {
+  fill: #f1dfbd;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ag-carrywedge {
+  cursor: grab;
+}
+.ag-wq rect,
+.ag-qplate rect {
+  fill: #f4f6fc;
+  stroke: #cfd6e6;
+  stroke-width: 1.5;
+}
+.ag-wq text,
+.ag-qplate text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #4a5578;
+}
+.ag-qplate.is-lit rect {
+  fill: #fff3c4;
+  stroke: #ee8320;
+  stroke-width: 3;
+}
+.ag-qplate.is-lit text {
+  fill: #16203d;
+}
+
+/* ── the stairs ── */
+.ag-stairfill {
+  fill: #efe3cc;
+}
+.ag-step {
+  fill: #f6ecd9;
+  stroke: #c9a273;
+  stroke-width: 1.5;
+}
+.ag-rail {
+  stroke: #3b6cf6;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.ag-postline {
+  stroke: #3b6cf6;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.ag-postline--lean {
+  stroke-dasharray: 10 6;
+}
+.ag-runline {
+  stroke: #1f9e63;
+  stroke-width: 5;
+}
+.ag-bank {
+  fill: #e6f1dd;
+}
+.ag-mtag rect {
+  fill: #fff;
+  stroke-width: 2;
+}
+.ag-mtag text {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ag-mtag.is-known rect {
+  stroke: #1f9e63;
+}
+.ag-mtag.is-wanted rect {
+  stroke: #ee8320;
+  stroke-dasharray: 5 4;
+}
+.ag-tarp {
+  fill: #9cc0fb;
+  stroke: #2a55cf;
+  stroke-width: 2;
+}
+.ag-tarp__fold {
+  fill: none;
+  stroke: #2a55cf;
+  stroke-width: 1.5;
+}
+.ag-tarp-on {
+  fill: none;
+  stroke: #9cc0fb;
+  stroke-width: 22;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.ag-meter rect {
+  fill: #ffd86b;
+  stroke: #8a5f2b;
+  stroke-width: 2;
+}
+.ag-meter {
+  cursor: grab;
+}
+.ag-meter__eye {
+  fill: #16203d;
+}
+.ag-meter__tongue {
+  stroke: #ffd86b;
+  stroke-width: 6;
+}
+.ag-meter.is-laid {
+  cursor: default;
+}
+
+/* ── the passerelle, the saw, the phone ── */
+.ag-plankbody {
+  fill: #e9c98f;
+  stroke: #8a5f2b;
+  stroke-width: 1.5;
+}
+.ag-ramp {
+  stroke: #3b6cf6;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.ag-trestle path {
+  fill: none;
+  stroke: #8a5f2b;
+  stroke-width: 4;
+}
+.ag-known {
+  stroke: #3b6cf6;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.ag-wanted {
+  stroke: #ee8320;
+  stroke-width: 5;
+  stroke-dasharray: 12 8;
+}
+.ag-planned {
+  stroke: #9aa3b5;
+  stroke-width: 3;
+  stroke-dasharray: 6 6;
+}
+.ag-piece {
+  stroke: #c9822a;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.ag-third {
+  stroke: #b9c1d3;
+  stroke-width: 3;
+}
+.ag-world .ag-piece {
+  stroke: #3b6cf6;
+  opacity: 0.7;
+}
+.ag-noe .ag-piece {
+  stroke: #c2334f;
+  opacity: 0.65;
+}
+.ag-his.is-flat .ag-piece {
+  stroke: #c2334f;
+}
+.ag-loupe circle {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.ag-loupe__gap {
+  stroke: #c9822a;
+  stroke-width: 6;
+}
+.ag-knownplate {
+  font-weight: 800;
+  background: #fff;
+  border: 2px solid #3b6cf6;
+  border-radius: 9px;
+  padding: 2px 8px;
+}
+.ag-bench {
+  fill: #c9a273;
+}
+.ag-plank {
+  fill: #e9c98f;
+  stroke: #8a5f2b;
+  stroke-width: 1.5;
+}
+.ag-plank.is-cut {
+  fill: #ffcf84;
+}
+.ag-stop rect:not(.ag-hit),
+.ag-stop path {
+  fill: #3b6cf6;
+}
+.ag-stop.is-live {
+  cursor: ew-resize;
+}
+.ag-kept rect {
+  fill: #f1dfbd;
+  stroke: #8a5f2b;
+  stroke-width: 1;
+}
+.ag-phone__body {
+  fill: #fff;
+  stroke: #16203d;
+  stroke-width: 3;
+}
+.ag-phone__screen {
+  fill: #eef3ff;
+  stroke: #9aa3b5;
+  stroke-width: 1.5;
+}
+.ag-phone__deg {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.ag-phone__in {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.ag-phone__out {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #2a55cf;
+}
+.ag-key rect {
+  fill: #f4f6fc;
+  stroke: #9aa3b5;
+  stroke-width: 1.5;
+}
+.ag-key text {
+  font-size: 18px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ag-key.is-live {
+  cursor: pointer;
+}
+.ag-key.is-live rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+}
+.ag-phone.is-live .ag-phone__screen {
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.ag-lentag rect:not(.ag-hit) {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.ag-lentag text {
+  font-size: 16px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.ag-hurdle path {
+  stroke: #3b6cf6;
+  stroke-width: 5;
+}
+.ag-hurdle rect {
+  fill: #ee8320;
+}
+
+/* ── the console: the run's buttons, the formula line ── */
+.ag-run {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ag-run__b.is-picked {
+  outline: 3px solid #3b6cf6;
+}
+.ag-formula {
+  font-size: 20px;
+  font-weight: 800;
+  color: #16203d;
+  white-space: nowrap;
+}
