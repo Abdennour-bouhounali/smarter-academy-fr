@@ -173,11 +173,6 @@ const KEPT = {
   'apps/web/src/lessons/common/lessonlab/workbench/machineMission.js#enter': MISSION_MODE,
   'apps/web/src/lessons/common/gameworld/numberGallery/functions.js#namesNumber':
     'the guard « this sentence does not name that number », run by the tests of the atelier’s missions',
-  // the forge test of `triangles-semblables` reads the rounds the forges' cases are built from (2026-11-27)
-  'apps/web/src/lessons/college/3e/espace_geometrie/thales-et-triangles-semblables/triangles-semblables/world/forges.js#PAIR_CASES':
-    'the forge test checks every case against the design’s rounds',
-  'apps/web/src/lessons/college/3e/espace_geometrie/thales-et-triangles-semblables/triangles-semblables/world/forges.js#ANGLES_CASES':
-    'the forge test checks every case against the design’s rounds',
   'apps/web/src/lessons/common/gameworld/kit/claims.js#scaleClaim': PYRAMIDS,
   'apps/web/src/lessons/common/gameworld/nilePyramids/logic.js#CAMERA_BOX': PYRAMIDS,
   'apps/web/src/lessons/common/gameworld/nilePyramids/scale.js#copyOf': PYRAMIDS,

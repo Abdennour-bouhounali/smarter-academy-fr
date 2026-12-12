@@ -3,14 +3,14 @@ import { frAll, K } from './math';
 
 export const TEXT = frAll({
   /**
-   * One name per level of the practice ladder, by node — each says a place of the river or what ITS waves ask
+   * One name per level of the practice ladder, by node — each says a place of « Le jeu géant » or what ITS waves ask
    * (`practice.js › PRACTICE_NODES`). The hub lists them before the node's key is forged: a name never states the rule
    * nor the key's name (no « semblables », « côtés », « angles », « homologues », « proportionnels » — `text.test.js`).
    */
   levels: {
-    [K.cotes]: ['Sortie : le chantier', 'Sortie : les tracés sur le sable'],
-    [K.angles]: ['Sortie : le pyramidion', 'Sortie : les blocs de pierre'],
-    exam: ['Sortie : tout le Nil', 'Sortie : au rythme du brevet'],
+    [K.cotes]: ['Sortie : la table de jeu', 'Sortie : les tuiles de mousse'],
+    [K.angles]: ['Sortie : la découpe', 'Sortie : le fil chaud'],
+    exam: ['Sortie : tout le jeu géant', 'Sortie : au rythme du brevet'],
   },
   /** The real-world worlds of the lesson's cases: none. */
   worlds: {},

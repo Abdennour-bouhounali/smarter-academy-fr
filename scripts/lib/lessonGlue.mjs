@@ -182,6 +182,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La course d’orientation » on kit2d (no three.js)',
   },
+  'giant-game': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le jeu géant » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

@@ -1,0 +1,255 @@
+/* « Le jeu géant » — the world's own look over kit2d.css (classes `jg-…` of its drawings, `k2-…` of the kit). Decor
+   PALE (cream floors, pale wood and foam); every shape he handles has a brand-blue edge; the corner colours (yellow,
+   red, blue — green, violet, orange in the fablab) are the only saturated colours, on small wedges; HIS answers are
+   dashed teal (never red, yellow or blue: those are corners). */
+.k2-root[data-world='giant-game'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='giant-game'] .k2-hook__pic {
+  width: 440px;
+  height: 200px;
+}
+.k2-root[data-world='giant-game'] .k2-field.is-no input {
+  border-color: #0f8b8d;
+  background: #e2f4f4;
+  border-style: dashed;
+}
+.k2-root[data-world='giant-game'] .k2-field.is-ok input {
+  border-color: #14763f;
+  background: #e6f6ea;
+}
+
+/* ── the formula line, on top, centred ── */
+.k2-root[data-world='giant-game'] .jg-formula {
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(22, 32, 61, 0.12);
+  font-size: 19px;
+  display: flex;
+  gap: 14px;
+}
+.k2-root[data-world='giant-game'] .jg-formula:empty {
+  display: none;
+}
+.k2-root[data-world='giant-game'] .jg-gauge__t {
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+  padding: 0 4px;
+}
+
+/* ── the people ── */
+.jg-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.jg-zero,
+[data-jg-person] {
+  pointer-events: none;
+}
+
+/* ── planes, rulers, plates ── */
+.jg-plane rect {
+  stroke: #e2d7bf;
+  stroke-width: 2;
+}
+.jg-plane__title {
+  font-size: 15px;
+  fill: #6a5a3c;
+}
+.jg-ruler path {
+  stroke: #16203d;
+  stroke-width: 2;
+  fill: none;
+}
+.jg-ruler__t {
+  font-size: 14px;
+}
+.jg-plate {
+  fill: #fbfaf5;
+  stroke: #dcd6c7;
+  stroke-width: 2;
+}
+.jg-rail {
+  stroke: #8f9bb8;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+/* ── tiles ── */
+.jg-tile polygon {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.jg-card polygon {
+  fill: #fff9ec;
+}
+.jg-foam polygon {
+  fill: #fdf1d8;
+}
+.jg-foam.is-cut polygon {
+  fill: #fbe9c4;
+}
+.jg-foam.is-broken polygon {
+  fill: #f7ead0;
+  stroke-dasharray: none;
+}
+.jg-his polygon {
+  fill: rgba(15, 139, 141, 0.08);
+  stroke: #0f8b8d;
+  stroke-width: 3;
+  stroke-dasharray: 9 6;
+}
+.jg-laid polygon {
+  fill: rgba(59, 108, 246, 0.08);
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 4 5;
+}
+.jg-outline {
+  fill: #f3e2c0;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+.jg-wedge {
+  stroke: none;
+}
+.jg-wedge.is-pulse {
+  animation: jg-pulse 1.1s ease-in-out infinite;
+}
+@keyframes jg-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.jg-tile.is-carried polygon {
+  filter: drop-shadow(0 6px 8px rgba(22, 32, 61, 0.25));
+}
+[data-jg-piece] {
+  cursor: grab;
+}
+.jg-len {
+  font-size: 14px;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+}
+.jg-deg {
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+}
+
+/* ── grips, bands, gauges, stamps ── */
+.jg-grip {
+  cursor: grab;
+}
+.jg-grip circle {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.jg-grip .jg-hit,
+.jg-hit {
+  fill: transparent;
+  stroke: none;
+}
+.jg-grip__t {
+  fill: #3b6cf6;
+}
+.jg-grip--ring .jg-ring {
+  fill: rgba(255, 255, 255, 0.35);
+}
+.jg-grip--ring.is-picked .jg-ring {
+  stroke-width: 5;
+  fill: rgba(59, 108, 246, 0.18);
+}
+.jg-band path {
+  fill: none;
+  stroke: #0f8b8d;
+  stroke-width: 3.5;
+}
+.jg-band circle {
+  fill: #0f8b8d;
+}
+.jg-gauge {
+  fill: #eef2fb;
+  stroke: #c9d4ee;
+}
+.jg-gauge__fill {
+  fill: #3b6cf6;
+}
+.jg-gauge__level {
+  stroke: #14763f;
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+.jg-stamp rect {
+  fill: #fff;
+  stroke-width: 3;
+}
+.jg-stamp.is-ok rect {
+  stroke: #14763f;
+}
+.jg-stamp.is-no rect {
+  stroke: #6a5a3c;
+}
+.jg-stamp__t {
+  fill: #16203d;
+}
+.jg-lean rect {
+  fill: #fdf1d8;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+
+/* ── the fablab: guides, arms, stickers, the half-disc ── */
+.jg-protractor {
+  fill: rgba(59, 108, 246, 0.08);
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.jg-arm {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+}
+.jg-guide.is-live .jg-arm {
+  stroke-width: 4;
+}
+.jg-sticker {
+  stroke: #fff;
+  stroke-width: 4;
+  cursor: grab;
+}
+.jg-halfdisc path {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.jg-halfdisc circle {
+  fill: #16203d;
+}
+.jg-piece polygon {
+  fill: #fff9ec;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.jg-piece.jg-his polygon {
+  fill: rgba(15, 139, 141, 0.15);
+  stroke: #0f8b8d;
+  stroke-dasharray: 6 4;
+}
+.jg-string {
+  pointer-events: none;
+}

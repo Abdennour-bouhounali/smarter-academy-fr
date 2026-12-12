@@ -598,7 +598,7 @@ describe('Triangles semblables — the board’s own numbers', () => {
 describe('Triangles semblables — the tablets of the student’s world', () => {
   // the world is written by another agent at the same time: when its tablets exist, the board reads THEM (one wording);
   // until then the scaffold's stub throws on every read, and this check waits (as lesson 2 of the PGCD unit does)
-  const mod = Object.values(import.meta.glob('../world/tablets.js', { eager: true }))[0];
+  const mod = Object.values(import.meta.glob('../world/keys.js', { eager: true }))[0];
   const tablets = (() => {
     try {
       return KEYS.every((k) => mod?.TABLETS?.[k]) ? mod.TABLETS : null;

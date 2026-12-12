@@ -32,4 +32,5 @@ export const WORLDS = {
   'reuse-workshop': () => import('./reuseWorkshop/ReuseWorkshop'),
   'skate-park': () => import('./skatePark/SkatePark'),
   'orienteering-race': () => import('./orienteeringRace/OrienteeringRace'),
+  'giant-game': () => import('./giantGame/GiantGame'),
 };

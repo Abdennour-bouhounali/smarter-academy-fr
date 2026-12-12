@@ -1,12 +1,13 @@
 /**
  * 3e — « Reconnaître des triangles semblables » (lesson 1 of the unit « Thalès et triangles semblables », programme items
- * `3e.m4.r04` and `3e.m2.r09`). A v2 lesson: the student plays it in the world « Les pyramides » (`nile-pyramids`,
- * `lesson.pack.js`, `world/`), built from the French net's learning points (`npm run lesson:brief -- triangles-semblables`)
- * and the design `docs/reports/UNIT_3E_THALES_DESIGN.md` (Lesson 1, design v4). It has NO module page: the `modules`
- * below are DATA — their ids and numbers are how progress is stored (the world marks them all at the story's end,
- * `kit/storyEnd.js`; `world/story.js › MODULE_KEYS` says which keys each one needs), every report reads them, and their
- * addresses redirect to the lesson's home. Modules 1–3 are the three docks the story plays: dock 2 (K1
- * `cotes-proportionnels`), dock 4 (K2 `angles-egaux`), the plateau (the mission, the lesson's problem).
+ * `3e.m4.r04` and `3e.m2.r09`). A v2 lesson: since 2026-12-11 the student plays it in its own flat world « Le jeu
+ * géant » (`giant-game`, kit2d; `lesson.pack.js`, `world/`), built from the French net's learning points
+ * (`npm run lesson:brief -- triangles-semblables`) and the design `docs/reports/DESIGN_2D_TRIANGLES_SEMBLABLES.md`. It has
+ * NO module page: the `modules` below are DATA — their ids and numbers are how progress is stored (the flat world marks
+ * each as its place ends and all at the story's end; `world/keys.js › MODULE_KEYS` says which keys each one needs),
+ * every report reads them, and their addresses redirect to the lesson's home (their slugs are kept). Modules 1–3 are the
+ * three places the story plays: « La table de jeu » (K1 `cotes-proportionnels`), « La découpe » (K2 `angles-egaux`),
+ * « La tuile cassée » (the lesson's problem).
  */
 export const LESSON_BASE_PATH = '/courses/college/3e/espace_geometrie/triangles-semblables';
 
@@ -18,7 +19,7 @@ export const LESSON_CONFIG = {
   sequentialUnlock: true,
   title: 'Reconnaître des triangles semblables',
   description:
-    'Au chantier des bâtisseurs, dire si deux triangles séparés ont la même forme : par leurs côtés rangés, puis par leurs angles ; associer leurs sommets et leurs côtés homologues ; mesurer un palmier par son ombre.',
+    'À la ludothèque, fabriquer le jeu des Trois Coins en géant : dire si deux tuiles triangulaires ont la même forme, par leurs côtés rangés puis par leurs angles ; associer leurs sommets et leurs côtés homologues ; retracer une tuile cassée.',
   level: 'college',
   grade: '3e',
   chapter: 'espace_geometrie',
@@ -73,40 +74,40 @@ export const LESSON_CONFIG = {
       number: 1,
       slug: 'le-chantier-des-batisseurs',
       path: `${LESSON_BASE_PATH}/le-chantier-des-batisseurs`,
-      title: 'Le chantier des bâtisseurs',
-      desc: 'Des tracés posés de travers : ont-ils la forme du gabarit ? Le monde les pose l’un sur l’autre.',
+      title: 'La table de jeu',
+      desc: 'Des tuiles de mousse coupées à l’œil : ont-elles la forme de la tuile du jeu ? On la pose dessus, agrandie.',
       stage: 'trigger',
       teachesLearningPointIds: ['3e_triangles-semblables_P1', '3e_triangles-semblables_P3'],
       color: 'indigo',
       style: 'featured',
       estimatedMin: 18,
       difficulty: 2,
-      actionText: 'Je compare les tracés',
+      actionText: 'Je compare les tuiles',
     },
     {
       id: '02',
       number: 2,
       slug: 'le-pyramidion',
       path: `${LESSON_BASE_PATH}/le-pyramidion`,
-      title: 'Le pyramidion',
-      desc: 'Au sommet, le rapporteur : deux angles mesurés suffisent-ils pour la même forme ?',
+      title: 'La découpe',
+      desc: 'La table de découpe au fil chaud : deux angles réglés suffisent-ils pour la même forme ?',
       stage: 'discovery',
       teachesLearningPointIds: ['3e_triangles-semblables_P2', '3e_triangles-semblables_P3'],
       color: 'violet',
       style: 'featured',
       estimatedMin: 15,
       difficulty: 3,
-      actionText: 'Je mesure les angles',
+      actionText: 'Je règle les angles',
     },
-    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — the plateau, a date palm
-    // measured by its shadow.
+    // The lesson's problem (track: 'problem'): it counts in completion, never in mastery — « La tuile cassée », a
+    // broken giant tile retraced from its one whole side.
     {
       id: '03',
       number: 3,
       slug: 'le-palmier-du-plateau',
       path: `${LESSON_BASE_PATH}/le-palmier-du-plateau`,
       title: 'Problème de la leçon',
-      desc: 'Le bâton et le palmier, chacun avec son ombre : la hauteur du palmier sans le toucher.',
+      desc: 'Une tuile géante cassée : un seul côté entier, et deux cordes à tendre pour la retracer.',
       stage: 'practice_lab',
       track: 'problem',
       teachesLearningPointIds: ['3e_triangles-semblables_P3', '3e_triangles-semblables_P4'],
