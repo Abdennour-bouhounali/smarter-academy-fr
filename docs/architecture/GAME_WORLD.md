@@ -5339,6 +5339,8 @@ rows. DOM hooks: `[data-pa-exp]` (`data-pa-faces`), `[data-pa-face]` (`data-pa-v
 
 ### Lesson S: `probabilite-deux-epreuves` (chapter « Statistiques et probabilités », built 2026-12-05, NOT played by the owner)
 
+**Since 2026-12-12 this lesson OPENS in its own flat world `school-chime` « La nouvelle sonnerie » on kit2d (walk `apps/web/e2e/school-chime.mjs`); the road described here is no longer reachable, and no lesson opens the kind `pairs` any more.**
+
 « Deux tirages : le tableau à double entrée », the fourth lesson of « La fête du collège ». Compiled whole by
 `npm run lesson:build -- probabilite-deux-epreuves`; by hand: `world/yard.js`, `world/places.js`, `world/waves.js`.
 Its road: the warm-up (a probability by counting, the cells of a table, a fraction taken from 1); « Le photomaton »

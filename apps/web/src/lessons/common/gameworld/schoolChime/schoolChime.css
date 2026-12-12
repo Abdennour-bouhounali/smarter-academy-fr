@@ -1,0 +1,342 @@
+/* « La nouvelle sonnerie » — the world's own look over kit2d.css (classes `cr-…` of its drawings, `k2-…` of the kit).
+   The instruments, the tables' frames and the people's tools are the brand blue; walls pale; the notes keep their soft
+   colours and their names. RED only for what is wrong with his choice. Consoles and cards stay light. */
+.k2-root[data-world='school-chime'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='school-chime']
+  .k2-place.is-copying:not(.k2-place--copy)
+  > .k2-copy--scene:not(:has(.k2-copy__table)) {
+  top: 120px;
+}
+.k2-root[data-world='school-chime'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── the texts ── */
+.cr-t,
+.cr-caption {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #4a5578;
+}
+.cr-edge {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+/* a row's title, written down the board's left edge (vertical, not a rotated box: measured on screen as drawn) */
+.cr-edge--side {
+  writing-mode: vertical-rl;
+}
+.cr-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.cr-labeltext,
+.cr-tagtext {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.cr-cellname {
+  font-size: 12.5px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.cr-arrow {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+.cr-sum {
+  font-size: 24px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.cr-dienum,
+.cr-wheeltext {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.cr-standnum {
+  font-size: 15px;
+  font-weight: 900;
+  fill: #16203d;
+}
+.cr-standcount {
+  font-size: 14px;
+  font-weight: 900;
+  fill: #3b6cf6;
+}
+
+/* ── the tables on the wall ── */
+.cr-frame {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.cr-frame--cork {
+  fill: #f6ecdc;
+}
+.cr-frame--easel {
+  fill: #fbfaf5;
+}
+.cr-frame--peg {
+  fill: #eef2ec;
+}
+.cr-easel-leg {
+  stroke: #3b6cf6;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.cr-cell {
+  fill: #fff;
+  stroke: #9fb6ef;
+  stroke-width: 1.5;
+}
+.cr-label {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+.cr-chime__card {
+  fill: #fffdf4;
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+.cr-chime.is-shine .cr-chime__card {
+  fill: #fff3c4;
+  stroke-width: 3;
+}
+.cr-blink {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 4;
+  animation: cr-blink 0.9s ease-in-out infinite;
+}
+@keyframes cr-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.cr-edgezone {
+  fill: rgba(59, 108, 246, 0.08);
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  cursor: pointer;
+}
+[data-cr-cell] {
+  cursor: pointer;
+}
+.cr-scorecell.is-paint .cr-cell {
+  fill: #c9d8fb;
+  stroke: #3b6cf6;
+}
+.cr-scorecell.is-paint2 .cr-cell {
+  fill: #fde1b8;
+  stroke: #f08a24;
+}
+.cr-scorecell.is-gone {
+  opacity: 0.25;
+}
+.cr-stroke {
+  fill: none;
+  stroke: rgba(59, 108, 246, 0.55);
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.cr-stackcell {
+  fill: #c9d8fb;
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+
+/* ── the instruments ── */
+.cr-bar rect {
+  fill: #e2c59a;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.cr-bell path:last-of-type {
+  fill: #f3d77a;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.cr-bell path:first-of-type {
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.cr-bar.is-live,
+.cr-bell.is-live,
+.cr-stand.is-live,
+.cr-wheel.is-live {
+  cursor: pointer;
+}
+.cr-bar.is-lit rect,
+.cr-bell.is-lit path:last-of-type {
+  fill: #fff3c4;
+  stroke-width: 4;
+}
+.cr-pin {
+  fill: #16203d;
+}
+.cr-bellframe {
+  fill: #3b6cf6;
+}
+.cr-bellframe-post {
+  stroke: #3b6cf6;
+  stroke-width: 5;
+}
+.cr-tag rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+}
+.cr-tag.is-live {
+  cursor: grab;
+}
+.cr-tag.is-live rect {
+  stroke-width: 2.5;
+}
+.cr-tag.is-sel rect {
+  fill: #fff3c4;
+  stroke: #f08a24;
+}
+.cr-wheel__rim {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+}
+.cr-wheel .is-mark {
+  stroke: #f08a24;
+  stroke-width: 4;
+}
+.cr-tray {
+  fill: #cfe6d3;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.cr-cup path,
+.cr-cup rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.cr-cup.is-live {
+  cursor: grab;
+}
+.cr-stand__shelf {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.cr-stand__foot {
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  fill: none;
+}
+.cr-stand.is-lit .cr-stand__shelf {
+  fill: #fff3c4;
+  stroke: #f08a24;
+  stroke-width: 3;
+}
+
+/* ── the loge: films, felt, the corner ── */
+.cr-film {
+  pointer-events: none;
+  stroke-width: 2;
+}
+.cr-film--a {
+  fill: rgba(240, 138, 36, 0.22);
+  stroke: #f08a24;
+}
+.cr-film--b {
+  fill: rgba(59, 108, 246, 0.2);
+  stroke: #3b6cf6;
+}
+.cr-filmpiece rect {
+  fill: rgba(255, 243, 196, 0.9);
+  stroke: #3b6cf6;
+  stroke-width: 2;
+}
+.cr-filmpiece.is-live {
+  cursor: grab;
+}
+.cr-felt {
+  fill: rgba(120, 128, 145, 0.55);
+  stroke: #5b6478;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.cr-felt--hook {
+  pointer-events: auto;
+}
+.cr-feltcorner circle:nth-of-type(2) {
+  fill: #3b6cf6;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.cr-feltcorner.is-live {
+  cursor: nwse-resize;
+}
+.cr-under {
+  fill: none;
+  stroke: #c2334f;
+  stroke-width: 3;
+  pointer-events: none;
+}
+.cr-highdot {
+  fill: #b9c7f7;
+  stroke: #3b6cf6;
+  stroke-width: 1.2;
+}
+.cr-hole {
+  fill: #f3f6f2;
+  stroke: #9aa3b5;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+/* ── the plates over the scene ── */
+.k2-root[data-world='school-chime'] .cr-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.k2-root[data-world='school-chime'] .cr-counter,
+.k2-root[data-world='school-chime'] .cr-his {
+  font-size: 19px;
+  background: #fff;
+  border: 2px solid #f08a24;
+  border-radius: 10px;
+  padding: 2px 12px;
+}
+
+/* ── the console: a fraction typed in two fields ── */
+.cr-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.cr-frac__bar {
+  display: block;
+  width: 90px;
+  height: 3px;
+  background: #16203d;
+  border-radius: 2px;
+}

@@ -61,9 +61,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$3 \\text{ lignes} \\times 4 \\text{ colonnes} = 12 \\text{ cases}$' },
+            { formula: '$3 \\text{ lignes} \\times 5 \\text{ colonnes} = 15 \\text{ cases}$' },
             {
-              p: 'La première roue choisit un chapeau parmi $3$, la seconde une écharpe parmi $4$. Le tableau a une ligne par chapeau et une colonne par écharpe : ses $12$ cases sont les $12$ costumes possibles, et ils ont tous autant de chances.',
+              p: 'La première roue choisit une lame parmi $3$, la seconde une clochette parmi $5$. Le tableau a une ligne par lame et une colonne par clochette : ses $15$ cases sont les $15$ sonneries possibles, et elles ont toutes autant de chances.',
             },
           ],
         },
@@ -84,9 +84,9 @@ export const REVISION = {
           kind: 'example',
           tag: 'Exemple',
           body: [
-            { formula: '$p(\\text{somme} = 7) = \\dfrac{6}{36} = \\dfrac{1}{6}$' },
+            { formula: '$p(\\text{mesure } 7) = \\dfrac{6}{36} = \\dfrac{1}{6}$' },
             {
-              p: 'Le tableau des deux dés a $6$ lignes et $6$ colonnes : $36$ cases équiprobables. La somme $7$ s’y lit six fois, sur une diagonale : $1 + 6$, $2 + 5$, $3 + 4$, $4 + 3$, $5 + 2$, $6 + 1$.',
+              p: 'Le tableau des deux dés a $6$ lignes et $6$ colonnes : $36$ cases équiprobables. La mesure $7$ s’y lit six fois, sur une diagonale : $1 + 6$, $2 + 5$, $3 + 4$, $4 + 3$, $5 + 2$, $6 + 1$.',
             },
           ],
         },
@@ -106,7 +106,7 @@ export const REVISION = {
           body: [
             { formula: '$1 - \\dfrac{9}{16} = \\dfrac{16}{16} - \\dfrac{9}{16} = \\dfrac{7}{16}$' },
             {
-              p: 'Le tableau des deux lancers a $16$ cases. Les cases sans étoile forment un carré de $3$ lignes et $3$ colonnes : $9$ cases. Donc la probabilité de n’obtenir aucune étoile est $\\dfrac{9}{16}$, et celle d’en obtenir au moins une est $\\dfrac{7}{16}$.',
+              p: 'Le tableau des deux tours a $16$ cases. Les cases sans la forment un carré de $3$ lignes et $3$ colonnes : $9$ cases. Donc la probabilité de n’entendre aucun la est $\\dfrac{9}{16}$, et celle d’en entendre au moins un est $\\dfrac{7}{16}$.',
             },
           ],
         },
@@ -121,27 +121,27 @@ export const REVISION = {
           kind: 'example',
           tag: 'Le tableau',
           body: [
-            { p: 'Une roue de $3$ chapeaux, puis une roue de $4$ écharpes.' },
-            { p: 'Le tableau a $3$ lignes et $4$ colonnes.' },
-            { p: '$3 \\times 4 = 12$ issues équiprobables.' },
+            { p: 'Une lame parmi $3$, puis une clochette parmi $5$.' },
+            { p: 'Le tableau a $3$ lignes et $5$ colonnes.' },
+            { p: '$3 \\times 5 = 15$ issues équiprobables.' },
           ],
         },
         {
           kind: 'example',
           tag: 'Les cases',
           body: [
-            { p: 'On lance deux dés et on ajoute leurs faces.' },
+            { p: 'Deux dés choisissent la mesure du menuet.' },
             { p: 'La somme $7$ occupe $6$ cases sur $36$.' },
-            { p: '$p(\\text{somme} = 7) = \\dfrac{6}{36}$, soit $\\dfrac{1}{6}$.' },
+            { p: '$p(\\text{mesure } 7) = \\dfrac{6}{36}$, soit $\\dfrac{1}{6}$.' },
           ],
         },
         {
           kind: 'example',
           tag: 'Au moins une fois',
           body: [
-            { p: 'Une roue de $4$ parts égales, une étoile, deux lancers.' },
-            { p: '$p(\\text{aucune étoile}) = \\dfrac{9}{16}$.' },
-            { p: '$p(\\text{au moins une étoile}) = 1 - \\dfrac{9}{16} = \\dfrac{7}{16}$.' },
+            { p: 'Une roue de $4$ notes, un seul la, tournée deux fois.' },
+            { p: '$p(\\text{aucun la}) = \\dfrac{9}{16}$.' },
+            { p: '$p(\\text{au moins un la}) = 1 - \\dfrac{9}{16} = \\dfrac{7}{16}$.' },
           ],
         },
       ],
@@ -155,9 +155,9 @@ export const REVISION = {
           kind: 'trap',
           tag: 'Des issues ajoutées',
           body: [
-            { p: 'Il y a $3 + 4 = 7$ costumes possibles.' },
-            { p: 'Chaque chapeau peut sortir avec chacune des $4$ écharpes : le tableau a $3$ lignes de $4$ cases.' },
-            { concl: 'Il y a $3 \\times 4 = 12$ costumes possibles.' },
+            { p: 'Il y a $3 + 5 = 8$ sonneries possibles.' },
+            { p: 'Chaque lame peut sonner avec chacune des $5$ clochettes : le tableau a $3$ lignes de $5$ cases.' },
+            { concl: 'Il y a $3 \\times 5 = 15$ sonneries possibles.' },
           ],
         },
         {
@@ -173,15 +173,15 @@ export const REVISION = {
         },
         {
           kind: 'trap',
-          tag: 'Une case oubliée',
+          tag: 'Une case comptée deux fois',
           body: [
             {
-              p: 'L’étoile sort au premier lancer dans $3$ cases et au second dans $3$ cases : la probabilité d’au moins une étoile est $\\dfrac{6}{16}$.',
+              p: 'Le la sort au premier tour dans $4$ cases et au second dans $4$ cases : la probabilité d’au moins un la est $\\dfrac{8}{16}$.',
             },
             {
-              p: 'La case où l’étoile sort aux deux lancers manque. Par le contraire : $9$ cases n’ont aucune étoile, il en reste $16 - 9 = 7$.',
+              p: 'La case où le la sonne deux fois est comptée deux fois. Par le contraire : $9$ cases n’ont aucun la, il en reste $16 - 9 = 7$.',
             },
-            { concl: 'La probabilité d’obtenir au moins une étoile est $\\dfrac{7}{16}$.' },
+            { concl: 'La probabilité d’entendre au moins un la est $\\dfrac{7}{16}$.' },
           ],
         },
       ],
@@ -278,19 +278,19 @@ export const REVISION = {
             [
               'Dresser le tableau de deux épreuves',
               '$\\text{issues} = \\text{lignes} \\times \\text{colonnes}$',
-              '$3 \\text{ chapeaux, } 4 \\text{ écharpes} \\qquad 3 \\times 4 = 12 \\text{ issues}$',
+              '$3 \\text{ lames, } 5 \\text{ clochettes} \\qquad 3 \\times 5 = 15 \\text{ issues}$',
               'Ajouter les lignes et les colonnes : le nombre de cases est leur produit',
             ],
             [
               'Calculer une probabilité avec le tableau',
               '$p(A) = \\dfrac{ \\text{cases favorables} }{ \\text{toutes les cases} }$',
-              '$\\text{deux dés} \\qquad p(\\text{somme} = 7) = \\dfrac{6}{36} = \\dfrac{1}{6}$',
+              '$\\text{deux dés} \\qquad p(\\text{mesure } 7) = \\dfrac{6}{36} = \\dfrac{1}{6}$',
               'Croire que toutes les sommes de deux dés ont autant de chances',
             ],
             [
               '« Au moins une fois » par le contraire',
               '$p(\\text{au moins une fois}) = 1 - p(\\text{aucune fois})$',
-              '$p(\\text{aucune étoile}) = \\dfrac{9}{16} \\qquad p(\\text{au moins une étoile}) = 1 - \\dfrac{9}{16} = \\dfrac{7}{16}$',
+              '$p(\\text{aucun la}) = \\dfrac{9}{16} \\qquad p(\\text{au moins un la}) = 1 - \\dfrac{9}{16} = \\dfrac{7}{16}$',
               'Ne compter que les cases où l’issue sort une seule fois, en oubliant celle où elle sort deux fois',
             ],
           ],

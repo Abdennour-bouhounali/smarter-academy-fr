@@ -45,4 +45,5 @@ export const WORLDS = {
   'paper-mill': () => import('./paperMill/PaperMill'),
   'park-model': () => import('./parkModel/ParkModel'),
   'shadow-light': () => import('./shadowLight/ShadowLight'),
+  'school-chime': () => import('./schoolChime/SchoolChime'),
 };

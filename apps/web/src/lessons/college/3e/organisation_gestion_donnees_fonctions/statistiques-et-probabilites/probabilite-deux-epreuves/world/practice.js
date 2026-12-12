@@ -48,7 +48,7 @@ export const LEVEL_NAMES = {
   tableau: ['Course : les cases du tableau', 'Course : cases et doubles'],
   cases: ['Course : une somme', 'Course : sommes et doubles'],
   aumoins: ['Course : au moins une fois', 'Course : aucune, au moins une'],
-  [SUMMARY]: ['Course : toute la fête', 'Course : au rythme du brevet'],
+  [SUMMARY]: ['Course : toute la sonnerie', 'Course : au rythme du brevet'],
 };
 export const SUMMARY_NODE = {
   icon: '🏆',
@@ -56,13 +56,13 @@ export const SUMMARY_NODE = {
   text: 'Les trois clés mêlées, plus vite : la révision avant le brevet.',
 };
 export const PRACTICE_MAP = {
-  root: 'La fête du collège',
+  root: 'La nouvelle sonnerie',
   positions: { root: [50, 7], tableau: [16, 32], cases: [50, 54], aumoins: [84, 32], [SUMMARY]: [50, 82] },
   edges: [
     ['root', 'tableau', 'Dresser'],
     ['tableau', 'cases', 'Compter'],
     ['cases', 'aumoins', 'Retirer'],
-    ['aumoins', SUMMARY, 'Le tour des stands'],
+    ['aumoins', SUMMARY, 'Le tour du collège'],
   ],
 };
 /** One sentence to keep per key (the tablet of the rule). */
