@@ -13,8 +13,9 @@ export const features = Object.freeze({
   thinkingLab: false,
   // The daily challenge — on when the French question bank it draws from exists.
   dailyChallenge: false,
-  // The year compass — on when the French school calendar and progression are written (plan Stage 2D).
-  compass: false,
+  // « Ma boussole » — ON since 2026-12-13 (owner: « build it now »): the diagnostic as a journey, « Ton plan », the board
+  // on « Aujourd'hui » (YEAR_COMPASS.md §2, §10). It no longer waits for the school calendar: the class is a set of chapters.
+  compass: true,
   // The 6e diagnostic — on when the 6e lessons it recommends exist.
   diagnostic: false,
 });

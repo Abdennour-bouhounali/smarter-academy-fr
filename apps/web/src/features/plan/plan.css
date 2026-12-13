@@ -1,0 +1,853 @@
+/* THE DEPARTURES BOARD (« Ton plan », « Aujourd'hui »; the validated mockup docs/reports/mockups/boussole-jeu.html,
+   tabs 7 and 8). Every class `pl-`, every keyframe `pl-`, all under the hub's root `.hub` (hub.css gives the colours). */
+.hub .pl-board {
+  position: absolute;
+  background: #fff;
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 0 #9fb0d8;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+.hub .pl-top {
+  height: 50px;
+  background: var(--line);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 0.6px;
+  flex: none;
+}
+.hub .pl-top .pl-sp {
+  flex: 1;
+}
+.hub .pl-top > svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.hub .pl-wk {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 16px;
+  letter-spacing: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hub .pl-wk svg {
+  width: 24px;
+  height: 24px;
+}
+.hub .pl-wk .pl-got path {
+  animation: pl-got 0.7s cubic-bezier(0.2, 1.8, 0.4, 1) 0.3s backwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pl-got {
+  from {
+    transform: scale(0.2) rotate(-90deg);
+    fill: none;
+  }
+}
+.hub .pl-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.hub .pl-colA {
+  width: 440px;
+  padding: 14px 22px 16px;
+  border-right: 3px dashed #dfe5fb;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hub .pl-colB {
+  flex: 1;
+  padding: 12px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+.hub .pl-one {
+  flex: 1;
+  padding: 24px 34px 26px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hub .pl-kick {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--line-d);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.hub .pl-h {
+  font-size: 28px;
+  line-height: 1.1;
+  margin-top: 3px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.hub .pl-one .pl-h {
+  font-size: 42px;
+  margin-top: 8px;
+}
+.hub .pl-h.pl-ok {
+  color: #1d8f54;
+}
+.hub .pl-why {
+  font-size: 15.5px;
+  color: #5c6689;
+  margin-top: 4px;
+}
+.hub .pl-p {
+  font-size: 20px;
+  line-height: 1.4;
+  margin-top: 10px;
+  color: var(--ink);
+}
+.hub .pl-p b {
+  font-weight: 800;
+}
+.hub .pl-fill {
+  flex: 1;
+}
+.hub .pl-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.hub .pl-row > .pl-quiet {
+  flex: none;
+  white-space: nowrap;
+}
+.hub .pl-row > .pl-mut {
+  flex: 1;
+  min-width: 0;
+}
+
+/* « Tu as combien de temps ? » */
+.hub .pl-lens {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 10px 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.hub .pl-len {
+  height: 36px;
+  padding: 0 11px;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 2.5px solid #c9d2f2;
+  background: #fff;
+  color: #5c6689;
+  font-weight: 800;
+  font-size: 15px;
+  transition: transform 0.12s;
+}
+.hub .pl-len:hover {
+  transform: translateY(-2px);
+}
+.hub .pl-len.pl-on {
+  background: var(--sun);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.hub .pl-len[disabled] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.hub .pl-step {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 37px;
+  border-bottom: 2px dashed #e6eaf9;
+  font-size: 16.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hub .pl-step:last-of-type {
+  border-bottom: 0;
+}
+.hub .pl-step i {
+  width: 27px;
+  height: 27px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 14px;
+  background: #eef1fc;
+  border: 2.5px solid var(--line);
+  flex: none;
+}
+.hub .pl-step span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hub .pl-step em {
+  margin-left: auto;
+  font-style: normal;
+  color: #5c6689;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+
+/* the action keys of the board (the hub's blue action, hub.css « les couleurs de la leçon ») */
+.hub .pl-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 28px;
+  border-radius: 18px;
+  background: var(--line);
+  color: #fff;
+  border: 3px solid var(--line-d);
+  box-shadow: 0 5px 0 var(--line-d);
+  font-weight: 800;
+  font-size: 22px;
+  white-space: nowrap;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+  position: relative;
+  align-self: flex-start;
+}
+.hub .pl-go::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 9px;
+}
+.hub .pl-go:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--line-d);
+}
+.hub .pl-go:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--line-d);
+}
+.hub .pl-go.pl-big {
+  height: 70px;
+  font-size: 28px;
+  padding: 0 40px;
+  border-radius: 22px;
+}
+.hub .pl-go.pl-pulse {
+  animation: pl-pulse 1.5s ease-in-out infinite;
+}
+@keyframes pl-pulse {
+  50% {
+    box-shadow:
+      0 5px 0 var(--line-d),
+      0 0 0 9px rgba(59, 108, 240, 0.2);
+  }
+}
+.hub .pl-go[disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.hub .pl-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 16px;
+  background: #fff;
+  border: 3px solid #c9d2f2;
+  box-shadow: 0 5px 0 #c9d2f2;
+  color: #5c6689;
+  font-weight: 800;
+  font-size: 18px;
+  white-space: nowrap;
+  transition: transform 0.12s;
+  position: relative;
+}
+.hub .pl-quiet:hover {
+  transform: translateY(-3px);
+  color: var(--ink);
+}
+.hub .pl-quiet.pl-sel {
+  background: var(--sun);
+  border-color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  color: var(--ink);
+}
+.hub .pl-quiet.pl-sm {
+  height: 42px;
+  font-size: 16px;
+  padding: 0 16px;
+}
+.hub .pl-link {
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--line-d);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.hub .pl-mut {
+  color: #5c6689;
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+
+/* « TES 3 JOURS » */
+.hub .pl-week {
+  width: 100%;
+  height: 96px;
+  display: block;
+  flex: none;
+}
+.hub .pl-week .pl-d {
+  cursor: pointer;
+}
+.hub .pl-week .pl-d:focus,
+.hub .pl-week .pl-d:focus-visible {
+  outline: none;
+}
+.hub .pl-week .pl-d:focus-visible circle.pl-dot {
+  stroke: var(--line);
+  stroke-width: 5;
+}
+.hub .pl-week .pl-d:hover circle.pl-dot {
+  transform: scale(1.1);
+}
+.hub .pl-week circle.pl-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.15s;
+}
+.hub .pl-week .pl-d.pl-picked circle.pl-dot {
+  animation: pl-beat 0.8s ease-in-out infinite alternate;
+}
+@keyframes pl-beat {
+  to {
+    transform: scale(1.18);
+  }
+}
+.hub .pl-week text {
+  text-anchor: middle;
+  font-weight: 800;
+  fill: var(--ink);
+}
+
+/* « PROCHAINS DÉPARTS » — each line flips in like a station's board */
+.hub .pl-dep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #f4f6ff;
+  font-size: 16.5px;
+  font-weight: 800;
+  margin-top: 6px;
+  transform-origin: 50% 0;
+  animation: pl-flip 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  animation-delay: calc(var(--d, 0) * 1ms);
+  min-width: 0;
+}
+@keyframes pl-flip {
+  from {
+    transform: perspective(600px) rotateX(-88deg);
+    opacity: 0;
+  }
+}
+.hub .pl-dep b {
+  width: 104px;
+  flex: none;
+  color: var(--line-d);
+  font-weight: 800;
+}
+.hub .pl-dep span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hub .pl-dep em {
+  margin-left: auto;
+  flex: none;
+  font-style: normal;
+  font-size: 13.5px;
+  border-radius: 999px;
+  padding: 3px 11px;
+  background: #e6ebff;
+  color: var(--line-d);
+  white-space: nowrap;
+}
+.hub .pl-dep.pl-now {
+  background: #fff6d6;
+}
+.hub .pl-dep.pl-now em {
+  background: var(--sun);
+  color: var(--ink);
+}
+.hub .pl-dep.pl-done {
+  background: #e3f6ea;
+}
+.hub .pl-dep.pl-done em {
+  background: #2fbf71;
+  color: #fff;
+}
+.hub .pl-dep.pl-missed em {
+  background: #fff1cc;
+  color: #7a5200;
+}
+.hub .pl-dep.pl-ctrl b {
+  color: #b0760a;
+}
+
+/* the posts the board stands on */
+.hub .pl-post {
+  position: absolute;
+  width: 14px;
+  background: #9fb0d8;
+  border-radius: 0 0 6px 6px;
+  z-index: 1;
+}
+
+/* Zéro's bubble on the board's screens */
+.hub .pl-say {
+  position: absolute;
+  width: 250px;
+  padding: 14px 16px;
+  font-size: 17px;
+  line-height: 1.35;
+  border-radius: 20px;
+  background: #fff;
+  border: 3.5px solid var(--line);
+  box-shadow: 0 6px 0 var(--line);
+  font-weight: 700;
+  z-index: 3;
+}
+.hub .pl-say::before {
+  content: '';
+  position: absolute;
+  left: 92px;
+  bottom: -21px;
+  border: 12px solid transparent;
+  border-top-color: var(--line);
+  border-bottom: 0;
+}
+.hub .pl-say::after {
+  content: '';
+  position: absolute;
+  left: 95px;
+  bottom: -14px;
+  border: 9px solid transparent;
+  border-top-color: #fff;
+  border-bottom: 0;
+}
+
+/* « D'ici le brevet » / « Cette semaine » — the strip on the pavement */
+.hub .pl-strip {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  top: 598px;
+  height: 106px;
+  padding: 8px 20px;
+  border-radius: 22px;
+  background: #fff;
+  border: 3.5px solid var(--line);
+  box-shadow: 0 6px 0 var(--line);
+  z-index: 2;
+}
+.hub .pl-strip svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hub .pl-strip svg text {
+  font-family: inherit;
+  font-weight: 800;
+}
+.hub .pl-weekrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hub .pl-weekrow > b {
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.hub .pl-pill {
+  flex: 1;
+  min-width: 0;
+  height: 66px;
+  padding: 7px 14px;
+  border-radius: 14px;
+  background: #f4f6ff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.hub .pl-pill .pl-pt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--line-d);
+}
+.hub .pl-pill .pl-pt em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 13.5px;
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: #e6ebff;
+  white-space: nowrap;
+}
+.hub .pl-pill .pl-pn {
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hub .pl-pill.pl-now {
+  background: #fff6d6;
+}
+.hub .pl-pill.pl-now em {
+  background: var(--sun);
+  color: var(--ink);
+}
+.hub .pl-pill.pl-done {
+  background: #e3f6ea;
+}
+.hub .pl-pill.pl-done em {
+  background: #2fbf71;
+  color: #fff;
+}
+.hub .pl-pill.pl-missed em {
+  background: #fff1cc;
+  color: #7a5200;
+}
+.hub .pl-pill.pl-ctrl .pl-pt {
+  color: #b0760a;
+}
+
+/* the small lesson card beside the week (« Aujourd'hui ») */
+.hub .pl-lesson {
+  position: absolute;
+  top: 598px;
+  height: 106px;
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: #fff;
+  border: 3.5px solid var(--line);
+  box-shadow: 0 6px 0 var(--line);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 2;
+}
+.hub .pl-lesson .pl-lt {
+  min-width: 0;
+  flex: 1;
+}
+.hub .pl-lesson .pl-lt small {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #5c6689;
+}
+.hub .pl-lesson .pl-lt b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow: hidden;
+}
+
+/* the session, a line of stations */
+.hub .pl-stations {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin: 22px 0 6px;
+  position: relative;
+}
+.hub .pl-st {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  position: relative;
+  min-width: 0;
+}
+.hub .pl-st::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: -50%;
+  width: 100%;
+  height: 8px;
+  background: #c9d2f2;
+  z-index: 0;
+}
+.hub .pl-st:first-child::before {
+  display: none;
+}
+.hub .pl-st.pl-past::before,
+.hub .pl-st.pl-cur::before {
+  background: var(--line);
+}
+.hub .pl-st i {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 22px;
+  background: #fff;
+  border: 4px solid #aebbe8;
+  color: #5c6689;
+  position: relative;
+  z-index: 1;
+}
+.hub .pl-st.pl-past i {
+  background: #2fbf71;
+  border-color: var(--ink);
+  color: #fff;
+}
+.hub .pl-st.pl-cur i {
+  background: var(--sun);
+  border-color: var(--ink);
+  color: var(--ink);
+  animation: pl-beat 0.9s ease-in-out infinite alternate;
+}
+.hub .pl-st span {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #5c6689;
+  padding: 0 6px;
+}
+.hub .pl-st.pl-cur span {
+  color: var(--ink);
+  font-size: 16.5px;
+}
+.hub .pl-st em {
+  font-style: normal;
+  font-size: 13.5px;
+  color: #5c6689;
+  font-weight: 700;
+}
+
+/* a panel over the stage (the test, what the parent sees) */
+.hub .pl-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(223, 227, 255, 0.72);
+  z-index: 8;
+  display: grid;
+  place-items: center;
+}
+.hub .pl-panel {
+  width: 760px;
+  max-height: 640px;
+  background: #fff;
+  border: 4px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 10px 0 var(--line);
+  padding: 22px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: hb-pop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.hub .pl-panel h2 {
+  font-size: 30px;
+  font-weight: 800;
+}
+.hub .pl-panel h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--line-d);
+  letter-spacing: 0.4px;
+  margin-top: 4px;
+}
+.hub .pl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hub .pl-chips.pl-units {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.hub .pl-chips.pl-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+}
+.hub .pl-chip {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 2.5px solid #c9d2f2;
+  background: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  transition: transform 0.12s;
+}
+.hub .pl-chips.pl-days .pl-chip {
+  text-align: center;
+  padding: 0 4px;
+}
+.hub .pl-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--line);
+}
+.hub .pl-chip.pl-on {
+  background: var(--sun);
+  border-color: var(--ink);
+}
+.hub .pl-panel .pl-foot {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 6px;
+}
+.hub .pl-panel .pl-foot .pl-sp {
+  flex: 1;
+}
+
+/* what the parent sees: one line per question, a page at a time */
+.hub .pl-qs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hub .pl-q {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #f4f6ff;
+  max-height: 96px;
+  overflow: hidden;
+}
+.hub .pl-q .pl-qt {
+  min-width: 0;
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.hub .pl-q .pl-qt small {
+  display: block;
+  font-size: 13.5px;
+  color: #5c6689;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.hub .pl-q .pl-qt .prose p {
+  margin: 0;
+  font-size: 15px !important;
+}
+.hub .pl-q .pl-qt svg {
+  max-height: 80px;
+  width: auto;
+}
+.hub .pl-res {
+  flex: none;
+  width: 84px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  border-radius: 8px;
+  padding: 3px 0;
+  margin-top: 2px;
+}
+.hub .pl-res.pl-ok {
+  background: #d9f5e5;
+  color: #17663d;
+}
+.hub .pl-res.pl-retry {
+  background: #fff3cf;
+  color: #7a5200;
+}
+.hub .pl-res.pl-unsure {
+  background: #eef0f7;
+  color: #5c6689;
+}
+.hub .pl-pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+.hub .pl-pager button {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 3px solid var(--line);
+  background: #fff;
+  font-weight: 800;
+  font-size: 20px;
+}
+.hub .pl-pager button[disabled] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* the parent's view link, top right of « Ton plan » */
+.hub .pl-corner {
+  position: absolute;
+  right: 44px;
+  top: 14px;
+  z-index: 3;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub .pl-dep,
+  .hub .pl-go.pl-pulse,
+  .hub .pl-st.pl-cur i {
+    animation: none;
+  }
+}

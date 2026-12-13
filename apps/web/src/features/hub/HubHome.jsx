@@ -4,7 +4,7 @@
  * and the map of his class is one tap away. Since 2026-12-10 the student has no way to the plain home (owner: « the student do not need the old style anymore »).
  * The page invents nothing: the lesson comes from `getResumeLesson` (StudentHome), the states from `useLessonState`.
  */
-import { useEffect, useMemo } from 'react';
+import { useContext, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { courseLevels, getUnitOfLesson } from '@smarter-academy/core';
 import MathLabel from '../../lessons/common/components/MathLabel';
@@ -18,6 +18,9 @@ import { useLaunch } from './useLaunch';
 import { useLessonState } from './useLessonState';
 import { useStoryName } from './useStoryName';
 import { sayToday } from '../../sound/hubVoice';
+import { AuthContext } from '../../context/AuthContext';
+import { usePlan } from '../plan/usePlan';
+import HomeBoard from '../plan/HomeBoard';
 
 const T = {
   hello: (name) => (name ? `Salut ${name} !` : 'Salut !'),
@@ -35,8 +38,14 @@ const T = {
   noneHint: 'Regarde la carte : tu y verras ce qui arrive.',
 };
 
-export default function HubHome({ name, gradeId, gradeLabel, classLine, resume, mapTo, refresh = 0 }) {
+export default function HubHome({ name, gradeId, gradeLabel, classLine, resume, mapTo, refresh = 0, planOn = false }) {
   const stateOf = useLessonState();
+  // « Ton plan » first (owner, 2026-12-13; mockup boussole-jeu.html, tab 8) when « Ma boussole » is on: a failed or
+  // absent plan leaves this home exactly as it was
+  const { token: authToken } = useContext(AuthContext);
+  const { plan, setPlan, status: planStatus } = usePlan(authToken, planOn);
+  const board = planStatus === 'ready' && plan?.enabled !== false;
+  const waiting = planStatus === 'loading';
   const { launching, launch } = useLaunch();
   const scene = useMemo(() => homeBands() + homeScene(), []);
   const poster = useMemo(() => lessonPoster(560, 172), []);
@@ -76,7 +85,8 @@ export default function HubHome({ name, gradeId, gradeLabel, classLine, resume, 
   // Zéro says what the screen says (founder, 2026-12-10: « Aujourd'hui » speaks by default): the poster's tag, the
   // lesson's title, his bubble — never the student's name (sound/hubVoice.js)
   const lessonId = lesson?.id ?? null;
-  useEffect(() => sayToday({ lessonId, started }), [lessonId, started]);
+  // on the board's days his bubble says the board's sentence, which no recorded clip says: Zéro stays silent there
+  useEffect(() => (board || waiting ? undefined : sayToday({ lessonId, started })), [lessonId, started, board, waiting]);
   const token = (row, kind) => (
     <span className={`hb-tok${kind === 'now' ? ' hb-now' : kind === 'next' ? ' hb-next' : ''}`} title={row.lesson.title} key={row.lesson.id}>
       <Art className="hb-m" html={ico(lessonIcon(row.lesson, lessonPackFlags(row.lesson.id).world, row.unit))} />
@@ -88,6 +98,42 @@ export default function HubHome({ name, gradeId, gradeLabel, classLine, resume, 
     trail.now && trail.now.state.kind !== 'done' && token(trail.now, 'now'),
     trail.after && token(trail.after, 'next'),
   ].filter(Boolean);
+
+  if (board || waiting) {
+    return (
+      <HubStage
+        screen="accueil"
+        launching={launching}
+        data-student-home
+        data-home-plan={waiting ? 'loading' : 'board'}
+        after={lesson ? <LaunchCard title={title} line={line} shown={launching} /> : null}
+      >
+        <Scene html={scene} />
+        <div className="hb-greet" style={{ top: 22 }}>
+          <h1 className="hb-toon hb-hello hb-pop" style={{ '--d': 100, fontSize: 46 }}>
+            {T.hello(name)}
+          </h1>
+          {classLine && (
+            <span className="hb-chip hb-pop" style={{ '--d': 220 }}>
+              {classLine}
+            </span>
+          )}
+        </div>
+        {board && (
+          <HomeBoard
+            plan={plan}
+            setPlan={setPlan}
+            token={authToken}
+            lesson={lesson ? { to, go, title, sub, line, started } : null}
+            mapTo={mapTo}
+            mapLabel={T.map(gradeLabel)}
+          />
+        )}
+        {!board && <Zero className="hb-pop" style={{ position: 'absolute', left: 26, top: 340, width: 262, zIndex: 2 }} />}
+        <HubWelcome />
+      </HubStage>
+    );
+  }
 
   return (
     <HubStage

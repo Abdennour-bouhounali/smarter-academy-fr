@@ -98,6 +98,11 @@ const KEPT = {
       'a kind of the tunable road that no lesson opens any more',
     ]),
   ),
+  // « Ma boussole » (2026-12-13): the class is a SET of chapters he taps, so the calendar's scope and default pointer have
+  // no caller; kept for the day the French school calendar is written (YEAR_COMPASS.md §3: prerequisites of what comes next)
+  'packages/core/compass/scope.js#buildScope': 'the calendar scope of the compass, waiting for the French school calendar',
+  'packages/core/curriculum/fr/calendar/schoolCalendar.js#defaultPointer':
+    'the class position by date, waiting for the French school calendar',
   'apps/web/src/lessons/common/gameworld/tunable/slope/slope.js#beside':
     'the slope kind of the tunable road, which no lesson opens since 2026-12-12; kept until its deletion is decided',
   // former worlds (2026-12-12): exports left by the lessons that moved to their own flat worlds

@@ -115,6 +115,8 @@ hand-over never rings twice. Effects off: no ride, the music is lowered all the 
   when a fixed sentence the kit shows has no line, or a line has no clip made for its text (`clipStale`);
   `generate-voice.mjs --missing [--count --list]` makes only those lines; each kit2d walk prints the cards shown with
   no line (`voice().misses`) — a sentence built on his own numbers may stay text, a fixed one may not.
+- On a day the home opens on the plan's board (YEAR_COMPASS.md §10) Zéro's bubble is text only: the board's sentences have no
+  recording yet. « Ma boussole » and « Ton plan » use the recorded effects only (`fx`, the ride's sounds); no voice.
 - **Outside the lessons**, « Aujourd'hui » (`src/sound/hubVoice.js`): « Salut ! Ta leçon en cours : <titre>. On reprend où
   on en était ? » — ASSEMBLED from whole clips: the greeting, the poster's tag, the lesson's catalogue title, Zéro's
   bubble (`public/sounds/hub/voice/`, script `scripts/voice/hub-voice.mjs`: 104 clips, 2,875 characters, 2026-12-10).

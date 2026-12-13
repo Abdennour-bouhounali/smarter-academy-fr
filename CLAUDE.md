@@ -34,7 +34,8 @@ rebuild: read `docs/FRANCE_REBUILD_PLAN.md` FIRST — it is the programme, the d
   by default (`PaymentGate`).
 - **Done in the web**: the payment switch (`context/PaymentsContext.jsx` — nothing sells and nothing locks while
   closed; the admin's panel « Paiement en ligne »), and `config/features.js`: books, thinking lab, daily challenge,
-  compass and the 6e diagnostic are OFF until their French content exists.
+  and the 6e diagnostic are OFF until their French content exists; the compass is ON since 2026-12-13 (« Ma boussole », a
+  playable diagnostic that ends in « Ton plan », YEAR_COMPASS.md §2 and §10).
 - **Done in the web** (2026-11-23): the whole interface is FRENCH, left to right — `i18n/locales/fr/`, `locale.js`
   (`fr-FR`, `Europe/Paris`), the kit's and the worlds' sentences, the tests, the walks' handles, names in Latin
   letters, euros (`utils/money.js`). `src/test/noArabic.test.js` refuses an Arabic character anywhere in `apps/web`

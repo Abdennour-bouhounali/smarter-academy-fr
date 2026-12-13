@@ -408,8 +408,8 @@ timeline.
 
 > **Status.** The API is built and tested (`BrevetReadinessTest`, 6 tests). The parent's three places read it since
 > 2026-12-13 (below), walked once on a real local API with seeded look data (`apps/web/e2e/parent-consent.mjs`); not
-> seen by the owner. The Sunday email is `Planned` (phase 6 of `docs/reports/PARENT_ACCOUNT_AND_REPORT_PLAN.md`). The
-> week's plan of three sessions is served by the API since 2026-12-13 (§4quater); « Aujourd'hui » does not read it yet. Not
+> seen by the owner. The Sunday email is built (§5). The
+> week's plan of three sessions is served by the API since 2026-12-13 (§4quater) and « Aujourd'hui » shows its line. Not
 > validated by the owner: the thresholds and the exam date.
 
 **The parent's space is THREE places** (`components/layout/ParentLayout.jsx`: one reading column, three tabs at the
@@ -451,7 +451,11 @@ and writes nothing. Three doors return the same object, so the child reads what 
   **The default `2027-06-28` is provisional**: the 2027 session's date is not published; set it each year.
 - Shape: `{ grade, exam{date,daysLeft}, classPosition{unitCode}|null, summary{ready,almost,to_work,not_seen,not_measured,coming,total}, units[{code,title,state,points{total,mastered,reinforce,gap,notMeasured},weakPoints[{code,title,status}],measuredAt}], next, measuredAt }`.
 
-## 4quater. His plan and « Voir le détail » (API 2026-12-13; the parent's screens *Planned*)
+## 4quater. His plan and « Voir le détail » (API and screens 2026-12-13; the private link's screens *Planned*)
+
+Screens: `ParentToday.jsx` shows ONE line « Cette semaine : n séance(s) sur 3 » with three dots and the next day;
+`ParentChapters.jsx` has one quiet link « Voir le détail » → `/parent/questions` (`ParentQuestions.jsx`): each question asked
+and its result (réussi / à revoir / pas sûr), newest first, never what he wrote. Walk: `apps/web/e2e/study-plan.mjs` (doubled server).
 
 The compass ends in a plan of three sessions a week (YEAR_COMPASS.md §10). The parent reads it, and the detail behind the
 compass, through the same doors and the same authorisation as the readiness (an active link, 404 otherwise):

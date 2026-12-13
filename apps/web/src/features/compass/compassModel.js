@@ -8,9 +8,9 @@
  * paresseuse de /espace/boussole (le réseau est lourd — BUNDLE_BOUNDARIES.md).
  */
 import {
-  SCHOOL_YEARS, schoolYearOf, defaultPointer, nextMilestone, upcomingLessons, eventsFor, addDays, daysBetween,
+  SCHOOL_YEARS, schoolYearOf, nextMilestone, upcomingLessons, eventsFor, addDays, daysBetween,
 } from '@smarter-academy/core/curriculum/fr/calendar/schoolCalendar.js';
-import { buildScope, prereqsOf, itemInfo } from '@smarter-academy/core/compass/scope.js';
+import { prereqsOf, itemInfo } from '@smarter-academy/core/compass/scope.js';
 import { replay, bandsOf, bandCounts, priorities, BANDS } from '@smarter-academy/core/compass/engine.js';
 import { getLesson } from '@smarter-academy/core/curriculum/fr/net/learningNet.js';
 
@@ -22,35 +22,6 @@ export function yearFor(grade, today) {
   const year = SCHOOL_YEARS[schoolYear];
   const progression = year?.progressions?.[grade];
   return year && progression ? { schoolYear, calendar: year.calendar, progression } : null;
-}
-
-/**
- * La position de la classe. P1 : le tap de l'élève (seul ou en classe — la
- * couche enseignant arrive en P3), sinon le défaut par la date.
- * « Je ne suis pas les cours d'une classe » : le défaut par la date en attendant le suivi des leçons
- * terminées sur la plateforme (P2).
- * → { pointer, source: 'student' | 'default' }
- */
-export function resolvePointer({ profile, year, today }) {
-  if (profile?.mode === 'lesson' && profile.lesson && year?.progression.weeks.some((w) => w.lessons.includes(profile.lesson))) {
-    return { pointer: profile.lesson, source: 'student' };
-  }
-  return { pointer: year ? defaultPointer(year.calendar, year.progression, today) : null, source: 'default' };
-}
-
-/** Les leçons à proposer dans « Où en est ta classe ? » autour du pointeur suggéré. */
-export function pointerChoices(year, suggested, before = 4, after = 1) {
-  if (!year) return [];
-  const order = year.progression.weeks.flatMap((w) => w.lessons);
-  const at = Math.max(0, suggested ? order.indexOf(suggested) : -1);
-  const pick = order[at];
-  return order.slice(Math.max(0, at - before), at + after + 1).map((code) => ({
-    code, title: getLesson(code)?.title ?? code, suggested: code === pick,
-  }));
-}
-
-export function scopeFor(year, pointer) {
-  return buildScope({ progression: year.progression, pointer });
 }
 
 const hasQuestionIn = (availability) => (id, level) => Boolean(availability?.[id]?.includes(level));

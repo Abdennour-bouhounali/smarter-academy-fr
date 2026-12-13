@@ -42,7 +42,7 @@ A student, above all a new one, does not know what to do or when. « Ma boussole
 
 **France, owner, 2026-12-13 — decisions 5 and 6 are REPLACED here** (he chose after three options each). Decision 5 is
 **implemented in the API** (`CompassService::recordAsPractice`, setting `compass.counts_as_practice`, default on; locked by
-`CompassFlowTest`); decision 6 and the new screens are *Planned*; the Compass is still switched off in the web:
+`CompassFlowTest`); decision 6 and the new screens are BUILT since 2026-12-13 and the Compass is switched ON in the web (`config/features.js`):
 
 - **5 (France).** An answer of the check counts as an **ordinary practice answer** in Mastery V2, never as a test. The
   engine's own rule (three distinct successes, one of them hard or in a test) then keeps a check from giving « maîtrisé » /
@@ -55,7 +55,7 @@ A student, above all a new one, does not know what to do or when. « Ma boussole
   `docs/reports/mockups/boussole-jeu.html` (a playable journey: ride, shelters, parcels, the line's plan as his map),
   VALIDATED by the owner (tabs « Ta classe », « Ton plan », « Sa page Aujourd'hui », « Côté parent »).
 - **The compass ENDS IN A PLAN** (2026-12-13): three study sessions a week, and the student always knows what to do
-  today. Built in the API (§10, `StudyPlanTest`); the web screens are *Planned* (being written). With it: the class
+  today. Built in the API (§10, `StudyPlanTest`) and in the web (§10 « The screens »). With it: the class
   position becomes a SET of chapters (« Ta classe », §5), and a session has a kind — `check` (the compass) or `point`
   (« le point », a few questions of ONE chapter, §9.2). « Voir le détail » (decision 6) is served as
   `GET /compass/detail` and `GET /parent/children/{id}/compass` (§9.2): each question as he got it and its result
@@ -278,8 +278,9 @@ question's public reference and its result — never the typed answer nor the ke
 
 Config: `config/compass.php` (`index_path`, `grades`, `retake_days` 7, `max_questions` 40, `max_targets` 24, `point_questions` 4, `counts_as_practice`).
 
-Note: every numbered `throttle:N,1` of the API shares ONE key per user (Laravel's default signature), so the compass's
-calls (questions, answers 60/min; sessions, finish 10/min) and the plan's (30/min) count together within a minute.
+Every compass and plan route has ITS OWN throttle counter (`throttle:N,1,<prefix>` in `routes/api.php`): a numbered
+`throttle:N,1` shares one key per user across routes, and the real walk of 2026-12-13 had « le point »'s `finish`
+(10/min) refused after the ride's other calls — the student saw an error at the terminus.
 
 ### 9.3 Data (`2026_11_09_000001_create_compass_tables`)
 
@@ -351,4 +352,25 @@ today: `date, unit, why`), `periods[{ key: catch_up|follow|revise, from, to, cou
 - **Periods** (only with an exam date): catch up from today, 2 weeks per `to_work` + `not_measured` chapter (min 2; omitted when
   none), revise the last 6 weeks before the exam, follow the class in between (`count` = not seen chapters).
 - The parent's view (`forParent`): `{ minutes, weekdays, test, week, now{ state, unit, nextOn } }` — PARENT_SPACE.md §4quater.
-- *Planned*: the web screens (« Ta classe », « Ton plan », « Sa page Aujourd'hui », « Côté parent »).
+
+### The screens (web, 2026-12-13; played end to end on a real local API by a headless browser, NOT yet by the owner)
+
+- **« Ma boussole » is a playable journey** — `/espace/boussole` (`pages/student/CompassPage.jsx` → `features/compass/journey/`:
+  `Journey.jsx` the flow, `journeyModel.js` the pure part, `rideEngine.js`, `worldArt.js`, `TramLine.jsx`, `StopScreen.jsx`):
+  the arrival, « Ta classe » (he taps the stops seen in class → `PUT /compass/class`), a ride in rounds of 8 stops with a
+  jump, stars and bumps (no clock, no speed control, no question in the ride), a typed question on a SHELTER's screen, a
+  choice question as PARCELS on balloons dealt anew at each display (2–4 short choices; otherwise big keys at a shelter),
+  « Fin de manche », the terminus and « Ta carte du brevet » — the server's readiness states on the tram line, ONE
+  « Commence ici ». He resumes inside the round. The verdict is the server's; a wrong answer never shows the right one;
+  « Pas sûr » earns one star, a right answer three (stars are play only, never sent). The ride uses kit2d's `createRoad`,
+  `createFx`, jump physics and Zéro; `createParcelRun` and `rideScene` are NOT used (they grade on the spot and need a
+  lesson's lanes and speed dial). No voice: `journey/voice.js › sayFeedback` is a silent hook (no recording exists).
+- **« Le point »** — the same page at `?point=<unit>&n=<count>`: 2 stops (4 in a five-minute session), then `/espace/plan?fait=1`.
+- **« Ton plan »** — `/espace/plan` (`pages/student/PlanPage.jsx`, `features/plan/`): the departures board (minutes, his three
+  days, a test soon, next departures, « D'ici le brevet »), the session one step at a time, « Séance faite ! ». On a day
+  with nothing planned the board still offers « Une séance maintenant » (his first day after the compass must not be empty).
+- **« Aujourd'hui »** — the hub home opens on the board (`features/plan/HomeBoard.jsx`): session, done, missed, rest, not ready.
+- **The parent** — the week's line on « Aujourd'hui » and `/parent/questions` (question + result). The private-link reader
+  does not show them yet *(Planned)*.
+- Walks (server doubled in the browser): `apps/web/e2e/compass-journey.mjs`, `apps/web/e2e/study-plan.mjs`.
+- *Planned*: the before/after of two compasses (mockup tab 9), Zéro's voice, the teacher's class compass, phones.

@@ -11,7 +11,8 @@
     "childAccount": "Le compte de mon enfant",
     "parentChapters": "Chapitres — Espace parent",
     "parentAccount": "Compte — Espace parent",
-    "parentLinkChild": "Lier un compte — Espace parent"
+    "parentLinkChild": "Lier un compte — Espace parent",
+    "parentQuestions": "Les questions posées"
   },
   "nav": {
     "today": "Aujourd’hui",
@@ -435,7 +436,11 @@
       "nextNone": "Rien à signaler pour l’instant.",
       "nextNoMeasure": "Pas encore assez de travail pour mesurer. Dès les premières séances, vous verrez ici par où commencer.",
       "weekDetail": "Voir le détail de la semaine",
-      "haveCode": "J’ai déjà un code de liaison"
+      "haveCode": "J’ai déjà un code de liaison",
+      "planWeek_one": "Cette semaine : {{count}} séance sur {{total}}",
+      "planWeek_other": "Cette semaine : {{count}} séances sur {{total}}",
+      "planNext": "Prochaine séance : {{day}}",
+      "planDots": "{{count}} sur {{total}}"
     },
     "state": {
       "ready": "prêt",
@@ -455,7 +460,8 @@
         "not_seen": "Pas encore vus en classe",
         "coming": "Bientôt sur la plateforme"
       },
-      "empty": "Les chapitres apparaîtront ici dès que la classe de votre enfant est connue."
+      "empty": "Les chapitres apparaîtront ici dès que la classe de votre enfant est connue.",
+      "detail": "Voir le détail"
     },
     "chapter": {
       "back": "Chapitres",
@@ -485,6 +491,19 @@
       "guide": "Réserver l’appareil aux devoirs",
       "logout": "Se déconnecter"
     },
-    "linkBack": "Compte"
+    "linkBack": "Compte",
+    "questions": {
+      "title": "Les questions posées",
+      "lead": "Vous voyez la question et le résultat, jamais ce que {{name}} a écrit.",
+      "back": "Chapitres",
+      "none": "Aucune question pour l’instant. La liste se remplit avec sa boussole et ses séances.",
+      "check": "Boussole du {{date}}",
+      "point": "Point du {{date}}",
+      "result": {
+        "ok": "réussi",
+        "retry": "à revoir",
+        "unsure": "pas sûr"
+      }
+    }
   }
 }

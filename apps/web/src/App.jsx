@@ -111,6 +111,7 @@ const ParentChapter = lazy(() => import('./pages/parent/ParentChapter'));
 const ParentAccount = lazy(() => import('./pages/parent/ParentAccount'));
 const ParentLinkChild = lazy(() => import('./pages/parent/ParentLinkChild'));
 const ParentChildReport = lazy(() => import('./pages/parent/ParentChildReport'));
+const ParentQuestions = lazy(() => import('./pages/parent/ParentQuestions'));
 const DeviceGuidePage = lazy(() => import('./pages/parent/DeviceGuidePage'));
 const StudentParentView = lazy(() => import('./pages/student/ParentView'));
 // « lien parent » : la page PUBLIQUE du parent, sans compte (owner, 2026-10-23).
@@ -181,6 +182,8 @@ const AnswerReviewPage = lazy(() => import('./pages/student/practice/AnswerRevie
 const DailyChallengePage = lazy(() => import('./pages/student/challenge/DailyChallengePage'));
 // « Ma boussole » (YEAR_COMPASS.md) : la jauge, le rapport, la semaine — un lot paresseux (réseau + calendrier).
 const CompassPage = lazy(() => import('./pages/student/CompassPage'));
+// « Ton plan » : le tableau des départs de sa semaine (le plan d'étude tiré de Ma boussole).
+const PlanPage = lazy(() => import('./pages/student/PlanPage'));
 const ChallengeHistoryPage = lazy(() => import('./pages/student/challenge/ChallengeHistoryPage'));
 const ChallengeReviewPage = lazy(() => import('./pages/student/challenge/ChallengeReviewPage'));
 const TeacherChallengeDisplay = lazy(() => import('./pages/teacher/ChallengeDisplayPage'));
@@ -444,6 +447,7 @@ function AppRoutes() {
             {/* « Ma boussole » : la jauge de départ et son plan (YEAR_COMPASS.md). Le serveur sert et corrige. */}
             <Route element={<FeatureOutlet feature="compass" home="/espace" />}>
               <Route path="boussole" element={<CompassPage />} />
+              <Route path="plan" element={<PlanPage />} />
             </Route>
           </Route>
           {/* « Défi du jour » : le serveur tient la tentative ; ces
@@ -595,6 +599,7 @@ function AppRoutes() {
           <Route path="compte" element={<ParentAccount />} />
           <Route path="lier" element={<ParentLinkChild />} />
           <Route path="enfants/:studentId" element={<ParentChildReport />} />
+          <Route path="questions" element={<ParentQuestions />} />
           <Route path="protection" element={<DeviceGuidePage />} />
         </Route>
       </Route>

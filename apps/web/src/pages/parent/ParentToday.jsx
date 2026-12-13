@@ -4,8 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { UserPlus } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
-import { fetchChildReadiness, fetchChildReport } from '../../services/familyService';
+import { fetchChildPlan, fetchChildReadiness, fetchChildReport } from '../../services/familyService';
 import { formatDuration } from '../../features/family/format';
+import { LOCALE } from '../../locale.js';
 import { STATE_DOT, hasMeasure, verdictOf } from '../../features/family/readiness';
 
 function Card({ title, children }) {
@@ -13,6 +14,29 @@ function Card({ title, children }) {
     <section className="rounded-2xl border border-[#E1E4F2] bg-white p-4">
       <h2 className="mb-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-slate-500">{title}</h2>
       {children}
+    </section>
+  );
+}
+
+/**
+ * « Cette semaine : 2 séances sur 3 » — three dots and the next session's day. Words first, no red: a session not done is
+ * an empty dot, never a mark.
+ */
+function PlanLine({ plan, t }) {
+  const done = plan.week.done ?? 0;
+  const total = plan.week.total ?? 3;
+  const next = plan.now?.nextOn ? new Date(`${plan.now.nextOn}T12:00:00Z`).toLocaleDateString(LOCALE, { weekday: 'long', timeZone: 'UTC' }) : null;
+  return (
+    <section className="flex items-center gap-3 rounded-2xl border border-[#E1E4F2] bg-white p-4" data-parent-plan={`${done}/${total}`}>
+      <span className="flex gap-1.5" role="img" aria-label={t('space.today.planDots', { count: done, total })}>
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={`h-3.5 w-3.5 rounded-full border-2 ${i < done ? 'border-emerald-500 bg-emerald-400' : 'border-slate-300 bg-white'}`} />
+        ))}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-bold">{t('space.today.planWeek', { count: done, total })}</span>
+        {next && <span className="block text-[13.5px] text-slate-600">{t('space.today.planNext', { day: next })}</span>}
+      </span>
     </section>
   );
 }
@@ -30,6 +54,19 @@ export default function ParentToday() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const childId = child?.id ?? null;
+  // the week's plan of three sessions (PARENT_SPACE.md §4ter): read apart, so a plan that fails never empties the page
+  const [plan, setPlan] = useState(null);
+  useEffect(() => {
+    if (childId === null) return undefined;
+    let alive = true;
+    setPlan(null);
+    fetchChildPlan(token, childId)
+      .then((p) => alive && setPlan(p?.week ? { childId, ...p } : null))
+      .catch(() => alive && setPlan(null));
+    return () => {
+      alive = false;
+    };
+  }, [token, childId]);
 
   useEffect(() => {
     if (childId === null) return undefined;
@@ -76,6 +113,8 @@ export default function ParentToday() {
       <h1 className="text-balance font-space text-[22px] font-bold leading-tight" data-verdict={verdict.key}>
         {t(`space.today.verdict.${verdict.key}`, { name, count: verdict.count })}
       </h1>
+
+      {plan && plan.childId === child.id && <PlanLine plan={plan} t={t} />}
 
       <Card title={t('space.today.weekTitle')}>
         {activeDays === 0 ? (

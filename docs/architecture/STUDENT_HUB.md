@@ -24,8 +24,10 @@ for him. The plain pages stay whole for the teacher and for a narrower window.
 | A lesson's home — « Le quartier »: the way in and three doors (§1quater) | the lesson's address | `HubLesson` (from `features/lessonHome/LessonHome.jsx`) | none: same doors, same facts |
 
 Who sees the hub: `HubStage › useHubScreen()` — a window at least 1100 × 560 px. A narrower one (a phone, a tablet
-upright), a test with no `matchMedia`, a teacher on the chapter page, and the home while « Ma boussole » is switched on
-keep the plain pages. On a hub screen the line of pages under a door (« Mes cours », « Explorer ») steps aside
+upright), a test with no `matchMedia`, and a teacher on the chapter page
+keep the plain pages. Since 2026-12-13 « Ma boussole » is on and the hub's home opens on the departures board of « Ton plan »
+(`features/plan/HomeBoard.jsx`, YEAR_COMPASS.md §10: a session day, done, missed, a day with nothing planned, compass not
+done; « Cette semaine » under it; the lesson's poster second) — the home falls back to the lesson's poster when `/plan` fails. On a hub screen the line of pages under a door (« Mes cours », « Explorer ») steps aside
 (`hub.css`, `main:has(.hub) > [data-door-tabs]`): the map's boat and the islands' way back do its work.
 
 ## 1bis. The pages behind « Je m'entraîne » and « Moi » (2026-12-09)

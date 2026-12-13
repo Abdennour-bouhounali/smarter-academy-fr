@@ -318,19 +318,19 @@ Route::prefix('v1')->group(function () {
                 // le serveur sert les questions SANS clé, corrige, et recalcule les bandes ;
                 // jamais une preuve de maîtrise.
                 Route::get('/compass', [CompassController::class, 'show']);
-                Route::put('/compass/pointer', [CompassController::class, 'pointer'])->middleware('throttle:30,1');
-                Route::put('/compass/class', [CompassController::class, 'classUnits'])->middleware('throttle:30,1');
+                Route::put('/compass/pointer', [CompassController::class, 'pointer'])->middleware('throttle:30,1,put-compass-pointer');
+                Route::put('/compass/class', [CompassController::class, 'classUnits'])->middleware('throttle:30,1,put-compass-class');
                 Route::get('/compass/detail', [CompassController::class, 'detail']);
-                Route::post('/compass/sessions', [CompassController::class, 'start'])->middleware('throttle:10,1');
-                Route::post('/compass/sessions/{uuid}/questions', [CompassController::class, 'question'])->whereUuid('uuid')->middleware('throttle:60,1');
-                Route::post('/compass/sessions/{uuid}/answers', [CompassController::class, 'answer'])->whereUuid('uuid')->middleware('throttle:60,1');
-                Route::post('/compass/sessions/{uuid}/finish', [CompassController::class, 'finish'])->whereUuid('uuid')->middleware('throttle:10,1');
+                Route::post('/compass/sessions', [CompassController::class, 'start'])->middleware('throttle:10,1,post-compass-sessions');
+                Route::post('/compass/sessions/{uuid}/questions', [CompassController::class, 'question'])->whereUuid('uuid')->middleware('throttle:60,1,post-compass-sessions-uuid-questions');
+                Route::post('/compass/sessions/{uuid}/answers', [CompassController::class, 'answer'])->whereUuid('uuid')->middleware('throttle:60,1,post-compass-sessions-uuid-answers');
+                Route::post('/compass/sessions/{uuid}/finish', [CompassController::class, 'finish'])->whereUuid('uuid')->middleware('throttle:10,1,post-compass-sessions-uuid-finish');
                 // Le plan qui suit la boussole : trois séances par semaine (YEAR_COMPASS.md §10).
                 Route::get('/plan', [StudyPlanController::class, 'show']);
-                Route::put('/plan', [StudyPlanController::class, 'update'])->middleware('throttle:30,1');
-                Route::post('/plan/sessions', [StudyPlanController::class, 'start'])->middleware('throttle:30,1');
-                Route::post('/plan/sessions/done', [StudyPlanController::class, 'done'])->middleware('throttle:30,1');
-                Route::post('/plan/defer', [StudyPlanController::class, 'defer'])->middleware('throttle:30,1');
+                Route::put('/plan', [StudyPlanController::class, 'update'])->middleware('throttle:30,1,put-plan');
+                Route::post('/plan/sessions', [StudyPlanController::class, 'start'])->middleware('throttle:30,1,post-plan-sessions');
+                Route::post('/plan/sessions/done', [StudyPlanController::class, 'done'])->middleware('throttle:30,1,post-plan-sessions-done');
+                Route::post('/plan/defer', [StudyPlanController::class, 'defer'])->middleware('throttle:30,1,post-plan-defer');
 
                 // « مختبر التفكير » — l'échelle des défis (THINKING_LAB.md). Élève seulement :
                 // le serveur juge, compte et ouvre la porte ; rien de la réponse avant elle.

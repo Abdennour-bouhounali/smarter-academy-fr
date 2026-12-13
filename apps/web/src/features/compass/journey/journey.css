@@ -1,0 +1,760 @@
+/* « Ma boussole » as a journey — the stage is designed at 1366 × 768 (absolute positions, the mockup's) and scaled to
+   fit beside the nav bar; the hub's title-screen palette (lavender-peach sky, pale town, navy text, brand blue). */
+.cj-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#d6dcff, #f0e4f7 60%, #ffe6d6);
+  color: #16203d;
+  font-family: 'Ubuntu', 'Ubuntu Sans', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 500;
+  user-select: none;
+  --ink: #16203d;
+  --line: #3b6cf6;
+  --line-d: #2a50c8;
+  --sun: #ffd25e;
+  --mut: #5c6689;
+}
+.cj-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1366px;
+  height: 768px;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+.cj-host {
+  position: absolute;
+  inset: 0;
+}
+.cj-world {
+  position: absolute;
+  inset: 0;
+  width: 1366px;
+  height: 768px;
+  display: block;
+}
+.cj-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+}
+
+:where(.cj-root) button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.cj-root button:focus-visible,
+.cj-root [role='button']:focus-visible {
+  outline: 4px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+/* Zéro's faces (kit2d draws both; the world shows one) */
+.cj-root .lx-face {
+  display: none;
+}
+.cj-root .lx-zero.is-happy .lx-eye,
+.cj-root .lx-zero.is-oops .lx-eye {
+  display: none;
+}
+.cj-root .lx-zero.is-happy .lx-face--happy,
+.cj-root .lx-zero.is-oops .lx-face--oops {
+  display: inline;
+}
+.cj-star.is-got > path {
+  animation: cj-got 0.45s ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes cj-got {
+  to {
+    opacity: 0;
+    transform: scale(2.2) translateY(-30px);
+  }
+}
+.cj-star__s {
+  animation: cj-tw 1.1s ease-in-out infinite alternate;
+  animation-delay: calc(var(--d) * 1ms);
+}
+@keyframes cj-tw {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* shared pieces: the toon title, chips, buttons, cards */
+.cj-toon {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.05;
+  text-shadow:
+    3px 0 #fff,
+    -3px 0 #fff,
+    0 3px #fff,
+    0 -3px #fff,
+    2px 2px #fff,
+    -2px 2px #fff,
+    2px -2px #fff,
+    -2px -2px #fff,
+    0 7px 0 #c9d6ff,
+    2px 6px 0 #c9d6ff,
+    -2px 6px 0 #c9d6ff;
+}
+.cj-toon .cj-bl {
+  color: var(--line);
+}
+.cj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--line);
+  box-shadow: 0 4px 0 var(--line);
+  font-weight: 700;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.cj-chip.is-soft {
+  border-color: #c9d2f2;
+  box-shadow: 0 4px 0 #c9d2f2;
+  color: var(--mut);
+}
+.cj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 24px;
+  border-radius: 18px;
+  background: #fff;
+  border: 3px solid var(--line);
+  box-shadow: 0 5px 0 var(--line);
+  font-weight: 700;
+  font-size: 20px;
+  white-space: nowrap;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.cj-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--line);
+}
+.cj-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.cj-btn.is-y {
+  background: var(--sun);
+}
+.cj-btn.is-big {
+  height: 68px;
+  font-size: 25px;
+  padding: 0 36px;
+  border-radius: 22px;
+}
+.cj-btn.is-quiet {
+  border-color: #c9d2f2;
+  box-shadow: 0 5px 0 #c9d2f2;
+  color: var(--mut);
+  font-size: 18px;
+}
+.cj-btn[disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.cj-btn.is-pulse {
+  animation: cj-pulse 1.5s ease-in-out infinite;
+}
+@keyframes cj-pulse {
+  50% {
+    transform: scale(1.045);
+  }
+}
+.cj-card {
+  background: #fff;
+  border: 3px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 8px 0 var(--line);
+  padding: 26px 30px;
+}
+.cj-mut {
+  color: var(--mut);
+}
+.cj-pop {
+  animation: cj-pop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+@keyframes cj-pop {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.78);
+  }
+}
+.cj-rise {
+  animation: cj-rise 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+@keyframes cj-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+
+/* the HUD of the ride */
+.cj-hud {
+  position: absolute;
+  top: 14px;
+  left: 24px;
+  right: 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 12;
+  pointer-events: none;
+}
+.cj-hud > * {
+  pointer-events: auto;
+}
+.cj-hud .cj-sp {
+  flex: 1;
+  pointer-events: none;
+}
+.cj-rose {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 4px 0 #c9d2f2);
+}
+.cj-rose .cj-pt {
+  transition: fill 0.4s;
+}
+.cj-rose .cj-cur {
+  animation: cj-tw 0.7s ease-in-out infinite alternate;
+}
+.cj-stars.is-bump {
+  animation: cj-bump 0.3s;
+}
+@keyframes cj-bump {
+  40% {
+    transform: scale(1.22);
+  }
+}
+.cj-key {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--line-d);
+  border: 3px solid var(--line);
+  box-shadow: 0 4px 0 var(--line);
+}
+.cj-hint {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  z-index: 12;
+  transition: opacity 0.5s;
+}
+.cj-hint.is-off {
+  opacity: 0;
+}
+
+/* the banner at the start of a round */
+.cj-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 270px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 14;
+  background: var(--line);
+  color: #fff;
+  font-size: 58px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 10px 0 var(--line-d);
+  transform: skewY(-2deg);
+  animation: cj-sweep 1.6s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  pointer-events: none;
+}
+.cj-banner small {
+  font-size: 24px;
+  font-weight: 500;
+  margin-left: 22px;
+  opacity: 0.92;
+}
+@keyframes cj-sweep {
+  0% {
+    transform: translateX(-110%) skewY(-2deg);
+  }
+  22%,
+  72% {
+    transform: translateX(0) skewY(-2deg);
+  }
+  100% {
+    transform: translateX(110%) skewY(-2deg);
+  }
+}
+
+/* the shelter's screen (a typed question, or a long choice as big keys) */
+.cj-screen {
+  position: absolute;
+  left: 540px;
+  top: 196px;
+  width: 760px;
+  height: 336px;
+  padding: 16px 28px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: cj-scr 0.45s ease-out;
+}
+@keyframes cj-scr {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+.cj-fit {
+  transform-origin: 0 50%;
+}
+.cj-statement {
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--mut);
+  margin-bottom: 8px;
+}
+.cj-ask {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.cj-lead {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+.cj-answer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+.cj-answer input[data-template-box] {
+  height: 62px;
+  font-size: 30px;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: #f4f6ff;
+  caret-color: var(--line);
+}
+.cj-typehint {
+  font-size: 15px;
+  color: var(--mut);
+  white-space: nowrap;
+}
+.cj-acts {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+.cj-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.cj-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  background: #f4f6ff;
+  border: 3px solid #c9d2f2;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+  box-shadow: 0 4px 0 #c9d2f2;
+}
+.cj-choice:hover {
+  border-color: var(--line);
+}
+.cj-choice b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--sun);
+  font-size: 16px;
+}
+.cj-verdict {
+  text-align: center;
+}
+.cj-verdict h2 {
+  font-size: 54px;
+}
+.cj-verdict p {
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+/* the parcels' question */
+.cj-zq {
+  position: absolute;
+  left: 380px;
+  width: 640px;
+  top: 16px;
+  max-height: 156px;
+  z-index: 11;
+  text-align: center;
+  padding: 10px 26px 12px;
+  overflow: hidden;
+  animation: cj-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.cj-zq h3 {
+  font-size: 15px;
+  color: var(--line-d);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.cj-zq p {
+  font-size: 25px;
+  font-weight: 700;
+  margin-top: 4px;
+  line-height: 1.25;
+}
+.cj-zq .cj-statement {
+  font-size: 16px;
+  margin: 4px 0 0;
+}
+.cj-zq h2 {
+  font-size: 44px;
+}
+.cj-gates {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+/* the kit's parcels (rideCss), hung for the compass: their box's bottom is where his head reaches in a jump */
+.cj-gates .cj-parcel {
+  top: 124px;
+  left: 0;
+}
+.cj-gates .cj-parcel__balloon {
+  height: 84px;
+}
+.cj-gates .cj-parcel__box {
+  font-size: 28px;
+  font-weight: 700;
+  max-width: 250px;
+  min-height: 70px;
+}
+.cj-gates .cj-parcel__t {
+  max-width: 214px;
+  overflow-wrap: anywhere;
+}
+.cj-gates .cj-parcel.is-long .cj-parcel__box {
+  font-size: 21px;
+}
+.cj-gates .cj-parcel.is-wanted .cj-parcel__box {
+  border-color: var(--line);
+  box-shadow:
+    0 6px 0 #b98d5c,
+    0 0 0 5px #dbe4ff;
+}
+.cj-gates .cj-parcel.is-caught {
+  transition: translate 0.45s cubic-bezier(0.5, 0, 0.8, 0.4);
+}
+
+/* overlays: the arrival, the line's plan, the round's end */
+.cj-ov {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+}
+.cj-veil {
+  background: linear-gradient(rgba(223, 227, 255, 0.93), rgba(243, 232, 246, 0.93) 70%, rgba(255, 236, 224, 0.93));
+}
+.cj-intro h1 {
+  position: absolute;
+  left: 560px;
+  top: 104px;
+  font-size: 88px;
+}
+.cj-intro .cj-tag {
+  position: absolute;
+  left: 566px;
+  top: 228px;
+  font-size: 30px;
+  font-weight: 700;
+}
+.cj-intro .cj-say {
+  position: absolute;
+  left: 560px;
+  top: 304px;
+  width: 640px;
+  font-size: 23px;
+  line-height: 1.45;
+  padding: 22px 28px;
+  border-radius: 26px;
+}
+.cj-intro .cj-say::before {
+  content: '';
+  position: absolute;
+  left: -23px;
+  bottom: 38px;
+  border: 14px solid transparent;
+  border-right-color: var(--line);
+  border-left: 0;
+}
+.cj-intro .cj-say::after {
+  content: '';
+  position: absolute;
+  left: -16px;
+  bottom: 41px;
+  border: 11px solid transparent;
+  border-right-color: #fff;
+  border-left: 0;
+}
+.cj-intro .cj-facts {
+  position: absolute;
+  left: 560px;
+  top: 486px;
+  display: flex;
+  gap: 10px;
+}
+.cj-intro .cj-go {
+  position: absolute;
+  left: 560px;
+  top: 560px;
+}
+.cj-bigrose {
+  position: absolute;
+  left: 1128px;
+  top: 74px;
+  width: 176px;
+  height: 176px;
+  filter: drop-shadow(0 8px 0 #c9d2f2);
+}
+.cj-needle {
+  transform-origin: 0 0;
+  animation: cj-needle 3.2s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes cj-needle {
+  0% {
+    transform: rotate(-200deg);
+  }
+  40% {
+    transform: rotate(95deg);
+  }
+  60% {
+    transform: rotate(20deg);
+  }
+  78% {
+    transform: rotate(58deg);
+  }
+  100% {
+    transform: rotate(45deg);
+  }
+}
+
+.cj-head {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  top: 34px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.cj-head h2 {
+  font-size: 46px;
+}
+.cj-head .cj-sp {
+  flex: 1;
+}
+.cj-foot {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  top: 604px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cj-foot.cj-card {
+  padding: 16px 24px;
+}
+.cj-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: 640px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.cj-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.cj-legend i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3.5px solid;
+}
+
+/* the tram line */
+.cj-plan {
+  position: absolute;
+  inset: 0;
+  width: 1366px;
+  height: 768px;
+}
+.cj-plan .cj-st text {
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.cj-plan .cj-st .cj-nm {
+  font-size: 15.5px;
+}
+.cj-plan.is-pick .cj-st {
+  cursor: pointer;
+}
+.cj-plan .cj-dot {
+  transition:
+    fill 0.25s,
+    stroke 0.25s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cj-plan.is-pick .cj-st:hover .cj-dot {
+  transform: scale(1.12);
+}
+.cj-plan .cj-st.is-tick .cj-dot {
+  animation: cj-tick 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+@keyframes cj-tick {
+  from {
+    transform: scale(0.6);
+  }
+}
+.cj-plan.is-reveal .cj-track {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cj-draw 2.4s 0.3s ease-in-out forwards;
+}
+@keyframes cj-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cj-plan.is-reveal .cj-st {
+  opacity: 0;
+  animation: cj-stin 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) forwards;
+  animation-delay: calc(var(--d) * 1ms);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes cj-stin {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.cj-here {
+  opacity: 0;
+}
+.cj-here.is-on {
+  opacity: 1;
+}
+.cj-here.is-on > g {
+  animation: cj-drop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes cj-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-90px);
+  }
+}
+
+.cj-end {
+  position: absolute;
+  left: 560px;
+  top: 236px;
+  width: 720px;
+}
+.cj-msg {
+  position: absolute;
+  left: 50%;
+  top: 340px;
+  transform: translateX(-50%);
+  width: 640px;
+  text-align: center;
+  z-index: 15;
+}
+.cj-note {
+  position: absolute;
+  left: 50%;
+  top: 700px;
+  transform: translateX(-50%);
+  font-size: 16px;
+  color: var(--mut);
+  white-space: nowrap;
+}
+.cj-plan .cj-st:focus:not(:focus-visible) {
+  outline: none;
+}
+.cj-week {
+  top: 566px;
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.cj-week__text {
+  flex: 1 0 100%;
+}
+.cj-week > button:first-of-type {
+  margin-left: auto;
+}
+/* « Terminus ! » between the arch's legs (the arch stands at 620–1068 when he stops) */
+.cj-msg.is-end {
+  left: 844px;
+  top: 320px;
+  width: 380px;
+  padding: 18px 20px;
+}

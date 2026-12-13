@@ -81,3 +81,12 @@ export const eraseChild = (token, studentId, confirmFirstName) =>
 export const fetchGuardianStatus = (token) => call('/student/guardian', get(token), KEY);
 export const askGuardian = (token, guardianEmail) => call('/student/guardian', send('POST', token, { guardianEmail }), KEY);
 
+
+// Le plan de la semaine de l'enfant et le détail de ses questions (PARENT_SPACE.md §4ter) : la même forme que l'élève lit.
+export const fetchChildPlan = (token, studentId) =>
+  call(`/parent/children/${encodeURIComponent(studentId)}/plan`, get(token), KEY).then((d) => d?.plan ?? d?.data ?? d);
+export const fetchChildCompass = (token, studentId) =>
+  call(`/parent/children/${encodeURIComponent(studentId)}/compass`, get(token), KEY).then((d) => {
+    const box = d?.checks ? d : (d?.detail ?? d?.data ?? d);
+    return { checks: Array.isArray(box?.checks) ? box.checks : [] };
+  });

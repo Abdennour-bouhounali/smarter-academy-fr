@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-  yearFor, resolvePointer, pointerChoices, scopeFor, sessionView, reportOf, weekV0, milestone, todayIso, BANDS,
+  yearFor, sessionView, reportOf, weekV0, milestone, todayIso, BANDS,
   yearStrip, teachingWeekNumber, tickTasks,
 } from './compassModel';
 import { CALENDAR, PROGRESSION } from './test/compassFixture';
@@ -18,18 +18,6 @@ describe('année et pointeur', () => {
   it('trouve la progression 3e de 2026/2027, et rien hors de l’année', () => {
     expect(yearFor('3e', TODAY).schoolYear).toBe('2026/2027');
     expect(yearFor('3e', '2031-01-01')).toBeNull();
-  });
-  it('le tap de l’élève l’emporte, sinon la date', () => {
-    expect(resolvePointer({ profile: { mode: 'lesson', lesson: 'l3' }, year, today: TODAY })).toEqual({ pointer: 'l3', source: 'student' });
-    const def = resolvePointer({ profile: null, year, today: TODAY });
-    expect(def).toEqual({ pointer: 'l2', source: 'default' });
-    expect(resolvePointer({ profile: { mode: 'lesson', lesson: 'inconnue' }, year, today: TODAY }).source).toBe('default');
-  });
-  it('propose des leçons autour du pointeur, une seule suggérée', () => {
-    const choices = pointerChoices(year, resolvePointer({ profile: null, year, today: TODAY }).pointer);
-    expect(choices.length).toBeGreaterThan(2);
-    expect(choices.filter((c) => c.suggested)).toHaveLength(1);
-    expect(choices.find((c) => c.code === 'l1').title).toBe('Leçon l1');
   });
 });
 
@@ -62,9 +50,6 @@ describe('rapport et semaine', () => {
     expect(tasks.length).toBeLessThanOrEqual(3);
     expect(tasks[0]).toMatchObject({ kind: 'revise' });
     expect(tasks.at(-1)).toMatchObject({ kind: 'prepare', lesson: { code: 'l3', title: 'Leçon l3' } });
-  });
-  it('la portée d’un pointeur réel n’est pas vide', () => {
-    expect(scopeFor(year, 'l2').targets.length).toBeGreaterThan(0);
   });
 });
 

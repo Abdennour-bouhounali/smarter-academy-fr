@@ -15,11 +15,16 @@ import StudentHome from '../pages/student/StudentHome';
 
 // `on` switches a feature on for one test, as the day its French content exists.
 const on = vi.hoisted(() => new Set());
+// `off` switches one off for one test: the compass is ON since 2026-12-13 (owner: « build it now »), its off path stays tested.
+const off = vi.hoisted(() => new Set());
 vi.mock('./features', async (importOriginal) => {
   const real = await importOriginal();
-  return { ...real, isFeatureOn: (name) => on.has(name) || real.isFeatureOn(name) };
+  return { ...real, isFeatureOn: (name) => !off.has(name) && (on.has(name) || real.isFeatureOn(name)) };
 });
-afterEach(() => on.clear());
+afterEach(() => {
+  on.clear();
+  off.clear();
+});
 
 const src = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const pathsOf = (doors) => doors.flatMap((door) => [door.path, ...door.pages.map((page) => page.path)]);
@@ -30,14 +35,13 @@ const OFF = [
   { feature: 'books', student: [], teacher: [], admin: ['/admin/livres', '/admin/livres/commandes', '/admin/livres/messages', '/admin/livres/gestionnaires'], public: ['/books'] },
   { feature: 'thinkingLab', student: ['/espace/enigmes'], teacher: ['/enseignant/enigmes'], admin: [], public: [] },
   { feature: 'dailyChallenge', student: ['/espace/defi'], teacher: [], admin: ['/admin/offres/defi-quotidien'], public: [] },
-  { feature: 'compass', student: [], teacher: [], admin: [], public: [] },
   { feature: 'diagnostic', student: [], teacher: [], admin: [], public: [] },
 ];
 
 describe('config/features.js — what has no French content yet', () => {
-  it('is frozen, one boolean per feature, all off today', () => {
+  it('is frozen, one boolean per feature; only the compass is on (« Ma boussole », 2026-12-13)', () => {
     expect(Object.isFrozen(features)).toBe(true);
-    expect(features).toEqual({ books: false, thinkingLab: false, dailyChallenge: false, compass: false, diagnostic: false });
+    expect(features).toEqual({ books: false, thinkingLab: false, dailyChallenge: false, compass: true, diagnostic: false });
   });
 
   it.each(OFF)('$feature off: no door, no menu entry, no admin page in the menu, no public link', (row) => {
@@ -97,7 +101,8 @@ describe('an off feature calls nothing on page load', () => {
     expect(pathAfterGrade('3e')).toBe('/espace');
   });
 
-  it('the student home asks for neither the compass nor the daily challenge, and is not left waiting for them', () => {
+  it('the student home asks for neither the compass (when it is off) nor the daily challenge, and is not left waiting for them', () => {
+    off.add('compass');
     const home = src('../pages/student/StudentHome.jsx');
     // The compass is read in ONE effect, which returns at once while the feature is off.
     const effects = home.split('useEffect(').slice(1).filter((chunk) => chunk.includes('fetchCompass('));

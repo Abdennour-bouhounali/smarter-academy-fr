@@ -1,0 +1,839 @@
+/**
+ * « Ma boussole » as a PLAYABLE JOURNEY (owner's validated mockup `docs/reports/mockups/boussole-jeu.html`, tabs 1–6;
+ * contract docs/architecture/YEAR_COMPASS.md §2, France block of 2026-12-13).
+ *
+ *   L'arrivée → « Ta classe » (the tram line: he taps the chapters seen in class) → the ride: a round of eight stops, a
+ *   typed question at a shelter's screen, a choice on parcels hung from balloons → « Fin de manche » → the terminus →
+ *   « Ta carte du brevet » (the server's chapter states) → « Mon plan ».
+ *   « Le point » (`?point=<unit>`): the same ride, a few stops on one chapter, then back to « Mon plan ».
+ *
+ * EVERYTHING comes from the server: the state, each question, each verdict, the map's states. The page only replays the
+ * engine on his answers (`journeyModel`) to know what to ask next, and so it resumes exactly where he left — also in the
+ * middle of a round (`state.active.answers`, `state.active.pending`). The stars are play: never sent anywhere.
+ */
+import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { Volume2, VolumeX } from 'lucide-react';
+import { AuthContext } from '../../../context/AuthContext';
+import { useMusic, useSoundPrefs } from '../../../sound/useSound';
+import {
+  fetchCompass, saveCompassClass, startCompass, fetchCompassQuestion, answerCompassQuestion, finishCompass, fetchReadiness,
+} from '../../../services/compassService';
+import { schoolYearOf } from '@smarter-academy/core/curriculum/fr/calendar/schoolCalendar.js';
+import { todayIso } from '../compassModel';
+import {
+  ROUND, STARS, unitsOf, unitOfItem, targetsFor, pointTargets, journeyView, kindOf, positionOf, entryOf, savedUnits, modeOf,
+  deal, verdictOf, nextChapters, shortTitle,
+} from './journeyModel';
+import { createRide } from './rideEngine';
+import { createSounds } from './sounds';
+import { sayFeedback } from './voice';
+import { rose, bigRose, ROOF, BX, G, W, H } from './worldArt';
+import TramLine, { STOP_LOOK } from './TramLine';
+import { ShelterScreen, ZoneCard, Parcels } from './StopScreen';
+import './journey.css';
+
+/** « Le point » asks at most this many questions (the server's `config/compass.php › point_questions`). */
+const POINT_MAX = 4;
+const VERDICT_MS = 1900;
+const LEGEND = ['ready', 'almost', 'to_work', 'not_measured', 'not_seen'];
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** A call the API may throttle (429): tried again after a short wait, three times at most. */
+async function patient(fn) {
+  for (let i = 0; ; i += 1) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (e?.status !== 429 || i >= 2) throw e;
+      await wait(2500 * (i + 1));
+    }
+  }
+}
+
+/** The 1366 × 768 stage scaled to fit its frame (beside the nav bar, or the whole screen). */
+function useFit(ref) {
+  const [fit, setFit] = useState({ k: 1, x: 0, y: 0 });
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) return undefined;
+    const measure = () => {
+      const w = node.clientWidth;
+      const h = node.clientHeight;
+      if (!w || !h) return;
+      const k = Math.min(w / W, h / H);
+      setFit({ k, x: (w - W * k) / 2, y: (h - H * k) / 2 });
+    };
+    measure();
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
+    ro?.observe(node);
+    window.addEventListener('resize', measure);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [ref]);
+  return fit;
+}
+
+const typing = (e) => {
+  const tag = e.target?.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A' || e.target?.isContentEditable || e.target?.getAttribute?.('role') === 'button';
+};
+
+export default function Journey({ point = null, stops = null }) {
+  // the plan says how many questions today's « point » asks (2, or 4 for a five-minute session); the server caps at 4
+  const POINT_STOPS = Math.min(POINT_MAX, Math.max(1, Number(stops) || POINT_MAX));
+  const { t } = useTranslation('compass');
+  const navigate = useNavigate();
+  const { user, token } = useContext(AuthContext);
+  const [prefs, setPrefs] = useSoundPrefs();
+
+  const rootRef = useRef(null);
+  const hostRef = useRef(null);
+  const gatesRef = useRef(null);
+  const starsRef = useRef(null);
+  const fit = useFit(rootRef);
+
+  const [screen, setScreen] = useState('loading'); // loading | error | disabled | intro | class | ride | round | end | map
+  const [server, setServer] = useState(null);
+  const [picked, setPicked] = useState(() => new Set());
+  const [tick, setTick] = useState(null);
+  const [stop, setStop] = useState(null); // { q, mode, choices, title, num, color }
+  const [arrived, setArrived] = useState(false);
+  const [verdict, setVerdict] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [stars, setStars] = useState(0);
+  const [answers, setAnswers] = useState([]);
+  const [kind, setKind] = useState('check');
+  const [banner, setBanner] = useState(null);
+  const [readiness, setReadiness] = useState(null);
+  const [mapFailed, setMapFailed] = useState(false);
+  const [hereOn, setHereOn] = useState(false);
+  const [hint, setHint] = useState(true);
+  const [failed, setFailed] = useState(null);
+
+  // what the flow reads between calls (a ref is always the current value)
+  const flow = useRef({
+    session: null, // { uuid, kind, unit, targets, answers, pending }
+    availability: {},
+    missing: new Set(),
+    acked: 0, // the number of answers at which he chose « Continuer »
+    finished: new Set(),
+    lastDeal: new Map(),
+    alive: true,
+  });
+  const rideRef = useRef(null);
+  const sfxRef = useRef(null);
+  const stopRefCurrent = useRef(null);
+  stopRefCurrent.current = stop;
+  const grade = server?.grade ?? user?.grade ?? '3e';
+  const units = useMemo(() => unitsOf(grade), [grade]);
+  const unitInfo = useCallback(
+    (code) => {
+      const i = units.findIndex((u) => u.code === code);
+      const u = units[i];
+      return u ? { title: u.title, num: u.number ?? i + 1, color: ROOF[i % ROOF.length] } : { title: '', num: '·', color: ROOF[3] };
+    },
+    [units],
+  );
+  const schoolYear = useMemo(() => schoolYearOf(todayIso()), []);
+
+  // the one music, under the ride (SOUND.md)
+  useMusic('compass', { level: 0.48, on: screen !== 'loading' && screen !== 'disabled' && screen !== 'error' });
+
+  // ───────────── the ride (kit2d) lives as long as the page ─────────────
+  useEffect(() => {
+    const sfx = createSounds();
+    sfxRef.current = sfx;
+    const f = flow.current;
+    f.alive = true;
+    const ride = createRide({
+      host: hostRef.current,
+      parcels: () => gatesRef.current,
+      counter: () => starsRef.current ?? hostRef.current,
+      sfx,
+      onArrive: (k) => f.onArrive?.(k),
+      onCatch: (k) => f.onCatch?.(k),
+      onPass: () => f.onPass?.(),
+      onStar: () => {
+        setStars((s) => s + 1);
+        starsRef.current?.classList.remove('is-bump');
+        void starsRef.current?.offsetWidth;
+        starsRef.current?.classList.add('is-bump');
+      },
+    });
+    rideRef.current = ride;
+    if (import.meta.env.DEV) {
+      window.__cj = {
+        ride,
+        /** fast-forward the world by `sec` seconds (a walk's handle) */
+        ff(sec) {
+          for (let i = 0; i < sec * 60; i += 1) ride.step(1 / 60);
+        },
+        parcelDx: (k) => ride.parcelDx(k),
+        mode: () => ride.mode(),
+      };
+    }
+    return () => {
+      f.alive = false;
+      ride.destroy();
+      rideRef.current = null;
+      if (import.meta.env.DEV) delete window.__cj;
+    };
+  }, []);
+
+  const fail = useCallback((e) => {
+    // eslint-disable-next-line no-console
+    console.warn('[compass]', e?.code ?? e?.message ?? e);
+    setFailed(e?.message ?? 'error');
+    setScreen('error');
+  }, []);
+
+  const finishOnce = useCallback(
+    async (uuid) => {
+      const f = flow.current;
+      if (!uuid || f.finished.has(uuid)) return;
+      f.finished.add(uuid);
+      try {
+        await patient(() => finishCompass(token, uuid));
+      } catch (e) {
+        if (e?.code !== 'compass_not_active' && e?.status !== 404 && e?.status !== 409) {
+          f.finished.delete(uuid);
+          throw e;
+        }
+      }
+    },
+    [token],
+  );
+
+  // ───────────── the map ─────────────
+  const showMap = useCallback(async () => {
+    setScreen('map');
+    setHereOn(false);
+    setMapFailed(false);
+    rideRef.current?.reset();
+    rideRef.current?.park(BX);
+    try {
+      const [st, rd] = await Promise.all([patient(() => fetchCompass(token)), patient(() => fetchReadiness(token))]);
+      if (!flow.current.alive) return;
+      setServer(st);
+      setReadiness(rd);
+    } catch {
+      setMapFailed(true);
+    }
+  }, [token]);
+  useEffect(() => {
+    if (screen !== 'map' || !readiness) return undefined;
+    const id = setTimeout(() => {
+      setHereOn(true);
+      sfxRef.current?.reward();
+    }, 3000);
+    return () => clearTimeout(id);
+  }, [screen, readiness]);
+
+  // ───────────── the ride's flow ─────────────
+  const showBanner = useCallback((title, small) => {
+    setBanner({ title, small, id: Date.now() });
+    sfxRef.current?.whoosh();
+    setTimeout(() => setBanner(null), 1700);
+  }, []);
+
+  const toEnd = useCallback(() => {
+    const ride = rideRef.current;
+    flow.current.ending = true;
+    ride?.segment({ kind: 'end', ahead: 1400 });
+    ride?.go();
+  }, []);
+
+  /** The next stop: the question waiting on the server, else the engine's next; or the round's end, or the terminus. */
+  const nextStop = useCallback(async () => {
+    const f = flow.current;
+    const s = f.session;
+    if (!s || !f.alive) return;
+    const isPoint = s.kind === 'point';
+    let q = s.pending ?? null;
+    while (!q) {
+      if (isPoint && s.answers.length >= POINT_STOPS) return toEnd();
+      const view = journeyView(s, f.availability, f.missing);
+      if (view.finished || !view.next) {
+        if (isPoint && s.answers.length === 0) return navigate('/espace/plan?fait=0', { replace: true });
+        return toEnd();
+      }
+      const asked = s.answers.length;
+      if (!isPoint && asked > 0 && asked % ROUND === 0 && f.acked !== asked) {
+        // he rides on past the last shelter, slows down, and the round's card comes
+        const ride = rideRef.current;
+        ride?.go();
+        setTimeout(() => ride?.halt(), 2200);
+        setTimeout(() => {
+          if (!f.alive) return;
+          setScreen('round');
+          sfxRef.current?.medal();
+        }, 3000);
+        return undefined;
+      }
+      try {
+        q = await patient(() => fetchCompassQuestion(token, s.uuid, view.next.itemId, view.next.level));
+      } catch (e) {
+        if (e?.code === 'compass_no_question') {
+          f.missing.add(`${view.next.itemId}:${view.next.level}`);
+          continue;
+        }
+        if (e?.code === 'compass_limit_reached') return toEnd();
+        return fail(e);
+      }
+    }
+    if (!f.alive) return undefined;
+    s.pending = q;
+    const info = unitInfo(unitOfItem(q.itemId));
+    const mode = modeOf(q.content);
+    const choices = q.content?.question?.choices ? deal(q.content.question.choices, f.lastDeal.get(q.id) ?? null) : [];
+    f.lastDeal.set(q.id, choices.map((c) => c.id));
+    setVerdict(null);
+    setArrived(false);
+    setStop({ q, mode, choices, ...info });
+    rideRef.current?.segment({ kind: mode === 'parcels' ? 'zone' : 'stop', num: info.num, title: info.title, color: info.color });
+    rideRef.current?.go();
+    return undefined;
+  }, [token, unitInfo, toEnd, navigate, fail]);
+
+  /** Into the ride, at the stop where he is (a new round or a resume): the banner, then he rides on. */
+  const enterRide = useCallback(
+    (session) => {
+      const f = flow.current;
+      f.session = { ...session, answers: [...(session.answers ?? [])] };
+      f.ending = false;
+      setAnswers(f.session.answers);
+      setKind(session.kind ?? 'check');
+      setScreen('ride');
+      setHint(true);
+      rideRef.current?.reset();
+      rideRef.current?.park(BX);
+      if (session.kind === 'point') showBanner(t('ride.pointTitle'), t('ride.pointSmall', { count: POINT_STOPS }));
+      else {
+        const pos = positionOf(f.session.answers);
+        const round = pos.roundEnded ? pos.round + 1 : pos.round;
+        showBanner(t('ride.round', { n: round }), t('ride.roundSmall', { count: ROUND }));
+      }
+      setTimeout(() => nextStop(), 900);
+    },
+    [nextStop, showBanner, t],
+  );
+
+  // the server's verdict on his answer, then he rides on
+  const answer = useCallback(
+    async (value, unsure, k = null) => {
+      const f = flow.current;
+      const s = f.session;
+      const q = s?.pending;
+      if (!q || f.answering) return;
+      f.answering = true;
+      setBusy(true);
+      let result;
+      try {
+        result = await patient(() => answerCompassQuestion(token, s.uuid, q.id, value, unsure));
+      } catch (e) {
+        f.answering = false;
+        setBusy(false);
+        return fail(e);
+      }
+      if (!f.alive) return undefined;
+      const v = verdictOf(result);
+      const ride = rideRef.current;
+      setVerdict(v);
+      setStars((n) => n + STARS[v]);
+      sfxRef.current?.verdict(v);
+      sayFeedback(v);
+      if (k !== null) ride?.verdict(v, k);
+      else ride?.markShelter(v);
+      if (v === 'right') {
+        ride?.hop();
+        ride?.cheer(BX + 40, G - 240);
+        ride?.setFace('happy');
+      } else if (v === 'wrong') ride?.setFace('oops');
+      s.answers = [...s.answers, { itemId: q.itemId, level: q.level, correct: Boolean(result.correct), unsure: Boolean(result.unsure) }];
+      s.pending = null;
+      setAnswers(s.answers);
+      setTimeout(() => {
+        if (!f.alive) return;
+        f.answering = false;
+        setBusy(false);
+        ride?.setFace(null);
+        ride?.clearZone();
+        setVerdict(null);
+        setStop(null);
+        setArrived(false);
+        nextStop();
+      }, VERDICT_MS);
+      return undefined;
+    },
+    [token, nextStop, fail],
+  );
+
+  /** The terminus: the check is finished ONCE, then his map; « Le point » goes back to his plan. */
+  const arriveEnd = useCallback(async () => {
+    const f = flow.current;
+    const s = f.session;
+    setScreen('end');
+    try {
+      await finishOnce(s?.uuid);
+    } catch (e) {
+      return fail(e);
+    }
+    await wait(1400);
+    if (!f.alive) return undefined;
+    if (s?.kind === 'point') return navigate('/espace/plan?fait=1', { replace: true });
+    return showMap();
+  }, [finishOnce, fail, navigate, showMap]);
+
+  // the ride's events → the flow (the ride was made once; these handlers are always the current ones)
+  useEffect(() => {
+    const f = flow.current;
+    f.onArrive = (k) => {
+      if (k === 'end') return arriveEnd();
+      setArrived(true);
+      if (k === 'zone') {
+        setHint(true);
+        requestAnimationFrame(() => rideRef.current?.openParcels());
+      }
+      return undefined;
+    };
+    f.onCatch = (k) => {
+      const c = stopRefCurrent.current?.choices?.[k];
+      if (c) answer({ choiceId: c.id }, false, k);
+    };
+    f.onPass = () => answer(null, true, -1);
+  });
+
+  // ───────────── starting ─────────────
+  const startPoint = useCallback(
+    async (state, unit) => {
+      const f = flow.current;
+      if (state.active?.kind === 'point' && (!unit || state.active.unit === unit)) return enterRide(state.active);
+      const targets = pointTargets({ unit, grade: state.grade, availability: state.availability });
+      if (targets.length === 0) return navigate('/espace/plan?fait=0', { replace: true });
+      const body = { kind: 'point', unit, targets, pointerSource: 'student', schoolYear };
+      try {
+        let next;
+        try {
+          next = await patient(() => startCompass(token, body));
+        } catch (e) {
+          if (e?.code !== 'compass_point_in_progress') throw e;
+          await finishOnce(e.active ?? state.active?.uuid);
+          next = await patient(() => startCompass(token, body));
+        }
+        if (!f.alive) return undefined;
+        setServer(next);
+        return next.active ? enterRide(next.active) : navigate('/espace/plan?fait=0', { replace: true });
+      } catch (e) {
+        if (['compass_empty_scope', 'compass_unknown_unit', 'compass_check_in_progress', 'compass_no_question'].includes(e?.code)) {
+          return navigate('/espace/plan?fait=0', { replace: true });
+        }
+        return fail(e);
+      }
+    },
+    [token, schoolYear, enterRide, finishOnce, navigate, fail],
+  );
+
+  const startCheck = useCallback(
+    async (chosen) => {
+      const f = flow.current;
+      const state = server;
+      setBusy(true);
+      try {
+        const saved = await patient(() => saveCompassClass(token, chosen)).catch(() => null);
+        if (saved) setServer(saved);
+        let targets = targetsFor({ units: chosen, grade: state.grade, availability: state.availability });
+        if (targets.length === 0) targets = targetsFor({ units: null, grade: state.grade, availability: state.availability });
+        const body = { kind: 'check', targets, pointerSource: 'student', schoolYear };
+        let next;
+        try {
+          next = await patient(() => startCompass(token, body));
+        } catch (e) {
+          if (e?.code === 'compass_retake_too_early') return showMap();
+          if (e?.code !== 'compass_point_in_progress') throw e;
+          await finishOnce(e.active);
+          next = await patient(() => startCompass(token, body));
+        }
+        if (!f.alive) return undefined;
+        setServer(next);
+        f.acked = 0;
+        return enterRide(next.active);
+      } catch (e) {
+        return fail(e);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [server, token, schoolYear, enterRide, finishOnce, showMap, fail],
+  );
+
+  const load = useCallback(async () => {
+    setScreen('loading');
+    setFailed(null);
+    try {
+      const state = await patient(() => fetchCompass(token));
+      const f = flow.current;
+      if (!f.alive) return undefined;
+      setServer(state);
+      f.availability = state.availability ?? {};
+      const entry = entryOf(state, point);
+      if (entry === 'disabled') return setScreen('disabled');
+      if (entry === 'point') return startPoint(state, point ?? state.active?.unit);
+      if (entry === 'ride') {
+        // a round he ended and did not choose after: he chooses now; a question already served is asked again
+        const pos = positionOf(state.active.answers ?? []);
+        f.acked = pos.asked;
+        if (pos.roundEnded && !state.active.pending) {
+          f.session = { ...state.active, answers: [...state.active.answers] };
+          setAnswers(f.session.answers);
+          setKind('check');
+          rideRef.current?.park(BX);
+          return setScreen('round');
+        }
+        return enterRide(state.active);
+      }
+      if (entry === 'map') return showMap();
+      const mine = savedUnits(state);
+      setPicked(new Set(mine ?? []));
+      if (state.profile?.unitsSetAt) return setScreen('class');
+      setScreen('intro');
+      rideRef.current?.intro();
+      return undefined;
+    } catch (e) {
+      return fail(e);
+    }
+  }, [token, point, startPoint, enterRide, showMap, fail]);
+
+  useEffect(() => {
+    if (!token) return undefined;
+    const id = setTimeout(load, 0); // after the ride exists
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per page (and per « Le point » asked)
+  }, [token, point]);
+
+  // ───────────── his hands ─────────────
+  useEffect(() => {
+    if (screen !== 'ride') return undefined;
+    const key = (e) => {
+      if (typing(e)) return;
+      const ride = rideRef.current;
+      if (e.key === 'ArrowUp' || e.key === ' ' || e.key === 'w' || e.key === 'z') {
+        e.preventDefault();
+        if (ride?.jump()) setHint(false);
+      } else if (/^[1-4]$/.test(e.key)) ride?.want(Number(e.key) - 1);
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [screen]);
+  const onWorldDown = (e) => {
+    if (screen !== 'ride' || e.button > 0) return;
+    if (e.target.closest?.('button, input, .cj-screen, .cj-zq, .cj-hud')) return;
+    if (rideRef.current?.jump()) setHint(false);
+  };
+
+  // ───────────── what is drawn ─────────────
+  const isPoint = kind === 'point';
+  const pos = positionOf(answers);
+  const petals = isPoint ? answers.map(kindOf) : pos.roundEnded && screen === 'round' ? answers.slice(-ROUND).map(kindOf) : pos.petals;
+  const nPetals = isPoint ? POINT_STOPS : ROUND;
+  const cur = stop && !verdict ? petals.length : -1;
+  const soundOn = prefs.fx || prefs.music;
+  const readyStates = useMemo(() => new Map((readiness?.units ?? []).map((u) => [u.code, u.state])), [readiness]);
+  const chips = useMemo(() => nextChapters(readiness, 3), [readiness]);
+
+  const tap = (code) => {
+    setPicked((was) => {
+      const next = new Set(was);
+      if (next.has(code)) next.delete(code);
+      else next.add(code);
+      sfxRef.current?.press();
+      return next;
+    });
+    setTick(code);
+  };
+  const noQuestionIn = (code) => !targetsFor({ units: [code], grade, availability: server?.availability ?? {} }).length;
+  const chosenOrdered = units.filter((u) => picked.has(u.code)).map((u) => u.code);
+
+  return (
+    <div ref={rootRef} className="cj-root" data-cj-screen-name={screen} onPointerDown={onWorldDown}>
+      <div className="cj-stage" style={{ transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.k})` }}>
+        <div ref={hostRef} className="cj-host" />
+        <div ref={gatesRef} className="cj-gates">
+          {stop?.mode === 'parcels' && <Parcels key={stop.q.id} choices={stop.choices} onWant={(k) => rideRef.current?.want(k)} />}
+        </div>
+
+        {(screen === 'ride' || screen === 'round' || screen === 'end') && (
+          <div className="cj-hud">
+            <button type="button" className="cj-chip" onClick={() => navigate('/espace')} data-cj-leave>
+              ← {t('hud.leave')}
+            </button>
+            <span className="cj-chip is-soft">{isPoint ? t('ride.pointTitle') : t('hud.name')}</span>
+            <span className="cj-sp" />
+            <svg className="cj-rose" viewBox="-34 -34 68 68" role="img" aria-label={t('hud.rose')} data-cj-rose={petals.length}>
+              <g dangerouslySetInnerHTML={{ __html: rose(nPetals, petals, cur, 28) }} />
+            </svg>
+            <span ref={starsRef} className="cj-chip cj-stars" aria-label={t('hud.stars')} data-cj-stars={stars}>
+              ⭐ {stars}
+            </span>
+            <button
+              type="button"
+              className="cj-key"
+              aria-pressed={soundOn}
+              aria-label={t('hud.sound')}
+              title={t('hud.sound')}
+              onClick={() => setPrefs({ fx: !soundOn, music: !soundOn })}
+            >
+              {soundOn ? <Volume2 size={22} aria-hidden="true" /> : <VolumeX size={22} aria-hidden="true" />}
+            </button>
+          </div>
+        )}
+
+        {screen === 'ride' && (
+          <p className={`cj-hint cj-chip is-soft${hint ? '' : ' is-off'}`}>{stop?.mode === 'parcels' && arrived ? t('ride.zoneHint') : t('ride.hint')}</p>
+        )}
+
+        {screen === 'ride' && stop && arrived && stop.mode !== 'parcels' && (
+          <ShelterScreen key={stop.q.id} stop={stop} verdict={verdict} busy={busy} onAnswer={(v, u) => answer(v, u)} />
+        )}
+        {screen === 'ride' && stop && arrived && stop.mode === 'parcels' && <ZoneCard stop={stop} verdict={verdict} />}
+
+        {banner && (
+          <div key={banner.id} className="cj-banner" data-cj-banner>
+            {banner.title} <small>{banner.small}</small>
+          </div>
+        )}
+
+        {screen === 'intro' && (
+          <div className="cj-ov cj-intro" data-cj-intro>
+            <h1 className="cj-toon cj-pop">
+              {t('intro.title')} <span className="cj-bl">{t('intro.titleBlue')}</span>
+            </h1>
+            <svg className="cj-bigrose cj-pop" style={{ '--d': 200 }} viewBox="-34 -34 68 68" aria-hidden="true">
+              <g dangerouslySetInnerHTML={{ __html: bigRose() }} />
+            </svg>
+            <p className="cj-tag cj-pop" style={{ '--d': 250 }}>
+              {t('intro.tag')}
+            </p>
+            <div className="cj-card cj-say cj-pop" style={{ '--d': 900 }}>
+              {t('intro.sayHello')} <b>{t('intro.sayName')}</b>
+              {t('intro.sayRide')}
+              <br />
+              {t('intro.sayStops')} <b>{t('intro.sayMap')}</b>.
+            </div>
+            <div className="cj-facts">
+              {[t('intro.minutes'), t('intro.noMark'), t('intro.noClock')].map((s, i) => (
+                <span key={s} className="cj-chip is-soft cj-pop" style={{ '--d': 1300 + i * 130 }}>
+                  {s}
+                </span>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="cj-btn is-y is-big cj-go cj-pop"
+              style={{ '--d': 1750 }}
+              onClick={() => {
+                sfxRef.current?.press();
+                setScreen('class');
+              }}
+              data-cj-go
+            >
+              {t('intro.go')}
+            </button>
+          </div>
+        )}
+
+        {screen === 'class' && (
+          <div className="cj-ov cj-veil" data-cj-class>
+            <div className="cj-head">
+              <h2 className="cj-toon">
+                {t('class.title')} <span className="cj-bl">{t('class.titleBlue')}</span> {t('class.titleEnd')}
+              </h2>
+            </div>
+            <TramLine
+              stops={units}
+              stateOf={(code) => (picked.has(code) ? 'seen' : 'unseen')}
+              mode="pick"
+              onTap={tap}
+              tick={tick}
+              label={`${t('class.title')} ${t('class.titleBlue')} ${t('class.titleEnd')}`}
+            />
+            <div className="cj-foot" style={{ justifyContent: 'center' }}>
+              <span className="cj-chip is-soft" data-cj-count={picked.size}>
+                {t('class.count', { count: picked.size })}
+              </span>
+              <button
+                type="button"
+                className={`cj-btn is-y is-big${picked.size ? ' is-pulse' : ''}`}
+                disabled={!picked.size || busy}
+                onClick={() => startCheck(chosenOrdered)}
+                data-cj-class-go
+              >
+                {t('class.go')}
+              </button>
+              <button type="button" className="cj-btn is-quiet" disabled={busy} onClick={() => startCheck(null)} data-cj-dont-know>
+                {t('class.dontKnow')}
+              </button>
+            </div>
+            {picked.size > 0 && chosenOrdered.every(noQuestionIn) && <p className="cj-note">{t('class.noQuestion')}</p>}
+          </div>
+        )}
+
+        {screen === 'round' && (
+          <div className="cj-ov" data-cj-round>
+            <div className="cj-end cj-card cj-pop">
+              <h2 className="cj-toon" style={{ fontSize: 52 }}>
+                {t('round.title')} <span className="cj-bl">{t('round.titleBlue')}</span>
+              </h2>
+              <p style={{ fontSize: 23, margin: '20px 0 6px' }}>{t('round.body', { count: ROUND, stars })}</p>
+              <p className="cj-mut" style={{ fontSize: 18, marginBottom: 24 }}>
+                {t('round.saved')}
+              </p>
+              <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="cj-btn is-y is-big is-pulse"
+                  onClick={() => {
+                    flow.current.acked = flow.current.session.answers.length;
+                    enterRide(flow.current.session);
+                  }}
+                  data-cj-continue
+                >
+                  {t('round.continue')}
+                </button>
+                <button
+                  type="button"
+                  className="cj-btn"
+                  onClick={async () => {
+                    try {
+                      await finishOnce(flow.current.session?.uuid);
+                      showMap();
+                    } catch (e) {
+                      fail(e);
+                    }
+                  }}
+                  data-cj-to-map
+                >
+                  {t('round.map')}
+                </button>
+                <button type="button" className="cj-btn is-quiet" onClick={() => navigate('/espace')} data-cj-stop>
+                  {t('round.stop')}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {screen === 'end' && (
+          <div className="cj-msg is-end cj-card cj-pop" data-cj-terminus>
+            <h2 className="cj-toon" style={{ fontSize: 44 }}>
+              {t('end.title')}
+            </h2>
+            <p style={{ fontSize: 22, marginTop: 8 }}>{t('end.body')}</p>
+          </div>
+        )}
+
+        {screen === 'map' && (
+          <div className="cj-ov cj-veil" data-cj-map>
+            <div className="cj-head">
+              <h2 className="cj-toon">
+                {t('map.title')} <span className="cj-bl">{t('map.titleBlue')}</span>
+              </h2>
+              <span className="cj-sp" />
+              <div className="cj-legend">
+                {LEGEND.map((k) => (
+                  <span key={k}>
+                    <i
+                      style={{
+                        background: STOP_LOOK[k].fill,
+                        borderColor: STOP_LOOK[k].dashed ? '#8a94b8' : '#16203d',
+                        borderStyle: STOP_LOOK[k].dashed ? 'dashed' : 'solid',
+                      }}
+                    />
+                    {t(`states.${k}`)}
+                  </span>
+                ))}
+              </div>
+            </div>
+            {readiness ? (
+              <>
+                <TramLine
+                  stops={units}
+                  stateOf={(code) => readyStates.get(code) ?? 'not_seen'}
+                  mode="reveal"
+                  here={readiness.next?.unitCode ?? null}
+                  hereOn={hereOn}
+                  hereText={t('map.startHere')}
+                  label={`${t('map.title')} ${t('map.titleBlue')}`}
+                />
+                <div className="cj-foot cj-week cj-card cj-rise" style={{ '--d': 3300 }}>
+                  <div className="cj-week__text">
+                    <p style={{ fontSize: 21, fontWeight: 700 }}>{t('map.week')}</p>
+                    <p className="cj-mut" style={{ fontSize: 15.5, marginTop: 3 }}>
+                      {t('map.weekSub')}
+                    </p>
+                  </div>
+                  {chips.map((u, i) => (
+                    <span key={u.code} className={`cj-chip${i ? ' is-soft' : ''}`} style={{ fontSize: 16 }}>
+                      {i + 1} · {shortTitle(u.title)}
+                    </span>
+                  ))}
+                  {!server?.active && !server?.nextRetakeAt && (
+                    <button
+                      type="button"
+                      className="cj-btn is-quiet"
+                      onClick={() => {
+                        setPicked(new Set(savedUnits(server) ?? []));
+                        setScreen('class');
+                      }}
+                      data-cj-retake
+                    >
+                      {t('map.retake')}
+                    </button>
+                  )}
+                  <button type="button" className="cj-btn is-y is-big is-pulse" onClick={() => navigate('/espace/plan')} data-cj-plan>
+                    {t('map.plan')}
+                  </button>
+                </div>
+              </>
+            ) : (
+              mapFailed && (
+                <div className="cj-msg cj-card">
+                  <p style={{ fontSize: 22 }}>{t('map.none')}</p>
+                  <button type="button" className="cj-btn is-y" style={{ marginTop: 16 }} onClick={showMap}>
+                    {t('map.retry')}
+                  </button>
+                </div>
+              )
+            )}
+          </div>
+        )}
+
+        {screen === 'disabled' && (
+          <div className="cj-msg cj-card" data-cj-disabled>
+            <h2 className="cj-toon" style={{ fontSize: 34 }}>
+              {t('disabled.title')}
+            </h2>
+            <p style={{ fontSize: 20, margin: '12px 0 18px' }}>{t('disabled.body')}</p>
+            <button type="button" className="cj-btn is-y" onClick={() => navigate('/espace')}>
+              {t('disabled.back')}
+            </button>
+          </div>
+        )}
+
+        {screen === 'error' && (
+          <div className="cj-msg cj-card" role="alert" data-cj-error={failed ?? ''}>
+            <h2 className="cj-toon" style={{ fontSize: 34 }}>
+              {t('error.title')}
+            </h2>
+            <button type="button" className="cj-btn is-y" style={{ marginTop: 18 }} onClick={load}>
+              {t('error.retry')}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

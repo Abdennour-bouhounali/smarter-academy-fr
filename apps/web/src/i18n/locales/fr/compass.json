@@ -1,92 +1,95 @@
 {
   "meta": {
     "title": "Ma boussole",
-    "description": "Sache d’où tu pars, puis suis un plan pour chaque semaine jusqu’à la prochaine évaluation."
+    "description": "Un tour à vélo avec Zéro : quelques questions aux arrêts, et ta carte du brevet à l’arrivée."
+  },
+  "hud": {
+    "name": "Ma boussole",
+    "leave": "Mon espace",
+    "sound": "Son",
+    "stars": "Étoiles",
+    "rose": "Ta boussole : un pétale par arrêt"
   },
   "intro": {
-    "eyebrow": "Ma boussole",
-    "title": "Sache d’où tu pars",
-    "body": "Des questions courtes, très faciles au début, puis on te prépare un plan pour chaque semaine jusqu’à la prochaine évaluation.",
-    "minutes": "6 minutes par tour",
-    "saved": "Arrête-toi quand tu veux — tout est enregistré",
-    "start": "Commencer le bilan"
+    "title": "Ma",
+    "titleBlue": "boussole",
+    "tag": "Où en es-tu pour le brevet ?",
+    "sayHello": "Salut, moi c’est",
+    "sayName": "Zéro",
+    "sayRide": " ! On fait un tour à vélo ?",
+    "sayStops": "Quelques questions aux arrêts, et à l’arrivée tu as",
+    "sayMap": "ta carte",
+    "minutes": "10 minutes",
+    "noMark": "pas de note",
+    "noClock": "pas de chrono",
+    "go": "C’est parti ▶"
   },
-  "pointer": {
-    "eyebrow": "Bilan de départ · avant de commencer",
-    "title": "Où en est ta classe ?",
-    "body": "Choisis la dernière leçon vue en classe. On t’en propose une d’après la date.",
-    "suggested": "D’après la date",
-    "confirm": "Oui, c’est celle-là — on commence",
-    "notFollowing": "Je ne suis pas les cours d’une classe — je prends l’ordre des leçons d’après la date",
-    "inClass": "Tu es dans la classe « {{name}} ». En attendant que ton professeur indique lui-même où en est la classe, choisis la dernière leçon vue."
+  "class": {
+    "title": "Touche les arrêts",
+    "titleBlue": "déjà vus",
+    "titleEnd": "en classe",
+    "count_one": "{{count}} chapitre vu",
+    "count_other": "{{count}} chapitres vus",
+    "go": "C’est tout, en route ▶",
+    "dontKnow": "Je ne sais plus",
+    "noQuestion": "Pas encore de questions pour ces chapitres : on prend tout ton programme."
   },
-  "play": {
-    "bar": "Bilan de départ · tour {{n}}",
-    "position": "Question {{n}} du tour",
+  "ride": {
+    "round": "Manche {{n}}",
+    "roundSmall": "{{count}} arrêts · à ton rythme",
+    "pointTitle": "Le point",
+    "pointSmall": "{{count}} questions pour ta carte.",
+    "hint": "↑ ou clic : saute",
+    "zoneHint": "↑ sous le bon colis, ou clique-le · pas sûr : passe dessous",
+    "next": "Prochain arrêt",
+    "waiting": "Zéro attend la question…",
+    "zoneKicker": "Les colis · {{unit}}"
+  },
+  "stop": {
+    "typeHint": "⌨ tape le nombre",
+    "check": "Valider",
     "unsure": "Pas sûr",
-    "unsureOn": "Pas sûr ✓",
-    "check": "Vérifier",
+    "answer": "Ta réponse"
+  },
+  "feedback": {
     "right": "Bravo !",
-    "later": "On y reviendra",
-    "undo": "Annuler",
-    "sending": "…",
-    "stop": "Arrêter",
-    "soundOn": "Son activé",
-    "soundOff": "Son coupé",
-    "loading": "On prépare la question…",
-    "streakTitle": "{{count}} d’affilée !",
-    "streakBody": "Tu es sur la bonne voie. Les prochaines questions sont un peu plus difficiles.",
-    "progress": "Progression du tour"
+    "rightSub": "On repart.",
+    "wrong": "Pas cette fois.",
+    "wrongSub": "On y reviendra ensemble.",
+    "unsure": "C’est noté.",
+    "unsureSub": "« Pas sûr » ne compte pas contre toi."
   },
   "round": {
-    "title": "Bravo ! Tu as fini le tour {{n}}",
-    "found": "Voici ce qu’on a découvert jusqu’ici :",
-    "more": "Il reste des questions pour compléter le tableau (environ 6 minutes).",
-    "continue": "Continuer avec le tour {{n}}",
-    "stop": "Arrêter maintenant — tout est enregistré",
-    "seeReport": "Voir ce qu’on a découvert jusqu’ici"
+    "title": "Manche",
+    "titleBlue": "finie !",
+    "body": "{{count}} arrêts, {{stars}} étoiles.",
+    "saved": "Tout est gardé. Une autre manche complète ta carte quand tu veux.",
+    "continue": "Continuer ▶",
+    "map": "Voir ma carte",
+    "stop": "M’arrêter là — tout est gardé"
   },
-  "bands": {
-    "solid": "Solide",
-    "consolidate": "À consolider",
-    "start": "On commence par là",
-    "unseen": "Pas encore vérifié",
-    "unseenHint": "On le découvrira dans ton plan"
+  "end": {
+    "title": "Terminus !",
+    "body": "On regarde ta carte…"
   },
-  "report": {
-    "eyebrow": "Ma boussole",
-    "title": "Ma carte des savoir-faire",
-    "subtitle": "Savoir-faire vérifiés : {{count}}",
+  "map": {
+    "title": "Ta carte du",
+    "titleBlue": "brevet",
+    "week": "Cette semaine : 3 séances de 15 minutes",
+    "weekSub": "« Prêt » se gagne dans les leçons et l’entraînement. Un arrêt gris : pas encore vu en classe.",
+    "plan": "Mon plan ▶",
+    "retake": "Refaire ma boussole",
     "startHere": "Commence ici",
-    "also": "Et aussi",
-    "revise": "Revoir la leçon",
-    "reviseShort": "Revoir",
-    "soon": "Sa leçon est en préparation — une fiche de rappel arrive bientôt",
-    "needs": "Utile pour ce que tu étudies en ce moment",
-    "all": "Voir tous les savoir-faire ({{count}})",
-    "hideAll": "Masquer la liste",
-    "note": "Ni note ni pourcentage : cette carte sert à savoir par où commencer. Tu pourras refaire tout le bilan dans 7 jours.",
-    "nextRetake": "Nouveau bilan possible à partir du {{date}}",
-    "retake": "Refaire le bilan",
-    "none": "Tout ce qu’on a vérifié est solide. Bravo !",
-    "grade": {
-      "6e": "Programme de 6e",
-      "5e": "Programme de 5e",
-      "4e": "Programme de 4e",
-      "3e": "Programme de 3e"
-    },
-    "backToCheck": "Continuer le bilan"
+    "none": "Ta carte arrive : on n’a pas pu la charger.",
+    "retry": "Réessayer"
   },
-  "week": {
-    "title": "Mon plan de la semaine",
-    "revise": "Revoir : {{title}}",
-    "prepare": "Préparer : {{title}}",
-    "prepareHint": "La prochaine leçon de ta classe · « L’échauffement »",
-    "open": "Commencer",
-    "later": "Le plan complet de la semaine et les jours de travail arrivent bientôt.",
-    "milestone": "{{label}} dans {{count}} j",
-    "milestoneNow": "{{label}} : maintenant",
-    "empty": "Rien à faire pour l’instant — tout ce qu’on a vérifié est solide."
+  "states": {
+    "ready": "Prêt",
+    "almost": "Presque",
+    "to_work": "À travailler",
+    "not_measured": "Pas mesuré",
+    "not_seen": "Pas encore vu",
+    "coming": "Bientôt"
   },
   "disabled": {
     "title": "Ma boussole arrive bientôt pour ton niveau",
@@ -96,6 +99,5 @@
   "error": {
     "title": "Impossible de charger Ma boussole",
     "retry": "Réessayer"
-  },
-  "back": "Retour à mon espace"
+  }
 }

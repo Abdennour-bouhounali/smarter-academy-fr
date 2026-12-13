@@ -75,6 +75,12 @@ export default function ParentChapters() {
           </section>
         ),
       )}
+      {/* ONE quiet link: each question asked and its result (mockup boussole-jeu.html, tab 10) */}
+      <p className="pt-1 text-center">
+        <Link to="/parent/questions" className="text-sm text-slate-500 underline underline-offset-2" data-parent-detail-link>
+          {t('space.chapters.detail')}
+        </Link>
+      </p>
     </div>
   );
 }

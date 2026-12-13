@@ -80,7 +80,9 @@ export default function StudentHome() {
   // The compass off (config/features.js): never asked for — the home opens at once in its `off` state.
   const compassOn = isFeatureOn('compass');
   const hubScreen = useHubScreen();
-  const hubHome = hubScreen && !compassOn;
+  // Since 2026-12-13 the game's home is also the compass's: with « Ma boussole » on, its first thing is « Ton plan »
+  // (HubHome › HomeBoard, mockup boussole-jeu.html tab 8); the plain page below keeps the compass's section.
+  const hubHome = hubScreen;
   const [compass, setCompass] = useState(null);
   const [compassLoaded, setCompassLoaded] = useState(!compassOn);
   useEffect(() => {
@@ -164,6 +166,7 @@ export default function StudentHome() {
         resume={resume}
         mapTo="/espace/cours"
         refresh={tick}
+        planOn={compassOn}
       />
     );
   }
