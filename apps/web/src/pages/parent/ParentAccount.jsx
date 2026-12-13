@@ -5,6 +5,8 @@ import { AuthContext } from '../../context/AuthContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { updateChild } from '../../services/familyService';
 import { gradeName } from '../../features/family/gradeName';
+import InviteFamily from '../../features/family/share/InviteFamily';
+import AssociationCodeLine from '../../features/access/association/AssociationCodeLine';
 
 const LINE = 'flex min-h-[56px] items-center gap-3 border-b border-[#EEF0F8] px-1 last:border-b-0';
 
@@ -90,8 +92,11 @@ export default function ParentAccount() {
       <section className="rounded-2xl border border-[#E1E4F2] bg-white px-3">
         <Line to="/parent/enfant" title={t('space.account.addChild')} />
         <Line to="/parent/lier" title={t('space.account.linkChild')} hint={t('space.account.linkChildHint')} />
+        <AssociationCodeLine />
         <Line to="/parent/protection" title={t('space.account.guide')} />
       </section>
+
+      <InviteFamily />
 
       <button type="button" onClick={leave} className="min-h-[48px] w-full rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">
         {t('space.account.logout')}

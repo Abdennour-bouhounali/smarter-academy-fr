@@ -24,6 +24,7 @@ export const fetchMyReport = (token, week = 0) => call(`/student/parents/report?
 export const fetchChildProgress = (token, studentId) =>
   call(`/parent/children/${encodeURIComponent(studentId)}/progress`, get(token), KEY);
 export const fetchMyProgress = (token) => call('/student/parents/progress', get(token), KEY);
+export const fetchMyReadiness = (token) => call('/student/parents/readiness', get(token), KEY);
 
 // La préparation au brevet, un état par chapitre (PARENT_SPACE.md §4ter) — puis un chapitre.
 export const fetchChildReadiness = (token, studentId) =>
@@ -43,6 +44,11 @@ const linkPath = (linkToken) => `/parent-link/${encodeURIComponent(linkToken)}`;
 export const openParentLink = (linkToken, pass) => call(linkPath(linkToken), withPass(pass), KEY);
 export const fetchLinkReport = (linkToken, pass, week = 0) => call(`${linkPath(linkToken)}/report?week=${week}`, withPass(pass), KEY);
 export const fetchLinkProgress = (linkToken, pass) => call(`${linkPath(linkToken)}/progress`, withPass(pass), KEY);
+// The same « Aujourd'hui », « Chapitres » and « Voir le détail » as the parent's account (PARENT_SPACE.md §2).
+export const fetchLinkReadiness = (linkToken, pass) => call(`${linkPath(linkToken)}/readiness`, withPass(pass), KEY);
+export const fetchLinkPlan = (linkToken, pass) => call(`${linkPath(linkToken)}/plan`, withPass(pass), KEY).then((d) => d?.plan ?? null);
+export const fetchLinkCompass = (linkToken, pass) =>
+  call(`${linkPath(linkToken)}/compass`, withPass(pass), KEY).then((d) => ({ checks: Array.isArray(d?.checks) ? d.checks : [] }));
 const postPin = (linkToken, action, pin) => call(`${linkPath(linkToken)}/${action}`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -59,7 +65,9 @@ const open = (method, body) => ({
 });
 
 // Le lien d'entrée du parent : pas de mot de passe. `code` de l'erreur : `registration_closed`, `consent_needed`.
-export const requestSignInLink = (email, acceptLegal) => call('/auth/sign-in-link', open('POST', { email, accept_legal: acceptLegal }), KEY);
+// `parrain` : le code d'une famille qui l'a invité (/parents?parrain=…), ignoré s'il est inconnu.
+export const requestSignInLink = (email, acceptLegal, parrain = null) =>
+  call('/auth/sign-in-link', open('POST', { email, accept_legal: acceptLegal, ...(parrain ? { parrain } : {}) }), KEY);
 export const consumeSignInLink = (linkToken) => call('/auth/sign-in-link/consume', open('POST', { token: linkToken }), KEY);
 
 // La page qu'ouvre le courriel de demande d'accord : le jeton est la porte.

@@ -13,12 +13,13 @@ const marketing = json('marketing');
 const auth = json('auth');
 const access = json('access');
 const student = json('student');
+const parents = json('parents');
 const methode = readFileSync(new URL('./Methode.jsx', import.meta.url), 'utf8');
 
 const values = (node) => (typeof node === 'string' ? [node] : Object.values(node).flatMap(values));
 
 describe('the public copy', () => {
-  const all = [marketing, auth, access].flatMap(values);
+  const all = [marketing, auth, access, parents].flatMap(values);
 
   it('holds no Arabic and no Algerian reference', () => {
     for (const s of all) {
@@ -28,7 +29,7 @@ describe('the public copy', () => {
   });
 
   it('claims nothing the product does not do today', () => {
-    for (const s of values(marketing)) {
+    for (const s of [...values(marketing), ...values(parents)]) {
       expect(s, s).not.toMatch(/Terminale|\b50\sexercices|\b10\sexercices|2007|35\s?€|manuel|livre scolaire/i);
     }
     // No lesson is open: the home page has a sentence for that case, never « 0 leçon ».

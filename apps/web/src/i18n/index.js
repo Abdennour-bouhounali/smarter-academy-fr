@@ -74,6 +74,14 @@ const ON_DEMAND_NAMESPACES = {
   // « Ma boussole » : la jauge de départ, le rapport et la semaine (YEAR_COMPASS.md). Lu seulement sous la
   // frontière paresseuse de /espace/boussole ; la carte de l'accueil lit `student.compassCard`.
   compass: () => import('./locales/fr/compass.json'),
+  // « Brevet blanc » : la copie d'entraînement sur plusieurs chapitres (/espace/brevet-blanc, features/brevet/).
+  brevet: () => import('./locales/fr/brevet.json'),
+  // « Codes associations » : l'écran de l'administrateur, la fiche imprimable et « J'ai un code » du parent
+  // (features/access/association/, chacun lot paresseux sous <Suspense>).
+  association: () => import('./locales/fr/association.json'),
+  // « Pour les parents » : la première page publique écrite pour le parent (/parents). Lu seulement par
+  // pages/ParentsLanding.jsx, lot paresseux demandé avec son texte (App.jsx).
+  parents: () => import('./locales/fr/parents.json'),
 };
 
 const onDemandBackend = {

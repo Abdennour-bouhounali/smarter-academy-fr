@@ -1,5 +1,6 @@
 import { useState, useContext, useEffect } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
+import { storedParrain } from '../features/family/share/referralService';
 import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../context/AuthContext';
 import { Eye, EyeOff, GraduationCap, Presentation, Users } from 'lucide-react';
@@ -131,6 +132,8 @@ export default function Register() {
         accountType,
         ...(isStudent ? { birthDate: family.birthDate, guardianEmail: minor ? guardian : '' } : {}),
         ...(pendingJoin && accountType === 'student' ? { classJoinLink: pendingJoin.token, classJoinConsent: true } : {}),
+        // a parent who came by another family's link (/parents?parrain=CODE): the code travels with her sign-up
+        ...(accountType === 'parent' && storedParrain() ? { parrain: storedParrain() } : {}),
       });
       login(data.user, data.token);
       // Le compte existe, mais l'adresse n'est pas encore prouvée : l'espace

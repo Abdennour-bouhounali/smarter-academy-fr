@@ -473,8 +473,8 @@
       "open_other": "{{count}} savoir-faire ne sont pas encore mesurés.",
       "notSeen": "La classe n’a pas encore vu ce chapitre. Ce n’est pas une faiblesse.",
       "coming": "Les leçons de ce chapitre arrivent bientôt sur la plateforme.",
-      "more_one": "et {{count}} autre point",
-      "more_other": "et {{count}} autres points",
+      "more_one": "et {{count}} autre leçon",
+      "more_other": "et {{count}} autres leçons",
       "detail": "Voir le détail des exercices"
     },
     "account": {
@@ -505,5 +505,86 @@
         "unsure": "pas sûr"
       }
     }
+  },
+  "compassProgress": {
+    "title": "Depuis le point de départ ({{date}})",
+    "ready_one": "{{count}} chapitre prêt",
+    "ready_other": "{{count}} chapitres prêts",
+    "almost_one": "{{count}} presque prêt",
+    "almost_other": "{{count}} presque prêts",
+    "up": "{{title}} : maintenant « {{state}} ».",
+    "down": "{{title}} : à reprendre. Ce chapitre fait partie de son plan.",
+    "work": "{{title}} : à travailler. Ce chapitre fait partie de son plan.",
+    "more_one": "Et {{count}} autre chapitre a avancé.",
+    "more_other": "Et {{count}} autres chapitres ont avancé.",
+    "state": {
+      "ready": "prêt",
+      "almost": "presque"
+    }
+  },
+  "share": {
+    "meta": "La carte de résultat",
+    "line": "Envoyer la carte des progrès de {{name}}",
+    "invite": {
+      "title": "Inviter une famille",
+      "lead": "Les familles nous découvrent surtout par d’autres familles. Voici votre lien personnel :",
+      "messageLabel": "Le message envoyé",
+      "message": "Bonjour ! Mon enfant travaille ses maths sur Smarter Academy : des leçons qui se jouent, et chaque semaine je reçois un point simple sur ses progrès. Si ça peut aider le vôtre, voici le lien : {{url}}",
+      "button": "Partager",
+      "status": {
+        "shared": "Merci d’avoir partagé !",
+        "copied": "Message copié : collez-le dans WhatsApp.",
+        "failed": "Copiez le lien ci-dessus pour l’envoyer."
+      },
+      "joined_one": "{{count}} famille vous a rejoint.",
+      "joined_other": "{{count}} familles vous ont rejoint."
+    },
+    "card": {
+      "title": "La carte de {{name}}",
+      "sentence": "Cette carte montre le prénom de {{name}} et ses chapitres prêts ou presque prêts, rien d’autre : ni son nom, ni son collège, ni ses réponses.",
+      "sentenceProgress": "Cette carte montre le prénom de {{name}} et ses chapitres prêts ou presque prêts, avant et aujourd’hui, rien d’autre : ni son nom, ni son collège, ni ses réponses.",
+      "notYet": "La carte de {{name}} apparaîtra dès qu’un chapitre sera prêt ou presque prêt. Elle ne montre que de bonnes nouvelles.",
+      "aria": "La carte de {{name}} sur Smarter Academy",
+      "eyebrow": "BREVET DE MATHS",
+      "subtitle": "avance chapitre après chapitre",
+      "before": "AVANT",
+      "today": "AUJOURD’HUI",
+      "since": "le {{date}}",
+      "outOf": "sur {{total}}",
+      "label": {
+        "ready_one": "chapitre prêt",
+        "ready_other": "chapitres prêts",
+        "almost_one": "chapitre presque prêt",
+        "almost_other": "chapitres presque prêts",
+        "both_one": "chapitre prêt ou presque prêt",
+        "both_other": "chapitres prêts ou presque prêts"
+      },
+      "splitReady_one": "{{count}} prêt · {{almost}} presque",
+      "splitReady_other": "{{count}} prêts · {{almost}} presque",
+      "legendReady": "prêt",
+      "legendAlmost": "presque prêt",
+      "date": "Carte du {{date}}",
+      "send": "Envoyer la carte",
+      "preparing": "La carte se prépare…",
+      "shareText": "Les progrès de {{name}} en maths. {{url}}",
+      "status": {
+        "shared": "Carte envoyée. Merci !",
+        "downloaded": "La carte est dans vos téléchargements : vous pouvez l’envoyer comme une photo.",
+        "failed": "La carte n’a pas pu se préparer. Réessayez dans un instant."
+      },
+      "back": "Retour aux chapitres"
+    }
+  },
+  "reader": {
+    "lessonCount_one": "{{count}} point sur {{total}}",
+    "lessonCount_other": "{{count}} points sur {{total}}",
+    "lessonCountBare_one": "{{count}} point",
+    "lessonCountBare_other": "{{count}} points",
+    "unknownLesson": "Une leçon de ce chapitre",
+    "nextLesson": "À revoir : {{lesson}}",
+    "seeDetail": "Voir le détail",
+    "statements": "Les savoir-faire, dans les mots du professeur",
+    "back": "Retour",
+    "weekTitle": "La semaine en détail"
   }
 }

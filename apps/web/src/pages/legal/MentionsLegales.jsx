@@ -10,7 +10,7 @@ import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 /**
  * MENTIONS LÉGALES — l'identité de l'éditeur et de l'hébergeur.
  *
- * Tout ce qui est affirmé ici est vérifiable dans le dépôt : l'éditeur vient
+ * Tout ce qui est affirmé ici est vérifiable dans le dépôt : l'éditeur vient
  * de config/legal.php, l'hébergeur de la configuration de déploiement. Aucun
  * prestataire qui ne serait pas réellement utilisé ne doit figurer sur cette
  * page — une mention inexacte est plus coûteuse qu'une mention absente.
@@ -32,7 +32,7 @@ export default function MentionsLegalesPage() {
     >
       <LegalSection id="editeur" title="Éditeur du site">
         <LegalParagraph>
-          Le site Smarter Academy, accessible à l’adresse smarter-academy.fr, est édité par :
+          Le site Smarter Academy, accessible à l’adresse smarter-academy.fr, est édité par :
         </LegalParagraph>
         <div className="glass-card p-6 sm:p-7">
           <p className="font-space font-bold text-slate-900 text-lg mb-3">
@@ -40,27 +40,27 @@ export default function MentionsLegalesPage() {
           </p>
           <dl className="font-inter text-slate-600 text-base leading-relaxed space-y-1.5">
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-slate-400">Forme juridique :</dt>
+              <dt className="text-slate-400">Forme juridique :</dt>
               <dd>Entrepreneur individuel</dd>
             </div>
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-slate-400">SIREN :</dt>
+              <dt className="text-slate-400">SIREN :</dt>
               <dd className="font-mono-jetbrains">937795003</dd>
             </div>
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-slate-400">Code APE :</dt>
+              <dt className="text-slate-400">Code APE :</dt>
               <dd className="font-mono-jetbrains">85.59B</dd>
             </div>
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-slate-400">Immatriculation :</dt>
+              <dt className="text-slate-400">Immatriculation :</dt>
               <dd>Registre national des entreprises (RNE), le 31/08/2026</dd>
             </div>
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-slate-400">Siège :</dt>
+              <dt className="text-slate-400">Siège :</dt>
               <dd>54 rue des Roseaux, 31400 Toulouse, France</dd>
             </div>
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-slate-400">Courriel :</dt>
+              <dt className="text-slate-400">Courriel :</dt>
               <dd>
                 <a
                   href={`mailto:${EMAIL}`}
@@ -94,26 +94,26 @@ export default function MentionsLegalesPage() {
       </LegalSection>
 
       <LegalSection id="hebergeur" title="Hébergeur">
-        <LegalParagraph>Le site et ses données sont hébergés par :</LegalParagraph>
+        <LegalParagraph>Le site et ses données sont hébergés par :</LegalParagraph>
         <div className="glass-card p-6 sm:p-7">
           <p className="font-space font-bold text-slate-900 text-lg mb-3">
             Hostinger International Ltd
           </p>
           <dl className="font-inter text-slate-600 text-base leading-relaxed space-y-1.5">
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-slate-400">Adresse :</dt>
+              <dt className="text-slate-400">Adresse :</dt>
               <dd>61 Lordou Vironos Street, 6023 Larnaca, Chypre</dd>
             </div>
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-slate-400">Serveur :</dt>
+              <dt className="text-slate-400">Serveur :</dt>
               <dd className="font-mono-jetbrains">server2120</dd>
             </div>
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-slate-400">Localisation :</dt>
+              <dt className="text-slate-400">Localisation :</dt>
               <dd>France / Union européenne</dd>
             </div>
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-slate-400">Sauvegardes :</dt>
+              <dt className="text-slate-400">Sauvegardes :</dt>
               <dd>Lituanie (Union européenne)</dd>
             </div>
           </dl>
@@ -149,22 +149,22 @@ export default function MentionsLegalesPage() {
         <LegalParagraph>
           L’ensemble des éléments composant le site — textes, énoncés, exercices, corrections,
           illustrations, figures interactives, animations, code source, interface, charte graphique
-          et marque « Smarter Academy » — est protégé par le droit de la propriété intellectuelle
+          et marque « Smarter Academy » — est protégé par le droit de la propriété intellectuelle
           et demeure la propriété de l’éditeur, sauf mention contraire.
         </LegalParagraph>
         <LegalParagraph>
-          La création d’un compte, gratuit ou Premium, confère un droit d’usage personnel et non
+          La création d’un compte confère un droit d’usage personnel et non
           exclusif des contenus, à des fins strictement pédagogiques et non commerciales. Sont
-          notamment interdits, sans autorisation écrite préalable :
+          notamment interdits, sans autorisation écrite préalable :
         </LegalParagraph>
         <LegalList>
           <li>
             la reproduction, la diffusion ou la mise à disposition de tout ou partie des contenus,
-            y compris par capture d’écran ou par recopie d’énoncés ;
+            y compris par capture d’écran ou par recopie d’énoncés ;
           </li>
           <li>
             l’extraction ou la réutilisation systématique de la base de leçons et d’exercices, y
-            compris par des moyens automatisés ;
+            compris par des moyens automatisés ;
           </li>
           <li>
             le partage d’identifiants de connexion permettant à des tiers d’accéder aux contenus.
@@ -182,19 +182,19 @@ export default function MentionsLegalesPage() {
           L’éditeur apporte le plus grand soin à l’exactitude mathématique et pédagogique des
           contenus publiés. Il ne peut toutefois garantir qu’ils sont exempts de toute erreur, ni
           qu’ils correspondent en permanence à l’état le plus récent des programmes officiels ou
-          aux attentes particulières d’un établissement. Les contenus sont un support de travail :
+          aux attentes particulières d’un établissement. Les contenus sont un support de travail :
           ils ne se substituent ni à l’enseignement dispensé en classe, ni à un avis professionnel.
         </LegalParagraph>
         <LegalCallout tone="blue" title="Signaler une erreur">
           <p>
-            Chaque leçon comporte un bouton « Signaler » qui permet de transmettre une erreur
+            Chaque leçon comporte un bouton « Signaler » qui permet de transmettre une erreur
             repérée dans un énoncé ou une correction. C’est le moyen le plus rapide de la faire
             corriger.
           </p>
         </LegalCallout>
         <LegalParagraph>
           L’éditeur s’efforce d’assurer la disponibilité du service, sans y être tenu de manière
-          permanente : l’accès peut être interrompu pour maintenance, mise à jour ou en cas
+          permanente : l’accès peut être interrompu pour maintenance, mise à jour ou en cas
           d’incident technique, y compris chez l’hébergeur. Sa responsabilité ne saurait être
           engagée à raison d’une indisponibilité temporaire, ni des dommages résultant d’une
           utilisation du site non conforme aux{' '}
@@ -212,7 +212,7 @@ export default function MentionsLegalesPage() {
       <LegalSection id="documents" title="Autres documents">
         <LegalParagraph>
           Les règles d’utilisation du service et le traitement des données personnelles sont
-          détaillés dans deux documents distincts :
+          détaillés dans deux documents distincts :
         </LegalParagraph>
         <LegalList>
           <li>
@@ -222,7 +222,7 @@ export default function MentionsLegalesPage() {
             >
               Conditions générales d’utilisation
             </Link>{' '}
-            — inscription, offres, abonnement, résiliation.
+            — inscription, accord du parent, gratuité, suppression du compte.
           </li>
           <li>
             <Link

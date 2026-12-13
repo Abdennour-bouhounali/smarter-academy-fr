@@ -5,6 +5,7 @@ import { AuthContext } from '../../context/AuthContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { requestSignInLink } from '../../services/familyService';
 import ParentDoor, { DoorButton, DoorCard, DoorError, doorInputClass } from '../../features/family/ParentDoor';
+import { storedParrain } from '../../features/family/share/referralService';
 
 /**
  * /parent/entrer — l'entrée du PARENT (PARENT_SPACE.md §2quater ; écran 1 de docs/reports/mockups/espace-parent.html).
@@ -31,7 +32,7 @@ export default function ParentEnter() {
     setBusy(true);
     try {
       // La phrase sous le bouton EST l'accord : continuer, c'est accepter (une seule action sur l'écran).
-      await requestSignInLink(email.trim(), true);
+      await requestSignInLink(email.trim(), true, storedParrain());
       setSentTo(email.trim());
     } catch (err) {
       setError(err.message);

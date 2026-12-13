@@ -1,0 +1,121 @@
+/* L'avant / après sur « Ta carte du brevet » (ProgressStrip, ProgressStops, RetakeLater) */
+.cjp-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 112px;
+  width: fit-content;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 22px;
+  white-space: nowrap;
+  z-index: 1;
+}
+.cjp-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cjp-kick {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.cjp-counts {
+  display: inline-flex;
+  gap: 6px;
+}
+.cjp-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 700;
+  border: 3px solid;
+}
+.cjp-pill.is-ready {
+  background: #e3f7ec;
+  border-color: #2fbf71;
+  color: #146c3e;
+}
+.cjp-pill.is-almost {
+  background: #e7eeff;
+  border-color: #3b6cf6;
+  color: #22409c;
+}
+.cjp-arrow {
+  font-size: 28px;
+  color: var(--line);
+}
+.cjp-again {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #fff4dc;
+  border: 3px solid #f5b638;
+  color: #7a5300;
+  font-size: 16px;
+  font-weight: 700;
+}
+.cjp-later {
+  height: 42px;
+  font-size: 15px;
+}
+
+/* the old colour on a moved stop: in with the stop, then melted away to today's colour */
+.cjp-layer {
+  pointer-events: none;
+  overflow: hidden;
+}
+.cjp-was {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    cj-stin 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) forwards,
+    cjp-melt 0.8s ease-in forwards;
+  animation-delay: calc(var(--d) * 1ms), calc(var(--melt) * 1ms);
+}
+@keyframes cjp-melt {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.2);
+    visibility: hidden;
+  }
+}
+.cjp-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cjp-ring 1.1s ease-out forwards;
+  animation-delay: calc((var(--melt) + 300) * 1ms);
+}
+@keyframes cjp-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cjp-was,
+  .cjp-ring {
+    display: none;
+  }
+}

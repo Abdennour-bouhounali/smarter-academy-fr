@@ -2,6 +2,18 @@ import { useTranslation } from 'react-i18next';
 import { BookOpen, CalendarCheck, CheckCircle2, Clock, Gamepad2, LogOut, Sparkles, Target } from 'lucide-react';
 import MathLabel from '../../lessons/common/components/MathLabel';
 import { barPercent, formatDuration, shortDate, weekdayOf } from './format';
+import { lessonCount } from './weekFacts';
+
+/** The lessons of what became mastered: the server's `lessons` (title, count, total), else grouped from the items. */
+function masteredLessons(mastered) {
+  if (Array.isArray(mastered.lessons)) return mastered.lessons;
+  const byTitle = new Map();
+  for (const m of mastered.items ?? []) {
+    const title = m.lessonTitle ?? m.title;
+    byTitle.set(title, { title, count: (byTitle.get(title)?.count ?? 0) + 1, total: null });
+  }
+  return [...byTitle.values()];
+}
 
 function Tile({ icon: Icon, label, value, hint, tone }) {
   return (
@@ -50,7 +62,7 @@ export default function WeekReport({ report, audience = 'parent' }) {
         <Tile icon={CalendarCheck} tone="bg-emerald-50 text-emerald-600" label={t('report.activeDays')} value={t('report.activeDaysValue', { count: time.activeDays })} />
         <Tile
           icon={LogOut}
-          tone="bg-rose-50 text-rose-600"
+          tone="bg-slate-100 text-slate-600"
           label={t('report.away')}
           value={formatDuration(t, time.awaySeconds)}
           hint={t('report.awayHint', { count: time.leaves })}
@@ -92,7 +104,7 @@ export default function WeekReport({ report, audience = 'parent' }) {
               <p className="font-inter text-[11px] font-semibold text-nav-accent sm:hidden">{d.studySeconds >= 60 ? Math.floor(d.studySeconds / 60) : ''}</p>
               <p className="font-inter text-[11px] text-slate-400">{shortDate(d.date)}</p>
               {d.awaySeconds >= 60 && (
-                <p className="mt-0.5 font-inter text-[10px] font-semibold text-rose-600 sm:text-[11px]">↗ {formatDuration(t, d.awaySeconds)}</p>
+                <p className="mt-0.5 font-inter text-[10px] font-semibold text-slate-500 sm:text-[11px]">↗ {formatDuration(t, d.awaySeconds)}</p>
               )}
             </div>
           ))}
@@ -100,7 +112,7 @@ export default function WeekReport({ report, audience = 'parent' }) {
         <div className="mt-4 flex flex-wrap gap-4 font-inter text-xs text-slate-600">
           <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-indigo-500" />{t('report.legendStudy')}</span>
           <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-amber-400" />{t('report.legendGame')}</span>
-          <span className="flex items-center gap-1.5"><span className="font-semibold text-rose-600">↗</span>{t('report.legendAway')}</span>
+          <span className="flex items-center gap-1.5"><span className="font-semibold text-slate-500">↗</span>{t('report.legendAway')}</span>
         </div>
         <details className="mt-4 rounded-xl bg-slate-50 p-3">
           <summary className="cursor-pointer font-space text-sm font-semibold text-slate-800">{t('report.howTitle')}</summary>
@@ -156,14 +168,24 @@ export default function WeekReport({ report, audience = 'parent' }) {
         {report.mastered.count === 0 ? (
           <p className="font-inter text-sm text-slate-500">{t('report.masteredNone')}</p>
         ) : (
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {report.mastered.items.map((m) => (
-              <li key={m.code} className="rounded-xl bg-indigo-50/60 px-3 py-2">
-                <p className="font-inter text-sm font-semibold text-slate-800"><MathLabel>{m.title}</MathLabel></p>
-                {m.lessonTitle && <p className="font-inter text-xs text-slate-500"><MathLabel>{m.lessonTitle}</MathLabel></p>}
-              </li>
-            ))}
-          </ul>
+          <>
+            {/* Les mots du parent : la leçon et un compte ; l'énoncé du savoir-faire reste derrière « Voir le détail ». */}
+            <ul className="grid gap-2 sm:grid-cols-2" data-mastered-lessons>
+              {masteredLessons(report.mastered).map((l) => (
+                <li key={l.title} className="rounded-xl bg-indigo-50/60 px-3 py-2">
+                  <p className="font-inter text-sm font-semibold text-slate-800"><MathLabel>{l.title}</MathLabel></p>
+                  <p className="font-inter text-xs text-slate-500">{lessonCount(t, l)}</p>
+                </li>
+              ))}
+            </ul>
+            <details className="mt-3 font-inter text-[13px] text-slate-600" data-statements>
+              <summary className="cursor-pointer text-slate-500 underline underline-offset-2">{t('reader.seeDetail')}</summary>
+              <p className="mt-1.5 text-[12px] font-bold text-slate-500">{t('reader.statements')}</p>
+              <ul className="mt-1 grid gap-1">
+                {report.mastered.items.map((m) => <li key={m.code}><MathLabel>{m.title}</MathLabel></li>)}
+              </ul>
+            </details>
+          </>
         )}
       </Section>
     </div>

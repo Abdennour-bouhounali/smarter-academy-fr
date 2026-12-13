@@ -104,6 +104,25 @@ export function LegalCallout({ tone = 'blue', title, children }) {
 }
 
 /**
+ * UN MANQUE À COMBLER PAR L'ÉDITEUR — jamais une valeur inventée.
+ *
+ * Ce que le code ne dit pas (le prestataire d'envoi des courriels, une durée de
+ * conservation que rien n'applique…) n'est pas deviné : la page l'affiche,
+ * visiblement, entre crochets, jusqu'à ce que l'éditeur le remplisse. Chaque
+ * marque est comptée par `legalPages.render.test.jsx`.
+ */
+export function LegalTodo({ children }) {
+  return (
+    <mark
+      data-legal-todo
+      className="rounded bg-amber-100 px-1.5 py-0.5 font-inter font-semibold text-amber-900"
+    >
+      [À COMPLÉTER : {children}]
+    </mark>
+  );
+}
+
+/**
  * Un tableau. Toujours enveloppé dans un conteneur qui défile
  * horizontalement : à 400 px de large, un tableau à trois colonnes déborde,
  * et un document légal illisible sur téléphone n'est pas opposable
@@ -191,7 +210,7 @@ export default function LegalPage({ eyebrow, title, intro, updatedAt, children }
             )}
             {updatedAt && (
               <p className="font-mono-jetbrains text-slate-400 text-xs uppercase tracking-wider mt-5">
-                Dernière mise à jour : {updatedAt}
+                Dernière mise à jour : {updatedAt}
               </p>
             )}
           </motion.div>

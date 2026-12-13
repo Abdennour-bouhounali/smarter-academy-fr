@@ -14,10 +14,7 @@ const parse = (iso) => {
   const [y, m, d] = String(iso).split('-').map(Number);
   return Date.UTC(y, m - 1, d);
 };
-const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 
-/** `iso` plus `n` days. */
-export const addDays = (date, n) => iso(parse(date) + n * DAY_MS);
 /** How many days from `from` to `to` (negative when `to` is before). */
 export const diffDays = (from, to) => Math.round((parse(to) - parse(from)) / DAY_MS);
 /** The ISO weekday of a date: 1 = Monday … 7 = Sunday. */
@@ -69,6 +66,8 @@ export function stepLabel(step) {
   switch (step?.kind) {
     case 'lesson':
       return T.step.lesson;
+    case 'revision':
+      return T.step.revision;
     case 'practice':
       return T.step.practice(step.count ?? 0);
     case 'point':
@@ -196,12 +195,34 @@ export function tapDay(days, selected, weekday, { started = false, weekdays = []
   return next ? { selected: null, weekdays: next, say: 'moved' } : { selected: null, weekdays: null, say: '' };
 }
 
-/* ---------- « J'ai un contrôle bientôt » ---------- */
+/* ---------- « Contrôle demain ? 15 minutes. » ---------- */
 
-/** The days a test can be set on: the next `n` days after today. */
-export const testDays = (today, n = 14) => Array.from({ length: n }, (_, k) => addDays(today, k + 1));
-/** « lun. 14 » — a day's chip. */
-export const dayChip = (date) => `${T.weekdaysShort[weekdayOf(date) - 1]} ${Number(date.slice(8, 10))}`;
+/** The three answers of « C'est pour quand ? », in the order of time (not a question with a right answer). */
+export const WHEN = ['tomorrow', 'soon', 'next_week'];
+
+/**
+ * The chapters of the door, in the year's order, those with a built lesson first: `{ id, title, number, open }` —
+ * `isOpen(unit)` says whether a lesson of the chapter is playable (else « Bientôt », not pickable).
+ */
+export function eveChapters(units, isOpen) {
+  const all = (units ?? []).map((u) => ({
+    id: u.id,
+    title: u.title,
+    number: u.number ?? null,
+    open: Boolean(isOpen(u)),
+  }));
+  return [...all.filter((u) => u.open), ...all.filter((u) => !u.open)];
+}
+
+/** Is today's session the eve of his test (the test is tomorrow, on this session's chapter)? */
+export const isTestEve = (plan) =>
+  Boolean(
+    plan?.test?.on &&
+      plan.today &&
+      plan.now?.unit?.code &&
+      plan.test.unit?.code === plan.now.unit.code &&
+      diffDays(plan.today, plan.test.on) === 1,
+  );
 
 /* ---------- the session, step by step ---------- */
 

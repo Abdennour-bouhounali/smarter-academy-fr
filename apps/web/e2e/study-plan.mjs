@@ -117,6 +117,8 @@ function payload(s) {
       { key: 'revise', from: '2027-05-01', to: '2027-06-28', count: 13 },
     ],
     exam: { date: '2027-06-28', weeks: 28 },
+    checked: s.ready,
+    testAfter: null,
   };
 }
 
@@ -246,6 +248,10 @@ async function wire(ctx, server, role) {
       if (body.minutes) server.minutes = body.minutes;
       if (body.weekdays) server.weekdays = body.weekdays;
       if ('test' in body) server.test = body.test;
+      return json(route, { success: true, plan: payload(server) });
+    }
+    if (path === '/plan/controle' && method === 'POST') {
+      server.test = { unit: body.unit, on: add(TODAY, { tomorrow: 1, soon: 3, next_week: 7 }[body.when]) };
       return json(route, { success: true, plan: payload(server) });
     }
     if (path === '/plan/sessions' && method === 'POST') {
@@ -500,22 +506,30 @@ try {
   );
   await shot(page, 'plan-day-moved');
 
-  // a test
+  // a test: « J'ai un contrôle bientôt » opens the ONE door, « Contrôle demain ? » (/espace/controle)
   await page.click('[data-plan-test]');
-  await page.waitForSelector('[data-plan-test-panel]');
-  check((await page.locator('[data-plan-test-unit]').count()) === 13, 'test: the thirteen chapters of 3e');
-  check((await page.locator('[data-plan-test-day]').count()) === 14, 'test: fourteen days as chips, nothing typed');
-  await page.click(`[data-plan-test-unit="${U.thales.code}"]`);
-  await page.click(`[data-plan-test-day="${add(TODAY, 4)}"]`);
+  await page.waitForSelector('[data-eve-board]', { timeout: 60000 });
+  check((await page.locator('[data-eve-unit]').count()) === 13, 'test: the door lists the thirteen chapters of 3e');
+  await page.click(`[data-eve-unit="${U.thales.code}"]`);
+  check(
+    (await page.locator('[data-eve-when]').count()) === 3,
+    'test: three answers to « C’est pour quand ? », no date',
+  );
   await shot(page, 'plan-test-panel');
-  await page.click('[data-plan-test-save]');
-  await page.waitForSelector('[data-plan-flag]');
-  check(server.test?.unit === U.thales.code && server.test?.on === add(TODAY, 4), 'test: sent, a flag on its day');
+  await page.click('[data-eve-when="soon"]');
+  await page.waitForSelector('[data-plan-flag]', { timeout: 60000 });
+  check(
+    server.test?.unit === U.thales.code && server.test?.on === add(TODAY, 3),
+    'test: « dans 2 ou 3 jours » is sent, back on the board a flag on its day',
+  );
   await shot(page, 'plan-test-set');
   await page.click('[data-plan-test]');
-  await page.click('[data-plan-test-cancel]');
-  await page.waitForFunction(() => !document.querySelector('[data-plan-flag]'));
-  check(server.test === null, 'test: « Annuler le contrôle » sends null');
+  await page.waitForSelector('[data-eve-cancel]', { timeout: 60000 });
+  await page.click('[data-eve-cancel]');
+  await page.waitForFunction(() => !document.querySelector('[data-eve-noted]'));
+  check(server.test === null, 'test: « Annuler ce contrôle » sends null');
+  await page.goto(`${BASE}/espace/plan`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-plan-state="session-ready"]', { timeout: 60000 });
 
   // the parent's view
   await page.click('[data-plan-parent]');

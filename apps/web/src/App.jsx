@@ -13,6 +13,11 @@ const FAQ = lazy(() => import('./pages/FAQ'));
 const RevisionQa = lazy(() => import('./features/revision/RevisionQa'));
 const LessonHomeQa = lazy(() => import('./features/lessonHome/LessonHomeQa'));
 const Contact = lazy(() => import('./pages/Contact'));
+// « Pour les parents » : la première page écrite pour le parent ; son texte (`parents`, à la demande) part avec le lot.
+const ParentsLanding = lazy(() => {
+  preloadNamespace('parents');
+  return import('./pages/ParentsLanding');
+});
 import Login from './pages/Login';
 import Register from './pages/Register';
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
@@ -112,6 +117,7 @@ const ParentAccount = lazy(() => import('./pages/parent/ParentAccount'));
 const ParentLinkChild = lazy(() => import('./pages/parent/ParentLinkChild'));
 const ParentChildReport = lazy(() => import('./pages/parent/ParentChildReport'));
 const ParentQuestions = lazy(() => import('./pages/parent/ParentQuestions'));
+const ParentCard = lazy(() => import('./pages/parent/ParentCard'));
 const DeviceGuidePage = lazy(() => import('./pages/parent/DeviceGuidePage'));
 const StudentParentView = lazy(() => import('./pages/student/ParentView'));
 // « lien parent » : la page PUBLIQUE du parent, sans compte (owner, 2026-10-23).
@@ -122,6 +128,9 @@ const ParentSignIn = lazy(() => import('./pages/parent/ParentSignIn'));
 const ConsentPage = lazy(() => import('./pages/parent/ConsentPage'));
 const AddChild = lazy(() => import('./pages/parent/AddChild'));
 const ChildAccount = lazy(() => import('./pages/parent/ChildAccount'));
+// « Codes associations » : l'écran de l'administrateur et « J'ai un code » du parent (features/access/association/).
+const AdminAssociationCodes = lazy(() => import('./features/access/association/AdminAssociationCodes'));
+const RedeemAssociationCode = lazy(() => import('./features/access/association/RedeemAssociationCode'));
 const AccessCodeLogin = lazy(() => import('./pages/AccessCodeLogin'));
 // « Espace établissement » : le directeur d'un établissement (SCHOOL_ADMIN_SPACE.md).
 // Tout est paresseux ; les chaînes sont dans `idara` (à la demande).
@@ -184,6 +193,10 @@ const DailyChallengePage = lazy(() => import('./pages/student/challenge/DailyCha
 const CompassPage = lazy(() => import('./pages/student/CompassPage'));
 // « Ton plan » : le tableau des départs de sa semaine (le plan d'étude tiré de Ma boussole).
 const PlanPage = lazy(() => import('./pages/student/PlanPage'));
+// « Brevet blanc » : un sujet sur plusieurs chapitres, la copie gardée sur l'appareil (features/brevet/).
+const BrevetBlancPage = lazy(() => import('./features/brevet/BrevetBlancPage'));
+// « Contrôle demain ? 15 minutes. » : un chapitre, un « quand », et ses 15 minutes commencent (YEAR_COMPASS.md §10).
+const TestEvePage = lazy(() => import('./pages/student/TestEvePage'));
 const ChallengeHistoryPage = lazy(() => import('./pages/student/challenge/ChallengeHistoryPage'));
 const ChallengeReviewPage = lazy(() => import('./pages/student/challenge/ChallengeReviewPage'));
 const TeacherChallengeDisplay = lazy(() => import('./pages/teacher/ChallengeDisplayPage'));
@@ -345,6 +358,7 @@ function AppRoutes() {
             <Route path="codes-activation" element={<AdminActivationCodes />} />
             <Route path="codes-activation/lots" element={<AdminActivationBatches />} />
             <Route path="codes-activation/:id" element={<AdminActivationCodeDetail />} />
+            <Route path="codes-association" element={<AdminAssociationCodes />} />
 
             {/* Les enseignants, leurs classes, les offres et les demandes :
                 la surface de contrôle du modèle commercial — activation
@@ -433,6 +447,7 @@ function AppRoutes() {
             <Route path="revision/:lessonId" element={<RevisionPage />} />
             <Route path="revision/unite/:unitId" element={<UnitSummaryPage />} />
             <Route path="pratique/:lessonCode" element={<PracticeHub />} />
+            <Route path="brevet-blanc" element={<BrevetBlancPage />} />
             <Route path="pratique/:lessonCode/session/:sessionId" element={<PracticeSession />} />
             <Route path="pratique/:lessonCode/bilan/:sessionId" element={<PracticeSummary />} />
             {/* La correction de l'enseignant, ouverte depuis la cloche — en lecture seule. */}
@@ -448,6 +463,7 @@ function AppRoutes() {
             <Route element={<FeatureOutlet feature="compass" home="/espace" />}>
               <Route path="boussole" element={<CompassPage />} />
               <Route path="plan" element={<PlanPage />} />
+              <Route path="controle" element={<TestEvePage />} />
             </Route>
           </Route>
           {/* « Défi du jour » : le serveur tient la tentative ; ces
@@ -591,6 +607,7 @@ function AppRoutes() {
         {/* Le parent crée l'accès de son enfant : plein écran, une question, un bouton. */}
         <Route path="enfant" element={<AddChild />} />
         <Route path="enfants/:studentId/compte" element={<ChildAccount />} />
+        <Route path="code-association" element={<RedeemAssociationCode />} />
         <Route element={<ParentLayout />}>
           {/* Trois endroits : « Aujourd'hui », « Chapitres », « Compte » (PARENT_SPACE.md §4ter). */}
           <Route index element={<ParentToday />} />
@@ -600,6 +617,8 @@ function AppRoutes() {
           <Route path="lier" element={<ParentLinkChild />} />
           <Route path="enfants/:studentId" element={<ParentChildReport />} />
           <Route path="questions" element={<ParentQuestions />} />
+          {/* La carte de résultat que le parent peut envoyer : jamais publiée par la plateforme. */}
+          <Route path="carte" element={<ParentCard />} />
           <Route path="protection" element={<DeviceGuidePage />} />
         </Route>
       </Route>
@@ -642,6 +661,7 @@ function AppRoutes() {
         {import.meta.env.DEV && <Route path="/__qa/revision/:lessonId" element={<RevisionQa />} />}
         {import.meta.env.DEV && <Route path="/__qa/accueil/:lessonId" element={<LessonHomeQa />} />}
         <Route path="/contact" element={<Contact />} />
+        <Route path="/parents" element={<ParentsLanding />} />
 
         {/* L'écran d'attente entre l'inscription et l'espace élève.
             Publique : l'élève y arrive aussi en revenant du lien reçu

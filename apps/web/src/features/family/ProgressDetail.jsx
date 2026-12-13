@@ -9,7 +9,8 @@ import { barPercent } from './format';
 const STATE_TONE = {
   mastered: { bar: 'bg-emerald-500', pill: 'bg-emerald-50 text-emerald-800 ring-emerald-200' },
   reinforce: { bar: 'bg-amber-400', pill: 'bg-amber-50 text-amber-800 ring-amber-200' },
-  gap: { bar: 'bg-rose-500', pill: 'bg-rose-50 text-rose-800 ring-rose-200' },
+  // Jamais de rouge (parents) : une lacune est d'un ambre plus soutenu que « à renforcer ».
+  gap: { bar: 'bg-amber-600', pill: 'bg-amber-100 text-amber-900 ring-amber-300' },
   unassessed: { bar: 'bg-slate-300', pill: 'bg-slate-50 text-slate-600 ring-slate-200' },
 };
 
@@ -18,6 +19,17 @@ const LESSON_TONE = {
   in_progress: 'bg-nav-accent-soft text-nav-accent',
   not_started: 'bg-slate-100 text-slate-600',
 };
+
+/** The points that ask for help, grouped by their lesson's title, in their order (gaps first). */
+function supportByLesson(points) {
+  const groups = new Map();
+  for (const lp of points) {
+    const title = lp.lessonTitle ?? lp.title;
+    if (!groups.has(title)) groups.set(title, { title, points: [] });
+    groups.get(title).points.push(lp);
+  }
+  return [...groups.values()];
+}
 
 const when = (iso) => (iso ? new Date(iso).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', numberingSystem: 'latn' }) : '');
 
@@ -137,17 +149,26 @@ export default function ProgressDetail({ progress, audience = 'parent' }) {
         ) : (
           <>
             <p className="mb-3 font-inter text-sm text-slate-600">{t({ parent: 'progress.supportIntro', school: 'progress.supportIntroSchool' }[audience] ?? 'progress.supportIntroStudent')}</p>
-            <ul className="space-y-2">
-              {progress.needsSupport.map((lp) => (
-                <li key={lp.code} className="flex items-start justify-between gap-3 rounded-xl bg-slate-50 p-3">
-                  <div className="min-w-0">
-                    <p className="font-inter text-sm font-semibold text-slate-800"><MathLabel>{lp.title}</MathLabel></p>
-                    {lp.lessonTitle && <p className="font-inter text-xs text-slate-500"><MathLabel>{lp.lessonTitle}</MathLabel></p>}
-                  </div>
-                  <StatePill state={lp.status} tStudent={tStudent} />
+            {/* Les mots du parent : la leçon et un compte ; l'énoncé de chaque savoir-faire derrière « Voir le détail ». */}
+            <ul className="space-y-2" data-support-lessons>
+              {supportByLesson(progress.needsSupport).map((g) => (
+                <li key={g.title} className="flex items-start justify-between gap-3 rounded-xl bg-slate-50 p-3">
+                  <p className="min-w-0 font-inter text-sm font-semibold text-slate-800"><MathLabel>{g.title}</MathLabel></p>
+                  <span className="flex-shrink-0 font-inter text-xs text-slate-500">{t('reader.lessonCountBare', { count: g.points.length })}</span>
                 </li>
               ))}
             </ul>
+            <details className="mt-3 font-inter text-[13px] text-slate-600" data-statements>
+              <summary className="cursor-pointer text-slate-500 underline underline-offset-2">{t('reader.seeDetail')}</summary>
+              <ul className="mt-2 space-y-1.5">
+                {progress.needsSupport.map((lp) => (
+                  <li key={lp.code} className="flex items-start justify-between gap-3">
+                    <span className="text-[13px] leading-snug"><MathLabel>{lp.title}</MathLabel></span>
+                    <StatePill state={lp.status} tStudent={tStudent} />
+                  </li>
+                ))}
+              </ul>
+            </details>
           </>
         )}
       </Card>

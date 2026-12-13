@@ -36,6 +36,9 @@ import { ShelterScreen, FeedbackCard } from './StopScreen';
 import { designFor, duskOf } from './stretches';
 import { feedbackBlocks, answerText } from './feedback';
 import './journey.css';
+import ProgressStrip from '../progress/ProgressStrip';
+import ProgressStops from '../progress/ProgressStops';
+import RetakeLater from '../progress/RetakeLater';
 
 /** « Le point » asks at most this many questions (the server's `config/compass.php › point_questions`). */
 const POINT_MAX = 4;
@@ -842,6 +845,9 @@ export default function Journey({ point = null, stops = null }) {
                   hereText={t('map.startHere')}
                   label={`${t('map.title')} ${t('map.titleBlue')}`}
                 />
+                {/* the before / after since his starting point (mockup tab 9), when something moved */}
+                <ProgressStops stops={units} progress={readiness.progress} />
+                <ProgressStrip progress={readiness.progress} />
                 <div className="cj-foot cj-week cj-card cj-rise" style={{ '--d': 3300 }}>
                   <div className="cj-week__text">
                     <p style={{ fontSize: 21, fontWeight: 700 }}>{t('map.week')}</p>
@@ -867,6 +873,7 @@ export default function Journey({ point = null, stops = null }) {
                       {t('map.retake')}
                     </button>
                   )}
+                  {!server?.active && server?.nextRetakeAt && <RetakeLater retakeOn={server.retakeOn} />}
                   <button type="button" className="cj-btn is-y is-big is-pulse" onClick={() => navigate('/espace/plan')} data-cj-plan>
                     {t('map.plan')}
                   </button>

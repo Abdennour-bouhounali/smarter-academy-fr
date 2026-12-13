@@ -5,8 +5,12 @@
  * he must sit next, the diploma at the top. Only the look is new: what is open, what a sitting is and what it changes
  * are the kit's (`kit/journey.js`, `kit/bankSitting.js`, `kit/ExamSitting.jsx`) — a step opens `game.openSitting(n)`.
  */
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Maximize2, Minimize2 } from 'lucide-react';
+import { AuthContext } from '../../context/AuthContext';
+import Countdown from '../brevet/Countdown';
+import { useExamDate } from '../brevet/useExamDate';
 import MathLabel from '../../lessons/common/components/MathLabel';
 import { examLevelOpen } from '../../lessons/common/gameworld/kit/journey';
 import { useLesson } from '../../lessons/common/gameworld/kit/LessonContext';
@@ -29,6 +33,7 @@ const T = {
   first: 'Un palier, c’est un brevet blanc sur papier. Commence par le premier.',
   next: (n) => `Le palier${NB}${n} t’attend.`,
   top: 'Brevet',
+  mock: 'Faire un brevet blanc',
 };
 const fmt = (n) => String(n).replace('.', ',');
 
@@ -45,6 +50,10 @@ const LOCK =
 
 export default function HubBrevet({ s, game, config, frame }) {
   const { journey, sittings, ladder } = useLesson();
+  // the countdown to the brevet (its date is the server's) and the door to the brevet blanc across chapters — 3e only
+  const { user } = useContext(AuthContext) ?? {};
+  const third = (user?.grade ?? user?.level) === '3e';
+  const examDate = useExamDate();
   // the sheets are the lesson's bank: a level's minutes and points are known once it is loaded
   const [, setLoaded] = useState(sittings.ready());
   useEffect(() => {
@@ -115,6 +124,13 @@ export default function HubBrevet({ s, game, config, frame }) {
           <button type="button" className="hb-btn hb-y hb-br-go" onClick={() => game.openSitting(next)} data-brevet-go={next}>
             <i className="hb-tri" aria-hidden="true" /> {T.go(next)}
           </button>
+        )}
+        {third && (
+          <Countdown exam={examDate} className="hb-br-count">
+            <Link to="/espace/brevet-blanc" className="hb-btn bb-count-door" data-brevet-mock-door>
+              {T.mock}
+            </Link>
+          </Countdown>
         )}
       </div>
 

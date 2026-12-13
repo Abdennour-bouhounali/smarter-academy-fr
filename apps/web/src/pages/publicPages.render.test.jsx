@@ -1,17 +1,18 @@
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { LazyMotion, domAnimation } from 'framer-motion';
-import '../i18n';
+import i18n from '../i18n';
 import { AuthContext } from '../context/AuthContext';
 import Home from './Home';
 import Methode from './Methode';
 import About from './About';
 import FAQ from './FAQ';
 import Contact from './Contact';
+import ParentsLanding from './ParentsLanding';
 
 /**
- * The five public pages, rendered for a visitor while payments are closed (the PaymentsContext default): French,
+ * The public pages, rendered for a visitor while payments are closed (the PaymentsContext default): French,
  * left to right, no image of the Arabic interface, and no claim the product cannot keep today.
  */
 function render(Page) {
@@ -26,9 +27,12 @@ function render(Page) {
   );
 }
 
-const PAGES = { Home, Methode, About, FAQ, Contact };
+const PAGES = { Home, Methode, About, FAQ, Contact, ParentsLanding };
 
 describe('the public pages', () => {
+  // `parents` is an on-demand namespace: it travels with its page (App.jsx), here it is asked for first.
+  beforeAll(() => i18n.loadNamespaces('parents'));
+
   for (const [name, Page] of Object.entries(PAGES)) {
     it(`${name} speaks French, left to right, with no raw key`, () => {
       const html = render(Page);

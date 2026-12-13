@@ -5,6 +5,8 @@ import { AuthContext } from '../../context/AuthContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { fetchChildReadiness } from '../../services/familyService';
 import { FOLDED_STATES, STATE_DOT, groupUnits } from '../../features/family/readiness';
+import ParentProgress from '../../features/compass/progress/ParentProgress';
+import CardLine from '../../features/family/share/CardLine';
 
 function UnitRow({ unit }) {
   const row = (
@@ -58,6 +60,8 @@ export default function ParentChapters() {
   return (
     <div className="space-y-3.5 lg:space-y-5" data-parent-chapters>
       <h1 className="font-space text-[22px] font-bold leading-tight lg:text-[28px]">{t('space.chapters.title')}</h1>
+      {/* the before / after since the first diagnostic: here, beside the chapters it names */}
+      <ParentProgress progress={data.readiness.progress} />
       {groups.length === 0 && <p className="rounded-2xl border border-[#E1E4F2] bg-white p-4 text-sm text-slate-600">{t('space.chapters.empty')}</p>}
       {groups.map(({ state, units }) =>
         FOLDED_STATES.includes(state) ? (
@@ -75,6 +79,8 @@ export default function ParentChapters() {
           </section>
         ),
       )}
+      {/* the result card she can send, only when there is good news to show (features/family/share) */}
+      <CardLine child={child} readiness={data.readiness} />
       {/* ONE quiet link: each question asked and its result (mockup boussole-jeu.html, tab 10) */}
       <p className="pt-1 text-center">
         <Link to="/parent/questions" className="text-sm text-slate-500 underline underline-offset-2" data-parent-detail-link>

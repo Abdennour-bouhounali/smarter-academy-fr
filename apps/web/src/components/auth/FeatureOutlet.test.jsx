@@ -13,7 +13,9 @@ vi.mock('react-router-dom', async (importOriginal) => ({
 const on = vi.hoisted(() => new Set());
 vi.mock('../../config/features', async (importOriginal) => {
   const real = await importOriginal();
-  return { ...real, isFeatureOn: (name) => on.has(name) || real.isFeatureOn(name) };
+  // the gate is what is tested here, not today's switches: a feature is on only while the test says so (the compass
+  // is ON in config/features.js since 2026-12-13 and would never show its closed gate otherwise)
+  return { ...real, isFeatureOn: (name) => on.has(name) };
 });
 
 function visit(url, gate, payments) {

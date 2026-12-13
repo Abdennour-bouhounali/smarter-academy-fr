@@ -6,7 +6,6 @@ const n = (k) => `${k} `;
 
 export const T = {
   weekdays: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'],
-  weekdaysShort: ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'],
   weekLetters: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
   todayShort: 'Auj.',
   months: ['Janv.', 'Févr.', 'Mars', 'Avril', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'],
@@ -25,16 +24,25 @@ export const T = {
     almost: 'Presque prêt : on consolide.',
     class: 'Ta classe en est là : on suit le cours.',
     not_measured: 'Pas encore mesuré : on regarde ensemble.',
+    after_test: 'Ton contrôle est passé : on consolide ce chapitre.',
   },
   step: {
     lesson: 'La leçon-jeu, là où tu t’es arrêté',
+    revision: 'L’essentiel du chapitre, à revoir',
     practice: (k) => `${n(k)}questions d’entraînement`,
     point: (k) => `Le point : ${n(k)}question${k > 1 ? 's' : ''} pour ta carte`,
     game: 'Un jeu, pour finir',
   },
-  go: { lesson: 'Jouer la leçon ▶', practice: 'M’entraîner ▶', point: 'Faire le point ▶', game: 'Jouer ▶' },
+  go: {
+    revision: 'Revoir l’essentiel ▶',
+    lesson: 'Jouer la leçon ▶',
+    practice: 'M’entraîner ▶',
+    point: 'Faire le point ▶',
+    game: 'Jouer ▶',
+  },
   bit: {
     lesson: () => 'la leçon-jeu',
+    revision: () => 'l’essentiel du chapitre',
     practice: (k) => `${n(k)}questions`,
     point: () => 'le point',
     game: () => 'un jeu',
@@ -61,6 +69,10 @@ export const T = {
   threeDays: 'TES 3 JOURS · TOUCHE UN JOUR POUR LE CHANGER',
   nextDeps: 'PROCHAINS DÉPARTS',
   testAsk: 'J’ai un contrôle bientôt',
+  testEveKick: (title) => `CONTRÔLE DEMAIN · ${title}`,
+  moreTime: 'Plus ou moins de temps ?',
+  boussoleLine: 'Pour savoir quoi travailler ensuite :',
+  boussoleLink: 'Ma boussole ›',
   testSet: (day) => `✔ Contrôle ${day}`,
   testSetTitle: (title, day) => `Contrôle : ${title}, ${day}`,
   testHint: 'Tu dis le chapitre et le jour : le plan se range autour.',
@@ -98,13 +110,37 @@ export const T = {
   sessionOf: (k, total) => `Étape ${k} sur ${total}`,
   arrived: 'Arrivée',
 
-  // the test's panel
-  testTitle: 'Un contrôle bientôt ?',
-  testChapter: 'Quel chapitre ?',
-  testDay: 'Quel jour ?',
-  testSave: 'C’est noté ▶',
-  testCancel: 'Annuler le contrôle',
   close: 'Fermer',
+
+  // « Contrôle demain ? 15 minutes. » — the door /espace/controle (TestEvePage)
+  eve: {
+    title: 'Ton contrôle',
+    askChapter: 'Ton contrôle porte sur quel chapitre ?',
+    askWhen: 'C’est pour quand ?',
+    soon: 'Bientôt',
+    back: '‹ Un autre chapitre',
+    when: {
+      tomorrow: { label: 'Demain', line: '15 minutes maintenant, sur ce chapitre.' },
+      soon: { label: 'Dans 2 ou 3 jours', line: 'Tes prochaines séances le révisent.' },
+      next_week: { label: 'La semaine prochaine', line: 'Ton plan se range autour.' },
+    },
+    current: (title, day) => `Noté : ${title}, ${day}.`,
+    cancel: 'Annuler ce contrôle',
+    zeroChapter: 'Un contrôle ? On s’y met. Dis-moi le chapitre.',
+    zeroWhen: (title) => `${title}. Et c’est pour quand ?`,
+    error: 'Le serveur ne répond pas. On réessaie ?',
+    homeCard: 'Contrôle demain ?',
+    homeCardLine: '15 minutes ›',
+    notReadyLink: 'Contrôle demain ? 15 minutes ›',
+  },
+
+  // after the test: ONE light question, his own
+  feel: {
+    ask: (title) => `Ton contrôle de ${title}, ça s’est passé comment ?`,
+    good: 'Bien',
+    medium: 'Moyen',
+    bad: 'Pas terrible',
+  },
 
   // what the parent sees
   parentLink: 'Ce que voit ton parent',

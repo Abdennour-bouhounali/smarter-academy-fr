@@ -1,0 +1,85 @@
+{
+  "line": {
+    "title": "J’ai un code",
+    "hint": "Le code d’une association"
+  },
+  "redeem": {
+    "meta": "J’ai un code",
+    "title": "Le code de l’association",
+    "subtitle": "Tapez le code que l’association vous a donné.",
+    "codeLabel": "Le code",
+    "codeHint": "Majuscules, minuscules ou espaces : peu importe.",
+    "continue": "Continuer",
+    "childTitle": "Pour quel enfant ?",
+    "childSubtitle": "Une place par enfant.",
+    "confirm": "Valider pour {{name}}",
+    "confirming": "Un instant…",
+    "forChild": "Pour {{name}}",
+    "noChildTitle": "Ajoutez d’abord votre enfant",
+    "noChildText": "Le code s’utilise pour un enfant de votre compte.",
+    "noChildButton": "Ajouter mon enfant",
+    "back": "Retour",
+    "doneTitle": "C’est fait",
+    "doneText": "Offert par {{association}} jusqu’au {{date}}.",
+    "doneChild": "{{name}} a maintenant accès à tout Smarter Academy.",
+    "coveredTitle": "Déjà offert",
+    "coveredText": "{{name}} a déjà un accès offert par {{association}} jusqu’au {{date}}. Aucune place n’a été prise.",
+    "doneButton": "Retour au compte",
+    "errors": {
+      "invalid": "Ce code ne fonctionne pas. Vérifiez chaque caractère, ou redemandez-le à l’association.",
+      "full": "Il n’y a plus de place sur ce code. Dites-le à l’association.",
+      "expired": "Ce code a expiré. Dites-le à l’association.",
+      "guardian_pending": "Le compte de votre enfant attend encore votre accord.",
+      "rate": "Trop d’essais d’un coup. Réessayez dans une minute.",
+      "generic": "Le code n’a pas pu être vérifié. Réessayez dans un instant."
+    }
+  },
+  "admin": {
+    "meta": "Codes associations",
+    "eyebrow": "Accès",
+    "title": "Codes associations",
+    "subtitle": "Un code par association d’aide aux devoirs : chaque enfant inscrit par sa famille prend une place et reçoit l’accès complet jusqu’à la date choisie.",
+    "newTitle": "Nouveau code",
+    "name": "Nom de l’association",
+    "seats": "Places",
+    "redeemUntil": "Saisie jusqu’au",
+    "accessUntil": "Accès offert jusqu’au",
+    "accessUntilHint": "Par défaut, le lendemain du brevet.",
+    "create": "Créer le code",
+    "creating": "Création…",
+    "listTitle": "Les codes",
+    "empty": "Aucun code d’association pour l’instant.",
+    "col": {
+      "association": "Association",
+      "seats": "Places",
+      "redeemUntil": "Saisie jusqu’au",
+      "accessUntil": "Accès jusqu’au",
+      "state": "État",
+      "actions": "Actions"
+    },
+    "seatsValue": "{{used}} / {{total}}",
+    "state": {
+      "active": "Actif",
+      "full": "Complet",
+      "expired": "Expiré",
+      "stopped": "Arrêté"
+    },
+    "slip": "Fiche à imprimer",
+    "stop": "Arrêter",
+    "stopConfirm": "Arrêter le code de « {{name}} » ? Plus personne ne pourra le saisir ; les enfants déjà inscrits gardent leur accès.",
+    "created": "Code créé pour « {{name}} ».",
+    "print": "Imprimer",
+    "close": "Fermer",
+    "slipPreview": "Fiche A5 pour l’association"
+  },
+  "slip": {
+    "offered": "Offert par {{association}}",
+    "lead": "Un accès complet à Smarter Academy, les maths du collège, jusqu’au {{date}}.",
+    "codeLabel": "Votre code",
+    "stepsTitle": "En trois gestes",
+    "step1": "Sur smarter-academy.fr, créez votre compte parent et ajoutez votre enfant.",
+    "step2": "Dans « Compte », touchez « J’ai un code » et tapez ce code.",
+    "step3": "Choisissez votre enfant et validez : tout est ouvert pour lui.",
+    "footer": "Une place par enfant · code à saisir jusqu’au {{date}}"
+  }
+}

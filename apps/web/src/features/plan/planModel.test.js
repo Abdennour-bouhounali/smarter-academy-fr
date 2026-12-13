@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-  addDays,
   beforeTest,
   brevetStrip,
   canMoveDay,
   currentStep,
-  dayChip,
   dayTitle,
   deferDay,
   departure,
@@ -25,7 +23,9 @@ import {
   stepLabel,
   stepsSummary,
   tapDay,
-  testDays,
+  isTestEve,
+  eveChapters,
+  WHEN,
   weekdayName,
   weekdayOf,
   whyLine,
@@ -33,6 +33,8 @@ import {
 
 const NB = ' ';
 const TODAY = '2026-12-13'; // a Sunday
+// the test's own day arithmetic (the page no longer adds days since the test panel left for /espace/controle)
+const addDays = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const days = Array.from({ length: 7 }, (_, k) => {
   const date = addDays(TODAY, k);
   return {
@@ -47,8 +49,6 @@ const days = Array.from({ length: 7 }, (_, k) => {
 
 describe('dates, counted in days of the school', () => {
   it('adds, counts and names days', () => {
-    expect(addDays(TODAY, 1)).toBe('2026-12-14');
-    expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
     expect(diffDays(TODAY, '2026-12-19')).toBe(6);
     expect(weekdayOf(TODAY)).toBe(7);
     expect(weekdayOf('2026-12-14')).toBe(1);
@@ -204,13 +204,27 @@ describe('moving a session on the week’s line', () => {
   });
 });
 
-describe('the test’s panel', () => {
-  it('offers the next fourteen days, as chips', () => {
-    const d = testDays(TODAY);
-    expect(d).toHaveLength(14);
-    expect(d[0]).toBe('2026-12-14');
-    expect(d[13]).toBe('2026-12-27');
-    expect(dayChip('2026-12-14')).toBe('lun. 14');
+describe('« Contrôle demain »', () => {
+  it('lists the chapters with content first, in the year’s order', () => {
+    const units = [
+      { id: 'a', title: 'A', number: 1 },
+      { id: 'b', title: 'B', number: 2 },
+      { id: 'c', title: 'C', number: 3 },
+    ];
+    expect(eveChapters(units, (u) => u.id !== 'b').map((u) => [u.id, u.open])).toEqual([
+      ['a', true],
+      ['c', true],
+      ['b', false],
+    ]);
+    expect(WHEN).toEqual(['tomorrow', 'soon', 'next_week']);
+  });
+  it('knows the eve of a test', () => {
+    const plan = { today: TODAY, test: { unit: { code: 'u' }, on: '2026-12-14' }, now: { unit: { code: 'u' } } };
+    expect(isTestEve(plan)).toBe(true);
+    expect(isTestEve({ ...plan, test: { ...plan.test, on: '2026-12-15' } })).toBe(false);
+    expect(isTestEve({ ...plan, now: { unit: { code: 'v' } } })).toBe(false);
+    expect(stepLabel({ kind: 'revision' })).toBe('L’essentiel du chapitre, à revoir');
+    expect(stepGo({ kind: 'revision' })).toBe('Revoir l’essentiel ▶');
   });
 });
 

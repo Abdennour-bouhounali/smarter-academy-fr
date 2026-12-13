@@ -7,6 +7,7 @@ import { getLessonById, getUnitById } from '@smarter-academy/core';
 import { worldPath } from '../../lessons/lessonEntry';
 import { lessonPackFlags } from '../../lessons/registry';
 import { fetchPlan } from '../../services/planService';
+import { summaryLessons, unitSummaryPath } from '../revision/unitSummary';
 import { sessionKey } from './planModel';
 
 export function usePlan(token, on = true) {
@@ -72,13 +73,17 @@ function lessonOf(step, unitCode) {
 /**
  * The address of a step: `lesson` → the lesson's world (as « Continuer » launches it: `worldPath` when it has one),
  * `practice` → the practice page of that lesson, `point` → « Ma boussole » on that chapter (it comes back to
- * `/espace/plan?fait=1`), `game` → « Espace jeux ».
+ * `/espace/plan?fait=1`), `game` → « Espace jeux », `revision` (a test's session) → « La rue du chapitre » when the
+ * chapter has its summary, else the lesson's deck.
  */
 export function stepTarget(step, unitCode) {
   if (step?.kind === 'game') return '/espace/jeux';
-  if (step?.kind === 'point') return `/espace/boussole?point=${encodeURIComponent(unitCode ?? '')}&n=${Number(step.count) || 2}`;
+  if (step?.kind === 'point')
+    return `/espace/boussole?point=${encodeURIComponent(unitCode ?? '')}&n=${Number(step.count) || 2}`;
+  if (step?.kind === 'revision' && summaryLessons(getUnitById(unitCode)).length > 0) return unitSummaryPath(unitCode);
   const lesson = lessonOf(step, unitCode);
   if (!lesson) return '/espace/cours';
+  if (step?.kind === 'revision') return `/espace/revision/${encodeURIComponent(lesson.id)}`;
   if (step?.kind === 'practice') return `/espace/pratique/${encodeURIComponent(lesson.id)}`;
   return lessonPackFlags(lesson.id).world ? worldPath(lesson.path) : lesson.path;
 }

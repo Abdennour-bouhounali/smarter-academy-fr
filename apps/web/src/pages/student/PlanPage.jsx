@@ -10,31 +10,29 @@
  */
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
-import { courseLevels } from '@smarter-academy/core';
 import { AuthContext } from '../../context/AuthContext';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import HubStage, { Scene, Zero } from '../../features/hub/HubStage';
 import { streetBands, streetScene } from '../../features/hub/hubArt';
-import { unitsOfGrade } from '../../features/hub/hubData';
 import { Board, BrevetStrip, Departures, Posts, ResultChip, WeekLine } from '../../features/plan/DepartureBoard';
 import {
   currentStep,
-  dayChip,
   deferDay,
   departureWords,
   detailRows,
   hasPoint,
+  isTestEve,
   nextDeparture,
   sessionMinutes,
   stepGo,
   stepLabel,
   tapDay,
-  testDays,
   upcoming,
   weekdayName,
   whyLine,
 } from '../../features/plan/planModel';
 import QuestionText from '../../features/plan/QuestionText';
+import TestFeeling from '../../features/plan/TestFeeling';
 import { readSession, stepTarget, usePlan, writeSession } from '../../features/plan/usePlan';
 import { T } from '../../features/plan/text';
 import { deferSession, fetchCompassDetail, finishSession, savePlan, startSession } from '../../services/planService';
@@ -45,14 +43,14 @@ const PER_PAGE = 4;
 
 export default function PlanPage() {
   useDocumentMeta('Ton plan');
-  const { token, user } = useContext(AuthContext);
+  const { token } = useContext(AuthContext);
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const { plan, setPlan, status, reload } = usePlan(token);
   const [busy, setBusy] = useState(false);
   const [say, setSay] = useState('');
   const [picked, setPicked] = useState(null);
-  const [panel, setPanel] = useState(null); // 'test' | 'parent'
+  const [panel, setPanel] = useState(null); // 'parent'
   const [sess, setSess] = useState({ started: false, ticked: [] });
   const [party, setParty] = useState(false);
   const scene = useMemo(() => streetBands() + streetScene(55, 21, 1150, 150, 70), []);
@@ -182,17 +180,25 @@ export default function PlanPage() {
         <h3 className="pl-h">{T.notReadyTitle}</h3>
         <p className="pl-p">{T.notReadyBody}</p>
         <span className="pl-fill" />
-        <Link className="pl-go pl-big pl-pulse" to="/espace/boussole" data-plan-boussole>
-          {T.notReadyGo}
-        </Link>
+        <div className="pl-row">
+          <Link className="pl-go pl-big pl-pulse" to="/espace/boussole" data-plan-boussole>
+            {T.notReadyGo}
+          </Link>
+          <span className="pl-fill" />
+          <Link className="pl-link" to="/espace/controle" data-plan-eve-door>
+            {T.eve.notReadyLink}
+          </Link>
+        </div>
       </div>
     );
   } else if (plan && session) {
     const step = steps[cur];
     body = (
       <div className="pl-one" data-plan-state="session">
-        <span className="pl-kick">
-          {T.atQuayN(now.number ?? 1)} · {now.unit?.title}
+        <span className="pl-kick" data-plan-eve={isTestEve(plan) ? '1' : undefined}>
+          {isTestEve(plan)
+            ? T.testEveKick(now.unit?.title ?? '')
+            : `${T.atQuayN(now.number ?? 1)} · ${now.unit?.title}`}
         </span>
         <div className="pl-stations" data-plan-stations>
           {steps.map((s, k) => (
@@ -208,6 +214,14 @@ export default function PlanPage() {
             </div>
           ))}
         </div>
+        {cur === 0 && (
+          <Minutes
+            label={T.moreTime}
+            value={sessionMinutes(steps, plan.minutes)}
+            busy={busy}
+            onPick={(m) => act(() => startSession(token, m))}
+          />
+        )}
         <span className="pl-fill" />
         {step ? (
           <div className="pl-row">
@@ -250,6 +264,14 @@ export default function PlanPage() {
           {dep && (
             <p className="pl-p" style={{ fontSize: 17 }}>
               {T.nextDep(departureWords(dep))}
+            </p>
+          )}
+          {plan.checked === false && (
+            <p className="pl-mut" style={{ marginTop: 8, fontSize: 16 }} data-plan-boussole-line>
+              {T.boussoleLine}{' '}
+              <Link className="pl-link" to="/espace/boussole" data-plan-boussole>
+                {T.boussoleLink}
+              </Link>
             </p>
           )}
           <span className="pl-fill" />
@@ -299,7 +321,7 @@ export default function PlanPage() {
             {now.unit?.title}
           </h3>
           {why && <p className="pl-why">{why}</p>}
-          <Minutes plan={plan} busy={busy} onPick={(m) => act(() => savePlan(token, { minutes: m }))} />
+          <Minutes value={plan.minutes} busy={busy} onPick={(m) => act(() => savePlan(token, { minutes: m }))} />
           {steps.map((s, k) => (
             <div key={k} className="pl-step" data-plan-step={s.kind}>
               <i>{k + 1}</i>
@@ -323,7 +345,7 @@ export default function PlanPage() {
               {T.nextDep(departureWords(dep))}
             </p>
           )}
-          <Minutes plan={plan} busy={busy} onPick={(m) => act(() => savePlan(token, { minutes: m }))} />
+          <Minutes value={plan.minutes} busy={busy} onPick={(m) => act(() => savePlan(token, { minutes: m }))} />
           <span className="pl-fill" />
           {steps.length > 0 && (
             <button type="button" className="pl-go" disabled={busy} onClick={start} data-plan-start="extra">
@@ -346,15 +368,15 @@ export default function PlanPage() {
           <Departures sessions={upcoming(plan)} today={today} test={test} />
           <span className="pl-fill" />
           <div className="pl-row">
-            <button
-              type="button"
+            <Link
               className={`pl-quiet pl-sm${test ? ' pl-sel' : ''}`}
-              onClick={() => setPanel('test')}
+              to="/espace/controle"
+              onClick={() => fx('press')}
               title={test ? T.testSetTitle(test.unit?.title ?? '', weekdayName(test.on)) : undefined}
               data-plan-test
             >
               {test ? T.testSet(weekdayName(test.on)) : T.testAsk}
-            </button>
+            </Link>
             <span className="pl-mut">{test ? T.testOnHint : T.testHint}</span>
           </div>
         </div>
@@ -365,8 +387,8 @@ export default function PlanPage() {
   return (
     <HubStage screen="plan" data-plan-page data-plan-status={status}>
       <Scene html={scene} />
-      <div className="pl-say hb-pop" style={{ left: 36, top: 186, '--d': 500 }} data-plan-say>
-        {zeroLine}
+      <div className="pl-say hb-pop" style={{ left: 36, top: plan?.testAfter ? 60 : 186, '--d': 500 }} data-plan-say>
+        {plan?.testAfter ? <TestFeeling plan={plan} token={token} setPlan={setPlan} /> : zeroLine}
         {status === 'error' && (
           <button type="button" className="pl-link" style={{ display: 'block', marginTop: 8 }} onClick={reload}>
             {T.retry}
@@ -395,20 +417,6 @@ export default function PlanPage() {
         {body}
       </Board>
       {plan?.exam && plan.ready !== false && <BrevetStrip periods={plan.periods} today={today} exam={plan.exam} />}
-      {panel === 'test' && plan && (
-        <TestPanel
-          plan={plan}
-          grade={user?.grade}
-          busy={busy}
-          onClose={() => setPanel(null)}
-          onSave={(test) =>
-            act(
-              () => savePlan(token, { test }),
-              () => setPanel(null),
-            )
-          }
-        />
-      )}
       {panel === 'parent' && <ParentPanel token={token} onClose={() => setPanel(null)} />}
     </HubStage>
   );
@@ -417,93 +425,23 @@ export default function PlanPage() {
 const STATE_WORDS = { ready: 'prêt', almost: 'presque', to_work: 'à travailler', not_measured: 'pas mesuré' };
 
 /** « Tu as combien de temps ? » 5, 15 or 30 minutes — the server redraws the steps. */
-function Minutes({ plan, busy, onPick }) {
+function Minutes({ value, busy, onPick, label = T.howLong }) {
   return (
     <div className="pl-lens" data-plan-lens>
-      {T.howLong}&nbsp;
+      {label}&nbsp;
       {[5, 15, 30].map((m) => (
         <button
           key={m}
           type="button"
-          className={`pl-len${plan.minutes === m ? ' pl-on' : ''}`}
-          aria-pressed={plan.minutes === m}
+          className={`pl-len${value === m ? ' pl-on' : ''}`}
+          aria-pressed={value === m}
           disabled={busy}
-          onClick={() => plan.minutes !== m && (fx('press'), onPick(m))}
+          onClick={() => value !== m && (fx('press'), onPick(m))}
           data-plan-len={m}
         >
           {T.min(m)}
         </button>
       ))}
-    </div>
-  );
-}
-
-/** « J'ai un contrôle bientôt » — ONE panel: the chapter (his grade's), the day (the next 14 days), no typed date. */
-function TestPanel({ plan, grade, busy, onClose, onSave }) {
-  const units = useMemo(() => unitsOfGrade(courseLevels.flatMap((l) => l.grades).find((g) => g.id === grade)), [grade]);
-  const [unit, setUnit] = useState(plan.test?.unit?.code ?? null);
-  const [on, setOn] = useState(plan.test?.on ?? null);
-  const days = testDays(plan.today);
-  return (
-    <div className="pl-veil" onClick={(e) => e.target === e.currentTarget && onClose()} data-plan-test-panel>
-      <div className="pl-panel" role="dialog" aria-modal="true" aria-label={T.testTitle}>
-        <h2>{T.testTitle}</h2>
-        <h3>{T.testChapter}</h3>
-        <div className="pl-chips pl-units">
-          {units.map((u) => (
-            <button
-              key={u.id}
-              type="button"
-              className={`pl-chip${unit === u.id ? ' pl-on' : ''}`}
-              title={u.title}
-              onClick={() => (fx('press'), setUnit(u.id))}
-              data-plan-test-unit={u.id}
-            >
-              {u.title}
-            </button>
-          ))}
-        </div>
-        <h3>{T.testDay}</h3>
-        <div className="pl-chips pl-days">
-          {days.map((d) => (
-            <button
-              key={d}
-              type="button"
-              className={`pl-chip${on === d ? ' pl-on' : ''}`}
-              onClick={() => (fx('press'), setOn(d))}
-              data-plan-test-day={d}
-            >
-              {dayChip(d)}
-            </button>
-          ))}
-        </div>
-        <div className="pl-foot">
-          <button
-            type="button"
-            className="pl-go"
-            disabled={busy || !unit || !on}
-            onClick={() => onSave({ unit, on })}
-            data-plan-test-save
-          >
-            {T.testSave}
-          </button>
-          {plan.test && (
-            <button
-              type="button"
-              className="pl-quiet pl-sm"
-              disabled={busy}
-              onClick={() => onSave(null)}
-              data-plan-test-cancel
-            >
-              {T.testCancel}
-            </button>
-          )}
-          <span className="pl-sp" />
-          <button type="button" className="pl-link" onClick={onClose} data-plan-test-close>
-            {T.close}
-          </button>
-        </div>
-      </div>
     </div>
   );
 }

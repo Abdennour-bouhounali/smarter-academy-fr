@@ -1,14 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookmarkCheck, Lock, ShieldCheck, ShieldOff } from 'lucide-react';
 import { ChevronForward } from '../../components/common/DirectionalIcons';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
-import { fetchLinkProgress, fetchLinkReport, openParentLink, setLinkPin, unlockLink } from '../../services/familyService';
-import WeekReport from '../../features/family/WeekReport';
-import WeekNav from '../../features/family/WeekNav';
-import ProgressDetail from '../../features/family/ProgressDetail';
-import ReportTabs, { tabFrom } from '../../features/family/ReportTabs';
+import {
+  fetchLinkCompass, fetchLinkPlan, fetchLinkProgress, fetchLinkReadiness, fetchLinkReport, openParentLink, setLinkPin, unlockLink,
+} from '../../services/familyService';
+import ParentReaderView from '../../features/family/ParentReaderView';
 import { gradeName } from '../../features/family/gradeName';
 
 /** Le laissez-passer du code, gardé dans CE navigateur (par lien). Le stockage peut manquer : rien ne casse. */
@@ -50,8 +49,10 @@ function PinForm({ onSubmit, submitLabel, busy, error }) {
  * (docs/architecture/PARENT_SPACE.md §2). Ouverte depuis WhatsApp ou en
  * scannant la « carte parent » : TÉLÉPHONE D'ABORD.
  *
- * Elle montre le même rapport que l'élève lit dans « Ce que voit ton parent » (semaine
- * + « La progression en détail »). Si le parent a posé un code, elle le demande ; sinon
+ * Elle montre ce que montre le COMPTE parent — « Aujourd'hui » (la phrase de la semaine, ses séances), les
+ * chapitres par état, « Voir le détail » (les questions et leur résultat), puis la semaine en chiffres — avec les
+ * mêmes composants (ParentReaderView), et l'élève lit exactement la même chose dans « Ce que voit ton parent ».
+ * Si le parent a posé un code, elle le demande ; sinon
  * elle lui propose d'en poser un. Lien annulé → 410, lien faux → 404 : une
  * phrase qui dit quoi faire, jamais une erreur brute.
  */
@@ -59,13 +60,8 @@ export default function ParentLinkPage() {
   const { t } = useTranslation('family');
   useDocumentMeta(t('meta.linkPage'));
   const { token } = useParams();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const tab = tabFrom(searchParams);
   const [pass, setPass] = useState(() => readPass(token));
   const [state, setState] = useState({ status: 'loading' });
-  const [weeksBack, setWeeksBack] = useState(0);
-  const [week, setWeek] = useState(null);
-  const [progress, setProgress] = useState(null);
   const [pinBusy, setPinBusy] = useState(false);
   const [pinError, setPinError] = useState(null);
   const [protectedNow, setProtectedNow] = useState(false);
@@ -85,15 +81,14 @@ export default function ParentLinkPage() {
     return () => { alive = false; };
   }, [token, pass, fail]);
 
-  useEffect(() => {
-    if (state.status !== 'open') return undefined;
-    let alive = true;
-    const request = tab === 'progress'
-      ? fetchLinkProgress(token, pass).then((d) => alive && setProgress(d.progress))
-      : fetchLinkReport(token, pass, weeksBack).then((d) => alive && setWeek(d.report));
-    request.catch((e) => alive && fail(e));
-    return () => { alive = false; };
-  }, [state.status, tab, weeksBack, token, pass, fail]);
+  // The link's readers, for the same screens as the parent's account.
+  const source = useMemo(() => ({
+    report: (weeksBack) => fetchLinkReport(token, pass, weeksBack).then((d) => d.report),
+    readiness: () => fetchLinkReadiness(token, pass).then((d) => d.readiness),
+    plan: () => fetchLinkPlan(token, pass),
+    compass: () => fetchLinkCompass(token, pass),
+    progress: () => fetchLinkProgress(token, pass).then((d) => d.progress),
+  }), [token, pass]);
 
   const withPin = (action, onDone) => async (pin) => {
     setPinBusy(true);
@@ -112,7 +107,6 @@ export default function ParentLinkPage() {
 
   const child = state.child;
   const name = child ? [child.firstName, child.lastName].filter(Boolean).join(' ') : '';
-  const loading = <div className="h-64 animate-pulse rounded-2xl bg-slate-100" />;
 
   return (
     <div className="min-h-screen bg-[#FAFAFA]">
@@ -123,7 +117,7 @@ export default function ParentLinkPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-5 px-4 py-5 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-3xl space-y-5 px-4 py-5 sm:px-6 sm:py-8">
         {state.status === 'loading' && <p className="font-inter text-sm text-slate-500">{t('linkPage.loading')}</p>}
 
         {(state.status === 'invalid' || state.status === 'revoked') && (
@@ -148,19 +142,12 @@ export default function ParentLinkPage() {
 
         {state.status === 'open' && (
           <>
-            <header className="space-y-4">
-              <div>
-                <h1 className="font-space text-xl font-bold text-slate-900 sm:text-2xl">{name}</h1>
-                {child?.grade && <p className="font-inter text-sm text-slate-500">{gradeName(child.grade)}</p>}
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <ReportTabs tab={tab} onChange={(next) => setSearchParams(next === 'week' ? {} : { tab: next }, { replace: true })} />
-                {tab === 'week' && <WeekNav weeksBack={weeksBack} onChange={setWeeksBack} report={week} />}
-              </div>
+            <header>
+              <p className="font-space text-sm font-bold text-slate-900" data-link-child>{name}</p>
+              {child?.grade && <p className="font-inter text-xs text-slate-500">{gradeName(child.grade)}</p>}
             </header>
 
-            {tab === 'week' && (week ? <WeekReport report={week} audience="parent" /> : loading)}
-            {tab === 'progress' && (progress ? <ProgressDetail progress={progress} audience="parent" /> : loading)}
+            <ParentReaderView name={child?.firstName ?? name} source={source} onError={fail} />
 
             {!state.pinSet && !protectedNow && (
               <section className="rounded-2xl border border-indigo-200 bg-white p-4 sm:p-5" data-link-protect>

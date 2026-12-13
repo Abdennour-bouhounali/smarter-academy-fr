@@ -50,3 +50,14 @@ export const deferSession = (token, to) => call('/plan/defer', send('POST', toke
 
 /** Each question he was asked and its result — never what he typed. */
 export const fetchCompassDetail = (token) => call('/compass/detail', { headers: headers(token) }).then(unwrapChecks);
+
+/**
+ * « Contrôle demain ? 15 minutes. » (the door `/espace/controle`): the chapter and when — `tomorrow` also starts
+ * today's session on it, `soon` (2–3 days) and `next_week` only set the plan's test. The server counts the date.
+ * @param {{unit: string, when: 'tomorrow'|'soon'|'next_week', minutes?: 5|15|30}} body
+ */
+export const declareTest = (token, body) => call('/plan/controle', send('POST', token, body)).then(unwrapPlan);
+
+/** « Ton contrôle, ça s'est passé comment ? » — `good`, `medium` or `bad`; his own, never the parent's. */
+export const sendTestFeeling = (token, feeling) =>
+  call('/plan/controle/ressenti', send('POST', token, { feeling })).then(unwrapPlan);

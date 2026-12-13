@@ -7,6 +7,7 @@ import FreePremiumTeaser from '../components/home/FreePremiumTeaser';
 import SmarterEverydaySection from '../components/home/SmarterEverydaySection';
 import CtaBanner from '../components/common/CtaBanner';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { usePayments } from '../context/PaymentsContext';
 
@@ -31,6 +32,16 @@ export default function Home() {
   return (
     <>
       <Hero />
+      {/* The parent's way in: one visible link to the page written for her (/parents). */}
+      <div className="relative z-10 px-4 py-4 text-center">
+        <Link
+          to="/parents"
+          className="inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 rounded-full border border-[#DCD9F5] bg-white px-5 py-2 font-inter text-[15px] text-[#0B1B3F] shadow-sm transition hover:border-nav-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200"
+        >
+          <b className="font-space">{t('home.parentLink')}</b>
+          <span className="text-nav-accent underline underline-offset-4">{t('home.parentLinkMore')}</span>
+        </Link>
+      </div>
       {user?.role === 'student' && (
         <Suspense fallback={null}>
           <StudentHomeBanner />

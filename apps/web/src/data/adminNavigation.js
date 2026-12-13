@@ -106,6 +106,7 @@ export const adminNavSections = [
     links: [
       { labelKey: 'nav.activationCodes', path: '/admin/codes-activation', icon: KeyRound, end: true },
       { labelKey: 'nav.activationBatches', path: '/admin/codes-activation/lots', icon: Package },
+      { labelKey: 'nav.associationCodes', path: '/admin/codes-association', icon: Users },
     ],
   },
   {

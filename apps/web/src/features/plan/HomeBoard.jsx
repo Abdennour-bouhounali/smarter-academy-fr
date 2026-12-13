@@ -3,7 +3,9 @@
  * `docs/reports/mockups/boussole-jeu.html`, tab 8). The first thing on his home is the compact board — a session day
  * (ONE button), « c'est fait » (the next departure, nothing due), a missed session (two ways out, never a reproach), a
  * rest day (his lesson stays the main button), not ready (ONE card to « Ma boussole ») — and under it « Cette semaine ».
- * His lesson is always one tap away. Drawn inside HubHome's stage; the facts are the server's.
+ * His lesson is always one tap away. Above the board, a small door « Contrôle demain ? 15 minutes › » (/espace/controle);
+ * the day after a test he announced, Zéro's bubble asks how it went (TestFeeling). Drawn inside HubHome's stage; the
+ * facts are the server's.
  */
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -16,12 +18,14 @@ import {
   deferDay,
   departureWords,
   homeState,
+  isTestEve,
   nextDeparture,
   sessionMinutes,
   stepsSummary,
   weekdayName,
 } from './planModel';
 import { T } from './text';
+import TestFeeling from './TestFeeling';
 
 const BOX = { left: 330, top: 100, width: 992, height: 360 };
 
@@ -233,8 +237,8 @@ export default function HomeBoard({ plan, setPlan, token, lesson, mapTo, mapLabe
 
   return (
     <>
-      <div className="pl-say hb-pop" style={{ left: 36, top: 196, '--d': 900 }} data-home-say>
-        {bubble}
+      <div className="pl-say hb-pop" style={{ left: 36, top: plan.testAfter ? 70 : 196, '--d': 900 }} data-home-say>
+        {plan.testAfter ? <TestFeeling plan={plan} token={token} setPlan={setPlan} /> : bubble}
       </div>
       <Zero
         className="hb-pop"
@@ -262,6 +266,18 @@ export default function HomeBoard({ plan, setPlan, token, lesson, mapTo, mapLabe
         />
       )}
       {side}
+      {!(state === 'session' && isTestEve(plan)) && (
+        // « Contrôle demain ? 15 minutes. » — small, above the board, never beside its ONE main button
+        <Link
+          className="pl-evecard hb-pop"
+          style={{ right: 44, top: 38, '--d': 800 }}
+          to="/espace/controle"
+          onClick={() => fx('press')}
+          data-home-eve
+        >
+          {T.eve.homeCard} <em>{T.eve.homeCardLine}</em>
+        </Link>
+      )}
     </>
   );
 }
