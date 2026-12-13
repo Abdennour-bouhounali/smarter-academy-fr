@@ -9,7 +9,7 @@
 > link, its code and QR, study time, the week report, the device guide, the closed-garden test — all in the code. The
 > interface is French and left to right since 2026-11-22, and the e-mails are French. The day and the week of the report
 > (Monday → Sunday, `FamilyClock`) are counted in the school time zone `config('app.school_timezone')`, `Europe/Paris` by
-> default (`SCHOOL_TIMEZONE`); the weekly e-mail leaves on Mondays at 08:00 in that zone (`routes/console.php`); the
+> default (`SCHOOL_TIMEZONE`); the weekly e-mail leaves on Sundays at 18:00 in that zone (`routes/console.php`; Mondays at 08:00 until 2026-12-13); the
 > domain written in the code is `smarter-academy.fr` (`DeviceGuide.jsx`). Routes are French (`/p/:token`, `/parent`,
 > `/protection`). **Old addresses**: the API mails checked on 2026-11-22 (`ParentLinkRevokedNotification`,
 > `ParentWeeklyReportNotification`, `ParentAccessLinkService::url`) write the French paths (`/parent`,
@@ -171,7 +171,7 @@ What still works for an existing parent account:
 - `/parent` lists the linked children (« Mes enfants »); `/parent/enfants/:studentId` opens the same report and progress
   (`/parent/children/{id}/report|progress`, through
   `ParentLinkService::activeLink`, 404 otherwise);
-- the Monday email (§5);
+- the Sunday report by e-mail (§5);
 - the code-linking API (6 children / 4 parents; reasons `invalid_code`,
   `expired_code`, `already_linked`…; a student unlinking emails the parent).
 
@@ -448,23 +448,37 @@ and writes nothing. Three doors return the same object, so the child reads what 
   **The default `2027-06-28` is provisional**: the 2027 session's date is not published; set it each year.
 - Shape: `{ grade, exam{date,daysLeft}, classPosition{unitCode}|null, summary{ready,almost,to_work,not_seen,not_measured,coming,total}, units[{code,title,state,points{total,mastered,reinforce,gap,notMeasured},weakPoints[{code,title,status}],measuredAt}], next, measuredAt }`.
 
-## 5. The Monday email (parent accounts only)
+## 5. The Sunday report « Le rapport du dimanche » (parent accounts only; owner, 2026-12-13)
 
 A link has no email address, so a parent who reads through the « lien parent » gets
 no email: the link always shows the current week. A weekly WhatsApp message to
 a phone number the parent gives is **Planned**; it needs a WhatsApp Business
 provider.
 
-`smarter:family:weekly-reports` (`routes/console.php`) runs Mondays at 08:00 in
-the school time zone (`config('app.school_timezone')`, `Europe/Paris` by default). It sends one `ParentWeeklyReportNotification` (mail) per active
-link that meets all of these conditions:
+`smarter:family:weekly-reports` (`routes/console.php`) runs **Sundays at 18:00** in the school time zone
+(`config('app.school_timezone')`, `Europe/Paris` by default; it ran Mondays at 08:00 until 2026-12-13). It sends one
+`ParentWeeklyReportNotification` (mail) per active link whose `weekly_email` is on (the switch of « Compte ») and whose
+parent is active and verified.
 
-- `weekly_email` is on (the parent's checkbox on the child page);
-- the parent is active and verified.
-
-The email (French) covers the week that just ended (Monday → Sunday); its
-button opens `/parent/enfants/{id}`. It is idempotent through
-`parent_links.last_weekly_report_week`.
+- **Which week.** Run on a Sunday it reports the week that ENDS (Monday → that Sunday); run on another day (a missed
+  send caught up on Monday) the week before. Idempotent through `parent_links.last_weekly_report_week`.
+- **The subject already answers**: « Lina : 3 jours de travail cette semaine », or « Lina : pas de travail cette semaine ».
+- **Seven things, in this order**, written for a parent who has no time:
+  1. ONE sentence (no work / « a travaillé n jours » / « avance bien » from 3 days);
+  2. the work: days out of 7 and real study time;
+  3. what was mastered this week, three lines at most;
+  4. the brevet: « n chapitres prêts sur 13 », or « pas encore assez de travail pour mesurer » (§4ter);
+  5. the ONE next point (`readiness.next`);
+  6. « Une chose à lui dire » — one kind sentence to say to the child, never a reproach;
+  7. the signature: `config('family.report_signature')` (`FAMILY_REPORT_SIGNATURE`), else « L’équipe {brand} ».
+- **Left out on purpose**: the time spent away from the page (it starts the fight at home; it stays on the detail
+  page), game time, the count of answers.
+- Its button opens `/parent` (« Aujourd'hui »). A parent whose session is over lands on `/parent/entrer`
+  (`ProtectedRoute`): she has no password.
+- `Planned`: the week's three sessions « 3 séances sur 3 » of the mockup (phase 3 of the parent plan); until then the
+  days really worked are what is said.
+- Held by `FrenchMailTest::test_le_resume_de_la_semaine` (subject, order of the seven things, nothing guessed) and
+  `ParentSpaceTest` (Sunday's week, no second send on Monday). Not received in a real mailbox; not read by the owner.
 
 WhatsApp delivery is **Not yet implemented**: it needs a WhatsApp Business API
 provider, which is an owner decision.

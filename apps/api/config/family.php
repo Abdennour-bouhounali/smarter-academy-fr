@@ -36,6 +36,9 @@ return [
     // Le lien d'entrée du parent : usage unique, courte durée.
     'sign_in_link_minutes' => 30,
 
+    // La signature du rapport du dimanche. Vide : « L’équipe {nom de la plateforme} ».
+    'report_signature' => env('FAMILY_REPORT_SIGNATURE'),
+
     // LA PRÉPARATION AU BREVET, chapitre par chapitre (BrevetReadinessService ; PARENT_SPACE.md §2quinquies).
     // Le premier jour des épreuves écrites — À CONFIRMER chaque année sur le calendrier officiel (la date de la
     // session 2027 n'est pas publiée : valeur provisoire, choisie par défaut).

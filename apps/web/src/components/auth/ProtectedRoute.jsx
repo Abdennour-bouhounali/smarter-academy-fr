@@ -27,6 +27,9 @@ export default function ProtectedRoute({ allowedRoles = ['admin'] }) {
 
   // Si pas connecté ou rôle insuffisant, on renvoie vers le login
   if (!hasRequiredRole(user, allowedRoles)) {
+    // A parent has no password: her door is the e-mailed link (PARENT_SPACE.md §2quater) — the Sunday report's
+    // button leads here when her session is over.
+    if (!user && allowedRoles.length === 1 && allowedRoles[0] === 'parent') return <Navigate to="/parent/entrer" replace />;
     return <Navigate to="/login" replace />;
   }
 

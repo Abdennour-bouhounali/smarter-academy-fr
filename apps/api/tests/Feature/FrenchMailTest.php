@@ -79,11 +79,41 @@ class FrenchMailTest extends TestCase
         $report = app(ParentReportService::class)->week($student, 1);
         $mail = (new ParentWeeklyReportNotification($student, $report))->toMail($parent);
 
-        $html = $this->assertFrench($mail, 'La semaine de Hugo Lefèvre sur '.config('app.name'));
+        // Le rapport du dimanche (2026-12-13) : la réponse est dans l'objet, et une semaine vide est dite sans reproche.
+        $html = $this->assertFrench($mail, 'Hugo : pas de travail cette semaine');
         $this->assertStringContainsString('du lundi 16 au dimanche 22 novembre 2026', $html);
-        $this->assertStringContainsString('Savoir-faire maîtrisés', $html);
-        $this->assertStringContainsString(rtrim((string) config('app.frontend_url'), '/').'/parent/enfants/'.$student->id, $html);
+        $this->assertStringContainsString('Pas de travail cette semaine.', $html);
+        $this->assertStringContainsString('Une chose à lui dire', $html);
+        $this->assertStringContainsString(rtrim((string) config('app.frontend_url'), '/').'/parent"', $html);
+        $this->assertStringContainsString('L’équipe '.config('app.name'), $html);
+        // Le temps passé hors de la page ne part plus dans le courriel (il reste sur la page de détail).
+        $this->assertStringNotContainsString('Hors de la plateforme', $html);
         $this->assertStringNotContainsString('/wali', $html);
+
+        // Une semaine de travail, un savoir-faire acquis, des chapitres mesurés : sept choses, dans l'ordre.
+        $worked = $report;
+        $worked['time']['activeDays'] = 3;
+        $worked['time']['studySeconds'] = 2700;
+        $worked['mastered'] = ['count' => 1, 'items' => [['code' => 'x', 'title' => 'Calculer une longueur avec Thalès', 'lessonTitle' => 'Thalès']]];
+        $readiness = [
+            'summary' => ['ready' => 2, 'almost' => 1, 'to_work' => 1, 'not_seen' => 8, 'not_measured' => 1, 'coming' => 0, 'total' => 13],
+            'next' => ['unitCode' => 'thales', 'title' => 'Thalès et triangles semblables', 'state' => 'to_work', 'weakPoints' => []],
+        ];
+        config(['family.report_signature' => 'Karim, professeur de mathématiques']);
+        $full = (new ParentWeeklyReportNotification($student, $worked, $readiness))->toMail($parent);
+        $text = html_entity_decode(strip_tags($this->assertFrench($full, 'Hugo : 3 jours de travail cette semaine')));
+        $order = array_map(fn ($needle) => mb_strpos($text, $needle), [
+            'Hugo avance bien.', '3 jours sur 7', 'Calculer une longueur avec Thalès', '2 chapitres prêts sur 13',
+            'Thalès et triangles semblables', 'Une chose à lui dire', 'Karim, professeur de mathématiques',
+        ]);
+        $this->assertNotContains(false, $order, 'une des sept choses manque');
+        $sorted = $order;
+        sort($sorted);
+        $this->assertSame($sorted, $order, 'les sept choses ne sont pas dans l’ordre');
+
+        // Rien de mesuré : on le dit, on ne devine pas.
+        $none = (new ParentWeeklyReportNotification($student, $worked, ['summary' => ['ready' => 0, 'almost' => 0, 'to_work' => 0, 'total' => 13], 'next' => null]))->toMail($parent);
+        $this->assertStringContainsString('pas encore assez de travail pour mesurer', $this->assertFrench($none, 'Hugo : 3 jours de travail cette semaine'));
         $this->assertSame("1\u{00A0}h\u{00A0}25\u{00A0}min", ParentWeeklyReportNotification::duration(5100));
         $this->assertSame("4\u{00A0}min", ParentWeeklyReportNotification::duration(240));
     }

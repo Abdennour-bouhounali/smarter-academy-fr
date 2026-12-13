@@ -257,6 +257,26 @@ class ParentSpaceTest extends TestCase
         $this->assertSame('2026-10-19', ParentLink::where('parent_id', $parent->id)->value('last_weekly_report_week'));
     }
 
+    public function test_the_sunday_report_covers_the_week_that_ends_and_is_not_sent_again_on_monday(): void
+    {
+        Notification::fake();
+        Carbon::setTestNow(Carbon::parse('2026-10-25 17:00:00', 'UTC')); // dimanche 18:00 à Paris
+        [$student, $parent] = $this->linked();
+
+        $this->artisan('smarter:family:weekly-reports')->assertSuccessful();
+        // La semaine du lundi 19 au dimanche 25 : celle qui s'achève, pas la précédente.
+        $this->assertSame('2026-10-19', ParentLink::where('parent_id', $parent->id)->value('last_weekly_report_week'));
+
+        Carbon::setTestNow(Carbon::parse('2026-10-26 07:00:00', 'UTC')); // le lundi matin : la même semaine, déjà envoyée
+        $this->artisan('smarter:family:weekly-reports')->assertSuccessful();
+        Notification::assertSentToTimes($parent, ParentWeeklyReportNotification::class, 1);
+
+        Carbon::setTestNow(Carbon::parse('2026-11-01 17:00:00', 'UTC')); // le dimanche suivant
+        $this->artisan('smarter:family:weekly-reports')->assertSuccessful();
+        Notification::assertSentToTimes($parent, ParentWeeklyReportNotification::class, 2);
+        $this->assertSame('2026-10-26', ParentLink::where('parent_id', $parent->id)->value('last_weekly_report_week'));
+    }
+
     public function test_the_detailed_progress_is_lesson_by_lesson_and_identical_for_the_student(): void
     {
         [$student, $parent] = $this->linked();
