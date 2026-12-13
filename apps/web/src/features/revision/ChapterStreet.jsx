@@ -341,12 +341,12 @@ export default function ChapterStreet({ unit }) {
   const ids = useMemo(() => lessons.map((l) => l.id), [lessons]);
   const stories = useStoryNames(ids);
 
-  // what each shop is: open, not written yet, hidden from him, an old « leçon complète »
+  // what each shop is: open (whether he played the lesson or not, owner 2026-12-13), not written yet, hidden from him
   const base = lessons.map((lesson, i) => {
     const st = stateOf(lesson);
     const locked = isLessonLocked(lesson.id);
     const open = st.kind !== 'soon' && !locked;
-    const kind = shopKind(lesson, { written: hasSheets(lesson), open, hidden: st.hidden || locked });
+    const kind = shopKind({ written: hasSheets(lesson), open, hidden: st.hidden || locked });
     return { lesson, i, st, kind, why: st.hidden ? L.hidden : L.closed };
   });
   const openIds = base.filter((s) => s.kind === 'open').map((s) => s.lesson.id);
