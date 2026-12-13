@@ -541,7 +541,7 @@ tracker, the lazy route stubs, the eager keys `common.apiErrors.family`,
 Everything else is lazy, including the QR library (`BUNDLE_BOUNDARIES.md`).
 
 **Screens — phone-first (owner, 2026-10-23).** Parents arrive from WhatsApp, a
-QR or the Monday email, on a phone. So these pages are designed for the phone
+QR or the Sunday report, on a phone. So these pages are designed for the phone
 first and tested at 390×844 AND 1366×768, an exception to the tablet/laptop
 rule like `/books` and the game space:
 
