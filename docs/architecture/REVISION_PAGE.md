@@ -109,7 +109,8 @@ tested by `street.test.js`) — his choice C of the three propositions (`docs/re
   (set smaller; under 11 px the window shows its title only). Its door opens the lesson; its plates say his « Espace
   brevet » level (`hub/examFacts.js`) and where he is in its game (`useLessonState`);
 - a lesson not written yet, or one he may not open (hidden by his teacher, closed), is a shop with its SHUTTER DOWN:
-  its title and « Bientôt » or « Masquée par ton professeur », no idea;
+  its title and « Bientôt » or « Masquée par ton professeur », no idea. His progress NEVER closes a shop (owner,
+  2026-12-13): a written lesson he has not played yet is open, its windows readable, its plate « Pas encore jouée »;
 - each window is bordered by what HIS deck's trays say (`sa:revision:<lesson>:deck`, §4): ✓ « Je sais » when every card
   of the idea's stop is known, ↺ « À revoir » when one waits there (`ideaStates`: the stop that names the idea, else the
   stop of the same rank when the deck has one stop per idea). The head's chip « Aujourd'hui : n idées à revoir › »
