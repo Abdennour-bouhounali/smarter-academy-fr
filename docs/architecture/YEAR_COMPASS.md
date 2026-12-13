@@ -40,8 +40,9 @@ A student, above all a new one, does not know what to do or when. « Ma boussole
 | 5 | A check or mini-check result is **never** Mastery V2 evidence (`learning_evidence`) in v1 — like the lesson warm-up (« Je me prépare »). |
 | 6 | The teacher sees **counts** for their class only; the parent link shows "plan tasks done", never bands. |
 
-**France, owner, 2026-12-13 — decisions 5 and 6 are REPLACED here** (he chose after three options each; *Planned*: the code
-still follows the table above, and the Compass is still switched off):
+**France, owner, 2026-12-13 — decisions 5 and 6 are REPLACED here** (he chose after three options each). Decision 5 is
+**implemented in the API** (`CompassService::recordAsPractice`, setting `compass.counts_as_practice`, default on; locked by
+`CompassFlowTest`); decision 6 and the new screens are *Planned*; the Compass is still switched off in the web:
 
 - **5 (France).** An answer of the check counts as an **ordinary practice answer** in Mastery V2, never as a test. The
   engine's own rule (three distinct successes, one of them hard or in a test) then keeps a check from giving « maîtrisé » /

@@ -7,6 +7,7 @@ use App\Models\Chapter;
 use App\Models\CompassAnswer;
 use App\Models\CompassItemState;
 use App\Models\Grade;
+use App\Models\LearningPoint;
 use App\Models\Lesson;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -29,8 +30,12 @@ class CompassFlowTest extends TestCase
         parent::setUp();
         $grade = Grade::create(['code' => '3e', 'name' => '3e', 'level' => 'college', 'order' => 0]);
         $chapter = Chapter::create(['grade_id' => $grade->id, 'code' => 'nombres', 'title' => 'Nombres', 'order' => 0]);
-        Lesson::create(['chapter_id' => $chapter->id, 'code' => 'lecon-d', 'title' => 'Leçon D', 'status' => 'available',
+        $lesson = Lesson::create(['chapter_id' => $chapter->id, 'code' => 'lecon-d', 'title' => 'Leçon D', 'status' => 'available',
             'duration_minutes' => 45, 'tier' => 'free', 'order' => 0]);
+        // les points d'apprentissage que la banque de la leçon déclare : sans eux aucune preuve ne peut être écrite
+        foreach (range(1, 3) as $n) {
+            LearningPoint::create(['lesson_id' => $lesson->id, 'code' => "3e_lecon-d_P{$n}", 'title' => "Point {$n}", 'order' => $n]);
+        }
     }
 
     private function student(string $grade = '3e'): array
@@ -118,8 +123,15 @@ class CompassFlowTest extends TestCase
         $this->assertSame('solid', $this->bandOf($this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/finish")->assertOk()));
         $this->assertSame('solid', CompassItemState::where('user_id', $user->id)->where('item_id', self::ITEM)->value('band'));
 
-        // jamais une preuve de maîtrise
-        $this->assertSame(0, DB::table('learning_evidence')->count());
+        // France (propriétaire, 2026-12-13) : chaque réponse donnée est une preuve d'ENTRAÎNEMENT, jamais d'évaluation
+        $evidence = DB::table('learning_evidence')->where('user_id', $user->id)->get();
+        $this->assertCount(2, $evidence);
+        $this->assertSame(['practice_exercise'], $evidence->pluck('assessment_type')->unique()->values()->all());
+        $this->assertSame(["compass:{$uuid}"], $evidence->pluck('source_id')->unique()->values()->all());
+        // … et deux réussites de la jauge ne rendent jamais seules un point « maîtrisé » : cela se gagne ailleurs
+        $statuses = DB::table('student_learning_point_progress')->where('user_id', $user->id)->pluck('status');
+        $this->assertNotEmpty($statuses);
+        $this->assertNotContains('mastered', $statuses->all());
 
         // une jauge complète au plus tous les 7 jours
         $this->start($token)->assertStatus(409)->assertJsonPath('code', 'compass_retake_too_early');
@@ -138,6 +150,19 @@ class CompassFlowTest extends TestCase
         $this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/answers", ['answerId' => $q2['id'], 'answer' => null])
             ->assertOk()->assertJsonPath('result.correct', false);
         $this->assertSame('start', $this->bandOf($this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/finish")->assertOk()));
+        // « Pas sûr » et une question passée n'écrivent aucune preuve : l'honnêteté n'est pas punie
+        $this->assertSame(0, DB::table('learning_evidence')->count());
+    }
+
+    public function test_the_old_rule_stays_one_setting_away(): void
+    {
+        config(['compass.counts_as_practice' => false]);
+        [, $token] = $this->student();
+        $uuid = $this->start($token)->json('compass.active.uuid');
+        $q = $this->ask($token, $uuid, 1);
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/answers", ['answerId' => $q['id'], 'answer' => $this->correctAnswerFor($q)])
+            ->assertOk()->assertJsonPath('result.correct', true);
+        $this->assertSame(0, DB::table('learning_evidence')->count());
     }
 
     public function test_a_session_belongs_to_its_student(): void

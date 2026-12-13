@@ -5,12 +5,16 @@ namespace App\Domain\Compass;
 use App\Domain\DailyChallenge\ChallengeQuestionPresenter;
 use App\Domain\Practice\ExerciseRepository;
 use App\Domain\Practice\Support\AnswerEvaluator;
+use App\Domain\Progress\Engine\EvidenceEvent;
+use App\Domain\Progress\ProgressEngine;
 use App\Models\CompassAnswer;
 use App\Models\CompassItemState;
 use App\Models\CompassProfile;
 use App\Models\CompassSession;
 use App\Models\User;
+use DomainException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
@@ -23,7 +27,8 @@ use Illuminate\Support\Str;
  *    (ChallengeQuestionPresenter::publicRef), la corrige (AnswerEvaluator),
  *    stocke la réponse et recalcule lui-même les bandes (ItemBand) à la fin.
  *
- * Jamais une preuve de maîtrise : rien n'est écrit dans learning_evidence.
+ * France (propriétaire, 2026-12-13, YEAR_COMPASS.md §2) : une réponse DONNÉE compte comme une réponse d'entraînement
+ * ordinaire dans learning_evidence (`compass.counts_as_practice`) ; « Pas sûr » et une question passée n'écrivent rien.
  */
 final class CompassService
 {
@@ -35,6 +40,7 @@ final class CompassService
         private ExerciseRepository $exercises,
         private AnswerEvaluator $evaluator,
         private ChallengeQuestionPresenter $presenter,
+        private ProgressEngine $progress,
     ) {}
 
     public function enabledFor(User $user): bool
@@ -152,15 +158,60 @@ final class CompassService
         if ($question === null) {
             throw new CompassError('compass_no_question');
         }
-        $correct = $answer === null ? false : (bool) ($this->evaluator->evaluate($answer, $question)['isCorrect'] ?? false);
+        $evaluation = $answer === null ? [] : $this->evaluator->evaluate($answer, $question);
+        $correct = (bool) ($evaluation['isCorrect'] ?? false);
         $row->forceFill([
             'answer' => $answer === null ? null : ['value' => $answer],
             'correct' => $correct,
             'unsure' => $unsure,
             'answered_at' => now(),
         ])->save();
+        if ($answer !== null && ! $unsure) {
+            $this->recordAsPractice($session, $row, $question, $evaluation['outcome'] ?? ($correct ? 'correct' : 'incorrect'), $answer);
+        }
 
         return ['correct' => $correct && ! $unsure, 'unsure' => $unsure];
+    }
+
+    /**
+     * Une réponse donnée devient une preuve d'ENTRAÎNEMENT (jamais d'évaluation) : la règle du moteur — trois réussites
+     * distinctes dont une difficile ou en évaluation — empêche donc la jauge de rendre seule un point « maîtrisé ».
+     * Les learning points viennent du contenu, jamais du client. Une preuve refusée ne casse pas la jauge.
+     */
+    private function recordAsPractice(CompassSession $session, CompassAnswer $row, array $question, string $outcome, mixed $answer): void
+    {
+        if (! config('compass.counts_as_practice') || ! AnswerEvaluator::countsForMastery($question)) {
+            return;
+        }
+        $refs = array_values(array_map(
+            fn ($lp) => ['code' => $lp['code'], 'role' => $lp['role'] ?? 'primary'],
+            $question['learningPoints'] ?? [],
+        ));
+        if ($refs === []) {
+            return;
+        }
+        try {
+            $this->progress->recordEvidence($session->user, $row->lesson_code, [
+                'questionCode' => "{$row->exercise_id}:{$row->question_id}",
+                'exerciseCode' => $row->exercise_id,
+                'questionId' => $row->question_id,
+                'attemptId' => "compass:{$session->uuid}:{$row->id}",
+                'outcome' => $outcome,
+                'learningPointRefs' => $refs,
+                'assessmentType' => ProgressEngine::SOURCE_PRACTICE,
+                'level' => $row->level,
+                'difficulty' => isset($question['difficulty']) ? (int) $question['difficulty'] : (int) $row->level,
+                'templateKey' => $question['templateId'] ?? null,
+                'hintsUsed' => 0,
+                'evaluatedBy' => EvidenceEvent::EVALUATED_BY_SERVER,
+                'sourceId' => 'compass:'.$session->uuid,
+                'answer' => is_array($answer) ? $answer : ['value' => $answer],
+            ]);
+        } catch (DomainException $e) {
+            Log::channel(config('mastery.log_channel', 'mastery'))->warning('compass.evidence_failed', [
+                'session' => $session->uuid, 'answer' => $row->id, 'error' => $e->getMessage(),
+            ]);
+        }
     }
 
     /** Clôt la jauge : le SERVEUR recalcule les bandes depuis les réponses (ItemBand). */

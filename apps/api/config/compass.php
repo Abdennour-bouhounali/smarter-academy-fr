@@ -16,4 +16,7 @@ return [
 
     // Plafond de cibles envoyées par le client (règles A + B).
     'max_targets' => 24,
+    // France (propriétaire, 2026-12-13) : une réponse donnée compte comme une réponse d'entraînement ordinaire
+    // (learning_evidence, source « practice ») ; « Pas sûr » n'écrit rien. false = l'ancienne règle (jamais une preuve).
+    'counts_as_practice' => env('COMPASS_COUNTS_AS_PRACTICE', true),
 ];
