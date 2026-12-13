@@ -234,10 +234,10 @@ export async function resetPassword({ token, email, password, passwordConfirmati
  * secret — il ne connaît que cette adresse.
  */
 export function googleRedirectUrl(accountType = 'student') {
-  // Le type de compte (élève par défaut, ou enseignant) part avec la
+  // Le type de compte (élève par défaut, enseignant ou parent) part avec la
   // navigation ; le serveur le tient dans une liste blanche et ne s'en sert
   // que pour un compte NEUF.
-  const suffix = accountType === 'teacher' ? '?accountType=teacher' : '';
+  const suffix = accountType === 'teacher' || accountType === 'parent' ? `?accountType=${accountType}` : '';
   return `${API_URL}/auth/google/redirect${suffix}`;
 }
 

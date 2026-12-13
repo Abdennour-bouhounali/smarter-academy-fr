@@ -160,11 +160,9 @@ can renew or revoke it, as with their own.
 
 `users.role = 'parent'`, the `/api/v1/parent/*` routes (`can:parent`), the
 `/parent` space and the code link (`parent_links`, `parent_link_codes`) remain
-for later and for accounts that already exist. **Since 2026-10-23 `parent`
-is no longer in `User::SELF_REGISTERABLE_ROLES`**, so `/register` and Google
-refuse it (422). The register page and the Google step no longer offer
-a parent choice, and the student profile no longer issues codes
-(`ParentsCard.jsx` was removed).
+for later and for accounts that already exist. From 2026-10-23 to 2026-12-13 `parent`
+was not in `User::SELF_REGISTERABLE_ROLES`; **since 2026-12-13 it is again** (§2quater, « The register form »).
+The student profile no longer issues codes (`ParentsCard.jsx` was removed).
 
 What still works for an existing parent account:
 
@@ -229,8 +227,17 @@ again or corrects the address with `POST /student/guardian {guardianEmail}`.
 `POST /auth/sign-in-link/consume {token}` (`SignInLinkService`, table `sign_in_links`). The account is born when the
 link is OPENED, never when it is asked for. Single use, `family.sign_in_link_minutes` (30). For parents only: an
 address that belongs to a student or a teacher gets the same answer and no email. With registrations closed, an unknown
-address gets 403 `registration_closed`; a known parent still enters. `parent` is still not in
-`User::SELF_REGISTERABLE_ROLES`: `/auth/register` never creates a parent.
+address gets 403 `registration_closed`; a known parent still enters. This link is now the SECOND door of a parent.
+
+**The register form — the first door (owner, 2026-12-13: « add the parent in the form like others, then inside the
+account they could create their childs »).** `parent` is in `User::SELF_REGISTERABLE_ROLES`. `/register?type=parent`
+is the third tab « Je suis parent » of the one form (`pages/Register.jsx`): first and last name, address, password,
+the legal box — no birth date, no guardian address (those are the student's). `POST /auth/register
+{accountType: 'parent'}` creates her account with its address NOT proved, like a teacher's; `/verification-email`
+sends her, once proved, to `/parent`, whose « Aujourd'hui » offers « Créer l'accès de mon enfant » (`/parent/enfant`,
+entrance A above). The Google door offers the same third choice (`pages/AuthGoogle.jsx`, `?accountType=parent`). The
+brand panel and the tone of the form are the parent's (`AuthShell` tone and copy `parent`). Test:
+`ParentSpaceTest::test_a_parent_signs_up_with_the_form_then_creates_the_childs_account`.
 
 **The child's access code.** A child created by a parent has no address and no password: an identifier shaped like an
 address with no mailbox (`StudentCredentials::uniqueLogin("p<parentId>")`, so no email ever leaves for him) and a code

@@ -60,20 +60,47 @@ class ParentSpaceTest extends TestCase
         return [$student, $parent];
     }
 
-    public function test_a_parent_account_can_no_longer_self_register(): void
+    public function test_a_parent_signs_up_with_the_form_then_creates_the_childs_account(): void
     {
-        // Depuis le 2026-10-23, le parent lit par le « رابط الوليّ » (ParentAccessLinkTest) ;
-        // le rôle reste pour plus tard, hors de la liste blanche d'inscription.
-        $this->postJson('/api/v1/auth/register', [
-            'firstName' => 'Fatima',
-            'lastName' => 'Haddad',
-            'email' => 'wali@example.com',
+        // Le 2026-12-13 (propriétaire) : le parent s'inscrit par le même formulaire que l'élève et l'enseignant,
+        // vérifie son adresse, puis crée dans son espace le compte de son enfant (PARENT_SPACE.md §2quater).
+        $response = $this->postJson('/api/v1/auth/register', [
+            'firstName' => 'Claire',
+            'lastName' => 'Martin',
+            'email' => 'claire.parent@example.com',
             'password' => 'secret123',
             'accept_legal' => true,
             'accountType' => 'parent',
+        ])->assertCreated()->assertJsonPath('user.role', 'parent');
+
+        $parent = User::where('email', 'claire.parent@example.com')->firstOrFail();
+        $this->assertSame(User::ROLE_PARENT, $parent->role);
+        $this->assertNull($parent->email_verified_at);
+        $this->assertNotNull($parent->legal_consent_at);
+
+        // Adresse non prouvée : son espace reste fermé, comme celui d'un enseignant.
+        $this->withToken($response->json('token'))->getJson('/api/v1/parent/children')->assertStatus(403);
+
+        $parent->forceFill(['email_verified_at' => now()])->save();
+        $child = $this->as($parent, 'POST', '/parent/children', [
+            'firstName' => 'Lina', 'grade' => '3e', 'birthDate' => '2012-03-12', 'consent' => true,
+        ])->assertCreated();
+        $this->assertNotEmpty($child->json('accessCode'));
+        $this->assertSame(User::ROLE_STUDENT, User::findOrFail($child->json('child.id'))->role);
+    }
+
+    public function test_a_public_sign_up_never_creates_an_admin(): void
+    {
+        $this->postJson('/api/v1/auth/register', [
+            'firstName' => 'Max',
+            'lastName' => 'Durand',
+            'email' => 'max@example.com',
+            'password' => 'secret123',
+            'accept_legal' => true,
+            'accountType' => 'admin',
         ])->assertStatus(422);
 
-        $this->assertFalse(User::where('email', 'wali@example.com')->exists());
+        $this->assertFalse(User::where('email', 'max@example.com')->exists());
     }
 
     public function test_the_code_is_born_only_from_the_students_consent(): void

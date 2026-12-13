@@ -66,7 +66,8 @@ it reads `import.meta.env`. See `packages/core/README.md`.
 ## 6. Authentication and identity
 
 One `users` table serves every role. `role` (`student`, `teacher`, `admin`, `school_admin`) is set server-side; a
-self-registration may ask for `student` or `teacher` (`User::SELF_REGISTERABLE_ROLES`). A teacher FLAG
+self-registration may ask for `student`, `teacher` or `parent` (`User::SELF_REGISTERABLE_ROLES`; `parent` since
+2026-12-13, PARENT_SPACE.md §2quater). A teacher FLAG
 `users.is_ambassador` makes a content reviewer (`ADMIN_PANEL_ARCHITECTURE.md`).
 
 ```

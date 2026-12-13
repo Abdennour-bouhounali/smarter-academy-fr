@@ -67,7 +67,9 @@ export default function VerificationEmail() {
   // vérification l'a déjà fait côté serveur : alreadyMember).
   useEffect(() => {
     if (user?.emailVerified) {
-      navigate(postAuthPath(user, user.grade ? '/espace' : '/espace/bienvenue'), { replace: true });
+      // each role at home: the teacher in his space, the parent in hers (where she creates her children's accounts)
+      const home = user.role === 'teacher' ? '/enseignant' : user.role === 'parent' ? '/parent' : null;
+      navigate(home ?? postAuthPath(user, user.grade ? '/espace' : '/espace/bienvenue'), { replace: true });
     }
   }, [user, navigate]);
 

@@ -2,7 +2,7 @@ import { useState, useContext, useEffect } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../context/AuthContext';
-import { Eye, EyeOff, GraduationCap, Presentation } from 'lucide-react';
+import { Eye, EyeOff, GraduationCap, Presentation, Users } from 'lucide-react';
 import { register as registerRequest, registrationStatus } from '../services/authService';
 import Waitlist from '../components/auth/Waitlist';
 import { postAuthPath, readPendingClassJoin } from '../features/classJoin/pendingClassJoin';
@@ -12,7 +12,7 @@ import GoogleButton from '../components/auth/GoogleButton';
 import PersonNameFields from '../components/auth/PersonNameFields';
 import BirthGuardianFields from '../features/family/BirthGuardianFields';
 import { needsGuardian } from '../features/family/age';
-import AuthShell, { AuthDivider, AuthSubmit, authInputClass } from '../components/auth/AuthShell';
+import AuthShell, { AUTH_TONES, AuthDivider, AuthSubmit, authInputClass } from '../components/auth/AuthShell';
 import { normalizeName, personNameErrors } from '../utils/personName';
 
 export default function Register() {
@@ -37,10 +37,10 @@ export default function Register() {
   // est un compte élève, et l'intention part avec l'inscription pour que le
   // serveur rejoigne à la vérification, même dans un autre navigateur.
   const [pendingJoin] = useState(() => readPendingClassJoin());
-  // Le TYPE de compte se choisit ici : élève (défaut) ou enseignant
-  // (`?type=enseignant`). Un seul formulaire, une seule vérification
-  // d'adresse ; le serveur tient la liste blanche. Le parent n'a pas de formulaire
-  // ici : il entre par un lien envoyé à son adresse, /parent/entrer (PARENT_SPACE.md §2quater).
+  // Le TYPE de compte se choisit ici : élève (défaut), enseignant (`?type=enseignant`) ou parent (`?type=parent`,
+  // propriétaire 2026-12-13 : « add the parent in the form like others »). Un seul formulaire, une seule vérification
+  // d'adresse ; le serveur tient la liste blanche. Le parent crée ensuite, dans son espace, le compte de ses enfants
+  // (PARENT_SPACE.md §2quater) ; le lien envoyé par courriel (/parent/entrer) reste une seconde porte.
   const [registration, setRegistration] = useState(null);
   useEffect(() => {
     let alive = true;
@@ -50,11 +50,14 @@ export default function Register() {
     };
   }, []);
   const [searchParams, setSearchParams] = useSearchParams();
-  const isTeacher = searchParams.get('type') === 'enseignant';
-  const accountType = isTeacher ? 'teacher' : 'student';
+  const typeParam = searchParams.get('type');
+  const accountType = typeParam === 'enseignant' ? 'teacher' : typeParam === 'parent' ? 'parent' : 'student';
+  const isTeacher = accountType === 'teacher';
+  const isStudent = accountType === 'student';
   const switchType = (next) => {
     const params = new URLSearchParams(searchParams);
     if (next === 'teacher') params.set('type', 'enseignant');
+    else if (next === 'parent') params.set('type', 'parent');
     else params.delete('type');
     setSearchParams(params, { replace: true });
   };
@@ -126,8 +129,7 @@ export default function Register() {
         password,
         acceptLegal,
         accountType,
-        birthDate: family.birthDate,
-        guardianEmail: minor ? guardian : '',
+        ...(isStudent ? { birthDate: family.birthDate, guardianEmail: minor ? guardian : '' } : {}),
         ...(pendingJoin && accountType === 'student' ? { classJoinLink: pendingJoin.token, classJoinConsent: true } : {}),
       });
       login(data.user, data.token);
@@ -154,7 +156,10 @@ export default function Register() {
   if (registration === null) return null;
   if (!registration.open && !(registration.classLinks && pendingJoin)) return <Waitlist />;
 
-  const tone = isTeacher ? 'teacher' : 'student';
+  const tone = accountType;
+  const heading = { student: t('registerHeading'), teacher: t('registerTeacherHeading'), parent: t('registerParentHeading') };
+  const subtitle = { student: t('registerSubtitle'), teacher: t('registerTeacherSubtitle'), parent: t('registerParentSubtitle') };
+  const typeColour = { student: 'text-nav-accent', teacher: 'text-teal-600', parent: 'text-violet-600' };
   const typeButton = (type, Icon, label) => {
     const active = accountType === type;
     return (
@@ -166,7 +171,7 @@ export default function Register() {
           active ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200' : 'text-slate-500 hover:text-slate-700'
         }`}
       >
-        <Icon size={17} className={active ? (type === 'teacher' ? 'text-teal-600' : 'text-nav-accent') : ''} aria-hidden="true" />
+        <Icon size={17} className={active ? typeColour[type] : ''} aria-hidden="true" />
         {label}
       </button>
     );
@@ -175,25 +180,22 @@ export default function Register() {
   return (
     <AuthShell
       tone={tone}
-      title={isTeacher ? t('registerTeacherHeading') : t('registerHeading')}
-      subtitle={isTeacher ? t('registerTeacherSubtitle') : t('registerSubtitle')}
+      title={heading[accountType]}
+      subtitle={subtitle[accountType]}
       footer={(
         <>
           {t('alreadyHaveAccount')}{' '}
-          <Link to="/login" className={`font-semibold ${isTeacher ? 'text-teal-700 hover:text-teal-800' : 'text-nav-accent hover:text-nav-accent'}`}>
+          <Link to="/login" className={`font-semibold ${AUTH_TONES[tone].link}`}>
             {t('loginLink')}
           </Link>
-          {/* Le parent n'a ni formulaire ni mot de passe : une adresse, un lien (PARENT_SPACE.md §2quater). */}
-          <span className="mt-2 block">
-            <Link to="/parent/entrer" className="font-semibold text-slate-600 underline underline-offset-4 hover:text-slate-800">{t('doors.parent')}</Link>
-          </span>
         </>
       )}
     >
-      {/* Deux portes, un formulaire : la bascule dit QUI s'inscrit. */}
+      {/* Trois portes, un formulaire : la bascule dit QUI s'inscrit. */}
       <div className="mb-6 flex gap-1 rounded-xl bg-slate-100 p-1" role="group" aria-label={t('accountTypeLabel')}>
         {typeButton('student', GraduationCap, t('accountTypeStudent'))}
         {typeButton('teacher', Presentation, t('accountTypeTeacher'))}
+        {typeButton('parent', Users, t('accountTypeParent'))}
       </div>
 
       {/* Google, pour l'élève COMME pour l'enseignant : le type de compte
@@ -221,7 +223,7 @@ export default function Register() {
           disabled={loading}
           autoFocus
           tone={isTeacher ? 'teal' : 'blue'}
-          hint={isTeacher ? null : undefined}
+          hint={isStudent ? undefined : null}
         />
 
         <div>
@@ -240,7 +242,7 @@ export default function Register() {
           />
         </div>
 
-        {!isTeacher && (
+        {isStudent && (
           <BirthGuardianFields
             idPrefix="register"
             birthDate={family.birthDate}

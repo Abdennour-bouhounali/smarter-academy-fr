@@ -28,6 +28,15 @@ export const AUTH_TONES = {
     dot: 'bg-teal-100 text-teal-700',
     stroke: ['#0F766E', '#3B82F6'],
   },
+  // the parent (owner, 2026-12-13: « add the parent in the form like others »)
+  parent: {
+    gradient: 'linear-gradient(135deg, #3B5BDB, #7048E8)',
+    ring: 'focus:border-violet-600 focus:ring-violet-500/15',
+    link: 'text-violet-700 hover:text-violet-800',
+    wash: 'from-violet-50 via-white to-blue-50',
+    dot: 'bg-violet-100 text-violet-700',
+    stroke: ['#3B5BDB', '#7048E8'],
+  },
 };
 
 /** The shared input look for the auth forms (email, password). */
@@ -146,8 +155,8 @@ function BrandPanel({ tone, audience }) {
 
 /**
  * @param {{
- *   tone?: 'student'|'teacher',        accent (teacher registration uses teal)
- *   audience?: 'student'|'teacher',    which brand-panel copy to show
+ *   tone?: 'student'|'teacher'|'parent',        accent (teacher registration uses teal)
+ *   audience?: 'student'|'teacher'|'parent',    which brand-panel copy to show
  *   title: string, subtitle?: string,
  *   plain?: boolean,                   a reading page (the class-join link): ONE
  *                                      column, no brand panel and no programme

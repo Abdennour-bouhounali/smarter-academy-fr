@@ -117,12 +117,12 @@ class User extends Authenticatable implements HasLocalePreference
     /**
      * Les rôles qu'une inscription publique peut choisir. Jamais admin.
      *
-     * `parent` n'y est PLUS depuis le 2026-10-23 (propriétaire) : deux comptes
-     * et un code à saisir, c'est trop pour beaucoup de parents au départ. Le
-     * parent lit par le « رابط الوليّ », sans compte (PARENT_SPACE.md §2). Le
-     * rôle et /parent/* restent pour plus tard (comptes existants, admin).
+     * `parent` y revient le 2026-12-13 (propriétaire : « add the parent in the form like others ») : le parent
+     * s'inscrit par le même formulaire que l'élève et l'enseignant (nom, adresse, mot de passe, vérification de
+     * l'adresse), puis crée dans son espace le compte de ses enfants (PARENT_SPACE.md §2quater). Le lien envoyé par
+     * courriel (/parent/entrer) reste une seconde porte, sans mot de passe.
      */
-    public const SELF_REGISTERABLE_ROLES = [self::ROLE_STUDENT, self::ROLE_TEACHER];
+    public const SELF_REGISTERABLE_ROLES = [self::ROLE_STUDENT, self::ROLE_TEACHER, self::ROLE_PARENT];
 
     /**
      * Statut de COMPTE — distinct du statut d'abonnement, qui vit dans

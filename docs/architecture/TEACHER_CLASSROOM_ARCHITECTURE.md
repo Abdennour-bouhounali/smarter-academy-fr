@@ -65,7 +65,7 @@ school_admin created by the platform admin       /etablissement           can:sc
   private link, which may come from a teacher's « بطاقات الأولياء » (QR).
   Contract: `PARENT_SPACE.md`.
 - `users.role` stays a free string. `User::SELF_REGISTERABLE_ROLES` is
-  `['student', 'teacher']`; `POST /auth/register` accepts an optional
+  `['student', 'teacher', 'parent']` (`parent` since 2026-12-13, PARENT_SPACE.md §2quater); `POST /auth/register` accepts an optional
   `accountType` from that list and **ignores any `role` field**. Nothing else
   self-registers.
 - **Google** works for both self-registerable roles. The account type travels

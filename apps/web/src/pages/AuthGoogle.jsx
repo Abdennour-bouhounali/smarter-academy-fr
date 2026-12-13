@@ -62,9 +62,12 @@ export default function AuthGoogle() {
   const email = searchParams.get('email');
   const erreur = searchParams.get('erreur');
   // Le type de compte choisi AVANT le départ chez Google, revenu avec le
-  // jeton d'attente ; confirmable ici, dans la même liste blanche (élève ou
-  // enseignant) que l'inscription classique. Jamais admin.
-  const [accountType, setAccountType] = useState(searchParams.get('type') === 'teacher' ? 'teacher' : 'student');
+  // jeton d'attente ; confirmable ici, dans la même liste blanche (élève,
+  // enseignant ou parent) que l'inscription classique. Jamais admin.
+  const [accountType, setAccountType] = useState(() => {
+    const type = searchParams.get('type');
+    return type === 'teacher' || type === 'parent' ? type : 'student';
+  });
 
   // « Prénom et nom » : PRÉ-REMPLIS avec ce que Google suggère (`prenom`,
   // `nom`), mais confirmés ici — c'est la première connexion, et le nom
@@ -237,6 +240,15 @@ export default function AuthGoogle() {
                       className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors ${accountType === 'teacher' ? 'bg-teal-700 text-white' : 'text-slate-600 hover:bg-slate-50'}`}
                     >
                       {t('accountTypeTeacher')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAccountType('parent')}
+                      aria-pressed={accountType === 'parent'}
+                      disabled={loading}
+                      className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors ${accountType === 'parent' ? 'bg-violet-700 text-white' : 'text-slate-600 hover:bg-slate-50'}`}
+                    >
+                      {t('accountTypeParent')}
                     </button>
                   </div>
                 </div>
