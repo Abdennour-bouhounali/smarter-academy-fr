@@ -217,15 +217,16 @@ export function createRide({ host, counter, sfx = {}, onArrive, onStar, onCombo 
    * THE NEXT STOP, laid ahead of him: a stretch of `design` (≈ STRETCH_LEN of road), the sign, then the shelter where he
    * stops (the question on its screen) — or the terminus.
    */
-  const segment = ({ kind, num = 1, title = '', color = ROOF[0], design = 'parade' }) => {
+  const segment = ({ kind, num = 1, title = '', color = ROOF[0], design = 'parade', fun = true }) => {
     sweep();
     const c = cam();
     const from = Math.max(c + BX + 420, clearFrom);
-    const to = from + STRETCH_LEN;
-    lay(design, from, to);
+    // `fun: false` (his own switch, owner 2026-12-13): no game on the way — a short empty road straight to the next stop
+    const to = fun ? from + STRETCH_LEN : from;
+    if (fun) lay(design, from, to);
     if (kind === 'stop') {
-      const x = to + 1150; // the screen's left edge in the world
-      add(sign(x - 1000, 'Prochain arrêt', title), x - 860);
+      const x = fun ? to + 1150 : to + 520; // the screen's left edge in the world
+      if (fun) add(sign(x - 1000, 'Prochain arrêt', title), x - 860);
       shelterNode = add(shelter(x, { num, title, color }), x + SCREEN.w + 60);
       clearFrom = x + SCREEN.w + 140;
       pending = { kind, at: x - SCREEN.x };

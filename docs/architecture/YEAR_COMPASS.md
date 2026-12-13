@@ -369,6 +369,13 @@ today: `date, unit, why`), `periods[{ key: catch_up|follow|revise, from, to, cou
   **Fun between questions** (his words: « add fun between questions »): each stretch between two stops is one of six
   designs, never the same twice in a row (`stretches.js`: turbo pad, ramp, balloons to pop, cones and puddles, bunting to
   duck under, a parade of passers-by), with a ×N combo, hold ↑ for a higher jump, ↓ to duck, the day drifting to sunset.
+  **His own switch** (his words: « the student must be able to dsable the fun game between questions if he want »): the
+  gamepad key of the HUD (`data-cj-fun`, kept in `localStorage['sa:compass:fun']`); off, no stretch is laid and the next
+  shelter stands a short empty road ahead (`rideEngine.js › segment({ fun: false })`).
+  **The frame's whole width** (his words: « the width must cover all »): the 1366×768 stage is scaled to the frame's
+  width; on a frame wider than the stage it cuts at most 64 stage px of road at the bottom, never the top, and what sits
+  low (the hint, the map's card and its line, the class screen's foot) is lifted (`Journey.jsx › useFit`, `--cut` /
+  `--lift` in `journey.css`). Beyond that cut, side bands come back.
   Then « Fin de manche », the terminus and « Ta carte du brevet » — the server's readiness states on the tram line, ONE
   « Commence ici ». He resumes inside the round. A wrong answer never shows the right one; « Pas sûr » earns one star, a
   right answer three (stars are play only, never sent). The ride uses kit2d's `createRoad`, `createFx`, jump physics and

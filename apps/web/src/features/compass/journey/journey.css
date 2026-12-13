@@ -4,6 +4,8 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  /* `clip`, not `hidden`: a focused button low on a cut stage must never scroll the stage up (the map lost its title) */
+  overflow: clip;
   background: linear-gradient(#d6dcff, #f0e4f7 60%, #ffe6d6);
   color: #16203d;
   font-family: 'Ubuntu', 'Ubuntu Sans', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
@@ -261,6 +263,12 @@
   color: var(--line-d);
   border: 3px solid var(--line);
   box-shadow: 0 4px 0 var(--line);
+}
+.cj-key.is-off {
+  color: #9aa3c2;
+  border-color: #c9d0ea;
+  box-shadow: 0 4px 0 #c9d0ea;
+  background: #f3f5fd linear-gradient(to top right, transparent 46%, #9aa3c2 46%, #9aa3c2 54%, transparent 54%);
 }
 .cj-hint {
   position: absolute;
@@ -976,4 +984,18 @@
   top: 320px;
   width: 380px;
   padding: 18px 20px;
+}
+
+/* a wide frame cuts the stage's bottom so its width is covered (Journey › useFit): what sits low is lifted */
+.cj-hint {
+  margin-bottom: var(--cut, 0px);
+}
+.cj-week,
+.cj-note,
+.cj-foot {
+  margin-top: calc(-1 * var(--lift, 0px));
+}
+/* the line goes up with its card, so the card never covers the names of the lower row */
+.cj-plan {
+  translate: 0 calc(-1 * var(--lift, 0px));
 }

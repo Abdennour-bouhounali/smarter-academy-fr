@@ -15,7 +15,7 @@
 import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Gamepad2, Volume2, VolumeX } from 'lucide-react';
 import { AuthContext } from '../../../context/AuthContext';
 import { useMusic, useSoundPrefs } from '../../../sound/useSound';
 import {
@@ -54,6 +54,20 @@ async function patient(fn) {
   }
 }
 
+const FUN_KEY = 'sa:compass:fun';
+const readFun = () => {
+  try {
+    return localStorage.getItem(FUN_KEY) !== '0';
+  } catch {
+    return true;
+  }
+};
+
+/** How much of the stage's height a wide frame may cut so that the width is covered. */
+const CROP = 64;
+/** The low cards end 38 px above the stage's bottom: they are lifted only by what the cut takes beyond that. */
+const LOW_MARGIN = 38;
+
 /** The 1366 × 768 stage scaled to fit its frame (beside the nav bar, or the whole screen). */
 function useFit(ref) {
   const [fit, setFit] = useState({ k: 1, x: 0, y: 0 });
@@ -64,8 +78,12 @@ function useFit(ref) {
       const w = node.clientWidth;
       const h = node.clientHeight;
       if (!w || !h) return;
-      const k = Math.min(w / W, h / H);
-      setFit({ k, x: (w - W * k) / 2, y: (h - H * k) / 2 });
+      // the stage covers the frame's WIDTH (owner, 2026-12-13: « the width must cover all, remove the space from left and
+      // right »): on a wider frame it is cut by at most CROP stage pixels at the BOTTOM — the road's foreground, where
+      // nothing is written; what sits low (the hint, the map's card) is lifted by `--cut` / `--lift` (journey.css)
+      const k = Math.min(w / W, h / (H - CROP));
+      const over = Math.max(0, H * k - h);
+      setFit({ k, x: (w - W * k) / 2, y: over > 0 ? 0 : (h - H * k) / 2, cut: over / k });
     };
     measure();
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
@@ -105,6 +123,19 @@ export default function Journey({ point = null, stops = null }) {
   const [arrived, setArrived] = useState(false);
   const [fb, setFb] = useState(null); // the feedback card's blocks, until his « On repart ▶ »
   const [combo, setCombo] = useState(0);
+  // the game between two questions is HIS to switch off (owner, 2026-12-13); kept on this device
+  const [fun, setFun] = useState(readFun);
+  const funRef = useRef(fun);
+  const toggleFun = useCallback(() => {
+    const next = !funRef.current;
+    funRef.current = next;
+    setFun(next);
+    try {
+      localStorage.setItem(FUN_KEY, next ? '1' : '0');
+    } catch {
+      /* a private window: the choice lasts the page */
+    }
+  }, []);
   const [busy, setBusy] = useState(false);
   const [stars, setStars] = useState(0);
   const [answers, setAnswers] = useState([]);
@@ -242,7 +273,7 @@ export default function Journey({ point = null, stops = null }) {
   const toEnd = useCallback(() => {
     const ride = rideRef.current;
     flow.current.ending = true;
-    ride?.segment({ kind: 'end', ahead: 1400 });
+    ride?.segment({ kind: 'end', ahead: 1400, fun: funRef.current });
     ride?.go();
   }, []);
 
@@ -300,7 +331,7 @@ export default function Journey({ point = null, stops = null }) {
     f.prevDesign = design;
     const ride = rideRef.current;
     ride?.setDusk(isPoint ? 0 : duskOf(s.answers.length, ROUND));
-    ride?.segment({ kind: 'stop', num: info.num, title: info.title, color: info.color, design });
+    ride?.segment({ kind: 'stop', num: info.num, title: info.title, color: info.color, design, fun: funRef.current });
     ride?.go();
     return undefined;
   }, [token, unitInfo, toEnd, navigate, fail]);
@@ -576,7 +607,11 @@ export default function Journey({ point = null, stops = null }) {
 
   return (
     <div ref={rootRef} className="cj-root" data-cj-screen-name={screen} onPointerDown={onWorldDown} onPointerUp={onWorldUp}>
-      <div className="cj-stage" style={{ transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.k})` }}>
+      <div className="cj-stage" style={{
+          transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.k})`,
+          '--cut': `${Math.round(fit.cut ?? 0)}px`,
+          '--lift': `${Math.round(Math.max(0, (fit.cut ?? 0) - LOW_MARGIN))}px`,
+        }}>
         <div ref={hostRef} className="cj-host" />
 
         {(screen === 'ride' || screen === 'round' || screen === 'end') && (
@@ -597,6 +632,17 @@ export default function Journey({ point = null, stops = null }) {
             <span ref={starsRef} className="cj-chip cj-stars" aria-label={t('hud.stars')} data-cj-stars={stars}>
               ⭐ {stars}
             </span>
+            <button
+              type="button"
+              className={`cj-key${fun ? '' : ' is-off'}`}
+              aria-pressed={fun}
+              aria-label={t(fun ? 'hud.funOn' : 'hud.funOff')}
+              title={t(fun ? 'hud.funOn' : 'hud.funOff')}
+              onClick={toggleFun}
+              data-cj-fun={fun ? 'on' : 'off'}
+            >
+              <Gamepad2 size={22} aria-hidden="true" />
+            </button>
             <button
               type="button"
               className="cj-key"

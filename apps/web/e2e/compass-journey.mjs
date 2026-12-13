@@ -442,12 +442,25 @@ await w.run(async () => {
   const pstart = (await calls()).find((c) => c.path === 'compass/sessions' && c.body?.kind === 'point');
   w.check(pstart?.body?.unit === POINT_UNIT && pstart.body.targets.length > 0, `point: starts kind point on ${pstart?.body?.unit} with its ${pstart?.body?.targets?.length} items`);
   urls.length = 0;
+  let laidOff = 0;
+  let askedOff = 0;
   for (let i = 0; i < 6; i += 1) {
     at = await arrive().catch(() => 'left');
     if (at !== 'typed' && at !== 'buttons' && at !== 'parcels') break;
-    if (i === 0) await w.shot(page, 'point-stop');
+    if (i === 0) {
+      await w.shot(page, 'point-stop');
+      // his own key takes the game between the questions away: the next stops come with no stretch laid
+      await page.click('[data-cj-fun]');
+      w.check((await page.getAttribute('[data-cj-fun]', 'data-cj-fun')) === 'off', 'game key: off after his click');
+      w.check((await page.evaluate(() => localStorage.getItem('sa:compass:fun'))) === '0', 'game key: his choice is kept');
+      laidOff = await page.evaluate(() => window.__cj.designs().length);
+    }
+    if (i === 1) await w.shot(page, 'point-stop-no-game');
     await answerAny(at);
+    askedOff += i > 0 ? 1 : 0;
   }
+  const laidEnd = await page.evaluate(() => window.__cj?.designs().length ?? -1);
+  w.check(askedOff >= 1 && (laidEnd === -1 || laidEnd === laidOff), `game key off: ${askedOff} more question(s) asked and no stretch laid (${laidOff} → ${laidEnd})`);
   if (await page.$('[data-cj-terminus]')) await w.shot(page, 'point-terminus');
   await page.waitForURL(/\/espace\/plan/, { timeout: 20000 }).catch(() => {});
   w.check(urls.some((u) => /\/espace\/plan\?fait=1$/.test(u)), `point: after its questions, back to /espace/plan?fait=1 (${urls.join(' → ')})`);
