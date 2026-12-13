@@ -25,7 +25,7 @@ class TeacherRegistrationTest extends TestCase
 
         $response = $this->postJson('/api/v1/auth/register', [
             'firstName' => 'Lucas', 'lastName' => 'Martin',
-            'email' => 'prof@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'accountType' => 'teacher',
+            'email' => 'prof@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'birthDate' => '2008-05-04', 'accountType' => 'teacher',
         ])->assertCreated()->assertJsonPath('user.role', 'teacher');
 
         $token = $response->json('token');
@@ -52,7 +52,7 @@ class TeacherRegistrationTest extends TestCase
     {
         $this->postJson('/api/v1/auth/register', [
             'firstName' => 'Lucas', 'lastName' => 'Martin',
-            'email' => 'x@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'accountType' => 'admin',
+            'email' => 'x@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'birthDate' => '2008-05-04', 'accountType' => 'admin',
         ])->assertStatus(422);
 
         $this->assertDatabaseMissing('users', ['email' => 'x@example.dz']);
@@ -62,7 +62,7 @@ class TeacherRegistrationTest extends TestCase
     {
         $this->postJson('/api/v1/auth/register', [
             'firstName' => 'Lucas', 'lastName' => 'Martin',
-            'email' => 'e@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true,
+            'email' => 'e@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'birthDate' => '2008-05-04',
         ])->assertCreated()->assertJsonPath('user.role', 'student');
     }
 

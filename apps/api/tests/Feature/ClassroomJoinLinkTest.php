@@ -289,7 +289,7 @@ class ClassroomJoinLinkTest extends TestCase
 
         $this->postJson('/api/v1/auth/register', [
             'firstName' => 'Sarah', 'lastName' => 'Martin',
-            'email' => 'sara@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true,
+            'email' => 'sara@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'birthDate' => '2008-05-04',
             'classJoinLink' => $classroom->join_link_token, 'classJoinConsent' => true,
         ])->assertCreated()->assertJsonMissingPath('user.pendingClassJoinToken');
 
@@ -322,7 +322,7 @@ class ClassroomJoinLinkTest extends TestCase
         $classroom = $this->classroom();
 
         $payload = fn (string $email, array $extra) => array_merge([
-            'firstName' => 'Sarah', 'lastName' => 'Martin', 'email' => $email, 'password' => 'Passw0rd123', 'accept_legal' => true,
+            'firstName' => 'Sarah', 'lastName' => 'Martin', 'email' => $email, 'password' => 'Passw0rd123', 'accept_legal' => true, 'birthDate' => '2008-05-04',
         ], $extra);
 
         $this->postJson('/api/v1/auth/register', $payload('a@example.dz', ['classJoinLink' => $classroom->join_link_token]))->assertCreated();
@@ -340,7 +340,7 @@ class ClassroomJoinLinkTest extends TestCase
         $classroom = $this->classroom();
 
         $this->postJson('/api/v1/auth/register', [
-            'firstName' => 'Sarah', 'lastName' => 'Martin', 'email' => 'late@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true,
+            'firstName' => 'Sarah', 'lastName' => 'Martin', 'email' => 'late@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'birthDate' => '2008-05-04',
             'classJoinLink' => $classroom->join_link_token, 'classJoinConsent' => true,
         ])->assertCreated();
         $this->withToken($this->tokenOf($classroom->teacher))->postJson("/api/v1/teacher/classrooms/{$classroom->id}/join-link/rotate")->assertOk();

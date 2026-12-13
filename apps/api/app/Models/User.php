@@ -140,6 +140,14 @@ class User extends Authenticatable implements HasLocalePreference
 
     public const STATUS_DISABLED = 'disabled';
 
+    /**
+     * L'accord du parent (PARENT_SPACE.md §2quater). `null` : le compte n'en dépend pas (15 ans ou plus, enseignant,
+     * parent). `pending` : un enfant de moins de 15 ans attend son parent. `granted` : le parent a dit oui.
+     */
+    public const CONSENT_PENDING = 'pending';
+
+    public const CONSENT_GRANTED = 'granted';
+
     public const ACCOUNT_STATUSES = [
         self::STATUS_ACTIVE,
         self::STATUS_SUSPENDED,

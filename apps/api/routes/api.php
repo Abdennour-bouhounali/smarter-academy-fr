@@ -45,7 +45,9 @@ use App\Http\Controllers\DailyChallengeController;
 use App\Http\Controllers\DiagnosticController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\Family\ParentController;
+use App\Http\Controllers\Family\ParentalConsentController;
 use App\Http\Controllers\Family\ParentLinkController;
+use App\Http\Controllers\Family\SignInLinkController;
 use App\Http\Controllers\Family\StudentFamilyController;
 use App\Http\Controllers\FeatureAccessController;
 use App\Http\Controllers\GameEvidenceController;
@@ -184,6 +186,21 @@ Route::prefix('v1')->group(function () {
     Route::middleware('throttle:6,1')->group(function () {
         Route::post('/auth/register', [AuthController::class, 'register']);
         Route::post('/auth/login', [AuthController::class, 'login']);
+    });
+
+    // ── Le parent et son enfant (PARENT_SPACE.md §2quater) ───────────────
+    // Le parent entre par un lien envoyé à son adresse, sans mot de passe ;
+    // l'enfant dont le parent a créé le compte entre par son code d'accès.
+    // Publiques par nature, donc limitées : chacune a sa propre clé.
+    Route::post('/auth/sign-in-link', [SignInLinkController::class, 'request'])->middleware('throttle:sign-in-link');
+    Route::post('/auth/sign-in-link/consume', [SignInLinkController::class, 'consume'])->middleware('throttle:sign-in-consume');
+    Route::post('/auth/access-code', [AuthController::class, 'accessCode'])->middleware('throttle:access-code');
+
+    // L'accord du parent : la page qu'ouvre son courriel. Le jeton est le secret.
+    Route::prefix('parental-consent/{token}')->where(['token' => '[A-Za-z0-9]{40}'])->middleware('throttle:parent-link')->group(function () {
+        Route::get('/', [ParentalConsentController::class, 'show']);
+        Route::post('/grant', [ParentalConsentController::class, 'grant']);
+        Route::post('/refuse', [ParentalConsentController::class, 'refuse']);
     });
 
     // ── Mot de passe oublié ──────────────────────────────────────────────
@@ -514,6 +531,9 @@ Route::prefix('v1')->group(function () {
                 Route::get('/student/parent-link', [StudentFamilyController::class, 'accessLink']);
                 Route::post('/student/parent-link', [StudentFamilyController::class, 'createAccessLink'])->middleware('throttle:10,1');
                 Route::delete('/student/parent-link', [StudentFamilyController::class, 'revokeAccessLink']);
+                // L'accord du parent, vu par l'élève : où en est la demande, la refaire (§2quater).
+                Route::get('/student/guardian', [ParentalConsentController::class, 'mine']);
+                Route::post('/student/guardian', [ParentalConsentController::class, 'ask'])->middleware('throttle:5,10');
             });
 
             // ── « Mon offre » — élève comme enseignant ───────────────────
@@ -546,6 +566,12 @@ Route::prefix('v1')->group(function () {
             Route::get('/children/{studentId}/progress', [ParentController::class, 'progress'])->whereNumber('studentId');
             Route::patch('/children/{studentId}', [ParentController::class, 'update'])->whereNumber('studentId');
             Route::delete('/children/{studentId}', [ParentController::class, 'unlink'])->whereNumber('studentId');
+            // Le parent crée le compte de son enfant, lui redonne un code, exerce ses droits (§2quater).
+            Route::post('/children', [ParentController::class, 'addChild'])->middleware('throttle:10,1');
+            Route::post('/children/{studentId}/access-code', [ParentController::class, 'reissueCode'])->whereNumber('studentId')->middleware('throttle:10,1');
+            Route::get('/children/{studentId}/data', [ParentController::class, 'exportData'])->whereNumber('studentId')->middleware('throttle:10,1');
+            Route::post('/children/{studentId}/withdraw-consent', [ParentController::class, 'withdrawConsent'])->whereNumber('studentId');
+            Route::delete('/children/{studentId}/account', [ParentController::class, 'eraseChild'])->whereNumber('studentId');
         });
 
     // ── L'ESPACE ENSEIGNANT ──────────────────────────────────────────────

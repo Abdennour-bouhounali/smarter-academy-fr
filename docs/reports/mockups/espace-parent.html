@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'espace parent — screens to validate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the page is read as the parent's own week. Each band is one moment of her life with the product;
+   inside a band, phones stand side by side and each carries one question and one button. */
+:root {
+  color-scheme: light;
+  --ink: #0B1B3F; --navy: #0B2A6F; --blue: #4F46E5; --blue-soft: #ECEBFE;
+  --muted: #5B6480; --line: #E1E4F2; --ground: #F5F4FB; --paper: #fff;
+  --sky: linear-gradient(170deg, #E6E1FB 0%, #F3E6F4 55%, #FDEADD 100%);
+  --ready: #15803D; --ready-bg: #DDF5E6;
+  --almost: #4F46E5; --almost-bg: #E4E3FD;
+  --work: #B45309; --work-bg: #FDEFD3;
+  --later: #8B93AB; --later-bg: #F1F2F8;
+  --font: Manrope, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.5; }
+.page { max-width: 1400px; margin: 0 auto; padding: 32px 24px 72px; }
+h1 { font-size: 30px; font-weight: 800; line-height: 1.15; margin: 0; text-wrap: balance; }
+.lede { max-width: 70ch; color: var(--muted); margin: 8px 0 0; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.rules li { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--muted); }
+.rules b { display: block; color: var(--ink); font-size: 14.5px; }
+.band { margin-top: 52px; }
+.band > header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--line); padding-bottom: 8px; }
+.band .n { font-weight: 800; color: var(--blue); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.band h2 { font-size: 22px; font-weight: 800; margin: 0; color: var(--navy); }
+.band header p { margin: 0; color: var(--muted); font-size: 14px; flex: 0 0 100%; padding-right: max(0px, calc(100% - 80ch)); }
+.row { display: flex; flex-wrap: wrap; gap: 30px 26px; margin-top: 24px; align-items: flex-start; }
+figure { margin: 0; width: 300px; }
+figure.wide { width: 360px; }
+figcaption { margin-top: 12px; font-size: 13.2px; color: var(--muted); }
+figcaption b { display: block; color: var(--ink); font-size: 14.5px; }
+figcaption .why { display: block; margin-top: 5px; padding-left: 9px; border-left: 3px solid var(--blue); }
+figcaption .open { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; background: var(--work-bg); color: var(--work); border-radius: 5px; padding: 1px 7px; }
+
+/* the phone */
+.phone { background: var(--paper); border: 1px solid #CDD2E6; border-radius: 30px; padding: 9px; box-shadow: 0 14px 30px -18px rgba(11,27,63,.35); }
+.screen { border-radius: 22px; overflow: hidden; background: #FAFAFE; min-height: 590px; display: flex; flex-direction: column; font-size: 14px; }
+.sky { background: var(--sky); padding: 18px 18px 22px; }
+.sky.tall { padding-bottom: 34px; }
+.brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 12.5px; color: var(--navy); }
+.brand i { width: 17px; height: 17px; border-radius: 50%; border: 3.5px solid var(--navy); border-top-color: transparent; transform: rotate(40deg); display: inline-block; }
+.brand span { font-weight: 500; color: var(--blue); }
+.hello { font-size: 21px; font-weight: 800; line-height: 1.2; margin: 16px 0 0; text-wrap: balance; }
+.hello + p { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; }
+.body { padding: 16px 16px 18px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; }
+.card.lift { margin-top: -34px; box-shadow: 0 8px 18px -14px rgba(11,27,63,.4); }
+.eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 5px; }
+.verdict { font-size: 19px; font-weight: 800; line-height: 1.25; margin: 0; }
+.small { font-size: 12.8px; color: var(--muted); margin: 4px 0 0; }
+.btn { display: block; width: 100%; border: 0; border-radius: 12px; background: var(--blue); color: #fff; font: 800 15px var(--font); padding: 13px; text-align: center; margin-top: auto; }
+.quiet { text-align: center; font-size: 12.5px; color: var(--muted); margin: 0; }
+.quiet u { text-underline-offset: 3px; }
+label.f { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); }
+.input { display: block; margin-top: 5px; border: 1.5px solid #C9CEE4; border-radius: 11px; padding: 11px 12px; background: #fff; font-size: 15px; color: var(--ink); }
+.input.on { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+.input em { font-style: normal; color: #A2A9C0; }
+.chips { display: flex; gap: 7px; margin-top: 5px; }
+.chips span { flex: 1; text-align: center; border: 1.5px solid #C9CEE4; border-radius: 10px; padding: 9px 0; font-weight: 700; background: #fff; }
+.chips .on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.code { text-align: center; font: 800 26px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .12em; color: var(--navy); background: var(--blue-soft); border-radius: 12px; padding: 14px 0; }
+ul.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.3px; }
+ul.plain li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+ul.plain li::before { content: "✓"; color: var(--ready); font-weight: 800; }
+ul.plain.no li::before { content: "✕"; color: var(--later); }
+
+/* the week: three sessions */
+.week { display: flex; gap: 8px; }
+.week div { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); }
+.week i { display: grid; place-items: center; width: 38px; height: 38px; margin: 0 auto 4px; border-radius: 50%; font-style: normal; font-weight: 800; font-size: 16px; }
+.week .done i { background: var(--ready-bg); color: var(--ready); }
+.week .todo i { border: 2px dashed #C3C8DE; color: #A2A9C0; }
+
+/* the road to the brevet: one stone per chapter */
+.road { display: flex; align-items: center; gap: 3px; margin: 2px 0 0; }
+.road span { flex: 1; height: 20px; border-radius: 5px; }
+.road .r { background: var(--ready); }
+.road .a { background: var(--almost); opacity: .75; }
+.road .w { background: #E8A33A; }
+.road .l { background: var(--later-bg); border: 1px solid #D9DCEA; }
+.road .m { background: repeating-linear-gradient(135deg, #E4E6F1 0 4px, #fff 4px 8px); border: 1px solid #D9DCEA; }
+.road b { flex: none; font-size: 15px; margin-left: 3px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 11px; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+.key i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 4px; }
+.days { display: flex; justify-content: space-between; align-items: baseline; }
+.days strong { font-size: 13px; color: var(--navy); }
+
+/* chapters list */
+.grp { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; margin: 4px 0 -4px; }
+.chap { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 13.6px; }
+.chap::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); flex: none; }
+.chap::after { content: "›"; margin-left: auto; color: #A2A9C0; font-size: 18px; line-height: 1; }
+.chap small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+.fold { border: 1px dashed #C9CEE4; border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
+.state { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
+.state.w { background: var(--work-bg); color: var(--work); }
+.state.r { background: var(--ready-bg); color: var(--ready); }
+
+/* bottom bar: three places, no more */
+.tabs { display: flex; border-top: 1px solid var(--line); background: #fff; }
+.tabs span { flex: 1; text-align: center; padding: 9px 0 11px; font-size: 11.5px; font-weight: 700; color: #9AA1B9; }
+.tabs span::before { content: ""; display: block; width: 20px; height: 3px; border-radius: 2px; margin: 0 auto 6px; background: transparent; }
+.tabs .on { color: var(--blue); }
+.tabs .on::before { background: var(--blue); }
+
+/* settings rows */
+.rowi { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 13.8px; }
+.rowi:last-child { border: 0; }
+.rowi small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+.rowi > i { font-style: normal; color: #A2A9C0; font-size: 18px; }
+.sw { width: 38px; height: 22px; border-radius: 11px; background: var(--blue); position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+
+/* the email */
+.mail { background: #fff; border: 1px solid #CDD2E6; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 30px -18px rgba(11,27,63,.35); font-size: 14px; }
+.mail .head { padding: 11px 16px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); background: #FAFAFE; }
+.mail .head b { display: block; color: var(--ink); font-size: 14.5px; }
+.mail .in { padding: 18px 18px 16px; display: grid; gap: 15px; }
+.mail h3 { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.2; }
+.mail h4 { margin: 0 0 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.mail p { margin: 0; }
+.say { background: var(--blue-soft); border-radius: 12px; padding: 11px 13px; }
+.say p { font-weight: 600; }
+.sign { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.sign i { width: 36px; height: 36px; border-radius: 50%; background: var(--sky); border: 1px solid var(--line); display: grid; place-items: center; font-style: normal; font-weight: 800; color: var(--navy); }
+.sign b { display: block; color: var(--ink); }
+.mail .foot { font-size: 11.5px; color: #9AA1B9; text-align: center; }
+.then { display: grid; grid-template-columns: 1fr 22px 1fr; align-items: center; gap: 4px; text-align: center; }
+.then div b { display: block; font-size: 24px; font-weight: 800; }
+.then div span { font-size: 11.5px; color: var(--muted); }
+.then > i { font-style: normal; color: var(--blue); font-weight: 800; }
+.note { margin-top: 56px; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid #E8A33A; border-radius: 10px; padding: 14px 18px; font-size: 14px; }
+.note h2 { margin: 0 0 6px; font-size: 17px; }
+.note ol { margin: 0; padding-left: 20px; }
+.note li { margin: 4px 0; }
+@media (max-width: 700px) { figure, figure.wide { width: 100%; max-width: 360px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>L'espace parent — the screens to validate</h1>
+<p class="lede">Smarter Academy France · 13 December 2026 · drawn for a phone, because a parent arrives from an email or a message. The example is Lina, 14, in 3e; her class has covered five chapters of thirteen. Every figure is invented.</p>
+
+<ul class="rules">
+  <li><b>She has no time</b>The answer is in the email itself. Opening the page is optional.</li>
+  <li><b>One question, one button</b>No screen shows two main actions.</li>
+  <li><b>Words before numbers</b>A verdict sentence first, figures under it.</li>
+  <li><b>No password</b>She enters by a link sent to her email.</li>
+  <li><b>Never an alarm</b>No red, no ranking. A weak chapter comes with what is planned.</li>
+  <li><b>Honest when we do not know</b>« Pas assez de travail pour mesurer » is a valid report.</li>
+</ul>
+
+<!-- ───────────────────────── 1 ───────────────────────── -->
+<section class="band">
+  <header><span class="n">Moment 1</span><h2>She arrives</h2>
+  <p>Two entrances. From the campaign, she signs up first and adds her child. From TikTok, the child signs up first and she receives a request for her agreement.</p></header>
+  <div class="row">
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky tall"><div class="brand"><i></i>Smarter <span>Academy</span></div>
+          <p class="hello">Chaque dimanche, vous savez où il en est en maths.</p></div>
+        <div class="body">
+          <div class="card lift">
+            <label class="f">Votre adresse e-mail<span class="input on">claire.martin@<em>…</em></span></label>
+            <p class="small">Pas de mot de passe. Nous vous envoyons un lien pour entrer.</p>
+          </div>
+          <span class="btn">Recevoir mon lien</span>
+          <p class="quiet">3e · brevet du 28 juin 2027</p>
+        </div>
+      </div></div>
+      <figcaption><b>1 · Sign-up: one field</b>Email only, then a link by email.
+        <span class="why">A password is one more thing to invent and forget. The promise she buys is the headline.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky"><div class="brand"><i></i>Smarter <span>Academy</span></div>
+          <p class="hello">Qui allez-vous suivre ?</p><p>Une minute, puis c'est fini.</p></div>
+        <div class="body">
+          <label class="f">Son prénom<span class="input">Lina</span></label>
+          <label class="f">Sa classe<span class="chips"><span>6e</span><span>5e</span><span>4e</span><span class="on">3e</span></span></label>
+          <label class="f">Sa date de naissance<span class="input">12 / 03 / 2012</span></label>
+          <p class="small">En créant son accès, vous autorisez Lina à utiliser Smarter Academy. <u>Ce que nous gardons</u></p>
+          <span class="btn">Créer son accès</span>
+        </div>
+      </div></div>
+      <figcaption><b>2 · She adds her child</b>Three answers. Her agreement is given by the same button.
+        <span class="why">The legal consent costs her no extra screen when she is the one who starts.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky"><div class="brand"><i></i>Smarter <span>Academy</span></div>
+          <p class="hello">L'accès de Lina est prêt.</p><p>Donnez-lui ce code. Elle n'a besoin de rien d'autre.</p></div>
+        <div class="body">
+          <div class="code">LINA-4827</div>
+          <div class="card"><p class="eyebrow">Ce qui se passe ensuite</p>
+            <ul class="plain"><li>Lina joue sa première leçon.</li><li>Elle fait le point de départ : 2 fois 10 minutes.</li><li>Dimanche à 18 h, vous recevez son premier rapport.</li></ul></div>
+          <span class="btn">Envoyer le code à Lina</span>
+        </div>
+      </div></div>
+      <figcaption><b>3 · The child's access</b>A code she hands over. No email for the child.
+        <span class="why">She knows what happens next and when she will hear from us. Nothing is left for her to work out.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky"><div class="brand"><i></i>Smarter <span>Academy</span></div>
+          <p class="hello">Lina veut réviser ses maths ici.</p><p>Elle a 14 ans : il faut votre accord.</p></div>
+        <div class="body">
+          <div class="card"><p class="eyebrow">Ce que nous gardons</p>
+            <ul class="plain"><li>Son prénom et sa classe.</li><li>Ses réponses aux exercices.</li></ul></div>
+          <div class="card"><p class="eyebrow">Jamais</p>
+            <ul class="plain no"><li>De publicité, de revente.</li><li>De lien vers un autre site.</li></ul></div>
+          <p class="small">Vous recevrez son rapport chaque dimanche.</p>
+          <span class="btn">J'autorise Lina</span>
+          <p class="quiet"><u>Je refuse : supprimer son compte</u></p>
+        </div>
+      </div></div>
+      <figcaption><b>4 · When the child came first</b>The page her email opens. Her « yes » creates her own account.
+        <span class="why">She is asked one thing. The refusal exists and is quiet. Until she answers, Lina has the free part only, for 7 days.</span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ───────────────────────── 2 ───────────────────────── -->
+<section class="band">
+  <header><span class="n">Moment 2</span><h2>Every Sunday, 18:00 — the report</h2>
+  <p>This email is the product she pays for. Most weeks she reads it and opens nothing. It is read in fifteen seconds, top to bottom.</p></header>
+  <div class="row">
+
+    <figure class="wide">
+      <div class="mail">
+        <div class="head"><b>La semaine de Lina : 3 séances sur 3</b>Smarter Academy · dimanche 20 décembre, 18:00</div>
+        <div class="in">
+          <h3>Lina avance bien cette semaine.</h3>
+          <div><h4>Ses trois séances</h4>
+            <div class="week"><div class="done"><i>✓</i>mardi</div><div class="done"><i>✓</i>jeudi</div><div class="done"><i>✓</i>samedi</div></div></div>
+          <div><h4>Ce qu'elle sait faire maintenant</h4><p>Développer (x + 3)(2x − 1) sans erreur de signe.</p></div>
+          <div><h4>La suite</h4><p>Thalès : calculer une longueur. C'est son chapitre le plus fragile ; ses séances de la semaine prochaine commencent par là.</p></div>
+          <div><h4>Vers le brevet</h4>
+            <div class="road"><span class="r"></span><span class="a"></span><span class="w"></span><span class="a"></span><span class="r"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><b>🏁</b></div>
+            <p class="small">Sur les 5 chapitres vus en classe : 2 prêts, 2 presque, 1 à travailler. Il reste 190 jours.</p></div>
+          <div class="say"><h4>Une chose à lui dire</h4><p>« Montre-moi comment tu développes (x + 3)(2x − 1). » Elle sait le faire.</p></div>
+          <div class="sign"><i>A</i><span><b>Abdennour</b>professeur de mathématiques</span></div>
+          <span class="btn">Voir la page de Lina</span>
+          <p class="foot">Lina voit exactement ce rapport. · Ne plus recevoir cet e-mail</p>
+        </div>
+      </div>
+      <figcaption><b>5 · A good week</b>Verdict, sessions, one thing learned, one thing next, the road, one sentence to say.
+        <span class="why">The subject line already answers her. « Une chose à lui dire » gives her a kind word instead of a fight. No time counter, no « time away ».</span></figcaption>
+    </figure>
+
+    <figure class="wide">
+      <div class="mail">
+        <div class="head"><b>La semaine de Lina : pas de séance</b>Smarter Academy · dimanche 27 décembre, 18:00</div>
+        <div class="in">
+          <h3>Lina n'a pas travaillé cette semaine.</h3>
+          <div><h4>Ses trois séances</h4>
+            <div class="week"><div class="todo"><i>–</i>séance 1</div><div class="todo"><i>–</i>séance 2</div><div class="todo"><i>–</i>séance 3</div></div></div>
+          <p>Une semaine sans séance arrive, surtout en vacances. Nous n'avons donc rien pu mesurer : le niveau affiché est celui du 20 décembre.</p>
+          <div><h4>Vers le brevet</h4>
+            <div class="road"><span class="r"></span><span class="a"></span><span class="w"></span><span class="a"></span><span class="r"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><b>🏁</b></div>
+            <p class="small">Inchangé. Il reste 183 jours.</p></div>
+          <div class="say"><h4>Une chose à lui dire</h4><p>« On lance ta séance de 15 minutes ce soir ? » Sa prochaine séance est prête : Thalès.</p></div>
+          <div class="sign"><i>A</i><span><b>Abdennour</b>professeur de mathématiques</span></div>
+          <span class="btn">Voir la page de Lina</span>
+          <p class="foot">Lina voit exactement ce rapport. · Ne plus recevoir cet e-mail</p>
+        </div>
+      </div>
+      <figcaption><b>6 · A week with no work</b>Said plainly, with no blame, and with the next small step.
+        <span class="why">The report never guesses. An honest « nothing measured » protects her trust, and she is the one who speaks to her child, not the platform.</span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ───────────────────────── 3 ───────────────────────── -->
+<section class="band">
+  <header><span class="n">Moment 3</span><h2>When she opens the page</h2>
+  <p>Three places and no more: « Aujourd'hui », « Chapitres », « Compte ». The first screen answers her only question — is she getting ready? — without a tap.</p></header>
+  <div class="row">
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky tall"><div class="days"><div class="brand"><i></i>Lina · 3e</div><strong>Brevet dans 190 jours</strong></div></div>
+        <div class="body">
+          <div class="card lift"><p class="verdict">Lina avance bien.</p><p class="small">3 séances sur 3 cette semaine.</p>
+            <div class="week" style="margin-top:10px"><div class="done"><i>✓</i>mar.</div><div class="done"><i>✓</i>jeu.</div><div class="done"><i>✓</i>sam.</div></div></div>
+          <div class="card"><p class="eyebrow">Vers le brevet</p>
+            <div class="road"><span class="r"></span><span class="a"></span><span class="w"></span><span class="a"></span><span class="r"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><b>🏁</b></div>
+            <div class="key"><span><i style="background:var(--ready)"></i>prêt</span><span><i style="background:var(--almost);opacity:.75"></i>presque</span><span><i style="background:#E8A33A"></i>à travailler</span><span><i style="background:var(--later-bg);border:1px solid #D9DCEA"></i>pas encore vu</span></div></div>
+          <div class="card"><p class="eyebrow">La suite</p><p style="margin:0;font-weight:700">Thalès : calculer une longueur</p><p class="small">Sa séance de mardi commence par là.</p></div>
+        </div>
+        <div class="tabs"><span class="on">Aujourd'hui</span><span>Chapitres</span><span>Compte</span></div>
+      </div></div>
+      <figcaption><b>7 · « Aujourd'hui »</b>Verdict, the week, the road of 13 chapters, what comes next. No button.
+        <span class="why">Nothing to decide here. One stone per chapter: she sees the whole year and how far it goes, in one line.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky"><div class="brand"><i></i>Lina · 3e</div><p class="hello">Les chapitres</p></div>
+        <div class="body">
+          <p class="grp" style="color:var(--work)">À travailler</p>
+          <div class="chap" style="--c:#E8A33A"><span>Thalès et triangles semblables<small>Prévu mardi</small></span></div>
+          <p class="grp" style="color:var(--almost)">Presque</p>
+          <div class="chap" style="--c:#7D76EC"><span>Développer et factoriser</span></div>
+          <div class="chap" style="--c:#7D76EC"><span>Résoudre des équations</span></div>
+          <p class="grp" style="color:var(--ready)">Prêts</p>
+          <div class="chap" style="--c:var(--ready)"><span>Multiples et diviseurs</span></div>
+          <div class="chap" style="--c:var(--ready)"><span>La notion de fonction</span></div>
+          <div class="fold"><span>Pas encore vus en classe</span><b>8 ›</b></div>
+        </div>
+        <div class="tabs"><span>Aujourd'hui</span><span class="on">Chapitres</span><span>Compte</span></div>
+      </div></div>
+      <figcaption><b>8 · « Chapitres »</b>Sorted by what needs her attention; the eight not yet taught are folded.
+        <span class="why">A chapter the class has not reached is never shown as a weakness. The weak one is first, with its date.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky"><div class="brand">‹ Chapitres</div><p class="hello">Thalès et triangles semblables</p><p><span class="state w">à travailler</span></p></div>
+        <div class="body">
+          <div class="card"><p class="eyebrow">Ce qu'elle sait faire</p>
+            <ul class="plain"><li>Reconnaître une configuration de Thalès.</li><li>Écrire l'égalité des rapports.</li></ul></div>
+          <div class="card"><p class="eyebrow">Ce qui lui manque</p><p style="margin:0">Calculer la longueur qui manque à partir de l'égalité.</p></div>
+          <div class="card"><p class="eyebrow">Ce qui est prévu</p><p style="margin:0">Mardi et jeudi : deux séances de 15 minutes sur ce point.</p></div>
+          <p class="quiet"><u>Voir le détail des exercices</u></p>
+        </div>
+        <div class="tabs"><span>Aujourd'hui</span><span class="on">Chapitres</span><span>Compte</span></div>
+      </div></div>
+      <figcaption><b>9 · One chapter</b>What she can do, what is missing, what is planned.
+        <span class="why">A weakness is always followed by its plan, so the screen reassures. The full tables that exist today stay behind the quiet link.</span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ───────────────────────── 4 ───────────────────────── -->
+<section class="band">
+  <header><span class="n">Moment 4</span><h2>The proof: starting point, then before and after</h2>
+  <p>The diagnostic gives the first picture two days after sign-up. Taken again later with other numbers, it gives the result she can show.</p></header>
+  <div class="row">
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky"><div class="brand"><i></i>Lina · 3e</div><p class="hello">Le point de départ de Lina</p><p>15 décembre · 20 minutes en deux fois</p></div>
+        <div class="body">
+          <div class="card"><p class="eyebrow">Sur les 5 chapitres vus en classe</p>
+            <div class="road"><span class="r"></span><span class="w"></span><span class="w"></span><span class="a"></span><span class="r"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><b>🏁</b></div>
+            <p class="small">2 prêts · 1 presque · 2 à travailler</p></div>
+          <div class="card"><p class="eyebrow">Son plan</p>
+            <ul class="plain"><li>3 séances de 15 minutes par semaine.</li><li>D'abord Développer, puis Thalès.</li><li>Un point de 5 minutes chaque fin de semaine.</li></ul></div>
+          <p class="small">Vous n'avez rien à régler : le plan suit sa classe et se met à jour seul.</p>
+        </div>
+        <div class="tabs"><span class="on">Aujourd'hui</span><span>Chapitres</span><span>Compte</span></div>
+      </div></div>
+      <figcaption><b>10 · The starting point</b>The first thing « Aujourd'hui » shows, before any weekly report exists.
+        <span class="why">She gets value in the first days, and a plan she does not have to set up.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky"><div class="brand"><i></i>Lina · 3e</div><p class="hello">Deux mois de travail</p></div>
+        <div class="body">
+          <div class="card"><div class="then"><div><b>2</b><span>chapitres prêts<br>le 15 décembre</span></div><i>→</i><div><b style="color:var(--ready)">6</b><span>chapitres prêts<br>le 15 février</span></div></div></div>
+          <div class="card"><p class="eyebrow">15 décembre</p>
+            <div class="road"><span class="r"></span><span class="w"></span><span class="w"></span><span class="a"></span><span class="r"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span></div>
+            <p class="eyebrow" style="margin-top:12px">15 février</p>
+            <div class="road"><span class="r"></span><span class="r"></span><span class="r"></span><span class="r"></span><span class="r"></span><span class="a"></span><span class="r"></span><span class="w"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span><span class="l"></span></div></div>
+          <p class="small">Le même point, avec d'autres nombres. Les deux résultats se comparent.</p>
+        </div>
+        <div class="tabs"><span class="on">Aujourd'hui</span><span>Chapitres</span><span>Compte</span></div>
+      </div></div>
+      <figcaption><b>11 · Before and after</b>Two dates, two roads, one sentence.
+        <span class="why">This is the proof she repeats to the other parent and to her friends. The card she can send (the map's March item) starts from this screen.</span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ───────────────────────── 5 ───────────────────────── -->
+<section class="band">
+  <header><span class="n">Moment 5</span><h2>Paying, and her account</h2>
+  <p>The payment is asked once, after she has seen a report. The account page is a short list; each line opens one thing.</p></header>
+  <div class="row">
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky"><div class="brand">‹ Compte</div><p class="hello">Le Pass brevet de Lina</p><p>39 € une fois. Jusqu'au 28 juin 2027.</p></div>
+        <div class="body">
+          <div class="card"><ul class="plain"><li>Toutes les leçons de 3e et l'Espace brevet.</li><li>Son rapport chaque dimanche.</li><li>Pas d'abonnement, rien à résilier.</li><li>Remboursé sous 14 jours, sans question.</li></ul></div>
+          <span class="btn">Payer 39 €</span>
+          <p class="quiet">Paiement par carte, sécurisé.</p>
+        </div>
+      </div></div>
+      <figcaption><b>12 · The Pass</b>One price, one button, the four sentences that remove her doubts.
+        <span class="why">« Encore un abonnement ? » is answered before she asks. No plan table, no monthly or yearly choice.</span>
+        <span class="open">Price and refund: your decision</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sky"><div class="brand"><i></i>Smarter <span>Academy</span></div><p class="hello">Compte</p><p>claire.martin@…</p></div>
+        <div class="body">
+          <div class="card" style="padding-top:2px;padding-bottom:2px">
+            <div class="rowi"><span>Lina · 3e<small>Son code d'accès, sa classe</small></span><i>›</i></div>
+            <div class="rowi"><span>Pass brevet<small>Actif jusqu'au 28 juin 2027</small></span><i>›</i></div>
+            <div class="rowi"><span>Le rapport du dimanche<small>Par e-mail, à 18 h</small></span><span class="sw"></span></div>
+            <div class="rowi"><span>Inviter l'autre parent<small>Il lira les mêmes pages</small></span><i>›</i></div>
+            <div class="rowi"><span>Les données de Lina<small>Télécharger, supprimer, retirer mon accord</small></span><i>›</i></div>
+            <div class="rowi"><span>Ajouter un enfant</span><i>›</i></div>
+          </div>
+          <p class="quiet"><u>Se déconnecter</u></p>
+        </div>
+        <div class="tabs"><span>Aujourd'hui</span><span>Chapitres</span><span class="on">Compte</span></div>
+      </div></div>
+      <figcaption><b>13 · « Compte »</b>Six lines. Her legal rights over the child's data sit on one of them.
+        <span class="why">Everything rare lives here, so the two other places stay empty of settings.</span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<div class="note">
+  <h2>What I chose without you — say no to any line</h2>
+  <ol>
+    <li>She enters by an emailed link, with no password.</li>
+    <li>The email leaves on Sunday at 18:00 (today's code sends on Monday at 08:00).</li>
+    <li>Time spent away from the page is no longer in the email; it stays on the detail page.</li>
+    <li>A child under 15 who signed up alone plays the free part for 7 days, then the account is deleted without the parent's agreement.</li>
+    <li>The email is signed with your first name and « professeur de mathématiques ».</li>
+    <li>39 € and the 14-day refund are still proposals.</li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>

@@ -41,6 +41,10 @@ final class UserPresenter
             // « vérifiez votre adresse ». La décision reste serveur (le
             // middleware refuse), ceci ne fait qu'éviter un aller-retour.
             'emailVerified' => $user->hasVerifiedEmail(),
+            // L'accord du parent (PARENT_SPACE.md §2quater) : `pending` tant qu'un enfant de moins de 15 ans attend son
+            // parent. `entersByCode` : le compte a été créé par un parent, l'enfant entre par son code d'accès.
+            'consentStatus' => $user->consent_status,
+            'entersByCode' => $user->access_code_hash !== null,
             // Un compte Google créé avant le 2026-10-22 n'a pas de mot de
             // passe : l'interface ne doit pas lui proposer d'en changer un.
             'hasPassword' => $user->hasPassword(),

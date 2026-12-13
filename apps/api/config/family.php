@@ -26,4 +26,13 @@ return [
 
     // Combien de semaines passées le rapport peut relire.
     'report_weeks_back' => 8,
+
+    // L'ACCORD DU PARENT (PARENT_SPACE.md §2quater ; propriétaire, 2026-12-13).
+    // L'âge à partir duquel un mineur consent seul, en France (loi Informatique et Libertés, article 45).
+    'consent_age' => 15,
+    // Un enfant inscrit seul attend son parent : rappel au parent, puis suppression du compte sans accord.
+    'consent_reminder_days' => 3,
+    'consent_wait_days' => 7,
+    // Le lien d'entrée du parent : usage unique, courte durée.
+    'sign_in_link_minutes' => 30,
 ];

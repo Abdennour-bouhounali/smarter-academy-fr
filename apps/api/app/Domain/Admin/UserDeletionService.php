@@ -112,6 +112,35 @@ class UserDeletionService
         return ['id' => $targetId, 'role' => $role, 'filesDeleted' => $this->deleteFiles($files, $targetId)];
     }
 
+    /**
+     * La même suppression complète, sans administrateur : le parent qui supprime le compte de son enfant, l'accord
+     * refusé ou jamais donné (PARENT_SPACE.md §2quater). Celui qui appelle a déjà vérifié qu'il en a le droit ; jamais
+     * un administrateur. Le journal ne garde aucune donnée personnelle.
+     *
+     * @return int le nombre de fichiers effacés
+     */
+    public function erase(User $target, string $reason): int
+    {
+        if ($target->isAdmin()) {
+            throw new DomainException('Un compte administrateur ne se supprime pas ici.');
+        }
+        $files = $this->filesOf($target);
+        $targetId = $target->id;
+        $email = $target->email;
+
+        DB::transaction(function () use ($target, $targetId, $email) {
+            $target->tokens()->delete();
+            DB::table('sessions')->where('user_id', $targetId)->delete();
+            if ($email) {
+                DB::table('password_reset_tokens')->where('email', $email)->delete();
+            }
+            $target->delete();
+        });
+        Log::info('user erased', ['id' => $targetId, 'reason' => $reason]);
+
+        return $this->deleteFiles($files, $targetId);
+    }
+
     private function deletable(User $admin, int $id): User
     {
         $target = User::find($id);

@@ -26,7 +26,7 @@ class AdminRegistrationSwitchTest extends TestCase
         'lastName' => 'Bernard',
         'email' => 'eleve@example.test',
         'password' => 'motdepasse1',
-        'accept_legal' => true,
+        'accept_legal' => true, 'birthDate' => '2008-05-04',
     ];
 
     private User $admin;

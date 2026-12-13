@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Family\StudentSignupConsent;
 use App\Domain\Identity\GoogleAccountLinker;
 use App\Domain\Identity\GoogleIdentity;
 use App\Domain\Identity\GoogleIdentityRejected;
@@ -178,7 +179,12 @@ class GoogleAuthController extends Controller
             // la tablette de la classe, où l'élève n'a pas sa session Google.
             // Mêmes règles que l'inscription classique (AuthController::register).
             'password' => ['required', 'string', PasswordRule::min(8)->letters()->numbers()],
+            // La date de naissance d'un élève et, avant 15 ans, l'adresse d'un parent (PARENT_SPACE.md §2quater).
+            // Facultatifs ICI : le rôle peut venir du passage par Google, il n'est connu qu'après ; l'exigence est
+            // vérifiée plus bas, une fois le rôle établi.
+            ...StudentSignupConsent::rules(User::ROLE_TEACHER),
         ], [
+            ...StudentSignupConsent::messages(),
             'accept_legal.required' => "Vous devez accepter les Conditions Générales d'Utilisation et la Politique de confidentialité.",
             'accept_legal.accepted' => "Vous devez accepter les Conditions Générales d'Utilisation et la Politique de confidentialité.",
             ...PersonName::messages(),
@@ -197,6 +203,14 @@ class GoogleAuthController extends Controller
         }
 
         $role = $validated['accountType'] ?? PendingGoogleSignup::roleOf($validated['handoff']);
+
+        // Mêmes exigences que l'inscription classique : la date de naissance d'un élève, et un parent avant 15 ans.
+        $missing = $role === User::ROLE_STUDENT && empty($validated['birthDate'])
+            ? ['birthDate' => ['Indique ta date de naissance.']]
+            : StudentSignupConsent::missing($role, $validated, $identity->email);
+        if ($missing !== []) {
+            return response()->json(['success' => false, 'message' => reset($missing)[0], 'errors' => $missing], 422);
+        }
 
         try {
             $user = $this->linker->createFromIdentity(
@@ -218,10 +232,14 @@ class GoogleAuthController extends Controller
 
         $user->forceFill(['last_activity_at' => now()])->save();
 
+        // Seulement pour un compte qui vient de naître : un compte déjà existant, relié à Google, garde ce qu'il a.
+        $guardianEmailSent = $user->wasRecentlyCreated ? StudentSignupConsent::apply($user, $validated) : null;
+
         return response()->json([
             'success' => true,
             'token' => $user->createToken($user->role.'-token')->plainTextToken,
             'user' => UserPresenter::format($user),
+            'guardianEmailSent' => $guardianEmailSent,
         ], 201);
     }
 

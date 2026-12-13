@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Domain\Classroom\PendingClassJoin;
+use App\Domain\Family\AccessCode;
+use App\Domain\Family\StudentSignupConsent;
 use App\Domain\Identity\LegalConsent;
 use App\Domain\Identity\PersonName;
 use App\Domain\Push\AdminPush;
@@ -57,7 +59,10 @@ class AuthController extends Controller
             // lien périmé est ignoré, il ne fait jamais échouer l'inscription.
             'classJoinLink' => 'nullable|string|max:64',
             'classJoinConsent' => 'nullable|boolean',
+            // La date de naissance d'un élève et, avant 15 ans, l'adresse d'un parent (PARENT_SPACE.md §2quater).
+            ...StudentSignupConsent::rules($request->input('accountType')),
         ], [
+            ...StudentSignupConsent::messages(),
             'email.unique' => 'Un compte existe déjà avec cet email.',
             'email.email' => 'Format email invalide.',
             'password.min' => 'Le mot de passe doit faire au moins 8 caractères.',
@@ -67,6 +72,12 @@ class AuthController extends Controller
             'accept_legal.accepted' => "Vous devez accepter les Conditions Générales d'Utilisation et la Politique de confidentialité.",
             ...PersonName::messages(),
         ]);
+
+        // Avant 15 ans, pas de compte sans l'adresse d'un parent : refusé AVANT la création, comme une règle de champ.
+        $missing = StudentSignupConsent::missing($validated['accountType'] ?? null, $validated, $validated['email']);
+        if ($missing !== []) {
+            return response()->json(['success' => false, 'message' => reset($missing)[0], 'errors' => $missing], 422);
+        }
 
         // Le rôle vient d'une LISTE BLANCHE (student par défaut, teacher sur
         // demande explicite) — jamais d'une valeur libre du client. Le seul
@@ -94,6 +105,9 @@ class AuthController extends Controller
         if (in_array($user->role, [User::ROLE_STUDENT, User::ROLE_TEACHER], true)) {
             AdminPush::later($user->role === User::ROLE_TEACHER ? 'new_teacher' : 'new_student', $user->id);
         }
+
+        // Un moins de 15 ans attend son parent (`consentStatus = pending`) : la demande part à l'adresse donnée.
+        $guardianEmailSent = StudentSignupConsent::apply($user, $validated);
 
         if (! empty($validated['classJoinLink'])) {
             app(PendingClassJoin::class)->remember($user, $validated['classJoinLink'], (bool) ($validated['classJoinConsent'] ?? false));
@@ -123,7 +137,37 @@ class AuthController extends Controller
             'token' => $token,
             'user' => UserPresenter::format($user),
             'verificationEmailSent' => $sent,
+            'guardianEmailSent' => $guardianEmailSent,
         ], 201);
+    }
+
+    /**
+     * L'enfant dont le parent a créé le compte entre par son CODE D'ACCÈS (AccessCode) : ni adresse, ni mot de passe.
+     * Un code inconnu et un compte fermé répondent pareil.
+     */
+    public function accessCode(Request $request)
+    {
+        $validated = $request->validate(['code' => 'required|string|max:32'], ['code.required' => 'Tape ton code d’accès.']);
+
+        $user = AccessCode::looksValid($validated['code'])
+            ? User::where('access_code_hash', AccessCode::hash($validated['code']))->first()
+            : null;
+
+        if ($user === null || ! $user->isStudent() || ! $user->hasActiveAccount()) {
+            return response()->json([
+                'success' => false,
+                'reason' => 'access_code_invalid',
+                'message' => 'Ce code n’ouvre aucun compte. Vérifie-le avec ton parent.',
+            ], 401);
+        }
+
+        $user->forceFill(['last_activity_at' => now()])->save();
+
+        return response()->json([
+            'success' => true,
+            'token' => $user->createToken('student-token')->plainTextToken,
+            'user' => UserPresenter::format($user),
+        ]);
     }
 
     public function login(Request $request)

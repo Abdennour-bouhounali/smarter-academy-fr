@@ -21,6 +21,9 @@ Artisan::command('inspire', function () {
 \Illuminate\Support\Facades\Schedule::command('smarter:family:weekly-reports')
     ->weeklyOn(1, '08:00')->timezone((string) config('app.school_timezone'))->withoutOverlapping();
 
+// L'accord du parent (PARENT_SPACE.md §2quater) : rappel au troisième jour, suppression au terme de l'attente.
+\Illuminate\Support\Facades\Schedule::command('smarter:family:consent-sweep')->dailyAt('04:40')->withoutOverlapping();
+
 /*
 | Clés VAPID des notifications de commandes de livres (BOOKS_STORE.md §6quater). À lancer UNE
 | fois ; copier les trois lignes dans le .env du serveur (le déploiement ne le livre jamais).

@@ -44,8 +44,8 @@ which reaches them in one of two ways:
 
 Both lead to the same link of that child, and to the same page `/p/:token`.
 
-The parent account (§2ter) still exists in the code, but nobody can sign up
-for one any more.
+Since 2026-12-13 the parent ALSO has an account again, entered by an emailed link with no password, because a child
+under 15 needs her agreement (§2quater). The link below stays as a second reader.
 
 ## 2. The « lien parent » — the private link
 
@@ -176,6 +176,77 @@ What still works for an existing parent account:
   `expired_code`, `already_linked`…; a student unlinking emails the parent).
 
 `ParentSpaceTest` keeps it tested.
+
+## 2quater. The parent's agreement, her account, the child's code (owner, 2026-12-13)
+
+> **Status.** The API below is built and tested (`ParentalConsentTest`, 25 tests). The web pages are `Planned` until
+> their own line says otherwise. Registration is still closed by the admin switch, and **the privacy page still says
+> that no parental consent is collected** (`pages/legal/Confidentialite.jsx` §6 bis): it must be rewritten and read by a
+> lawyer before registration opens (FRANCE_REBUILD_PLAN §7, point 4). Plan:
+> `docs/reports/PARENT_ACCOUNT_AND_REPORT_PLAN.md`; screens: `docs/reports/mockups/espace-parent.html`.
+
+In France a child under 15 does not consent alone (`family.consent_age`). Until 2026-12-13 the child authorised the
+parent (§2); now the parent authorises the child. §1 and §2ter are superseded where they say the parent has no account.
+
+**The age.** A student's sign-up asks his birth date (`birthDate`, required for the student role at both doors:
+`POST /auth/register` and `POST /auth/google/complete`). `Domain/Family/Minority::needsGuardian` counts the age to the
+day in the school time zone. The rule of both doors is written once, in `StudentSignupConsent`.
+
+**Two entrances.**
+
+| | Who starts | What happens |
+|---|---|---|
+| A | the parent | She enters by an emailed link (below), then `POST /parent/children {firstName, grade, birthDate, consent}` creates the child's account. That gesture is her agreement. The answer carries the child's **access code**, the only place it exists in clear |
+| B | the child | Under 15 his sign-up must carry `guardianEmail` (never his own), else 422 and no account. The account is born with `users.consent_status = pending`; `ParentalConsentService::request` writes a `parental_consents` row and emails the parent. At 15 or over the account is free; a `guardianEmail` is then only an **invitation** (`kind = invitation`) |
+
+**The parent's answer** — public routes carried by the email's 40-character token (kept as a sha256 only), limiter
+`parent-link`, `no-store`, `noindex`, never an address in a response:
+
+| Endpoint | Gives |
+|---|---|
+| `GET /parental-consent/{token}` | `{request: {kind, child: {firstName, grade}, expiresAt}}`; 404 `request_invalid`, 410 `request_closed` |
+| `POST /parental-consent/{token}/grant` | creates her account if she has none (role `parent`, address proved by the email, no password, legal consent recorded), the `parent_links` row, sets the child to `granted`, and returns her session token. 409 `guardian_email_in_use` when the address belongs to a student or a teacher |
+| `POST /parental-consent/{token}/refuse` | closes the request; **deletes the account of a child under 15** (`UserDeletionService::erase`). Refusing an invitation deletes nothing |
+
+**Her silence.** `smarter:family:consent-sweep` (daily 04:40): a reminder on day 3 (`family.consent_reminder_days`) that
+carries a NEW token, and on day 7 (`family.consent_wait_days`) the request expires and the waiting child's account is
+deleted. A waiting account is an ordinary free account until then; nothing else is restricted yet (`Planned`: no paid
+access before the agreement, when the Pass exists).
+
+The waiting child reads where things stand at `GET /student/guardian` (the address only as `c•••@domain`) and asks
+again or corrects the address with `POST /student/guardian {guardianEmail}`.
+
+**The parent's sign-in link — no password.** `POST /auth/sign-in-link {email, accept_legal}` then
+`POST /auth/sign-in-link/consume {token}` (`SignInLinkService`, table `sign_in_links`). The account is born when the
+link is OPENED, never when it is asked for. Single use, `family.sign_in_link_minutes` (30). For parents only: an
+address that belongs to a student or a teacher gets the same answer and no email. With registrations closed, an unknown
+address gets 403 `registration_closed`; a known parent still enters. `parent` is still not in
+`User::SELF_REGISTERABLE_ROLES`: `/auth/register` never creates a parent.
+
+**The child's access code.** A child created by a parent has no address and no password: an identifier shaped like an
+address with no mailbox (`StudentCredentials::uniqueLogin("p<parentId>")`, so no email ever leaves for him) and a code
+of eight characters written `K7M2-P9QX` (`Domain/Family/AccessCode`; sha256 in `users.access_code_hash`). He enters with
+`POST /auth/access-code {code}` (limiter `access-code`, 10 per minute per IP; an unknown code and a closed account
+answer the same 401). `POST /parent/children/{id}/access-code` issues a new one, which replaces the old.
+
+**The parent's rights** (the parent whose `consent` row is `granted` — `ParentalConsentService::guardianConsent`; a
+parent who was only invited gets 403 `not_guardian`):
+
+| Endpoint | Does |
+|---|---|
+| `GET /parent/children/{id}/data` | the child's data to download: account, progress (§4bis), study time, her agreements. Never his private answers, notes or answer photos |
+| `POST /parent/children/{id}/withdraw-consent` | the account closes (`disabled`, tokens revoked), the link is revoked, the data stays |
+| `DELETE /parent/children/{id}/account {confirmFirstName}` | the complete deletion; the first name is retyped |
+| `DELETE /parent/children/{id}` (unlink) | refused for the consenting parent (409 `guardian_must_withdraw`): it would leave a child under 15 with nobody |
+
+`UserPresenter` now carries `consentStatus` and `entersByCode`; a child of `GET /parent/children` carries
+`entersByCode` and `guardian`.
+
+Files: migration `2026_12_13_000001_create_parental_consent`, models `ParentalConsent`, `SignInLink`,
+`Domain/Family/{Minority,AccessCode,StudentSignupConsent,ParentalConsentService,ChildAccountService,SignInLinkService}`,
+controllers `Family/{ParentalConsentController,SignInLinkController}` and the new methods of `Family/ParentController`
+and `AuthController::accessCode`, notifications `ParentalConsentRequestNotification`, `SignInLinkNotification`, command
+`SweepParentalConsents`.
 
 ## 3. Real study time
 

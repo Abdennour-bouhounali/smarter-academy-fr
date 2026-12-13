@@ -30,7 +30,7 @@ class EmailVerificationTest extends TestCase
             'firstName' => 'Lucas', 'lastName' => 'Martin',
             'email' => $email,
             'password' => 'password123',
-            'accept_legal' => true,
+            'accept_legal' => true, 'birthDate' => '2008-05-04',
         ]);
 
         $response->assertStatus(201);
@@ -346,7 +346,7 @@ class EmailVerificationTest extends TestCase
             'firstName' => 'Lucas', 'lastName' => 'Martin',
             'email' => 'panne@example.com',
             'password' => 'password123',
-            'accept_legal' => true,
+            'accept_legal' => true, 'birthDate' => '2008-05-04',
         ]);
 
         $response->assertStatus(201)
@@ -363,7 +363,7 @@ class EmailVerificationTest extends TestCase
             'firstName' => 'Lucas', 'lastName' => 'Martin',
             'email' => 'ok@example.com',
             'password' => 'password123',
-            'accept_legal' => true,
+            'accept_legal' => true, 'birthDate' => '2008-05-04',
         ])->assertStatus(201)->assertJsonPath('verificationEmailSent', true);
     }
 

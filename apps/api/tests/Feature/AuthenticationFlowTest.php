@@ -16,7 +16,7 @@ class AuthenticationFlowTest extends TestCase
             'firstName' => 'Lucas', 'lastName' => 'Martin',
             'email' => 'alice@example.com',
             'password' => 'password123',
-            'accept_legal' => true,
+            'accept_legal' => true, 'birthDate' => '2008-05-04',
         ]);
 
         $response->assertStatus(201)
@@ -42,7 +42,7 @@ class AuthenticationFlowTest extends TestCase
             'firstName' => 'Lucas', 'lastName' => 'Martin',
             'email' => 'noconfirm@example.com',
             'password' => 'password123',
-            'accept_legal' => true,
+            'accept_legal' => true, 'birthDate' => '2008-05-04',
         ]);
 
         $response->assertStatus(201);
@@ -55,7 +55,7 @@ class AuthenticationFlowTest extends TestCase
             'email' => 'eve@example.com',
             'password' => 'password123',
             'role' => 'admin',
-            'accept_legal' => true,
+            'accept_legal' => true, 'birthDate' => '2008-05-04',
         ]);
 
         $response->assertStatus(201)->assertJsonPath('user.role', 'student');
@@ -73,7 +73,7 @@ class AuthenticationFlowTest extends TestCase
             'email' => 'grady@example.com',
             'password' => 'password123',
             'grade' => '6e',
-            'accept_legal' => true,
+            'accept_legal' => true, 'birthDate' => '2008-05-04',
         ]);
 
         // Grade is only ever set via PATCH /auth/grade after account creation —
@@ -198,7 +198,7 @@ class AuthenticationFlowTest extends TestCase
             'firstName' => 'Lucas', 'lastName' => 'Martin',
             'email' => 'onboarding@example.com',
             'password' => 'password123',
-            'accept_legal' => true,
+            'accept_legal' => true, 'birthDate' => '2008-05-04',
         ]);
         $register->assertJsonPath('user.grade', null);
         $register->assertJsonPath('user.emailVerified', false);

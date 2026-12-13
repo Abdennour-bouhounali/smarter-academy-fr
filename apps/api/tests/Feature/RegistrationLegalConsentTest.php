@@ -25,7 +25,7 @@ class RegistrationLegalConsentTest extends TestCase
             'firstName' => 'Lucas', 'lastName' => 'Martin',
             'email' => 'nouvelle@example.com',
             'password' => 'password123',
-            'accept_legal' => true,
+            'accept_legal' => true, 'birthDate' => '2008-05-04',
         ], $overrides);
     }
 

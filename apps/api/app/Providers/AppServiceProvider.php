@@ -213,6 +213,17 @@ class AppServiceProvider extends ServiceProvider
         ]);
         // « رابط الوليّ » (PARENT_SPACE.md §2) : lecture publique, et un compteur À PART
         // pour le code à 4 chiffres — deux `throttle:n,1` anonymes partageraient la même clé.
+        // Le lien d'entrée du parent et le code d'accès de l'enfant (PARENT_SPACE.md §2quater). Le code est un secret
+        // de huit caractères : dix essais par minute et par adresse IP le laissent hors de portée d'un tâtonnement.
+        RateLimiter::for('sign-in-link', fn (Request $request) => [
+            Limit::perMinute(6)->by('sign-in-link:'.$request->ip()),
+        ]);
+        RateLimiter::for('sign-in-consume', fn (Request $request) => [
+            Limit::perMinute(20)->by('sign-in-consume:'.$request->ip()),
+        ]);
+        RateLimiter::for('access-code', fn (Request $request) => [
+            Limit::perMinute(10)->by('access-code:'.$request->ip()),
+        ]);
         RateLimiter::for('parent-link', fn (Request $request) => [
             Limit::perMinute(60)->by('parent-link-ip:'.$request->ip()),
         ]);

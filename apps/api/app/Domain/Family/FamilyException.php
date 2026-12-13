@@ -35,6 +35,19 @@ class FamilyException extends DomainException
 
     public const PIN_ALREADY_SET = 'pin_already_set';
 
+    // L'accord du parent, le lien d'entrée, le code d'accès de l'enfant (PARENT_SPACE.md §2quater).
+    public const REQUEST_INVALID = 'request_invalid';
+
+    public const REQUEST_CLOSED = 'request_closed';
+
+    public const GUARDIAN_EMAIL_IN_USE = 'guardian_email_in_use';
+
+    public const NOT_GUARDIAN = 'not_guardian';
+
+    public const SIGN_IN_LINK_INVALID = 'sign_in_link_invalid';
+
+    public const ACCESS_CODE_INVALID = 'access_code_invalid';
+
     public function __construct(public readonly string $reason, string $message, public readonly int $status = 422)
     {
         parent::__construct($message);

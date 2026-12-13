@@ -119,7 +119,7 @@ class ParentLinkService
     /** @return Collection<int, ParentLink> les liens actifs d'un parent, enfants chargés. */
     public function childrenOf(User $parent): Collection
     {
-        return ParentLink::with('student:id,first_name,last_name,grade,role')
+        return ParentLink::with('student:id,first_name,last_name,grade,role,access_code_hash')
             ->where('parent_id', $parent->id)
             ->where('status', ParentLink::STATUS_ACTIVE)
             ->orderBy('linked_at')
