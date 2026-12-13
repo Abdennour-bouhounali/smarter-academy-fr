@@ -52,7 +52,7 @@ A student, above all a new one, does not know what to do or when. « Ma boussole
   chapter. What that detail holds (the question and its result, without what he typed) is the builder's reading, not yet
   confirmed by him. The child sees the same page; the teacher keeps class counts only.
 - The screens are rebuilt in the game look (owner: « in the old style not the gaming one … upgraded very well »); mockup
-  `docs/reports/mockups/boussole-jeu.html`, not validated yet.
+  `docs/reports/mockups/boussole-jeu.html` (a playable journey: ride, shelters, parcels, the line's plan as his map), not validated yet.
 | 7 | A full retake every 7 days; a mini-check any time. |
 | 8 | An earlier-year root with no published lesson opens a short review card first; its lesson may move up the generation queue later. |
 | 9 | A teacher pointer older than **21 days** stops counting: the student falls back to their own tap. |

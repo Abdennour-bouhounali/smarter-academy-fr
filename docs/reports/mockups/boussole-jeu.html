@@ -1,45 +1,44 @@
 <!doctype html>
-<!-- Mockup (2026-12-13): « Ma boussole », the 3e diagnostic, in the game look. Judged by the founder before any code.
-     UI in French (what the student reads); the notes under the stage are for the founder. -->
+<!-- Mockup, second version (2026-12-13): « Ma boussole », the 3e diagnostic, as ONE playable journey.
+     Judged by the founder before any code. UI in French (what the student reads); the notes under the stage are for him.
+     Zéro and his bike are the kit's own drawings (kit2d/rideArt.js); the sounds and the music are the app's own recordings. -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maquette : « Ma boussole » devient un jeu</title>
+<title>Maquette jouable : « Ma boussole »</title>
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <script src="../../../node_modules/katex/dist/katex.min.js"></script>
 <style>
 :root{--ink:#16203d;--line:#3b6cf6;--line-d:#2a50c8;--sun:#ffd25e;--sun-d:#f2b84b;--leaf:#2fbf71;--amber:#f5b638;
-  --coral:#e86fa3;--plum:#7a6ff0;--mut:#5c6689;--pale:#dfe5fb}
+  --coral:#e86fa3;--plum:#7a6ff0;--teal:#19a3a8;--mut:#5c6689;--pale:#dfe5fb}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#eef2ff;color:var(--ink);
+html,body{height:100%;overflow:hidden;background:#e9ecff;color:var(--ink);
   font-family:"Ubuntu","Ubuntu Sans","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:500}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
-button:focus-visible,input:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
+button:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
 
+/* ---- the mockup's own bar and notes (not part of the design) ---- */
 #proto{position:fixed;inset:0 0 auto 0;height:36px;display:flex;align-items:center;gap:4px;padding:0 10px;background:#fff;
   color:var(--mut);font-size:13px;z-index:100;white-space:nowrap;border-bottom:1px solid #d5daf0;overflow:hidden}
 #proto b{color:var(--ink);margin-right:8px}
 #proto button{color:var(--ink);background:#eef1fc;border:1px solid #cdd3ee;border-radius:6px;padding:4px 7px;font-size:12.5px}
 #proto button.on{background:var(--sun);border-color:var(--line-d);font-weight:700}
-#viewport{position:fixed;inset:36px 0 92px 0;overflow:hidden}
-#stage{position:absolute;width:1366px;height:732px;transform-origin:0 0;overflow:hidden;background:#eef2ff}
-#note{position:fixed;inset:auto 0 0 0;height:92px;background:#fff;border-top:1px solid #d5daf0;padding:10px 18px;
-  font-size:14px;line-height:1.4;color:var(--ink);overflow:auto}
-#note b{color:var(--line-d)} #note .ask{display:inline-block;background:#fff3cf;border-radius:6px;padding:1px 7px;font-weight:700}
+#proto .sp{flex:1}
+#viewport{position:fixed;inset:36px 0 78px 0;overflow:hidden}
+body.full #viewport{bottom:0} body.full #note{display:none}
+#stage{position:absolute;width:1366px;height:732px;transform-origin:0 0;overflow:hidden;background:#dfe3ff;user-select:none}
+#note{position:fixed;inset:auto 0 0 0;height:78px;background:#fff;border-top:1px solid #d5daf0;padding:9px 18px;
+  font-size:13.5px;line-height:1.4;color:var(--ink);overflow:auto}
+#note b{color:var(--line-d)} #note .ask{display:inline-block;background:#fff3cf;border-radius:6px;padding:0 7px;font-weight:700}
 
-.screen{position:absolute;inset:0;display:none;overflow:hidden}
-.screen.active{display:block}
-.scene{position:absolute;inset:0;width:100%;height:100%}
+/* ---- shared pieces ---- */
+#w{position:absolute;inset:0;width:1366px;height:732px;display:block}
 .toon{font-weight:700;letter-spacing:.5px;line-height:1.05;
   text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff,
    0 7px 0 #c9d6ff,2px 6px 0 #c9d6ff,-2px 6px 0 #c9d6ff}
 .toon .bl{color:var(--line)}
-.pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--d,0)*1ms)}
-@keyframes pop{from{opacity:0;transform:translateY(34px) scale(.78)}}
-.hud{position:absolute;top:14px;left:24px;right:24px;height:52px;display:flex;align-items:center;gap:12px;z-index:3}
-.hud .sp{flex:1}
-.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:#fff;
+.chip{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:999px;background:#fff;
   border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap}
 .chip.soft{border-color:#c9d2f2;box-shadow:0 4px 0 #c9d2f2;color:var(--mut)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 24px;border-radius:18px;
@@ -47,257 +46,441 @@ button:focus-visible,input:focus-visible{outline:4px dashed var(--ink);outline-o
   transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
-.btn.y{background:var(--sun)} .btn.big{height:66px;font-size:24px;padding:0 34px;border-radius:22px}
+.btn.y{background:var(--sun)} .btn.big{height:68px;font-size:25px;padding:0 36px;border-radius:22px}
 .btn.quiet{border-color:#c9d2f2;box-shadow:0 5px 0 #c9d2f2;color:var(--mut);font-size:18px}
 .btn[disabled]{opacity:.45;pointer-events:none}
+.btn.pulse{animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.045)}}
 .card{background:#fff;border:3px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--line);padding:26px 30px}
 .mut{color:var(--mut)}
-.dots{display:flex;gap:7px;align-items:center}
-.dots i{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--line)}
-.dots i.d{background:var(--line)} .dots i.n{background:var(--sun);transform:scale(1.25)}
+.pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--d,0)*1ms)}
+@keyframes pop{from{opacity:0;transform:translateY(34px) scale(.78)}}
+.rise{animation:rise .6s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--d,0)*1ms)}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
 
-/* the moving road */
-.run{animation:run var(--t,6s) linear infinite}
-@keyframes run{to{transform:translateX(-1366px)}}
-.bob{animation:bob .5s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-3px)}}
-.spin{animation:spin .7s linear infinite;transform-box:fill-box;transform-origin:center}
-@keyframes spin{to{transform:rotate(360deg)}}
-.float{animation:float 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--d,0)*1ms)}
-@keyframes float{to{transform:translateY(-14px)}}
-.hop{animation:hop .7s cubic-bezier(.3,.7,.4,1)}
-@keyframes hop{50%{transform:translateY(-150px)}}
-.tw{animation:tw 1.4s ease-in-out infinite alternate}
-@keyframes tw{to{opacity:.35}}
+/* ---- the HUD of the ride ---- */
+#hud{position:absolute;top:14px;left:24px;right:24px;height:60px;display:flex;align-items:center;gap:12px;z-index:6;
+  transition:opacity .4s}
+#hud.off{opacity:0;pointer-events:none}
+#hud .sp{flex:1}
+#rose{width:60px;height:60px;filter:drop-shadow(0 4px 0 #c9d2f2)}
+#rose .pt{transition:fill .4s}
+#rose .cur{animation:tw .7s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.45}}
+#stars.bump{animation:bump .3s}
+@keyframes bump{40%{transform:scale(1.22)}}
+#hint{position:absolute;left:24px;bottom:22px;z-index:6;transition:opacity .5s}
+#hint.off{opacity:0}
 
-/* stops on the map */
-.stop{cursor:pointer}
-.stop text{font-weight:700;font-size:15px;fill:var(--ink);text-anchor:middle}
-.stop .nm{font-size:14.5px}
+/* the stage-start banner */
+#banner{position:absolute;left:0;right:0;top:250px;height:130px;display:none;align-items:center;justify-content:center;z-index:8;
+  background:var(--line);color:#fff;font-size:58px;font-weight:700;letter-spacing:1px;box-shadow:0 10px 0 var(--line-d);
+  transform:skewY(-2deg)}
+#banner.on{display:flex;animation:sweep 1.5s cubic-bezier(.2,.9,.3,1) forwards}
+#banner small{font-size:24px;font-weight:500;margin-left:22px;opacity:.9}
+@keyframes sweep{0%{transform:translateX(-110%) skewY(-2deg)}22%,72%{transform:translateX(0) skewY(-2deg)}100%{transform:translateX(110%) skewY(-2deg)}}
+
+/* ---- the stop's screen (a typed question) ---- */
+#qp{position:absolute;left:560px;top:204px;width:700px;height:304px;padding:20px 30px;z-index:5;display:none;
+  flex-direction:column;justify-content:center}
+#qp.on{display:flex;animation:scr .45s ease-out}
+@keyframes scr{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+#qp .ask{font-size:29px;font-weight:700;line-height:1.3}
+#qp .row{display:flex;align-items:center;margin-top:18px;gap:14px}
+#qp .eq{font-size:32px;font-weight:700}
+.num{width:150px;height:66px;border:3px solid var(--line);border-radius:16px;font:inherit;font-size:32px;font-weight:700;
+  text-align:center;color:var(--ink);background:#f4f6ff;caret-color:var(--line);outline:none}
+.num:focus{box-shadow:0 0 0 5px #dbe4ff}
+.hintk{font-size:15px;color:var(--mut)}
+#qp .act{display:flex;gap:14px;margin-top:22px}
+#qp .big2{text-align:center}
+#qp .big2 h2{font-size:54px} #qp .big2 p{font-size:22px;margin-top:10px}
+
+/* ---- the parcels' question (a choice) ---- */
+#zq{position:absolute;left:333px;width:700px;top:76px;z-index:5;text-align:center;padding:10px 26px 12px;display:none}
+#zq.on{display:block;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+#zq h3{font-size:15px;color:var(--line-d);letter-spacing:.4px}
+#zq p{font-size:27px;font-weight:700;margin-top:4px}
+#zq small{display:block;font-size:15.5px;color:var(--mut);margin-top:4px;font-weight:500}
+.bal{position:absolute;left:0;top:0;width:130px;margin-left:-65px;z-index:4;cursor:pointer;will-change:transform}
+.bal .in{animation:float 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--d)*1ms);transition:transform .5s,opacity .5s}
+@keyframes float{to{transform:translateY(-12px)}}
+.bal svg{display:block;width:130px;height:184px}
+.bal .lab{position:absolute;left:11px;top:113px;width:108px;height:58px;display:grid;place-items:center;font-size:21px;font-weight:700}
+.bal.want svg .ring{opacity:1}
+.bal.away .in{animation:none;transform:translateY(-520px);opacity:0;transition:transform 1.3s ease-in,opacity 1.3s}
+.bal.caught{transition:transform .45s cubic-bezier(.5,0,.8,.4),opacity .45s;opacity:0}
+
+/* ---- overlays: the title, the line's plan, the end ---- */
+.ov{position:absolute;inset:0;display:none;z-index:7}
+.ov.on{display:block}
+.ov.veil{background:linear-gradient(rgba(223,227,255,.93),rgba(243,232,246,.93) 70%,rgba(255,236,224,.93))}
+#ov-intro h1{position:absolute;left:560px;top:104px;font-size:88px}
+#ov-intro .tag{position:absolute;left:566px;top:226px;font-size:30px;font-weight:700}
+#ov-intro .say{position:absolute;left:560px;top:300px;width:640px;font-size:23px;line-height:1.45;padding:22px 28px;border-radius:26px}
+#ov-intro .say:before{content:"";position:absolute;left:-23px;bottom:38px;border:14px solid transparent;border-right-color:var(--line);border-left:0}
+#ov-intro .say:after{content:"";position:absolute;left:-16px;bottom:41px;border:11px solid transparent;border-right-color:#fff;border-left:0}
+#ov-intro .facts{position:absolute;left:560px;top:478px;display:flex;gap:10px}
+#ov-intro .go{position:absolute;left:560px;top:548px}
+#bigrose{position:absolute;left:1128px;top:70px;width:176px;height:176px;filter:drop-shadow(0 8px 0 #c9d2f2)}
+#bigrose .needle{transform-origin:0 0;animation:needle 3.2s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes needle{0%{transform:rotate(-200deg)}40%{transform:rotate(95deg)}60%{transform:rotate(20deg)}78%{transform:rotate(58deg)}100%{transform:rotate(45deg)}}
+
+.plan{position:absolute;inset:0;width:1366px;height:732px}
+.plan.pick .st{cursor:pointer}
+.plan .st text{font-weight:700;text-anchor:middle;fill:var(--ink)}
+.plan .st .nm{font-size:15.5px}
+.plan .st .dot{transition:fill .25s,stroke .25s;transform-box:fill-box;transform-origin:center}
+.plan.pick .st:hover .dot{transform:scale(1.12)}
+.plan .st.tick .dot{animation:tick .35s cubic-bezier(.2,1.8,.4,1)}
+@keyframes tick{from{transform:scale(.6)}}
+.plan.reveal .track{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .3s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.plan.reveal .st{opacity:0;animation:stin .5s cubic-bezier(.2,1.7,.4,1) forwards;animation-delay:calc(var(--d)*1ms);transform-box:fill-box;transform-origin:center}
+@keyframes stin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.plan .here{opacity:0}
+.plan .here.on{opacity:1}
+.plan .here.on>g{animation:drop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-90px)}}
 .legend{display:flex;gap:18px;align-items:center;font-size:16px;font-weight:700}
 .legend span{display:inline-flex;align-items:center;gap:7px}
-.legend i{width:18px;height:18px;border-radius:50%;border:3px solid}
+.legend i{width:18px;height:18px;border-radius:50%;border:3.5px solid}
+.head{position:absolute;left:44px;right:44px;top:34px;display:flex;align-items:center;gap:20px}
+.head h2{font-size:46px}
+.head .sp{flex:1}
+.foot{position:absolute;left:44px;right:44px;top:574px;display:flex;align-items:center;gap:16px}
+.foot.card{padding:16px 24px}
 
-/* question panel */
-.q{position:absolute;left:330px;top:108px;width:706px}
-.q h3{font-size:17px;color:var(--line-d);letter-spacing:.3px}
-.q .ask{font-size:30px;font-weight:700;margin:12px 0 18px;line-height:1.25}
-.frac{display:inline-flex;flex-direction:column;align-items:center;gap:6px;vertical-align:middle}
-.frac hr{width:100%;border:0;border-top:4px solid var(--ink)}
-.num{width:96px;height:62px;border:3px solid var(--line);border-radius:14px;font:inherit;font-size:30px;font-weight:700;
-  text-align:center;color:var(--ink);background:#f6f8ff;caret-color:var(--line)}
-.hint{font-size:15px;color:var(--mut);margin-left:14px}
-.fb{position:absolute;left:50%;top:150px;transform:translateX(-50%);min-width:520px;text-align:center;z-index:5}
-.fb.pop{animation-name:popc}
-@keyframes popc{from{opacity:0;transform:translateX(-50%) translateY(34px) scale(.78)}}
-.fb h2{font-size:40px} .fb p{font-size:20px;margin-top:8px}
+#ov-end .card{position:absolute;left:560px;top:246px;width:720px}
 
 /* parent phone */
 .phone{width:330px;height:600px;border-radius:38px;border:9px solid var(--ink);background:#f7f8fd;overflow:hidden;position:relative;
   box-shadow:0 14px 0 #c9d2f2;font-size:14px}
 .phone header{background:linear-gradient(#dfe3ff,#f3e6f2);padding:18px 18px 12px;font-weight:700;font-size:17px}
-.phone .row{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #e6e9f6;background:#fff}
-.phone .row i{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid}
-.phone .row em{margin-left:auto;font-style:normal;font-size:12px;border-radius:999px;padding:2px 9px;font-weight:700}
+.phone .rw{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #e6e9f6;background:#fff}
+.phone .rw i{width:14px;height:14px;border-radius:50%;flex:none;border:2.5px solid}
+.phone .rw em{margin-left:auto;font-style:normal;font-size:12px;border-radius:999px;padding:2px 9px;font-weight:700}
 .phone .det{background:#f2f5ff;padding:10px 16px;border-bottom:1px solid #e6e9f6;font-size:13px}
 .phone .det p{display:flex;gap:8px;padding:5px 0;align-items:flex-start}
 .phone .det b{flex:none;width:70px;font-size:11.5px;border-radius:6px;text-align:center;padding:2px 0}
-.phone .lnk{display:block;padding:10px 16px;color:var(--line-d);font-weight:700;font-size:13.5px;background:#fff;
-  border-bottom:1px solid #e6e9f6}
+.phone .lnk{display:block;padding:10px 16px;color:var(--line-d);font-weight:700;font-size:13.5px;background:#fff;border-bottom:1px solid #e6e9f6}
+
+/* world bits animated by CSS */
+.star.got>path{animation:got .45s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes got{to{opacity:0;transform:scale(2.2) translateY(-30px)}}
+.star .s{animation:tw 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--d)*1ms)}
+#wipe{position:absolute;inset:0;background:#fff;z-index:20;pointer-events:none;opacity:0;transition:opacity .4s}
+#wipe.on{opacity:1}
 </style>
 </head>
 <body>
-<div id="proto"><b>« Ma boussole » en jeu</b><span id="tabs"></span></div>
-<div id="viewport"><div id="stage"></div></div>
+<div id="proto"><b>« Ma boussole » · maquette jouable</b><span id="tabs"></span><span class="sp"></span>
+  <button id="bsnd">🔊 Son : oui</button><button id="bfull">Masquer les notes</button></div>
+<div id="viewport"><div id="stage">
+  <svg id="w" viewBox="0 0 1366 732" preserveAspectRatio="none"></svg>
+  <div id="bal"></div>
+  <div id="hud" class="off"><span class="chip" id="hname"></span><span class="sp"></span>
+    <svg id="rose" viewBox="-30 -30 60 60"></svg><span class="chip" id="stars">⭐ <span>0</span></span></div>
+  <span class="chip soft off" id="hint">↑ ou clic : saute</span>
+  <div id="banner"></div>
+  <div id="qp"></div>
+  <div id="zq" class="card"></div>
+  <div class="ov" id="ov-intro"></div>
+  <div class="ov veil" id="ov-plan"></div>
+  <div class="ov" id="ov-end"></div>
+  <div id="wipe"></div>
+</div></div>
 <div id="note"></div>
 
 <script>
-const INK='#16203d',BLUE='#3b6cf6',TEAL='#19a3a8';
-const tex=(s,d)=>katex.renderToString(s,{displayMode:!!d,throwOnError:false});
+const INK='#16203d',BLUE='#3b6cf6',W=1366,G=560,BX=340,V=430;
+const $=s=>document.querySelector(s);
+const tex=s=>katex.renderToString(s,{throwOnError:false});
+const mx=s=>s.replace(/\$([^$]+)\$/g,(_,t)=>tex(t));
+const NS='http://www.w3.org/2000/svg';
 
-/* ---- drawings: Zéro and his bike are the kit's own (kit2d/rideArt.js) ---- */
+/* ================= sound: the app's own recordings ================= */
+const SND='../../../apps/web/public/sounds/';
+const FILES={jump:'world/jump.mp3',pick:'world/pick.mp3',bump:'world/plank.mp3',bell:'ligne-express/bell.mp3',whoosh:'ligne-express/whoosh.mp3',
+  right:'fx/right.mp3',soft:'fx/place.mp3',press:'fx/press.mp3',open:'fx/open.mp3',medal:'fx/medal.mp3',reward:'fx/reward.mp3'};
+let soundOn=true,music=null,gestured=false;
+function snd(k,vol=.6,rate=1){if(!soundOn||!gestured)return;try{const a=new Audio(SND+FILES[k]);a.volume=vol;a.playbackRate=rate;a.play().catch(()=>{})}catch(e){}}
+function musicOn(){if(!soundOn||!gestured)return;if(!music){music=new Audio(SND+'music/lesson.mp3');music.loop=true;music.volume=.22}music.play().catch(()=>{})}
+addEventListener('pointerdown',()=>{gestured=true},{capture:true});addEventListener('keydown',()=>{gestured=true},{capture:true});
+$('#bsnd').onclick=()=>{soundOn=!soundOn;$('#bsnd').textContent=soundOn?'🔊 Son : oui':'🔇 Son : non';soundOn?musicOn():music?.pause()};
+$('#bfull').onclick=()=>{document.body.classList.toggle('full');$('#bfull').textContent=document.body.classList.contains('full')?'Montrer les notes':'Masquer les notes';fit()};
+
+/* ================= drawings ================= */
 const zeroBody=(chest='')=>`<g><g transform="translate(-29 -108)"><circle cx="29" cy="5" r="4" fill="#f2b84b"/><rect x="27.5" y="7" width="3" height="8" fill="${INK}"/>
 <rect x="9" y="13" width="40" height="27" rx="11" fill="#fff" stroke="${INK}" stroke-width="3.5"/><rect x="14.5" y="18.5" width="29" height="16" rx="7" fill="${INK}"/>
 <path d="M18.5 28.5 q4 -7.5 8 0 M31.5 28.5 q4 -7.5 8 0" fill="none" stroke="#6ff0ff" stroke-width="3" stroke-linecap="round"/>
 <ellipse cx="29" cy="60" rx="21" ry="20" fill="#fff" stroke="${INK}" stroke-width="3.5"/><rect x="14" y="50" width="30" height="19" rx="5" fill="#0d2233"/>
 <text x="29" y="64.5" text-anchor="middle" font-size="12" font-weight="900" fill="#6ff0ff">${chest}</text></g></g>`;
 const wheel=x=>`<g transform="translate(${x} -24)"><g class="wh"><circle r="24" fill="none" stroke="${INK}" stroke-width="5"/><circle r="17" fill="#eef3ff"/><path d="M-17 0h34M0 -17v34M-12 -12l24 24M12 -12l-24 24" stroke="#9fb0d8" stroke-width="2"/><circle r="4" fill="${INK}"/></g></g>`;
-const zeroBike=(chest='')=>`<g>${wheel(-58)}${wheel(70)}
+const zeroBike=()=>`<g>${wheel(-58)}${wheel(70)}
 <path d="M-58 -24 L-18 -24 L8 -62 M-18 -24 L-26 -66 M8 -62 L-26 -66 M8 -62 L70 -24" fill="none" stroke="${BLUE}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="22" y="-86" width="68" height="44" rx="8" fill="${BLUE}" stroke="${INK}" stroke-width="3"/><path d="M30 -64 h52" stroke="#fff" stroke-width="2" opacity=".5"/>
 <path d="M62 -80 L46 -60 H56 L50 -46 L68 -68 H58 Z" fill="#ffd25e" stroke="#fff" stroke-width="1.5"/>
 <rect x="-36" y="-72" width="22" height="9" rx="4" fill="${INK}"/><path d="M8 -62 L2 -92 h14" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
-<g transform="translate(-24 -66) scale(.78)">${zeroBody(chest)}<path d="M-23 -86 q23 -30 46 0z" fill="#ff7a59" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></g>
-<path d="M-20 -62 L-4 -36 L-12 -26" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></g>`;
+<g transform="translate(-24 -66) scale(.78)">${zeroBody('0')}<path d="M-23 -86 q23 -30 46 0z" fill="#ff7a59" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></g>
+<path id="leg" d="M-20 -62 L-4 -36 L-12 -26" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const starPath='M0 -17 L5 -6 L17 -5 L8 3 L11 15 L0 9 L-11 15 L-8 3 L-17 -5 L-5 -6Z';
+/* the compass rose: one petal per question of the round */
+function rose(n,done,cur,r=24){let s=`<circle r="${r+4}" fill="#fff" stroke="${BLUE}" stroke-width="3"/>`;
+  for(let i=0;i<n;i++){const c=i<done.length?(done[i]==='ok'?'#ffd25e':done[i]==='ns'?'#dfe5fb':'#9db4f7'):'#eef1fc';
+    s+=`<path class="pt ${i===cur?'cur':''}" transform="rotate(${i*360/n})" d="M0 ${-r} L${r*.3} ${-r*.3} L0 0 L${-r*.3} ${-r*.3}Z" fill="${i===cur?'#ffd25e':c}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`}
+  return s+`<circle r="3.4" fill="${INK}"/>`}
 
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-/* one strip of town 1366 wide, drawn twice side by side so the scroll loops without a jump */
-function town(y,fill,win,minH,maxH){let s='',x=0;seed=y*13+minH;while(x<1366){const w=Math.min(60+rnd()*80,1366-x),h=minH+rnd()*(maxH-minH);
-  s+=`<rect x="${x.toFixed(0)}" y="${(y-h).toFixed(0)}" width="${w.toFixed(0)}" height="${(h+4).toFixed(0)}" rx="6" fill="${fill}"/>`;
-  if(win&&w>50)for(let i=0;i<3;i++)for(let j=0;j<Math.floor(h/34);j++)s+=`<rect x="${(x+12+i*((w-36)/2)).toFixed(0)}" y="${(y-h+14+j*30).toFixed(0)}" width="10" height="14" rx="2" fill="${win}"/>`;
-  x+=w+10}return `<g>${s}</g><g transform="translate(1366 0)">${s}</g>`}
-/* the world: lavender-peach sky, pale town, the road. `move` scrolls it (the ride). */
-function world({move=false,roadY=560}={}){const r=move?'class="run"':'';
-  return `<svg class="scene" viewBox="0 0 1366 732" preserveAspectRatio="none"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="#d9defe"/><stop offset=".6" stop-color="#f1e4f6"/><stop offset="1" stop-color="#ffe6d6"/></linearGradient></defs>
-  <rect width="1366" height="732" fill="url(#sky)"/><circle cx="1130" cy="130" r="56" fill="#fff3c4"/><circle cx="1130" cy="130" r="40" fill="#ffe08a"/>
-  <g opacity=".9"><ellipse cx="240" cy="120" rx="80" ry="22" fill="#fff"/><ellipse cx="300" cy="104" rx="56" ry="20" fill="#fff"/><ellipse cx="820" cy="84" rx="70" ry="18" fill="#fff"/></g>
-  <g ${r} style="--t:38s">${town(roadY,'#e3e7fb',null,90,210)}</g><g ${r} style="--t:20s">${town(roadY,'#d2d9f6','#eef1fd',50,140)}</g>
-  <rect y="${roadY}" width="1366" height="${732-roadY}" fill="#c3cdf0"/><rect y="${roadY}" width="1366" height="10" fill="#aebbe8"/>
-  <g ${r} style="--t:5s">${Array.from({length:21},(_,i)=>`<rect x="${i*136.6}" y="${roadY+76}" width="70" height="10" rx="5" fill="#fff" opacity=".85"/>`).join('')}</g></svg>`}
-const hud=(right='')=>`<div class="hud"><span class="chip">🧭 Ma boussole</span><span class="sp"></span>${right}</div>`;
-const dots=(n,cur)=>`<span class="dots">${Array.from({length:n},(_,i)=>`<i class="${i<cur?'d':i===cur?'n':''}"></i>`).join('')}</span>`;
-const bike=(x,y,sc=1,cls='',chest='')=>`<svg class="scene" viewBox="0 0 1366 732" style="pointer-events:none"><g transform="translate(${x} ${y}) scale(${sc})"><g class="${cls}" id="zb">${zeroBike(chest)}</g></g></svg>`;
+const twice=s=>`<g>${s}</g><g transform="translate(${W} 0)">${s}</g>`;
+function town(fill,win,minH,maxH,sd){let s='',x=0;seed=sd;while(x<W){const w=Math.min(60+rnd()*80,W-x),h=minH+rnd()*(maxH-minH);
+  s+=`<rect x="${x|0}" y="${(G-h)|0}" width="${w|0}" height="${(h+4)|0}" rx="6" fill="${fill}"/>`;
+  if(win&&w>50)for(let i=0;i<3;i++)for(let j=0;j<Math.floor(h/34);j++)s+=`<rect x="${(x+12+i*((w-36)/2))|0}" y="${(G-h+14+j*30)|0}" width="10" height="14" rx="2" fill="${win}"/>`;
+  x+=w+10}return twice(s)}
+function hills(){let d=`M0 ${G}`;for(let x=0;x<=W;x+=22)d+=` L${x} ${(430-46*Math.sin(x/W*Math.PI*4)-22*Math.sin(x/W*Math.PI*10+1)).toFixed(0)}`;return twice(`<path d="${d} L${W} ${G}Z" fill="#e6e4fb"/>`)}
+function street(){let s='';[150,520,890,1230].forEach((x,i)=>{s+=`<rect x="${x-5}" y="${G-74}" width="10" height="76" rx="4" fill="#b9c3e6"/><circle cx="${x}" cy="${G-104}" r="${40+i%2*8}" fill="#cfe9dd"/><circle cx="${x-22}" cy="${G-84}" r="26" fill="#d9efe5"/><circle cx="${x+24}" cy="${G-88}" r="24" fill="#c5e3d5"/>`});
+  [340,700,1080].forEach(x=>{s+=`<rect x="${x-3}" y="${G-150}" width="6" height="152" rx="3" fill="#aebbe8"/><path d="M${x} ${G-150} q0 -18 22 -18" fill="none" stroke="#aebbe8" stroke-width="6" stroke-linecap="round"/><ellipse cx="${x+26}" cy="${G-164}" rx="12" ry="7" fill="#fff3c4" stroke="#aebbe8" stroke-width="3"/>`});return twice(s)}
+function front(){let s='';[90,470,820,1180].forEach((x,i)=>{s+=`<ellipse cx="${x}" cy="742" rx="${90+i%2*30}" ry="34" fill="#b6c2ec"/><ellipse cx="${x+70}" cy="748" rx="60" ry="26" fill="#a9b7e6"/>`});return twice(s)}
+const dashes=()=>twice(Array.from({length:10},(_,i)=>`<rect x="${i*136.6+20}" y="${G+78}" width="72" height="10" rx="5" fill="#fff" opacity=".85"/>`).join(''));
 
-/* ---- the thirteen 3e chapters, short names for the stops ---- */
+/* ================= the round (the demo plays 4 stops; a real round has 8) ================= */
 const CH=['Multiples et diviseurs','Développer et factoriser','Thalès','Équations','Notion de fonction','Puissances et racines','Trigonométrie',
   'Fonctions linéaires et affines','Statistiques et probabilités','Programmer','Rotations et homothéties','Vitesses et volumes','Représenter l’espace'];
-const STATE={ready:['Prêt','#2fbf71','#2fbf71'],almost:['Presque','#3b6cf6','#3b6cf6'],work:['À travailler','#f5b638','#f5b638'],
-  unm:['Pas mesuré','#fff','#8a94b8'],unseen:['Pas encore vu','#dfe5fb','#dfe5fb'],seen:['Vu en classe','#ffd25e','#f2b84b']};
-const pos=i=>({x:95+i*98,y:372+(i%2?58:-58)});
-const path=()=>'M'+CH.map((_,i)=>{const p=pos(i);return `${p.x} ${p.y}`}).join(' L');
-/* the road of chapters: `state(i)` gives the state key; `pick` makes the stops tappable */
-function road({state,pick}){return `<svg class="scene" viewBox="0 0 1366 732"><path d="${path()}" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="${path()}" fill="none" stroke="#c3cdf0" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="${path()}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="12 12" stroke-linejoin="round"/>
-  ${CH.map((n,i)=>{const p=pos(i),k=state(i),s=STATE[k],up=i%2===0;const w=n.split(' ');const cut=Math.ceil(w.length/2);
-    const l1=w.length>2?w.slice(0,cut).join(' '):n,l2=w.length>2?w.slice(cut).join(' '):'';
-    return `<g class="stop" ${pick?`data-i="${i}"`:''}><circle cx="${p.x}" cy="${p.y}" r="27" fill="${s[1]}" stroke="${k==='unm'?'#8a94b8':INK}" stroke-width="3.5" ${k==='unm'?'stroke-dasharray="6 5"':''}/>
-    <text x="${p.x}" y="${p.y+7}" style="font-size:19px;fill:${['ready','almost'].includes(k)?'#fff':INK}">${i+1}</text>
-    <text class="nm" x="${p.x}" y="${up?p.y-(l2?60:42):p.y+50}">${l1}</text>${l2?`<text class="nm" x="${p.x}" y="${up?p.y-42:p.y+68}">${l2}</text>`:''}</g>`}).join('')}</svg>`}
+const CHC=['#e86fa3','#7a6ff0','#19a3a8','#3b6cf6','#e8893a','#2fbf71'];
+const Q=[
+ {ch:0,kind:'num',ask:'Quel est le plus grand diviseur commun de $12$ et $18$ ?',pre:'',ans:'6'},
+ {ch:3,kind:'num',ask:'Résous l’équation $3x+5=20$.',pre:'x=',ans:'5'},
+ {ch:1,kind:'choice',ask:'Attrape la forme développée de $3(x+4)$',opts:[['3x+4',0],['3x+12',1],['x+12',0]]},
+ {ch:5,kind:'num',ask:'Calcule $\\sqrt{81}+2^3$.',pre:'',ans:'17'}];
+const PLAN=[{t:'stop',cam:2700,q:0},{t:'stop',cam:5600,q:1},{t:'zone',from:6350,q:2},{t:'stop',cam:10700,q:3},{t:'end',cam:12500}];
+const STARS=[],BUMPS=[];
+(function lay(){const run=(x,n,y=478)=>{for(let k=0;k<n;k++)STARS.push({x:x+k*70,y})};const arc=x=>{for(let k=0;k<5;k++)STARS.push({x:x+k*56,y:440-135*Math.sin(Math.PI*k/4)})};
+  run(700,4);arc(1250);BUMPS.push(1700);run(1790,3);
+  run(4060,3);arc(4400);BUMPS.push(4760);run(4850,3);arc(5130);
+  run(8900,4);arc(9350);BUMPS.push(9740);run(9830,3);
+  run(12060,4);arc(12420)})();
 
-/* ============ the screens ============ */
-const S=[];
-S.push({id:'accueil',tab:'1 · L’invitation',
- note:`<b>On the student's home.</b> One card, one button, the promise in his words: ten minutes, no mark, no clock. It replaces the old intro page and its paragraphs. « 2 manches » tells him the length before he starts; he can stop after the first.`,
- html:()=>`${world()}${hud('<span class="chip soft">Niveau 4</span>')}${bike(330,560,1.7,'bob','0')}
- <div class="card pop" style="position:absolute;left:620px;top:150px;width:620px">
-  <h2 class="toon" style="font-size:54px">Où en <span class="bl">es-tu</span> ?</h2>
-  <p style="font-size:22px;margin:22px 0 8px;line-height:1.4">Une balade avec Zéro, quelques questions sur la route.<br>À l’arrivée : <b>ta carte du brevet</b>.</p>
-  <p class="mut" style="font-size:18px;margin-bottom:24px">10 minutes · pas de note · pas de chrono · 2 manches</p>
-  <button class="btn y big" data-go="classe">C’est parti <span style="font-size:22px">▶</span></button></div>`});
+const shelter=(i,ev)=>{const q=Q[ev.q],c=CHC[i%CHC.length];return `<g transform="translate(${ev.cam+560} 0)" id="sh${ev.q}">
+ <rect x="16" y="150" width="14" height="410" rx="6" fill="#9fb0d8"/><rect x="670" y="150" width="14" height="410" rx="6" fill="#9fb0d8"/>
+ <rect x="-34" y="108" width="768" height="46" rx="20" fill="${c}" stroke="${INK}" stroke-width="3.5"/>
+ <rect x="-28" y="113" width="756" height="13" rx="6" fill="#fff" opacity=".28"/>
+ <rect class="band" x="0" y="154" width="700" height="50" fill="${c}" stroke="${INK}" stroke-width="3.5"/>
+ <circle cx="34" cy="179" r="17" fill="#fff"/><text x="34" y="186.5" text-anchor="middle" font-size="20" font-weight="700" fill="${INK}">${q.ch+1}</text>
+ <text class="bt" x="64" y="187" font-size="22" font-weight="700" fill="#fff" letter-spacing=".4">ARRÊT · ${CH[q.ch].toUpperCase()}</text>
+ <rect x="0" y="204" width="700" height="304" fill="#fff" stroke="${INK}" stroke-width="3.5"/>
+ <rect x="70" y="528" width="560" height="12" rx="6" fill="#aebbe8"/><rect x="110" y="538" width="10" height="22" fill="#aebbe8"/><rect x="580" y="538" width="10" height="22" fill="#aebbe8"/></g>`};
+const sign=(x,l1,l2)=>`<g transform="translate(${x} ${G})"><rect x="-5" y="-170" width="10" height="170" rx="4" fill="${INK}"/><rect x="-128" y="-250" width="256" height="92" rx="16" fill="#fff" stroke="${BLUE}" stroke-width="5"/>
+ <text x="0" y="-215" text-anchor="middle" font-size="17" font-weight="700" fill="#5c6689">${l1}</text><text x="0" y="-183" text-anchor="middle" font-size="21" font-weight="700" fill="${INK}">${l2}</text></g>`;
+const arch=x=>`<g transform="translate(${x} 0)"><rect x="0" y="170" width="18" height="390" rx="8" fill="${BLUE}" stroke="${INK}" stroke-width="3"/><rect x="430" y="170" width="18" height="390" rx="8" fill="${BLUE}" stroke="${INK}" stroke-width="3"/>
+ <rect x="-22" y="120" width="492" height="80" rx="22" fill="#ffd25e" stroke="${INK}" stroke-width="3.5"/><text x="224" y="174" text-anchor="middle" font-size="40" font-weight="700" fill="${INK}" letter-spacing="3">TERMINUS</text>
+ ${[0,1,2,3,4,5,6].map(k=>`<path d="M${30+k*62} 200 l22 0 l-11 26z" fill="${CHC[k%6]}" stroke="${INK}" stroke-width="2"/>`).join('')}</g>`;
 
-let seenSet=new Set([0,1,3,5]);
-S.push({id:'classe',tab:'2 · Ta classe',
- note:`<b>« Où en est ta classe ? » as the road itself.</b> He taps the chapters already done in class; they light up. A chapter not lit is never tested and never shown as weak: it reads « pas encore vu ». <span class="ask">Changed from today's code</span> the current page asks for ONE position in our order; a teacher's order is rarely ours, so I would store the set of chapters he taps. Try it: tap the stops.`,
- html:()=>`${world({roadY:660})}${hud()}
- <h2 class="toon pop" style="position:absolute;left:0;right:0;top:84px;text-align:center;font-size:44px">Touche les chapitres <span class="bl">déjà vus</span> en classe</h2>
- ${road({state:i=>seenSet.has(i)?'seen':'unseen',pick:true})}
- <div style="position:absolute;left:0;right:0;top:536px;display:flex;justify-content:center;gap:16px;align-items:center">
-  <span class="chip soft">${seenSet.size} chapitre${seenSet.size>1?'s':''} vu${seenSet.size>1?'s':''}</span>
-  <button class="btn y big" data-go="route" ${seenSet.size?'':'disabled'}>C’est tout, en route ▶</button>
-  <button class="btn quiet" data-go="route">Je ne sais plus</button></div>`,
- on:el=>el.querySelectorAll('.stop').forEach(g=>g.onclick=()=>{const i=+g.dataset.i;seenSet.has(i)?seenSet.delete(i):seenSet.add(i);show('classe')})});
+const winds=[];
+function buildWorld(){$('#w').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6dcff"/><stop offset=".58" stop-color="#f0e4f7"/><stop offset="1" stop-color="#ffe6d6"/></linearGradient>
+ <radialGradient id="halo"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient></defs>
+ <rect width="${W}" height="732" fill="url(#sky)"/><circle cx="1010" cy="150" r="150" fill="url(#halo)"/><circle cx="1010" cy="150" r="46" fill="#ffe08a"/>
+ <g id="L0">${twice(`<g opacity=".92"><ellipse cx="240" cy="120" rx="84" ry="22" fill="#fff"/><ellipse cx="300" cy="104" rx="56" ry="20" fill="#fff"/><ellipse cx="760" cy="74" rx="70" ry="18" fill="#fff"/><ellipse cx="1180" cy="210" rx="62" ry="16" fill="#fff"/></g>`)}</g>
+ <g id="L1">${hills()}</g><g id="L2">${town('#e2e6fb',null,100,230,11)}</g><g id="L3">${town('#d3daf6','#eef1fd',50,150,5)}</g><g id="L4">${street()}</g>
+ <rect y="${G}" width="${W}" height="${732-G}" fill="#c3cdf0"/><rect y="${G}" width="${W}" height="11" fill="#aebbe8"/>
+ <g id="L5">${dashes()}</g>
+ <g id="wind"></g>
+ <g id="obj">${BUMPS.map(x=>`<path d="M${x-44} ${G+1} q44 -30 88 0z" fill="#ffd25e" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M${x-14} ${G-12} l10 12 M${x+8} ${G-13} l10 12" stroke="${INK}" stroke-width="3"/>`).join('')}
+  ${PLAN.filter(e=>e.t==='stop').map((e,i)=>sign(e.cam-640,'Prochain arrêt',CH[Q[e.q].ch])+shelter(i,e)).join('')}${arch(PLAN[4].cam+620)}
+  ${STARS.map((s,i)=>`<g class="star" id="st${i}" transform="translate(${s.x} ${s.y})"><path class="s" style="--d:${i*130%900}" d="${starPath}" fill="#ffd25e" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/></g>`).join('')}</g>
+ <ellipse id="shadow" cx="${BX+6}" cy="${G+4}" rx="96" ry="10" fill="${INK}" opacity=".14"/>
+ <g id="bk"><g id="bkj"><g transform="scale(1.25)">${zeroBike()}</g></g></g>
+ <g id="fx"></g><g id="L6">${front()}</g>`;
+ for(let i=0;i<6;i++){const r=document.createElementNS(NS,'rect');r.setAttribute('height',4);r.setAttribute('rx',2);r.setAttribute('fill','#fff');$('#wind').appendChild(r);winds.push({el:r,x:Math.random()*W,y:260+Math.random()*250,w:60+Math.random()*90})}}
 
-S.push({id:'route',tab:'3 · La route',
- note:`<b>Between two questions: pure play.</b> The same ride as in every 2D lesson (kit2d): Zéro rides, jumps (↑), picks stars. <b>No question in the ride</b>, no clock. The sign ahead says what comes: the chapter's name, never « test ». The dots on top are the whole length of the round: 8 questions.`,
- html:()=>`${world({move:true})}${hud(`${dots(8,2)}<span class="chip">⭐ 12</span>`)}
- <svg class="scene" viewBox="0 0 1366 732" style="pointer-events:none"><g class="run" style="--t:7s">
-  ${[520,640,760,1500,1620,2200].map((x,i)=>`<g transform="translate(${x} ${i%3===1?420:470})"><path class="tw" d="M0 -16 L5 -5 L17 -5 L7 3 L11 15 L0 8 L-11 15 L-7 3 L-17 -5 L-5 -5Z" fill="#ffd25e" stroke="${INK}" stroke-width="2.5"/></g>`).join('')}
-  <g transform="translate(1180 560)"><rect x="-6" y="-150" width="12" height="150" fill="${INK}"/><rect x="-120" y="-230" width="240" height="92" rx="16" fill="#fff" stroke="${BLUE}" stroke-width="5"/>
-   <text x="0" y="-196" text-anchor="middle" font-size="17" font-weight="700" fill="#5c6689">Prochain arrêt</text><text x="0" y="-164" text-anchor="middle" font-size="22" font-weight="700" fill="${INK}">Équations</text></g></g></svg>
- ${bike(300,560,1.25,'bob','0')}
- <span class="chip soft" style="position:absolute;left:24px;bottom:22px">↑ saute · → plus vite</span>
- <button class="btn y" style="position:absolute;right:24px;bottom:22px" data-go="tape">Arriver à l’arrêt ▶</button>`,
- on:el=>el.querySelectorAll('.wh').forEach(w=>w.classList.add('spin'))});
+/* ================= the game ================= */
+const g={mode:'intro',cam:0,v:0,target:0,jy:0,vy:0,ang:0,t:0,pi:0,stars:0,res:[],ask:false,zone:null,bx:-260,squash:0,want:-1,gotStars:new Set(),run:0};
+const parts=[];
+function burst(x,y,n,col,sp=260,star=false){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=sp*(.4+Math.random()*.6);
+  const el=document.createElementNS(NS,star?'path':'circle');if(star){el.setAttribute('d',starPath);el.setAttribute('stroke',INK);el.setAttribute('stroke-width',2)}else el.setAttribute('r',3+Math.random()*5);
+  el.setAttribute('fill',Array.isArray(col)?col[i%col.length]:col);$('#fx').appendChild(el);parts.push({el,x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-120,life:.7+Math.random()*.4,t:0,star,g:star?500:700})}}
+function dust(){for(let i=0;i<7;i++){const el=document.createElementNS(NS,'circle');el.setAttribute('r',5+Math.random()*7);el.setAttribute('fill','#fff');$('#fx').appendChild(el);
+  parts.push({el,x:BX-60+Math.random()*130,y:G-4,vx:(Math.random()-.5)*160,vy:-40-Math.random()*70,life:.5,t:0,g:0})}}
+function jump(p=820){if(g.jy===0&&g.mode==='ride'&&!g.ask&&g.v>80){g.vy=-p;snd('jump',.5);$('#hint').classList.add('off')}}
+function addStars(n){g.stars+=n;$('#stars span').textContent=g.stars;const c=$('#stars');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+function hudRose(){const done=g.res.map(r=>r.r);$('#rose').innerHTML=rose(Q.length,done,g.ask||g.zone?done.length:-1)}
+const roseIcon=()=>`<svg viewBox="-30 -30 60 60" width="30" height="30">${rose(4,['ok','ok','ok','ok'],-1)}</svg>`;
 
-S.push({id:'tape',tab:'4 · Question à taper',
- note:`<b>The stop: a typed question.</b> 9 questions of the bank out of 10 are typed answers, so this is the main screen. Zéro has stopped; the panel is in the world's light colours, one question, the answer typed in its own shape (a fraction is two boxes), « ⌨ tape le nombre ». <b>« Pas sûr »</b> is always there and costs nothing: it is not recorded as a failure (decision 5, B). <span class="ask">Your choice</span> typed questions on this panel (my recommendation), parcels only for the choice questions: next tab.`,
- html:()=>`${world()}${hud(`${dots(8,2)}<span class="chip">⭐ 15</span>`)}${bike(170,560,1.25,'','0')}
- <div class="card q pop"><h3>ARRÊT 3 · ÉQUATIONS</h3>
-  <div class="ask">Calcule et donne une fraction : ${tex('\\dfrac{3}{4}+\\dfrac{1}{6}')}</div>
-  <div style="display:flex;align-items:center"><span style="font-size:30px;font-weight:700;margin-right:14px">=</span>
-   <span class="frac"><input class="num" id="n1" inputmode="numeric" autocomplete="off"><hr><input class="num" inputmode="numeric" autocomplete="off"></span>
-   <span class="hint">⌨ tape le nombre</span></div>
-  <div style="display:flex;gap:14px;margin-top:26px"><button class="btn y" data-fb="ok">Valider</button><button class="btn quiet" data-fb="ns">Pas sûr</button>
-   <span style="flex:1"></span><button class="btn quiet" style="font-size:14px;height:40px" data-fb="ko">(maquette : voir une erreur)</button></div></div>`,
- on:el=>{el.querySelector('#n1').focus();fbWire(el,'choix')}});
+function startRide(cam=0,pi=0){ovs();g.run++;g.mode='ride';g.cam=cam;g.pi=pi;g.v=0;g.target=V;g.jy=0;g.vy=0;g.bx=BX;
+  $('#hud').classList.remove('off');$('#hint').textContent='↑ ou clic : saute';$('#hint').classList.remove('off');$('#hname').innerHTML=`${roseIcon()} Ma boussole`;hudRose();musicOn();
+  if(cam===0){const b=$('#banner');b.innerHTML=`Manche 1 <small>${Q.length} arrêts · à ton rythme</small>`;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');snd('whoosh',.6);setTimeout(()=>b.classList.remove('on'),1600)}}
 
-S.push({id:'choix',tab:'5 · Question à choix',
- note:`<b>A choice question becomes the parcel run</b>, the kit's own test (three parcels on balloons, he jumps to catch one). Only for the 1 question in 10 that is a choice. Riding under all three is « Pas sûr ». After a wrong catch the right parcel is <b>never shown</b>: the world says « on y reviendra » and rides on. Click a parcel.`,
- html:()=>`${world({move:true})}${hud(`${dots(8,3)}<span class="chip">⭐ 18</span>`)}
- <div class="card pop qq" style="position:absolute;left:383px;width:600px;top:84px;padding:14px 28px;text-align:center">
-  <h3 style="font-size:15px;color:var(--line-d)">ARRÊT 4 · MULTIPLES ET DIVISEURS</h3>
-  <p style="font-size:26px;font-weight:700;margin-top:4px">Attrape un diviseur commun de ${tex('18')} et ${tex('24')}</p></div>
- <svg class="scene" viewBox="0 0 1366 732">${[[700,'4','ko'],[900,'6','ok'],[1100,'9','ko']].map(([x,v,r],i)=>`<g class="float" style="--d:${i*400}"><g class="stop" data-fb="${r}">
-  <ellipse cx="${x}" cy="270" rx="46" ry="54" fill="${['#e86fa3','#7a6ff0','#19a3a8'][i]}" stroke="${INK}" stroke-width="3.5"/><path d="M${x} 324 v44" stroke="${INK}" stroke-width="2.5"/>
-  <rect x="${x-44}" y="368" width="88" height="70" rx="10" fill="#ffd25e" stroke="${INK}" stroke-width="3.5"/><path d="M${x} 368 v70 M${x-44} 396 h88" stroke="#f2b84b" stroke-width="4"/>
-  <circle cx="${x}" cy="402" r="24" fill="#fff" stroke="${INK}" stroke-width="3"/><text x="${x}" y="411" style="font-size:26px">${v}</text></g></g>`).join('')}</svg>
- ${bike(300,560,1.25,'bob','0')}
- <button class="btn quiet" style="position:absolute;right:24px;bottom:22px" data-fb="ns">Pas sûr : je passe dessous</button>`,
- on:el=>{el.querySelectorAll('.wh').forEach(w=>w.classList.add('spin'));fbWire(el,'manche')}});
+function openStop(ev){g.ask=true;g.v=0;const q=Q[ev.q];snd('bell',.55);hudRose();
+  const p=$('#qp');p.innerHTML=`<div class="ask">${mx(q.ask)}</div><div class="row">${q.pre?`<span class="eq">${tex(q.pre)}</span>`:''}
+   <input class="num" inputmode="numeric" autocomplete="off" maxlength="6"><span class="hintk">⌨ tape le nombre</span></div>
+   <div class="act"><button class="btn y" data-a="go">Valider</button><button class="btn quiet" data-a="ns">Pas sûr</button></div>`;
+  p.classList.remove('on');void p.offsetWidth;p.classList.add('on');const inp=p.querySelector('input');setTimeout(()=>inp.focus(),80);
+  const done=k=>{if(!g.ask)return;const v=inp.value.trim().replace(',','.');if(k==='go'&&v==='')return inp.focus();
+    answer(ev,k==='ns'?'ns':v===q.ans?'ok':'ko')};
+  p.querySelector('[data-a=go]').onclick=()=>done('go');p.querySelector('[data-a=ns]').onclick=()=>done('ns');
+  inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')done('go')}}
+const MSG={ok:['Bravo !','On repart.','#1d8f54','#2fbf71'],ko:['Pas cette fois.','On y reviendra ensemble.','#b0760a','#f5b638'],ns:['C’est noté.','« Pas sûr » ne compte pas contre toi.','#5c6689','#9fb0d8']};
+function answer(ev,r){const q=Q[ev.q],m=MSG[r],run=g.run;g.res.push({ch:q.ch,r});
+  const sh=$('#sh'+ev.q);sh.querySelector('.band').setAttribute('fill',m[3]);sh.querySelector('.bt').textContent=m[0].toUpperCase();
+  $('#qp').innerHTML=`<div class="big2"><h2 class="toon" style="color:${m[2]}">${m[0]}</h2><p>${m[1]}</p></div>`;
+  feedback(r,910,300);if(r==='ok')g.vy=-520;g.pi++;hudRose();
+  setTimeout(()=>{if(g.run!==run)return;$('#qp').classList.remove('on');g.ask=false;g.target=V;hudRose();snd('whoosh',.4)},1700)}
+function feedback(r,x,y){if(r==='ok'){snd('right',.6);burst(x,y,16,['#ffd25e','#2fbf71','#3b6cf6','#e86fa3'],330);burst(x,y,5,'#ffd25e',240,true);addStars(3)}
+  else snd(r==='ko'?'soft':'press',.6)}
 
-S.push({id:'manche',tab:'6 · Fin de manche',
- note:`<b>End of a round.</b> No score, no « 5/8 »: a count of what he did and one clear next step. Everything is saved question by question, so stopping here loses nothing and the map already exists. The second round covers the chapters the first did not reach.`,
- html:()=>`${world()}${hud(`${dots(8,8)}<span class="chip">⭐ 31</span>`)}${bike(300,560,1.6,'bob','0')}
- <div class="card pop" style="position:absolute;left:560px;top:150px;width:720px">
-  <h2 class="toon" style="font-size:50px">Première manche <span class="bl">finie !</span></h2>
-  <p style="font-size:22px;margin:20px 0 6px">8 questions, 31 étoiles. Ta carte se dessine déjà.</p>
-  <p class="mut" style="font-size:18px;margin-bottom:24px">Encore une manche de 5 minutes et elle est complète.</p>
-  <div style="display:flex;gap:14px"><button class="btn y big" data-go="carte">Encore une manche ▶</button><button class="btn quiet" data-go="carte">J’arrête là, tout est gardé</button></div></div>`});
+function openZone(ev){const q=Q[ev.q];g.zone={ev,done:false,bals:[]};g.target=270;g.want=-1;hudRose();snd('open',.6);
+  const z=$('#zq');z.innerHTML=`<h3>${CH[q.ch].toUpperCase()}</h3><p>${mx(q.ask)}</p>`;z.classList.add('on');$('#hint').textContent='↑ sous le bon colis, ou clique-le · pas sûr : passe dessous';$('#hint').classList.remove('off');
+  const opts=q.opts.slice().sort(()=>Math.random()-.5);          /* dealt anew at each display */
+  $('#bal').innerHTML='';opts.forEach((o,i)=>{const d=document.createElement('div');d.className='bal';const col=['#e86fa3','#7a6ff0','#19a3a8'][i];
+    d.innerHTML=`<div class="in" style="--d:${i*500}"><svg viewBox="0 0 130 184"><ellipse cx="65" cy="44" rx="38" ry="41" fill="${col}" stroke="${INK}" stroke-width="3.5"/><ellipse cx="51" cy="29" rx="9" ry="13" fill="#fff" opacity=".35"/>
+     <path d="M65 85 l-7 9 h14z" fill="${col}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M65 94 v16" stroke="${INK}" stroke-width="2.5"/>
+     <rect class="ring" x="3" y="104" width="124" height="76" rx="16" fill="none" stroke="${BLUE}" stroke-width="5" stroke-dasharray="9 7" opacity="0"/>
+     <rect x="9" y="110" width="112" height="64" rx="11" fill="#ffd25e" stroke="${INK}" stroke-width="3.5"/><rect x="15" y="116" width="100" height="52" rx="7" fill="#fff"/></svg><div class="lab">${tex(o[0])}</div></div>`;
+    const b={el:d,x:ev.from+BX+1000+i*400,ok:o[1],i};d.onpointerdown=e=>{e.stopPropagation();if(g.zone&&!g.zone.done&&b.x>g.cam+BX+60){g.want=i;g.zone.bals.forEach(k=>k.el.classList.toggle('want',k===b));snd('press',.5)}};
+    $('#bal').appendChild(d);g.zone.bals.push(b)})}
+function zoneResult(r,b){const z=g.zone,run=g.run;if(z.done)return;z.done=true;g.res.push({ch:Q[z.ev.q].ch,r});const m=MSG[r];
+  z.bals.forEach(k=>{if(k!==b)k.el.classList.add('away')});
+  if(b){b.el.classList.add('caught');b.el.style.transform=`translate(${BX+70}px,${G-250-g.jy}px) scale(.3)`;snd('pick',.6)}
+  $('#zq').innerHTML=`<h2 class="toon" style="font-size:44px;color:${m[2]}">${m[0]}</h2><p style="font-size:21px;font-weight:500">${m[1]}</p>`;
+  feedback(r,BX+70,G-210);g.pi++;hudRose();
+  setTimeout(()=>{if(g.run!==run)return;$('#zq').classList.remove('on');$('#bal').innerHTML='';g.zone=null;g.target=V;hudRose();$('#hint').classList.add('off')},1900)}
 
-const DAY1=['work','almost','unseen','almost','unseen','unm','unseen','unseen','unseen','unseen','unseen','unseen','unseen'];
+function openEnd(){g.ask=true;g.v=0;snd('medal',.6);burst(900,220,26,['#ffd25e','#2fbf71','#3b6cf6','#e86fa3','#7a6ff0'],420);
+  $('#ov-end').innerHTML=`<div class="card pop"><h2 class="toon" style="font-size:52px">Manche <span class="bl">finie !</span></h2>
+   <p style="font-size:23px;margin:20px 0 6px">${Q.length} arrêts, ${g.stars} étoiles. Ta carte est prête.</p>
+   <p class="mut" style="font-size:18px;margin-bottom:24px">Tout est gardé. Une deuxième manche la complète quand tu veux.</p>
+   <div style="display:flex;gap:14px"><button class="btn y big pulse" id="tomap">Voir ma carte ▶</button><button class="btn quiet" id="again">Encore une manche</button></div></div>`;
+  $('#ov-end').classList.add('on');$('#tomap').onclick=$('#again').onclick=()=>wipe(()=>go('carte',true))}
+
+/* ---- the loop ---- */
+let last=performance.now();
+function frame(now){const dt=Math.min(.034,(now-last)/1000);last=now;g.t+=dt;
+  if(g.mode==='ride'&&!g.ask){const ev=PLAN[g.pi];let tgt=g.target;
+    if(ev&&(ev.t==='stop'||ev.t==='end')){const d=ev.cam-g.cam;if(d<520){tgt=Math.max(70,V*d/520);if(d<=2){g.cam=ev.cam;g.v=0;ev.t==='stop'?openStop(ev):openEnd()}}}
+    if(ev&&ev.t==='zone'&&!g.zone&&g.cam>=ev.from)openZone(ev);
+    if(!g.ask){g.v+=(tgt-g.v)*Math.min(1,dt*(tgt<g.v?6:2.2));g.cam+=g.v*dt}
+    /* the parcels: caught when he is under one and high enough */
+    if(g.zone&&!g.zone.done){const z=g.zone;for(const b of z.bals){const dx=b.x-(g.cam+BX);
+        if(g.want===b.i&&g.jy===0&&dx<150&&dx>60)jump();
+        if(Math.abs(dx)<62&&g.jy>46){zoneResult(b.ok?'ok':'ko',b);break}}
+      if(!z.done&&g.cam+BX>z.bals[2].x+130)zoneResult('ns',null)}
+    /* bumps and stars */
+    for(const x of BUMPS){const dx=x-(g.cam+BX+88);if(dx<0&&dx>-g.v*dt-2&&g.jy===0){g.vy=-430;snd('bump',.5)}}
+    const cy=G-118-g.jy;STARS.forEach((s,i)=>{if(g.gotStars.has(i))return;const dx=s.x-(g.cam+BX+10),dy=s.y-cy;if(dx*dx+dy*dy<88*88){g.gotStars.add(i);$('#st'+i).classList.add('got');snd('pick',.35,1+g.gotStars.size%5*.1);addStars(1);burst(BX+10+dx,s.y,5,'#ffd25e',170)}})}
+  if(g.mode==='intro'){const d=BX-g.bx;g.bx+=d*Math.min(1,dt*2.6);g.v=d*2.6}
+  /* the jump */
+  if(g.vy!==0||g.jy>0){g.jy-=g.vy*dt;g.vy+=2300*dt;if(g.jy<=0){g.jy=0;g.vy=0;g.squash=1;dust()}}
+  g.squash=Math.max(0,g.squash-dt*6);g.ang+=g.v*dt/30;
+  /* draw */
+  const c=g.cam,sh=(f,id)=>$(id).setAttribute('transform',`translate(${-((c*f)%W)} 0)`);
+  $('#L0').setAttribute('transform',`translate(${-((c*.04+g.t*9)%W)} 0)`);sh(.1,'#L1');sh(.22,'#L2');sh(.42,'#L3');sh(.78,'#L4');sh(1,'#L5');sh(1.3,'#L6');
+  $('#obj').setAttribute('transform',`translate(${-c} 0)`);
+  const lean=g.jy>0?Math.max(-9,Math.min(7,g.vy/90)):0,bob=g.v>40&&g.jy===0?Math.sin(g.t*14)*1.6:0,sq=1-g.squash*.09;
+  $('#bk').setAttribute('transform',`translate(${g.bx} ${G})`);$('#bkj').setAttribute('transform',`translate(0 ${-g.jy+bob}) rotate(${lean}) scale(${1+g.squash*.05} ${sq})`);
+  const k=1-Math.min(.6,g.jy/260);$('#shadow').setAttribute('rx',96*k);$('#shadow').setAttribute('cx',g.bx+6);$('#shadow').setAttribute('opacity',.14*k);
+  const deg=g.ang*180/Math.PI;document.querySelectorAll('#bk .wh').forEach(w=>w.setAttribute('transform',`rotate(${deg})`));
+  const fx=-18+10*Math.cos(g.ang*.6),fy=-27+10*Math.sin(g.ang*.6);$('#leg').setAttribute('d',`M-20 -62 L${(fx-20)/2+11} ${(fy-62)/2-1} L${fx} ${fy}`);
+  for(const w of winds){w.x-=(g.v*1.6+30)*dt;if(w.x<-w.w){w.x=W+Math.random()*200;w.y=250+Math.random()*260}w.el.setAttribute('x',w.x);w.el.setAttribute('y',w.y);w.el.setAttribute('width',w.w);w.el.setAttribute('opacity',g.mode==='ride'?Math.min(.55,g.v/V*.55):0)}
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;const a=1-p.t/p.life;
+    if(a<=0){p.el.remove();parts.splice(i,1);continue}p.el.setAttribute('transform',`translate(${p.x} ${p.y}) scale(${p.star?.5+a*.6:a+.3})`);p.el.setAttribute('opacity',a)}
+  if(g.zone)for(const b of g.zone.bals)if(!b.el.classList.contains('caught'))b.el.style.transform=`translate(${b.x-c}px,178px)`;
+  requestAnimationFrame(frame)}
+
+addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key===' '){e.preventDefault();jump()}});
+$('#w').addEventListener('pointerdown',()=>jump());
+
+/* ================= the line's plan (class, map, two months later) ================= */
+const STATE={ready:['Prêt','#2fbf71'],almost:['Presque','#3b6cf6'],work:['À travailler','#f5b638'],unm:['Pas mesuré','#fff'],unseen:['Pas encore vu','#dfe5fb'],seen:['Vu en classe','#ffd25e']};
+const pos=i=>i<7?{x:150+i*170,y:288}:{x:1170-(i-7)*170,y:448};
+const TRACK='M150 288 H1170 A80 80 0 0 1 1170 448 H320',LEN=1020+251+850;
+const frac=i=>(i<7?i*170:1020+251+(i-7)*170)/LEN;
+function plan({state,cls='',here=-1}){return `<svg class="plan ${cls}" viewBox="0 0 1366 732">
+  <path d="${TRACK}" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+  <path class="track" pathLength="1" d="${TRACK}" fill="none" stroke="${BLUE}" stroke-width="16" stroke-linecap="round"/>
+  ${CH.map((n,i)=>{const p=pos(i),k=state(i),up=i<7,w=n.split(' '),cut=Math.ceil(w.length/2),l1=w.length>2?w.slice(0,cut).join(' '):n,l2=w.length>2?w.slice(cut).join(' '):'';
+   return `<g class="st" data-i="${i}" style="--d:${(300+frac(i)*2400)|0}"><circle class="dot" cx="${p.x}" cy="${p.y}" r="25" fill="${STATE[k][1]}" stroke="${k==='unm'?'#8a94b8':INK}" stroke-width="4" ${k==='unm'?'stroke-dasharray="7 5"':''}/>
+    <text x="${p.x}" y="${p.y+7}" style="font-size:19px;fill:${['ready','almost'].includes(k)?'#fff':INK};pointer-events:none">${i+1}</text>
+    <text class="nm" x="${p.x}" y="${up?p.y-(l2?60:42):p.y+52}">${l1}</text>${l2?`<text class="nm" x="${p.x}" y="${up?p.y-42:p.y+70}">${l2}</text>`:''}</g>`}).join('')}
+  ${here>=0?(()=>{const p=pos(here),dn=here<7;return `<g class="here" transform="translate(${p.x} ${dn?p.y+36:p.y-36})"><g><path d="M-10 ${dn?12:-12} l10 ${dn?-14:14} l10 ${dn?14:-14}z" fill="#ffd25e" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="-70" y="${dn?10:-48}" width="140" height="38" rx="12" fill="#ffd25e" stroke="${INK}" stroke-width="3"/><text x="0" y="${dn?35:-23}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">Commence ici</text></g></g>`})():''}</svg>`}
 const legend=keys=>`<div class="legend">${keys.map(k=>`<span><i style="background:${STATE[k][1]};border-color:${k==='unm'?'#8a94b8':INK};${k==='unm'?'border-style:dashed':''}"></i>${STATE[k][0]}</span>`).join('')}</div>`;
-S.push({id:'carte',tab:'7 · Ma carte',
- note:`<b>The result: « Ma carte », the same road.</b> Each stop takes its state: the very states and colours of the parent's page, so child and parent look at one truth. No red, no mark. <b>One</b> flag « Commence ici » on the weakest chapter, one yellow button, and the week as three tickets. With decision 5 (B) the diagnostic alone never gives « prêt »: that is earned in lessons and practice, and the map says so.`,
- html:()=>`${world({roadY:660})}${hud('<span class="chip soft">Nouvelle balade dans 7 jours</span>')}
- <h2 class="toon pop" style="position:absolute;left:40px;top:80px;font-size:42px">Ta carte du <span class="bl">brevet</span></h2>
- <div style="position:absolute;right:40px;top:96px">${legend(['ready','almost','work','unm','unseen'])}</div>
- ${road({state:i=>DAY1[i]})}
- <svg class="scene" viewBox="0 0 1366 732" style="pointer-events:none"><g class="float"><path d="M${pos(0).x-10} 362 l10 -14 l10 14z" fill="#ffd25e" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="22" y="360" width="134" height="38" rx="12" fill="#ffd25e" stroke="${INK}" stroke-width="3"/>
-  <text x="89" y="385" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">Commence ici</text></g></svg>
- <div class="card" style="position:absolute;left:40px;right:40px;top:540px;padding:16px 24px;display:flex;align-items:center;gap:16px">
-  <div style="flex:1"><p style="font-size:21px;font-weight:700">Cette semaine : 3 séances de 15 minutes</p>
-   <p class="mut" style="font-size:15.5px;margin-top:3px">« Prêt » se gagne dans les leçons et l’entraînement. Un arrêt gris : pas encore vu en classe.</p></div>
-  ${['Multiples et diviseurs','Équations','Développer'].map((t,i)=>`<span class="chip ${i?'soft':''}" style="height:50px;font-size:16px">${i+1} · ${t}</span>`).join('')}
-  <button class="btn y big">Séance 1 ▶</button></div>`});
 
+let seen=new Set([0,1,3,5]);
+function showClasse(){const o=$('#ov-plan');const n=seen.size;
+  o.innerHTML=`<div class="head"><h2 class="toon">Touche les arrêts <span class="bl">déjà vus</span> en classe</h2></div>
+   ${plan({state:i=>seen.has(i)?'seen':'unseen',cls:'pick'})}
+   <div class="foot" style="justify-content:center"><span class="chip soft">${n} chapitre${n>1?'s':''} vu${n>1?'s':''}</span>
+   <button class="btn y big ${n?'pulse':''}" id="cgo" ${n?'':'disabled'}>C’est tout, en route ▶</button><button class="btn quiet" id="cdk">Je ne sais plus</button></div>`;
+  o.classList.add('on');o.querySelectorAll('.st').forEach(s=>s.onclick=()=>{const i=+s.dataset.i;const on=!seen.has(i);on?seen.add(i):seen.delete(i);snd('press',.5,on?1.15:.85);showClasse();
+    o.querySelector(`.st[data-i="${i}"]`).classList.add('tick')});
+  $('#cgo').onclick=$('#cdk').onclick=()=>wipe(()=>go('ride'))}
+
+function mapStates(){const res=g.res.length?g.res:[{ch:0,r:'ko'},{ch:3,r:'ok'},{ch:1,r:'ok'},{ch:5,r:'ns'}];const by={};res.forEach(r=>by[r.ch]=r.r==='ok'?'almost':r.r==='ko'?'work':'unm');
+  return i=>by[i]||(seen.has(i)?'unm':'unseen')}
+function showCarte(){const st=mapStates(),o=$('#ov-plan'),run=g.run;const order=['work','unm','almost'];const todo=[...CH.keys()].filter(i=>order.includes(st(i))).sort((a,b)=>order.indexOf(st(a))-order.indexOf(st(b)));
+  const here=todo[0]??0;const short=i=>CH[i].split(' et ')[0];
+  o.innerHTML=`<div class="head"><h2 class="toon">Ta carte du <span class="bl">brevet</span></h2><span class="sp"></span>${legend(['ready','almost','work','unm','unseen'])}</div>
+   ${plan({state:st,cls:'reveal',here})}
+   <div class="foot card rise" style="--d:3300"><div style="flex:1"><p style="font-size:21px;font-weight:700">Cette semaine : 3 séances de 15 minutes</p>
+    <p class="mut" style="font-size:15.5px;margin-top:3px">« Prêt » se gagne dans les leçons et l’entraînement. Un arrêt gris : pas encore vu en classe.</p></div>
+    ${todo.slice(0,3).map((i,k)=>`<span class="chip ${k?'soft':''}" style="font-size:16px">${k+1} · ${short(i)}</span>`).join('')}
+    <button class="btn y big pulse">Séance 1 ▶</button></div>`;
+  o.classList.add('on');CH.forEach((_,i)=>setTimeout(()=>{if(g.mode==='carte'&&g.run===run)snd(st(i)==='unseen'?'press':'soft',st(i)==='unseen'?.25:.5,.8+i*.05)},300+frac(i)*2400));
+  setTimeout(()=>{if(g.mode!=='carte'||g.run!==run)return;o.querySelector('.here')?.classList.add('on');snd('reward',.6)},3000)}
 const LATER=['ready','ready','almost','ready','ready','almost','work','almost','unm','unseen','unseen','unseen','unseen'];
-S.push({id:'apres',tab:'8 · Deux mois après',
- note:`<b>Before / after.</b> The second diagnostic is the same game with questions he has never met (the server never serves a question twice, so the numbers are new). The road is drawn once, with the count of the first day beside the count of today: this is the picture the parent can show.`,
- html:()=>`${world({roadY:660})}${hud()}
- <h2 class="toon pop" style="position:absolute;left:40px;top:80px;font-size:42px">Deux mois <span class="bl">plus tard</span></h2>
- <div style="position:absolute;right:40px;top:96px">${legend(['ready','almost','work','unm','unseen'])}</div>
- ${road({state:i=>LATER[i]})}
- <div class="card" style="position:absolute;left:40px;right:40px;top:540px;padding:16px 28px;display:flex;align-items:center;gap:26px">
-  <div><p class="mut" style="font-size:15px;font-weight:700">LE 13 DÉCEMBRE</p><p style="font-size:24px;font-weight:700">0 prêt · 2 presque</p></div>
-  <span style="font-size:36px;color:var(--line)">➜</span>
-  <div><p class="mut" style="font-size:15px;font-weight:700">AUJOURD’HUI</p><p style="font-size:24px;font-weight:700;color:#1d8f54">4 prêts · 3 presque</p></div>
-  <span style="flex:1"></span><p style="font-size:18px;max-width:330px">Il reste <b>Trigonométrie</b> à travailler : c’est ta prochaine séance.</p>
-  <button class="btn y big">Séance ▶</button></div>`});
-
-const prow=(n,k)=>`<div class="row"><i style="background:${STATE[k][1]};border-color:${STATE[k][2]};${k==='unm'?'border-style:dashed':''}"></i>${n}<em style="background:${k==='work'?'#fff3cf':k==='almost'?'#e6ebff':'#eef0f7'}">${STATE[k][0]}</em></div>`;
-S.push({id:'parent',tab:'9 · Ce que voit le parent',
- note:`<b>Decision 6 as you chose it: B, and details only if she wants.</b> Left: what she sees by default, the chapter states and nothing else. Right: after she taps « Voir le détail », each question asked and its result (réussi, à revoir, pas sûr). <span class="ask">My reading, tell me if wrong</span> the detail shows the question and the result, not what he typed; and the child's own page tells him his parent can open this detail, because he sees everything she sees.`,
- html:()=>`${world()}<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:90px">
+function showApres(){const o=$('#ov-plan'),run=g.run;o.innerHTML=`<div class="head"><h2 class="toon">Deux mois <span class="bl">plus tard</span></h2><span class="sp"></span>${legend(['ready','almost','work','unm','unseen'])}</div>
+   ${plan({state:i=>LATER[i],cls:'reveal',here:6})}
+   <div class="foot card rise" style="--d:3300;gap:26px;padding:16px 28px"><div><p class="mut" style="font-size:15px;font-weight:700">LE 13 DÉCEMBRE</p><p style="font-size:24px;font-weight:700">0 prêt · 2 presque</p></div>
+    <span style="font-size:36px;color:var(--line)">➜</span><div><p class="mut" style="font-size:15px;font-weight:700">AUJOURD’HUI</p><p style="font-size:24px;font-weight:700;color:#1d8f54">4 prêts · 3 presque</p></div>
+    <span style="flex:1"></span><p style="font-size:18px;max-width:330px">Il reste <b>Trigonométrie</b> à travailler : c’est ta prochaine séance.</p><button class="btn y big">Séance ▶</button></div>`;
+  o.classList.add('on');setTimeout(()=>{if(g.mode==='apres'&&g.run===run)o.querySelector('.here')?.classList.add('on')},3000)}
+const prow=(n,k)=>`<div class="rw"><i style="background:${STATE[k][1]};border-color:${k==='unm'?'#8a94b8':STATE[k][1]};${k==='unm'?'border-style:dashed':''}"></i>${n}<em style="background:${k==='work'?'#fff3cf':k==='almost'?'#e6ebff':'#eef0f7'}">${STATE[k][0]}</em></div>`;
+function showParent(){const o=$('#ov-plan');o.innerHTML=`<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:90px">
  ${[0,1].map(open=>`<div><p style="text-align:center;font-weight:700;font-size:17px;margin-bottom:10px">${open?'Si elle touche « Voir le détail »':'Par défaut'}</p><div class="phone">
   <header>Lina · point de départ<br><span class="mut" style="font-size:13px;font-weight:500">Mesuré le 13 décembre · 16 questions</span></header>
   ${prow('Multiples et diviseurs','work')}
   ${open?`<div class="det"><p><b style="background:#d9f5e5;color:#17663d">réussi</b><span>Trouver un diviseur commun de 18 et 24</span></p>
-   <p><b style="background:#fff3cf;color:#7a5200">à revoir</b><span>Rendre irréductible la fraction 84/126</span></p>
-   <p><b style="background:#eef0f7;color:#5c6689">pas sûr</b><span>Décomposer 180 en facteurs premiers</span></p></div><span class="lnk">Masquer le détail ▴</span>`
-   :`<span class="lnk">Voir le détail ▾</span>`}
+   <p><b style="background:#fff3cf;color:#7a5200">à revoir</b><span>Trouver le plus grand diviseur commun de 12 et 18</span></p>
+   <p><b style="background:#eef0f7;color:#5c6689">pas sûr</b><span>Décomposer 180 en facteurs premiers</span></p></div><span class="lnk">Masquer le détail ▴</span>`:`<span class="lnk">Voir le détail ▾</span>`}
   ${prow('Développer et factoriser','almost')}${prow('Équations','almost')}${prow('Puissances et racines','unm')}
-  <div class="row mut" style="font-size:13px">9 chapitres pas encore vus en classe</div></div></div>`).join('')}</div>`});
+  <div class="rw mut" style="font-size:13px">9 chapitres pas encore vus en classe</div></div></div>`).join('')}</div>`;o.classList.add('on')}
 
-/* ---- feedback after an answer: never the right answer ---- */
-function fbWire(el,next){el.querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>{const k=b.dataset.fb;const z=el.querySelector('#zb');
-  const jump=z&&k!=='ns'&&el.querySelector('.float');if(jump){z.classList.remove('bob');z.classList.add('hop')}
-  const m={ok:['Bravo !','On repart.','#1d8f54'],ko:['Pas cette fois.','On y reviendra ensemble. On repart.','#b0760a'],ns:['C’est noté.','« Pas sûr » ne compte pas contre toi. On repart.','#5c6689']}[k];
-  setTimeout(()=>{const d=document.createElement('div');d.className='card fb pop';d.innerHTML=`<h2 class="toon" style="color:${m[2]}">${m[0]}</h2><p>${m[1]}</p>
-   <button class="btn y" style="margin-top:18px">Continuer ▶</button>`;el.querySelector('.q,.qq')?.remove();el.querySelectorAll('.float').forEach(f=>f.remove());el.appendChild(d);
-   d.querySelector('button').onclick=()=>show(next)},jump?520:0)})}
+function showIntro(){g.bx=-260;const o=$('#ov-intro');o.innerHTML=`<h1 class="toon pop">Ma <span class="bl">boussole</span></h1>
+  <svg id="bigrose" class="pop" style="--d:200" viewBox="-34 -34 68 68">${rose(8,[],-1,26)}<g class="needle"><path d="M0 -3.4 L21 0 L0 3.4Z" fill="#e86fa3" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M0 -3.4 L-21 0 L0 3.4Z" fill="#fff" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/></g><circle r="3.4" fill="${INK}"/></svg>
+  <p class="tag pop" style="--d:250">Où en es-tu pour le brevet ?</p>
+  <div class="card say pop" style="--d:900">Salut, moi c’est <b>Zéro</b> ! On fait un tour à vélo ?<br>Quelques questions aux arrêts, et à l’arrivée tu as <b>ta carte</b>.</div>
+  <div class="facts">${['10 minutes','pas de note','pas de chrono'].map((t,i)=>`<span class="chip soft pop" style="--d:${1300+i*130}">${t}</span>`).join('')}</div>
+  <button class="btn y big go pop" style="--d:1750" id="igo">C’est parti ▶</button>`;o.classList.add('on');
+  $('#igo').onclick=()=>{snd('press',.6);musicOn();wipe(()=>go('classe'))}}
 
-/* ---- shell ---- */
-const stage=document.getElementById('stage'),tabs=document.getElementById('tabs'),note=document.getElementById('note');
-S.forEach(s=>{const b=document.createElement('button');b.textContent=s.tab;b.dataset.id=s.id;b.onclick=()=>show(s.id);tabs.appendChild(b)});
-function show(id){const s=S.find(x=>x.id===id)||S[0];stage.innerHTML=`<section class="screen active">${s.html()}</section>`;
-  const el=stage.firstChild;el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));s.on?.(el);
-  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===s.id));note.innerHTML=s.note;history.replaceState(null,'','#'+s.id)}
-function fit(){const v=document.getElementById('viewport'),k=Math.min(v.clientWidth/1366,v.clientHeight/732);
-  stage.style.transform=`scale(${k})`;stage.style.left=(v.clientWidth-1366*k)/2+'px'}
-addEventListener('resize',fit);fit();show(location.hash.slice(1)||'accueil');
+/* ================= the mockup's shell ================= */
+const NOTES={
+ intro:`<b>First seconds.</b> No page of text: Zéro rides in, the compass settles, he speaks one sentence, one button. The promise is in three chips: 10 minutes, no mark, no clock. Music and sounds are the app's own recordings (they start at the first click).`,
+ classe:`<b>« Où en est ta classe ? » is the line's plan.</b> He taps the stops already done in class; they light up. A stop not lit is never tested and never shown as weak. <span class="ask">Changed from today's code</span> today the server keeps ONE position in our order; a teacher's order is rarely ours, so I would keep the set of stops he taps.`,
+ ride:`<b>One journey, no screens.</b> Play it: ↑ / space / click jumps, stars on the road, yellow bumps bounce him. The ride is pure play (no question in it, no clock, no way to fail). At each stop he brakes at a shelter whose screen asks ONE typed question; « Pas sûr » costs nothing. The compass on top gains a petal per stop. The demo plays 4 stops; a real round has 8.`,
+ stop:`<b>A typed question = a stop's shelter.</b> 9 bank questions out of 10 are typed, so this is the main moment. The answer is really checked: try a wrong one. The right answer is never shown, the shelter says « on y reviendra » and he rides on. <span class="ask">Your choice</span> typed questions at shelters, parcels only for choice questions.`,
+ zone:`<b>A choice question = the parcel run</b> (the kit's own test). Three parcels on balloons, dealt in a new order each time; he jumps under the one he wants, or clicks it and Zéro jumps by himself. Riding under all three is « Pas sûr ». A wrong catch never shows the right parcel.`,
+ carte:`<b>The reward: his map draws itself.</b> The line is traced, each stop takes its colour (the parent page's own states), ONE « Commence ici » drops on the weakest, the week appears as three tickets. It shows what he really answered in the demo. With your decision 5 the diagnostic alone never gives « prêt ».`,
+ apres:`<b>Before / after.</b> Same game two months later, with questions never met before (the server never serves one twice, so the numbers are new). The counts of the first day beside today's: the picture a parent shows.`,
+ parent:`<b>Decision 6 as you chose: states by default, detail only if she wants.</b> <span class="ask">My reading, tell me if wrong</span> the detail shows each question and its result (réussi, à revoir, pas sûr), not what he typed; the child is told his parent can open it.`};
+const TABS=[['intro','1 · L’arrivée'],['classe','2 · Ta classe'],['ride','3 · La balade (jouer)'],['stop','4 · Un arrêt'],['zone','5 · Les colis'],['carte','6 · Ta carte'],['apres','7 · Deux mois après'],['parent','8 · Côté parent']];
+TABS.forEach(([id,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.id=id;b.onclick=()=>go(id);$('#tabs').appendChild(b)});
+function ovs(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));$('#hud').classList.add('off');$('#hint').classList.add('off');$('#qp').classList.remove('on');$('#zq').classList.remove('on');$('#bal').innerHTML='';g.ask=false;g.zone=null}
+function resetRun(){g.res=[];g.stars=0;g.gotStars.clear();$('#stars span').textContent='0';document.querySelectorAll('.star.got').forEach(s=>s.classList.remove('got'));
+  PLAN.filter(e=>e.t==='stop').forEach((e,i)=>{const s=$('#sh'+e.q);s.querySelector('.band').setAttribute('fill',CHC[i%6]);s.querySelector('.bt').textContent='ARRÊT · '+CH[Q[e.q].ch].toUpperCase()})}
+function tab(id){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));$('#note').innerHTML=NOTES[id];history.replaceState(null,'','#'+id)}
+function go(id,keep=false){ovs();g.run++;tab(id);const road=['intro','ride','stop','zone'].includes(id);$('#bk').style.opacity=road?1:0;$('#shadow').style.display=road?'':'none';$('#obj').style.opacity=id==='intro'||!road?0:1;
+  if(id==='intro'){g.mode='intro';g.cam=0;g.v=0;resetRun();showIntro()}
+  else if(id==='classe'){g.mode='classe';g.v=0;showClasse()}
+  else if(id==='ride'){resetRun();startRide(0,0)}
+  else if(id==='stop'){resetRun();startRide(PLAN[0].cam-700,0)}
+  else if(id==='zone'){resetRun();g.res=[{ch:0,r:'ok'},{ch:3,r:'ok'}];startRide(PLAN[2].from-500,2)}
+  else if(id==='carte'){if(!keep)g.res=[];g.mode='carte';g.v=0;showCarte()}
+  else if(id==='apres'){g.mode='apres';g.v=0;showApres()}
+  else{g.mode='parent';g.v=0;showParent()}}
+function wipe(fn){const w=$('#wipe');w.classList.add('on');setTimeout(()=>{fn();w.classList.remove('on')},420)}
+function fit(){const v=$('#viewport'),k=Math.min(v.clientWidth/W,v.clientHeight/732);$('#stage').style.transform=`scale(${k})`;$('#stage').style.left=(v.clientWidth-W*k)/2+'px';$('#stage').style.top=(v.clientHeight-732*k)/2+'px'}
+addEventListener('resize',fit);buildWorld();fit();window.__g=g;window.__go=go;
+go(TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'intro');requestAnimationFrame(frame);
 </script>
 </body>
 </html>
