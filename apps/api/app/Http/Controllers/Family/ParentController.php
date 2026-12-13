@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Family;
 
+use App\Domain\Compass\CompassService;
 use App\Domain\Family\BrevetReadinessService;
 use App\Domain\Family\ChildAccountService;
 use App\Domain\Family\FamilyException;
@@ -10,6 +11,7 @@ use App\Domain\Family\ParentLinkService;
 use App\Domain\Family\ParentProgressService;
 use App\Domain\Family\ParentReportService;
 use App\Domain\Identity\PersonName;
+use App\Domain\StudyPlan\StudyPlanService;
 use App\Http\Controllers\Controller;
 use App\Models\ParentalConsent;
 use App\Models\StudyTimeDay;
@@ -31,6 +33,8 @@ class ParentController extends Controller
         private BrevetReadinessService $readiness,
         private ChildAccountService $accounts,
         private ParentalConsentService $consents,
+        private StudyPlanService $plans,
+        private CompassService $compass,
     ) {}
 
     /** Les classes pour lesquelles un parent peut créer un compte : le collège. */
@@ -218,6 +222,22 @@ class ParentController extends Controller
         abort_if($unit === null, 404);
 
         return response()->json(['success' => true, 'child' => $this->child($link), 'unit' => $unit]);
+    }
+
+    /** Son plan : ses jours, sa semaine (« n séances sur 3 »), où il en est aujourd'hui. */
+    public function plan(Request $request, int $studentId): JsonResponse
+    {
+        $link = $this->links->activeLink($request->user(), $studentId);
+
+        return response()->json(['success' => true, 'child' => $this->child($link), 'plan' => $this->plans->forParent($link->student)]);
+    }
+
+    /** « Voir le détail » : les questions de ses dernières boussoles et leur résultat, jamais ce qu'il a tapé. */
+    public function compass(Request $request, int $studentId): JsonResponse
+    {
+        $link = $this->links->activeLink($request->user(), $studentId);
+
+        return response()->json(['success' => true, 'child' => $this->child($link), ...$this->compass->detail($link->student)]);
     }
 
     public function update(Request $request, int $studentId): JsonResponse

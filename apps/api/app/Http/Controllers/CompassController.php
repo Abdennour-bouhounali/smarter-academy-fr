@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Domain\Compass\CompassError;
 use App\Domain\Compass\CompassService;
 use App\Models\CompassProfile;
+use App\Models\CompassSession;
 use App\Models\Lesson;
 use Closure;
 use Illuminate\Http\JsonResponse;
@@ -16,7 +17,9 @@ use Illuminate\Http\Request;
  *
  *   GET  /compass                                  état (profil, jauge active, dernière jauge, disponibilité)
  *   PUT  /compass/pointer                          { mode: lesson|not_following, lesson? }
- *   POST /compass/sessions                         { targets[], pointerLesson?, pointerSource, schoolYear }
+ *   PUT  /compass/class                            { units: [codes d'unités] | null } — les chapitres vus en classe
+ *   GET  /compass/detail                           « Voir le détail » : ce que son parent lit aussi
+ *   POST /compass/sessions                         { targets[], pointerLesson?, pointerSource?, schoolYear, kind?, unit? }
  *   POST /compass/sessions/{uuid}/questions        { itemId, level } → question publique (sans clé)
  *   POST /compass/sessions/{uuid}/answers          { answerId, answer, unsure } → { correct }
  *   POST /compass/sessions/{uuid}/finish           → bandes recalculées par le serveur
@@ -44,18 +47,41 @@ class CompassController extends Controller
         return $this->show($request);
     }
 
+    /** « Ta classe » : l'ensemble des chapitres vus ; `null` = « Je ne sais plus ». */
+    public function classUnits(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'units' => 'present|nullable|array|max:40',
+            'units.*' => 'string|max:80',
+        ]);
+
+        return $this->guard(function () use ($request, $data) {
+            $this->compass->setClassUnits($request->user(), $data['units']);
+
+            return $this->show($request);
+        });
+    }
+
+    public function detail(Request $request): JsonResponse
+    {
+        return response()->json(['success' => true, ...$this->compass->detail($request->user())]);
+    }
+
     public function start(Request $request): JsonResponse
     {
         $data = $request->validate([
             'targets' => 'required|array|min:1|max:'.(int) config('compass.max_targets'),
             'targets.*' => 'string|max:32',
             'pointerLesson' => 'nullable|string|max:80',
-            'pointerSource' => 'required|in:student,default',
+            'pointerSource' => 'sometimes|in:student,default',
             'schoolYear' => ['required', 'string', 'regex:/^\d{4}\/\d{4}$/'],
+            'kind' => 'sometimes|in:'.CompassSession::KIND_CHECK.','.CompassSession::KIND_POINT,
+            'unit' => 'nullable|string|max:80|required_if:kind,'.CompassSession::KIND_POINT,
         ]);
 
         return $this->guard(function () use ($request, $data) {
-            $this->compass->start($request->user(), $data['targets'], $data['pointerLesson'] ?? null, $data['pointerSource'], $data['schoolYear']);
+            $this->compass->start($request->user(), $data['targets'], $data['pointerLesson'] ?? null, $data['pointerSource'] ?? 'student',
+                $data['schoolYear'], $data['kind'] ?? CompassSession::KIND_CHECK, $data['unit'] ?? null);
 
             return $this->show($request);
         });

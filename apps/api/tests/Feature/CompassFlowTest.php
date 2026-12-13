@@ -6,9 +6,12 @@ use App\Domain\Practice\ExerciseRepository;
 use App\Models\Chapter;
 use App\Models\CompassAnswer;
 use App\Models\CompassItemState;
+use App\Models\CompassSession;
 use App\Models\Grade;
 use App\Models\LearningPoint;
 use App\Models\Lesson;
+use App\Models\StudySession;
+use App\Models\Unit;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -30,7 +33,9 @@ class CompassFlowTest extends TestCase
         parent::setUp();
         $grade = Grade::create(['code' => '3e', 'name' => '3e', 'level' => 'college', 'order' => 0]);
         $chapter = Chapter::create(['grade_id' => $grade->id, 'code' => 'nombres', 'title' => 'Nombres', 'order' => 0]);
-        $lesson = Lesson::create(['chapter_id' => $chapter->id, 'code' => 'lecon-d', 'title' => 'Leçon D', 'status' => 'available',
+        // Le chapitre de la leçon : « le point » (2026-12-13) se passe sur UN chapitre.
+        $unit = Unit::create(['chapter_id' => $chapter->id, 'code' => 'u-racines', 'title' => 'Racines', 'order' => 1]);
+        $lesson = Lesson::create(['chapter_id' => $chapter->id, 'unit_id' => $unit->id, 'code' => 'lecon-d', 'title' => 'Leçon D', 'status' => 'available',
             'duration_minutes' => 45, 'tier' => 'free', 'order' => 0]);
         // les points d'apprentissage que la banque de la leçon déclare : sans eux aucune preuve ne peut être écrite
         foreach (range(1, 3) as $n) {
@@ -184,5 +189,126 @@ class CompassFlowTest extends TestCase
             ->assertStatus(422)->assertJsonPath('code', 'compass_unknown_lesson');
         $this->api($token)->putJson('/api/v1/compass/pointer', ['mode' => 'not_following'])
             ->assertOk()->assertJsonPath('compass.profile.mode', 'not_following')->assertJsonPath('compass.profile.lesson', null);
+    }
+
+    private function startPoint(string $token, string $unit = 'u-racines')
+    {
+        return $this->api($token)->postJson('/api/v1/compass/sessions', [
+            'targets' => [self::ITEM], 'schoolYear' => '2026/2027', 'kind' => 'point', 'unit' => $unit,
+        ]);
+    }
+
+    private function answerRight(string $token, string $uuid, int $level = 1): void
+    {
+        $q = $this->ask($token, $uuid, $level);
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/answers", ['answerId' => $q['id'], 'answer' => $this->correctAnswerFor($q)])->assertOk();
+    }
+
+    public function test_the_class_set_is_saved_and_checked(): void
+    {
+        [, $token] = $this->student();
+        $profile = $this->api($token)->putJson('/api/v1/compass/class', ['units' => ['u-racines']])->assertOk()->json('compass.profile');
+        // Le profil existe dès que l'ensemble existe, même sans pointeur.
+        $this->assertSame(['u-racines'], $profile['units']);
+        $this->assertNotNull($profile['unitsSetAt']);
+        $this->assertNull($profile['mode']);
+        $this->api($token)->putJson('/api/v1/compass/class', ['units' => ['u-racines', 'nope']])
+            ->assertStatus(422)->assertJsonPath('code', 'compass_unknown_unit');
+        $this->api($token)->putJson('/api/v1/compass/class', [])->assertStatus(422);
+        // « Je ne sais plus » : null, et la date dit qu'il a répondu.
+        $profile = $this->api($token)->putJson('/api/v1/compass/class', ['units' => null])->assertOk()->json('compass.profile');
+        $this->assertNull($profile['units']);
+        $this->assertNotNull($profile['unitsSetAt']);
+    }
+
+    public function test_a_point_skips_the_retake_rule_is_capped_and_marks_today_done(): void
+    {
+        [$user, $token] = $this->student();
+        $check = $this->start($token)->json('compass.active.uuid');
+        $this->answerRight($token, $check);
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$check}/finish")->assertOk();
+        $this->start($token)->assertStatus(409)->assertJsonPath('code', 'compass_retake_too_early');
+        $retake = $this->api($token)->getJson('/api/v1/compass')->json('compass.nextRetakeAt');
+        $this->travel(2)->minutes(); // les limites de débit (une clé par élève) se vident
+
+        $active = $this->startPoint($token)->assertOk()->json('compass.active');
+        $this->assertSame(['point', 'u-racines'], [$active['kind'], $active['unit']]);
+        foreach (range(1, (int) config('compass.point_questions')) as $n) {
+            $this->answerRight($token, $active['uuid']);
+        }
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$active['uuid']}/questions", ['itemId' => self::ITEM, 'level' => 1])
+            ->assertStatus(422)->assertJsonPath('code', 'compass_limit_reached');
+        $this->travel(2)->minutes();
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$active['uuid']}/finish")->assertOk();
+
+        // Le point ne touche ni la dernière boussole ni la règle des 7 jours…
+        $state = $this->api($token)->getJson('/api/v1/compass')->json('compass');
+        $this->assertSame([$check, 'check'], [$state['last']['uuid'], $state['last']['kind']]);
+        $this->assertSame($retake, $state['nextRetakeAt']);
+        // … mais la carte suit ce qu'il a mesuré, et la séance du jour est faite.
+        $this->assertSame(CompassSession::where('uuid', $active['uuid'])->value('id'),
+            CompassItemState::where('user_id', $user->id)->where('item_id', self::ITEM)->value('compass_session_id'));
+        $row = StudySession::where('user_id', $user->id)->firstOrFail();
+        $this->assertNotNull($row->done_at);
+        $this->assertSame('u-racines', $row->unit_code);
+        // Un autre point, le même jour : permis.
+        $this->travel(2)->minutes();
+        $this->startPoint($token)->assertOk();
+    }
+
+    public function test_a_point_and_a_check_never_run_together(): void
+    {
+        [, $token] = $this->student();
+        $check = $this->start($token)->json('compass.active.uuid');
+        $this->startPoint($token)->assertStatus(409)->assertJsonPath('code', 'compass_check_in_progress');
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$check}/finish")->assertOk();
+        $this->travel(8)->days();
+
+        $point = $this->startPoint($token)->assertOk()->json('compass.active.uuid');
+        $this->assertSame($point, $this->startPoint($token)->json('compass.active.uuid'), 'le même point se reprend');
+        $this->start($token)->assertStatus(409)->assertJsonPath('code', 'compass_point_in_progress');
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$point}/finish")->assertOk();
+        $this->start($token)->assertOk();
+    }
+
+    public function test_a_point_needs_a_chapter_of_his_grade_with_questions(): void
+    {
+        [, $token] = $this->student();
+        $this->api($token)->postJson('/api/v1/compass/sessions', ['targets' => [self::ITEM], 'schoolYear' => '2026/2027', 'kind' => 'point'])
+            ->assertStatus(422);
+        $this->startPoint($token, 'nope')->assertStatus(422)->assertJsonPath('code', 'compass_unknown_unit');
+        $grade = Grade::create(['code' => '4e', 'name' => '4e', 'level' => 'college', 'order' => 1]);
+        $chapter = Chapter::create(['grade_id' => $grade->id, 'code' => 'autre', 'title' => 'Autre', 'order' => 0]);
+        Unit::create(['chapter_id' => $chapter->id, 'code' => 'u-vide', 'title' => 'Vide', 'order' => 1]);
+        $this->startPoint($token, 'u-vide')->assertStatus(422)->assertJsonPath('code', 'compass_unknown_unit');
+    }
+
+    public function test_the_detail_shows_each_question_and_its_result_never_the_answer(): void
+    {
+        [, $token] = $this->student();
+        $uuid = $this->start($token)->json('compass.active.uuid');
+        $this->answerRight($token, $uuid);
+        $q = $this->ask($token, $uuid, 1);
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/answers", ['answerId' => $q['id'], 'answer' => ['value' => '-987654321']])->assertOk();
+        $q = $this->ask($token, $uuid, 1);
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/answers", ['answerId' => $q['id'], 'answer' => $this->correctAnswerFor($q), 'unsure' => true])->assertOk();
+        $q = $this->ask($token, $uuid, 2);
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/answers", ['answerId' => $q['id'], 'answer' => null])->assertOk();
+        $this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/finish")->assertOk();
+
+        $checks = $this->api($token)->getJson('/api/v1/compass/detail')->assertOk()->json('checks');
+        $this->assertCount(1, $checks);
+        $this->assertSame([$uuid, 'check'], [$checks[0]['uuid'], $checks[0]['kind']]);
+        $answers = $checks[0]['answers'];
+        $this->assertSame(['ok', 'retry', 'unsure', 'unsure'], array_column($answers, 'result'));
+        foreach ($answers as $a) {
+            $this->assertSame(['unit', 'lesson', 'content', 'result'], array_keys($a));
+            $this->assertSame(['code' => 'u-racines', 'title' => 'Racines'], $a['unit']);
+            $this->assertSame(['code' => 'lecon-d', 'title' => 'Leçon D'], $a['lesson']);
+        }
+        $json = json_encode($checks);
+        foreach (['expectedAnswer', 'isCorrect', 'solution', '-987654321', '"answer"'] as $secret) {
+            $this->assertStringNotContainsString($secret, $json, "le détail ne doit pas contenir « $secret »");
+        }
     }
 }

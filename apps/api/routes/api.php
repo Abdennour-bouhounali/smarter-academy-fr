@@ -80,6 +80,7 @@ use App\Http\Controllers\StudentClassroomController;
 use App\Http\Controllers\StudentLessonAnswersController;
 use App\Http\Controllers\StudentReportController;
 use App\Http\Controllers\StudentSettingsController;
+use App\Http\Controllers\StudyPlanController;
 use App\Http\Controllers\Teacher\TeacherAnswerReviewController;
 use App\Http\Controllers\Teacher\TeacherClassroomController;
 use App\Http\Controllers\Teacher\TeacherClassroomDailyChallengeController;
@@ -177,6 +178,8 @@ Route::prefix('v1')->group(function () {
         Route::get('/report', [ParentLinkController::class, 'report']);
         Route::get('/progress', [ParentLinkController::class, 'progress']);
         Route::get('/readiness', [ParentLinkController::class, 'readiness']);
+        Route::get('/plan', [ParentLinkController::class, 'plan']);
+        Route::get('/compass', [ParentLinkController::class, 'compass']);
         Route::post('/pin', [ParentLinkController::class, 'setPin'])->middleware('throttle:parent-link-pin');
         Route::post('/unlock', [ParentLinkController::class, 'unlock'])->middleware('throttle:parent-link-pin');
     });
@@ -316,10 +319,18 @@ Route::prefix('v1')->group(function () {
                 // jamais une preuve de maîtrise.
                 Route::get('/compass', [CompassController::class, 'show']);
                 Route::put('/compass/pointer', [CompassController::class, 'pointer'])->middleware('throttle:30,1');
+                Route::put('/compass/class', [CompassController::class, 'classUnits'])->middleware('throttle:30,1');
+                Route::get('/compass/detail', [CompassController::class, 'detail']);
                 Route::post('/compass/sessions', [CompassController::class, 'start'])->middleware('throttle:10,1');
                 Route::post('/compass/sessions/{uuid}/questions', [CompassController::class, 'question'])->whereUuid('uuid')->middleware('throttle:60,1');
                 Route::post('/compass/sessions/{uuid}/answers', [CompassController::class, 'answer'])->whereUuid('uuid')->middleware('throttle:60,1');
                 Route::post('/compass/sessions/{uuid}/finish', [CompassController::class, 'finish'])->whereUuid('uuid')->middleware('throttle:10,1');
+                // Le plan qui suit la boussole : trois séances par semaine (YEAR_COMPASS.md §10).
+                Route::get('/plan', [StudyPlanController::class, 'show']);
+                Route::put('/plan', [StudyPlanController::class, 'update'])->middleware('throttle:30,1');
+                Route::post('/plan/sessions', [StudyPlanController::class, 'start'])->middleware('throttle:30,1');
+                Route::post('/plan/sessions/done', [StudyPlanController::class, 'done'])->middleware('throttle:30,1');
+                Route::post('/plan/defer', [StudyPlanController::class, 'defer'])->middleware('throttle:30,1');
 
                 // « مختبر التفكير » — l'échelle des défis (THINKING_LAB.md). Élève seulement :
                 // le serveur juge, compte et ouvre la porte ; rien de la réponse avant elle.
@@ -569,6 +580,8 @@ Route::prefix('v1')->group(function () {
             Route::get('/children/{studentId}/progress', [ParentController::class, 'progress'])->whereNumber('studentId');
             Route::get('/children/{studentId}/readiness', [ParentController::class, 'readiness'])->whereNumber('studentId');
             Route::get('/children/{studentId}/readiness/{unitCode}', [ParentController::class, 'readinessUnit'])->whereNumber('studentId')->where('unitCode', '[a-z0-9-]{1,80}');
+            Route::get('/children/{studentId}/plan', [ParentController::class, 'plan'])->whereNumber('studentId');
+            Route::get('/children/{studentId}/compass', [ParentController::class, 'compass'])->whereNumber('studentId');
             Route::patch('/children/{studentId}', [ParentController::class, 'update'])->whereNumber('studentId');
             Route::delete('/children/{studentId}', [ParentController::class, 'unlink'])->whereNumber('studentId');
             // Le parent crée le compte de son enfant, lui redonne un code, exerce ses droits (§2quater).

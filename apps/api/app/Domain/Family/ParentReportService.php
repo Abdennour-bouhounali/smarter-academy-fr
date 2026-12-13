@@ -4,6 +4,7 @@ namespace App\Domain\Family;
 
 use App\Domain\Progress\Engine\MasteryState;
 use App\Domain\Progress\Outcome;
+use App\Domain\StudyPlan\StudyPlanService;
 use App\Models\LearningPointStateTransition;
 use App\Models\QuestionAttempt;
 use App\Models\StudentLessonProgress;
@@ -28,6 +29,8 @@ class ParentReportService
 
     private const MASTERED_LIMIT = 20;
 
+    public function __construct(private StudyPlanService $plans) {}
+
     /** @return array<string, mixed> */
     public function week(User $student, int $weeksBack = 0): array
     {
@@ -36,7 +39,7 @@ class ParentReportService
         $end = $start->addDays(7);
         [$fromUtc, $toUtc] = [$start->utc(), $end->utc()];
 
-        return [
+        $report = [
             'weekStart' => $start->toDateString(),
             'weekEnd' => $end->subDay()->toDateString(),
             'weeksBack' => $weeksBack,
@@ -46,6 +49,13 @@ class ParentReportService
             'mastered' => $this->mastered($student, $fromUtc, $toUtc),
             'lastSeenAt' => $this->lastSeen($student),
         ];
+        // Les séances du plan (« n séances sur 3 ») — seulement s'il a un plan ou une séance : sinon rien ne change.
+        $sessions = $this->plans->weekCount($student, $start);
+        if ($sessions !== null) {
+            $report['sessions'] = $sessions;
+        }
+
+        return $report;
     }
 
     /** Le résumé d'une ligne de la liste « أبنائي » : aujourd'hui et la semaine en cours. */

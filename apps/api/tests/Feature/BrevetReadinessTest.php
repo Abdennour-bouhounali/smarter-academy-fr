@@ -167,6 +167,33 @@ class BrevetReadinessTest extends TestCase
         $this->assertSame('ready', $this->stateOf($this->as($student, 'GET', '/student/parents/readiness')->json('readiness'), 'trois'));
     }
 
+    public function test_the_class_set_says_which_chapters_were_seen_and_null_falls_back_to_the_pointer(): void
+    {
+        $student = $this->student();
+        $this->unit('un', 1);
+        $this->unit('deux', 2);
+        $this->unit('trois', 3);
+        $this->unit('quatre', 4);
+
+        // « Ta classe » (2026-12-13) : un ENSEMBLE, pas un rang — un chapitre hors de l'ensemble n'est pas encore vu,
+        // même s'il vient avant un chapitre vu.
+        $this->as($student, 'PUT', '/compass/class', ['units' => ['un', 'trois']])->assertOk();
+        $readiness = $this->as($student, 'GET', '/student/parents/readiness')->json('readiness');
+        $this->assertSame('not_measured', $this->stateOf($readiness, 'un'));
+        $this->assertSame('not_seen', $this->stateOf($readiness, 'deux'));
+        $this->assertSame('not_measured', $this->stateOf($readiness, 'trois'));
+        $this->assertSame('not_seen', $this->stateOf($readiness, 'quatre'));
+        $this->assertSame('trois', $readiness['classPosition']['unitCode']);
+
+        // « Je ne sais plus » : l'ancien pointeur reprend la main (ici la leçon de « un »).
+        CompassProfile::where('user_id', $student->id)->update(['pointer_mode' => CompassProfile::MODE_LESSON, 'pointer_lesson' => 'un-l1', 'pointer_set_at' => now()]);
+        $this->as($student, 'PUT', '/compass/class', ['units' => null])->assertOk();
+        $readiness = $this->as($student, 'GET', '/student/parents/readiness')->json('readiness');
+        $this->assertSame('un', $readiness['classPosition']['unitCode']);
+        $this->assertSame('not_seen', $this->stateOf($readiness, 'deux'));
+        $this->assertSame('not_seen', $this->stateOf($readiness, 'trois'));
+    }
+
     public function test_the_parent_reads_exactly_what_the_student_reads_and_nobody_else_does(): void
     {
         $student = $this->student();

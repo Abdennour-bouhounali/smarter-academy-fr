@@ -7,10 +7,13 @@ use App\Domain\Practice\ExerciseRepository;
 use App\Domain\Practice\Support\AnswerEvaluator;
 use App\Domain\Progress\Engine\EvidenceEvent;
 use App\Domain\Progress\ProgressEngine;
+use App\Domain\StudyPlan\StudyPlanService;
 use App\Models\CompassAnswer;
 use App\Models\CompassItemState;
 use App\Models\CompassProfile;
 use App\Models\CompassSession;
+use App\Models\Lesson;
+use App\Models\Unit;
 use App\Models\User;
 use DomainException;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +32,10 @@ use Illuminate\Support\Str;
  *
  * France (propriétaire, 2026-12-13, YEAR_COMPASS.md §2) : une réponse DONNÉE compte comme une réponse d'entraînement
  * ordinaire dans learning_evidence (`compass.counts_as_practice`) ; « Pas sûr » et une question passée n'écrivent rien.
+ *
+ * Deux genres de session (2026-12-13) : `check` (la boussole, une tous les 7 jours) et `point` (« le point » : quelques
+ * questions d'UN chapitre, à tout moment, qui marque la séance du jour faite). `last` et la règle des 7 jours ne lisent
+ * que les `check`.
  */
 final class CompassService
 {
@@ -53,16 +60,18 @@ final class CompassService
     {
         $profile = CompassProfile::where('user_id', $user->id)->first();
         $active = $this->activeSession($user);
-        $last = CompassSession::where('user_id', $user->id)->where('status', CompassSession::FINISHED)
-            ->orderByDesc('finished_at')->orderByDesc('id')->first();
+        $last = $this->lastCheck($user);
 
         return [
             'enabled' => $this->enabledFor($user),
             'grade' => $user->grade,
+            // Non nul dès que le pointeur OU l'ensemble des chapitres vus existe.
             'profile' => $profile ? [
-                'mode' => $profile->pointer_mode,
+                'mode' => $profile->pointer_set_at ? $profile->pointer_mode : null,
                 'lesson' => $profile->pointer_lesson,
                 'setAt' => $profile->pointer_set_at?->toIso8601String(),
+                'units' => $profile->seen_units,
+                'unitsSetAt' => $profile->seen_units_set_at?->toIso8601String(),
             ] : null,
             'active' => $active ? $this->sessionPayload($active) : null,
             'last' => $last ? $this->finishedPayload($last) : null,
@@ -80,27 +89,107 @@ final class CompassService
         ]);
     }
 
+    /**
+     * Les chapitres que sa classe a vus (« Ta classe ») ; `null` = « Je ne sais plus ». Rangés dans l'ordre de la classe.
+     *
+     * @param  string[]|null  $units
+     */
+    public function setClassUnits(User $user, ?array $units): CompassProfile
+    {
+        if ($units !== null) {
+            $known = $this->unitCodesOf($user);
+            $units = array_values(array_unique($units));
+            if (array_diff($units, $known) !== []) {
+                throw new CompassError('compass_unknown_unit');
+            }
+            $units = array_values(array_intersect($known, $units));
+        }
+        $profile = CompassProfile::firstOrNew(['user_id' => $user->id]);
+        $profile->forceFill(['seen_units' => $units, 'seen_units_set_at' => now()])->save();
+
+        return $profile;
+    }
+
+    /** @return string[] les codes des chapitres de son niveau, dans l'ordre de la classe */
+    public function unitCodesOf(User $user): array
+    {
+        if (! $user->grade) {
+            return [];
+        }
+
+        return Unit::whereHas('chapter.grade', fn ($g) => $g->where('code', $user->grade))
+            ->orderBy('order')->orderBy('id')->pluck('code')->all();
+    }
+
     /** @param string[] $targets */
-    public function start(User $user, array $targets, ?string $pointerLesson, string $pointerSource, string $schoolYear): CompassSession
+    public function start(User $user, array $targets, ?string $pointerLesson, string $pointerSource, string $schoolYear,
+        string $kind = CompassSession::KIND_CHECK, ?string $unit = null): CompassSession
     {
         if (! $this->enabledFor($user)) {
             throw new CompassError('compass_grade_unavailable', 403);
         }
         $active = $this->activeSession($user);
+        if ($kind === CompassSession::KIND_POINT) {
+            return $this->startPoint($user, $active, $targets, $pointerLesson, $pointerSource, $schoolYear, (string) $unit);
+        }
+        if ($active && $active->kind === CompassSession::KIND_POINT) {
+            // Le plus simple et sûr : il termine d'abord son point (finish), puis lance la boussole.
+            throw new CompassError('compass_point_in_progress', 409, ['active' => $active->uuid]);
+        }
         if ($active) {
             return $active; // idempotent : on reprend
         }
-        $last = CompassSession::where('user_id', $user->id)->where('status', CompassSession::FINISHED)
-            ->orderByDesc('finished_at')->first();
-        $next = $this->nextRetakeAt($last);
+        $next = $this->nextRetakeAt($this->lastCheck($user));
         if ($next !== null && now()->lt($next)) {
             throw new CompassError('compass_retake_too_early', 409, ['nextRetakeAt' => $next]);
         }
-        $clean = array_values(array_unique(array_filter($targets, fn ($t) => is_string($t) && preg_match(self::ITEM_ID, $t))));
+        $clean = $this->cleanTargets($targets);
         if ($clean === []) {
             throw new CompassError('compass_empty_scope');
         }
 
+        return $this->create($user, CompassSession::KIND_CHECK, null, $clean, $pointerLesson, $pointerSource, $schoolYear);
+    }
+
+    /**
+     * « Le point » : les items du chapitre parmi les cibles du client, sans la règle des 7 jours. Une boussole en cours
+     * le refuse ; un point en cours du même chapitre se reprend, d'un autre chapitre se refuse.
+     *
+     * @param  string[]  $targets
+     */
+    private function startPoint(User $user, ?CompassSession $active, array $targets, ?string $pointerLesson, string $pointerSource, string $schoolYear, string $unit): CompassSession
+    {
+        if ($active && $active->kind !== CompassSession::KIND_POINT) {
+            throw new CompassError('compass_check_in_progress', 409, ['active' => $active->uuid]);
+        }
+        if ($active) {
+            if ($active->unit_code === $unit) {
+                return $active;
+            }
+            throw new CompassError('compass_point_in_progress', 409, ['active' => $active->uuid]);
+        }
+        $unitRow = Unit::where('code', $unit)->whereHas('chapter.grade', fn ($g) => $g->where('code', $user->grade))->first();
+        if (! $unitRow) {
+            throw new CompassError('compass_unknown_unit');
+        }
+        $ofUnit = $this->bank->itemsOfLessons(Lesson::where('unit_id', $unitRow->id)->pluck('code')->all());
+        $clean = array_values(array_intersect($this->cleanTargets($targets), $ofUnit));
+        if ($clean === []) {
+            throw new CompassError('compass_empty_scope');
+        }
+
+        return $this->create($user, CompassSession::KIND_POINT, $unit, $clean, $pointerLesson, $pointerSource, $schoolYear);
+    }
+
+    /** @return string[] */
+    private function cleanTargets(array $targets): array
+    {
+        return array_values(array_unique(array_filter($targets, fn ($t) => is_string($t) && preg_match(self::ITEM_ID, $t))));
+    }
+
+    /** @param string[] $targets */
+    private function create(User $user, string $kind, ?string $unit, array $targets, ?string $pointerLesson, string $pointerSource, string $schoolYear): CompassSession
+    {
         return CompassSession::create([
             'uuid' => (string) Str::uuid(),
             'user_id' => $user->id,
@@ -108,9 +197,33 @@ final class CompassService
             'school_year' => $schoolYear,
             'pointer_lesson' => $pointerLesson,
             'pointer_source' => $pointerSource,
-            'targets' => array_slice($clean, 0, (int) config('compass.max_targets')),
+            'targets' => array_slice($targets, 0, (int) config('compass.max_targets')),
             'status' => CompassSession::ACTIVE,
+            'kind' => $kind,
+            'unit_code' => $unit,
         ]);
+    }
+
+    /** La dernière BOUSSOLE terminée (un point n'en est pas une). */
+    public function lastCheck(User $user): ?CompassSession
+    {
+        return CompassSession::where('user_id', $user->id)->where('status', CompassSession::FINISHED)
+            ->where('kind', CompassSession::KIND_CHECK)->orderByDesc('finished_at')->orderByDesc('id')->first();
+    }
+
+    /** @return array<string, true> « leçon/exercice/question » déjà servies à l'élève */
+    public function servedRefs(int $userId): array
+    {
+        return CompassAnswer::where('user_id', $userId)->get(['lesson_code', 'exercise_id', 'question_id'])
+            ->mapWithKeys(fn ($a) => ["{$a->lesson_code}/{$a->exercise_id}/{$a->question_id}" => true])->all();
+    }
+
+    /** Reste-t-il une question jamais servie pour les savoir-faire de ces leçons ? (l'étape « point » du plan) */
+    public function hasFreshQuestion(User $user, array $lessonCodes): bool
+    {
+        $items = $this->bank->itemsOfLessons($lessonCodes);
+
+        return $items !== [] && $this->bank->hasFresh($items, $this->servedRefs($user->id));
     }
 
     /** Sert une question (ou rend celle qui attend encore sa réponse). */
@@ -124,12 +237,11 @@ final class CompassService
         if (! preg_match(self::ITEM_ID, $itemId) || ! in_array($level, [1, 2], true) || ! $this->bank->has($itemId)) {
             throw new CompassError('compass_no_question');
         }
-        if ($session->answers()->count() >= (int) config('compass.max_questions')) {
+        $cap = $session->kind === CompassSession::KIND_POINT ? (int) config('compass.point_questions', 4) : (int) config('compass.max_questions');
+        if ($session->answers()->count() >= $cap) {
             throw new CompassError('compass_limit_reached');
         }
-        $served = CompassAnswer::where('user_id', $session->user_id)->get(['lesson_code', 'exercise_id', 'question_id'])
-            ->mapWithKeys(fn ($a) => ["{$a->lesson_code}/{$a->exercise_id}/{$a->question_id}" => true])->all();
-        $ref = $this->bank->pick($itemId, $level, $served);
+        $ref = $this->bank->pick($itemId, $level, $this->servedRefs($session->user_id));
         if ($ref === null) {
             throw new CompassError('compass_no_question');
         }
@@ -231,6 +343,9 @@ final class CompassService
 
             return $bands;
         });
+        if ($session->kind === CompassSession::KIND_POINT) {
+            app(StudyPlanService::class)->pointFinished($session->user, $session->unit_code);
+        }
 
         return ['bands' => (object) $bands, 'finishedAt' => $session->finished_at->toIso8601String()];
     }
@@ -292,6 +407,8 @@ final class CompassService
 
         return [
             'uuid' => $s->uuid,
+            'kind' => $s->kind ?? CompassSession::KIND_CHECK,
+            'unit' => $s->unit_code,
             'targets' => $s->targets,
             'pointerLesson' => $s->pointer_lesson,
             'pointerSource' => $s->pointer_source,
@@ -307,6 +424,8 @@ final class CompassService
     {
         return [
             'uuid' => $s->uuid,
+            'kind' => $s->kind ?? CompassSession::KIND_CHECK,
+            'unit' => $s->unit_code,
             'finishedAt' => $s->finished_at?->toIso8601String(),
             'targets' => $s->targets,
             'pointerLesson' => $s->pointer_lesson,
@@ -325,5 +444,41 @@ final class CompassService
             'level' => $row->level,
             'content' => $this->presenter->publicRef($row->lesson_code, $row->exercise_id, $row->question_id),
         ];
+    }
+
+    /**
+     * « Voir le détail » (décision 6, France) : les 5 dernières sessions terminées, la plus récente d'abord, chaque
+     * question telle qu'il l'a reçue et son résultat. JAMAIS ce qu'il a tapé ni la bonne réponse. Le parent et l'élève
+     * lisent la même chose.
+     *
+     * @return array{checks: array<int, array<string, mixed>>}
+     */
+    public function detail(User $student): array
+    {
+        $sessions = CompassSession::where('user_id', $student->id)->where('status', CompassSession::FINISHED)
+            ->orderByDesc('finished_at')->orderByDesc('id')->limit(5)->get();
+        $answers = CompassAnswer::whereIn('compass_session_id', $sessions->pluck('id'))->whereNotNull('answered_at')
+            ->orderBy('id')->get(['id', 'compass_session_id', 'lesson_code', 'exercise_id', 'question_id', 'answer', 'correct', 'unsure'])
+            ->groupBy('compass_session_id');
+        $lessons = Lesson::with('unit:id,code,title')
+            ->whereIn('code', $answers->collapse()->pluck('lesson_code')->unique()->values())
+            ->get(['id', 'code', 'title', 'unit_id'])->keyBy('code');
+
+        return ['checks' => $sessions->map(fn (CompassSession $s) => [
+            'uuid' => $s->uuid,
+            'kind' => $s->kind ?? CompassSession::KIND_CHECK,
+            'finishedAt' => $s->finished_at?->toIso8601String(),
+            'answers' => ($answers->get($s->id) ?? collect())->map(function (CompassAnswer $a) use ($lessons) {
+                $lesson = $lessons->get($a->lesson_code);
+
+                return [
+                    'unit' => $lesson?->unit ? ['code' => $lesson->unit->code, 'title' => $lesson->unit->title] : null,
+                    'lesson' => ['code' => $a->lesson_code, 'title' => $lesson?->title],
+                    'content' => $this->presenter->publicRef($a->lesson_code, $a->exercise_id, $a->question_id),
+                    // « Pas sûr » ou passée : `unsure` ; jamais la réponse tapée.
+                    'result' => ($a->unsure || $a->answer === null) ? 'unsure' : ($a->correct ? 'ok' : 'retry'),
+                ];
+            })->values()->all(),
+        ])->values()->all()];
     }
 }

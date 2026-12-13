@@ -54,13 +54,13 @@ class BrevetReadinessService
 
         $pointsByLesson = $points->groupBy('lesson_id');
         $lessonsByUnit = $lessons->groupBy('unit_id');
-        $classAt = $this->classPosition($student, $units);
+        [$classAt, $afterClass] = $this->classPosition($student, $units);
 
         $rows = [];
         foreach ($units as $index => $unit) {
             $unitLessons = $lessonsByUnit->get($unit->id) ?? collect();
             $unitPoints = $unitLessons->flatMap(fn ($l) => $pointsByLesson->get($l->id) ?? collect());
-            $rows[] = $this->unitRow($unit, $index, $unitLessons->count(), $unitPoints, $mastery, $classAt);
+            $rows[] = $this->unitRow($unit, $unitLessons->count(), $unitPoints, $mastery, $afterClass[$index] ?? false);
         }
 
         $summary = array_fill_keys([self::READY, self::ALMOST, self::TO_WORK, self::NOT_SEEN, self::NOT_MEASURED, self::COMING], 0);
@@ -123,23 +123,43 @@ class BrevetReadinessService
     }
 
     /**
-     * Où en est sa classe : le rang du chapitre de la leçon qu'il a montrée (« Où en est ta classe ? »,
-     * `compass_profiles`). `null` quand il ne l'a pas dit : alors aucun chapitre n'est « pas encore vu ».
+     * Où en est sa classe (« Ta classe », `compass_profiles`) : [le rang du dernier chapitre vu, rang → « après la
+     * classe »]. Depuis le 2026-12-13 c'est d'abord l'ENSEMBLE des chapitres vus (`seen_units`) : un chapitre hors de
+     * l'ensemble est « après la classe ». Sans ensemble (null = « Je ne sais plus »), l'ancien pointeur : les chapitres
+     * après celui de la leçon montrée. Sans rien des deux, aucun chapitre n'est « pas encore vu ».
+     *
+     * @return array{0: int|null, 1: array<int, bool>}
      */
-    private function classPosition(User $student, $units): ?int
+    private function classPosition(User $student, $units): array
     {
         $profile = CompassProfile::where('user_id', $student->id)->first();
+        if ($profile !== null && is_array($profile->seen_units)) {
+            $seen = array_flip($profile->seen_units);
+            $after = [];
+            $at = null;
+            foreach ($units as $index => $unit) {
+                $after[$index] = ! isset($seen[$unit->code]);
+                if (! $after[$index]) {
+                    $at = $index;
+                }
+            }
+
+            return [$at, $after];
+        }
         if ($profile === null || $profile->pointer_mode !== CompassProfile::MODE_LESSON || ! $profile->pointer_lesson) {
-            return null;
+            return [null, []];
         }
         $unitId = Lesson::where('code', $profile->pointer_lesson)->whereIn('unit_id', $units->pluck('id'))->value('unit_id');
         $index = $units->search(fn ($u) => $u->id === $unitId);
+        if ($index === false) {
+            return [null, []];
+        }
 
-        return $index === false ? null : $index;
+        return [$index, $units->keys()->mapWithKeys(fn ($i) => [$i => $i > $index])->all()];
     }
 
     /** @return array<string, mixed> */
-    private function unitRow(Unit $unit, int $index, int $lessonCount, $points, $mastery, ?int $classAt): array
+    private function unitRow(Unit $unit, int $lessonCount, $points, $mastery, bool $afterClass): array
     {
         $counts = [
             MasteryState::STATUS_MASTERED => 0, MasteryState::STATUS_REINFORCE => 0,
@@ -169,7 +189,7 @@ class BrevetReadinessService
         return [
             'code' => $unit->code,
             'title' => $unit->title,
-            'state' => $this->stateOf($lessonCount, $total, $measured, $counts, $score, $classAt !== null && $index > $classAt),
+            'state' => $this->stateOf($lessonCount, $total, $measured, $counts, $score, $afterClass),
             'points' => [
                 'total' => $total,
                 'mastered' => $counts[MasteryState::STATUS_MASTERED],

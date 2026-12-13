@@ -408,8 +408,8 @@ timeline.
 
 > **Status.** The API is built and tested (`BrevetReadinessTest`, 6 tests). The parent's three places read it since
 > 2026-12-13 (below), walked once on a real local API with seeded look data (`apps/web/e2e/parent-consent.mjs`); not
-> seen by the owner. The Sunday email is `Planned` (phase 6 of `docs/reports/PARENT_ACCOUNT_AND_REPORT_PLAN.md`), and
-> so is the week's plan of three sessions (phase 3): « Aujourd'hui » shows the days really worked instead. Not
+> seen by the owner. The Sunday email is `Planned` (phase 6 of `docs/reports/PARENT_ACCOUNT_AND_REPORT_PLAN.md`). The
+> week's plan of three sessions is served by the API since 2026-12-13 (§4quater); « Aujourd'hui » does not read it yet. Not
 > validated by the owner: the thresholds and the exam date.
 
 **The parent's space is THREE places** (`components/layout/ParentLayout.jsx`: one reading column, three tabs at the
@@ -441,12 +441,29 @@ and writes nothing. Three doors return the same object, so the child reads what 
 | `coming` | « bientôt » | no lesson of the chapter is on the platform yet |
 
 - Only lessons `available` and visible to students count; retired learning points are left out.
-- **The class's position** is the student's own tap « Où en est ta classe ? » (`compass_profiles`, YEAR_COMPASS.md §5).
-  Without it nothing is « pas encore vu ». A chapter ahead of the class in which he DID work is judged, not hidden.
+- **The class's position** is, since 2026-12-13, the SET of chapters his class has seen (« Ta classe »,
+  `compass_profiles.seen_units`, YEAR_COMPASS.md §5): a chapter outside the set is « after the class ». When the set is
+  `null` (« Je ne sais plus ») or was never given, the older tap « Où en est ta classe ? » (a lesson) counts: the chapters
+  after that lesson's. Without either nothing is « pas encore vu ». `classPosition.unitCode` is the last chapter of the
+  set (or the pointer's). A chapter ahead of the class in which he DID work is judged, not hidden.
 - `next` is ONE chapter: the lowest « à travailler », else the lowest « presque », with at most three weak points, gaps first.
 - `exam` is the countdown to `config('family.brevet_date')` (`BREVET_DATE`), counted in days of the school timezone.
   **The default `2027-06-28` is provisional**: the 2027 session's date is not published; set it each year.
 - Shape: `{ grade, exam{date,daysLeft}, classPosition{unitCode}|null, summary{ready,almost,to_work,not_seen,not_measured,coming,total}, units[{code,title,state,points{total,mastered,reinforce,gap,notMeasured},weakPoints[{code,title,status}],measuredAt}], next, measuredAt }`.
+
+## 4quater. His plan and « Voir le détail » (API 2026-12-13; the parent's screens *Planned*)
+
+The compass ends in a plan of three sessions a week (YEAR_COMPASS.md §10). The parent reads it, and the detail behind the
+compass, through the same doors and the same authorisation as the readiness (an active link, 404 otherwise):
+
+| Route | Returns |
+|---|---|
+| `GET /parent/children/{id}/plan`, `GET /parent-link/{token}/plan` | `plan: { minutes, weekdays, test, week{ from, to, done, total: 3, sessions[] }, now{ state, unit, nextOn } }` (`StudyPlanService::forParent`) |
+| `GET /parent/children/{id}/compass`, `GET /parent-link/{token}/compass` | `checks: [{ uuid, kind: check\|point, finishedAt, answers: [{ unit, lesson, content, result: ok\|retry\|unsure }] }]` — the last 5 finished sessions (`CompassService::detail`) |
+
+The child reads the same detail at `GET /compass/detail` (and his own plan at `GET /plan`). The detail holds the question as he
+received it (the public reference, never the key) and its result; NEVER what he typed nor the right answer. Held by
+`StudyPlanTest` and `CompassFlowTest`.
 
 ## 5. The Sunday report « Le rapport du dimanche » (parent accounts only; owner, 2026-12-13)
 
@@ -463,6 +480,10 @@ parent is active and verified.
 - **Which week.** Run on a Sunday it reports the week that ENDS (Monday → that Sunday); run on another day (a missed
   send caught up on Monday) the week before. Idempotent through `parent_links.last_weekly_report_week`.
 - **The subject already answers**: « Lina : 3 jours de travail cette semaine », or « Lina : pas de travail cette semaine ».
+  When he has a plan (a `study_plans` row or any `study_sessions`), the report carries `sessions: { done, total: 3 }` for the
+  reported week (`StudyPlanService::weekCount`, `done` capped at 3) and the subject and the first line count sessions
+  instead: « Lina : 2 séances sur 3 cette semaine », « Lina a fait 2 séances sur 3 cette semaine. » (0: « Pas de séance
+  cette semaine (0 sur 3). »). Without a plan nothing changes.
 - **Seven things, in this order**, written for a parent who has no time:
   1. ONE sentence (no work / « a travaillé n jours » / « avance bien » from 3 days);
   2. the work: days out of 7 and real study time;
@@ -475,8 +496,6 @@ parent is active and verified.
   page), game time, the count of answers.
 - Its button opens `/parent` (« Aujourd'hui »). A parent whose session is over lands on `/parent/entrer`
   (`ProtectedRoute`): she has no password.
-- `Planned`: the week's three sessions « 3 séances sur 3 » of the mockup (phase 3 of the parent plan); until then the
-  days really worked are what is said.
 - Held by `FrenchMailTest::test_le_resume_de_la_semaine` (subject, order of the seven things, nothing guessed) and
   `ParentSpaceTest` (Sunday's week, no second send on Monday). Not received in a real mailbox; not read by the owner.
 

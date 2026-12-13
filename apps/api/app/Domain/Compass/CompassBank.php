@@ -82,4 +82,43 @@ final class CompassBank
 
         return ['lesson' => $lesson, 'exercise' => $exercise, 'question' => $question];
     }
+
+    /**
+     * Les items dont une question vient d'une de ces leçons — les savoir-faire d'un chapitre, pour « le point ».
+     *
+     * @param  string[]  $lessonCodes
+     * @return string[]
+     */
+    public function itemsOfLessons(array $lessonCodes): array
+    {
+        $out = [];
+        foreach ($this->items() as $id => $item) {
+            if (array_intersect((array) ($item['lessons'] ?? []), $lessonCodes) !== []) {
+                $out[] = (string) $id;
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * Reste-t-il à cet élève une question jamais servie pour un de ces items ?
+     *
+     * @param  string[]  $itemIds
+     * @param  array<string, true>  $alreadyServed
+     */
+    public function hasFresh(array $itemIds, array $alreadyServed): bool
+    {
+        foreach ($itemIds as $id) {
+            foreach ([1, 2] as $level) {
+                foreach ($this->items()[$id][(string) $level] ?? [] as $ref) {
+                    if (! isset($alreadyServed[$ref])) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
 }

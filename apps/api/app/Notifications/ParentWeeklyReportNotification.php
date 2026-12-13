@@ -39,10 +39,11 @@ class ParentWeeklyReportNotification extends Notification
         $days = (int) $r['time']['activeDays'];
         $mastered = array_slice($r['mastered']['items'], 0, 3);
 
+        $sessions = $r['sessions'] ?? null; // le plan : « n séances sur 3 », seulement s'il en a un
         $message = (new MailMessage)
-            ->subject(self::subject($first, $days))
+            ->subject($sessions ? self::sessionsSubject($first, (int) $sessions['done'], (int) $sessions['total']) : self::subject($first, $days))
             ->greeting('Bonjour,')
-            ->line('**'.self::verdict($first, $days).'**')
+            ->line('**'.($sessions ? self::sessionsVerdict($first, (int) $sessions['done'], (int) $sessions['total']) : self::verdict($first, $days)).'**')
             ->line('Semaine '.self::period($r['weekStart'], $r['weekEnd']).'.');
 
         if ($days > 0) {
@@ -74,6 +75,20 @@ class ParentWeeklyReportNotification extends Notification
         return $days === 0
             ? "{$first} : pas de travail cette semaine"
             : "{$first} : ".self::count($days, 'jour', 'jours').' de travail cette semaine';
+    }
+
+    /** Avec un plan, l'objet dit ses séances : « Lina : 2 séances sur 3 cette semaine ». */
+    public static function sessionsSubject(string $first, int $done, int $total): string
+    {
+        return "{$first}\u{00A0}: ".self::count($done, 'séance', 'séances')." sur {$total} cette semaine";
+    }
+
+    /** La phrase, avec un plan : ses séances d'abord. */
+    public static function sessionsVerdict(string $first, int $done, int $total): string
+    {
+        return $done === 0
+            ? "Pas de séance cette semaine (0\u{00A0}sur {$total})."
+            : "{$first} a fait ".self::count($done, 'séance', 'séances')." sur {$total} cette semaine.";
     }
 
     /** LA phrase : des mots avant les chiffres. */

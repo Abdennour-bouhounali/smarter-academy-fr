@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Family;
 
+use App\Domain\Compass\CompassService;
 use App\Domain\Family\BrevetReadinessService;
 use App\Domain\Family\FamilyException;
 use App\Domain\Family\ParentAccessLinkService;
 use App\Domain\Family\ParentProgressService;
 use App\Domain\Family\ParentReportService;
+use App\Domain\StudyPlan\StudyPlanService;
 use App\Http\Controllers\Controller;
 use App\Models\ParentAccessLink;
 use Illuminate\Http\JsonResponse;
@@ -28,6 +30,8 @@ class ParentLinkController extends Controller
         private ParentReportService $reports,
         private ParentProgressService $progress,
         private BrevetReadinessService $readiness,
+        private StudyPlanService $plans,
+        private CompassService $compass,
     ) {}
 
     public function show(Request $request, string $token): JsonResponse
@@ -62,6 +66,16 @@ class ParentLinkController extends Controller
     public function readiness(Request $request, string $token): JsonResponse
     {
         return $this->guard(fn () => ['readiness' => $this->readiness->forStudent($this->readable($request, $token)->student)]);
+    }
+
+    public function plan(Request $request, string $token): JsonResponse
+    {
+        return $this->guard(fn () => ['plan' => $this->plans->forParent($this->readable($request, $token)->student)]);
+    }
+
+    public function compass(Request $request, string $token): JsonResponse
+    {
+        return $this->guard(fn () => $this->compass->detail($this->readable($request, $token)->student));
     }
 
     public function setPin(Request $request, string $token): JsonResponse

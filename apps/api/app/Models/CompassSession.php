@@ -13,7 +13,13 @@ class CompassSession extends Model
 
     public const FINISHED = 'finished';
 
-    protected $fillable = ['uuid', 'user_id', 'grade', 'school_year', 'pointer_lesson', 'pointer_source', 'targets', 'status', 'finished_at'];
+    /** La boussole complète (règle des 7 jours). */
+    public const KIND_CHECK = 'check';
+
+    /** « Le point » : quelques questions d'UN chapitre, hors règle des 7 jours. */
+    public const KIND_POINT = 'point';
+
+    protected $fillable = ['uuid', 'user_id', 'grade', 'school_year', 'pointer_lesson', 'pointer_source', 'targets', 'status', 'finished_at', 'kind', 'unit_code'];
 
     protected function casts(): array
     {

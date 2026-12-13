@@ -52,7 +52,14 @@ A student, above all a new one, does not know what to do or when. « Ma boussole
   chapter. What that detail holds (the question and its result, without what he typed) is the builder's reading, not yet
   confirmed by him. The child sees the same page; the teacher keeps class counts only.
 - The screens are rebuilt in the game look (owner: « in the old style not the gaming one … upgraded very well »); mockup
-  `docs/reports/mockups/boussole-jeu.html` (a playable journey: ride, shelters, parcels, the line's plan as his map), not validated yet.
+  `docs/reports/mockups/boussole-jeu.html` (a playable journey: ride, shelters, parcels, the line's plan as his map),
+  VALIDATED by the owner (tabs « Ta classe », « Ton plan », « Sa page Aujourd'hui », « Côté parent »).
+- **The compass ENDS IN A PLAN** (2026-12-13): three study sessions a week, and the student always knows what to do
+  today. Built in the API (§10, `StudyPlanTest`); the web screens are *Planned* (being written). With it: the class
+  position becomes a SET of chapters (« Ta classe », §5), and a session has a kind — `check` (the compass) or `point`
+  (« le point », a few questions of ONE chapter, §9.2). « Voir le détail » (decision 6) is served as
+  `GET /compass/detail` and `GET /parent/children/{id}/compass` (§9.2): each question as he got it and its result
+  (`ok` / `retry` / `unsure`), never what he typed nor the right answer.
 | 7 | A full retake every 7 days; a mini-check any time. |
 | 8 | An earlier-year root with no published lesson opens a short review card first; its lesson may move up the generation queue later. |
 | 9 | A teacher pointer older than **21 days** stops counting: the student falls back to their own tap. |
@@ -175,7 +182,7 @@ serves both; only its inputs change, through one server resolver `resolveCompass
 
 | Input | On my own (`independent`) | With a class (`classroom`, consent given) | Fallback |
 |---|---|---|---|
-| Pointer | the student's tap « Où en est ta classe ? », one-tap weekly confirm; « Je ne suis pas les cours d’une classe » follows the platform lessons they finish | the teacher's current lesson of the class *(Planned, P3)* | `defaultPointer` by date |
+| Pointer | since 2026-12-13 the SET of chapters his class has seen (« Ta classe », `PUT /compass/class`, `compass_profiles.seen_units`; `null` = « Je ne sais plus », which falls back to the older tap below); before: the student's tap « Où en est ta classe ? », one-tap weekly confirm; « Je ne suis pas les cours d’une classe » follows the platform lessons they finish | the teacher's current lesson of the class *(Planned, P3)* | `defaultPointer` by date |
 | Dates | the shared calendar + the student's own test date *(Planned)* | the teacher's class dates | the shared calendar |
 | Linkable lessons | what `ContentAccess` opens for the student | the same, plus the teacher's / school's coverage, minus lessons hidden by the teacher | a review card |
 | Extra tasks | none | ≤ 2 tasks from the teacher per week *(Planned)* | none |
@@ -228,10 +235,12 @@ home strings are `student.compassHome`. Test: `CompassHomeSections.render.test.j
 
 ## 7. Privacy
 
-Results are **not** `learning_evidence` (P1: `CompassService` never writes it; `CompassFlowTest` asserts 0 rows). The student sees
-everything; only `CompassController` (route group `learner`) reads the `compass_*` tables, and a session is read only by its
-owner (404 otherwise). A teacher will see counts for their class only and a parent plan tasks done this week *(Planned, P3)*;
-every such read will join the privacy contract tests.
+France (2026-12-13, decision 5 replaced, §2): a GIVEN answer is an ordinary practice answer in `learning_evidence`
+(`compass.counts_as_practice`); « Pas sûr » and a skipped question write nothing. The student sees everything; a session is
+read only by its owner (404 otherwise). The parent (her account or the private link) reads the plan
+(`StudyPlanService::forParent`) and « Voir le détail » (`CompassService::detail`: the last 5 finished sessions, each
+question's public reference and its result — never the typed answer nor the key; `CompassFlowTest`,
+`StudyPlanTest`). A teacher will see counts for their class only *(Planned, P3)*.
 
 ## 8. Phases
 
@@ -260,18 +269,24 @@ every such read will join the privacy contract tests.
 |---|---|
 | `GET /compass` | `{ enabled, grade, profile, active, last, nextRetakeAt, availability }` — `availability` = item → levels with questions |
 | `PUT /compass/pointer` | `{ mode: lesson \| not_following, lesson? }` — the lesson must exist (422 `compass_unknown_lesson`) |
-| `POST /compass/sessions` | `{ targets[], pointerLesson, pointerSource: student \| default, schoolYear }` — 403 `compass_grade_unavailable` outside `config('compass.grades')` (`['3e']`), 409 `compass_retake_too_early` + `nextRetakeAt` within 7 days, idempotent while a session is active |
+| `PUT /compass/class` | `{ units: [unitCode…] \| null }` — the chapters his class has seen, codes of his grade's units (422 `compass_unknown_unit`); `null` = « Je ne sais plus ». Returns the `GET /compass` payload; `profile` gains `units`, `unitsSetAt` (and `mode` is `null` while no pointer was ever set) |
+| `GET /compass/detail` | `{ checks: [{ uuid, kind, finishedAt, answers: [{ unit{code,title}, lesson{code,title}, content, result: ok \| retry \| unsure }] }] }` — the last 5 finished sessions, newest first; `content` = the public question (`publicRef`); `unsure` = « Pas sûr » or skipped |
+| `POST /compass/sessions` | `{ targets[], pointerLesson?, pointerSource?: student \| default (default student), schoolYear, kind?: check \| point, unit? }` — 403 `compass_grade_unavailable` outside `config('compass.grades')` (`['3e']`). A `check`: 409 `compass_retake_too_early` + `nextRetakeAt` within 7 days of the last CHECK, idempotent while a check is active, 409 `compass_point_in_progress` while a point is active (he finishes it first). A `point` (`unit` required, a unit of his grade, else 422 `compass_unknown_unit`): its targets are the client's items that belong to that unit's lessons in the bank (none: 422 `compass_empty_scope`), no retake rule, at most `compass.point_questions` (4) served questions, 409 `compass_check_in_progress` while a check is active, the same unit's active point resumes. `active` / `last` carry `kind` and `unit`; `last` and `nextRetakeAt` read `check` sessions only. Finishing a point updates the bands like a check and marks today's plan session done |
 | `POST /compass/sessions/{uuid}/questions` | `{ itemId, level }` → the public question; while one awaits its answer, the SAME one comes back (no reroll) |
 | `POST /compass/sessions/{uuid}/answers` | `{ answerId, answer, unsure }` → `{ correct, unsure }`; an answered question is 409 |
 | `POST /compass/sessions/{uuid}/finish` | drops the unanswered question, writes `compass_item_states`, returns `{ bands, finishedAt }` |
 
-Config: `config/compass.php` (`index_path`, `grades`, `retake_days` 7, `max_questions` 40, `max_targets` 24).
+Config: `config/compass.php` (`index_path`, `grades`, `retake_days` 7, `max_questions` 40, `max_targets` 24, `point_questions` 4, `counts_as_practice`).
+
+Note: every numbered `throttle:N,1` of the API shares ONE key per user (Laravel's default signature), so the compass's
+calls (questions, answers 60/min; sessions, finish 10/min) and the plan's (30/min) count together within a minute.
 
 ### 9.3 Data (`2026_11_09_000001_create_compass_tables`)
 
 `compass_profiles` (the student's tap, one per student) · `compass_sessions` (targets, pointer and its source, status) ·
 `compass_answers` (each served question, then its graded answer) · `compass_item_states` (the LAST band of each savoir-faire per student,
-what the plan reads). Code: `app/Domain/Compass/{CompassBank,CompassService,ItemBand,CompassError}.php`,
+what the plan reads). `2026_12_13_000002_add_class_set_and_session_kind_to_compass`: `compass_profiles.seen_units` (json) +
+`seen_units_set_at`, `compass_sessions.kind` (`check` default) + `unit_code`. Code: `app/Domain/Compass/{CompassBank,CompassService,ItemBand,CompassError}.php`,
 `app/Http/Controllers/CompassController.php`, models `Compass{Profile,Session,Answer,ItemState}`.
 
 ### 9.4 Web
@@ -294,5 +309,46 @@ student is served like an independent one (student tap), with a line saying the 
 
 `packages/core/curriculum/fr/calendar/schoolCalendar.test.js`, `packages/core/compass/{engine,scope}.test.js` (+ the shared
 fixture), `apps/web/src/features/compass/compassModel.test.js`, `apps/api/tests/Unit/Compass/ItemBandTest.php`,
-`apps/api/tests/Feature/CompassFlowTest.php` (grade gate, no key in the public question, server grading, bands, no
-`learning_evidence`, 7-day retake, ownership, pointer). Checks: `check:year-calendar`, `check:compass-index`.
+`apps/api/tests/Feature/CompassFlowTest.php` (grade gate, no key in the public question, server grading, bands, practice
+evidence, 7-day retake, ownership, pointer, class set, point rules, detail without answers), `StudyPlanTest.php` (§10). Checks: `check:year-calendar`, `check:compass-index`.
+
+## 10. The plan « Ton plan » (API built 2026-12-13; web *Planned*)
+
+The compass ends in a plan: **three study sessions a week**, and the student always knows what to do today (mockup
+`docs/reports/mockups/boussole-jeu.html`, « Ton plan » and « Sa page Aujourd'hui », validated). Code:
+`app/Domain/StudyPlan/StudyPlanService.php`, `Http/Controllers/StudyPlanController.php`, models `StudyPlan`,
+`StudySession`, migration `2026_12_13_000003_create_study_plan_tables`. Days and weeks are the school's
+(`FamilyClock`: Europe/Paris, Monday → Sunday). The plan judges nothing: it reads `BrevetReadinessService::forStudent`.
+
+| Route (`learner`) | Does |
+|---|---|
+| `GET /plan` | `{ success, plan }` — the payload below |
+| `PUT /plan` | any of `{ minutes: 5\|15\|30, weekdays: [3 distinct ISO days 1..7], test: { unit, on: YYYY-MM-DD } \| null }` (422 on a bad shape, `plan_unknown_unit`, `plan_test_past`) |
+| `POST /plan/sessions` | `{ minutes? }` — creates (or returns) today's `study_sessions` row, on ANY day (an extra session counts); writes the default plan row if none |
+| `POST /plan/sessions/done` | marks today's row done (starting it if needed) — 409 `plan_point_required` while today's steps hold a `point` (finishing the point marks it done) |
+| `POST /plan/defer` | `{ to }` — the missed session moves to a later free day of the current week (a row with `deferred_from`); 409 `plan_nothing_missed` when today is not `missed`, 422 `plan_bad_day` for a past, planned, taken or next-week day |
+
+Payload: `enabled`, `ready` (a CHECK finished at least once), `today`, `minutes`, `weekdays`, `test` (`{ unit{code,title}, on }`,
+dropped by itself once its date is past), `week` (`from`, `to`, `done` ≤ 3, `total` 3, `sessions[{ date, state:
+done|today|missed|planned, unit }]`), `days` (7 rolling days from today: `date, weekday, today, planned, done, test`),
+`now` (`state: session|done|missed|rest|none`, `number`, `unit{code,title,state}`, `why: gap|test|almost|class|not_measured`,
+`steps[{ kind: lesson|practice|point|game, minutes, count, lesson }]`, `missedOn`, `nextOn`), `next` (≤ 3 departures after
+today: `date, unit, why`), `periods[{ key: catch_up|follow|revise, from, to, count }]`, `exam{ date, weeks }`.
+
+- **Defaults**: Monday, Wednesday, Saturday (`[1, 3, 6]`), 15 min. No `study_plans` row until he changes something or starts a session.
+- **Which chapter**: a test whose date is today or later → its unit (`test`) for every session up to that date. Else, among
+  chapters with a lesson (not `coming`), in class order: `to_work` (`gap`), then `not_measured` (`not_measured`), then
+  `almost` (`almost`), then the first `not_seen` (`class`); all ready → every chapter in class order (`class`). Successive
+  departures rotate through that list, so two in a row differ unless one chapter qualifies.
+- **Steps** (`steps`, public in `StudyPlanService`): 15 min = lesson 6, practice 7 (8 questions), point 2 (2); 5 min = point 5 (4)
+  — or practice 5 (4) when no point is possible; 30 min = lesson 12, practice 11 (12), point 2 (2), game 5. The lesson is the
+  unit's first available lesson he has not completed (`student_lesson_progress`), else its first; no lesson step when the unit has
+  none. The point step only while the compass bank has a question never served to him for the unit's items.
+- **Today**: `done` (a session done today), else `session` (a planned weekday, a deferred-to day, or a session started today),
+  else `missed` (an earlier planned day of this week, not before his first finished check, not done, not deferred, and
+  `week.done` < 3; `missedOn` is the latest such day), else `rest`; `none` while not `ready`. `number` = done + 1 for
+  session/missed, done for done, null otherwise.
+- **Periods** (only with an exam date): catch up from today, 2 weeks per `to_work` + `not_measured` chapter (min 2; omitted when
+  none), revise the last 6 weeks before the exam, follow the class in between (`count` = not seen chapters).
+- The parent's view (`forParent`): `{ minutes, weekdays, test, week, now{ state, unit, nextOn } }` — PARENT_SPACE.md §4quater.
+- *Planned*: the web screens (« Ta classe », « Ton plan », « Sa page Aujourd'hui », « Côté parent »).

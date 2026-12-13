@@ -16,6 +16,10 @@ return [
 
     // Plafond de cibles envoyées par le client (règles A + B).
     'max_targets' => 24,
+
+    // « Le point » (2026-12-13) : quelques questions d'UN chapitre, hors règle des 7 jours.
+    'point_questions' => 4,
+
     // France (propriétaire, 2026-12-13) : une réponse donnée compte comme une réponse d'entraînement ordinaire
     // (learning_evidence, source « practice ») ; « Pas sûr » n'écrit rien. false = l'ancienne règle (jamais une preuve).
     'counts_as_practice' => env('COMPASS_COUNTS_AS_PRACTICE', true),
