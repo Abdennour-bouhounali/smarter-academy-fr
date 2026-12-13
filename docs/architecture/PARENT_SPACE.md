@@ -406,9 +406,25 @@ timeline.
 
 ## 4ter. Brevet readiness « La préparation au brevet » — one state per chapter (2026-12-13)
 
-> **Status.** The API is built and tested (`BrevetReadinessTest`, 5 tests). No screen reads it yet: the parent's pages
-> « Aujourd'hui / Chapitres » and the Sunday email are `Planned` (phases 5 and 6 of
-> `docs/reports/PARENT_ACCOUNT_AND_REPORT_PLAN.md`). Not validated by the owner: the thresholds and the exam date.
+> **Status.** The API is built and tested (`BrevetReadinessTest`, 6 tests). The parent's three places read it since
+> 2026-12-13 (below), walked once on a real local API with seeded look data (`apps/web/e2e/parent-consent.mjs`); not
+> seen by the owner. The Sunday email is `Planned` (phase 6 of `docs/reports/PARENT_ACCOUNT_AND_REPORT_PLAN.md`), and
+> so is the week's plan of three sessions (phase 3): « Aujourd'hui » shows the days really worked instead. Not
+> validated by the owner: the thresholds and the exam date.
+
+**The parent's space is THREE places** (`components/layout/ParentLayout.jsx`: one reading column, three tabs at the
+bottom, phone first; the linked children are read once and given to the pages by the `<Outlet>` context; with several
+children a select at the top chooses the one followed, kept on the device):
+
+| Place | Route | File | What it shows |
+|---|---|---|---|
+| « Aujourd'hui » | `/parent` | `pages/parent/ParentToday.jsx` | ONE sentence (no work / n days / « avance bien » from 3 days), the week, the road (one stone per chapter), the ONE next point. **No button.** Without a child: one button « Créer l'accès de mon enfant » |
+| « Chapitres » | `/parent/chapitres`, `/parent/chapitres/:unitCode` | `ParentChapters.jsx`, `ParentChapter.jsx` | grouped by what needs attention (à travailler, presque, prêts, pas assez de travail); « pas encore vus en classe » and « bientôt » are folded; a chapter says what the child can do and what is left, three lines each then « et n autres points » |
+| « Compte » | `/parent/compte` | `ParentAccount.jsx` | one line per thing: the child (code, data, withdraw, delete), the weekly email switch, add a child, link by code (`/parent/lier`, `ParentLinkChild.jsx`), the device guide, sign out |
+
+The week tables (`/parent/enfants/:id`) stay behind a quiet link. No red and no « faible » anywhere
+(`features/family/readiness.js`, held by its test). `GET …/readiness/{unitCode}` (parent and child) gives one chapter:
+`known`, `missing` (gaps first), `notMeasured`.
 
 `Domain/Family/BrevetReadinessService::forStudent(User)` reads the mastery the server has ALREADY computed
 (`student_learning_point_progress`) and rolls it up per unit of the student's grade, in class order. It judges no answer
@@ -501,7 +517,7 @@ social network, no ad, no `window.open`.
 |---|---|
 | Link | migration `2026_10_23_000001_create_parent_access_links`, model `ParentAccessLink`, `Domain/Family/ParentAccessLinkService`, `Domain/Classroom/ParentCards`, `Http/Controllers/Family/ParentLinkController`, rate limiters `parent-link` / `parent-link-pin`; web `pages/parent/ParentLinkPage.jsx` (route `/p/:token`; the old `/p/:token` redirects to it), `features/family/ParentLinkCard.jsx`, `features/family/QrCode.jsx`, `features/teacher/members/ParentCardsDialog.jsx` + `parentCards.css`; dependency `qrcode-generator@1.4.4` |
 | API | `config/family.php`, migration `2026_10_22_000005_create_family_tables`, models `ParentLink`, `ParentLinkCode`, `StudyTimeDay`, `Domain/Family/*` (`FamilyClock`, `FamilyException`, `ParentLinkService`, `ParentReportService`, `StudyTimeService`), `Http/Controllers/Family/*`, notifications `ParentLinkRevokedNotification`, `ParentWeeklyReportNotification`, command `SendParentWeeklyReports` |
-| Web | `features/studyTime/*`, `features/family/*`, `services/familyService.js`, `services/studyTimeService.js`, `components/layout/ParentLayout.jsx`, `pages/parent/*`, `pages/student/ParentView.jsx`, i18n namespace `family` (on demand) |
+| Web | `features/studyTime/*`, `features/family/*` (`readiness.js`: states, colours, the day's sentence), `services/familyService.js`, `services/studyTimeService.js`, `components/layout/ParentLayout.jsx`, `pages/parent/*`, `pages/student/ParentView.jsx`, i18n namespace `family` (on demand) |
 | Progress | `Domain/Family/ParentProgressService.php`, `features/family/ProgressDetail.jsx`, `features/family/ReportTabs.jsx` |
 | Tests | `tests/Feature/ParentAccessLinkTest.php`, `tests/Feature/ParentSpaceTest.php`, `features/family/QrCode.test.js`, `features/studyTime/studyClock.test.js`, `features/family/format.test.js`, `pages/studentClosedGarden.test.js` |
 

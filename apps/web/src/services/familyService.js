@@ -25,6 +25,12 @@ export const fetchChildProgress = (token, studentId) =>
   call(`/parent/children/${encodeURIComponent(studentId)}/progress`, get(token), KEY);
 export const fetchMyProgress = (token) => call('/student/parents/progress', get(token), KEY);
 
+// La préparation au brevet, un état par chapitre (PARENT_SPACE.md §4ter) — puis un chapitre.
+export const fetchChildReadiness = (token, studentId) =>
+  call(`/parent/children/${encodeURIComponent(studentId)}/readiness`, get(token), KEY);
+export const fetchChildReadinessUnit = (token, studentId, unitCode) =>
+  call(`/parent/children/${encodeURIComponent(studentId)}/readiness/${encodeURIComponent(unitCode)}`, get(token), KEY);
+
 // « lien parent » — côté ÉLÈVE : le lien sans compte (PARENT_SPACE.md §2).
 export const fetchMyParentLink = (token) => call('/student/parent-link', get(token), KEY);
 export const createParentLink = (token) => call('/student/parent-link', send('POST', token, { consent: true }), KEY);

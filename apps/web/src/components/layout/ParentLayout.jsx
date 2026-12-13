@@ -1,85 +1,108 @@
-import { Suspense, useContext } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Suspense, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LogOut, ShieldCheck, Users } from 'lucide-react';
+import { CalendarCheck, ListChecks, UserRound } from 'lucide-react';
 import ScrollToTop from '../common/ScrollToTop';
 import { AuthContext } from '../../context/AuthContext';
-import { getDisplayName } from '../../utils/userDisplay';
+import { fetchChildren } from '../../services/familyService';
+import { gradeName } from '../../features/family/gradeName';
 
-const LINKS = [
-  { to: '/parent', end: true, icon: Users, key: 'nav.children' },
-  { to: '/parent/protection', end: false, icon: ShieldCheck, key: 'nav.guide' },
+const TABS = [
+  { to: '/parent', end: true, icon: CalendarCheck, key: 'nav.today' },
+  { to: '/parent/chapitres', end: false, icon: ListChecks, key: 'nav.chapters' },
+  { to: '/parent/compte', end: false, icon: UserRound, key: 'nav.account' },
 ];
 
+const CHILD_KEY = 'smarter_parent_child';
+const SKY = 'linear-gradient(170deg, #E6E1FB 0%, #F3E6F4 55%, #FDEADD 100%)';
+
 /**
- * La coquille de « Espace parent » (docs/architecture/PARENT_SPACE.md) : une
- * barre en haut et une colonne de lecture — un parent LIT un rapport, il n'a
- * pas d'espace de travail (pas de barre latérale, pas de cahier, pas de leçon).
+ * La coquille de « Espace parent » (PARENT_SPACE.md §2quater, §4ter ; maquette docs/reports/mockups/espace-parent.html).
  *
- * TÉLÉPHONE D'ABORD (propriétaire, 2026-10-23) : le parent arrive du courriel
- * du dimanche, souvent sur son téléphone. À 390 px la barre garde la marque,
- * les deux liens et une icône de sortie ; le nom et les libellés longs
- * n'apparaissent qu'à partir de `sm` / `md`.
+ * TROIS endroits, pas un de plus : « Aujourd'hui » (rien à décider), « Chapitres » (où il en est), « Compte » (tout
+ * ce qui est rare). Téléphone d'abord : le parent arrive du courriel du dimanche. Une colonne de lecture, les trois
+ * onglets en bas sous le pouce.
  *
- * Aucune étape « prénom et nom » depuis le 2026-12-13 : le parent entre avec sa seule
- * adresse (PARENT_SPACE.md §2quater). Le rôle est vérifié par ProtectedRoute ; la
- * vraie porte reste le serveur (can:parent + lien actif).
+ * Les enfants liés sont lus UNE fois ici et donnés aux pages par le contexte de l'<Outlet> : `{ children, child,
+ * selectChild, reload, loadError }`. Avec plusieurs enfants, on choisit lequel on suit en haut ; le choix est gardé
+ * sur l'appareil. Le rôle est vérifié par ProtectedRoute ; la vraie porte reste le serveur (can:parent + lien actif).
  */
 export default function ParentLayout() {
   const { t } = useTranslation('family');
-  const { user, logout } = useContext(AuthContext);
-  const navigate = useNavigate();
+  const { token } = useContext(AuthContext);
+  const [children, setChildren] = useState(null);
+  const [loadError, setLoadError] = useState(null);
+  const [childId, setChildId] = useState(() => Number(localStorage.getItem(CHILD_KEY)) || null);
 
+  const reload = useCallback(() => {
+    fetchChildren(token)
+      .then((d) => {
+        setChildren(d.children);
+        setLoadError(null);
+      })
+      .catch((e) => setLoadError(e.message));
+  }, [token]);
+  useEffect(reload, [reload]);
 
-  const handleLogout = async () => {
-    await logout();
-    navigate('/');
-  };
+  const child = useMemo(() => children?.find((c) => c.id === childId) ?? children?.[0] ?? null, [children, childId]);
+  const selectChild = useCallback((id) => {
+    setChildId(id);
+    localStorage.setItem(CHILD_KEY, String(id));
+  }, []);
+  const context = useMemo(() => ({ children, child, selectChild, reload, loadError }), [children, child, selectChild, reload, loadError]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
+    <div className="min-h-screen bg-[#F5F4FB] font-inter text-[#0B1B3F]">
       <ScrollToTop />
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-5xl items-center gap-2 px-3 sm:h-16 sm:gap-4 sm:px-6">
-          <Link to="/parent" className="flex flex-shrink-0 items-center gap-2 sm:gap-3">
-            <img src="/brand/mark-color.svg" width="200" height="200" decoding="async" alt="Smarter Academy" className="h-8 w-8 sm:h-9 sm:w-9" />
-            <span className="hidden font-space text-sm font-bold text-nav-accent sm:inline">{t('nav.spaceName')}</span>
+      <div className="mx-auto flex min-h-screen w-full max-w-2xl flex-col bg-[#FAFAFE] sm:shadow-xl">
+        <header className="flex min-h-[56px] items-center gap-3 px-4 py-2" style={{ background: SKY }}>
+          <Link to="/parent" className="flex flex-shrink-0 items-center" aria-label={t('nav.spaceName')}>
+            <img src="/brand/mark-color.svg" width="200" height="200" decoding="async" alt="" className="h-7 w-7" />
           </Link>
-          <nav className="flex min-w-0 flex-1 items-center gap-1" aria-label={t('nav.spaceName')}>
-            {LINKS.map(({ to, end, icon: Icon, key }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                className={({ isActive }) =>
-                  `flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 font-inter text-[13px] font-medium sm:gap-2 sm:px-3 sm:text-sm ${
-                    isActive ? 'bg-nav-accent text-white' : 'text-slate-600 hover:bg-slate-100'
-                  }`
-                }
+          {children && children.length > 1 ? (
+            <label className="flex min-w-0 flex-1 items-center">
+              <span className="sr-only">{t('nav.child')}</span>
+              <select
+                value={child?.id ?? ''}
+                onChange={(e) => selectChild(Number(e.target.value))}
+                className="min-h-[44px] max-w-full truncate rounded-xl border border-white/70 bg-white/70 px-3 font-space text-sm font-bold text-[#0B2A6F]"
+                data-child-select
               >
-                <Icon size={16} aria-hidden="true" />
-                {t(key)}
-              </NavLink>
-            ))}
-          </nav>
-          <span className="hidden font-inter text-sm text-slate-600 md:inline">{getDisplayName(user)}</span>
-          <button
-            type="button"
-            onClick={handleLogout}
-            aria-label={t('nav.logout')}
-            title={t('nav.logout')}
-            className="flex min-h-[44px] min-w-[44px] flex-shrink-0 items-center justify-center gap-2 rounded-xl px-2 font-inter text-sm text-slate-600 hover:bg-slate-100 sm:px-3"
-          >
-            <LogOut size={18} aria-hidden="true" />
-            <span className="hidden sm:inline">{t('nav.logout')}</span>
-          </button>
-        </div>
-      </header>
-      <main className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-8">
-        <Suspense fallback={<div className="h-64" />}>
-          <Outlet />
-        </Suspense>
-      </main>
+                {children.map((c) => (
+                  <option key={c.id} value={c.id}>{c.firstName}{c.grade ? ` · ${gradeName(c.grade)}` : ''}</option>
+                ))}
+              </select>
+            </label>
+          ) : (
+            <p className="min-w-0 flex-1 truncate font-space text-sm font-bold text-[#0B2A6F]" data-child-name>
+              {child ? `${child.firstName}${child.grade ? ` · ${gradeName(child.grade)}` : ''}` : t('nav.spaceName')}
+            </p>
+          )}
+        </header>
+        <main className="flex-1 px-4 pb-24 pt-4">
+          <Suspense fallback={<div className="h-64" />}>
+            <Outlet context={context} />
+          </Suspense>
+        </main>
+        <nav
+          aria-label={t('nav.spaceName')}
+          className="fixed inset-x-0 bottom-0 z-30 mx-auto grid w-full max-w-2xl grid-cols-3 border-t border-[#E1E4F2] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+        >
+          {TABS.map(({ to, end, icon: Icon, key }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11.5px] font-bold ${isActive ? 'text-nav-accent' : 'text-slate-500'}`
+              }
+            >
+              <Icon size={20} aria-hidden="true" />
+              {t(key)}
+            </NavLink>
+          ))}
+        </nav>
+      </div>
     </div>
   );
 }

@@ -5,10 +5,14 @@
 //   3. the child's account page (new code, data, withdraw, delete);
 //   4. the child enters with the code;
 //   5. a child under 15 who signs up alone waits for his parent: the consent page, the agreement.
+// And the parent's three places (PARENT_SPACE.md §4ter): « Aujourd'hui », « Chapitres », one chapter, « Compte ».
+// E2E_AFTER_CHILD=<shell command> runs once the child exists, with CHILD_ID in its environment — to give him some
+// measured work, so the three places have something to show (the curriculum must be imported in that database).
 // Needs: the API started with MAIL_MAILER=log, REGISTRATION_OPEN=true, FRONTEND_URL=<E2E_BASE>, and the web app
 // started with VITE_API_URL pointing at it.
 //   E2E_BASE=http://localhost:<port> E2E_API=http://localhost:<port>/api/v1 E2E_MAIL_LOG=<laravel.log> \
 //     node apps/web/e2e/parent-consent.mjs <outDir>
+import { execSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
@@ -108,6 +112,30 @@ try {
   const child = (kids.data?.children || kids.children || kids.data || [])[0];
   check(Boolean(child?.id), 'the API lists the child');
   if (child?.id) {
+    if (process.env.E2E_AFTER_CHILD) {
+      execSync(process.env.E2E_AFTER_CHILD, { stdio: 'inherit', env: { ...process.env, CHILD_ID: String(child.id) } });
+      await page.goto(`${BASE}/parent`);
+      await page.waitForSelector('[data-parent-today]');
+      await snap(page, '08b-today-with-work');
+    }
+    await page.goto(`${BASE}/parent/chapitres`);
+    await page.waitForSelector('[data-parent-chapters]');
+    await snap(page, '08c-chapters');
+    const firstUnit = page.locator('[data-unit]').first();
+    if (await firstUnit.count()) {
+      await firstUnit.click();
+      await page.waitForSelector('[data-parent-chapter]');
+      await snap(page, '08d-one-chapter');
+    }
+    await page.goto(`${BASE}/parent/compte`);
+    await page.waitForSelector('[data-account-child]');
+    await snap(page, '08e-account');
+    const emailSwitch = page.locator('[role="switch"]').first();
+    const was = await emailSwitch.getAttribute('aria-checked');
+    await emailSwitch.click();
+    await page.waitForFunction((w) => document.querySelector('[role="switch"]')?.getAttribute('aria-checked') !== w, was, { timeout: 10000 }).catch(() => {});
+    check((await emailSwitch.getAttribute('aria-checked')) !== was, 'the weekly e-mail switch answers');
+    await emailSwitch.click();
     await page.goto(`${BASE}/parent/enfants/${child.id}/compte`);
     await page.waitForTimeout(1500);
     await snap(page, '09-child-account');

@@ -530,6 +530,7 @@ Route::prefix('v1')->group(function () {
                 Route::get('/student/parents/report', [StudentFamilyController::class, 'report']);
                 Route::get('/student/parents/progress', [StudentFamilyController::class, 'progress']);
                 Route::get('/student/parents/readiness', [StudentFamilyController::class, 'readiness']);
+                Route::get('/student/parents/readiness/{unitCode}', [StudentFamilyController::class, 'readinessUnit'])->where('unitCode', '[a-z0-9-]{1,80}');
                 Route::get('/student/parent-link', [StudentFamilyController::class, 'accessLink']);
                 Route::post('/student/parent-link', [StudentFamilyController::class, 'createAccessLink'])->middleware('throttle:10,1');
                 Route::delete('/student/parent-link', [StudentFamilyController::class, 'revokeAccessLink']);
@@ -567,6 +568,7 @@ Route::prefix('v1')->group(function () {
             Route::get('/children/{studentId}/report', [ParentController::class, 'report'])->whereNumber('studentId');
             Route::get('/children/{studentId}/progress', [ParentController::class, 'progress'])->whereNumber('studentId');
             Route::get('/children/{studentId}/readiness', [ParentController::class, 'readiness'])->whereNumber('studentId');
+            Route::get('/children/{studentId}/readiness/{unitCode}', [ParentController::class, 'readinessUnit'])->whereNumber('studentId')->where('unitCode', '[a-z0-9-]{1,80}');
             Route::patch('/children/{studentId}', [ParentController::class, 'update'])->whereNumber('studentId');
             Route::delete('/children/{studentId}', [ParentController::class, 'unlink'])->whereNumber('studentId');
             // Le parent crée le compte de son enfant, lui redonne un code, exerce ses droits (§2quater).

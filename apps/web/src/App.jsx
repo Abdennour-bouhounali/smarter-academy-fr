@@ -105,7 +105,11 @@ const TeacherReviews = lazy(() => import('./pages/teacher/TeacherReviewsPage'));
 // coquille, ses pages, le guide « Protéger l'appareil » (public aussi) et, côté élève,
 // « Ce que voit ton parent ». Tout est paresseux ; les chaînes sont dans `family` (à la demande).
 const ParentLayout = lazy(() => import('./components/layout/ParentLayout'));
-const ParentHome = lazy(() => import('./pages/parent/ParentHome'));
+const ParentToday = lazy(() => import('./pages/parent/ParentToday'));
+const ParentChapters = lazy(() => import('./pages/parent/ParentChapters'));
+const ParentChapter = lazy(() => import('./pages/parent/ParentChapter'));
+const ParentAccount = lazy(() => import('./pages/parent/ParentAccount'));
+const ParentLinkChild = lazy(() => import('./pages/parent/ParentLinkChild'));
 const ParentChildReport = lazy(() => import('./pages/parent/ParentChildReport'));
 const DeviceGuidePage = lazy(() => import('./pages/parent/DeviceGuidePage'));
 const StudentParentView = lazy(() => import('./pages/student/ParentView'));
@@ -584,7 +588,12 @@ function AppRoutes() {
         <Route path="enfant" element={<AddChild />} />
         <Route path="enfants/:studentId/compte" element={<ChildAccount />} />
         <Route element={<ParentLayout />}>
-          <Route index element={<ParentHome />} />
+          {/* Trois endroits : « Aujourd'hui », « Chapitres », « Compte » (PARENT_SPACE.md §4ter). */}
+          <Route index element={<ParentToday />} />
+          <Route path="chapitres" element={<ParentChapters />} />
+          <Route path="chapitres/:unitCode" element={<ParentChapter />} />
+          <Route path="compte" element={<ParentAccount />} />
+          <Route path="lier" element={<ParentLinkChild />} />
           <Route path="enfants/:studentId" element={<ParentChildReport />} />
           <Route path="protection" element={<DeviceGuidePage />} />
         </Route>

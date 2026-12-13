@@ -186,6 +186,25 @@ class BrevetReadinessTest extends TestCase
         $this->assertSame(4, StudentLearningPointProgress::count());
     }
 
+    public function test_one_chapter_says_what_he_can_do_and_what_is_missing_gaps_first(): void
+    {
+        $student = $this->student();
+        [, $points] = $this->unit('un', 1);
+        $this->mastery($student, $points, ['mastered', 'reinforce', 'gap', null]);
+        $parent = $this->linkedParent($student);
+
+        $unit = $this->as($parent, 'GET', "/parent/children/{$student->id}/readiness/un")->assertOk()->json('unit');
+        $this->assertSame($unit, $this->as($student, 'GET', '/student/parents/readiness/un')->assertOk()->json('unit'));
+
+        $this->assertSame('to_work', $unit['state']);
+        $this->assertSame([$points[0]->code], array_column($unit['known'], 'code'));
+        $this->assertSame([$points[2]->code, $points[1]->code], array_column($unit['missing'], 'code'));
+        $this->assertSame([$points[3]->code], array_column($unit['notMeasured'], 'code'));
+        $this->assertArrayNotHasKey('score', $unit);
+
+        $this->as($parent, 'GET', "/parent/children/{$student->id}/readiness/inconnu")->assertNotFound();
+    }
+
     public function test_the_countdown_to_the_exam_is_counted_in_days_of_the_school_timezone(): void
     {
         config(['family.brevet_date' => '2027-06-28']);

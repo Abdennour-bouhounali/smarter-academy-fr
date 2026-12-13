@@ -106,6 +106,15 @@ class StudentFamilyController extends Controller
         return response()->json(['success' => true, 'progress' => $this->progress->forStudent($request->user())]);
     }
 
+    /** Le même chapitre que lit le parent. */
+    public function readinessUnit(Request $request, string $unitCode): JsonResponse
+    {
+        $unit = $this->readiness->unitDetail($request->user(), $unitCode);
+        abort_if($unit === null, 404);
+
+        return response()->json(['success' => true, 'unit' => $unit]);
+    }
+
     /** La même préparation au brevet que lit le parent. */
     public function readiness(Request $request): JsonResponse
     {

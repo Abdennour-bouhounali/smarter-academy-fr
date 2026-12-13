@@ -210,6 +210,16 @@ class ParentController extends Controller
         ]);
     }
 
+    /** Un chapitre : ce qu'il sait faire, ce qui lui manque. */
+    public function readinessUnit(Request $request, int $studentId, string $unitCode): JsonResponse
+    {
+        $link = $this->links->activeLink($request->user(), $studentId);
+        $unit = $this->readiness->unitDetail($link->student, $unitCode);
+        abort_if($unit === null, 404);
+
+        return response()->json(['success' => true, 'child' => $this->child($link), 'unit' => $unit]);
+    }
+
     public function update(Request $request, int $studentId): JsonResponse
     {
         $validated = $request->validate(['weeklyEmail' => 'required|boolean']);

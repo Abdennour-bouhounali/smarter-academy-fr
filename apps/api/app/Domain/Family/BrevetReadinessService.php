@@ -79,6 +79,38 @@ class BrevetReadinessService
         ];
     }
 
+    /**
+     * UN chapitre, pour sa page : ce qu'il sait faire, ce qui lui manque (les lacunes d'abord), ce qui n'est pas mesuré.
+     * `null` quand le chapitre n'est pas de son niveau.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function unitDetail(User $student, string $unitCode): ?array
+    {
+        $row = collect($this->forStudent($student)['units'])->firstWhere('code', $unitCode);
+        $unit = $this->unitsOf($student)->firstWhere('code', $unitCode);
+        if ($row === null || $unit === null) {
+            return null;
+        }
+        $lessons = Lesson::visibleToStudents()->where('unit_id', $unit->id)->where('status', 'available')->orderBy('order')->pluck('id');
+        $points = LearningPoint::whereIn('lesson_id', $lessons)->whereNull('retired_at')->orderBy('lesson_id')->orderBy('order')->get(['id', 'code', 'title']);
+        $mastery = StudentLearningPointProgress::where('user_id', $student->id)->whereIn('learning_point_id', $points->pluck('id'))->pluck('status', 'learning_point_id');
+
+        $known = $missing = $open = [];
+        foreach ($points as $point) {
+            $status = $mastery[$point->id] ?? MasteryState::STATUS_UNASSESSED;
+            $entry = ['code' => $point->code, 'title' => $point->title, 'status' => $status];
+            match ($status) {
+                MasteryState::STATUS_MASTERED => $known[] = $entry,
+                MasteryState::STATUS_GAP, MasteryState::STATUS_REINFORCE => $missing[] = $entry,
+                default => $open[] = $entry,
+            };
+        }
+        usort($missing, fn ($a, $b) => ($a['status'] === MasteryState::STATUS_GAP ? 0 : 1) <=> ($b['status'] === MasteryState::STATUS_GAP ? 0 : 1));
+
+        return [...array_diff_key($row, ['weakPoints' => true]), 'known' => $known, 'missing' => $missing, 'notMeasured' => $open];
+    }
+
     /** Les chapitres du niveau de l'élève, dans l'ordre de la classe. */
     private function unitsOf(User $student)
     {

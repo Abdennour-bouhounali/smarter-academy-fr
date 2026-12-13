@@ -8,25 +8,22 @@
     "enter": "Espace parent",
     "consent": "Votre accord",
     "addChild": "L’accès de mon enfant",
-    "childAccount": "Le compte de mon enfant"
+    "childAccount": "Le compte de mon enfant",
+    "parentChapters": "Chapitres — Espace parent",
+    "parentAccount": "Compte — Espace parent",
+    "parentLinkChild": "Lier un compte — Espace parent"
   },
   "nav": {
-    "children": "Mes enfants",
-    "guide": "Protéger l’appareil",
-    "logout": "Se déconnecter",
-    "spaceName": "Espace parent"
+    "today": "Aujourd’hui",
+    "chapters": "Chapitres",
+    "account": "Compte",
+    "spaceName": "Espace parent",
+    "child": "Enfant suivi"
   },
   "home": {
-    "title": "Mes enfants",
-    "subtitle": "Ce que vos enfants ont réellement fait sur la plateforme : le vrai temps de travail, les exercices, et les savoir-faire devenus « maîtrisés ».",
-    "today": "Aujourd’hui",
-    "thisWeek": "Cette semaine",
-    "lastSeen": "Dernière activité",
-    "never": "Aucune activité pour l’instant",
     "emptyTitle": "Aucun compte d’enfant n’est encore lié",
     "emptyCreate": "Créez l’accès de votre enfant : une minute suffit, et vous recevrez son rapport chaque dimanche.",
-    "createFirst": "Créer l’accès de mon enfant",
-    "createAnother": "Ajouter un enfant"
+    "createFirst": "Créer l’accès de mon enfant"
   },
   "link": {
     "title": "Lier le compte d’un enfant",
@@ -56,7 +53,7 @@
     "confirmation_mismatch": "Le prénom saisi ne correspond pas."
   },
   "report": {
-    "back": "Mes enfants",
+    "back": "Aujourd’hui",
     "thisWeek": "Cette semaine",
     "lastWeek": "La semaine dernière",
     "weeksAgo": "Il y a {{count}} semaines",
@@ -412,5 +409,82 @@
     "label": "Une autre adresse de ton parent",
     "button": "Écrire à cette adresse",
     "sent": "C’est envoyé. Dis-lui de regarder ses e-mails."
+  },
+  "space": {
+    "today": {
+      "verdict": {
+        "none": "Pas de travail cette semaine.",
+        "some_one": "{{name}} a travaillé {{count}} jour cette semaine.",
+        "some_other": "{{name}} a travaillé {{count}} jours cette semaine.",
+        "good": "{{name}} avance bien."
+      },
+      "weekTitle": "Cette semaine",
+      "weekDays_one": "{{count}} jour de travail",
+      "weekDays_other": "{{count}} jours de travail",
+      "weekTime": "{{duration}} de vrai travail",
+      "weekMastered_one": "{{count}} savoir-faire maîtrisé",
+      "weekMastered_other": "{{count}} savoir-faire maîtrisés",
+      "weekNone": "Rien n’a été travaillé depuis lundi. Le niveau affiché plus bas est le dernier mesuré.",
+      "roadTitle": "La route du brevet",
+      "roadReady_one": "{{count}} chapitre sur {{total}} est prêt.",
+      "roadReady_other": "{{count}} chapitres sur {{total}} sont prêts.",
+      "roadNone": "Aucun chapitre n’est encore prêt.",
+      "countdown_one": "Le brevet est dans {{count}} jour.",
+      "countdown_other": "Le brevet est dans {{count}} jours.",
+      "nextTitle": "Le prochain point",
+      "nextNone": "Rien à signaler pour l’instant.",
+      "nextNoMeasure": "Pas encore assez de travail pour mesurer. Dès les premières séances, vous verrez ici par où commencer.",
+      "weekDetail": "Voir le détail de la semaine",
+      "haveCode": "J’ai déjà un code de liaison"
+    },
+    "state": {
+      "ready": "prêt",
+      "almost": "presque",
+      "to_work": "à travailler",
+      "not_measured": "pas mesuré",
+      "not_seen": "pas encore vu",
+      "coming": "bientôt"
+    },
+    "chapters": {
+      "title": "Les chapitres",
+      "group": {
+        "to_work": "À travailler",
+        "almost": "Presque",
+        "ready": "Prêts",
+        "not_measured": "Pas assez de travail pour mesurer",
+        "not_seen": "Pas encore vus en classe",
+        "coming": "Bientôt sur la plateforme"
+      },
+      "empty": "Les chapitres apparaîtront ici dès que la classe de votre enfant est connue."
+    },
+    "chapter": {
+      "back": "Chapitres",
+      "known": "Ce que {{name}} sait faire",
+      "knownNone": "Rien de maîtrisé pour l’instant.",
+      "missing": "Ce qui reste à travailler",
+      "missingNone": "Rien ne manque dans ce qui a été mesuré.",
+      "open_one": "{{count}} savoir-faire n’est pas encore mesuré.",
+      "open_other": "{{count}} savoir-faire ne sont pas encore mesurés.",
+      "notSeen": "La classe n’a pas encore vu ce chapitre. Ce n’est pas une faiblesse.",
+      "coming": "Les leçons de ce chapitre arrivent bientôt sur la plateforme.",
+      "more_one": "et {{count}} autre point",
+      "more_other": "et {{count}} autres points",
+      "detail": "Voir le détail des exercices"
+    },
+    "account": {
+      "title": "Compte",
+      "childLine": "Son code d’accès, ses données",
+      "childLineLinked": "Son rapport",
+      "email": "Le rapport de la semaine",
+      "emailOn": "Par e-mail",
+      "emailOff": "Arrêté",
+      "emailFor": "Recevoir par e-mail le rapport de {{name}}",
+      "addChild": "Ajouter un enfant",
+      "linkChild": "Lier un compte avec un code",
+      "linkChildHint": "Votre enfant a déjà un compte",
+      "guide": "Réserver l’appareil aux devoirs",
+      "logout": "Se déconnecter"
+    },
+    "linkBack": "Compte"
   }
 }
