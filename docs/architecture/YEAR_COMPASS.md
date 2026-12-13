@@ -60,7 +60,7 @@ A student, above all a new one, does not know what to do or when. « Ma boussole
   (« le point », a few questions of ONE chapter, §9.2). « Voir le détail » (decision 6) is served as
   `GET /compass/detail` and `GET /parent/children/{id}/compass` (§9.2): each question as he got it and its result
   (`ok` / `retry` / `unsure`), never what he typed nor the right answer.
-| 7 | A full retake every 7 days; a mini-check any time. |
+| 7 | A full retake every 7 days; a mini-check any time. — France, 2026-12-13: `retake_days` is 42 (NOT confirmed by the owner; `COMPASS_RETAKE_DAYS` sets it back), because the bank holds 7–8 questions per level and item. |
 | 8 | An earlier-year root with no published lesson opens a short review card first; its lesson may move up the generation queue later. |
 | 9 | A teacher pointer older than **21 days** stops counting: the student falls back to their own tap. |
 | 10 | At most **2 teacher tasks** per week, inside the 3–5 cap (they take a slot, never add one). |
@@ -276,7 +276,7 @@ question's public reference and its result — never the typed answer nor the ke
 | `POST /compass/sessions/{uuid}/answers` | `{ answerId, answer, unsure }` → `{ correct, unsure }`; an answered question is 409 |
 | `POST /compass/sessions/{uuid}/finish` | drops the unanswered question, writes `compass_item_states`, returns `{ bands, finishedAt }` |
 
-Config: `config/compass.php` (`index_path`, `grades`, `retake_days` 7, `max_questions` 40, `max_targets` 24, `point_questions` 4, `counts_as_practice`).
+Config: `config/compass.php` (`index_path`, `grades`, `retake_days` 42 (7 until 2026-12-13), `max_questions` 40, `max_targets` 24, `point_questions` 4, `counts_as_practice`).
 
 Every compass and plan route has ITS OWN throttle counter (`throttle:N,1,<prefix>` in `routes/api.php`): a numbered
 `throttle:N,1` shares one key per user across routes, and the real walk of 2026-12-13 had « le point »'s `finish`
@@ -381,6 +381,24 @@ today: `date, unit, why`), `periods[{ key: catch_up|follow|revise, from, to, cou
   right answer three (stars are play only, never sent). The ride uses kit2d's `createRoad`, `createFx`, jump physics and
   Zéro; `createParcelRun` and `rideScene` are NOT used (they grade on the spot and need a lesson's lanes and speed dial). No voice: `journey/voice.js › sayFeedback` is a silent hook (no recording exists).
 - **« Le point »** — the same page at `?point=<unit>&n=<count>`: 2 stops (4 in a five-minute session), then `/espace/plan?fait=1`.
+- **Before / after (2026-12-13).** When a full check finishes, the readiness of that moment is kept
+  (`compass_readiness_snapshots`, one row per session; « le point » writes none). The first is his starting point.
+  `BrevetReadinessService::forStudent` returns `progress`: `null` without a snapshot, else `first` (frozen), `last`
+  (today, live) and the chapters whose state changed. On « Ta carte du brevet »: a strip « LE 12 DÉCEMBRE 1 prêt · 2
+  presque → AUJOURD'HUI 4 prêts · 3 presque », an amber chip « À reprendre : … » for a chapter that went down, each moved
+  stop melting from its old colour (`features/compass/progress/`). The state returns `retakeOn`; while closed the map
+  says « Prochaine boussole le … » in place of the button. Walk: `apps/web/e2e/compass-progress.mjs`.
+- **« Contrôle demain » (2026-12-13).** `/espace/controle` (`TestEvePage.jsx`) is the plan's ONE door for a test: the
+  chapter (built ones first, « Bientôt » not pickable), then demain / dans 2–3 jours / la semaine prochaine (+1 / +3 / +7
+  days, `POST /plan/controle { unit, when, minutes? }`). Demain also starts today's session on that chapter; every
+  session of the announced chapter up to the test date carries `study_sessions.reason = 'test'` and opens with
+  `revision` (the chapter street, else the deck), then practice, then the point; done only when the point is answered.
+  Without a diagnostic, an active test gives the line its stops from `test_set_on` (`ready` true, `checked` false) and
+  the session's end offers « Ma boussole » in one line. The parent reads `week.sessions[].reason` and `revisedTests`.
+  The first visit after the test date, within 14 days, Zéro asks how it went (`POST /plan/controle/ressenti`,
+  `testAfter`); the answer is his alone: « moyen » / « pas terrible » keep the chapter at the head of the plan
+  (`why = after_test`). « J'ai un contrôle bientôt » on the board opens this door; « Aujourd'hui » has a small card to
+  it. Walk: `apps/web/e2e/test-eve.mjs`.
 - **« Ton plan »** — `/espace/plan` (`pages/student/PlanPage.jsx`, `features/plan/`): the departures board (minutes, his three
   days, a test soon, next departures, « D'ici le brevet »), the session one step at a time, « Séance faite ! ». On a day
   with nothing planned the board still offers « Une séance maintenant » (his first day after the compass must not be empty).

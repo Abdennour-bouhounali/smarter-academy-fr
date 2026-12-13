@@ -316,7 +316,7 @@ Rules (`scripts/validate-lib.mjs › brevetTagErrors`, run by `validate-exercise
 - `brevet: 1` ⇒ `calculator: false`;
 - a brevet excerpt (`metadata.source.type: "brevet"`) trains the part it was taken from: `brevet` = `source.part`.
 
-Who reads them: nobody yet but the validator. The readers of the bank ignore unknown fields (checked read-only on
+Who reads them: the validator and, since 2026-12-13, the mini brevet blanc (`features/brevet/assemble.js › fits`: part 1 takes `brevet: 1` without a calculator, part 2 `brevet: 2`). The readers of the bank ignore unknown fields (checked read-only on
 2026-11-23: `packages/core/practice/answerEvaluator.js` and `content.test.js` read question fields and have no list of
 allowed keys; `ExerciseRepository.php` decodes the whole file;
 `ContentRegistryImporter.php` reads named keys). `content/practice/_schema/exercise.schema.json` (not enforced, its

@@ -279,3 +279,16 @@ the Math Lab e2e scripts of the premium-only instruments (`mathlab-logic`,
 `mathlab-sequences`, `mathlab-conics`, `mathlab-analysis`) meet the lock
 with the initial values: give the QA account premium (admin override) or
 open those tools in the admin screen before running them.
+
+## Codes d'association (2026-12-13, not validated by the owner)
+
+An association code (`association_codes`, `App\Domain\Access\Association`) is ONE code shared by a homework-help
+association: a name, N seats, a deadline to enter it, an access offered until a date (default 2027-06-29). The admin
+creates it, follows it, stops it and prints its A5 slip (`/admin/codes-association`). The parent enters it in « Compte ›
+J'ai un code » (`/parent/code-association`, `POST /parent/association-codes/redeem`) for ONE linked child; a student may
+enter it on his card page (`/activation-codes/redeem` tries an association code when the card is unknown). Each entry
+takes one seat and writes an ordinary `entitlements` row (type `activation_code`, source `association_code`, reason =
+the association's name), even while payments are closed, so the child is covered the day they open. A child already
+covered takes no second seat. Stopping a code closes new entries, never an access given. Reasons: `invalid` (unknown,
+malformed or stopped), `full`, `expired`, `guardian_pending` (under 15 without the parent's agreement). The code is kept
+hashed AND encrypted, so the slip can be printed again. Walk: `apps/web/e2e/association-code.mjs`.

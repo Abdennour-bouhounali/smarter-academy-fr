@@ -460,7 +460,7 @@ and writes nothing. Three doors return the same object, so the child reads what 
   **The default `2027-06-28` is provisional**: the 2027 session's date is not published; set it each year.
 - Shape: `{ grade, exam{date,daysLeft}, classPosition{unitCode}|null, summary{ready,almost,to_work,not_seen,not_measured,coming,total}, units[{code,title,state,points{total,mastered,reinforce,gap,notMeasured},weakPoints[{code,title,status}],measuredAt}], next, measuredAt }`.
 
-## 4quater. His plan and « Voir le détail » (API and screens 2026-12-13; the private link's screens *Planned*)
+## 4quater. His plan and « Voir le détail » (API and screens 2026-12-13; the private link's screens since 2026-12-13 late)
 
 Screens: `ParentToday.jsx` shows ONE line « Cette semaine : n séance(s) sur 3 » with three dots and the next day;
 `ParentChapters.jsx` has one quiet link « Voir le détail » → `/parent/questions` (`ParentQuestions.jsx`): each question asked
@@ -478,6 +478,49 @@ The child reads the same detail at `GET /compass/detail` (and his own plan at `G
 received it (the public reference, never the key) and its result; NEVER what he typed nor the right answer. Held by
 `StudyPlanTest` and `CompassFlowTest`.
 
+**One reader's view, three doors (2026-12-13).** `/p/<token>` and the student's « Ce que voit ton parent »
+(`pages/student/ParentView.jsx`) mount `features/family/ParentReaderView.jsx`: the account's « Aujourd'hui »
+(`TodayView`), the chapters by state (`ChapterGroups`), « Voir le détail » (`QuestionsList`, `?vue=detail`), the week's
+figures and progress (`?vue=semaine`). No chapter page on the link (the API has no
+`/parent-link/{token}/readiness/{unit}`). A parent page names a LESSON and a count; the net's statements stay behind
+« Voir le détail ». Walk: `apps/web/e2e/parent-link-pages.mjs`.
+
+**Since the starting point (2026-12-13).** At the top of « Chapitres », once the first full « Ma boussole » is done and a
+chapter has moved: « Depuis le point de départ (date) : N prêt(s) → M prêt(s) », then the chapters that moved, one per
+line (`features/compass/progress/ParentProgress.jsx`, readiness key `progress`, YEAR_COMPASS.md §2). A chapter that went
+down is amber, always listed, and says it is part of his plan. No score, no ranking.
+
+## 4quinquies. The first page, the invitation, the card, the association's code (2026-12-13; none validated by the owner)
+
+- **`/parents`** (`pages/ParentsLanding.jsx`, public, lazy, namespace `parents`): the page written for a parent on her
+  phone. The line « Chaque dimanche, vous savez où il en est. »; ONE button to `/register?type=parent` (the form is the
+  first door since `5921ffd4`) or, while `GET /registration` says closed, an honest sentence and `/contact`; the Sunday
+  e-mail drawn in the order of `ParentWeeklyReportNotification` / `WeekHeadline`, marked « Exemple » (a test compares it
+  with the PHP); three steps; « Qui est derrière ? » from `config/founder.js` (EMPTY: no name, no face); four promises;
+  « Gratuit pour commencer », never an amount; four questions. `?parrain=<code>` is kept in
+  `sessionStorage['sa:parrain']`. The home links to it. Walk: `apps/web/e2e/parents-landing.mjs`.
+- **Inviting a family.** Each parent has ONE code (8 characters without 0/O/1/I, `ReferralService`); her link is
+  `/parents?parrain=CODE`. The code travels with her sign-up — the form and Google (`AuthController::register`,
+  `GoogleAuthController`, field `parrain`) or the e-mailed link (`sign_in_links.referral_code`) — and the arrival is
+  recorded once (`family_referrals`) only when the account is BORN there; never herself, an unknown code is ignored and
+  blocks nothing. `GET /parent/referral` → `{ code, url, count, rewardCents }`: nothing about the families. The reward
+  is NOT decided (`family.referral.reward_cents`, empty): no amount is shown. « Compte › Inviter une famille »: the
+  link, a ready message, ONE button « Partager ».
+- **The result card** (`/parent/carte`, opened by a quiet line at the bottom of « Chapitres », only when a chapter is
+  ready or almost): an SVG 1080×1350 with the first name ALONE, « Avant → Aujourd'hui » when the count went up, else
+  « n sur 13 », the line of chapters without amber, the date, her link. « Envoyer la carte » makes the PNG in the browser
+  and shares or downloads it. The platform publishes nothing; the card has no public address. Walk:
+  `apps/web/e2e/parent-share.mjs`.
+- **An association's code**: « Compte › J'ai un code » (`/parent/code-association`), ACCESS_AND_LIMITS.md « Codes
+  d'association ».
+- **The legal pages** (`/confidentialite`, `/cgu`, version 2026-12-13 in `config/legal.php`) describe what the code
+  does: the agreement before 15, the 7 days then the deletion, what a parent sees (never the typed answer), the link,
+  the e-mails and how to stop them, study time. What the code does not say is a visible mark « À COMPLÉTER »
+  (`LegalTodo`); NO lawyer has read them. A change of substance changes the date in `config/legal.php` AND in the page
+  (`legalConsentContract.test.js`); nothing asks existing accounts again. Walk: `apps/web/e2e/legal-pages.mjs`.
+- **Not verified in production**: that the scheduler runs (`php artisan schedule:run` — without it no Sunday e-mail, no
+  day-3 reminder, no 7-day deletion), and that `.env` does not pin an older `LEGAL_*_VERSION`.
+
 ## 5. The Sunday report « Le rapport du dimanche » (parent accounts only; owner, 2026-12-13)
 
 A link has no email address, so a parent who reads through the « lien parent » gets
@@ -492,11 +535,17 @@ parent is active and verified.
 
 - **Which week.** Run on a Sunday it reports the week that ENDS (Monday → that Sunday); run on another day (a missed
   send caught up on Monday) the week before. Idempotent through `parent_links.last_weekly_report_week`.
-- **The subject already answers**: « Lina : 3 jours de travail cette semaine », or « Lina : pas de travail cette semaine ».
-  When he has a plan (a `study_plans` row or any `study_sessions`), the report carries `sessions: { done, total: 3 }` for the
-  reported week (`StudyPlanService::weekCount`, `done` capped at 3) and the subject and the first line count sessions
-  instead: « Lina : 2 séances sur 3 cette semaine », « Lina a fait 2 séances sur 3 cette semaine. » (0: « Pas de séance
-  cette semaine (0 sur 3). »). Without a plan nothing changes.
+- **The first sentence is ONE calculation** (2026-12-13, after a real week read « 0 séance sur 3 » then « 6 jours, 2 h 34 »):
+  `WeekHeadline::forReport` gives the subject, the first line and « Une chose à lui dire »; `week()` serves it as
+  `headline`, the title of « Aujourd'hui » too. Cases: no plan, or no session planned yet this week (« Lina : 3 jours de
+  travail cette semaine », plus a line when the plan has just started); all sessions done; some done (plus « et a
+  travaillé n jours en tout »); none done but work (« n jours de travail cette semaine, hors de ses séances »); nothing.
+  Sessions count only from the plan's start, the first finished check (`ParentReportService::planWeek`;
+  `sessions: { done, total }`, the detail in `planWeek: { startedOn, items }`). A done session with `reason === 'test'`
+  (« Contrôle demain », YEAR_COMPASS.md §10) adds « <prénom> a révisé son contrôle de <chapitre>. »
+  (`ParentReportService::testRevision`, its only reader). « Ce qui est acquis » names lessons with a count
+  (`mastered.lessons`, « Trouver le PGCD — 2 points sur 4 »), never a point's statement. Held by
+  `ParentWeeklyEmailCasesTest`, which also locks Sunday 18:00 Europe/Paris and the signature.
 - **Seven things, in this order**, written for a parent who has no time:
   1. ONE sentence (no work / « a travaillé n jours » / « avance bien » from 3 days);
   2. the work: days out of 7 and real study time;

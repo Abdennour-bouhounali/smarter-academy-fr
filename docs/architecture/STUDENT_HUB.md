@@ -102,6 +102,18 @@ REVISION_PAGE.md §5); none of these pages opens over the window.
   the window, wears the home's look (`data-wb-look="hub"`, workbench.css) and its full-screen key is the frame's.
   « Espace brevet » (`?outil=entrainement`) lies in a `SideFrame` too: `kit/LessonTools.jsx` no longer portals to the
   body. The chapter's summary (« La rue du chapitre ») has the same key in its head.
+- **The countdown and the mini brevet blanc (2026-12-13, not validated by the owner).** The staircase's left column
+  carries a tear-off calendar (`features/brevet/Countdown.jsx`: « Le brevet de maths · lundi 28 juin · dans 28
+  semaines », days in the last fortnight; the date is the server's, `GET /student/parents/readiness` → `exam`; no date,
+  no calendar; 3e only) and the door « Faire un brevet blanc » to `/espace/brevet-blanc`: a MINI paper in the 2027
+  shape — part 1, four automatisms without a calculator (bank level 1, `brevet: 1`, 6 points); part 2, four problems
+  from different chapters (levels 4–5, `brevet: 2`, 14 points); about 45 min, on 20 — drawn by a seeded pure function
+  (`features/brevet/assemble.js`) from the chapters his class has seen, else all, never two sheets of one lesson, a
+  sheet already sat only when the bank has nothing else. No verdict during the sitting; a clock he may hide that ends
+  nothing; « Je reviens plus tard » keeps the copy ON THE DEVICE (`store.js`); result per exercise and part, the
+  chapters to take back, one door to `/espace/plan`; corrections only after the hand-in. Each answered step goes to the
+  practice engine as a lesson's sitting sends it (`kit/bankEvidence.js › sendSitting`). Walk:
+  `apps/web/e2e/brevet-blanc.mjs`.
 - **« Espace brevet » opens on a staircase** (`HubBrevet.jsx`): one step per level of the lesson's brevets blancs, its
   sheet standing on it (minutes, points, stars, best mark), Zéro on the step to sit next, one yellow key « Commencer le
   palier n ». Only the entry is new: what is open, a sitting and what it changes are the kit's (`journey.js`,
