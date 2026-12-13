@@ -3,6 +3,7 @@
 namespace App\Domain\Compass;
 
 use App\Domain\DailyChallenge\ChallengeQuestionPresenter;
+use App\Domain\Family\BrevetReadinessService;
 use App\Domain\Practice\ExerciseRepository;
 use App\Domain\Practice\Support\AnswerEvaluator;
 use App\Domain\Progress\Engine\EvidenceEvent;
@@ -11,10 +12,12 @@ use App\Domain\StudyPlan\StudyPlanService;
 use App\Models\CompassAnswer;
 use App\Models\CompassItemState;
 use App\Models\CompassProfile;
+use App\Models\CompassReadinessSnapshot;
 use App\Models\CompassSession;
 use App\Models\Lesson;
 use App\Models\Unit;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -33,9 +36,10 @@ use Illuminate\Support\Str;
  * France (propriétaire, 2026-12-13, YEAR_COMPASS.md §2) : une réponse DONNÉE compte comme une réponse d'entraînement
  * ordinaire dans learning_evidence (`compass.counts_as_practice`) ; « Pas sûr » et une question passée n'écrivent rien.
  *
- * Deux genres de session (2026-12-13) : `check` (la boussole, une tous les 7 jours) et `point` (« le point » : quelques
- * questions d'UN chapitre, à tout moment, qui marque la séance du jour faite). `last` et la règle des 7 jours ne lisent
- * que les `check`.
+ * Deux genres de session (2026-12-13) : `check` (la boussole complète, une tous les `compass.retake_days` jours : 42 depuis
+ * le 2026-12-14, la banque n'ayant que 7 à 8 questions par niveau et par item) et `point` (« le point » : quelques
+ * questions d'UN chapitre, à tout moment, qui marque la séance du jour faite). `last` et la règle de reprise ne lisent
+ * que les `check`. Une boussole complète terminée garde la préparation au brevet du moment (l'avant / après).
  */
 final class CompassService
 {
@@ -76,6 +80,8 @@ final class CompassService
             'active' => $active ? $this->sessionPayload($active) : null,
             'last' => $last ? $this->finishedPayload($last) : null,
             'nextRetakeAt' => $this->nextRetakeAt($last),
+            // Le jour (heure de l'école) où « Refaire ma boussole » rouvre ; null = ouvert.
+            'retakeOn' => $this->retakeOn($last),
             'availability' => $this->enabledFor($user) ? $this->bank->availability() : (object) [],
         ];
     }
@@ -141,7 +147,12 @@ final class CompassService
         }
         $next = $this->nextRetakeAt($this->lastCheck($user));
         if ($next !== null && now()->lt($next)) {
-            throw new CompassError('compass_retake_too_early', 409, ['nextRetakeAt' => $next]);
+            $on = (string) $this->retakeOn($this->lastCheck($user));
+            throw new CompassError('compass_retake_too_early', 409, [
+                'nextRetakeAt' => $next,
+                'retakeOn' => $on,
+                'message' => 'Ta prochaine boussole complète ouvre le '.$this->frenchDay($on)."\u{00A0}: il faut le temps de travailler pour que la nouvelle carte montre ton progrès.",
+            ]);
         }
         $clean = $this->cleanTargets($targets);
         if ($clean === []) {
@@ -364,6 +375,8 @@ final class CompassService
         });
         if ($session->kind === CompassSession::KIND_POINT) {
             app(StudyPlanService::class)->pointFinished($session->user, $session->unit_code);
+        } else {
+            $this->snapshotReadiness($session);
         }
 
         return ['bands' => (object) $bands, 'finishedAt' => $session->finished_at->toIso8601String()];
@@ -407,6 +420,47 @@ final class CompassService
         if ($session->status !== CompassSession::ACTIVE) {
             throw new CompassError('compass_session_closed', 409);
         }
+    }
+
+    /**
+     * L'avant / après : la préparation au brevet au moment où une boussole complète se termine (une ligne par session,
+     * la première est son point de départ). Une photo manquée ne casse jamais la fin de la boussole.
+     */
+    private function snapshotReadiness(CompassSession $session): void
+    {
+        try {
+            if (CompassReadinessSnapshot::where('compass_session_id', $session->id)->exists()) {
+                return;
+            }
+            $snap = app(BrevetReadinessService::class)->snapshot($session->user);
+            CompassReadinessSnapshot::create([
+                'user_id' => $session->user_id,
+                'compass_session_id' => $session->id,
+                'taken_at' => $session->finished_at ?? now(),
+                'units' => $snap['units'],
+                'counts' => $snap['counts'],
+            ]);
+        } catch (\Throwable $e) {
+            Log::warning('compass.snapshot_failed', ['session' => $session->uuid, 'error' => $e->getMessage()]);
+        }
+    }
+
+    /** « YYYY-MM-DD » : le jour, à l'heure de l'école, où une nouvelle boussole complète s'ouvre ; null = ouverte. */
+    private function retakeOn(?CompassSession $last): ?string
+    {
+        $next = $this->nextRetakeAt($last);
+
+        return $next === null ? null
+            : CarbonImmutable::parse($next)->setTimezone((string) config('app.school_timezone', 'Europe/Paris'))->toDateString();
+    }
+
+    /** « 24 janvier » */
+    private function frenchDay(string $date): string
+    {
+        $months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+        $d = CarbonImmutable::parse($date);
+
+        return ($d->day === 1 ? '1er' : (string) $d->day).' '.$months[$d->month - 1];
     }
 
     private function nextRetakeAt(?CompassSession $last): ?string

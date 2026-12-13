@@ -32,13 +32,13 @@ class SignInLinkService
 
     public const CONSENT_NEEDED = 'consent_needed';
 
-    public function __construct(private RegistrationGate $gate) {}
+    public function __construct(private RegistrationGate $gate, private ReferralService $referrals) {}
 
     /**
      * @return string SENT (la réponse est la même que l'adresse soit connue ou non), CLOSED (adresse inconnue et
      *                inscriptions fermées), CONSENT_NEEDED (adresse inconnue, case non cochée)
      */
-    public function request(string $email, bool $legalAccepted): string
+    public function request(string $email, bool $legalAccepted, ?string $referralCode = null): string
     {
         $email = mb_strtolower(trim($email));
         $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
@@ -60,6 +60,8 @@ class SignInLinkService
             'email' => $email,
             'token_hash' => hash('sha256', $token),
             'legal_accepted' => $legalAccepted,
+            // Le code « parrain » venu de /parents : il ne sert que si le compte naît de ce lien.
+            'referral_code' => ReferralService::normalize($referralCode),
             'expires_at' => Carbon::now()->addMinutes($minutes),
         ]);
 
@@ -96,6 +98,7 @@ class SignInLinkService
                 ]);
                 $user->email_verified_at = Carbon::now();
                 $user->save();
+                $this->referrals->recordJoin($user, $link->referral_code);
             } elseif (! $user->isParent() || ! $user->hasActiveAccount()) {
                 throw new FamilyException(FamilyException::SIGN_IN_LINK_INVALID, 'Ce lien n’est pas valable.', 410);
             } elseif (! $user->hasVerifiedEmail()) {

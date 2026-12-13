@@ -22,7 +22,7 @@ class SignInLinkController extends Controller
             'accept_legal' => 'nullable|boolean',
         ], ['email.required' => 'Indiquez votre adresse e-mail.', 'email.email' => 'Format email invalide.']);
 
-        return match ($this->links->request($validated['email'], (bool) ($validated['accept_legal'] ?? false))) {
+        return match ($this->links->request($validated['email'], (bool) ($validated['accept_legal'] ?? false), is_string($request->input('parrain')) ? $request->input('parrain') : null)) {
             SignInLinkService::CLOSED => response()->json([
                 'success' => false, 'code' => RegistrationGate::CLOSED_CODE, 'message' => RegistrationGate::CLOSED_MESSAGE,
             ], 403),

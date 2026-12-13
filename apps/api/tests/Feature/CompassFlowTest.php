@@ -20,7 +20,7 @@ use Tests\TestCase;
 /**
  * « بوصلتي » (P1) — la jauge de départ côté serveur. Contrat : docs/architecture/YEAR_COMPASS.md.
  * Verrouille : la 3e seulement, questions SANS clé, correction serveur, bandes recalculées par le
- * serveur, jamais de preuve de maîtrise, une jauge complète tous les 7 jours, une session à soi.
+ * serveur, jamais de preuve de maîtrise, une jauge complète tous les `compass.retake_days` jours, une session à soi.
  */
 class CompassFlowTest extends TestCase
 {
@@ -138,9 +138,9 @@ class CompassFlowTest extends TestCase
         $this->assertNotEmpty($statuses);
         $this->assertNotContains('mastered', $statuses->all());
 
-        // une jauge complète au plus tous les 7 jours
+        // une boussole complète au plus tous les 42 jours (`compass.retake_days` ; 7 jusqu'au 2026-12-13)
         $this->start($token)->assertStatus(409)->assertJsonPath('code', 'compass_retake_too_early');
-        $this->travel(8)->days();
+        $this->travel(43)->days();
         $this->start($token)->assertOk();
     }
 
@@ -277,7 +277,7 @@ class CompassFlowTest extends TestCase
         $this->travel(2)->minutes();
         $this->api($token)->postJson("/api/v1/compass/sessions/{$active['uuid']}/finish")->assertOk();
 
-        // Le point ne touche ni la dernière boussole ni la règle des 7 jours…
+        // Le point ne touche ni la dernière boussole ni la règle de reprise…
         $state = $this->api($token)->getJson('/api/v1/compass')->json('compass');
         $this->assertSame([$check, 'check'], [$state['last']['uuid'], $state['last']['kind']]);
         $this->assertSame($retake, $state['nextRetakeAt']);
@@ -298,7 +298,7 @@ class CompassFlowTest extends TestCase
         $check = $this->start($token)->json('compass.active.uuid');
         $this->startPoint($token)->assertStatus(409)->assertJsonPath('code', 'compass_check_in_progress');
         $this->api($token)->postJson("/api/v1/compass/sessions/{$check}/finish")->assertOk();
-        $this->travel(8)->days();
+        $this->travel(43)->days();
 
         $point = $this->startPoint($token)->assertOk()->json('compass.active.uuid');
         $this->assertSame($point, $this->startPoint($token)->json('compass.active.uuid'), 'le même point se reprend');

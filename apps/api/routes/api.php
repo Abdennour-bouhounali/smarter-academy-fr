@@ -5,6 +5,7 @@ use App\Http\Controllers\ActivationCodeController;
 use App\Http\Controllers\Admin\AdminAccessPolicyController;
 use App\Http\Controllers\Admin\AdminAccountController;
 use App\Http\Controllers\Admin\AdminActivationCodeController;
+use App\Http\Controllers\Admin\AdminAssociationCodeController;
 use App\Http\Controllers\Admin\AdminActivityLogController;
 use App\Http\Controllers\Admin\AdminBookController;
 use App\Http\Controllers\Admin\AdminBookManagerController;
@@ -46,7 +47,9 @@ use App\Http\Controllers\DiagnosticController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\Family\ParentalConsentController;
 use App\Http\Controllers\Family\ParentController;
+use App\Http\Controllers\Family\ParentAssociationCodeController;
 use App\Http\Controllers\Family\ParentLinkController;
+use App\Http\Controllers\Family\ParentReferralController;
 use App\Http\Controllers\Family\SignInLinkController;
 use App\Http\Controllers\Family\StudentFamilyController;
 use App\Http\Controllers\FeatureAccessController;
@@ -331,6 +334,9 @@ Route::prefix('v1')->group(function () {
                 Route::post('/plan/sessions', [StudyPlanController::class, 'start'])->middleware('throttle:30,1,post-plan-sessions');
                 Route::post('/plan/sessions/done', [StudyPlanController::class, 'done'])->middleware('throttle:30,1,post-plan-sessions-done');
                 Route::post('/plan/defer', [StudyPlanController::class, 'defer'])->middleware('throttle:30,1,post-plan-defer');
+                // « Contrôle demain ? 15 minutes. » : la porte /espace/controle, puis la question d'après le contrôle.
+                Route::post('/plan/controle', [StudyPlanController::class, 'controle'])->middleware('throttle:20,1,post-plan-controle');
+                Route::post('/plan/controle/ressenti', [StudyPlanController::class, 'feeling'])->middleware('throttle:10,1,post-plan-controle-ressenti');
 
                 // « مختبر التفكير » — l'échelle des défis (THINKING_LAB.md). Élève seulement :
                 // le serveur juge, compte et ouvre la porte ; rien de la réponse avant elle.
@@ -590,6 +596,11 @@ Route::prefix('v1')->group(function () {
             Route::get('/children/{studentId}/data', [ParentController::class, 'exportData'])->whereNumber('studentId')->middleware('throttle:10,1');
             Route::post('/children/{studentId}/withdraw-consent', [ParentController::class, 'withdrawConsent'])->whereNumber('studentId');
             Route::delete('/children/{studentId}/account', [ParentController::class, 'eraseChild'])->whereNumber('studentId');
+            // « J'ai un code » : le code d'une association offre l'accès complet à UN enfant (deux compteurs à part).
+            Route::post('/association-codes/redeem', [ParentAssociationCodeController::class, 'redeem'])
+                ->middleware(['throttle:5,1,association-redeem', 'throttle:20,60,association-redeem-hour']);
+            // « Inviter une famille » : son code, son lien, combien de familles l'ont rejointe (ReferralService).
+            Route::get('/referral', [ParentReferralController::class, 'show'])->middleware('throttle:30,1,get-parent-referral');
         });
 
     // ── L'ESPACE ENSEIGNANT ──────────────────────────────────────────────
@@ -931,6 +942,11 @@ Route::prefix('v1')->group(function () {
                 ->whereNumber('id');
             Route::post('/activation-codes/{id}/revoke', [AdminActivationCodeController::class, 'revoke'])
                 ->whereNumber('id');
+            // Les codes d'association (un code, N places, l'accès offert jusqu'à une date).
+            Route::get('/association-codes', [AdminAssociationCodeController::class, 'index']);
+            Route::post('/association-codes', [AdminAssociationCodeController::class, 'store']);
+            Route::get('/association-codes/{id}', [AdminAssociationCodeController::class, 'show'])->whereNumber('id');
+            Route::post('/association-codes/{id}/stop', [AdminAssociationCodeController::class, 'stop'])->whereNumber('id');
 
             Route::get('/subscriptions', [AdminSubscriptionController::class, 'index']);
             Route::get('/payments', [AdminSubscriptionController::class, 'payments']);

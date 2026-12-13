@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Domain\Family\WeekHeadline;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -37,24 +38,29 @@ class ParentWeeklyReportNotification extends Notification
         $base = rtrim((string) config('app.frontend_url'), '/');
         $brand = (string) config('app.name');
         $days = (int) $r['time']['activeDays'];
-        $mastered = array_slice($r['mastered']['items'], 0, 3);
+        $lessons = array_slice($r['mastered']['lessons'] ?? [], 0, 3);
+        $h = WeekHeadline::forReport($first, $r); // recomputed: the same as the report's `headline`
 
-        $sessions = $r['sessions'] ?? null; // le plan : « n séances sur 3 », seulement s'il en a un
         $message = (new MailMessage)
-            ->subject($sessions ? self::sessionsSubject($first, (int) $sessions['done'], (int) $sessions['total']) : self::subject($first, $days))
+            ->subject($h['subject'])
             ->greeting('Bonjour,')
-            ->line('**'.($sessions ? self::sessionsVerdict($first, (int) $sessions['done'], (int) $sessions['total']) : self::verdict($first, $days)).'**')
+            ->line('**'.$h['verdict'].'**')
             ->line('Semaine '.self::period($r['weekStart'], $r['weekEnd']).'.');
 
         if ($days > 0) {
-            $message->line('**Son travail :** '.self::count($days, 'jour', 'jours').' sur 7, '.self::duration((int) $r['time']['studySeconds']).' de vrai travail.');
-        } else {
+            $message->line('**Son travail :** '.self::count($days, 'jour', 'jours').' sur 7, '.self::duration((int) $r['time']['studySeconds']).' de vrai travail.'
+                .($h['revision'] ? ' '.$h['revision'] : ''));
+        } elseif ((int) ($r['sessions']['done'] ?? 0) === 0) {
             $message->line('Rien n’a été travaillé cette semaine. Ce qui suit est le dernier niveau mesuré.');
         }
-        if ($mastered !== []) {
+        if ($h['planNote'] !== null) {
+            $message->line($h['planNote']);
+        }
+        if ($lessons !== []) {
+            // Les mots du parent : la leçon et un compte, jamais l'énoncé technique d'un savoir-faire.
             $message->line('**Ce qui est acquis cette semaine :**');
-            foreach ($mastered as $item) {
-                $message->line('• '.$item['title']);
+            foreach ($lessons as $lesson) {
+                $message->line('• '.$lesson['title'].' — '.self::count((int) $lesson['count'], 'point', 'points').' sur '.(int) $lesson['total']);
             }
         }
         foreach ($this->brevetLines() as $line) {
@@ -62,54 +68,23 @@ class ParentWeeklyReportNotification extends Notification
         }
 
         return $message
-            ->line('**Une chose à lui dire :** « '.self::oneThingToSay($days, $mastered !== []).' »')
+            ->line('**Une chose à lui dire :** « '.$h['say'].' »')
             // `/parent` : « Aujourd'hui », la même réponse que ce courriel (apps/web App.jsx).
             ->action('Ouvrir mon espace', $base.'/parent')
-            ->line('Pour ne plus recevoir ce courriel : votre espace, puis « Compte ».')
+            ->line('Pour ne plus recevoir ce courriel : votre espace, puis « Compte ».')
             ->salutation((string) (config('family.report_signature') ?: 'L’équipe '.$brand));
     }
 
-    /** L'objet porte déjà la réponse : un parent qui ne lit que lui sait. */
+    /** L'objet sans plan (WeekHeadline). */
     public static function subject(string $first, int $days): string
     {
-        return $days === 0
-            ? "{$first} : pas de travail cette semaine"
-            : "{$first} : ".self::count($days, 'jour', 'jours').' de travail cette semaine';
+        return WeekHeadline::subject($first, $days);
     }
 
-    /** Avec un plan, l'objet dit ses séances : « Lina : 2 séances sur 3 cette semaine ». */
+    /** Avec un plan : « Lina : 2 séances sur 3 cette semaine » (WeekHeadline). */
     public static function sessionsSubject(string $first, int $done, int $total): string
     {
-        return "{$first}\u{00A0}: ".self::count($done, 'séance', 'séances')." sur {$total} cette semaine";
-    }
-
-    /** La phrase, avec un plan : ses séances d'abord. */
-    public static function sessionsVerdict(string $first, int $done, int $total): string
-    {
-        return $done === 0
-            ? "Pas de séance cette semaine (0\u{00A0}sur {$total})."
-            : "{$first} a fait ".self::count($done, 'séance', 'séances')." sur {$total} cette semaine.";
-    }
-
-    /** LA phrase : des mots avant les chiffres. */
-    public static function verdict(string $first, int $days): string
-    {
-        return match (true) {
-            $days === 0 => 'Pas de travail cette semaine.',
-            $days >= 3 => "{$first} avance bien.",
-            default => "{$first} a travaillé ".self::count($days, 'jour', 'jours').' cette semaine.',
-        };
-    }
-
-    /** UNE phrase bienveillante à dire à l'enfant — jamais un reproche. */
-    public static function oneThingToSay(int $days, bool $acquired): string
-    {
-        return match (true) {
-            $days === 0 => 'Quel moment de la semaine te va le mieux pour un quart d’heure de maths ?',
-            $acquired => 'J’ai vu ce que tu as réussi cette semaine en maths. Bravo.',
-            $days >= 3 => 'J’ai vu que tu as travaillé '.self::count($days, 'jour', 'jours').' cette semaine. C’est régulier, continue.',
-            default => 'J’ai vu ton travail de cette semaine. On ajoute un jour la semaine prochaine ?',
-        };
+        return WeekHeadline::sessionsSubject($first, $done, $total);
     }
 
     /**
@@ -144,7 +119,11 @@ class ParentWeeklyReportNotification extends Notification
         $h = intdiv($minutes, 60);
         $m = $minutes % 60;
 
-        return $h > 0 ? "{$h} h {$m} min" : "{$m} min";
+        return match (true) {
+            $h > 0 && $m === 0 => "{$h} h",
+            $h > 0 => "{$h} h {$m} min",
+            default => "{$m} min",
+        };
     }
 
     /** « 0 jour », « 1 jour », « 3 jours » — le nombre et son nom ne se séparent pas. */

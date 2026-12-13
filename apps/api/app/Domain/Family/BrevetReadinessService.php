@@ -4,6 +4,7 @@ namespace App\Domain\Family;
 
 use App\Domain\Progress\Engine\MasteryState;
 use App\Models\CompassProfile;
+use App\Models\CompassReadinessSnapshot;
 use App\Models\LearningPoint;
 use App\Models\Lesson;
 use App\Models\StudentLearningPointProgress;
@@ -43,6 +44,72 @@ class BrevetReadinessService
 
     /** @return array<string, mixed> */
     public function forStudent(User $student): array
+    {
+        $current = $this->current($student);
+
+        return $current + ['progress' => $this->progress($student, $current)];
+    }
+
+    /**
+     * Ce que la fin d'une boussole complète garde (`compass_readiness_snapshots`) : l'état de chaque chapitre et les
+     * comptes, à cet instant.
+     *
+     * @return array{units: array<string, string>, counts: array<string, int>}
+     */
+    public function snapshot(User $student): array
+    {
+        $current = $this->current($student);
+
+        return [
+            'units' => array_column($current['units'], 'state', 'code'),
+            'counts' => array_diff_key($current['summary'], ['total' => true]),
+        ];
+    }
+
+    /**
+     * L'AVANT / APRÈS (« Deux mois après ») : `null` tant qu'aucune boussole complète n'est terminée ; sinon `first`, son
+     * point de départ (la PREMIÈRE photo, qui ne change plus), `last`, sa préparation d'AUJOURD'HUI (vivante : le progrès
+     * se voit dès qu'il travaille, sans attendre une autre boussole), et les chapitres dont l'état a changé entre les deux.
+     *
+     * @param  array<string, mixed>  $current
+     * @return array<string, mixed>|null
+     */
+    private function progress(User $student, array $current): ?array
+    {
+        $first = CompassReadinessSnapshot::where('user_id', $student->id)->orderBy('taken_at')->orderBy('id')->first();
+        if ($first === null) {
+            return null;
+        }
+        $zone = (string) config('app.school_timezone', 'Europe/Paris');
+        $then = (array) $first->units;
+        $units = [];
+        foreach ($current['units'] as $unit) {
+            $from = $then[$unit['code']] ?? null;
+            if ($from !== null && $from !== $unit['state']) {
+                $units[] = ['code' => $unit['code'], 'title' => $unit['title'], 'from' => $from, 'to' => $unit['state']];
+            }
+        }
+
+        return [
+            'first' => ['date' => $first->taken_at->copy()->setTimezone($zone)->toDateString()] + $this->countsOf((array) $first->counts),
+            'last' => ['date' => CarbonImmutable::now($zone)->toDateString()] + $this->countsOf($current['summary']),
+            'units' => $units,
+        ];
+    }
+
+    /** @param array<string, int> $counts */
+    private function countsOf(array $counts): array
+    {
+        return [
+            'ready' => (int) ($counts[self::READY] ?? 0),
+            'almost' => (int) ($counts[self::ALMOST] ?? 0),
+            'toWork' => (int) ($counts[self::TO_WORK] ?? 0),
+            'notMeasured' => (int) ($counts[self::NOT_MEASURED] ?? 0),
+        ];
+    }
+
+    /** @return array<string, mixed> la préparation d'aujourd'hui, sans l'avant / après */
+    private function current(User $student): array
     {
         $units = $this->unitsOf($student);
         $lessons = Lesson::visibleToStudents()->whereIn('unit_id', $units->pluck('id'))

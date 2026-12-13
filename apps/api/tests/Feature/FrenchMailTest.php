@@ -94,7 +94,9 @@ class FrenchMailTest extends TestCase
         $worked = $report;
         $worked['time']['activeDays'] = 3;
         $worked['time']['studySeconds'] = 2700;
-        $worked['mastered'] = ['count' => 1, 'items' => [['code' => 'x', 'title' => 'Calculer une longueur avec Thalès', 'lessonTitle' => 'Thalès']]];
+        // Les mots du parent (2026-12-13) : la LEÇON et un compte, jamais l'énoncé technique du savoir-faire.
+        $worked['mastered'] = ['count' => 1, 'items' => [['code' => 'x', 'title' => 'Appliquer la propriété de Thalès dans une configuration emboîtée', 'lessonTitle' => 'Calculer une longueur avec Thalès']],
+            'lessons' => [['title' => 'Calculer une longueur avec Thalès', 'count' => 1, 'total' => 3]]];
         $readiness = [
             'summary' => ['ready' => 2, 'almost' => 1, 'to_work' => 1, 'not_seen' => 8, 'not_measured' => 1, 'coming' => 0, 'total' => 13],
             'next' => ['unitCode' => 'thales', 'title' => 'Thalès et triangles semblables', 'state' => 'to_work', 'weakPoints' => []],
@@ -103,13 +105,14 @@ class FrenchMailTest extends TestCase
         $full = (new ParentWeeklyReportNotification($student, $worked, $readiness))->toMail($parent);
         $text = html_entity_decode(strip_tags($this->assertFrench($full, 'Hugo : 3 jours de travail cette semaine')));
         $order = array_map(fn ($needle) => mb_strpos($text, $needle), [
-            'Hugo avance bien.', '3 jours sur 7', 'Calculer une longueur avec Thalès', '2 chapitres prêts sur 13',
+            'Hugo avance bien.', '3 jours sur 7', 'Calculer une longueur avec Thalès — 1 point sur 3', '2 chapitres prêts sur 13',
             'Thalès et triangles semblables', 'Une chose à lui dire', 'Karim, professeur de mathématiques',
         ]);
         $this->assertNotContains(false, $order, 'une des sept choses manque');
         $sorted = $order;
         sort($sorted);
         $this->assertSame($sorted, $order, 'les sept choses ne sont pas dans l’ordre');
+        $this->assertStringNotContainsString('configuration emboîtée', $text, 'l’énoncé technique reste derrière « Voir le détail »');
 
         // Rien de mesuré : on le dit, on ne devine pas.
         $none = (new ParentWeeklyReportNotification($student, $worked, ['summary' => ['ready' => 0, 'almost' => 0, 'to_work' => 0, 'total' => 13], 'next' => null]))->toMail($parent);

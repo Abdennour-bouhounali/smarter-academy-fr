@@ -52,4 +52,10 @@ return [
         'almost_score' => 0.5,
         'almost_max_gap' => 0.25,
     ],
+
+    // LE PARRAINAGE ENTRE FAMILLES (ReferralService). La récompense n'est PAS décidée par le propriétaire : vide, la
+    // page n'affiche aucun montant et ne promet rien. Aucun paiement n'est construit.
+    'referral' => [
+        'reward_cents' => env('FAMILY_REFERRAL_REWARD_CENTS') !== null ? (int) env('FAMILY_REFERRAL_REWARD_CENTS') : null,
+    ],
 ];

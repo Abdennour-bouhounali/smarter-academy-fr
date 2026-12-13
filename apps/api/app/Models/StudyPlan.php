@@ -13,10 +13,12 @@ class StudyPlan extends Model
 
     public const MINUTES = [5, 15, 30];
 
-    protected $fillable = ['user_id', 'weekdays', 'minutes', 'test_unit_code', 'test_on'];
+    public const FEELINGS = ['good', 'medium', 'bad'];
+
+    protected $fillable = ['user_id', 'weekdays', 'minutes', 'test_unit_code', 'test_on', 'test_set_on', 'test_feeling', 'test_feeling_at'];
 
     protected function casts(): array
     {
-        return ['weekdays' => 'array', 'minutes' => 'integer']; // `test_on` : chaîne AAAA-MM-JJ
+        return ['weekdays' => 'array', 'minutes' => 'integer', 'test_feeling_at' => 'datetime']; // `test_on`, `test_set_on` : chaînes AAAA-MM-JJ
     }
 }

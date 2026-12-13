@@ -29,6 +29,12 @@ class StudyPlanService
 {
     public const PER_WEEK = 3;
 
+    /** « C'est pour quand ? » : demain, dans 2–3 jours, la semaine prochaine — en jours depuis aujourd'hui. */
+    public const WHEN = ['tomorrow' => 1, 'soon' => 3, 'next_week' => 7];
+
+    /** Combien de jours après un contrôle on lui demande comment il s'est passé (et on garde le chapitre en tête). */
+    public const AFTER_TEST_DAYS = 14;
+
     public function __construct(private BrevetReadinessService $readiness, private CompassService $compass) {}
 
     /** @return array<string, mixed> le plan complet, vu par l'élève */
@@ -49,6 +55,8 @@ class StudyPlanService
             'next' => $c['next'],
             'periods' => $c['periods'],
             'exam' => $c['exam'],
+            'checked' => $c['checked'],
+            'testAfter' => $c['testAfter'],
         ];
     }
 
@@ -63,7 +71,77 @@ class StudyPlanService
             'test' => $c['test'],
             'week' => $c['week'],
             'now' => ['state' => $c['now']['state'], 'unit' => $c['now']['unit'], 'nextOn' => $c['now']['nextOn']],
+            'revisedTests' => $this->revisedTests($user, FamilyClock::weekStart(0)),
         ];
+    }
+
+    /**
+     * Les séances FAITES de la semaine du lundi `$weekStart` qui ont révisé le chapitre d'un contrôle annoncé
+     * (`study_sessions.reason = 'test'`) — « Il a révisé son contrôle de … » (le rapport du dimanche, la page du parent).
+     *
+     * @return array<int, array{day: string, unit: array{code: string, title: string|null}}>
+     */
+    public function revisedTests(User $user, CarbonImmutable $weekStart): array
+    {
+        $rows = StudySession::where('user_id', $user->id)->where('reason', StudySession::REASON_TEST)->whereNotNull('done_at')
+            ->whereBetween('day', [$weekStart->toDateString(), $weekStart->addDays(6)->toDateString()])->orderBy('day')->get();
+        $titles = Unit::whereIn('code', $rows->pluck('unit_code')->filter()->unique())->pluck('title', 'code');
+
+        return $rows->map(fn ($r) => [
+            'day' => substr((string) $r->day, 0, 10),
+            'unit' => ['code' => $r->unit_code, 'title' => $titles[$r->unit_code] ?? null],
+        ])->values()->all();
+    }
+
+    /**
+     * « CONTRÔLE DEMAIN ? 15 MINUTES. » — la porte `/espace/controle` : un chapitre, un « quand ». Le contrôle est noté
+     * (comme `PUT /plan` test) ; `tomorrow` commence AUSSI la séance d'aujourd'hui sur ce chapitre, flaguée `test` —
+     * sans boussole ni plan préalable (sa ligne part du jour où il l'a annoncé).
+     */
+    public function controle(User $user, string $unit, string $when, ?int $minutes): array
+    {
+        $units = collect($this->readiness->forStudent($user)['units'])->keyBy('code');
+        if (! in_array($unit, $this->compass->unitCodesOf($user), true) || ! $units->has($unit)) {
+            throw new CompassError('plan_unknown_unit');
+        }
+        if ($units->get($unit)['state'] === BrevetReadinessService::COMING) {
+            throw new CompassError('plan_unit_coming');
+        }
+        $now = FamilyClock::now();
+        $today = $now->toDateString();
+        $plan = $this->planRow($user);
+        $plan->forceFill([
+            'test_unit_code' => $unit,
+            'test_on' => $now->addDays(self::WHEN[$when])->toDateString(),
+            'test_set_on' => $today,
+            'test_feeling' => null,
+            'test_feeling_at' => null,
+        ])->save();
+
+        if ($when === 'tomorrow') {
+            $row = StudySession::firstOrNew(['user_id' => $user->id, 'day' => $today]);
+            if ($row->done_at === null) {
+                $row->started_at ??= now();
+                $row->minutes = $minutes ?? ($row->exists && $row->minutes ? (int) $row->minutes : (int) $plan->minutes);
+                $row->unit_code = $unit;
+                $row->reason = StudySession::REASON_TEST;
+                $row->save();
+            }
+        }
+
+        return $this->forStudent($user);
+    }
+
+    /** « Ton contrôle, ça s'est passé comment ? » — pour lui seul ; garde (moyen, pas terrible) ou non le chapitre en tête. */
+    public function feeling(User $user, string $feeling): array
+    {
+        $plan = StudyPlan::where('user_id', $user->id)->first();
+        if ($plan === null || $this->afterTest($plan, FamilyClock::today()) === null) {
+            throw new CompassError('plan_no_test_to_rate', 409);
+        }
+        $plan->forceFill(['test_feeling' => $feeling, 'test_feeling_at' => now()])->save();
+
+        return $this->forStudent($user);
     }
 
     /** @param array{minutes?: int, weekdays?: int[], test?: array{unit: string, on: string}|null} $data */
@@ -88,6 +166,11 @@ class StudyPlanService
                 }
                 if ($data['test']['on'] < FamilyClock::today()) {
                     throw new CompassError('plan_test_past');
+                }
+                if ($plan->test_unit_code !== $data['test']['unit'] || substr((string) $plan->test_on, 0, 10) !== $data['test']['on']) {
+                    $plan->test_set_on = FamilyClock::today();
+                    $plan->test_feeling = null;
+                    $plan->test_feeling_at = null;
                 }
                 $plan->test_unit_code = $data['test']['unit'];
                 $plan->test_on = $data['test']['on'];
@@ -114,6 +197,7 @@ class StudyPlanService
             $row->minutes = $minutes;
         }
         $row->unit_code ??= $c['now']['unit']['code'] ?? null;
+        $row->reason ??= $this->reasonFor($plan, $c['today'], $row->unit_code);
         $row->save();
 
         return $this->forStudent($user);
@@ -129,7 +213,7 @@ class StudyPlanService
             $row = StudySession::where('user_id', $user->id)->where('day', $today)->first();
         }
         if ($row->done_at === null) {
-            $steps = $row->unit_code ? $this->steps($user, $row->unit_code, (int) $row->minutes) : [];
+            $steps = $row->unit_code ? $this->steps($user, $row->unit_code, (int) $row->minutes, $row->reason === StudySession::REASON_TEST) : [];
             if (collect($steps)->contains('kind', 'point')) {
                 throw new CompassError('plan_point_required', 409);
             }
@@ -170,8 +254,10 @@ class StudyPlanService
             return;
         }
         $row->started_at ??= now();
-        $row->minutes ??= $this->planRow($user)->minutes;
+        $plan = $this->planRow($user);
+        $row->minutes ??= $plan->minutes;
         $row->unit_code ??= $unitCode;
+        $row->reason ??= $this->reasonFor($plan, $today, $row->unit_code);
         $row->done_at = now();
         $row->save();
     }
@@ -202,6 +288,26 @@ class StudyPlanService
         ]);
     }
 
+    /** `test` quand ce jour, ce chapitre est celui d'un contrôle annoncé qui n'est pas encore passé ; sinon null. */
+    private function reasonFor(StudyPlan $plan, string $day, ?string $unitCode): ?string
+    {
+        $on = $plan->test_on ? substr((string) $plan->test_on, 0, 10) : null;
+
+        return ($unitCode !== null && $plan->test_unit_code === $unitCode && $on !== null && $day <= $on) ? StudySession::REASON_TEST : null;
+    }
+
+    /** Le contrôle passé depuis moins de AFTER_TEST_DAYS jours : `{unit, on, feeling}`, sinon null. */
+    private function afterTest(StudyPlan $plan, string $today): ?array
+    {
+        $on = $plan->test_on ? substr((string) $plan->test_on, 0, 10) : null;
+        if (! $plan->test_unit_code || $on === null || $on >= $today
+            || $on < CarbonImmutable::parse($today)->subDays(self::AFTER_TEST_DAYS)->toDateString()) {
+            return null;
+        }
+
+        return ['unit' => $plan->test_unit_code, 'on' => $on, 'feeling' => $plan->test_feeling];
+    }
+
     /** @return array<string, mixed> */
     private function context(User $user): array
     {
@@ -220,8 +326,14 @@ class StudyPlanService
 
         $firstCheck = CompassSession::where('user_id', $user->id)->where('status', CompassSession::FINISHED)
             ->where('kind', CompassSession::KIND_CHECK)->orderBy('finished_at')->value('finished_at');
-        $anchor = $firstCheck ? CarbonImmutable::parse($firstCheck, 'UTC')->setTimezone(FamilyClock::timezone())->toDateString() : null;
+        $checkAnchor = $firstCheck ? CarbonImmutable::parse($firstCheck, 'UTC')->setTimezone(FamilyClock::timezone())->toDateString() : null;
+        // Sans boussole, un contrôle annoncé suffit à donner des arrêts à sa ligne (« Contrôle demain ? 15 minutes. ») :
+        // elle part du jour où il l'a annoncé, et s'arrête quand le contrôle est passé.
+        $setOn = $plan->test_set_on ? substr((string) $plan->test_set_on, 0, 10) : null;
+        $anchor = $checkAnchor ?? ($testActive ? ($setOn ?? $today) : null);
         $ready = $anchor !== null;
+        $after = $this->afterTest($plan, $today);
+        $afterUnit = ($after && $units->has($after['unit'])) ? $after['unit'] : null;
 
         $rows = StudySession::where('user_id', $user->id)
             ->whereBetween('day', [$weekStart->toDateString(), $now->addDays(21)->toDateString()])->get()
@@ -265,6 +377,11 @@ class StudyPlanService
 
         // Les chapitres dans l'ordre où le plan les prend, puis la rotation des départs.
         $queue = $this->queue($readiness['units']);
+        if ($afterUnit !== null && in_array($after['feeling'], ['medium', 'bad'], true)) {
+            // « moyen », « pas terrible » : le chapitre du contrôle reste en tête de son plan.
+            $queue = array_values(array_filter($queue, fn ($e) => $e['code'] !== $afterUnit));
+            array_unshift($queue, ['code' => $afterUnit, 'why' => 'after_test']);
+        }
         $k = 0;
         $pick = function (string $date, bool $consume) use (&$k, $queue, $testActive, $testOn, $plan): ?array {
             if ($testActive && $date <= $testOn) {
@@ -326,7 +443,8 @@ class StudyPlanService
             };
             $code = $row?->unit_code
                 ?? ($date <= $today ? ($nowEntry['code'] ?? null) : ($nextByDate->get($date)['unit']['code'] ?? $pick($date, false)['code'] ?? null));
-            $sessions[] = ['date' => $date, 'state' => $sessionState, 'unit' => $this->unitRef($code, $units)];
+            $sessions[] = ['date' => $date, 'state' => $sessionState, 'unit' => $this->unitRef($code, $units),
+                'reason' => $row?->reason ?? ($sessionState === 'done' ? null : $this->reasonFor($plan, $date, $code))];
         }
 
         $days = [];
@@ -339,6 +457,7 @@ class StudyPlanService
         }
 
         $nowCode = $nowEntry['code'] ?? null;
+        $nowReason = $todayRow?->reason ?? ($testActive ? $this->reasonFor($plan, $today, $nowCode) : null);
         $stepMinutes = $todayRow?->started_at ? (int) $todayRow->minutes : $minutes;
 
         return [
@@ -362,13 +481,17 @@ class StudyPlanService
                 },
                 'unit' => $nowCode === null ? null : $this->unitRef($nowCode, $units) + ['state' => $units->get($nowCode)['state'] ?? null],
                 'why' => $nowEntry['why'] ?? null,
-                'steps' => ($nowCode !== null && in_array($state, ['session', 'missed', 'rest'], true)) ? $this->steps($user, $nowCode, $stepMinutes) : [],
+                'reason' => $nowCode === null ? null : $nowReason,
+                'steps' => ($nowCode !== null && in_array($state, ['session', 'missed', 'rest'], true)) ? $this->steps($user, $nowCode, $stepMinutes, $nowReason === StudySession::REASON_TEST) : [],
                 'missedOn' => $missedOn,
                 'nextOn' => $next[0]['date'] ?? null,
             ],
             'next' => $next,
             'periods' => $this->periods($readiness, $today),
             'exam' => $readiness['exam'] ? ['date' => $readiness['exam']['date'], 'weeks' => intdiv((int) $readiness['exam']['daysLeft'], 7)] : null,
+            'checked' => $checkAnchor !== null,
+            // la question d'après le contrôle, tant qu'il n'y a pas répondu — à lui seul, jamais au parent
+            'testAfter' => ($afterUnit !== null && $after['feeling'] === null) ? ['unit' => $this->unitRef($afterUnit, $units), 'on' => $after['on']] : null,
         ];
     }
 
@@ -410,7 +533,7 @@ class StudyPlanService
      *
      * @return array<int, array{kind: string, minutes: int, count: int|null, lesson: array<string, string>|null}>
      */
-    public function steps(User $user, string $unitCode, int $minutes): array
+    public function steps(User $user, string $unitCode, int $minutes, bool $test = false): array
     {
         $unit = Unit::where('code', $unitCode)->first();
         $lessons = $unit ? Lesson::where('unit_id', $unit->id)->orderBy('order')->get(['id', 'code', 'title', 'status', 'publication_status']) : collect();
@@ -418,11 +541,13 @@ class StudyPlanService
         $point = $lessons->isNotEmpty() && $this->compass->hasFreshQuestion($user, $lessons->pluck('code')->all());
         $ref = $lesson ? ['code' => $lesson->code, 'title' => $lesson->title] : null;
         $step = fn (string $kind, int $min, ?int $count = null, ?array $l = null) => ['kind' => $kind, 'minutes' => $min, 'count' => $count, 'lesson' => $l];
+        // La veille d'un contrôle (et toute séance de son chapitre avant lui) : l'essentiel du chapitre à revoir, pas la leçon-jeu.
+        $first = $test ? 'revision' : 'lesson';
 
         $steps = match ($minutes) {
             5 => [$point ? $step('point', 5, 4) : $step('practice', 5, 4, $ref)],
-            30 => [$ref ? $step('lesson', 12, null, $ref) : null, $step('practice', 11, 12, $ref), $point ? $step('point', 2, 2) : null, $step('game', 5)],
-            default => [$ref ? $step('lesson', 6, null, $ref) : null, $step('practice', 7, 8, $ref), $point ? $step('point', 2, 2) : null],
+            30 => [$ref ? $step($first, 12, null, $ref) : null, $step('practice', 11, 12, $ref), $point ? $step('point', 2, 2) : null, $step('game', 5)],
+            default => [$ref ? $step($first, 6, null, $ref) : null, $step('practice', 7, 8, $ref), $point ? $step('point', 2, 2) : null],
         };
 
         return array_values(array_filter($steps));

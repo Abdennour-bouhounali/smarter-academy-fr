@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Family\ReferralService;
 use App\Domain\Family\StudentSignupConsent;
 use App\Domain\Identity\GoogleAccountLinker;
 use App\Domain\Identity\GoogleIdentity;
@@ -222,6 +223,8 @@ class GoogleAuthController extends Controller
         } catch (GoogleIdentityRejected $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
         }
+
+        app(ReferralService::class)->recordJoin($user, is_string($request->input('parrain')) ? $request->input('parrain') : null);
 
         if (! $user->hasActiveAccount()) {
             return response()->json([

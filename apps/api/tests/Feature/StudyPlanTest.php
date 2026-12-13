@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Domain\Family\ParentReportService;
+use App\Domain\StudyPlan\StudyPlanService;
 use App\Models\Chapter;
 use App\Models\CompassSession;
 use App\Models\Lesson;
@@ -13,6 +14,7 @@ use App\Models\StudySession;
 use App\Models\Unit;
 use App\Models\User;
 use App\Notifications\ParentWeeklyReportNotification;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -306,7 +308,9 @@ class StudyPlanTest extends TestCase
         $parent = $this->linkedParent($student);
 
         $plan = $this->as($parent, 'GET', "/parent/children/{$student->id}/plan")->assertOk()->json('plan');
-        $this->assertSame(['minutes', 'weekdays', 'test', 'week', 'now'], array_keys($plan));
+        // `revisedTests` (2026-12-14) : les séances de la semaine qui ont révisé un contrôle annoncé (« Contrôle demain »).
+        $this->assertSame(['minutes', 'weekdays', 'test', 'week', 'now', 'revisedTests'], array_keys($plan));
+        $this->assertSame([], $plan['revisedTests']);
         $this->assertSame(['state', 'unit', 'nextOn'], array_keys($plan['now']));
         $this->assertSame('session', $plan['now']['state']);
         $this->assertSame($this->plan($student)['week'], $plan['week']);
@@ -357,5 +361,124 @@ class StudyPlanTest extends TestCase
         $this->assertSame("Hugo\u{00A0}: 2\u{00A0}séances sur 3 cette semaine", $mail->subject);
         $this->assertStringContainsString("Hugo a fait 2\u{00A0}séances sur 3 cette semaine.", html_entity_decode(strip_tags((string) $mail->render())));
         $this->assertSame("Hugo\u{00A0}: 1\u{00A0}séance sur 3 cette semaine", ParentWeeklyReportNotification::sessionsSubject('Hugo', 1, 3));
+    }
+
+    // ── « Contrôle demain ? 15 minutes. » (la porte /espace/controle) ──────────────────────────────────
+
+    public function test_controle_demain_works_without_a_compass_and_is_an_ordinary_session_flagged_test(): void
+    {
+        $this->at('2026-12-09 10:00'); // mercredi
+        $student = $this->scene(null); // pas de boussole, pas de plan
+
+        $this->as($student, 'POST', '/plan/controle', ['unit' => 'u-coming', 'when' => 'tomorrow'])->assertStatus(422)->assertJsonPath('code', 'plan_unit_coming');
+        $this->as($student, 'POST', '/plan/controle', ['unit' => 'inconnu', 'when' => 'tomorrow'])->assertStatus(422)->assertJsonPath('code', 'plan_unknown_unit');
+        $this->as($student, 'POST', '/plan/controle', ['unit' => 'u-gap', 'when' => 'hier'])->assertStatus(422);
+        $this->as($student, 'POST', '/plan/controle', ['unit' => 'u-gap', 'when' => 'tomorrow', 'minutes' => 20])->assertStatus(422);
+        $this->assertSame(0, StudyPlan::count());
+
+        $plan = $this->as($student, 'POST', '/plan/controle', ['unit' => 'u-gap', 'when' => 'tomorrow'])->assertOk()->json('plan');
+        $this->assertTrue($plan['ready'], 'un contrôle annoncé donne des arrêts à sa ligne');
+        $this->assertFalse($plan['checked']);
+        $this->assertSame(['unit' => ['code' => 'u-gap', 'title' => 'Chapitre u-gap'], 'on' => '2026-12-10'], $plan['test']);
+        $now = $plan['now'];
+        $this->assertSame(['session', 'u-gap', 'test', 'test'], [$now['state'], $now['unit']['code'], $now['why'], $now['reason']]);
+        // La veille : l'essentiel du chapitre (révision), l'entraînement, le point.
+        $this->assertSame([['revision', 6, 'lecon-d'], ['practice', 7, 'lecon-d'], ['point', 2, null]],
+            array_map(fn ($s) => [$s['kind'], $s['minutes'], $s['lesson']['code'] ?? null], $now['steps']));
+        $row = StudySession::firstOrFail();
+        $this->assertSame(['2026-12-09', 'u-gap', 'test', 15], [substr((string) $row->day, 0, 10), $row->unit_code, $row->reason, $row->minutes]);
+        $this->assertNotNull($row->started_at);
+        $this->assertSame('2026-12-09', substr((string) StudyPlan::value('test_set_on'), 0, 10));
+        $this->assertSame(['date' => '2026-12-09', 'state' => 'today', 'reason' => 'test'],
+            array_intersect_key(collect($plan['week']['sessions'])->firstWhere('date', '2026-12-09'), ['date' => 1, 'state' => 1, 'reason' => 1]));
+        $this->assertSame([], collect($plan['week']['sessions'])->where('date', '<', '2026-12-09')->values()->all(), 'rien de « manqué » avant le jour annoncé');
+
+        // 30 minutes s'il le demande : la même séance, plus longue.
+        $plan = $this->as($student, 'POST', '/plan/sessions', ['minutes' => 30])->assertOk()->json('plan');
+        $this->assertSame(['revision', 'practice', 'point', 'game'], array_column($plan['now']['steps'], 'kind'));
+
+        // Une séance ordinaire : faite seulement quand « le point » est répondu.
+        $this->as($student, 'POST', '/plan/sessions/done')->assertStatus(409)->assertJsonPath('code', 'plan_point_required');
+        app(StudyPlanService::class)->pointFinished($student, 'u-gap');
+        $plan = $this->plan($student);
+        $this->assertSame('done', $plan['now']['state']);
+        $this->assertSame(1, $plan['week']['done']);
+
+        // Le parent le lit : « Il a révisé son contrôle de Chapitre u-gap ».
+        $parentPlan = $this->as($this->linkedParent($student), 'GET', "/parent/children/{$student->id}/plan")->assertOk()->json('plan');
+        $this->assertSame([['day' => '2026-12-09', 'unit' => ['code' => 'u-gap', 'title' => 'Chapitre u-gap']]], $parentPlan['revisedTests']);
+        $this->assertSame('test', collect($parentPlan['week']['sessions'])->firstWhere('date', '2026-12-09')['reason']);
+        $this->assertSame($parentPlan['revisedTests'], app(StudyPlanService::class)->revisedTests($student, CarbonImmutable::parse('2026-12-07')));
+        $this->assertSame([], app(StudyPlanService::class)->revisedTests($student, CarbonImmutable::parse('2026-12-14')));
+
+        // Le contrôle passé, sans boussole, sa ligne n'a plus d'arrêts : la boussole est proposée de nouveau.
+        $this->at('2026-12-11 10:00');
+        $this->assertFalse($this->plan($student)['ready']);
+    }
+
+    public function test_controle_demain_moves_todays_unfinished_session_to_the_test_chapter(): void
+    {
+        $this->at('2026-12-09 10:00');
+        $student = $this->scene();
+        $this->as($student, 'POST', '/plan/sessions', ['minutes' => 5])->assertOk();
+        $this->assertSame('u-gap', StudySession::value('unit_code'));
+
+        $plan = $this->as($student, 'POST', '/plan/controle', ['unit' => 'u-almost', 'when' => 'tomorrow'])->assertOk()->json('plan');
+        $this->assertSame(['u-almost', 'test'], [$plan['now']['unit']['code'], $plan['now']['reason']]);
+        $row = StudySession::firstOrFail();
+        $this->assertSame(['u-almost', 'test', 5], [$row->unit_code, $row->reason, $row->minutes], 'la durée choisie reste');
+        $this->assertSame(1, StudySession::count());
+
+        // Une séance déjà faite ne change pas de chapitre.
+        StudySession::query()->update(['done_at' => now(), 'unit_code' => 'u-gap', 'reason' => null]);
+        $this->as($student, 'POST', '/plan/controle', ['unit' => 'u-almost', 'when' => 'tomorrow'])->assertOk();
+        $this->assertSame(['u-gap', null], [StudySession::value('unit_code'), StudySession::value('reason')]);
+    }
+
+    public function test_a_later_test_reshapes_the_plan_without_starting_a_session(): void
+    {
+        $this->at('2026-12-08 10:00'); // mardi
+        $student = $this->scene(null);
+
+        $plan = $this->as($student, 'POST', '/plan/controle', ['unit' => 'u-almost', 'when' => 'next_week'])->assertOk()->json('plan');
+        $this->assertSame('2026-12-15', $plan['test']['on']);
+        $this->assertTrue($plan['ready']);
+        $this->assertSame('rest', $plan['now']['state']);
+        $this->assertSame(0, StudySession::count());
+        $this->assertSame([['2026-12-09', 'u-almost', 'test'], ['2026-12-12', 'u-almost', 'test'], ['2026-12-14', 'u-almost', 'test']],
+            array_map(fn ($n) => [$n['date'], $n['unit']['code'], $n['why']], $plan['next']));
+        $this->assertSame(['test', 'test'], array_column($plan['week']['sessions'], 'reason'));
+
+        $soon = $this->as($student, 'POST', '/plan/controle', ['unit' => 'u-gap', 'when' => 'soon'])->assertOk()->json('plan');
+        $this->assertSame(['unit' => ['code' => 'u-gap', 'title' => 'Chapitre u-gap'], 'on' => '2026-12-11'], $soon['test']);
+    }
+
+    public function test_after_the_test_he_is_asked_once_and_his_answer_keeps_or_drops_the_chapter(): void
+    {
+        $this->at('2026-12-08 10:00');
+        $student = $this->scene();
+        $this->as($student, 'POST', '/plan/controle/ressenti', ['feeling' => 'bad'])->assertStatus(409)->assertJsonPath('code', 'plan_no_test_to_rate');
+        $this->as($student, 'POST', '/plan/controle', ['unit' => 'u-almost', 'when' => 'soon'])->assertOk(); // jeudi 11
+        $this->assertNull($this->plan($student)['testAfter'], 'pas avant le contrôle');
+
+        $this->at('2026-12-12 10:00'); // samedi, jour prévu
+        $plan = $this->plan($student);
+        $this->assertSame(['unit' => ['code' => 'u-almost', 'title' => 'Chapitre u-almost'], 'on' => '2026-12-11'], $plan['testAfter']);
+        $this->assertSame('u-gap', $plan['now']['unit']['code'], 'sans réponse, la rotation reprend');
+        $parent = $this->as($this->linkedParent($student), 'GET', "/parent/children/{$student->id}/plan")->assertOk()->json('plan');
+        $this->assertArrayNotHasKey('testAfter', $parent, 'sa réponse n’est qu’à lui');
+
+        $this->as($student, 'POST', '/plan/controle/ressenti', ['feeling' => 'super'])->assertStatus(422);
+        $plan = $this->as($student, 'POST', '/plan/controle/ressenti', ['feeling' => 'bad'])->assertOk()->json('plan');
+        $this->assertNull($plan['testAfter']);
+        $this->assertSame(['u-almost', 'after_test'], [$plan['now']['unit']['code'], $plan['now']['why']]);
+        $this->assertSame('bad', StudyPlan::value('test_feeling'));
+
+        $plan = $this->as($student, 'POST', '/plan/controle/ressenti', ['feeling' => 'good'])->assertOk()->json('plan');
+        $this->assertSame(['u-gap', 'gap'], [$plan['now']['unit']['code'], $plan['now']['why']]);
+
+        // Deux semaines plus tard, on ne le lui demande plus et le chapitre ne mène plus.
+        $this->at('2026-12-26 10:00');
+        $this->as($student, 'POST', '/plan/controle/ressenti', ['feeling' => 'bad'])->assertStatus(409);
     }
 }

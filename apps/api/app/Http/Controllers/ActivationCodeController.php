@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Domain\Access\ActivationCodes\ActivationCodeException;
 use App\Domain\Access\ActivationCodes\ActivationCodeRedemptionService;
+use App\Domain\Access\Association\AssociationCodeException;
+use App\Domain\Access\Association\AssociationCodeRedemptionService;
 use App\Domain\Access\EntitlementService;
 use Illuminate\Http\Request;
 
@@ -49,6 +51,11 @@ class ActivationCodeController extends Controller
         try {
             $code = $this->redemption->redeem($request->user(), $validated['code']);
         } catch (ActivationCodeException $e) {
+            // Une carte inconnue est peut-être le code d'une ASSOCIATION : l'élève le saisit sur la même page.
+            if ($e->reason === ActivationCodeException::INVALID) {
+                return $this->redeemAssociation($request, $validated['code'], $e);
+            }
+
             // 422 et non 404 : « ce code ne marche pas » est une réponse
             // métier, et un 404 laisserait croire à une route absente. Le
             // motif voyage pour que l'interface arabe choisisse son message.
@@ -66,6 +73,28 @@ class ActivationCodeController extends Controller
             // d'accès. Le frontend n'en déduit rien par lui-même.
             'access' => $this->entitlements->summarize($request->user()),
             'activatedUntil' => optional($code->entitlement?->expires_at)->toIso8601String(),
+        ]);
+    }
+
+    /** Le code d'une association, saisi par l'élève lui-même (AssociationCodeRedemptionService : accord du parent compris). */
+    private function redeemAssociation(Request $request, string $raw, ActivationCodeException $unknownCard)
+    {
+        try {
+            $result = app(AssociationCodeRedemptionService::class)->redeem($request->user(), $request->user(), $raw);
+        } catch (AssociationCodeException $e) {
+            // Ni carte ni association : la réponse d'une carte inconnue, à l'identique.
+            if ($e->reason === AssociationCodeException::INVALID) {
+                $e = $unknownCard;
+            }
+
+            return response()->json(['success' => false, 'reason' => $e->reason, 'message' => $e->getMessage()], $e instanceof AssociationCodeException ? $e->status : 422);
+        }
+
+        return response()->json([
+            'success' => true,
+            'access' => $this->entitlements->summarize($request->user()),
+            'activatedUntil' => $result['code']->accessExpiresAt()->toIso8601String(),
+            'association' => $result['code']->association_name,
         ]);
     }
 }

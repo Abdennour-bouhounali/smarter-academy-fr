@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Domain\Compass\CompassError;
 use App\Domain\StudyPlan\StudyPlanService;
+use App\Models\StudyPlan;
 use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,6 +17,9 @@ use Illuminate\Http\Request;
  *   POST /plan/sessions            { minutes? } — commence la séance du jour (un jour de repos aussi)
  *   POST /plan/sessions/done       la marque faite — 409 `plan_point_required` tant qu'un point reste à passer
  *   POST /plan/defer               { to: AAAA-MM-JJ } — la séance manquée part à un jour plus tard de la semaine
+ *   POST /plan/controle            { unit, when: tomorrow|soon|next_week, minutes? } — « Contrôle demain ? 15 minutes. » :
+ *                                  le contrôle est noté ; `tomorrow` commence aussi la séance du jour sur ce chapitre
+ *   POST /plan/controle/ressenti   { feeling: good|medium|bad } — « Ton contrôle, ça s'est passé comment ? » (lui seul)
  */
 class StudyPlanController extends Controller
 {
@@ -57,6 +61,25 @@ class StudyPlanController extends Controller
         $data = $request->validate(['to' => 'required|date_format:Y-m-d']);
 
         return $this->guard(fn () => $this->plans->defer($request->user(), $data['to']));
+    }
+
+    public function controle(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'unit' => 'required|string|max:80',
+            'when' => 'required|string|in:'.implode(',', array_keys(StudyPlanService::WHEN)),
+            'minutes' => 'sometimes|integer|in:5,15,30',
+        ]);
+
+        return $this->guard(fn () => $this->plans->controle($request->user(), $data['unit'], $data['when'],
+            isset($data['minutes']) ? (int) $data['minutes'] : null));
+    }
+
+    public function feeling(Request $request): JsonResponse
+    {
+        $data = $request->validate(['feeling' => 'required|string|in:'.implode(',', StudyPlan::FEELINGS)]);
+
+        return $this->guard(fn () => $this->plans->feeling($request->user(), $data['feeling']));
     }
 
     private function ok(array $plan): JsonResponse

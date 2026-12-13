@@ -8,8 +8,11 @@ return [
     // Les niveaux où la jauge est ouverte (P1 : la dernière année du collège seulement).
     'grades' => ['3e'],
 
-    // Une jauge complète refaite au plus tous les 7 jours (décision 7 du propriétaire).
-    'retake_days' => 7,
+    // Une boussole complète refaite au plus tous les N jours. 7 jusqu'au 2026-12-13 (décision 7 du propriétaire) ; 42
+    // depuis le 2026-12-14 : la banque n'a que 7 à 8 questions par niveau et par item (une question n'est jamais servie
+    // deux fois), et six semaines laissent le temps d'un vrai progrès à montrer (l'avant / après). « Le point » n'est
+    // pas concerné.
+    'retake_days' => (int) env('COMPASS_RETAKE_DAYS', 42),
 
     // Plafond de questions servies par jauge (3 manches de 12 + marge).
     'max_questions' => 40,

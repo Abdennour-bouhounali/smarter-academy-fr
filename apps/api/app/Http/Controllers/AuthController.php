@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Domain\Classroom\PendingClassJoin;
 use App\Domain\Family\AccessCode;
+use App\Domain\Family\ReferralService;
 use App\Domain\Family\StudentSignupConsent;
 use App\Domain\Identity\LegalConsent;
 use App\Domain\Identity\PersonName;
@@ -108,6 +109,9 @@ class AuthController extends Controller
 
         // Un moins de 15 ans attend son parent (`consentStatus = pending`) : la demande part à l'adresse donnée.
         $guardianEmailSent = StudentSignupConsent::apply($user, $validated);
+
+        // Un parent venu par le lien d'une autre famille (`/parents?parrain=CODE`) : noté une fois, jamais bloquant.
+        app(ReferralService::class)->recordJoin($user, is_string($request->input('parrain')) ? $request->input('parrain') : null);
 
         if (! empty($validated['classJoinLink'])) {
             app(PendingClassJoin::class)->remember($user, $validated['classJoinLink'], (bool) ($validated['classJoinConsent'] ?? false));
