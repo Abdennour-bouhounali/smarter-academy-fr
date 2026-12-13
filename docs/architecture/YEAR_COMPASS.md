@@ -39,6 +39,19 @@ A student, above all a new one, does not know what to do or when. « Ma boussole
 | 4 | The school progressions (§3) are the platform default for every student; a teacher's class pointer overrides them. |
 | 5 | A check or mini-check result is **never** Mastery V2 evidence (`learning_evidence`) in v1 — like the lesson warm-up (« Je me prépare »). |
 | 6 | The teacher sees **counts** for their class only; the parent link shows "plan tasks done", never bands. |
+
+**France, owner, 2026-12-13 — decisions 5 and 6 are REPLACED here** (he chose after three options each; *Planned*: the code
+still follows the table above, and the Compass is still switched off):
+
+- **5 (France).** An answer of the check counts as an **ordinary practice answer** in Mastery V2, never as a test. The
+  engine's own rule (three distinct successes, one of them hard or in a test) then keeps a check from giving « maîtrisé » /
+  « prêt » alone: after it a chapter reads « presque » or « à travailler ». « Pas sûr » is **not recorded** as a failure.
+- **6 (France).** The parent sees the **chapter states** (prêt, presque, à travailler), the starting point and the
+  before / after as counts — and, **only if she asks** (« Voir le détail », closed by default), the detail behind a
+  chapter. What that detail holds (the question and its result, without what he typed) is the builder's reading, not yet
+  confirmed by him. The child sees the same page; the teacher keeps class counts only.
+- The screens are rebuilt in the game look (owner: « in the old style not the gaming one … upgraded very well »); mockup
+  `docs/reports/mockups/boussole-jeu.html`, not validated yet.
 | 7 | A full retake every 7 days; a mini-check any time. |
 | 8 | An earlier-year root with no published lesson opens a short review card first; its lesson may move up the generation queue later. |
 | 9 | A teacher pointer older than **21 days** stops counting: the student falls back to their own tap. |

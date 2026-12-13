@@ -1,0 +1,303 @@
+<!doctype html>
+<!-- Mockup (2026-12-13): « Ma boussole », the 3e diagnostic, in the game look. Judged by the founder before any code.
+     UI in French (what the student reads); the notes under the stage are for the founder. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : « Ma boussole » devient un jeu</title>
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<script src="../../../node_modules/katex/dist/katex.min.js"></script>
+<style>
+:root{--ink:#16203d;--line:#3b6cf6;--line-d:#2a50c8;--sun:#ffd25e;--sun-d:#f2b84b;--leaf:#2fbf71;--amber:#f5b638;
+  --coral:#e86fa3;--plum:#7a6ff0;--mut:#5c6689;--pale:#dfe5fb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#eef2ff;color:var(--ink);
+  font-family:"Ubuntu","Ubuntu Sans","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:500}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
+button:focus-visible,input:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
+
+#proto{position:fixed;inset:0 0 auto 0;height:36px;display:flex;align-items:center;gap:4px;padding:0 10px;background:#fff;
+  color:var(--mut);font-size:13px;z-index:100;white-space:nowrap;border-bottom:1px solid #d5daf0;overflow:hidden}
+#proto b{color:var(--ink);margin-right:8px}
+#proto button{color:var(--ink);background:#eef1fc;border:1px solid #cdd3ee;border-radius:6px;padding:4px 7px;font-size:12.5px}
+#proto button.on{background:var(--sun);border-color:var(--line-d);font-weight:700}
+#viewport{position:fixed;inset:36px 0 92px 0;overflow:hidden}
+#stage{position:absolute;width:1366px;height:732px;transform-origin:0 0;overflow:hidden;background:#eef2ff}
+#note{position:fixed;inset:auto 0 0 0;height:92px;background:#fff;border-top:1px solid #d5daf0;padding:10px 18px;
+  font-size:14px;line-height:1.4;color:var(--ink);overflow:auto}
+#note b{color:var(--line-d)} #note .ask{display:inline-block;background:#fff3cf;border-radius:6px;padding:1px 7px;font-weight:700}
+
+.screen{position:absolute;inset:0;display:none;overflow:hidden}
+.screen.active{display:block}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.toon{font-weight:700;letter-spacing:.5px;line-height:1.05;
+  text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff,
+   0 7px 0 #c9d6ff,2px 6px 0 #c9d6ff,-2px 6px 0 #c9d6ff}
+.toon .bl{color:var(--line)}
+.pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--d,0)*1ms)}
+@keyframes pop{from{opacity:0;transform:translateY(34px) scale(.78)}}
+.hud{position:absolute;top:14px;left:24px;right:24px;height:52px;display:flex;align-items:center;gap:12px;z-index:3}
+.hud .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:#fff;
+  border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:700;font-size:18px;white-space:nowrap}
+.chip.soft{border-color:#c9d2f2;box-shadow:0 4px 0 #c9d2f2;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 24px;border-radius:18px;
+  background:#fff;border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-weight:700;font-size:20px;white-space:nowrap;
+  transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.y{background:var(--sun)} .btn.big{height:66px;font-size:24px;padding:0 34px;border-radius:22px}
+.btn.quiet{border-color:#c9d2f2;box-shadow:0 5px 0 #c9d2f2;color:var(--mut);font-size:18px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.card{background:#fff;border:3px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--line);padding:26px 30px}
+.mut{color:var(--mut)}
+.dots{display:flex;gap:7px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--line)}
+.dots i.d{background:var(--line)} .dots i.n{background:var(--sun);transform:scale(1.25)}
+
+/* the moving road */
+.run{animation:run var(--t,6s) linear infinite}
+@keyframes run{to{transform:translateX(-1366px)}}
+.bob{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px)}}
+.spin{animation:spin .7s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{animation:float 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--d,0)*1ms)}
+@keyframes float{to{transform:translateY(-14px)}}
+.hop{animation:hop .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes hop{50%{transform:translateY(-150px)}}
+.tw{animation:tw 1.4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
+
+/* stops on the map */
+.stop{cursor:pointer}
+.stop text{font-weight:700;font-size:15px;fill:var(--ink);text-anchor:middle}
+.stop .nm{font-size:14.5px}
+.legend{display:flex;gap:18px;align-items:center;font-size:16px;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:18px;height:18px;border-radius:50%;border:3px solid}
+
+/* question panel */
+.q{position:absolute;left:330px;top:108px;width:706px}
+.q h3{font-size:17px;color:var(--line-d);letter-spacing:.3px}
+.q .ask{font-size:30px;font-weight:700;margin:12px 0 18px;line-height:1.25}
+.frac{display:inline-flex;flex-direction:column;align-items:center;gap:6px;vertical-align:middle}
+.frac hr{width:100%;border:0;border-top:4px solid var(--ink)}
+.num{width:96px;height:62px;border:3px solid var(--line);border-radius:14px;font:inherit;font-size:30px;font-weight:700;
+  text-align:center;color:var(--ink);background:#f6f8ff;caret-color:var(--line)}
+.hint{font-size:15px;color:var(--mut);margin-left:14px}
+.fb{position:absolute;left:50%;top:150px;transform:translateX(-50%);min-width:520px;text-align:center;z-index:5}
+.fb.pop{animation-name:popc}
+@keyframes popc{from{opacity:0;transform:translateX(-50%) translateY(34px) scale(.78)}}
+.fb h2{font-size:40px} .fb p{font-size:20px;margin-top:8px}
+
+/* parent phone */
+.phone{width:330px;height:600px;border-radius:38px;border:9px solid var(--ink);background:#f7f8fd;overflow:hidden;position:relative;
+  box-shadow:0 14px 0 #c9d2f2;font-size:14px}
+.phone header{background:linear-gradient(#dfe3ff,#f3e6f2);padding:18px 18px 12px;font-weight:700;font-size:17px}
+.phone .row{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #e6e9f6;background:#fff}
+.phone .row i{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid}
+.phone .row em{margin-left:auto;font-style:normal;font-size:12px;border-radius:999px;padding:2px 9px;font-weight:700}
+.phone .det{background:#f2f5ff;padding:10px 16px;border-bottom:1px solid #e6e9f6;font-size:13px}
+.phone .det p{display:flex;gap:8px;padding:5px 0;align-items:flex-start}
+.phone .det b{flex:none;width:70px;font-size:11.5px;border-radius:6px;text-align:center;padding:2px 0}
+.phone .lnk{display:block;padding:10px 16px;color:var(--line-d);font-weight:700;font-size:13.5px;background:#fff;
+  border-bottom:1px solid #e6e9f6}
+</style>
+</head>
+<body>
+<div id="proto"><b>« Ma boussole » en jeu</b><span id="tabs"></span></div>
+<div id="viewport"><div id="stage"></div></div>
+<div id="note"></div>
+
+<script>
+const INK='#16203d',BLUE='#3b6cf6',TEAL='#19a3a8';
+const tex=(s,d)=>katex.renderToString(s,{displayMode:!!d,throwOnError:false});
+
+/* ---- drawings: Zéro and his bike are the kit's own (kit2d/rideArt.js) ---- */
+const zeroBody=(chest='')=>`<g><g transform="translate(-29 -108)"><circle cx="29" cy="5" r="4" fill="#f2b84b"/><rect x="27.5" y="7" width="3" height="8" fill="${INK}"/>
+<rect x="9" y="13" width="40" height="27" rx="11" fill="#fff" stroke="${INK}" stroke-width="3.5"/><rect x="14.5" y="18.5" width="29" height="16" rx="7" fill="${INK}"/>
+<path d="M18.5 28.5 q4 -7.5 8 0 M31.5 28.5 q4 -7.5 8 0" fill="none" stroke="#6ff0ff" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="29" cy="60" rx="21" ry="20" fill="#fff" stroke="${INK}" stroke-width="3.5"/><rect x="14" y="50" width="30" height="19" rx="5" fill="#0d2233"/>
+<text x="29" y="64.5" text-anchor="middle" font-size="12" font-weight="900" fill="#6ff0ff">${chest}</text></g></g>`;
+const wheel=x=>`<g transform="translate(${x} -24)"><g class="wh"><circle r="24" fill="none" stroke="${INK}" stroke-width="5"/><circle r="17" fill="#eef3ff"/><path d="M-17 0h34M0 -17v34M-12 -12l24 24M12 -12l-24 24" stroke="#9fb0d8" stroke-width="2"/><circle r="4" fill="${INK}"/></g></g>`;
+const zeroBike=(chest='')=>`<g>${wheel(-58)}${wheel(70)}
+<path d="M-58 -24 L-18 -24 L8 -62 M-18 -24 L-26 -66 M8 -62 L-26 -66 M8 -62 L70 -24" fill="none" stroke="${BLUE}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="-86" width="68" height="44" rx="8" fill="${BLUE}" stroke="${INK}" stroke-width="3"/><path d="M30 -64 h52" stroke="#fff" stroke-width="2" opacity=".5"/>
+<path d="M62 -80 L46 -60 H56 L50 -46 L68 -68 H58 Z" fill="#ffd25e" stroke="#fff" stroke-width="1.5"/>
+<rect x="-36" y="-72" width="22" height="9" rx="4" fill="${INK}"/><path d="M8 -62 L2 -92 h14" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(-24 -66) scale(.78)">${zeroBody(chest)}<path d="M-23 -86 q23 -30 46 0z" fill="#ff7a59" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></g>
+<path d="M-20 -62 L-4 -36 L-12 -26" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></g>`;
+
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* one strip of town 1366 wide, drawn twice side by side so the scroll loops without a jump */
+function town(y,fill,win,minH,maxH){let s='',x=0;seed=y*13+minH;while(x<1366){const w=Math.min(60+rnd()*80,1366-x),h=minH+rnd()*(maxH-minH);
+  s+=`<rect x="${x.toFixed(0)}" y="${(y-h).toFixed(0)}" width="${w.toFixed(0)}" height="${(h+4).toFixed(0)}" rx="6" fill="${fill}"/>`;
+  if(win&&w>50)for(let i=0;i<3;i++)for(let j=0;j<Math.floor(h/34);j++)s+=`<rect x="${(x+12+i*((w-36)/2)).toFixed(0)}" y="${(y-h+14+j*30).toFixed(0)}" width="10" height="14" rx="2" fill="${win}"/>`;
+  x+=w+10}return `<g>${s}</g><g transform="translate(1366 0)">${s}</g>`}
+/* the world: lavender-peach sky, pale town, the road. `move` scrolls it (the ride). */
+function world({move=false,roadY=560}={}){const r=move?'class="run"':'';
+  return `<svg class="scene" viewBox="0 0 1366 732" preserveAspectRatio="none"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#d9defe"/><stop offset=".6" stop-color="#f1e4f6"/><stop offset="1" stop-color="#ffe6d6"/></linearGradient></defs>
+  <rect width="1366" height="732" fill="url(#sky)"/><circle cx="1130" cy="130" r="56" fill="#fff3c4"/><circle cx="1130" cy="130" r="40" fill="#ffe08a"/>
+  <g opacity=".9"><ellipse cx="240" cy="120" rx="80" ry="22" fill="#fff"/><ellipse cx="300" cy="104" rx="56" ry="20" fill="#fff"/><ellipse cx="820" cy="84" rx="70" ry="18" fill="#fff"/></g>
+  <g ${r} style="--t:38s">${town(roadY,'#e3e7fb',null,90,210)}</g><g ${r} style="--t:20s">${town(roadY,'#d2d9f6','#eef1fd',50,140)}</g>
+  <rect y="${roadY}" width="1366" height="${732-roadY}" fill="#c3cdf0"/><rect y="${roadY}" width="1366" height="10" fill="#aebbe8"/>
+  <g ${r} style="--t:5s">${Array.from({length:21},(_,i)=>`<rect x="${i*136.6}" y="${roadY+76}" width="70" height="10" rx="5" fill="#fff" opacity=".85"/>`).join('')}</g></svg>`}
+const hud=(right='')=>`<div class="hud"><span class="chip">🧭 Ma boussole</span><span class="sp"></span>${right}</div>`;
+const dots=(n,cur)=>`<span class="dots">${Array.from({length:n},(_,i)=>`<i class="${i<cur?'d':i===cur?'n':''}"></i>`).join('')}</span>`;
+const bike=(x,y,sc=1,cls='',chest='')=>`<svg class="scene" viewBox="0 0 1366 732" style="pointer-events:none"><g transform="translate(${x} ${y}) scale(${sc})"><g class="${cls}" id="zb">${zeroBike(chest)}</g></g></svg>`;
+
+/* ---- the thirteen 3e chapters, short names for the stops ---- */
+const CH=['Multiples et diviseurs','Développer et factoriser','Thalès','Équations','Notion de fonction','Puissances et racines','Trigonométrie',
+  'Fonctions linéaires et affines','Statistiques et probabilités','Programmer','Rotations et homothéties','Vitesses et volumes','Représenter l’espace'];
+const STATE={ready:['Prêt','#2fbf71','#2fbf71'],almost:['Presque','#3b6cf6','#3b6cf6'],work:['À travailler','#f5b638','#f5b638'],
+  unm:['Pas mesuré','#fff','#8a94b8'],unseen:['Pas encore vu','#dfe5fb','#dfe5fb'],seen:['Vu en classe','#ffd25e','#f2b84b']};
+const pos=i=>({x:95+i*98,y:372+(i%2?58:-58)});
+const path=()=>'M'+CH.map((_,i)=>{const p=pos(i);return `${p.x} ${p.y}`}).join(' L');
+/* the road of chapters: `state(i)` gives the state key; `pick` makes the stops tappable */
+function road({state,pick}){return `<svg class="scene" viewBox="0 0 1366 732"><path d="${path()}" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${path()}" fill="none" stroke="#c3cdf0" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${path()}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="12 12" stroke-linejoin="round"/>
+  ${CH.map((n,i)=>{const p=pos(i),k=state(i),s=STATE[k],up=i%2===0;const w=n.split(' ');const cut=Math.ceil(w.length/2);
+    const l1=w.length>2?w.slice(0,cut).join(' '):n,l2=w.length>2?w.slice(cut).join(' '):'';
+    return `<g class="stop" ${pick?`data-i="${i}"`:''}><circle cx="${p.x}" cy="${p.y}" r="27" fill="${s[1]}" stroke="${k==='unm'?'#8a94b8':INK}" stroke-width="3.5" ${k==='unm'?'stroke-dasharray="6 5"':''}/>
+    <text x="${p.x}" y="${p.y+7}" style="font-size:19px;fill:${['ready','almost'].includes(k)?'#fff':INK}">${i+1}</text>
+    <text class="nm" x="${p.x}" y="${up?p.y-(l2?60:42):p.y+50}">${l1}</text>${l2?`<text class="nm" x="${p.x}" y="${up?p.y-42:p.y+68}">${l2}</text>`:''}</g>`}).join('')}</svg>`}
+
+/* ============ the screens ============ */
+const S=[];
+S.push({id:'accueil',tab:'1 · L’invitation',
+ note:`<b>On the student's home.</b> One card, one button, the promise in his words: ten minutes, no mark, no clock. It replaces the old intro page and its paragraphs. « 2 manches » tells him the length before he starts; he can stop after the first.`,
+ html:()=>`${world()}${hud('<span class="chip soft">Niveau 4</span>')}${bike(330,560,1.7,'bob','0')}
+ <div class="card pop" style="position:absolute;left:620px;top:150px;width:620px">
+  <h2 class="toon" style="font-size:54px">Où en <span class="bl">es-tu</span> ?</h2>
+  <p style="font-size:22px;margin:22px 0 8px;line-height:1.4">Une balade avec Zéro, quelques questions sur la route.<br>À l’arrivée : <b>ta carte du brevet</b>.</p>
+  <p class="mut" style="font-size:18px;margin-bottom:24px">10 minutes · pas de note · pas de chrono · 2 manches</p>
+  <button class="btn y big" data-go="classe">C’est parti <span style="font-size:22px">▶</span></button></div>`});
+
+let seenSet=new Set([0,1,3,5]);
+S.push({id:'classe',tab:'2 · Ta classe',
+ note:`<b>« Où en est ta classe ? » as the road itself.</b> He taps the chapters already done in class; they light up. A chapter not lit is never tested and never shown as weak: it reads « pas encore vu ». <span class="ask">Changed from today's code</span> the current page asks for ONE position in our order; a teacher's order is rarely ours, so I would store the set of chapters he taps. Try it: tap the stops.`,
+ html:()=>`${world({roadY:660})}${hud()}
+ <h2 class="toon pop" style="position:absolute;left:0;right:0;top:84px;text-align:center;font-size:44px">Touche les chapitres <span class="bl">déjà vus</span> en classe</h2>
+ ${road({state:i=>seenSet.has(i)?'seen':'unseen',pick:true})}
+ <div style="position:absolute;left:0;right:0;top:536px;display:flex;justify-content:center;gap:16px;align-items:center">
+  <span class="chip soft">${seenSet.size} chapitre${seenSet.size>1?'s':''} vu${seenSet.size>1?'s':''}</span>
+  <button class="btn y big" data-go="route" ${seenSet.size?'':'disabled'}>C’est tout, en route ▶</button>
+  <button class="btn quiet" data-go="route">Je ne sais plus</button></div>`,
+ on:el=>el.querySelectorAll('.stop').forEach(g=>g.onclick=()=>{const i=+g.dataset.i;seenSet.has(i)?seenSet.delete(i):seenSet.add(i);show('classe')})});
+
+S.push({id:'route',tab:'3 · La route',
+ note:`<b>Between two questions: pure play.</b> The same ride as in every 2D lesson (kit2d): Zéro rides, jumps (↑), picks stars. <b>No question in the ride</b>, no clock. The sign ahead says what comes: the chapter's name, never « test ». The dots on top are the whole length of the round: 8 questions.`,
+ html:()=>`${world({move:true})}${hud(`${dots(8,2)}<span class="chip">⭐ 12</span>`)}
+ <svg class="scene" viewBox="0 0 1366 732" style="pointer-events:none"><g class="run" style="--t:7s">
+  ${[520,640,760,1500,1620,2200].map((x,i)=>`<g transform="translate(${x} ${i%3===1?420:470})"><path class="tw" d="M0 -16 L5 -5 L17 -5 L7 3 L11 15 L0 8 L-11 15 L-7 3 L-17 -5 L-5 -5Z" fill="#ffd25e" stroke="${INK}" stroke-width="2.5"/></g>`).join('')}
+  <g transform="translate(1180 560)"><rect x="-6" y="-150" width="12" height="150" fill="${INK}"/><rect x="-120" y="-230" width="240" height="92" rx="16" fill="#fff" stroke="${BLUE}" stroke-width="5"/>
+   <text x="0" y="-196" text-anchor="middle" font-size="17" font-weight="700" fill="#5c6689">Prochain arrêt</text><text x="0" y="-164" text-anchor="middle" font-size="22" font-weight="700" fill="${INK}">Équations</text></g></g></svg>
+ ${bike(300,560,1.25,'bob','0')}
+ <span class="chip soft" style="position:absolute;left:24px;bottom:22px">↑ saute · → plus vite</span>
+ <button class="btn y" style="position:absolute;right:24px;bottom:22px" data-go="tape">Arriver à l’arrêt ▶</button>`,
+ on:el=>el.querySelectorAll('.wh').forEach(w=>w.classList.add('spin'))});
+
+S.push({id:'tape',tab:'4 · Question à taper',
+ note:`<b>The stop: a typed question.</b> 9 questions of the bank out of 10 are typed answers, so this is the main screen. Zéro has stopped; the panel is in the world's light colours, one question, the answer typed in its own shape (a fraction is two boxes), « ⌨ tape le nombre ». <b>« Pas sûr »</b> is always there and costs nothing: it is not recorded as a failure (decision 5, B). <span class="ask">Your choice</span> typed questions on this panel (my recommendation), parcels only for the choice questions: next tab.`,
+ html:()=>`${world()}${hud(`${dots(8,2)}<span class="chip">⭐ 15</span>`)}${bike(170,560,1.25,'','0')}
+ <div class="card q pop"><h3>ARRÊT 3 · ÉQUATIONS</h3>
+  <div class="ask">Calcule et donne une fraction : ${tex('\\dfrac{3}{4}+\\dfrac{1}{6}')}</div>
+  <div style="display:flex;align-items:center"><span style="font-size:30px;font-weight:700;margin-right:14px">=</span>
+   <span class="frac"><input class="num" id="n1" inputmode="numeric" autocomplete="off"><hr><input class="num" inputmode="numeric" autocomplete="off"></span>
+   <span class="hint">⌨ tape le nombre</span></div>
+  <div style="display:flex;gap:14px;margin-top:26px"><button class="btn y" data-fb="ok">Valider</button><button class="btn quiet" data-fb="ns">Pas sûr</button>
+   <span style="flex:1"></span><button class="btn quiet" style="font-size:14px;height:40px" data-fb="ko">(maquette : voir une erreur)</button></div></div>`,
+ on:el=>{el.querySelector('#n1').focus();fbWire(el,'choix')}});
+
+S.push({id:'choix',tab:'5 · Question à choix',
+ note:`<b>A choice question becomes the parcel run</b>, the kit's own test (three parcels on balloons, he jumps to catch one). Only for the 1 question in 10 that is a choice. Riding under all three is « Pas sûr ». After a wrong catch the right parcel is <b>never shown</b>: the world says « on y reviendra » and rides on. Click a parcel.`,
+ html:()=>`${world({move:true})}${hud(`${dots(8,3)}<span class="chip">⭐ 18</span>`)}
+ <div class="card pop qq" style="position:absolute;left:383px;width:600px;top:84px;padding:14px 28px;text-align:center">
+  <h3 style="font-size:15px;color:var(--line-d)">ARRÊT 4 · MULTIPLES ET DIVISEURS</h3>
+  <p style="font-size:26px;font-weight:700;margin-top:4px">Attrape un diviseur commun de ${tex('18')} et ${tex('24')}</p></div>
+ <svg class="scene" viewBox="0 0 1366 732">${[[700,'4','ko'],[900,'6','ok'],[1100,'9','ko']].map(([x,v,r],i)=>`<g class="float" style="--d:${i*400}"><g class="stop" data-fb="${r}">
+  <ellipse cx="${x}" cy="270" rx="46" ry="54" fill="${['#e86fa3','#7a6ff0','#19a3a8'][i]}" stroke="${INK}" stroke-width="3.5"/><path d="M${x} 324 v44" stroke="${INK}" stroke-width="2.5"/>
+  <rect x="${x-44}" y="368" width="88" height="70" rx="10" fill="#ffd25e" stroke="${INK}" stroke-width="3.5"/><path d="M${x} 368 v70 M${x-44} 396 h88" stroke="#f2b84b" stroke-width="4"/>
+  <circle cx="${x}" cy="402" r="24" fill="#fff" stroke="${INK}" stroke-width="3"/><text x="${x}" y="411" style="font-size:26px">${v}</text></g></g>`).join('')}</svg>
+ ${bike(300,560,1.25,'bob','0')}
+ <button class="btn quiet" style="position:absolute;right:24px;bottom:22px" data-fb="ns">Pas sûr : je passe dessous</button>`,
+ on:el=>{el.querySelectorAll('.wh').forEach(w=>w.classList.add('spin'));fbWire(el,'manche')}});
+
+S.push({id:'manche',tab:'6 · Fin de manche',
+ note:`<b>End of a round.</b> No score, no « 5/8 »: a count of what he did and one clear next step. Everything is saved question by question, so stopping here loses nothing and the map already exists. The second round covers the chapters the first did not reach.`,
+ html:()=>`${world()}${hud(`${dots(8,8)}<span class="chip">⭐ 31</span>`)}${bike(300,560,1.6,'bob','0')}
+ <div class="card pop" style="position:absolute;left:560px;top:150px;width:720px">
+  <h2 class="toon" style="font-size:50px">Première manche <span class="bl">finie !</span></h2>
+  <p style="font-size:22px;margin:20px 0 6px">8 questions, 31 étoiles. Ta carte se dessine déjà.</p>
+  <p class="mut" style="font-size:18px;margin-bottom:24px">Encore une manche de 5 minutes et elle est complète.</p>
+  <div style="display:flex;gap:14px"><button class="btn y big" data-go="carte">Encore une manche ▶</button><button class="btn quiet" data-go="carte">J’arrête là, tout est gardé</button></div></div>`});
+
+const DAY1=['work','almost','unseen','almost','unseen','unm','unseen','unseen','unseen','unseen','unseen','unseen','unseen'];
+const legend=keys=>`<div class="legend">${keys.map(k=>`<span><i style="background:${STATE[k][1]};border-color:${k==='unm'?'#8a94b8':INK};${k==='unm'?'border-style:dashed':''}"></i>${STATE[k][0]}</span>`).join('')}</div>`;
+S.push({id:'carte',tab:'7 · Ma carte',
+ note:`<b>The result: « Ma carte », the same road.</b> Each stop takes its state: the very states and colours of the parent's page, so child and parent look at one truth. No red, no mark. <b>One</b> flag « Commence ici » on the weakest chapter, one yellow button, and the week as three tickets. With decision 5 (B) the diagnostic alone never gives « prêt »: that is earned in lessons and practice, and the map says so.`,
+ html:()=>`${world({roadY:660})}${hud('<span class="chip soft">Nouvelle balade dans 7 jours</span>')}
+ <h2 class="toon pop" style="position:absolute;left:40px;top:80px;font-size:42px">Ta carte du <span class="bl">brevet</span></h2>
+ <div style="position:absolute;right:40px;top:96px">${legend(['ready','almost','work','unm','unseen'])}</div>
+ ${road({state:i=>DAY1[i]})}
+ <svg class="scene" viewBox="0 0 1366 732" style="pointer-events:none"><g class="float"><path d="M${pos(0).x-10} 362 l10 -14 l10 14z" fill="#ffd25e" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="22" y="360" width="134" height="38" rx="12" fill="#ffd25e" stroke="${INK}" stroke-width="3"/>
+  <text x="89" y="385" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">Commence ici</text></g></svg>
+ <div class="card" style="position:absolute;left:40px;right:40px;top:540px;padding:16px 24px;display:flex;align-items:center;gap:16px">
+  <div style="flex:1"><p style="font-size:21px;font-weight:700">Cette semaine : 3 séances de 15 minutes</p>
+   <p class="mut" style="font-size:15.5px;margin-top:3px">« Prêt » se gagne dans les leçons et l’entraînement. Un arrêt gris : pas encore vu en classe.</p></div>
+  ${['Multiples et diviseurs','Équations','Développer'].map((t,i)=>`<span class="chip ${i?'soft':''}" style="height:50px;font-size:16px">${i+1} · ${t}</span>`).join('')}
+  <button class="btn y big">Séance 1 ▶</button></div>`});
+
+const LATER=['ready','ready','almost','ready','ready','almost','work','almost','unm','unseen','unseen','unseen','unseen'];
+S.push({id:'apres',tab:'8 · Deux mois après',
+ note:`<b>Before / after.</b> The second diagnostic is the same game with questions he has never met (the server never serves a question twice, so the numbers are new). The road is drawn once, with the count of the first day beside the count of today: this is the picture the parent can show.`,
+ html:()=>`${world({roadY:660})}${hud()}
+ <h2 class="toon pop" style="position:absolute;left:40px;top:80px;font-size:42px">Deux mois <span class="bl">plus tard</span></h2>
+ <div style="position:absolute;right:40px;top:96px">${legend(['ready','almost','work','unm','unseen'])}</div>
+ ${road({state:i=>LATER[i]})}
+ <div class="card" style="position:absolute;left:40px;right:40px;top:540px;padding:16px 28px;display:flex;align-items:center;gap:26px">
+  <div><p class="mut" style="font-size:15px;font-weight:700">LE 13 DÉCEMBRE</p><p style="font-size:24px;font-weight:700">0 prêt · 2 presque</p></div>
+  <span style="font-size:36px;color:var(--line)">➜</span>
+  <div><p class="mut" style="font-size:15px;font-weight:700">AUJOURD’HUI</p><p style="font-size:24px;font-weight:700;color:#1d8f54">4 prêts · 3 presque</p></div>
+  <span style="flex:1"></span><p style="font-size:18px;max-width:330px">Il reste <b>Trigonométrie</b> à travailler : c’est ta prochaine séance.</p>
+  <button class="btn y big">Séance ▶</button></div>`});
+
+const prow=(n,k)=>`<div class="row"><i style="background:${STATE[k][1]};border-color:${STATE[k][2]};${k==='unm'?'border-style:dashed':''}"></i>${n}<em style="background:${k==='work'?'#fff3cf':k==='almost'?'#e6ebff':'#eef0f7'}">${STATE[k][0]}</em></div>`;
+S.push({id:'parent',tab:'9 · Ce que voit le parent',
+ note:`<b>Decision 6 as you chose it: B, and details only if she wants.</b> Left: what she sees by default, the chapter states and nothing else. Right: after she taps « Voir le détail », each question asked and its result (réussi, à revoir, pas sûr). <span class="ask">My reading, tell me if wrong</span> the detail shows the question and the result, not what he typed; and the child's own page tells him his parent can open this detail, because he sees everything she sees.`,
+ html:()=>`${world()}<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:90px">
+ ${[0,1].map(open=>`<div><p style="text-align:center;font-weight:700;font-size:17px;margin-bottom:10px">${open?'Si elle touche « Voir le détail »':'Par défaut'}</p><div class="phone">
+  <header>Lina · point de départ<br><span class="mut" style="font-size:13px;font-weight:500">Mesuré le 13 décembre · 16 questions</span></header>
+  ${prow('Multiples et diviseurs','work')}
+  ${open?`<div class="det"><p><b style="background:#d9f5e5;color:#17663d">réussi</b><span>Trouver un diviseur commun de 18 et 24</span></p>
+   <p><b style="background:#fff3cf;color:#7a5200">à revoir</b><span>Rendre irréductible la fraction 84/126</span></p>
+   <p><b style="background:#eef0f7;color:#5c6689">pas sûr</b><span>Décomposer 180 en facteurs premiers</span></p></div><span class="lnk">Masquer le détail ▴</span>`
+   :`<span class="lnk">Voir le détail ▾</span>`}
+  ${prow('Développer et factoriser','almost')}${prow('Équations','almost')}${prow('Puissances et racines','unm')}
+  <div class="row mut" style="font-size:13px">9 chapitres pas encore vus en classe</div></div></div>`).join('')}</div>`});
+
+/* ---- feedback after an answer: never the right answer ---- */
+function fbWire(el,next){el.querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>{const k=b.dataset.fb;const z=el.querySelector('#zb');
+  const jump=z&&k!=='ns'&&el.querySelector('.float');if(jump){z.classList.remove('bob');z.classList.add('hop')}
+  const m={ok:['Bravo !','On repart.','#1d8f54'],ko:['Pas cette fois.','On y reviendra ensemble. On repart.','#b0760a'],ns:['C’est noté.','« Pas sûr » ne compte pas contre toi. On repart.','#5c6689']}[k];
+  setTimeout(()=>{const d=document.createElement('div');d.className='card fb pop';d.innerHTML=`<h2 class="toon" style="color:${m[2]}">${m[0]}</h2><p>${m[1]}</p>
+   <button class="btn y" style="margin-top:18px">Continuer ▶</button>`;el.querySelector('.q,.qq')?.remove();el.querySelectorAll('.float').forEach(f=>f.remove());el.appendChild(d);
+   d.querySelector('button').onclick=()=>show(next)},jump?520:0)})}
+
+/* ---- shell ---- */
+const stage=document.getElementById('stage'),tabs=document.getElementById('tabs'),note=document.getElementById('note');
+S.forEach(s=>{const b=document.createElement('button');b.textContent=s.tab;b.dataset.id=s.id;b.onclick=()=>show(s.id);tabs.appendChild(b)});
+function show(id){const s=S.find(x=>x.id===id)||S[0];stage.innerHTML=`<section class="screen active">${s.html()}</section>`;
+  const el=stage.firstChild;el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));s.on?.(el);
+  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===s.id));note.innerHTML=s.note;history.replaceState(null,'','#'+s.id)}
+function fit(){const v=document.getElementById('viewport'),k=Math.min(v.clientWidth/1366,v.clientHeight/732);
+  stage.style.transform=`scale(${k})`;stage.style.left=(v.clientWidth-1366*k)/2+'px'}
+addEventListener('resize',fit);fit();show(location.hash.slice(1)||'accueil');
+</script>
+</body>
+</html>
