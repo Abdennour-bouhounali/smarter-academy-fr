@@ -41,7 +41,7 @@ class EnsureEmailIsVerified
     {
         $user = $request->user();
 
-        if ($user instanceof User && ! $user->isAdmin() && ! $user->hasVerifiedEmail()) {
+        if ($user instanceof User && ! $user->isAdmin() && ! $user->emailGateOpen()) {
             return response()->json([
                 'success' => false,
                 'message' => 'Vérifiez votre adresse e-mail pour accéder à votre espace.',

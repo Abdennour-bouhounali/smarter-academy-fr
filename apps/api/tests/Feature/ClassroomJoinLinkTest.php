@@ -280,36 +280,27 @@ class ClassroomJoinLinkTest extends TestCase
         $this->assertSame(0, ClassroomMembership::count());
     }
 
-    // ── Inscription depuis le lien : l'adhésion attend l'adresse vérifiée ──
+    // ── Inscription depuis le lien : l'élève à identifiant rejoint tout de suite (2026-12-14) ──
 
-    public function test_inscription_depuis_le_lien_puis_verification_cree_l_adhesion(): void
+    public function test_inscription_depuis_le_lien_cree_l_adhesion_tout_de_suite(): void
     {
         Notification::fake();
         $classroom = $this->classroom();
 
         $this->postJson('/api/v1/auth/register', [
-            'firstName' => 'Sarah', 'lastName' => 'Martin',
-            'email' => 'sara@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'firstName' => 'Sarah',
+            'email' => 'sara@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'ageConfirmed' => true, 'grade' => '4e', 'username' => 'sara',
             'classJoinLink' => $classroom->join_link_token, 'classJoinConsent' => true,
         ])->assertCreated()->assertJsonMissingPath('user.pendingClassJoinToken');
 
         $student = User::where('email', 'sara@example.dz')->firstOrFail();
-        // Rien avant la vérification : l'espace élève est encore fermé.
-        $this->assertSame(0, ClassroomMembership::count());
-        $this->assertSame($classroom->join_link_token, $student->pending_class_join_token);
-        // …mais la classe scolaire du قسم, DÈS l'inscription : l'accueil ne
-        // demandera pas l'année (propriétaire, 2026-10-22).
-        $this->assertSame('3e', $student->grade);
-
-        // Le lien du courriel, ouvert SANS session (autre navigateur).
-        $this->get(EmailVerificationLink::for($student))->assertRedirect();
-
+        // Son espace n'attend pas la vérification de l'adresse : l'adhésion se fait à l'inscription.
         $this->assertDatabaseHas('classroom_memberships', [
             'classroom_id' => $classroom->id, 'student_id' => $student->id, 'status' => 'active', 'joined_via' => 'join_link',
         ]);
-        $student->refresh();
         $this->assertNull($student->pending_class_join_token);
-        $this->assertSame('3e', $student->grade);
+        // La classe qu'il a choisie sur le formulaire n'est jamais remplacée.
+        $this->assertSame('4e', $student->grade);
 
         // Le navigateur d'origine rejoint à son tour : idempotent.
         $this->joinByLink($student, $classroom->join_link_token)->assertOk()->assertJsonPath('alreadyMember', true);
@@ -322,7 +313,7 @@ class ClassroomJoinLinkTest extends TestCase
         $classroom = $this->classroom();
 
         $payload = fn (string $email, array $extra) => array_merge([
-            'firstName' => 'Sarah', 'lastName' => 'Martin', 'email' => $email, 'password' => 'Passw0rd123', 'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'firstName' => 'Sarah', 'lastName' => 'Martin', 'email' => $email, 'password' => 'Passw0rd123', 'accept_legal' => true, 'ageConfirmed' => true, 'grade' => '4e', 'username' => 'eleve.'.strtok($email, '@'),
         ], $extra);
 
         $this->postJson('/api/v1/auth/register', $payload('a@example.dz', ['classJoinLink' => $classroom->join_link_token]))->assertCreated();
@@ -330,26 +321,23 @@ class ClassroomJoinLinkTest extends TestCase
         $this->postJson('/api/v1/auth/register', $payload('c@example.dz', ['classJoinLink' => $classroom->join_link_token, 'classJoinConsent' => true, 'accountType' => 'teacher']))->assertCreated();
 
         $this->assertSame(0, User::whereNotNull('pending_class_join_token')->count());
-        // Sans adhésion attendue, aucune classe scolaire n'est imposée.
-        $this->assertSame(0, User::whereNotNull('grade')->where('email', '!=', $classroom->teacher->email)->count());
+        $this->assertSame(0, ClassroomMembership::count());
     }
 
-    public function test_un_lien_renouvele_entre_inscription_et_verification_n_ouvre_rien(): void
+    public function test_un_lien_renouvele_avant_l_inscription_n_ouvre_rien(): void
     {
         Notification::fake();
         $classroom = $this->classroom();
-
-        $this->postJson('/api/v1/auth/register', [
-            'firstName' => 'Sarah', 'lastName' => 'Martin', 'email' => 'late@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'birthDate' => '2008-05-04',
-            'classJoinLink' => $classroom->join_link_token, 'classJoinConsent' => true,
-        ])->assertCreated();
+        $old = $classroom->join_link_token;
         $this->withToken($this->tokenOf($classroom->teacher))->postJson("/api/v1/teacher/classrooms/{$classroom->id}/join-link/rotate")->assertOk();
+        $this->app['auth']->forgetGuards();
 
-        $student = User::where('email', 'late@example.dz')->firstOrFail();
-        $this->get(EmailVerificationLink::for($student))->assertRedirect();
+        $this->withHeaders(['Authorization' => ''])->postJson('/api/v1/auth/register', [
+            'email' => 'late@example.dz', 'password' => 'Passw0rd123', 'accept_legal' => true, 'ageConfirmed' => true, 'grade' => '4e', 'username' => 'late',
+            'classJoinLink' => $old, 'classJoinConsent' => true,
+        ])->assertCreated();
 
         $this->assertSame(0, ClassroomMembership::count());
-        $this->assertNotNull($student->fresh()->email_verified_at);
-        $this->assertNull($student->fresh()->pending_class_join_token);
+        $this->assertNull(User::where('email', 'late@example.dz')->value('pending_class_join_token'));
     }
 }

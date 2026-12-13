@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class AuthenticationFlowTest extends TestCase
@@ -12,28 +13,60 @@ class AuthenticationFlowTest extends TestCase
 
     public function test_a_visitor_registers_with_name_email_and_password_and_receives_a_token_and_student_role(): void
     {
+        // Le formulaire du 2026-12-14 : identifiant, classe, prénom facultatif, adresse recommandée, la case de l'âge.
         $response = $this->postJson('/api/v1/auth/register', [
             'firstName' => 'Lucas', 'lastName' => 'Martin',
             'email' => 'alice@example.com',
             'password' => 'password123',
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true, 'ageConfirmed' => true, 'grade' => '4e', 'username' => 'Lucas.M',
         ]);
 
         $response->assertStatus(201)
             ->assertJsonPath('success', true)
             ->assertJsonPath('user.role', 'student')
             ->assertJsonPath('user.email', 'alice@example.com')
-            ->assertJsonPath('user.grade', null)
+            ->assertJsonPath('user.username', 'lucas.m')
+            ->assertJsonPath('user.grade', '4e')
             ->assertJsonPath('user.firstName', 'Lucas')
-            ->assertJsonPath('user.lastName', 'Martin')
+            ->assertJsonPath('user.lastName', null)
             ->assertJsonPath('user.nameComplete', true)
+            ->assertJsonPath('user.emailVerified', true)
             ->assertJsonStructure(['token']);
 
-        $this->assertDatabaseHas('users', [
-            'email' => 'alice@example.com',
-            'role' => 'student',
-            'grade' => null,
-        ]);
+        $this->assertDatabaseHas('users', ['email' => 'alice@example.com', 'role' => 'student', 'grade' => '4e', 'username' => 'lucas.m']);
+    }
+
+    public function test_a_student_without_an_address_registers_and_logs_in_with_the_identifiant(): void
+    {
+        Notification::fake();
+        $this->postJson('/api/v1/auth/register', [
+            'username' => 'zoe_2012', 'grade' => '6e', 'password' => 'password123', 'accept_legal' => true, 'ageConfirmed' => true,
+        ])->assertStatus(201)
+            ->assertJsonPath('user.email', null)
+            ->assertJsonPath('user.firstName', null)
+            ->assertJsonPath('verificationEmailSent', null);
+
+        $user = User::where('username', 'zoe_2012')->firstOrFail();
+        $this->assertTrue($user->hasSchoolLogin(), 'un identifiant interne sans boîte aux lettres');
+        Notification::assertNothingSent();
+
+        $this->app['auth']->forgetGuards();
+        $this->postJson('/api/v1/auth/login', ['email' => 'Zoe_2012', 'password' => 'password123'])
+            ->assertOk()->assertJsonPath('user.username', 'zoe_2012');
+        $this->postJson('/api/v1/auth/login', ['email' => 'zoe_2012', 'password' => 'mauvais123'])->assertStatus(401);
+    }
+
+    public function test_the_student_form_refuses_a_missing_box_a_bad_identifiant_and_a_taken_one(): void
+    {
+        $base = ['username' => 'lea', 'grade' => '5e', 'password' => 'password123', 'accept_legal' => true, 'ageConfirmed' => true];
+
+        $this->postJson('/api/v1/auth/register', [...$base, 'ageConfirmed' => false])->assertStatus(422)->assertJsonValidationErrors('ageConfirmed');
+        $this->postJson('/api/v1/auth/register', [...$base, 'grade' => 'seconde'])->assertStatus(422)->assertJsonValidationErrors('grade');
+        $this->postJson('/api/v1/auth/register', [...$base, 'username' => 'lé a'])->assertStatus(422)->assertJsonValidationErrors('username');
+        $this->postJson('/api/v1/auth/register', [...$base, 'username' => 'ab'])->assertStatus(422)->assertJsonValidationErrors('username');
+        $this->postJson('/api/v1/auth/register', $base)->assertStatus(201);
+        $this->app['auth']->forgetGuards();
+        $this->postJson('/api/v1/auth/register', [...$base, 'username' => 'LEA'])->assertStatus(422)->assertJsonValidationErrors('username');
     }
 
     public function test_registration_does_not_require_a_password_confirmation(): void
@@ -42,7 +75,7 @@ class AuthenticationFlowTest extends TestCase
             'firstName' => 'Lucas', 'lastName' => 'Martin',
             'email' => 'noconfirm@example.com',
             'password' => 'password123',
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true, 'ageConfirmed' => true, 'grade' => '4e', 'username' => 'eleve.test',
         ]);
 
         $response->assertStatus(201);
@@ -55,7 +88,7 @@ class AuthenticationFlowTest extends TestCase
             'email' => 'eve@example.com',
             'password' => 'password123',
             'role' => 'admin',
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true, 'ageConfirmed' => true, 'grade' => '4e', 'username' => 'eleve.test',
         ]);
 
         $response->assertStatus(201)->assertJsonPath('user.role', 'student');
@@ -64,21 +97,6 @@ class AuthenticationFlowTest extends TestCase
             'email' => 'eve@example.com',
             'role' => 'student',
         ]);
-    }
-
-    public function test_registration_ignores_a_client_supplied_grade_until_onboarding_sets_it(): void
-    {
-        $response = $this->postJson('/api/v1/auth/register', [
-            'firstName' => 'Lucas', 'lastName' => 'Martin',
-            'email' => 'grady@example.com',
-            'password' => 'password123',
-            'grade' => '6e',
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
-        ]);
-
-        // Grade is only ever set via PATCH /auth/grade after account creation —
-        // registration doesn't accept it, even if the client sends one.
-        $response->assertStatus(201)->assertJsonPath('user.grade', null);
     }
 
     public function test_registration_rejects_a_duplicate_email(): void
@@ -192,41 +210,20 @@ class AuthenticationFlowTest extends TestCase
      * pour de bon, au lieu de forcer la colonne en base — c'est le parcours
      * de l'élève qui est vérifié ici, pas un état de table.
      */
-    public function test_a_newly_registered_student_can_set_their_grade_via_onboarding(): void
+    public function test_a_newly_registered_student_can_change_their_grade_right_away(): void
     {
+        // Depuis le 2026-12-14, l'élève à identifiant n'attend pas la vérification de son adresse.
         $register = $this->postJson('/api/v1/auth/register', [
-            'firstName' => 'Lucas', 'lastName' => 'Martin',
             'email' => 'onboarding@example.com',
             'password' => 'password123',
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true, 'ageConfirmed' => true, 'grade' => '4e', 'username' => 'eleve.test',
         ]);
-        $register->assertJsonPath('user.grade', null);
-        $register->assertJsonPath('user.emailVerified', false);
+        $register->assertJsonPath('user.grade', '4e');
         $token = $register->json('token');
 
-        // Tant que l'adresse n'est pas prouvée, l'espace reste fermé.
         $this->withHeader('Authorization', "Bearer {$token}")
             ->patchJson('/api/v1/auth/grade', ['grade' => '6e'])
-            ->assertStatus(403)
-            ->assertJsonPath('emailVerified', false);
-
-        $user = User::where('email', 'onboarding@example.com')->firstOrFail();
-        $this->get(\App\Domain\Identity\EmailVerificationLink::for($user))
-            ->assertRedirect(config('app.frontend_url').'/verification-email?statut=succes');
-
-        // Le garde d'authentification mémorise l'utilisateur qu'il a résolu,
-        // pour ne pas le relire à chaque appel dans une même requête. Ici,
-        // trois requêtes se suivent DANS LE MÊME processus : sans cet oubli,
-        // la troisième reverrait l'instance chargée par la première, encore
-        // non vérifiée. En production le problème n'existe pas — chaque
-        // requête HTTP repart d'une application neuve — c'est une précaution
-        // propre au harnais de test.
-        $this->app['auth']->forgetGuards();
-
-        $response = $this->withHeader('Authorization', "Bearer {$token}")
-            ->patchJson('/api/v1/auth/grade', ['grade' => '6e']);
-
-        $response->assertStatus(200)->assertJsonPath('user.grade', '6e');
+            ->assertStatus(200)->assertJsonPath('user.grade', '6e');
     }
 
     public function test_changing_grade_requires_authentication(): void

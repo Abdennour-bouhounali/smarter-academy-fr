@@ -8,8 +8,7 @@ import { completeGoogleSignup, fetchCurrentUser } from '../services/authService'
 import { postAuthPath } from '../features/classJoin/pendingClassJoin';
 import LegalConsentCheckbox from '../components/auth/LegalConsentCheckbox';
 import PersonNameFields from '../components/auth/PersonNameFields';
-import BirthGuardianFields from '../features/family/BirthGuardianFields';
-import { needsGuardian } from '../features/family/age';
+import AgeConfirmCheckbox from '../components/auth/AgeConfirmCheckbox';
 import { authInputClass } from '../components/auth/AuthShell';
 import { nameError, normalizeName, personNameErrors } from '../utils/personName';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -84,9 +83,10 @@ export default function AuthGoogle() {
   // Le mot de passe, obligatoire depuis le 2026-10-22 : le compte s'ouvre
   // aussi par courriel + mot de passe (GoogleAuthController::complete).
   const [password, setPassword] = useState('');
-  // La date de naissance d'un élève et, avant 15 ans, l'adresse d'un parent (PARENT_SPACE.md §2quater).
-  const [family, setFamily] = useState({ birthDate: '', guardianEmail: '' });
-  const [familyErrors, setFamilyErrors] = useState({});
+  // La case « J'ai 15 ans ou plus, ou un parent est d'accord » (2026-12-14) : remplace la date de naissance et
+  // l'adresse du parent.
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
+  const [ageError, setAgeError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [passwordError, setPasswordError] = useState(false);
   const [acceptLegal, setAcceptLegal] = useState(false);
@@ -134,13 +134,10 @@ export default function AuthGoogle() {
       return;
     }
 
-    const minor = accountType === 'student' && needsGuardian(family.birthDate);
-    const guardian = family.guardianEmail.trim();
-    const missing = {};
-    if (accountType === 'student' && !family.birthDate) missing.birthDate = t('birth.required');
-    if (minor && !guardian) missing.guardianEmail = t('birth.guardianRequired');
-    setFamilyErrors(missing);
-    if (Object.keys(missing).length > 0) return;
+    if (accountType === 'student' && !ageConfirmed) {
+      setAgeError(t('register.ageRequired'));
+      return;
+    }
 
     if (!acceptLegal) {
       setConsentError(
@@ -158,8 +155,7 @@ export default function AuthGoogle() {
         password,
         acceptLegal,
         accountType,
-        birthDate: family.birthDate,
-        guardianEmail: minor ? guardian : '',
+        ageConfirmed,
       });
       login(data.user, data.token);
       // L'adresse est déjà prouvée par Google : pas d'écran de vérification.
@@ -305,15 +301,14 @@ export default function AuthGoogle() {
                 </div>
 
                 {accountType === 'student' && (
-                  <BirthGuardianFields
-                    idPrefix="google"
-                    birthDate={family.birthDate}
-                    guardianEmail={family.guardianEmail}
+                  <AgeConfirmCheckbox
+                    id="age-confirmed-google"
+                    checked={ageConfirmed}
                     onChange={(next) => {
-                      setFamily(next);
-                      setFamilyErrors({});
+                      setAgeConfirmed(next);
+                      if (next) setAgeError('');
                     }}
-                    errors={familyErrors}
+                    error={ageError}
                     disabled={loading}
                   />
                 )}

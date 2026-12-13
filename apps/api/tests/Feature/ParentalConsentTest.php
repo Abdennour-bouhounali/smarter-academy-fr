@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Domain\Family\AccessCode;
 use App\Domain\Family\Minority;
+use App\Domain\Family\ParentalConsentService;
 use App\Models\ParentalConsent;
 use App\Models\ParentLink;
 use App\Models\SignInLink;
@@ -99,13 +100,29 @@ class ParentalConsentTest extends TestCase
         return $token;
     }
 
-    /** Un enfant de 14 ans inscrit seul, son parent prévenu. */
+    /**
+     * Un élève dont la date de naissance est connue, et la demande à son parent partie — ce que faisait l'inscription
+     * jusqu'au 2026-12-14. Depuis, le formulaire ne demande plus ni date ni adresse de parent (une case la remplace) ;
+     * l'accord par courriel reste servi pour un compte qui l'attend déjà.
+     */
+    private function studentWaitingFor(?string $guardian, string $birthDate = '2012-03-12', string $email = 'lina@example.test'): User
+    {
+        $student = User::factory()->create(['role' => User::ROLE_STUDENT, 'grade' => '3e', 'email' => $email, 'first_name' => 'Lina']);
+        $minor = Minority::needsGuardian($birthDate);
+        $student->forceFill(['birth_date' => $birthDate, 'consent_status' => $minor ? User::CONSENT_PENDING : null])->save();
+        if ($guardian !== null) {
+            app(ParentalConsentService::class)->request(
+                $student, $guardian, $minor ? ParentalConsent::KIND_CONSENT : ParentalConsent::KIND_INVITATION,
+            );
+        }
+
+        return $student->fresh();
+    }
+
+    /** Un enfant de 14 ans, son parent prévenu. */
     private function pendingChild(): User
     {
-        $this->anonymous('POST', '/auth/register', [...self::CHILD, 'birthDate' => '2012-03-12', 'guardianEmail' => 'claire@example.test'])
-            ->assertCreated();
-
-        return User::where('email', 'lina@example.test')->firstOrFail();
+        return $this->studentWaitingFor('claire@example.test');
     }
 
     private function parentWithChild(): array
@@ -132,10 +149,15 @@ class ParentalConsentTest extends TestCase
 
     // ── L'inscription de l'élève ─────────────────────────────────────────
 
-    public function test_a_student_cannot_sign_up_without_a_birth_date(): void
+    public function test_the_form_never_puts_a_student_on_hold(): void
     {
-        $this->anonymous('POST', '/auth/register', self::CHILD)->assertStatus(422)->assertJsonValidationErrors('birthDate');
-        $this->assertSame(0, User::count());
+        // 2026-12-14 (propriétaire) : la case « J'ai 15 ans ou plus, ou un parent est d'accord » remplace la date de
+        // naissance et l'adresse du parent. Le compte s'ouvre, aucune demande ne part.
+        $this->anonymous('POST', '/auth/register', [
+            'username' => 'lina.m', 'grade' => '4e', 'password' => 'motdepasse1', 'accept_legal' => true, 'ageConfirmed' => true,
+        ])->assertCreated()->assertJsonPath('user.consentStatus', null);
+        $this->assertSame(0, ParentalConsent::count());
+        $this->assertNotNull(User::where('username', 'lina.m')->value('age_declared_at'));
     }
 
     public function test_a_teacher_signs_up_without_a_birth_date(): void
@@ -144,24 +166,10 @@ class ParentalConsentTest extends TestCase
         $this->assertNull(User::first()->consent_status);
     }
 
-    public function test_under_fifteen_no_account_is_born_without_a_parent_address(): void
-    {
-        $this->anonymous('POST', '/auth/register', [...self::CHILD, 'birthDate' => '2012-03-12'])
-            ->assertStatus(422)->assertJsonPath('errors.guardianEmail.0', 'Avant 15 ans, il faut l’accord d’un parent : indique son adresse e-mail.');
-        $this->anonymous('POST', '/auth/register', [...self::CHILD, 'birthDate' => '2012-03-12', 'guardianEmail' => 'LINA@example.test'])
-            ->assertStatus(422)->assertJsonStructure(['errors' => ['guardianEmail']]);
-        $this->assertSame(0, User::count());
-    }
-
     public function test_under_fifteen_the_account_waits_and_the_parent_is_written_to(): void
     {
-        $response = $this->anonymous('POST', '/auth/register', [...self::CHILD, 'birthDate' => '2012-03-12', 'guardianEmail' => 'Claire@Example.test'])
-            ->assertCreated()
-            ->assertJsonPath('user.consentStatus', 'pending')
-            ->assertJsonPath('guardianEmailSent', true);
-        $this->assertStringNotContainsString('claire', json_encode($response->json()));
-
-        $child = User::where('email', 'lina@example.test')->firstOrFail();
+        $child = $this->studentWaitingFor('Claire@Example.test');
+        $this->assertSame(User::CONSENT_PENDING, $child->consent_status);
         $this->assertSame('2012-03-12', $child->birth_date->format('Y-m-d'));
         $consent = ParentalConsent::sole();
         $this->assertSame(['claire@example.test', 'consent', 'requested', 'email_request'],
@@ -173,12 +181,10 @@ class ParentalConsentTest extends TestCase
 
     public function test_at_fifteen_the_account_is_free_and_a_parent_address_is_only_an_invitation(): void
     {
-        $this->anonymous('POST', '/auth/register', [...self::CHILD, 'birthDate' => '2011-06-01'])
-            ->assertCreated()->assertJsonPath('user.consentStatus', null)->assertJsonPath('guardianEmailSent', null);
+        $this->assertNull($this->studentWaitingFor(null, '2011-06-01')->consent_status);
         $this->assertSame(0, ParentalConsent::count());
 
-        $this->anonymous('POST', '/auth/register', [...self::CHILD, 'email' => 'tom@example.test', 'birthDate' => '2011-06-01', 'guardianEmail' => 'paul@example.test'])
-            ->assertCreated()->assertJsonPath('user.consentStatus', null);
+        $this->assertNull($this->studentWaitingFor('paul@example.test', '2011-06-01', 'tom@example.test')->consent_status);
         $this->assertSame('invitation', ParentalConsent::sole()->kind);
     }
 
@@ -251,7 +257,7 @@ class ParentalConsentTest extends TestCase
 
     public function test_refusing_an_invitation_deletes_nothing(): void
     {
-        $this->anonymous('POST', '/auth/register', [...self::CHILD, 'birthDate' => '2011-06-01', 'guardianEmail' => 'claire@example.test'])->assertCreated();
+        $this->studentWaitingFor('claire@example.test', '2011-06-01');
 
         $this->anonymous('POST', '/parental-consent/'.$this->consentToken('claire@example.test').'/refuse')->assertOk();
 
@@ -450,7 +456,7 @@ class ParentalConsentTest extends TestCase
 
     public function test_a_parent_who_was_only_invited_cannot_close_or_delete_the_students_account(): void
     {
-        $this->anonymous('POST', '/auth/register', [...self::CHILD, 'birthDate' => '2011-06-01', 'guardianEmail' => 'claire@example.test'])->assertCreated();
+        $this->studentWaitingFor('claire@example.test', '2011-06-01');
         $student = User::where('email', 'lina@example.test')->firstOrFail();
         $this->anonymous('POST', '/parental-consent/'.$this->consentToken('claire@example.test').'/grant')->assertCreated();
         $parent = User::where('email', 'claire@example.test')->firstOrFail();

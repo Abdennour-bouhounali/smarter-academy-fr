@@ -25,26 +25,32 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
 export async function register({
   firstName,
   lastName,
+  username,
   email,
   password,
   acceptLegal,
   accountType = 'student',
+  grade,
+  ageConfirmed,
   classJoinLink,
   classJoinConsent,
-  birthDate,
-  guardianEmail,
 }) {
   // `accountType` : 'student' (défaut) ou 'teacher'. Le serveur tient la
   // liste blanche ; le client ne fait que transmettre le choix.
   // `classJoinLink` + `classJoinConsent` : l'élève vient du lien d'une classe
   // et y a consenti ; le serveur revalide le jeton et rejoint à la
   // vérification de l'adresse (PendingClassJoin).
-  const body = { firstName, lastName, email, password, accept_legal: acceptLegal, accountType };
-  // Un élève donne sa date de naissance et, avant 15 ans, l'adresse d'un parent (PARENT_SPACE.md §2quater).
-  if (accountType === 'student' && birthDate) {
-    body.birthDate = birthDate;
-    if (guardianEmail) body.guardianEmail = guardianEmail;
+  // Le formulaire du 2026-12-14 : l'élève et le parent donnent un IDENTIFIANT et un prénom facultatif ; l'élève sa
+  // classe, son adresse s'il veut, et la case « J'ai 15 ans ou plus, ou un parent est d'accord ». L'enseignant garde
+  // son prénom, son nom et son adresse.
+  const body = { password, accept_legal: acceptLegal, accountType };
+  if (accountType === 'teacher') Object.assign(body, { firstName, lastName, email });
+  else {
+    body.username = username;
+    if (firstName) body.firstName = firstName;
+    if (email) body.email = email;
   }
+  if (accountType === 'student') Object.assign(body, { grade, ageConfirmed: ageConfirmed === true });
   if (classJoinLink && classJoinConsent === true) {
     body.classJoinLink = classJoinLink;
     body.classJoinConsent = true;
@@ -254,14 +260,11 @@ export async function completeGoogleSignup({
   password,
   acceptLegal,
   accountType = 'student',
-  birthDate,
-  guardianEmail,
+  ageConfirmed,
 }) {
   const body = { handoff, firstName, lastName, password, accept_legal: acceptLegal, accountType };
-  if (accountType === 'student' && birthDate) {
-    body.birthDate = birthDate;
-    if (guardianEmail) body.guardianEmail = guardianEmail;
-  }
+  // La case de l'âge (2026-12-14) remplace la date de naissance et l'adresse du parent.
+  if (accountType === 'student') body.ageConfirmed = ageConfirmed === true;
   const { ok, status, data } = await apiRequest('/auth/google/complete', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

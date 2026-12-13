@@ -24,13 +24,29 @@ class EmailVerificationTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** Un élève inscrit par le formulaire du 2026-12-14 : un identifiant, sa classe, la case de l'âge, et une adresse. */
     private function registerStudent(string $email = 'eleve@example.com'): array
     {
         $response = $this->postJson('/api/v1/auth/register', [
-            'firstName' => 'Lucas', 'lastName' => 'Martin',
+            'firstName' => 'Lucas', 'username' => strtok($email, '@'), 'grade' => '4e', 'ageConfirmed' => true,
             'email' => $email,
             'password' => 'password123',
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true,
+        ]);
+
+        $response->assertStatus(201);
+
+        return [User::where('email', $email)->firstOrFail(), $response->json('token')];
+    }
+
+    /** Un enseignant : son espace attend toujours son adresse vérifiée. */
+    private function registerTeacher(string $email = 'prof@example.com'): array
+    {
+        $response = $this->postJson('/api/v1/auth/register', [
+            'firstName' => 'Lucas', 'lastName' => 'Martin', 'accountType' => 'teacher',
+            'email' => $email,
+            'password' => 'password123',
+            'accept_legal' => true,
         ]);
 
         $response->assertStatus(201);
@@ -202,12 +218,27 @@ class EmailVerificationTest extends TestCase
 
     public function test_un_eleve_non_verifie_ne_peut_pas_entrer_dans_l_espace(): void
     {
-        [, $token] = $this->registerStudent();
+        // Un élève SANS identifiant (compte d'avant le 2026-12-14) : la porte attend toujours son adresse.
+        $user = User::factory()->unverified()->create(['role' => 'student', 'grade' => '6e']);
+        $token = $user->createToken('student-token')->plainTextToken;
 
         $this->withHeader('Authorization', "Bearer {$token}")
             ->getJson('/api/v1/me/access')
             ->assertStatus(403)
             ->assertJsonPath('emailVerified', false);
+    }
+
+    public function test_un_eleve_inscrit_avec_un_identifiant_entre_sans_attendre_sa_verification(): void
+    {
+        // Propriétaire, 2026-12-14 : l'adresse de l'élève est facultative ; donnée, le lien part, mais il commence.
+        Notification::fake();
+        [$user, $token] = $this->registerStudent();
+
+        Notification::assertSentTo($user, VerifyEmailAddress::class);
+        $this->assertNull($user->email_verified_at);
+        $this->withHeader('Authorization', "Bearer {$token}")
+            ->getJson('/api/v1/me/access')
+            ->assertStatus(200);
     }
 
     public function test_un_eleve_verifie_entre_normalement(): void
@@ -226,7 +257,7 @@ class EmailVerificationTest extends TestCase
      */
     public function test_les_routes_de_sortie_restent_accessibles_sans_verification(): void
     {
-        [, $token] = $this->registerStudent();
+        [, $token] = $this->registerTeacher();
 
         $this->withHeader('Authorization', "Bearer {$token}")
             ->getJson('/api/v1/auth/me')
@@ -343,10 +374,10 @@ class EmailVerificationTest extends TestCase
         $this->smtpEnPanne();
 
         $response = $this->postJson('/api/v1/auth/register', [
-            'firstName' => 'Lucas', 'lastName' => 'Martin',
+            'firstName' => 'Lucas', 'lastName' => 'Martin', 'accountType' => 'teacher',
             'email' => 'panne@example.com',
             'password' => 'password123',
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true,
         ]);
 
         $response->assertStatus(201)
@@ -360,10 +391,10 @@ class EmailVerificationTest extends TestCase
         Notification::fake();
 
         $this->postJson('/api/v1/auth/register', [
-            'firstName' => 'Lucas', 'lastName' => 'Martin',
+            'firstName' => 'Lucas', 'lastName' => 'Martin', 'accountType' => 'teacher',
             'email' => 'ok@example.com',
             'password' => 'password123',
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true,
         ])->assertStatus(201)->assertJsonPath('verificationEmailSent', true);
     }
 

@@ -112,14 +112,17 @@ export default function Login() {
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-slate-700">
-            {t('emailLabel')}
+            {t('loginIdLabel')}
           </label>
+          {/* An identifiant (2026-12-14) or an address: the server tells them apart by the « @ ». */}
           <input
             id="email"
             name="email"
-            type="email"
+            type="text"
             required
-            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            autoComplete="username"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className={`mt-1.5 text-start ${authInputClass()}`}

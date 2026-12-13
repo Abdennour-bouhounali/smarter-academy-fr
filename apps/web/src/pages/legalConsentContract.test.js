@@ -92,27 +92,29 @@ describe('La case de consentement', () => {
 describe('La page d’inscription', () => {
   const source = read('pages/Register.jsx');
 
-  it('affiche la case et le bouton Google', () => {
-    expect(source).toContain('LegalConsentCheckbox');
+  // Le 2026-12-14 (propriétaire) : plus de case des CGU sur ce formulaire, une ligne sous le bouton les nomme et
+  // créer le compte vaut accord. La case de l'ÂGE, elle, bloque l'envoi d'un élève.
+  it('nomme les CGU sous le bouton et propose Google', () => {
     expect(source).toContain('GoogleButton');
+    expect(source).toMatch(/AuthSubmit[\s\S]*En créant[\s\S]*to="\/cgu"[\s\S]*to="\/confidentialite"/);
   });
 
-  it('bloque l’envoi tant que la case n’est pas cochée', () => {
-    expect(source).toMatch(/if \(!acceptLegal\)/);
-    expect(source).toMatch(/setConsentError\(/);
+  it('bloque l’envoi d’un élève tant que la case de l’âge n’est pas cochée', () => {
+    expect(source).toContain('AgeConfirmCheckbox');
+    expect(source).toMatch(/if \(isStudent && !ageConfirmed\) errors\.ageConfirmed/);
     // Et le retour anticipé : sans lui, le contrôle n'arrêterait rien.
-    expect(source).toMatch(/if \(!acceptLegal\)[\s\S]{0,300}?return;/);
+    expect(source).toMatch(/if \(Object\.keys\(errors\)\.length > 0\) return;/);
   });
 
   it('transmet le consentement au serveur', () => {
-    // `accountType` (élève ou enseignant) part avec le consentement ; la liste
-    // blanche est tenue par le serveur.
+    // `accountType` part avec le consentement ; la liste blanche est tenue par le serveur.
     const call = source.match(/registerRequest\(\{[\s\S]*?\}\)/)?.[0] ?? '';
-    expect(call).toMatch(/\bacceptLegal\b/);
+    expect(call).toMatch(/acceptLegal: true/);
     expect(call).toMatch(/\baccountType\b/);
-    // Le prénom et le nom naissent avec le compte (PersonName côté serveur).
+    expect(call).toMatch(/\bageConfirmed\b/);
+    expect(call).toMatch(/\bgrade\b/);
+    expect(call).toMatch(/username:/);
     expect(call).toMatch(/firstName:/);
-    expect(call).toMatch(/lastName:/);
   });
 
   it('conduit vers la vérification, et non vers l’espace élève', () => {

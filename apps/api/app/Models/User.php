@@ -49,6 +49,7 @@ class User extends Authenticatable implements HasLocalePreference
         'first_name',
         'last_name',
         'email',
+        'username',
         'password',
         'role',
         'grade',
@@ -69,6 +70,7 @@ class User extends Authenticatable implements HasLocalePreference
     {
         return [
             'email_verified_at' => 'datetime',
+            'age_declared_at' => 'datetime',
             'password' => 'hashed',
             'suspended_at' => 'datetime',
             'last_activity_at' => 'datetime',
@@ -256,6 +258,18 @@ class User extends Authenticatable implements HasLocalePreference
     public function hasVerifiedEmail(): bool
     {
         return $this->email_verified_at !== null;
+    }
+
+    /**
+     * L'espace s'ouvre-t-il sans attendre la vérification de l'adresse ?
+     *
+     * Vrai pour une adresse prouvée, et pour l'ÉLÈVE inscrit avec un IDENTIFIANT (propriétaire, 2026-12-14) : son
+     * adresse est facultative ; s'il en a donné une, le lien de confirmation part quand même, mais il commence tout de
+     * suite. Le middleware `email.verified` et le champ `emailVerified` du compte lisent tous deux cette règle.
+     */
+    public function emailGateOpen(): bool
+    {
+        return $this->hasVerifiedEmail() || ($this->isStudent() && $this->username !== null);
     }
 
     /**

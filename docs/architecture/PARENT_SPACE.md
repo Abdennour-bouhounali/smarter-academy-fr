@@ -182,9 +182,9 @@ What still works for an existing parent account:
 > seen by the owner): `/parent/entrer` (the e-mail, no password), `/entrer/:token` (the link), `/accord/:token` (the
 > consent page: one « J’autorise », one « Je refuse »; a closed link offers the way into the parent's space),
 > `/parent/enfant` (first name, class, birth date, then the access code shown once), `/parent/enfants/:id/compte` (new
-> code, data, withdraw, delete — one line each), `/code` (the child's door); the sign-up forms (`Register.jsx`,
-> `AuthGoogle.jsx`) ask a student's birth date and, under 15, a parent's address (`features/family/BirthGuardianFields.jsx`);
-> a waiting child sees `features/family/GuardianWaiting.jsx` on his profile and a note on `/verification-email`. The
+> code, data, withdraw, delete — one line each), `/code` (the child's door); since 2026-12-14 the sign-up forms
+> (`Register.jsx`, `AuthGoogle.jsx`) no longer ask a birth date or a parent's address — a box replaces them (« The age »
+> below); a waiting child sees `features/family/GuardianWaiting.jsx` on his profile and a note on `/verification-email`. The
 > parent's home (`ParentHome.jsx`) is still the old page with one more button: « Aujourd'hui / Chapitres / Compte » of
 > the mockup is phase 5, `Planned`. A child created by a parent has no last name: the existing name step asks it at
 > his first entry. Registration is still closed by the admin switch, and **the privacy page still says
@@ -195,16 +195,19 @@ What still works for an existing parent account:
 In France a child under 15 does not consent alone (`family.consent_age`). Until 2026-12-13 the child authorised the
 parent (§2); now the parent authorises the child. §1 and §2ter are superseded where they say the parent has no account.
 
-**The age.** A student's sign-up asks his birth date (`birthDate`, required for the student role at both doors:
-`POST /auth/register` and `POST /auth/google/complete`). `Domain/Family/Minority::needsGuardian` counts the age to the
-day in the school time zone. The rule of both doors is written once, in `StudentSignupConsent`.
+**The age (owner, 2026-12-14, replacing the birth date of 2026-12-13).** A student's sign-up asks NO birth date and NO
+parent's address: one box, « J’ai 15 ans ou plus, ou un parent est d’accord pour que je crée ce compte »
+(`components/auth/AgeConfirmCheckbox.jsx`), required for the student role at both doors (`ageConfirmed` on
+`POST /auth/register` and `POST /auth/google/complete`); the server keeps the moment it was ticked
+(`users.age_declared_at`). `StudentSignupConsent` and `BirthGuardianFields.jsx` are deleted.
+`Domain/Family/Minority::needsGuardian` still counts the age of a child a parent creates (entrance A).
 
 **Two entrances.**
 
 | | Who starts | What happens |
 |---|---|---|
 | A | the parent | She enters by an emailed link (below), then `POST /parent/children {firstName, grade, birthDate, consent}` creates the child's account. That gesture is her agreement. The answer carries the child's **access code**, the only place it exists in clear |
-| B | the child | Under 15 his sign-up must carry `guardianEmail` (never his own), else 422 and no account. The account is born with `users.consent_status = pending`; `ParentalConsentService::request` writes a `parental_consents` row and emails the parent. At 15 or over the account is free; a `guardianEmail` is then only an **invitation** (`kind = invitation`) |
+| B | the child | **No longer started by the sign-up since 2026-12-14** (the box above replaced it); the machinery stays for an account already waiting, and its tests build that account directly. Before: under 15 his sign-up had to carry `guardianEmail` (never his own), else 422 and no account. The account is born with `users.consent_status = pending`; `ParentalConsentService::request` writes a `parental_consents` row and emails the parent. At 15 or over the account is free; a `guardianEmail` is then only an **invitation** (`kind = invitation`) |
 
 **The parent's answer** — public routes carried by the email's 40-character token (kept as a sha256 only), limiter
 `parent-link`, `no-store`, `noindex`, never an address in a response:
@@ -231,8 +234,8 @@ address gets 403 `registration_closed`; a known parent still enters. This link i
 
 **The register form — the first door (owner, 2026-12-13: « add the parent in the form like others, then inside the
 account they could create their childs »).** `parent` is in `User::SELF_REGISTERABLE_ROLES`. `/register?type=parent`
-is the third tab « Je suis parent » of the one form (`pages/Register.jsx`): first and last name, address, password,
-the legal box — no birth date, no guardian address (those are the student's). `POST /auth/register
+is the tab « Parent » of the one form (`pages/Register.jsx`). Since 2026-12-14 (« The register form of 2026-12-14 »
+below): first name (optional), identifiant, address (required), password and its confirmation. `POST /auth/register
 {accountType: 'parent'}` creates her account with its address NOT proved, like a teacher's; `/verification-email`
 sends her, once proved, to `/parent`, whose « Aujourd'hui » offers « Créer l'accès de mon enfant » (`/parent/enfant`,
 entrance A above). The Google door offers the same third choice (`pages/AuthGoogle.jsx`, `?accountType=parent`). The
@@ -651,3 +654,24 @@ What that means in practice:
 - the day chart shows short day names (`daysShort`) and minutes under the
   columns, with the duration above the bars from `sm`;
 - no horizontal scroll at 390 px (measured: `scrollWidth = clientWidth`).
+
+**The register form of 2026-12-14 (owner: « update the register so it will be like this … facultatif, grade selection »).**
+One form, « Je suis » Élève / Parent / Professeur (`pages/Register.jsx`):
+
+| Field | Élève | Parent | Professeur |
+|---|---|---|---|
+| Ma classe (6e, 5e, 4e, 3e) | required | — | — |
+| Prénom | optional | optional | required, with the Nom |
+| Identifiant (3–50: letters, digits, `.` `-` `_`; stored lower-case, unique) | required | required | — |
+| E-mail | « recommandé » (optional) | required | required |
+| Mot de passe + confirmation | 8+, a letter and a digit | same | same |
+| The age box | required | — | — |
+
+The CGU are one line under the button (« En créant ton compte, tu acceptes… »); the client sends `accept_legal: true`
+and the server still requires it. A student without an address gets an internal login with no mailbox
+(`StudentCredentials::uniqueLogin('u')`, `User::hasSchoolLogin`); `UserPresenter` sends `email: null` for him. **A student
+born with an identifiant does not wait for his address** (`User::emailGateOpen`, read by `email.verified` and by the
+account's `emailVerified`); if he gave one, the confirmation link is still sent. A student coming from a class link joins
+at once. Login takes the identifiant or the address in the same field (`POST /auth/login {email}` — no « @ » means an
+identifiant). Tests: `AuthenticationFlowTest`, `EmailVerificationTest`, `ClassroomJoinLinkTest`, `ParentalConsentTest`.
+

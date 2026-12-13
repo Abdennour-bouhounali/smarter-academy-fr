@@ -123,7 +123,7 @@ class AdminAuthorizationTest extends TestCase
             'email' => 'malin@example.com',
             'password' => 'motdepasse123',
             'role' => 'admin',
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true, 'ageConfirmed' => true, 'grade' => '4e', 'username' => 'eleve.test',
         ]);
 
         $response->assertStatus(201);

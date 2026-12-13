@@ -66,7 +66,7 @@ class ParentSpaceTest extends TestCase
         // vérifie son adresse, puis crée dans son espace le compte de son enfant (PARENT_SPACE.md §2quater).
         $response = $this->postJson('/api/v1/auth/register', [
             'firstName' => 'Claire',
-            'lastName' => 'Martin',
+            'username' => 'claire.parent',
             'email' => 'claire.parent@example.com',
             'password' => 'secret123',
             'accept_legal' => true,

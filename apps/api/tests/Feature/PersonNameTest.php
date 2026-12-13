@@ -26,7 +26,7 @@ class PersonNameTest extends TestCase
             'lastName' => 'D\'Almeida',
             'email' => 'zoe@example.fr',
             'password' => 'password123',
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true, 'accountType' => 'teacher',
         ], $overrides);
     }
 
@@ -184,7 +184,7 @@ class PersonNameTest extends TestCase
     {
         $this->postJson('/api/v1/auth/google/complete', [
             'handoff' => $this->handoff(),
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true, 'ageConfirmed' => true,
             'password' => 'Secret123',
             'firstName' => 'Léa-Rose',
             'lastName' => 'Mercier',
@@ -199,7 +199,7 @@ class PersonNameTest extends TestCase
     {
         $this->postJson('/api/v1/auth/google/complete', [
             'handoff' => $this->handoff(),
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true, 'ageConfirmed' => true,
             'password' => 'Secret123',
             'firstName' => 'L3a',
             'lastName' => '<b>M</b>',
@@ -212,7 +212,7 @@ class PersonNameTest extends TestCase
     {
         $this->postJson('/api/v1/auth/google/complete', [
             'handoff' => $this->handoff(),
-            'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'accept_legal' => true, 'ageConfirmed' => true,
             'password' => 'Secret123',
         ])->assertStatus(422)->assertJsonValidationErrors(['firstName', 'lastName']);
 

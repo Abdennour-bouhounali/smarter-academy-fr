@@ -20,7 +20,7 @@ class RegistrationClosedTest extends TestCase
         'lastName' => 'Bernard',
         'email' => 'eleve@example.test',
         'password' => 'motdepasse1',
-        'accept_legal' => true, 'birthDate' => '2008-05-04',
+        'accept_legal' => true, 'ageConfirmed' => true, 'grade' => '4e', 'username' => 'eleve.test',
     ];
 
     public function test_closed_no_account_is_created_and_the_page_gets_a_code(): void

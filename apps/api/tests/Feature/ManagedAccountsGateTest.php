@@ -194,7 +194,7 @@ class ManagedAccountsGateTest extends TestCase
 
         $this->postJson('/api/v1/auth/register', [
             'firstName' => 'Yanis', 'lastName' => 'Bernard', 'email' => 'eleve@example.test',
-            'password' => 'motdepasse1', 'accept_legal' => true, 'birthDate' => '2008-05-04',
+            'password' => 'motdepasse1', 'accept_legal' => true, 'ageConfirmed' => true, 'grade' => '4e', 'username' => 'eleve.test',
             'classJoinLink' => $classroom->join_link_token, 'classJoinConsent' => true,
         ])->assertSuccessful();
         $this->assertSame(1, User::where('email', 'eleve@example.test')->count());

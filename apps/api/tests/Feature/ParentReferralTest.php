@@ -165,7 +165,7 @@ class ParentReferralTest extends TestCase
         $code = app(ReferralService::class)->codeFor($referrer);
 
         $payload = [
-            'firstName' => 'Nadia', 'lastName' => 'Martin', 'email' => 'nadia.form@example.test',
+            'firstName' => 'Nadia', 'username' => 'nadia.form', 'email' => 'nadia.form@example.test',
             'password' => 'Un-Mot-2-Passe!', 'accept_legal' => true, 'accountType' => 'parent', 'parrain' => $code,
         ];
         $response = $this->postJson('/api/v1/auth/register', $payload);
@@ -174,7 +174,7 @@ class ParentReferralTest extends TestCase
         $this->assertSame(1, FamilyReferral::where('referrer_id', $referrer->id)->where('referred_id', $new->id)->count());
 
         // an unknown code never blocks a sign-up
-        $this->postJson('/api/v1/auth/register', [...$payload, 'email' => 'autre.form@example.test', 'parrain' => 'ZZZZZZZZ'])->assertStatus(201);
+        $this->postJson('/api/v1/auth/register', [...$payload, 'username' => 'autre.form', 'email' => 'autre.form@example.test', 'parrain' => 'ZZZZZZZZ'])->assertStatus(201);
         $this->assertSame(1, FamilyReferral::count());
     }
 }

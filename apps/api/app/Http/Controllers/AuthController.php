@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Domain\Classroom\PendingClassJoin;
+use App\Domain\Classroom\StudentCredentials;
 use App\Domain\Family\AccessCode;
 use App\Domain\Family\ReferralService;
-use App\Domain\Family\StudentSignupConsent;
 use App\Domain\Identity\LegalConsent;
 use App\Domain\Identity\PersonName;
 use App\Domain\Push\AdminPush;
@@ -33,37 +33,55 @@ class AuthController extends Controller
         }
 
         PersonName::normalizeRequest($request);
+        $role = $request->input('accountType') ?: User::ROLE_STUDENT;
+        // LE FORMULAIRE DU 2026-12-14 (propriétaire) : l'élève et le parent choisissent un IDENTIFIANT, le prénom est
+        // facultatif ; l'élève donne sa classe, son adresse s'il veut (recommandée), et coche « J'ai 15 ans ou plus, ou
+        // un parent est d'accord » — la case remplace la date de naissance et l'adresse du parent. L'enseignant garde
+        // son prénom, son nom et son adresse obligatoires.
+        $byUsername = in_array($role, [User::ROLE_STUDENT, User::ROLE_PARENT], true);
+        if ($byUsername && is_string($request->input('username'))) {
+            $request->merge(['username' => mb_strtolower(trim($request->input('username')))]);
+        }
+        if ($request->input('email') === '') {
+            $request->merge(['email' => null]);
+        }
+        $nameRule = ['string', 'min:'.PersonName::MIN, 'max:'.PersonName::MAX, 'regex:'.PersonName::PATTERN];
 
         $validated = $request->validate([
-            // « الاسم و اللقب » — obligatoires dès la naissance du compte :
-            // c'est ainsi que l'enseignant reconnaîtra l'élève (jamais par
-            // son courriel). Même règle que le profil et Google (PersonName).
-            ...PersonName::rules(),
-            'email' => 'required|email|unique:users,email',
+            ...($byUsername
+                ? [
+                    'firstName' => ['nullable', ...$nameRule],
+                    'username' => ['required', 'string', 'min:3', 'max:50', 'regex:/^[a-z0-9._-]+$/', 'unique:users,username'],
+                ]
+                : PersonName::rules()),
+            'email' => [$role === User::ROLE_STUDENT ? 'nullable' : 'required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', Password::min(8)->letters()->numbers()],
-            // LE CONSENTEMENT — obligatoire, et réduit à un booléen.
+            // LE CONSENTEMENT aux CGU — obligatoire, et réduit à un booléen. Depuis le 2026-12-14 le formulaire le dit
+            // par une ligne sous le bouton (« En créant ton compte, tu acceptes… ») et l'envoie à `true`.
             //
-            // `accepted` refuse false, "0", "", et l'absence du champ : une
-            // case décochée ne crée pas de compte. Le client ne transmet
-            // AUCUNE version : les versions acceptées sont écrites par le
-            // serveur d'après config/legal.php (voir LegalConsent). Il
-            // n'existe volontairement aucun chemin de code lisant une version
-            // depuis la requête.
+            // `accepted` refuse false, "0", "", et l'absence du champ. Le client ne transmet AUCUNE version : les
+            // versions acceptées sont écrites par le serveur d'après config/legal.php (voir LegalConsent).
             'accept_legal' => 'required|accepted',
-            // Le TYPE de compte, dans une liste blanche : élève (défaut) ou
-            // enseignant. Jamais admin — cette valeur n'est pas dans la liste,
-            // donc un client qui l'enverrait est refusé en 422, pas ignoré.
+            // Le TYPE de compte, dans une liste blanche. Jamais admin : refusé en 422, pas ignoré.
             'accountType' => ['nullable', 'string', Rule::in(User::SELF_REGISTERABLE_ROLES)],
-            // Arrivé par le LIEN d'une classe, après avoir accepté le texte de
-            // partage sur sa page : l'adhésion attendra l'adresse vérifiée
-            // (PendingClassJoin). Le jeton est revalidé côté serveur ; un
-            // lien périmé est ignoré, il ne fait jamais échouer l'inscription.
+            'grade' => [Rule::requiredIf($role === User::ROLE_STUDENT), 'nullable', Rule::in(['6e', '5e', '4e', '3e'])],
+            // `accepted` s'applique même à un champ absent : la règle n'est donc posée qu'à l'élève.
+            ...($role === User::ROLE_STUDENT ? ['ageConfirmed' => ['required', 'accepted']] : []),
+            // Arrivé par le LIEN d'une classe, après avoir accepté le texte de partage sur sa page (PendingClassJoin).
+            // Un lien périmé est ignoré, il ne fait jamais échouer l'inscription.
             'classJoinLink' => 'nullable|string|max:64',
             'classJoinConsent' => 'nullable|boolean',
-            // La date de naissance d'un élève et, avant 15 ans, l'adresse d'un parent (PARENT_SPACE.md §2quater).
-            ...StudentSignupConsent::rules($request->input('accountType')),
         ], [
-            ...StudentSignupConsent::messages(),
+            'username.required' => 'Choisis un identifiant.',
+            'username.min' => 'L’identifiant doit faire au moins 3 caractères.',
+            'username.max' => 'L’identifiant ne doit pas dépasser 50 caractères.',
+            'username.regex' => 'L’identifiant ne peut contenir que des lettres, des chiffres, un point, un tiret ou un underscore.',
+            'username.unique' => 'Cet identifiant est déjà pris. Choisis-en un autre.',
+            'grade.required' => 'Choisis ta classe.',
+            'grade.in' => 'Choisis ta classe.',
+            'ageConfirmed.required' => 'Coche la case : tu as 15 ans ou plus, ou un parent est d’accord.',
+            'ageConfirmed.accepted' => 'Coche la case : tu as 15 ans ou plus, ou un parent est d’accord.',
+            'email.required' => 'L’adresse e-mail est obligatoire.',
             'email.unique' => 'Un compte existe déjà avec cet email.',
             'email.email' => 'Format email invalide.',
             'password.min' => 'Le mot de passe doit faire au moins 8 caractères.',
@@ -74,62 +92,53 @@ class AuthController extends Controller
             ...PersonName::messages(),
         ]);
 
-        // Avant 15 ans, pas de compte sans l'adresse d'un parent : refusé AVANT la création, comme une règle de champ.
-        $missing = StudentSignupConsent::missing($validated['accountType'] ?? null, $validated, $validated['email']);
-        if ($missing !== []) {
-            return response()->json(['success' => false, 'message' => reset($missing)[0], 'errors' => $missing], 422);
-        }
-
-        // Le rôle vient d'une LISTE BLANCHE (student par défaut, teacher sur
-        // demande explicite) — jamais d'une valeur libre du client. Le seul
-        // moyen de créer un administrateur reste la commande CreateAdmin.
-        // Le nom naît avec le compte ; la classe scolaire (grade) est choisie
-        // juste après, à l'accueil (/espace/bienvenue).
+        // Le rôle vient d'une LISTE BLANCHE — jamais d'une valeur libre du client. Le seul moyen de créer un
+        // administrateur reste la commande CreateAdmin. Un élève sans adresse reçoit un identifiant interne sans boîte
+        // aux lettres (User::hasSchoolLogin) : aucun courriel ne part vers lui, il se connecte par son identifiant.
         //
-        // Un enseignant n'a pas de classe scolaire (grade) : il possède des
-        // classes (Classroom), chacune avec la sienne. Il est immédiatement
-        // sur l'offre enseignant PAR DÉFAUT (gratuite) — aucune ligne, aucune
-        // approbation (voir PlanEntitlementResolver).
-        //
-        // Le consentement naît avec le compte, dans le même INSERT : il
-        // n'existe pas d'instant où un compte existe sans lui.
+        // Le consentement naît avec le compte, dans le même INSERT : il n'existe pas d'instant où un compte existe
+        // sans lui.
+        $email = $validated['email'] ?? null;
         $user = User::create([
-            'first_name' => $validated['firstName'],
-            'last_name' => $validated['lastName'],
-            'email' => $validated['email'],
+            'first_name' => ($validated['firstName'] ?? null) ?: null,
+            'last_name' => $byUsername ? null : $validated['lastName'],
+            'email' => $email ?? StudentCredentials::uniqueLogin('u'),
+            'username' => $byUsername ? $validated['username'] : null,
             'password' => $validated['password'],
-            'role' => $validated['accountType'] ?? User::ROLE_STUDENT,
+            'role' => $role,
+            'grade' => $role === User::ROLE_STUDENT ? $validated['grade'] : null,
             ...LegalConsent::current()->attributes(),
         ]);
+        if ($role === User::ROLE_STUDENT) {
+            $user->forceFill(['age_declared_at' => now()])->save();
+        }
 
         // Notification au tableau de bord (AdminPush) : un élève ou un enseignant vient de s'inscrire.
         if (in_array($user->role, [User::ROLE_STUDENT, User::ROLE_TEACHER], true)) {
             AdminPush::later($user->role === User::ROLE_TEACHER ? 'new_teacher' : 'new_student', $user->id);
         }
 
-        // Un moins de 15 ans attend son parent (`consentStatus = pending`) : la demande part à l'adresse donnée.
-        $guardianEmailSent = StudentSignupConsent::apply($user, $validated);
-
         // Un parent venu par le lien d'une autre famille (`/parents?parrain=CODE`) : noté une fois, jamais bloquant.
         app(ReferralService::class)->recordJoin($user, is_string($request->input('parrain')) ? $request->input('parrain') : null);
 
         if (! empty($validated['classJoinLink'])) {
-            app(PendingClassJoin::class)->remember($user, $validated['classJoinLink'], (bool) ($validated['classJoinConsent'] ?? false));
+            $pending = app(PendingClassJoin::class);
+            $pending->remember($user, $validated['classJoinLink'], (bool) ($validated['classJoinConsent'] ?? false));
+            // L'élève à identifiant n'attend pas sa vérification : il rejoint la classe tout de suite.
+            if ($user->emailGateOpen()) {
+                $pending->complete($user);
+            }
         }
 
-        // L'adresse n'est PAS vérifiée (email_verified_at reste nul) : le
-        // courriel qui suit est la seule façon de la prouver.
+        // L'adresse n'est PAS vérifiée (email_verified_at reste nul) : le courriel qui suit est la seule façon de la
+        // prouver. Pas d'adresse : rien à envoyer (`verificationEmailSent: null`).
         //
-        // Un échec d'envoi (SMTP en panne, identifiants faux) ne fait PAS
-        // échouer l'inscription : le compte existe déjà. Répondre 500 ici
-        // laissait l'élève sans jeton, et sa nouvelle tentative butait sur
-        // « adresse déjà utilisée » — enfermé dehors. On répond 201, et
-        // `verificationEmailSent: false` dit au frontend de proposer le
-        // renvoi tout de suite.
-        $sent = VerifyEmailAddress::sendTo($user);
+        // Un échec d'envoi ne fait PAS échouer l'inscription : le compte existe déjà. On répond 201, et
+        // `verificationEmailSent: false` dit au frontend de proposer le renvoi tout de suite.
+        $sent = $email === null ? null : VerifyEmailAddress::sendTo($user);
 
-        // Un jeton est tout de même délivré — mais il n'ouvre pas l'espace
-        // élève. Le middleware `email.verified` refuse chaque route
+        // Un jeton est tout de même délivré. Sauf pour l'élève à identifiant
+        // (User::emailGateOpen), il n'ouvre pas l'espace élève. Le middleware `email.verified` refuse chaque route
         // d'apprentissage tant que l'adresse n'est pas prouvée. Ce jeton ne
         // sert qu'à trois choses : lire son propre compte, redemander le
         // courriel, se déconnecter. Sans lui, l'écran « vérifiez votre
@@ -141,7 +150,6 @@ class AuthController extends Controller
             'token' => $token,
             'user' => UserPresenter::format($user),
             'verificationEmailSent' => $sent,
-            'guardianEmailSent' => $guardianEmailSent,
         ], 201);
     }
 
@@ -176,16 +184,24 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
+        // Le champ `email` porte une adresse OU un identifiant (2026-12-14) : sans « @ », c'est un identifiant.
         $request->validate([
-            'email' => 'required|email',
+            'email' => 'required|string|max:255',
             'password' => 'required',
+        ], [
+            'email.required' => 'Indique ton identifiant ou ton adresse e-mail.',
         ]);
+        $login = trim((string) $request->input('email'));
+        $field = str_contains($login, '@') ? 'email' : 'username';
+        if ($field === 'username') {
+            $login = mb_strtolower($login);
+        }
 
         // Un compte créé par Google n'a pas de mot de passe (NULL, et non un
         // secret aléatoire). Auth::attempt() échouerait de toute façon, mais
         // le message serait « identifiants incorrects » — vrai, et inutile :
         // l'élève a un compte, il se trompe seulement de porte.
-        $candidate = User::where('email', $request->input('email'))->first();
+        $candidate = User::where($field, $login)->first();
 
         if ($candidate !== null && ! $candidate->hasPassword()) {
             return response()->json([
@@ -194,7 +210,7 @@ class AuthController extends Controller
             ], 401);
         }
 
-        if (Auth::attempt($request->only('email', 'password'))) {
+        if (Auth::attempt([$field => $login, 'password' => (string) $request->input('password')])) {
             $user = Auth::user();
 
             // Un compte suspendu ou désactivé n'obtient pas de jeton du tout :
@@ -229,7 +245,7 @@ class AuthController extends Controller
 
         return response()->json([
             'success' => false,
-            'message' => 'Email ou mot de passe incorrect.',
+            'message' => 'Identifiant, e-mail ou mot de passe incorrect.',
         ], 401);
     }
 

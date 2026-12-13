@@ -32,15 +32,20 @@ final class UserPresenter
             // ET écrits en lettres arabes (comptes antérieurs à leur collecte,
             // ou nom latin) : le frontend fait alors passer l'élève ou
             // l'enseignant par l'étape qui les demande.
-            'nameComplete' => PersonName::isComplete($user->first_name, $user->last_name),
-            'email' => $user->email,
+            // Un compte né avec un IDENTIFIANT (2026-12-14) a un prénom facultatif et pas de nom : il est complet.
+            'nameComplete' => $user->username !== null || PersonName::isComplete($user->first_name, $user->last_name),
+            // Un élève sans adresse a un identifiant interne sans boîte aux lettres : il ne sort pas comme une adresse.
+            'email' => $user->hasSchoolLogin() && $user->username !== null ? null : $user->email,
+            'username' => $user->username,
             'role' => $user->role,
             'grade' => $user->grade,
             'accountStatus' => $user->account_status,
             // Le frontend en a besoin pour router : espace élève, ou écran
             // « vérifiez votre adresse ». La décision reste serveur (le
             // middleware refuse), ceci ne fait qu'éviter un aller-retour.
-            'emailVerified' => $user->hasVerifiedEmail(),
+            // Depuis 2026-12-14 : la porte est-elle ouverte (User::emailGateOpen) — un élève inscrit avec un identifiant
+            // n'attend pas sa vérification.
+            'emailVerified' => $user->emailGateOpen(),
             // L'accord du parent (PARENT_SPACE.md §2quater) : `pending` tant qu'un enfant de moins de 15 ans attend son
             // parent. `entersByCode` : le compte a été créé par un parent, l'enfant entre par son code d'accès.
             'consentStatus' => $user->consent_status,
