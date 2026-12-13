@@ -44,3 +44,34 @@ const postPin = (linkToken, action, pin) => call(`${linkPath(linkToken)}/${actio
 }, KEY);
 export const setLinkPin = (linkToken, pin) => postPin(linkToken, 'pin', pin);
 export const unlockLink = (linkToken, pin) => postPin(linkToken, 'unlock', pin);
+
+// ── L'accord du parent, son lien d'entrée, le compte de l'enfant (PARENT_SPACE.md §2quater) ──
+const open = (method, body) => ({
+  method,
+  headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+  ...(body ? { body: JSON.stringify(body) } : {}),
+});
+
+// Le lien d'entrée du parent : pas de mot de passe. `code` de l'erreur : `registration_closed`, `consent_needed`.
+export const requestSignInLink = (email, acceptLegal) => call('/auth/sign-in-link', open('POST', { email, accept_legal: acceptLegal }), KEY);
+export const consumeSignInLink = (linkToken) => call('/auth/sign-in-link/consume', open('POST', { token: linkToken }), KEY);
+
+// La page qu'ouvre le courriel de demande d'accord : le jeton est la porte.
+const consentPath = (requestToken) => `/parental-consent/${encodeURIComponent(requestToken)}`;
+export const openConsentRequest = (requestToken) => call(consentPath(requestToken), open('GET'), KEY);
+export const grantConsent = (requestToken) => call(`${consentPath(requestToken)}/grant`, open('POST'), KEY);
+export const refuseConsent = (requestToken) => call(`${consentPath(requestToken)}/refuse`, open('POST'), KEY);
+
+// Le parent crée le compte de son enfant et exerce ses droits.
+export const addChild = (token, { firstName, grade, birthDate }) =>
+  call('/parent/children', send('POST', token, { firstName, grade, birthDate, consent: true }), KEY);
+export const reissueAccessCode = (token, studentId) => call(`/parent/children/${encodeURIComponent(studentId)}/access-code`, send('POST', token), KEY);
+export const fetchChildData = (token, studentId) => call(`/parent/children/${encodeURIComponent(studentId)}/data`, get(token), KEY);
+export const withdrawConsent = (token, studentId) => call(`/parent/children/${encodeURIComponent(studentId)}/withdraw-consent`, send('POST', token), KEY);
+export const eraseChild = (token, studentId, confirmFirstName) =>
+  call(`/parent/children/${encodeURIComponent(studentId)}/account`, send('DELETE', token, { confirmFirstName }), KEY);
+
+// L'élève qui attend l'accord de son parent.
+export const fetchGuardianStatus = (token) => call('/student/guardian', get(token), KEY);
+export const askGuardian = (token, guardianEmail) => call('/student/guardian', send('POST', token, { guardianEmail }), KEY);
+

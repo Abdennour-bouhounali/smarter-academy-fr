@@ -31,6 +31,8 @@ export async function register({
   accountType = 'student',
   classJoinLink,
   classJoinConsent,
+  birthDate,
+  guardianEmail,
 }) {
   // `accountType` : 'student' (défaut) ou 'teacher'. Le serveur tient la
   // liste blanche ; le client ne fait que transmettre le choix.
@@ -38,6 +40,11 @@ export async function register({
   // et y a consenti ; le serveur revalide le jeton et rejoint à la
   // vérification de l'adresse (PendingClassJoin).
   const body = { firstName, lastName, email, password, accept_legal: acceptLegal, accountType };
+  // Un élève donne sa date de naissance et, avant 15 ans, l'adresse d'un parent (PARENT_SPACE.md §2quater).
+  if (accountType === 'student' && birthDate) {
+    body.birthDate = birthDate;
+    if (guardianEmail) body.guardianEmail = guardianEmail;
+  }
   if (classJoinLink && classJoinConsent === true) {
     body.classJoinLink = classJoinLink;
     body.classJoinConsent = true;
@@ -247,11 +254,18 @@ export async function completeGoogleSignup({
   password,
   acceptLegal,
   accountType = 'student',
+  birthDate,
+  guardianEmail,
 }) {
+  const body = { handoff, firstName, lastName, password, accept_legal: acceptLegal, accountType };
+  if (accountType === 'student' && birthDate) {
+    body.birthDate = birthDate;
+    if (guardianEmail) body.guardianEmail = guardianEmail;
+  }
   const { ok, status, data } = await apiRequest('/auth/google/complete', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ handoff, firstName, lastName, password, accept_legal: acceptLegal, accountType }),
+    body: JSON.stringify(body),
   });
 
   if (!ok) {
@@ -289,5 +303,24 @@ export async function joinWaitlist({ email, name, role, phone }) {
     body: JSON.stringify(body),
   });
   if (!ok) throw new Error(data?.errors?.email?.[0] ?? data?.errors?.phone?.[0] ?? apiMessage('waitlist', data, status));
+  return data;
+}
+
+/**
+ * L'enfant dont le parent a créé le compte entre par son CODE D'ACCÈS (PARENT_SPACE.md §2quater) : ni adresse, ni mot
+ * de passe.
+ * @returns {Promise<{success: boolean, token: string, user: object}>}
+ */
+export async function loginWithAccessCode(code) {
+  const { ok, status, data } = await apiRequest('/auth/access-code', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code }),
+  });
+
+  if (!ok) {
+    throw new ApiError(apiMessage('login', data, status), classifyStatus(status), status);
+  }
+
   return data;
 }

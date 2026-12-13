@@ -86,6 +86,11 @@ export default function Login() {
           <Link to="/register" className="font-semibold text-nav-accent hover:text-nav-accent">
             {t('registerLink')}
           </Link>
+          {/* Les deux autres portes (PARENT_SPACE.md §2quater) : l'enfant qui entre par code, le parent qui entre par lien. */}
+          <span className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1">
+            <Link to="/code" className="font-semibold text-slate-600 underline underline-offset-4 hover:text-slate-800">{t('doors.accessCode')}</Link>
+            <Link to="/parent/entrer" className="font-semibold text-slate-600 underline underline-offset-4 hover:text-slate-800">{t('doors.parent')}</Link>
+          </span>
         </>
       )}
     >

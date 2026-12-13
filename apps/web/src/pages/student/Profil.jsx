@@ -19,6 +19,8 @@ import { useHubScreen } from '../../features/hub/HubStage';
 // chaînes du namespace à la demande `family` et QR (qrcode-generator) — carte
 // paresseuse, sous son propre <Suspense>.
 const ParentLinkCard = lazy(() => import('../../features/family/ParentLinkCard'));
+// L'élève de moins de 15 ans qui attend l'accord de son parent (PARENT_SPACE.md §2quater) — rien pour les autres.
+const GuardianWaiting = lazy(() => import('../../features/family/GuardianWaiting'));
 
 /**
  * Une date d'échéance, sans heure : l'élève a besoin du jour, pas de la
@@ -220,6 +222,7 @@ export default function Profil() {
       </motion.div>
 
       <Suspense fallback={null}>
+        <GuardianWaiting />
         <ParentLinkCard />
       </Suspense>
 

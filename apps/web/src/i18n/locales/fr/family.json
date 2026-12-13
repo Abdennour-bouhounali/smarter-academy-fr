@@ -4,7 +4,11 @@
     "childReport": "Rapport de la semaine",
     "guide": "Réserver l’appareil aux devoirs",
     "studentView": "Ce que voit ton parent",
-    "linkPage": "Le travail de mon enfant"
+    "linkPage": "Le travail de mon enfant",
+    "enter": "Espace parent",
+    "consent": "Votre accord",
+    "addChild": "L’accès de mon enfant",
+    "childAccount": "Le compte de mon enfant"
   },
   "nav": {
     "children": "Mes enfants",
@@ -20,7 +24,9 @@
     "lastSeen": "Dernière activité",
     "never": "Aucune activité pour l’instant",
     "emptyTitle": "Aucun compte d’enfant n’est encore lié",
-    "emptyText": "Liez le compte de votre enfant avec le code qu’il vous donne : vous suivrez son travail chaque semaine."
+    "emptyCreate": "Créez l’accès de votre enfant : une minute suffit, et vous recevrez son rapport chaque dimanche.",
+    "createFirst": "Créer l’accès de mon enfant",
+    "createAnother": "Ajouter un enfant"
   },
   "link": {
     "title": "Lier le compte d’un enfant",
@@ -40,7 +46,14 @@
     "too_many_children": "Vous avez atteint le nombre maximal d’enfants liés.",
     "too_many_parents": "Le compte de cet enfant est déjà lié au nombre maximal de parents.",
     "consent_required": "Votre accord est nécessaire d’abord.",
-    "generic": "L’opération n’a pas abouti. Réessayez."
+    "generic": "L’opération n’a pas abouti. Réessayez.",
+    "request_invalid": "Ce lien ne fonctionne plus : vous avez peut-être déjà répondu. Sinon, vérifiez que vous l’avez ouvert en entier.",
+    "request_closed": "Vous avez déjà répondu à cette demande, ou elle a expiré.",
+    "guardian_email_in_use": "Cette adresse appartient déjà à un compte élève ou enseignant. Demandez à votre enfant d’indiquer une autre adresse.",
+    "sign_in_link_invalid": "Ce lien a déjà servi ou a expiré. Demandez-en un nouveau.",
+    "not_guardian": "Seul le parent qui a donné son accord peut faire cela.",
+    "guardian_must_withdraw": "Vous avez donné votre accord pour ce compte : retirez-le ou supprimez le compte.",
+    "confirmation_mismatch": "Le prénom saisi ne correspond pas."
   },
   "report": {
     "back": "Mes enfants",
@@ -284,5 +297,120 @@
     "cardFooter": "Smarter Academy — les mathématiques du collège, selon le programme officiel",
     "close": "Fermer",
     "errors": "Impossible de préparer les cartes."
+  },
+  "door": {
+    "enter": {
+      "title": "Chaque dimanche, vous savez où il en est en maths.",
+      "emailLabel": "Votre adresse e-mail",
+      "noPassword": "Pas de mot de passe. Nous vous envoyons un lien pour entrer.",
+      "button": "Recevoir mon lien",
+      "sending": "Envoi…",
+      "legal": "En continuant, vous acceptez les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>.",
+      "closed": "La plateforme est en test : les inscriptions sont fermées pour le moment.",
+      "sentTitle": "Regardez votre boîte e-mail.",
+      "sentText": "Nous avons envoyé un lien à {{email}}. Ouvrez-le pour entrer : il fonctionne une fois, pendant 30 minutes.",
+      "sentSpam": "Rien reçu ? Regardez dans les courriers indésirables.",
+      "again": "Changer d’adresse"
+    },
+    "signIn": {
+      "title": "Un instant…",
+      "failedTitle": "Ce lien ne fonctionne plus.",
+      "again": "Recevoir un nouveau lien"
+    },
+    "consent": {
+      "loading": "Chargement…",
+      "title": "{{name}} veut réviser ses maths ici.",
+      "subtitle": "Avant 15 ans, il faut votre accord.",
+      "inviteTitle": "{{name}} vous invite à suivre son travail en maths.",
+      "inviteSubtitle": "Vous recevrez un court rapport chaque dimanche.",
+      "keepTitle": "Ce que nous gardons",
+      "keep": [
+        "Son prénom, son nom et sa classe.",
+        "Ses réponses aux exercices et son temps de travail."
+      ],
+      "neverTitle": "Jamais",
+      "never": [
+        "De publicité, de revente.",
+        "De lien vers un autre site."
+      ],
+      "report": "Vous recevrez son rapport chaque dimanche.",
+      "legal": "En répondant oui, vous acceptez les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>.",
+      "grant": "J’autorise {{name}}",
+      "follow": "Suivre son travail",
+      "refuse": "Je refuse : supprimer son compte",
+      "decline": "Non merci",
+      "refuseConfirm": "Refuser supprime le compte de {{name}} tout de suite. Confirmer ?",
+      "refusedTitle": "C’est noté.",
+      "refusedText": "Le compte a été supprimé. Rien n’est gardé.",
+      "declinedText": "Vous ne recevrez plus de message à ce sujet.",
+      "closedTitle": "Cette demande est close.",
+      "toSpace": "Entrer dans mon espace parent"
+    },
+    "child": {
+      "title": "Qui allez-vous suivre ?",
+      "subtitle": "Une minute, puis c’est fini.",
+      "firstName": "Son prénom",
+      "grade": "Sa classe",
+      "birth": "Sa date de naissance",
+      "agree": "En créant son accès, vous autorisez {{name}} à utiliser Smarter Academy.",
+      "agreeNoName": "En créant son accès, vous autorisez votre enfant à utiliser Smarter Academy.",
+      "what": "Ce que nous gardons",
+      "button": "Créer son accès",
+      "creating": "Création…",
+      "readyTitle": "L’accès de {{name}} est prêt.",
+      "readySubtitle": "Donnez-lui ce code. Rien d’autre n’est nécessaire.",
+      "nextTitle": "Ce qui se passe ensuite",
+      "next": [
+        "{{name}} ouvre smarter-academy.fr et choisit « J’ai un code d’accès ».",
+        "{{name}} joue sa première leçon.",
+        "Dimanche à 18 h, vous recevez son premier rapport."
+      ],
+      "copy": "Copier le code",
+      "copied": "Code copié",
+      "keepIt": "Notez ce code : il ne s’affichera plus. Vous pourrez en créer un nouveau.",
+      "done": "J’ai noté le code"
+    }
+  },
+  "account": {
+    "title": "Le compte de {{name}}",
+    "subtitle": "C’est vous qui décidez : chaque ligne ouvre une chose.",
+    "back": "Son rapport",
+    "missing": "Ce compte n’est pas lié au vôtre.",
+    "invitedOnly": "{{name}} vous a invité à suivre son travail. Son compte lui appartient : vous pouvez seulement arrêter de le suivre, depuis son rapport.",
+    "link": "Le compte de {{name}}",
+    "code": {
+      "title": "Son code d’accès",
+      "hint": "Lui en donner un nouveau",
+      "text": "Un nouveau code remplace l’ancien. {{name}} reste connecté sur les appareils déjà ouverts.",
+      "button": "Créer un nouveau code"
+    },
+    "data": {
+      "title": "Ses données",
+      "hint": "Les télécharger",
+      "text": "Son compte, sa progression, son temps de travail et vos accords, dans un fichier. Ses réponses privées et ses notes n’y sont pas : demandez-les par écrit.",
+      "button": "Télécharger le fichier"
+    },
+    "withdraw": {
+      "title": "Retirer mon accord",
+      "hint": "Son compte se ferme, ses données restent",
+      "text": "{{name}} ne pourra plus entrer. Ses données restent jusqu’à ce que vous supprimiez le compte.",
+      "button": "Retirer mon accord"
+    },
+    "erase": {
+      "title": "Supprimer son compte",
+      "hint": "Tout est effacé, pour de bon",
+      "text": "Le compte de {{name}} et tout son travail sont effacés. Ce geste ne s’annule pas.",
+      "label": "Pour confirmer, tapez le prénom {{name}}",
+      "button": "Supprimer le compte"
+    }
+  },
+  "waiting": {
+    "title": "Ton parent doit donner son accord",
+    "text": "Avant 15 ans, il faut l’accord d’un parent. Nous lui avons écrit.",
+    "textTo": "Avant 15 ans, il faut l’accord d’un parent. Nous avons écrit à {{email}}.",
+    "until": "Sans réponse avant le {{date}}, ton compte est supprimé.",
+    "label": "Une autre adresse de ton parent",
+    "button": "Écrire à cette adresse",
+    "sent": "C’est envoyé. Dis-lui de regarder ses e-mails."
   }
 }

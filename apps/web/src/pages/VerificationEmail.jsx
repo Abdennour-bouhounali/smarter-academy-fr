@@ -158,6 +158,12 @@ export default function VerificationEmail() {
             {t('verifyValidity')}
           </p>
 
+          {user?.consentStatus === 'pending' && (
+            <p data-guardian-note className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">
+              {t('birth.guardianNote')}
+            </p>
+          )}
+
           {feedback && (
             <p role="status" className="mt-5 rounded-xl border border-blue-200 bg-nav-accent-soft p-3 text-center text-sm text-nav-accent">
               {feedback}

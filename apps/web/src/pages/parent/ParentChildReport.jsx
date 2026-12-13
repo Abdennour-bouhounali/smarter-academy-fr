@@ -101,7 +101,12 @@ export default function ParentChildReport() {
             {t('settings.weeklyEmail')}
           </label>
           <div className="mt-4 border-t border-slate-100 pt-4">
-            {!confirming ? (
+            {/* Le parent qui a donné son accord ne « se délie » pas : il gère le compte (PARENT_SPACE.md §2quater). */}
+            {child.guardian ? (
+              <Link to={`/parent/enfants/${studentId}/compte`} className="inline-flex min-h-[44px] items-center font-inter text-sm font-semibold text-nav-accent hover:underline">
+                {t('account.link', { name })} ›
+              </Link>
+            ) : !confirming ? (
               <button type="button" onClick={() => setConfirming(true)} className="min-h-[44px] font-inter text-sm font-semibold text-red-600 hover:underline">
                 {t('settings.unlink')}
               </button>

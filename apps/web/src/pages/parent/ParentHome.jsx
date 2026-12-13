@@ -104,8 +104,16 @@ export default function ParentHome() {
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center">
           <UserPlus size={28} className="mx-auto text-indigo-500" aria-hidden="true" />
           <p className="mt-2 font-space font-bold text-slate-900">{t('home.emptyTitle')}</p>
-          <p className="mt-1 font-inter text-sm text-slate-600">{t('home.emptyText')}</p>
+          <p className="mt-1 font-inter text-sm text-slate-600">{t('home.emptyCreate')}</p>
         </div>
+      )}
+
+      {/* Le parent crée l'accès de son enfant : ce geste est son accord (PARENT_SPACE.md §2quater). */}
+      {children && (
+        <Link to="/parent/enfant" className="flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-nav-accent px-4 font-space font-bold text-white hover:bg-[#3350c4]">
+          <UserPlus size={18} aria-hidden="true" />
+          {t(children.length === 0 ? 'home.createFirst' : 'home.createAnother')}
+        </Link>
       )}
 
       <section className="grid gap-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 lg:grid-cols-2">

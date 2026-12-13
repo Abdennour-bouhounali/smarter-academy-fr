@@ -1,10 +1,9 @@
 import { Suspense, useContext } from 'react';
-import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LogOut, ShieldCheck, Users } from 'lucide-react';
 import ScrollToTop from '../common/ScrollToTop';
 import { AuthContext } from '../../context/AuthContext';
-import { needsName } from '../../utils/personName';
 import { getDisplayName } from '../../utils/userDisplay';
 
 const LINKS = [
@@ -22,20 +21,15 @@ const LINKS = [
  * les deux liens et une icône de sortie ; le nom et les libellés longs
  * n'apparaissent qu'à partir de `sm` / `md`.
  *
- * Une garde, comme l'enseignant : « prénom et nom ». L'élève lit le nom de son
- * parent dans « Les parents liés à ton compte » ; un compte sans nom passe par
- * /parent/bienvenue. Le rôle est vérifié par ProtectedRoute ; la vraie porte
- * reste le serveur (can:parent + lien actif).
+ * Aucune étape « prénom et nom » depuis le 2026-12-13 : le parent entre avec sa seule
+ * adresse (PARENT_SPACE.md §2quater). Le rôle est vérifié par ProtectedRoute ; la
+ * vraie porte reste le serveur (can:parent + lien actif).
  */
 export default function ParentLayout() {
   const { t } = useTranslation('family');
   const { user, logout } = useContext(AuthContext);
-  const location = useLocation();
   const navigate = useNavigate();
 
-  if (needsName(user)) {
-    return <Navigate to="/parent/bienvenue" replace state={{ from: location.pathname + location.search }} />;
-  }
 
   const handleLogout = async () => {
     await logout();

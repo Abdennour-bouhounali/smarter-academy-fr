@@ -111,6 +111,13 @@ const DeviceGuidePage = lazy(() => import('./pages/parent/DeviceGuidePage'));
 const StudentParentView = lazy(() => import('./pages/student/ParentView'));
 // « lien parent » : la page PUBLIQUE du parent, sans compte (owner, 2026-10-23).
 const ParentLinkPage = lazy(() => import('./pages/parent/ParentLinkPage'));
+// L'accord du parent, son lien d'entrée, l'accès de son enfant, le code de l'enfant (PARENT_SPACE.md §2quater).
+const ParentEnter = lazy(() => import('./pages/parent/ParentEnter'));
+const ParentSignIn = lazy(() => import('./pages/parent/ParentSignIn'));
+const ConsentPage = lazy(() => import('./pages/parent/ConsentPage'));
+const AddChild = lazy(() => import('./pages/parent/AddChild'));
+const ChildAccount = lazy(() => import('./pages/parent/ChildAccount'));
+const AccessCodeLogin = lazy(() => import('./pages/AccessCodeLogin'));
 // « Espace établissement » : le directeur d'un établissement (SCHOOL_ADMIN_SPACE.md).
 // Tout est paresseux ; les chaînes sont dans `idara` (à la demande).
 const SchoolLayout = lazy(() => import('./components/layout/SchoolLayout'));
@@ -553,6 +560,11 @@ function AppRoutes() {
           coquille, téléphone d'abord. Le jeton est la porte ; le serveur la
           garde (ParentAccessLinkService). PARENT_SPACE.md §2. */}
       <Route path="/p/:token" element={<ParentLinkPage />} />
+      {/* Les portes du parent, hors de toute coquille, téléphone d'abord (PARENT_SPACE.md §2quater) : son entrée par
+          un lien envoyé à son adresse, et la page d'accord qu'ouvre le courriel quand son enfant s'est inscrit seul. */}
+      <Route path="/parent/entrer" element={<ParentEnter />} />
+      <Route path="/entrer/:token" element={<ParentSignIn />} />
+      <Route path="/accord/:token" element={<ConsentPage />} />
 
       {/* Le lien d'un établissement pour ses professeurs : un professeur connecté le suit et rejoint
           l'établissement (le jeton est la porte, SchoolStructureController). */}
@@ -568,6 +580,9 @@ function AppRoutes() {
           d'un enfant derrière un LIEN ACTIF (ParentLinkService::activeLink). */}
       <Route path="/parent" element={<ProtectedRoute allowedRoles={['parent']} />}>
         <Route path="bienvenue" element={<CompleteName />} />
+        {/* Le parent crée l'accès de son enfant : plein écran, une question, un bouton. */}
+        <Route path="enfant" element={<AddChild />} />
+        <Route path="enfants/:studentId/compte" element={<ChildAccount />} />
         <Route element={<ParentLayout />}>
           <Route index element={<ParentHome />} />
           <Route path="enfants/:studentId" element={<ParentChildReport />} />
@@ -603,6 +618,8 @@ function AppRoutes() {
             session ouverte, donc aucun risque de les montrer ici. */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        {/* L'enfant dont le parent a créé le compte entre par son code d'accès. */}
+        <Route path="/code" element={<AccessCodeLogin />} />
         <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
         <Route path="/reinitialiser-mot-de-passe" element={<ResetPassword />} />
         <Route path="/methode" element={<Methode />} />

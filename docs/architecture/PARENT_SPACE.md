@@ -179,8 +179,17 @@ What still works for an existing parent account:
 
 ## 2quater. The parent's agreement, her account, the child's code (owner, 2026-12-13)
 
-> **Status.** The API below is built and tested (`ParentalConsentTest`, 25 tests). The web pages are `Planned` until
-> their own line says otherwise. Registration is still closed by the admin switch, and **the privacy page still says
+> **Status.** The API below is built and tested (`ParentalConsentTest`, 25 tests). The web pages are built
+> (2026-12-13) and walked once on a real local API at 390×844 and 1366×768 (`apps/web/e2e/parent-consent.mjs`; not
+> seen by the owner): `/parent/entrer` (the e-mail, no password), `/entrer/:token` (the link), `/accord/:token` (the
+> consent page: one « J’autorise », one « Je refuse »; a closed link offers the way into the parent's space),
+> `/parent/enfant` (first name, class, birth date, then the access code shown once), `/parent/enfants/:id/compte` (new
+> code, data, withdraw, delete — one line each), `/code` (the child's door); the sign-up forms (`Register.jsx`,
+> `AuthGoogle.jsx`) ask a student's birth date and, under 15, a parent's address (`features/family/BirthGuardianFields.jsx`);
+> a waiting child sees `features/family/GuardianWaiting.jsx` on his profile and a note on `/verification-email`. The
+> parent's home (`ParentHome.jsx`) is still the old page with one more button: « Aujourd'hui / Chapitres / Compte » of
+> the mockup is phase 5, `Planned`. A child created by a parent has no last name: the existing name step asks it at
+> his first entry. Registration is still closed by the admin switch, and **the privacy page still says
 > that no parental consent is collected** (`pages/legal/Confidentialite.jsx` §6 bis): it must be rewritten and read by a
 > lawyer before registration opens (FRANCE_REBUILD_PLAN §7, point 4). Plan:
 > `docs/reports/PARENT_ACCOUNT_AND_REPORT_PLAN.md`; screens: `docs/reports/mockups/espace-parent.html`.

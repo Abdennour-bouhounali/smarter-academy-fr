@@ -10,6 +10,8 @@ import ClassJoinNotice from '../components/auth/ClassJoinNotice';
 import LegalConsentCheckbox from '../components/auth/LegalConsentCheckbox';
 import GoogleButton from '../components/auth/GoogleButton';
 import PersonNameFields from '../components/auth/PersonNameFields';
+import BirthGuardianFields from '../features/family/BirthGuardianFields';
+import { needsGuardian } from '../features/family/age';
 import AuthShell, { AuthDivider, AuthSubmit, authInputClass } from '../components/auth/AuthShell';
 import { normalizeName, personNameErrors } from '../utils/personName';
 
@@ -19,6 +21,9 @@ export default function Register() {
   const [names, setNames] = useState({ firstName: '', lastName: '' });
   const [nameErrors, setNameErrors] = useState({});
   const [email, setEmail] = useState('');
+  // La date de naissance d'un élève et, avant 15 ans, l'adresse d'un parent (PARENT_SPACE.md §2quater).
+  const [family, setFamily] = useState({ birthDate: '', guardianEmail: '' });
+  const [familyErrors, setFamilyErrors] = useState({});
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [acceptLegal, setAcceptLegal] = useState(false);
@@ -34,8 +39,8 @@ export default function Register() {
   const [pendingJoin] = useState(() => readPendingClassJoin());
   // Le TYPE de compte se choisit ici : élève (défaut) ou enseignant
   // (`?type=enseignant`). Un seul formulaire, une seule vérification
-  // d'adresse ; le serveur tient la liste blanche. Le parent n'a PAS de compte
-  // à créer : il lit par le « lien parent » (PARENT_SPACE.md §2, 2026-10-23).
+  // d'adresse ; le serveur tient la liste blanche. Le parent n'a pas de formulaire
+  // ici : il entre par un lien envoyé à son adresse, /parent/entrer (PARENT_SPACE.md §2quater).
   const [registration, setRegistration] = useState(null);
   useEffect(() => {
     let alive = true;
@@ -94,6 +99,17 @@ export default function Register() {
     // Contrôle côté navigateur : il évite un aller-retour inutile, et rien
     // de plus. Le serveur refuse de toute façon une inscription sans
     // consentement — c'est lui qui fait foi (voir AuthController::register).
+    // L'élève : sa date de naissance et, avant 15 ans, un parent dont l'adresse n'est pas la sienne. Le serveur
+    // applique la même règle (StudentSignupConsent) ; ici on évite seulement l'aller-retour.
+    const minor = accountType === 'student' && needsGuardian(family.birthDate);
+    const guardian = family.guardianEmail.trim();
+    const missing = {};
+    if (accountType === 'student' && !family.birthDate) missing.birthDate = t('birth.required');
+    if (minor && !guardian) missing.guardianEmail = t('birth.guardianRequired');
+    if (minor && guardian && guardian.toLowerCase() === email.trim().toLowerCase()) missing.guardianEmail = t('birth.guardianSame');
+    setFamilyErrors(missing);
+    if (Object.keys(missing).length > 0) return;
+
     if (!acceptLegal) {
       setConsentError(
         tm('consent.required'),
@@ -110,6 +126,8 @@ export default function Register() {
         password,
         acceptLegal,
         accountType,
+        birthDate: family.birthDate,
+        guardianEmail: minor ? guardian : '',
         ...(pendingJoin && accountType === 'student' ? { classJoinLink: pendingJoin.token, classJoinConsent: true } : {}),
       });
       login(data.user, data.token);
@@ -165,6 +183,10 @@ export default function Register() {
           <Link to="/login" className={`font-semibold ${isTeacher ? 'text-teal-700 hover:text-teal-800' : 'text-nav-accent hover:text-nav-accent'}`}>
             {t('loginLink')}
           </Link>
+          {/* Le parent n'a ni formulaire ni mot de passe : une adresse, un lien (PARENT_SPACE.md §2quater). */}
+          <span className="mt-2 block">
+            <Link to="/parent/entrer" className="font-semibold text-slate-600 underline underline-offset-4 hover:text-slate-800">{t('doors.parent')}</Link>
+          </span>
         </>
       )}
     >
@@ -217,6 +239,20 @@ export default function Register() {
             className={`mt-1.5 text-start ${authInputClass(tone)}`}
           />
         </div>
+
+        {!isTeacher && (
+          <BirthGuardianFields
+            idPrefix="register"
+            birthDate={family.birthDate}
+            guardianEmail={family.guardianEmail}
+            onChange={(next) => {
+              setFamily(next);
+              setFamilyErrors({});
+            }}
+            errors={familyErrors}
+            disabled={loading}
+          />
+        )}
 
         <div>
           <label htmlFor="password" className="block text-sm font-medium text-slate-700">
