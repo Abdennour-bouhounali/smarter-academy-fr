@@ -123,14 +123,15 @@ export function readLength(s) {
     .replace(/\*\*/g, '').length;
 }
 
-/** The longest choice a parcel can carry, read (20 px, two lines in its box). */
+/** The longest choice a parcel can carry, read (two lines in its box). */
 const PARCEL_MAX = 26;
-/** The longest question the parcels' card can carry above them. */
+/** The longest question the shelter's screen can carry above its parcels. */
 const ZONE_ASK_MAX = 150;
 
 /**
- * How a question is met: `typed` — a shelter's screen with a field in its own shape; `parcels` — a choice on balloons;
- * `buttons` — a choice too long for a parcel (or one that needs its figure, its table) asked at a shelter as big keys.
+ * How a question is met — ALWAYS at a stop, Zéro standing at a shelter (owner, 2026-12-13: « the robot-velo must always
+ * stops in every question »): `typed` — the screen with a field in its own shape; `parcels` — a choice on balloon parcels
+ * hung in the screen; `buttons` — a choice too long for a parcel (or one that needs its figure, its table) as big keys.
  */
 export function modeOf(content) {
   const q = content?.question;

@@ -1,15 +1,18 @@
 // THE WALK OF « Ma boussole » as a journey (`/espace/boussole`, features/compass/journey/; the owner's validated mockup
 // docs/reports/mockups/boussole-jeu.html). Played on a running vite of this tree at 1366×768, the compass API DOUBLED
 // IN THE BROWSER with the shapes of apps/api (CompassController / CompassService, 2026-12-13): its state lives in
-// localStorage so a reload resumes from it. The flag `compass` is OFF in config/features.js: the walk serves that
-// module with `compass: true` (page.route) — the file is never changed.
+// localStorage so a reload resumes from it; an answer carries `feedback: { text, rule }` like CompassService::feedbackOf.
 //
-// It plays: the arrival → « Ta classe » (three stops tapped) → a typed stop right (Enter) → a typed stop wrong (« Valider »)
-// → a parcel caught by a click → a parcel caught by the jump key → riding under every parcel (« Pas sûr ») → « Pas sûr »
-// at a shelter → a long choice asked as big keys → the end of the round → « Continuer » → a reload in the middle of the
-// round (the question already served is asked again, the petals are kept) → the end of round 2 → « Voir ma carte » (the
-// server's states, ONE « Commence ici ») → « Mon plan » → « Le point » (?point=) → its terminus → /espace/plan?fait=1 →
-// a point on a chapter with no question → /espace/plan?fait=0. No console error; a screenshot per moment.
+// EVERY question is asked at a stop, Zéro standing (owner, 2026-12-13), and after EVERY answer the shelter's screen is a
+// feedback card that stays — nothing moves — until « On repart ▶ ». It plays: the arrival → « Ta classe » (three stops
+// tapped) → a typed stop right (Enter; « Ta méthode ») → a typed stop wrong (« Valider »; his answer, the remark, « La
+// règle », a long LaTeX feedback that must fit) → a parcel at the shelter by a click → a parcel by ← → and Entrée (wrong:
+// no parcel is ever marked right) → « Pas sûr » on the parcels → a parcel by its number key → a long choice as big keys →
+// the end of the round → « Continuer » → a reload in the middle of the round (the question already served is asked again,
+// the petals are kept) → the end of round 2 → « Voir ma carte » (the server's states, ONE « Commence ici ») → « Mon plan »
+// → « Le point » (?point=) → /espace/plan?fait=1 → a point on a chapter with no question → /espace/plan?fait=0. Between
+// stops each stretch design (turbo, ramp, balloons, cones, bunting, parade) is met at least once. No console error; a
+// screenshot per moment.
 //   E2E_BASE=http://localhost:5197 node apps/web/e2e/compass-journey.mjs <outDir>
 import { createWalk, BASE } from './lib/walk.mjs';
 import { ITEMS, UNITS } from '../../../packages/core/curriculum/fr/net/learningNet.js';
@@ -36,7 +39,27 @@ function compassDouble([items, readiness]) {
   const load = () => JSON.parse(localStorage.getItem(KEY) || 'null') ?? { profile: null, active: null, last: null, served: 0, n: 0 };
   const save = (s) => localStorage.setItem(KEY, JSON.stringify(s));
   const availability = Object.fromEntries(items.map((id) => [id, [1, 2]]));
-  const PLAN = ['typed', 'typed', 'parcels', 'parcels', 'parcels', 'typed', 'buttons', 'typed'];
+  const PLAN = ['typed', 'typed', 'parcels', 'parcels', 'parcels', 'parcels', 'buttons', 'typed'];
+  // the bank's remarks, as CompassService::feedbackOf sends them: right → the worked correction; else the remark on a
+  // wrong answer and a direction hint — never the expected answer
+  const FEEDBACK = {
+    q1: {
+      correct: 'Les $\\dfrac{3}{4}$ de $28$, c’est $28 \\times \\dfrac{3}{4} = \\dfrac{84}{4} = 21$ : $21$ €.',
+      incorrect:
+        'Tu as sans doute calculé autre chose que $28 \\times \\dfrac{3}{4}$. Prendre une fraction d’une quantité, ce n’est ni lui ajouter la fraction, ni la diviser par le numérateur seul. On peut couper la quantité en parts égales selon le dénominateur, puis en prendre autant que le numérateur : $\\dfrac{28}{4}$ donne une part, et l’on en garde $3$. Vérifie aussi que ton résultat est plus petit que $28$, puisque $\\dfrac{3}{4} < 1$. Enfin, relis la question : on attend un montant en euros, sans écrire l’unité dans la case.',
+      hint: 'Pour prendre $\\dfrac{a}{b}$ d’une quantité $Q$, on calcule $Q \\times \\dfrac{a}{b}$, ou $(Q \\div b) \\times a$.',
+    },
+    q2: {
+      correct: '$12 = 6 \\times 2$ et $18 = 6 \\times 3$, et $2$ et $3$ n’ont plus de diviseur commun autre que $1$.',
+      incorrect: 'Ce nombre divise bien $12$ et $18$, mais il en existe un plus grand qui les divise tous les deux.',
+      hint: 'Le PGCD est le PLUS GRAND des diviseurs communs : liste les diviseurs de chacun.',
+    },
+    q3: {
+      correct: 'Une fraction est irréductible quand on ne peut plus la simplifier.',
+      incorrect: 'Ce critère ne suffit pas : pense à ce qui permet de simplifier une fraction.',
+      hint: 'On simplifie en divisant le numérateur et le dénominateur par un même diviseur commun.',
+    },
+  };
   const TYPED = {
     statement: { content: 'Prendre une fraction d’une quantité, c’est multiplier cette quantité par la fraction.', formulas: null, table: null, figure: null },
     question: { id: 'q1', statement: 'Calcule les $\\dfrac{3}{4}$ de 28 €.', answerType: 'rational', answerFormat: 'Un nombre entier, sans unité' },
@@ -126,11 +149,14 @@ function compassDouble([items, readiness]) {
       if (q[2] === 'answers') {
         if (!a.pending || a.pending.id !== body.answerId) return err(422, 'compass_no_pending');
         const unsure = Boolean(body.unsure) || body.answer === null;
-        const correct = !unsure && RIGHT[a.pending.content.question.id](body.answer);
+        const qid = a.pending.content.question.id;
+        const correct = !unsure && RIGHT[qid](body.answer);
+        const fbk = FEEDBACK[qid];
+        const feedback = correct ? { text: fbk.correct, rule: null } : { text: fbk.incorrect, rule: fbk.hint };
         a.answers.push({ itemId: a.pending.itemId, level: a.pending.level, correct, unsure });
         a.pending = null;
         save(s);
-        return json(200, { success: true, result: { correct, unsure } });
+        return json(200, { success: true, result: { correct, unsure, feedback } });
       }
       if (a.kind === 'check') s.last = { ...a, finishedAt: '2026-12-13T10:30:00+01:00', bands: {} };
       s.active = null;
@@ -144,12 +170,6 @@ function compassDouble([items, readiness]) {
 await w.run(async () => {
   const { page, ctx } = await w.student({ uid: 9700, lessonId: 'none', url: `${BASE}/brand/mark-color.svg` });
   await ctx.addInitScript(compassDouble, [items3e, READINESS]);
-  // the flag `compass` is OFF in the source: this walk serves the module with it ON
-  await ctx.route(/\/src\/config\/features\.js(\?.*)?$/, async (route) => {
-    const res = await route.fetch();
-    const text = (await res.text()).replace('compass: false', 'compass: true');
-    await route.fulfill({ response: res, body: text });
-  });
   // « Mon plan » (/espace/plan) is another page with its own walk (study-plan.mjs): here it is an empty stub, so this walk
   // checks only that the journey goes there
   await ctx.route(/\/src\/pages\/student\/PlanPage\.jsx(\?.*)?$/, (route) =>
@@ -161,48 +181,83 @@ await w.run(async () => {
   const calls = () => page.evaluate(() => window.__cjCalls);
   const ff = (sec) => page.evaluate((s) => window.__cj.ff(s), sec);
 
-  /** Rides on (game time) until a stop is on screen: a shelter's screen, or the parcels ready. → 'typed' | 'buttons' | 'parcels' | a screen's name */
+  const stoppedAt = []; // the bike's mode at each question shown: always 'stopped'
+  const DESIGNS_SEEN = new Set(); // the stretch designs laid before the stops
+  /** Rides on (game time) until a stop's screen is up (→ 'typed' | 'buttons' | 'parcels'), or another screen's name. */
   const arrive = async () => {
-    for (let i = 0; i < 80; i += 1) {
+    for (let i = 0; i < 90; i += 1) {
       const at = await page.evaluate(() => {
         const name = document.querySelector('[data-cj-screen-name]')?.dataset.cjScreenName;
         if (name !== 'ride') return name;
-        const scr = document.querySelector('[data-cj-screen]');
-        if (scr && !document.querySelector('[data-cj-verdict]')) return scr.dataset.cjScreen;
-        if (document.querySelector('[data-cj-zone-card]') && document.querySelector('.cj-parcel.is-ready') && !document.querySelector('[data-cj-verdict]')) return 'parcels';
-        return null;
+        return document.querySelector('[data-cj-screen]')?.dataset.cjScreen ?? null;
       });
-      if (at) return at;
+      if (at) {
+        if (['typed', 'buttons', 'parcels'].includes(at)) {
+          const [mode, designs] = await page.evaluate(() => [window.__cj.mode(), window.__cj.designs()]);
+          stoppedAt.push(mode);
+          designs.forEach((d) => DESIGNS_SEEN.add(d));
+        }
+        return at;
+      }
       await ff(0.5);
       await page.waitForTimeout(40);
     }
     throw new Error('no stop reached');
   };
-  const verdictIs = async (kind, where) => {
-    await until(() => document.querySelector('[data-cj-verdict]'), null, 10000);
-    const v = await page.getAttribute('[data-cj-verdict]', 'data-cj-verdict');
-    w.check(v === kind, `${where}: the server's verdict is shown — « ${kind} » (got ${v})`);
+  /** After an answer: the feedback card, its verdict, a text, it fits; Zéro stays stopped and nothing moves for 1.5 s. */
+  const feedbackIs = async (kind, where, { look = true } = {}) => {
+    await until(() => document.querySelector('[data-cj-feedback]'), null, 10000);
+    const v = await page.getAttribute('[data-cj-feedback]', 'data-cj-feedback');
+    w.check(v === kind, `${where}: the server's verdict « ${kind} » (got ${v})`);
+    if (!look) return '';
+    await page.waitForTimeout(200);
+    const s0 = await page.evaluate(() => [window.__cj.scroll(), window.__cj.mode()]);
+    await page.waitForTimeout(1500);
+    const s1 = await page.evaluate(() => [window.__cj.scroll(), window.__cj.mode(), Boolean(document.querySelector('[data-cj-feedback]'))]);
+    w.check(s0[1] === 'stopped' && s1[1] === 'stopped' && Math.abs(s1[0] - s0[0]) < 1 && s1[2], `${where}: the card stays and nothing moves until « On repart » (scroll ${s0[0].toFixed(0)} → ${s1[0].toFixed(0)}, ${s1[1]})`);
+    const fit = await page.evaluate(() => {
+      const b = document.querySelector('.cj-fb__body');
+      const card = document.querySelector('[data-cj-feedback]');
+      const go = document.querySelector('[data-cj-go]').getBoundingClientRect();
+      const c = card.getBoundingClientRect();
+      return { over: b.scrollHeight - b.clientHeight, step: card.dataset.cjFitStep, goIn: go.bottom <= c.bottom + 1 && go.right <= c.right + 1 };
+    });
+    w.check(fit.over <= 1 && fit.goIn, `${where}: the card fits its screen (overflow ${fit.over}px, fit step ${fit.step})`);
+    const text = (await page.locator('[data-cj-feedback]').innerText()).replace(/\s+/g, ' ').trim();
+    w.check(text.length > 25, `${where}: a feedback text is shown (« ${text.slice(0, 90)}… »)`);
+    return text;
   };
-  const afterVerdict = () => until(() => !document.querySelector('[data-cj-verdict]'), null, 10000);
+  /** « On repart ▶ »: by the key or the button; the card leaves and he rides. */
+  const goOn = async (byKey = false) => {
+    if (byKey) {
+      await page.waitForTimeout(300);
+      await page.keyboard.press('Enter');
+    } else await page.click('[data-cj-go]');
+    await until(() => !document.querySelector('[data-cj-feedback]'), null, 10000);
+  };
   const typeAnswer = async (value) => {
     const box = page.locator('[data-cj-screen] input[data-template-box]').first();
     await box.click();
     await box.fill('');
     await page.keyboard.type(value);
   };
-  /** Rides through the parcels without jumping: « Pas sûr ». */
-  const rideUnder = async () => {
-    for (let i = 0; i < 40 && !(await page.$('[data-cj-verdict]')); i += 1) await ff(0.5);
-  };
+  const order = () => page.$$eval('[data-cj-sparcel]', (ns) => ns.map((n) => n.dataset.cjChoiceId));
   /** A quick answer to whatever stop is reached (the stops after the ones the walk looks at). */
   const answerAny = async (at) => {
     if (at === 'typed') {
       await typeAnswer('21');
       await page.keyboard.press('Enter');
     } else if (at === 'buttons') await page.click('[data-cj-choice="0"]');
-    else await rideUnder();
-    await until(() => document.querySelector('[data-cj-verdict]'), null, 10000);
-    await afterVerdict();
+    else await page.click('[data-cj-sparcel="0"]');
+    await until(() => document.querySelector('[data-cj-feedback]'), null, 10000);
+    await goOn();
+  };
+  /** A moment of the stretch after a stop (game time), for its screenshot. */
+  const stretchShot = async (i, sec) => {
+    await ff(sec);
+    await page.waitForTimeout(120);
+    const d = await page.evaluate(() => window.__cj.designs().at(-1));
+    await w.shot(page, `stretch${i}-${d}`);
   };
   const petals = async () => Number(await page.getAttribute('[data-cj-rose]', 'data-cj-rose'));
 
@@ -236,82 +291,85 @@ await w.run(async () => {
   await page.waitForTimeout(220);
   await w.shot(page, 'ride-jump');
 
-  // ── 3. a typed stop, right (Enter) ──
+  // ── 3. a typed stop, right (Enter), « Ta méthode » ──
   let at = await arrive();
   w.expect(at === 'typed', `stop 1 is a typed question at a shelter (${at})`);
   await page.waitForTimeout(500);
   await w.shot(page, 'stop1-typed');
   await typeAnswer('21');
   await page.keyboard.press('Enter');
-  await verdictIs('right', 'stop 1');
+  await feedbackIs('right', 'stop 1');
+  w.check(await page.isVisible('[data-cj-feedback] [data-cj-fb-text]'), 'stop 1: the worked correction is shown');
   await w.shot(page, 'stop1-right');
   w.check(Number(await page.getAttribute('[data-cj-stars]', 'data-cj-stars')) >= 3, 'stop 1: +3 stars');
-  await afterVerdict();
+  await goOn(true);
+  await stretchShot(1, 2.2);
 
-  // ── 4. a typed stop, wrong (« Valider ») ──
+  // ── 4. a typed stop, wrong (« Valider »): his answer, the remark, the rule — and a long LaTeX text that must fit ──
   at = await arrive();
   w.expect(at === 'typed', `stop 2 is typed (${at})`);
   await typeAnswer('20');
   await page.click('[data-cj-check]');
-  await verdictIs('wrong', 'stop 2');
-  const scr = await page.locator('[data-cj-screen]').innerText();
-  w.check(!/21/.test(scr), `stop 2: the right answer is never shown (« ${scr.replace(/\s+/g, ' ').trim()} »)`);
+  const fb2 = await feedbackIs('wrong', 'stop 2');
+  w.check(!/21/.test(fb2), 'stop 2: the right answer is never shown');
+  w.check(await page.isVisible('[data-cj-yours]'), 'stop 2: his answer as he gave it');
+  w.check(await page.isVisible('[data-cj-fb-rule]'), 'stop 2: « La règle »');
+  const raw2 = await page.$$eval('[data-cj-feedback] .katex', (ns) => ns.length);
+  w.check(raw2 >= 3, `stop 2: the feedback's symbols are KaTeX (${raw2})`);
   await w.shot(page, 'stop2-wrong');
-  await afterVerdict();
+  await goOn();
+  await stretchShot(2, 2.6);
 
-  // ── 5. a parcel caught by a click ──
+  // ── 5. the parcels at the shelter: a click ──
   at = await arrive();
-  w.expect(at === 'parcels', `stop 3 is the parcels (${at})`);
-  await page.waitForTimeout(400);
+  w.expect(at === 'parcels', `stop 3 is the parcels at the shelter (${at})`);
+  await page.waitForTimeout(700);
   await w.shot(page, 'stop3-parcels');
-  const order3 = await page.$$eval('.cj-parcel', (ns) => ns.map((n) => n.dataset.cjChoiceId));
-  const k6 = order3.indexOf('a'); // « 6 », the right one
-  // he waits until that parcel is on screen, then clicks it (Zéro jumps by himself under it)
-  await page.evaluate((k) => {
-    for (let i = 0; i < 1200 && !(window.__cj.parcelDx(k) < 600); i += 1) window.__cj.ride.step(1 / 60);
-  }, k6);
-  const box6 = await page.locator(`.cj-parcel[data-cj-parcel="${k6}"] .cj-parcel__box`).boundingBox();
-  await page.mouse.click(box6.x + box6.width / 2, box6.y + box6.height / 2);
-  for (let i = 0; i < 30 && !(await page.$('[data-cj-verdict]')); i += 1) await ff(0.25);
-  await verdictIs('right', 'stop 3 (click)');
-  await page.waitForTimeout(250);
-  await w.shot(page, 'stop3-caught');
-  await afterVerdict();
+  const order3 = await order();
+  await page.click(`[data-cj-sparcel="${order3.indexOf('a')}"]`);
+  await feedbackIs('right', 'stop 3 (click)');
+  await w.shot(page, 'stop3-right');
+  await goOn();
+  await stretchShot(3, 2.4);
 
-  // ── 6. a parcel caught by the jump key ──
+  // ── 6. the parcels: ← → and Entrée, a wrong one ──
   at = await arrive();
   w.expect(at === 'parcels', `stop 4 is the parcels (${at})`);
-  const order4 = await page.$$eval('.cj-parcel', (ns) => ns.map((n) => n.dataset.cjChoiceId));
+  await page.waitForTimeout(700);
+  const order4 = await order();
   w.check(order4.join() !== order3.join(), `stop 4: the parcels are dealt in a new order (${order3.join(' ')} → ${order4.join(' ')})`);
   const k3 = order4.indexOf('b'); // « 3 », a wrong one
-  await page.evaluate((k) => {
-    for (let i = 0; i < 1200 && !(window.__cj.parcelDx(k) < 95); i += 1) window.__cj.ride.step(1 / 60);
-  }, k3);
-  await page.keyboard.press('ArrowUp');
-  for (let i = 0; i < 30 && !(await page.$('[data-cj-verdict]')); i += 1) await ff(0.1);
-  await verdictIs('wrong', 'stop 4 (jump key)');
-  const shown = await page.$$eval('.cj-parcel.is-right', (ns) => ns.length);
-  w.check(shown === 0, 'stop 4: a wrong catch never shows which parcel was right');
-  await page.waitForTimeout(250);
+  for (let i = 0; i < k3; i += 1) await page.keyboard.press('ArrowRight');
+  w.check((await page.getAttribute('.cj-sparcel.is-sel', 'data-cj-choice-id')) === 'b', 'stop 4: → moves the choice to the parcel « 3 »');
+  await page.keyboard.press('Enter');
+  const fb4 = await feedbackIs('wrong', 'stop 4 (keys)');
+  const marked = await page.$$eval('.is-right, [data-cj-sparcel]', (ns) => ns.length);
+  w.check(marked === 0 && !/\b6\b/.test(fb4.replace(/6\s*×/g, '')), 'stop 4: a wrong choice never marks or names the right parcel');
   await w.shot(page, 'stop4-wrong');
-  await afterVerdict();
+  await goOn(true);
+  await stretchShot(4, 2.0);
 
-  // ── 7. under every parcel: « Pas sûr » ──
+  // ── 7. the parcels: « Pas sûr » ──
   at = await arrive();
   w.expect(at === 'parcels', `stop 5 is the parcels (${at})`);
   const starsBefore = Number(await page.getAttribute('[data-cj-stars]', 'data-cj-stars'));
-  await rideUnder();
-  await verdictIs('unsure', 'stop 5 (rode under all)');
-  await w.shot(page, 'stop5-unsure');
-  await afterVerdict();
-  w.check(Number(await page.getAttribute('[data-cj-stars]', 'data-cj-stars')) >= starsBefore + 1, 'stop 5: « Pas sûr » gives a star');
-
-  // ── 8. « Pas sûr » at a shelter ──
-  at = await arrive();
-  w.expect(at === 'typed', `stop 6 is typed (${at})`);
   await page.click('[data-cj-unsure]');
-  await verdictIs('unsure', 'stop 6 (« Pas sûr »)');
-  await afterVerdict();
+  await feedbackIs('unsure', 'stop 5 (« Pas sûr »)');
+  w.check(await page.isVisible('[data-cj-fb-rule]'), 'stop 5: « Pas sûr » gets the rule');
+  await w.shot(page, 'stop5-unsure');
+  w.check(Number(await page.getAttribute('[data-cj-stars]', 'data-cj-stars')) >= starsBefore + 1, 'stop 5: « Pas sûr » gives a star');
+  await goOn();
+  await stretchShot(5, 2.6);
+
+  // ── 8. the parcels: a number key ──
+  at = await arrive();
+  w.expect(at === 'parcels', `stop 6 is the parcels (${at})`);
+  await page.waitForTimeout(700);
+  const order6 = await order();
+  await page.keyboard.press(String(order6.indexOf('a') + 1));
+  await feedbackIs('right', 'stop 6 (number key)', { look: false });
+  await goOn();
+  await stretchShot(6, 2.2);
 
   // ── 9. a long choice: big keys at a shelter ──
   at = await arrive();
@@ -319,8 +377,9 @@ await w.run(async () => {
   await page.waitForTimeout(400);
   await w.shot(page, 'stop7-buttons');
   await page.locator('[data-cj-choice]', { hasText: 'n’ont que 1' }).click();
-  await verdictIs('right', 'stop 7');
-  await afterVerdict();
+  await feedbackIs('right', 'stop 7', { look: false });
+  await goOn();
+  await stretchShot(7, 3.0);
 
   // ── 10. stop 8, then the round's end ──
   at = await arrive();
@@ -398,4 +457,8 @@ await w.run(async () => {
   await page.goto(`${BASE}/espace/boussole?point=chapitre-inconnu`, { waitUntil: 'domcontentloaded' });
   await page.waitForURL(/fait=0/, { timeout: 30000 }).catch(() => {});
   w.check(urls.some((u) => /\/espace\/plan\?fait=0$/.test(u)), `point with no question: straight back to /espace/plan?fait=0 (${urls.join(' → ')})`);
+
+  // ── the whole walk ──
+  w.check(stoppedAt.length >= 20 && stoppedAt.every((m) => m === 'stopped'), `every question was asked with the bike stopped (${stoppedAt.length} questions: ${[...new Set(stoppedAt)].join(', ')})`);
+  w.check(DESIGNS_SEEN.size === 6, `every stretch design was met (${[...DESIGNS_SEEN].join(', ')})`);
 });

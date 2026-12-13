@@ -316,10 +316,12 @@
 /* the shelter's screen (a typed question, or a long choice as big keys) */
 .cj-screen {
   position: absolute;
-  left: 540px;
-  top: 196px;
-  width: 760px;
-  height: 336px;
+  /* inside the shelter's drawn frame (worldArt SCREEN, stroke 3.5): white, so the empty screen's mark never shows through */
+  left: 542px;
+  top: 198px;
+  width: 756px;
+  height: 332px;
+  background: #fff;
   padding: 16px 28px;
   z-index: 10;
   display: flex;
@@ -413,84 +415,301 @@
   color: var(--sun);
   font-size: 16px;
 }
-.cj-verdict {
-  text-align: center;
-}
-.cj-verdict h2 {
-  font-size: 54px;
-}
-.cj-verdict p {
-  font-size: 22px;
-  margin-top: 10px;
+.cj-choice.is-off {
+  opacity: 0.45;
 }
 
-/* the parcels' question */
-.cj-zq {
-  position: absolute;
-  left: 380px;
-  width: 640px;
-  top: 16px;
-  max-height: 156px;
-  z-index: 11;
-  text-align: center;
-  padding: 10px 26px 12px;
-  overflow: hidden;
-  animation: cj-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
+/* a choice asked AT the shelter: the balloon parcels hung in its screen (← → Entrée, 1 2 3 4, or a click) */
+.cj-sparcels {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
 }
-.cj-zq h3 {
-  font-size: 15px;
-  color: var(--line-d);
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
+.cj-sparcel {
+  flex: 1 1 0;
+  max-width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  animation: cj-hang 0.6s calc(var(--d, 0) * 1ms) cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
-.cj-zq p {
-  font-size: 25px;
+@keyframes cj-hang {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+.cj-sparcel__balloon {
+  height: 62px;
+  margin-bottom: -6px;
+  animation: cj-bob 2.4s calc(var(--d, 0) * 3ms) ease-in-out infinite;
+}
+@keyframes cj-bob {
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+.cj-sparcel__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 10px 8px 28px;
+  border-radius: 10px;
+  background: #e7c48f;
+  border: 3px solid var(--ink);
+  box-shadow: 0 5px 0 #b98d5c;
+  font-size: 26px;
   font-weight: 700;
-  margin-top: 4px;
-  line-height: 1.25;
+  color: var(--ink);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 }
-.cj-zq .cj-statement {
-  font-size: 16px;
-  margin: 4px 0 0;
+.cj-sparcel.is-long .cj-sparcel__box {
+  font-size: 19px;
 }
-.cj-zq h2 {
-  font-size: 44px;
-}
-.cj-gates {
-  position: absolute;
-  inset: 0;
-  z-index: 8;
-  pointer-events: none;
-}
-/* the kit's parcels (rideCss), hung for the compass: their box's bottom is where his head reaches in a jump */
-.cj-gates .cj-parcel {
-  top: 124px;
-  left: 0;
-}
-.cj-gates .cj-parcel__balloon {
-  height: 84px;
-}
-.cj-gates .cj-parcel__box {
-  font-size: 28px;
-  font-weight: 700;
-  max-width: 250px;
-  min-height: 70px;
-}
-.cj-gates .cj-parcel__t {
-  max-width: 214px;
+.cj-sparcel__t {
   overflow-wrap: anywhere;
+  line-height: 1.15;
 }
-.cj-gates .cj-parcel.is-long .cj-parcel__box {
-  font-size: 21px;
+.cj-sparcel__k {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--sun);
+  font-size: 13px;
 }
-.cj-gates .cj-parcel.is-wanted .cj-parcel__box {
-  border-color: var(--line);
+.cj-sparcel:hover .cj-sparcel__box,
+.cj-sparcel.is-sel .cj-sparcel__box {
+  transform: translateY(-4px);
   box-shadow:
-    0 6px 0 #b98d5c,
+    0 9px 0 #b98d5c,
     0 0 0 5px #dbe4ff;
+  border-color: var(--line);
 }
-.cj-gates .cj-parcel.is-caught {
-  transition: translate 0.45s cubic-bezier(0.5, 0, 0.8, 0.4);
+.cj-sparcel.is-picked {
+  animation: cj-take 0.42s cubic-bezier(0.5, 0, 0.6, 1.4) forwards;
+}
+@keyframes cj-take {
+  40% {
+    transform: translateY(-16px) scale(1.06);
+  }
+  100% {
+    transform: translateY(26px) scale(0.92);
+  }
+}
+.cj-sparcel.is-off {
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+.cj-sparcels + .cj-typehint {
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* THE FEEDBACK CARD, in the shelter's screen after every answer: it never scrolls (fitPlan), only « On repart ▶ » leaves */
+.cj-fb {
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 10px 24px 10px;
+}
+.cj-fb__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  line-height: 1.32;
+}
+.cj-fb__verdict {
+  font-size: 1.9em;
+  line-height: 1.05;
+}
+.cj-fb__sub {
+  font-size: 1.05em;
+  margin-top: 4px;
+  color: var(--ink);
+}
+.cj-fb__yours {
+  margin-top: 8px;
+  font-size: 1em;
+}
+.cj-fb__yours > span {
+  display: inline-block;
+  padding: 1px 10px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: #fff1d6;
+  border: 2px solid #e2b55a;
+  font-size: max(12.5px, 0.8em);
+  font-weight: 700;
+  color: #8a5a00;
+}
+.cj-fb__text {
+  margin-top: 8px;
+}
+.cj-fb__label {
+  display: block;
+  font-size: max(12.5px, 0.8em);
+  color: var(--line-d);
+  letter-spacing: 0.3px;
+  margin-bottom: 2px;
+}
+.cj-fb__rule {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #fff8dc;
+  border: 2px solid #f0cf6b;
+}
+.cj-fb__rule .cj-fb__label {
+  color: #8a5a00;
+}
+.cj-fb__go {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+.cj-fb__go .cj-btn.is-big {
+  font-size: 21px;
+  padding: 8px 24px;
+}
+
+/* the combo chip (play only, never sent) */
+.cj-combo {
+  background: var(--sun);
+  font-weight: 700;
+  animation: cj-pop 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+/* the stretches' toys answering him */
+.cj-turbo {
+  animation: cj-glow 0.9s ease-in-out infinite;
+}
+@keyframes cj-glow {
+  50% {
+    filter: drop-shadow(0 0 8px #ffd25e);
+  }
+}
+.cj-bal__in {
+  animation: cj-bob 2.2s calc(var(--d, 0) * 1ms) ease-in-out infinite;
+}
+.cj-bal.is-popped .cj-bal__in {
+  animation: cj-popped 0.32s ease-out forwards;
+}
+@keyframes cj-popped {
+  60% {
+    transform: scale(1.35);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+.cj-cone__in {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.cj-cone.is-hit .cj-cone__in {
+  animation: cj-tip 0.7s ease-out forwards;
+}
+@keyframes cj-tip {
+  40% {
+    transform: rotate(38deg);
+  }
+  70% {
+    transform: rotate(-14deg);
+  }
+  100% {
+    transform: rotate(6deg);
+  }
+}
+.cj-splash circle {
+  opacity: 0;
+}
+.cj-puddle.is-hit .cj-splash circle {
+  animation: cj-splash 0.6s ease-out forwards;
+}
+@keyframes cj-splash {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx, 0), -60px);
+  }
+}
+.cj-bunt__flags path {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: cj-flag 1.8s ease-in-out infinite;
+}
+.cj-bunt.is-hit .cj-bunt__flags path {
+  animation: cj-flutter 0.18s ease-in-out 5;
+}
+@keyframes cj-flag {
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes cj-flutter {
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+.cj-pass--bird.is-near .cj-bird {
+  animation: cj-flyoff 1.6s ease-in forwards;
+}
+@keyframes cj-flyoff {
+  100% {
+    transform: translate(320px, -260px);
+    opacity: 0;
+  }
+}
+.cj-pass--bird.is-near .cj-wing {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: cj-flap 0.16s ease-in-out infinite;
+}
+@keyframes cj-flap {
+  50% {
+    transform: rotate(-40deg);
+  }
+}
+.cj-tail {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+  animation: cj-flag 2.4s ease-in-out infinite;
+}
+.cj-pass--cat.is-near .cj-tail {
+  animation: cj-wag 0.3s ease-in-out infinite;
+}
+@keyframes cj-wag {
+  50% {
+    transform: rotate(-24deg);
+  }
+}
+.cj-pass--kid.is-near .cj-arm {
+  animation: cj-wave 0.35s ease-in-out 6;
+}
+@keyframes cj-wave {
+  50% {
+    transform: rotate(-30deg);
+  }
 }
 
 /* overlays: the arrival, the line's plan, the round's end */

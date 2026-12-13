@@ -144,6 +144,42 @@ class CompassFlowTest extends TestCase
         $this->start($token)->assertOk();
     }
 
+    /** Propriétaire, 2026-12-13 : Zéro donne TOUJOURS un retour — la règle quand c'est faux, jamais la réponse. */
+    public function test_every_answer_gets_a_feedback_and_a_wrong_one_gets_the_rule_not_the_answer(): void
+    {
+        [, $token] = $this->student();
+        $uuid = $this->start($token)->json('compass.active.uuid');
+        $questionOf = function (array $pending) {
+            $row = CompassAnswer::findOrFail($pending['id']);
+
+            return app(ExerciseRepository::class)->findQuestion($row->lesson_code, $row->exercise_id, $row->question_id);
+        };
+
+        $q = $this->ask($token, $uuid, 1);
+        $content = $questionOf($q);
+        $wrong = $content['answerType'] === 'choice'
+            ? ['choiceId' => collect($content['choices'])->first(fn ($c) => empty($c['isCorrect']))['id']]
+            : ['value' => '-987654321'];
+        $res = $this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/answers", ['answerId' => $q['id'], 'answer' => $wrong])
+            ->assertOk()->assertJsonPath('result.correct', false);
+        $this->assertSame($content['feedback']['incorrect'] ?? null, $res->json('result.feedback.text'));
+        $hints = collect($content['hints'] ?? []);
+        $rule = $hints->firstWhere('type', 'direction') ?? $hints->last();
+        $this->assertSame($rule['content'] ?? null, $res->json('result.feedback.rule'));
+        $this->assertNotNull($res->json('result.feedback.text') ?? $res->json('result.feedback.rule'));
+        foreach (['expectedAnswer', 'isCorrect', 'solution', 'correctAnswer'] as $secret) {
+            $this->assertStringNotContainsString($secret, $res->getContent());
+        }
+        if (isset($content['feedback']['correct'])) {
+            $this->assertStringNotContainsString(json_encode($content['feedback']['correct']), $res->getContent());
+        }
+
+        $q2 = $this->ask($token, $uuid, 1);
+        $right = $this->api($token)->postJson("/api/v1/compass/sessions/{$uuid}/answers", ['answerId' => $q2['id'], 'answer' => $this->correctAnswerFor($q2)])
+            ->assertOk()->assertJsonPath('result.correct', true)->assertJsonPath('result.feedback.rule', null);
+        $this->assertSame($questionOf($q2)['feedback']['correct'] ?? null, $right->json('result.feedback.text'));
+    }
+
     public function test_a_wrong_or_unsure_answer_is_never_correct_and_reveals_nothing(): void
     {
         [, $token] = $this->student();

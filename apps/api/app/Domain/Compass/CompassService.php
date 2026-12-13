@@ -282,7 +282,26 @@ final class CompassService
             $this->recordAsPractice($session, $row, $question, $evaluation['outcome'] ?? ($correct ? 'correct' : 'incorrect'), $answer);
         }
 
-        return ['correct' => $correct && ! $unsure, 'unsure' => $unsure];
+        return ['correct' => $correct && ! $unsure, 'unsure' => $unsure, 'feedback' => $this->feedbackOf($question, $correct && ! $unsure)];
+    }
+
+    /**
+     * Ce que Zéro dit après CHAQUE réponse (propriétaire, 2026-12-13 : « always gives the feedback … specially when it
+     * is wrong, giving the rule »). Juste : la correction de la banque. Pas juste ou « Pas sûr » : sa remarque « incorrect »
+     * et l'indice de direction (la règle) — JAMAIS la solution ni la réponse attendue.
+     *
+     * @return array{text: ?string, rule: ?string}
+     */
+    private function feedbackOf(array $question, bool $right): array
+    {
+        $clean = fn ($v) => is_string($v) && trim($v) !== '' ? trim($v) : null;
+        if ($right) {
+            return ['text' => $clean($question['feedback']['correct'] ?? null), 'rule' => null];
+        }
+        $hints = collect($question['hints'] ?? [])->filter(fn ($h) => is_array($h) && $clean($h['content'] ?? null) !== null);
+        $rule = $hints->firstWhere('type', 'direction') ?? $hints->last();
+
+        return ['text' => $clean($question['feedback']['incorrect'] ?? null), 'rule' => $rule ? trim($rule['content']) : null];
     }
 
     /**

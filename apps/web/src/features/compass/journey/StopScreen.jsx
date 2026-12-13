@@ -1,10 +1,14 @@
 /**
- * WHAT A STOP SHOWS (mockup tabs 4 and 5): the shelter's screen — a typed question, its field in its own shape
- * (`TemplateInput`, the practice's), « Valider » (Enter too) and « Pas sûr » — or a choice too long for a parcel as big
- * keys; the parcels' card above the balloons and the parcels themselves (the kit's `cj-parcel`). Every text of a question
- * is rendered by the practice's `RichText` (KaTeX for every symbol), the statement by `ExerciseStatement`, as the old page
- * did. After the server's verdict the same place says « Bravo ! On repart. », « Pas cette fois. On y reviendra
- * ensemble. » or « C’est noté. » — never the right answer.
+ * WHAT A STOP SHOWS — every question is asked here, Zéro standing at the shelter (owner, 2026-12-13: « the robot-velo
+ * must always stops in every question »). The shelter's screen holds:
+ *   - a typed question: its field in its own shape (`TemplateInput`, the practice's), « Valider » (Enter too), « Pas sûr »;
+ *   - a choice: the balloon PARCELS hung in the screen, dealt in a new order at each display — he clicks one, or picks it
+ *     with ← → and Entrée, or 1 2 3 4 — or, when a choice is too long for a parcel, the big keys; « Pas sûr » in both;
+ *   - after EVERY answer, THE FEEDBACK CARD (owner: « always gives the feedback … specially when it is wrong, giving the
+ *     rule »): the verdict, then the server's `feedback` — his answer as he gave it, the bank's remark, « 💡 La règle »;
+ *     right: « Ta méthode ». Never the expected answer, never which choice was right. It stays until his « On repart ▶ »
+ *     (Entrée / espace too), and it fits the screen: the font shrinks by steps, then a text is cut at a sentence end.
+ * Every text is rendered by the practice's `RichText` (KaTeX for every symbol), the statement by `ExerciseStatement`.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,10 +18,12 @@ import TemplateInput from '../../practice/answerTemplates/TemplateInput';
 import { templateFor } from '../../practice/answerTemplates/templateFor';
 import { canSubmit } from '../../dailyChallenge/challengeModel';
 import { readLength } from './journeyModel';
+import { fitPlan } from './feedback';
 
 const COLORS = { right: '#1d8f54', wrong: '#b0760a', unsure: '#5c6689' };
 const BALLOONS = ['#ff8fb1', '#7ec8ff', '#ffd25e', '#b9a8ff'];
 const letter = (k) => String.fromCharCode(65 + k);
+const PICK_MS = 420;
 
 /** Scales its content down (never up, never under ×0.6) until it fits its box: a stop never scrolls. */
 function Fit({ children, className = '' }) {
@@ -48,18 +54,6 @@ function Fit({ children, className = '' }) {
   );
 }
 
-function Verdict({ kind, big = true }) {
-  const { t } = useTranslation('compass');
-  return (
-    <div className="cj-verdict" role="status" data-cj-verdict={kind}>
-      <h2 className="cj-toon" style={{ color: COLORS[kind], fontSize: big ? 54 : 44 }}>
-        {t(`feedback.${kind}`)}
-      </h2>
-      <p style={{ fontSize: big ? 22 : 21, fontWeight: 500 }}>{t(`feedback.${kind}Sub`)}</p>
-    </div>
-  );
-}
-
 function Statement({ content }) {
   const st = content?.statement;
   if (!st || !(st.content || st.formulas || st.table || st.figure)) return null;
@@ -70,11 +64,82 @@ function Statement({ content }) {
   );
 }
 
+const typing = (e) => ['INPUT', 'TEXTAREA'].includes(e.target?.tagName) || e.target?.isContentEditable;
+
+/** The parcels hung in the shelter's screen: a click, ← → and Entrée, or 1 2 3 4. */
+function ShelterParcels({ choices, busy, onPick }) {
+  const { t } = useTranslation('compass');
+  const [sel, setSel] = useState(0);
+  const [picked, setPicked] = useState(-1);
+  const pick = (k) => {
+    if (busy || picked >= 0 || !choices[k]) return;
+    setPicked(k);
+    setSel(k);
+    onPick(k);
+  };
+  const pickRef = useRef(pick);
+  pickRef.current = pick;
+  useEffect(() => {
+    const key = (e) => {
+      if (typing(e) || e.repeat) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setSel((s) => (s + 1) % choices.length);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setSel((s) => (s - 1 + choices.length) % choices.length);
+      } else if (/^[1-4]$/.test(e.key)) pickRef.current(Number(e.key) - 1);
+      else if (e.key === 'Enter' && e.target?.tagName !== 'BUTTON') {
+        e.preventDefault();
+        setSel((s) => {
+          pickRef.current(s);
+          return s;
+        });
+      }
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [choices.length]);
+  return (
+    <>
+      <div className="cj-sparcels" role="group" aria-label={t('stop.pickHint')}>
+        {choices.map((c, k) => (
+          <button
+            key={c.id}
+            type="button"
+            className={`cj-sparcel${sel === k ? ' is-sel' : ''}${picked === k ? ' is-picked' : ''}${picked >= 0 && picked !== k ? ' is-off' : ''}${readLength(c.content) > 12 ? ' is-long' : ''}`}
+            style={{ '--d': k * 160 }}
+            disabled={busy}
+            onClick={() => pick(k)}
+            onMouseEnter={() => setSel(k)}
+            data-cj-sparcel={k}
+            data-cj-choice-id={c.id}
+          >
+            <svg className="cj-sparcel__balloon" viewBox="-40 -50 80 112" aria-hidden="true">
+              <path d="M0 34 q-6 12 4 20 q8 6 -2 10" fill="none" stroke="#5b6588" strokeWidth="2" />
+              <ellipse cy="-4" rx="30" ry="36" fill={BALLOONS[k % 4]} stroke="#16203d" strokeWidth="3" />
+              <path d="M-4 32 h8 l-4 6 Z" fill="#16203d" />
+              <ellipse cx="-11" cy="-18" rx="7" ry="11" fill="#fff" opacity=".55" />
+            </svg>
+            <span className="cj-sparcel__box">
+              <b className="cj-sparcel__k">{k + 1}</b>
+              <span className="cj-sparcel__t">
+                <RichText>{c.content}</RichText>
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <p className="cj-typehint">{t('stop.pickHint')}</p>
+    </>
+  );
+}
+
 /**
- * The shelter's screen. `stop` = { q (the server's pending question), mode: 'typed' | 'buttons', choices (dealt) },
- * `verdict` once the server answered, `onAnswer(value, unsure)`.
+ * The shelter's screen. `stop` = { q (the server's pending question), mode: 'typed' | 'parcels' | 'buttons', choices
+ * (dealt) }, `onAnswer(value, unsure, k)` (k: the parcel or key chosen).
  */
-export function ShelterScreen({ stop, verdict, busy, onAnswer }) {
+export function ShelterScreen({ stop, busy, onAnswer, onPick }) {
   const { t } = useTranslation('compass');
   const q = stop.q.content?.question;
   const tpl = stop.mode === 'typed' && q ? templateFor(q) : null;
@@ -83,123 +148,143 @@ export function ShelterScreen({ stop, verdict, busy, onAnswer }) {
   const ready = canSubmit(q, value);
   // the field is his at once: the caret is in it
   useEffect(() => {
-    if (verdict) return undefined;
     const id = setTimeout(() => root.current?.querySelector('input[data-template-box]')?.focus(), 120);
     return () => clearTimeout(id);
-  }, [verdict, stop.q.id]);
+  }, [stop.q.id]);
   const send = () => {
-    if (busy || verdict || !ready) return;
-    onAnswer(value, false);
+    if (busy || !ready) return;
+    onAnswer(value, false, null);
+  };
+  const choose = (k) => {
+    onPick?.(k);
+    setTimeout(() => onAnswer({ choiceId: stop.choices[k].id }, false, k), PICK_MS);
   };
   return (
-    <div ref={root} className="cj-screen" data-cj-screen={stop.mode}>
-      {verdict ? (
-        <Verdict kind={verdict} />
-      ) : (
-        <Fit>
-          <Statement content={stop.q.content} />
-          {q?.lead && (
-            <p className="cj-lead">
-              <RichText>{q.lead}</RichText>
-            </p>
-          )}
-          {tpl?.kind !== 'gap' && (
-            <p className="cj-ask">
-              <RichText>{q?.statement ?? ''}</RichText>
-            </p>
-          )}
-          {stop.mode === 'typed' && q && tpl && (
-            <div className="cj-answer" data-cj-answer>
-              <TemplateInput key={stop.q.id} template={tpl} question={q} onChange={setValue} disabled={busy} onEnter={send} ariaLabel={t('stop.answer')} />
-              <span className="cj-typehint">{t('stop.typeHint')}</span>
-            </div>
-          )}
-          {stop.mode === 'buttons' && (
-            <div className="cj-choices">
-              {stop.choices.map((c, k) => (
-                <button key={c.id} type="button" className="cj-choice" disabled={busy} onClick={() => onAnswer({ choiceId: c.id }, false)} data-cj-choice={k}>
-                  <b>{letter(k)}</b>
-                  <span>
-                    <RichText>{c.content}</RichText>
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="cj-acts">
-            {stop.mode === 'typed' && (
-              <button type="button" className="cj-btn is-y" disabled={!ready || busy} onClick={send} data-cj-check>
-                {t('stop.check')}
-              </button>
-            )}
-            <button type="button" className="cj-btn is-quiet" disabled={busy} onClick={() => onAnswer(null, true)} data-cj-unsure>
-              {t('stop.unsure')}
-            </button>
-          </div>
-        </Fit>
-      )}
-    </div>
-  );
-}
-
-/** The parcels' card: the chapter, the question — then the verdict in its place. */
-export function ZoneCard({ stop, verdict }) {
-  const { t } = useTranslation('compass');
-  const q = stop.q.content?.question;
-  return (
-    <div className="cj-zq cj-card" data-cj-zone-card>
-      {verdict ? (
-        <Verdict kind={verdict} big={false} />
-      ) : (
-        <>
-          <h3>{t('ride.zoneKicker', { unit: stop.title })}</h3>
-          {stop.q.content?.statement?.content && (
-            <div className="cj-statement">
-              <RichText>{stop.q.content.statement.content}</RichText>
-            </div>
-          )}
-          {q?.lead && (
-            <div className="cj-statement">
-              <RichText>{q.lead}</RichText>
-            </div>
-          )}
-          <p>
+    <div ref={root} className={`cj-screen is-${stop.mode}`} data-cj-screen={stop.mode}>
+      <Fit>
+        <Statement content={stop.q.content} />
+        {q?.lead && (
+          <p className="cj-lead">
+            <RichText>{q.lead}</RichText>
+          </p>
+        )}
+        {tpl?.kind !== 'gap' && (
+          <p className="cj-ask">
             <RichText>{q?.statement ?? ''}</RichText>
           </p>
-        </>
-      )}
+        )}
+        {stop.mode === 'typed' && q && tpl && (
+          <div className="cj-answer" data-cj-answer>
+            <TemplateInput key={stop.q.id} template={tpl} question={q} onChange={setValue} disabled={busy} onEnter={send} ariaLabel={t('stop.answer')} />
+            <span className="cj-typehint">{t('stop.typeHint')}</span>
+          </div>
+        )}
+        {stop.mode === 'parcels' && <ShelterParcels key={stop.q.id} choices={stop.choices} busy={busy} onPick={choose} />}
+        {stop.mode === 'buttons' && (
+          <div className="cj-choices">
+            {stop.choices.map((c, k) => (
+              <button key={c.id} type="button" className="cj-choice" disabled={busy} onClick={() => onAnswer({ choiceId: c.id }, false, k)} data-cj-choice={k}>
+                <b>{letter(k)}</b>
+                <span>
+                  <RichText>{c.content}</RichText>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="cj-acts">
+          {stop.mode === 'typed' && (
+            <button type="button" className="cj-btn is-y" disabled={!ready || busy} onClick={send} data-cj-check>
+              {t('stop.check')}
+            </button>
+          )}
+          <button type="button" className="cj-btn is-quiet" disabled={busy} onClick={() => onAnswer(null, true, null)} data-cj-unsure>
+            {t('stop.unsure')}
+          </button>
+        </div>
+      </Fit>
     </div>
   );
 }
 
-/** The parcels on their balloons (kit2d's look): a click asks Zéro to jump under that one. */
-export function Parcels({ choices, onWant }) {
-  return choices.map((c, k) => (
-    <button
-      key={c.id}
-      type="button"
-      className={`cj-parcel${readLength(c.content) > 12 ? ' is-long' : ''}`}
-      data-cj-parcel={k}
-      data-cj-choice-id={c.id}
-      onPointerDown={(e) => e.stopPropagation()}
-      onClick={(e) => {
-        e.stopPropagation();
-        onWant(k);
-      }}
-      style={{ translate: '2000px 0' }}
-    >
-      <svg className="cj-parcel__balloon" viewBox="-40 -50 80 120" aria-hidden="true">
-        <path d="M0 34 q-6 14 4 22 q8 8 -2 14" fill="none" stroke="#5b6588" strokeWidth="2" />
-        <ellipse cy="-4" rx="30" ry="36" fill={BALLOONS[k % 4]} stroke="#16203d" strokeWidth="3" />
-        <path d="M-4 32 h8 l-4 6 Z" fill="#16203d" />
-        <ellipse cx="-11" cy="-18" rx="7" ry="11" fill="#fff" opacity=".55" />
-      </svg>
-      <span className="cj-parcel__box">
-        <b className="cj-parcel__k">{letter(k)}</b>
-        <span className="cj-parcel__t">
-          <RichText>{c.content}</RichText>
-        </span>
-      </span>
-    </button>
-  ));
+/**
+ * THE FEEDBACK CARD, in the shelter's screen after every answer. `blocks` = feedbackBlocks(...) (feedback.js). It
+ * measures itself and takes the next `fitPlan` step while it overflows; only « On repart ▶ » (Entrée / espace) leaves.
+ */
+export function FeedbackCard({ blocks, onGo }) {
+  const { t } = useTranslation('compass');
+  const { kind } = blocks;
+  const [step, setStep] = useState(0);
+  const box = useRef(null);
+  const body = useRef(null);
+  const plan = fitPlan(step, { text: blocks.method ?? blocks.text, rule: blocks.rule });
+  useLayoutEffect(() => {
+    const b = body.current;
+    if (!b || plan.last) return;
+    // the height only: a formula's own overflow (KaTeX struts) must not cut the text
+    // step + 1, not a running count: two renders measuring the same step ask for the same next one
+    if (b.scrollHeight > b.clientHeight + 1) setStep(step + 1);
+  });
+  // the formulas' fonts may arrive after the first measure: measure again then
+  const [, setFonts] = useState(0);
+  useEffect(() => {
+    let on = true;
+    document.fonts?.ready?.then(() => on && setFonts((n) => n + 1));
+    return () => {
+      on = false;
+    };
+  }, []);
+  const goRef = useRef(onGo);
+  goRef.current = onGo;
+  useEffect(() => {
+    const id = setTimeout(() => box.current?.querySelector('[data-cj-go]')?.focus(), 60);
+    const key = (e) => {
+      if (e.repeat || typing(e)) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        goRef.current();
+      }
+    };
+    // the key that gave the answer is not the one that leaves
+    const on = setTimeout(() => window.addEventListener('keydown', key), 250);
+    return () => {
+      clearTimeout(id);
+      clearTimeout(on);
+      window.removeEventListener('keydown', key);
+    };
+  }, []);
+  const sub = kind === 'unsure' || blocks.fallback ? t(`feedback.${kind}Sub`) : null;
+  return (
+    <div ref={box} className={`cj-screen cj-fb is-${kind}`} role="status" data-cj-feedback={kind} data-cj-fit-step={step}>
+      <div ref={body} className="cj-fb__body" style={{ fontSize: `${(20 * plan.scale).toFixed(2)}px` }}>
+        <h2 className="cj-toon cj-fb__verdict" style={{ color: COLORS[kind] }} data-cj-verdict={kind}>
+          {t(`feedback.${kind}`)}
+        </h2>
+        {sub && <p className="cj-fb__sub">{sub}</p>}
+        {blocks.yours && (
+          <p className="cj-fb__yours" data-cj-yours>
+            <span>{t('feedback.yours')}</span> <RichText>{blocks.yours}</RichText>
+          </p>
+        )}
+        {plan.text && (
+          <div className="cj-fb__text" data-cj-fb-text>
+            {kind === 'right' && <b className="cj-fb__label">{t('feedback.method')}</b>}
+            <RichText>{plan.text}</RichText>
+          </div>
+        )}
+        {plan.rule && (
+          <div className="cj-fb__rule" data-cj-fb-rule>
+            <b className="cj-fb__label">{t('feedback.rule')}</b>
+            <RichText>{plan.rule}</RichText>
+          </div>
+        )}
+      </div>
+      <div className="cj-fb__go">
+        <button type="button" className="cj-btn is-y is-big" onClick={() => onGo()} data-cj-go>
+          {t('feedback.go')}
+        </button>
+      </div>
+    </div>
+  );
 }
+

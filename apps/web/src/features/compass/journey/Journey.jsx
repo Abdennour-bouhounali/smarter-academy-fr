@@ -2,9 +2,10 @@
  * « Ma boussole » as a PLAYABLE JOURNEY (owner's validated mockup `docs/reports/mockups/boussole-jeu.html`, tabs 1–6;
  * contract docs/architecture/YEAR_COMPASS.md §2, France block of 2026-12-13).
  *
- *   L'arrivée → « Ta classe » (the tram line: he taps the chapters seen in class) → the ride: a round of eight stops, a
- *   typed question at a shelter's screen, a choice on parcels hung from balloons → « Fin de manche » → the terminus →
- *   « Ta carte du brevet » (the server's chapter states) → « Mon plan ».
+ *   L'arrivée → « Ta classe » (the tram line: he taps the chapters seen in class) → the ride: a round of eight stops —
+ *   EVERY question asked at a stop, Zéro standing at a shelter (a typed field, or balloon parcels in its screen), then
+ *   the feedback card until his « On repart ▶ », then a stretch of play (`stretches.js`) to the next stop → « Fin de
+ *   manche » → the terminus → « Ta carte du brevet » (the server's chapter states) → « Mon plan ».
  *   « Le point » (`?point=<unit>`): the same ride, a few stops on one chapter, then back to « Mon plan ».
  *
  * EVERYTHING comes from the server: the state, each question, each verdict, the map's states. The page only replays the
@@ -31,12 +32,13 @@ import { createSounds } from './sounds';
 import { sayFeedback } from './voice';
 import { rose, bigRose, ROOF, BX, G, W, H } from './worldArt';
 import TramLine, { STOP_LOOK } from './TramLine';
-import { ShelterScreen, ZoneCard, Parcels } from './StopScreen';
+import { ShelterScreen, FeedbackCard } from './StopScreen';
+import { designFor, duskOf } from './stretches';
+import { feedbackBlocks, answerText } from './feedback';
 import './journey.css';
 
 /** « Le point » asks at most this many questions (the server's `config/compass.php › point_questions`). */
 const POINT_MAX = 4;
-const VERDICT_MS = 1900;
 const LEGEND = ['ready', 'almost', 'to_work', 'not_measured', 'not_seen'];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -92,7 +94,6 @@ export default function Journey({ point = null, stops = null }) {
 
   const rootRef = useRef(null);
   const hostRef = useRef(null);
-  const gatesRef = useRef(null);
   const starsRef = useRef(null);
   const fit = useFit(rootRef);
 
@@ -102,7 +103,8 @@ export default function Journey({ point = null, stops = null }) {
   const [tick, setTick] = useState(null);
   const [stop, setStop] = useState(null); // { q, mode, choices, title, num, color }
   const [arrived, setArrived] = useState(false);
-  const [verdict, setVerdict] = useState(null);
+  const [fb, setFb] = useState(null); // the feedback card's blocks, until his « On repart ▶ »
+  const [combo, setCombo] = useState(0);
   const [busy, setBusy] = useState(false);
   const [stars, setStars] = useState(0);
   const [answers, setAnswers] = useState([]);
@@ -126,8 +128,6 @@ export default function Journey({ point = null, stops = null }) {
   });
   const rideRef = useRef(null);
   const sfxRef = useRef(null);
-  const stopRefCurrent = useRef(null);
-  stopRefCurrent.current = stop;
   const grade = server?.grade ?? user?.grade ?? '3e';
   const units = useMemo(() => unitsOf(grade), [grade]);
   const unitInfo = useCallback(
@@ -151,12 +151,10 @@ export default function Journey({ point = null, stops = null }) {
     f.alive = true;
     const ride = createRide({
       host: hostRef.current,
-      parcels: () => gatesRef.current,
       counter: () => starsRef.current ?? hostRef.current,
       sfx,
       onArrive: (k) => f.onArrive?.(k),
-      onCatch: (k) => f.onCatch?.(k),
-      onPass: () => f.onPass?.(),
+      onCombo: (n) => setCombo(n),
       onStar: () => {
         setStars((s) => s + 1);
         starsRef.current?.classList.remove('is-bump');
@@ -172,8 +170,9 @@ export default function Journey({ point = null, stops = null }) {
         ff(sec) {
           for (let i = 0; i < sec * 60; i += 1) ride.step(1 / 60);
         },
-        parcelDx: (k) => ride.parcelDx(k),
         mode: () => ride.mode(),
+        scroll: () => ride.scroll(),
+        designs: () => ride.designs(),
       };
     }
     return () => {
@@ -289,13 +288,20 @@ export default function Journey({ point = null, stops = null }) {
     s.pending = q;
     const info = unitInfo(unitOfItem(q.itemId));
     const mode = modeOf(q.content);
-    const choices = q.content?.question?.choices ? deal(q.content.question.choices, f.lastDeal.get(q.id) ?? null) : [];
-    f.lastDeal.set(q.id, choices.map((c) => c.id));
-    setVerdict(null);
+    // the bank's question (served again under a new id) is dealt in a new order each time it is shown
+    const dealKey = q.content?.question?.id ?? q.id;
+    const choices = q.content?.question?.choices ? deal(q.content.question.choices, f.lastDeal.get(dealKey) ?? null) : [];
+    f.lastDeal.set(dealKey, choices.map((c) => c.id));
+    setFb(null);
     setArrived(false);
     setStop({ q, mode, choices, ...info });
-    rideRef.current?.segment({ kind: mode === 'parcels' ? 'zone' : 'stop', num: info.num, title: info.title, color: info.color });
-    rideRef.current?.go();
+    // a different stretch of play before each stop, the day drifting toward sunset over the round
+    const design = designFor(s.answers.length, f.prevDesign ?? null);
+    f.prevDesign = design;
+    const ride = rideRef.current;
+    ride?.setDusk(isPoint ? 0 : duskOf(s.answers.length, ROUND));
+    ride?.segment({ kind: 'stop', num: info.num, title: info.title, color: info.color, design });
+    ride?.go();
     return undefined;
   }, [token, unitInfo, toEnd, navigate, fail]);
 
@@ -322,7 +328,7 @@ export default function Journey({ point = null, stops = null }) {
     [nextStop, showBanner, t],
   );
 
-  // the server's verdict on his answer, then he rides on
+  // the server's verdict on his answer → the feedback card; nothing moves until his « On repart ▶ »
   const answer = useCallback(
     async (value, unsure, k = null) => {
       const f = flow.current;
@@ -342,35 +348,40 @@ export default function Journey({ point = null, stops = null }) {
       if (!f.alive) return undefined;
       const v = verdictOf(result);
       const ride = rideRef.current;
-      setVerdict(v);
+      setFb(feedbackBlocks(v, result?.feedback ?? null, unsure ? null : answerText(value, q.content?.question)));
       setStars((n) => n + STARS[v]);
       sfxRef.current?.verdict(v);
       sayFeedback(v);
-      if (k !== null) ride?.verdict(v, k);
-      else ride?.markShelter(v);
+      ride?.markShelter(v);
       if (v === 'right') {
-        ride?.hop();
+        if (k === null) ride?.hop();
         ride?.cheer(BX + 40, G - 240);
         ride?.setFace('happy');
       } else if (v === 'wrong') ride?.setFace('oops');
       s.answers = [...s.answers, { itemId: q.itemId, level: q.level, correct: Boolean(result.correct), unsure: Boolean(result.unsure) }];
       s.pending = null;
       setAnswers(s.answers);
-      setTimeout(() => {
-        if (!f.alive) return;
-        f.answering = false;
-        setBusy(false);
-        ride?.setFace(null);
-        ride?.clearZone();
-        setVerdict(null);
-        setStop(null);
-        setArrived(false);
-        nextStop();
-      }, VERDICT_MS);
+      setBusy(false);
       return undefined;
     },
-    [token, nextStop, fail],
+    [token, fail],
   );
+
+  /** His « On repart ▶ »: the only way out of a stop — the flourish, then the next stretch. */
+  const leave = useCallback(() => {
+    const f = flow.current;
+    if (!f.answering || f.session?.pending) return;
+    f.answering = false;
+    const ride = rideRef.current;
+    sfxRef.current?.press();
+    ride?.setFace(null);
+    setFb(null);
+    setStop(null);
+    setArrived(false);
+    ride?.go();
+    ride?.kick(t('ride.restart'));
+    nextStop();
+  }, [nextStop, t]);
 
   /** The terminus: the check is finished ONCE, then his map; « Le point » goes back to his plan. */
   const arriveEnd = useCallback(async () => {
@@ -394,17 +405,8 @@ export default function Journey({ point = null, stops = null }) {
     f.onArrive = (k) => {
       if (k === 'end') return arriveEnd();
       setArrived(true);
-      if (k === 'zone') {
-        setHint(true);
-        requestAnimationFrame(() => rideRef.current?.openParcels());
-      }
       return undefined;
     };
-    f.onCatch = (k) => {
-      const c = stopRefCurrent.current?.choices?.[k];
-      if (c) answer({ choiceId: c.id }, false, k);
-    };
-    f.onPass = () => answer(null, true, -1);
   });
 
   // ───────────── starting ─────────────
@@ -520,26 +522,41 @@ export default function Journey({ point = null, stops = null }) {
     const key = (e) => {
       if (typing(e)) return;
       const ride = rideRef.current;
+      if (ride?.mode() !== 'ride') return;
       if (e.key === 'ArrowUp' || e.key === ' ' || e.key === 'w' || e.key === 'z') {
         e.preventDefault();
-        if (ride?.jump()) setHint(false);
-      } else if (/^[1-4]$/.test(e.key)) ride?.want(Number(e.key) - 1);
+        if (!e.repeat && ride.jump()) setHint(false);
+      } else if (e.key === 'ArrowDown' || e.key === 's') {
+        e.preventDefault();
+        ride.duck(true);
+        setHint(false);
+      }
+    };
+    const up = (e) => {
+      const ride = rideRef.current;
+      if (e.key === 'ArrowUp' || e.key === ' ' || e.key === 'w' || e.key === 'z') ride?.release();
+      else if (e.key === 'ArrowDown' || e.key === 's') ride?.duck(false);
     };
     window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
+    window.addEventListener('keyup', up);
+    return () => {
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('keyup', up);
+    };
   }, [screen]);
   const onWorldDown = (e) => {
     if (screen !== 'ride' || e.button > 0) return;
-    if (e.target.closest?.('button, input, .cj-screen, .cj-zq, .cj-hud')) return;
+    if (e.target.closest?.('button, input, .cj-screen, .cj-hud')) return;
     if (rideRef.current?.jump()) setHint(false);
   };
+  const onWorldUp = () => rideRef.current?.release();
 
   // ───────────── what is drawn ─────────────
   const isPoint = kind === 'point';
   const pos = positionOf(answers);
   const petals = isPoint ? answers.map(kindOf) : pos.roundEnded && screen === 'round' ? answers.slice(-ROUND).map(kindOf) : pos.petals;
   const nPetals = isPoint ? POINT_STOPS : ROUND;
-  const cur = stop && !verdict ? petals.length : -1;
+  const cur = stop && !fb ? petals.length : -1;
   const soundOn = prefs.fx || prefs.music;
   const readyStates = useMemo(() => new Map((readiness?.units ?? []).map((u) => [u.code, u.state])), [readiness]);
   const chips = useMemo(() => nextChapters(readiness, 3), [readiness]);
@@ -558,12 +575,9 @@ export default function Journey({ point = null, stops = null }) {
   const chosenOrdered = units.filter((u) => picked.has(u.code)).map((u) => u.code);
 
   return (
-    <div ref={rootRef} className="cj-root" data-cj-screen-name={screen} onPointerDown={onWorldDown}>
+    <div ref={rootRef} className="cj-root" data-cj-screen-name={screen} onPointerDown={onWorldDown} onPointerUp={onWorldUp}>
       <div className="cj-stage" style={{ transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.k})` }}>
         <div ref={hostRef} className="cj-host" />
-        <div ref={gatesRef} className="cj-gates">
-          {stop?.mode === 'parcels' && <Parcels key={stop.q.id} choices={stop.choices} onWant={(k) => rideRef.current?.want(k)} />}
-        </div>
 
         {(screen === 'ride' || screen === 'round' || screen === 'end') && (
           <div className="cj-hud">
@@ -575,6 +589,11 @@ export default function Journey({ point = null, stops = null }) {
             <svg className="cj-rose" viewBox="-34 -34 68 68" role="img" aria-label={t('hud.rose')} data-cj-rose={petals.length}>
               <g dangerouslySetInnerHTML={{ __html: rose(nPetals, petals, cur, 28) }} />
             </svg>
+            {combo >= 2 && (
+              <span key={combo} className="cj-chip cj-combo" data-cj-combo={combo}>
+                {t('hud.combo', { n: combo })}
+              </span>
+            )}
             <span ref={starsRef} className="cj-chip cj-stars" aria-label={t('hud.stars')} data-cj-stars={stars}>
               ⭐ {stars}
             </span>
@@ -592,13 +611,22 @@ export default function Journey({ point = null, stops = null }) {
         )}
 
         {screen === 'ride' && (
-          <p className={`cj-hint cj-chip is-soft${hint ? '' : ' is-off'}`}>{stop?.mode === 'parcels' && arrived ? t('ride.zoneHint') : t('ride.hint')}</p>
+          <p className={`cj-hint cj-chip is-soft${hint && !arrived ? '' : ' is-off'}`}>{t('ride.hint')}</p>
         )}
 
-        {screen === 'ride' && stop && arrived && stop.mode !== 'parcels' && (
-          <ShelterScreen key={stop.q.id} stop={stop} verdict={verdict} busy={busy} onAnswer={(v, u) => answer(v, u)} />
+        {screen === 'ride' && stop && arrived && !fb && (
+          <ShelterScreen
+            key={stop.q.id}
+            stop={stop}
+            busy={busy}
+            onAnswer={(v, u, k) => answer(v, u, k)}
+            onPick={() => {
+              rideRef.current?.hop();
+              sfxRef.current?.press();
+            }}
+          />
         )}
-        {screen === 'ride' && stop && arrived && stop.mode === 'parcels' && <ZoneCard stop={stop} verdict={verdict} />}
+        {screen === 'ride' && fb && <FeedbackCard key={answers.length} blocks={fb} onGo={leave} />}
 
         {banner && (
           <div key={banner.id} className="cj-banner" data-cj-banner>

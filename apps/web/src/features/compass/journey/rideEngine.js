@@ -1,67 +1,47 @@
 /**
- * « Ma boussole » — THE RIDE (mockup `docs/reports/mockups/boussole-jeu.html`, tabs 3–6). The road is kit2d's
- * (owner's rule « same ride in every 2D world, from kit2d »): `createRoad` moves it (speed, scroll, wheels, bob, squash),
+ * « Ma boussole » — THE RIDE (mockup `docs/reports/mockups/boussole-jeu.html`, tabs 3–6). The road is kit2d's (owner's
+ * rule « same ride in every 2D world, from kit2d »): `createRoad` moves it (speed, scroll, wheels, bob, squash),
  * `createFx` draws the bursts, the dust, the pickups flying to the counter and the iris, `rideArt` draws Zéro on his bike,
- * the skyline and the pavement, `rideCss` styles the parcels on their balloons, and the jump is the kit's `JUMP` and
- * `GRAVITY`. No lane, no speed control, no clock and no way to fail: the ride is pure play (stars, bumps, a jump).
+ * the skyline and the pavement, and the jump is the kit's `JUMP` and `GRAVITY`. No lane, no speed control, no clock and no
+ * way to fail.
  *
- * What the kit does not have is here, in its style: the parcels' zone of the compass (`createParcelRun` grades a gate it
- * knows is right and keeps the parcels until he catches it; the compass's verdict comes later, from the server, after ONE
- * try, and riding under every parcel is « Pas sûr »), the shelter where he brakes, the stars and bumps of the road, the
- * terminus.
+ * EVERY QUESTION IS ASKED AT A STOP (owner, 2026-12-13: « the robot-velo must always stops in every question »): he
+ * brakes at a shelter and stands while its screen asks; only his « On repart » sends him on. Between two stops, a
+ * STRETCH (owner: « add fun between questions »): one design of `stretches.js` — a turbo pad, ramps, balloons to pop,
+ * cones and puddles, low bunting, passers-by —, two consecutive stretches always different, a combo while he collects,
+ * the sky drifting toward sunset over the round. Two inputs: ↑ / space jumps (held: higher), ↓ ducks.
  *
- *   const ride = createRide({ host, parcels, counter, sfx, onArrive(kind), onCatch(k), onPass(), onStar() })
- *   ride.segment({ kind: 'stop' | 'zone' | 'end', num, title, color })   the next stop, laid ahead of him
- *   ride.go()  he rides on · ride.park(x)  Zéro stands at x (the screens) · ride.intro()  he rides in
- *   ride.openParcels(n) · ride.want(k) · ride.verdict(kind, k) · ride.clearZone() · ride.markShelter(kind)
- *   ride.hop() · ride.cheer(x, y) · ride.jump() · ride.step(dt) · ride.parcelDx(k) · ride.mode() · ride.destroy()
+ *   const ride = createRide({ host, counter, sfx, onArrive(kind), onStar(), onCombo(n) })
+ *   ride.segment({ kind: 'stop' | 'end', num, title, color, design })   the next stop and the stretch before it
+ *   ride.go() · ride.kick() (« c'est reparti ») · ride.halt() · ride.park(x) · ride.intro() · ride.reset()
+ *   ride.jump() · ride.release() · ride.duck(on) · ride.markShelter(kind) · ride.hop() · ride.cheer(x, y) · ride.setFace(f)
+ *   ride.setDusk(f) · ride.step(dt) · ride.mode() · ride.scroll() · ride.designs() · ride.destroy()
  */
 import { createRoad, createFx, speedHtml, irisHtml, JUMP, GRAVITY } from '../../../lessons/common/gameworld/kit2d/ride';
 import { injectRideCss } from '../../../lessons/common/gameworld/kit2d/rideCss';
 import { zeroBike, skyline, pavement } from '../../../lessons/common/gameworld/kit2d/rideArt';
 import { el, createLife } from '../../../lessons/common/gameworld/kit2d/dom';
 import {
-  W, H, G, BX, SCREEN, BAND, ROOF, skyDefs, clouds, hills, front, dashes, shelter, sign, arch, bump, star,
-  zoneGate,
+  W, H, G, BX, SCREEN, BAND, ROOF, skyDefs, clouds, hills, front, dashes, shelter, sign, arch, star, bump, turboPad, ramp,
+  balloon, cone, puddle, bunting, passer, duskLayer,
 } from './worldArt';
+import { layStretch, comboStep, STRETCH_LEN, RAMP_LAUNCH } from './stretches';
 
 const P = 'cj';
-/** His cruising speed, and the slow pace while the parcels pass over him. */
+/** His cruising speed, and the turbo's. */
 const V = 430;
-const ZONE_V = 250;
+const TURBO_V = 820;
+const TURBO_TIME = 1.7;
 const SCALE = 1.2;
-/** How high his head is over the road (bike, body, helmet — at SCALE). */
+/** How high his head is over the road (bike, body, helmet — at SCALE); ducking takes it down. */
 const HEAD = 196;
-/** The bottom of a parcel's box: he catches it when his head reaches it (a hop over a bump never does). */
-const PARCEL_BOTTOM = 372;
-const PARCEL_W = 250;
-const SPACING = 340;
+const DUCK = 0.78;
 const BRAKE = 520;
+/** A held jump: gravity is lighter while ↑ is held and he still rises, for at most this long. */
+const HOLD_G = 0.5;
+const HOLD_MAX = 0.36;
 
-/** The stars and bumps of a stretch of road [a, b]: runs, arcs and a bump, again and again. PURE. */
-function stretch(a, b) {
-  const stars = [];
-  const bumps = [];
-  let x = a;
-  let k = 0;
-  while (x < b - 300) {
-    const shape = k % 3;
-    if (shape === 0) {
-      for (let i = 0; i < 4; i += 1) stars.push({ x: x + i * 70, y: G - 132 });
-      x += 4 * 70 + 160;
-    } else if (shape === 1) {
-      for (let i = 0; i < 5; i += 1) stars.push({ x: x + i * 56, y: G - 170 - 135 * Math.sin((Math.PI * i) / 4) });
-      x += 5 * 56 + 200;
-    } else {
-      bumps.push(x + 40);
-      x += 300;
-    }
-    k += 1;
-  }
-  return { stars: stars.filter((s) => s.x < b), bumps: bumps.filter((p) => p < b - 60) };
-}
-
-export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch, onPass, onStar }) {
+export function createRide({ host, counter, sfx = {}, onArrive, onStar, onCombo }) {
   injectRideCss(P);
   const life = createLife();
   const { later } = life;
@@ -69,6 +49,7 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
 
   host.innerHTML = `<svg class="cj-world" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
     ${skyDefs()}
+    ${duskLayer()}
     <g data-cj-layer="0">${clouds()}</g>
     <g data-cj-layer="1">${hills()}</g>
     <g data-cj-layer="2">${skyline(W, G, 11, { fill: '#e2e6fb', win: '#eef1fd', minH: 110, maxH: 250, minW: 70, maxW: 140, windows: false })}</g>
@@ -81,6 +62,7 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
     <ellipse data-cj-shadow cx="${BX + 6}" cy="${G + 4}" rx="96" ry="10" fill="#16203d" opacity=".14"/>
     <g data-cj-trail></g>
     <g data-cj-bike></g>
+    <g data-cj-front></g>
     <g data-cj-layer="6">${front()}</g>
   </svg>
   <div class="cj-fx" data-cj-fx></div>
@@ -90,20 +72,23 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
   const frame = host;
   const layers = [0, 1, 2, 3, 4, 5, 6].map((i) => $(`[data-cj-layer="${i}"]`));
   const obj = $('[data-cj-obj]');
+  const objFront = $('[data-cj-front]');
   const bike = $('[data-cj-bike]');
   const shadow = $('[data-cj-shadow]');
+  const duskRect = $('[data-cj-dusk]');
+  const sun = $('[data-cj-sun]');
   bike.innerHTML = `<g data-cj-bkj>${zeroBike('')}</g>`;
   const bkj = $('[data-cj-bkj]');
   const zero = bike.querySelector('.lx-zero');
   const wheels = [...bike.querySelectorAll('.lx-wheel')].map((g) => ({ g, base: g.getAttribute('transform') ?? '' }));
   const leg = bike.querySelector('.lx-leg');
-  const winds = Array.from({ length: 6 }, () => {
+  const winds = Array.from({ length: 9 }, () => {
     const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
     r.setAttribute('height', '4');
     r.setAttribute('rx', '2');
     r.setAttribute('fill', '#fff');
     $('[data-cj-wind]').appendChild(r);
-    return { el: r, x: Math.random() * W, y: 250 + Math.random() * 260, w: 60 + Math.random() * 90 };
+    return { el: r, x: Math.random() * W, y: 250 + Math.random() * 300, w: 60 + Math.random() * 90 };
   });
 
   /** A point of the page → the stage's units (the stage is scaled to fit beside the nav bar). */
@@ -111,7 +96,6 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
     const r = host.getBoundingClientRect();
     return [((e.clientX - r.left) * W) / r.width, ((e.clientY - r.top) * H) / r.height];
   };
-  const shake = (node) => fx.shake(node);
   const road = createRoad({
     P,
     $,
@@ -121,92 +105,132 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
     later,
     trail: $('[data-cj-trail]'),
     lanes: () => false,
-    shake: (n) => shake(n),
+    shake: (n) => fx.shake(n),
     draw: (world, dt, bobY) => draw(world, dt, bobY),
   });
   const fx = createFx({ P, $, frame, rand: Math.random, later, el, local, trail: $('[data-cj-trail]'), counter });
   const world = road.world;
 
   // ── the state of the ride ──
-  let mode = 'idle'; // idle | intro | ride | stopped | zone
+  let mode = 'idle'; // idle | intro | ride | stopped
   let bx = BX;
   let vy = 0;
   let t = 0;
   let lean = 0;
-  let pending = null; // the stop laid ahead: { kind, at (the cam where he arrives), from (a zone's start) }
-  let zone = null; // { parcels: [{ x, k, node }], want, done }
-  let stars = [];
-  let bumps = [];
+  let jolt = 0; // a wobble (a cone, the bunting): it costs nothing
+  let holding = false;
+  let held = 0;
+  let ducking = false;
+  let duckK = 1;
+  let turbo = 0;
+  let combo = 0;
+  let pending = null; // the stop laid ahead: { kind, at (the cam where he arrives) }
   let shelterNode = null;
-  let clearFrom = 0; // the world x where the last shelter ends
+  let clearFrom = 0; // the world x where the last shelter ends: a stretch starts past it, never across its screen
   let raf = 0;
   let last = 0;
+  // the things of the road
+  let stars = [];
+  let bumps = [];
+  let balloons = [];
+  let cones = [];
+  let buntings = [];
+  let ramps = [];
+  let turbos = [];
+  let passers = [];
+  const laid = [];
+  let uid = 0;
 
   const cam = () => world.scroll;
   const grounded = () => world.jumpY <= 0 && vy <= 0;
+  const moving = () => mode === 'ride';
   const jump = (p = JUMP) => {
-    if (!grounded() || mode === 'idle' || mode === 'stopped' || (zone && zone.done)) return false;
+    if (!grounded() || !moving()) return false;
     vy = p;
+    held = 0;
+    holding = true;
     world.sq = -0.2;
     play('jump');
     return true;
   };
 
-  /** Clears what lies behind him (stars, bumps, signs, shelters he has passed). */
+  /** Clears what lies behind him. */
   const sweep = () => {
     const c = cam();
-    [...obj.children].forEach((g) => {
-      const right = Number(g.dataset.right ?? Infinity);
-      if (right < c - 200) g.remove();
-    });
-    stars = stars.filter((s) => s.x > c - 200 || s.got);
-    bumps = bumps.filter((x) => x > c - 200);
+    for (const layer of [obj, objFront]) {
+      [...layer.children].forEach((g) => {
+        if (Number(g.dataset.right ?? Infinity) < c - 260) g.remove();
+      });
+    }
+    const keep = (x) => x > c - 260;
+    stars = stars.filter((s) => keep(s.x));
+    bumps = bumps.filter((x) => keep(x));
+    balloons = balloons.filter((b) => keep(b.x));
+    cones = cones.filter((o) => keep(o.x));
+    buntings = buntings.filter((b) => keep(b.x1));
+    ramps = ramps.filter((r) => keep(r.x + 60));
+    turbos = turbos.filter((r) => keep(r.x + 80));
+    passers = passers.filter((p) => keep(p.x + 120));
   };
-  const add = (svg, right) => {
+  const add = (svg, right, layer = obj) => {
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.innerHTML = svg;
     g.dataset.right = String(right);
-    obj.appendChild(g);
+    layer.appendChild(g);
     return g;
   };
-  let starId = 0;
-  const lay = (a, b) => {
-    const s = stretch(a, b);
-    s.stars.forEach((p) => {
-      const id = (starId += 1);
-      const g = add(star(p.x, p.y, id), p.x + 20);
-      stars.push({ ...p, id, g, got: false });
+
+  /** One stretch of `design` between a and b: each thing drawn, and kept to answer him. */
+  const lay = (design, a, b) => {
+    const L = layStretch(design, a, b, G);
+    laid.push(design);
+    L.passers.forEach((p) => {
+      const id = (uid += 1);
+      passers.push({ ...p, g: add(passer(p.x, p.kind, id), p.x + 120), near: false });
     });
-    s.bumps.forEach((x) => {
+    L.turbos.forEach((x) => turbos.push({ x, g: add(turboPad(x), x + 100), used: false }));
+    L.ramps.forEach((x) => ramps.push({ x, g: add(ramp(x), x + 60), used: false }));
+    L.cones.forEach((o) => {
+      const id = (uid += 1);
+      cones.push({ ...o, g: add(o.kind === 'cone' ? cone(o.x, id) : puddle(o.x, id), o.x + 70), hit: false });
+    });
+    L.bumps.forEach((x) => {
       add(bump(x), x + 50);
       bumps.push(x);
+    });
+    L.stars.forEach((p) => {
+      const id = (uid += 1);
+      stars.push({ ...p, id, g: add(star(p.x, p.y, id), p.x + 20), got: false, missed: false });
+    });
+    L.balloons.forEach((p) => {
+      const id = (uid += 1);
+      balloons.push({ ...p, id, g: add(balloon(p.x, p.y, p.c, id), p.x + 40), got: false, missed: false });
+    });
+    // the bunting hangs in front of him: he rides UNDER it
+    L.buntings.forEach((bt) => {
+      const id = (uid += 1);
+      buntings.push({ ...bt, g: add(bunting(bt.x0, bt.x1, id), bt.x1 + 20, objFront), hit: false });
     });
   };
 
   /**
-   * THE NEXT STOP, laid ahead of him: the road's stars and bumps, the sign, then the shelter (a question on its screen),
-   * the parcels' gate, or the terminus. At least `ahead` of road before it, so a stretch is always ridden.
+   * THE NEXT STOP, laid ahead of him: a stretch of `design` (≈ STRETCH_LEN of road), the sign, then the shelter where he
+   * stops (the question on its screen) — or the terminus.
    */
-  const segment = ({ kind, num = 1, title = '', color = ROOF[0], ahead = 2600 }) => {
+  const segment = ({ kind, num = 1, title = '', color = ROOF[0], design = 'parade' }) => {
     sweep();
     const c = cam();
+    const from = Math.max(c + BX + 420, clearFrom);
+    const to = from + STRETCH_LEN;
+    lay(design, from, to);
     if (kind === 'stop') {
-      const at = c + ahead;
-      const x = at + SCREEN.x; // the screen's left edge in the world
-      lay(Math.max(c + BX + 420, clearFrom), x - 1150);
+      const x = to + 1150; // the screen's left edge in the world
       add(sign(x - 1000, 'Prochain arrêt', title), x - 860);
       shelterNode = add(shelter(x, { num, title, color }), x + SCREEN.w + 60);
-      clearFrom = x + SCREEN.w + 140; // the next stretch's stars start past this shelter, never across its screen
-      pending = { kind, at };
-    } else if (kind === 'zone') {
-      const from = c + ahead - 600;
-      lay(Math.max(c + BX + 420, clearFrom), from - 260);
-      add(sign(from - 100, 'Les colis', title), from + 40);
-      add(zoneGate(from + BX + 520), from + BX + 560);
-      pending = { kind, from };
+      clearFrom = x + SCREEN.w + 140;
+      pending = { kind, at: x - SCREEN.x };
     } else {
-      const at = c + ahead;
-      lay(Math.max(c + BX + 420, clearFrom), at + 400);
+      const at = to - 300;
       add(arch(at + 620), at + 1100);
       pending = { kind: 'end', at };
     }
@@ -216,68 +240,13 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
     mode = 'ride';
     world.target = V;
   };
-
-  // ── the parcels ──
-  const parcelNodes = () => [...parcels().querySelectorAll('[data-cj-parcel]')];
-  const openParcels = () => {
-    const nodes = parcelNodes();
-    const c = cam();
-    zone = {
-      parcels: nodes.map((node, k) => ({ node, k, x: c + BX + 820 + k * SPACING })),
-      want: -1,
-      done: false,
-    };
-    nodes.forEach((node) => node.classList.add('is-ready'));
-    place();
-    world.target = ZONE_V;
-    play('open');
-  };
-  const place = () => {
-    if (!zone) return;
-    const c = cam();
-    zone.parcels.forEach((p) => {
-      if (p.caught) return;
-      p.node.style.translate = `${(p.x - c - PARCEL_W / 2).toFixed(1)}px 0`;
-    });
-  };
-  const want = (k) => {
-    if (!zone || zone.done) return;
-    const p = zone.parcels[k];
-    if (!p || p.x - (cam() + BX) < -60) return;
-    zone.want = k;
-    zone.parcels.forEach((q) => q.node.classList.toggle('is-wanted', q.k === k));
-    play('press');
-  };
-  const catchIt = (p) => {
-    zone.done = true;
-    p.caught = true;
-    p.node.classList.add('is-caught');
-    p.node.style.translate = `${(BX - PARCEL_W / 2 + 40).toFixed(0)}px 0`;
-    play('pick');
-    onCatch?.(p.k);
-  };
-  /** The server's verdict on his parcel: never which one was right — his own goes green or falls; the others fly off. */
-  const verdict = (kind, k) => {
-    if (!zone) return;
-    zone.parcels.forEach((p) => {
-      if (p.k !== k) p.node.classList.add('is-gone');
-    });
-    const p = zone.parcels.find((q) => q.k === k);
-    if (p) {
-      if (kind === 'right') {
-        p.node.classList.add('is-right');
-        later(() => {
-          fx.fly(BX + 40, PARCEL_BOTTOM - 40, '📦', [BX + 60, G - 120]);
-          p.node.classList.add('is-gone');
-        }, 650);
-      } else {
-        p.node.classList.add('is-wrong');
-        later(() => p.node.classList.add('is-dropped'), 420);
-      }
-    }
-  };
-  const clearZone = () => {
-    zone = null;
+  /** « C'est reparti ! »: the flourish of a new start after the feedback (kit2d's stage start in spirit). */
+  const kick = (word = '') => {
+    world.sq = -0.25;
+    world.speed = Math.max(world.speed, V * 0.6);
+    play('whoosh');
+    fx.burst(BX + 30, G - 250, word, true);
+    fx.puff(BX - 20, G, 9);
   };
 
   const markShelter = (kind) => {
@@ -287,12 +256,38 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
   const hop = () => {
     if (grounded()) vy = 560;
   };
-  const cheer = (x, y) => {
-    fx.burst(x, y, '', true);
-  };
+  const cheer = (x, y) => fx.burst(x, y, '', true);
   const setFace = (f) => {
     zero?.classList.toggle('is-happy', f === 'happy');
     zero?.classList.toggle('is-oops', f === 'oops');
+  };
+  const setDusk = (f) => {
+    const k = Math.max(0, Math.min(1, f));
+    duskRect?.setAttribute('opacity', (k * 0.42).toFixed(3));
+    sun?.setAttribute('transform', `translate(0 ${(k * 210).toFixed(0)})`);
+  };
+
+  // ── the combo: everything taken in a row ──
+  const took = () => {
+    const r = comboStep(combo, 'got');
+    combo = r.n;
+    onCombo?.(combo);
+    if (r.pop === 'firework') {
+      play('great');
+      for (let i = 0; i < 4; i += 1) later(() => fx.burst(BX + 120 + i * 120, G - 330 - (i % 2) * 70, i === 0 ? `×${combo} !` : '', true), i * 140);
+    } else if (r.pop === 'pop') {
+      play('good');
+      fx.burst(BX + 60, G - 300, `×${combo} !`, true);
+    }
+  };
+  const missed = () => {
+    if (combo === 0) return;
+    combo = 0;
+    onCombo?.(0);
+  };
+  const wobble = (n = 8) => {
+    jolt = n;
+    world.sq = 0.2;
   };
 
   // ── one step of the world ──
@@ -301,18 +296,21 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
     const sh = (i, f) => layers[i].setAttribute('transform', `translate(${-((c * f) % W).toFixed(1)} 0)`);
     layers[0].setAttribute('transform', `translate(${-((c * 0.04 + t * 9) % W).toFixed(1)} 0)`);
     sh(1, 0.1);
-    layers[2].setAttribute('transform', `translate(${-((c * 0.22) % W).toFixed(1)} 0)`);
-    layers[3].setAttribute('transform', `translate(${-((c * 0.42) % W).toFixed(1)} 0)`);
+    sh(2, 0.22);
+    sh(3, 0.42);
     sh(4, 0.78);
     sh(5, 1);
     sh(6, 1.3);
     obj.setAttribute('transform', `translate(${(-c).toFixed(1)} 0)`);
+    objFront.setAttribute('transform', `translate(${(-c).toFixed(1)} 0)`);
     const tilt = w.jumpY > 0 ? Math.max(-9, Math.min(7, -vy / 90)) : 0;
-    lean += (tilt - lean) * Math.min(1, dt * 10);
+    const shakeA = jolt > 0 ? Math.sin(t * 46) * jolt : 0;
+    lean += (tilt + (ducking ? 7 : 0) - lean) * Math.min(1, dt * 10);
+    duckK += ((ducking ? DUCK : 1) - duckK) * Math.min(1, dt * 16);
     bike.setAttribute('transform', `translate(${bx.toFixed(1)} ${(G + bobY - w.jumpY).toFixed(1)})`);
     bkj.setAttribute(
       'transform',
-      `rotate(${lean.toFixed(2)} 0 -60) scale(${(SCALE * (1 + w.sq * 0.5)).toFixed(3)} ${(SCALE * (1 - w.sq)).toFixed(3)})`,
+      `rotate(${(lean + shakeA).toFixed(2)} 0 -60) scale(${(SCALE * (1 + w.sq * 0.5)).toFixed(3)} ${(SCALE * duckK * (1 - w.sq)).toFixed(3)})`,
     );
     const air = Math.min(0.6, w.jumpY / 260);
     shadow.setAttribute('cx', (bx + 6).toFixed(1));
@@ -323,21 +321,23 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
     const fx0 = -18 + 10 * Math.cos(a);
     const fy0 = -27 + 10 * Math.sin(a);
     leg?.setAttribute('d', `M-20 -62 L${((fx0 - 20) / 2 + 11).toFixed(1)} ${((fy0 - 62) / 2 - 1).toFixed(1)} L${fx0.toFixed(1)} ${fy0.toFixed(1)}`);
+    const windK = turbo > 0 ? 1 : Math.min(0.55, (w.speed / V) * 0.55);
     for (const wd of winds) {
       wd.x -= (w.speed * 1.6 + 30) * dt;
       if (wd.x < -wd.w) {
         wd.x = W + Math.random() * 200;
-        wd.y = 250 + Math.random() * 260;
+        wd.y = 250 + Math.random() * 300;
       }
       wd.el.setAttribute('x', wd.x.toFixed(0));
       wd.el.setAttribute('y', wd.y.toFixed(0));
-      wd.el.setAttribute('width', String(wd.w));
-      wd.el.setAttribute('opacity', mode === 'ride' || mode === 'zone' ? Math.min(0.55, (w.speed / V) * 0.55).toFixed(2) : '0');
+      wd.el.setAttribute('width', String(turbo > 0 ? wd.w * 2.2 : wd.w));
+      wd.el.setAttribute('opacity', mode === 'ride' ? windK.toFixed(2) : '0');
     }
   };
 
   const step = (dt) => {
     t += dt;
+    jolt = Math.max(0, jolt - dt * 30);
     if (mode === 'intro') {
       bx += (BX - bx) * Math.min(1, dt * 2.6);
       world.roll = (BX - bx) * 2.6;
@@ -347,17 +347,17 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
         mode = 'idle';
       }
     }
-    if (mode === 'ride' && pending) {
-      if (pending.kind === 'zone') {
-        if (cam() >= pending.from) {
-          pending = null;
-          mode = 'zone';
-          world.target = ZONE_V;
-          onArrive?.('zone');
-        }
-      } else {
+    if (mode === 'ride') {
+      if (turbo > 0) {
+        turbo -= dt;
+        world.target = turbo > 0 ? TURBO_V : V;
+      }
+      if (pending) {
         const d = pending.at - cam();
-        if (d < BRAKE) world.target = Math.max(60, (V * d) / BRAKE);
+        if (d < BRAKE) {
+          turbo = 0;
+          world.target = Math.max(60, (V * d) / BRAKE);
+        }
         if (d <= 2) {
           world.scroll = pending.at;
           world.speed = 0;
@@ -365,16 +365,21 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
           const kind = pending.kind;
           pending = null;
           mode = 'stopped';
+          vy = 0;
+          world.jumpY = 0;
+          ducking = false;
           play(kind === 'end' ? 'medal' : 'bell');
           onArrive?.(kind);
         }
       }
     }
     road.step(dt);
-    if (pending && pending.kind !== 'zone' && world.scroll > pending.at) world.scroll = pending.at;
-    // the jump (the kit's numbers)
+    if (pending && world.scroll > pending.at) world.scroll = pending.at;
+    // the jump (the kit's numbers; lighter while ↑ is held and he rises: a higher jump)
     if (world.jumpY > 0 || vy > 0) {
-      vy -= GRAVITY * dt;
+      held += dt;
+      const g = holding && vy > 0 && held < HOLD_MAX ? GRAVITY * HOLD_G : GRAVITY;
+      vy -= g * dt;
       world.jumpY = Math.max(0, world.jumpY + vy * dt);
       if (world.jumpY <= 0) {
         vy = 0;
@@ -382,21 +387,71 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
         fx.puff(bx, G);
       }
     }
-    if (mode === 'ride' || mode === 'zone') {
+    if (mode === 'ride') {
       const c = cam();
+      const me = c + BX;
+      const head = HEAD * duckK;
       // a bump bounces him (it costs nothing)
       for (const x of bumps) {
-        const dx = x - (c + BX + 88);
+        const dx = x - (me + 88);
         if (dx < 0 && dx > -world.speed * dt - 2 && grounded()) {
           vy = 430;
+          held = HOLD_MAX;
           play('bump');
         }
       }
+      // a turbo pad: a burst of speed, the wind, the whoosh
+      for (const p of turbos) {
+        if (!p.used && me + 40 >= p.x) {
+          p.used = true;
+          turbo = TURBO_TIME;
+          play('whoosh');
+          fx.burst(BX + 80, G - 230, 'TURBO !', true);
+        }
+      }
+      // a ramp throws him high
+      for (const r of ramps) {
+        if (!r.used && me + 30 >= r.x + 40 && grounded()) {
+          r.used = true;
+          vy = RAMP_LAUNCH;
+          held = HOLD_MAX;
+          world.jumpY = 1;
+          play('ramp');
+          fx.burst(BX + 40, G - 120, 'Hop !', true);
+        }
+      }
+      // cones and puddles: a wobble and a splash, nothing more
+      for (const o of cones) {
+        if (!o.hit && Math.abs(o.x - (me + 20)) < 34 && world.jumpY < 40) {
+          o.hit = true;
+          o.g.firstElementChild?.classList.add('is-hit');
+          wobble(o.kind === 'cone' ? 9 : 6);
+          fx.puff(BX + 30, G, o.kind === 'cone' ? 6 : 10);
+          play(o.kind === 'cone' ? 'cone' : 'splash');
+        }
+      }
+      // the bunting: ducked or high, he passes; upright, it flutters over his helmet
+      for (const bt of buntings) {
+        const under = me + 10 > bt.x0 && me - 10 < bt.x1;
+        if (under && !bt.hit && !ducking && world.jumpY < 40) {
+          bt.hit = true;
+          bt.g.firstElementChild?.classList.add('is-hit');
+          wobble(5);
+          play('flutter');
+        }
+      }
+      // passers-by react as he comes
+      for (const p of passers) {
+        if (!p.near && p.x - me < 380) {
+          p.near = true;
+          p.g.firstElementChild?.classList.add('is-near');
+        }
+      }
       // a star he rides through
-      const cy = G - 118 - world.jumpY;
+      const cy = G - 118 * duckK - world.jumpY;
       for (const s of stars) {
-        if (s.got) continue;
-        const dx = s.x - (c + BX + 10);
+        if (s.got || s.missed) continue;
+        const dx = s.x - (me + 10);
         const dy = s.y - cy;
         if (dx * dx + dy * dy < 88 * 88) {
           s.got = true;
@@ -404,26 +459,32 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
           play('star');
           fx.fly(BX + 10 + dx, s.y, '⭐');
           onStar?.();
+          took();
+        } else if (dx < -90) {
+          s.missed = true;
+          missed();
+        }
+      }
+      // a balloon he jumps into: pop!
+      const top = G - head - world.jumpY - 34;
+      const low = G - world.jumpY - 60;
+      for (const b of balloons) {
+        if (b.got || b.missed) continue;
+        const dx = b.x - (me + 10);
+        if (Math.abs(dx) < 58 && b.y > top && b.y < low) {
+          b.got = true;
+          b.g.firstElementChild?.classList.add('is-popped');
+          play('pop');
+          fx.burst(BX + 10 + dx, b.y, '', true);
+          fx.fly(BX + 10 + dx, b.y, '⭐');
+          onStar?.();
+          took();
+        } else if (dx < -90) {
+          b.missed = true;
+          missed();
         }
       }
     }
-    if (mode === 'zone' && zone && !zone.done) {
-      const c = cam();
-      for (const p of zone.parcels) {
-        const dx = p.x - (c + BX);
-        if (zone.want === p.k && grounded() && dx < 110 && dx > -50) jump();
-        if (Math.abs(dx) < 70 && G - HEAD - world.jumpY <= PARCEL_BOTTOM + 4) {
-          catchIt(p);
-          break;
-        }
-      }
-      const lastP = zone.parcels.at(-1);
-      if (!zone.done && lastP && c + BX > lastP.x + 140) {
-        zone.done = true;
-        onPass?.();
-      }
-    }
-    if (zone) place();
   };
 
   const loop = (now) => {
@@ -437,6 +498,7 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
   return {
     segment,
     go,
+    kick,
     /** Zéro rides in from the left and stands (the arrival). */
     intro() {
       bx = -260;
@@ -449,36 +511,50 @@ export function createRide({ host, parcels, counter, sfx = {}, onArrive, onCatch
       world.target = 0;
       world.speed = 0;
     },
-    /** Starts again from an empty road (a new round's stops are laid by `segment`). */
-    reset() {
-      obj.innerHTML = '';
-      stars = [];
-      bumps = [];
-      pending = null;
-      zone = null;
-      world.scroll = 0;
-    },
     /** He slows down and stands where he is (the end of a round: nothing laid ahead). */
     halt() {
       mode = 'idle';
       world.target = 0;
     },
-    openParcels,
-    want,
-    verdict,
-    clearZone,
+    /** Starts again from an empty road. */
+    reset() {
+      obj.innerHTML = '';
+      objFront.innerHTML = '';
+      stars = [];
+      bumps = [];
+      balloons = [];
+      cones = [];
+      buntings = [];
+      ramps = [];
+      turbos = [];
+      passers = [];
+      pending = null;
+      clearFrom = 0;
+      world.scroll = 0;
+    },
     markShelter,
     hop,
     cheer,
     setFace,
+    setDusk,
     jump,
+    /** ↑ let go: the held jump ends. */
+    release() {
+      holding = false;
+    },
+    /** ↓ held: he ducks (under the bunting). */
+    duck(on) {
+      ducking = Boolean(on) && mode === 'ride';
+    },
     iris: (x, y, mid) => fx.iris(x, y, mid),
     burstAt: (node, word, good) => fx.burstAt(node, word, good),
     step,
     mode: () => mode,
-    /** How far ahead of him a parcel is (a walk's handle: when to press the jump key). */
-    parcelDx: (k) => (zone?.parcels[k] ? zone.parcels[k].x - (cam() + BX) : null),
-    zoneDone: () => Boolean(zone?.done),
+    scroll: () => world.scroll,
+    speed: () => world.speed,
+    /** The designs laid so far (a walk's handle). */
+    designs: () => [...laid],
+    combo: () => combo,
     destroy() {
       cancelAnimationFrame(raf);
       life.dispose();

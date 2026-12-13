@@ -358,13 +358,21 @@ today: `date, unit, why`), `periods[{ key: catch_up|follow|revise, from, to, cou
 - **« Ma boussole » is a playable journey** — `/espace/boussole` (`pages/student/CompassPage.jsx` → `features/compass/journey/`:
   `Journey.jsx` the flow, `journeyModel.js` the pure part, `rideEngine.js`, `worldArt.js`, `TramLine.jsx`, `StopScreen.jsx`):
   the arrival, « Ta classe » (he taps the stops seen in class → `PUT /compass/class`), a ride in rounds of 8 stops with a
-  jump, stars and bumps (no clock, no speed control, no question in the ride), a typed question on a SHELTER's screen, a
-  choice question as PARCELS on balloons dealt anew at each display (2–4 short choices; otherwise big keys at a shelter),
-  « Fin de manche », the terminus and « Ta carte du brevet » — the server's readiness states on the tram line, ONE
-  « Commence ici ». He resumes inside the round. The verdict is the server's; a wrong answer never shows the right one;
-  « Pas sûr » earns one star, a right answer three (stars are play only, never sent). The ride uses kit2d's `createRoad`,
-  `createFx`, jump physics and Zéro; `createParcelRun` and `rideScene` are NOT used (they grade on the spot and need a
-  lesson's lanes and speed dial). No voice: `journey/voice.js › sayFeedback` is a silent hook (no recording exists).
+  jump (no clock, no speed control taken from him, no way to fail, no question in the ride). **Zéro STOPS at every question**
+  (owner, 2026-12-13: « the robot-velo must always stops in every question »): each one is asked on a SHELTER's screen — a
+  typed field, or for a choice the balloon parcels hung inside the screen (click, ← → then Entrée, or 1–4; dealt anew at each
+  display; long choices are big keys); « Pas sûr » on every stop. **Every answer gets a feedback card** (his words: « always
+  gives the feedback … specially when it is wrong, giving the rule »): the API's `result.feedback { text, rule }`
+  (`CompassService::feedbackOf`: right → the bank's `feedback.correct`; wrong or « Pas sûr » → `feedback.incorrect` and the
+  `direction` hint, never the expected answer) — wrong: his answer, the remark, « 💡 La règle »; right: « Ta méthode »;
+  unsure: the rule. No automatic departure: only his « On repart ▶ » leaves (`feedback.js` fits the card without scrolling).
+  **Fun between questions** (his words: « add fun between questions »): each stretch between two stops is one of six
+  designs, never the same twice in a row (`stretches.js`: turbo pad, ramp, balloons to pop, cones and puddles, bunting to
+  duck under, a parade of passers-by), with a ×N combo, hold ↑ for a higher jump, ↓ to duck, the day drifting to sunset.
+  Then « Fin de manche », the terminus and « Ta carte du brevet » — the server's readiness states on the tram line, ONE
+  « Commence ici ». He resumes inside the round. A wrong answer never shows the right one; « Pas sûr » earns one star, a
+  right answer three (stars are play only, never sent). The ride uses kit2d's `createRoad`, `createFx`, jump physics and
+  Zéro; `createParcelRun` and `rideScene` are NOT used (they grade on the spot and need a lesson's lanes and speed dial). No voice: `journey/voice.js › sayFeedback` is a silent hook (no recording exists).
 - **« Le point »** — the same page at `?point=<unit>&n=<count>`: 2 stops (4 in a five-minute session), then `/espace/plan?fait=1`.
 - **« Ton plan »** — `/espace/plan` (`pages/student/PlanPage.jsx`, `features/plan/`): the departures board (minutes, his three
   days, a test soon, next departures, « D'ici le brevet »), the session one step at a time, « Séance faite ! ». On a day

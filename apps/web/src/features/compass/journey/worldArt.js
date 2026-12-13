@@ -70,14 +70,87 @@ export const sign = (x, l1, l2) => `<g transform="translate(${x} ${G})">
   <rect x="-5" y="-170" width="10" height="170" rx="4" fill="${INK}"/><rect x="-140" y="-252" width="280" height="94" rx="16" fill="#fff" stroke="${BLUE}" stroke-width="5"/>
   <text x="0" y="-216" text-anchor="middle" font-size="17" font-weight="700" fill="#5c6689">${esc(l1)}</text><text x="0" y="-182" text-anchor="middle" font-size="21" font-weight="700" fill="${INK}">${esc(fitText(l2, 250, 21))}</text></g>`;
 
-/** The balloons' gate where the parcels' zone starts. */
-export const zoneGate = (x) => `<g transform="translate(${x} ${G})">
-  ${[0, 1, 2]
-    .map(
-      (k) =>
-        `<path d="M${k * 26 - 26} -130 q-4 60 ${k * 4} 130" fill="none" stroke="#5b6588" stroke-width="2"/><ellipse cx="${k * 26 - 26}" cy="-150" rx="16" ry="20" fill="${['#ff8fb1', '#7ec8ff', '#ffd25e'][k]}" stroke="${INK}" stroke-width="3"/>`,
-    )
-    .join('')}</g>`;
+// ───────────── the toys of the stretches (stretches.js lays them, rideEngine.js makes them answer) ─────────────
+
+/** A turbo pad on the road: three yellow chevrons on blue, glowing. */
+export const turboPad = (x) => `<g transform="translate(${x} ${G})" class="cj-turbo">
+  <ellipse cx="0" cy="2" rx="96" ry="14" fill="#7ec8ff" opacity=".45"/>
+  <rect x="-80" y="-7" width="160" height="16" rx="8" fill="${BLUE}" stroke="${INK}" stroke-width="3"/>
+  ${[-44, -6, 32].map((d) => `<path d="M${d} -4 l14 5 l-14 5" fill="none" stroke="#ffd25e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+  <rect x="-62" y="-52" width="124" height="34" rx="12" fill="#ffd25e" stroke="${INK}" stroke-width="3"/>
+  <text x="0" y="-28" text-anchor="middle" font-size="18" font-weight="700" fill="${INK}" letter-spacing="2">TURBO</text></g>`;
+
+/** A ramp: he rides up it and it throws him high. */
+export const ramp = (x) => `<g transform="translate(${x} ${G})">
+  <path d="M-90 1 L40 -74 L40 1 Z" fill="#ffd25e" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M-46 -24 L-30 -34 M-6 -48 L10 -57 M26 -66 L36 -72" stroke="${BLUE}" stroke-width="6" stroke-linecap="round"/>
+  <rect x="34" y="-74" width="12" height="75" fill="${BLUE}" stroke="${INK}" stroke-width="3"/></g>`;
+
+const BALLOON = ['#ff8fb1', '#7ec8ff', '#ffd25e', '#b9a8ff'];
+/** A balloon to pop by jumping (it bobs; popped, it bursts into sparks). */
+export const balloon = (x, y, c, id) => `<g class="cj-bal" data-cj-bal="${id}" transform="translate(${x} ${y})">
+  <g class="cj-bal__in" style="--d:${(id * 230) % 1600}"><path d="M0 32 q-6 16 4 26 q8 9 -2 18" fill="none" stroke="#5b6588" stroke-width="2"/>
+  <ellipse rx="25" ry="31" fill="${BALLOON[c % 4]}" stroke="${INK}" stroke-width="3"/><path d="M-4 30 h8 l-4 6 Z" fill="${INK}"/>
+  <ellipse cx="-9" cy="-13" rx="6" ry="10" fill="#fff" opacity=".55"/></g></g>`;
+
+/** A traffic cone (touched: it tips, he wobbles — nothing more). */
+export const cone = (x, id) => `<g class="cj-cone" data-cj-cone="${id}" transform="translate(${x} ${G})"><g class="cj-cone__in">
+  <rect x="-24" y="-8" width="48" height="9" rx="3" fill="#e8893a" stroke="${INK}" stroke-width="3"/>
+  <path d="M-15 -8 L-4 -58 L4 -58 L15 -8 Z" fill="#e8893a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M-10 -26 L10 -26 L8 -36 L-8 -36 Z" fill="#fff"/></g></g>`;
+
+/** A puddle (ridden through: a splash, nothing more). */
+export const puddle = (x, id) => `<g class="cj-puddle" data-cj-cone="${id}" transform="translate(${x} ${G})">
+  <ellipse cx="0" cy="4" rx="58" ry="10" fill="#7ec8ff" stroke="#5aa6e0" stroke-width="2.5"/>
+  <ellipse cx="-16" cy="2" rx="16" ry="3" fill="#fff" opacity=".7"/><ellipse cx="22" cy="6" rx="9" ry="2" fill="#fff" opacity=".6"/>
+  <g class="cj-splash">${[-30, -10, 12, 32].map((d, i) => `<circle cx="${d}" cy="-6" r="${4 + (i % 2) * 2}" fill="#7ec8ff" style="--sx:${d * 0.9}px"/>`).join('')}</g></g>`;
+
+/** LOW BUNTING across the road: duck under it (↓), or a held jump for the stars above. */
+export function bunting(x0, x1, id) {
+  const y = G - 222;
+  const sag = 22;
+  const n = Math.max(4, Math.floor((x1 - x0) / 46));
+  const flags = Array.from({ length: n }, (_, i) => {
+    const f = (i + 0.5) / n;
+    const fx = x0 + f * (x1 - x0);
+    const fy = y + 4 * sag * f * (1 - f);
+    return `<path d="M${(fx - 13).toFixed(0)} ${fy.toFixed(0)} L${(fx + 13).toFixed(0)} ${fy.toFixed(0)} L${fx.toFixed(0)} ${(fy + 30).toFixed(0)} Z" fill="${ROOF[i % ROOF.length]}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+  }).join('');
+  return `<g class="cj-bunt" data-cj-bunt="${id}">
+  <rect x="${x0 - 6}" y="${y - 40}" width="12" height="${G - y + 40}" rx="5" fill="${BLUE}" stroke="${INK}" stroke-width="3"/>
+  <rect x="${x1 - 6}" y="${y - 40}" width="12" height="${G - y + 40}" rx="5" fill="${BLUE}" stroke="${INK}" stroke-width="3"/>
+  <path d="M${x0} ${y} Q${(x0 + x1) / 2} ${y + 2 * sag} ${x1} ${y}" fill="none" stroke="${INK}" stroke-width="3"/>
+  <g class="cj-bunt__flags">${flags}</g></g>`;
+}
+
+/** The friendly passers-by: a bird on a lamp (it flies off), a cat on a wall (its tail), a kid who waves. */
+export function passer(x, kind, id) {
+  if (kind === 'bird') {
+    return `<g class="cj-pass cj-pass--bird" data-cj-pass="${id}" transform="translate(${x} ${G})">
+  <rect x="-5" y="-250" width="10" height="250" rx="4" fill="#8a94b8"/><path d="M0 -250 q0 -16 26 -16" fill="none" stroke="#8a94b8" stroke-width="8"/>
+  <g class="cj-bird"><g transform="translate(26 -276)"><ellipse rx="15" ry="11" fill="${BLUE}" stroke="${INK}" stroke-width="2.5"/>
+  <circle cx="11" cy="-7" r="8" fill="${BLUE}" stroke="${INK}" stroke-width="2.5"/><circle cx="13" cy="-8" r="2" fill="${INK}"/>
+  <path d="M18 -6 l8 2 l-8 3z" fill="#ffd25e" stroke="${INK}" stroke-width="1.5"/><path class="cj-wing" d="M-6 -2 q-6 -16 -18 -10 q6 8 18 10z" fill="#7ec8ff" stroke="${INK}" stroke-width="2"/></g></g></g>`;
+  }
+  if (kind === 'cat') {
+    return `<g class="cj-pass cj-pass--cat" data-cj-pass="${id}" transform="translate(${x} ${G})">
+  <rect x="-110" y="-74" width="220" height="74" fill="#e6d3c0" stroke="${INK}" stroke-width="3"/>
+  ${[-80, -30, 20, 70].map((d) => `<path d="M${d} -74 v74" stroke="#cbb39c" stroke-width="2"/>`).join('')}<path d="M-110 -50 h220 M-110 -25 h220" stroke="#cbb39c" stroke-width="2"/>
+  <g transform="translate(10 -74)"><path class="cj-tail" d="M22 -10 q26 -6 22 -34" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="0" cy="-16" rx="26" ry="16" fill="#3a3f58"/><circle cx="-22" cy="-34" r="14" fill="#3a3f58"/>
+  <path d="M-33 -44 l3 -12 l7 9z M-18 -46 l4 -11 l5 10z" fill="#3a3f58"/><circle class="cj-eye" cx="-27" cy="-35" r="2.6" fill="#ffd25e"/><circle class="cj-eye" cx="-18" cy="-35" r="2.6" fill="#ffd25e"/></g></g>`;
+  }
+  return `<g class="cj-pass cj-pass--kid" data-cj-pass="${id}" transform="translate(${x} ${G})">
+  <rect x="-14" y="-62" width="12" height="62" rx="5" fill="${INK}"/><rect x="4" y="-62" width="12" height="62" rx="5" fill="${INK}"/>
+  <rect x="-20" y="-118" width="42" height="62" rx="14" fill="#e86fa3" stroke="${INK}" stroke-width="3"/>
+  <circle cx="1" cy="-140" r="20" fill="#f4c9a8" stroke="${INK}" stroke-width="3"/><path d="M-18 -146 q19 -22 38 0" fill="#7a4f2a"/>
+  <circle cx="-6" cy="-140" r="2.4" fill="${INK}"/><circle cx="8" cy="-140" r="2.4" fill="${INK}"/><path d="M-5 -131 q6 5 12 0" fill="none" stroke="${INK}" stroke-width="2"/>
+  <g class="cj-arm" style="transform-origin:-18px -110px"><path d="M-18 -110 l-22 -30" stroke="#e86fa3" stroke-width="11" stroke-linecap="round"/><circle cx="-41" cy="-142" r="7" fill="#f4c9a8" stroke="${INK}" stroke-width="2.5"/></g></g>`;
+}
+
+/** The sky's evening: a warm wash laid over the day, as the round goes on (`setDusk`). */
+export const duskLayer = () => `<defs><linearGradient id="cj-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6ff0"/><stop offset=".55" stop-color="#f08aa8"/><stop offset="1" stop-color="#ffb26b"/></linearGradient></defs>
+  <rect data-cj-dusk width="${W}" height="${G}" fill="url(#cj-dusk)" opacity="0"/>`;
 
 /** THE TERMINUS: an arch, its flags in the line's colours. */
 export const arch = (x) => `<g transform="translate(${x} 0)">
@@ -126,4 +199,4 @@ export const dashes = () =>
 /** The sky, the sun and its halo. */
 export const skyDefs = () => `<defs><linearGradient id="cj-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6dcff"/><stop offset=".58" stop-color="#f0e4f7"/><stop offset="1" stop-color="#ffe6d6"/></linearGradient>
   <radialGradient id="cj-halo"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient></defs>
-  <rect width="${W}" height="${H}" fill="url(#cj-sky)"/><circle cx="1010" cy="160" r="150" fill="url(#cj-halo)"/><circle cx="1010" cy="160" r="46" fill="#ffe08a"/>`;
+  <rect width="${W}" height="${H}" fill="url(#cj-sky)"/><g data-cj-sun><circle cx="1010" cy="160" r="150" fill="url(#cj-halo)"/><circle cx="1010" cy="160" r="46" fill="#ffe08a"/></g>`;
