@@ -153,6 +153,43 @@ body.full #viewport{bottom:0} body.full #note{display:none}
 
 #ov-end .card{position:absolute;left:560px;top:246px;width:720px}
 
+/* ---- the plan: a departures board in the street ---- */
+.board{position:absolute;left:300px;top:92px;width:1022px;height:382px;background:#fff;border:3.5px solid var(--ink);border-radius:22px;overflow:hidden;
+  box-shadow:0 8px 0 #9fb0d8;display:flex;flex-direction:column}
+.board .top{height:50px;background:var(--line);color:#fff;display:flex;align-items:center;gap:14px;padding:0 20px;font-weight:700;font-size:19px;letter-spacing:.6px;flex:none}
+.board .top .sp{flex:1}
+.board .top .wk{display:flex;gap:4px;align-items:center;font-size:15px;letter-spacing:0;font-weight:500}
+.board .top svg{width:24px;height:24px}
+.board .body{flex:1;display:flex;min-height:0}
+.board .colA{width:438px;padding:14px 22px 16px;border-right:3px dashed #dfe5fb;display:flex;flex-direction:column}
+.board .colB{flex:1;padding:12px 20px 14px;display:flex;flex-direction:column}
+.kick{font-size:13.5px;font-weight:700;color:var(--line-d);letter-spacing:.5px}
+.board h3{font-size:27px;line-height:1.1;margin-top:3px}
+.why{font-size:15px;color:var(--mut);margin-top:3px}
+.lens{display:flex;gap:8px;align-items:center;margin:10px 0 4px;font-size:15px;font-weight:700;white-space:nowrap}
+.len{height:36px;padding:0 14px;white-space:nowrap;border-radius:999px;border:2.5px solid #c9d2f2;background:#fff;color:var(--mut);font-weight:700;font-size:15px;transition:transform .12s}
+.len:hover{transform:translateY(-2px)} .len.on{background:var(--sun);border-color:var(--ink);color:var(--ink)}
+.step{display:flex;align-items:center;gap:11px;height:37px;border-bottom:2px dashed #e6eaf9;font-size:16.5px}
+.step:last-of-type{border-bottom:0}
+.step i{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:#eef1fc;border:2.5px solid var(--line);flex:none}
+.step em{margin-left:auto;font-style:normal;color:var(--mut);font-size:14.5px;white-space:nowrap}
+.week{width:100%;height:92px;display:block;flex:none}
+.week .d{cursor:pointer} .week text{text-anchor:middle;font-weight:700;fill:var(--ink)}
+.dep{display:flex;align-items:center;gap:12px;height:39px;padding:0 14px;border-radius:12px;background:#f4f6ff;font-size:16.5px;font-weight:700;margin-top:6px;
+  transform-origin:50% 0;animation:flip .5s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--d)*1ms)}
+@keyframes flip{from{transform:perspective(600px) rotateX(-88deg);opacity:0}}
+.dep b{width:96px;color:var(--line-d)} .dep em{margin-left:auto;font-style:normal;font-size:13.5px;border-radius:999px;padding:3px 11px;background:#e6ebff;color:var(--line-d);white-space:nowrap}
+.dep.now{background:#fff6d6} .dep.now em{background:var(--sun);color:var(--ink)}
+.dep.done{background:#e3f6ea} .dep.done em{background:#2fbf71;color:#fff}
+.dep.ctrl b{color:#b0760a}
+.post{position:absolute;top:474px;width:14px;height:86px;background:#9fb0d8;border-radius:0 0 6px 6px}
+.zsay{position:absolute;left:36px;top:236px;width:244px;padding:14px 16px;font-size:16.5px;line-height:1.35;border-radius:20px;box-shadow:0 6px 0 var(--line)}
+.zsay:before{content:"";position:absolute;left:92px;bottom:-21px;border:12px solid transparent;border-top-color:var(--line);border-bottom:0}
+.zsay:after{content:"";position:absolute;left:95px;bottom:-14px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.tobrevet{position:absolute;left:44px;right:44px;top:598px;height:106px;padding:8px 20px;border-radius:22px;box-shadow:0 6px 0 var(--line)}
+.tobrevet svg{width:100%;height:100%;display:block}
+.seg{position:absolute;right:44px;top:44px;display:flex;gap:8px;align-items:center;font-size:15px;font-weight:700;z-index:2}
+
 /* parent phone */
 .phone{width:330px;height:600px;border-radius:38px;border:9px solid var(--ink);background:#f7f8fd;overflow:hidden;position:relative;
   box-shadow:0 14px 0 #c9d2f2;font-size:14px}
@@ -188,6 +225,7 @@ body.full #viewport{bottom:0} body.full #note{display:none}
   <div class="ov" id="ov-intro"></div>
   <div class="ov veil" id="ov-plan"></div>
   <div class="ov" id="ov-end"></div>
+  <div class="ov" id="ov-road"></div>
   <div id="wipe"></div>
 </div></div>
 <div id="note"></div>
@@ -202,7 +240,7 @@ const NS='http://www.w3.org/2000/svg';
 /* ================= sound: the app's own recordings ================= */
 const SND='../../../apps/web/public/sounds/';
 const FILES={jump:'world/jump.mp3',pick:'world/pick.mp3',bump:'world/plank.mp3',bell:'ligne-express/bell.mp3',whoosh:'ligne-express/whoosh.mp3',
-  right:'fx/right.mp3',soft:'fx/place.mp3',press:'fx/press.mp3',open:'fx/open.mp3',medal:'fx/medal.mp3',reward:'fx/reward.mp3'};
+  right:'fx/right.mp3',card:'fx/card.mp3',soft:'fx/place.mp3',press:'fx/press.mp3',open:'fx/open.mp3',medal:'fx/medal.mp3',reward:'fx/reward.mp3'};
 let soundOn=true,music=null,gestured=false;
 function snd(k,vol=.6,rate=1){if(!soundOn||!gestured)return;try{const a=new Audio(SND+FILES[k]);a.volume=vol;a.playbackRate=rate;a.play().catch(()=>{})}catch(e){}}
 function musicOn(){if(!soundOn||!gestured)return;if(!music){music=new Audio(SND+'music/lesson.mp3');music.loop=true;music.volume=.22}music.play().catch(()=>{})}
@@ -423,8 +461,8 @@ function showCarte(){const st=mapStates(),o=$('#ov-plan'),run=g.run;const order=
    <div class="foot card rise" style="--d:3300"><div style="flex:1"><p style="font-size:21px;font-weight:700">Cette semaine : 3 séances de 15 minutes</p>
     <p class="mut" style="font-size:15.5px;margin-top:3px">« Prêt » se gagne dans les leçons et l’entraînement. Un arrêt gris : pas encore vu en classe.</p></div>
     ${todo.slice(0,3).map((i,k)=>`<span class="chip ${k?'soft':''}" style="font-size:16px">${k+1} · ${short(i)}</span>`).join('')}
-    <button class="btn y big pulse">Séance 1 ▶</button></div>`;
-  o.classList.add('on');CH.forEach((_,i)=>setTimeout(()=>{if(g.mode==='carte'&&g.run===run)snd(st(i)==='unseen'?'press':'soft',st(i)==='unseen'?.25:.5,.8+i*.05)},300+frac(i)*2400));
+    <button class="btn y big pulse" id="toplan">Mon plan ▶</button></div>`;
+  o.classList.add('on');$('#toplan').onclick=()=>wipe(()=>go('plan',true));CH.forEach((_,i)=>setTimeout(()=>{if(g.mode==='carte'&&g.run===run)snd(st(i)==='unseen'?'press':'soft',st(i)==='unseen'?.25:.5,.8+i*.05)},300+frac(i)*2400));
   setTimeout(()=>{if(g.mode!=='carte'||g.run!==run)return;o.querySelector('.here')?.classList.add('on');snd('reward',.6)},3000)}
 const LATER=['ready','ready','almost','ready','ready','almost','work','almost','unm','unseen','unseen','unseen','unseen'];
 function showApres(){const o=$('#ov-plan'),run=g.run;o.innerHTML=`<div class="head"><h2 class="toon">Deux mois <span class="bl">plus tard</span></h2><span class="sp"></span>${legend(['ready','almost','work','unm','unseen'])}</div>
@@ -433,6 +471,65 @@ function showApres(){const o=$('#ov-plan'),run=g.run;o.innerHTML=`<div class="he
     <span style="font-size:36px;color:var(--line)">➜</span><div><p class="mut" style="font-size:15px;font-weight:700">AUJOURD’HUI</p><p style="font-size:24px;font-weight:700;color:#1d8f54">4 prêts · 3 presque</p></div>
     <span style="flex:1"></span><p style="font-size:18px;max-width:330px">Il reste <b>Trigonométrie</b> à travailler : c’est ta prochaine séance.</p><button class="btn y big">Séance ▶</button></div>`;
   o.classList.add('on');setTimeout(()=>{if(g.mode==='apres'&&g.run===run)o.querySelector('.here')?.classList.add('on')},3000)}
+/* ---- the plan: what the diagnostic is FOR ---- */
+const DAYS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],DAYL=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+const ROLL=['Auj.','Lun','Mar','Mer','Jeu','Ven','Sam'];   /* the seven days from today (a Sunday) */
+const P={days:new Set([0,3,6]),ctrl:false,done:false,len:15};
+function todoList(){const st=mapStates(),order=['work','unm','almost'];return [...CH.keys()].filter(i=>order.includes(st(i))).sort((a,b)=>order.indexOf(st(a))-order.indexOf(st(b)))}
+function showPlan(){const o=$('#ov-road'),st=mapStates(),todo=todoList(),d=[...P.days].sort((a,b)=>a-b);
+  const chOf=off=>P.ctrl&&off<5?2:todo[d.indexOf(off)%todo.length]??todo[0],c0=chOf(0),k0=st(c0);
+  const why=P.ctrl?'Contrôle vendredi : on s’y prépare d’abord.':k0==='work'?'Tu as buté à cet arrêt : on reprend là.':k0==='unm'?'Pas encore mesuré : on regarde ensemble.':'Presque prêt : on consolide.';
+  const STEPS={5:[['★','Le point : 4 questions pour ta carte','5 min']],
+    15:[['1','La leçon-jeu, là où tu t’es arrêté','6 min'],['2','8 questions d’entraînement','7 min'],['3','Le point : 2 questions pour ta carte','2 min']],
+    30:[['1','La leçon-jeu, un lieu entier','12 min'],['2','12 questions d’entraînement','11 min'],['3','Le point : 2 questions pour ta carte','2 min'],['4','Un jeu, pour finir','5 min']]};
+  const wx=i=>46+i*81,stars=n=>[0,1,2].map(i=>`<svg viewBox="-20 -20 40 40"><path d="${starPath}" fill="${i<n?'#ffd25e':'none'}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>`).join('');
+  o.innerHTML=`<div class="card zsay pop">${P.done?'Bien joué ! Je garde ta place pour <b>'+DAYL[(6+d[1])%7]+'</b>.':'Voilà ton plan. Chaque jour, je te dis <b>quoi faire</b> et quand tu as <b>fini</b>.'}</div>
+   <div class="post" style="left:350px"></div><div class="post" style="left:1258px"></div>
+   <div class="board pop"><div class="top"><svg viewBox="-30 -30 60 60">${rose(4,['ok','ok','ok','ok'],-1)}</svg>TA LIGNE · CETTE SEMAINE<span class="sp"></span><span class="wk">${stars(P.done?1:0)} ${P.done?1:0} séance sur 3</span></div>
+   <div class="body"><div class="colA">
+    ${P.done?`<span class="kick">AUJOURD’HUI</span><h3 style="color:#1d8f54;font-size:34px;margin-top:6px">Séance faite !</h3>
+      <p style="font-size:18px;line-height:1.5;margin-top:12px">${CH[c0]} :<br><b style="color:#b0760a">à travailler</b> ➜ <b style="color:var(--line-d)">presque</b> sur ta carte.</p>
+      <p style="font-size:18px;margin-top:12px">Tu as <b>fini pour aujourd’hui</b>.</p><span style="flex:1"></span>
+      <div style="display:flex;gap:10px"><button class="btn quiet" style="height:46px">Jouer</button><button class="btn quiet" style="height:46px">Une leçon libre</button></div>`
+     :`<span class="kick">À QUAI · AUJOURD’HUI</span><h3>${CH[c0]}</h3><p class="why">${why}</p>
+      <div class="lens">Tu as combien de temps ?&nbsp; ${[5,15,30].map(n=>`<button class="len ${P.len===n?'on':''}" data-n="${n}">${n} min</button>`).join('')}</div>
+      ${STEPS[P.len].map(x=>`<div class="step"><i>${x[0]}</i>${x[1]}<em>${x[2]}</em></div>`).join('')}<span style="flex:1"></span>
+      <button class="btn y pulse" id="pgo" style="align-self:flex-start;height:50px;font-size:21px">Commencer ▶</button>`}</div>
+   <div class="colB"><span class="kick">TES 3 JOURS · TOUCHE UN JOUR POUR LE CHANGER</span>
+    <svg class="week" viewBox="0 0 560 104"><path d="M${wx(0)} 56 H${wx(6)}" stroke="#c9d2f2" stroke-width="8" stroke-linecap="round"/>
+     ${ROLL.map((n,i)=>{const on=P.days.has(i),dn=i===0&&P.done;return `<g class="d" data-d="${i}"><circle cx="${wx(i)}" cy="56" r="30" fill="transparent"/>
+      <circle cx="${wx(i)}" cy="56" r="${on?21:8}" fill="${dn?'#2fbf71':on?'#ffd25e':'#fff'}" stroke="${on?INK:'#aebbe8'}" stroke-width="${on?3.5:3}"/>
+      ${on?`<text x="${wx(i)}" y="62" font-size="16" ${dn?'fill="#fff" style="fill:#fff"':''}>${dn?'✔':d.indexOf(i)+1}</text>`:''}
+      <text x="${wx(i)}" y="20" font-size="14.5" style="fill:${i===0?'#2a50c8':on?INK:'#5c6689'}">${n}</text>
+      ${P.ctrl&&i===5?`<path d="M${wx(i)-2} 100 v-18 h20 l-6 6 l6 6 h-20" fill="#f5b638" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`:''}</g>`}).join('')}</svg>
+    <span class="kick">PROCHAINS DÉPARTS</span>
+    ${d.map((off,k)=>{const c=chOf(off),ct=P.ctrl&&off<5;return `<div class="dep ${k===0?(P.done?'done':'now'):''} ${ct?'ctrl':''}" style="--d:${200+k*140}"><b>${off===0?'Aujourd’hui':DAYL[(6+off)%7][0].toUpperCase()+DAYL[(6+off)%7].slice(1)}</b>${CH[c]}<em>${k===0?(P.done?'✔ fait':'à quai'):ct?'avant le contrôle':'dans '+off+' jours'}</em></div>`}).join('')}
+    <span style="flex:1"></span><div style="display:flex;gap:12px;align-items:center"><button class="btn ${P.ctrl?'y':'quiet'}" id="pctrl" style="height:42px;font-size:16px;padding:0 16px">${P.ctrl?'✔ Contrôle de Thalès vendredi':'J’ai un contrôle bientôt'}</button>
+     <span class="mut" style="font-size:14px;line-height:1.25">${P.ctrl?'Les départs d’avant vendredi passent sur Thalès.':'Tu dis le chapitre et le jour : le plan se range autour.'}</span></div></div></div></div>
+   <div class="card tobrevet rise" style="--d:350"><svg viewBox="0 0 1238 90"><text x="0" y="22" font-size="16" font-weight="700" fill="${INK}">D’ici le brevet</text>
+    ${[[0,2,'#ffe7a8','Rattraper '+todo.length+' chapitres'],[2,5,'#cfdafc','Suivre ta classe, chapitre par chapitre'],[5,7,'#c4eed5','Révisions et sujets de brevet']].map(([a,b,c,t])=>`<rect x="${170+a*134}" y="34" width="${(b-a)*134-6}" height="22" rx="11" fill="${c}"/><text x="${170+(a+b)/2*134}" y="80" text-anchor="middle" font-size="14.5" font-weight="700" fill="${INK}">${t}</text>`).join('')}
+    ${['Déc.','Janv.','Févr.','Mars','Avril','Mai','Juin'].map((m,i)=>`<text x="${170+i*134+64}" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#5c6689">${m}</text>`).join('')}
+    <g transform="translate(182 45)"><circle r="13" fill="#fff" stroke="${BLUE}" stroke-width="3.5"/><circle r="5" fill="${BLUE}"/></g><text x="150" y="50" text-anchor="end" font-size="14" font-weight="700" fill="#2a50c8">Tu es ici</text>
+    <g transform="translate(1118 45)"><path d="M0 12 v-40" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M2 -28 h74 l-10 11 l10 11 h-74z" fill="#ffd25e" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><text x="36" y="-12" text-anchor="middle" font-size="13" font-weight="700" fill="${INK}">BREVET</text></g>
+    <text x="1238" y="80" text-anchor="end" font-size="14.5" font-weight="700" fill="${INK}">28 semaines</text></svg></div>`;
+  o.classList.add('on');snd('card',.5);
+  o.querySelectorAll('.week .d').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(i===0)return;if(P.days.has(i))P.days.delete(i);else{const oth=[...P.days].filter(x=>x!==0);if(oth.length>=2)P.days.delete(oth[0]);P.days.add(i)}if(P.days.size<2)P.days.add(i===6?3:6);snd('press',.5);showPlan()});
+  o.querySelectorAll('.len').forEach(b=>b.onclick=()=>{P.len=+b.dataset.n;snd('press',.5);showPlan()});
+  $('#pctrl').onclick=()=>{P.ctrl=!P.ctrl;snd('soft',.5);showPlan()};const b=$('#pgo');if(b)b.onclick=()=>{P.done=true;snd('right',.6);g.vy=-520;burst(520,300,16,['#ffd25e','#2fbf71','#3b6cf6','#e86fa3'],330);showPlan()}}
+let jour='go';
+function showJour(){const o=$('#ov-road');const V3={go:['Un jour de séance','Salut ! Aujourd’hui : <b>Thalès</b>, 15 minutes.'],ok:['Quand c’est fait','Bien joué. À <b>samedi</b> !'],miss:['Une séance manquée','Mercredi a sauté. On la rattrape ?']};
+  const body=jour==='go'?`<span class="kick">À QUAI · AUJOURD’HUI · SÉANCE 2</span><h3 style="font-size:44px;margin-top:8px">Thalès</h3><p style="font-size:21px;margin-top:10px">15 minutes : la leçon-jeu, 8 questions, puis le point.</p><span style="flex:1"></span><button class="btn y big pulse" style="align-self:flex-start">Commencer ▶</button>`
+   :jour==='ok'?`<span class="kick">AUJOURD’HUI</span><h3 style="font-size:44px;margin-top:8px;color:#1d8f54">C’est fait pour aujourd’hui ✔</h3><p style="font-size:21px;margin-top:10px">Prochain départ : <b>samedi</b>, Puissances et racines. D’ici là, rien n’est dû.</p><span style="flex:1"></span><div style="display:flex;gap:12px"><button class="btn quiet">Jouer</button><button class="btn quiet">Une leçon libre</button></div>`
+   :`<span class="kick">AUJOURD’HUI</span><h3 style="font-size:44px;margin-top:8px">Mercredi a sauté. Pas grave.</h3><p style="font-size:21px;margin-top:10px">On la fait maintenant, ou on la décale ? Le plan se range tout seul.</p><span style="flex:1"></span><div style="display:flex;gap:12px"><button class="btn y big">Maintenant, 15 min ▶</button><button class="btn quiet">Plutôt samedi</button></div>`;
+  o.innerHTML=`<div class="seg">Voir : ${Object.entries(V3).map(([k,v])=>`<button class="len ${jour===k?'on':''}" data-k="${k}">${v[0]}</button>`).join('')}</div>
+   <div class="card zsay pop">${V3[jour][1]}</div><div class="post" style="left:350px"></div><div class="post" style="left:1258px"></div>
+   <div class="board pop"><div class="top"><svg viewBox="-30 -30 60 60">${rose(4,['ok','ok','ok','ok'],-1)}</svg>TA LIGNE<span class="sp"></span><span class="wk">${jour==='ok'?'2 séances sur 3':'1 séance sur 3'}</span></div>
+    <div class="body"><div class="colA" style="width:auto;flex:1;border:0;padding:26px 34px 28px">${body}</div></div></div>
+   <div class="card tobrevet" style="display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700"><span style="margin-right:6px">Cette semaine</span>
+    <span class="dep done" style="--d:0;margin:0;flex:1"><b>Dimanche</b>Multiples<em>✔ fait</em></span>
+    <span class="dep ${jour==='ok'?'done':'now'}" style="--d:0;margin:0;flex:1"><b>${jour==='miss'?'Mercredi':'Aujourd’hui'}</b>Thalès<em>${jour==='ok'?'✔ fait':jour==='miss'?'à rattraper':'à quai'}</em></span>
+    <span class="dep" style="--d:0;margin:0;flex:1"><b>Samedi</b>Puissances<em>${jour==='miss'?'dans 2 jours':'dans 3 jours'}</em></span></div>`;
+  o.classList.add('on');o.querySelectorAll('.seg .len').forEach(b=>b.onclick=()=>{jour=b.dataset.k;snd('press',.5);showJour()})}
 const prow=(n,k)=>`<div class="rw"><i style="background:${STATE[k][1]};border-color:${k==='unm'?'#8a94b8':STATE[k][1]};${k==='unm'?'border-style:dashed':''}"></i>${n}<em style="background:${k==='work'?'#fff3cf':k==='almost'?'#e6ebff':'#eef0f7'}">${STATE[k][0]}</em></div>`;
 function showParent(){const o=$('#ov-plan');o.innerHTML=`<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:90px">
  ${[0,1].map(open=>`<div><p style="text-align:center;font-weight:700;font-size:17px;margin-bottom:10px">${open?'Si elle touche « Voir le détail »':'Par défaut'}</p><div class="phone">
@@ -460,21 +557,25 @@ const NOTES={
  stop:`<b>A typed question = a stop's shelter.</b> 9 bank questions out of 10 are typed, so this is the main moment. The answer is really checked: try a wrong one. The right answer is never shown, the shelter says « on y reviendra » and he rides on. <span class="ask">Your choice</span> typed questions at shelters, parcels only for choice questions.`,
  zone:`<b>A choice question = the parcel run</b> (the kit's own test). Three parcels on balloons, dealt in a new order each time; he jumps under the one he wants, or clicks it and Zéro jumps by himself. Riding under all three is « Pas sûr ». A wrong catch never shows the right parcel.`,
  carte:`<b>The reward: his map draws itself.</b> The line is traced, each stop takes its colour (the parent page's own states), ONE « Commence ici » drops on the weakest, the week appears as three tickets. It shows what he really answered in the demo. With your decision 5 the diagnostic alone never gives « prêt ».`,
+ plan:`<b>What the diagnostic is for: his plan, as the line's departures board.</b> Left, « à quai »: today's session, why this chapter, and « Tu as combien de temps ? » (5, 15 or 30 minutes change the steps). Right: his three days on the week's line (tap a day to move it) and the next departures. Try « J’ai un contrôle bientôt » (the departures before Friday switch to that chapter) and « Commencer » (the session done moves his map and fills a star). Each session ends with « le point », two questions that update the map, so plan and map never drift apart. <span class="ask">My proposals</span> the steps, the minutes and the three periods to the brevet.`,
+ jour:`<b>The student's « Aujourd’hui » page is rebuilt around this board</b> (your word: « so the Aujourd'hui page must be updated »). He always knows what to do, and when he has finished. Switch the three days with « Voir » : a session day (one button), « c’est fait » (with the next departure, so no doubt and no guilt), a missed session (two ways out, never a reproach). The parent's Sunday email reads the same count: « 2 séances sur 3 ».`,
  apres:`<b>Before / after.</b> Same game two months later, with questions never met before (the server never serves one twice, so the numbers are new). The counts of the first day beside today's: the picture a parent shows.`,
  parent:`<b>Decision 6 as you chose: states by default, detail only if she wants.</b> <span class="ask">My reading, tell me if wrong</span> the detail shows each question and its result (réussi, à revoir, pas sûr), not what he typed; the child is told his parent can open it.`};
-const TABS=[['intro','1 · L’arrivée'],['classe','2 · Ta classe'],['ride','3 · La balade (jouer)'],['stop','4 · Un arrêt'],['zone','5 · Les colis'],['carte','6 · Ta carte'],['apres','7 · Deux mois après'],['parent','8 · Côté parent']];
+const TABS=[['intro','1 · L’arrivée'],['classe','2 · Ta classe'],['ride','3 · La balade (jouer)'],['stop','4 · Un arrêt'],['zone','5 · Les colis'],['carte','6 · Ta carte'],['plan','7 · Ton plan'],['jour','8 · Sa page « Aujourd’hui »'],['apres','9 · Deux mois après'],['parent','10 · Côté parent']];
 TABS.forEach(([id,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.id=id;b.onclick=()=>go(id);$('#tabs').appendChild(b)});
 function ovs(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));$('#hud').classList.add('off');$('#hint').classList.add('off');$('#qp').classList.remove('on');$('#zq').classList.remove('on');$('#bal').innerHTML='';g.ask=false;g.zone=null}
 function resetRun(){g.res=[];g.stars=0;g.gotStars.clear();$('#stars span').textContent='0';document.querySelectorAll('.star.got').forEach(s=>s.classList.remove('got'));
   PLAN.filter(e=>e.t==='stop').forEach((e,i)=>{const s=$('#sh'+e.q);s.querySelector('.band').setAttribute('fill',CHC[i%6]);s.querySelector('.bt').textContent='ARRÊT · '+CH[Q[e.q].ch].toUpperCase()})}
 function tab(id){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));$('#note').innerHTML=NOTES[id];history.replaceState(null,'','#'+id)}
-function go(id,keep=false){ovs();g.run++;tab(id);const road=['intro','ride','stop','zone'].includes(id);$('#bk').style.opacity=road?1:0;$('#shadow').style.display=road?'':'none';$('#obj').style.opacity=id==='intro'||!road?0:1;
+function go(id,keep=false){ovs();g.run++;tab(id);const road=['intro','ride','stop','zone','plan','jour'].includes(id);$('#bk').style.opacity=road?1:0;$('#shadow').style.display=road?'':'none';$('#obj').style.opacity=['ride','stop','zone'].includes(id)?1:0;if(id==='plan'||id==='jour')g.bx=150;
   if(id==='intro'){g.mode='intro';g.cam=0;g.v=0;resetRun();showIntro()}
   else if(id==='classe'){g.mode='classe';g.v=0;showClasse()}
   else if(id==='ride'){resetRun();startRide(0,0)}
   else if(id==='stop'){resetRun();startRide(PLAN[0].cam-700,0)}
   else if(id==='zone'){resetRun();g.res=[{ch:0,r:'ok'},{ch:3,r:'ok'}];startRide(PLAN[2].from-500,2)}
   else if(id==='carte'){if(!keep)g.res=[];g.mode='carte';g.v=0;showCarte()}
+  else if(id==='plan'){if(!keep){P.done=false}g.mode='plan';g.v=0;showPlan()}
+  else if(id==='jour'){g.mode='jour';g.v=0;showJour()}
   else if(id==='apres'){g.mode='apres';g.v=0;showApres()}
   else{g.mode='parent';g.v=0;showParent()}}
 function wipe(fn){const w=$('#wipe');w.classList.add('on');setTimeout(()=>{fn();w.classList.remove('on')},420)}
