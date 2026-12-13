@@ -47,7 +47,7 @@ Reused: `parent_links`, `ParentLinkService`, the `/parent` routes, `ParentSpaceT
 ## Phase 2 — The 3e diagnostic
 
 - A new `TroisiemeDiagnosticProvider` on the existing engine (`Domain/Diagnostic`): one skill per chapter (13), plus the 4e bases each chapter needs.
-- Questions come from the built lesson banks (`content/practice/3e`). **First task: check whether a bank family can give new numbers.** If not, number generation is added for the diagnostic's families, each answer re-computed by its oracle.
+- Questions come from the built lesson banks (`content/practice/3e`). **Checked 2026-12-13: the banks are fixed items** (2,150 exercises: 43 lessons × 5 levels × 10, each question tagged with its learning point; nothing generates numbers). So the second diagnostic draws OTHER items of the same learning point and level and never one the child has already seen: different numbers, same skill, no generator to write.
 - It opens by asking « Où en est ta classe ? »: a chapter not yet taught is « pas encore vu », never weak.
 - Played as the parcel run of kit2d — no clock, easy first — in two sittings of about 10 minutes. Offered after the child's first win, never before it.
 - Result per chapter: `prêt` / `presque` / `à travailler` / `pas encore vu`.

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Family;
 
+use App\Domain\Family\BrevetReadinessService;
 use App\Domain\Family\FamilyException;
 use App\Domain\Family\ParentAccessLinkService;
 use App\Domain\Family\ParentProgressService;
@@ -26,6 +27,7 @@ class ParentLinkController extends Controller
         private ParentAccessLinkService $links,
         private ParentReportService $reports,
         private ParentProgressService $progress,
+        private BrevetReadinessService $readiness,
     ) {}
 
     public function show(Request $request, string $token): JsonResponse
@@ -55,6 +57,11 @@ class ParentLinkController extends Controller
     public function progress(Request $request, string $token): JsonResponse
     {
         return $this->guard(fn () => ['progress' => $this->progress->forStudent($this->readable($request, $token)->student)]);
+    }
+
+    public function readiness(Request $request, string $token): JsonResponse
+    {
+        return $this->guard(fn () => ['readiness' => $this->readiness->forStudent($this->readable($request, $token)->student)]);
     }
 
     public function setPin(Request $request, string $token): JsonResponse

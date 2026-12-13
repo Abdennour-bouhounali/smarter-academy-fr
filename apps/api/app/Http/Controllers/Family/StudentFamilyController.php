@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Family;
 
+use App\Domain\Family\BrevetReadinessService;
 use App\Domain\Family\FamilyException;
 use App\Domain\Family\ParentAccessLinkService;
 use App\Domain\Family\ParentLinkService;
@@ -26,6 +27,7 @@ class StudentFamilyController extends Controller
         private ParentReportService $reports,
         private StudyTimeService $time,
         private ParentProgressService $progress,
+        private BrevetReadinessService $readiness,
         private ParentAccessLinkService $accessLinks,
     ) {}
 
@@ -102,6 +104,12 @@ class StudentFamilyController extends Controller
     public function progress(Request $request): JsonResponse
     {
         return response()->json(['success' => true, 'progress' => $this->progress->forStudent($request->user())]);
+    }
+
+    /** La même préparation au brevet que lit le parent. */
+    public function readiness(Request $request): JsonResponse
+    {
+        return response()->json(['success' => true, 'readiness' => $this->readiness->forStudent($request->user())]);
     }
 
     // ── « رابط الوليّ » — le lien sans compte (PARENT_SPACE.md §2) ───────────

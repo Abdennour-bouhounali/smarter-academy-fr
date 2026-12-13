@@ -1,0 +1,210 @@
+<?php
+
+namespace App\Domain\Family;
+
+use App\Domain\Progress\Engine\MasteryState;
+use App\Models\CompassProfile;
+use App\Models\LearningPoint;
+use App\Models\Lesson;
+use App\Models\StudentLearningPointProgress;
+use App\Models\Unit;
+use App\Models\User;
+use Carbon\CarbonImmutable;
+
+/**
+ * LA PRÉPARATION AU BREVET, chapitre par chapitre (PARENT_SPACE.md §2quinquies) — ce que le parent achète :
+ * « est-ce qu'il progresse vraiment ? ».
+ *
+ * UN état par chapitre (unité du programme), lu dans la maîtrise que le serveur a déjà calculée
+ * (`student_learning_point_progress`) — ce service ne juge aucune réponse et n'écrit rien :
+ *
+ *   ready         « prêt »            presque tous les savoir-faire maîtrisés, aucune lacune ;
+ *   almost        « presque »         l'essentiel tient, il reste à consolider ;
+ *   to_work       « à travailler »    des lacunes mesurées ;
+ *   not_seen      « pas encore vu »   rien de mesuré, et la classe n'y est pas encore (le repère de l'élève) ;
+ *   not_measured  « pas mesuré »      pas assez de travail pour le dire — jamais deviné, jamais « faible » ;
+ *   coming        « bientôt »         aucune leçon du chapitre n'est encore sur la plateforme.
+ *
+ * L'élève lit exactement ce que lit son parent (les trois contrôleurs appellent `forStudent`).
+ */
+class BrevetReadinessService
+{
+    public const READY = 'ready';
+
+    public const ALMOST = 'almost';
+
+    public const TO_WORK = 'to_work';
+
+    public const NOT_SEEN = 'not_seen';
+
+    public const NOT_MEASURED = 'not_measured';
+
+    public const COMING = 'coming';
+
+    /** @return array<string, mixed> */
+    public function forStudent(User $student): array
+    {
+        $units = $this->unitsOf($student);
+        $lessons = Lesson::visibleToStudents()->whereIn('unit_id', $units->pluck('id'))
+            ->where('status', 'available')->orderBy('order')->get(['id', 'unit_id', 'code', 'title', 'order']);
+        $points = LearningPoint::whereIn('lesson_id', $lessons->pluck('id'))->whereNull('retired_at')
+            ->orderBy('order')->get(['id', 'lesson_id', 'code', 'title']);
+        $mastery = StudentLearningPointProgress::where('user_id', $student->id)
+            ->whereIn('learning_point_id', $points->pluck('id'))->get()->keyBy('learning_point_id');
+
+        $pointsByLesson = $points->groupBy('lesson_id');
+        $lessonsByUnit = $lessons->groupBy('unit_id');
+        $classAt = $this->classPosition($student, $units);
+
+        $rows = [];
+        foreach ($units as $index => $unit) {
+            $unitLessons = $lessonsByUnit->get($unit->id) ?? collect();
+            $unitPoints = $unitLessons->flatMap(fn ($l) => $pointsByLesson->get($l->id) ?? collect());
+            $rows[] = $this->unitRow($unit, $index, $unitLessons->count(), $unitPoints, $mastery, $classAt);
+        }
+
+        $summary = array_fill_keys([self::READY, self::ALMOST, self::TO_WORK, self::NOT_SEEN, self::NOT_MEASURED, self::COMING], 0);
+        foreach ($rows as $row) {
+            $summary[$row['state']]++;
+        }
+
+        return [
+            'grade' => $student->grade,
+            'exam' => $this->exam(),
+            'classPosition' => $classAt === null ? null : ['unitCode' => $units[$classAt]->code],
+            'summary' => $summary + ['total' => count($rows)],
+            'units' => array_map(fn ($r) => array_diff_key($r, ['score' => true]), $rows),
+            'next' => $this->next($rows),
+            'measuredAt' => collect($rows)->pluck('measuredAt')->filter()->max(),
+        ];
+    }
+
+    /** Les chapitres du niveau de l'élève, dans l'ordre de la classe. */
+    private function unitsOf(User $student)
+    {
+        if (! $student->grade) {
+            return collect();
+        }
+
+        return Unit::whereHas('chapter.grade', fn ($g) => $g->where('code', $student->grade))
+            ->orderBy('order')->orderBy('id')->get(['id', 'code', 'title', 'order'])->values();
+    }
+
+    /**
+     * Où en est sa classe : le rang du chapitre de la leçon qu'il a montrée (« Où en est ta classe ? »,
+     * `compass_profiles`). `null` quand il ne l'a pas dit : alors aucun chapitre n'est « pas encore vu ».
+     */
+    private function classPosition(User $student, $units): ?int
+    {
+        $profile = CompassProfile::where('user_id', $student->id)->first();
+        if ($profile === null || $profile->pointer_mode !== CompassProfile::MODE_LESSON || ! $profile->pointer_lesson) {
+            return null;
+        }
+        $unitId = Lesson::where('code', $profile->pointer_lesson)->whereIn('unit_id', $units->pluck('id'))->value('unit_id');
+        $index = $units->search(fn ($u) => $u->id === $unitId);
+
+        return $index === false ? null : $index;
+    }
+
+    /** @return array<string, mixed> */
+    private function unitRow(Unit $unit, int $index, int $lessonCount, $points, $mastery, ?int $classAt): array
+    {
+        $counts = [
+            MasteryState::STATUS_MASTERED => 0, MasteryState::STATUS_REINFORCE => 0,
+            MasteryState::STATUS_GAP => 0, MasteryState::STATUS_UNASSESSED => 0,
+        ];
+        $weak = [];
+        $measuredAt = null;
+        foreach ($points as $point) {
+            $row = $mastery->get($point->id);
+            $status = $row?->status ?? MasteryState::STATUS_UNASSESSED;
+            $status = array_key_exists($status, $counts) ? $status : MasteryState::STATUS_UNASSESSED;
+            $counts[$status]++;
+            if ($status === MasteryState::STATUS_GAP || $status === MasteryState::STATUS_REINFORCE) {
+                $weak[] = ['code' => $point->code, 'title' => $point->title, 'status' => $status];
+            }
+            if ($row?->last_evidence_at !== null && ($measuredAt === null || $row->last_evidence_at->gt($measuredAt))) {
+                $measuredAt = $row->last_evidence_at;
+            }
+        }
+        // Les lacunes d'abord : c'est par elles que le plan commence.
+        usort($weak, fn ($a, $b) => ($a['status'] === MasteryState::STATUS_GAP ? 0 : 1) <=> ($b['status'] === MasteryState::STATUS_GAP ? 0 : 1));
+
+        $total = $points->count();
+        $measured = $total - $counts[MasteryState::STATUS_UNASSESSED];
+        $score = $total > 0 ? ($counts[MasteryState::STATUS_MASTERED] + 0.5 * $counts[MasteryState::STATUS_REINFORCE]) / $total : 0.0;
+
+        return [
+            'code' => $unit->code,
+            'title' => $unit->title,
+            'state' => $this->stateOf($lessonCount, $total, $measured, $counts, $score, $classAt !== null && $index > $classAt),
+            'points' => [
+                'total' => $total,
+                'mastered' => $counts[MasteryState::STATUS_MASTERED],
+                'reinforce' => $counts[MasteryState::STATUS_REINFORCE],
+                'gap' => $counts[MasteryState::STATUS_GAP],
+                'notMeasured' => $counts[MasteryState::STATUS_UNASSESSED],
+            ],
+            'weakPoints' => array_slice($weak, 0, 3),
+            'measuredAt' => $measuredAt?->toIso8601String(),
+            'score' => $score,
+        ];
+    }
+
+    /** @param array<string, int> $counts */
+    private function stateOf(int $lessonCount, int $total, int $measured, array $counts, float $score, bool $afterClass): string
+    {
+        if ($lessonCount === 0 || $total === 0) {
+            return self::COMING;
+        }
+        if ($measured === 0) {
+            return $afterClass ? self::NOT_SEEN : self::NOT_MEASURED;
+        }
+        if ($measured / $total < (float) config('family.readiness.min_coverage')) {
+            return self::NOT_MEASURED;
+        }
+        $gap = $counts[MasteryState::STATUS_GAP];
+        if ($gap === 0 && (float) config('family.readiness.ready_mastered') <= $counts[MasteryState::STATUS_MASTERED] / $total) {
+            return self::READY;
+        }
+        if ($score >= (float) config('family.readiness.almost_score') && $gap / $total <= (float) config('family.readiness.almost_max_gap')) {
+            return self::ALMOST;
+        }
+
+        return self::TO_WORK;
+    }
+
+    /**
+     * LE prochain point faible — un seul : le chapitre « à travailler » le plus bas, sinon le « presque » le plus bas.
+     *
+     * @param  array<int, array<string, mixed>>  $rows
+     * @return array<string, mixed>|null
+     */
+    private function next(array $rows): ?array
+    {
+        foreach ([self::TO_WORK, self::ALMOST] as $state) {
+            $candidates = array_values(array_filter($rows, fn ($r) => $r['state'] === $state));
+            if ($candidates !== []) {
+                usort($candidates, fn ($a, $b) => $a['score'] <=> $b['score']);
+
+                return ['unitCode' => $candidates[0]['code'], 'title' => $candidates[0]['title'], 'state' => $state, 'weakPoints' => $candidates[0]['weakPoints']];
+            }
+        }
+
+        return null;
+    }
+
+    /** @return array{date: string, daysLeft: int}|null */
+    private function exam(): ?array
+    {
+        $date = config('family.brevet_date');
+        if (! $date) {
+            return null;
+        }
+        $zone = (string) config('app.school_timezone', 'Europe/Paris');
+        $day = CarbonImmutable::parse((string) $date, $zone)->startOfDay();
+        $today = CarbonImmutable::now($zone)->startOfDay();
+
+        return ['date' => $day->toDateString(), 'daysLeft' => max(0, (int) $today->diffInDays($day, false))];
+    }
+}

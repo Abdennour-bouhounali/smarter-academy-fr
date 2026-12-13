@@ -404,6 +404,34 @@ collapsible card per lesson, and the timeline.
 payloads, the lesson's savoir-faire in order, and no `detail` and no email in the
 timeline.
 
+## 4ter. Brevet readiness « La préparation au brevet » — one state per chapter (2026-12-13)
+
+> **Status.** The API is built and tested (`BrevetReadinessTest`, 5 tests). No screen reads it yet: the parent's pages
+> « Aujourd'hui / Chapitres » and the Sunday email are `Planned` (phases 5 and 6 of
+> `docs/reports/PARENT_ACCOUNT_AND_REPORT_PLAN.md`). Not validated by the owner: the thresholds and the exam date.
+
+`Domain/Family/BrevetReadinessService::forStudent(User)` reads the mastery the server has ALREADY computed
+(`student_learning_point_progress`) and rolls it up per unit of the student's grade, in class order. It judges no answer
+and writes nothing. Three doors return the same object, so the child reads what the parent reads:
+`GET /parent/children/{id}/readiness`, `GET /student/parents/readiness`, `GET /parent-link/{token}/readiness`.
+
+| State | Shown as | Rule (`config/family.php › readiness`) |
+|---|---|---|
+| `ready` | « prêt » | no gap, and at least 80 % of the chapter's learning points `mastered` |
+| `almost` | « presque » | score ≥ 0.5 (mastered = 1, reinforce = 0.5, over ALL points) and at most 25 % of gaps |
+| `to_work` | « à travailler » | measured enough, and neither of the two above |
+| `not_measured` | « pas assez de travail pour mesurer » | fewer than half of the points measured — never guessed, never « faible », even on a gap |
+| `not_seen` | « pas encore vu » | nothing measured AND the chapter comes after the class's position |
+| `coming` | « bientôt » | no lesson of the chapter is on the platform yet |
+
+- Only lessons `available` and visible to students count; retired learning points are left out.
+- **The class's position** is the student's own tap « Où en est ta classe ? » (`compass_profiles`, YEAR_COMPASS.md §5).
+  Without it nothing is « pas encore vu ». A chapter ahead of the class in which he DID work is judged, not hidden.
+- `next` is ONE chapter: the lowest « à travailler », else the lowest « presque », with at most three weak points, gaps first.
+- `exam` is the countdown to `config('family.brevet_date')` (`BREVET_DATE`), counted in days of the school timezone.
+  **The default `2027-06-28` is provisional**: the 2027 session's date is not published; set it each year.
+- Shape: `{ grade, exam{date,daysLeft}, classPosition{unitCode}|null, summary{ready,almost,to_work,not_seen,not_measured,coming,total}, units[{code,title,state,points{total,mastered,reinforce,gap,notMeasured},weakPoints[{code,title,status}],measuredAt}], next, measuredAt }`.
+
 ## 5. The Monday email (parent accounts only)
 
 A link has no email address, so a parent who reads through the « lien parent » gets

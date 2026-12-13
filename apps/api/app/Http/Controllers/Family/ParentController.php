@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Family;
 
+use App\Domain\Family\BrevetReadinessService;
 use App\Domain\Family\ChildAccountService;
 use App\Domain\Family\FamilyException;
 use App\Domain\Family\ParentalConsentService;
@@ -27,6 +28,7 @@ class ParentController extends Controller
         private ParentLinkService $links,
         private ParentReportService $reports,
         private ParentProgressService $progress,
+        private BrevetReadinessService $readiness,
         private ChildAccountService $accounts,
         private ParentalConsentService $consents,
     ) {}
@@ -193,6 +195,18 @@ class ParentController extends Controller
             'success' => true,
             'child' => $this->child($link),
             'progress' => $this->progress->forStudent($link->student),
+        ]);
+    }
+
+    /** La préparation au brevet, un état par chapitre (BrevetReadinessService). */
+    public function readiness(Request $request, int $studentId): JsonResponse
+    {
+        $link = $this->links->activeLink($request->user(), $studentId);
+
+        return response()->json([
+            'success' => true,
+            'child' => $this->child($link),
+            'readiness' => $this->readiness->forStudent($link->student),
         ]);
     }
 
