@@ -420,7 +420,9 @@ timeline.
 > validated by the owner: the thresholds and the exam date.
 
 **The parent's space is THREE places** (`components/layout/ParentLayout.jsx`: one reading column, three tabs at the
-bottom, phone first; the linked children are read once and given to the pages by the `<Outlet>` context; with several
+bottom, phone first — on a laptop, from `lg`, a top bar across the screen holds the three tabs on its right, the bottom
+bar is gone and each page lays its cards out on the width (owner, 2026-12-13: « some parent could use their laptop »;
+« Aujourd'hui » in two columns, the chapter lists in two columns, the short pages a centred column); the linked children are read once and given to the pages by the `<Outlet>` context; with several
 children a select at the top chooses the one followed, kept on the device):
 
 | Place | Route | File | What it shows |
@@ -578,6 +580,11 @@ rule like `/books` and the game space:
 - the link page `/p/:token`;
 - `/parent/*`;
 - the public guide `/protection`.
+
+On a laptop (`lg`, owner 2026-12-13) `/parent/*` is laid out for the screen, not a phone column in its middle (see the
+three places above), and the parent's doors (`features/family/ParentDoor.jsx`: `/parent/entrer`, `/entrer/:token`,
+`/accord/:token`, `/parent/enfant`, `/parent/enfants/:id/compte`) are a card centred on the sky, the button right under
+the question.
 
 Tip: a browser window rarely shrinks to 390 px, but a same-origin `<iframe>`
 390 px wide gives the page a true phone viewport.

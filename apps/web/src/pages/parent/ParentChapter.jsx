@@ -67,7 +67,7 @@ export default function ParentChapter() {
   const quiet = unit.state === 'not_seen' || unit.state === 'coming';
 
   return (
-    <div className="space-y-3.5" data-parent-chapter={unit.code}>
+    <div className="space-y-3.5 lg:mx-auto lg:max-w-3xl lg:space-y-5" data-parent-chapter={unit.code}>
       {back}
       <div>
         <h1 className="text-balance font-space text-[22px] font-bold leading-tight">{unit.title}</h1>

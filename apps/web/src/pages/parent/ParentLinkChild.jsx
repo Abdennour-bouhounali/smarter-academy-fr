@@ -36,7 +36,7 @@ export default function ParentLinkChild() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 lg:mx-auto lg:max-w-2xl">
       <Link to="/parent/compte" className="inline-flex min-h-[44px] items-center gap-1 font-inter text-sm font-bold text-nav-accent">
         <span aria-hidden="true">‹</span> {t('space.linkBack')}
       </Link>

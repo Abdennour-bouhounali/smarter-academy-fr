@@ -11,7 +11,7 @@ import { STATE_DOT, hasMeasure, verdictOf } from '../../features/family/readines
 
 function Card({ title, children }) {
   return (
-    <section className="rounded-2xl border border-[#E1E4F2] bg-white p-4">
+    <section className="rounded-2xl border border-[#E1E4F2] bg-white p-4 lg:p-6">
       <h2 className="mb-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-slate-500">{title}</h2>
       {children}
     </section>
@@ -27,7 +27,7 @@ function PlanLine({ plan, t }) {
   const total = plan.week.total ?? 3;
   const next = plan.now?.nextOn ? new Date(`${plan.now.nextOn}T12:00:00Z`).toLocaleDateString(LOCALE, { weekday: 'long', timeZone: 'UTC' }) : null;
   return (
-    <section className="flex items-center gap-3 rounded-2xl border border-[#E1E4F2] bg-white p-4" data-parent-plan={`${done}/${total}`}>
+    <section className="flex items-center gap-3 rounded-2xl border border-[#E1E4F2] bg-white p-4 lg:col-span-2 lg:p-6" data-parent-plan={`${done}/${total}`}>
       <span className="flex gap-1.5" role="img" aria-label={t('space.today.planDots', { count: done, total })}>
         {Array.from({ length: total }, (_, i) => (
           <span key={i} className={`h-3.5 w-3.5 rounded-full border-2 ${i < done ? 'border-emerald-500 bg-emerald-400' : 'border-slate-300 bg-white'}`} />
@@ -84,13 +84,13 @@ export default function ParentToday() {
 
   if (!child) {
     return (
-      <div className="flex min-h-[70vh] flex-col gap-4" data-parent-empty>
+      <div className="flex min-h-[70vh] flex-col gap-4 lg:mx-auto lg:min-h-0 lg:max-w-lg lg:pt-10" data-parent-empty>
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center">
           <UserPlus size={28} className="mx-auto text-indigo-500" aria-hidden="true" />
           <p className="mt-2 font-space font-bold text-slate-900">{t('home.emptyTitle')}</p>
           <p className="mt-1 text-sm text-slate-600">{t('home.emptyCreate')}</p>
         </div>
-        <Link to="/parent/enfant" className="mt-auto flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-nav-accent px-4 font-space font-bold text-white hover:bg-[#3350c4]">
+        <Link to="/parent/enfant" className="mt-auto flex min-h-[50px] lg:mt-2 items-center justify-center gap-2 rounded-xl bg-nav-accent px-4 font-space font-bold text-white hover:bg-[#3350c4]">
           {t('home.createFirst')}
         </Link>
         <Link to="/parent/lier" className="pb-2 text-center text-sm text-slate-500 underline underline-offset-2">{t('space.today.haveCode')}</Link>
@@ -109,8 +109,8 @@ export default function ParentToday() {
   const measured = hasMeasure(summary);
 
   return (
-    <div className="space-y-3.5" data-parent-today>
-      <h1 className="text-balance font-space text-[22px] font-bold leading-tight" data-verdict={verdict.key}>
+    <div className="space-y-3.5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0" data-parent-today>
+      <h1 className="text-balance font-space text-[22px] font-bold leading-tight lg:col-span-2 lg:text-[28px]" data-verdict={verdict.key}>
         {t(`space.today.verdict.${verdict.key}`, { name, count: verdict.count })}
       </h1>
 
@@ -153,7 +153,7 @@ export default function ParentToday() {
         )}
       </Card>
 
-      <p className="pt-1 text-center">
+      <p className="pt-1 text-center lg:col-span-2">
         <Link to={`/parent/enfants/${child.id}`} className="text-sm text-slate-500 underline underline-offset-2">{t('space.today.weekDetail')}</Link>
       </p>
     </div>

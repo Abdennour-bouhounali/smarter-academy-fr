@@ -56,22 +56,22 @@ export default function ParentChapters() {
   const groups = groupUnits(data.readiness.units);
 
   return (
-    <div className="space-y-3.5" data-parent-chapters>
-      <h1 className="font-space text-[22px] font-bold leading-tight">{t('space.chapters.title')}</h1>
+    <div className="space-y-3.5 lg:space-y-5" data-parent-chapters>
+      <h1 className="font-space text-[22px] font-bold leading-tight lg:text-[28px]">{t('space.chapters.title')}</h1>
       {groups.length === 0 && <p className="rounded-2xl border border-[#E1E4F2] bg-white p-4 text-sm text-slate-600">{t('space.chapters.empty')}</p>}
       {groups.map(({ state, units }) =>
         FOLDED_STATES.includes(state) ? (
-          <details key={state} className="rounded-2xl border border-[#E1E4F2] bg-white px-3 py-1" data-group={state}>
+          <details key={state} className="rounded-2xl border border-[#E1E4F2] bg-white px-3 py-1 lg:px-5" data-group={state}>
             <summary className="flex min-h-[48px] cursor-pointer items-center justify-between text-[14px] font-bold text-slate-600">
               {t(`space.chapters.group.${state}`)}
               <span className="font-normal text-slate-500">{units.length}</span>
             </summary>
-            <ul className="pb-1">{units.map((u) => <UnitRow key={u.code} unit={u} />)}</ul>
+            <ul className="pb-1 lg:grid lg:grid-cols-2 lg:gap-x-8">{units.map((u) => <UnitRow key={u.code} unit={u} />)}</ul>
           </details>
         ) : (
-          <section key={state} className="rounded-2xl border border-[#E1E4F2] bg-white px-3 pb-1 pt-3" data-group={state}>
+          <section key={state} className="rounded-2xl border border-[#E1E4F2] bg-white px-3 pb-1 pt-3 lg:px-5 lg:pt-4" data-group={state}>
             <h2 className="px-1 text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-slate-500">{t(`space.chapters.group.${state}`)}</h2>
-            <ul>{units.map((u) => <UnitRow key={u.code} unit={u} />)}</ul>
+            <ul className="lg:grid lg:grid-cols-2 lg:gap-x-8">{units.map((u) => <UnitRow key={u.code} unit={u} />)}</ul>
           </section>
         ),
       )}

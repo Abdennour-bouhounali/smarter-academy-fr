@@ -57,7 +57,7 @@ export default function ParentQuestions() {
   const day = (iso) => (iso ? new Date(iso).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' }) : '');
 
   return (
-    <div className="space-y-3.5" data-parent-questions>
+    <div className="space-y-3.5 lg:mx-auto lg:max-w-3xl lg:space-y-5" data-parent-questions>
       <Link to="/parent/chapitres" className="text-sm text-slate-500">
         ‹ {t('space.questions.back')}
       </Link>

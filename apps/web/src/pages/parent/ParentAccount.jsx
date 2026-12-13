@@ -53,7 +53,7 @@ export default function ParentAccount() {
   };
 
   return (
-    <div className="space-y-3.5" data-parent-account>
+    <div className="space-y-3.5 lg:mx-auto lg:max-w-3xl lg:space-y-5" data-parent-account>
       <div>
         <h1 className="font-space text-[22px] font-bold leading-tight">{t('space.account.title')}</h1>
         {user?.email && <p className="mt-1 truncate text-sm text-slate-500">{user.email}</p>}

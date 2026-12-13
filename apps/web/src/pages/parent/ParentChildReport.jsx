@@ -68,7 +68,7 @@ export default function ParentChildReport() {
   const loading = <div className="h-64 animate-pulse rounded-2xl bg-slate-100" />;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 lg:mx-auto lg:max-w-5xl">
       <Link to="/parent" className="inline-flex min-h-[44px] items-center gap-1 font-inter text-sm text-slate-600 hover:text-nav-accent">
         <ChevronBack size={16} aria-hidden="true" />
         {t('report.back')}
