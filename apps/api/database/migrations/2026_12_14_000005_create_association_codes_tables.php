@@ -23,6 +23,12 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Le déploiement du 2026-12-14 a échoué AU MILIEU de cette migration (nom d'index de 66 caractères, MySQL en
+        // refuse plus de 64) : sous MySQL chaque CREATE / ALTER est validé seul, les deux tables ont pu rester, vides
+        // et sans trace dans `migrations`. On repart de rien ; sur une base neuve ces deux lignes ne font rien.
+        Schema::dropIfExists('association_code_redemptions');
+        Schema::dropIfExists('association_codes');
+
         Schema::create('association_codes', function (Blueprint $table) {
             $table->id();
             $table->string('association_name', 120);
@@ -51,7 +57,8 @@ return new class extends Migration
             $table->timestamps();
 
             // Le même enfant ne prend jamais deux places du même code — tenu en base.
-            $table->unique(['association_code_id', 'student_id']);
+            // Nom court : celui que Laravel forme (66 caractères) dépasse la limite de MySQL (64).
+            $table->unique(['association_code_id', 'student_id'], 'assoc_code_redemptions_code_student_unique');
             $table->index('student_id');
         });
     }
