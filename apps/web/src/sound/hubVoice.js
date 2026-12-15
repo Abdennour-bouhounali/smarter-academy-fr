@@ -3,8 +3,10 @@
  * sentence ASSEMBLED from whole recorded parts (`public/sounds/hub/voice`, made by `scripts/voice/hub-voice.mjs` with
  * Chirp 3 HD « Puck »). Every part is a text the screen shows; the student's name is never one.
  * Only « Aujourd'hui » speaks by default (`place: 'today'`); every other place waits for its own key.
+ * On the days the home opens on the plan's board he says « Salut ! » and nothing more (founder, 2026-12-15: « just the
+ * salut … no name »).
  */
-import { say, soundUrl, stopVoice, whenGesture } from './service';
+import { hasGesture, say, soundUrl, stopVoice, whenGesture } from './service';
 
 const DIR = 'hub/voice';
 let manifest = null;
@@ -20,15 +22,32 @@ const clips = () =>
  * était ? », or « … Ta prochaine leçon : <titre>. Une leçon t'attend. Tu viens ? », or « Salut ! Les leçons de ta classe
  * arrivent bientôt. »
  */
-export function todayParts({ lessonId = null, started = false } = {}) {
+export function todayParts({ lessonId = null, started = false, board = false } = {}) {
+  if (board) return ['hello'];
   if (!lessonId) return ['hello', 'zeroNone'];
   return ['hello', started ? 'current' : 'next', `l-${lessonId}`, started ? 'zeroBack' : 'zeroNew'];
+}
+
+/** Runs `fn` once the opening film has left the screen (scripts/brand/boot-screen.js); returns a cancel. */
+function afterOpening(fn) {
+  const booting = () => typeof document !== 'undefined' && document.documentElement.classList.contains('sa-booting');
+  if (!booting()) {
+    fn();
+    return () => {};
+  }
+  const timer = setInterval(() => {
+    if (booting()) return;
+    clearInterval(timer);
+    fn();
+  }, 150);
+  return () => clearInterval(timer);
 }
 
 const said = new Set();
 /**
  * Says « Aujourd'hui »'s sentence once per visit of the app for the same facts, at once if he has already touched the
- * page, else at his first gesture. Returns a cancel (the page leaves: the sentence stops — his gesture cut it).
+ * page, else at his first gesture — never under the opening film. A play the browser refused was not said: it waits for
+ * his next gesture. Returns a cancel (the page leaves: the sentence stops — his gesture cut it).
  */
 export function sayToday(facts) {
   const parts = todayParts(facts);
@@ -36,20 +55,23 @@ export function sayToday(facts) {
   if (said.has(key)) return () => {};
   let live = true;
   let cancel = () => {};
+  const speak = async () => {
+    const have = await clips();
+    if (!live || said.has(key)) return;
+    said.add(key);
+    // no title clip: the poster's tag is not said either (« Ta leçon en cours : » would hang)
+    const title = parts.find((id) => id.startsWith('l-'));
+    const kept = title && !have.has(title) ? parts.filter((id) => id !== 'current' && id !== 'next') : parts;
+    const urls = kept.filter((id) => have.has(id)).map((id) => soundUrl(`${DIR}/${id}`));
+    const played = await say(urls, { place: 'today' });
+    if (played || !urls.length) return;
+    said.delete(key);
+    if (live && !hasGesture()) cancel = whenGesture(speak);
+  };
   // a short wait: the page's facts (his progress) settle before Zéro speaks, so a sentence is never cut by a newer one
   const timer = setTimeout(() => {
-    cancel = whenGesture(() => {
-      clips().then((have) => {
-        if (!live || said.has(key)) return;
-        said.add(key);
-        // no title clip: the poster's tag is not said either (« Ta leçon en cours : » would hang)
-        const title = parts.find((id) => id.startsWith('l-'));
-        const kept = title && !have.has(title) ? parts.filter((id) => id !== 'current' && id !== 'next') : parts;
-        say(
-          kept.filter((id) => have.has(id)).map((id) => soundUrl(`${DIR}/${id}`)),
-          { place: 'today' },
-        );
-      });
+    cancel = afterOpening(() => {
+      cancel = whenGesture(speak);
     });
   }, 700);
   return () => {

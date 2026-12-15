@@ -85,8 +85,11 @@ export default function HubHome({ name, gradeId, gradeLabel, classLine, resume, 
   // Zéro says what the screen says (founder, 2026-12-10: « Aujourd'hui » speaks by default): the poster's tag, the
   // lesson's title, his bubble — never the student's name (sound/hubVoice.js)
   const lessonId = lesson?.id ?? null;
-  // on the board's days his bubble says the board's sentence, which no recorded clip says: Zéro stays silent there
-  useEffect(() => (board || waiting ? undefined : sayToday({ lessonId, started })), [lessonId, started, board, waiting]);
+  // on the board's days: « Salut ! » alone (founder, 2026-12-15)
+  useEffect(
+    () => (waiting ? undefined : sayToday(board ? { board } : { lessonId, started })),
+    [lessonId, started, board, waiting],
+  );
   const token = (row, kind) => (
     <span className={`hb-tok${kind === 'now' ? ' hb-now' : kind === 'next' ? ' hb-next' : ''}`} title={row.lesson.title} key={row.lesson.id}>
       <Art className="hb-m" html={ico(lessonIcon(row.lesson, lessonPackFlags(row.lesson.id).world, row.unit))} />

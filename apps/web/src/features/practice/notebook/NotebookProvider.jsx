@@ -2,7 +2,6 @@ import {
   Suspense, createContext, lazy, useCallback, useContext, useMemo, useRef, useState,
 } from 'react';
 import { AuthContext } from '../../../context/AuthContext';
-import { createNote, updateNote } from '../../../services/practiceService';
 import { contextPayload } from './noteContext';
 
 /**
@@ -18,7 +17,9 @@ import { contextPayload } from './noteContext';
  * moment d'inactivité. La pastille « Mon cahier » s'ouvre donc sans attente là où
  * elle existe, et « / » ne paie rien. Voir docs/architecture/BUNDLE_BOUNDARIES.md.
  */
-const loadNotebookWindow = () => import('./NotebookWindow');
+// Le service des notes arrive AVEC la fenêtre (2026-12-15) : importé ici statiquement, il pesait ≈ 9 Ko sur l'entrée.
+const notesService = () => import('../../../services/practiceService');
+const loadNotebookWindow = () => Promise.all([import('./NotebookWindow'), notesService()]).then(([view]) => view);
 const NotebookWindow = lazy(loadNotebookWindow);
 let notebookWindowRequested = false;
 
@@ -101,13 +102,13 @@ export function NotebookProvider({ children }) {
   const create = useCallback((data) => {
     if (callbacks.current.onCreate) return callbacks.current.onCreate(data);
 
-    return createNote(token, { ...data, ...contextPayload(session?.context) });
+    return notesService().then((api) => api.createNote(token, { ...data, ...contextPayload(session?.context) }));
   }, [token, session]);
 
   const update = useCallback((id, patch) => {
     if (callbacks.current.onUpdate) return callbacks.current.onUpdate(id, patch);
 
-    return updateNote(token, id, patch);
+    return notesService().then((api) => api.updateNote(token, id, patch));
   }, [token]);
 
   const saved = useCallback((note) => callbacks.current.onSaved?.(note), []);

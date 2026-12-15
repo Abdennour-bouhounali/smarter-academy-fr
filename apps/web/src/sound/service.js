@@ -289,7 +289,8 @@ export function stopVoice() {
 }
 /**
  * Plays a list of clips, one after the other (a sentence assembled from whole recorded sentences), in `place`.
- * Nothing when the voice is off there, or before his first gesture. Resolves when the last clip ends or is cut.
+ * Nothing when the voice is off there, or before his first gesture. Resolves `true` when the last clip ends or is cut,
+ * `false` when nothing was heard — a play the browser REFUSED included: his gesture did not count, the next one will.
  */
 export function say(urls, { place = null } = {}) {
   const list = (Array.isArray(urls) ? urls : [urls]).filter(Boolean);
@@ -316,7 +317,14 @@ export function say(urls, { place = null } = {}) {
       m.onerror = () => voiceMedia === m && next(i + 1);
       duck(true);
       const r = m.play?.();
-      r?.catch?.(() => voiceMedia === m && next(list.length));
+      r?.catch?.((e) => {
+        if (voiceMedia !== m) return;
+        if (i === 0 && e?.name === 'NotAllowedError') {
+          gestured = false;
+          voiceDone = () => done(false);
+        }
+        next(list.length);
+      });
     };
     next(0);
   });
@@ -326,7 +334,12 @@ const speaking = () => Boolean(voiceMedia);
 // ───────────────────────── the first gesture ─────────────────────────
 let gestured = false;
 export const hasGesture = () => gestured;
-function onGesture() {
+/** A key alone that the browser does not take for a gesture (it would refuse the sound), nor a finger not yet lifted. */
+const NO_GESTURE = new Set(['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'Escape']);
+const counts = (e) =>
+  !(e?.type === 'keydown' && NO_GESTURE.has(e.key)) && !(e?.type === 'pointerdown' && e.pointerType === 'touch');
+function onGesture(event) {
+  if (!counts(event)) return;
   const first = !gestured;
   gestured = true;
   const a = audioContext();
@@ -351,6 +364,7 @@ function installGesture(target = typeof window !== 'undefined' ? window : null) 
   if (!target || target.__saSoundGesture) return;
   target.__saSoundGesture = true;
   target.addEventListener('pointerdown', onGesture, { capture: true });
+  target.addEventListener('pointerup', onGesture, { capture: true }); // a finger counts when it is lifted
   target.addEventListener('keydown', onGesture, { capture: true });
   if (globalThis.navigator?.userActivation?.hasBeenActive) onGesture();
   // the shared effects' bytes are fetched now (no sound, no audio context): decoded at the first gesture, the first

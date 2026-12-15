@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { todayParts } from './hubVoice';
-import { __gesture, __reset, whenGesture } from './service';
+import { __gesture, __reset, __setMediaFactory, hasGesture, say, whenGesture } from './service';
 
 const MANIFEST = JSON.parse(readFileSync(join(__dirname, '../../public/sounds/hub/voice/manifest.json'), 'utf8'));
 
@@ -35,5 +35,22 @@ describe('Zéro on « Aujourd’hui »', () => {
     whenGesture(gone)();
     __gesture();
     expect(gone).not.toHaveBeenCalled();
+  });
+
+  it('says « Salut ! » alone on the days the home opens on the plan’s board', () => {
+    expect(todayParts({ board: true })).toEqual(['hello']);
+  });
+
+  it('a key the browser does not count is no gesture; a refused play waits for the next one', async () => {
+    __reset();
+    __gesture({ type: 'keydown', key: 'Control' });
+    __gesture({ type: 'pointerdown', pointerType: 'touch' });
+    expect(hasGesture()).toBe(false);
+    __gesture({ type: 'pointerup', pointerType: 'touch' });
+    expect(hasGesture()).toBe(true);
+    const refused = Object.assign(new Error('no'), { name: 'NotAllowedError' });
+    __setMediaFactory(() => ({ paused: true, pause() {}, play: () => Promise.reject(refused) }));
+    expect(await say('x', { place: 'today' })).toBe(false);
+    expect(hasGesture()).toBe(false);
   });
 });
