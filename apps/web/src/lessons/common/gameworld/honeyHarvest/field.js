@@ -215,8 +215,6 @@ export const officeSvg = () => `<rect width="${W}" height="${H}" fill="#f3f1ec"/
 export const shelfAt = (i) => [32, 132 + i * 78];
 /** The lot's box on the table. */
 export const LOT = { x: 210, y: 150, w: 720, h: 410 };
-/** The centre of the lot: where a separator is dropped. */
-export const LOT_C = [LOT.x + LOT.w / 2, LOT.y + LOT.h / 2];
 /** The largest lot drawn pot by pot; a bigger one is cartons (design, « Rules shared »). */
 export const POTS_MAX = 90;
 
@@ -224,19 +222,22 @@ export const POTS_MAX = 90;
 const COUNT_H = 34;
 const countSvg = (n, x, y, size = 18) =>
   `<text class="hh-count" data-hh-count="${n}" x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="800" fill="${INK}">${txtN(n)} pot${n > 1 ? 's' : ''}</text>`;
+/** The count of the pots left over, beside them: « Reste : 4 ». */
+const restSvg = (rest, x, y) =>
+  `<text class="hh-count" data-hh-rest="${rest}" x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="800" fill="${INK}">Reste : ${rest}</text>`;
 /**
  * THE LOT on the table. `split`: { p, ok } — the pots fall in p groups (ok: the groups are equal and none is left; not
  * ok: `n % p` pots left over, blinking). A lot of more than 90 pots is a carton, or p cartons with their count. → svg
  */
 export function lotSvg(n, split = null, { pick = false, box = LOT } = {}) {
-  const LOT_C = [box.x + box.w / 2, box.y + box.h / 2];
+  const mid = [box.x + box.w / 2, box.y + box.h / 2];
   const big = n > POTS_MAX;
   if (!split) {
-    if (big) return cartonSvg(LOT_C[0], LOT_C[1], 300, 200, `${txtN(n)} pots`, 'is-lot') + `<g data-hh-lot="${n}"></g>`;
+    if (big) return cartonSvg(mid[0], mid[1], 300, 200, `${txtN(n)} pots`, 'is-lot') + `<g data-hh-lot="${n}"></g>`;
     // the count is written over the lot whatever its size (founder, 2026-12-11: 11 pots had no number)
     return `<g data-hh-lot="${n}">${potsIn(n, box.x, box.y + COUNT_H, box.w, box.h - COUNT_H)
       .map(([x, y, s]) => potSvg(x, y, s))
-      .join('')}${countSvg(n, LOT_C[0], box.y + 26)}</g>`;
+      .join('')}${countSvg(n, mid[0], box.y + 26)}</g>`;
   }
   const { p } = split;
   const k = Math.floor(n / p);
@@ -269,13 +270,19 @@ export function lotSvg(n, split = null, { pick = false, box = LOT } = {}) {
       34,
     )
       .map(([x, y, s]) => potSvg(x, y, s, 'is-left'))
-      .join(
-        '',
-      )}<text class="hh-count" data-hh-rest="${rest}" x="${box.x + box.w - restW / 2 + 1}" y="${box.y + 28}" text-anchor="middle" font-size="15" font-weight="800" fill="${INK}">Reste : ${rest}</text>`;
+      .join('')}${restSvg(rest, box.x + box.w - restW / 2 + 1, box.y + 28)}`;
   return `${out}</g>`;
 }
 /** The table when parts are set aside: the lot keeps the left, the reserve stands on the right. */
 export const LOT_LEFT = { x: 210, y: 150, w: 536, h: 410 };
+/**
+ * WHERE A SEPARATOR IS DROPPED: the lot's whole box (LOT_LEFT), corners included, and not the reserve beside it. Four
+ * catches of radius `r`, one per quarter of the box: one circle wide enough for the corners also took the reserve.
+ */
+export const LOT_CATCH = {
+  r: 170,
+  at: [0.25, 0.75].flatMap((v) => [0.25, 0.75].map((u) => [LOT_LEFT.x + LOT_LEFT.w * u, LOT_LEFT.y + LOT_LEFT.h * v])),
+};
 /**
  * THE RESERVE: where the other parts of each sharing went (founder, 2026-12-11: « the student must see where those pots
  * are going »). `history`: [{ p, k }] in HIS order — a sharing in p parts of k pots keeps one part on the table and
@@ -304,11 +311,22 @@ export const railSvg = (labels, y = 94) =>
 export const benchAt = (i, n, y = 250) => [480 + (i - (n - 1) / 2) * 92, y];
 /** The two trays. */
 export const TRAYS = { A: [300, 470], B: [700, 470] };
-/** Where the k-th label laid on a tray stands. */
-export const onTray = (name, k) => [TRAYS[name][0] - 96 + k * 64, TRAYS[name][1] - 20];
+/** Where the k-th label laid on a tray stands (five fit: the labels of 72 may all be on one tray). */
+export const onTray = (name, k) => [TRAYS[name][0] - 112 + k * 56, TRAYS[name][1] - 20];
+/** The one label two trays do not share ([2, 2, 3] and [2, 3] → 2); null when they differ otherwise. PURE. */
+export function loneLabel(a, b) {
+  const [long, short] = a.length > b.length ? [a, b] : [b, a];
+  const left = [...long];
+  for (const v of short) {
+    const i = left.indexOf(v);
+    if (i < 0) return null;
+    left.splice(i, 1);
+  }
+  return left.length === 1 ? left[0] : null;
+}
 /**
  * A CARTON OPENED box by box: p^e pots as p^(e−1) boxes of p pots (2³: 2 boxes, each 2 bags, each 2 pots), in the box
- * (x, y, w, h). → svg
+ * (x, y, w, h), each box with the count of its pots (over them, or beside them in a low box). → svg
  */
 export function openedSvg(p, e, x, y, w, h) {
   const boxes = p ** (e - 1);
@@ -325,20 +343,24 @@ export function openedSvg(p, e, x, y, w, h) {
     const bx = x + (b % gc) * bw;
     const by = y + Math.floor(b / gc) * bh;
     out += `<rect class="hh-group" x="${bx + 3}" y="${by + 3}" width="${bw - 6}" height="${bh - 6}" rx="8"/>`;
-    out += potsIn(p, bx + 6, by + 6, bw - 12, bh - 12, 34)
+    const low = bh < 90;
+    const top = low ? 0 : COUNT_H - 8;
+    const side = low ? 80 : 0;
+    out += potsIn(p, bx + 6 + side, by + 6 + top, bw - 12 - side, bh - 12 - top, 34)
       .map(([cx, cy, s]) => potSvg(cx, cy, s))
       .join('');
+    out += low ? countSvg(p, bx + 52, by + bh / 2 + 6, 15) : countSvg(p, bx + bw / 2, by + 24, 15);
   }
   return `${out}</g>`;
 }
-/** A full SQUARE of side c × c pots in the box (x, y, w): what two identical trays build — c rows of c, drawn so. */
+/** A full SQUARE of side c × c pots in the box (x, y, w): what two identical trays build — c rows of c, counted. */
 export const squareSvg = (c, x, y, w) => {
   const u = Math.min(30, w / c);
   const x0 = x + (w - c * u) / 2;
   let out = `<g data-hh-square="${c}">`;
   for (let i = 0; i < c; i += 1)
     for (let j = 0; j < c; j += 1) out += potSvg(x0 + j * u + u / 2, y + i * u + u / 2, u * 0.82, 'is-pick');
-  return `${out}</g>`;
+  return `${out}${countSvg(c * c, x + w + 62, y + (c * u) / 2)}</g>`;
 };
 
 // ─────────────────────────────── place 3: l’étal ───────────────────────────────
@@ -348,6 +370,9 @@ export const DISPLAY = { x: 230, y: 596, w: 430, h: 430 };
 /** The handle's rail: the y of each snap (the rows it sets: the shelf's numbers). */
 export const snapY = (i) => 572 - i * 78;
 export const HANDLE_X = 160;
+/** Where the knob waits, under the first snap, while no rows are set: a handle to take, and no number chosen yet. */
+export const KNOB_REST = 630;
+const knobY = (at) => (at === null ? KNOB_REST : snapY(at));
 /** The snap nearest to a pointer's y. */
 export const snapAt = (y) =>
   SHELF.reduce((best, _, i) => (Math.abs(snapY(i) - y) < Math.abs(snapY(best) - y) ? i : best), 0);
@@ -360,13 +385,13 @@ export const cellOf = (r, c) => Math.min(40, DISPLAY.w / Math.max(c, 1), DISPLAY
 export function displaySvg(n, r, { line = true } = {}) {
   if (!r) {
     // no rows set: the pots stand LOOSE — staggered rows whose length never divides the lot, so the stall shows no
-    // rectangle (91 drawn 7 by 7 would hand him 7 × 13) before his hand sets the rows
-    const k = Math.min(n, 120);
-    let cols = 9;
-    while (k % cols === 0) cols += 1;
-    const lines = Math.ceil(k / cols);
+    // rectangle (91 drawn 7 by 7 would hand him 7 × 13) before his hand sets the rows. ALL of them are drawn: the count
+    // is written beside them
+    let cols = Math.max(9, Math.ceil(Math.sqrt(n)));
+    while (n % cols === 0) cols += 1;
+    const lines = Math.ceil(n / cols);
     const s = Math.min(34, DISPLAY.w / (cols + 0.5), DISPLAY.h / (lines * 0.92));
-    return `<g data-hh-display="${n}">${Array.from({ length: k }, (_, i) => {
+    return `<g data-hh-display="${n}">${Array.from({ length: n }, (_, i) => {
       const row = Math.floor(i / cols);
       return potSvg(
         DISPLAY.x + (i % cols) * s + s / 2 + (row % 2) * (s / 2),
@@ -383,24 +408,25 @@ export function displaySvg(n, r, { line = true } = {}) {
     for (let j = 0; j < c; j += 1)
       out += potSvg(DISPLAY.x + j * u + u / 2, DISPLAY.y - i * u - u / 2, u * 0.78, rest ? '' : 'is-full');
   if (rest)
-    out += potsIn(rest, DISPLAY.x + DISPLAY.w + 4, DISPLAY.y - 200, 90, 200, 24)
-      .map(([x, y, s]) => potSvg(x, y, s, 'is-left'))
-      .join('');
+    out +=
+      potsIn(rest, DISPLAY.x + DISPLAY.w + 4, DISPLAY.y - 200, 90, 200, 24)
+        .map(([x, y, s]) => potSvg(x, y, s, 'is-left'))
+        .join('') + restSvg(rest, DISPLAY.x + DISPLAY.w + 49, DISPLAY.y - 210);
   if (line) {
     const L = Math.min(DISPLAY.h, DISPLAY.w);
     out += `<path class="hh-square-line" d="M${DISPLAY.x} ${DISPLAY.y}l${L} ${-L}"/><text class="hh-caption" x="${DISPLAY.x + L - 6}" y="${DISPLAY.y - L - 10}" text-anchor="end">la ligne du carré</text>`;
   }
   return `${out}</g>`;
 }
-/** The handle's rail and its knob on the snap `at` (an index of SHELF, or null). */
+/** The handle's rail and its knob on the snap `at` (an index of SHELF); null: it waits at rest while he may take it. */
 export const handleSvg = (at, live = true) =>
   `<g class="hh-handle${live ? ' is-live' : ''}"><path class="hh-handle__rail" d="M${HANDLE_X} ${snapY(0) + 20}V${snapY(SHELF.length - 1) - 20}"/>${SHELF.map(
     (p, i) =>
       `<g data-hh-snap="${i}"><rect class="hh-handle__zone" x="${HANDLE_X - 60}" y="${snapY(i) - 30}" width="104" height="60"/><circle cx="${HANDLE_X}" cy="${snapY(i)}" r="6"/><text x="${HANDLE_X - 22}" y="${snapY(i) + 7}" text-anchor="end">${p}</text></g>`,
   ).join('')}${
-    at === null
+    at === null && !live
       ? ''
-      : `<g class="hh-handle__knob" data-hh-handle="rows"><rect x="${HANDLE_X - 26}" y="${snapY(at) - 18}" width="52" height="36" rx="12"/><text x="${HANDLE_X}" y="${snapY(at) + 7}" text-anchor="middle">⇕</text></g>`
+      : `<g class="hh-handle__knob" data-hh-handle="rows"><rect x="${HANDLE_X - 26}" y="${knobY(at) - 18}" width="52" height="36" rx="12"/><text x="${HANDLE_X}" y="${knobY(at) + 7}" text-anchor="middle">⇕</text></g>`
   }<text class="hh-caption" x="${HANDLE_X - 40}" y="${snapY(SHELF.length - 1) - 34}">rangées</text></g>`;
 /** The table of tries: rows, columns, pots left over — a head over each column (one line of the three overran the scene). */
 const TRIES_COLS = [22, 88, 152];

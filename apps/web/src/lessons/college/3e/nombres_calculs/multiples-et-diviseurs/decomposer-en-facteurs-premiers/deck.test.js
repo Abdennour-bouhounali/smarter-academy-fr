@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { DECK } from './deck';
 import { KEYS } from './world/journey';
+import CLASS_TEST from '../../../../../../../../../content/class-tests/3e/decomposer-en-facteurs-premiers.json';
 
 const card = (stop, k) => DECK.stops.find((s) => s.id === stop).cards[k];
 const all = DECK.stops.flatMap((s) => s.cards);
@@ -27,6 +28,33 @@ const primesTo = (n) => Array.from({ length: n + 1 }, (_, i) => i).filter(prime)
 /** The numbers of a sentence, in order (« 1 001 » with its narrow no-break space is one number). */
 const numbers = (s) => (s.replace(/(\d) (\d{3})/g, '$1$2').match(/\d+/g) ?? []).map(Number);
 
+/** The whole numbers a text writes (« 1\\,400 », « 1 400 » with any space: one number; « 76,684 » is none). */
+const numbersIn = (t) =>
+  (
+    t
+      .replace(/\d+,\d+/g, ' ')
+      .replace(/(\d)(?:\\,|\{\\,\}|[\u202f\u00a0 ])(\d{3})(?!\d)/g, '$1$2')
+      .match(/\d+/g) ?? []
+  ).map(Number);
+/** What the student is ASKED in the bank and in the class test: the statements, the choices — never the solutions. */
+const BANK = Object.values(
+  import.meta.glob('../../../../../../../../../content/practice/3e/decomposer-en-facteurs-premiers/**/*.json', {
+    eager: true,
+    import: 'default',
+  }),
+);
+const askedInBank = new Set(
+  BANK.flatMap((x) => [x.statement, ...x.questions.map((q) => [q.lead, q.statement])]).flatMap((v) =>
+    numbersIn(JSON.stringify(v ?? '').replace(/\\\\/g, '\\')),
+  ),
+);
+const askedInClass = new Set(
+  [...CLASS_TEST.start, ...CLASS_TEST.end, ...CLASS_TEST.pool].flatMap((q) =>
+    // (a choice that is a product only re-writes the number of its question)
+    [q.text, ...(q.options ?? []).filter((o) => !o.includes('\\times')), String(q.answer)].flatMap(numbersIn),
+  ),
+);
+
 describe('the deck of decomposer-en-facteurs-premiers: every number re-computed', () => {
   it('four stops, one per key, in the same rhythm: the rule, a brevet subject, a trap, « à toi »', () => {
     expect(DECK.stops.map((s) => s.id)).toEqual(KEYS);
@@ -39,21 +67,23 @@ describe('the deck of decomposer-en-facteurs-premiers: every number re-computed'
     }
   });
 
-  it('the rules’ formulas: 90 = 2 × 3 × 3 × 5, 200 = 2³ × 5², 11² > 113 (prime), 1 001 = 7 × 143', () => {
-    expect(factors(90)).toEqual([2, 3, 3, 5]);
-    expect(2 ** 3 * 5 ** 2).toBe(2 * 2 * 2 * 5 * 5);
-    expect([prime(113), lastTry(113), 11 * 11]).toEqual([true, 7, 121]);
+  it('the rules’ formulas: 550 = 2 × 5 × 5 × 11, 567 = 3⁴ × 7, 11² > 109 (prime), 1 001 = 7 × 143', () => {
+    expect(factors(550)).toEqual([2, 5, 5, 11]);
+    expect(card('plus-petit-premier', 0).formula).toBe('$550 = 2 \\times 5 \\times 5 \\times 11$');
+    expect([3 * 3 * 3 * 3 * 7, 3 ** 4 * 7]).toEqual([567, 567]);
+    expect(card('arret', 0).formula).toBe('$11 \\times 11 = 121 > 109$');
+    expect([prime(109), lastTry(109), 11 * 11]).toEqual([true, 7, 121]);
     expect(7 * 143).toBe(1001);
   });
 
-  it('the library: 252 = 2 × 2 × 3 × 3 × 7, so 7 shelves of 36 books', () => {
+  it('the library: 392 = 2 × 2 × 2 × 7 × 7, so 7 shelves of 56 books', () => {
     const c = card('plus-petit-premier', 1);
-    expect(numbers(c.ask[0])).toEqual([252]);
-    expect(factors(252)).toEqual([2, 2, 3, 3, 7]);
-    expect(c.lines[0]).toBe(`1) $252 = ${factors(252).join(' \\times ')}$`);
-    expect(252 / 7).toBe(36);
-    expect(c.lines[2]).toBe('3) $252 \\div 7 = 36$');
-    expect(c.lines[3]).toContain('36');
+    expect(numbers(c.ask[0])).toEqual([392]);
+    expect(factors(392)).toEqual([2, 2, 2, 7, 7]);
+    expect(c.lines[0]).toBe(`1) $392 = ${factors(392).join(' \\times ')}$`);
+    expect(392 / 7).toBe(56);
+    expect(c.lines[2]).toBe('3) $392 \\div 7 = 56$');
+    expect(c.lines[3]).toContain('56');
     // the trap: 84 = 4 × 21, neither prime; 84 = 2 × 2 × 3 × 7
     expect([4 * 21, prime(4), prime(21)]).toEqual([84, false, false]);
     expect(factors(84)).toEqual([2, 2, 3, 7]);
@@ -70,13 +100,16 @@ describe('the deck of decomposer-en-facteurs-premiers: every number re-computed'
     expect(c.ok).toContain('est 12');
   });
 
-  it('the theatres: 600 = 2³ × 3 × 5²; the other has 2⁴ × 3 × 5 = 240 seats', () => {
+  it('the theatres: 684 = 2² × 3² × 19; the other has 2⁴ × 3 × 5 = 240 seats', () => {
     const c = card('puissances', 1);
-    expect(factors(600)).toEqual([2, 2, 2, 3, 5, 5]);
-    expect(2 ** 3 * 3 * 5 ** 2).toBe(600);
+    expect(numbers(c.ask[0])[0]).toBe(684);
+    expect(factors(684)).toEqual([2, 2, 3, 3, 19]);
+    expect(c.lines[0]).toBe(`1) $684 = ${factors(684).join(' \\times ')}$`);
+    expect(c.lines[1]).toBe('2) $684 = 2^2 \\times 3^2 \\times 19$');
+    expect(2 ** 2 * 3 ** 2 * 19).toBe(684);
     expect([2 ** 4, 3 * 5, 2 ** 4 * 3 * 5]).toEqual([16, 15, 240]);
     expect(c.lines[2]).toBe('3) $2^4 \\times 3 \\times 5 = 16 \\times 15 = 240$');
-    expect(240).toBeLessThan(600);
+    expect(240).toBeLessThan(684);
     // the trap: 2⁴ is 16, not 2 × 4
     expect([2 ** 4, 2 * 4]).toEqual([16, 8]);
   });
@@ -115,14 +148,15 @@ describe('the deck of decomposer-en-facteurs-premiers: every number re-computed'
     expect(c.lines[2]).toBe('3) $1\\,001 = 7 \\times 11 \\times 13$');
   });
 
-  it('« à toi »: 391 = 17 × 23, its remainders 1, 1, 1, 6, 6, 1, 0; the remainder, the quotient and 2 told apart', () => {
+  it('« à toi »: 527 = 17 × 31, its remainders 1, 2, 2, 2, 10, 7, 0; the remainder, the quotient and 2 told apart', () => {
     const c = card('tableur', 3);
     const ds = [2, 3, 5, 7, 11, 13, 17];
-    expect(c.ask[0]).toContain(`${ds.map((d) => 391 % d).join(' ; ')}.`);
-    expect(factors(391)).toEqual([17, 23]);
+    expect(c.ask[0]).toContain(`${ds.map((d) => 527 % d).join(' ; ')}.`);
+    expect(factors(527)).toEqual([17, 31]);
+    expect(c.done).toBe('$527 = 17 \\times 31$');
     expect(c.answer).toBe(17);
-    expect(c.wrong.map((w) => w.is)).toEqual([0, 391 / 17, 2]);
-    expect(391 % 2).toBe(1);
+    expect(c.wrong.map((w) => w.is)).toEqual([0, 527 / 17, 2]);
+    expect(527 % 2).toBe(1);
   });
 
   it('a wrong answer’s reason never gives the right one', () => {
@@ -132,6 +166,18 @@ describe('the deck of decomposer-en-facteurs-premiers: every number re-computed'
     }
     const pick = card('arret', 3);
     for (const why of Object.values(pick.wrong)) expect(numbers(why)).not.toContain(Number(pick.options[pick.correct]));
+  });
+
+  it('its numbers are its own: none is asked in the class test, none in the exercise bank', () => {
+    expect(BANK.length).toBe(50);
+    expect([askedInClass.has(252), askedInBank.has(90)]).toEqual([true, true]); // the readers do read
+    const own = [550, 392, 84, 75, 684, 240, 72, 109, 157, 187, 211, 1001, 143, 527];
+    const written = all.flatMap((c) => numbersIn(text(c).replace(/\\\\/g, '\\')));
+    expect(written).toEqual(expect.arrayContaining(own));
+    expect([...own, 567].filter((k) => askedInClass.has(k))).toEqual([]);
+    expect([...own, 567].filter((k) => askedInBank.has(k))).toEqual([]);
+    // the powers of a rule are a number too: 3⁴ × 7 = 567, not the 2³ × 5² of the bank
+    expect(card('puissances', 0).formula).toBe('$3 \\times 3 \\times 3 \\times 3 \\times 7 = 3^4 \\times 7$');
   });
 
   it('every symbol is KaTeX: no bare formula outside dollars', () => {

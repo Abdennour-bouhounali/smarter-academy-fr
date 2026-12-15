@@ -12,6 +12,7 @@ import {
   benchAt,
   cartonSvg,
   labelSvg,
+  loneLabel,
   onTray,
   openedSvg,
   powTex,
@@ -46,15 +47,18 @@ export default {
     const st = {
       N: null, // the number whose labels lie on the bench
       piles: [], // the piles on the bench, in order: { p, n }
-      mode: null, // 'pile' | 'open' | 'trays' | null
+      mode: null, // 'pile' | 'open' | 'trays' | null (nothing moves)
       carton: null, // the closed carton: its label's piles { p, e, off }
       cartonText: '',
       box: null, // a carton of the prediction: { p, e, open }
-      loose: [], // the trays' labels: { v, at: 'A' | 'B' | null }
+      bare: false, // the piles wait for their exponents: the count on a badge, the line as the long product
+      loose: [], // the trays' labels: { v, at: 'A' | 'B' | null (the bench) }
+      trays: false, // the two trays are out
       square: null, // the full square built: its side
       formula: '',
       extra: '',
       onDone: null,
+      onLaid: null, // a label of the trays has moved: (tray 1, tray 2, bench)
     };
     // what the walk reads (apps/web/e2e/honey-harvest.mjs)
     sh.view.hhState = () => ({
@@ -65,7 +69,19 @@ export default {
       box: st.box,
     });
 
-    const pilesTex = () => st.piles.map((x) => (x.n > 1 ? `${texN(x.p)}^{${x.n}}` : texN(x.p))).join(' \\times ');
+    const pilesTex = () =>
+      st.bare
+        ? productTex(st.piles.flatMap((x) => Array(x.n).fill(x.p)))
+        : st.piles.map((x) => (x.n > 1 ? `${texN(x.p)}^{${x.n}}` : texN(x.p))).join(' \\times ');
+    /** The small number at the top of a pile of n: its exponent — not before he has typed it (`bare`: a badge counts). */
+    const supOf = (n) => (n > 1 && !st.bare ? String(n) : '');
+    /** Where each label of the trays stands: on its tray, or at its own place on the bench. */
+    const looseAt = (i) => {
+      const { at } = st.loose[i];
+      return at
+        ? onTray(at, st.loose.slice(0, i).filter((l) => l.at === at).length)
+        : benchAt(i, st.loose.length, BENCH_Y);
+    };
     const paint = () => {
       let things = '';
       if (st.carton) {
@@ -81,8 +97,7 @@ export default {
           things += labelSvg(CARTON.x, CARTON.y, String(st.box.p), { sup: String(st.box.e), r: 40 });
         }
       }
-      if (st.mode === 'trays' || st.square !== null)
-        things += traySvg(...TRAYS.A, 'Plateau 1') + traySvg(...TRAYS.B, 'Plateau 2');
+      if (st.trays) things += traySvg(...TRAYS.A, 'Plateau 1') + traySvg(...TRAYS.B, 'Plateau 2');
       if (st.square !== null) things += squareSvg(st.square, 340, 96, 280);
       things += who('Inès', 820, 704) + zeroSvg(900, 706, 0.82);
       if (st.extra) things += who(st.extra, 740, 704);
@@ -92,7 +107,7 @@ export default {
           const [cx, cy] = benchAt(i, st.piles.length, BENCH_Y);
           return labelSvg(cx, cy, String(x.p), {
             n: x.n,
-            sup: x.n > 1 ? String(x.n) : '',
+            sup: supOf(x.n),
             piece: st.mode === 'pile' ? `pile-${i}` : '',
           });
         })
@@ -109,16 +124,13 @@ export default {
             });
           })
           .join('');
-      const count = { A: 0, B: 0 };
       pieces += st.loose
         .map((l, i) => {
-          if (l.at) {
-            const [cx, cy] = onTray(l.at, count[l.at]);
-            count[l.at] += 1;
-            return labelSvg(cx, cy, String(l.v), { r: 24 });
-          }
-          const [cx, cy] = benchAt(i, st.loose.length, BENCH_Y);
-          return labelSvg(cx, cy, String(l.v), { piece: st.mode === 'trays' ? `tl-${i}` : '' });
+          const [cx, cy] = looseAt(i);
+          return labelSvg(cx, cy, String(l.v), {
+            ...(l.at ? { r: 24 } : {}),
+            piece: st.mode === 'trays' ? `tl-${i}` : '',
+          });
         })
         .join('');
       sc.set('pieces', pieces);
@@ -160,16 +172,17 @@ export default {
       if (st.carton.every((x) => x.off)) st.onDone?.();
       return true;
     };
-    /** A label of the trays laid on tray `t`. */
+    /** The label i moved to tray `t`, from the bench or from the other tray (null: back to the bench). */
     const put = (i, t) => {
       const l = st.loose[i];
-      if (!l || l.at || st.mode !== 'trays') return false;
+      if (!l || l.at === t || st.mode !== 'trays') return false;
       ctx.touch?.();
       clearVerdict(ctx);
       l.at = t;
       ctx.sfx.tap?.();
       paint();
-      if (st.loose.every((x) => x.at)) st.onDone?.();
+      const on = (name) => st.loose.filter((x) => x.at === name).map((x) => x.v);
+      st.onLaid?.(on('A'), on('B'), on(null));
       return true;
     };
     carry(ctx, sc, {
@@ -181,8 +194,7 @@ export default {
           const x = st.piles[i];
           return {
             at: benchAt(i, st.piles.length, BENCH_Y),
-            svg: (cx, cy) =>
-              labelSvg(cx, cy, String(x.p), { n: x.n, sup: x.n > 1 ? String(x.n) : '', cls: 'is-lifted' }),
+            svg: (cx, cy) => labelSvg(cx, cy, String(x.p), { n: x.n, sup: supOf(x.n), cls: 'is-lifted' }),
           };
         }
         if (kind === 'cpile' && st.mode === 'open' && st.carton[i] && !st.carton[i].off) {
@@ -193,9 +205,9 @@ export default {
               labelSvg(cx, cy, String(c.p), { n: c.e, sup: c.e > 1 ? String(c.e) : '', cls: 'is-lifted' }),
           };
         }
-        if (kind === 'tl' && st.mode === 'trays' && st.loose[i] && !st.loose[i].at)
+        if (kind === 'tl' && st.mode === 'trays' && st.loose[i])
           return {
-            at: benchAt(i, st.loose.length, BENCH_Y),
+            at: looseAt(i),
             svg: (cx, cy) => labelSvg(cx, cy, String(st.loose[i].v), { cls: 'is-lifted' }),
           };
         return null;
@@ -210,6 +222,8 @@ export default {
         return [
           { c: TRAYS.A, t: 'A' },
           { c: TRAYS.B, t: 'B' },
+          // a label already laid may go back to the bench
+          ...(st.loose[Number(v)].at ? [{ c: [480, BENCH_Y], t: null }] : []),
         ];
       },
       drop: (id, slot) => {
@@ -230,6 +244,8 @@ export default {
           }
           merge(i, j);
         } else if (kind === 'cpile') unfold(i);
+        else if (st.loose[i].at)
+          put(i, st.loose[i].at === 'A' ? 'B' : 'A'); // a label laid, clicked: to the other tray
         else {
           const a = st.loose.filter((l) => l.at === 'A').length;
           const b = st.loose.filter((l) => l.at === 'B').length;
@@ -350,6 +366,8 @@ export default {
       let k = 0;
       st.piles = [];
       st.N = null;
+      st.formula = '';
+      paint();
       const deal = () => {
         const [p, e] = S.predict[k % S.predict.length];
         const right = p ** e;
@@ -368,7 +386,8 @@ export default {
             ev: [KEY, right],
             judge: (v) => {
               st.box.open = true;
-              st.formula = `$${texN(p)}^{${e}} = ${productTex(Array(e).fill(p))} = ${right}$`;
+              // after a miss the boxes are his to count: their number is not written
+              st.formula = `$${texN(p)}^{${e}} = ${productTex(Array(e).fill(p))}${v === right ? ` = ${right}` : ''}$`;
               paint();
               if (v === right) return true;
               ctx.later(() =>
@@ -401,6 +420,7 @@ export default {
       st.box = null;
       st.piles = S.big.map((p) => ({ p, n: 1 }));
       st.N = 1400;
+      st.bare = true;
       st.formula = pileFormula();
       paint();
       ctx.say(T.big);
@@ -428,6 +448,7 @@ export default {
                 exponent(
                   5,
                   () => {
+                    st.bare = false;
                     st.formula = `$1\\,400 = ${powTex([
                       { p: 2, e: 3 },
                       { p: 5, e: 2 },
@@ -467,31 +488,38 @@ export default {
     };
 
     // ── VARIER, BUILT WITH PIECES: two identical trays — 196 makes a full square, 72 cannot ──
-    const trays = (list, q, done) => {
+    const trays = (list, q, onLaid) => {
       st.loose = list.map((v) => ({ v, at: null }));
       st.mode = 'trays';
+      st.trays = true;
+      st.onLaid = onLaid;
       st.formula = `$${texN(list.reduce((a, b) => a * b, 1))} = ${productTex(list)}$`;
       paint();
       showGesture(ctx, sh, q, T.traysHow);
-      st.onDone = () =>
-        done(
-          st.loose.filter((l) => l.at === 'A').map((l) => l.v),
-          st.loose.filter((l) => l.at === 'B').map((l) => l.v),
-        );
+    };
+    /** The trays are judged right: nothing moves any more, the labels stay where he laid them. */
+    const laid = () => {
+      st.mode = null;
+      st.onLaid = null;
+      sh.setDock();
+    };
+    /** Two trays that do not match STAY: he moves a label, and they are judged again (founder, 2026-12-11). */
+    const unlike = () => {
+      ctx.sfx.bad();
+      ctx.say(T.traysNo, 'bad');
     };
     const square = (next) => {
+      st.formula = '';
+      paint();
       ctx.say(T.trays);
-      const again = () =>
-        trays(S.trays.square, T.traysQ, (a, b) => {
+      const start = () =>
+        trays(S.trays.square, T.traysQ, (a, b, bench) => {
+          if (bench.length) return;
           if (!traysMatch(a, b)) {
-            ctx.sfx.bad();
-            ctx.say(T.traysNo, 'bad');
-            ctx.later(again, 1800);
+            unlike();
             return;
           }
-          st.mode = null;
-          st.onDone = null;
-          sh.setDock();
+          laid();
           const side = a.reduce((x, y) => x * y, 1);
           st.square = side;
           st.formula = `$196 = ${side} \\times ${side}$`;
@@ -500,30 +528,31 @@ export default {
           ctx.say(T.traysOk, 'good');
           ctx.afterVoice(next, 900);
         });
-      ctx.afterVoice(again, 300);
+      ctx.afterVoice(start, 300);
     };
     const odd = (next) => {
       st.square = null;
       st.loose = [];
+      st.formula = '';
       paint();
       ctx.say(T.odd);
       ctx.afterVoice(
         () =>
-          trays(S.trays.odd, T.oddQ, () => {
-            st.mode = null;
-            st.onDone = null;
-            sh.setDock();
+          trays(S.trays.odd, T.oddQ, (a, b, bench) => {
+            // two like trays and ONE label without a partner — left on the bench, or laid beside the others
+            const alone = bench.length === 0 ? loneLabel(a, b) !== null : bench.length === 1 && traysMatch(a, b);
+            if (!alone) {
+              if (!bench.length) unlike();
+              return;
+            }
+            laid();
             st.formula = `$72 = ${powTex([
               { p: 2, e: 3 },
               { p: 3, e: 2 },
             ])}$`;
             paint();
             ctx.say(T.oddNo);
-            ctx.afterVoice(() => {
-              st.loose = [];
-              paint();
-              next();
-            }, 900);
+            ctx.afterVoice(next, 900); // the trays stay: the copy opens over them
           }),
         300,
       );

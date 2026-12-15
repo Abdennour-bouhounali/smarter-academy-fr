@@ -93,10 +93,10 @@ export const REVISION = {
         },
         {
           kind: 'example',
-          tag: 'Exemple : 113',
+          tag: 'Exemple : 109',
           body: [
             {
-              p: '2, 3, 5 et 7 ne divisent pas 113, et $11 \\times 11 = 121 > 113$ : inutile d’aller plus loin, 113 est premier.',
+              p: '2, 3, 5 et 7 ne divisent pas 109, et $11 \\times 11 = 121 > 109$ : inutile d’aller plus loin, 109 est premier.',
             },
           ],
         },
@@ -146,16 +146,16 @@ export const REVISION = {
       blocks: [
         {
           kind: 'example',
-          tag: 'Exemple 1 : décomposer 252',
+          tag: 'Exemple 1 : décomposer 392',
           body: [
             {
               steps: [
-                '252 est pair : $252 \\div 2 = 126$, puis $126 \\div 2 = 63$.',
-                '63 est impair, mais $6 + 3 = 9$ : $63 \\div 3 = 21$, puis $21 \\div 3 = 7$.',
+                '392 est pair : $392 \\div 2 = 196$, puis $196 \\div 2 = 98$, puis $98 \\div 2 = 49$.',
+                '49 est impair, $4 + 9 = 13$ et il ne finit ni par 0 ni par 5 : ni 2, ni 3, ni 5. Mais $49 \\div 7 = 7$.',
                 '7 est premier : $7 \\div 7 = 1$.',
               ],
             },
-            { concl: 'Donc $252 = 2 \\times 2 \\times 3 \\times 3 \\times 7 = 2^2 \\times 3^2 \\times 7$.' },
+            { concl: 'Donc $392 = 2 \\times 2 \\times 2 \\times 7 \\times 7 = 2^3 \\times 7^2$.' },
           ],
         },
         {
@@ -279,11 +279,11 @@ export const REVISION = {
           level: 'Moyen',
           body: [
             {
-              p: 'Léo affirme que $150 = 6 \\times 25$ est la décomposition de 150 en facteurs premiers. A-t-il raison ?',
+              p: 'Léo affirme que $550 = 22 \\times 25$ est la décomposition de 550 en facteurs premiers. A-t-il raison ?',
             },
           ],
           solution: [
-            'Non : 6 et 25 ne sont pas premiers, car $6 = 2 \\times 3$ et $25 = 5 \\times 5$. La décomposition est $150 = 2 \\times 3 \\times 5^2$.',
+            'Non : 22 et 25 ne sont pas premiers, car $22 = 2 \\times 11$ et $25 = 5 \\times 5$. La décomposition est $550 = 2 \\times 5^2 \\times 11$.',
           ],
         },
         {
@@ -381,7 +381,7 @@ export const REVISION = {
             [
               'On s’arrête quand le carré du diviseur dépasse le nombre',
               '$p \\times p > n$',
-              '113 est premier : $11 \\times 11 = 121$',
+              '109 est premier : $11 \\times 11 = 121$',
               '119 a l’air premier, mais $119 = 7 \\times 17$',
             ],
             [

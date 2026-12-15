@@ -6,10 +6,12 @@
 // kit2d's (Ligne Express's); the voice's words light up in the text shown for each line.
 // EVERY GESTURE IS WALKED WITH THE REAL MOUSE AT LEAST ONCE (`mouseDrag`, page.mouse — never only a test handle;
 // GAME_WORLD.md §0bis). Here: a separator carried onto the lot (a separator that leaves pots first, a bigger one while a
-// smaller one still works) and one clicked; Inès's labels carried under his (a wrong slot first) and clicked; equal
+// smaller one still works; on the lot's corner, and on the reserve, which refuses it) and one clicked; Inès's labels
+// carried under the same ones (a wrong slot first) and clicked; equal
 // labels piled by a drag (unequal ones first) and by a click; a carton's piles pulled off; labels laid on two trays (a
-// wrong pair first); the stall's handle dragged and its rail clicked (11 before 7 first); the sheet's fill handle dragged,
-// an empty cell clicked to fill, a row clicked (a wrong row first), the prime button pressed too early; the program run.
+// wrong pair first: it stays, and its labels go back to the bench or to the other tray); the stall's handle taken from its
+// rest, dragged, and its rail clicked (11 before 7 first); the sheet's fill handle dragged, an empty cell clicked to fill,
+// a row clicked (a wrong row first), the prime button; the program run.
 //   E2E_BASE=http://localhost:5173 node apps/web/e2e/honey-harvest.mjs <outDir>   [HH_FROM=<place>] [HH_NOVOICE=1]
 import { createWalk, lessonUrl } from './lib/walk.mjs';
 
@@ -20,14 +22,18 @@ const w = createWalk('honey-harvest');
 // the places' geometry, in the scene's viewBox (gameworld/honeyHarvest/field.js and places/*.js)
 const SHELF = [2, 3, 5, 7, 11, 13];
 const sep = (p) => [102, 162 + SHELF.indexOf(p) * 78]; // a separator's centre on the shelf
-const LOT_C = [570, 355];
+const LOT_C = [478, 355];
+const LOT_CORNER = [270, 200]; // on the first group of the lot
+const RESERVE = [850, 355]; // « Mises de côté », beside the lot
 const inesX = (i) => 360 + i * 110;
 const HIS_SLOT = (i) => [inesX(i), 300];
 const HERS = (i) => [inesX(i), 440];
 const bench = (i, n) => [480 + (i - (n - 1) / 2) * 92, 250];
 const carton = (i, k) => [480 + (i - (k - 1) / 2) * 110, 460];
 const TRAY = { A: [300, 470], B: [700, 470] };
+const onTray = (t, k) => [TRAY[t][0] - 112 + k * 56, 450]; // the k-th label laid on a tray
 const snap = (r) => [160, 572 - SHELF.indexOf(r) * 78]; // the stall's rail: the snap of r rows
+const KNOB_REST = [160, 630]; // the stall's knob while no rows are set
 const DIVISORS = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53];
 const cellB = (d) => [409, 112 + (DIVISORS.indexOf(d) + 2) * 30 + 15]; // the remainder cell of divisor d
 const fillHandle = (filled) => [514, 112 + (Math.max(filled, 1) + 1) * 30 + 30];
@@ -36,6 +42,29 @@ await w.run(async () => {
   const { page } = await w.student({ uid: 9610, lessonId: LESSON, url: `${lessonUrl(CHAPTER, LESSON)}?monde=1` });
   const until = (fn, arg, timeout = 30000) => page.waitForFunction(fn, arg, { timeout });
   const sayText = () => page.locator('[data-k2-say-text]').innerText();
+  // every text Zéro's card shows during the whole walk is measured when it arrives: four lines at most
+  const watchCard = () =>
+    page.evaluate(() => {
+      if (window.__hhLong) return;
+      window.__hhLong = { seen: 0, long: new Set() };
+      const measure = () => {
+        const t = document.querySelector('[data-k2-say-text]');
+        if (!t?.offsetParent || !t.textContent.trim()) return;
+        // (the opening question is read from its own big card: the kit repeats it whole here, in every lesson)
+        if (document.querySelector('[data-k2-card="hook"]')?.offsetParent) return;
+        // (kit2d/feedback.js › runHint is the kit's own sentence, the same in every 2D lesson)
+        if (t.textContent.startsWith('Les colis roulent avec toi')) return;
+        const lines = Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight));
+        window.__hhLong.seen += 1;
+        if (lines > 4) window.__hhLong.long.add(`${lines} lines « ${t.textContent.trim()} »`);
+      };
+      new MutationObserver(() => requestAnimationFrame(measure)).observe(document.body, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+      });
+    });
+  await watchCard();
   const noCover = async (where) => {
     const hit = await page.evaluate(() => {
       const say = document.querySelector('[data-k2-say]');
@@ -194,6 +223,9 @@ await w.run(async () => {
     );
   const drag = async (a, b) => mouseDrag(await pt(...a), await pt(...b));
   const clickAt = async (a) => page.mouse.click(...(await pt(...a)));
+  const plate = (key) => page.evaluate((k) => document.querySelector(`[data-hh-plate="${k}"]`)?.textContent ?? '', key);
+  const dock = () => page.locator('.k2-dock').first().innerText();
+  const state = () => page.evaluate(() => document.querySelector('[data-k2-place]').hhState());
   const said = async (re, what) => {
     await page.waitForTimeout(350);
     const text = await sayText();
@@ -396,6 +428,13 @@ await w.run(async () => {
       }),
       'atelier: a sharing that leaves pots over stays on the table, its leftover counted',
     );
+    // dropped on the reserve: it glides back and shares nothing; dropped on the corner of the lot: it shares
+    await drag(sep(11), RESERVE);
+    await page.waitForTimeout(900);
+    w.check((await state()).split === 7, 'atelier: a separator dropped on the reserve shares nothing');
+    await drag(sep(11), LOT_CORNER);
+    await placeState((s) => s.split === 11 && !s.busy, null, 5000);
+    w.check(true, 'atelier: a separator dropped on the corner of the lot shares it');
     await shareAll([5, 2, 3, 2], ['drag', 'click', 'drag', 'click']);
     await page.waitForTimeout(900);
     w.check(
@@ -408,7 +447,8 @@ await w.run(async () => {
     // 84 in the order of the shelf: a 3 while the 2 still works is told
     await placeState((s) => s.mode === 'order' && s.n === 84, null, 60000);
     await drag(sep(3), LOT_C);
-    await said(/Le 2 marche encore/, 'atelier: a bigger separator while a smaller one works is told');
+    await said(/Pas encore le 3/, 'atelier: a bigger separator while a smaller one works is told by HIS number');
+    await wrongNotFollowedByRight('atelier, the order of the shelf', '2');
     await shareAll([2, 2, 3, 7], ['drag', 'click', 'click', 'drag']);
     await reason('at-dire1', true);
     await reason('at-dire2', true);
@@ -432,6 +472,10 @@ await w.run(async () => {
     await drag(HERS(0), HIS_SLOT(0));
     await said(/attend une autre étiquette/, 'atelier: a label under another number is refused');
     await w.shot(page, '16-atelier-ines');
+    w.check(
+      /Dans l’ordre/.test(await page.locator('[data-hh-layer="things"]').first().textContent()),
+      'atelier: the sorted labels are captioned « Dans l’ordre », not « Toi »',
+    );
     await drag(HERS(0), HIS_SLOT(3));
     await placeState((s) => s.hers[0] === 3);
     await clickAt(HERS(1));
@@ -480,6 +524,8 @@ await w.run(async () => {
     await clickAt(carton(1, 3));
     await placeState((s) => s.carton?.[1] === true);
     await drag(carton(2, 3), [480, 250]);
+    await answer('et-pots', 120);
+    await said(/Regarde-les sur l’établi/, 'etiquettes: 120 is told by the labels lying on the bench');
     await wrongThenRight('et-pots', 120, 180, 'etiquettes, the carton');
     await reason('et-dire', true);
     // PRÉVOIR: 2³ read as 2 × 3 — the carton opens, his 6 is told; another carton
@@ -487,6 +533,10 @@ await w.run(async () => {
     await said(/compte ses boîtes/, 'etiquettes: an exponent read as a product is told by the open carton');
     await wrongNotFollowedByRight('etiquettes, a prediction', '8');
     await page.waitForTimeout(400);
+    w.check(
+      (await page.locator('[data-hh-opened] [data-hh-count="2"]').count()) === 4 && !/8/.test(await plate('formula')),
+      'etiquettes: the four opened boxes carry their count, and the whole is left to him',
+    );
     await w.shot(page, '24-etiquettes-opened');
     await answer('et-pred-1', 9);
     // 1 400: six labels piled by clicks, its exponents typed
@@ -497,8 +547,18 @@ await w.run(async () => {
     await placeState((s) => s.piles.length === 4);
     await clickAt(bench(1, 4));
     await placeState((s) => s.piles.join() === '2^3,5^2,7^1');
-    await wrongThenRight('et-exp-2', 2, 3, 'etiquettes, an exponent');
+    await page.waitForSelector('[data-k2-input="et-exp-2"]', { timeout: 60000 });
+    w.check(
+      (await page.locator('[data-hh-layer="pieces"] .hh-label__sup').count()) === 0 &&
+        (await page.locator('[data-hh-plate="formula"] .vlist .mtight').count()) === 0,
+      'etiquettes: no exponent is on the screen while he is asked for one',
+    );
+    await w.shot(page, '24b-etiquettes-exponent');
+    await answer('et-exp-2', 2);
+    await said(/ne compte pas 2 étiquettes/, 'etiquettes: too small an exponent is told without a direction');
+    await wrongThenRight('et-exp-2', 1, 3, 'etiquettes, an exponent');
     await answer('et-exp-5', 2);
+    await page.waitForFunction(() => document.querySelectorAll('.hh-label__sup').length === 2, null, { timeout: 5000 });
     await reason('et-sacha', true);
     // two trays: 2, 2 on one and 7, 7 on the other is refused; then 2 and 7 on each — 14 × 14
     await placeState((s) => s.mode === 'trays' && s.loose.length === 4, null, 60000);
@@ -509,17 +569,28 @@ await w.run(async () => {
     await drag(bench(2, 4), TRAY.B);
     await drag(bench(3, 4), TRAY.B);
     await said(/ne portent pas les mêmes/, 'etiquettes: two different trays are refused');
-    await placeState((s) => s.mode === 'trays' && s.loose.every((x) => x === null), null, 10000);
-    await drag(bench(0, 4), TRAY.A);
-    await clickAt(bench(1, 4));
-    await clickAt(bench(2, 4));
-    await clickAt(bench(3, 4));
+    // what he laid STAYS, whatever the time he takes to read; then one label to the bench and back, one across
+    await page.waitForTimeout(4000);
+    w.check((await state()).loose.join() === 'A,A,B,B', 'etiquettes: the two trays keep his labels after a refusal');
+    await w.shot(page, '25b-etiquettes-trays-refused');
+    await drag(onTray('A', 1), bench(1, 4));
+    await placeState((s) => s.loose.join() === 'A,,B,B');
+    await drag(bench(1, 4), TRAY.B);
+    await placeState((s) => s.loose.join() === 'A,B,B,B');
+    await clickAt(onTray('B', 1)); // a label laid, clicked: to the other tray
     await said(/14 \\times 14|un carré plein/, 'etiquettes: two identical trays build the square of 196');
     await page.waitForTimeout(400);
     await w.shot(page, '26-etiquettes-square');
     await placeState((s) => s.mode === 'trays' && s.loose.length === 5, null, 60000);
-    for (let i = 0; i < 5; i += 1) await clickAt(bench(i, 5));
-    await said(/sans partenaire/, 'etiquettes: 72 cannot make two identical trays');
+    w.check(!/196/.test(await plate('formula')), 'etiquettes: the line of 196 is gone when 72 is asked');
+    // 2 and 3 on each tray, the last 2 left on the bench: that IS the answer
+    await clickAt(bench(0, 5));
+    await clickAt(bench(1, 5));
+    await clickAt(bench(3, 5));
+    await clickAt(bench(4, 5));
+    await said(/sans partenaire/, 'etiquettes: 72 cannot make two identical trays (the last 2 stays on the bench)');
+    w.check((await state()).loose.join() === 'A,B,,A,B', 'etiquettes: the labels of 72 stay where he laid them');
+    await w.shot(page, '26b-etiquettes-odd');
     await copy('etiquettes', '27-etiquettes-copy');
     if (!NOVOICE) await noCut('etiquettes');
   }
@@ -534,7 +605,11 @@ await w.run(async () => {
     await noCover('etal');
     await dark('etal');
     await zeroSize('etal');
-    await drag(snap(2), snap(3));
+    // the knob waits under the rail: a press alone sets nothing, then it is dragged up
+    await clickAt(KNOB_REST);
+    await page.waitForTimeout(200);
+    w.check((await state()).tries.length === 0, 'etal: a press on the handle at rest sets no rows');
+    await drag(KNOB_REST, snap(3));
     await said(/il reste 1 pot/, 'etal: 3 rows of 91 leave one pot');
     await w.shot(page, '32-etal-rest');
     await clickAt(snap(7));
@@ -542,6 +617,10 @@ await w.run(async () => {
     await w.shot(page, '33-etal-full');
     // 97: 2, 3, 5 tried; 11 before 7 is refused; then 7, then 11 crosses the line of the square
     await placeState((s) => s.mode === 'try' && s.n === 97, null, 60000);
+    w.check(
+      (await page.locator('[data-hh-display] .hh-pot').count()) === 97,
+      'etal: the 97 pots its caption counts are all drawn',
+    );
     for (const r of [2, 3, 5]) {
       await clickAt(snap(r));
       await placeState((s, r) => s.tries.some((t) => t[0] === r), r);
@@ -550,17 +629,36 @@ await w.run(async () => {
     await said(/plus petites/, 'etal: 11 rows before 7 is refused');
     await drag(snap(11), snap(7));
     await placeState((s) => s.tries.some((t) => t[0] === 7));
-    await clickAt(snap(11));
-    await said(/déjà essayé/, 'etal: 11 rows cross the line of the square');
+    await page.waitForTimeout(200);
+    w.check(
+      /rangées suivant/.test(await dock()),
+      'etal: once 2, 3, 5 and 7 are tried, the console asks for the next number of rows',
+    );
+    w.check(
+      (await page.locator('[data-hh-display] [data-hh-rest="6"]').count()) === 1,
+      'etal: the pots left over are counted beside them',
+    );
+    await w.shot(page, '33b-etal-next');
+    // 13 rows end it too: the question that follows is about 11
+    await clickAt(snap(13));
+    await said(/déjà essayé/, 'etal: 13 rows cross the line of the square');
     await page.waitForTimeout(300);
     await w.shot(page, '34-etal-crossed');
+    await page.waitForSelector('[data-k2-reasons="ea-dire"]', { timeout: 60000 });
+    w.check(/121/.test(await plate('formula')), 'etal: the line shows 11 × 11 = 121 when he is asked why he stops');
     await reason('ea-dire', true);
-    // PRÉVOIR: 7 for 127 stops too early (11 × 11 = 121) — the stall plays, another lot (no 11 said)
+    // PRÉVOIR: 7 for 137 stops too early (11 × 11 = 121) — the stall plays, another lot (no 11 said)
     await answer('ea-pred-0', 7);
     await said(/reste à essayer/, 'etal: a prediction that stops too early is told');
     await wrongNotFollowedByRight('etal, a prediction', '11');
     await w.shot(page, '35-etal-prediction');
     await answer('ea-pred-1', 7);
+    await page.waitForSelector('[data-k2-reasons="ea-sacha"]', { timeout: 60000 });
+    w.check(
+      (await page.locator('[data-hh-display] .hh-pot').count()) === 221,
+      'etal: the 221 pots its caption counts are all drawn',
+    );
+    await w.shot(page, '35b-etal-sacha');
     await reason('ea-sacha', true);
     await placeState((s) => s.mode === 'try' && s.n === 221, null, 60000);
     await clickAt(snap(11));
@@ -592,16 +690,21 @@ await w.run(async () => {
     await clickAt(cellB(7));
     await said(/le reste est 2/, 'bureau: a row whose remainder is not 0 is told by its remainder');
     await clickAt(cellB(11));
-    await placeState((s) => s.N === 221 && s.filled === 0);
+    await placeState((s) => s.N === 221 && s.filled === 5);
+    w.check(true, 'bureau: the column he filled stays after the division, computed again');
+    await w.shot(page, '42b-bureau-divided');
     // an empty cell CLICKED fills down to it; then the row of 13
     await clickAt(cellB(13));
     await placeState((s) => s.filled >= 6);
     await clickAt(cellB(13));
-    await placeState((s) => s.N === 17);
-    await btn('bu-prime');
-    await said(/jusqu’à la ligne du carré/, 'bureau: « premier » before the column is filled is refused');
-    await clickAt(cellB(3));
-    await placeState((s) => s.filled >= 2);
+    await placeState((s) => s.N === 17 && s.filled >= 6);
+    await page.waitForSelector('[data-k2-btn="bu-prime"]', { timeout: 10000 });
+    w.check(
+      (await page.evaluate(() =>
+        ['B3', 'B4'].map((c) => document.querySelector(`[data-hh-cell="${c}"] text`).textContent).join(),
+      )) === '1,2',
+      'bureau: « plus aucun reste 0 jusqu’au carré » is said over a filled column',
+    );
     await w.shot(page, '43-bureau-seventeen');
     await btn('bu-prime');
     await placeState((s) => s.mode === null && s.chain.join() === '11,13,17', null, 20000);
@@ -622,12 +725,15 @@ await w.run(async () => {
     // the program plays its steps one by one (140 ms each): Zéro speaks when it ends
     await placeState((s) => s.run && s.run.done, null, 30000);
     await said(/3, 7, 13 et 17/, 'bureau: the program finds 3, 7, 13 and 17');
+    await page.waitForSelector('[data-k2-reasons="bu-sacha"]', { timeout: 60000 });
+    w.check(!/641/.test(await plate('formula')), 'bureau: the line of 4 641 is gone when 3 127 is read');
+    await w.shot(page, '45b-bureau-sacha');
     await reason('bu-sacha', true);
     await placeState((s) => s.mode === 'work' && s.N === 3127, null, 60000);
     await clickAt(cellB(53));
     await placeState((s) => s.filled === 16);
     await clickAt(cellB(53));
-    await said(/53 et 59/, 'bureau: 3 127 is 53 × 59');
+    await said(/Il n’est pas premier/, 'bureau: 3 127 is 53 × 59');
     await w.shot(page, '46-bureau-53');
     await copy('bureau', '47-bureau-copy');
     if (!NOVOICE) await noCut('bureau');
@@ -653,20 +759,103 @@ await w.run(async () => {
     }
     await w.shot(page, '62-end');
     const keys = !FROM || FROM === 'atelier' ? await page.locator('[data-k2-end-key]').count() : 0;
+    // the fiche's benches (owner, 2026-12-11): each window's own objects — the lot and its separators, the piles of
+    // labels, the lot in rows, the spreadsheet's reading bar — moved by hand and typed
+    const benchText = () =>
+      page.evaluate(() =>
+        ['[data-kb-formula]', '[data-kb-scene]', '[data-kb-say]']
+          .map((q) => document.querySelector(q).textContent)
+          .join(),
+      );
+    const pull = async (sel, dy) => {
+      const b = await page.locator(sel).first().boundingBox();
+      const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + dy, { steps: 8 });
+      await page.mouse.up();
+    };
+    const press =
+      (...ids) =>
+      async () => {
+        for (const id of ids) await page.locator(`[data-kb-scene] [data-press="${id}"]`).first().click();
+      };
+    const type = (n) => async () => {
+      await page.fill('[data-hh-lab-x]', n);
+      await page.press('[data-hh-lab-x]', 'Enter');
+    };
+    const BENCHES = [
+      [
+        'decompose',
+        [
+          ['a separator that leaves pots over', press('sep:7')],
+          ['60 shared by 2, 2, 3 and 5', press('sep:2', 'sep:2', 'sep:3', 'sep:5')],
+          ['typing 126', type('126')],
+        ],
+      ],
+      [
+        'powers',
+        [
+          ['raising the pile of 2', () => pull('[data-drag="e:2"]', -20)],
+          ['typing 200', type('200')],
+        ],
+      ],
+      [
+        'stop',
+        [
+          ['typing 91', type('91')],
+          ['trying 2, 3, 5 and 7', press('try:2', 'try:3', 'try:5', 'try:7')],
+        ],
+      ],
+      [
+        'sheet',
+        [
+          ['sliding the bar to the first 0', () => pull('[data-drag="row"]', 240)],
+          ['dividing by 11', press('divide')],
+          ['the next 0, divided', async () => (await pull('[data-drag="row"]', 240), press('divide')())],
+          ['reading down to the stop', () => pull('[data-drag="row"]', 240)],
+        ],
+      ],
+    ];
     for (let k = 0; k < keys; k += 1) {
+      const [kind, moves] = BENCHES[k];
       await page.locator('[data-k2-end-key]').nth(k).click();
-      await page.waitForSelector('[data-hh-lab-x]', { timeout: 15000 });
-      await page.locator('[data-hh-lab-x]').fill(['126', '360', '221', '1147'][k]);
-      await page.waitForTimeout(250);
-      await w.shot(page, `63-fiche-lab-${k}`);
+      await page.waitForSelector(
+        `[data-hh-lab="${kind}"] [data-kb-scene] [data-drag], [data-hh-lab="${kind}"] [data-kb-scene] [data-press]`,
+        {
+          timeout: 15000,
+        },
+      );
+      let was = await benchText();
+      for (const [what, move] of moves) {
+        await move();
+        await page.waitForTimeout(150);
+        const now = await benchText();
+        w.check(
+          now !== was && (await page.locator('[data-hh-lab] [data-kb-formula] .katex').count()) >= 1,
+          `fiche bench ${kind}: ${what} changes what it says`,
+        );
+        was = now;
+      }
+      w.check(
+        (await page.locator('.kb__quest.is-won').count()) === 1,
+        `fiche bench ${kind}: its challenge is won by his hand`,
+      );
+      await w.shot(page, `63-fiche-lab-${kind}`);
       await page.keyboard.press('Escape');
       await page.waitForTimeout(300);
     }
-    if (!FROM || FROM === 'atelier')
-      w.check(keys === 4, `the end: the four windows open with their live lab (${keys})`);
+    if (!FROM || FROM === 'atelier') w.check(keys === 4, `the end: the four windows open with their bench (${keys})`);
   }
 
   if (FROM !== 'teacher' && !NOVOICE) {
+    const card = await page.evaluate(
+      () => window.__hhLong && { seen: window.__hhLong.seen, long: [...window.__hhLong.long] },
+    );
+    w.check(
+      card?.seen > 50 && card.long.length === 0,
+      `Zéro's card: four lines at most (${card?.seen} texts measured)${card?.long.length ? ` — ${card.long.join(' | ')}` : ''}`,
+    );
     await noCut('the whole lesson');
     const v = await page.evaluate(() => window.__k2.voice());
     w.check(
@@ -699,6 +888,30 @@ await w.run(async () => {
       w.check(true, `teacher: « ${id} » opens straight from the map`);
       await w.shot(tp, `71-teacher-${id}`);
     }
+    // a place left by the map says nothing more: its plans die with it (kit2d/dom.js › createTurns)
+    const stop = async (id) => {
+      await tp.locator('[data-k2-map]').click();
+      await tp.locator(`[data-k2-map-stop="${id}"]`).click();
+      await tp.waitForFunction((id) => window.__k2.scene() === id, id, { timeout: 30000 });
+    };
+    await stop('atelier');
+    await tp.waitForTimeout(250);
+    await stop('etal');
+    const heard = await tp.evaluate(
+      () =>
+        new Promise((done) => {
+          const said = new Set();
+          const t = setInterval(() => said.add(document.querySelector('[data-k2-say-text]')?.textContent ?? ''), 100);
+          setTimeout(() => {
+            clearInterval(t);
+            done([...said].filter(Boolean));
+          }, 12000);
+        }),
+    );
+    w.check(
+      heard.length > 0 && !heard.some((x) => /séparateur|lot de 60/i.test(x)),
+      `a place left by the map says nothing more (${heard.length} sentences heard in the next one)`,
+    );
   }
 
   // a lesson has ONE world (founder, 2026-12-10): the word of a former world opens NO world — the lesson's home

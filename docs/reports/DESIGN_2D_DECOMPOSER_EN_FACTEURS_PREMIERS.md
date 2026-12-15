@@ -71,13 +71,13 @@ He carries a separator onto the lot (a click on it does the same). The pots slid
 - It works (2, 3 or 5): the groups stay equal, the label `p` goes to the rail, one group comes forward as the new lot,
   the line grows: $60 = 2 \times 30$, then $60 = 2 \times 2 \times 15$, then $60 = 2 \times 2 \times 3 \times 5$.
 - It does not (7 on 60 leaves 4 pots): the pots left over blink, « Il reste 4 pots : le partage en 7 ne tombe pas
-  juste. », the lot comes back whole.
+  juste. » The parts and the pots left over stay on the table until his next separator.
 - Any order that works is accepted here. It ends when one pot is left.
 
-**VIVRE, goal 2 — « Dans l'ordre de l'étagère ».** 84 pots. Mme Castel: « Pour ne rien oublier, on essaie les
-séparateurs dans l'ordre de l'étagère. Et on reprend le même tant qu'il marche. » A bigger separator taken while a
-smaller one still works is not judged wrong: Zéro says « Le 2 marche encore : finis avec lui d'abord. » (family
-`ordre`) and the lot does not move. $84 = 2 \times 2 \times 3 \times 7$.
+**VIVRE, goal 2 — « Dans l'ordre de l'étagère ».** 84 pots. Mme Castel: « Suis l'ordre de l'étagère.
+Reprends le même séparateur tant qu'il marche. » A bigger separator taken while a
+smaller one works is refused by HIS number, never by the one that works: « Pas encore le 3 : un séparateur plus petit
+marche sur ce lot. » (family `ordre`), and the lot does not move. $84 = 2 \times 2 \times 3 \times 7$.
 
 **DIRE** (two questions, reasons dealt anew)
 
@@ -89,13 +89,13 @@ smaller one still works is not judged wrong: Zéro says « Le 2 marche encore : 
    et 7. » (« Certains lots demandent 11 ou 13, d'autres seulement 2. »).
 
 **PRÉVOIR.** « Quel est le premier séparateur qui marche pour 91 pots ? » He types, then the shelf plays 2, 3, 5 (one
-pot left each time), then 7 (13 parts). Cases dealt after it: 85 → 5, 143 → 11, 119 → 7.
+pot left each time), then 7 (13 parts). Cases dealt after it: 85 → 5, 143 → 11, 329 → 7.
 
 **VARIER**
 
 - 495 pots: 2 leaves 1 pot, then 3, 3, 5, 11. $495 = 3 \times 3 \times 5 \times 11$.
-- Inès began with 5: $60 = 5 \times 3 \times 2 \times 2$. He drags her labels into increasing order under his own: the
-  same four labels.
+- Inès began with 5: $60 = 5 \times 3 \times 2 \times 2$. He drags her labels under the same ones, in increasing
+  order (the row is captioned « Dans l'ordre »: he may have shared 60 in another order).
 - Sacha writes « 60 = 4 × 15 : c'est décomposé. » « Qu'a fait Sacha ? » Right: « 4 et 15 ne sont pas premiers : il
   faut continuer. » Wrong: « Il a mal calculé : 4 × 15 ne fait pas 60. » (« 4 × 15 = 60 : le calcul est bon. »),
   « Rien : un produit suffit. » (« Une décomposition en facteurs premiers ne garde que des nombres premiers. »).
@@ -122,22 +122,26 @@ dropped on a different one glides back (« Une pile ne garde que des étiquettes
 label: it opens into its equal labels ($2^2$ gives 2, 2). « Combien de pots ? » He types 180.
 
 **DIRE.** « Que compte l'exposant ? » Right: « Le nombre de fois où le facteur revient. » Wrong: « Le nombre par
-lequel on multiplie le facteur. » (« 2³ = 2 × 2 × 2 = 8, alors que 2 × 3 = 6. »), « Le nombre de facteurs
+lequel on multiplie le facteur. » (« 10² = 10 × 10, soit 100, alors que 10 × 2 = 20. »: not 2³, the next question), « Le nombre de facteurs
 différents. » (« 72 a deux facteurs différents, 2 et 3, et l'exposant de 2 est 3. »).
 
 **PRÉVOIR.** « Combien de pots dans un carton étiqueté $2^3$ ? » He types; the carton opens: 2 boxes, each 2 bags,
-each 2 pots — 8 pots drawn, so 6 is seen to be short. Cases after it: $3^2$ → 9, $2^4$ → 16, $5^2$ → 25.
+each 2 pots — each box carries its count, 8 pots drawn, so 6 is seen to be short (the line writes « = 8 » only after a
+right answer). Cases after it: $3^2$ → 9, $2^4$ → 16, $5^2$ → 25.
 
 **VARIER**
 
-- 1 400: he piles 2, 2, 2, 5, 5, 7 and types the exponents: $1\,400 = 2^3 \times 5^2 \times 7$. The 7 is alone: no
+- 1 400: he piles 2, 2, 2, 5, 5, 7 and types the exponents; until then the piles carry a count badge and the line the
+  long product. Then $1\,400 = 2^3 \times 5^2 \times 7$. The 7 is alone: no
   exponent is written.
 - Sacha reads « 2 × 3³ » and announces 18 pots. Right: « Il a compté 3³ comme 3 × 3 : il manque un 3. » Wrong: « Il a
-  oublié de multiplier par 2. » (« 2 × 9 = 18 : le 2 est bien compté. »), « Rien : 2 × 3³ = 18. » (« 3³ = 27, donc
-  2 × 27 = 54. »).
+  oublié de multiplier par 2. » (« 2 × 9 = 18 : le 2 est bien compté. »), « Rien : 2 × 3³ = 18. » (« Calcule d'abord 3³,
+  puis multiplie par 2. »).
 - **Built with pieces — « Deux plateaux identiques ».** The labels of 196: 2, 2, 7, 7. « Partage les étiquettes en
   deux plateaux qui portent les mêmes. » Each tray gets 2 and 7: $196 = 14 \times 14$, a full square of pots appears.
-  Then 72 (2, 2, 2, 3, 3): one 2 has no partner; the trays cannot match. This is the proof the opening question needs.
+  A pair of trays that does not match STAYS: a label moves to the other tray or back to the bench, and the trays are
+  judged again once all are laid (no timer). Then 72 (2, 2, 2, 3, 3): one 2 has no partner; the trays cannot match. The
+  beat ends as soon as the trays carry the same labels but for that 2, on the bench or laid. This is the proof the opening question needs.
 
 **ÉCRIRE — the copy.** « La coopérative étiquette ses palettes avec des puissances. 1) Écris 1 400 = 2 × 2 × 2 × 5 ×
 5 × 7 avec des puissances. 2) Une palette porte l'étiquette $2^4 \times 3 \times 5^2$. Combien de pots ? 3) Laquelle
@@ -153,28 +157,30 @@ des deux palettes est la plus grosse ? »
 
 **The scene:** the market stall, seen from the front: a display where n pots must stand in FULL rows. A handle on the
 display's side sets the number of rows; it snaps on 2, 3, 5, 7, 11, 13. A small table on the right keeps each try (rows,
-pots left over). A dashed diagonal, « la ligne du carré », marks where rows = columns.
+pots left over). The knob waits under the rail until he takes it; every pot the caption counts is drawn, and the pots
+left over are counted beside them. A dashed diagonal, « la ligne du carré », marks where rows = columns.
 
 **VIVRE, goal 1 — « Des rangées pleines ».** 91 pots. 2, 3 and 5 rows each leave 1 pot. 7 rows: 13 columns, full.
 $91 = 7 \times 13$.
 
 **VIVRE, goal 2 — « Jusqu'où essayer ? ».** 97 pots. 2 leaves 1, 3 leaves 1, 5 leaves 2, 7 leaves 6. With 11 rows the
 display has only 8 columns: it has crossed the line of the square, it is taller than it is wide. Zéro: « Ce rectangle,
-couché, a moins de 11 rangées : tu l'as déjà essayé. » The line shows $11 \times 11 = 121 > 97$. « 97 ne se range
+couché, a moins de 11 rangées : tu l'as déjà essayé. » Once 2, 3, 5 and 7 are tried, in any order, the console asks for
+the next number of rows. The line shows $11 \times 11 = 121 > 97$. « 97 ne se range
 qu'en une seule file. »
 
 **DIRE.** « Pourquoi peut-on s'arrêter après 7 pour 97 ? » Right: « Avec 11 rangées il y aurait moins de 11 colonnes :
 ce rectangle, couché, est déjà essayé. » Wrong: « Parce que 7 est le dernier nombre premier. » (« 11, 13 et 17 sont
-premiers aussi. »), « Parce qu'on a fait quatre essais. » (« Pour 127, il faut aussi essayer 11 : 11 × 11 = 121 ne
-dépasse pas 127. »).
+premiers aussi. »), « Parce qu'on a fait quatre essais. » (« Le nombre d'essais dépend du lot : pour
+23 pots, deux essais suffisent, 2 et 3. »).
 
-**PRÉVOIR.** « Pour 127 pots, jusqu'à quel séparateur faut-il essayer ? » He types 11 ($11^2 = 121 \le 127 < 169$);
-the stall plays 2, 3, 5, 7, 11: 1, 1, 2, 1 and 6 pots left. Cases after it: 101 → 7, 173 → 13, 53 → 7 (all three are
+**PRÉVOIR.** « Pour 137 pots, jusqu'à quel séparateur faut-il essayer ? » He types 11 ($11^2 = 121 \le 137 < 169$);
+the stall plays 2, 3, 5, 7, 11: 1, 2, 2, 4 and 5 pots left. Cases after it: 101 → 7, 173 → 13, 53 → 7 (all three are
 prime).
 
 **VARIER.** 221 pots. Sacha: « J'ai essayé 2, 3, 5 et 7 : 221 est premier. » Right: « 11 × 11 = 121 et 13 × 13 = 169
-ne dépassent pas 221 : il fallait essayer 11 et 13. » Wrong: « Rien : après 7, on peut conclure. » (« Pour 221, le
-carré de 11 et celui de 13 restent en dessous. »), « Il fallait essayer 4, 6, 8 et 9. » (« Si 2 et 3 ne divisent pas,
+ne dépassent pas 221 : il fallait essayer 11 et 13. » Wrong: « Rien : après 7, on peut conclure. » (« Cela suffisait
+pour 97. Mais 221 est plus grand : jusqu'à quel carré faut-il aller ? »), « Il fallait essayer 4, 6, 8 et 9. » (« Si 2 et 3 ne divisent pas,
 4, 6, 8 et 9 non plus. »). Then he sets 13 rows: 17 columns, full. $221 = 13 \times 17$.
 
 **ÉCRIRE — the copy.** « Sur l'étal, Malo veut ranger 143 pots en rangées pleines, Inès 149. 1) 143 est-il premier ? 2) Pour 149, jusqu'à quel nombre premier faut-il essayer ? Justifie. 3) Conclus pour 149. »
@@ -192,8 +198,8 @@ primes (2, 3, 5, 7, 11, 13, 17, 19, 23…), column B the remainder. The formula 
 
 **VIVRE — « Remplir la colonne ».** 2 431. He types it in B1, then drags the fill handle of the first formula down
 the column: each row computes (1, 1, 1, 2, then 0 at 11). He clicks the first line whose remainder is 0: the sheet
-writes $2\,431 = 11 \times 221$ and puts 221 in B1. Again: 0 at 13, $221 = 13 \times 17$. For 17 no line gives 0
-before the square: prime. $2\,431 = 11 \times 13 \times 17$.
+writes $2\,431 = 11 \times 221$ and puts 221 in B1; the cells he filled stay and are computed again, as in a real sheet.
+Again: 0 at 13, $221 = 13 \times 17$. For 17 no line gives 0 before the square: prime. $2\,431 = 11 \times 13 \times 17$.
 
 **DIRE.** « Que dit un reste 0 ? » Right: « Le diviseur de cette ligne divise le nombre. » Wrong: « Le nombre est
 premier. » (« Un nombre premier n'a un reste 0 qu'avec lui-même. »), « Le quotient vaut 0. » (« Le reste et le
@@ -206,7 +212,7 @@ quotient sont deux nombres différents. »).
 
 - The same work as a program: six lines (« tant que N > 1 : si N modulo d = 0, ajouter d à Facteurs et diviser N par
   d ; sinon passer au diviseur suivant »). He presses « Pas à pas » and watches `d`, `N` and the list for 4 641:
-  3, 7, 13, 17.
+  3, 7, 13, 17. The program also tries 4, 6, 8…, which never divide: 2 and 3 are already out.
 - Sacha reads the sheet of 3 127 down to line 47, sees no 0, and says « premier ». Right: « 53 × 53 = 2 809 ne dépasse
   pas 3 127 : il fallait lire jusqu'à la ligne 53. » Wrong: « Rien : 47 lignes suffisent toujours. » (« Tout dépend
   du nombre : on lit tant que le carré du diviseur ne le dépasse pas. »), « Un tableur ne trouve pas ces diviseurs. »
@@ -252,11 +258,11 @@ divisibilité »; a topic whose lesson is not built is a plain name (the kit doe
 
 ## The last round
 
-1. **The parcel run — five questions:** the smallest prime that divides 119 (7; wrong 17, 3) · $2^3$ (8; wrong 6, 9) ·
+1. **The parcel run — five questions:** the smallest prime that divides 301 (7; wrong 43, 3) · $2^3$ (8; wrong 6, 9) ·
    $2^2 \times 3 \times 5$ (60; wrong 30, 120) · for 101, the last prime to try (7; wrong 11, 101) · a remainder 0 on
    line 13 means (13 divides the number; wrong: the number is prime, the quotient is 13).
 2. **The sort — four notebooks**, three trays (« terminée », « à continuer », « le produit ne redonne pas le
-   nombre ») : $84 = 2^2 \times 3 \times 7$ (terminée) · $90 = 2 \times 45$ (à continuer) · $56 = 2^3 \times 9$ (le
+   nombre ») : $84 = 2^2 \times 3 \times 7$ (terminée) · $148 = 2 \times 74$ (à continuer) · $56 = 2^3 \times 9$ (le
    produit donne 72) · $50 = 2 \times 5^2$ (terminée).
 3. **The opening problem as a brevet copy:** « La fête du miel veut un carré plein de pots. Le rucher de la Colline a
    3 136 pots, celui du Moulin 3 150 = 2 × 3² × 5² × 7. 1) Décompose 3 136 avec des puissances. 2) Quel rucher peut
@@ -272,17 +278,20 @@ divisibilité »; a topic whose lesson is not built is a plain name (the kit doe
 
 ## The numbers — all recomputed
 
-60 = 2·2·3·5 · 84 = 2·2·3·7 · 495 = 3·3·5·11 · 91 = 7·13 · 85 = 5·17 · 143 = 11·13 · 119 = 7·17 · 780 = 2·2·3·5·13
+60 = 2·2·3·5 · 84 = 2·2·3·7 · 495 = 3·3·5·11 · 91 = 7·13 · 85 = 5·17 · 143 = 11·13 · 329 = 7·47 · 301 = 7·43 · 148 = 2·74 · 780 = 2·2·3·5·13
 (390, 195, 65; 780 ÷ 13 = 60) · 72 = 2³·3² · 180 = 2²·3²·5 · 1 400 = 2³·5²·7 · 54 = 2·3³ · 196 = 2²·7² = 14² ·
-2⁴·3·5² = 1 200 · 97, 101, 127, 149, 173, 53 are prime · 221 = 13·17 · 2 431 = 11·13·17 · 3 553 = 11·17·19 · 5 083 =
+2⁴·3·5² = 1 200 · 97, 101, 137, 149, 173, 53 are prime · 221 = 13·17 · 2 431 = 11·13·17 · 3 553 = 11·17·19 · 5 083 =
 13·17·23 · 2 093 = 7·13·23 · 4 641 = 3·7·13·17 · 3 127 = 53·59 (53² = 2 809, 59² = 3 481) · 6 409 = 13·17·29
 (remainders by 2, 3, 5, 7, 11, 13, 17: 1, 1, 4, 4, 7, 0, 0; 493 = 17·29) · 3 136 = 2⁶·7² = 56² · 3 150 = 2·3²·5²·7.
 
 Remainders shown on screen: 60 by 7 → 4; 91 by 2, 3, 5 → 1, 1, 1; 97 by 2, 3, 5, 7, 11 → 1, 1, 2, 6, 9 (with 11 rows:
-8 columns); 127 by 2, 3, 5, 7, 11 → 1, 1, 2, 1, 6; 2 431 by 2, 3, 5, 7 → 1, 1, 1, 2; 3 553 by 2, 3, 5, 7 → 1, 1, 3, 4.
+8 columns); 137 by 2, 3, 5, 7, 11 → 1, 2, 2, 4, 5; 2 431 by 2, 3, 5, 7 → 1, 1, 1, 2; 3 553 by 2, 3, 5, 7 → 1, 1, 3, 4.
 
 **Not taken from the bank:** 77, 100, 180 as « Tom's », 625, 68, 209, 2 964, 2 717, 7 429, 1 700, 1 764, 1 512, and the
-expression « 2³ × 7 ». (180 appears here only as the content of a carton.)
+expression « 2³ × 7 ». (180 appears here only as the content of a carton.) Since
+2026-12-11 `story.test.js` and `deck.test.js` compare the story's and the deck's numbers with the bank's statements and
+with the class test: 127, 119 and 90 left the story, 90, 113, 200, 252, 391 and 600 the deck, 149 the class test; 113, 150 and 252 left
+the revision sheet (printed, and shown to the teacher).
 
 ## The voice
 

@@ -28,7 +28,8 @@ import {
   STORY,
   TRAYS,
 } from './story';
-import { spoken } from './voice';
+import { spoken, spokenLines } from './voice';
+import CLASS_TEST from '../../../../../../../../../../content/class-tests/3e/decomposer-en-facteurs-premiers.json';
 
 // ── AN ORACLE OF ITS OWN: trial division by every whole number from 2, nothing of the world's or the lesson's code ──
 const factors = (n) => {
@@ -49,6 +50,32 @@ const lastTry = (n) => {
   return last;
 };
 const product = (xs) => xs.reduce((a, b) => a * b, 1);
+/** The whole numbers a text writes (« 1\\,400 », « 1 400 » with any space: one number; « 76,684 » is none). */
+const numbersIn = (t) =>
+  (
+    t
+      .replace(/\d+,\d+/g, ' ')
+      .replace(/(\d)(?:\\,|\{\\,\}|[\u202f\u00a0 ])(\d{3})(?!\d)/g, '$1$2')
+      .match(/\d+/g) ?? []
+  ).map(Number);
+/** What the student is ASKED in the bank and in the class test: the statements, the choices — never the solutions. */
+const BANK = Object.values(
+  import.meta.glob('../../../../../../../../../../content/practice/3e/decomposer-en-facteurs-premiers/**/*.json', {
+    eager: true,
+    import: 'default',
+  }),
+);
+const askedInBank = new Set(
+  BANK.flatMap((x) => [x.statement, ...x.questions.map((q) => [q.lead, q.statement])]).flatMap((v) =>
+    numbersIn(JSON.stringify(v ?? '').replace(/\\\\/g, '\\')),
+  ),
+);
+const askedInClass = new Set(
+  [...CLASS_TEST.start, ...CLASS_TEST.end, ...CLASS_TEST.pool].flatMap((q) =>
+    // (a choice that is a product only re-writes the number of its question)
+    [q.text, ...(q.options ?? []).filter((o) => !o.includes('\\times')), String(q.answer)].flatMap(numbersIn),
+  ),
+);
 const isSquare = (n) => Number.isInteger(Math.sqrt(n));
 const right = (list) => list.filter((c) => c.right).map((c) => c.text);
 const place = (id) => STORY.places.find((p) => p.id === id);
@@ -108,7 +135,7 @@ describe('the story', () => {
     expect(STORY.talk.atelier.bigOk).toContain('un pot');
     expect(STORY.talk.atelier.big).toContain(String(LOTS.big));
     // a lot shared down to one pot meets only separators of the shelf (2, 3, 5, 7, 11, 13); a prediction is played only
-    // to its first separator that works (85 = 5 × 17, 119 = 7 × 17: the 17 is never needed)
+    // to its first separator that works (85 = 5 × 17, 329 = 7 × 47: the 17 and the 47 are never needed)
     const shelf = [2, 3, 5, 7, 11, 13];
     for (const k of [LOTS.free, LOTS.order, LOTS.big]) for (const p of factors(k)) expect(shelf, `${k}`).toContain(p);
     for (const k of ATELIER_PREDICT) expect(shelf, `${k}`).toContain(factors(k)[0]);
@@ -166,11 +193,12 @@ describe('the story', () => {
     expect(lastTry(ETAL.sacha)).toBe(13);
     expect([11 * 11, 13 * 13]).toEqual([121, 169]);
     expect(STORY.talk.etal.full221).toContain('$221 = 13 \\times 17$');
-    // the predictions: four primes, each with its own last try, and one whose last try is 11 (the why97 reason)
+    // the predictions: four primes, each with its own last try
     expect(ETAL_PREDICT.map(lastTry)).toEqual([11, 7, 13, 7]);
     for (const k of ETAL_PREDICT) expect(prime(k), `${k}`).toBe(true);
-    expect(lastTry(127)).toBe(11);
     expect(right(S.why97)).toHaveLength(1);
+    // « deux essais suffisent, 2 et 3 » for 23
+    expect([prime(23), lastTry(23)]).toEqual([true, 3]);
     // the copy: 143 = 11 × 13; 149 is prime, its last try 11 since 13 × 13 = 169 > 149
     expect(factors(143)).toEqual([11, 13]);
     expect([prime(149), lastTry(149), 13 * 13 > 149]).toEqual([true, 11, true]);
@@ -180,6 +208,9 @@ describe('the story', () => {
     const S = place('bureau').set;
     expect(factors(SHEET_N)).toEqual([11, 13, 17]);
     expect(SHEET_N / 11).toBe(221);
+    // what he filled stays after a division: the row of 13, just clicked, is past the square line of the 17 left in B1
+    expect(221 / 13).toBe(17);
+    expect(13 * 13).toBeGreaterThan(17);
     expect(lastTry(17)).toBe(3); // 17 is prime: nothing past the square
     expect(SHEET_PREDICT.map((k) => factors(k)[0])).toEqual([11, 13, 7]);
     expect(SHEET_PREDICT.map(factors)).toEqual([
@@ -191,6 +222,12 @@ describe('the story', () => {
     for (const k of SHEET_PREDICT) expect(factors(k)[0]).toBeLessThanOrEqual(53);
     expect(factors(PROGRAM_N)).toEqual([3, 7, 13, 17]);
     expect(STORY.talk.bureau.programOk).toContain('3, 7, 13 et 17');
+    // the program adds 1 to d: it tries 4, 6 and 8 too, and none of them divides what is left then
+    let left = PROGRAM_N;
+    for (let d = 2; left > 1; d += 1) {
+      if ([4, 6, 8].includes(d)) expect(left % d, `${d}`).not.toBe(0);
+      while (left % d === 0) left /= d;
+    }
     // Sacha read to 47; 53 × 53 = 2 809 does not pass 3 127, whose first divisor IS 53
     expect(factors(SACHA_SHEET.n)).toEqual([53, 59]);
     expect(53 * 53).toBe(2809);
@@ -226,11 +263,12 @@ describe('the story', () => {
     expect(factors(51)).toEqual([3, 17]);
     expect([132 % 11, 132 % 5, 132 % 9]).toEqual([0, 2, 6]);
     // the last round
-    expect(factors(119)).toEqual([7, 17]);
+    expect(factors(301)).toEqual([7, 43]);
+    expect([301 % 3, 3 + 0 + 1]).toEqual([1, 4]);
     expect([2 ** 3, 2 ** 2 * 3 * 5, 2 * 3 * 5, 2 ** 3 * 3 * 5]).toEqual([8, 60, 30, 120]);
     expect(lastTry(101)).toBe(7);
-    expect([2 ** 2 * 3 * 7, 2 * 45, 2 ** 3 * 9, 2 * 5 ** 2]).toEqual([84, 90, 72, 50]);
-    expect(prime(45)).toBe(false);
+    expect([2 ** 2 * 3 * 7, 2 * 74, 2 ** 3 * 9, 2 * 5 ** 2]).toEqual([84, 148, 72, 50]);
+    expect(prime(74)).toBe(false);
     // the labs: his number through the window's method
     expect(LAB_RANGE).toEqual([2, 9999]);
     expect(W[KEYS[0]].lab).toEqual({ kind: 'decompose', first: 60 });
@@ -288,6 +326,73 @@ describe('the story', () => {
     // every family is met somewhere
     const met = new Set(lists.flatMap(([, list]) => list.map((c) => c.family)).filter(Boolean));
     for (const f of Object.keys(STORY.families)) if (f !== 'ordre') expect(met, f).toContain(f);
+  });
+  it('its numbers are its own: none is asked in the class test, none but 180 in the exercise bank', () => {
+    expect(BANK.length).toBe(50);
+    expect([askedInClass.has(151), askedInBank.has(127)]).toEqual([true, true]); // the readers do read
+    const copies = [780, 143, 149, 6409, COLLINE, MOULIN];
+    const exams = [126, 360, 139, 1147];
+    const rush = [301, 101, 84, 148, 56, 50];
+    const headline = [
+      ...Object.values(LOTS),
+      ...ATELIER_PREDICT,
+      ...[72, 180, 1400, 1200, 196],
+      ...Object.values(ETAL),
+      ...ETAL_PREDICT,
+      ...[SHEET_N, ...SHEET_PREDICT, PROGRAM_N, SACHA_SHEET.n],
+      ...copies,
+      ...exams,
+      ...rush,
+    ];
+    expect(headline.filter((k) => askedInClass.has(k))).toEqual([]);
+    // 180 is kept (design page, « Not taken from the bank »): a carton's content, read from its label, not decomposed
+    expect(headline.filter((k) => askedInBank.has(k))).toEqual([180]);
+  });
+  it('no reason gives a number the place is about to ask: the predictions stay his', () => {
+    for (const [id, asked] of [
+      ['atelier', ATELIER_PREDICT],
+      ['etiquettes', POWERS_PREDICT.map(([p, e]) => p ** e)],
+      ['etal', ETAL_PREDICT],
+      ['bureau', SHEET_PREDICT],
+    ]) {
+      const { set } = place(id);
+      const whys = Object.entries(set)
+        .filter(([k, v]) => k !== 'sacha' && Array.isArray(v) && v[0]?.text) // Sacha comes after the predictions
+        .flatMap(([, v]) => v)
+        .filter((c) => c.why);
+      for (const c of whys) for (const k of numbersIn(c.why)) expect(asked, c.why).not.toContain(k);
+    }
+    for (const c of place('etiquettes').set.exponent) expect(c.why ?? '', c.why).not.toContain('2^3');
+  });
+  it('a wrong answer’s reason never says the right one, nor does the atelier name the separator that works', () => {
+    for (const q of [...STORY.check.questions, ...STORY.rush.questions]) {
+      const n = /^\$?\d+\$?$/.test(q.right) ? Number(q.right.replace(/\$/g, '')) : null;
+      for (const [t, why] of q.wrong) if (n !== null) expect(numbersIn(why), `${q.q} ${t}`).not.toContain(n);
+    }
+    const whyOf = (list, t) => list.find((c) => c.text.startsWith(t)).why;
+    expect(whyOf(place('etal').set.sacha, 'Rien')).not.toMatch(/11|13|121|169/);
+    expect(STORY.check.questions[0].wrong[0][1]).not.toMatch(/tombe juste|sans reste/);
+    expect(STORY.talk.atelier.order(5)).toContain('5');
+    expect(STORY.talk.atelier.order(5)).not.toMatch(/3|2/);
+  });
+  it('his number comes back in good French: 0 and 1 singular, a comma, a space between the thousands', () => {
+    const E = STORY.talk.etiquettes;
+    expect(E.predNo(0)).toMatch(/^0 pot\u202f\?/);
+    expect(E.predNo(1)).toMatch(/^1 pot\u202f\?/);
+    expect(E.predNo(1.5)).toMatch(/^1,5 pot\u202f\?/);
+    expect(E.predNo(2.5)).toMatch(/^2,5 pots\u202f\?/);
+    expect(numbersIn(E.predNo(12000))[0]).toBe(12000);
+    expect(E.predNo(12000)).not.toContain('12000');
+    // true on both sides of the right exponent
+    expect(E.expNo(2, 2)).toContain('ne compte pas 2 étiquettes');
+    expect(E.expNo(1, 2)).toContain('ne compte pas 1 étiquette\u00a0:');
+    for (const t of [
+      STORY.talk.atelier.predShelf(2.5),
+      STORY.talk.etal.predShelf(2.5),
+      STORY.talk.bureau.predNoLine(2.5),
+      E.potsNo(2.5),
+    ])
+      expect(t).toContain('2,5');
   });
   it('« facteur premier », « décomposé » are born in the atelier’s DIRE, « exposant » in the étiqueteuse’s', () => {
     const before = [STORY.hello, STORY.hook.ask, STORY.hook.after, ...textsOf(STORY.check)];
@@ -354,6 +459,7 @@ describe('the story', () => {
 
 describe('the voice', () => {
   const lines = Object.entries(STORY.voice.lines);
+  const shownNumbers = new Set([...Array(13).keys(), ...textsOf({ ...STORY, voice: null }).flatMap(numbersIn)]);
   it('every fixed sentence is voiced, read aloud without a formula sign, at most 150 characters on screen', () => {
     expect(lines.length).toBeGreaterThan(80);
     for (const [id, l] of lines) {
@@ -363,6 +469,20 @@ describe('the voice', () => {
     }
     for (const [id, l] of lines.filter(([i]) => /^(at|et|ea|bu)-/.test(i)))
       expect(l.screen.length, id).toBeLessThanOrEqual(150);
+  });
+  it('one equality, one verb: never « est égal à 169 dépasse 139 », never two numbers glued over two lines', () => {
+    for (const [id, l] of lines) {
+      for (const part of l.say.split(/[.,:;?!]| et /)) {
+        expect((part.match(/est égal à/g) ?? []).length, `${id}: ${l.say}`).toBeLessThanOrEqual(1);
+        expect(part, id).not.toMatch(/est égal à [\dfois ]+(ne |dépasse|est |vaut)/);
+      }
+      // every number said is a number shown somewhere in the story
+      for (const k of numbersIn(l.say)) expect(shownNumbers.has(k), `${id}: ${k}`).toBe(true);
+    }
+    expect(spokenLines(['$360 = 3 \\times 5$', '$360 = 15 \\times 24$'])).toBe(
+      '360 est égal à 3 fois 5. 360 est égal à 15 fois 24',
+    );
+    expect(spoken('$2^3 = 2 \\times 4 = 8$')).toBe('2 au cube est égal à 2 fois 4, soit 8');
   });
   it('what the console only SHOWS has no line: a question, its how-to, a goal, a button, the rule plate', () => {
     const ids = lines.map(([id]) => id);

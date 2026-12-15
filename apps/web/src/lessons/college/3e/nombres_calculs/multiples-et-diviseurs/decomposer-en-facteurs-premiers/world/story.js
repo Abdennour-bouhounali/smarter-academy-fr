@@ -17,6 +17,7 @@
  * premier » and « décomposé » are born in the atelier's DIRE, « exposant » in the étiqueteuse's (the window states them
  * after the place's copy). French typography is set by `deep()` below.
  */
+import { fr } from '../../../../../../common/gameworld/kit2d/num';
 import { K } from './keys';
 import { voiceOf } from './voice';
 
@@ -49,7 +50,9 @@ const r = (text) => ({ text, right: true });
 const w = (text, why, family) => ({ text, why, ...(family ? { family } : {}) });
 /** A number of four digits or more as a sentence writes it: a narrow no-break space between the thousands. */
 const n = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const s = (k) => (k > 1 ? 's' : '');
+const s = (k) => (k >= 2 ? 's' : '');
+/** HIS number as a sentence writes it back: a comma, a space between the thousands (« 2,5 », « 12 000 »). */
+const his = (v) => fr(v, 6);
 
 /** The numbers of the story, re-computed by `story.test.js`. */
 // the opening question: the two apiaries
@@ -57,7 +60,7 @@ export const COLLINE = 3136;
 export const MOULIN = 3150;
 // place 1: the lot shared in any order, the lot shared in the shelf's order, the big lot (cartons); the predictions
 export const LOTS = { free: 60, order: 84, big: 495 };
-export const ATELIER_PREDICT = [91, 85, 143, 119];
+export const ATELIER_PREDICT = [91, 85, 143, 329];
 export const INES = [5, 3, 2, 2];
 // place 2: the labels piled; the carton; the predictions [p, e]; the big lot; the trays
 export const PILE = [2, 2, 2, 3, 3];
@@ -76,7 +79,7 @@ export const BIG_LABELS = [2, 2, 2, 5, 5, 7];
 export const TRAYS = { square: [2, 2, 7, 7], odd: [2, 2, 2, 3, 3] };
 // place 3: the display's lots; the predictions; Sacha's lot
 export const ETAL = { first: 91, prime: 97, sacha: 221 };
-export const ETAL_PREDICT = [127, 101, 173, 53];
+export const ETAL_PREDICT = [137, 101, 173, 53];
 // place 4: the spreadsheet's lot, the predictions, the program, Sacha's sheet (read to line 47)
 export const SHEET_N = 2431;
 export const SHEET_PREDICT = [3553, 5083, 2093];
@@ -121,8 +124,7 @@ const STORY0 = {
   //    to send him to (5e and 4e are not built): a topic without `path` shows its name alone ──
   check: {
     title: 'Le check-up',
-    intro:
-      'Avant la miellerie, on vérifie ce que tu sais déjà : diviseurs, nombres premiers, critères de divisibilité.',
+    intro: 'Avant la miellerie, un check-up : diviseurs, nombres premiers, critères de divisibilité.',
     topics: {
       diviseurs: { name: 'Diviseurs et multiples' },
       premiers: { name: 'Nombres premiers' },
@@ -134,7 +136,7 @@ const STORY0 = {
         q: '5 divise-t-il 35 ?',
         right: 'Oui',
         wrong: [
-          ['Non', 'Le partage de 35 en 5 tombe juste, sans reste.'],
+          ['Non', 'Récite la table de 5, puis regarde si 35 y est.'],
           ['On ne peut pas savoir', 'Il suffit de diviser 35 par 5 et de regarder le reste.'],
         ],
       },
@@ -162,7 +164,7 @@ const STORY0 = {
         right: '2',
         wrong: [
           ['1', 'Le nombre 1 n’a qu’un diviseur, et il n’est pas premier.'],
-          ['3', 'Un nombre premier n’a que 1 et lui-même comme diviseurs.'],
+          ['3', 'Cherche les diviseurs de 5 ou de 7, et compte-les.'],
         ],
       },
       {
@@ -235,7 +237,7 @@ const STORY0 = {
           r('Le nombre de fois où le facteur revient'),
           w(
             'Le nombre par lequel on multiplie le facteur',
-            '$2^3 = 2 \\times 2 \\times 2 = 8$, alors que $2 \\times 3 = 6$.',
+            '$10^2 = 10 \\times 10$, soit 100, alors que $10 \\times 2 = 20$.',
             'exposant-fois',
           ),
           w('Le nombre de facteurs différents', '72 a deux facteurs différents, 2 et 3, et l’exposant de 2 est 3.'),
@@ -243,7 +245,7 @@ const STORY0 = {
         sacha: [
           r('Il a compté $3^3$ comme $3 \\times 3$ : il manque un 3'),
           w('Il a oublié de multiplier par 2', '$2 \\times 9 = 18$ : le 2 est bien compté.', 'produit'),
-          w('Rien : $2 \\times 3^3 = 18$', '$3^3 = 27$, donc $2 \\times 27 = 54$.', 'exposant-fois'),
+          w('Rien : $2 \\times 3^3 = 18$', 'Calcule d’abord $3^3$, puis multiplie par 2.', 'exposant-fois'),
         ],
         copy: {
           ask: 'La coopérative étiquette ses palettes avec des puissances. 1) Écris $1\\,400 = 2 \\times 2 \\times 2 \\times 5 \\times 5 \\times 7$ avec des puissances. 2) Une palette porte l’étiquette $2^4 \\times 3 \\times 5^2$. Combien de pots ? 3) Laquelle des deux palettes est la plus grosse ?',
@@ -269,7 +271,7 @@ const STORY0 = {
           w('Parce que 7 est le dernier nombre premier', '11, 13 et 17 sont premiers aussi.'),
           w(
             'Parce qu’on a fait quatre essais',
-            'Pour 127, il faut aussi essayer 11 : $11 \\times 11 = 121$ ne dépasse pas 127.',
+            'Le nombre d’essais dépend du lot : pour 23 pots, deux essais suffisent, 2 et 3.',
             'arret-tot',
           ),
         ],
@@ -277,7 +279,7 @@ const STORY0 = {
           r('$11 \\times 11 = 121$ et $13 \\times 13 = 169$ ne dépassent pas 221 : il fallait essayer 11 et 13'),
           w(
             'Rien : après 7, on peut conclure',
-            'Pour 221, le carré de 11 et celui de 13 restent en dessous.',
+            'Cela suffisait pour 97. Mais 221 est plus grand : jusqu’à quel carré faut-il aller ?',
             'arret-tot',
           ),
           w('Il fallait essayer 4, 6, 8 et 9', 'Si 2 et 3 ne divisent pas, 4, 6, 8 et 9 non plus.', 'compose'),
@@ -347,7 +349,7 @@ const STORY0 = {
         'Je reprends le même tant qu’il divise.',
         'Je m’arrête au quotient 1.',
       ],
-      trap: '$60 = 4 \\times 15$ est un produit, pas une décomposition : 4 et 15 ne sont pas premiers.',
+      trap: '$60 = 4 \\times 15$ : c’est un produit, pas une décomposition, car 4 et 15 ne sont pas premiers.',
       exam: {
         ask: 'Décompose 126 en produit de facteurs premiers.',
         answer: [
@@ -368,7 +370,7 @@ const STORY0 = {
         'J’écris chaque facteur avec son exposant, du plus petit au plus grand.',
         'Un facteur seul n’a pas d’exposant écrit.',
       ],
-      trap: '$2^3$ vaut $2 \\times 2 \\times 2 = 8$, et non $2 \\times 3 = 6$.',
+      trap: '$2^3$ vaut 8, car $2 \\times 2 \\times 2 = 8$. Ce n’est pas $2 \\times 3$.',
       exam: {
         ask: 'Écris 360 avec des puissances.',
         answer: ['$360 = 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5$', '$360 = 2^3 \\times 3^2 \\times 5$'],
@@ -386,10 +388,13 @@ const STORY0 = {
         'Je m’arrête quand le carré du diviseur dépasse le nombre.',
         'Aucune division juste : le nombre est premier.',
       ],
-      trap: 'S’arrêter après 7 pour 221 : $13 \\times 13 = 169$ ne dépasse pas 221.',
+      trap: 'S’arrêter après 7 pour 221 : $13 \\times 13 = 169$, et 169 ne dépasse pas 221.',
       exam: {
         ask: '139 est-il premier ?',
-        answer: ['2, 3, 5, 7 et 11 ne divisent pas 139.', '$13 \\times 13 = 169$ dépasse 139 : 139 est premier.'],
+        answer: [
+          '2, 3, 5, 7 et 11 ne divisent pas 139.',
+          '$13 \\times 13 = 169$, et 169 dépasse 139 : 139 est premier.',
+        ],
       },
       short: 'essayer tant que le carré ne dépasse pas',
       lab: { kind: 'stop', first: 97 },
@@ -432,11 +437,11 @@ const STORY0 = {
     questions: [
       {
         key: K.ladder,
-        q: 'Le plus petit nombre premier qui divise 119 est…',
+        q: 'Le plus petit nombre premier qui divise 301 est…',
         right: '7',
         wrong: [
-          ['17', '17 divise 119, mais un nombre premier plus petit le divise aussi.'],
-          ['3', 'La somme des chiffres de 119 est 11 : 3 ne le divise pas.'],
+          ['43', '43 divise 301, mais un nombre premier plus petit le divise aussi.'],
+          ['3', 'La somme des chiffres de 301 est 4 : 3 ne le divise pas.'],
         ],
       },
       {
@@ -462,7 +467,7 @@ const STORY0 = {
         q: 'Pour savoir si 101 est premier, le dernier nombre premier à essayer est…',
         right: '7',
         wrong: [
-          ['11', '$11 \\times 11 = 121$ dépasse 101.'],
+          ['11', '$11 \\times 11 = 121$, et 121 dépasse 101.'],
           ['101', 'On s’arrête bien avant : dès que le carré dépasse 101.'],
         ],
       },
@@ -471,7 +476,10 @@ const STORY0 = {
         q: 'Dans un tableur, un reste 0 à la ligne du 13 veut dire que…',
         right: '13 divise le nombre',
         wrong: [
-          ['le nombre est premier', 'Un reste 0 trouve un diviseur du nombre.'],
+          [
+            'le nombre est premier',
+            'Un nombre premier garde un reste à la ligne de chaque nombre premier plus petit que lui.',
+          ],
           ['le quotient est 13', 'Le reste et le quotient sont deux nombres différents.'],
         ],
       },
@@ -483,17 +491,17 @@ const STORY0 = {
         text: '📓 $84 = 2^2 \\times 3 \\times 7$. Cette décomposition est…',
         choices: [
           r('terminée'),
-          w('à continuer', 'Ses facteurs 2, 3 et 7 sont tous premiers.', 'compose'),
+          w('à continuer', 'Continuer ? Cherche d’abord un facteur qui se divise encore.', 'compose'),
           w('le produit ne redonne pas le nombre', '$4 \\times 3 \\times 7$ redonne bien 84.', 'produit'),
         ],
       },
       {
         key: K.ladder,
-        text: '📓 $90 = 2 \\times 45$. Cette décomposition est…',
+        text: '📓 $148 = 2 \\times 74$. Cette décomposition est…',
         choices: [
           r('à continuer'),
-          w('terminée', '45 n’est pas premier.', 'compose'),
-          w('le produit ne redonne pas le nombre', '$2 \\times 45$ redonne bien 90.', 'produit'),
+          w('terminée', 'Terminée ? Regarde chaque facteur : sont-ils tous premiers ?', 'compose'),
+          w('le produit ne redonne pas le nombre', '$2 \\times 74$ redonne bien 148.', 'produit'),
         ],
       },
       {
@@ -510,7 +518,7 @@ const STORY0 = {
         text: '📓 $50 = 2 \\times 5^2$. Cette décomposition est…',
         choices: [
           r('terminée'),
-          w('à continuer', 'Ses facteurs 2 et 5 sont premiers.', 'compose'),
+          w('à continuer', 'Avant de continuer, cherche lequel de ses facteurs se divise encore.', 'compose'),
           w('le produit ne redonne pas le nombre', '$2 \\times 25$ redonne bien 50.', 'produit'),
         ],
       },
@@ -519,8 +527,7 @@ const STORY0 = {
   // ── the places' fixed sentences (each one is a line of the voice; a function is built on HIS numbers: text only) ──
   talk: {
     atelier: {
-      hello:
-        'Voici la miellerie du club. Mme Castel prépare la fête du miel : chaque lot de pots se partage en cartons identiques.',
+      hello: 'Voici la miellerie. Mme Castel partage chaque lot de pots en cartons identiques.',
       goalShare: 'Partager le lot',
       goalOrder: 'Dans l’ordre de l’étagère',
       rule: 'L’étagère des séparateurs',
@@ -530,14 +537,13 @@ const STORY0 = {
       left: (rest, p) => `Il reste ${rest} pot${s(rest)} : le partage en ${p} ne tombe pas juste.`,
       works: (p, k) => `Le partage en ${p} tombe juste : ${p} parts de ${k} pot${s(k)}. Une part devient le lot.`,
       one: 'Il ne reste qu’un pot par part : le lot est entièrement partagé !',
-      castel:
-        'Mme Castel : « Pour ne rien oublier, on essaie les séparateurs dans l’ordre de l’étagère. Et on reprend le même tant qu’il marche. »',
-      order: (q) => `Le ${q} marche encore : finis avec lui d’abord.`,
+      castel: 'Mme Castel : « Suis l’ordre de l’étagère. Reprends le même séparateur tant qu’il marche. »',
+      // HIS separator is named, never the one that works
+      order: (p) => `Pas encore le ${p} : un séparateur plus petit marche sur ce lot.`,
       ordered: 'Dans l’ordre de l’étagère, rien n’est oublié !',
       dire: 'Regarde l’étagère : 2, 3, 5, 7, 11 et 13. Pas de 4, pas de 6.',
       dire1Q: 'Pourquoi n’y a-t-il pas de séparateur à 4 sur l’étagère ?',
-      named1:
-        'Oui. Un partage en 4, ce sont deux partages en 2 : l’étagère garde les séparateurs qui ne se partagent pas.',
+      named1: 'Oui. Partager en 4, c’est partager deux fois en 2 : l’étagère n’a pas besoin du 4.',
       dire2Q: 'Quand a-t-on fini ?',
       named2: 'Oui ! Toutes les étiquettes sont premières : le lot est décomposé en facteurs premiers.',
       predict: 'Un nouveau lot arrive. Annonce le premier séparateur qui marche AVANT de le poser.',
@@ -547,12 +553,13 @@ const STORY0 = {
         `Le partage de ${k} en ${v} ne tombe pas juste. Regarde l’étagère essayer, puis un autre lot arrive.`,
       predLate: (v) =>
         `${v} marche, mais un séparateur plus petit marche avant lui. Regarde, puis un autre lot arrive.`,
-      predShelf: (v) => `${v} n’est pas sur l’étagère. Regarde l’étagère essayer, puis un autre lot arrive.`,
+      predShelf: (v) => `${his(v)} n’est pas sur l’étagère. Regarde l’étagère essayer, puis un autre lot arrive.`,
       predOk: 'L’étagère essaie dans l’ordre : bien vu !',
       big: 'Un gros lot : 495 pots, en carton. Même méthode, dans l’ordre de l’étagère.',
-      bigOk: 'Le 2 laissait un pot : le lot de 495 commence par 3.',
-      ines: 'Inès a partagé 60 pots elle aussi, mais elle a commencé par 5.',
-      inesQ: 'Range les étiquettes d’Inès dans l’ordre, sous les tiennes.',
+      bigOk: 'Le 2 laisse un pot : le lot de 495 commence par 3.',
+      ines: 'Inès aussi a partagé 60 pots. Elle a commencé par 5.',
+      inesSmall: 'Dans l’ordre',
+      inesQ: 'Range les étiquettes d’Inès sous les mêmes, dans l’ordre.',
       inesHow: 'Glisse chaque étiquette sous la même, ou clique dessus.',
       inesNo: 'Cette place attend une autre étiquette.',
       inesOk: 'Les mêmes quatre étiquettes ! L’ordre des partages ne change pas le résultat.',
@@ -570,16 +577,17 @@ const STORY0 = {
       pileHow: 'Glisse une pile sur une autre, ou clique dessus.',
       pileNo: 'Une pile ne garde que des étiquettes égales.',
       pileFull: 'Cette pile n’a plus de jumelle sur l’établi.',
-      piled: 'Deux piles : trois 2 et deux 3. Le petit nombre en haut compte les étiquettes de la pile.',
+      piled: 'Deux piles : trois étiquettes 2, deux étiquettes 3. Le petit nombre les compte.',
       carton: 'Un carton fermé arrive, avec son étiquette en piles.',
       openQ: 'Tire chaque pile hors de l’étiquette pour la déplier.',
       openHow: 'Glisse une pile vers l’établi, ou clique dessus.',
       opened: 'Toutes les piles sont dépliées sur l’établi.',
       potsQ: 'Combien de pots dans ce carton ?',
       potsSmall: 'tape le nombre',
-      potsForgot: (v) => `Avec ${v}, une étiquette dépliée n’est pas comptée.`,
-      potsTimes: (v) => `Avec ${v}, la pile de deux 3 compterait pour 6. Déplie-la : deux étiquettes 3.`,
-      potsNo: (v) => `Le produit des étiquettes dépliées ne donne pas ${v}.`,
+      potsForgot: (v) => `Avec ${his(v)}, une étiquette dépliée n’est pas comptée.`,
+      potsTimes: (v) =>
+        `Avec ${his(v)}, les deux étiquettes 3 compteraient pour 6. Regarde-les sur l’établi : on multiplie par 3, puis encore par 3.`,
+      potsNo: (v) => `Le produit des étiquettes dépliées ne donne pas ${his(v)}.`,
       potsOk: 'Oui : 180 pots. Chaque étiquette dépliée est un partage du carton.',
       dire: 'Le petit nombre en haut d’une pile s’appelle un exposant.',
       direQ: 'Que compte l’exposant ?',
@@ -587,21 +595,21 @@ const STORY0 = {
       predict: 'Des cartons fermés : annonce le nombre de pots AVANT de les ouvrir.',
       predictQ: (t) => `Combien de pots dans un carton étiqueté ${t} ?`,
       predictSmall: 'tape le nombre',
-      predTimes: (v) => `${v} pots ? Le carton s’ouvre : compte ses boîtes. Un autre carton arrive.`,
-      predNo: (v) => `${v} pots ? Le carton s’ouvre : compte. Un autre carton arrive.`,
+      predTimes: (v) => `${his(v)} pot${s(v)} ? Le carton s’ouvre : compte ses boîtes. Un autre carton arrive.`,
+      predNo: (v) => `${his(v)} pot${s(v)} ? Le carton s’ouvre : compte. Un autre carton arrive.`,
       predOk: 'Le carton s’ouvre : bien vu !',
       big: `Le lot de ${n(1400)} pots a six étiquettes : 2, 2, 2, 5, 5 et 7. Empile-les.`,
       expQ: (p) => `Quel exposant porte le facteur ${p} ?`,
       expSmall: 'tape le nombre',
-      expNo: (v, p) => `Avec ${v}, la pile de ${p} n’a pas autant d’étiquettes.`,
+      expNo: (v, p) => `La pile du facteur ${p} ne compte pas ${his(v)} étiquette${s(v)} : recompte-les.`,
       seven: 'Le 7 est seul : on n’écrit pas d’exposant.',
       sacha: 'Sacha lit « $2 \\times 3^3$ » et annonce 18 pots.',
       sachaQ: 'Qu’a fait Sacha ?',
-      sachaOk: 'Oui. $3^3$, ce sont trois 3 : $3^3 = 27$ et $2 \\times 27 = 54$ pots.',
+      sachaOk: 'Oui. $3^3$, c’est $3 \\times 3 \\times 3$, soit 27. Et $2 \\times 27 = 54$ pots.',
       trays: 'Mme Castel veut deux plateaux identiques pour la fête.',
       traysQ: 'Partage les étiquettes de 196 en deux plateaux qui portent les mêmes.',
       traysHow: 'Glisse chaque étiquette sur un plateau, ou clique dessus.',
-      traysNo: 'Les deux plateaux ne portent pas les mêmes étiquettes : elles reviennent sur l’établi.',
+      traysNo: 'Les deux plateaux ne portent pas les mêmes étiquettes. Compare-les, puis déplace une étiquette.',
       traysOk: 'Chaque plateau porte 2 et 7 : $196 = 14 \\times 14$, un carré plein !',
       odd: 'Et 72 ? Ses étiquettes : 2, 2, 2, 3 et 3.',
       oddQ: 'Partage les étiquettes de 72 en deux plateaux qui portent les mêmes.',
@@ -617,7 +625,8 @@ const STORY0 = {
       rowsHow: 'Glisse la poignée, ou clique sur un nombre de rangées.',
       rest: (rows, rest) => `Avec ${rows} rangées, il reste ${rest} pot${s(rest)}.`,
       full: (rows, c) => `${rows} rangées de ${c} pots : c’est plein !`,
-      prime: 'Inès apporte 97 pots. Essaie les séparateurs de l’étagère, dans l’ordre.',
+      prime: 'Inès apporte 97 pots. Essaie les nombres de rangées dans l’ordre.',
+      nextQ: '2, 3, 5 et 7 rangées laissent des pots : essaie le nombre de rangées suivant.',
       notYet: 'Essaie d’abord les rangées plus petites.',
       crossed: 'Ce rectangle, couché, a moins de 11 rangées : tu l’as déjà essayé.',
       prime97: '97 ne se range qu’en une seule file : 97 est premier.',
@@ -630,13 +639,12 @@ const STORY0 = {
       predFar: (v, k) => `${v} rangées dépassent la ligne du carré pour ${k} pots. Regarde, puis un autre lot arrive.`,
       predShort: (v, k) =>
         `Après ${v}, un séparateur dont le carré ne dépasse pas ${k} reste à essayer. Regarde, puis un autre lot arrive.`,
-      predShelf: (v) => `${v} n’est pas sur l’étagère. Regarde, puis un autre lot arrive.`,
+      predShelf: (v) => `${his(v)} n’est pas dans la liste des rangées. Regarde, puis un autre lot arrive.`,
       predOk: 'Tout est essayé jusqu’à la ligne du carré : bien vu !',
       sacha: 'Sacha, avec 221 pots : « J’ai essayé 2, 3, 5 et 7 : 221 est premier. »',
       sachaQ: 'Qu’en penses-tu ?',
       sachaOk: 'Oui. Le carré de 11 et celui de 13 restent sous 221 : il faut les essayer.',
       set13Q: 'Essaie 11 rangées, puis 13 rangées pour les 221 pots.',
-      set13How: 'Glisse la poignée.',
       full221: 'Pleines ! $221 = 13 \\times 17$ : Sacha s’était arrêté trop tôt.',
       copy: 'Dernière étape de l’étal : Malo et Inès, comme au brevet.',
     },
@@ -655,10 +663,10 @@ const STORY0 = {
       pickNot: (d, rest) => `À la ligne du ${d}, le reste est ${rest} : le partage ne tombe pas juste.`,
       pickLater: (d) => `${d} divise, mais une ligne plus haute a déjà un reste 0.`,
       pickEmpty: 'Cette ligne n’est pas encore calculée : tire la poignée jusque-là.',
-      divided: (d, q) => `Reste 0 à la ligne du ${d} : le tableur divise, et ${q} va dans B1.`,
+      divided: (d, q) =>
+        `Reste 0 à la ligne du ${d} : le tableur divise. ${his(q)} va dans B1, et la colonne se recalcule.`,
       primeQ: 'Plus aucun reste 0 jusqu’au carré : que dis-tu de 17 ?',
       primeBtn: '17 est premier',
-      primeEarly: 'Remplis la colonne jusqu’à la ligne du carré d’abord.',
       primeOk: 'Oui ! 17 est premier : le lot est entièrement partagé.',
       dire: 'Regarde les 0 de la colonne B.',
       direQ: 'Que dit un reste 0 ?',
@@ -668,18 +676,18 @@ const STORY0 = {
       predictSmall: 'tape le diviseur de la ligne',
       predNot: (v) => `À la ligne du ${v}, le reste n’est pas 0. Regarde, puis un autre lot arrive.`,
       predLate: (v) => `${v} divise, mais une ligne plus haute donne 0 avant. Regarde, puis un autre lot arrive.`,
-      predNoLine: (v) => `${v} n’est pas dans la colonne A. Regarde, puis un autre lot arrive.`,
+      predNoLine: (v) => `${his(v)} n’est pas dans la colonne A. Regarde, puis un autre lot arrive.`,
       predOk: 'La colonne se remplit : bien vu !',
       program: `Le même travail, écrit comme un programme. Suis-le avec ${n(PROGRAM_N)}.`,
       programQ: 'Lance le programme et regarde d, N et la liste.',
       stepBtn: 'Pas à pas ▶',
       runBtn: 'Jusqu’au bout ▶▶',
-      programOk: 'Facteurs : 3, 7, 13 et 17. Le programme fait les mêmes essais que le tableur.',
+      programOk: 'Facteurs : 3, 7, 13 et 17. Le programme essaie 4, 6 et 8 pour rien : 2 et 3 sont déjà passés.',
       sacha: `Sacha lit le tableur de ${n(3127)} jusqu’à la ligne du 47, ne voit aucun 0, et dit : « premier ».`,
       sachaQ: 'Qu’a fait Sacha ?',
-      sachaOk: `Oui. $53 \\times 53 = 2\\,809$ ne dépasse pas ${n(3127)} : il faut lire la ligne du 53.`,
+      sachaOk: `Oui. $53 \\times 53 = 2\\,809$, et ${n(2809)} ne dépasse pas ${n(3127)} : il faut lire la ligne du 53.`,
       fill53Q: 'Remplis la colonne jusqu’à la ligne du 53.',
-      found53: `Reste 0 à la ligne du 53 : ${n(3127)} se partage en 53 et 59.`,
+      found53: 'Reste 0 à la ligne du 53 : $3\\,127 = 53 \\times 59$. Il n’est pas premier.',
       copy: 'Dernière étape du bureau : un tableur, comme au brevet.',
     },
   },

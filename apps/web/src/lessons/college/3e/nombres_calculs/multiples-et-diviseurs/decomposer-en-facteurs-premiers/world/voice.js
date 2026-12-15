@@ -16,7 +16,8 @@ const line = (say, screen = say) => ({ say, screen });
 /** A sentence of the screen as it is SPOKEN: the formulas read aloud, the powers said, no emoji. PURE. */
 export function spoken(text) {
   // the brackets first, read as a teacher says them (kit2d/spokenMath.js; founder, 2026-12-11); then this lesson's own:
-  // a power is « au carré », « au cube », « puissance 4 »; « = » is « est égal à »
+  // a power is « au carré », « au cube », « puissance 4 »; the first « = » of a formula is « est égal à », the next ones
+  // « , soit » (never two verbs in a row)
   const math = (f) =>
     bracketsSpoken(lettersSpoken(f))
       .replace(/\{,\}/g, ',')
@@ -31,7 +32,8 @@ export function spoken(text) {
       .replace(/[{}]/g, '')
       .replace(/>/g, ' est supérieur à ')
       .replace(/</g, ' est inférieur à ')
-      .replace(/=/g, ' est égal à ')
+      .replace(/=/, ' est égal à ')
+      .replace(/=/g, ', soit ')
       .replace(/\+/g, ' plus ')
       .replace(/-/g, ' moins ')
       .replace(/;/g, ',');
@@ -57,6 +59,12 @@ export function spoken(text) {
     .trim()
     .replace(/,$/, '');
 }
+/** Lines of a page read one after the other, each closed by its stop: « …× 5 » then « 360 = … » is never « 5360 ». PURE. */
+export const spokenLines = (list) =>
+  list
+    .map(spoken)
+    .map((l, i) => (i < list.length - 1 && !/[.!?:…]$/.test(l) ? `${l}.` : l))
+    .join(' ');
 const said = (screen) => line(spoken(screen), screen);
 
 /** The places' short names in the line ids. */
@@ -83,9 +91,9 @@ export function voiceOf(X) {
   });
   for (const [key, w] of Object.entries(X.windows)) {
     lines[`win-${key}-idea`] = line(spoken(w.idea));
-    lines[`win-${key}-method`] = line(spoken(w.method.join(' ')));
+    lines[`win-${key}-method`] = line(spokenLines(w.method));
     lines[`win-${key}-trap`] = line(spoken(`Le piège. ${w.trap}`));
-    lines[`win-${key}-exam`] = line(spoken(w.exam.answer.join(' ')));
+    lines[`win-${key}-exam`] = line(spokenLines(w.exam.answer));
   }
   for (const [place, talk] of Object.entries(X.talk ?? {}))
     for (const [id, text] of Object.entries(talk))

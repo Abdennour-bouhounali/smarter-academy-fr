@@ -4,9 +4,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   DISPLAY,
+  HANDLE_X,
+  KNOB_REST,
   DIVISORS,
   H,
   LOT,
+  LOT_CATCH,
   LOT_LEFT,
   POTS_MAX,
   SHEET,
@@ -17,10 +20,12 @@ import {
   colAtX,
   displaySvg,
   firstZero,
+  handleSvg,
   fitGrid,
   houseSvg,
   isPrime,
   lastToTry,
+  loneLabel,
   lotSvg,
   marketSvg,
   officeSvg,
@@ -45,7 +50,9 @@ import {
   valueOf,
   reserveSvg,
 } from './field';
-import { LAB_RANGE, labLines } from './labs';
+import { LAB_RANGE, allEven, benchOf, labLines, lotLeft, pilesOf, stopOf, triesOf } from './labs';
+import { proveBench } from '../../../../test/benchProof';
+import { dropSnap } from '../kit2d/snap';
 
 /** The lightness (0–100) of a #rrggbb colour. PURE. */
 const lightness = (hex) => {
@@ -88,6 +95,10 @@ describe('the scenes', () => {
         const [x, y] = onTray(name, k);
         expect(x > 0 && x < W && y > 0 && y < H, `${name}${k}`).toBe(true);
       }
+    // five labels (those of 72) stand on ONE tray, inside its 300 px, and do not touch each other
+    for (const name of ['A', 'B'])
+      for (let k = 0; k < 5; k += 1) expect(Math.abs(onTray(name, k)[0] - TRAYS[name][0]) + 24).toBeLessThan(150);
+    expect(onTray('A', 1)[0] - onTray('A', 0)[0]).toBeGreaterThan(48);
     // two labels on one tray never overlap the other tray
     expect(onTray('A', 3)[0]).toBeLessThan(onTray('B', 0)[0]);
     expect(TRAYS.A[1]).toBe(TRAYS.B[1]);
@@ -117,7 +128,7 @@ describe('the scenes', () => {
       [91, 7],
       [97, 7],
       [221, 13],
-      [127, 11],
+      [137, 11],
     ]) {
       const { c } = rowsOf(n, r);
       const u = cellOf(r, c);
@@ -135,9 +146,9 @@ describe('the scenes', () => {
       +m[2],
     ]);
   it('before his hand sets the rows, the stall shows no rectangle: the pots stand loose, rows that never divide the lot', () => {
-    for (const n of [91, 97, 127, 221]) {
+    for (const n of [91, 97, 137, 101, 173, 53, 221]) {
       const at = potsAt(displaySvg(n, null));
-      expect(at.length, `${n}`).toBe(Math.min(n, 120));
+      expect(at.length, `${n}: ALL the pots its caption counts`).toBe(n);
       const bottom = Math.max(...at.map((p) => p[1]));
       const perRow = at.filter((p) => Math.abs(p[1] - bottom) < 0.5).length;
       expect(at.length % perRow, `${n}: ${perRow} a row`).not.toBe(0);
@@ -161,6 +172,47 @@ describe('the scenes', () => {
       const perRow = boxes.reduce((m, b) => m.set(b[2], (m.get(b[2]) ?? 0) + 1), new Map());
       expect(new Set(perRow.values()).size, `${p}^${e}`).toBe(1);
     }
+  });
+  it('a count stands beside the things counted: each opened box, the full square, the pots left over at the stall', () => {
+    for (const [p, e] of [
+      [2, 3],
+      [3, 2],
+      [2, 4],
+      [5, 2],
+    ]) {
+      const svg = openedSvg(p, e, 180, 340, 600, 250);
+      expect((svg.match(new RegExp(`data-hh-count="${p}"`, 'g')) ?? []).length, `${p}^${e}`).toBe(p ** (e - 1));
+      expect(potsAt(svg).length).toBe(p ** e);
+      // the whole is his to count: no box carries it
+      expect(svg).not.toContain(`data-hh-count="${p ** e}"`);
+    }
+    expect(squareSvg(14, 340, 96, 280)).toContain('>196 pots<');
+    expect(displaySvg(97, 11)).toContain('>Reste : 9<');
+    expect(displaySvg(91, 7)).not.toContain('Reste');
+  });
+  it('a separator dropped anywhere on the lot is caught, one dropped on the reserve or the shelf is not', () => {
+    const slots = LOT_CATCH.at.map((c) => ({ c }));
+    const caught = (x, y) => dropSnap([x, y], slots, { radius: LOT_CATCH.r }).slot !== null;
+    for (let i = 0; i <= 20; i += 1)
+      for (let j = 0; j <= 20; j += 1) {
+        const at = [LOT_LEFT.x + (LOT_LEFT.w * i) / 20, LOT_LEFT.y + (LOT_LEFT.h * j) / 20];
+        expect(caught(...at), `${at}`).toBe(true);
+      }
+    // the reserve: its box, read from its drawing, past the 30 px where a separator still covers the lot
+    const [, rx, ry, rw, rh] = reserveSvg([])
+      .match(/class="hh-reserve" x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)"/)
+      .map(Number);
+    for (let x = rx + 30; x <= rx + rw; x += 10)
+      for (let y = ry; y <= ry + rh; y += 10) expect(caught(x, y), `${x},${y}`).toBe(false);
+    for (let i = 0; i < SHELF.length; i += 1) expect(caught(shelfAt(i)[0] + 70, shelfAt(i)[1] + 30)).toBe(false);
+  });
+  it('the stall’s handle is there to be taken before any number is chosen, under the first snap; not when it is not his turn', () => {
+    expect(handleSvg(null, true)).toContain('data-hh-handle="rows"');
+    expect(handleSvg(null, true)).toContain(`x="${HANDLE_X - 26}" y="${KNOB_REST - 18}"`);
+    expect(KNOB_REST - 18).toBeGreaterThan(snapY(0) + 30);
+    expect(KNOB_REST + 18).toBeLessThan(H);
+    expect(handleSvg(null, false)).not.toContain('data-hh-handle');
+    expect(handleSvg(3, false)).toContain('data-hh-handle="rows"');
   });
   it('the sheet: 53 is its last row and the whole column stands in the scene; a pointer finds its row and column', () => {
     expect(DIVISORS).toEqual(primesTo(53));
@@ -187,7 +239,7 @@ describe('the arithmetic of the places', () => {
     expect([isPrime(0), isPrime(1), isPrime(2.5)]).toEqual([false, false, false]);
   });
   it('the last prime to try: its square does not pass n, the next prime’s does', () => {
-    expect([97, 127, 143, 149, 221, 2431, 3127].map(lastToTry)).toEqual([7, 11, 11, 11, 13, 47, 53]);
+    expect([97, 137, 143, 149, 221, 2431, 3127].map(lastToTry)).toEqual([7, 11, 11, 11, 13, 47, 53]);
     for (let n = 4; n <= 3200; n += 1) {
       const p = lastToTry(n);
       expect(p * p, `${n}`).toBeLessThanOrEqual(n);
@@ -207,6 +259,13 @@ describe('the arithmetic of the places', () => {
     expect(txtN(3136)).toBe('3 136');
     expect(traysMatch([2, 7], [7, 2])).toBe(true);
     expect(traysMatch([2, 2, 3], [2, 3])).toBe(false);
+    // the label without a partner: 72 on two trays
+    expect([loneLabel([2, 3, 2], [3, 2]), loneLabel([2, 3], [2, 2, 3])]).toEqual([2, 2]);
+    expect([loneLabel([2, 2, 2], [3, 3]), loneLabel([2, 7], [7, 2]), loneLabel([2, 3, 3], [2, 2])]).toEqual([
+      null,
+      null,
+      null,
+    ]);
   });
   it('the rows of the display and the first 0 of the sheet', () => {
     expect(rowsOf(97, 7)).toEqual({ r: 7, c: 13, rest: 6 });
@@ -259,5 +318,151 @@ describe('the lab of the fiche', () => {
   it('counts the pots a sharing leaves over, beside them', () => {
     expect(lotSvg(60, { p: 7 }, { box: LOT_LEFT })).toContain('>Reste : 4<');
     expect(lotSvg(60, { p: 5 }, { box: LOT_LEFT })).not.toContain('Reste');
+  });
+});
+
+describe('the fiche’s benches (owner, 2026-12-11): the club’s objects, moved by hand', () => {
+  // the oracle of the test: trial division by every whole number, nothing of field.js
+  const smallest = (n) => {
+    for (let d = 2; d * d <= n; d += 1) if (n % d === 0) return d;
+    return n;
+  };
+  it('decompose: a separator that divides keeps one equal part on the table, the labels end on 1 pot', () => {
+    const S = benchOf({ kind: 'decompose', first: 60 });
+    let v = { ...S.first };
+    for (const p of [7, 2, 2, 3, 5]) v = { ...v, ...S.press.sep(v, String(p)) };
+    expect(v.used).toEqual([2, 2, 3, 5]);
+    expect(lotLeft(v.n, v.used)).toBe(1);
+    expect(S.press.sep({ ...S.first }, '7')).toEqual({ miss: 7 });
+    expect(S.draw({ ...S.first, miss: 7 }).formula).toContain('60 = 7 \\times 8 + 4');
+    // a new lot typed clears the table
+    expect(S.settle({ ...v, n: 84 })).toEqual({ used: [], miss: null, of: 84 });
+    proveBench(
+      S,
+      [{ used: [2, 2, 3, 5] }, { n: 98, of: 98, used: [2, 7, 7] }],
+      [
+        { n: 2, of: 2 },
+        { n: 997, of: 997, miss: 31 },
+        { n: 930, of: 930, used: [2, 3, 5, 31] },
+        { n: 961, of: 961, used: [31], miss: 2 },
+      ],
+    );
+    // the trap 4 × 15: written as a product, said not to be a decomposition
+    expect(S.draw({ ...S.first, used: [4] }).lines.join()).toMatch(/pas une décomposition/);
+  });
+  it('decompose: from 2 to 999, the shelf of primes up to 31 (and the lot itself when it is a bigger prime) always ends', () => {
+    const S = benchOf({ kind: 'decompose' });
+    for (let n = 2; n <= 999; n += 1) {
+      let v = { ...S.first, n, used: [], of: n };
+      let guard = 0;
+      while (lotLeft(v.n, v.used) > 1 && guard < 20) {
+        const lot = lotLeft(v.n, v.used);
+        v = { ...v, ...S.press.sep(v, String(smallest(lot))) };
+        guard += 1;
+      }
+      expect(lotLeft(v.n, v.used), `${n}`).toBe(1);
+      expect(v.used.reduce((a, b) => a * b, 1)).toBe(n);
+      // the lot left is a separator on the shelf: drawn as one of its chips
+      if (smallest(n) > 31) expect(S.draw({ ...S.first, n, of: n }).svg).toContain(`data-press="sep:${n}"`);
+    }
+  });
+  it('powers: a pile’s height is the exponent, and the lot follows it', () => {
+    expect(pilesOf(72)).toEqual([
+      { p: 2, e: 3 },
+      { p: 3, e: 2 },
+      { p: 5, e: 0 },
+      { p: 7, e: 0 },
+    ]);
+    expect(pilesOf(2 * 13 * 13)).toContainEqual({ p: 13, e: 2 });
+    expect(allEven(3136)).toBe(true);
+    expect(allEven(72)).toBe(false);
+    const S = benchOf({ kind: 'powers', first: 72 });
+    // the pile of 2 raised to 4 labels: 2^4 × 9
+    const y4 = 286 - 4 * 20 - 22;
+    expect(S.drag.e([0, y4], S.first, S.first, '2').n).toBe(144);
+    // never past 9 999, never below 2
+    expect(S.drag.e([0, -999], S.first, S.first, '2').n).toBeLessThanOrEqual(9999);
+    expect(S.drag.e([0, 999], { n: 8 }, { n: 8 }, '2').n).toBe(2);
+    proveBench(S, [{ n: 200 }, { n: 3136 }], [{ n: 2 }, { n: 9973 }, { n: 8192 }, { n: 9240 }, { trap: true }]);
+  });
+  it('stop: the tries stop at the first prime whose square passes the lot', () => {
+    for (let n = 2; n <= 400; n += 1) {
+      const s = stopOf(n);
+      expect(s * s, `${n}`).toBeGreaterThan(n);
+      expect(
+        triesOf(n)
+          .slice(0, -1)
+          .every((p) => p * p <= n),
+        `${n}`,
+      ).toBe(true);
+      // n is prime exactly when none of the tries divides it
+      expect(
+        triesOf(n)
+          .slice(0, -1)
+          .every((p) => n % p),
+        `${n}`,
+      ).toBe(smallest(n) === n);
+    }
+    expect(triesOf(97)).toEqual([2, 3, 5, 7, 11]);
+    const S = benchOf({ kind: 'stop', first: 97 });
+    expect(S.draw({ ...S.first }).formula).toContain('11 \\times 11 = 121 > 97');
+    proveBench(
+      S,
+      [
+        { n: 91, of: 91, tried: [2, 3, 5, 7], at: 7 },
+        { n: 151, of: 151, tried: [2, 3, 5, 7, 11], at: 11 },
+      ],
+      [
+        { n: 2, of: 2, at: 2 },
+        { n: 400, of: 400, tried: [2], at: 2 },
+        { n: 397, of: 397, at: 23 },
+      ],
+    );
+  });
+  it('sheet: the reading bar stops at the first 0; divided, the sheet goes on with the quotient', () => {
+    const S = benchOf({ kind: 'sheet', first: 2431 });
+    let v = { ...S.first };
+    v = { ...v, ...S.settle({ ...v, ...S.press.row(v, '20') }) };
+    expect(triesOf(2431)[v.cur]).toBe(11); // the bar cannot pass the first 0
+    v = { ...v, ...S.press.divide(v) };
+    expect(v.found).toEqual([11]);
+    v = { ...v, ...S.settle({ ...v, ...S.press.row(v, '20') }) };
+    v = { ...v, ...S.press.divide(v) };
+    expect(v.found).toEqual([11, 13]);
+    v = { ...v, ...S.settle({ ...v, ...S.press.row(v, '20') }) };
+    expect(triesOf(17)[v.cur]).toBe(5); // 17: no 0 before the stop
+    expect(S.draw(v).formula).toContain('2\\,431 = 11 \\times 13 \\times 17');
+    proveBench(
+      S,
+      [
+        { found: [11, 13], cur: 2 },
+        { n: 1147, of: 1147, found: [31], cur: 0 },
+      ],
+      [
+        { n: 2, of: 2 },
+        { n: 9973, of: 9973, cur: 25 },
+        { n: 8192, of: 8192, found: [2, 2, 2, 2, 2, 2], cur: 0 },
+        { cur: 14, trap: true, n: 3127, of: 3127 },
+      ],
+    );
+  });
+});
+
+describe('the benches’ French typography', () => {
+  const outside = (s) =>
+    String(s)
+      .split(/\$[^$]*\$/)
+      .join('');
+  it('a no-break space before « : ; ! ? » and inside « », in every sentence a bench writes', () => {
+    for (const kind of ['decompose', 'powers', 'stop', 'sheet']) {
+      const spec = benchOf({ kind });
+      const states = [spec.first, ...spec.cases.map((c) => c.set)];
+      const said = states.flatMap((s) => {
+        const v = { ...spec.first, ...s };
+        return spec.draw({ ...v, ...(spec.settle?.(v) ?? {}) }).lines;
+      });
+      for (const s of [spec.tag, ...spec.quests.map((q) => q.ask), ...spec.cases.map((c) => c.label), ...said])
+        expect(outside(s), s).not.toMatch(/ [:;!?»]|« /);
+    }
   });
 });

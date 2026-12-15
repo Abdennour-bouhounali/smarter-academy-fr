@@ -8,6 +8,7 @@
  */
 import {
   HANDLE_X,
+  KNOB_REST,
   SHELF,
   displaySvg,
   handleSvg,
@@ -78,6 +79,8 @@ export default {
           ? 'rows'
           : null,
       move: (id, at) => {
+        // the knob at rest, pressed and not moved up, sets no rows
+        if (st.at === null && at[1] > KNOB_REST - 22) return;
         const i = snapAt(at[1]);
         if (i === st.at) return;
         st.at = i;
@@ -109,11 +112,17 @@ export default {
         ],
         ctx.place.name,
       );
-    /** A new lot on the stall, its rows set by his hand. */
-    const lot = (n, q, onTry) => {
+    /** A lot on the stall, its rows not set; `tries`: the ones already in the table. */
+    const bring = (n, tries = []) => {
       st.n = n;
       st.at = null;
-      st.tries = [];
+      st.tries = tries;
+      st.formula = '';
+      paint();
+    };
+    /** A new lot on the stall, its rows set by his hand. */
+    const lot = (n, q, onTry, tries = []) => {
+      bring(n, tries);
       st.mode = 'try';
       st.onTry = onTry;
       paint();
@@ -146,14 +155,21 @@ export default {
       }, 300);
     };
     const far = (next) => {
-      st.formula = '';
+      bring(S.lots.prime);
       ctx.say(T.prime);
       ctx.afterVoice(
         () =>
           lot(S.lots.prime, T.rowsQ(S.lots.prime), (t) => {
-            if (t.r < 11) return told(t);
             const small = SHELF.filter((p) => p * p <= st.n);
-            if (!small.every((p) => st.tries.some((x) => x.r === p))) {
+            const tried = small.every((p) => st.tries.some((x) => x.r === p));
+            if (t.r < 11) {
+              told(t);
+              // « range 97 pots » has no answer left there: the console asks for the next number of rows, whatever he
+              // tried before
+              if (tried) showGesture(ctx, sh, T.nextQ, T.rowsHow);
+              return;
+            }
+            if (!tried) {
               ctx.sfx.bad();
               ctx.say(T.notYet, 'bad');
               return;
@@ -176,6 +192,7 @@ export default {
     const dire = (next) => {
       sh.goals(null);
       st.at = SHELF.indexOf(11);
+      st.formula = `$11 \\times 11 = 121 > ${st.n}$`; // he may have ended on 13 rows: the question is about 11
       paint();
       ctx.say(T.dire);
       askChoice(ctx, sh, { q: T.direQ, id: 'ea-dire', list: S.why97, key: KEY, form: 'explain' }, () => {
@@ -201,11 +218,7 @@ export default {
       const deal = () => {
         const c = S.predict[k % S.predict.length];
         const right = lastToTry(c);
-        st.n = c;
-        st.at = null;
-        st.tries = [];
-        st.formula = '';
-        paint();
+        bring(c);
         askNumber(
           ctx,
           sh,
@@ -243,25 +256,24 @@ export default {
           () => ctx.say(T.predOk, 'good'),
         );
       };
+      bring(S.predict[0]);
       ctx.say(T.predict);
       ctx.afterVoice(deal, 300);
     };
 
     // ── VARIER: Sacha stopped after 7 for 221 — then 13 rows ──
     const sacha = (next) => {
-      st.n = S.lots.sacha;
-      st.at = null;
-      st.tries = [2, 3, 5, 7].map((r) => rowsOf(S.lots.sacha, r));
       st.extra = 'Sacha';
-      st.formula = '';
-      paint();
+      bring(
+        S.lots.sacha,
+        [2, 3, 5, 7].map((r) => rowsOf(S.lots.sacha, r)),
+      );
       ctx.say(T.sacha);
       ctx.afterVoice(() => {
         askChoice(ctx, sh, { q: T.sachaQ, id: 'ea-sacha', list: S.sacha, key: KEY, form: 'decide' }, () => {
           ctx.say(T.sachaOk, 'good');
           ctx.afterVoice(() => {
-            const before = st.tries;
-            lot(S.lots.sacha, T.set13Q, (t) => {
+            const onTry = (t) => {
               if (t.rest || t.r < 11) return told(t);
               stop();
               st.formula = `$${st.n} = ${t.r} \\times ${t.c}$`;
@@ -273,10 +285,8 @@ export default {
                 paint();
                 next();
               }, 900);
-            });
-            st.tries = before;
-            paint();
-            showGesture(ctx, sh, T.set13Q, T.set13How);
+            };
+            lot(S.lots.sacha, T.set13Q, onTry, st.tries);
           }, 600);
         });
       }, 400);
