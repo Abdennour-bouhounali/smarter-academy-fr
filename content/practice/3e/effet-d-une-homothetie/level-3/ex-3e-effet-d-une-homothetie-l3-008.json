@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l3-008",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une réduction",
+    "estimatedMinutes": 4,
+    "tags": [
+      "homothétie",
+      "réduction",
+      "aire",
+      "volume"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un club réduit un bateau en modèle par une homothétie de rapport $0{,}25$. L’objet de départ a une face d’aire $48$ cm² et un volume de $1\\,280$ cm³."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est l’aire de cette face sur la réduction, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une aire est multipliée par le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $48$ par $0{,}25^2 = 0{,}0625$."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}0625 \\times 48 = 3$ cm².",
+        "incorrect": "Pour une aire, multiplie par $k^2$."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}0625 \\times 48 = 3$ cm²"
+        ],
+        "result": "$3$ cm²"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quel est le volume de la réduction, en cm³ ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un volume est multiplié par le cube du rapport sans son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $1\\,280$ par $0{,}25^3 = 0{,}015625$."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}015625 \\times 1\\,280 = 20$ cm³.",
+        "incorrect": "Pour un volume, multiplie par $|k|^3$, pas par $k^2$."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}015625 \\times 1\\,280 = 20$ cm³"
+        ],
+        "result": "$20$ cm³"
+      },
+      "timeSeconds": 70
+    }
+  ]
+}

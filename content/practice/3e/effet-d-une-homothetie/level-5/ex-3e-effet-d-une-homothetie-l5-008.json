@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l5-008",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le logo agrandi",
+    "estimatedMinutes": 7,
+    "tags": [
+      "homothétie",
+      "angles conservés",
+      "aire",
+      "rapport",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un graphiste transforme un logo en forme de parallélogramme par une homothétie de rapport $0{,}5$. Le logo a une aire de $36$ cm² et un angle de $65^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure, sur l’image, l’angle qui correspond, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "65",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une homothétie ne déforme pas la figure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une homothétie conserve les angles."
+        }
+      ],
+      "feedback": {
+        "correct": "Les angles sont conservés : $65^\\circ$, et l’image est encore un parallélogramme.",
+        "incorrect": "Un angle n’est pas multiplié par le rapport."
+      },
+      "solution": {
+        "lines": [
+          "Les angles sont conservés : $65^\\circ$"
+        ],
+        "result": "$65^\\circ$"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire de l’image, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une aire est multipliée par le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $36$ par $0{,}5^2 = 0{,}25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}25 \\times 36 = 9$ cm².",
+        "incorrect": "Pour une aire, multiplie par $k^2$, qui est positif."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}25 \\times 36 = 9$ cm²"
+        ],
+        "result": "$9$ cm²"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Un autre logo, d’aire $40$ cm², est agrandi par une homothétie de rapport positif : l’image a une aire de $10$ cm². Quel est ce rapport ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le quotient des aires est le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $10 \\div 40$, puis le nombre positif dont c’est le carré."
+        }
+      ],
+      "feedback": {
+        "correct": "$10 \\div 40 = 0{,}25$, donc $k = 0{,}5$.",
+        "incorrect": "Le quotient des aires est $k^2$, pas $k$."
+      },
+      "solution": {
+        "lines": [
+          "$k^2 = 10 \\div 40 = 0{,}25$",
+          "$k = 0{,}5$"
+        ],
+        "result": "$k = 0{,}5$"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

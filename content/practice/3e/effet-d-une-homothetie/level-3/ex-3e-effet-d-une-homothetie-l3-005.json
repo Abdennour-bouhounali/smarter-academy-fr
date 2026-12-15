@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l3-005",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un pavé agrandi ou réduit",
+    "estimatedMinutes": 4,
+    "tags": [
+      "homothétie",
+      "pavé droit",
+      "volume"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un aquarium a la forme d’un pavé droit de $40$ cm sur $20$ cm sur $25$ cm. On en fait une image par une homothétie de rapport $0{,}1$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule le volume du pavé de départ, en cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20000",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le volume d’un pavé droit est le produit de ses trois dimensions."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $40$, $20$ et $25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$40 \\times 20 \\times 25 = 20\\,000$ cm³.",
+        "incorrect": "Multiplie les trois dimensions : longueur, largeur, hauteur."
+      },
+      "solution": {
+        "lines": [
+          "$V = 40 \\times 20 \\times 25 = 20\\,000$ cm³"
+        ],
+        "result": "$20\\,000$ cm³"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le volume de l’image, en cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Chacune des trois dimensions est multipliée par $|k|$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $20\\,000$ par $0{,}1^3 = 0{,}001$."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}001 \\times 20\\,000 = 20$ cm³.",
+        "incorrect": "Le volume est multiplié par le cube du rapport sans son signe."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}001 \\times 20\\,000 = 20$ cm³"
+        ],
+        "result": "$20$ cm³"
+      },
+      "timeSeconds": 70
+    }
+  ]
+}

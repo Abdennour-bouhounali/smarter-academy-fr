@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l1-006",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une aire multipliée par le carré du rapport",
+    "estimatedMinutes": 3,
+    "tags": [
+      "homothétie",
+      "aire",
+      "carré du rapport"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une homothétie de rapport $-3$ transforme le logo d’un club d’aire $1{,}9$ cm²."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre son aire est-elle multipliée ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une figure agrandie ou réduite l’est dans les deux sens."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le carré du rapport."
+        }
+      ],
+      "feedback": {
+        "correct": "$(-3)^2 = 9$.",
+        "incorrect": "Une aire n’est pas multipliée par le rapport, mais par son carré, qui est positif."
+      },
+      "solution": {
+        "lines": [
+          "$k^2 = (-3)^2 = 9$"
+        ],
+        "result": "$9$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’aire de son image, en cm².",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17.1",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "L’aire de l’image est l’aire de départ multipliée par le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $1{,}9$ par $9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9 \\times 1{,}9 = 17{,}1$ cm².",
+        "incorrect": "Multiplie l’aire par $k^2$, pas par $k$."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\times 1{,}9 = 17{,}1$ cm²"
+        ],
+        "result": "$17{,}1$ cm²"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

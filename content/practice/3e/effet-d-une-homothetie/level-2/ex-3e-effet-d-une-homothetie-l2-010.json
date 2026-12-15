@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l2-010",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un volume multiplié par le cube du rapport",
+    "estimatedMinutes": 3,
+    "tags": [
+      "homothétie",
+      "volume",
+      "cube du rapport"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Une homothétie de rapport $1{,}5$ transforme une lampe de chevet de volume $16$ cm³."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Par quel nombre son volume est-il multiplié ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3.375",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un solide est agrandi ou réduit dans les trois sens."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule le cube du rapport sans son signe."
+        }
+      ],
+      "feedback": {
+        "correct": "$1{,}5^3 = 3{,}375$.",
+        "incorrect": "Un volume est multiplié par le cube de $|k|$, pas par son carré."
+      },
+      "solution": {
+        "lines": [
+          "$|k|^3 = 1{,}5^3 = 3{,}375$"
+        ],
+        "result": "$3{,}375$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule le volume de son image, en cm³.",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le volume de l’image est le volume de départ multiplié par le cube du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $16$ par $3{,}375$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3{,}375 \\times 16 = 54$ cm³.",
+        "incorrect": "Multiplie le volume par $|k|^3$."
+      },
+      "solution": {
+        "lines": [
+          "$3{,}375 \\times 16 = 54$ cm³"
+        ],
+        "result": "$54$ cm³"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

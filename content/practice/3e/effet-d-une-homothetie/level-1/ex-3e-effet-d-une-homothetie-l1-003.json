@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l1-003",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Des longueurs multipliées",
+    "estimatedMinutes": 3,
+    "tags": [
+      "homothétie",
+      "longueurs",
+      "agrandissement",
+      "réduction"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Sur un plan, une cour est réduite depuis un point $O$. C’est une homothétie de rapport $0{,}4$. Sur la figure, un côté $[AB]$ mesure $12{,}5$ cm et un côté $[BC]$ mesure $7{,}5$ cm."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Calcule $A'B'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Toutes les longueurs de l’image sont celles de la figure multipliées par le rapport sans son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $12{,}5$ par $0{,}4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$A'B' = 0{,}4 \\times 12{,}5 = 5$ cm.",
+        "incorrect": "Une longueur est multipliée par $|k|$ : elle n’est jamais négative, et on n’ajoute rien."
+      },
+      "solution": {
+        "lines": [
+          "$A'B' = 0{,}4 \\times 12{,}5 = 5$ cm"
+        ],
+        "result": "$A'B' = 5$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule $B'C'$, en cm.",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le même nombre multiplie toutes les longueurs."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $7{,}5$ par $0{,}4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$B'C' = 0{,}4 \\times 7{,}5 = 3$ cm.",
+        "incorrect": "Multiplie la longueur par la valeur du rapport sans son signe."
+      },
+      "solution": {
+        "lines": [
+          "$B'C' = 0{,}4 \\times 7{,}5 = 3$ cm"
+        ],
+        "result": "$B'C' = 3$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

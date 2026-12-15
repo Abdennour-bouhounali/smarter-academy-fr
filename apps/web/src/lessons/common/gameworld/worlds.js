@@ -52,4 +52,5 @@ export const WORLDS = {
   'marking-robot': () => import('./markingRobot/MarkingRobot'),
   'fun-fair': () => import('./funFair/FunFair'),
   'tile-workshop': () => import('./tileWorkshop/TileWorkshop'),
+  'soap-workshop': () => import('./soapWorkshop/SoapWorkshop'),
 };

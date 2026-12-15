@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l4-007",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Retrouver le rapport par les aires",
+    "estimatedMinutes": 4,
+    "tags": [
+      "homothétie",
+      "aire",
+      "rapport",
+      "racine carrée"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Par une homothétie de rapport positif, une figure d’aire $20$ cm² a pour image une figure d’aire $5$ cm²."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quel est le rapport de cette homothétie ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le quotient des deux aires est le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $5 \\div 20$, puis cherche le nombre positif dont c’est le carré."
+        }
+      ],
+      "feedback": {
+        "correct": "$5 \\div 20 = 0{,}25 = 0{,}5^2$, donc $k = 0{,}5$.",
+        "incorrect": "Le quotient des aires n’est pas le rapport : c’est son carré."
+      },
+      "solution": {
+        "lines": [
+          "$k^2 = 5 \\div 20 = 0{,}25$",
+          "$k = 0{,}5$"
+        ],
+        "result": "$k = 0{,}5$"
+      },
+      "timeSeconds": 80
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Un côté de la figure de départ mesure $9$ cm. Combien mesure son image, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les longueurs sont multipliées par le rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $9$ par $0{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}5 \\times 9 = 4{,}5$ cm.",
+        "incorrect": "Une longueur est multipliée par $k$, pas par $k^2$."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}5 \\times 9 = 4{,}5$ cm"
+        ],
+        "result": "$4{,}5$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

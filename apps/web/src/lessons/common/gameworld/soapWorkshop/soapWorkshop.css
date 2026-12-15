@@ -1,0 +1,240 @@
+/* « La savonnerie » — the world's own look over kit2d.css (classes `sv-…` of its drawings, `k2-…` of the kit).
+   Figures, papers' edges, soaps and grips are the brand blue; the paste a soft pink; HIS paper, paste and chip
+   orange. RED only for what is wrong with his choice. Rooms stay pale: cream, lavender, a white screen. */
+.k2-root[data-world='soap-workshop'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='soap-workshop'] .k2-hook__pic {
+  width: 480px;
+  height: 190px;
+}
+
+/* ── numbers, captions, names ── */
+.sv-num {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #16203d;
+}
+.sv-caption {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #4a5578;
+  paint-order: stroke;
+  stroke: #f7f7f4;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.sv-caption--small {
+  font-size: 14px;
+}
+.sv-name {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #16203d;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+}
+.sv-read {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #3b6cf6;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.sv-read.is-his {
+  fill: #b85f0b;
+}
+.sv-read.is-no {
+  fill: #c2410c;
+}
+.sv-word {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #3b6cf6;
+  pointer-events: none;
+}
+
+/* ── the packing table: papers, the gabarit, the ribbon ── */
+.sv-paper rect,
+.sv-paper-tri {
+  fill: #fffaf0;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+[data-sv-piece] {
+  cursor: grab;
+}
+.sv-paper.is-laid rect,
+.sv-paper-tri.is-laid {
+  fill: #e6edfd;
+  stroke-width: 2;
+}
+.sv-paper.is-model rect {
+  fill: #fff;
+  stroke-width: 2.5;
+}
+.sv-paper.is-stretched rect {
+  fill: #fff4e6;
+  stroke: #3b6cf6;
+}
+.sv-paper.is-his rect {
+  fill: #f08a24;
+  fill-opacity: 0.32;
+  stroke: #f08a24;
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+}
+.sv-gabarit {
+  fill: #fff;
+  stroke: #8a93ab;
+  stroke-width: 2.5;
+  stroke-dasharray: 9 6;
+}
+.sv-gabarit.is-bare {
+  fill: #fff7f7;
+}
+.sv-ribbon {
+  fill: none;
+  stroke: #e07aa8;
+  stroke-width: 5;
+  stroke-dasharray: 14 6;
+}
+.sv-roll.is-live {
+  cursor: pointer;
+}
+.sv-roll.is-live circle:first-child {
+  stroke-width: 5;
+}
+
+/* ── the moulding room: soaps, moulds, paste ── */
+.sv-soap path {
+  stroke: #3b6cf6;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.sv-soap .is-front {
+  fill: #e9e3fb;
+}
+.sv-soap .is-top {
+  fill: #f4f0fd;
+}
+.sv-soap .is-side {
+  fill: #d8cff5;
+}
+.sv-paste path {
+  stroke: #d48aac;
+  stroke-width: 1.5;
+}
+.sv-paste .is-front {
+  fill: #f6c9dd;
+}
+.sv-paste .is-top {
+  fill: #fbe3ee;
+}
+.sv-paste .is-side {
+  fill: #eeb6cf;
+}
+.sv-paste.is-his path {
+  fill: #f08a24;
+  fill-opacity: 0.4;
+  stroke: #f08a24;
+}
+.sv-spill {
+  fill: none;
+  stroke: #f6c9dd;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.sv-spill.is-his {
+  stroke: #f08a24;
+  stroke-opacity: 0.6;
+}
+.sv-mould-back path {
+  fill: #f3f5fb;
+  stroke: #8a93ab;
+  stroke-width: 2;
+}
+.sv-mould-front path {
+  fill: #dfe8fb;
+  fill-opacity: 0.18;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.sv-mould-front .is-rim {
+  fill: none;
+}
+
+/* ── the sign's software ── */
+.sv-shape {
+  fill: #dfe8fb;
+  fill-opacity: 0.9;
+  stroke: #3b6cf6;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.sv-shape.is-image {
+  fill: #eef2fb;
+  stroke: #5d6680;
+}
+.sv-ray {
+  stroke: #9aa7c4;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+.sv-tag rect {
+  fill: #fff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+}
+.sv-tag.is-laid rect {
+  fill: #e6edfd;
+}
+.sv-tag-word {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #16203d;
+  pointer-events: none;
+}
+.sv-screen-btn rect {
+  fill: #c9d4f2;
+}
+.sv-screen-btn.is-live {
+  cursor: pointer;
+}
+.sv-screen-btn.is-live rect {
+  fill: #3b6cf6;
+}
+.sv-btn-word {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #fff;
+  pointer-events: none;
+}
+
+/* ── the benches of the fiche ── */
+.kb-t.sv-lab-white {
+  fill: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k2-root[data-world='soap-workshop'] * {
+    animation: none !important;
+  }
+}
+
+/* ── the plate over the scene: the formula line ── */
+.k2-root[data-world='soap-workshop'] .sv-formula {
+  font-size: 24px;
+  font-weight: 800;
+  color: #16203d;
+  background: #fff;
+  border: 2px solid #c9d4f2;
+  border-radius: 10px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}

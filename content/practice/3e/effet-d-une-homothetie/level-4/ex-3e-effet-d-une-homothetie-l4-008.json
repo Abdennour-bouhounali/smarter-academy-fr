@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l4-008",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "La nature de l’image",
+    "estimatedMinutes": 3,
+    "tags": [
+      "homothétie",
+      "angles conservés",
+      "nature de la figure"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un trapèze a un angle de $125^\\circ$ et un côté de $2{,}7$ cm. On le transforme par une homothétie de rapport $-3$ : son image est encore un trapèze."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure, sur l’image, l’angle qui correspond, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "125",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une homothétie ne déforme pas la figure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une homothétie conserve les angles."
+        }
+      ],
+      "feedback": {
+        "correct": "Une homothétie conserve les angles : $125^\\circ$.",
+        "incorrect": "Un angle n’est jamais multiplié par le rapport : il est conservé."
+      },
+      "solution": {
+        "lines": [
+          "Les angles sont conservés : $125^\\circ$"
+        ],
+        "result": "$125^\\circ$"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien mesure, sur l’image, le côté qui correspond, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8.1",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les longueurs sont multipliées par le rapport sans son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $2{,}7$ par $3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\times 2{,}7 = 8{,}1$ cm.",
+        "incorrect": "Une longueur est multipliée par $|k|$."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times 2{,}7 = 8{,}1$ cm"
+        ],
+        "result": "$8{,}1$ cm"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

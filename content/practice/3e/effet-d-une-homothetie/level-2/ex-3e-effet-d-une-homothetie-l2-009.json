@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l2-009",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rectangle transformé",
+    "estimatedMinutes": 4,
+    "tags": [
+      "homothétie",
+      "rectangle",
+      "longueur",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une carte postale est un rectangle de $15$ cm sur $10$ cm. On transforme ce rectangle par une homothétie de rapport $0{,}6$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure, sur l’image, le côté de $15$ cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les longueurs sont multipliées par le rapport sans son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $15$ par $0{,}6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$0{,}6 \\times 15 = 9$ cm.",
+        "incorrect": "Une longueur est multipliée par $|k|$."
+      },
+      "solution": {
+        "lines": [
+          "$0{,}6 \\times 15 = 9$ cm"
+        ],
+        "result": "$9$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’aire de l’image, en cm².",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "54",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule l’aire du rectangle de départ, puis multiplie-la par le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$15 \\times 10 = 150$, puis multiplie par $0{,}36$."
+        }
+      ],
+      "feedback": {
+        "correct": "$15 \\times 10 = 150$ cm², et $0{,}36 \\times 150 = 54$ cm².",
+        "incorrect": "L’aire est multipliée par le carré du rapport."
+      },
+      "solution": {
+        "lines": [
+          "$15 \\times 10 = 150$",
+          "$0{,}36 \\times 150 = 54$ cm²"
+        ],
+        "result": "$54$ cm²"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

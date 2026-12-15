@@ -4,7 +4,7 @@
 > Contrat et règles : [`docs/architecture/LEARNING_NET.md`](../architecture/LEARNING_NET.md).
 > Données : `packages/core/curriculum/fr/net/`.
 
-**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **43** leçons publiées · **192** leçons prévues (55 unités).
+**340** items du programme officiel · **20** séquences · **23** fils conceptuels · **598** liens (33 consolidates, 480 requires, 85 extends) · **44** leçons publiées · **191** leçons prévues (55 unités).
 
 Légende des liens : `requires` (requiert) — prérequis, lien de révision ; `extends` (prolonge) — même notion plus loin dans la spirale, la leçon n’enseigne QUE la valeur ajoutée ; `consolidates` (consolide) — le programme répète l’item, la leçon le rappelle sans le reconstruire.
 
@@ -1582,7 +1582,7 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | `3e.m3.r04` | Il résout des problèmes utilisant les conversions d’unités sur des grandeurs composées. | `conversions-grandeurs-composees` | consolide `4e.m3.r03`, `4e.m1.r02` |
 | `3e.m3.r05` | Il vérifie la cohérence des résultats du point de vue des unités pour les calculs de grandeurs simples ou composées. | `grandeurs-composees` | consolide `4e.m3.r04` |
 | `3e.m3.r06` | Il calcule des grandeurs géométriques (longueurs, aires et volumes) en utilisant les transformations (symétries, rotations, translations, homothétie). | `rotation` | prolonge `4e.m3.r06` |
-| `3e.m3.r07` | Il résout des problèmes en utilisant la proportionnalité en géométrie dans le cadre de certaines configurations ou transformations (agrandissement, réduction, triangles semblables, homothéties). | `effet-d-une-homothetie` _(prévue)_ | prolonge `4e.m3.r05`, `3e.m2.r09` |
+| `3e.m3.r07` | Il résout des problèmes en utilisant la proportionnalité en géométrie dans le cadre de certaines configurations ou transformations (agrandissement, réduction, triangles semblables, homothéties). | `effet-d-une-homothetie` | prolonge `4e.m3.r05`, `3e.m2.r09` |
 
 #### Séquence 4 — Thème D - Espace et géométrie (`3e.m4`)
 
@@ -1855,7 +1855,7 @@ Prérequis venus d’autres fils : `3e.m2.r06`, `4e.m2.r05`, `6e.m1.r43`, `6e.m3
 | 36 | `scripts-en-parallele` — Faire interagir des lutins | prévue | `3e.m5.r04` |
 | 37 | `rotation` — Faire tourner une figure : la rotation | publiée | `3e.m4.r07` `3e.m3.r06` |
 | 38 | `homothetie` — Agrandir depuis un point : l’homothétie | publiée | `3e.m4.r08` |
-| 39 | `effet-d-une-homothetie` — Longueurs, aires et volumes après une homothétie | prévue | `3e.m3.r07` `3e.m4.r08` |
+| 39 | `effet-d-une-homothetie` — Longueurs, aires et volumes après une homothétie | publiée | `3e.m3.r07` `3e.m4.r08` |
 | 40 | `frises-pavages-rosaces` — Frises, pavages et rosaces | publiée | `3e.m4.r09` |
 | 41 | `demontrer-en-geometrie` — Rédiger une démonstration en géométrie | prévue | `3e.m4.r10` |
 | 42 | `volume-boule-et-assemblages` — Volume d’une boule et de solides assemblés | publiée | `3e.m3.r01` `3e.m3.r02` |

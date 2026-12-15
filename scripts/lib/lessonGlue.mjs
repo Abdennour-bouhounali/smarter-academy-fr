@@ -302,6 +302,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Les carreaux de ciment » on kit2d (no three.js)',
   },
+  'soap-workshop': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « La savonnerie » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l5-006",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le logo agrandi",
+    "estimatedMinutes": 7,
+    "tags": [
+      "homothétie",
+      "angles conservés",
+      "aire",
+      "rapport",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un graphiste transforme un logo en forme de triangle isocèle par une homothétie de rapport $3$. Le logo a une aire de $2{,}6$ cm² et un angle de $52^\\circ$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure, sur l’image, l’angle qui correspond, en degrés ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "52",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une homothétie ne déforme pas la figure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Une homothétie conserve les angles."
+        }
+      ],
+      "feedback": {
+        "correct": "Les angles sont conservés : $52^\\circ$, et l’image est encore un triangle isocèle.",
+        "incorrect": "Un angle n’est pas multiplié par le rapport."
+      },
+      "solution": {
+        "lines": [
+          "Les angles sont conservés : $52^\\circ$"
+        ],
+        "result": "$52^\\circ$"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire de l’image, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "23.4",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une aire est multipliée par le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $2{,}6$ par $3^2 = 9$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9 \\times 2{,}6 = 23{,}4$ cm².",
+        "incorrect": "Pour une aire, multiplie par $k^2$, qui est positif."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\times 2{,}6 = 23{,}4$ cm²"
+        ],
+        "result": "$23{,}4$ cm²"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Un autre logo, d’aire $11$ cm², est agrandi par une homothétie de rapport positif : l’image a une aire de $99$ cm². Quel est ce rapport ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "3",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le quotient des aires est le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Calcule $99 \\div 11$, puis le nombre positif dont c’est le carré."
+        }
+      ],
+      "feedback": {
+        "correct": "$99 \\div 11 = 9$, donc $k = 3$.",
+        "incorrect": "Le quotient des aires est $k^2$, pas $k$."
+      },
+      "solution": {
+        "lines": [
+          "$k^2 = 99 \\div 11 = 9$",
+          "$k = 3$"
+        ],
+        "result": "$k = 3$"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

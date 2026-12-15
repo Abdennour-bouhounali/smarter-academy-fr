@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l2-003",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rectangle transformé",
+    "estimatedMinutes": 4,
+    "tags": [
+      "homothétie",
+      "rectangle",
+      "longueur",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un tapis dessiné sur un plan est un rectangle de $2{,}5$ cm sur $1{,}6$ cm. On transforme ce rectangle par une homothétie de rapport $4$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure, sur l’image, le côté de $2{,}5$ cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les longueurs sont multipliées par le rapport sans son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $2{,}5$ par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 2{,}5 = 10$ cm.",
+        "incorrect": "Une longueur est multipliée par $|k|$."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 2{,}5 = 10$ cm"
+        ],
+        "result": "$10$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’aire de l’image, en cm².",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "64",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule l’aire du rectangle de départ, puis multiplie-la par le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$2{,}5 \\times 1{,}6 = 4$, puis multiplie par $16$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2{,}5 \\times 1{,}6 = 4$ cm², et $16 \\times 4 = 64$ cm².",
+        "incorrect": "L’aire est multipliée par le carré du rapport."
+      },
+      "solution": {
+        "lines": [
+          "$2{,}5 \\times 1{,}6 = 4$",
+          "$16 \\times 4 = 64$ cm²"
+        ],
+        "result": "$64$ cm²"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

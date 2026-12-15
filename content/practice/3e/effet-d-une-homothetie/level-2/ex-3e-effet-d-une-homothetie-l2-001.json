@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l2-001",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rectangle transformé",
+    "estimatedMinutes": 4,
+    "tags": [
+      "homothétie",
+      "rectangle",
+      "longueur",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une photo est un rectangle de $9$ cm sur $6$ cm. On transforme ce rectangle par une homothétie de rapport $1{,}5$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure, sur l’image, le côté de $9$ cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les longueurs sont multipliées par le rapport sans son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $9$ par $1{,}5$."
+        }
+      ],
+      "feedback": {
+        "correct": "$1{,}5 \\times 9 = 13{,}5$ cm.",
+        "incorrect": "Une longueur est multipliée par $|k|$."
+      },
+      "solution": {
+        "lines": [
+          "$1{,}5 \\times 9 = 13{,}5$ cm"
+        ],
+        "result": "$13{,}5$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’aire de l’image, en cm².",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "121.5",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule l’aire du rectangle de départ, puis multiplie-la par le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$9 \\times 6 = 54$, puis multiplie par $2{,}25$."
+        }
+      ],
+      "feedback": {
+        "correct": "$9 \\times 6 = 54$ cm², et $2{,}25 \\times 54 = 121{,}5$ cm².",
+        "incorrect": "L’aire est multipliée par le carré du rapport."
+      },
+      "solution": {
+        "lines": [
+          "$9 \\times 6 = 54$",
+          "$2{,}25 \\times 54 = 121{,}5$ cm²"
+        ],
+        "result": "$121{,}5$ cm²"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

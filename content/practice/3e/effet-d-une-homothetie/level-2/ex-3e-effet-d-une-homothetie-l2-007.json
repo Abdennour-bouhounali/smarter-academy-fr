@@ -1,0 +1,111 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l2-007",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un rectangle transformé",
+    "estimatedMinutes": 4,
+    "tags": [
+      "homothétie",
+      "rectangle",
+      "longueur",
+      "aire"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Une étagère sur un schéma est un rectangle de $8{,}5$ cm sur $2$ cm. On transforme ce rectangle par une homothétie de rapport $-2$."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien mesure, sur l’image, le côté de $8{,}5$ cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les longueurs sont multipliées par le rapport sans son signe."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $8{,}5$ par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 8{,}5 = 17$ cm.",
+        "incorrect": "Une longueur est multipliée par $|k|$."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 8{,}5 = 17$ cm"
+        ],
+        "result": "$17$ cm"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Calcule l’aire de l’image, en cm².",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "68",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Calcule l’aire du rectangle de départ, puis multiplie-la par le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$8{,}5 \\times 2 = 17$, puis multiplie par $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$8{,}5 \\times 2 = 17$ cm², et $4 \\times 17 = 68$ cm².",
+        "incorrect": "L’aire est multipliée par le carré du rapport."
+      },
+      "solution": {
+        "lines": [
+          "$8{,}5 \\times 2 = 17$",
+          "$4 \\times 17 = 68$ cm²"
+        ],
+        "result": "$68$ cm²"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}

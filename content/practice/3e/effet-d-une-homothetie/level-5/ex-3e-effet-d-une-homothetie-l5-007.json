@@ -1,0 +1,150 @@
+{
+  "id": "ex-3e-effet-d-une-homothetie-l5-007",
+  "lessonCode": "effet-d-une-homothetie",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une maquette",
+    "estimatedMinutes": 7,
+    "tags": [
+      "homothétie",
+      "maquette",
+      "longueur",
+      "aire",
+      "volume",
+      "problème"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_effet-d-une-homothetie_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un artisan fabrique un agrandissement d’un pot de fleurs par une homothétie de rapport $2$. L’objet de départ a une hauteur de $6{,}5$ cm, un fond d’aire $12$ cm² et un volume de $90$ cm³."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la hauteur du nouvel objet, en cm ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "13",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une longueur est multipliée par le rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $6{,}5$ par $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 6{,}5 = 13$ cm.",
+        "incorrect": "La hauteur est une longueur : multiplie-la par $k$."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 6{,}5 = 13$ cm"
+        ],
+        "result": "$13$ cm"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est l’aire de son fond, en cm² ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "48",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une aire est multipliée par le carré du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $12$ par $2^2 = 4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 12 = 48$ cm².",
+        "incorrect": "Pour une aire, multiplie par $k^2$."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 12 = 48$ cm²"
+        ],
+        "result": "$48$ cm²"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Quel est son volume, en cm³ ?",
+      "learningPoints": [
+        {
+          "code": "3e_effet-d-une-homothetie_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "720",
+      "answerFormat": "Un nombre décimal, avec une virgule si besoin",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Un volume est multiplié par le cube du rapport."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Multiplie $90$ par $2^3 = 8$."
+        }
+      ],
+      "feedback": {
+        "correct": "$8 \\times 90 = 720$ cm³.",
+        "incorrect": "Pour un volume, multiplie par $k^3$."
+      },
+      "solution": {
+        "lines": [
+          "$8 \\times 90 = 720$ cm³"
+        ],
+        "result": "$720$ cm³"
+      },
+      "timeSeconds": 80
+    }
+  ]
+}
