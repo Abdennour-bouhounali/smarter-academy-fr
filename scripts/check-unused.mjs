@@ -100,7 +100,8 @@ const KEPT = {
   ),
   // « Ma boussole » (2026-12-13): the class is a SET of chapters he taps, so the calendar's scope and default pointer have
   // no caller; kept for the day the French school calendar is written (YEAR_COMPASS.md §3: prerequisites of what comes next)
-  'packages/core/compass/scope.js#buildScope': 'the calendar scope of the compass, waiting for the French school calendar',
+  'packages/core/compass/scope.js#buildScope':
+    'the calendar scope of the compass, waiting for the French school calendar',
   'packages/core/curriculum/fr/calendar/schoolCalendar.js#defaultPointer':
     'the class position by date, waiting for the French school calendar',
   'apps/web/src/lessons/common/gameworld/tunable/slope/slope.js#beside':
@@ -188,6 +189,45 @@ const KEPT = {
     ].map((f) => [
       `apps/web/src/lessons/common/gameworld/kit2d/gestures/${f}.js`,
       'the base of kit2d’s gesture library, for the next lessons',
+    ]),
+  ),
+  // kit2d's gesture library, the rest of its base, its geometry and its tracks (2026-12-11, committed 2026-12-15 on the
+  // founder's word « commit everything »; docs/reports/GESTURE_LIBRARY_DESIGN.md): no lesson imports them yet, each file
+  // tested by kit2d/gestures/__tests__/s*.test.js — each line leaves when a lesson imports its file
+  ...Object.fromEntries(
+    [
+      'core/a11y',
+      'core/ask',
+      'core/dial',
+      'core/hold',
+      'core/keys',
+      'core/motion',
+      'core/overlay',
+      'core/twin',
+      'geom/chance',
+      'geom/exact',
+      'geom/intersect',
+      'geom/parse',
+      'geom/polygon',
+      'geom/ruler',
+      'geom/scale',
+      'geom/snapset',
+      'geom/solve',
+      'geom/support',
+      'geom/transform',
+      'tracks/angle',
+      'tracks/base',
+      'tracks/columns',
+      'tracks/diagonal',
+      'tracks/index',
+      'tracks/lattice',
+      'tracks/line',
+      'tracks/log',
+      'tracks/path',
+      'tracks/stops',
+    ].map((f) => [
+      `apps/web/src/lessons/common/gameworld/kit2d/gestures/${f}.js`,
+      'kit2d’s gesture library, not yet imported by a lesson',
     ]),
   ),
   'apps/web/src/lessons/college/3e/algorithmique_programmation/programmer-avec-des-blocs/programmer-des-blocs-personnalises/world/story.js#HOOK':
