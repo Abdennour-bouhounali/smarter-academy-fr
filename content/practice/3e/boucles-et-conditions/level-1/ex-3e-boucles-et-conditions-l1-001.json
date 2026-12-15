@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l1-001",
+  "lessonCode": "boucles-et-conditions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une boucle « répéter jusqu’à »",
+    "estimatedMinutes": 3,
+    "tags": [
+      "boucle",
+      "répéter jusqu’à",
+      "condition"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Le niveau d’une citerne : un programme exécute mettre $n$ à $4$ ; répéter jusqu’à $n > 40$ [ajouter $7$ à $n$]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de tours la boucle fait-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La condition est testée avant chaque tour : tant qu’elle est fausse, un tour de plus."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris les valeurs de $n$ et repère la première qui rend la condition vraie."
+        }
+      ],
+      "feedback": {
+        "correct": "$n$ prend les valeurs $4$, $11$, $18$, $25$, $32$, $39$, $46$ : $6$ tours.",
+        "incorrect": "Écris les valeurs de $n$ une à une : la boucle s’arrête dès que la condition est vraie."
+      },
+      "solution": {
+        "lines": [
+          "$4$, $11$, $18$, $25$, $32$, $39$, $46$ : $6$ tours."
+        ],
+        "result": "$6$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Que vaut $n$ à la fin du programme ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "46",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est la première valeur pour laquelle la condition est vraie."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La dernière valeur de la liste."
+        }
+      ],
+      "feedback": {
+        "correct": "$46 > 40$ : la boucle s’arrête, $n$ vaut $46$.",
+        "incorrect": "La boucle s’arrête sur la première valeur qui rend la condition vraie."
+      },
+      "solution": {
+        "lines": [
+          "$46 > 40$ : $n = 46$."
+        ],
+        "result": "$46$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

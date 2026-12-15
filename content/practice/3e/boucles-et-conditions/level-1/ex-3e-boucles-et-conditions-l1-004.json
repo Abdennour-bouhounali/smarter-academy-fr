@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l1-004",
+  "lessonCode": "boucles-et-conditions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une boucle dans une boucle",
+    "estimatedMinutes": 3,
+    "tags": [
+      "boucle",
+      "boucles imbriquées",
+      "variable"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un arrosage automatique remplit des bacs. Le programme : mettre $n$ à $5$ ; répéter $4$ fois [répéter $8$ fois [ajouter $3$ à $n$]]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de fois le bloc « ajouter » est-il exécuté ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "32",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La boucle intérieure fait tous ses tours à chaque tour de la boucle extérieure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$4$ tours dehors, $8$ tours dedans."
+        }
+      ],
+      "feedback": {
+        "correct": "$4 \\times 8 = 32$ fois.",
+        "incorrect": "La boucle intérieure recommence tous ses tours à chaque tour de l’extérieure : on multiplie."
+      },
+      "solution": {
+        "lines": [
+          "$4 \\times 8 = 32$"
+        ],
+        "result": "$32$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Que vaut $n$ à la fin ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "101",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$n$ part de $5$ et augmente de $3$ à chaque exécution du bloc."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le départ, plus le nombre d’exécutions fois l’ajout."
+        }
+      ],
+      "feedback": {
+        "correct": "$5 + 32 \\times 3 = 101$.",
+        "incorrect": "$n$ ne part pas de $0$ partout : il part de $5$, puis chaque exécution ajoute $3$."
+      },
+      "solution": {
+        "lines": [
+          "$5 + 32 \\times 3 = 101$"
+        ],
+        "result": "$101$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

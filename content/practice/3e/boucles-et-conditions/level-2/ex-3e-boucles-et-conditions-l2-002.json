@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l2-002",
+  "lessonCode": "boucles-et-conditions",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un « si … sinon » dans une boucle",
+    "estimatedMinutes": 4,
+    "tags": [
+      "boucle",
+      "si alors sinon",
+      "variable"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le score d’un jeu de fléchettes : mettre $s$ à $0$ ; répéter $5$ fois [si $s < 12$ alors ajouter $5$ à $s$ sinon ajouter $1$ à $s$]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Que vaut $s$ à la fin ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "17",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le « si » est testé à chaque tour, avec la valeur de $s$ de ce tour."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Suis $s$ tour par tour."
+        }
+      ],
+      "feedback": {
+        "correct": "$s$ vaut $0$, $5$, $10$, $15$, $16$, $17$ : à la fin $17$.",
+        "incorrect": "Le « si » est testé à chaque tour : dès que la condition devient fausse, c’est « sinon » qui ajoute."
+      },
+      "solution": {
+        "lines": [
+          "$0 \\to 5 \\to 10 \\to 15 \\to 16 \\to 17$"
+        ],
+        "result": "$17$"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de tours passent par « sinon » ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "2",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Ce sont les tours où $s$ vaut déjà $12$ ou plus au moment du test."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les tours où la condition est fausse."
+        }
+      ],
+      "feedback": {
+        "correct": "$2$ tours passent par « sinon ».",
+        "incorrect": "Compte seulement les tours où la condition est fausse au moment du test."
+      },
+      "solution": {
+        "lines": [
+          "$2$ tours"
+        ],
+        "result": "$2$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

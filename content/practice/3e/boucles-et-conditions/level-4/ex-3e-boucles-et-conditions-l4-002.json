@@ -1,0 +1,148 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l4-002",
+  "lessonCode": "boucles-et-conditions",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Un compte à rebours à tester",
+    "estimatedMinutes": 5,
+    "tags": [
+      "tester",
+      "corriger",
+      "boucle",
+      "trace"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Une boîte contient $18$ biscuits. Le programme : mettre $c$ à $18$ ; répéter jusqu’à $c < 0$ [en prendre un ; ajouter $-1$ à $c$]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de tours la boucle fait-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "19",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Quand $c$ vaut $0$, la condition $c < 0$ est encore fausse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$c$ prend les valeurs $18$, $17$, …, $0$, puis $-1$."
+        }
+      ],
+      "feedback": {
+        "correct": "De $18$ à $0$ : $19$ valeurs, donc $19$ tours.",
+        "incorrect": "Compte aussi le tour où $c$ vaut $0$ : la condition y est fausse."
+      },
+      "solution": {
+        "lines": [
+          "$18 + 1 = 19$ tours"
+        ],
+        "result": "$19$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien de tours trouvent la boîte vide ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La boîte n’a que $18$ objets."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Les tours en trop."
+        }
+      ],
+      "feedback": {
+        "correct": "$19 - 18 = 1$ tour à vide.",
+        "incorrect": "Compare le nombre de tours et le nombre d’objets."
+      },
+      "solution": {
+        "lines": [
+          "$19 - 18 = 1$"
+        ],
+        "result": "$1$"
+      },
+      "timeSeconds": 40
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "On corrige UNE instruction : « répéter jusqu’à $c = 0$ ». Combien de tours fait la boucle ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La boucle s’arrête dès que $c$ vaut $0$, avant de prendre un objet de plus."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "De $18$ jusqu’à $0$."
+        }
+      ],
+      "feedback": {
+        "correct": "$18$ tours : un objet par tour, la boîte se vide juste.",
+        "incorrect": "Avec « $c = 0$ », le tour où $c$ vaut $0$ n’a pas lieu."
+      },
+      "solution": {
+        "lines": [
+          "$18$ tours"
+        ],
+        "result": "$18$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

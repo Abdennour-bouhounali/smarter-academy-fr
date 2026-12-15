@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l1-002",
+  "lessonCode": "boucles-et-conditions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une boucle dans une boucle",
+    "estimatedMinutes": 3,
+    "tags": [
+      "boucle",
+      "boucles imbriquées",
+      "variable"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Un robot de rangement empile des caisses. Le programme : mettre $n$ à $0$ ; répéter $3$ fois [répéter $6$ fois [ajouter $2$ à $n$]]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de fois le bloc « ajouter » est-il exécuté ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "18",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La boucle intérieure fait tous ses tours à chaque tour de la boucle extérieure."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "$3$ tours dehors, $6$ tours dedans."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\times 6 = 18$ fois.",
+        "incorrect": "La boucle intérieure recommence tous ses tours à chaque tour de l’extérieure : on multiplie."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\times 6 = 18$"
+        ],
+        "result": "$18$"
+      },
+      "timeSeconds": 45
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Que vaut $n$ à la fin ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "36",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$n$ part de $0$ et augmente de $2$ à chaque exécution du bloc."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le départ, plus le nombre d’exécutions fois l’ajout."
+        }
+      ],
+      "feedback": {
+        "correct": "$0 + 18 \\times 2 = 36$.",
+        "incorrect": "$n$ ne part pas de $0$ partout : il part de $0$, puis chaque exécution ajoute $2$."
+      },
+      "solution": {
+        "lines": [
+          "$0 + 18 \\times 2 = 36$"
+        ],
+        "result": "$36$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

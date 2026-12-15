@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l3-003",
+  "lessonCode": "boucles-et-conditions",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "La probabilité d’une condition",
+    "estimatedMinutes": 4,
+    "tags": [
+      "simulation",
+      "nombre aléatoire",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Pour simuler une roue de couleurs de la fête de l’école, un programme tire un nombre aléatoire entre $1$ et $10$ ; l’issue est comptée quand ce nombre est $\\leqslant 3$. Il répète cela $500$ fois."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la probabilité que l’issue soit comptée à un tour ? Donne-la en décimal.",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.3",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les nombres de $1$ à $10$ sont également probables."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte ceux qui sont $\\leqslant 3$."
+        }
+      ],
+      "feedback": {
+        "correct": "$3$ nombres sur $10$ : $3 \\div 10 = 0{,}3$.",
+        "incorrect": "Les nombres qui conviennent sont $1$ à $3$, sur $10$ nombres possibles."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\div 10 = 0{,}3$"
+        ],
+        "result": "$0{,}3$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Combien d’issues comptées peut-on attendre, environ ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "150",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Sur beaucoup de tours, la fréquence est proche de la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre de tours fois la probabilité."
+        }
+      ],
+      "feedback": {
+        "correct": "$500 \\times 0{,}3 = 150$ : environ $150$.",
+        "incorrect": "Multiplie le nombre de tours par la probabilité d’un tour."
+      },
+      "solution": {
+        "lines": [
+          "$500 \\times 0{,}3 = 150$"
+        ],
+        "result": "$150$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

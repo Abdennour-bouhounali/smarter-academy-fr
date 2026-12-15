@@ -308,6 +308,12 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La savonnerie » on kit2d (no three.js)',
   },
+  'tennis-club': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le club de tennis » on kit2d (no three.js)',
+  },
 };
 const words = (code) => code.split('-').filter(Boolean);
 const pascal = (code) =>

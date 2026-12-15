@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l1-005",
+  "lessonCode": "boucles-et-conditions",
+  "level": 1,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une boucle « répéter jusqu’à »",
+    "estimatedMinutes": 3,
+    "tags": [
+      "boucle",
+      "répéter jusqu’à",
+      "condition"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "02"
+    }
+  },
+  "statement": {
+    "content": "Les livres rangés d’une étagère : un programme exécute mettre $n$ à $2$ ; répéter jusqu’à $n > 33$ [ajouter $6$ à $n$]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de tours la boucle fait-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La condition est testée avant chaque tour : tant qu’elle est fausse, un tour de plus."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris les valeurs de $n$ et repère la première qui rend la condition vraie."
+        }
+      ],
+      "feedback": {
+        "correct": "$n$ prend les valeurs $2$, $8$, $14$, $20$, $26$, $32$, $38$ : $6$ tours.",
+        "incorrect": "Écris les valeurs de $n$ une à une : la boucle s’arrête dès que la condition est vraie."
+      },
+      "solution": {
+        "lines": [
+          "$2$, $8$, $14$, $20$, $26$, $32$, $38$ : $6$ tours."
+        ],
+        "result": "$6$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Que vaut $n$ à la fin du programme ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "38",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "C’est la première valeur pour laquelle la condition est vraie."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "La dernière valeur de la liste."
+        }
+      ],
+      "feedback": {
+        "correct": "$38 > 33$ : la boucle s’arrête, $n$ vaut $38$.",
+        "incorrect": "La boucle s’arrête sur la première valeur qui rend la condition vraie."
+      },
+      "solution": {
+        "lines": [
+          "$38 > 33$ : $n = 38$."
+        ],
+        "result": "$38$"
+      },
+      "timeSeconds": 45
+    }
+  ]
+}

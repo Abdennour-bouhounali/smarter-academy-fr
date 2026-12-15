@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l2-003",
+  "lessonCode": "boucles-et-conditions",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une condition « égal à »",
+    "estimatedMinutes": 4,
+    "tags": [
+      "boucle",
+      "répéter jusqu’à",
+      "égal"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "La température d’un four de boulangerie : mettre $n$ à $20$ ; répéter jusqu’à $n = 180$ [ajouter $16$ à $n$]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de tours la boucle fait-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$n$ augmente de $16$ à chaque tour : atteint-il $180$ exactement ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "De $20$ à $180$, par pas de $16$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(180 - 20) \\div 16 = 10$ tours.",
+        "incorrect": "Compte les pas de $n$ jusqu’à la valeur de la condition, pas un de plus."
+      },
+      "solution": {
+        "lines": [
+          "$(180 - 20) \\div 16 = 10$"
+        ],
+        "result": "$10$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On remplace la condition par « $n > 180$ ». Combien de tours la boucle fait-elle alors ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "11",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Quand $n$ vaut $180$, la condition « $n > 180$ » est encore fausse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un tour de plus que pour l’égalité."
+        }
+      ],
+      "feedback": {
+        "correct": "$180 > 180$ est fausse : un tour de plus, $11$ tours.",
+        "incorrect": "Avec « $>$ », la valeur $180$ elle-même ne suffit pas à arrêter la boucle."
+      },
+      "solution": {
+        "lines": [
+          "$10 + 1 = 11$"
+        ],
+        "result": "$11$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

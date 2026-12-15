@@ -1,0 +1,209 @@
+/* « Le club de tennis » — the world's own look over kit2d.css (classes `k2-…`), scoped to its root: the captions, the
+   trace table and its runner, the code area and its drop marks, the scoreboard, the batch buttons, the comparator row. */
+.k2-root[data-world='tennis-club'] {
+  --k2-handle: #3b6cf6;
+}
+.k2-root[data-world='tennis-club'] .tc-caption {
+  font:
+    700 16px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='tennis-club'] .tc-caption--small {
+  font-size: 14px;
+  fill: #4b5677;
+}
+.k2-root[data-world='tennis-club'] .tc-caption--tiny {
+  font-size: 12px;
+  fill: #6b7899;
+}
+.k2-root[data-world='tennis-club'] .tc-name {
+  font:
+    700 14px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='tennis-club'] .tc-speed {
+  font:
+    600 13px/1 system-ui,
+    sans-serif;
+  fill: #4b5677;
+}
+.k2-root[data-world='tennis-club'] .tc-good {
+  font:
+    800 14px/1 system-ui,
+    sans-serif;
+  fill: #1e9e5a;
+}
+.k2-root[data-world='tennis-club'] .tc-out {
+  font:
+    800 14px/1 system-ui,
+    sans-serif;
+  fill: #e0405e;
+}
+.k2-root[data-world='tennis-club'] .tc-ballnum {
+  font:
+    600 13px/1 system-ui,
+    sans-serif;
+  fill: #4b5677;
+}
+.k2-root[data-world='tennis-club'] .tc-readtxt {
+  font:
+    800 17px/1 system-ui,
+    sans-serif;
+  fill: #3b2600;
+}
+.k2-root[data-world='tennis-club'] .tc-count {
+  font:
+    800 22px/1 system-ui,
+    sans-serif;
+  fill: #3b6cf6;
+}
+.k2-root[data-world='tennis-club'] .tc-mark {
+  font:
+    700 13px/1 system-ui,
+    sans-serif;
+  fill: #e0405e;
+}
+.k2-root[data-world='tennis-club'] .tc-th {
+  font:
+    800 14px/1 system-ui,
+    sans-serif;
+  fill: #3b6cf6;
+}
+.k2-root[data-world='tennis-club'] .tc-td {
+  font:
+    600 15px/1 system-ui,
+    sans-serif;
+  fill: #16203d;
+}
+.k2-root[data-world='tennis-club'] .tc-td.is-true {
+  fill: #1e9e5a;
+  font-weight: 800;
+}
+.k2-root[data-world='tennis-club'] .tc-row rect {
+  fill: #f4f6fb;
+}
+.k2-root[data-world='tennis-club'] .tc-row.is-lit rect {
+  fill: #ffe9a8;
+  stroke: #ffab19;
+  stroke-width: 2;
+}
+.k2-root[data-world='tennis-club'] .tc-row.is-cough rect {
+  fill: #fde3e8;
+}
+.k2-root[data-world='tennis-club'] .tc-code {
+  fill: #ffffff;
+  stroke: #d8deeb;
+  stroke-width: 2;
+}
+.k2-root[data-world='tennis-club'] .tc-bench {
+  fill: #d9c9a8;
+  stroke: #b39d73;
+  stroke-width: 2;
+}
+.k2-root[data-world='tennis-club'] .tc-slotlive {
+  fill: #fff4f6;
+  stroke: #ff6680;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.k2-root[data-world='tennis-club'] .tc-drop rect {
+  fill: #e7eefe;
+  stroke: #3b6cf6;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  cursor: pointer;
+}
+.k2-root[data-world='tennis-club'] .tc-drop:hover rect {
+  fill: #c9d8fd;
+}
+.k2-root[data-world='tennis-club'] [data-tc-piece] {
+  cursor: grab;
+}
+.k2-root[data-world='tennis-club'] [data-tc-piece].is-sel {
+  filter: drop-shadow(0 0 6px #ffab19);
+}
+.k2-root[data-world='tennis-club'] [data-tc-placed],
+[data-tc-block] {
+  cursor: pointer;
+}
+.k2-root[data-world='tennis-club'] .k2-blk.is-tappable {
+  filter: drop-shadow(0 0 4px #3b6cf6);
+}
+.k2-root[data-world='tennis-club'] .k2-blk.is-lit {
+  filter: drop-shadow(0 0 7px #ffab19);
+}
+.k2-root[data-world='tennis-club'] .tc-key rect {
+  fill: #ffffff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  cursor: pointer;
+}
+.k2-root[data-world='tennis-club'] .tc-key:hover rect {
+  fill: #e7eefe;
+}
+.k2-root[data-world='tennis-club'] .tc-keytxt {
+  font:
+    800 22px/1 system-ui,
+    sans-serif;
+  fill: #3b6cf6;
+  pointer-events: none;
+}
+.k2-root[data-world='tennis-club'] .tc-batch rect {
+  fill: #ffffff;
+  stroke: #3b6cf6;
+  stroke-width: 2.5;
+  cursor: pointer;
+}
+.k2-root[data-world='tennis-club'] .tc-batch.is-done rect {
+  fill: #e7eefe;
+}
+.k2-root[data-world='tennis-club'] .tc-batchtxt {
+  font:
+    800 16px/1 system-ui,
+    sans-serif;
+  fill: #3b6cf6;
+  pointer-events: none;
+}
+.k2-root[data-world='tennis-club'] .tc-boardlabel {
+  font:
+    700 16px/1 system-ui,
+    sans-serif;
+  fill: #c9d6ff;
+}
+.k2-root[data-world='tennis-club'] .tc-boardscore {
+  font:
+    800 56px/1 system-ui,
+    sans-serif;
+  fill: #ffd23f;
+}
+.k2-root[data-world='tennis-club'] .tc-boardhist {
+  font:
+    600 15px/1 system-ui,
+    sans-serif;
+  fill: #c9d6ff;
+}
+.k2-root[data-world='tennis-club'] .tc-puff {
+  fill: #b8bfcc;
+  opacity: 0.8;
+}
+.k2-root[data-world='tennis-club'] .tc-cmprow {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.k2-root[data-world='tennis-club'] .tc-cmp {
+  min-width: 56px;
+  font:
+    800 22px/1 system-ui,
+    sans-serif;
+}
+.k2-root[data-world='tennis-club'] .tc-cmp.is-on {
+  background: #3b6cf6;
+  color: #ffffff;
+}
+.k2-root[data-world='tennis-club'] .k2-hook__pic {
+  width: 440px;
+  height: 280px;
+}

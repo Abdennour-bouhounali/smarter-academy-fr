@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l5-006",
+  "lessonCode": "boucles-et-conditions",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Fréquence et probabilité d’une simulation",
+    "estimatedMinutes": 5,
+    "tags": [
+      "simulation",
+      "fréquence",
+      "probabilité"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Une simulation répète $500$ fois : si nombre aléatoire entre $1$ et $10$ $\\leqslant 3$ alors ajouter $1$ à $c$. Au premier essai, $c$ vaut $154$ à la fin."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la fréquence de l’issue dans cet essai ? Donne-la en décimal.",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.308",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Une fréquence est un quotient."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le compteur divisé par le nombre de tours."
+        }
+      ],
+      "feedback": {
+        "correct": "$154 \\div 500 = 0{,}308$.",
+        "incorrect": "Divise le compteur par le nombre de tours."
+      },
+      "solution": {
+        "lines": [
+          "$154 \\div 500 = 0{,}308$"
+        ],
+        "result": "$0{,}308$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Quelle est la probabilité de l’issue ? Donne-la en décimal.",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "0.3",
+      "answerFormat": "Un nombre décimal",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Les nombres de $1$ à $10$ sont également probables."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les nombres qui rendent la condition vraie."
+        }
+      ],
+      "feedback": {
+        "correct": "$3 \\div 10 = 0{,}3$.",
+        "incorrect": "La probabilité ne dépend pas de l’essai : elle se lit dans la condition."
+      },
+      "solution": {
+        "lines": [
+          "$3 \\div 10 = 0{,}3$"
+        ],
+        "result": "$0{,}3$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Combien d’issues attendait-on, environ ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "150",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le nombre de tours fois la probabilité."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compare ensuite avec le compteur de l’essai."
+        }
+      ],
+      "feedback": {
+        "correct": "$500 \\times 0{,}3 = 150$ ; l’essai a donné $154$, une valeur proche.",
+        "incorrect": "Multiplie le nombre de tours par la probabilité."
+      },
+      "solution": {
+        "lines": [
+          "$500 \\times 0{,}3 = 150$"
+        ],
+        "result": "$150$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

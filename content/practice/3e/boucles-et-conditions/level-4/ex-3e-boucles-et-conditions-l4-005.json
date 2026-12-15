@@ -1,0 +1,147 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l4-005",
+  "lessonCode": "boucles-et-conditions",
+  "level": 4,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Le compteur d’une simulation",
+    "estimatedMinutes": 5,
+    "tags": [
+      "simulation",
+      "compteur",
+      "boucle"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P3",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "04"
+    }
+  },
+  "statement": {
+    "content": "Pour compter les boules rouges d’une urne de cinq boules, un programme exécute : mettre $c$ à $0$ ; répéter $1000$ fois [si nombre aléatoire entre $1$ et $5$ $= 1$ alors ajouter $1$ à $c$]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle valeur de $c$ peut-on attendre, environ ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "200",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "À chaque tour, la condition est vraie avec la probabilité $\\dfrac{1}{5}$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Le nombre de tours fois la probabilité."
+        }
+      ],
+      "feedback": {
+        "correct": "$1000 \\times \\dfrac{1}{5} = 200$ : environ $200$.",
+        "incorrect": "Multiplie le nombre de tours par la probabilité d’un tour."
+      },
+      "solution": {
+        "lines": [
+          "$1000 \\div 5 = 200$"
+        ],
+        "result": "$200$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Un élève a placé « mettre $c$ à $0$ » DANS la boucle, au début. Quelle est la plus grande valeur que $c$ peut avoir à la fin ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "1",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "À chaque tour, le compteur repart de $0$."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Seul le dernier tour compte encore."
+        }
+      ],
+      "feedback": {
+        "correct": "Le compteur repart de $0$ à chaque tour : à la fin il vaut $0$ ou $1$.",
+        "incorrect": "Le compteur est remis à $0$ au début de chaque tour : il ne garde rien des tours d’avant."
+      },
+      "solution": {
+        "lines": [
+          "$0$ ou $1$ : au plus $1$"
+        ],
+        "result": "$1$"
+      },
+      "timeSeconds": 50
+    },
+    {
+      "id": "q3",
+      "step": "03",
+      "statement": "Un autre élève lance deux fois le programme sans remettre $c$ à $0$ entre les deux essais (le bloc « mettre » est enlevé). Que peut valoir $c$ à la fin, environ ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P3",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "400",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le compteur garde les issues du premier essai."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Deux essais de même taille."
+        }
+      ],
+      "feedback": {
+        "correct": "$2 \\times 200 = 400$ : environ $400$.",
+        "incorrect": "Sans remise à $0$, le second essai s’ajoute au premier."
+      },
+      "solution": {
+        "lines": [
+          "$2 \\times 200 = 400$"
+        ],
+        "result": "$400$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

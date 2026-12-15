@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l3-010",
+  "lessonCode": "boucles-et-conditions",
+  "level": 3,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Un « si » qui remet à zéro",
+    "estimatedMinutes": 4,
+    "tags": [
+      "boucle",
+      "si alors",
+      "variable"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P2",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Un compteur de pas de danse : mettre $x$ à $0$ ; répéter $14$ fois [ajouter $3$ à $x$ ; si $x > 8$ alors mettre $x$ à $0$]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de fois $x$ est-il remis à $0$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Le « si » est dans la boucle : il est testé à chacun des tours."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Suis $x$ tour par tour."
+        }
+      ],
+      "feedback": {
+        "correct": "$x$ est remis à $0$ $4$ fois.",
+        "incorrect": "Le « si » est testé à chaque tour, juste après l’ajout."
+      },
+      "solution": {
+        "lines": [
+          "$4$ remises à $0$"
+        ],
+        "result": "$4$"
+      },
+      "timeSeconds": 70
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "Que vaut $x$ à la fin ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P2",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "6",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La dernière valeur après le dernier tour."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Continue la suite des valeurs jusqu’au dernier tour."
+        }
+      ],
+      "feedback": {
+        "correct": "À la fin, $x$ vaut $6$.",
+        "incorrect": "Après chaque remise à $0$, $x$ recommence à augmenter."
+      },
+      "solution": {
+        "lines": [
+          "$x = 6$"
+        ],
+        "result": "$6$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

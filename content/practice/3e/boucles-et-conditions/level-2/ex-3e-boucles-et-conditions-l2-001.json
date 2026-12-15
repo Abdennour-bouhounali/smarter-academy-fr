@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l2-001",
+  "lessonCode": "boucles-et-conditions",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une condition « égal à »",
+    "estimatedMinutes": 4,
+    "tags": [
+      "boucle",
+      "répéter jusqu’à",
+      "égal"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Le compteur de visiteurs d’un musée : mettre $n$ à $6$ ; répéter jusqu’à $n = 42$ [ajouter $4$ à $n$]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de tours la boucle fait-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "9",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$n$ augmente de $4$ à chaque tour : atteint-il $42$ exactement ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "De $6$ à $42$, par pas de $4$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(42 - 6) \\div 4 = 9$ tours.",
+        "incorrect": "Compte les pas de $n$ jusqu’à la valeur de la condition, pas un de plus."
+      },
+      "solution": {
+        "lines": [
+          "$(42 - 6) \\div 4 = 9$"
+        ],
+        "result": "$9$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On remplace la condition par « $n > 42$ ». Combien de tours la boucle fait-elle alors ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "10",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Quand $n$ vaut $42$, la condition « $n > 42$ » est encore fausse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un tour de plus que pour l’égalité."
+        }
+      ],
+      "feedback": {
+        "correct": "$42 > 42$ est fausse : un tour de plus, $10$ tours.",
+        "incorrect": "Avec « $>$ », la valeur $42$ elle-même ne suffit pas à arrêter la boucle."
+      },
+      "solution": {
+        "lines": [
+          "$9 + 1 = 10$"
+        ],
+        "result": "$10$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}

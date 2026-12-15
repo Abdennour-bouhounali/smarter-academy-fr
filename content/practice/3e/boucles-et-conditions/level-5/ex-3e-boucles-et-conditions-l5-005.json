@@ -1,0 +1,110 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l5-005",
+  "lessonCode": "boucles-et-conditions",
+  "level": 5,
+  "brevet": 2,
+  "calculator": false,
+  "metadata": {
+    "title": "Une valeur sautée",
+    "estimatedMinutes": 6,
+    "tags": [
+      "tester",
+      "corriger",
+      "répéter jusqu’à",
+      "égal"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P4",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Exercice",
+      "points": "05"
+    }
+  },
+  "statement": {
+    "content": "Un train de jouets avance de $6$ cases. Le programme : mettre $n$ à $2$ ; répéter jusqu’à $n = 25$ [ajouter $6$ à $n$]. Il ne s’arrête jamais."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Quelle est la dernière valeur de $n$ avant de dépasser $25$ ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "20",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$n$ augmente de $6$ à chaque tour."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Écris les valeurs de $n$ à partir de $2$."
+        }
+      ],
+      "feedback": {
+        "correct": "$n$ passe de $20$ à $26$ : il saute $25$.",
+        "incorrect": "Écris les valeurs de $n$, de $6$ en $6$, jusqu’à dépasser $25$."
+      },
+      "solution": {
+        "lines": [
+          "$20 < 25 < 26$"
+        ],
+        "result": "$20$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On corrige la condition : « répéter jusqu’à $n > 25$ ». Combien de tours la boucle fait-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P4",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "4",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "La boucle s’arrête à la première valeur qui dépasse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Compte les ajouts jusqu’à cette valeur."
+        }
+      ],
+      "feedback": {
+        "correct": "$26 > 25$ : $4$ tours.",
+        "incorrect": "Compte les tours jusqu’à la première valeur qui dépasse la limite."
+      },
+      "solution": {
+        "lines": [
+          "$4$ tours, $n = 26$"
+        ],
+        "result": "$4$"
+      },
+      "timeSeconds": 60
+    }
+  ]
+}

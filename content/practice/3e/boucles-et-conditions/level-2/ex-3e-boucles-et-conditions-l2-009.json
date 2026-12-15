@@ -1,0 +1,109 @@
+{
+  "id": "ex-3e-boucles-et-conditions-l2-009",
+  "lessonCode": "boucles-et-conditions",
+  "level": 2,
+  "brevet": 1,
+  "calculator": false,
+  "metadata": {
+    "title": "Une condition « égal à »",
+    "estimatedMinutes": 4,
+    "tags": [
+      "boucle",
+      "répéter jusqu’à",
+      "égal"
+    ],
+    "source": {
+      "type": "platform_addition",
+      "reason": "practice_generation",
+      "learningPoint": "3e_boucles-et-conditions_P1",
+      "modelledOn": null
+    },
+    "exam": {
+      "kind": "adapted",
+      "badge": null,
+      "heading": "Automatismes",
+      "points": "03"
+    }
+  },
+  "statement": {
+    "content": "Les graines semées dans un bac : mettre $n$ à $9$ ; répéter jusqu’à $n = 51$ [ajouter $6$ à $n$]."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "step": "01",
+      "statement": "Combien de tours la boucle fait-elle ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "7",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "$n$ augmente de $6$ à chaque tour : atteint-il $51$ exactement ?"
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "De $9$ à $51$, par pas de $6$."
+        }
+      ],
+      "feedback": {
+        "correct": "$(51 - 9) \\div 6 = 7$ tours.",
+        "incorrect": "Compte les pas de $n$ jusqu’à la valeur de la condition, pas un de plus."
+      },
+      "solution": {
+        "lines": [
+          "$(51 - 9) \\div 6 = 7$"
+        ],
+        "result": "$7$"
+      },
+      "timeSeconds": 60
+    },
+    {
+      "id": "q2",
+      "step": "02",
+      "statement": "On remplace la condition par « $n > 51$ ». Combien de tours la boucle fait-elle alors ?",
+      "learningPoints": [
+        {
+          "code": "3e_boucles-et-conditions_P1",
+          "role": "primary"
+        }
+      ],
+      "cognitiveDemand": "apply",
+      "answerType": "rational",
+      "expectedAnswer": "8",
+      "answerFormat": "Un nombre entier",
+      "hints": [
+        {
+          "id": "h1",
+          "type": "look",
+          "content": "Quand $n$ vaut $51$, la condition « $n > 51$ » est encore fausse."
+        },
+        {
+          "id": "h2",
+          "type": "direction",
+          "content": "Un tour de plus que pour l’égalité."
+        }
+      ],
+      "feedback": {
+        "correct": "$51 > 51$ est fausse : un tour de plus, $8$ tours.",
+        "incorrect": "Avec « $>$ », la valeur $51$ elle-même ne suffit pas à arrêter la boucle."
+      },
+      "solution": {
+        "lines": [
+          "$7 + 1 = 8$"
+        ],
+        "result": "$8$"
+      },
+      "timeSeconds": 50
+    }
+  ]
+}
