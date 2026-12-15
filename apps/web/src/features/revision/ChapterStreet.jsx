@@ -33,7 +33,20 @@ import { createDeckSound } from './deckSound';
 import { loadDeck } from './useDeck';
 import { useSoundPrefs } from '../../sound/useSound';
 import { hasSheets, loadChapterIdeas } from './unitSummary';
-import { dealIntruders, ideaStates, methodSteps, shopKind, shuffled, stopOfIdea, streetLayout } from './street';
+import { useLabHome } from '../thinkingLab/space/useLabHome';
+import {
+  STALL,
+  chapterChallenges,
+  dealIntruders,
+  ideaStates,
+  methodSteps,
+  pavement,
+  shopKind,
+  shuffled,
+  stallChallenge,
+  stopOfIdea,
+  streetLayout,
+} from './street';
 import './chapterStreet.css';
 
 const NB = ' ';
@@ -90,7 +103,21 @@ const L = {
   stop: 'Fin du jeu',
   count: (n, of) => `Intrus trouvés${NB}: ${n} sur ${of}`,
   legend: { k: 'je sais', a: 'à revoir' },
+  // « Le défi du chapitre »: the lab's programme problem of this chapter (the lab's own status words, thinkingSpace.json)
+  stall: {
+    kicker: 'Le défi du chapitre',
+    others: (n) => `+${NB}${n} autre${n > 1 ? 's' : ''} au labo`,
+    status: {
+      open: 'À résoudre',
+      trying: 'En cours',
+      postponed: 'Mis de côté',
+      solved: 'Résolu',
+      learned: 'Appris grâce à la solution',
+      locked: 'Pas encore ouvert',
+    },
+  },
 };
+const STALL_STATUS = Object.keys(L.stall.status);
 
 // each shop its colour and its tint, in the chapter's order (the hub's colours)
 const COLOURS = [
@@ -330,6 +357,53 @@ function Panel({ shop, k, play, onClose }) {
 }
 
 /**
+ * « Le défi du chapitre » — a stall on the pavement, apart from the shops: the chapter's programme problem of « Le labo
+ * des énigmes », its title, its tagline, its state in words; it opens the problem (a locked one is not a link).
+ */
+function ChallengeStall({ stall, side }) {
+  const { challenge, others } = stall;
+  const status = STALL_STATUS.includes(challenge.status) ? challenge.status : 'open';
+  const style = {
+    top: STALL.top,
+    width: STALL.w,
+    height: STALL.h,
+    ...(side === 'left' ? { left: STALL.edge } : { right: STALL.edge }),
+  };
+  const inner = (
+    <>
+      <span className="hb-st-kiosk-top">
+        <b>{L.stall.kicker}</b>
+        <span className={`hb-st-kiosk-st hb-st-ks-${status}`} data-street-challenge-status={status}>
+          {L.stall.status[status]}
+        </span>
+      </span>
+      <span className="hb-st-kiosk-row">
+        <span className="hb-st-kiosk-title" title={challenge.title}>
+          {challenge.title}
+        </span>
+        {others > 0 && <small data-street-challenge-others={others}>{L.stall.others(others)}</small>}
+      </span>
+      <span className="hb-st-kiosk-tag" title={challenge.tagline}>
+        {challenge.tagline}
+      </span>
+    </>
+  );
+  const props = {
+    className: `hb-st-kiosk${status === 'locked' ? ' hb-st-kiosk-lock' : ''}`,
+    style,
+    'data-street-challenge': challenge.id,
+    'data-street-challenge-side': side,
+  };
+  return status === 'locked' ? (
+    <div {...props}>{inner}</div>
+  ) : (
+    <Link to={`/espace/enigmes/${encodeURIComponent(challenge.id)}`} {...props}>
+      {inner}
+    </Link>
+  );
+}
+
+/**
  * @param {object} unit  the chapter (`getUnitById`)
  */
 export default function ChapterStreet({ unit }) {
@@ -340,6 +414,9 @@ export default function ChapterStreet({ unit }) {
   const lessons = useMemo(() => unit?.lessons ?? [], [unit]);
   const ids = useMemo(() => lessons.map((l) => l.id), [lessons]);
   const stories = useStoryNames(ids);
+  // the lab's problem of this chapter (null: lab off, loading, failed, or none — the street is then as it always was)
+  const labHome = useLabHome();
+  const stall = stallChallenge(chapterChallenges(labHome?.programme, unit));
 
   // what each shop is: open (whether he played the lesson or not, owner 2026-12-13), not written yet, hidden from him
   const base = lessons.map((lesson, i) => {
@@ -535,8 +612,9 @@ export default function ChapterStreet({ unit }) {
       : toRevise.length
         ? L.say.revise(toRevise.length)
         : L.say.fresh;
-  const bubbleRight = walk.x + ZERO_W + 20;
-  const bubbleLeft = bubbleRight + 560 > 1340 ? Math.max(20, walk.x - 580) : bubbleRight;
+  // Zéro's bubble and the stall share the pavement: each keeps clear of the other (street.js › pavement)
+  const ground = pavement(walk.x, Boolean(stall));
+  const bubbleLeft = ground.bubble;
   const first = toRevise[0];
   // the lesson's title is what the sign says first (owner, 2026-12-10): as big as two lines of the sign allow
 
@@ -754,6 +832,8 @@ export default function ChapterStreet({ unit }) {
           )}
         </div>
       </div>
+
+      {stall && <ChallengeStall stall={stall} side={ground.stall} />}
 
       {open && shops[open[0]]?.ideas[open[1]] && (
         <>

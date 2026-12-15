@@ -158,3 +158,57 @@ export function chapterToRevise(units) {
   const recent = withSummary.filter((u) => u.last > 0).sort((a, b) => b.last - a.last)[0];
   return (recent ?? withSummary[0]).unit;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// « Le défi du chapitre » — the lab's programme problem(s) of THIS chapter, a stall on the street's pavement
+// (THINKING_LAB.md §8quater, integration phase 5). Shown only when the lab is on and its home lists such a problem.
+
+/** The programme problems of the chapter (`unitCode` is the curriculum unit's code, the street's `unit.id`). */
+export function chapterChallenges(programme, unit) {
+  const code = unit?.code ?? unit?.id;
+  if (!code || !Array.isArray(programme)) return [];
+  return programme.filter((p) => p && p.id != null && p.unitCode === code);
+}
+
+const STALL_ORDER = { trying: 0, postponed: 1, open: 2, locked: 3, solved: 4, learned: 5 };
+
+/**
+ * The one problem the stall shows: the one he is on, else one put aside, else one to solve, else the first; `others`:
+ * how many more the chapter has (they are in the lab's « Les défis du programme »). null when the chapter has none.
+ */
+export function stallChallenge(challenges) {
+  if (!challenges?.length) return null;
+  const rank = (p) => STALL_ORDER[p.status] ?? STALL_ORDER.open;
+  const challenge = challenges.reduce((best, p) => (rank(p) < rank(best) ? p : best), challenges[0]);
+  return { challenge, others: challenges.length - 1 };
+}
+
+/** The stall's size on the pavement (stage 1366 × 732): under the shops' ground and Zéro's feet, above the stage's edge. */
+export const STALL = { w: 320, h: 86, top: 642, edge: 16 };
+const BUBBLE_W = 560;
+const ZERO_SPAN = 80;
+
+/**
+ * Where Zéro's bubble and the stall stand on the pavement when Zéro stands at `x` (both are as low as the stall, so they
+ * must not meet). Without a stall the bubble is where it always was: on Zéro's right, else on his left. With one, the
+ * stall takes the pavement's right end, or its left end, whichever stays clear of Zéro and his bubble — the bubble
+ * moved to his other side only when neither end is clear.
+ * @returns {{ bubble: number, stall: 'left'|'right'|null }}
+ */
+export function pavement(x, withStall) {
+  const right = x + ZERO_SPAN + 20;
+  const left = Math.max(20, x - BUBBLE_W - 20);
+  const usual = right + BUBBLE_W > STAGE_W - 26 ? left : right;
+  if (!withStall) return { bubble: usual, stall: null };
+  const stallLeftEnd = STALL.edge + STALL.w + 12; // the left stall's right edge, and a gap
+  const stallRightStart = STAGE_W - STALL.edge - STALL.w - 12;
+  const other = usual === right ? left : right;
+  for (const bubble of [usual, other]) {
+    if (bubble + BUBBLE_W > STAGE_W - 26 || bubble < 20) continue;
+    const from = Math.min(bubble, x);
+    const to = Math.max(bubble + BUBBLE_W, x + ZERO_SPAN);
+    if (to <= stallRightStart) return { bubble, stall: 'right' };
+    if (from >= stallLeftEnd) return { bubble, stall: 'left' };
+  }
+  return { bubble: usual, stall: 'right' };
+}

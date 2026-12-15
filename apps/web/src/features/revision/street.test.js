@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
+  STALL,
+  chapterChallenges,
   chapterToRevise,
   dealIntruders,
   ideaStates,
   methodSteps,
+  pavement,
   shopKind,
   shuffled,
+  stallChallenge,
   stopOfIdea,
   streetLayout,
 } from './street';
@@ -175,5 +179,77 @@ describe('« la rue du chapitre » (street.js, REVISION_PAGE.md §5)', () => {
       ]),
     ).toBe(b);
     expect(chapterToRevise([{ unit: a, summary: false, last: 3 }])).toBeNull();
+  });
+});
+
+describe('« Le défi du chapitre » (the lab on the street)', () => {
+  const unit = { id: 'fonctions-lineaires-et-affines', title: 'Fonctions linéaires et affines' };
+  const programme = [
+    {
+      id: '9001-climbing-gym',
+      unitCode: 'fonctions-lineaires-et-affines',
+      title: 'La salle d’escalade',
+      status: 'solved',
+    },
+    { id: '9002-other', unitCode: 'trigonometrie', title: 'Le phare', status: 'open' },
+    { id: '9003-taxi', unitCode: 'fonctions-lineaires-et-affines', title: 'Le taxi', status: 'trying' },
+  ];
+
+  it('keeps only the problems whose unitCode is the street unit’s code', () => {
+    expect(chapterChallenges(programme, unit).map((p) => p.id)).toEqual(['9001-climbing-gym', '9003-taxi']);
+    expect(chapterChallenges(programme, { code: 'trigonometrie' }).map((p) => p.id)).toEqual(['9002-other']);
+  });
+
+  it('gives nothing without a payload, a unit or a match (the street stays as it was)', () => {
+    expect(chapterChallenges(null, unit)).toEqual([]);
+    expect(chapterChallenges(undefined, unit)).toEqual([]);
+    expect(chapterChallenges(programme, null)).toEqual([]);
+    expect(chapterChallenges(programme, { id: 'puissances' })).toEqual([]);
+    expect(chapterChallenges([{ id: 'x', unitCode: null }], { id: null })).toEqual([]);
+    expect(stallChallenge([])).toBeNull();
+  });
+
+  it('shows the problem he is on first, then one to solve, and counts the others', () => {
+    const shown = stallChallenge(chapterChallenges(programme, unit));
+    expect(shown.challenge.id).toBe('9003-taxi');
+    expect(shown.others).toBe(1);
+    const fresh = stallChallenge([
+      { id: 'a', status: 'solved' },
+      { id: 'b', status: 'locked' },
+      { id: 'c', status: 'open' },
+    ]);
+    expect(fresh.challenge.id).toBe('c');
+    expect(stallChallenge([{ id: 'a', status: 'learned' }]).challenge.id).toBe('a');
+  });
+
+  it('without a stall, the bubble stands where it always stood', () => {
+    for (const x of [20, 148, 478, 808, 1138, 1250]) {
+      const right = x + 100;
+      const usual = right + 560 > 1340 ? Math.max(20, x - 580) : right;
+      expect(pavement(x, false)).toEqual({ bubble: usual, stall: null });
+    }
+  });
+
+  it('with a stall, Zéro, his bubble and the stall never meet, wherever he stands', () => {
+    const counts = [[3], [3, 2], [2, 3, 4], [2, 2, 2, 2], [1, 2, 3, 4, 5], [1, 1, 1, 1, 1, 1]];
+    for (const c of counts) {
+      for (const shop of streetLayout(c).shops) {
+        const x = Math.round(shop.x + shop.w / 2 - 40);
+        const { bubble, stall } = pavement(x, true);
+        const stallFrom = stall === 'left' ? STALL.edge : 1366 - STALL.edge - STALL.w;
+        const stallTo = stallFrom + STALL.w;
+        const apart = (a0, a1) => a1 <= stallFrom || a0 >= stallTo;
+        expect(apart(bubble, bubble + 560), `bubble at ${bubble}, Zéro at ${x}`).toBe(true);
+        expect(apart(x, x + 80), `Zéro at ${x}`).toBe(true);
+        expect(bubble).toBeGreaterThanOrEqual(20);
+        expect(bubble + 560).toBeLessThanOrEqual(1340);
+        expect(bubble + 560 <= x || bubble >= x + 80).toBe(true);
+      }
+    }
+  });
+
+  it('the stall stays on the stage, under Zéro’s feet', () => {
+    expect(STALL.top + STALL.h).toBeLessThanOrEqual(732);
+    expect(STALL.top).toBeGreaterThanOrEqual(520 + Math.round((80 * 197) / 130));
   });
 });
