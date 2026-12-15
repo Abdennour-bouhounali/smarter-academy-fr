@@ -75,10 +75,11 @@ the tour would open again for every account.
 
 ```text
 features/tours/
-  tourRegistry.js       DATA: one entry per (role, page) — key, path, steps   [entry bundle]
+  tourRegistry.js       DATA: one entry per (role, page) — key, path, steps   [own chunk,
+                        requested by the provider WITH /me/tours, 2026-12-15]
   tourModel.js          PURE: findPageTour, shouldAutoStart, playableSteps,
                         nextPlayableIndex, placeCard                          [entry bundle]
-  PageTourProvider.jsx  fetches /me/tours once, opens the page's tour,
+  PageTourProvider.jsx  fetches /me/tours and the registry once, opens the page's tour,
                         stores closures, exposes usePageTour()                [entry bundle]
   TourReplayButton.jsx  « Visite de la page » (label `nav.tourReplay`)         [entry bundle]
   TourOverlay.jsx       card + spotlight + keyboard — React.lazy              [own chunk]

@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Domain\Classroom\JoinLinkToken;
-use App\Domain\Identity\EmailVerificationLink;
 use App\Domain\Plans\EntitlementKeys as K;
 use App\Models\Classroom;
 use App\Models\ClassroomMembership;

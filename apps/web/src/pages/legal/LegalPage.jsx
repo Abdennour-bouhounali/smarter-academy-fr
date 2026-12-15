@@ -123,50 +123,6 @@ export function LegalTodo({ children }) {
 }
 
 /**
- * Un tableau. Toujours enveloppé dans un conteneur qui défile
- * horizontalement : à 400 px de large, un tableau à trois colonnes déborde,
- * et un document légal illisible sur téléphone n'est pas opposable
- * sereinement.
- */
-export function LegalTable({ headers, rows }) {
-  return (
-    <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
-      <table className="w-full min-w-[34rem] border-collapse text-start">
-        <thead>
-          <tr className="border-b-2 border-slate-200">
-            {headers.map((h) => (
-              <th
-                key={h}
-                scope="col"
-                className="font-space font-semibold text-slate-900 text-sm py-3 pe-4 align-bottom"
-              >
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i} className="border-b border-slate-100 align-top">
-              {row.map((cell, j) => (
-                <td
-                  key={j}
-                  className={`py-3 pe-4 font-inter text-base leading-relaxed ${
-                    j === 0 ? 'text-slate-800 font-medium' : 'text-slate-600'
-                  }`}
-                >
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/**
  * LA LARGEUR DES PAGES LÉGALES.
  *
  * Deux bornes, et non une — c'est tout l'enjeu du réglage :

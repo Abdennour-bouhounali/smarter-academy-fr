@@ -5,7 +5,6 @@ import { usePayments } from '../../context/PaymentsContext';
 import { isFeatureOn } from '../../config/features';
 import { scopedStorage } from '../../utils/storage';
 import { fetchPageTours, closePageTour } from '../../services/tourService';
-import { PAGE_TOURS } from './tourRegistry';
 import { availableTour, findPageTour, shouldAutoStart, TOUR_STATUS } from './tourModel';
 
 /**
@@ -15,8 +14,9 @@ import { availableTour, findPageTour, shouldAutoStart, TOUR_STATUS } from './tou
  * `usePageTour()` pour son bouton « Visite de la page ».
  *
  * Ce fichier est dans le lot d'entrée (StudentLayout est eager) : il ne
- * contient que le registre (des clés), la logique pure et deux appels
- * d'API. La carte, le projecteur et les textes (namespace `tour`, à la
+ * contient que la logique pure et deux appels d'API. Le registre (tourRegistry,
+ * des données) est un lot à part, demandé EN MÊME TEMPS que la réponse du
+ * serveur — aucune visite ne s'ouvre avant elle (2026-12-15, budget d'entrée). La carte, le projecteur et les textes (namespace `tour`, à la
  * demande) arrivent avec TourOverlay, paresseux, seulement quand une visite
  * s'ouvre. Voir docs/architecture/PAGE_TOURS.md.
  *
@@ -29,6 +29,13 @@ import { availableTour, findPageTour, shouldAutoStart, TOUR_STATUS } from './tou
 const TourOverlay = lazy(() => import('./TourOverlay'));
 
 const PENDING_KEY = 'tours.pending';
+
+// Le registre, demandé une fois pour toute la session.
+let registryPromise = null;
+function loadRegistry() {
+  registryPromise ??= import('./tourRegistry').then((m) => m.PAGE_TOURS);
+  return registryPromise;
+}
 
 const PageTourContext = createContext({ tour: null, start: () => {} });
 
@@ -59,18 +66,25 @@ export default function PageTourProvider({ children }) {
   const [eligible, setEligible] = useState(true);
   // La visite EN COURS : { key, mode: 'auto' | 'replay' }.
   const [active, setActive] = useState(null);
+  // null = registre pas encore arrivé : aucune visite, aucun bouton de relecture.
+  const [registry, setRegistry] = useState(null);
 
   const { paymentsOpen } = usePayments();
   // Une visite (ou une étape) d'une fonction éteinte ou d'une surface commerciale
   // fermée n'existe pas : ni ouverture, ni bouton de relecture (availableTour).
   const tour = useMemo(
-    () => availableTour(findPageTour(PAGE_TOURS, role, pathname), { isFeatureOn, paymentsOpen }),
-    [role, pathname, paymentsOpen],
+    () => (registry ? availableTour(findPageTour(registry, role, pathname), { isFeatureOn, paymentsOpen }) : null),
+    [registry, role, pathname, paymentsOpen],
   );
 
   useEffect(() => {
     if (!token || (role !== 'student' && role !== 'teacher')) return undefined;
     let cancelled = false;
+    loadRegistry()
+      .then((tours) => {
+        if (!cancelled) setRegistry(tours);
+      })
+      .catch(() => {});
     const pending = readPending();
     fetchPageTours(token)
       .then((data) => {
