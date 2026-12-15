@@ -3,8 +3,8 @@
 > **Status (2026-12-08).** Covers the contract of a v2 lesson: its pack, its folder, what the server checks, the
 > definition of done. Imported from the Algerian platform (DZ dev `7f4cef1c`) on 2026-11-22; the kit and the worlds
 > speak French since 2026-11-23. A lesson lives in `apps/web/src/lessons/college/<grade>/<theme>/<unit>/<lesson>/`.
-> Built today (3e, from the packs): 30 lessons on a FLAT world — 29 on `tunable-world`, `fonction-lineaire` on
-> `ligne-express` —, 5 on a 3D world (`divisor-isles` ×3, `nile-pyramids` ×2). The units' « Vers le brevet » (kind
+> Built today (3e, from the packs, 2026-12-11): 33 lessons on a FLAT world — 16 on `tunable-world`, 17 each in a flat
+> world of its own —, 2 on a 3D world (`nile-pyramids`). The units' « Vers le brevet » (kind
 > `synthesis`, nine built) were DELETED by the founder on 2026-12-10 (« delete Vers le brevet totaly »): no French
 > lesson has another kind than `lesson`; a unit is revised in « La rue du chapitre » (REVISION_PAGE.md §5).
 > Examples below that name an Algerian lesson are not in this repository (`git show 049380e`). **A 2D lesson game is

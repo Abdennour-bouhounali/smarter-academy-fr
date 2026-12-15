@@ -126,6 +126,8 @@ hand-over never rings twice. Effects off: no ride, the music is lowered all the 
 - Ten title clips were marked `heard: WRONG` by the generator's transcription check (short titles: « Aires. »,
   « Nombres entiers. »…); their word timings match the titles. Nobody has listened to them yet.
 
+**The thinking lab's voices (2026-12-14).** A voiced challenge (`THINKING_LAB.md` §8ter) has two voices, Zéro (Puck) and Sophie (Aoede). Their clips are not public files: each is fetched with the student's token from the gated route and played as a blob through `say` of the service, so the « Voix » switch rules them like every other voice.
+
 ## 8. Open — the founder decides
 
 - Answer 5 (« the music dose not play by defeault but the student can tun it on/off ») was read as the **brevet place

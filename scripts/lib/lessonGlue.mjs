@@ -128,6 +128,18 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La pesée des cartables » on kit2d (no three.js)',
   },
+  'games-saturday': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le samedi des jeux » on kit2d (no three.js)',
+  },
+  'school-fablab': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le fablab du collège » on kit2d (no three.js)',
+  },
   'honey-harvest': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
@@ -146,41 +158,17 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La fresque du préau » on kit2d (no three.js)',
   },
-  'automata-museum': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « Le musée des automates » on kit2d (no three.js)',
-  },
-  'water-jets': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « La place aux jets d’eau » on kit2d (no three.js)',
-  },
-  'island-day': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « Une journée sur l’île » on kit2d (no three.js)',
-  },
-  'reuse-workshop': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « La recyclerie du quartier » on kit2d (no three.js)',
-  },
-  'skate-park': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « L’ouverture du skatepark » on kit2d (no three.js)',
-  },
   'orienteering-race': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « La course d’orientation » on kit2d (no three.js)',
+  },
+  'automata-museum': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le musée des automates » on kit2d (no three.js)',
   },
   'giant-game': {
     dir: 'kit2d/lesson',
@@ -188,17 +176,23 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le jeu géant » on kit2d (no three.js)',
   },
-  'water-service': {
+  'island-day': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
-    comment: 'the FLAT world « Le service des eaux » on kit2d (no three.js)',
+    comment: 'the FLAT world « Une journée sur l’île » on kit2d (no three.js)',
   },
-  'fire-cadets': {
+  'water-jets': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
-    comment: 'the FLAT world « Les jeunes sapeurs-pompiers » on kit2d (no three.js)',
+    comment: 'the FLAT world « La place aux jets d’eau » on kit2d (no three.js)',
+  },
+  'skate-park': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « L’ouverture du skatepark » on kit2d (no three.js)',
   },
   'chocolate-workshop': {
     dir: 'kit2d/lesson',
@@ -206,11 +200,11 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La chocolaterie » on kit2d (no three.js)',
   },
-  'preau-site': {
+  'sailing-base': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
-    comment: 'the FLAT world « Le chantier du préau » on kit2d (no three.js)',
+    comment: 'the FLAT world « La base nautique » on kit2d (no three.js)',
   },
   'agility-club': {
     dir: 'kit2d/lesson',
@@ -218,59 +212,29 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le club d’agility » on kit2d (no three.js)',
   },
-  'games-saturday': {
+  'reuse-workshop': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
-    comment: 'the FLAT world « Le samedi des jeux » on kit2d (no three.js)',
+    comment: 'the FLAT world « La recyclerie du quartier » on kit2d (no three.js)',
   },
-  'aquarium-backstage': {
+  'water-service': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
-    comment: 'the FLAT world « Les coulisses de l’aquarium » on kit2d (no three.js)',
+    comment: 'the FLAT world « Le service des eaux » on kit2d (no three.js)',
   },
-  'sailing-base': {
+  'preau-site': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
-    comment: 'the FLAT world « La base nautique » on kit2d (no three.js)',
+    comment: 'the FLAT world « Le chantier du préau » on kit2d (no three.js)',
   },
-  'school-fablab': {
+  'fire-cadets': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
-    comment: 'the FLAT world « Le fablab du collège » on kit2d (no three.js)',
-  },
-  'paper-mill': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « Le moulin à papier » on kit2d (no three.js)',
-  },
-  'park-model': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « La maquette du parc » on kit2d (no three.js)',
-  },
-  'shadow-light': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « Ombres et lumière » on kit2d (no three.js)',
-  },
-  'school-chime': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « La nouvelle sonnerie » on kit2d (no three.js)',
-  },
-  'dip-dye': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « Le totem au trempé » on kit2d (no three.js)',
+    comment: 'the FLAT world « Les jeunes sapeurs-pompiers » on kit2d (no three.js)',
   },
   'pen-pal-globe': {
     dir: 'kit2d/lesson',
@@ -278,23 +242,47 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « Le globe des correspondants » on kit2d (no three.js)',
   },
-  'soapbox-race': {
+  'school-chime': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
-    comment: 'the FLAT world « La course de caisses à savon » on kit2d (no three.js)',
+    comment: 'the FLAT world « La nouvelle sonnerie » on kit2d (no three.js)',
   },
-  'marking-robot': {
+  'aquarium-backstage': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
-    comment: 'the FLAT world « Le robot traceur » on kit2d (no three.js)',
+    comment: 'the FLAT world « Les coulisses de l’aquarium » on kit2d (no three.js)',
+  },
+  'paper-mill': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le moulin à papier » on kit2d (no three.js)',
   },
   'fun-fair': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « La fête foraine » on kit2d (no three.js)',
+  },
+  'shadow-light': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Ombres et lumière » on kit2d (no three.js)',
+  },
+  'park-model': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « La maquette du parc » on kit2d (no three.js)',
+  },
+  'marking-robot': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le robot traceur » on kit2d (no three.js)',
   },
   'tile-workshop': {
     dir: 'kit2d/lesson',
@@ -308,23 +296,35 @@ const WORLDS = {
     story: true,
     comment: 'the FLAT world « La savonnerie » on kit2d (no three.js)',
   },
+  'dip-dye': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le totem au trempé » on kit2d (no three.js)',
+  },
+  'soapbox-race': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « La course de caisses à savon » on kit2d (no three.js)',
+  },
   'tennis-club': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « Le club de tennis » on kit2d (no three.js)',
   },
-  'moving-day': {
-    dir: 'kit2d/lesson',
-    lessonFn: 'storyLesson',
-    story: true,
-    comment: 'the FLAT world « Le jour du déménagement » on kit2d (no three.js)',
-  },
   'game-jam': {
     dir: 'kit2d/lesson',
     lessonFn: 'storyLesson',
     story: true,
     comment: 'the FLAT world « La game jam » on kit2d (no three.js)',
+  },
+  'moving-day': {
+    dir: 'kit2d/lesson',
+    lessonFn: 'storyLesson',
+    story: true,
+    comment: 'the FLAT world « Le jour du déménagement » on kit2d (no three.js)',
   },
 };
 const words = (code) => code.split('-').filter(Boolean);
