@@ -26,13 +26,16 @@ class TeacherAuthorizationTest extends TestCase
             if (! str_starts_with($route->uri(), 'api/v1/teacher')) {
                 continue;
             }
-            $uri = str_replace(
-                // `{uuid}` : une photo de copie (contrainte whereUuid) — un vrai UUID,
-                // sinon la route répondrait 404 AVANT le contrôle du rôle.
-                ['{id}', '{studentId}', '{lessonId}', '{requestId}', '{planId}', '{noteId}', '{interventionId}', '{uuid}'],
-                ['1', '1', '1', '1', '1', '1', '1', '00000000-0000-4000-8000-000000000000'],
-                $route->uri()
-            );
+            // Chaque paramètre reçoit une valeur que SA contrainte accepte (`{uuid}` : une photo de copie,
+            // whereUuid ; une leçon du labo des énigmes : des lettres) — sinon la route répondrait 404
+            // AVANT le contrôle du rôle.
+            $uri = $route->uri();
+            foreach ($route->parameterNames() as $name) {
+                $pattern = $route->wheres[$name] ?? null;
+                $sample = collect(['1', 'a', '00000000-0000-4000-8000-000000000000'])
+                    ->first(fn ($v) => $pattern === null || preg_match('/^(?:'.$pattern.')$/', $v)) ?? '1';
+                $uri = str_replace('{'.$name.'}', $sample, $uri);
+            }
             foreach (array_diff($route->methods(), ['HEAD']) as $method) {
                 $routes[] = [$method, '/'.$uri];
             }
